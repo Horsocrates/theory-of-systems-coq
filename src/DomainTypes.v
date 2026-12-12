@@ -12,6 +12,9 @@
    D6-REFLECT FULL fires AFTER D5 or on escalation.
 
    27 Qed/Defined, 0 Admitted
+
+   Status: historical layer (journal 08, Е.1 п. 14); the canon of the
+   domains is src/foundation/ReasoningConstitution.v
    ════════════════════════════════════════════════════════════ *)
 
 From Stdlib Require Import Init.Nat.

@@ -14,9 +14,9 @@
               (no infinite descent). They SEPARATE: a strict (even total) order need
               not be well-founded — counter-model (Z, <), f n = -n. So finite descent
               is the genuine surplus of L4, not of L5.
-    P4 diagnostic: well_founded = finite descent = termination = the Element/P4 side
-              of the finitization boundary H1. On the SAME order <, nat (well-founded)
-              terminates while Z (not) descends forever — exactly the H1 boundary. The
+    P4 diagnostic: well_founded => finite descent = termination = the Element/P4 side
+              of the finitization boundary H1. Under the one sign <, nat (well-founded)
+              terminates while Z (not) descends forever — read as the H1 boundary. The
               ToS Level hierarchy (level_lt) is the canonical well-founded model, so
               P1_no_self_membership is the meta-pair's no_self_ground instance and the
               hierarchy admits no infinite regress of levels.
@@ -26,7 +26,7 @@
     the E/R/R disentanglement L4<->L5, the separating counter-model, and the H1 bridge.
     No new logic; A=A is NOT derived (see GroundedOrderedStructure header).
 
-    STATUS: 17 Qed, 0 Admitted, 0 axioms
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -103,7 +103,7 @@ Qed.
 (*  Part IV: L4/ЗДО (well-foundedness) yields anti-regress; H1 bridge  *)
 (* ================================================================== *)
 
-(** Well-foundedness = no infinite descent (the file's no_infinite_descent, in the
+(** Well-foundedness => no infinite descent (the file's no_infinite_descent, in the
     descent vocabulary). This is the L4 surplus that L5 lacks (Part III). *)
 Theorem wf_no_infinite_descent :
   forall (U : Type) (R : U -> U -> Prop), well_founded R -> ~ has_infinite_descent R.
@@ -113,7 +113,7 @@ Proof. intros U R WF [f Hf]. exact (no_infinite_descent U R WF f Hf). Qed.
 Theorem nat_lt_terminates : ~ has_infinite_descent lt.
 Proof. apply wf_no_infinite_descent. exact lt_wf. Qed.
 
-(** ★ The finitization boundary H1, read on the SAME order <: nat (well-founded)
+(** ★ The finitization boundary H1, read under the one sign <: nat (well-founded)
     terminates; Z (not well-founded) descends forever. L4 well-foundedness IS the
     termination / finite-actuality (P4) condition on a grounding order. *)
 Theorem finitization_boundary_on_order :
@@ -162,7 +162,7 @@ Theorem meta_pair_strength_capstone :
   /\ (exists (V : Type) (R : V -> V -> Prop), strict_order R /\ has_infinite_descent R)
   (* L4/well-foundedness yields anti-regress *)
   /\ (forall (U : Type) (R : U -> U -> Prop), well_founded R -> ~ has_infinite_descent R)
-  (* the ToS hierarchy realizes both — a well-founded grounding order *)
+  (* the ToS hierarchy is well-founded (a strict order too: LawsFromDistinction.v) *)
   /\ well_founded level_lt.
 Proof.
   split; [ | split; [ | split ] ].
@@ -177,9 +177,100 @@ Print Assumptions tos_hierarchy_models_meta_pair.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  17 Qed, 0 Admitted, 0 axioms.                                             *)
+(*  22 Qed, 0 Admitted, 0 axioms.                                             *)
 (*  L5/Порядок (strict order) |- N (cycle-freedom); L4/ЗДО (well-founded)     *)
 (*  |- anti-regress (finite descent); separated by (Z,<). Finite descent =    *)
 (*  termination = Element/P4 side of H1; the ToS Level hierarchy is the       *)
 (*  canonical well-founded model, with P1 = no_self_ground instance.          *)
+(* ========================================================================= *)
+
+(* ================================================================== *)
+(*  Part VII: what each strength lacks                                 *)
+(* ================================================================== *)
+
+(** Even a TOTAL strict order need not stop descending: (Z, <) is total. *)
+Theorem total_order_does_not_give_anti_regress :
+  exists (V : Type) (R : V -> V -> Prop),
+    strict_order R /\ (forall x y, R x y \/ x = y \/ R y x) /\ has_infinite_descent R.
+Proof.
+  exists Z. exists Z.lt. split; [ exact Zlt_strict_order | split ].
+  - exact Z.lt_trichotomy.
+  - exact Zlt_has_infinite_descent.
+Qed.
+
+(** The other side of the separation. A well-founded relation need not be a
+    strict order: the step relation on nat (y is the successor of x) is
+    well-founded and is not transitive. *)
+Definition step_rel (x y : nat) : Prop := y = S x.
+
+Lemma step_rel_wf : well_founded step_rel.
+Proof.
+  apply (well_founded_lt_compat nat (fun n => n)).
+  intros x y H. unfold step_rel in H. subst y. apply Nat.lt_succ_diag_r.
+Qed.
+
+Lemma step_rel_not_transitive :
+  ~ (forall x y z : nat, step_rel x y -> step_rel y z -> step_rel x z).
+Proof.
+  intro H. specialize (H 0%nat 1%nat 2%nat eq_refl eq_refl).
+  unfold step_rel in H. discriminate H.
+Qed.
+
+Theorem wf_does_not_give_strict_order :
+  exists (V : Type) (R : V -> V -> Prop), well_founded R /\ ~ strict_order R.
+Proof.
+  exists nat. exists step_rel. split.
+  - exact step_rel_wf.
+  - intros [_ Htr]. exact (step_rel_not_transitive Htr).
+Qed.
+
+(** What well-foundedness lacks for a strict order is transitivity alone, and
+    the transitive closure supplies it without losing foundedness. *)
+Theorem wf_closure_is_founded_strict_order :
+  forall (U : Type) (R : U -> U -> Prop),
+    well_founded R -> strict_order (clos_trans U R) /\ well_founded (clos_trans U R).
+Proof.
+  intros U R WF. split.
+  - split.
+    + exact (no_mediated_cycle U R WF).
+    + intros x y z Hxy Hyz. exact (t_trans U R x y z Hxy Hyz).
+  - exact (wf_clos_trans U R WF).
+Qed.
+
+Print Assumptions wf_does_not_give_strict_order.
+Print Assumptions wf_closure_is_founded_strict_order.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. One side of the separation: a strict order gives asymmetry and no     *)
+(*     cycle (order_asym, order_no_mediated_cycle) and does not give finite  *)
+(*     descent (order_does_not_give_anti_regress: the integers). The other   *)
+(*     side: a well-founded relation need not be transitive                  *)
+(*     (wf_does_not_give_strict_order: the step relation on the naturals).   *)
+(*     The integers are a total order, and                                   *)
+(*     total_order_does_not_give_anti_regress says so.                       *)
+(*  2. The N-shaped statements ride on well-foundedness as well:             *)
+(*     meta_pair_demands (GroundedOrderedStructure.v) draws irreflexivity,   *)
+(*     asymmetry and no cycle from well_founded alone, and                   *)
+(*     tos_hierarchy_models_meta_pair uses exactly that. What                *)
+(*     well-foundedness lacks for a strict order is transitivity; the        *)
+(*     transitive closure supplies it (wf_closure_is_founded_strict_order).  *)
+(*  3. Well-foundedness gives no infinite descent (wf_no_infinite_descent).  *)
+(*     The converse is not proved here: in general it needs classical logic  *)
+(*     and dependent choice. So the sign = of the header is one arrow.       *)
+(*  4. finitization_boundary_on_order states two facts about two relations   *)
+(*     under one sign: the order of the naturals has no infinite descent,    *)
+(*     the order of the integers has one. H1 does not enter the formula; it  *)
+(*     is the reading of the comment.                                        *)
+(*  5. The capstone: its fourth conjunct is well_founded level_lt. That      *)
+(*     level_lt is a strict order is stated in LawsFromDistinction.v         *)
+(*     (laws_by_own_content).                                                *)
+(*  6. Repetitions: wf_no_infinite_descent restates no_infinite_descent;     *)
+(*     P1_from_meta_pair and no_infinite_level_regress are the first and     *)
+(*     the fifth conjunct of tos_hierarchy_models_meta_pair;                 *)
+(*     P1_from_meta_pair is the statement P1_no_self_membership of the       *)
+(*     core, and its proof reads well-foundedness alone.                     *)
+(*                                                                           *)
+(*  PRICE: all 22 statements are closed (no axioms).                         *)
 (* ========================================================================= *)

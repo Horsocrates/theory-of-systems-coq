@@ -1,6 +1,6 @@
 (** * HydrogenThreeFormulas.v -- Hydrogen atom as three E/R/R formulas
 
-    STATUS: 18 Qed, 0 Admitted, 0 new axioms
+    STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     The hydrogen atom in three-formula E/R/R decomposition:

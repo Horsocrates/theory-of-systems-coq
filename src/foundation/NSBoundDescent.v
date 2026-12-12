@@ -47,7 +47,7 @@
     каскадной сумме (открытая трудность Millennium). Таксономия >=3 типов -- стена гетерогенна. CAVEAT:
     "доказуемо-в-принципе" для 3D-NS = сама открытая проблема (blow-up не исключён) -- несущая ОТКРЫТАЯ оценка.
 
-    STATUS: 6 Qed, 0 Admitted, 0 axioms
+    STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 

@@ -17,8 +17,8 @@
   ToS derives it from Bernoulli recursion — no infinity needed.
 
   Depends on: BernoulliNumbers, ZetaNegative, SeriesConvergence, CauchyReal
-  STATUS: target ~35 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  STATUS: 33 Qed, 0 Admitted
+  AXIOMS: none (Print Assumptions: all 40 declarations are closed)
 *)
 
 From Stdlib Require Import QArith.

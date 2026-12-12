@@ -1,14 +1,14 @@
 (* L5_NatFromHierarchy.v *)
 (* E/R/R: Elements = Levels, Roles = hierarchy encoding, Rules = nat isomorphism + irreflexivity *)
 (* Standalone — only Stdlib imports *)
-(* STATUS: 15 Qed, 0 Admitted, 0 axioms *)
+(* STATUS: 16 Qed, 0 Admitted, 0 axioms (what the formulas hold: the closing note at the end) *)
 (* Author: Horsocrates | Date: March 2026 *)
 
 From Stdlib Require Import Nat.
 From Stdlib Require Import Arith.
 From Stdlib Require Import Lia.
 
-(** * Level inductive type *)
+(** * Level inductive type (its own copy: a base and a successor, the shape of nat) *)
 
 Inductive Level : Set := LBase : Level | LSucc : Level -> Level.
 
@@ -47,7 +47,7 @@ Proof. reflexivity. Qed.
 Lemma level_2_nat : level_to_nat level_2 = 2%nat.
 Proof. reflexivity. Qed.
 
-(** * Peano-like properties *)
+(** * Peano-like properties (properties of the constructors of the inductive type) *)
 
 Lemma peano_zero : level_to_nat LBase = O.
 Proof. reflexivity. Qed.
@@ -58,7 +58,7 @@ Proof. intros l1 l2 H. injection H. auto. Qed.
 Lemma base_not_succ : forall l, LBase <> LSucc l.
 Proof. intros l. discriminate. Qed.
 
-(** * Strict ordering via size *)
+(** * Strict ordering via size (level_size is level_to_nat under another name) *)
 
 Fixpoint level_lt (l1 l2 : Level) : Prop :=
   match l2 with
@@ -112,3 +112,29 @@ Proof. simpl. left. reflexivity. Qed.
 
 Lemma lt_0_2 : level_lt level_0 level_2.
 Proof. apply (level_lt_trans _ level_1). exact lt_0_1. exact lt_1_2. Qed.
+
+(** * December 2026: the two counting functions are one *)
+
+Lemma level_size_is_level_to_nat : forall l : Level, level_size l = level_to_nat l.
+Proof. induction l as [| l IH]; simpl; [ reflexivity | rewrite IH; reflexivity ]. Qed.
+
+(** * Closing note: WHAT THE FORMULAS OF THIS FILE HOLD *)
+
+(** (Audit of foundation, second reading, step 48, December 2026.)
+    1. Level here is the file's own inductive type: a base LBase and a successor LSucc, the
+       shape of nat.  level_nat_level and nat_level_nat: the two translations are mutually
+       inverse.  The Core type of levels (L1, LS) is another declaration; the two are identified
+       in LevelNatIso.v (core_to_hier, hier_to_core, core_to_hier_order).
+    2. level_0_nat and peano_zero are one formula after unfolding level_0; lsucc_injective and
+       base_not_succ are properties of the constructors of any inductive type of this shape.
+    3. level_size is level_to_nat under another name (level_size_is_level_to_nat).
+       level_lt_size gives one direction: the order of levels goes into the order of nat.  Both
+       directions, on the Core levels: LevelNatIso.level_lt_iff_nat_lt.
+    4. hierarchy_irrefl and level_lt_trans: the order is irreflexive and transitive.  That it has
+       no infinite descent is proved for the Core levels (level_lt_wf of MetaPairStrength.v and of
+       TransfiniteInductionLevel.v).  That the count of levels is forced:
+       LevelNatIso.level_count_is_unique.
+    5. The reading: the natural numbers come from the hierarchy of levels (L5).  The formulas
+       hold: a type declared with a base and a successor is in bijection with nat, and its order
+       is irreflexive and transitive.  The law L5 is in no formula of this file.
+    PRICE: all 16 statements are closed under the global context. *)

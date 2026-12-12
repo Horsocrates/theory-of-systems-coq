@@ -9,18 +9,18 @@
           (L3 / classic).  Ontological, not epistemic: the fact is there whether or not anyone
           reaches it.
 
-      (2) A ROAD EXISTS.  Every individual answer is reachable ALONG THE WAY: the knowledge
-          process is one connected unfolding, and every stage is witnessed at some budget —
-          KnowledgeProcess.along_the_way_holds (R1, ∀m ∃N), concretely budget (S m).
+      (2) A ROAD EXISTS.  Every stage of a process is witnessed at some budget —
+          KnowledgeProcess.along_the_way_holds (R1, ∀m ∃N), concretely budget (S m).  The formula
+          speaks about stage numbers; a target is joined to it in the last section.
 
-      (3) ONLY THE TOTALITY FAILS.  The completed свод never exists as an object —
+      (3) ONLY THE TOTALITY FAILS.  No budget witnesses all stages, for every process —
           KnowledgeProcess.as_object_fails (¬∃∀).  The SAME ∀∃/∃∀ asymmetry as the wisdom
-          теорема: each answer reachable, the whole never all at once.
+          теорема: each stage reachable, the whole never all at once.
 
-    So the bound is NOT «no road» but «traversal is a process»: a finite witness from its срез
+    The reading: the bound is NOT «no road» but «traversal is a process»: a finite witness from its срез
     reaches each answer along the way, never all of them at once (R4 budget_incomplete); a
     particular data-route may be severed (KnowledgeFailure) without making the answer
-    unreachable in principle — the network is one connected whole.
+    unreachable in principle — the network is one connected whole.  This paragraph is prose.
 
     ============================== E/R/R разбор ==============================
     Rules (generative first):
@@ -47,7 +47,7 @@
       ONTOLOGICAL; a finite witness's actual traversal is bounded (R4) and a particular route may
       be severed (KnowledgeFailure) — neither makes the answer unreachable in principle.
 
-    STATUS: 4 Qed, 0 Admitted, 1 axiom (classic = L3, a core axiom — not new)
+    STATUS: 10 Qed, 0 Admitted, 1 axiom (classic = L3, a core axiom — not new): 3 use it, 7 are closed
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -74,14 +74,14 @@ Theorem answer_exists : forall t, has_answer t.
 Proof. intros t. apply classic. Qed.
 
 (** ★★★ In particular, every VALID (well-founded) question has an answer.  The validity
-    hypothesis marks the SCOPE (a real, differentiated target); the determinacy itself is L3. *)
+    hypothesis marks the SCOPE in words; the proof does not use it: answer_exists holds for every t. *)
 Corollary valid_question_has_answer : forall t,
   well_founded_question resolved delineable t -> has_answer t.
 Proof. intros t _. apply answer_exists. Qed.
 
 (** ★★★ The triple in one place: (1) the answer EXISTS (L3); (2)+(3) a ROAD exists and only the
     TOTALITY fails — exactly process_not_wall_epistemic (∀∃ holds / ∃∀ fails), cited from
-    KnowledgeProcess: the SAME asymmetry as the wisdom теорема. *)
+    KnowledgeProcess.  A conjunction: the first half reads t, the second reads stage numbers only. *)
 Theorem answer_road_but_not_totality :
   (forall t, well_founded_question resolved delineable t -> has_answer t)
   /\ (forall (A : Type) (p : GenProcess A), known_along_the_way p /\ ~ known_as_object p).
@@ -94,8 +94,8 @@ Qed.
 End AnswerExists.
 
 (* ===================================================================== *)
-(*  PART II — the road is CONCRETE (R1): the answer about stage m is in    *)
-(*  hand at budget (S m); no stage is forever out of reach.                *)
+(*  PART II — the road is CONCRETE (R1): stage m is witnessed at budget    *)
+(*  (S m); no stage is forever out of reach.                               *)
 (* ===================================================================== *)
 
 (** ★ The road is concrete: stage m is witnessed at budget (S m). *)
@@ -109,7 +109,7 @@ Print Assumptions road_is_concrete.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  4 Qed, 0 Admitted, 1 axiom (classic = L3, a CORE axiom — not new).        *)
+(*  10 Qed, 0 Admitted, 1 axiom (classic = L3, a CORE axiom — not new).       *)
 (*  For a VALID question the answer EXISTS (answer_exists / valid_question_   *)
 (*  has_answer, by L3 on the differentiated target) and a ROAD to it exists   *)
 (*  (road_is_concrete / along_the_way_holds, R1 — every stage reached at      *)
@@ -117,5 +117,102 @@ Print Assumptions road_is_concrete.
 (*  ¬∃∀).  (1)+(2)+(3) = answer_road_but_not_totality, the same ∀∃/∃∀         *)
 (*  asymmetry (process_not_wall_epistemic) as the wisdom теорема.  The bound  *)
 (*  is «traversal is a process», never «no road».  Complements KnowledgeInquiry*)
-(*  (указание ≠ доступ).                                                       *)
+(*  (указание ≠ доступ).  What the formulas hold: the CLOSING NOTE below.      *)
 (* ========================================================================= *)
+
+(* ===================================================================== *)
+(*  WHAT THE WORDS PROMISE, AS FORMULAS (added 08.12.2026)                  *)
+(* ===================================================================== *)
+
+From ToS Require Import foundation.BinarityVsTotality.   (* L3_binarity, L2_constructive — no axioms *)
+
+(** Without Excluded Middle two things hold of every target.
+    The two sides exclude each other: the answer is ONE side (= L2_constructive). *)
+Theorem answer_sides_exclusive :
+  forall {T : Type} (content : T -> Prop) (t : T), ~ (content t /\ ~ content t).
+Proof. intros T content t. exact (L2_constructive (content t)). Qed.
+
+(** The absence of an answer is refutable: there is no third status (= L3_binarity). *)
+Theorem answer_not_absent :
+  forall {T : Type} (content : T -> Prop) (t : T), ~ ~ has_answer content t.
+Proof. intros T content t. exact (L3_binarity (content t)). Qed.
+
+(** What answer_exists adds is the totality — that one of the sides is PRESENT.  Taken for
+    all contents, it is exactly Excluded Middle. *)
+Theorem answer_exists_for_all_contents_iff_excluded_middle :
+  (forall (T : Type) (content : T -> Prop) (t : T), has_answer content t)
+  <-> (forall P : Prop, P \/ ~ P).
+Proof.
+  split.
+  - intros H P. exact (H unit (fun _ => P) tt).
+  - intros H T content t. exact (H (content t)).
+Qed.
+
+(** A content decided by a test: the answer is present without axioms, and the test names
+    its side. *)
+Theorem decided_content_has_answer :
+  forall {T : Type} (content : T -> Prop) (test : T -> bool),
+    (forall t, content t <-> test t = true) ->
+    forall t, (test t = true /\ content t) \/ (test t = false /\ ~ content t).
+Proof.
+  intros T content test H t. destruct (test t) eqn:E.
+  - left. split; [ reflexivity | apply H; exact E ].
+  - right. split; [ reflexivity | ]. intros Hc. apply H in Hc. rewrite E in Hc. discriminate Hc.
+Qed.
+
+(** road_is_concrete speaks about stage numbers.  The road and the targets, joined: when the
+    process meets every target, every target is witnessed at a finite budget.  The premise
+    is a condition on the process. *)
+Theorem every_met_target_is_witnessed :
+  forall {T : Type} (p : GenProcess T),
+    (forall t, exists m, p m = t) ->
+    forall t, exists m, p m = t /\ witnessed p (S m) m.
+Proof.
+  intros T p Hall t. destruct (Hall t) as [m Hm]. exists m. split; [ exact Hm | ].
+  exact (every_stage_knowable T p m).
+Qed.
+
+(** The premise can fail: no process of binary sequences meets them all (the diagonal). *)
+Theorem no_process_meets_all_binary_targets :
+  forall p : GenProcess (nat -> bool),
+    exists t : nat -> bool, forall m, exists k, p m k <> t k.
+Proof.
+  intros p. exists (fun n => negb (p n n)). intros m. exists m.
+  destruct (p m m); simpl; discriminate.
+Qed.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                        *)
+(* ========================================================================= *)
+(* 1. THE ANSWER.  has_answer content t is content t \/ ~ content t; answer_exists is
+      Excluded Middle (classic) at content t.  The validity of the question (resolved,
+      delineable) is not in the formula: valid_question_has_answer does not use its
+      hypothesis and holds for every target.  That the target is sharp is the modeling
+      (content : T -> Prop), as the honesty wall says.
+
+   2. WITHOUT THE AXIOM.  The two sides exclude each other (answer_sides_exclusive =
+      BinarityVsTotality.L2_constructive) and the absence of an answer is refutable
+      (answer_not_absent = L3_binarity): the answer is binary, with no third status.
+      That one of the sides is PRESENT is the totality: taken for all contents it is
+      exactly Excluded Middle (answer_exists_for_all_contents_iff_excluded_middle).  For
+      a content decided by a test the answer is present without axioms
+      (decided_content_has_answer).
+
+   3. THE ROAD.  road_is_concrete and known_along_the_way speak about stage numbers:
+      m < S m.  They mention neither a target nor its answer, and the two halves of
+      answer_road_but_not_totality have no common object.  Joined in the last section:
+      when a process meets every target, every target is witnessed at a finite budget
+      (every_met_target_is_witnessed).  That premise is a condition: no process of
+      binary sequences meets them all (no_process_meets_all_binary_targets).
+
+   4. THE TOTALITY.  known_as_object says that one stage number exceeds every stage
+      number; it is false for every process (KnowledgeFinitization.as_object_counts_stages).
+      "The свод is never an object" is this statement about the stages.
+
+   5. IN THE PROSE.  "The network is one connected whole", "a severed route does not make
+      the answer unreachable in principle", the vague target as a defect of the question,
+      the link with the wisdom теорема: the formulas of the file do not hold these.
+
+   PRICE (Print Assumptions): answer_exists, valid_question_has_answer and
+   answer_road_but_not_totality rest on classic (Classical_Prop.classic); road_is_concrete
+   and the six statements of the last section are closed (no axioms). *)

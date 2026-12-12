@@ -1,0 +1,71 @@
+@@FILE src/zeta/RH_Phase2_Synthesis.v
+@@OLD
+(** Face 2: Best possible PNT error bound.
+    Under RH: pi(x) - li(x) = O(sqrt(x) log x).
+    Without RH: error is worse. *)
+Definition rh_face2_pnt_error : Prop :=
+  forall eps : Q, 0 < eps ->
+    (* The PNT error exponent is exactly 1/2 under RH *)
+    critical_line == (1#2) /\ 0 < eps.
+
+(** Face 3: Prime uniformity — primes are as uniformly distributed
+    as possible in arithmetic progressions *)
+Definition rh_face3_prime_uniformity : Prop :=
+  forall eps : Q, 0 < eps ->
+    (* Prime uniformity: all Dirichlet L-functions share the same
+       zero-free property, giving uniform distribution *)
+    0 < eps /\ critical_line == (1#2).
+
+(** Face 1 is exactly strip_sigma_is_half. Renamed 2026-12-04 from face1_is_rh. *)
+@@NEW
+(** Face 2. Classical reading: RH is equivalent to the error bound
+    pi(x) - li(x) = O(sqrt(x) log x) of the prime number theorem. Neither
+    pi(x) nor li(x) is formalized in this file. The definition states one
+    fact: the critical line is 1/2 (for every eps > 0). Renamed 2026-12-09
+    from rh_face2_pnt_error. *)
+Definition face2_axis_is_half : Prop :=
+  forall eps : Q, 0 < eps ->
+    critical_line == (1#2) /\ 0 < eps.
+
+(** Face 3. Classical reading: the uniformity of primes in arithmetic
+    progressions, governed by the zeros of Dirichlet L-functions. Neither
+    L-functions nor progressions are formalized in this file. The definition
+    states the same fact as Face 2: the critical line is 1/2. Renamed
+    2026-12-09 from rh_face3_prime_uniformity. *)
+Definition face3_axis_is_half : Prop :=
+  forall eps : Q, 0 < eps ->
+    0 < eps /\ critical_line == (1#2).
+
+(** Face 1 enters the combined statements in the form [A <-> A]: the lemma is
+    the reflexivity of the equivalence and states nothing about
+    strip_sigma_is_half itself. Renamed 2026-12-04 from face1_is_rh. *)
+@@END
+@@OLD
+Lemma face2_consistent : rh_face2_pnt_error.
+@@NEW
+Lemma face2_consistent : face2_axis_is_half.
+@@END
+@@OLD
+  (* Face 1: zero location *)
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
+  (* Face 2: PNT error *)
+  rh_face2_pnt_error /\
+  (* Face 3: prime uniformity *)
+  rh_face3_prime_uniformity /\
+@@NEW
+  (* Face 1: reflexivity of the equivalence *)
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
+  (* Face 2: the critical line is 1/2 *)
+  face2_axis_is_half /\
+  (* Face 3: the critical line is 1/2 *)
+  face3_axis_is_half /\
+@@END
+@@OLD
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
+  rh_face2_pnt_error /\
+  rh_face3_prime_uniformity /\
+@@NEW
+  (strip_sigma_is_half <-> strip_sigma_is_half) /\
+  face2_axis_is_half /\
+  face3_axis_is_half /\
+@@END

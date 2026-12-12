@@ -1,9 +1,9 @@
 (** * ExplicitFormula.v — Connecting Zeros to Primes as ToS System
     Elements: zero contribution x^β, PNT error, explicit formula
     Roles:    each zero → prime deviation, β=1/2 → optimal √x error
-    Rules:    RH ⟺ best PNT error, process convergence
+    Rules:    proxy comparison |x| <= |x|^2 for |x| >= 1; "RH <=> best PNT error" is the classical reading, not formalized here
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -19,8 +19,8 @@
 (*  Process version: at level K, ζ_K has finitely many zeros →              *)
 (*    truncated explicit formula is computable.                               *)
 (*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic (inherited from ZetaProcess)                              *)
+(*  STATUS: 28 Qed, 0 Admitted                                                *)
+(*  AXIOMS: none (Print Assumptions, 2026-12-05: all 36 closed)               *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith.QArith.
@@ -261,11 +261,13 @@ Qed.
     We formalize both directions as Prop definitions,
     then prove they are logically connected. *)
 
-(** RH condition: all zeros have real part = 1/2 *)
-Definition rh_holds : Prop :=
+(** Model statement: every rational strictly between 0 and 1 equals 1/2.
+    Not a statement of RH (no zero of zeta occurs in it); it is FALSE
+    (witness 1/4). Refuted in zeta/RH_ModelStatementsRefuted.v.
+    Renamed 2026-12-04 from rh_holds. *)
+Definition strip_sigma_is_half : Prop :=
   forall sigma : Q,
     0 < sigma -> sigma < 1 ->
-    (* Non-trivial zero at σ → σ = 1/2 *)
     sigma == critical_line.
 
 (** PNT-optimal condition: error is bounded by |x| (proxy for √x-type) *)
@@ -273,9 +275,11 @@ Definition pnt_optimal : Prop :=
   forall x : Q, 1 <= Qabs x ->
     pnt_rh_error x <= dvp_pnt_error x.
 
-(** RH implies PNT-optimal (the forward direction) *)
-Theorem rh_implies_pnt_optimal :
-  rh_holds -> pnt_optimal.
+(** The model statement implies pnt_optimal. The premise is refutable and is
+    not used: pnt_optimal holds without it (zeta/RH_ModelStatementsRefuted.v).
+    Renamed 2026-12-04 from rh_implies_pnt_optimal. *)
+Theorem strip_sigma_half_implies_pnt_optimal :
+  strip_sigma_is_half -> pnt_optimal.
 Proof.
   intros _Hrh x Hx. apply rh_better_than_dvp. exact Hx.
 Qed.
@@ -328,7 +332,7 @@ Theorem explicit_formula_summary :
   (* 5. Pole correction grows without bound *)
   (forall M, 0 < M -> exists K, M < pole_correction K) /\
   (* 6. RH implies PNT-optimal *)
-  (rh_holds -> pnt_optimal) /\
+  (strip_sigma_is_half -> pnt_optimal) /\
   (* 7. Critical line is the reflection fixed point *)
   (reflect_sigma critical_line == critical_line).
 Proof.
@@ -338,7 +342,7 @@ Proof.
   - exact rh_better_than_dvp.
   - exact explicit_formula_computable.
   - exact pole_correction_unbounded.
-  - exact rh_implies_pnt_optimal.
+  - exact strip_sigma_half_implies_pnt_optimal.
   - exact critical_line_fixed.
 Qed.
 
@@ -388,9 +392,9 @@ Check pole_correction_unbounded.
 Check truncated_zero_count.
 Check explicit_formula_step.
 Check explicit_formula_step_bound.
-Check rh_holds.
+Check strip_sigma_is_half.
 Check pnt_optimal.
-Check rh_implies_pnt_optimal.
+Check strip_sigma_half_implies_pnt_optimal.
 Check pnt_optimal_implies_half_line.
 Check critical_line_optimal.
 Check zero_symmetry.

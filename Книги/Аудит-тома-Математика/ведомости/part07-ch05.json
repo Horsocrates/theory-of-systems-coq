@@ -24,84 +24,64 @@
    "note": "Во всех четырёх файлах главы предметы — последовательности nat -> Q и конечные суммы q_sum; делений и корней в утверждениях нет. Что из трёх применений доказано, а что оставлено границей, страница оговаривает на стр. 29–34."
   },
   {
-   "line": 22,
-   "theorem": null,
-   "file": null,
-   "claim": "Доказано над ℚ, без аксиом.[^1]",
-   "page_price": "без аксиом",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора): опорных файлов стало шесть. В них 43 строки Qed (6 + 2 + 2 + 7 + 16 + 10) и шесть определений (captured, fwht, spec_trunc, walsh_rec, zipw, fwht_c); строк Axiom, Parameter, Admitted, разделов и посылок Hypothesis нет. Print Assumptions всех 49 объявлений — Closed under the global context.",
-   "assumptions": "все 49 объявлений шести файлов: Closed under the global context"
-  },
-  {
-   "line": 22,
+   "line": 226,
    "theorem": "walsh_compression_error",
    "file": "src/process/ProcessWalshReconstruction.v",
-   "claim": "Ошибка усечения по первым $K$ коэффициентам равна сумме квадратов отброшенных и монотонна по $K$;",
+   "claim": "Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по",
    "page_price": "без аксиом",
    "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): было доказано только расщепление суммы квадратов произвольной последовательности (truncation_error_eq, ProcessFourierCompression.v:61); восстановленного сигнала и ошибки как нормы разности не было. Теперь: walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context. В нормированной шкале — walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context.",
+   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): было доказано только расщепление суммы квадратов произвольной последовательности (truncation_error_eq, ProcessFourierCompression.v:61); восстановленного сигнала и ошибки как нормы разности не было. Теперь: walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context. В нормированной шкале — walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 23,
-   "theorem": "walsh_compression_error_energy",
-   "file": "src/process/ProcessWalshReconstruction.v",
-   "claim": "для Уолша она контролируется равенством Планшереля;",
-   "page_price": "без аксиом",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): прежняя опора — walsh_captured_le_energy (ProcessFourierCompression.v:79), односторонняя оценка захваченной энергии; об ошибке в ней утверждения нет. Теперь: walsh_tail_eq : forall k f K, (K <= pow2 k)%nat -> q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:220) — равенство, из truncation_error_eq и parseval_walsh. Следствие walsh_compression_error_energy : Nq k * ‖f − walsh_rec k K f‖² == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:234). Closed under the global context.",
-   "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 24,
+   "line": 227,
    "theorem": "walsh_bandlimited_lossless",
    "file": "src/process/ProcessWalshReconstruction.v",
-   "claim": "*полосно-ограниченный* сигнал (спектр в первых $K$ модах) восстанавливается *без потерь*.",
+   "claim": "[^3]: `walsh_bandlimited_lossless` в `ProcessWalshReconstruction.v`: если $(Hf)_i=0$ при $K\\le i<N$, то $f_K(m)=f(m)$ при всех $m<N$; обратное — `walsh_lossless_iff`: восстановление точно тогда и только тогда, когда отброшенные коэффициенты равны нулю. Равенство энергий — `walsh_compaction` в `ProcessWalshCompaction.v`: при $c_i=0$ для $K\\le i<N$ выполнено",
    "page_price": "без аксиом",
    "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): прежняя опора — walsh_compaction (ProcessWalshCompaction.v:41), равенство двух частичных сумм квадратов произвольной последовательности. Теперь: walsh_bandlimited_lossless : forall k f K, (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) -> forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m (:260): если отброшенные сырые коэффициенты нулевые, восстановленный сигнал совпадает с исходным во всех точках. Closed under the global context. Обратное — walsh_lossless_iff : forall k f K, (K <= pow2 k)%nat -> (forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m) <-> (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) (:274). Closed under the global context.",
+   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): прежняя опора — walsh_compaction (ProcessWalshCompaction.v:41), равенство двух частичных сумм квадратов произвольной последовательности. Теперь: walsh_bandlimited_lossless : forall k f K, (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) -> forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m (:260): если отброшенные сырые коэффициенты нулевые, восстановленный сигнал совпадает с исходным во всех точках. Closed under the global context. Обратное — walsh_lossless_iff : forall k f K, (K <= pow2 k)%nat -> (forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m) <-> (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) (:274). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 25,
+   "line": 228,
    "theorem": "fwht_correct",
    "file": "src/process/ProcessFastWalsh.v",
-   "claim": "Быстрый Уолш — рекурсивная бабочка — даёт *в точности* то же, что матричное преобразование, для всех $N=2^k$.",
+   "claim": "[^4]: `fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`).",
    "page_price": "без аксиом",
    "verdict": "ok",
-   "note": "Theorem fwht_correct : forall k f i, (i < pow2 k)%nat -> fwht k f i == op_apply (had k) f (pow2 k) i (:61) — для всякого k и всякой последовательности f, индукцией по k. Closed under the global context."
+   "note": "Theorem fwht_correct : forall k f i, (i < pow2 k)%nat -> fwht k f i == op_apply (had k) f (pow2 k) i (:61) — для всякого k и всякой последовательности f, индукцией по k. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 26,
+   "line": 229,
    "theorem": "walsh_convolution",
    "file": "src/process/ProcessWalshConvolutionGeneral.v",
-   "claim": "И теорема о свёртке $H(f\\ast g)=(Hf)\\cdot(Hg)$ доказана для всех $2^k$.",
+   "claim": "[^5]: Диадическая свёртка Уолша — `walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в",
    "page_price": "без аксиом",
    "verdict": "ok",
-   "note": "Theorem walsh_convolution : forall k f g i, (i < pow2 k)%nat -> op_apply (had k) (dconv f g (pow2 k)) (pow2 k) i == op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i (:193) — для всякого k. Closed under the global context."
+   "note": "Theorem walsh_convolution : forall k f g i, (i < pow2 k)%nat -> op_apply (had k) (dconv f g (pow2 k)) (pow2 k) i == op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i (:193) — для всякого k. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 29,
+   "line": 228,
    "theorem": "fwht_correct",
    "file": "src/process/ProcessFastWalsh.v",
-   "claim": "Сложность $O(N\\log N)$ сама по себе — операционное свойство (счёт шагов), а не равенственное тождество; доказано *равенство* быстрого и матричного преобразований, а счёт шагов — для одной записи алгоритма: бабочка на списке делает ровно $k\\cdot2^k$ сложений и вычитаний.",
+   "claim": "[^4]: `fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора): было «…а не оценка стоимости» — после добавления ProcessFastWalshCost.v счёт шагов одной записи алгоритма доказан, и страница называет его. Равенство — fwht_correct : forall k f i, (i < pow2 k)%nat -> fwht k f i == op_apply (had k) f (pow2 k) i (ProcessFastWalsh.v:61). Closed under the global context.",
+   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора): было «…а не оценка стоимости» — после добавления ProcessFastWalshCost.v счёт шагов одной записи алгоритма доказан, и страница называет его. Равенство — fwht_correct : forall k f i, (i < pow2 k)%nat -> fwht k f i == op_apply (had k) f (pow2 k) i (ProcessFastWalsh.v:61). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 33,
+   "line": 226,
    "theorem": "captured",
    "file": "src/process/ProcessFourierCompression.v",
-   "claim": "*Оптимальное* $K$-членное сжатие — отбор $K$ *наибольших* по величине коэффициентов — требует слоя сравнения и сортировки; доказанное ядро — усечение по *первым* $K$.",
+   "claim": "[^2]: В `ProcessFourierCompression.v`: `captured`$(c,K)=\\sum_{i<K}c_i^2$; `truncation_error_eq` даёт баланс `captured`$(c,N)=$`captured`$(c,K)+$хвост для любой последовательности $c$; `captured_mono` — монотонность по $K$. Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым",
    "page_price": "",
    "verdict": "ok",
-   "note": "Definition captured (c : nat -> Q) (K : nat) : Q := q_sum (fun i => c i * c i) K (:42) — сумма по номерам i < K. Сравнения коэффициентов по величине и отбора в четырёх файлах нет."
+   "note": "Definition captured (c : nat -> Q) (K : nat) : Q := q_sum (fun i => c i * c i) K (:42) — сумма по номерам i < K. Сравнения коэффициентов по величине и отбора в четырёх файлах нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 43,
+   "line": 34,
    "theorem": "walsh_compression_error",
    "file": "src/process/ProcessWalshReconstruction.v",
    "claim": "Ошибка сжатия = сумма квадратов отброшенных коэффициентов (монотонна);",
@@ -111,7 +91,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 44,
+   "line": 35,
    "theorem": "walsh_compaction",
    "file": "src/process/ProcessWalshCompaction.v",
    "claim": "полосно-ограниченный сигнал даёт нулевой хвост;",
@@ -120,7 +100,7 @@
    "note": "walsh_compaction (:41): при c i == 0 для K <= i < N частичные суммы квадратов до N и до K равны; в доказательстве хвост q_sum (fun i => c (K + i) * c (K + i)) (N - K) приведён к нулю. Closed under the global context."
   },
   {
-   "line": 60,
+   "line": 51,
    "theorem": "walsh_compression_error",
    "file": "src/process/ProcessWalshReconstruction.v",
    "claim": "Качество сжатия — это ошибка восстановления, и она в точности есть *отброшенная хвостовая энергия*:",
@@ -130,7 +110,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 71,
+   "line": 62,
    "theorem": "captured_mono",
    "file": "src/process/ProcessFourierCompression.v",
    "claim": "Захваченная энергия монотонно растёт с $K$ (а ошибка убывает) — то же свойство, что несло конечное ядро сходимости в Главе 7.4.",
@@ -139,7 +119,7 @@
    "note": "Lemma captured_mono : forall c K K', (K <= K')%nat -> captured c K <= captured c K' (:49) — неубывание (нестрогое). На эту лемму опирается fourier_error_monotone Главы 7.4 (ProcessFourierSeriesL2.v:82); о посылке той теоремы — заметки, расхождение 4."
   },
   {
-   "line": 73,
+   "line": 64,
    "theorem": "parseval_walsh",
    "file": "src/process/ProcessFourierON.v",
    "claim": "Оговорка о шкале: здесь $c_i$ — коэффициенты в *нормированной* ортонормированной шкале (Глава 7.1); для сырого спектра Уолша $(Hf)_i$ та же формула читается с масштабом $N$, ибо $\\sum_i (Hf)_i^2 = N\\norm{f}^2$ (Планшерель, Глава 7.2).",
@@ -148,7 +128,7 @@
    "note": "Theorem parseval_walsh : forall k f, seq_inner (Hf) (Hf) (pow2 k) == inject_Z (Z.of_nat (pow2 k)) * seq_inner f f (pow2 k) (ProcessFourierON.v:91) — для всякого k. Формула в сырой шкале (N‖f‖² = захвачено + отброшено) записана теоремой с 18.11: walsh_tail_eq : forall k f K, (K <= pow2 k)%nat -> q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:220) — равенство, из truncation_error_eq и parseval_walsh. Следствие walsh_compression_error_energy : Nq k * ‖f − walsh_rec k K f‖² == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:234). Closed under the global context."
   },
   {
-   "line": 83,
+   "line": 74,
    "theorem": "walsh_bandlimited_lossless",
    "file": "src/process/ProcessWalshReconstruction.v",
    "claim": "Если спектр сигнала *сосредоточен* на первых $K$ модах (относительно выбранного порядка Уолша) — то есть $c_i=0$ при $i\\ge K$,— то отброшенная энергия равна нулю, и первые $K$ коэффициентов восстанавливают сигнал *без потерь*: захваченная энергия совпадает с полной.[^3]",
@@ -158,26 +138,26 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 91,
+   "line": 226,
    "theorem": "captured",
    "file": "src/process/ProcessFourierCompression.v",
-   "claim": "Доказанное ядро — усечение по *первым* $K$ коэффициентам (индексы $0,…,K-1$): оно точно, рационально и конечно.",
+   "claim": "[^2]: В `ProcessFourierCompression.v`: `captured`$(c,K)=\\sum_{i<K}c_i^2$; `truncation_error_eq` даёт баланс `captured`$(c,N)=$`captured`$(c,K)+$хвост для любой последовательности $c$; `captured_mono` — монотонность по $K$. Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым",
    "page_price": "",
    "verdict": "ok",
-   "note": "captured c K (:42) — сумма по i < K; все леммы файла — о частичных суммах по первым номерам. Сортировки и отбора по величине нет; страница называет это границей (стр. 88–91)."
+   "note": "captured c K (:42) — сумма по i < K; все леммы файла — о частичных суммах по первым номерам. Сортировки и отбора по величине нет; страница называет это границей (стр. 88–91). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 98,
+   "line": 226,
    "theorem": "walsh_compression_error",
    "file": "src/process/ProcessWalshReconstruction.v",
-   "claim": "*Ошибка сжатия = отброшенная энергия — точное рациональное тождество (для Уолша), а полосно-ограниченный сигнал сжимается без потерь.",
+   "claim": "Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context.",
+   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 105,
+   "line": 99,
    "theorem": "fwht",
    "file": "src/process/ProcessFastWalsh.v",
    "claim": "Но рекурсивная структура Сильвестра (Глава 7.2) даёт *бабочку*: преобразование размера $2N$ собирается из двух преобразований половин сложениями и вычитаниями ($\\text{lo}+\\text{hi}$ и $\\text{lo}-\\text{hi}$), а это — $O(N\\log N)$ операций.",
@@ -186,7 +166,7 @@
    "note": "Fixpoint fwht (ProcessFastWalsh.v:41): на шаге S k' при i < 2^k' — сумма преобразований двух половин, при i >= 2^k' — их разность в точке i − 2^k'. Счёт операций ведётся с 18.11 для записи на списке: fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context. k·2^k = N·log₂N при N = 2^k; оценка O(N log N) как класс и число операций матричного преобразования теоремами не записаны — страница оговаривает это (стр. 29–33)."
   },
   {
-   "line": 110,
+   "line": 104,
    "theorem": "fwht_correct",
    "file": "src/process/ProcessFastWalsh.v",
    "claim": "Доказано главное: *быстрая бабочка даёт в точности то же, что матричное преобразование*, для всех $N=2^k$.[^4]",
@@ -195,7 +175,7 @@
    "note": "fwht_correct (:61), квантор по k, f и i < pow2 k; равенство Qeq. Closed under the global context."
   },
   {
-   "line": 111,
+   "line": 105,
    "theorem": "fwht_correct",
    "file": "src/process/ProcessFastWalsh.v",
    "claim": "То есть оптимизация не меняет результата: процесс-алгоритм и матрица-определение совпадают как функции.",
@@ -204,17 +184,17 @@
    "note": "Совпадение доказано в точках i < 2^k с точностью до Qeq — на всей области преобразования. Вне её значения различны (при k = 0: fwht 0 f i = f i, а op_apply (had 0) f 1 i == f 0), что к преобразованию размера N не относится."
   },
   {
-   "line": 114,
+   "line": 228,
    "theorem": "fwht_correct",
    "file": "src/process/ProcessFastWalsh.v",
-   "claim": "*Быстрый Уолш — процесс-алгоритм, доказанно равный матричному преобразованию (точно над ℚ, все $2^k$). Сама оценка $O(N\\log N)$ — операционное свойство (счёт шагов), читается поверх доказанного равенства, но не входит в равенственное ядро; для бабочки на списке сам счёт доказан: ровно $k\\cdot2^k$ сложений и вычитаний.*",
+   "claim": "[^4]: `fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора): добавлены слова о доказанном счёте. Равенство — fwht_correct (ProcessFastWalsh.v:61), все k. Closed under the global context.",
+   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора): добавлены слова о доказанном счёте. Равенство — fwht_correct (ProcessFastWalsh.v:61), все k. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 123,
+   "line": 116,
    "theorem": "dconv",
    "file": "src/process/ProcessWalshConvolution.v",
    "claim": "Для Уолша это *диадическая* (XOR-) свёртка",
@@ -223,7 +203,7 @@
    "note": "Definition dconv (f g : nat -> Q) (N : nat) : nat -> Q := fun n => q_sum (fun m => f m * g (Nat.lxor n m)) N (:42) — совпадает с формулой страницы (стр. 120)."
   },
   {
-   "line": 135,
+   "line": 128,
    "theorem": "walsh_convolution",
    "file": "src/process/ProcessWalshConvolutionGeneral.v",
    "claim": "и это доказано *для всех* $N=2^k$ над ℚ.[^5]",
@@ -232,7 +212,7 @@
    "note": "walsh_convolution (:193): квантор по k, по последовательностям f, g и по i < pow2 k; поточечное равенство Qeq. Пример на N = 4 (walsh_convolution_4, ProcessWalshConvolution.v:47) — отдельное вычисление. Closed under the global context."
   },
   {
-   "line": 137,
+   "line": 130,
    "theorem": "walsh_HH",
    "file": "src/process/ProcessFourierON.v",
    "claim": "Поскольку ненормированный Уолш удовлетворяет $H^2=N\\cdot I$, обратный шаг есть $H/N$: преобразовать $f,g$, перемножить спектры, применить $H$ и разделить на $N$; с быстрым Уолшем всё это — $O(N\\log N)$.",
@@ -241,25 +221,25 @@
    "note": "Theorem walsh_HH : forall k f m, (m < pow2 k)%nat -> op_apply (had k) (op_apply (had k) f (pow2 k)) (pow2 k) m == inject_Z (Z.of_nat (pow2 k)) * f m (ProcessFourierON.v:61). Формула свёртки через преобразование записана теоремой с 18.11: walsh_convolution_inverse : forall k f g n, (n < pow2 k)%nat -> Nq k * dconv f g (pow2 k) n == op_apply (had k) (fun i => op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i) (pow2 k) n (:333); convolution_via_fwht : forall k f g n, (n < pow2 k)%nat -> dconv f g (pow2 k) n == fwht k (fun i => fwht k f i * fwht k g i) n / Nq k (:344). Из walsh_HH (ProcessFourierON.v:61), walsh_convolution (ProcessWalshConvolutionGeneral.v:193) и fwht_correct (ProcessFastWalsh.v:61). Closed under the global context. Число операций всей свёртки теоремой не записано; для одного быстрого преобразования на списке — fwht_c_ops (ProcessFastWalshCost.v:119)."
   },
   {
-   "line": 141,
+   "line": 229,
    "theorem": "had_character",
    "file": "src/process/ProcessWalshCharacter.v",
-   "claim": "Доказательство и есть кульминация группового взгляда Главы 7.2: свёртка переходит в произведение *потому*, что функции Уолша — характеры группы $(ℤ_2^{ n},\\oplus)$, а характеры превращают групповую операцию $\\oplus$ в умножение.",
+   "claim": "[^5]: Диадическая свёртка Уолша — `walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в",
    "page_price": "",
    "verdict": "ok",
-   "note": "Theorem had_character : forall k i a b, (i < pow2 k)%nat -> (a < pow2 k)%nat -> (b < pow2 k)%nat -> had k i (Nat.lxor a b) == had k i a * had k i b (:129). В доказательстве свёртки использована в inner_reindex (ProcessWalshConvolutionGeneral.v:185). Closed under the global context."
+   "note": "Theorem had_character : forall k i a b, (i < pow2 k)%nat -> (a < pow2 k)%nat -> (b < pow2 k)%nat -> had k i (Nat.lxor a b) == had k i a * had k i b (:129). В доказательстве свёртки использована в inner_reindex (ProcessWalshConvolutionGeneral.v:185). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 146,
+   "line": 229,
    "theorem": "walsh_convolution",
    "file": "src/process/ProcessWalshConvolutionGeneral.v",
-   "claim": "*Теорема о свёртке $H(f\\ast g)=(Hf)\\cdot(Hg)$ — печать настоящего Фурье — у Уолша выполнена точно над ℚ для всех $2^k$.",
+   "claim": "[^5]: Диадическая свёртка Уолша — `walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в",
    "page_price": "",
    "verdict": "ok",
-   "note": "walsh_convolution (:193), все k. Closed under the global context."
+   "note": "walsh_convolution (:193), все k. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 155,
+   "line": 148,
    "theorem": "System",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "Оговорка об уровне: это содержательная *интерпретация* трёх конструкций над уже построенным преобразованием Уолша, а не объект `System` в коде; разбор читает шапки опорных файлов, а не приписывает им новых утверждений.",
@@ -268,7 +248,7 @@
    "note": "Record System — src/TheoryOfSystems_Core_ERR.v:203. В четырёх файлах главы `System` не встречается (поиск); разбор E/R/R стоит в шапках-комментариях."
   },
   {
-   "line": 160,
+   "line": 153,
    "theorem": "walsh_compression_error",
    "file": "src/process/ProcessWalshReconstruction.v",
    "claim": "ошибка сжатия $=$ отброшенная энергия (монотонна по $K$);",
@@ -278,7 +258,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 178,
+   "line": 171,
    "theorem": "walsh_compression_error",
    "file": "src/process/ProcessWalshReconstruction.v",
    "claim": "| ошибка $=$ отброшенная энергия; полосно-огр. $\\Rightarrow$ хвост$=0$; быстрый $=$ матричный; $H(f\\ast g)=(Hf)\\cdot(Hg)$ | КАК устроены применения над преобразованием | Rules ($L5$) |",
@@ -288,7 +268,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 193,
+   "line": 183,
    "theorem": "bessel_b",
    "file": "src/process/ProcessL2Orthonormal.v",
    "claim": "*Глава 7.1* переформулировала L<sup>2</sup>-аппарат Части VI как теорию коэффициентов Фурье: ортонормированная система, проекция, Бессель, Парсеваль, наилучшее приближение.",
@@ -298,7 +278,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 195,
+   "line": 185,
    "theorem": "hadamard_orthogonal",
    "file": "src/process/ProcessWalshHadamard.v",
    "claim": "*Глава 7.2* предъявила конкретную рациональную систему — Уолша–Адамара — с ортогональностью $H^{\\mathsf T}H=N\\cdot I$, сохранением энергии и характерами булева куба: «Фурье без трансцендентностей».",
@@ -307,7 +287,7 @@
    "note": "hadamard_orthogonal (:152): сумма had k i j * had k i' j по j < 2^k равна 2^k при i = i' и 0 иначе, для всех k; сохранение энергии — parseval_walsh (ProcessFourierON.v:91); характеры — had_character (ProcessWalshCharacter.v:129). Все три — Closed under the global context, посылок-разделов нет."
   },
   {
-   "line": 199,
+   "line": 189,
    "theorem": "fourier_error_monotone_b",
    "file": "src/process/ProcessOrthonormalFourier.v",
    "claim": "*Глава 7.4* дала конечное ядро контроля усечений: ошибка усечения равна хвостовой энергии и монотонно не возрастает.",
@@ -317,55 +297,26 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 205,
-   "theorem": null,
-   "file": null,
-   "claim": "Доказанное рациональное ядро Части VII — над ℚ, без новых аксиом: ортогональность Уолша для всех $2^k$, дискретное сохранение энергии (Планшерель), характерное свойство $\\mathrm{w}_i(a\\oplus b)=\\mathrm{w}_i(a)\\mathrm{w}_i(b)$,",
-   "page_price": "без новых аксиом",
-   "verdict": "ok",
-   "note": "hadamard_orthogonal (ProcessWalshHadamard.v:152), parseval_walsh (ProcessFourierON.v:91), had_character (ProcessWalshCharacter.v:129) — для всех k, без посылок-разделов. Цена верна: аксиом нет вовсе.",
-   "assumptions": "hadamard_orthogonal, parseval_walsh, had_character: Closed under the global context"
-  },
-  {
-   "line": 207,
-   "theorem": "parseval_iff_complete_b",
-   "file": "src/process/ProcessL2Orthonormal.v",
-   "claim": "неравенство Бесселя и критерий Парсеваля, наилучшее приближение, конечное ядро контроля усечений,",
-   "page_price": "без новых аксиом",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 1, слово автора) (формализацией; текст страницы не менялся): parseval_iff_complete_b : K <= K0 -> (Σ_{k<K} c_k² == seq_inner f f N) <-> (forall m, m < N -> q_sum (fun k => seq_inner (e k) f N * e k m) K == f m) (ProcessL2Orthonormal.v:296). Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). Closed under the global context. Бессель — bessel_b (:243); наилучшее приближение — best_approx_b (:256); ядро усечений — ProcessOrthonormalFourier.v (fourier_error_eq_b :294, fourier_error_monotone_b :326, fourier_truncation_ends_exactly :500).",
-   "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 208,
+   "line": 226,
    "theorem": "walsh_compression_error",
    "file": "src/process/ProcessWalshReconstruction.v",
-   "claim": "сжатие с точной ошибкой,",
+   "claim": "Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по",
    "page_price": "без новых аксиом",
    "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context.",
+   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора) (формализацией; текст страницы не менялся): walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 208,
+   "line": 228,
    "theorem": "fwht_correct",
    "file": "src/process/ProcessFastWalsh.v",
-   "claim": "быстрый Уолш $=$ матричный и теорема о свёртке.",
+   "claim": "[^4]: `fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`).",
    "page_price": "без новых аксиом",
    "verdict": "ok",
-   "note": "fwht_correct (ProcessFastWalsh.v:61) и walsh_convolution (ProcessWalshConvolutionGeneral.v:193) — для всех k; обе Closed under the global context."
+   "note": "fwht_correct (ProcessFastWalsh.v:61) и walsh_convolution (ProcessWalshConvolutionGeneral.v:193) — для всех k; обе Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 209,
-   "theorem": null,
-   "file": null,
-   "claim": "Честные P4-границы, помеченные и не выданные за большее: нормировка $1/\\sqrt N$ (рациональна лишь при чётном $k$), комплексный DFT (корни единицы, $i$), непрерывная тригонометрия, завершённый бесконечный ряд, поточечная сходимость и Гиббс, сложность $O(N\\log N)$ как метаоценка, отбор лучших $K$ сортировкой.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Пометки стоят в шапках файлов (ProcessFourierON.v:15–18, ProcessFastWalsh.v:16–17, ProcessWalshCompaction.v:14–16, ProcessWalshConvolutionGeneral.v:15–16); доказанным ничего из перечня не названо. «Рациональна лишь при чётном k» — теорема walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). «Сложность O(N log N) как метаоценка»: класс и асимптотика теоремами не записаны; доказан точный счёт одной записи алгоритма — fwht_c_ops (ProcessFastWalshCost.v:119), страница говорит об этом на стр. 29–33."
-  },
-  {
-   "line": 236,
+   "line": 225,
    "theorem": null,
    "file": "src/process/ProcessFourierCompression.v",
    "claim": "Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений),",
@@ -374,7 +325,7 @@
    "note": "В файле 6 Qed: captured_step, captured_mono, truncation_error_eq, truncation_error_nonneg, walsh_captured_le_energy и пример compression_4_example; ещё определение captured. Все — Closed under the global context."
   },
   {
-   "line": 236,
+   "line": 225,
    "theorem": null,
    "file": "src/process/ProcessWalshCompaction.v",
    "claim": "`ProcessWalshCompaction.v` (2),",
@@ -384,7 +335,7 @@
    "assumptions": "оба объявления файла: Closed under the global context"
   },
   {
-   "line": 236,
+   "line": 225,
    "theorem": null,
    "file": "src/process/ProcessFastWalsh.v",
    "claim": "`ProcessFastWalsh.v` (2),",
@@ -393,7 +344,7 @@
    "note": "В файле 2 Qed: вспомогательная лемма mod_hi (:52) и теорема fwht_correct (:61); ещё определение fwht. Closed under the global context."
   },
   {
-   "line": 236,
+   "line": 225,
    "theorem": null,
    "file": "src/process/ProcessWalshConvolutionGeneral.v",
    "claim": "`ProcessWalshConvolutionGeneral.v` (7),",
@@ -402,7 +353,7 @@
    "note": "В файле 7 Qed: div_pow2_S, lxor_recon, lxor_hi_lo, lxor_hi_hi, xor_perm_q_sum, inner_reindex, walsh_convolution. Все — Closed under the global context."
   },
   {
-   "line": 236,
+   "line": 225,
    "theorem": "Admitted",
    "external": true,
    "claim": "все 0 `Admitted`, 0 аксиом.",
@@ -411,7 +362,7 @@
    "note": "`Admitted` — ключевое слово Rocq, не имя объявления (инструмент показывает его как имя без объявления). В шести файлах слово встречается только в строке STATUS шапки-комментария; незавершённых доказательств, строк Axiom и Parameter нет; Print Assumptions всех 49 объявлений — Closed under the global context."
   },
   {
-   "line": 237,
+   "line": 226,
    "theorem": "captured",
    "file": "src/process/ProcessFourierCompression.v",
    "claim": "В `ProcessFourierCompression.v`: `captured`$(c,K)=\\sum_{i<K}c_i^2$;",
@@ -420,7 +371,7 @@
    "note": "Definition captured (c : nat -> Q) (K : nat) : Q := q_sum (fun i => c i * c i) K (:42) — совпадает."
   },
   {
-   "line": 237,
+   "line": 226,
    "theorem": "truncation_error_eq",
    "file": "src/process/ProcessFourierCompression.v",
    "claim": "`truncation_error_eq` даёт баланс `captured`$(c,N)=$`captured`$(c,K)+$хвост для любой последовательности $c$;",
@@ -430,7 +381,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 237,
+   "line": 226,
    "theorem": "captured_mono",
    "file": "src/process/ProcessFourierCompression.v",
    "claim": "`captured_mono` — монотонность по $K$.",
@@ -439,17 +390,7 @@
    "note": "Lemma captured_mono : forall (c : nat -> Q) (K K' : nat), (K <= K')%nat -> captured c K <= captured c K' (:49). Closed under the global context."
   },
   {
-   "line": 237,
-   "theorem": "walsh_captured_le_energy",
-   "file": "src/process/ProcessFourierCompression.v",
-   "claim": "`walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$ (равенство, по Планшерелю; `walsh_captured_le_energy` — оценка захваченной энергии сверху);",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 6, слово автора): было «ошибка контролируется Парсевалем — walsh_captured_le_energy»; теперь теорема названа тем, что она утверждает. Theorem walsh_captured_le_energy : forall k f K, (K <= pow2 k)%nat -> captured (op_apply (had k) f (pow2 k)) K <= inject_Z (Z.of_nat (pow2 k)) * seq_inner f f (pow2 k) (ProcessFourierCompression.v:79) — оценка захваченной энергии сверху. Closed under the global context.",
-   "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 238,
+   "line": 227,
    "theorem": "walsh_compaction",
    "file": "src/process/ProcessWalshCompaction.v",
    "claim": "Равенство энергий — `walsh_compaction` в `ProcessWalshCompaction.v`: при $c_i=0$ для $K\\le i<N$ выполнено `captured`$(c,N)=$`captured`$(c,K)$ — хвост нулевой. 0 аксиом.",
@@ -459,81 +400,72 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 239,
+   "line": 228,
    "theorem": "fwht_correct",
    "file": "src/process/ProcessFastWalsh.v",
-   "claim": "`fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. 0 аксиом.",
+   "claim": "[^4]: `fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`).",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Совпадает с утверждением (:61); равенство — Qeq. Доказательство — индукция по k с леммами had_lo, had_hi (ProcessWalshHadamard.v:104, :115). Closed under the global context."
+   "note": "Совпадает с утверждением (:61); равенство — Qeq. Доказательство — индукция по k с леммами had_lo, had_hi (ProcessWalshHadamard.v:104, :115). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 239,
+   "line": 228,
    "theorem": "op_apply",
    "file": "src/process/ProcessSelfAdjointSpectral.v",
-   "claim": "`fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. 0 аксиом.",
+   "claim": "[^4]: `fwht_correct` в `ProcessFastWalsh.v`: `fwht`$ k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Definition op_apply (T : nat -> nat -> Q) (v : nat -> Q) (N : nat) : nat -> Q := fun i => q_sum (fun j => T i j * v j) N (:51) — произведение матрицы на вектор по первым N координатам. Одноимённое объявление есть в ProcessOperatorFA.v:267; файлы главы подключают ProcessSelfAdjointSpectral.v."
+   "note": "Definition op_apply (T : nat -> nat -> Q) (v : nat -> Q) (N : nat) : nat -> Q := fun i => q_sum (fun j => T i j * v j) N (:51) — произведение матрицы на вектор по первым N координатам. Одноимённое объявление есть в ProcessOperatorFA.v:267; файлы главы подключают ProcessSelfAdjointSpectral.v. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 240,
+   "line": 229,
    "theorem": "walsh_convolution",
    "file": "src/process/ProcessWalshConvolutionGeneral.v",
-   "claim": "`walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$.",
+   "claim": "[^5]: Диадическая свёртка Уолша — `walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Theorem walsh_convolution (:193), квантор по k. Closed under the global context."
+   "note": "Theorem walsh_convolution (:193), квантор по k. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 240,
+   "line": 229,
    "theorem": "had_character",
    "file": "src/process/ProcessWalshCharacter.v",
-   "claim": "Доказательство опирается на характерное свойство Уолша (`had_character`, Глава 7.2) и на переиндексацию конечной суммы под XOR-биекцией ($\\texttt{xor\\_perm\\_q\\_sum}$, доказанную блочной рекурсией Сильвестра).",
+   "claim": "[^5]: Диадическая свёртка Уолша — `walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "had_character (ProcessWalshCharacter.v:129) применена в inner_reindex (ProcessWalshConvolutionGeneral.v:185), а та — в walsh_convolution (:211). Closed under the global context."
+   "note": "had_character (ProcessWalshCharacter.v:129) применена в inner_reindex (ProcessWalshConvolutionGeneral.v:185), а та — в walsh_convolution (:211). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 240,
+   "line": 229,
    "theorem": "xor_perm_q_sum",
    "file": "src/process/ProcessWalshConvolutionGeneral.v",
-   "claim": "Доказательство опирается на характерное свойство Уолша (`had_character`, Глава 7.2) и на переиндексацию конечной суммы под XOR-биекцией ($\\texttt{xor\\_perm\\_q\\_sum}$, доказанную блочной рекурсией Сильвестра).",
+   "claim": "[^5]: Диадическая свёртка Уолша — `walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Lemma xor_perm_q_sum : forall k m F, (m < pow2 k)%nat -> q_sum (fun n => F (Nat.lxor n m)) (pow2 k) == q_sum F (pow2 k) (:125) — индукция по k с разбиением суммы на две половины. Closed under the global context."
+   "note": "Lemma xor_perm_q_sum : forall k m F, (m < pow2 k)%nat -> q_sum (fun n => F (Nat.lxor n m)) (pow2 k) == q_sum F (pow2 k) (:125) — индукция по k с разбиением суммы на две половины. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 22,
+   "line": 226,
    "page_price": "без аксиом",
    "verdict": "ok",
-   "note": "walsh_compression_error_mono : forall k f K K', (K <= K')%nat -> (K' <= pow2 k)%nat -> seq_inner (fun m => f m - walsh_rec k K' f m) (fun m => f m - walsh_rec k K' f m) (pow2 k) <= seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) (:244) — нестрогое неравенство: ошибка не возрастает. Closed under the global context.",
+   "note": "walsh_compression_error_mono : forall k f K K', (K <= K')%nat -> (K' <= pow2 k)%nat -> seq_inner (fun m => f m - walsh_rec k K' f m) (fun m => f m - walsh_rec k K' f m) (pow2 k) <= seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) (:244) — нестрогое неравенство: ошибка не возрастает. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_compression_error_mono",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "Ошибка усечения по первым $K$ коэффициентам равна сумме квадратов отброшенных и монотонна по $K$;"
+   "claim": "сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по $K$; в нормированной шкале — `fourier_error_is_tail_b` (Глава 7.4), `walsh_normalized_error_is_tail`, `walsh_4j_error_is_tail`. Нелинейное"
   },
   {
-   "line": 29,
+   "line": 228,
    "page_price": "",
    "verdict": "ok",
-   "note": "fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context. fwht_c_correct : forall k l, length l = pow2 k -> forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == fwht k (fun j => nth j l 0) i (ProcessFastWalshCost.v:148); fwht_c_cost_and_value : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat /\\ forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == op_apply (had k) (fun j => nth j l 0) (pow2 k) i (:186). Closed under the global context.",
+   "note": "fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context. fwht_c_correct : forall k l, length l = pow2 k -> forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == fwht k (fun j => nth j l 0) i (ProcessFastWalshCost.v:148); fwht_c_cost_and_value : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat /\\ forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == op_apply (had k) (fun j => nth j l 0) (pow2 k) i (:186). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "fwht_c_ops",
    "file": "src/process/ProcessFastWalshCost.v",
    "assumptions": "Closed under the global context",
-   "claim": "Сложность $O(N\\log N)$ сама по себе — операционное свойство (счёт шагов), а не равенственное тождество; доказано *равенство* быстрого и матричного преобразований, а счёт шагов — для одной записи алгоритма: бабочка на списке делает ровно $k\\cdot2^k$ сложений и вычитаний."
+   "claim": "индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`). Быстрое круговое преобразование Кули–Тьюки с прореживанием по времени — в `ProcessCyclotomicFFTCompression.v`:"
   },
   {
-   "line": 32,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "статус: теорем об асимптотике, о нижней оценке числа операций и о числе операций матричного преобразования в src нет (поиск по ProcessFastWalsh.v, ProcessFastWalshCost.v); доказан точный счёт одной записи алгоритма — fwht_c_ops (ProcessFastWalshCost.v:119).",
-   "theorem": null,
-   "file": null,
-   "claim": "Оценка стоимости как класса — асимптотика, оптимальность, сравнение с матричным счётом — остаётся вне доказанного."
-  },
-  {
-   "line": 43,
+   "line": 34,
    "page_price": "",
    "verdict": "ok",
    "note": "walsh_compression_error_mono : forall k f K K', (K <= K')%nat -> (K' <= pow2 k)%nat -> seq_inner (fun m => f m - walsh_rec k K' f m) (fun m => f m - walsh_rec k K' f m) (pow2 k) <= seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) (:244) — нестрогое неравенство: ошибка не возрастает. Closed under the global context.",
@@ -543,7 +475,7 @@
    "claim": "Ошибка сжатия = сумма квадратов отброшенных коэффициентов (монотонна);"
   },
   {
-   "line": 60,
+   "line": 51,
    "page_price": "",
    "verdict": "ok",
    "note": "walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context.",
@@ -553,7 +485,7 @@
    "claim": "Качество сжатия — это ошибка восстановления, и она в точности есть *отброшенная хвостовая энергия*:"
   },
   {
-   "line": 71,
+   "line": 62,
    "page_price": "",
    "verdict": "ok",
    "note": "Вторая сумма формулы — сумма квадратов нормированных коэффициентов с номерами от K до N − 1. walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context. Для всякой полной ортонормированной системы — fourier_error_is_tail_b (ProcessOrthonormalFourier.v:365): для системы, ортонормированной на первых K0 номерах, — (K <= K0)%nat -> captured cf K0 == seq_inner f f N -> ferr e f N K == q_sum (fun i => seq_inner (e (K + i)%nat) f N * seq_inner (e (K + i)%nat) f N) (K0 - K)%nat; вторая посылка — равенство Парсеваля на K0 коэффициентах. Closed under the global context.",
@@ -563,7 +495,7 @@
    "claim": "так что ошибка равна второй сумме — ровно тому, что усечение выкинуло.[^2]"
   },
   {
-   "line": 71,
+   "line": 62,
    "page_price": "",
    "verdict": "ok",
    "note": "«Ошибка убывает» — в нестрогом смысле: walsh_compression_error_mono : forall k f K K', (K <= K')%nat -> (K' <= pow2 k)%nat -> seq_inner (fun m => f m - walsh_rec k K' f m) (fun m => f m - walsh_rec k K' f m) (pow2 k) <= seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) (:244) — нестрогое неравенство: ошибка не возрастает. Closed under the global context.",
@@ -573,7 +505,7 @@
    "claim": "Захваченная энергия монотонно растёт с $K$ (а ошибка убывает) — то же свойство, что несло конечное ядро сходимости в Главе 7.4."
   },
   {
-   "line": 76,
+   "line": 67,
    "page_price": "",
    "verdict": "ok",
    "note": "walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context.",
@@ -583,7 +515,7 @@
    "claim": "Точнее: если $f_K$ — сигнал, восстановленный по первым $K$ сырым коэффициентам (обратным шагом $H/N$ от спектра, в котором коэффициенты с номерами $i\\ge K$ заменены нулями), то $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$."
   },
   {
-   "line": 76,
+   "line": 67,
    "page_price": "",
    "verdict": "ok",
    "note": "Definition walsh_rec (k K : nat) (f : nat -> Q) : nat -> Q := fun m => op_apply (had k) (spec_trunc (op_apply (had k) f (pow2 k)) K) (pow2 k) m / Nq k (:114), где spec_trunc c K i = c i при i < K и 0 иначе (:109), Nq k — число 2^k как рациональное. walsh_rec_partial_sum : (K <= pow2 k)%nat -> walsh_rec k K f m == q_sum (fun i => op_apply (had k) f (pow2 k) i * had k i m) K / Nq k (:119) — тот же сигнал как K-членная частичная сумма разложения по функциям Уолша. Closed under the global context.",
@@ -593,7 +525,7 @@
    "claim": "Точнее: если $f_K$ — сигнал, восстановленный по первым $K$ сырым коэффициентам (обратным шагом $H/N$ от спектра, в котором коэффициенты с номерами $i\\ge K$ заменены нулями), то $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$."
   },
   {
-   "line": 79,
+   "line": 70,
    "page_price": "",
    "verdict": "ok",
    "note": "walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context.",
@@ -603,7 +535,7 @@
    "claim": "Нормированная шкала у Уолша рациональна при чётном $k$, и тогда формула верна в ней дословно."
   },
   {
-   "line": 79,
+   "line": 70,
    "page_price": "",
    "verdict": "ok",
    "note": "walsh_rational_norm_iff_even : forall k : nat, (exists s : Q, s * s == inject_Z (Z.of_nat (pow2 k))) <-> Nat.Even k (ProcessOrthogonalWalsh.v:512); сторона «нечётное — нет» — walsh_odd_no_rational_norm (:492), сторона «чётное — есть» — walsh_even_norm_exists (:464). Closed under the global context.",
@@ -613,7 +545,7 @@
    "claim": "Нормированная шкала у Уолша рациональна при чётном $k$, и тогда формула верна в ней дословно."
   },
   {
-   "line": 85,
+   "line": 76,
    "page_price": "",
    "verdict": "ok",
    "note": "Theorem walsh_compaction : forall (c : nat -> Q) (K N : nat), (K <= N)%nat -> (forall i, (K <= i < N)%nat -> c i == 0) -> captured c N == captured c K (ProcessWalshCompaction.v:41). Closed under the global context.",
@@ -623,17 +555,17 @@
    "claim": "захваченная энергия совпадает с полной.[^3]"
   },
   {
-   "line": 98,
+   "line": 227,
    "page_price": "",
    "verdict": "ok",
-   "note": "walsh_bandlimited_lossless : forall k f K, (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) -> forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m (:260): если отброшенные сырые коэффициенты нулевые, восстановленный сигнал совпадает с исходным во всех точках. Closed under the global context.",
+   "note": "walsh_bandlimited_lossless : forall k f K, (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) -> forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m (:260): если отброшенные сырые коэффициенты нулевые, восстановленный сигнал совпадает с исходным во всех точках. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_bandlimited_lossless",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "*Ошибка сжатия = отброшенная энергия — точное рациональное тождество (для Уолша), а полосно-ограниченный сигнал сжимается без потерь."
+   "claim": "[^3]: `walsh_bandlimited_lossless` в `ProcessWalshReconstruction.v`: если $(Hf)_i=0$ при $K\\le i<N$, то $f_K(m)=f(m)$ при всех $m<N$; обратное — `walsh_lossless_iff`: восстановление точно тогда и только тогда, когда отброшенные коэффициенты равны нулю. Равенство энергий — `walsh_compaction` в `ProcessWalshCompaction.v`: при $c_i=0$ для $K\\le i<N$ выполнено"
   },
   {
-   "line": 105,
+   "line": 99,
    "page_price": "",
    "verdict": "ok",
    "note": "fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context.",
@@ -643,17 +575,17 @@
    "claim": "Но рекурсивная структура Сильвестра (Глава 7.2) даёт *бабочку*: преобразование размера $2N$ собирается из двух преобразований половин сложениями и вычитаниями ($\\text{lo}+\\text{hi}$ и $\\text{lo}-\\text{hi}$), а это — $O(N\\log N)$ операций."
   },
   {
-   "line": 114,
+   "line": 228,
    "page_price": "",
    "verdict": "ok",
-   "note": "fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context. fwht_c_correct : forall k l, length l = pow2 k -> forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == fwht k (fun j => nth j l 0) i (ProcessFastWalshCost.v:148); fwht_c_cost_and_value : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat /\\ forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == op_apply (had k) (fun j => nth j l 0) (pow2 k) i (:186). Closed under the global context.",
+   "note": "fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context. fwht_c_correct : forall k l, length l = pow2 k -> forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == fwht k (fun j => nth j l 0) i (ProcessFastWalshCost.v:148); fwht_c_cost_and_value : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat /\\ forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == op_apply (had k) (fun j => nth j l 0) (pow2 k) i (:186). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "fwht_c_ops",
    "file": "src/process/ProcessFastWalshCost.v",
    "assumptions": "Closed under the global context",
-   "claim": "*Быстрый Уолш — процесс-алгоритм, доказанно равный матричному преобразованию (точно над ℚ, все $2^k$). Сама оценка $O(N\\log N)$ — операционное свойство (счёт шагов), читается поверх доказанного равенства, но не входит в равенственное ядро; для бабочки на списке сам счёт доказан: ровно $k\\cdot2^k$ сложений и вычитаний.*"
+   "claim": "индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`). Быстрое круговое преобразование Кули–Тьюки с прореживанием по времени — в `ProcessCyclotomicFFTCompression.v`:"
   },
   {
-   "line": 137,
+   "line": 130,
    "page_price": "",
    "verdict": "ok",
    "note": "walsh_convolution_inverse : forall k f g n, (n < pow2 k)%nat -> Nq k * dconv f g (pow2 k) n == op_apply (had k) (fun i => op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i) (pow2 k) n (:333); convolution_via_fwht : forall k f g n, (n < pow2 k)%nat -> dconv f g (pow2 k) n == fwht k (fun i => fwht k f i * fwht k g i) n / Nq k (:344). Из walsh_HH (ProcessFourierON.v:61), walsh_convolution (ProcessWalshConvolutionGeneral.v:193) и fwht_correct (ProcessFastWalsh.v:61). Closed under the global context.",
@@ -663,7 +595,7 @@
    "claim": "Поскольку ненормированный Уолш удовлетворяет $H^2=N\\cdot I$, обратный шаг есть $H/N$: преобразовать $f,g$, перемножить спектры, применить $H$ и разделить на $N$; с быстрым Уолшем всё это — $O(N\\log N)$."
   },
   {
-   "line": 160,
+   "line": 153,
    "page_price": "",
    "verdict": "ok",
    "note": "walsh_compression_error_mono : forall k f K K', (K <= K')%nat -> (K' <= pow2 k)%nat -> seq_inner (fun m => f m - walsh_rec k K' f m) (fun m => f m - walsh_rec k K' f m) (pow2 k) <= seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) (:244) — нестрогое неравенство: ошибка не возрастает. Closed under the global context.",
@@ -673,17 +605,7 @@
    "claim": "ошибка сжатия $=$ отброшенная энергия (монотонна по $K$);"
   },
   {
-   "line": 210,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "walsh_rational_norm_iff_even : forall k : nat, (exists s : Q, s * s == inject_Z (Z.of_nat (pow2 k))) <-> Nat.Even k (ProcessOrthogonalWalsh.v:512). Closed under the global context.",
-   "theorem": "walsh_rational_norm_iff_even",
-   "file": "src/process/ProcessOrthogonalWalsh.v",
-   "assumptions": "Closed under the global context",
-   "claim": "нормировка $1/\\sqrt N$ (рациональна лишь при чётном $k$),"
-  },
-  {
-   "line": 236,
+   "line": 225,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "В ProcessWalshReconstruction.v 16 строк Qed и два определения (spec_trunc, walsh_rec); Admitted, Axiom, Parameter нет (слово Admitted — только в строке STATUS шапки); все 18 объявлений — Closed under the global context.",
@@ -693,37 +615,37 @@
    "claim": "`ProcessWalshReconstruction.v` (16),"
   },
   {
-   "line": 236,
+   "line": 225,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "В ProcessFastWalshCost.v 10 строк Qed и два определения (zipw, fwht_c); Admitted, Axiom, Parameter нет (слово Admitted — только в строке STATUS шапки); все 12 объявлений — Closed under the global context.",
+   "note": "В ProcessFastWalshCost.v 10 строк Qed и два определения (zipw, fwht_c); Admitted, Axiom, Parameter нет (слово Admitted — только в строке STATUS шапки); все 12 объявлений — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
    "theorem": null,
    "file": "src/process/ProcessFastWalshCost.v",
    "assumptions": "все 12 объявлений файла: Closed under the global context",
-   "claim": "`ProcessFastWalshCost.v` (10);"
+   "claim": "`ProcessFastWalshCost.v` (10)"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Definition walsh_rec (k K : nat) (f : nat -> Q) : nat -> Q := fun m => op_apply (had k) (spec_trunc (op_apply (had k) f (pow2 k)) K) (pow2 k) m / Nq k (:114), где spec_trunc c K i = c i при i < K и 0 иначе (:109), Nq k — число 2^k как рациональное. walsh_rec_partial_sum : (K <= pow2 k)%nat -> walsh_rec k K f m == q_sum (fun i => op_apply (had k) f (pow2 k) i * had k i m) K / Nq k (:119) — тот же сигнал как K-членная частичная сумма разложения по функциям Уолша. Closed under the global context.",
+   "note": "Definition walsh_rec (k K : nat) (f : nat -> Q) : nat -> Q := fun m => op_apply (had k) (spec_trunc (op_apply (had k) f (pow2 k)) K) (pow2 k) m / Nq k (:114), где spec_trunc c K i = c i при i < K и 0 иначе (:109), Nq k — число 2^k как рациональное. walsh_rec_partial_sum : (K <= pow2 k)%nat -> walsh_rec k K f m == q_sum (fun i => op_apply (had k) f (pow2 k) i * had k i m) K / Nq k (:119) — тот же сигнал как K-членная частичная сумма разложения по функциям Уолша. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_rec",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (он же частичная сумма разложения по функциям Уолша, `walsh_rec_partial_sum`);"
+   "claim": "для любой последовательности $c$; `captured_mono` — монотонность по $K$. Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$;"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Definition walsh_rec (k K : nat) (f : nat -> Q) : nat -> Q := fun m => op_apply (had k) (spec_trunc (op_apply (had k) f (pow2 k)) K) (pow2 k) m / Nq k (:114), где spec_trunc c K i = c i при i < K и 0 иначе (:109), Nq k — число 2^k как рациональное. walsh_rec_partial_sum : (K <= pow2 k)%nat -> walsh_rec k K f m == q_sum (fun i => op_apply (had k) f (pow2 k) i * had k i m) K / Nq k (:119) — тот же сигнал как K-членная частичная сумма разложения по функциям Уолша. Closed under the global context.",
+   "note": "Definition walsh_rec (k K : nat) (f : nat -> Q) : nat -> Q := fun m => op_apply (had k) (spec_trunc (op_apply (had k) f (pow2 k)) K) (pow2 k) m / Nq k (:114), где spec_trunc c K i = c i при i < K и 0 иначе (:109), Nq k — число 2^k как рациональное. walsh_rec_partial_sum : (K <= pow2 k)%nat -> walsh_rec k K f m == q_sum (fun i => op_apply (had k) f (pow2 k) i * had k i m) K / Nq k (:119) — тот же сигнал как K-членная частичная сумма разложения по функциям Уолша. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_rec_partial_sum",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (он же частичная сумма разложения по функциям Уолша, `walsh_rec_partial_sum`);"
+   "claim": "— монотонность по $K$. Что хвост есть ошибка восстановления, доказано в `ProcessWalshReconstruction.v`: `walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$;"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "walsh_compression_error : forall k f K, (K <= pow2 k)%nat -> Nq k * seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) == q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat (:191): N·‖f − f_K‖² равно сумме квадратов сырых коэффициентов с номерами от K до N − 1; walsh_rec k K f (:114) — сигнал, восстановленный по первым K коэффициентам. Выведено из walsh_HH (ProcessFourierON.v:61), parseval_walsh (ProcessFourierON.v:91) и dropped_energy (:153). Closed under the global context.",
@@ -733,57 +655,57 @@
    "claim": "`walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$;"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "walsh_tail_eq : forall k f K, (K <= pow2 k)%nat -> q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:220) — равенство, из truncation_error_eq и parseval_walsh. Следствие walsh_compression_error_energy : Nq k * ‖f − walsh_rec k K f‖² == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:234). Closed under the global context.",
+   "note": "walsh_tail_eq : forall k f K, (K <= pow2 k)%nat -> q_sum (fun i => op_apply (had k) f (pow2 k) (K + i)%nat * op_apply (had k) f (pow2 k) (K + i)%nat) (pow2 k - K)%nat == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:220) — равенство, из truncation_error_eq и parseval_walsh. Следствие walsh_compression_error_energy : Nq k * ‖f − walsh_rec k K f‖² == Nq k * seq_inner f f (pow2 k) - captured (op_apply (had k) f (pow2 k)) K (:234). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_tail_eq",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "`walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$ (равенство, по Планшерелю; `walsh_captured_le_energy` — оценка захваченной энергии сверху);"
+   "claim": "`walsh_rec` — сигнал $f_K$, восстановленный по первым $K$ сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по $K$; в нормированной шкале — `fourier_error_is_tail_b` (Глава 7.4),"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "walsh_compression_error_mono : forall k f K K', (K <= K')%nat -> (K' <= pow2 k)%nat -> seq_inner (fun m => f m - walsh_rec k K' f m) (fun m => f m - walsh_rec k K' f m) (pow2 k) <= seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) (:244) — нестрогое неравенство: ошибка не возрастает. Closed under the global context.",
+   "note": "walsh_compression_error_mono : forall k f K K', (K <= K')%nat -> (K' <= pow2 k)%nat -> seq_inner (fun m => f m - walsh_rec k K' f m) (fun m => f m - walsh_rec k K' f m) (pow2 k) <= seq_inner (fun m => f m - walsh_rec k K f m) (fun m => f m - walsh_rec k K f m) (pow2 k) (:244) — нестрогое неравенство: ошибка не возрастает. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_compression_error_mono",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "`walsh_compression_error_mono` — ошибка не возрастает по $K$."
+   "claim": "сырым коэффициентам (`walsh_rec_partial_sum`); `walsh_compression_error` — $N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по $K$; в нормированной шкале — `fourier_error_is_tail_b` (Глава 7.4), `walsh_normalized_error_is_tail`, `walsh_4j_error_is_tail`. Нелинейное"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "fourier_error_is_tail_b (ProcessOrthonormalFourier.v:365): для системы, ортонормированной на первых K0 номерах, — (K <= K0)%nat -> captured cf K0 == seq_inner f f N -> ferr e f N K == q_sum (fun i => seq_inner (e (K + i)%nat) f N * seq_inner (e (K + i)%nat) f N) (K0 - K)%nat; вторая посылка — равенство Парсеваля на K0 коэффициентах. Closed under the global context.",
+   "note": "fourier_error_is_tail_b (ProcessOrthonormalFourier.v:365): для системы, ортонормированной на первых K0 номерах, — (K <= K0)%nat -> captured cf K0 == seq_inner f f N -> ferr e f N K == q_sum (fun i => seq_inner (e (K + i)%nat) f N * seq_inner (e (K + i)%nat) f N) (K0 - K)%nat; вторая посылка — равенство Парсеваля на K0 коэффициентах. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "fourier_error_is_tail_b",
    "file": "src/process/ProcessOrthonormalFourier.v",
    "assumptions": "Closed under the global context",
-   "claim": "В нормированной шкале: для полной ортонормированной системы — `fourier_error_is_tail_b` (Глава 7.4); для Уолша при рациональном $s$ с $s^2=N$ — `walsh_normalized_error_is_tail`, при $N=4^j$ — `walsh_4j_error_is_tail`. 0 аксиом."
+   "claim": "$N\\norm{f-f_K}^2=\\sum_{K\\le i<N}(Hf)_i^2$; `walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по $K$; в нормированной шкале — `fourier_error_is_tail_b` (Глава 7.4), `walsh_normalized_error_is_tail`, `walsh_4j_error_is_tail`. Нелинейное обобщение на произвольные булевы маски, сортировка и квантование — в"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context.",
+   "note": "walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_normalized_error_is_tail",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "В нормированной шкале: для полной ортонормированной системы — `fourier_error_is_tail_b` (Глава 7.4); для Уолша при рациональном $s$ с $s^2=N$ — `walsh_normalized_error_is_tail`, при $N=4^j$ — `walsh_4j_error_is_tail`. 0 аксиом."
+   "claim": "`walsh_tail_eq` — эта сумма равна $N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по $K$; в нормированной шкале — `fourier_error_is_tail_b` (Глава 7.4), `walsh_normalized_error_is_tail`, `walsh_4j_error_is_tail`. Нелинейное обобщение на произвольные булевы маски, сортировка и квантование — в `ProcessCyclotomicFFTCompression.v`: ошибка"
   },
   {
-   "line": 237,
+   "line": 226,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context.",
+   "note": "walsh_normalized_error_is_tail : forall (k : nat) (s : Q), s * s == inject_Z (Z.of_nat (pow2 k)) -> forall f K, (K <= pow2 k)%nat -> ferr (walsh_n k s) f (pow2 k) K == q_sum (fun i => seq_inner (walsh_n k s (K + i)%nat) f (pow2 k) * seq_inner (walsh_n k s (K + i)%nat) f (pow2 k)) (pow2 k - K)%nat (:302), где walsh_n k s i m = had k i m / s (ProcessOrthogonalWalsh.v:385), ferr e f N K — ‖f − P_K‖² (ProcessOrthonormalFourier.v:264). walsh_4j_error_is_tail (:316) — то же при k = 2j и s = 2^j, без посылки. Рациональное s с s² = 2^k существует в точности при чётном k: walsh_rational_norm_iff_even (ProcessOrthogonalWalsh.v:512). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_4j_error_is_tail",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "В нормированной шкале: для полной ортонормированной системы — `fourier_error_is_tail_b` (Глава 7.4); для Уолша при рациональном $s$ с $s^2=N$ — `walsh_normalized_error_is_tail`, при $N=4^j$ — `walsh_4j_error_is_tail`. 0 аксиом."
+   "claim": "$N\\norm{f}^2-$`captured`$(Hf,K)$; `walsh_compression_error_mono` — монотонность по $K$; в нормированной шкале — `fourier_error_is_tail_b` (Глава 7.4), `walsh_normalized_error_is_tail`, `walsh_4j_error_is_tail`. Нелинейное обобщение на произвольные булевы маски, сортировка и квантование — в `ProcessCyclotomicFFTCompression.v`: ошибка произвольной маски"
   },
   {
-   "line": 238,
+   "line": 227,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "walsh_bandlimited_lossless : forall k f K, (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) -> forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m (:260): если отброшенные сырые коэффициенты нулевые, восстановленный сигнал совпадает с исходным во всех точках. Closed under the global context.",
@@ -793,7 +715,7 @@
    "claim": "`walsh_bandlimited_lossless` в `ProcessWalshReconstruction.v`: если $(Hf)_i=0$ при $K\\le i<N$, то $f_K(m)=f(m)$ при всех $m<N$;"
   },
   {
-   "line": 238,
+   "line": 227,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "walsh_lossless_iff : forall k f K, (K <= pow2 k)%nat -> (forall m, (m < pow2 k)%nat -> walsh_rec k K f m == f m) <-> (forall i, (K <= i < pow2 k)%nat -> op_apply (had k) f (pow2 k) i == 0) (:274). Closed under the global context.",
@@ -803,83 +725,226 @@
    "claim": "обратное — `walsh_lossless_iff`: восстановление точно тогда и только тогда, когда отброшенные коэффициенты равны нулю."
   },
   {
-   "line": 239,
+   "line": 228,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Fixpoint fwht_c (k : nat) (l : list Q) : list Q * nat (ProcessFastWalshCost.v:57): при k = 0 — (l, 0); на шаге S k′ — считает обе половины списка, складывает и вычитает их поэлементно (zipw, :50) и прибавляет к счёту длины списков сумм и разностей. Вторая компонента — число выполненных сложений и вычитаний рациональных чисел. Closed under the global context.",
+   "note": "Fixpoint fwht_c (k : nat) (l : list Q) : list Q * nat (ProcessFastWalshCost.v:57): при k = 0 — (l, 0); на шаге S k′ — считает обе половины списка, складывает и вычитает их поэлементно (zipw, :50) и прибавляет к счёту длины списков сумм и разностей. Вторая компонента — число выполненных сложений и вычитаний рациональных чисел. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "fwht_c",
    "file": "src/process/ProcessFastWalshCost.v",
    "assumptions": "Closed under the global context",
-   "claim": "Счёт шагов — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` — бабочка на списке из $2^k$ рациональных чисел, возвращающая результат вместе с числом выполненных сложений и вычитаний;"
+   "claim": "k f i =$`op_apply`$ (\\texttt{had} k) f (2^k) i$ для $i<2^k$, индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`). Быстрое круговое преобразование Кули–Тьюки с"
   },
   {
-   "line": 239,
+   "line": 228,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context.",
+   "note": "fwht_c_ops : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat (ProcessFastWalshCost.v:119) — равенство в nat, для всякого k и всякого списка длины 2^k. Считаются сложения и вычитания рациональных чисел в одной записи алгоритма (fwht_c, :57); операции со списками (firstn, skipn, ++) и стоимость рациональной арифметики в счёт не входят. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "fwht_c_ops",
    "file": "src/process/ProcessFastWalshCost.v",
    "assumptions": "Closed under the global context",
-   "claim": "это число равно $k\\cdot2^k$ (`fwht_c_ops`), значения совпадают с `fwht` (`fwht_c_correct`) и с матричным преобразованием (`fwht_c_cost_and_value`);"
+   "claim": "индукцией по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`). Быстрое круговое преобразование Кули–Тьюки с прореживанием по времени — в `ProcessCyclotomicFFTCompression.v`:"
   },
   {
-   "line": 239,
+   "line": 228,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "fwht_c_correct : forall k l, length l = pow2 k -> forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == fwht k (fun j => nth j l 0) i (ProcessFastWalshCost.v:148); fwht_c_cost_and_value : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat /\\ forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == op_apply (had k) (fun j => nth j l 0) (pow2 k) i (:186). Closed under the global context.",
-   "theorem": "fwht_c_correct",
-   "file": "src/process/ProcessFastWalshCost.v",
-   "assumptions": "Closed under the global context",
-   "claim": "это число равно $k\\cdot2^k$ (`fwht_c_ops`), значения совпадают с `fwht` (`fwht_c_correct`) и с матричным преобразованием (`fwht_c_cost_and_value`);"
-  },
-  {
-   "line": 239,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "fwht_c_correct : forall k l, length l = pow2 k -> forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == fwht k (fun j => nth j l 0) i (ProcessFastWalshCost.v:148); fwht_c_cost_and_value : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat /\\ forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == op_apply (had k) (fun j => nth j l 0) (pow2 k) i (:186). Closed under the global context.",
+   "note": "fwht_c_correct : forall k l, length l = pow2 k -> forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == fwht k (fun j => nth j l 0) i (ProcessFastWalshCost.v:148); fwht_c_cost_and_value : forall k l, length l = pow2 k -> snd (fwht_c k l) = (k * pow2 k)%nat /\\ forall i, (i < pow2 k)%nat -> nth i (fst (fwht_c k l)) 0 == op_apply (had k) (fun j => nth j l 0) (pow2 k) i (:186). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "fwht_c_cost_and_value",
    "file": "src/process/ProcessFastWalshCost.v",
    "assumptions": "Closed under the global context",
-   "claim": "это число равно $k\\cdot2^k$ (`fwht_c_ops`), значения совпадают с `fwht` (`fwht_c_correct`) и с матричным преобразованием (`fwht_c_cost_and_value`);"
+   "claim": "по $k$ через блочную структуру Сильвестра. Счёт шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`). Быстрое круговое преобразование Кули–Тьюки с прореживанием по времени — в `ProcessCyclotomicFFTCompression.v`: `fft_ct` над"
   },
   {
-   "line": 239,
+   "line": 228,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Example fwht_c_8 : fwht_c 3 [1; 2; 3; 4; 5; 6; 7; 8] = ([36; -4; -8; 0; -16; 0; 0; 0], 24%nat) (ProcessFastWalshCost.v:197) — вычислением (vm_compute); 24 = 3 · 8. Closed under the global context.",
+   "note": "Example fwht_c_8 : fwht_c 3 [1; 2; 3; 4; 5; 6; 7; 8] = ([36; -4; -8; 0; -16; 0; 0; 0], 24%nat) (ProcessFastWalshCost.v:197) — вычислением (vm_compute); 24 = 3 · 8. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "fwht_c_8",
    "file": "src/process/ProcessFastWalshCost.v",
    "assumptions": "Closed under the global context",
-   "claim": "пример $N=8$, 24 операции — `fwht_c_8`."
+   "claim": "шагов Уолша — в `ProcessFastWalshCost.v` (10 утверждений, 0 аксиом): `fwht_c` делает ровно $k\\cdot2^k$ сложений и вычитаний (`fwht_c_ops`, `fwht_c_cost_and_value`; при $N=8$ — 24 операции, `fwht_c_8`). Быстрое круговое преобразование Кули–Тьюки с прореживанием по времени — в `ProcessCyclotomicFFTCompression.v`: `fft_ct` над"
   },
   {
-   "line": 239,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "статус: так и есть. Счётчик в fwht_c (ProcessFastWalshCost.v:57) растёт только на длины списков сумм и разностей; firstn, skipn и ++ в него не входят; размер числителей и знаменателей не учитывается. статус: теорем об асимптотике, о нижней оценке числа операций и о числе операций матричного преобразования в src нет (поиск по ProcessFastWalsh.v, ProcessFastWalshCost.v); доказан точный счёт одной записи алгоритма — fwht_c_ops (ProcessFastWalshCost.v:119).",
-   "theorem": null,
-   "file": null,
-   "claim": "Операции со списками и стоимость рациональной арифметики не считаются; оптимальность и сравнение с матричным счётом не утверждаются."
-  },
-  {
-   "line": 240,
+   "line": 229,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "walsh_convolution_inverse : forall k f g n, (n < pow2 k)%nat -> Nq k * dconv f g (pow2 k) n == op_apply (had k) (fun i => op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i) (pow2 k) n (:333); convolution_via_fwht : forall k f g n, (n < pow2 k)%nat -> dconv f g (pow2 k) n == fwht k (fun i => fwht k f i * fwht k g i) n / Nq k (:344). Из walsh_HH (ProcessFourierON.v:61), walsh_convolution (ProcessWalshConvolutionGeneral.v:193) и fwht_correct (ProcessFastWalsh.v:61). Closed under the global context.",
+   "note": "walsh_convolution_inverse : forall k f g n, (n < pow2 k)%nat -> Nq k * dconv f g (pow2 k) n == op_apply (had k) (fun i => op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i) (pow2 k) n (:333); convolution_via_fwht : forall k f g n, (n < pow2 k)%nat -> dconv f g (pow2 k) n == fwht k (fun i => fwht k f i * fwht k g i) n / Nq k (:344). Из walsh_HH (ProcessFourierON.v:61), walsh_convolution (ProcessWalshConvolutionGeneral.v:193) и fwht_correct (ProcessFastWalsh.v:61). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "walsh_convolution_inverse",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "Обратный шаг — `walsh_convolution_inverse` в `ProcessWalshReconstruction.v`: $N\\,(f\\ast g)=H\\bigl((Hf)\\cdot(Hg)\\bigr)$; то же через быструю бабочку — `convolution_via_fwht`. 0 аксиом."
+   "claim": "Диадическая свёртка Уолша — `walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в"
   },
   {
-   "line": 240,
+   "line": 229,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "walsh_convolution_inverse : forall k f g n, (n < pow2 k)%nat -> Nq k * dconv f g (pow2 k) n == op_apply (had k) (fun i => op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i) (pow2 k) n (:333); convolution_via_fwht : forall k f g n, (n < pow2 k)%nat -> dconv f g (pow2 k) n == fwht k (fun i => fwht k f i * fwht k g i) n / Nq k (:344). Из walsh_HH (ProcessFourierON.v:61), walsh_convolution (ProcessWalshConvolutionGeneral.v:193) и fwht_correct (ProcessFastWalsh.v:61). Closed under the global context.",
+   "note": "walsh_convolution_inverse : forall k f g n, (n < pow2 k)%nat -> Nq k * dconv f g (pow2 k) n == op_apply (had k) (fun i => op_apply (had k) f (pow2 k) i * op_apply (had k) g (pow2 k) i) (pow2 k) n (:333); convolution_via_fwht : forall k f g n, (n < pow2 k)%nat -> dconv f g (pow2 k) n == fwht k (fun i => fwht k f i * fwht k g i) n / Nq k (:344). Из walsh_HH (ProcessFourierON.v:61), walsh_convolution (ProcessWalshConvolutionGeneral.v:193) и fwht_correct (ProcessFastWalsh.v:61). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "convolution_via_fwht",
    "file": "src/process/ProcessWalshReconstruction.v",
    "assumptions": "Closed under the global context",
-   "claim": "Обратный шаг — `walsh_convolution_inverse` в `ProcessWalshReconstruction.v`: $N\\,(f\\ast g)=H\\bigl((Hf)\\cdot(Hg)\\bigr)$; то же через быструю бабочку — `convolution_via_fwht`. 0 аксиом."
+   "claim": "`walsh_convolution` в `ProcessWalshConvolutionGeneral.v`: $H(f\\ast g)=(Hf)\\cdot(Hg)$ для всех $2^k$ (через `had_character` и `xor_perm_q_sum`); обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в `ProcessCyclotomicFFTCompression.v`:"
+  },
+  {
+   "line": 78,
+   "theorem": "walsh_sparse_incompressibility",
+   "file": "src/process/ProcessWalshUncertainty.v",
+   "claim": "сигнал *беднее* полного спектра, там сжатие даром. В обратную сторону принцип неопределённости Донохо–Старка (`walsh_sparse_incompressibility` в `ProcessWalshUncertainty.v`) устанавливает точную границу несжимаемости: если ненулевой сигнал сосредоточен не более чем в $S$ временных отсчётах, то его спектр Уолша обязан и",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "walsh_mask_error_eq",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`walsh_4j_error_is_tail`. Нелинейное обобщение на произвольные булевы маски, сортировка и квантование — в `ProcessCyclotomicFFTCompression.v`: ошибка произвольной маски `walsh_mask_error_eq`, сортировка вставками `sort_idx_desc` и селектор `best_K_mask`, глобальная оптимальность `best_K_global_optimality` и `walsh_best_K_minimal_error` (отделение от первых",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "best_K_global_optimality",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "ошибка произвольной маски `walsh_mask_error_eq`, сортировка вставками `sort_idx_desc` и селектор `best_K_mask`, глобальная оптимальность `best_K_global_optimality` и `walsh_best_K_minimal_error` (отделение от первых $K$ — `best_K_strictly_beats_first_K`), точная оценка Стечкина на отсортированном хвосте",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "walsh_best_K_minimal_error",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "ошибка произвольной маски `walsh_mask_error_eq`, сортировка вставками `sort_idx_desc` и селектор `best_K_mask`, глобальная оптимальность `best_K_global_optimality` и `walsh_best_K_minimal_error` (отделение от первых $K$ — `best_K_strictly_beats_first_K`), точная оценка Стечкина на отсортированном хвосте `stechkin_sorted_tail_bound`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "best_K_strictly_beats_first_K",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "вставками `sort_idx_desc` и селектор `best_K_mask`, глобальная оптимальность `best_K_global_optimality` и `walsh_best_K_minimal_error` (отделение от первых $K$ — `best_K_strictly_beats_first_K`), точная оценка Стечкина на отсортированном хвосте `stechkin_sorted_tail_bound`, `stechkin_best_K_bound` и `walsh_stechkin_compression_rate`, универсальная",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "stechkin_sorted_tail_bound",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`best_K_global_optimality` и `walsh_best_K_minimal_error` (отделение от первых $K$ — `best_K_strictly_beats_first_K`), точная оценка Стечкина на отсортированном хвосте `stechkin_sorted_tail_bound`, `stechkin_best_K_bound` и `walsh_stechkin_compression_rate`, универсальная спецификация целой части `q_floor_spec` и граница квантования",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "stechkin_best_K_bound",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`walsh_best_K_minimal_error` (отделение от первых $K$ — `best_K_strictly_beats_first_K`), точная оценка Стечкина на отсортированном хвосте `stechkin_sorted_tail_bound`, `stechkin_best_K_bound` и `walsh_stechkin_compression_rate`, универсальная спецификация целой части `q_floor_spec` и граница квантования `quant_error_le_half_step` ($\\lvert",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "walsh_stechkin_compression_rate",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "(отделение от первых $K$ — `best_K_strictly_beats_first_K`), точная оценка Стечкина на отсортированном хвосте `stechkin_sorted_tail_bound`, `stechkin_best_K_bound` и `walsh_stechkin_compression_rate`, универсальная спецификация целой части `q_floor_spec` и граница квантования `quant_error_le_half_step` ($\\lvert x-Q_\\Delta(x)\\rvert\\le\\Delta/2$ для всех",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "q_floor_spec",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "Стечкина на отсортированном хвосте `stechkin_sorted_tail_bound`, `stechkin_best_K_bound` и `walsh_stechkin_compression_rate`, универсальная спецификация целой части `q_floor_spec` и граница квантования `quant_error_le_half_step` ($\\lvert x-Q_\\Delta(x)\\rvert\\le\\Delta/2$ для всех $x\\in\\mathbb{Q},\\;\\Delta>0$), пифагорово разложение",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "quant_error_le_half_step",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`stechkin_sorted_tail_bound`, `stechkin_best_K_bound` и `walsh_stechkin_compression_rate`, универсальная спецификация целой части `q_floor_spec` и граница квантования `quant_error_le_half_step` ($\\lvert x-Q_\\Delta(x)\\rvert\\le\\Delta/2$ для всех $x\\in\\mathbb{Q},\\;\\Delta>0$), пифагорово разложение `walsh_quantized_codec_pythagoras` и оценка",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "walsh_quantized_codec_pythagoras",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`q_floor_spec` и граница квантования `quant_error_le_half_step` ($\\lvert x-Q_\\Delta(x)\\rvert\\le\\Delta/2$ для всех $x\\in\\mathbb{Q},\\;\\Delta>0$), пифагорово разложение `walsh_quantized_codec_pythagoras` и оценка скорость–искажение `walsh_quantized_codec_rate_distortion` (сводная теорема — `cyclotomic_fft_compression_synthesis`). Все — 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "walsh_quantized_codec_rate_distortion",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "($\\lvert x-Q_\\Delta(x)\\rvert\\le\\Delta/2$ для всех $x\\in\\mathbb{Q},\\;\\Delta>0$), пифагорово разложение `walsh_quantized_codec_pythagoras` и оценка скорость–искажение `walsh_quantized_codec_rate_distortion` (сводная теорема — `cyclotomic_fft_compression_synthesis`). Все — 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 228,
+   "theorem": "fft_ct_butterflies",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`fft_ct` над $\\mathbb{Q}[x]/(\\Phi_{2^k}(x))=\\mathbb{Q}[x]/(x^{2^{k-1}}+1)$ (`cyclotomic_pow2_succ`, `cyclo_pow2_twiddle_valid`), счёт бабочек `fft_ct_butterflies` ($k\\cdot2^{k-1}$ при $k\\ge1$), общая корректность `fft_ct_correct_gen`, главная теорема `cyclo_fft_correct_and_cost` и вычислительная проверка при $N=8$ (12 бабочек,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 228,
+   "theorem": "fft_ct_correct_gen",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "(`cyclotomic_pow2_succ`, `cyclo_pow2_twiddle_valid`), счёт бабочек `fft_ct_butterflies` ($k\\cdot2^{k-1}$ при $k\\ge1$), общая корректность `fft_ct_correct_gen`, главная теорема `cyclo_fft_correct_and_cost` и вычислительная проверка при $N=8$ (12 бабочек, `cyclo_fft_8_showcase`). Операции со списками и стоимость арифметики",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 228,
+   "theorem": "cyclo_fft_correct_and_cost",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`cyclo_pow2_twiddle_valid`), счёт бабочек `fft_ct_butterflies` ($k\\cdot2^{k-1}$ при $k\\ge1$), общая корректность `fft_ct_correct_gen`, главная теорема `cyclo_fft_correct_and_cost` и вычислительная проверка при $N=8$ (12 бабочек, `cyclo_fft_8_showcase`). Операции со списками и стоимость арифметики многочленов не считаются; нижние оценки",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 228,
+   "theorem": "cyclo_fft_8_showcase",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "($k\\cdot2^{k-1}$ при $k\\ge1$), общая корректность `fft_ct_correct_gen`, главная теорема `cyclo_fft_correct_and_cost` и вычислительная проверка при $N=8$ (12 бабочек, `cyclo_fft_8_showcase`). Операции со списками и стоимость арифметики многочленов не считаются; нижние оценки сложности не утверждаются. 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 229,
+   "theorem": "cyclo_cyclic_convolution",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "обратный шаг — `walsh_convolution_inverse` и `convolution_via_fwht` в `ProcessWalshReconstruction.v`. Универсальная циклическая свёртка кругового DFT — `cyclo_cyclic_convolution` в `ProcessCyclotomicFFTCompression.v`: $\\mathcal{F}_N(f\\ast_N g)_k\\equiv(\\mathcal{F}_N f)_k\\cdot(\\mathcal{F}_N g)_k\\pmod{\\Phi_N}$ для всех $N\\ge1$ и $k<N$ (через",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 226,
+   "theorem": "cyclotomic_fft_compression_synthesis",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "пифагорово разложение `walsh_quantized_codec_pythagoras` и оценка скорость–искажение `walsh_quantized_codec_rate_distortion` (сводная теорема — `cyclotomic_fft_compression_synthesis`). Все — 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   }
  ]
 }

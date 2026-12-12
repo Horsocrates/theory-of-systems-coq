@@ -14,7 +14,7 @@
 (*                                                                            *)
 (*  Part of: Theory of Systems — Projective Systems (P4 Frontier)            *)
 (*  STATUS: ?? Qed (+?? Defined), 0 Admitted                                 *)
-(*  AXIOMS: classic (via MonotoneConvergence)                                 *)
+(*  AXIOMS: none (since 2026-12-01; before: classic via MonotoneConvergence)  *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
 
@@ -28,7 +28,6 @@ Open Scope Q_scope.
 From ToS Require Import CauchyReal.
 From ToS Require Import LinearAlgebra.
 From ToS Require Import SeriesConvergence.
-From ToS Require Import MonotoneConvergence.
 From ToS Require Import projective.ProjectiveSystem.
 
 (* ========================================================================= *)
@@ -276,14 +275,43 @@ Proof.
     lra.
 Qed.
 
-(** The Fréchet partial sums for fixed x,y form a Cauchy sequence *)
+(** Tail of the Fréchet partial sums: explicit geometric bound *)
+Lemma proj_dist_partial_tail : forall M (x y : ProjElem (mps_sys M)) l d,
+  0 <= proj_dist_partial M x y (l + d) - proj_dist_partial M x y l /\
+  proj_dist_partial M x y (l + d) - proj_dist_partial M x y l
+    <= Qpow (1#2) l - Qpow (1#2) (l + d).
+Proof.
+  intros M x y l d. unfold proj_dist_partial. induction d as [ | d IH ].
+  - replace (l + 0)%nat with l by lia. split; lra.
+  - replace (l + S d)%nat with (S (l + d)) by lia. simpl.
+    pose proof (proj_dist_term_nonneg M x y (S (l + d))) as Ha0.
+    pose proof (proj_dist_term_bounded M x y (S (l + d))) as Ha1.
+    simpl in Ha1. destruct IH as [I1 I2]. split; lra.
+Qed.
+
+(** The Fréchet partial sums for fixed x,y form a Cauchy sequence.
+    Since 2026-12-01 the proof is the explicit tail bound above; the general
+    lemma on monotone bounded sequences (which rests on classic) is not used. *)
 Lemma frechet_partials_cauchy : forall M (x y : ProjElem (mps_sys M)),
   is_cauchy (proj_dist_partial M x y).
 Proof.
-  intros M x y.
-  apply q_inc_bounded_cauchy with 2.
-  - intro n. apply proj_dist_partial_inc.
-  - intro n. apply proj_dist_partial_bounded.
+  intros M x y eps Heps.
+  destruct (Qpow_vanish (1#2) eps) as [N HN]; [ lra | lra | exact Heps | ].
+  exists N. intros m n Hm Hn.
+  assert (Hpos : forall k, 0 <= Qpow (1#2) k) by (intro k; apply Qpow_nonneg; lra).
+  assert (Hdec : forall k, (N <= k)%nat -> Qpow (1#2) k <= Qpow (1#2) N).
+  { intros k Hk. induction Hk as [ | k Hk IH ].
+    - apply Qle_refl.
+    - eapply Qle_trans; [ apply Qpow_monotone_dec; lra | exact IH ]. }
+  apply Qabs_Qlt_condition.
+  assert (Hc : (n <= m)%nat \/ (m <= n)%nat) by lia.
+  destruct Hc as [Hnm | Hmn].
+  - replace m with (n + (m - n))%nat by lia.
+    destruct (proj_dist_partial_tail M x y n (m - n)) as [T1 T2].
+    pose proof (Hdec n Hn). pose proof (Hpos (n + (m - n))%nat). split; lra.
+  - replace n with (m + (n - m))%nat by lia.
+    destruct (proj_dist_partial_tail M x y m (n - m)) as [T1 T2].
+    pose proof (Hdec m Hm). pose proof (Hpos (m + (n - m))%nat). split; lra.
 Qed.
 
 (** Stage n distance controlled by Fréchet partial sum *)
@@ -754,8 +782,10 @@ Proof. reflexivity. Qed.
 (* ========================================================================= *)
 
 (**
-  STATUS: 38 Qed, 0 Defined, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  STATUS: 39 Qed, 0 Defined, 0 Admitted
+  AXIOMS: none (since 2026-12-01: frechet_partials_cauchy is proved by the
+  explicit tail bound proj_dist_partial_tail; before: classic via
+  MonotoneConvergence)
 
   Part I  — Metric Projective Systems:
     MetricProjSys record,
@@ -771,7 +801,7 @@ Proof. reflexivity. Qed.
 
   Part III — Cauchy Sequences:
     is_cauchy_proj, converges_proj,
-    convergent_is_cauchy_proj, frechet_partials_cauchy,
+    convergent_is_cauchy_proj, proj_dist_partial_tail, frechet_partials_cauchy,
     stage_dist_le_frechet, stage_dist_from_frechet
 
   Part IV — Completeness:

@@ -249,7 +249,7 @@ Print Assumptions reasoning_capstone.
 (*  (edge_split, count_places=5, count_ops=6).  domain <-> operation is a     *)
 (*  bijection (dom_op_left/right).  The dependency — consume the prior's       *)
 (*  output — is a strict total order — a linear chain (dep_irrefl/trans/total, *)
-(*  chain_order): the horizontal Law of Order, derived not posited.  The two  *)
+(*  chain_order): the horizontal Law of Order by the table rank.  The two     *)
 (*  node-adders differ only by source (External given data / Derived         *)
 (*  inference; two_sources); membership only grows, no delete (run_mono).     *)
 (*  Reasoning/discursion = the full ordered traversal; the six domains = the  *)

@@ -3,7 +3,7 @@
     Roles:    superposition = undecided distinction, decoherence = sharpening
     Rules:    sharpness increases, coherence decays, Born rule = weight
     Status:   Foundation File 14 of 18
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 17 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -211,4 +211,4 @@ Proof.
   - exact complementary_weights.
 Qed.
 
-Definition distinction_process_theorem_count := 25%nat.
+Definition distinction_process_theorem_count := 17%nat.

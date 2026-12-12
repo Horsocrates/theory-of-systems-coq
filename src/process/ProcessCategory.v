@@ -17,7 +17,7 @@
 (*  The category IS the process {C_n} of finite subcategories.              *)
 (*                                                                           *)
 (*  STATUS: 20 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic (inherited from ProcessNoetherian)                       *)
+(*  AXIOMS: none (Classical is imported; no statement uses it)               *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.

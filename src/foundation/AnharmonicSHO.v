@@ -1,6 +1,6 @@
 (** * AnharmonicSHO.v -- Anharmonic corrections to SHO energy levels
 
-    STATUS: 18 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     The harmonic SHO predicts E_n/E_0 = 2n+1 (odd integers).

@@ -74,12 +74,12 @@
     "title": "Bernoulli numbers over Q: recursion, Faulhaber, zeta(-n)",
     "topic": "Rational Bernoulli numbers B0..B8 via the binomial recursion, odd Bernoulli vanish (B3=B5=B7=0), sign pattern, Faulhaber power sums, and negative-argument zeta values zeta(-0..-3).",
     "role": "Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Self-contained (QArith).",
-    "qed": 34, "admitted": 0, "axioms": 0,
+    "qed": 37, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "рациональные числа Бернулли B_n; биномы/факториалы.",
       "roles": "B_n как коэффициенты-роли в Фаульхабере и zeta(-n).",
-      "rules": "биномиальная рекурсия Бернулли; нечётные B=0; zeta_neg n = −B_{n+1}/(n+1).",
+      "rules": "биномиальная рекурсия Бернулли; нечётные B=0; zeta_neg n = −B⁺_{n+1}/(n+1), где B⁺₁ = +1/2 (bernoulli_plus); при n ≥ 1 это −B_{n+1}/(n+1).",
       "p4": "каждое B_n — точное Q-число (Element); расходящиеся степенные суммы — role-limit, регуляризованные через B_n."
     },
     "lemmas": [
@@ -90,7 +90,7 @@
       {"name": "B2_pos/B4_neg/B6_pos", "kind": "Theorem", "role": "знаковый паттерн"},
       {"name": "bernoulli_recursion_1..4", "kind": "Theorem", "role": "рекурсия Бернулли"},
       {"name": "power_sum/power_sum_1_example/faulhaber_1/power_sum_grows_1/_3/qpow_ge_1/power_sum_diverges", "kind": "Definition/Theorem", "role": "степенные суммы Фаульхабера, расходимость"},
-      {"name": "zeta_neg/zeta_neg_0/_1/_2/_3", "kind": "Definition/Theorem", "role": "★ zeta(-n) через Бернулли"}
+      {"name": "bernoulli_plus/bernoulli_plus_1/bernoulli_plus_eq/zeta_neg/zeta_neg_0/zeta_neg_ordinary/zeta_neg_1/_2/_3", "kind": "Definition/Theorem", "role": "★ zeta(-n) через Бернулли"}
     ],
     "key_lemmas": [
       {"name": "zeta_neg_1", "analysis": "zeta(-1) = -B2/2 = -1/12 как ТОЧНОЕ Q-число через числа Бернулли — расходящаяся сумма 1+2+3+... регуляризуется в рациональное значение. Питает Casimir/Vacuum-ветвь. P4: правило (Бернулли) даёт Element там, где наивная сумма — role-limit.", "tags": ["zeta-negative", "bernoulli", "-1/12"]},
@@ -100,7 +100,7 @@
       "score": 2,
       "level": "methods",
       "claim": "Числа Бернулли над Q (рекурсия, нечётные=0, Фаульхабер) и zeta(-n)=−B_{n+1}/(n+1) точно — арифметический движок ветви регуляризации.",
-      "caveat": "Числа Бернулли, Фаульхабер и zeta(-n) — классика анализа; вклад — точная рациональная формализация, не новый результат."
+      "caveat": "Числа Бернулли, Фаульхабер и zeta(-n) — классика анализа; вклад — точная рациональная формализация, не новый результат. [05.12.2026, Часть XIII, шаг 3, решение автора 48-а: формула слоя взята с B₁ = +1/2 (bernoulli_plus): zeta_neg k = −B⁺_{k+1}/(k+1); zeta_neg_0 = −1/2 (прежде +1/2 при классическом ζ(0) = −1/2); при k ≥ 1 значения прежние (zeta_neg_ordinary).]"
     },
     "tags": ["bernoulli", "faulhaber", "zeta-negative", "methods"]
   },

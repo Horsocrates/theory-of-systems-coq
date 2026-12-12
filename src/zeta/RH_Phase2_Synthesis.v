@@ -1,9 +1,9 @@
 (** * RH_Phase2_Synthesis.v — Phase 2 Synthesis: Prime-Zero Duality as ToS System
     Elements: three faces of RH, unconditional results, gap analysis
     Roles:    Phase 1 squeeze + Phase 2 prime connection → RH picture
-    Rules:    zeros encode prime deviations, RH = optimal uniformity
+    Rules:    the model wall is incompatible with a breaker (wall_vs_breaker); "RH = optimal uniformity" is the classical reading
     Status:   complete
-    STATUS: ~25 Qed, 0 Admitted, 1 axiom (classic)
+    STATUS: 21 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -40,28 +40,31 @@ Open Scope Q_scope.
 (*  Part I: Three Faces of RH  (~5 lemmas)                            *)
 (* ================================================================== *)
 
-(** Face 1: All nontrivial zeros on the critical line.
-    We use rh_holds from ExplicitFormula.v as the statement. *)
+(** Face 1: the model statement strip_sigma_is_half from ExplicitFormula.v
+    ("every rational strictly between 0 and 1 equals 1/2"; refutable,
+    see zeta/RH_ModelStatementsRefuted.v). *)
 
-(** Face 2: Best possible PNT error bound.
-    Under RH: pi(x) - li(x) = O(sqrt(x) log x).
-    Without RH: error is worse. *)
-Definition rh_face2_pnt_error : Prop :=
+(** Face 2. Classical reading: RH is equivalent to the error bound
+    pi(x) - li(x) = O(sqrt(x) log x) of the prime number theorem. Neither
+    pi(x) nor li(x) is formalized in this file. The definition states one
+    fact: the critical line is 1/2 (for every eps > 0). Renamed 2026-12-10
+    from rh_face2_pnt_error. *)
+Definition face2_axis_is_half : Prop :=
   forall eps : Q, 0 < eps ->
-    (* The PNT error exponent is exactly 1/2 under RH *)
     critical_line == (1#2) /\ 0 < eps.
 
-(** Face 3: Prime uniformity — primes are as uniformly distributed
-    as possible in arithmetic progressions *)
-Definition rh_face3_prime_uniformity : Prop :=
+(** Face 3. Classical reading: the uniformity of primes in arithmetic
+    progressions, governed by the zeros of Dirichlet L-functions. Neither
+    L-functions nor progressions are formalized in this file. The definition
+    states the same fact as Face 2: the critical line is 1/2. Renamed
+    2026-12-10 from rh_face3_prime_uniformity. *)
+Definition face3_axis_is_half : Prop :=
   forall eps : Q, 0 < eps ->
-    (* Prime uniformity: all Dirichlet L-functions share the same
-       zero-free property, giving uniform distribution *)
     0 < eps /\ critical_line == (1#2).
 
-(** Face 1 is exactly rh_holds *)
-Lemma face1_is_rh : rh_holds <-> rh_holds.
-Proof. split; exact (fun H => H). Qed.
+(** Face 1 (the model statement strip_sigma_is_half) does not enter the
+    combined statements: until 2026-12-10 it entered them in the form
+    [A <-> A] (lemma face1_is_strip_sigma_half), which states nothing. *)
 
 (** Face 2: the critical line value is indeed 1/2 *)
 Lemma face2_critical_value : critical_line == (1#2).
@@ -73,26 +76,23 @@ Lemma face3_reflection_symmetry :
 Proof. exact critical_line_fixed. Qed.
 
 (** Face 2 is self-consistent *)
-Lemma face2_consistent : rh_face2_pnt_error.
+Lemma face2_consistent : face2_axis_is_half.
 Proof.
   intros eps Heps. split.
   - exact face2_critical_value.
   - exact Heps.
 Qed.
 
-(** The three faces combined *)
-Theorem rh_three_faces :
-  (* Face 1: zero location *)
-  (rh_holds <-> rh_holds) /\
-  (* Face 2: PNT error *)
-  rh_face2_pnt_error /\
-  (* Face 3: prime uniformity *)
-  rh_face3_prime_uniformity /\
+(** Faces 2 and 3 combined. Renamed 2026-12-04 from rh_three_faces. *)
+Theorem three_faces_combined :
+  (* Face 2: the critical line is 1/2 *)
+  face2_axis_is_half /\
+  (* Face 3: the critical line is 1/2 *)
+  face3_axis_is_half /\
   (* All share: critical line = 1/2 *)
   critical_line == (1#2).
 Proof.
-  split; [|split; [|split]].
-  - exact face1_is_rh.
+  split; [|split].
   - exact face2_consistent.
   - intros eps Heps. split; [exact Heps | exact face2_critical_value].
   - exact face2_critical_value.
@@ -156,8 +156,8 @@ Proof.
   intros k N. apply zeta_partial_positive.
 Qed.
 
-(** All unconditional results combined *)
-Theorem rh_phase2_unconditional :
+(** All unconditional results combined. Renamed 2026-12-05 from rh_phase2_unconditional. *)
+Theorem zeta_phase2_unconditional :
   (* Phase 1 results *)
   (forall t c, 0 < c -> dvp_boundary t c < 1) /\
   (forall x : Q, 0 <= mertens_f x) /\
@@ -291,12 +291,11 @@ Proof.
   intros k N M Hk. apply log_zeta_process_increasing. exact Hk.
 Qed.
 
-(** Final Phase 2 synthesis theorem *)
-Theorem rh_phase2_complete :
-  (* Three faces *)
-  (rh_holds <-> rh_holds) /\
-  rh_face2_pnt_error /\
-  rh_face3_prime_uniformity /\
+(** Final Phase 2 synthesis theorem. Renamed 2026-12-04 from rh_phase2_complete. *)
+Theorem zeta_phase2_complete :
+  (* Faces 2 and 3 *)
+  face2_axis_is_half /\
+  face3_axis_is_half /\
   (* Unconditional: zero-free, Mertens, zeta positive *)
   (forall t c, 0 < c -> dvp_boundary t c < 1) /\
   (forall x : Q, 0 <= mertens_f x) /\
@@ -311,8 +310,7 @@ Theorem rh_phase2_complete :
   (forall k N, exists (num : Z) (den : BinNums.positive), zeta_partial k N = num # den) /\
   (forall k N, zeta_partial k N <= zeta_partial k (S N)).
 Proof.
-  split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]]]]]].
-  - exact face1_is_rh.
+  split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]]]]].
   - exact face2_consistent.
   - intros eps Heps. split; [exact Heps | exact face2_critical_value].
   - exact unconditional_zero_free_re1.
@@ -330,8 +328,8 @@ Qed.
 (*  SUMMARY                                                            *)
 (* ================================================================== *)
 
-Check rh_three_faces.
-Check rh_phase2_unconditional.
+Check three_faces_combined.
+Check zeta_phase2_unconditional.
 Check gap_what_we_proved.
 Check gap_current_limit.
 Check the_wall.
@@ -342,6 +340,6 @@ Check p4_zeros_computable.
 Check p4_zeta_deterministic.
 Check p4_zeta_monotone.
 Check p4_log_zeta_monotone.
-Check rh_phase2_complete.
+Check zeta_phase2_complete.
 
-Print Assumptions rh_phase2_complete.
+Print Assumptions zeta_phase2_complete.

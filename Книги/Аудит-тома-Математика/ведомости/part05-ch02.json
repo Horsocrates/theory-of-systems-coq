@@ -134,10 +134,10 @@
    "line": 157,
    "theorem": null,
    "file": "src/stdlib/Topology.v",
-   "claim": "На этих определениях мы строим весь базовый аппарат точечно-множественной топологии над $ℚ$ — и строим конструктивно, ни разу не прибегая к аксиоме. Девятнадцать лемм `Topology.v` подтверждают каждый шаг; перечислим главные.",
+   "claim": "На этих определениях мы строим весь базовый аппарат точечно-множественной топологии над $ℚ$ — и строим конструктивно, ни разу не прибегая к аксиоме. Д",
    "page_price": "ни разу не прибегая к аксиоме",
    "verdict": "ok",
-   "note": "В файле 19 Qed: 18 нумерованных лемм и вспомогательная qabs_lt_of_bounds (:255). Все 27 объявлений — Closed under the global context."
+   "note": "В файле 19 Qed: 18 нумерованных лемм и вспомогательная qabs_lt_of_bounds (:255). Все 27 объявлений — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
    "line": 162,
@@ -259,10 +259,10 @@
    "line": 221,
    "theorem": null,
    "file": "src/stdlib/Topology.v",
-   "claim": "И заметим главное о топологическом слое: `Topology.v` — девятнадцать лемм, *ноль аксиом*.",
+   "claim": "И заметим главное о топологическом слое: `Topology.v` — д",
    "page_price": "ноль аксиом",
    "verdict": "ok",
-   "note": "19 Qed; все 27 объявлений файла Closed under the global context."
+   "note": "19 Qed; все 27 объявлений файла Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
    "line": 233,
@@ -551,29 +551,20 @@
    "note": "uniform_cont_sum (:331), uniform_cont_scale (:357), uniform_cont_composition (:432; при условии, что первая функция переводит свой отрезок в отрезок второй). Все Closed."
   },
   {
-   "line": 723,
-   "theorem": null,
-   "file": "src/analysis/HeineBorelComplete.v",
-   "claim": "Заголовок файла `HeineBorelComplete.v` объявляет статус «0 axioms».",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Шапка, строка 16: «STATUS: 22 Qed, 0 Admitted, 0 axioms». Число Qed в шапке отстало: в файле 28 (глава числа не приводит)."
-  },
-  {
-   "line": 725,
+   "line": 726,
    "theorem": "mono_bounded_is_cauchy",
-   "claim": "Среди лемм файла есть `mono_bounded_is_cauchy` — «монотонная ограниченная последовательность есть Коши», — и она *использует* `classic` (через приём `NNPP`, снятие двойного отрицания).",
+   "claim": "`mono_bounded_is_cauchy` — «монотонная ограниченная",
    "page_price": "classic (L3)",
    "verdict": "ok",
-   "note": "HeineBorelComplete.v:547: неубывающая последовательность в [a,b] фундаментальна; допущение — Classical_Prop.classic (apply NNPP, :556). Единственное из 33 объявлений файла с допущением."
+   "note": "HeineBorelComplete.v:547: неубывающая последовательность в [a,b] фундаментальна; допущение — Classical_Prop.classic (apply NNPP, :556). Единственное из 33 объявлений файла с допущением. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 734,
    "theorem": "totally_bounded_interval",
-   "claim": "`totally_bounded_interval` и построение $\\varepsilon$-сетей — конструктивны. А `mono_bounded_is_cauchy` опирается на $L3$",
+   "claim": "приписывается файлу оптом. `totally_bounded_interval` и",
    "page_price": "конструктивны; mono_bounded_is_cauchy — L3",
    "verdict": "ok",
-   "note": "totally_bounded_interval, rational_eps_net, grid_covers_aux — Closed; mono_bounded_is_cauchy — Classical_Prop.classic."
+   "note": "totally_bounded_interval, rational_eps_net, grid_covers_aux — Closed; mono_bounded_is_cauchy — Classical_Prop.classic. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 757,
@@ -1169,6 +1160,69 @@
    "theorem": "classical_Heine_Borel_fails_over_Q",
    "file": "src/QIntervalNotCompact.v",
    "claim": "и потому классический Гейне–Борель над $ℚ$ ложен (`classical_Heine_Borel_fails_over_Q`). Машинно проверено, 15 Qed, 0 аксиом."
+  },
+  {
+   "line": 990,
+   "theorem": "punctured_interval_lip_connected",
+   "file": "src/process/ProcessTunnelingConnectedness.v",
+   "claim": "точку $x=1$ (ибо $2t^2=1$ не имеет решения в $ℚ$), так что выколотый рациональный отрезок $([0,2]\\capℚ)\\setminus\\{1\\}$ остаётся глобально липшицево путь-связным (`punctured_interval_lip_connected`), тогда как любой интервальный зазор положительной ширины $(u,v)$ блокирует все липшицевы пути (`interval_gap_blocks_lip_path`); при переходе же к",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessTunnelingConnectedness.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 990,
+   "theorem": "interval_gap_blocks_lip_path",
+   "file": "src/process/ProcessTunnelingConnectedness.v",
+   "claim": "глобально липшицево путь-связным (`punctured_interval_lip_connected`), тогда как любой интервальный зазор положительной ширины $(u,v)$ блокирует все липшицевы пути (`interval_gap_blocks_lip_path`); при переходе же к пополнению Коши (`CauchySeq`) иррациональные туннели запечатываются — всякий равномерно непрерывный путь с $\\gamma(0)<p_0<\\gamma(1)$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessTunnelingConnectedness.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 990,
+   "theorem": "cauchy_real_puncture_seals_path",
+   "file": "src/process/ProcessTunnelingConnectedness.v",
+   "claim": "(`CauchySeq`) иррациональные туннели запечатываются — всякий равномерно непрерывный путь с $\\gamma(0)<p_0<\\gamma(1)$ пересекает $p_0$ вдоль явного процесса $t^\\ast$ (`cauchy_real_puncture_seals_path`, `tunnel_path_sealed_in_cauchy_reals`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessTunnelingConnectedness.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 990,
+   "theorem": "three_tier_process_connectedness",
+   "file": "src/process/ProcessTunnelingConnectedness.v",
+   "claim": "— нет (`two_points_not_lip_path_connected`). Полную трёхуровневую классификацию этого явления даёт модуль `process/ProcessTunnelingConnectedness.v` (18 Qed, 0 аксиом, `three_tier_process_connectedness`): над самим $ℚ$ даже глобально $4$-липшицев путь $\\gamma(t)=2t^2$ на $[0,1]$ *туннелирует* сквозь выколотую рациональную точку $x=1$ (ибо $2t^2=1$ не",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessTunnelingConnectedness.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 735,
+   "theorem": "bounded_seq_const_pair",
+   "file": "src/analysis/DiscreteBolzanoWeierstrass.v",
+   "claim": "построение $\\varepsilon$-сетей — конструктивны (как и конечный дискретный прообраз Больцано–Вейерштрасса на ограниченном диапазоне натуральных значений через $L5$-поиск в файле `analysis/DiscreteBolzanoWeierstrass.v`, 12 Qed, 0 аксиом: `bounded_seq_const_pair`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. analysis/DiscreteBolzanoWeierstrass.v:153: Theorem bounded_seq_const_pair : forall (a : nat -> nat) (M : nat), (forall n, n <= S M -> a n <= M) -> exists i j, i < j /\\ j <= S M /\\ a i = a j."
+  },
+  {
+   "line": 735,
+   "theorem": "discrete_BW_pair",
+   "file": "src/analysis/DiscreteBolzanoWeierstrass.v",
+   "claim": "построение $\\varepsilon$-сетей — конструктивны (как и конечный дискретный прообраз Больцано–Вейерштрасса на ограниченном диапазоне натуральных значений через $L5$-поиск в файле `analysis/DiscreteBolzanoWeierstrass.v`, 12 Qed, 0 аксиом: `bounded_seq_const_pair`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. analysis/DiscreteBolzanoWeierstrass.v:246: Corollary discrete_BW_pair : forall (a : nat -> nat) (M : nat), (forall n, a n <= M) -> exists v i j, i < j /\\ j <= S M /\\ a i = v /\\ a j = v."
+  },
+  {
+   "line": 990,
+   "theorem": "tunnel_path_sealed_in_cauchy_reals",
+   "file": "src/process/ProcessTunnelingConnectedness.v",
+   "claim": "$\\{0,1\\}$ — нет (`two_points_not_lip_path_connected`). Полную трёхуровневую классификацию этого явления даёт модуль `process/ProcessTunnelingConnectedness.v` (18 Qed, 0 аксиом, `three_tier_process_connectedness`): над самим $ℚ$ даже глобально $4$-липшицев путь",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. process/ProcessTunnelingConnectedness.v:471: Corollary tunnel_path_sealed_in_cauchy_reals : (forall t : Q, ~ (tunnel_path t == 1)) /\\ exists t_star : CauchySeq, (forall n : nat, 0 <= cs_seq t_star n /\\ cs_seq t_star n <= 1) /\\ (forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> Qa"
   }
  ]
 }

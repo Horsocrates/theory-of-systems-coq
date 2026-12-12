@@ -19,9 +19,12 @@
      (LPO/classic) входит ВЫШЕ, в точно локализованных точках (финит→инфинит = LPO), а не как стена.
 
    ★ ОБНОВЛЕНИЕ РЕЕСТРА.  Две «бывшие стены» — минимально-плохая последовательность (Крускал) и
-     борелевская башня — переведены NotYetBuilt -> PartiallyReached (walls_upgraded_by_direction):
-     их нижние рунги построены как процессы; полные формы остаются consistency-strength ГОРИЗОНТОМ-
-     ПОДЪЁМОМ.  Единственный подлинный P4-запрет — завершённая актуальная бесконечность (выбор, не стена).
+     борелевская башня — подняты направлением с NotYetBuilt (walls_upgraded_by_direction): их нижние
+     рунги построены как процессы.  Борелевская башня стоит в PartiallyReached: её полная форма остаётся
+     consistency-strength ГОРИЗОНТОМ-ПОДЪЁМОМ.  Стена Крускала с 06.12.2026 стоит в ReachedFreely: полная
+     теорема доказана в settheory/KruskalTheorem.v (kruskal_full, цена classic) — наименьшая плохая
+     история держится правилом над конечными началами.  Единственный подлинный P4-запрет — завершённая
+     актуальная бесконечность (выбор, не стена).
 
    ФЛАГМАН-ПЕРЕОБРАМЛЕНИЕ: ИЕРАРХИЯ = ПРОЦЕСС — теоретико-множественный аналог ℝ=Коши-процесс,
    ℚ̄=башня, многообразие=процесс: восходящий ординал-процесс-подъём роль-типов, градуированный
@@ -29,13 +32,14 @@
 
    HONEST SCOPE.  Машинно-закрыто, 0 аксиом (LEM/LPO — Prop-гипотезы).  Синтез ЦИТИРУЕТ доказанные
    ступени 1–4 и сшивает их двумя нитями (единый ω-индекс + повторяющийся LPO-рунг) — это genuine
-   placement/унификация, НЕ новые «высокие» теоремы.  ПОЛНЫЕ Крускал/Борель НЕ доказаны (горизонт-
-   подъём, см. WqoProcessDecidable / DeterminacyAscent / FormerWallsLedger).
+   placement/унификация, НЕ новые «высокие» теоремы.  ПОЛНЫЙ Борель НЕ доказан (горизонт-подъём, см.
+   DeterminacyAscent / FormerWallsLedger); полная теорема Крускала доказана вне этого направления —
+   settheory/KruskalTheorem.v (kruskal_full, цена classic) — и здесь не используется.
 
    Elements: ступени 1–4 как доказанные факты; индекс ω; рунг LPO; реестр стен.
    Roles:    ω = общий индекс-подъём; LPO = общий рунг (этаж 1 = открытая детерминированность); вердикт реестра = роль.
-   Rules:    единый ω-индекс (ст.1=ст.3); level1 <-> открытая детерминированность (оба LPO); 0-ax база; реестр: две стены PartiallyReached.
-   ДИАГНОСТИКА (P4): иерархия — один процесс-подъём (не объект, не стена); аксиома локализована (LPO выше 0-ax базы); полные формы — горизонт.
+   Rules:    единый ω-индекс (ст.1=ст.3); level1 <-> открытая детерминированность (оба LPO); 0-ax база; реестр: одна стена ReachedFreely (Крускал), одна PartiallyReached (Борель).
+   ДИАГНОСТИКА (P4): иерархия — один процесс-подъём (не объект, не стена); аксиома локализована (LPO выше 0-ax базы); полная форма Бореля — горизонт.
 
    STATUS: 3 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
@@ -72,10 +76,11 @@ Qed.
 (*  Обновление реестра «бывших стен» направлением                          *)
 (* ===================================================================== *)
 
-(** Две «бывшие стены» переведены NotYetBuilt -> PartiallyReached: их нижние рунги построены
-    как процессы (ст.3, ст.4); полные формы — consistency-strength горизонт-подъём. *)
+(** Две «бывшие стены» подняты с NotYetBuilt: их нижние рунги построены как процессы (ст.3, ст.4).
+    Борелевская башня — PartiallyReached (полная форма — consistency-strength горизонт-подъём);
+    стена Крускала — ReachedFreely (с 06.12.2026: settheory/KruskalTheorem.v, kruskal_full, classic). *)
 Theorem walls_upgraded_by_direction :
-  status WMinimalBadSequence = PartiallyReached /\ status WBorelTower = PartiallyReached.
+  status WMinimalBadSequence = ReachedFreely /\ status WBorelTower = PartiallyReached.
 Proof. split; reflexivity. Qed.
 
 (* ===================================================================== *)
@@ -89,14 +94,15 @@ Proof. split; reflexivity. Qed.
       (рунг LPO)  этаж 1 (ст.2) и открытая детерминированность (ст.3) — один рунг LPO;
       (констр.)   LEM схлопывает оба (виден лишь через P4);
       (0-ax база) конечная детерминированность (обратная индукция) + nat-wqo (фундир. спуск);
-      (реестр)    две «стены» PartiallyReached; единственный запрет — завершённая бесконечность. *)
+      (реестр)    одна «стена» ReachedFreely (Крускал), одна PartiallyReached (Борель); единственный
+                  запрет — завершённая бесконечность. *)
 Theorem process_hierarchy_synthesis :
   (omega = OLim level_index /\ omega = OLim determinacy_rank_index)
   /\ (forall n : nat, exists m : nat, (n < m)%nat)
   /\ ((decide_level1 <-> LPO) /\ ((forall gp, eventual_decided gp) <-> LPO))
   /\ ((LEM -> decide_level1) /\ (LEM -> forall gp, eventual_decided gp))
   /\ ((forall g : GameTree, mover_wins g = true \/ mover_wins g = false) /\ is_wqo Nat.le)
-  /\ (status WMinimalBadSequence = PartiallyReached
+  /\ (status WMinimalBadSequence = ReachedFreely
       /\ status WBorelTower = PartiallyReached
       /\ (forall w, forbidden (status w) = true <-> w = WCompletedInfinity)).
 Proof.

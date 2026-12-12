@@ -292,4 +292,4 @@ Proof.
   - exact kappa_equals_1_10.
 Qed.
 
-Definition sm_uniqueness_theorem_count := 18%nat.
+Definition sm_uniqueness_theorem_count := 10%nat.

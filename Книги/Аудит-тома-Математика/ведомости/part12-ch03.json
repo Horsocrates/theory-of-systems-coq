@@ -1,0 +1,1023 @@
+{
+ "batch": "audit-part-12",
+ "chapter": "12 Геометрия, многообразия, группы Ли/03 Группы вращений над Q SO(2), кватернионы, SU(2).md",
+ "checked": "2026-12-01",
+ "auto": true,
+ "records": [
+  {
+   "line": 13,
+   "theorem": "SU2_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "$\\SO(2,ℚ)$ — рациональные точки окружности; кватернионы — рациональные четвёрки; $\\SU(2)$ — запись с аксиомами;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): записи группы не было; теперь — SU2_Group (RotationGroupsOverQ.v:558) — экземпляр записи Group: носитель — единичные кватернионы записи SU2Group.Quaternion, умножение qmul, единица qid, обратный — сопряжённый (su2_inv_l); ассоциативность — поле записи (из qmul_assoc). Некоммутативность — SU2_Group_not_commutative (:575). Комплексных матриц 2 × 2 в формализации нет: SU(2) — имя группы единичных кватернионов. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 14,
+   "theorem": "rotation_compose_closed",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "«группа вращений» конституируется *правилом нормы*: $c^2+s^2=1$, $\\norm{q}^2=1$, и *мультипликативностью* этой нормы (тождества двух и четырёх квадратов), которая и делает композицию замкнутой;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Замкнутость единичных пар — rotation_compose_closed (:64); единичных кватернионов — unit_closed (gauge/SU2Group.v:162). Мультипликативность нормы — qnorm_mul (gauge/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82), euler_four_square (stdlib/RationalQuaternions.v:66). Closed under the global context. Допущения названных имён (rotation_compose_closed, unit_closed, qnorm_mul, Hnorm2_mult, euler_four_square) — Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 15,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "«двойное накрытие» $\\SU(2)\\to\\SO(3)$ — конкретное $2{:}1$ роль-отображение: единичный кватернион и противоположный задают *одно* вращение;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): было доказано только совпадение действий q и −q; теперь — Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 16,
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "«допустимый порядок симметрии» есть *роль-ограничение*: решётку сохраняют лишь вращения порядков $1,2,3,4,6$ — ось $5$ запрещена (кристаллографическое ограничение);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (текст фразы не менялся; сноска переписана): сноска 8 теперь называет теоремы о порядке матриц. integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 38,
+   "theorem": "rotation_compose_closed",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "и она *замкнута*: произведение двух рациональных точек окружности снова на окружности. Причина — *мультипликативность нормы*, тождество двух квадратов (Брахмагупта–Фибоначчи)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "rotation_compose_closed (:64): из x1²+y1²=1 и x2²+y2²=1 следует единичность пары (x1x2−y1y2, x1y2+y1x2). Тождество двух квадратов стоит внутри доказательства (assert … by ring); отдельной леммой — two_square (stdlib/HurwitzTower.v:62). Правило на парах — rcompose (:54); в утверждениях файла оно не участвует, формулы выписаны покомпонентно. Closed under the global context."
+  },
+  {
+   "line": 45,
+   "theorem": "rotation_inverse",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "Единица — $(1,0)$, обратный к $(c,s)$ — сопряжённый $(c,-s)$. Так рациональные повороты имеют групповые операции — замкнутость, единицу и обратный — без обращения к $ℝ$",
+   "page_price": "без обращения к ℝ",
+   "verdict": "ok",
+   "note": "rotation_identity (:77): 1*x − 0*y == x и 1*y + 0*x == y (левая единица, покомпонентно); rotation_inverse (:81): при x²+y²=1 произведение (x,y)·(x,−y) есть (1,0). Ассоциативности в файле нет — страница её здесь и не называет. Библиотека Reals не подключается ни в одном из девяти файлов главы. Closed under the global context."
+  },
+  {
+   "line": 46,
+   "theorem": "SO2Q_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "(полный `Record Group` для $\\SO(2,ℚ)$ собран записью `SO2Q_Group`).[^1]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): «собирается как отдельный каркас» → «собран записью `SO2Q_Group`». SO2Q_Group (RotationGroupsOverQ.v:197) — экземпляр записи Group (stdlib/GroupTheory.v): носитель — рациональные точки единичной окружности, умножение rcompose, единица (1, 0), обратный (c, −s); законы — поля записи. Коммутативность — SO2Q_Group_commutative (:208); носитель — те же матрицы, что SO2Q в algebra/NormTowerUnits.v (SO2Q_Group_is_matrix_group, :213). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 52,
+   "theorem": "no_rational_60",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "Поворот на $60^\\circ$ не есть рациональная точка — ровно та же $\\sqrt3$-преграда, что в 12.1 не пускала равносторонний треугольник на решётку.[^2]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_60 (:118): ~ exists y : Q, (1#2)*(1#2) + y*y == 1; доказано через no_rational_sqrt3 (analysis/Sqrt3Irrational.v:152). Closed under the global context. Отсылка к главе 12.1 — предмет её ведомости. О точке 45° — запись к стр. 173 (sqrt2_rotation_role_limit)."
+  },
+  {
+   "line": 56,
+   "theorem": "SO2Q_group",
+   "file": "src/algebra/NormTowerUnits.v",
+   "claim": "*$\\SO(2,ℚ)$ — группа рациональных точек окружности (замкнутость по мультипликативной норме, обратный${}=$сопряжённый).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В названном главой файле — замкнутость, единица, обратный. Полный свод законов (с ассоциативностью и коммутативностью) — SO2Q_group (algebra/NormTowerUnits.v:279) для матриц SO2Q (:147); связь матриц с парами и с rcompose — SO2Q_iff_unit_of_rung2 (:181), rot_mul (:206). Глава этого файла не называет. Closed under the global context."
+  },
+  {
+   "line": 64,
+   "theorem": "euler_four_square",
+   "file": "src/stdlib/RationalQuaternions.v",
+   "claim": "Норма $\\norm{q}^2=w^2+x^2+y^2+z^2$ *мультипликативна* — это *тождество четырёх квадратов Эйлера*, прямой аналог двух квадратов из §12.3.2:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "euler_four_square (:66) — для восьми рациональных чисел, через qnorm4 (:61); то же для записей: qnorm_mul (gauge/SU2Group.v:155), Hnorm2_mult (geometry/QuaternionRotation.v:82). Closed under the global context."
+  },
+  {
+   "line": 71,
+   "theorem": "unit_closed",
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Поэтому единичные кватернионы ($\\norm{q}^2=1$) замкнуты относительно умножения",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "unit_closed (:162): forall p q, is_unit p -> is_unit q -> is_unit (qmul p q). Closed under the global context."
+  },
+  {
+   "line": 71,
+   "theorem": "SU2_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "они образуют $\\SU(2)\\cong\\Spin(3)$, оформленную в ToS как *запись* с доказанными аксиомами группы.[^3]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): SU2_Group (RotationGroupsOverQ.v:558) — экземпляр записи Group: носитель — единичные кватернионы записи SU2Group.Quaternion, умножение qmul, единица qid, обратный — сопряжённый (su2_inv_l); ассоциативность — поле записи (из qmul_assoc). Некоммутативность — SU2_Group_not_commutative (:575). Комплексных матриц 2 × 2 в формализации нет: SU(2) — имя группы единичных кватернионов. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 75,
+   "theorem": "rotation_preserves_norm",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "Чистый кватернион $v=(0,a,b,c)$ — это вектор из $ℚ^3$, и отображение $v\\mapsto q v \\bar q$ переводит вектор в вектор той же длины:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "conjugate_action_pure (:134): скалярная часть образа чистого кватерниона равна 0 (для всякого q); rotation_scales_norm (:139) и rotation_preserves_norm (:144): при Hnorm2 q == 1 норма образа равна норме прообраза. Closed under the global context."
+  },
+  {
+   "line": 78,
+   "theorem": "Rq_SO3Q",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "Это и есть вращение — Element-доказательство, без матриц и без $\\cos/\\sin$.[^4]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (текст фразы не менялся; сноска 4 дополнена): сохранение нормы доказано без матриц (rotation_preserves_norm, QuaternionRotation.v:144); что это собственное вращение, а не отражение, — conjugation_is_matrix (RotationGroupsOverQ.v:787): forall (q : H) (x y z : Q), Heq (conjugate_action q (pureH x y z)) (Mvec (Rq q) x y z); Rq_SO3Q (:805): forall q : H, Hunit q -> SO3Q (Rq q), SO3Q A := orthogonal A /\\ Mdet A == 1 (:711). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 80,
+   "theorem": "double_cover",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "И вот ключевое: $q$ и $-q$ задают *одно и то же* вращение, ведь $(-q) v \\overline{(-q)} = q v \\bar q$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "double_cover (:151): forall q v, Heq (conjugate_action (Hneg q) v) (conjugate_action q v) — для всякого q и всякого v. Closed under the global context."
+  },
+  {
+   "line": 81,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "Это *двойное накрытие* $\\SU(2)\\to\\SO(3)$ — ровно $2{:}1$.[^5]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): «ровно 2:1»: Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Ядро — Rq_kernel (RotationGroupsOverQ.v:843): forall q : H, Hunit q -> Meq (Rq q) Mid -> Heq q Hone \\/ Heq q (Hneg Hone). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 81,
+   "theorem": "qhalf_cube",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "Конкретный свидетель — единичный кватернион $(\\tfrac12,\\tfrac12,\\tfrac12,\\tfrac12)$: его куб равен $-1$,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "qhalf (:159), qhalf_unit (:162): норма равна 1; qhalf_cube (:166): Heq (Hmul (Hmul qhalf qhalf) qhalf) (Hneg Hone). Вычислением. Closed under the global context."
+  },
+  {
+   "line": 82,
+   "theorem": "Rq_qhalf_order_3",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "а сопряжение им есть поворот на $120^\\circ$ вокруг оси $(1,1,1)$ — элемент *порядка 3* группы $\\SO(3,ℚ)$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): rotation_order3 давала возврат одного вектора; теперь — Rq_qhalf_order_3 (RotationGroupsOverQ.v:1170): SO3Q (Rq qhalf) /\\ Morder cyc 3 /\\ Meq (Rq qhalf) cyc; Morder (:1089) — первый номер возврата к единичной матрице; ось (1, 1, 1) неподвижна — qhalf_fixes_axis (:894). Угол 120° в формализации не объявлен: доказаны порядок 3 и неподвижная ось. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 83,
+   "theorem": "cyc_order3",
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "На матричной стороне это циклическая перестановочная матрица: ортогональная, с определителем $1$ и кубом $=I$.[^6]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cyc (:87), cyc_orthogonal (:89), cyc_det (:92), cyc_order3 (:96) — вычислением. Closed under the global context. Слово «это» (матрица того же поворота, что у кватерниона) — в обоих файлах комментарий; см. запись к стр. 82."
+  },
+  {
+   "line": 93,
+   "theorem": "infinite_order_345",
+   "file": "src/stdlib/NivenRationalCosine.v",
+   "claim": "Группа $\\SO(2,ℚ)$ плотна, но почти все её элементы — *бесконечного* порядка: поворот $3$-$4$-$5$ никогда не возвращается в начало (его угол несоизмерим с $\\pi$).[^7]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "infinite_order_345 (:91): forall n >= 1, Xc n <> pow5 n — о целочисленной рекурренции XY (:44); сноска так это и называет. С умножением rcompose она теоремой не связана, а «почти все» доказано в названном файле на одном примере; оба утверждения доказаны в пробном файле (rot_345_infinite_order; SO2Q_finite_order_points — конечный порядок имеют ровно четыре точки). Плотность и угол — чтение. Заметки, сомнительные места 2."
+  },
+  {
+   "line": 95,
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "Ответ — знаменитое *кристаллографическое ограничение*: только $1,2,3,4,6$. Общий следовой (Нивеновский) механизм исключает все прочие порядки;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (текст фразы не менялся; сноска переписана): прежде назывался файл с теоремой о значениях следа (crystallographic_restriction, stdlib/CrystallographicRestriction.v:196); о порядке — integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context. SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 103,
+   "theorem": "no_integer_matrix_of_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "Для оси $5$ нужен след $2\\cos72^\\circ=\\tfrac{\\sqrt5-1}{2}$ — корень уравнения $x^2+x-1=0$, у которого *нет рационального решения*. Поэтому пятая ось несовместима с решёткой.[^8]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (текст фразы не менялся; сноска переписана): следовая цепочка — order5_forces_golden, no_rational_golden, no_rational_order5 (stdlib/CrystallographicRestriction.v); вывод о матрицах — integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 109,
+   "theorem": "cyc",
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "Потому поворот *порядка 3* живёт в $\\SO(3,ℚ)$ (матрица `cyc` рациональна) даже при иррациональном $\\sin120^\\circ$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cyc (:87) — матрица из нулей и единиц; cyc_orthogonal (:89), cyc_det (:92), cyc_order3 (:96). Синус и угол — чтение (след cyc равен 0). В SO(2,ℚ) порядка 3 нет, в SO(3,ℚ) он есть — доказано в пробном файле (SO2Q_orders_exactly, SO3Q_orders_exactly)."
+  },
+  {
+   "line": 114,
+   "theorem": "no_rational_golden",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "одного факта: $x^2+x-1=0$ не имеет рационального корня (в Части XI это неприводимый квадратичный ярус).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_golden (:105): ~ exists x : Q, x*x + x - 1 == 0, через no_rational_sqrt5. Closed under the global context. Одноимённая лемма в stdlib/GoldenFibonacci.v:137 — о другом многочлене (q*q == q + 1); глава называет CrystallographicRestriction.v."
+  },
+  {
+   "line": 127,
+   "theorem": "SU2_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "групповые аксиомы (`Record Group`: экземпляры `SO2Q_Group`, `SU2_Group`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): «(`Record Quaternion`)» → «(`Record Group`: экземпляры `SO2Q_Group`, `SU2_Group`)». SU2_Group (RotationGroupsOverQ.v:558) — экземпляр записи Group: носитель — единичные кватернионы записи SU2Group.Quaternion, умножение qmul, единица qid, обратный — сопряжённый (su2_inv_l); ассоциативность — поле записи (из qmul_assoc). Некоммутативность — SU2_Group_not_commutative (:575). Комплексных матриц 2 × 2 в формализации нет: SU(2) — имя группы единичных кватернионов. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 131,
+   "theorem": "SU2_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "**Корректность.** Группа корректна по аксиомам (замкнутость через мультипликативность нормы, единица, обратный-сопряжённый; запись `SU2_Group` с ассоциативностью).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): «`Record Quaternion` с ассоциативностью» → «запись `SU2_Group` с ассоциативностью». SU2_Group (RotationGroupsOverQ.v:558) — экземпляр записи Group: носитель — единичные кватернионы записи SU2Group.Quaternion, умножение qmul, единица qid, обратный — сопряжённый (su2_inv_l); ассоциативность — поле записи (из qmul_assoc). Некоммутативность — SU2_Group_not_commutative (:575). Комплексных матриц 2 × 2 в формализации нет: SU(2) — имя группы единичных кватернионов. Closed under the global context. Для SO(2,ℚ) — SO2Q_Group (:197).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 132,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "Накрытие корректно как $2{:}1$ отображение.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 133,
+   "theorem": "sl2z_finite_order_trace",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "Ограничение порядка корректно: целый след допускает лишь $\\{-2,…,2\\}$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Для целочисленной матрицы 2×2 с определителем 1 и конечным порядком: -2 <= M_tr A <= 2 — sl2z_finite_order_trace (stdlib/CrystallographicOrders.v:382); для рационального следа — closing_trace_values (:158). В файле сноски 8 границы −2 <= x <= 2 стоят посылками теоремы crystallographic_restriction (:196). Closed under the global context."
+  },
+  {
+   "line": 135,
+   "theorem": null,
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "**Что даёт.** $\\SO(2,ℚ)$ — группа рациональных точек; $\\SU(2)$/кватернионы — запись и двойное накрытие $\\SU(2)\\to\\SO(3)$ (0 аксиом в геометрическом слое); кристаллографическое ограничение — порядки $1,2,3,4,6$, запрет оси $5$ ($\\sqrt5$).",
+   "page_price": "0 аксиом в геометрическом слое",
+   "verdict": "ok",
+   "note": "Цена верна: Print Assumptions всех 165 объявлений девяти названных главой файлов — Closed under the global context (PA.v); строк Axiom, Parameter, Admitted в них нет (в NivenGeneral.v — переменные раздела Variable s t : Z). О словах «запись», «двойное накрытие», «порядки» — записи к стр. 13, 81, 95.",
+   "assumptions": "все 165 объявлений девяти файлов главы: Closed under the global context"
+  },
+  {
+   "line": 154,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "повороты пространства — кватернионы над $ℚ$ с нормой четырёх квадратов, единичные из которых образуют $\\SU(2)$ и отображаются в $\\SO(3,ℚ)$ *два к одному* ($q$ и $-q$ — одно вращение).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (вопрос 1 — вариант 1): «накрывают SO(3) вдвое» → «отображаются в SO(3,ℚ) два к одному». Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. quarter_turn_not_covered (RotationGroupsOverQ.v:916): ~ (exists q : H, Hunit q /\\ Meq (Rq q) (rot_z 0 1)); при этом SO3Q (rot_z 0 1) (quarter_turn_in_SO3Q); она получается из неединичного кватерниона (1, 0, 0, 1) нормы 2 (quarter_turn_from_nonunit, :927). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 172,
+   "theorem": "rotation_compose_closed",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "`RationalRotationGroup.v`: `rotation_compose_closed` (замкнутость через два квадрата), `rotation_identity`, `rotation_inverse`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma rotation_compose_closed (:64); в доказательстве — тождество двух квадратов (assert … by ring). Closed under the global context."
+  },
+  {
+   "line": 172,
+   "theorem": "rotation_identity",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "`RationalRotationGroup.v`: `rotation_compose_closed` (замкнутость через два квадрата), `rotation_identity`, `rotation_inverse`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma rotation_identity (:77): forall x y : Q, 1 * x - 0 * y == x /\\ 1 * y + 0 * x == y — компоненты произведения (1,0)·(x,y). Closed under the global context."
+  },
+  {
+   "line": 172,
+   "theorem": "rotation_inverse",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "`RationalRotationGroup.v`: `rotation_compose_closed` (замкнутость через два квадрата), `rotation_identity`, `rotation_inverse`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma rotation_inverse (:81): при x*x + y*y == 1 компоненты произведения (x,y)·(x,−y) равны 1 и 0. Closed under the global context."
+  },
+  {
+   "line": 172,
+   "theorem": "cayley_on_circle",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "карта Кэли $\\bigl(\\tfrac{1-t^2}{1+t^2},\\tfrac{2t}{1+t^2}\\bigr)$ даёт явное рациональное семейство (`cayley_on_circle` — целочисленная подсемья $t\\inℤ$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_on_circle (:96): forall t : Z, (1−t²)² + (2t)² = (1+t²)² — целочисленное тождество; оговорка страницы точна для этого файла. Полное рациональное семейство машинно проверено в файле, которого глава не называет: param_on_circle (stdlib/PythagoreanTriples.v:89, forall t : Q), param_group_law (:180). Полнота карты (всякая рациональная точка, кроме (−1,0)) доказана в пробном файле (cayley_complete). Заметки, сомнительные места 1."
+  },
+  {
+   "line": 173,
+   "theorem": "no_rational_60",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "`RationalRotationGroup.v`: `no_rational_60` ($\\nexists y\\inℚ:\\ (\\tfrac12)^2+y^2=1$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_60 (:118): ~ (exists y : Q, (1 # 2) * (1 # 2) + y * y == 1) — формула страницы совпадает с утверждением. Closed under the global context."
+  },
+  {
+   "line": 173,
+   "theorem": "sqrt2_rotation_role_limit",
+   "file": "src/stdlib/CircleRotation.v",
+   "claim": "`sqrt2_rotation_role_limit` — иррациональность $\\sqrt2$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска 2 переписана — «(45° нерационален)» → «иррациональность √2». sqrt2_rotation_role_limit (stdlib/CircleRotation.v:69): ~ (exists r : Q, r * r == 2). Точки под углом 45° нет — no_rational_point_at_45 (RotationGroupsOverQ.v:270). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 173,
+   "theorem": "rotation_third",
+   "file": "src/stdlib/CircleRotation.v",
+   "claim": "В `CircleRotation.v` угол записан долей оборота: `rotation_third` и `rotation_quarter` — равенства $3\\cdot\\tfrac13=1$ и $4\\cdot\\tfrac14=1$,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска 2 переписана — «повороты … возвращаются за конечное число шагов» → «равенства 3·(1/3) = 1 и 4·(1/4) = 1». rotation_third (stdlib/CircleRotation.v:48): inject_Z 3 * (1 # 3) == 1; rotation_quarter (:52): inject_Z 4 * (1 # 4) == 1. В группе точек окружности порядки — ровно 1, 2, 4 (SO2Q_orders_exactly, RotationGroupsOverQ.v:456). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 173,
+   "theorem": "rotation_quarter",
+   "file": "src/stdlib/CircleRotation.v",
+   "claim": "В `CircleRotation.v` угол записан долей оборота: `rotation_third` и `rotation_quarter` — равенства $3\\cdot\\tfrac13=1$ и $4\\cdot\\tfrac14=1$,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска 2 переписана — «повороты … возвращаются за конечное число шагов» → «равенства 3·(1/3) = 1 и 4·(1/4) = 1». rotation_third (stdlib/CircleRotation.v:48): inject_Z 3 * (1 # 3) == 1; rotation_quarter (:52): inject_Z 4 * (1 # 4) == 1. В группе точек окружности порядки — ровно 1, 2, 4 (SO2Q_orders_exactly, RotationGroupsOverQ.v:456). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 174,
+   "theorem": "euler_four_square",
+   "file": "src/stdlib/RationalQuaternions.v",
+   "claim": "Скалярное тождество — `euler_four_square` (`RationalQuaternions.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem euler_four_square (:66): норма qnorm4 произведения (четыре выписанные билинейные формы) равна произведению норм — для всех рациональных. Closed under the global context."
+  },
+  {
+   "line": 174,
+   "theorem": "Quaternion",
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): «Группа как запись — `SU2Group.v`: `Record Quaternion`» → «Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля)». Record Quaternion (gauge/SU2Group.v:24) — четыре рациональных поля q0…q3. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 174,
+   "theorem": "qmul_assoc",
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem qmul_assoc (:113): forall p q r, qeq (qmul (qmul p q) r) (qmul p (qmul q r)) — для всех кватернионов, равенство покомпонентное (qeq). Closed under the global context."
+  },
+  {
+   "line": 174,
+   "theorem": "qconj_involutive",
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma qconj_involutive (:134): forall q, qeq (qconj (qconj q)) q. Closed under the global context."
+  },
+  {
+   "line": 174,
+   "theorem": "is_unit",
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition is_unit (q : Quaternion) : Prop := qnorm_sq q == 1 (:70) — предикат на записи, не её поле."
+  },
+  {
+   "line": 174,
+   "theorem": "qnorm_mul",
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem qnorm_mul (:155): forall p q, qnorm_sq (qmul p q) == qnorm_sq p * qnorm_sq q. Closed under the global context."
+  },
+  {
+   "line": 174,
+   "theorem": "unit_closed",
+   "file": "src/gauge/SU2Group.v",
+   "claim": "Кватернионы — `SU2Group.v`: `Record Quaternion` (четыре рациональных поля), `qmul_assoc`, `qconj_involutive`, `is_unit`, `qnorm_mul` (норма мультипликативна) и `unit_closed` (единичные замкнуты относительно умножения).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem unit_closed (:162): forall p q, is_unit p -> is_unit q -> is_unit (qmul p q). Closed under the global context."
+  },
+  {
+   "line": 175,
+   "theorem": "rotation_scales_norm",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`QuaternionRotation.v` (0 аксиом): `rotation_scales_norm` ($\\norm{q v\\bar q}^2=\\norm{q}^2(\\norm{q}^2\\norm{v}^2)$) и `rotation_preserves_norm` (изометрия при $\\norm{q}^2=1$);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem rotation_scales_norm (:139): forall q v, Hnorm2 (conjugate_action q v) == Hnorm2 q * (Hnorm2 q * Hnorm2 v) — формула страницы совпадает. Цена верна: все 39 объявлений файла — Closed under the global context; в файле 24 Qed."
+  },
+  {
+   "line": 175,
+   "theorem": "rotation_preserves_norm",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`QuaternionRotation.v` (0 аксиом): `rotation_scales_norm` ($\\norm{q v\\bar q}^2=\\norm{q}^2(\\norm{q}^2\\norm{v}^2)$) и `rotation_preserves_norm` (изометрия при $\\norm{q}^2=1$);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem rotation_preserves_norm (:144): forall q v, Hnorm2 q == 1 -> Hnorm2 (conjugate_action q v) == Hnorm2 v. Closed under the global context."
+  },
+  {
+   "line": 175,
+   "theorem": "conjugate_action_pure",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`conjugate_action_pure` (образ чистого кватерниона чист).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem conjugate_action_pure (:134): forall q x y z, hw (conjugate_action q (pureH x y z)) == 0 — для всякого q, не только единичного. Closed under the global context."
+  },
+  {
+   "line": 175,
+   "theorem": "qi_squared",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "Мнимые единицы: `qi_squared` ($i^2=-1$), `qij` ($ij=k$) и т.д.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem qi_squared (:106): Heq (Hmul qi qi) (Hneg Hone); так же qj_squared (:109), qk_squared (:112). Вычислением. Closed under the global context."
+  },
+  {
+   "line": 175,
+   "theorem": "qij",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "Мнимые единицы: `qi_squared` ($i^2=-1$), `qij` ($ij=k$) и т.д.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem qij (:115): Heq (Hmul qi qj) qk; так же qjk (:118), qki (:121); некоммутативность — quaternion_not_commutative (:125). Closed under the global context."
+  },
+  {
+   "line": 176,
+   "theorem": "double_cover",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`QuaternionRotation.v`: `double_cover` ($\\mathrm{Heq} ((-q) v \\overline{(-q)})  (q v \\bar q)$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формула сноски совпадает с утверждением (:151). Одноимённая лемма есть ещё в foundation/TwoSU2OneQuaternion.v:92 (для другой записи кватернионов); глава называет QuaternionRotation.v. Closed under the global context. О словах «ровно 2:1» — запись к стр. 81."
+  },
+  {
+   "line": 176,
+   "theorem": "qhalf_pow6",
+   "file": "src/algebra/NormTowerUnits.v",
+   "claim": "Это geometric-side той же $2{:}1$-особенности, с которой в физике связан спинорный знак: оборот на $2\\pi$ меняет знак кватерниона, оборот на $4\\pi$ — возвращает его.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Слова о физике — чтение; формализованным страница их не называет. Формальный след на свидетеле главы: три трети оборота дают q³ = −1 (qhalf_cube, geometry/QuaternionRotation.v:166), шесть — q⁶ = 1 (qhalf_pow6, algebra/NormTowerUnits.v:529). Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "qhalf_cube",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`QuaternionRotation.v`: `qhalf_cube` ($q^3=-1$), `rotation_order3`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem qhalf_cube (:166): Heq (Hmul (Hmul qhalf qhalf) qhalf) (Hneg Hone). Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "rotation_order3",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`QuaternionRotation.v`: `qhalf_cube` ($q^3=-1$), `rotation_order3`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (сноска 6 дополнена: «`rotation_order3` — возврат одного вектора за три шага»). rotation_order3 (QuaternionRotation.v:171): три сопряжения кватернионом qhalf возвращают вектор pureH 1 0 0. Порядок — Rq_qhalf_order_3 (RotationGroupsOverQ.v:1170). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 177,
+   "theorem": "cyc",
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "Матричная сторона — `RationalSO3.v` (0 аксиом): `cyc` (перестановочная матрица), `cyc_orthogonal`, `cyc_det`${}=1$, `cyc_order3` ($\\mathrm{cyc}^3=I$);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Definition cyc : M3 := mkM3 0 0 1 1 0 0 0 1 0 (:87). Цена верна: все 15 объявлений файла — Closed under the global context; в файле 5 Qed."
+  },
+  {
+   "line": 177,
+   "theorem": "cyc_orthogonal",
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "Матричная сторона — `RationalSO3.v` (0 аксиом): `cyc` (перестановочная матрица), `cyc_orthogonal`, `cyc_det`${}=1$, `cyc_order3` ($\\mathrm{cyc}^3=I$);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem cyc_orthogonal (:89): orthogonal cyc, где orthogonal A := Meq (Mmul (Mtrans A) A) Mid (:64). Вычислением. Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "cyc_det",
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "Матричная сторона — `RationalSO3.v` (0 аксиом): `cyc` (перестановочная матрица), `cyc_orthogonal`, `cyc_det`${}=1$, `cyc_order3` ($\\mathrm{cyc}^3=I$);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem cyc_det (:92): Mdet cyc == 1. Вычислением. Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "cyc_order3",
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "Матричная сторона — `RationalSO3.v` (0 аксиом): `cyc` (перестановочная матрица), `cyc_orthogonal`, `cyc_det`${}=1$, `cyc_order3` ($\\mathrm{cyc}^3=I$);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem cyc_order3 (:96): Meq (Mmul (Mmul cyc cyc) cyc) Mid — куб равен единичной; что cyc и cyc² единичной не равны, отдельно не записано (очевидно; в пробном файле порядок ровно 3 — SO3Q_orders_realized). Closed under the global context."
+  },
+  {
+   "line": 177,
+   "theorem": "rot_z",
+   "file": "src/geometry/RationalSO3.v",
+   "claim": "семейство `rot_z` вкладывает $\\SO(2,ℚ)\\subset\\SO(3,ℚ)$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition rot_z (:70); что образ точки окружности ортогонален и имеет определитель 1 — rot_z_orthogonal (:73), rot_z_det (:80). Что произведение переходит в произведение и что отображение инъективно, в файле не записано; SO(3,ℚ) как группа в нём не объявлена (шапка файла это оговаривает). Доказано в пробном файле: rot_z_mul, rot_z_injective, SO3Q_Group. Заметки, сомнительные места 3, 4."
+  },
+  {
+   "line": 178,
+   "theorem": "infinite_order_345",
+   "file": "src/stdlib/NivenRationalCosine.v",
+   "claim": "`NivenRationalCosine.v`: `infinite_order_345`, `orbit_never_returns` — орбита $(3,4,5)$ не возвращается в $(1,0)$ (через mod-$5$ инвариант).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem infinite_order_345 (:91): forall n, (1 <= n)%nat -> Xc n <> pow5 n, где (Xc n, Yc n) — целые числители n-й степени поворота (рекурренция XY :44), pow5 n = 5ⁿ; доказательство — через XY_mod5 (:65). Closed under the global context."
+  },
+  {
+   "line": 178,
+   "theorem": "orbit_never_returns",
+   "file": "src/stdlib/NivenRationalCosine.v",
+   "claim": "`NivenRationalCosine.v`: `infinite_order_345`, `orbit_never_returns` — орбита $(3,4,5)$ не возвращается в $(1,0)$ (через mod-$5$ инвариант).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Corollary orbit_never_returns (:99): forall n, (1 <= n)%nat -> ~ (Xc n = pow5 n /\\ Yc n = 0). Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "tau_rec",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`CrystallographicRestriction.v`: следовая рекурсия `tau_rec`, `order5_forces_golden`, `no_rational_golden` ($\\nexists x\\inℚ:\\ x^2+x-1=0$), `no_rational_order5`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma tau_rec (:65): forall x k, tau x (S (S k)) = x * tau x (S k) - tau x k — по определению tau (:55), reflexivity. Что tau есть след степени матрицы, в этом файле комментарий; теорема — tau_is_trace_of_power (stdlib/CrystallographicOrders.v:717)."
+  },
+  {
+   "line": 179,
+   "theorem": "order5_forces_golden",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`CrystallographicRestriction.v`: следовая рекурсия `tau_rec`, `order5_forces_golden`, `no_rational_golden` ($\\nexists x\\inℚ:\\ x^2+x-1=0$), `no_rational_order5`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma order5_forces_golden (:89): forall x : Q, tau x 5 == 2 -> ~ (x == 2) -> x*x + x - 1 == 0. Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "no_rational_golden",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`CrystallographicRestriction.v`: следовая рекурсия `tau_rec`, `order5_forces_golden`, `no_rational_golden` ($\\nexists x\\inℚ:\\ x^2+x-1=0$), `no_rational_order5`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma no_rational_golden (:105): ~ (exists x : Q, x*x + x - 1 == 0) — формула сноски совпадает. Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "no_rational_order5",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`CrystallographicRestriction.v`: следовая рекурсия `tau_rec`, `order5_forces_golden`, `no_rational_golden` ($\\nexists x\\inℚ:\\ x^2+x-1=0$), `no_rational_order5`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem no_rational_order5 (:117): ~ (exists x : Q, tau x 5 == 2 /\\ ~ (x == 2)) — о последовательности tau; сноска утверждения не пересказывает. О выводе «пятая ось несовместима с решёткой» — запись к стр. 103. Closed under the global context."
+  },
+  {
+   "line": 179,
+   "theorem": "realizable_orders",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "`realizable_orders` — возвраты следовой последовательности при следах $2,-2,-1,0,1$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): «`realizable_orders` (1, 2, 3, 4, 6 реализуемы)» → «возвраты следовой последовательности при следах 2, −2, −1, 0, 1». realizable_orders (stdlib/CrystallographicRestriction.v:129): tau 2 1 == 2 /\\ tau (-2) 2 == 2 /\\ tau (-1) 3 == 2 /\\ tau 0 4 == 2 /\\ tau 1 6 == 2. Порядки реализованы матрицами — SO3Q_orders_realized (RotationGroupsOverQ.v:1131). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 179,
+   "theorem": "niven_full",
+   "file": "src/stdlib/NivenGeneral.v",
+   "claim": "См. также `NivenGeneral.v`: `niven_full` — при рациональном следе, отличном от $0$, $\\pm1$, $\\pm2$, следовая последовательность не возвращается ни на каком шаге; классическое чтение этой теоремы — $\\cos(r\\pi)\\inℚ\\Rightarrow \\cos\\in\\{0,\\pm\\tfrac12,\\pm1\\}$ (косинуса и числа $\\pi$ в формализации нет).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (вопрос 2 — вариант 1): формула оставлена классическим чтением, теорема названа. niven_full (stdlib/NivenGeneral.v:190): forall s t, 1 <= t -> Z.gcd s t = 1 -> (t = 1 -> 3 <= Z.abs s) -> forall q, (1 <= q)%nat -> c s t q <> 2 * tpow t q /\\ c s t q <> - (2 * tpow t q). Косинуса и числа π в формализации нет. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 127,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO2Q_Group (RotationGroupsOverQ.v:197) — экземпляр записи Group (stdlib/GroupTheory.v): носитель — рациональные точки единичной окружности, умножение rcompose, единица (1, 0), обратный (c, −s); законы — поля записи. Коммутативность — SO2Q_Group_commutative (:208); носитель — те же матрицы, что SO2Q в algebra/NormTowerUnits.v (SO2Q_Group_is_matrix_group, :213). Closed under the global context.",
+   "theorem": "SO2Q_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "групповые аксиомы (`Record Group`: экземпляры `SO2Q_Group`, `SU2_Group`);"
+  },
+  {
+   "line": 174,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. SU2_Group (RotationGroupsOverQ.v:558) — экземпляр записи Group: носитель — единичные кватернионы записи SU2Group.Quaternion, умножение qmul, единица qid, обратный — сопряжённый (su2_inv_l); ассоциативность — поле записи (из qmul_assoc). Некоммутативность — SU2_Group_not_commutative (:575). Комплексных матриц 2 × 2 в формализации нет: SU(2) — имя группы единичных кватернионов. Closed under the global context.",
+   "theorem": "SU2_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Группа как запись — `SU2_Group` (`geometry/RotationGroupsOverQ.v`): единичные кватернионы суть экземпляр записи `Group`, некоммутативный (`SU2_Group_not_commutative`);"
+  },
+  {
+   "line": 174,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SU2_Group_not_commutative (RotationGroupsOverQ.v:575): exists a b : g_carrier SU2_Group, ~ g_eq SU2_Group (g_op SU2_Group a b) (g_op SU2_Group b a) — свидетели i и j. Closed under the global context.",
+   "theorem": "SU2_Group_not_commutative",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Группа как запись — `SU2_Group` (`geometry/RotationGroupsOverQ.v`): единичные кватернионы суть экземпляр записи `Group`, некоммутативный (`SU2_Group_not_commutative`);"
+  },
+  {
+   "line": 174,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "quaternion_records_agree (RotationGroupsOverQ.v:588): перевод toH из записи SU2Group.Quaternion в запись H сохраняет умножение, сопряжение и норму; согласована и третья запись (RationalQuaternions). Closed under the global context.",
+   "theorem": "quaternion_records_agree",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "три записи кватернионов библиотеки несут одно умножение и одну норму (`quaternion_records_agree`)."
+  },
+  {
+   "line": 174,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): фраза дописана. Комплексных чисел как поля матричных элементов и матриц 2 × 2 над ними в формализации Части XII нет; группа записана единичными кватернионами (SU2_Group, :558).",
+   "theorem": null,
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "Комплексных матриц $2\\times2$ в формализации нет: $\\SU(2)$ здесь — имя группы единичных кватернионов."
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. SO2Q_Group (RotationGroupsOverQ.v:197) — экземпляр записи Group (stdlib/GroupTheory.v): носитель — рациональные точки единичной окружности, умножение rcompose, единица (1, 0), обратный (c, −s); законы — поля записи. Коммутативность — SO2Q_Group_commutative (:208); носитель — те же матрицы, что SO2Q в algebra/NormTowerUnits.v (SO2Q_Group_is_matrix_group, :213). Closed under the global context.",
+   "theorem": "SO2Q_Group",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Запись группы — `SO2Q_Group` (`geometry/RotationGroupsOverQ.v`), коммутативная (`SO2Q_Group_commutative`);"
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO2Q_Group (RotationGroupsOverQ.v:197) — экземпляр записи Group (stdlib/GroupTheory.v): носитель — рациональные точки единичной окружности, умножение rcompose, единица (1, 0), обратный (c, −s); законы — поля записи. Коммутативность — SO2Q_Group_commutative (:208); носитель — те же матрицы, что SO2Q в algebra/NormTowerUnits.v (SO2Q_Group_is_matrix_group, :213). Closed under the global context.",
+   "theorem": "SO2Q_Group_commutative",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Запись группы — `SO2Q_Group` (`geometry/RotationGroupsOverQ.v`), коммутативная (`SO2Q_Group_commutative`);"
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_on_circle_Q (RotationGroupsOverQ.v:231): forall t : Q, unit2 (cayley2 t); cayley_complete (:235): forall x y : Q, x*x + y*y == 1 -> ~ x == - (1) -> exists t : Q, peq (x, y) (cayley2 t). Closed under the global context.",
+   "theorem": "cayley_on_circle_Q",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "там же карта Кэли при всяком рациональном $t$ (`cayley_on_circle_Q`) и её полнота: всякая рациональная точка окружности, кроме $(-1,0)$, есть её значение (`cayley_complete`)."
+  },
+  {
+   "line": 172,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cayley_on_circle_Q (RotationGroupsOverQ.v:231): forall t : Q, unit2 (cayley2 t); cayley_complete (:235): forall x y : Q, x*x + y*y == 1 -> ~ x == - (1) -> exists t : Q, peq (x, y) (cayley2 t). Closed under the global context.",
+   "theorem": "cayley_complete",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "там же карта Кэли при всяком рациональном $t$ (`cayley_on_circle_Q`) и её полнота: всякая рациональная точка окружности, кроме $(-1,0)$, есть её значение (`cayley_complete`)."
+  },
+  {
+   "line": 81,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (вопрос 1 — вариант 1): фраза вписана в основной текст. quarter_turn_not_covered (RotationGroupsOverQ.v:916): ~ (exists q : H, Hunit q /\\ Meq (Rq q) (rot_z 0 1)); при этом SO3Q (rot_z 0 1) (quarter_turn_in_SO3Q); она получается из неединичного кватерниона (1, 0, 0, 1) нормы 2 (quarter_turn_from_nonunit, :927). Closed under the global context.",
+   "theorem": "quarter_turn_not_covered",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Над $ℚ$ оно два к одному *на свой образ*: четверть оборота вокруг оси лежит в $\\SO(3,ℚ)$, но рациональным единичным кватернионом не задаётся — понадобился бы $\\sqrt2$; накрытие «на» всю группу есть роль-предельная сторона."
+  },
+  {
+   "line": 175,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. conjugation_is_matrix (RotationGroupsOverQ.v:787): forall (q : H) (x y z : Q), Heq (conjugate_action q (pureH x y z)) (Mvec (Rq q) x y z); Rq_SO3Q (:805): forall q : H, Hunit q -> SO3Q (Rq q), SO3Q A := orthogonal A /\\ Mdet A == 1 (:711). Closed under the global context.",
+   "theorem": "conjugation_is_matrix",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Что это собственное вращение, а не отражение: сопряжение есть умножение на матрицу `Rq` (`conjugation_is_matrix`), ортогональную и с определителем $1$ при единичном $q$ (`Rq_SO3Q`) — `geometry/RotationGroupsOverQ.v`."
+  },
+  {
+   "line": 175,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "conjugation_is_matrix (RotationGroupsOverQ.v:787): forall (q : H) (x y z : Q), Heq (conjugate_action q (pureH x y z)) (Mvec (Rq q) x y z); Rq_SO3Q (:805): forall q : H, Hunit q -> SO3Q (Rq q), SO3Q A := orthogonal A /\\ Mdet A == 1 (:711). Closed under the global context.",
+   "theorem": "Rq_SO3Q",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Что это собственное вращение, а не отражение: сопряжение есть умножение на матрицу `Rq` (`conjugation_is_matrix`), ортогональную и с определителем $1$ при единичном $q$ (`Rq_SO3Q`) — `geometry/RotationGroupsOverQ.v`."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. conjugation_is_matrix (RotationGroupsOverQ.v:787): forall (q : H) (x y z : Q), Heq (conjugate_action q (pureH x y z)) (Mvec (Rq q) x y z); Rq_SO3Q (:805): forall q : H, Hunit q -> SO3Q (Rq q), SO3Q A := orthogonal A /\\ Mdet A == 1 (:711). Closed under the global context.",
+   "theorem": "Rq_SO3Q",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Отображение целиком — `geometry/RotationGroupsOverQ.v`: $q\\mapsto$ `Rq` переводит единичные кватернионы в $\\SO(3,ℚ)$ (`Rq_SO3Q`) и есть гомоморфизм (`Rq_mul`);"
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Rq_mul (RotationGroupsOverQ.v:815): forall p q : H, Meq (Rq (Hmul p q)) (Mmul (Rq p) (Rq q)); Rq_one (:820): Meq (Rq Hone) Mid. Closed under the global context.",
+   "theorem": "Rq_mul",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Отображение целиком — `geometry/RotationGroupsOverQ.v`: $q\\mapsto$ `Rq` переводит единичные кватернионы в $\\SO(3,ℚ)$ (`Rq_SO3Q`) и есть гомоморфизм (`Rq_mul`);"
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Rq_kernel (RotationGroupsOverQ.v:843): forall q : H, Hunit q -> Meq (Rq q) Mid -> Heq q Hone \\/ Heq q (Hneg Hone). Closed under the global context.",
+   "theorem": "Rq_kernel",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "его ядро — ровно $\\{1,-1\\}$ (`Rq_kernel`), а два единичных кватерниона дают одну матрицу только при $p=\\pm q$ (`Rq_fibre`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context.",
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "его ядро — ровно $\\{1,-1\\}$ (`Rq_kernel`), а два единичных кватерниона дают одну матрицу только при $p=\\pm q$ (`Rq_fibre`)."
+  },
+  {
+   "line": 176,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "quarter_turn_not_covered (RotationGroupsOverQ.v:916): ~ (exists q : H, Hunit q /\\ Meq (Rq q) (rot_z 0 1)); при этом SO3Q (rot_z 0 1) (quarter_turn_in_SO3Q); она получается из неединичного кватерниона (1, 0, 0, 1) нормы 2 (quarter_turn_from_nonunit, :927). Closed under the global context.",
+   "theorem": "quarter_turn_not_covered",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Над $ℚ$ это два к одному на свой образ: четверть оборота вокруг оси лежит в $\\SO(3,ℚ)$, но не получается ни из какого рационального единичного кватерниона — понадобилось бы $w^2=\\tfrac12$ (`quarter_turn_not_covered`)."
+  },
+  {
+   "line": 82,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "qhalf_fixes_axis (RotationGroupsOverQ.v:894): Heq (conjugate_action qhalf (pureH 1 1 1)) (pureH 1 1 1). Closed under the global context.",
+   "theorem": "qhalf_fixes_axis",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "а сопряжение им есть поворот на $120^\\circ$ вокруг оси $(1,1,1)$ — элемент *порядка 3* группы $\\SO(3,ℚ)$."
+  },
+  {
+   "line": 177,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. Rq_qhalf_is_cyc (RotationGroupsOverQ.v:890): Meq (Rq qhalf) cyc. Closed under the global context.",
+   "theorem": "Rq_qhalf_is_cyc",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Что матрица сопряжения этим кватернионом есть `cyc` — `Rq_qhalf_is_cyc`;"
+  },
+  {
+   "line": 177,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "qhalf_fixes_axis (RotationGroupsOverQ.v:894): Heq (conjugate_action qhalf (pureH 1 1 1)) (pureH 1 1 1). Closed under the global context.",
+   "theorem": "qhalf_fixes_axis",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "что ось $(1,1,1)$ неподвижна — `qhalf_fixes_axis`;"
+  },
+  {
+   "line": 177,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Rq_qhalf_order_3 (RotationGroupsOverQ.v:1170): SO3Q (Rq qhalf) /\\ Morder cyc 3 /\\ Meq (Rq qhalf) cyc; Morder (:1089) — первый номер возврата к единичной матрице; ось (1, 1, 1) неподвижна — qhalf_fixes_axis (:894). Угол 120° в формализации не объявлен: доказаны порядок 3 и неподвижная ось. Closed under the global context.",
+   "theorem": "Rq_qhalf_order_3",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "что порядок равен ровно трём — `Rq_qhalf_order_3` (все — `geometry/RotationGroupsOverQ.v`);"
+  },
+  {
+   "line": 177,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "rotation_order3 (QuaternionRotation.v:171): возврат вектора pureH 1 0 0 после трёх сопряжений кватернионом qhalf. Closed under the global context.",
+   "theorem": "rotation_order3",
+   "file": "src/geometry/QuaternionRotation.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`rotation_order3` — возврат одного вектора за три шага."
+  },
+  {
+   "line": 173,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. no_rational_point_at_45 (RotationGroupsOverQ.v:270): ~ (exists c : Q, c*c + c*c == 1); no_rational_point_at_120 (:278): ~ (exists y : Q, (- (1#2)) * (- (1#2)) + y*y == 1). Closed under the global context.",
+   "theorem": "no_rational_point_at_45",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В `geometry/RotationGroupsOverQ.v`: рациональной точки окружности под углом $45^\\circ$ нет (`no_rational_point_at_45`), под углом $120^\\circ$ тоже (`no_rational_point_at_120`);"
+  },
+  {
+   "line": 173,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_point_at_45 (RotationGroupsOverQ.v:270): ~ (exists c : Q, c*c + c*c == 1); no_rational_point_at_120 (:278): ~ (exists y : Q, (- (1#2)) * (- (1#2)) + y*y == 1). Closed under the global context.",
+   "theorem": "no_rational_point_at_120",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В `geometry/RotationGroupsOverQ.v`: рациональной точки окружности под углом $45^\\circ$ нет (`no_rational_point_at_45`), под углом $120^\\circ$ тоже (`no_rational_point_at_120`);"
+  },
+  {
+   "line": 173,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO2Q_finite_order_points (RotationGroupsOverQ.v:369): точка единичной окружности, некоторая степень которой (n >= 1) есть (1, 0), — одна из (1, 0), (−1, 0), (0, 1), (0, −1); SO2Q_orders_exactly (:456): forall n, (exists z, unit2 z /\\ rorder z n) <-> (n = 1 \\/ n = 2 \\/ n = 4). Closed under the global context.",
+   "theorem": "SO2Q_finite_order_points",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "элементы конечного порядка группы $\\SO(2,ℚ)$ — ровно четыре точки $(\\pm1,0)$, $(0,\\pm1)$, порядки — ровно $1,2,4$ (`SO2Q_finite_order_points`, `SO2Q_orders_exactly`)."
+  },
+  {
+   "line": 173,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO2Q_finite_order_points (RotationGroupsOverQ.v:369): точка единичной окружности, некоторая степень которой (n >= 1) есть (1, 0), — одна из (1, 0), (−1, 0), (0, 1), (0, −1); SO2Q_orders_exactly (:456): forall n, (exists z, unit2 z /\\ rorder z n) <-> (n = 1 \\/ n = 2 \\/ n = 4). Closed under the global context.",
+   "theorem": "SO2Q_orders_exactly",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "элементы конечного порядка группы $\\SO(2,ℚ)$ — ровно четыре точки $(\\pm1,0)$, $(0,\\pm1)$, порядки — ровно $1,2,4$ (`SO2Q_finite_order_points`, `SO2Q_orders_exactly`)."
+  },
+  {
+   "line": 178,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. rot_345_infinite_order (RotationGroupsOverQ.v:322): forall n, (1 <= n)%nat -> ~ peq (circ_pow (3#5, 4#5) n) (1, 0). Closed under the global context.",
+   "theorem": "rot_345_infinite_order",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В группе точек окружности — `rot_345_infinite_order`; конечный порядок имеют ровно четыре её точки (`SO2Q_finite_order_points`) — `geometry/RotationGroupsOverQ.v`."
+  },
+  {
+   "line": 178,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO2Q_finite_order_points (RotationGroupsOverQ.v:369): точка единичной окружности, некоторая степень которой (n >= 1) есть (1, 0), — одна из (1, 0), (−1, 0), (0, 1), (0, −1); SO2Q_orders_exactly (:456): forall n, (exists z, unit2 z /\\ rorder z n) <-> (n = 1 \\/ n = 2 \\/ n = 4). Closed under the global context.",
+   "theorem": "SO2Q_finite_order_points",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В группе точек окружности — `rot_345_infinite_order`; конечный порядок имеют ровно четыре её точки (`SO2Q_finite_order_points`) — `geometry/RotationGroupsOverQ.v`."
+  },
+  {
+   "line": 16,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "То же для рациональных поворотов пространства: SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "theorem": "SO3Q_orders_exactly",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "«допустимый порядок симметрии» есть *роль-ограничение*: решётку сохраняют лишь вращения порядков $1,2,3,4,6$ — ось $5$ запрещена (кристаллографическое ограничение);"
+  },
+  {
+   "line": 104,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "theorem": "SO3Q_no_order_5",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Поэтому пятая ось несовместима с решёткой.[^8]"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context.",
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "О порядке самих матриц — `stdlib/CrystallographicOrders.v`: порядок целочисленной матрицы $2\\times2$ — ровно $1,2,3,4$ или $6$ (`integer_matrix_orders_exactly`), порядка $5$ нет (`no_integer_matrix_of_order_5`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context.",
+   "theorem": "no_integer_matrix_of_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "О порядке самих матриц — `stdlib/CrystallographicOrders.v`: порядок целочисленной матрицы $2\\times2$ — ровно $1,2,3,4$ или $6$ (`integer_matrix_orders_exactly`), порядка $5$ нет (`no_integer_matrix_of_order_5`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "theorem": "SO3Q_order_is_trace_order",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Для рациональных поворотов пространства — `geometry/RotationGroupsOverQ.v`: порядок поворота равен порядку его следа (`SO3Q_order_is_trace_order`), он ровно $1,2,3,4$ или $6$ (`SO3Q_orders_exactly`), порядка $5$ нет (`SO3Q_no_order_5`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "theorem": "SO3Q_orders_exactly",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Для рациональных поворотов пространства — `geometry/RotationGroupsOverQ.v`: порядок поворота равен порядку его следа (`SO3Q_order_is_trace_order`), он ровно $1,2,3,4$ или $6$ (`SO3Q_orders_exactly`), порядка $5$ нет (`SO3Q_no_order_5`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "theorem": "SO3Q_no_order_5",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Для рациональных поворотов пространства — `geometry/RotationGroupsOverQ.v`: порядок поворота равен порядку его следа (`SO3Q_order_is_trace_order`), он ровно $1,2,3,4$ или $6$ (`SO3Q_orders_exactly`), порядка $5$ нет (`SO3Q_no_order_5`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. finite_rotation_subgroups_over_Q (FiniteRotationSubgroups.v:378): cyc3, klein4, tetra12, cube24 суть конечные подгруппы SO(3,ℚ) (finite_rotation_subgroup, :193) из 3, 4, 12 и 24 элементов; попарная различность — в теоремах о каждой (:266, :276, :286, :328); образ всякой конечной подгруппы единичных кватернионов есть конечная подгруппа поворотов (image_of_unit_subgroup, :226). Классификация конечных подгрупп — горизонт. Closed under the global context.",
+   "theorem": "finite_rotation_subgroups_over_Q",
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Конечные подгруппы — `geometry/FiniteRotationSubgroups.v`: циклическая порядка $3$, группа Клейна (образ группы кватернионов $Q_8$), $12$ поворотов тетраэдра (образ $24$ единиц Гурвица; каждый поворот получается ровно из двух единиц — `Hurwitz24_covers_tetra12_twice`) и $24$ поворота куба (свод `finite_rotation_subgroups_over_Q`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Hurwitz24_covers_tetra12_twice (FiniteRotationSubgroups.v:300): для всякого поворота из tetra12 ровно два из 24 единиц Гурвица дают его матрицу Rq. Closed under the global context.",
+   "theorem": "Hurwitz24_covers_tetra12_twice",
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Конечные подгруппы — `geometry/FiniteRotationSubgroups.v`: циклическая порядка $3$, группа Клейна (образ группы кватернионов $Q_8$), $12$ поворотов тетраэдра (образ $24$ единиц Гурвица; каждый поворот получается ровно из двух единиц — `Hurwitz24_covers_tetra12_twice`) и $24$ поворота куба (свод `finite_rotation_subgroups_over_Q`);"
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cube24_not_covered (FiniteRotationSubgroups.v:355): ~ (forall B, In B cube24 -> exists q : H, Hunit q /\\ Meq (Rq q) B) — в cube24 лежит четверть оборота (cube24_contains_quarter_turn, :343); no_order_5_in_rotation_subgroup (:370): в конечной подгруппе SO(3,ℚ) нет элемента порядка 5. Closed under the global context.",
+   "theorem": "cube24_not_covered",
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рациональные единичные кватернионы группу куба не накрывают (`cube24_not_covered`), а элементов порядка $5$ в конечных подгруппах нет (`no_order_5_in_rotation_subgroup`)."
+  },
+  {
+   "line": 179,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cube24_not_covered (FiniteRotationSubgroups.v:355): ~ (forall B, In B cube24 -> exists q : H, Hunit q /\\ Meq (Rq q) B) — в cube24 лежит четверть оборота (cube24_contains_quarter_turn, :343); no_order_5_in_rotation_subgroup (:370): в конечной подгруппе SO(3,ℚ) нет элемента порядка 5. Closed under the global context.",
+   "theorem": "no_order_5_in_rotation_subgroup",
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рациональные единичные кватернионы группу куба не накрывают (`cube24_not_covered`), а элементов порядка $5$ в конечных подгруппах нет (`no_order_5_in_rotation_subgroup`)."
+  }
+ ]
+}

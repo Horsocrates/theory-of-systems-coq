@@ -1,0 +1,819 @@
+{
+ "batch": "audit-part-12",
+ "chapter": "12 Геометрия, многообразия, группы Ли/05 Геодезические и гравитация дискретно.md",
+ "checked": "2026-12-01",
+ "auto": true,
+ "records": [
+  {
+   "line": 32,
+   "theorem": "plen",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "Путь есть конечный список рациональных точек, его длина — сумма расстояний (рациональная, в метрике $\\ell^1$ без корней).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Point := (Q * Q) (:43); d1 p q := Qabs (fst p - fst q) + Qabs (snd p - snd q) (:46); Fixpoint plen (a : Point) (l : list Point) : Q — сумма d1 по звеньям (:50); конец пути — pend (:57). Closed under the global context."
+  },
+  {
+   "line": 33,
+   "theorem": "plen_ge",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "Тогда доказуемо *любой* путь не короче прямого расстояния между концами",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem plen_ge : forall l a, d1 a (pend a l) <= plen a l (:116) — для всякого списка точек, индукция по списку через d1_triangle. Closed under the global context."
+  },
+  {
+   "line": 34,
+   "theorem": "straight_is_shortest",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "двухточечный путь (одношаговая реализация расстояния) этот минимум *достигает*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "straight_is_geodesic : forall a b, plen a [b] == d1 a b (:126); straight_is_shortest : forall l a b, pend a l = b -> plen a [b] <= plen a l (:130). Closed under the global context."
+  },
+  {
+   "line": 35,
+   "theorem": "refinement_by_segment_point",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "а вставка точки *на* отрезке длины не меняет.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): заключение geodesic_insert (DiscreteGeodesic.v:140) совпадало с посылкой; теперь — on_segment_between (DiscreteGeodesicsGravity.v:210): forall (a b : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.d1 a (seg_point a b t) + DG.d1 (seg_point a b t) b == DG.d1 a b; seg_point a b t = a + t(b − a) (:207). Closed under the global context. refinement_by_segment_point (DiscreteGeodesicsGravity.v:228): forall (l1 l2 : list DG.Point) (a q : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.plen a (l1 ++ seg_point (DG.pend a l1) q t :: q :: l2) == DG.plen a (l1 ++ q :: l2) — вставка точки отрезка в любое звено любого пути; общий вид — plen_insert_anywhere (:220). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 36,
+   "theorem": "refinement_by_segment_point",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "Доказанное finite-ядро — именно эта *минимальность* и *инвариантность при измельчении*; «предел дискретных путей» — роль-чтение этого ядра (в $\\ell^1$ минимум достигается уже на каждой конечной стадии).[^1]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): минимальность — plen_ge, straight_is_shortest (DiscreteGeodesic.v:116, :130); инвариантность при измельчении — refinement_by_segment_point (DiscreteGeodesicsGravity.v:228): forall (l1 l2 : list DG.Point) (a q : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.plen a (l1 ++ seg_point (DG.pend a l1) q t :: q :: l2) == DG.plen a (l1 ++ q :: l2) — вставка точки отрезка в любое звено любого пути; общий вид — plen_insert_anywhere (:220). Closed under the global context. Достижение минимума на всякой «лесенке»: staircase_is_shortest (DiscreteGeodesicsGravity.v:253): forall l a, staircase_up a l -> DG.plen a l == DG.d1 a (DG.pend a l). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 38,
+   "theorem": "d1_triangle",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "Прямизна перестаёт быть дифференциальным условием и становится *правилом*: неравенство треугольника запрещает сокращение в обход.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Theorem d1_triangle : forall a b c, d1 a c <= d1 a b + d1 b c (:98). Closed under the global context."
+  },
+  {
+   "line": 43,
+   "theorem": "isco_is_6M",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "ToS считает её над $ℚ$ на конкретных примерах: эффективный потенциал, радиус последней устойчивой орбиты (ISCO), кеплеров закон $T^2/r^3$ — всё рациональными величинами.[^2]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): в прежнем файле стояли равенство (29 + 1)·1 = 30 и постоянная с π ≈ 22/7; теперь радиус последней устойчивой орбиты выведен: isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context. Устойчивость: stable_iff_outside_6M (DiscreteGeodesicsGravity.v:337): forall M L u, ~ L == 0 -> (0 < Vs2 M L u <-> 6 * M * u < 1); Vs M L u := (1 - 2*M*u) * (1 + L*L*u*u) (:326); Vs1, Vs2, Vs3 — коэффициенты разложения Vs(u + h) − Vs(u) по степеням h (Vs_expand, :331), условие круговой орбиты — Vs1 M L u == 0. Closed under the global context. Закон Кеплера: kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 45,
+   "theorem": "stable_iff_outside_6M",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "Оба лица — одна роль: геодезическая есть *экстремаль*, реализованная над $ℚ$ как кратчайший дискретный путь или как рациональная орбита, а не как решение континуального уравнения.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): условия экстремума для орбиты в прежнем файле не было; теперь круговая орбита — точка, где первый коэффициент разложения потенциала равен нулю (Vs1 M L u == 0; Vs_expand, DiscreteGeodesicsGravity.v:331), и о ней доказано: stable_iff_outside_6M (DiscreteGeodesicsGravity.v:337): forall M L u, ~ L == 0 -> (0 < Vs2 M L u <-> 6 * M * u < 1); Vs M L u := (1 - 2*M*u) * (1 + L*L*u*u) (:326); Vs1, Vs2, Vs3 — коэффициенты разложения Vs(u + h) − Vs(u) по степеням h (Vs_expand, :331), условие круговой орбиты — Vs1 M L u == 0. Closed under the global context. isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 49,
+   "theorem": "refinement_by_segment_point",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "*Геодезическая — роль-экстремаль: кратчайший дискретный путь (любой путь $\\geq$ прямого, инвариантность при измельчении — предел дискретных путей) либо рациональная орбита (ISCO, Кеплер $T^2/r^3$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): сводка раздела. Измельчение: refinement_by_segment_point (DiscreteGeodesicsGravity.v:228): forall (l1 l2 : list DG.Point) (a q : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.plen a (l1 ++ seg_point (DG.pend a l1) q t :: q :: l2) == DG.plen a (l1 ++ q :: l2) — вставка точки отрезка в любое звено любого пути; общий вид — plen_insert_anywhere (:220). Closed under the global context. Орбита: isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context. kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 61,
+   "theorem": "flat_no_deviation",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "ToS держит и это дискретно и рационально. На плоском участке параллельные пути сохраняют расстояние (нулевая девиация);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «соседние пути не отклоняются» → «параллельные пути сохраняют расстояние». Было 3 − 3 = 0 (zero_deviation_flat, GeodesicDeviation.v:57); теперь — flat_no_deviation (DiscreteGeodesicsGravity.v:473): forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 62,
+   "theorem": "deviation_zero_iff_no_deficit",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "при обходе вершины с угловым дефектом с двух сторон пути расходятся линейно, и скорость расхождения нулевая ровно тогда, когда дефекта нет;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): слова об укорочении заменены на расхождение у вершины с дефектом. Было 3 − 4 < 0 (curvature_shortens, GeodesicDeviation.v:67); теперь — deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:501): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context. «Кривизна укорачивает» в общем виде — горизонт.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 64,
+   "theorem": "uniform_field_cancels",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "однородное поле из относительного движения двух падающих тел выпадает (принцип эквивалентности), а градиент поля даёт относительное ускорение — прилив;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): было «расстояние от вершины до неё самой равно нулю» (equivalence_principle_local, GeodesicDeviation.v:77); теперь — uniform_field_cancels (DiscreteGeodesicsGravity.v:524): forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0; zero_second_diff_is_inertial (:533): нулевая вторая разность — равномерное движение. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 66,
+   "theorem": "time_edge_redshift",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "ход часов на решётке Шварцшильда растёт с удалением от центра, и из двух оболочек часы идут медленнее там, где кривизна оболочки больше, — это *гравитационное красное смещение*; всё — конечными рациональными величинами.[^3]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «разность кривизны у источника и приёмника» → «ход часов на решётке Шварцшильда растёт с удалением от центра». Было значение формулы 1 + (cs − cr)/10 на одной паре чисел (gravitational_redshift, GeodesicDeviation.v:90); теперь — time_edge_redshift (DiscreteGeodesicsGravity.v:600): forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 (schwarz_time_edge — process/ProcessSchwarzschildRegge.v:40); из schwarzschild_factor_increasing (:581). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 72,
+   "theorem": "curvature_shortens_link",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "claim": "*Кривизна ощущается как девиация геодезических (приливы): на плоскости расхождения нет, кривизна укорачивает, падение локально неотличимо от инерции, разность кривизны даёт красное смещение.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (формализацией; текст фразы не менялся): итоговая строка раздела (курсив, тезис автора) теперь целиком стоит на теоремах. «На плоскости расхождения нет» — flat_no_deviation (DiscreteGeodesicsGravity.v:473); «падение локально неотличимо от инерции» — uniform_field_cancels (:524); «кривизна укорачивает» — curvature_shortens_link (CurvatureLinkAndRedshift.v:200): forall (k : nat) (ell : Q), 0 < ell -> (0 < defect_at (concat (fan k)) 0 <-> link_length k ell < link_length 6 ell). Следствие теоремы link_length_by_defect (:191). Доказано для обхода вершины равносторонней триангуляции; длины геодезической окружности на гладкой поверхности в формализации нет. Closed under the global context. «Разность кривизны даёт красное смещение» — redshift_iff_curvature_differs (:319), отдельная запись.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 80,
+   "theorem": "regge_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "На триангулированном пространстве каждая «петля» (hinge) несёт дефект $\\delta$, а гравитационное *действие* есть сумма дефектов, взвешенных площадями петель,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition regge_action R := total_deficit R * triangle_area (regge_edge_length R) (:160): сумма дефектов вершин, умноженная на площадь одного треугольника (общий множитель — у всех треугольников одна длина ребра). Решётка — запись из числа вершин, функции валентностей и длины ребра (:133), без данных о смежности; дефект зависит только от валентности. Заметки, сомнительное место 1."
+  },
+  {
+   "line": 87,
+   "theorem": "flat_lattice_zero_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "Плоская решётка имеет нулевой дефект и нулевое действие; искривление — ненулевой рациональный дефект.[^4]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "deficit_flat : deficit_angle 6 == 0 (:77); flat_lattice_zero_action : forall K ell Hpos, regge_action (mkRegge K (fun _ => 6%nat) ell Hpos) == 0 (:178); deficit_positive (k < 6 -> 0 < deficit_angle k, :84), deficit_negative (6 < k -> deficit_angle k < 0, :93). Closed under the global context. Обратное «нулевое действие => плоско» неверно (пробный файл: zero_action_not_flat); страница его и не утверждает."
+  },
+  {
+   "line": 88,
+   "theorem": "stationarity_iff_total_deficit_zero",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "Так гравитация над $ℚ$ предъявляется *как геометрия*: рациональный дефект на петлях; варьирование действия по общей длине ребра даёт условие стационарности — нулевой суммарный дефект, а уравнение поля на каждой петле остаётся горизонтом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 2 — вариант 1: названо условие стационарности): «чьё варьирование даёт дискретное уравнение поля» → «варьирование действия по общей длине ребра даёт условие стационарности — нулевой суммарный дефект, а уравнение поля на каждой петле остаётся горизонтом». stationarity_iff_total_deficit_zero (DiscreteGeodesicsGravity.v:621): forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0). Closed under the global context. regge_equation_uniform (ProcessReggeVariation.v:166): 0 < ell -> regge_true_derivative K valences ell == 0 -> total_deficit_sum K valences == 0 — вариация по одной общей длине ребра. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 97,
+   "theorem": "flat_lattice_zero_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "*Гравитация${}={}$кривизна-дефект: действие Редже $\\sum\\delta\\cdot$площадь — дискретный Эйнштейн–Гильберт, плоское${}\\Rightarrow{}$ноль.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Плоское => ноль» — flat_lattice_zero_action (:178), сторона названа одна, как и доказано. «Дискретный Эйнштейн–Гильберт» — чтение главы; теоремой оно не записано (см. запись о regge_is_discrete_gr, стр. 156)."
+  },
+  {
+   "line": 109,
+   "theorem": "regge_deficit_is_gauss_bonnet_defect",
+   "file": "src/geometry/ReggeDeficit.v",
+   "claim": "конечные данные над $ℚ$: списки точек пути и их $\\ell^1$-длины; рациональные ISCO/Кеплер/свободное падение; дефекты Редже (в единицах $\\pi$) и площади петель;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора) (текст фразы не менялся; сноска 4 дополнена): дефект в ProcessRegge.v записан с приближением π ≈ 22/7, и сноска теперь это называет; в единицах π он равен 2 − k/3. regge_deficit_is_gauss_bonnet_defect (ReggeDeficit.v:179): forall k, deficit_angle k == pi_approx * GB.vertex_defect_pi k GB.tri_angle; deficit_in_units_of_pi_approx (:73): deficit_angle k == pi_approx * (2 - inject_Z (Z.of_nat k) / 3); pi_approx := 22 # 7 (ProcessRegge.v:40). Closed under the global context. Площадь петли — triangle_area (ProcessRegge.v:141), приближение √3/4 ≈ 433/1000, тоже названо в сноске. Постоянная Кеплера с 22/7 — записи к стр. 113 и 154 (место 5.2, шаг 6).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 111,
+   "theorem": "refinement_by_segment_point",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "Геодезическая корректна как экстремаль: любой путь $\\geq$ прямого (неравенство треугольника), прямой достигает минимума, измельчение его не меняет.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): первые два утверждения — plen_ge (DiscreteGeodesic.v:116), straight_is_shortest (:130); «измельчение его не меняет» — refinement_by_segment_point (DiscreteGeodesicsGravity.v:228): forall (l1 l2 : list DG.Point) (a q : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.plen a (l1 ++ seg_point (DG.pend a l1) q t :: q :: l2) == DG.plen a (l1 ++ q :: l2) — вставка точки отрезка в любое звено любого пути; общий вид — plen_insert_anywhere (:220). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 112,
+   "theorem": "flat_lattice_zero_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "Гравитация корректна как дефект: плоская решётка${}\\Rightarrow{}$нулевое действие Редже.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "flat_lattice_zero_action (:178) — для всякого числа вершин и всякой положительной длины ребра при валентности 6 во всех вершинах. Closed under the global context."
+  },
+  {
+   "line": 115,
+   "theorem": null,
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "Геодезическая — кратчайший дискретный путь (0 аксиом)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В файле 13 Qed, строк Axiom, Parameter, Hypothesis, Admitted нет; Print Assumptions всех 21 объявления — Closed under the global context (PA.v).",
+   "assumptions": "все 21 объявление файла: Closed under the global context"
+  },
+  {
+   "line": 115,
+   "theorem": "isco_is_6M",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "и рациональная орбита (ISCO, Кеплер);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context. kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 116,
+   "theorem": "deviation_zero_iff_no_deficit",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "девиация — кривизна как приливы (расхождение у вершины с дефектом, прилив, красное смещение, эквивалентность);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (вопрос 1 — вариант 1: абзац переписан по доказанному): «(укорочение, красное смещение, эквивалентность)» → «(расхождение у вершины с дефектом, прилив, красное смещение, эквивалентность)». deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:501): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context. Прилив: field_gradient_gives_tide (:560); красное смещение: time_edge_redshift (:600); эквивалентность: uniform_field_cancels (:524).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 134,
+   "theorem": "refinement_by_segment_point",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "*Геодезическая* стала роль-экстремалью — кратчайшим дискретным путём (любой путь не короче прямого; измельчение длины не меняет — предел дискретных путей) либо рациональной орбитой (ISCO, Кеплер $T^2/r^3$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): итог главы. Измельчение: refinement_by_segment_point (DiscreteGeodesicsGravity.v:228): forall (l1 l2 : list DG.Point) (a q : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.plen a (l1 ++ seg_point (DG.pend a l1) q t :: q :: l2) == DG.plen a (l1 ++ q :: l2) — вставка точки отрезка в любое звено любого пути; общий вид — plen_insert_anywhere (:220). Closed under the global context. Орбита: isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context. kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 155,
+   "theorem": null,
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "`DiscreteGeodesic.v` (0 аксиом):",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "src/geometry/DiscreteGeodesic.v: 160 строк, 13 Qed; подключена только стандартная библиотека (QArith, Qabs, Lqa, List); Print Assumptions всех 21 объявления — Closed under the global context.",
+   "assumptions": "все 21 объявление файла: Closed under the global context"
+  },
+  {
+   "line": 155,
+   "theorem": "d1_triangle",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "`d1_triangle` (неравенство треугольника — правило геодезической)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem d1_triangle : forall a b c, d1 a c <= d1 a b + d1 b c (:98). Closed under the global context."
+  },
+  {
+   "line": 155,
+   "theorem": "plen_ge",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "`plen_ge` (любой путь $\\geq$ прямого расстояния)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem plen_ge : forall l a, d1 a (pend a l) <= plen a l (:116). Closed under the global context."
+  },
+  {
+   "line": 155,
+   "theorem": "straight_is_shortest",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "`straight_is_shortest` (прямой путь — кратчайший)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Theorem straight_is_shortest : forall l a b, pend a l = b -> plen a [b] <= plen a l (:130). Closed under the global context."
+  },
+  {
+   "line": 155,
+   "theorem": "geodesic_insert",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "`geodesic_insert` (вставка точки между концами двухточечного пути).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): «(инвариантность при измельчении)» → «(вставка точки между концами двухточечного пути)». Theorem geodesic_insert : forall a m b, d1 a m + d1 m b == d1 a b -> plen a [m; b] == plen a [b] (DiscreteGeodesic.v:140); заключение равносильно посылке (geodesic_insert_concl_is_premise, DiscreteGeodesicsGravity.v:160). Цена верна. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 155,
+   "theorem": "detour_strictly_longer",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "Метрика $\\ell^1$ выбрана потому, что рациональна; в ней геодезические не единственны (любая монотонная «лесенка») — честная особенность, а евклидова геодезическая — континуум-роль-предел.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Страница доказанным это не называет. В файле неединственность — слова шапки (:29–31), теоремы о ней нет; есть пример строго более длинного обхода — detour_strictly_longer (:155). В пробном файле доказано: всякая лесенка, неубывающая по обеим координатам, кратчайшая (staircase_is_shortest), и две разные кратчайшие из (0,0) в (1,1) (two_different_geodesics). Заметки, сомнительное место 2."
+  },
+  {
+   "line": 156,
+   "theorem": "effective_potential",
+   "file": "src/process/ProcessGeodesic.v",
+   "claim": "`ProcessGeodesic.v`: `effective_potential` (потенциал без члена $-ML^2/r^3$),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): в сноске названо, чем потенциал файла отличается от потенциала Шварцшильда. Definition effective_potential (ProcessGeodesic.v:11): L*L/(2*r*r) + f/2, f = 1 − 2M/r. file_potential_is_Vnewt (DiscreteGeodesicsGravity.v:297): effective_potential прежнего файла как функция u = 1/r есть Vnewt M L u = L²u²/2 − Mu + 1/2 (:295), без члена −ML²u³; file_potential_every_circular_orbit_stable (:312): forall M L u h, ~ L == 0 -> ~ h == 0 -> L*L*u - M == 0 -> Vnewt M L u < Vnewt M L (u + h). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 156,
+   "theorem": "isco_radius",
+   "file": "src/process/ProcessGeodesic.v",
+   "claim": "`isco_radius` (радиус оболочки $30$ при $M{=}5$ — значение, а не вывод),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): «(последняя устойчивая орбита — радиус 30 в шварцшильдовых единицах M=5)» → «(радиус оболочки 30 при M=5 — значение, а не вывод)». Lemma isco_radius : shell_radius 1 29 == 30 (ProcessGeodesic.v:18). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 156,
+   "theorem": "kepler_T_sq_over_r3",
+   "file": "src/process/ProcessGeodesic.v",
+   "claim": "`kepler_T_sq_over_r3` и `kepler_ratio` (постоянная $4\\pi^2/M$ с приближением $\\pi\\approx22/7$),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): «($T^2/r^3$ как рациональное отношение)» → «(постоянная $4\\pi^2/M$ с приближением $\\pi\\approx22/7$)». Definition kepler_T_sq_over_r3 (M : Q) : Q := 4 * (22#7) * (22#7) / M (ProcessGeodesic.v:52); kepler_constant_uses_22_7 (DiscreteGeodesicsGravity.v:422). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 156,
+   "theorem": "kepler_ratio",
+   "file": "src/process/ProcessGeodesic.v",
+   "claim": "`kepler_T_sq_over_r3` и `kepler_ratio` (постоянная $4\\pi^2/M$ с приближением $\\pi\\approx22/7$),",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска называет приближение. Lemma kepler_ratio : kepler_T_sq_over_r3 5 == 1936 # 245 (ProcessGeodesic.v:54) — значение постоянной 4·(22/7)²/5. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 156,
+   "theorem": "freefall_velocity_sq",
+   "file": "src/process/ProcessGeodesic.v",
+   "claim": "`freefall_velocity_sq` (скорость свободного падения на разных оболочках)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition freefall_velocity_sq M ell k := 1 - schwarzschild_factor M ell k (:26) — квадрат скорости, 2M/r, по определению. Значения при M = 5, шаге 1: на оболочках 9, 14, 19, 99 — 1, 2/3, 1/2, 1/10 (freefall_at_horizon, freefall_at_15, freefall_at_20, escape_at_100); freefall_increases — сравнение двух значений. Closed under the global context. Заметки, сомнительное место 3."
+  },
+  {
+   "line": 157,
+   "theorem": "metric_deviation",
+   "file": "src/gravity/GeodesicDeviation.v",
+   "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана — пять имён прежнего файла названы значениями модельных формул на выписанных числах. Definition metric_deviation (flat_dist curved_dist : nat) : Z := Z.of_nat curved_dist - Z.of_nat flat_dist (GeodesicDeviation.v:26)."
+  },
+  {
+   "line": 157,
+   "theorem": "curvature_shortens",
+   "file": "src/gravity/GeodesicDeviation.v",
+   "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана — пять имён прежнего файла названы значениями модельных формул на выписанных числах. Theorem curvature_shortens : (metric_deviation 4%nat 3%nat < 0)%Z (GeodesicDeviation.v:67): 3 − 4 < 0; при обратном порядке чисел знак обратный (deviation_opposite_sign, DiscreteGeodesicsGravity.v:435). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "theorem": "zero_deviation_flat",
+   "file": "src/gravity/GeodesicDeviation.v",
+   "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem zero_deviation_flat : metric_deviation 3%nat 3%nat = 0%Z (GeodesicDeviation.v:57): 3 − 3 = 0; верно для всякого числа (zero_deviation_any_number, DiscreteGeodesicsGravity.v:431). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "theorem": "equivalence_principle_local",
+   "file": "src/gravity/GeodesicDeviation.v",
+   "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem equivalence_principle_local : geodesic_length_path 0 0 = 0 /\\ geodesic_length_cycle 0 0 4 = 0 (GeodesicDeviation.v:77); верно для всякой вершины (self_distance_zero_any, DiscreteGeodesicsGravity.v:440). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "theorem": "gravitational_redshift",
+   "file": "src/gravity/GeodesicDeviation.v",
+   "claim": "`gravity/GeodesicDeviation.v`: `metric_deviation` и `curvature_shortens`, `zero_deviation_flat`, `equivalence_principle_local`, `gravitational_redshift` — значения модельных формул файла на выписанных числах.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 3 переписана. Theorem gravitational_redshift : freq_ratio 1 (-(1#4)) > 1 (GeodesicDeviation.v:90); freq_ratio cs cr := 1 + (cs - cr) / 10 (:30) — значение формулы из определения (freq_ratio_is_linear, DiscreteGeodesicsGravity.v:453). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 158,
+   "theorem": "deficit_angle",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "`ProcessRegge.v`: `deficit_angle` (дефект валентности; `deficit_flat`${}=0$ при валентности $6$, положителен при меньшей)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition deficit_angle (k : nat) : Q := two_pi_approx - inject_Z (Z.of_nat k) * equilateral_angle (:73), то есть 44/7 - k * 22/21. Одноимённое объявление есть в src/stdlib/EinsteinTensorProcess.v:31; глава называет ProcessRegge.v. Closed under the global context."
+  },
+  {
+   "line": 158,
+   "theorem": "deficit_flat",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "`ProcessRegge.v`: `deficit_angle` (дефект валентности; `deficit_flat`${}=0$ при валентности $6$, положителен при меньшей)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Lemma deficit_flat : deficit_angle 6 == 0 (:77); «положителен при меньшей» — deficit_positive : forall k, (k < 6)%nat -> 0 < deficit_angle k (:84). Обе стороны (нулевой <=> валентность 6; положителен <=> меньше 6) доказаны в пробном файле (deficit_zero_iff_valence_6, deficit_pos_iff_valence_lt_6). Closed under the global context."
+  },
+  {
+   "line": 158,
+   "theorem": "ReggeLattice",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "`Record ReggeLattice`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Record ReggeLattice := mkRegge { regge_K : nat; regge_valences : nat -> nat; regge_edge_length : Q; regge_edge_pos : 0 < regge_edge_length } (:133): число вершин, произвольная функция валентностей, одна длина ребра. Данных о треугольниках и смежности в записи нет. Заметки, сомнительное место 1."
+  },
+  {
+   "line": 158,
+   "theorem": "regge_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "`regge_action` ($\\sum\\delta\\cdot$площадь)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition regge_action (R : ReggeLattice) : Q := total_deficit R * triangle_area (regge_edge_length R) (:160); total_deficit — сумма deficit_angle по вершинам 0..K-1 (:154); triangle_area ell := (433#1000) * ell * ell (:141)."
+  },
+  {
+   "line": 158,
+   "theorem": "flat_lattice_zero_action",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "`flat_lattice_zero_action` и `regge_is_discrete_gr` — вес плоской решётки равен $1$; аналогия действия Редже с действием Эйнштейна–Гильберта — чтение (динамика — предмет физики).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): «капстоун `regge_is_discrete_gr` (Редже как дискретный геометрический аналог действия Эйнштейна–Гильберта…)» → «`regge_is_discrete_gr` — вес плоской решётки равен 1; аналогия … — чтение». Lemma flat_lattice_zero_action : forall K ell Hpos, regge_action (mkRegge K (fun _ => 6%nat) ell Hpos) == 0 (ProcessRegge.v:178). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 158,
+   "theorem": "regge_is_discrete_gr",
+   "file": "src/process/ProcessRegge.v",
+   "claim": "`flat_lattice_zero_action` и `regge_is_discrete_gr` — вес плоской решётки равен $1$; аналогия действия Редже с действием Эйнштейна–Гильберта — чтение (динамика — предмет физики).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): «капстоун `regge_is_discrete_gr` (Редже как дискретный геометрический аналог действия Эйнштейна–Гильберта…)» → «`regge_is_discrete_gr` — вес плоской решётки равен 1; аналогия … — чтение». Theorem regge_is_discrete_gr : forall K ell Hpos, regge_weight (mkRegge K (fun _ => 6%nat) ell Hpos) == 1 (ProcessRegge.v:219), доказательство — exact flat_weight_one; то же утверждение под именем capstone_is_flat_weight_one (DiscreteGeodesicsGravity.v:617). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 158,
+   "theorem": "regge_equation_uniform",
+   "file": "src/process/ProcessReggeVariation.v",
+   "claim": "Вариация по общей длине ребра — `regge_equation_uniform` (`process/ProcessReggeVariation.v`; свод — `process/ProcessDiscreteEinstein.v`): действие стационарно ровно тогда, когда суммарный дефект равен нулю (`stationarity_iff_total_deficit_zero`, `geometry/DiscreteGeodesicsGravity.v`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска называет теорему о вариации и её файл. regge_equation_uniform (ProcessReggeVariation.v:166): 0 < ell -> regge_true_derivative K valences ell == 0 -> total_deficit_sum K valences == 0 — вариация по одной общей длине ребра. Closed under the global context. В process/ProcessDiscreteEinstein.v — свод (15 Qed, все Closed under the global context): семь утверждений о плоской решётке, остальные — о других объектах.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. regge_deficit_is_gauss_bonnet_defect (ReggeDeficit.v:179): forall k, deficit_angle k == pi_approx * GB.vertex_defect_pi k GB.tri_angle; deficit_in_units_of_pi_approx (:73): deficit_angle k == pi_approx * (2 - inject_Z (Z.of_nat k) / 3); pi_approx := 22 # 7 (ProcessRegge.v:40). Closed under the global context.",
+   "theorem": "regge_deficit_is_gauss_bonnet_defect",
+   "file": "src/geometry/ReggeDeficit.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Дефект в `ProcessRegge.v` записан с приближением $\\pi\\approx22/7$; в единицах $\\pi$ он равен $2-k/3$ и совпадает с дефектом главы 12.2 (`regge_deficit_is_gauss_bonnet_defect`, `geometry/ReggeDeficit.v`);"
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "regge_deficit_is_gauss_bonnet_defect (ReggeDeficit.v:179): forall k, deficit_angle k == pi_approx * GB.vertex_defect_pi k GB.tri_angle; deficit_in_units_of_pi_approx (:73): deficit_angle k == pi_approx * (2 - inject_Z (Z.of_nat k) / 3); pi_approx := 22 # 7 (ProcessRegge.v:40). Closed under the global context.",
+   "theorem": "deficit_in_units_of_pi_approx",
+   "file": "src/geometry/ReggeDeficit.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Дефект в `ProcessRegge.v` записан с приближением $\\pi\\approx22/7$; в единицах $\\pi$ он равен $2-k/3$ и совпадает с дефектом главы 12.2 (`regge_deficit_is_gauss_bonnet_defect`, `geometry/ReggeDeficit.v`);"
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 2, слово автора): сноска дополнена. Definition triangle_area (ell : Q) : Q := (433 # 1000) * ell * ell (ProcessRegge.v:141). Closed under the global context.",
+   "theorem": "triangle_area",
+   "file": "src/process/ProcessRegge.v",
+   "assumptions": "Closed under the global context",
+   "claim": "площадь петли — с приближением $\\sqrt3/4\\approx433/1000$."
+  },
+  {
+   "line": 155,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска дополнена. on_segment_between (DiscreteGeodesicsGravity.v:210): forall (a b : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.d1 a (seg_point a b t) + DG.d1 (seg_point a b t) b == DG.d1 a b; seg_point a b t = a + t(b − a) (:207). Closed under the global context.",
+   "theorem": "on_segment_between",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Измельчение целиком — `geometry/DiscreteGeodesicsGravity.v`: точка отрезка лежит между его концами (`on_segment_between`), и вставка такой точки в любое звено любого пути длины не меняет (`refinement_by_segment_point`);"
+  },
+  {
+   "line": 155,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "refinement_by_segment_point (DiscreteGeodesicsGravity.v:228): forall (l1 l2 : list DG.Point) (a q : DG.Point) (t : Q), 0 <= t -> t <= 1 -> DG.plen a (l1 ++ seg_point (DG.pend a l1) q t :: q :: l2) == DG.plen a (l1 ++ q :: l2) — вставка точки отрезка в любое звено любого пути; общий вид — plen_insert_anywhere (:220). Closed under the global context.",
+   "theorem": "refinement_by_segment_point",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Измельчение целиком — `geometry/DiscreteGeodesicsGravity.v`: точка отрезка лежит между его концами (`on_segment_between`), и вставка такой точки в любое звено любого пути длины не меняет (`refinement_by_segment_point`);"
+  },
+  {
+   "line": 155,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "staircase_is_shortest (DiscreteGeodesicsGravity.v:253): forall l a, staircase_up a l -> DG.plen a l == DG.d1 a (DG.pend a l). Closed under the global context.",
+   "theorem": "staircase_is_shortest",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "всякая монотонная «лесенка» — кратчайший путь (`staircase_is_shortest`);"
+  },
+  {
+   "line": 155,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "glen_ge (DiscreteGeodesicsGravity.v:124): forall (P : Type) (d : P -> P -> Q), (forall a, d a a == 0) -> (forall a b c, d a c <= d a b + d b c) -> forall (l : list P) (a : P), d a (gend a l) <= glen d a l. Длина прежнего файла — частный случай (plen_is_glen, :136); квадрат евклидова расстояния такой метрикой не является (d2sq_no_triangle, :149). Closed under the global context.",
+   "theorem": "glen_ge",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "«путь не короче расстояния между концами» верно во всякой рациональнозначной метрике с неравенством треугольника (`glen_ge`)."
+  },
+  {
+   "line": 43,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Кеплеров закон»: kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context.",
+   "theorem": "kepler_third_law_circular",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "ToS считает её над $ℚ$ на конкретных примерах: эффективный потенциал, радиус последней устойчивой орбиты (ISCO), кеплеров закон $T^2/r^3$ — всё рациональными величинами.[^2]"
+  },
+  {
+   "line": 156,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска дополнена. stable_iff_outside_6M (DiscreteGeodesicsGravity.v:337): forall M L u, ~ L == 0 -> (0 < Vs2 M L u <-> 6 * M * u < 1); Vs M L u := (1 - 2*M*u) * (1 + L*L*u*u) (:326); Vs1, Vs2, Vs3 — коэффициенты разложения Vs(u + h) − Vs(u) по степеням h (Vs_expand, :331), условие круговой орбиты — Vs1 M L u == 0. Closed under the global context.",
+   "theorem": "stable_iff_outside_6M",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Сам вывод — `geometry/DiscreteGeodesicsGravity.v`: для потенциала Шварцшильда $V(u)=(1-2Mu)(1+L^2u^2)$, $u=1/r$, круговая орбита устойчива ровно при $r>6M$ (`stable_iff_outside_6M`);"
+  },
+  {
+   "line": 156,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context.",
+   "theorem": "isco_is_6M",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "последняя устойчивая орбита — $r=6M$, $L^2=12M^2$ (`isco_is_6M`), при $M=5$ это радиус $30$ (`isco_M5`);"
+  },
+  {
+   "line": 156,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "isco_is_6M (DiscreteGeodesicsGravity.v:353): forall M L u, 0 < M -> ~ L == 0 -> (Vs1 M L u == 0 /\\ Vs2 M L u == 0) <-> (u == 1 / (6 * M) /\\ L * L == 12 * M * M). isco_M5 (:379): при M = 5 это u = 1 / shell_radius 1 29, то есть радиус 30, и L² = 300. Closed under the global context.",
+   "theorem": "isco_M5",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "последняя устойчивая орбита — $r=6M$, $L^2=12M^2$ (`isco_is_6M`), при $M=5$ это радиус $30$ (`isco_M5`);"
+  },
+  {
+   "line": 156,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "kepler_third_law_circular (DiscreteGeodesicsGravity.v:396): forall M L u, Vs1 M L u == 0 -> (L*u*u) * (L*u*u) * ((1 - 2*M*u) * (1 - 2*M*u)) == (M*u*u*u) * Vs M L u — закон Ω²r³ = M для круговой орбиты, записанный без деления (Ω = L·u²·(1 − 2Mu)/E, E² = Vs). Отношение T²/r³ = 4π²/M содержит π²; рационально само тождество Ω²r³ = M. Closed under the global context.",
+   "theorem": "kepler_third_law_circular",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "третий закон Кеплера для круговой орбиты, $\\Omega^2r^3=M$, записан без деления (`kepler_third_law_circular`)."
+  },
+  {
+   "line": 156,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "file_potential_is_Vnewt (DiscreteGeodesicsGravity.v:297): effective_potential прежнего файла как функция u = 1/r есть Vnewt M L u = L²u²/2 − Mu + 1/2 (:295), без члена −ML²u³; file_potential_every_circular_orbit_stable (:312): forall M L u h, ~ L == 0 -> ~ h == 0 -> L*L*u - M == 0 -> Vnewt M L u < Vnewt M L (u + h). Closed under the global context.",
+   "theorem": "file_potential_every_circular_orbit_stable",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "У потенциала прежнего файла последней устойчивой орбиты нет (`file_potential_every_circular_orbit_stable`)."
+  },
+  {
+   "line": 62,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Пути расходятся линейно»: cone_deviation_linear (DiscreteGeodesicsGravity.v:479): forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t). cone_deviation_rate (:485): c*c + s*s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v. Closed under the global context.",
+   "theorem": "cone_deviation_linear",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "при обходе вершины с угловым дефектом с двух сторон пути расходятся линейно, и скорость расхождения нулевая ровно тогда, когда дефекта нет;"
+  },
+  {
+   "line": 64,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Градиент поля даёт относительное ускорение — прилив»: field_gradient_gives_tide (DiscreteGeodesicsGravity.v:560): forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))). Closed under the global context.",
+   "theorem": "field_gradient_gives_tide",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "однородное поле из относительного движения двух падающих тел выпадает (принцип эквивалентности), а градиент поля даёт относительное ускорение — прилив;"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска дополнена. flat_no_deviation (DiscreteGeodesicsGravity.v:473): forall (p q v : plane_vec) (t : Q), veq (vsub (line q v t) (line p v t)) (vsub q p). Closed under the global context.",
+   "theorem": "flat_no_deviation",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Сами утверждения — `geometry/DiscreteGeodesicsGravity.v`: параллельные прямые пути на плоскости сохраняют разность (`flat_no_deviation`);"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cone_deviation_linear (DiscreteGeodesicsGravity.v:479): forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t). cone_deviation_rate (:485): c*c + s*s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v. Closed under the global context.",
+   "theorem": "cone_deviation_linear",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "при обходе вершины с дефектом с двух сторон разность путей растёт линейно (`cone_deviation_linear`), квадрат скорости расхождения равен $2(1-c)\\lVert v\\rVert^2$, где $(c,s)$ — поворот на угол дефекта, и равен нулю ровно при отсутствии дефекта (`cone_deviation_rate`, `deviation_zero_iff_no_deficit`);"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cone_deviation_linear (DiscreteGeodesicsGravity.v:479): forall (c s : Q) (p q v : plane_vec) (t : Q), veq (vsub (line q (rotv c s v) t) (line p v t)) (line (vsub q p) (vsub (rotv c s v) v) t). cone_deviation_rate (:485): c*c + s*s == 1 -> nrm2 (vsub (rotv c s v) v) == 2 * (1 - c) * nrm2 v. Closed under the global context.",
+   "theorem": "cone_deviation_rate",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "при обходе вершины с дефектом с двух сторон разность путей растёт линейно (`cone_deviation_linear`), квадрат скорости расхождения равен $2(1-c)\\lVert v\\rVert^2$, где $(c,s)$ — поворот на угол дефекта, и равен нулю ровно при отсутствии дефекта (`cone_deviation_rate`, `deviation_zero_iff_no_deficit`);"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "deviation_zero_iff_no_deficit (DiscreteGeodesicsGravity.v:501): forall (c s : Q) (v : plane_vec), c*c + s*s == 1 -> 0 < nrm2 v -> (nrm2 (vsub (rotv c s v) v) == 0 <-> (c == 1 /\\ s == 0)). Closed under the global context.",
+   "theorem": "deviation_zero_iff_no_deficit",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "при обходе вершины с дефектом с двух сторон разность путей растёт линейно (`cone_deviation_linear`), квадрат скорости расхождения равен $2(1-c)\\lVert v\\rVert^2$, где $(c,s)$ — поворот на угол дефекта, и равен нулю ровно при отсутствии дефекта (`cone_deviation_rate`, `deviation_zero_iff_no_deficit`);"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "uniform_field_cancels (DiscreteGeodesicsGravity.v:524): forall (x y : nat -> Q) (g : Q), (forall n, second_difference x n == g) -> (forall n, second_difference y n == g) -> forall n, second_difference (fun j => y j - x j) n == 0; zero_second_diff_is_inertial (:533): нулевая вторая разность — равномерное движение. Closed under the global context.",
+   "theorem": "uniform_field_cancels",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "однородное поле выпадает из относительного движения двух тел (`uniform_field_cancels`), а градиент поля даёт относительное ускорение, пропорциональное расстоянию между ними (`field_gradient_gives_tide`);"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "field_gradient_gives_tide (DiscreteGeodesicsGravity.v:560): forall (x y : nat -> Q) (g k : Q), (forall n, second_difference x n == g - k * x (S n)) -> (forall n, second_difference y n == g - k * y (S n)) -> forall n, second_difference (fun j => y j - x j) n == - (k * (y (S n) - x (S n))). Closed under the global context.",
+   "theorem": "field_gradient_gives_tide",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "однородное поле выпадает из относительного движения двух тел (`uniform_field_cancels`), а градиент поля даёт относительное ускорение, пропорциональное расстоянию между ними (`field_gradient_gives_tide`);"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "time_edge_redshift (DiscreteGeodesicsGravity.v:600): forall M ell tau0 k1 k2, 0 < M -> 0 < ell -> 0 < tau0 -> (k1 < k2)%nat -> schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 (schwarz_time_edge — process/ProcessSchwarzschildRegge.v:40); из schwarzschild_factor_increasing (:581). Closed under the global context.",
+   "theorem": "time_edge_redshift",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "временное ребро решётки Шварцшильда растёт с номером оболочки (`time_edge_redshift`)."
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stationarity_iff_total_deficit_zero (DiscreteGeodesicsGravity.v:621): forall K val ell, 0 < ell -> (regge_true_derivative K val ell == 0 <-> total_deficit_sum K val == 0). Closed under the global context.",
+   "theorem": "stationarity_iff_total_deficit_zero",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Вариация по общей длине ребра — `regge_equation_uniform` (`process/ProcessReggeVariation.v`; свод — `process/ProcessDiscreteEinstein.v`): действие стационарно ровно тогда, когда суммарный дефект равен нулю (`stationarity_iff_total_deficit_zero`, `geometry/DiscreteGeodesicsGravity.v`);"
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "closed_surface_stationary_iff_euler_zero (DiscreteGeodesicsGravity.v:639): forall (K E F : nat) (val : nat -> nat) (ell : Q), 0 < ell -> (2 * E = 3 * F)%nat -> valence_sum K val = (3 * F)%nat -> (regge_true_derivative K val ell == 0 <-> inject_Z (Z.of_nat K) - inject_Z (Z.of_nat E) + inject_Z (Z.of_nat F) == 0). Closed under the global context.",
+   "theorem": "closed_surface_stationary_iff_euler_zero",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "для замкнутой триангуляции это условие $V-E+F=0$ (`closed_surface_stationary_iff_euler_zero`), и оно не означает плоской решётки (`stationary_not_flat`);"
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stationary_not_flat (DiscreteGeodesicsGravity.v:630): forall ell, 0 < ell -> regge_true_derivative 2 val57 ell == 0; решётка val57 не плоская — валентности 5 и 7 (zero_total_deficit_not_flat, ReggeDeficit.v:163). Closed under the global context.",
+   "theorem": "stationary_not_flat",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "для замкнутой триангуляции это условие $V-E+F=0$ (`closed_surface_stationary_iff_euler_zero`), и оно не означает плоской решётки (`stationary_not_flat`);"
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "regge_gauss_bonnet (ReggeDeficit.v:135): для замкнутой триангуляции (2E = 3F, сумма валентностей 3F) суммарный дефект равен 2π·(V − E + F) с π ≈ 22/7. Closed under the global context.",
+   "theorem": "regge_gauss_bonnet",
+   "file": "src/geometry/ReggeDeficit.v",
+   "assumptions": "Closed under the global context",
+   "claim": "теорема Гаусса–Бонне для решётки — `regge_gauss_bonnet` (`geometry/ReggeDeficit.v`)."
+  },
+  {
+   "line": 158,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Граница названа верно: вариация в формализации одна — по общей длине ребра (regge_equation_uniform, ProcessReggeVariation.v:166); для уравнения на каждой петле нужны углы как функции длин рёбер (корни и арккосинусы) — горизонт.",
+   "theorem": null,
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "claim": "Уравнения поля на каждой петле в формализации нет."
+  },
+  {
+   "line": 72,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (формализацией; текст фразы не менялся): «разность кривизны даёт красное смещение»: redshift_iff_curvature_differs (CurvatureLinkAndRedshift.v:319): forall M ell tau0 k1 k2, 0 < ell -> 0 < tau0 -> 0 < schwarzschild_factor M ell k1 -> 0 < schwarzschild_factor M ell k2 -> (schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 <-> radial_curvature M ell k2 < radial_curvature M ell k1). Стоит на тождестве time_edge_from_curvature (:278): (временное ребро)·(ℓ + кривизна оболочки) = τ₀·ℓ на всякой оболочке вне горизонта. radial_curvature (process/ProcessSchwarzschildRegge.v:141) — избыток радиального ребра над плоским, не тензор; временное ребро файла есть τ₀·f (метрический ход часов — τ₀·√f); сигнала и частоты в формализации нет. Closed under the global context.",
+   "claim": "*Кривизна ощущается как девиация геодезических (приливы): на плоскости расхождения нет, кривизна укорачивает, падение локально неотличимо от инерции, разность кривизны даёт красное смещение.",
+   "theorem": "redshift_iff_curvature_differs",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора): сноска 3 дополнена. link_length_by_defect (CurvatureLinkAndRedshift.v:191): forall (k : nat) (ell : Q), link_length k ell == link_length 6 ell - 3 * ell * defect_at (concat (fan k)) 0 — длина обхода равна длине плоского обхода (шесть рёбер) минус 3·ℓ·дефект (дефект — в единицах π). fan_hub_defect (CurvatureLinkAndRedshift.v:126): forall k, defect_at (concat (fan k)) 0 == vertex_defect_pi k tri_angle — дефект вершины веера из k равносторонних треугольников, сосчитанный по инцидентности граней, равен 2 − k/3 (в единицах π); fan (:103) — список граней, vertex_link (:144) — обход: список k рёбер, каждое — сторона грани, противолежащая вершине (link_is_opposite_edges, :147), путь замкнут (link_is_closed_path, :166) и вершины не содержит (link_avoids_hub, :176). Closed under the global context.",
+   "claim": "Длина обхода вокруг вершины равносторонней триангуляции равна длине плоского обхода минус $3\\ell\\cdot\\delta/\\pi$, где $\\delta$ — дефект вершины: при положительном дефекте обход короче плоского, при отрицательном длиннее (`link_length_by_defect`, `curvature_shortens_link`, `negative_curvature_lengthens_link`, `geometry/CurvatureLinkAndRedshift.v`);",
+   "theorem": "link_length_by_defect",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора): сноска 3 дополнена. curvature_shortens_link (CurvatureLinkAndRedshift.v:200): forall (k : nat) (ell : Q), 0 < ell -> (0 < defect_at (concat (fan k)) 0 <-> link_length k ell < link_length 6 ell). Следствие теоремы link_length_by_defect (:191). Доказано для обхода вершины равносторонней триангуляции; длины геодезической окружности на гладкой поверхности в формализации нет. Closed under the global context.",
+   "claim": "Длина обхода вокруг вершины равносторонней триангуляции равна длине плоского обхода минус $3\\ell\\cdot\\delta/\\pi$, где $\\delta$ — дефект вершины: при положительном дефекте обход короче плоского, при отрицательном длиннее (`link_length_by_defect`, `curvature_shortens_link`, `negative_curvature_lengthens_link`, `geometry/CurvatureLinkAndRedshift.v`);",
+   "theorem": "curvature_shortens_link",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора): сноска 3 дополнена. negative_curvature_lengthens_link (CurvatureLinkAndRedshift.v:212): forall (k : nat) (ell : Q), 0 < ell -> (defect_at (concat (fan k)) 0 < 0 <-> link_length 6 ell < link_length k ell); при нулевом дефекте длины равны — no_curvature_same_link (:224). Closed under the global context.",
+   "claim": "Длина обхода вокруг вершины равносторонней триангуляции равна длине плоского обхода минус $3\\ell\\cdot\\delta/\\pi$, где $\\delta$ — дефект вершины: при положительном дефекте обход короче плоского, при отрицательном длиннее (`link_length_by_defect`, `curvature_shortens_link`, `negative_curvature_lengthens_link`, `geometry/CurvatureLinkAndRedshift.v`);",
+   "theorem": "negative_curvature_lengthens_link",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора): сноска 3 дополнена. redshift_iff_curvature_differs (CurvatureLinkAndRedshift.v:319): forall M ell tau0 k1 k2, 0 < ell -> 0 < tau0 -> 0 < schwarzschild_factor M ell k1 -> 0 < schwarzschild_factor M ell k2 -> (schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 <-> radial_curvature M ell k2 < radial_curvature M ell k1). Стоит на тождестве time_edge_from_curvature (:278): (временное ребро)·(ℓ + кривизна оболочки) = τ₀·ℓ на всякой оболочке вне горизонта. radial_curvature (process/ProcessSchwarzschildRegge.v:141) — избыток радиального ребра над плоским, не тензор; временное ребро файла есть τ₀·f (метрический ход часов — τ₀·√f); сигнала и частоты в формализации нет. Closed under the global context.",
+   "claim": "из двух оболочек решётки Шварцшильда вне горизонта часы идут медленнее ровно на той, где кривизна оболочки (избыток радиального ребра над плоским) больше, и смещения нет ровно при равных кривизнах (`redshift_iff_curvature_differs`, `no_redshift_iff_equal_curvature`).",
+   "theorem": "redshift_iff_curvature_differs",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора): сноска 3 дополнена. no_redshift_iff_equal_curvature (CurvatureLinkAndRedshift.v:350): при тех же условиях schwarz_time_edge M ell tau0 k1 == schwarz_time_edge M ell tau0 k2 <-> radial_curvature M ell k1 == radial_curvature M ell k2. Оболочка ближе к центру искривлена сильнее, и временное ребро на ней короче — closer_shell_more_curved_and_slower (:373); пример M = 5 — redshift_example_M5 (:388). Closed under the global context.",
+   "claim": "из двух оболочек решётки Шварцшильда вне горизонта часы идут медленнее ровно на той, где кривизна оболочки (избыток радиального ребра над плоским) больше, и смещения нет ровно при равных кривизнах (`redshift_iff_curvature_differs`, `no_redshift_iff_equal_curvature`).",
+   "theorem": "no_redshift_iff_equal_curvature",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 63,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (вопрос 1 — вариант 1: в абзац возвращены слова об укорочении обхода): link_length_by_defect (CurvatureLinkAndRedshift.v:191): forall (k : nat) (ell : Q), link_length k ell == link_length 6 ell - 3 * ell * defect_at (concat (fan k)) 0 — длина обхода равна длине плоского обхода (шесть рёбер) минус 3·ℓ·дефект (дефект — в единицах π). fan_hub_defect (CurvatureLinkAndRedshift.v:126): forall k, defect_at (concat (fan k)) 0 == vertex_defect_pi k tri_angle — дефект вершины веера из k равносторонних треугольников, сосчитанный по инцидентности граней, равен 2 − k/3 (в единицах π); fan (:103) — список граней, vertex_link (:144) — обход: список k рёбер, каждое — сторона грани, противолежащая вершине (link_is_opposite_edges, :147), путь замкнут (link_is_closed_path, :166) и вершины не содержит (link_avoids_hub, :176). Closed under the global context.",
+   "claim": "обход вокруг вершины равносторонней триангуляции короче плоского ровно на величину, пропорциональную её дефекту;",
+   "theorem": "link_length_by_defect",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 66,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 7, слово автора) (вопрос 1 — вариант 1: в абзац возвращены слова о кривизне оболочек): redshift_iff_curvature_differs (CurvatureLinkAndRedshift.v:319): forall M ell tau0 k1 k2, 0 < ell -> 0 < tau0 -> 0 < schwarzschild_factor M ell k1 -> 0 < schwarzschild_factor M ell k2 -> (schwarz_time_edge M ell tau0 k1 < schwarz_time_edge M ell tau0 k2 <-> radial_curvature M ell k2 < radial_curvature M ell k1). Стоит на тождестве time_edge_from_curvature (:278): (временное ребро)·(ℓ + кривизна оболочки) = τ₀·ℓ на всякой оболочке вне горизонта. radial_curvature (process/ProcessSchwarzschildRegge.v:141) — избыток радиального ребра над плоским, не тензор; временное ребро файла есть τ₀·f (метрический ход часов — τ₀·√f); сигнала и частоты в формализации нет. Closed under the global context.",
+   "claim": "ход часов на решётке Шварцшильда растёт с удалением от центра, и из двух оболочек часы идут медленнее там, где кривизна оболочки больше, — это *гравитационное красное смещение*; всё — конечными рациональными величинами.[^3]",
+   "theorem": "redshift_iff_curvature_differs",
+   "file": "src/geometry/CurvatureLinkAndRedshift.v",
+   "assumptions": "Closed under the global context"
+  }
+ ]
+}

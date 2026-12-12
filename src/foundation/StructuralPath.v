@@ -43,7 +43,7 @@
               that joins a measure with resolution by position; the status
               HistoricalMax is assigned by no function.
 
-    STATUS: 43 Qed, 0 Admitted, 0 axioms
+    STATUS: 44 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: November 2026
 *)
 
@@ -89,7 +89,7 @@ Proof.
   - intro H. subst p. exists 7. reflexivity.
 Qed.
 
-(** The second side of uniqueness: a position carries at most one element. *)
+(** A position carries at most one element: the assignment is a function (true of any such map). *)
 Lemma one_position_one_element :
   forall (L : Level) (S : StructuredSystem L) p e1 e2,
     ss_assignment L S p = Some e1 -> ss_assignment L S p = Some e2 -> e1 = e2.
@@ -596,3 +596,41 @@ Proof.
   intros L S decide positions r H. unfold resolve_role.
   apply l5_resolve_gen_specializes. exact H.
 Qed.
+
+(* ========================================================================= *)
+(*  7. THE TWO SIDES OF UNIQUENESS TOGETHER                                  *)
+(* ========================================================================= *)
+
+(** Occupied positions and the elements placed at them correspond one to
+    one. From left to right: the assignment is a function
+    ([one_position_one_element]). From right to left: the field
+    [ss_L5_valid] of the record [StructuredSystem] — the requirement that
+    an element stands at one position. *)
+Theorem occupied_positions_and_elements_correspond :
+  forall (L : Level) (S : StructuredSystem L) p1 p2 e1 e2,
+    ss_assignment L S p1 = Some e1 -> ss_assignment L S p2 = Some e2 ->
+    (p1 = p2 <-> e1 = e2).
+Proof.
+  intros L S p1 p2 e1 e2 H1 H2. split.
+  - intro E. subst p2. exact (one_position_one_element L S p1 e1 e2 H1 H2).
+  - intro E. subst e2. exact (ss_L5_valid L S p1 p2 e1 H1 H2).
+Qed.
+
+Print Assumptions occupied_positions_and_elements_correspond.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. Items (1)-(5) of the header are held by the statements of the file;   *)
+(*     the header also lists what is not claimed.                            *)
+(*  2. The two sides of uniqueness. one_position_one_element holds for       *)
+(*     every map into option: the assignment is written as a function. That  *)
+(*     an element stands at one position is the field ss_L5_valid of the     *)
+(*     record StructuredSystem (Core_ERR) — a requirement put into the       *)
+(*     record. Together: occupied_positions_and_elements_correspond.         *)
+(*  3. process_entity_status_by_gate does not read the identifier, the gate  *)
+(*     log and the score: that is its statement (the weight does not enter   *)
+(*     the status).                                                          *)
+(*                                                                           *)
+(*  PRICE: all 44 statements are closed (no axioms).                         *)
+(* ========================================================================= *)

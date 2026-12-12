@@ -621,3 +621,9 @@ Theorem udiff_bounded_deriv_lipschitz : forall (f f' : Q -> Q) (a b M : Q),
   сказано.
 - Локальная аксиома `classic` в `EVT_idx.v:338` и `Classical_Prop.classic` у `monotone_bounded_Cauchy`
   (`ProcessArithmetic.v:311`) — как сказано на стр. 656–659.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 7; записей снято (фраза убрана или заменена правкой): 1.
+- СНЯТА 683 [—]: `Print Assumptions` выписан в финале `RiemannIntegration.v` (для `ftc_grid` и других) и `FTC.v` (для `lipschitz_uniform_cont`, `ftc_u_substitution_affine` и дру

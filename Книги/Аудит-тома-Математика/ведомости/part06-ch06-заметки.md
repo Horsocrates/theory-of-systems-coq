@@ -796,3 +796,10 @@ Theorem ladder_weights_unbounded : forall al be : nat -> Q,
   `ProcessSpectral.v:47`; `evolve_succ` — ещё в `navier_stokes/ResolutionRegularity.v:67`; `position_symmetric` —
   ещё в `projective/ProcessOperator.v:211`; `energy_spacing` — ещё в `stdlib/OscillatorCorrection.v:42`.
 - Счёт `Qed` в шапках восьми файлов совпадает с действительным (8, 6, 11, 8, 6, 5, 5, 3).
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 2; записей снято (фраза убрана или заменена правкой): 2.
+- СНЯТА 297 [—]: По шапкам файлов и синтез-файлу кластера — 0 аксиом; у ключевых теорем стоит `Print Assumptions`.
+- СНЯТА 235 [—]: Оценка близости такого шага к экспоненте — за границей главы.[^13]

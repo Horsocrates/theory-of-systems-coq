@@ -28,7 +28,7 @@
       классические; ново = прочтение "Rules=Sym^2(Roles), gravity=Sym^2(gauge), gauge=Lambda^2(Roles)=so(D)"
       на оси E/R/R. Уровень: `новое обрамление известного`.
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 11 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    The smallest unit of existence = 1 distinction
     Rules:    Integer gauge dimensions, spin quantization, mass gap
     Status:   Foundation
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

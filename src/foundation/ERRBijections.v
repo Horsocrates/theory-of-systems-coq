@@ -2,7 +2,7 @@
     Elements: physics_to_err, compression_to_physics, decoherence_is_damping, observer_is_compressor
     Roles:    PhysicalProcess = ERRSystem = Compression Pipeline = Observer
     Rules:    ONE structure, FOUR names — bijections proved
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   14 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE FOUR BIJECTIONS:

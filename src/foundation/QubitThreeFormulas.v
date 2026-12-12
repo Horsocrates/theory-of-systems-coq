@@ -1,6 +1,6 @@
 (** * QubitThreeFormulas.v -- Two-level quantum system as THREE E/R/R formulas
 
-    STATUS: 28 Qed, 0 Admitted, 0 new axioms
+    STATUS: 32 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     NOTE: the rational superposition (3/5,4/5) used below is a Pythagorean

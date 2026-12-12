@@ -3,7 +3,7 @@
     Roles:    each concept as process pattern
     Rules:    unification across all 11 process instances
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted (0 own axioms; inherits classic where noted)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -29,7 +29,7 @@
 (*   10. Functional Analysis (ProcessFuncUnified)                            *)
 (*   11. Topology (this file)                                                *)
 (*                                                                           *)
-(*  STATUS: 15 Qed, 0 Admitted                                              *)
+(*  STATUS: 10 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic (inherited from ProcessNoetherian)                       *)
 (* ========================================================================= *)
 

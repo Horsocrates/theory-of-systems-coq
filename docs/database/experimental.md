@@ -2,7 +2,7 @@
 
 _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**12 files / 337 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=6 / s1=4 / s0=0
+**12 files / 340 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=6 / s1=4 / s0=0
 
 ---
 
@@ -73,9 +73,9 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 
 - **Topic.** Rational Bernoulli numbers B0..B8 via the binomial recursion, odd Bernoulli vanish (B3=B5=B7=0), sign pattern, Faulhaber power sums, and negative-argument zeta values zeta(-0..-3).
 - **Role.** Arithmetic engine of the Casimir/zeta-regularization branch (feeds CasimirProcess, ZetaNegative, VacuumEnergy). Self-contained (QArith).
-- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Counts.** Qed 37 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ рациональные числа Бернулли B_n; биномы/факториалы. _Roles:_ B_n как коэффициенты-роли в Фаульхабере и zeta(-n). _Rules:_ биномиальная рекурсия Бернулли; нечётные B=0; zeta_neg n = −B_{n+1}/(n+1). _P4:_ каждое B_n — точное Q-число (Element); расходящиеся степенные суммы — role-limit, регуляризованные через B_n.
+- **E/R/R.** _Elements:_ рациональные числа Бернулли B_n; биномы/факториалы. _Roles:_ B_n как коэффициенты-роли в Фаульхабере и zeta(-n). _Rules:_ биномиальная рекурсия Бернулли; нечётные B=0; zeta_neg n = −B⁺_{n+1}/(n+1), где B⁺₁ = +1/2 (bernoulli_plus); при n ≥ 1 это −B_{n+1}/(n+1). _P4:_ каждое B_n — точное Q-число (Element); расходящиеся степенные суммы — role-limit, регуляризованные через B_n.
 - **Classical counterpart.** Bernoulli numbers, the recursion, Faulhaber power-sum formulas and zeta(-n) = -B_{n+1}/(n+1) are classical; NEW only as an exact rational Coq instance (B0..B8, odd-vanishing, Faulhaber, zeta_neg values).
 - **Tags.** bernoulli, faulhaber, zeta-negative, methods
 
@@ -90,7 +90,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 | `B2_pos/B4_neg/B6_pos` | Theorem | знаковый паттерн |
 | `bernoulli_recursion_1..4` | Theorem | рекурсия Бернулли |
 | `power_sum/power_sum_1_example/faulhaber_1/power_sum_grows_1/_3/qpow_ge_1/power_sum_diverges` | Definition/Theorem | степенные суммы Фаульхабера, расходимость |
-| `zeta_neg/zeta_neg_0/_1/_2/_3` | Definition/Theorem | ★ zeta(-n) через Бернулли |
+| `bernoulli_plus/bernoulli_plus_1/bernoulli_plus_eq/zeta_neg/zeta_neg_0/zeta_neg_ordinary/zeta_neg_1/_2/_3` | Definition/Theorem | ★ zeta(-n) через Бернулли |
 
 **Key lemmas (deep):**
 
@@ -98,7 +98,7 @@ _Generated from `experimental.json` by `generate.ps1` - do not edit by hand; edi
 - **`B_odd_3`** - Нечётные числа Бернулли зануляются (B3=B5=B7=0) — отвечает за тривиальные нули zeta при отрицательных чётных аргументах (см. ZetaNegative). Структурный факт, доказанный над Q. _(odd-vanishing, trivial-zeros)_
 
 **Uniqueness - score 2 (methods).** Числа Бернулли над Q (рекурсия, нечётные=0, Фаульхабер) и zeta(-n)=−B_{n+1}/(n+1) точно — арифметический движок ветви регуляризации.
-> _Caveat:_ Числа Бернулли, Фаульхабер и zeta(-n) — классика анализа; вклад — точная рациональная формализация, не новый результат.
+> _Caveat:_ Числа Бернулли, Фаульхабер и zeta(-n) — классика анализа; вклад — точная рациональная формализация, не новый результат. [05.12.2026, Часть XIII, шаг 3, решение автора 48-а: формула слоя взята с B₁ = +1/2 (bernoulli_plus): zeta_neg k = −B⁺_{k+1}/(k+1); zeta_neg_0 = −1/2 (прежде +1/2 при классическом ζ(0) = −1/2); при k ≥ 1 значения прежние (zeta_neg_ordinary).]
 
 ---
 

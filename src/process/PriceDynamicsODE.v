@@ -2,7 +2,7 @@
     Elements: prices, forcing terms, Lipschitz constants;
     Roles:    Euler step, trajectory computation, stability;
     Rules:    Lipschitz < 1 implies stable dynamics.
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 23 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

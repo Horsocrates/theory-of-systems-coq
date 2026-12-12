@@ -3,7 +3,7 @@
     Roles:    distinction asymmetry → CP → η > 0
     Rules:    η > 0 necessary, requires 3 gen, Jarlskog nonzero
     Status:   Foundation File 17 of 18
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -187,4 +187,4 @@ Proof.
   - exact eta_estimate_small.
 Qed.
 
-Definition baryon_theorem_count := 25%nat.
+Definition baryon_theorem_count := 14%nat.

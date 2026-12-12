@@ -25,26 +25,17 @@
    "assumptions": "все 87 объявлений четырёх файлов главы: Closed under the global context"
   },
   {
-   "line": 33,
-   "theorem": null,
-   "file": "src/process/ProcessODESystem.v",
-   "claim": "Чего глава *не* делает: она не предъявляет $e^t$, $\\sin$, $\\cos$ как завершённые трансцендентности, не доказывает точное сохранение энергии осциллятора и не строит глобальных во времени решений.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Оговорка стоит честно: в четырёх файлах главы нет объявлений sin и cos, нет завершённой экспоненты, нет утверждений о сохранении энергии. Об энергии доказаны два вычисления (sho_energy2, sho_energy_drifts); общий закон явного Эйлера E_{k+1} == (1 + h²)·E_k доказан в пробном файле (sho_energy_step)."
-  },
-  {
-   "line": 36,
+   "line": 209,
    "theorem": "expt_process_is_Cauchy_all",
    "file": "src/process/ProcessODELinearLaws.v",
-   "claim": "Сама $\\varepsilon$-сходимость аксиом не требует: лестница $(1+s/N)^N$ есть процесс Коши при всяком рациональном $s$, а дрейф энергии осциллятора к данному моменту $t$ становится меньше любого $\\varepsilon$ при измельчении сетки; для $\\sin$ и $\\cos$ утверждение о сходимости не записано.",
+   "claim": "1 0 = 2$ (первая стадия $e^1$). Стадия есть траектория Эйлера уравнения $y'=y$ с шагом $t/(N{+}1)$ — `expt_is_euler_method`; лестница есть процесс Коши при всяком рациональном $t$ — `expt_process_is_Cauchy_all` (оба — `ProcessODELinearLaws.v`); при $t \\ge 0$ явный модуль — `expt_modulus` (`ProcessExpLadder.v`), при $t \\le 0$ — `expt_neg_modulus`. В",
    "page_price": "аксиом не требует",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): слова «наследует L3 (как в Главах 8.3–8.4)» сняты — цена названа по компилятору. expt_process_is_Cauchy_all : forall s, is_Cauchy (expt_process s) (ProcessODELinearLaws.v:418) — при всяком рациональном s; для s >= 0 — expt_process_is_Cauchy (ProcessExpLadder.v:565), для s <= 0 — expt_process_neg_is_Cauchy (:392). Closed under the global context. Те же утверждения Глав 8.3–8.4 (iterate_is_cauchy, FixedPoint.v:263; Qpow_vanish, SeriesConvergence.v:164) — Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): слова «наследует L3 (как в Главах 8.3–8.4)» сняты — цена названа по компилятору. expt_process_is_Cauchy_all : forall s, is_Cauchy (expt_process s) (ProcessODELinearLaws.v:418) — при всяком рациональном s; для s >= 0 — expt_process_is_Cauchy (ProcessExpLadder.v:565), для s <= 0 — expt_process_neg_is_Cauchy (:392). Closed under the global context. Те же утверждения Глав 8.3–8.4 (iterate_is_cauchy, FixedPoint.v:263; Qpow_vanish, SeriesConvergence.v:164) — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 44,
+   "line": 41,
    "theorem": "exp_euler",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "Метод Эйлера для него особенно прозрачен: поскольку наклон равен значению, каждый шаг умножает на $(1+h)$, и за $n$ шагов получается $(1+h)^n$.",
@@ -53,7 +44,7 @@
    "note": "exp_euler y0 h n := y0 * Qpow (1 + h) n (ProcessODEExamples.v:76) — замкнутая формула. Что рекурсия общего метода Эйлера с правой частью exp_rhs даёт именно её — exp_euler_is_euler_method (ProcessODELinearLaws.v:150); для локальной рекурсии — euler_yeqy_closed (ProcessExpProcess.v:71)."
   },
   {
-   "line": 46,
+   "line": 43,
    "theorem": "exp_euler_is_gronwall",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "Замечательно, что этот процесс совпадает с однородной итерацией Гронуолла из Главы 8.4: экспоненциальный рост и Гронуолл-оценка — буквально одна и та же рекурсия.",
@@ -62,7 +53,7 @@
    "note": "exp_euler_is_gronwall (:89): forall y0 h n, exp_euler y0 h n == gronwall_iterate 1 0 h y0 n; это gronwall_beta_zero (ProcessGronwall.v:80) при α = 1. Closed under the global context."
   },
   {
-   "line": 50,
+   "line": 47,
    "theorem": "exp1_lower",
    "file": "src/process/ProcessExpProcess.v",
    "claim": "Достигая момента $t=1$ за $N$ шагов размера $1/N$, получаем лестницу $(1+1/N)^N$ — $e$-процесс, разобранный в Главе 8.2: рациональные стадии $2, 9/4, 64/27, …$, ограниченные снизу двойкой для всех $N$ и начинающие классический процесс приближения к $e$ (завершённое $e$ — роль-предел).",
@@ -72,16 +63,16 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 53,
+   "line": 209,
    "theorem": "expt_process",
    "file": "src/process/ProcessExpProcess.v",
-   "claim": "Для произвольного времени аналогично: $e^t$ — роль-предел процесса $(1+t/N)^N$, чьи стадии суть рациональные числа.",
+   "claim": "[^5]: `expt_process` в `ProcessExpProcess.v`: стадия $N$ есть $(1+t/(N{+}1))^{N+1}$; конкретно $\\texttt{expt\\_process} 0 0 = 1$ (значение $e^0$), $\\texttt{expt\\_process} 1 0 = 2$ (первая стадия $e^1$). Стадия есть траектория Эйлера уравнения $y'=y$ с шагом $t/(N{+}1)$ — `expt_is_euler_method`; лестница есть процесс Коши при всяком рациональном $t$ —",
    "page_price": "",
    "verdict": "ok",
-   "note": "expt_process t N := qpow (1 + t / inject_Z (Z.of_nat (S N))) (S N) (ProcessExpProcess.v:51) — стадия (1 + t/(N+1))^(N+1) при рациональном t. «Аналогично» теперь записано теоремами: стадия есть траектория Эйлера (expt_is_euler_method, ProcessODELinearLaws.v:182); лестница — процесс Коши при всяком рациональном t (expt_process_is_Cauchy_all, :418)."
+   "note": "expt_process t N := qpow (1 + t / inject_Z (Z.of_nat (S N))) (S N) (ProcessExpProcess.v:51) — стадия (1 + t/(N+1))^(N+1) при рациональном t. «Аналогично» теперь записано теоремами: стадия есть траектория Эйлера (expt_is_euler_method, ProcessODELinearLaws.v:182); лестница — процесс Коши при всяком рациональном t (expt_process_is_Cauchy_all, :418). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 63,
+   "line": 60,
    "theorem": "linear_euler_step",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "Уравнение $y' = L y$ — общее линейное однородное — ведёт себя как масштабированная экспонента: шаг Эйлера умножает на $(1+Lh)$, и знак $L$ решает судьбу процесса.",
@@ -91,7 +82,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 69,
+   "line": 66,
    "theorem": "decay_euler_monotone",
    "file": "src/process/ProcessODELinearLaws.v",
    "claim": "Здесь множитель шага есть $1 - \\alpha h$, и при $0 \\le 1 - \\alpha h \\le 1$ процесс с неотрицательным началом не растёт, а убывает — ровно случай затухающего Гронуолла из Главы 8.4: $u_{n+1} \\le u_n \\le u_0$; при начале любого знака убывает модуль.",
@@ -101,7 +92,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 83,
+   "line": 80,
    "theorem": "sys_euler",
    "file": "src/process/ProcessODESystem.v",
    "claim": "Векторный шаг Эйлера переносит всё сказанное на пары: состояние $(y, v)$ обновляется покомпонентно, $(y, v) \\mapsto (y + h f_1, v + h f_2)$.",
@@ -110,7 +101,7 @@
    "note": "sys_euler (:40): рекурсия на парах Q * Q с правыми частями f1, f2 : Q -> Q -> Q -> Q и узлами tg h k = k·h. О парах в файле доказаны законы шага и первое уравнение редукции порядка; липшицевость, сжатие и оценка расхождения для систем не записаны."
   },
   {
-   "line": 87,
+   "line": 84,
    "theorem": "order2_euler",
    "file": "src/process/ProcessODESystem.v",
    "claim": "Векторная форма позволяет свести *уравнение высшего порядка* к системе первого: $y'' = g(t, y, y')$ становится парой $y' = v$, $v' = g(t, y, v)$ — введение скорости как самостоятельной роли расширяет пространство состояний и понижает порядок.",
@@ -119,7 +110,7 @@
    "note": "order2_euler g := sys_euler (fun _ _ v => v) g (:51) — случай второго порядка. Что позиция редуцированной системы удовлетворяет разностному уравнению второго порядка, в файле не записано; доказано в пробном файле: y_{k+2} − 2·y_{k+1} + y_k == h²·g(t_k, y_k, v_k) (order2_second_difference)."
   },
   {
-   "line": 90,
+   "line": 87,
    "theorem": "sho_euler",
    "file": "src/process/ProcessODESystem.v",
    "claim": "Классический пример — гармонический осциллятор $y'' = -y$, то есть пара $y' = v$, $v' = -y$.",
@@ -128,7 +119,7 @@
    "note": "sho_euler := order2_euler (fun _ y _ => - y) (:54). Вычисленные стадии — sho_y2 (99/100) и sho_v2 (−1/5): вторая координата отрицательна; о знаке в словах «$(\\cos t, \\sin t)$» — заметки, раздел «Сомнительные места»."
   },
   {
-   "line": 95,
+   "line": 92,
    "theorem": "sho_energy_drifts",
    "file": "src/process/ProcessODESystem.v",
    "claim": "Осциллятор обнажает и *честную* сторону численного метода: явный Эйлер не сохраняет энергию. Величина $E = y^2 + v^2$, классически постоянная, на сетке *дрейфует вверх*: за два шага с $y_0=1, v_0=0, h=1/10$ она вырастает с $1$ до $1{,}0201$.",
@@ -138,7 +129,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 123,
+   "line": 121,
    "theorem": "traj_final",
    "file": "src/process/PriceDynamicsODE.v",
    "claim": "Конкретно: цена $100$ под воздействиями $1, -\\tfrac12, \\tfrac34, -\\tfrac14, \\tfrac12$ проходит стадии $100, 101, \\tfrac{201}{2}, \\tfrac{405}{4}, 101$ и приходит в $\\tfrac{203}{2} = 101{,}5$ — точная рациональная траектория.",
@@ -147,7 +138,7 @@
    "note": "p0_ex = 100, forces_ex = [1; −1/2; 3/4; −1/4; 1/2] (:55–56); traj_final (:79): price_trajectory p0_ex forces_ex == 203#2. Все шесть стадий подтверждены одним вычислением price_history (пробный файл, price_history_ex). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
-   "line": 126,
+   "line": 124,
    "theorem": "lipschitz_check",
    "file": "src/process/PriceDynamicsODE.v",
    "claim": "Файл вводит и проверку устойчивости через липшицев коэффициент — условие того же рода, что $LT<1$ сжатия Пикара (Глава 8.3), прочитанное как признак устойчивой динамики.",
@@ -157,7 +148,7 @@
    "assumptions": ""
   },
   {
-   "line": 152,
+   "line": 150,
    "theorem": "picard_op_contraction",
    "file": "src/process/ProcessPicardOperator.v",
    "claim": "Над ними — гарантии: при липшицевости и $LT<1$ итерация сжимает (Глава 8.3), откуда Коши-сходимость процесса; при одной липшицевости расхождение контролируется по Гронуоллу (Глава 8.4).",
@@ -167,7 +158,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 155,
+   "line": 153,
    "theorem": null,
    "file": null,
    "claim": "Универсальный слой — L1–L5, причём L3 входит лишь там, где роль-предел читается как завершённый объект.",
@@ -177,7 +168,7 @@
    "assumptions": "293 объявления двенадцати файлов: Closed under the global context"
   },
   {
-   "line": 176,
+   "line": 174,
    "theorem": null,
    "file": "src/process/ProcessPicardOperator.v",
    "claim": "*Доказано над ℚ без аксиом*: метод Эйлера и его конкретные траектории; оператор Пикара как сжатие на грид-функциях ($ℚ^{N+1}$, sup-метрика) при $LT<1$ с геометрическим зазором итератов; существование и единственность решения на сетке; пошаговый и геометрический контроль расхождения; неравенство Гронуолла и затухание; экспонента, линейные уравнения, осциллятор и динамика цены как конкретные рациональные процессы; $\\varepsilon$-сходимость итераций и множителей — свойство Коши самих процессов.",
@@ -187,7 +178,7 @@
    "assumptions": "293 объявления двенадцати файлов: Closed under the global context"
   },
   {
-   "line": 182,
+   "line": 180,
    "theorem": null,
    "file": "src/process/ProcessODELinearLaws.v",
    "claim": "*Граница* (L3 / роль-предел): завершённые функции-решения, $e^t$, $\\sin$, $\\cos$ как объекты; глобальное во времени продолжение, blow-up, максимальный интервал.",
@@ -197,16 +188,16 @@
    "assumptions": ""
   },
   {
-   "line": 207,
+   "line": 206,
    "theorem": "exp_rhs",
    "file": "src/process/ProcessODEExamples.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`).",
+   "claim": "[^2]: `exp_rhs`${}= \\lambda y. y$ и `exp_euler` в `ProcessODEExamples.v`: `exp_euler_succ` даёт $y_{n+1}=(1+h)y_n$. `exp_rhs_lipschitz` — константа Липшица $1$. Что общий метод Эйлера с правой частью `exp_rhs` даёт именно `exp_euler` — `exp_euler_is_euler_method` (`ProcessODELinearLaws.v`), 0 аксиом.",
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): названы три новых опорных файла, слова «батч C», «батч A» сняты. Семь файлов есть: src/process/ProcessODEExamples.v (20 Qed), ProcessExpProcess.v (12), ProcessExpLadder.v (44), ProcessODESystem.v (8), ProcessODELinearLaws.v (50), src/process/PriceDynamicsODE.v (23), PriceDynamicsStability.v (32). exp_rhs — Definition (ProcessODEExamples.v:49)."
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): названы три новых опорных файла, слова «батч C», «батч A» сняты. Семь файлов есть: src/process/ProcessODEExamples.v (20 Qed), ProcessExpProcess.v (12), ProcessExpLadder.v (44), ProcessODESystem.v (8), ProcessODELinearLaws.v (50), src/process/PriceDynamicsODE.v (23), PriceDynamicsStability.v (32). exp_rhs — Definition (ProcessODEExamples.v:49). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 207,
+   "line": 205,
    "theorem": null,
    "file": "src/process/ProcessExpProcess.v",
    "claim": "Все — 0 аксиом (`Print Assumptions`).",
@@ -216,7 +207,7 @@
    "assumptions": "все 51 объявление ProcessODELinearLaws.v: Closed under the global context; все 33 объявления PriceDynamicsStability.v: Closed under the global context"
   },
   {
-   "line": 208,
+   "line": 206,
    "theorem": "exp_euler_succ",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "`exp_rhs`${}= \\lambda y. y$ и `exp_euler` в `ProcessODEExamples.v`: `exp_euler_succ` даёт $y_{n+1}=(1+h)y_n$.",
@@ -225,7 +216,7 @@
    "note": "exp_euler_succ (:82): forall y0 h n, exp_euler y0 h (S n) == (1 + h) * exp_euler y0 h n — свойство замкнутой формулы exp_euler. Closed under the global context."
   },
   {
-   "line": 208,
+   "line": 206,
    "theorem": "exp_rhs_lipschitz",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "`exp_rhs_lipschitz` — константа Липшица $1$.",
@@ -234,7 +225,7 @@
    "note": "exp_rhs_lipschitz (:52): is_lipschitz_auto exp_rhs 1, то есть 0 < 1 и |y1 − y2| ≤ 1·|y1 − y2|. Closed under the global context."
   },
   {
-   "line": 209,
+   "line": 207,
    "theorem": "exp_euler_is_gronwall",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "`exp_euler_is_gronwall` в `ProcessODEExamples.v`: `exp_euler y0 h n == gronwall_iterate 1 0 h y0 n`. Экспонента есть Гронуолл с $\\alpha=1$, $\\beta=0$.",
@@ -243,7 +234,7 @@
    "note": "Фрагмент кода в сноске совпадает с утверждением леммы (:89–90) дословно. gronwall_iterate (ProcessGronwall.v:48) — рекурсия u_{n+1} = (1 + α·h)·u_n + β·h."
   },
   {
-   "line": 210,
+   "line": 208,
    "theorem": "exp1_process",
    "file": "src/process/ProcessExpProcess.v",
    "claim": "`exp1_process`, `exp1_is_euler` (тождество «$e$-процесс${}={}$траектория Эйлера для $y'=y$ при $t=1$»), `exp1_lower` ($\\ge 2$ для всех $N$, Бернулли) в `ProcessExpProcess.v`, 0 аксиом.",
@@ -252,7 +243,7 @@
    "note": "exp1_process N := qpow (1 + 1 / inject_Z (Z.of_nat (S N))) (S N) (:47) — стадия (1 + 1/(N+1))^(N+1). Closed under the global context."
   },
   {
-   "line": 210,
+   "line": 208,
    "theorem": "exp1_is_euler",
    "file": "src/process/ProcessExpProcess.v",
    "claim": "`exp1_process`, `exp1_is_euler` (тождество «$e$-процесс${}={}$траектория Эйлера для $y'=y$ при $t=1$»), `exp1_lower` ($\\ge 2$ для всех $N$, Бернулли) в `ProcessExpProcess.v`, 0 аксиом.",
@@ -261,7 +252,7 @@
    "note": "exp1_is_euler (:81): forall N, exp1_process N == euler_yeqy (1 / inject_Z (Z.of_nat (S N))) 1 (S N), где euler_yeqy (:40) — рекурсия y_{k+1} = y_k + h·y_k; опирается на euler_yeqy_closed (:71). Closed under the global context."
   },
   {
-   "line": 211,
+   "line": 209,
    "theorem": "expt_process",
    "file": "src/process/ProcessExpProcess.v",
    "claim": "`expt_process` в `ProcessExpProcess.v`: стадия $N$ есть $(1+t/(N{+}1))^{N+1}$; конкретно $\\texttt{expt\\_process} 0 0 = 1$ (значение $e^0$), $\\texttt{expt\\_process} 1 0 = 2$ (первая стадия $e^1$).",
@@ -270,7 +261,7 @@
    "note": "expt_0_0 (:160): expt_process 0 0 == 1; expt_1_0 (:163): expt_process 1 0 == 2 (равенство Qeq). Closed under the global context."
   },
   {
-   "line": 212,
+   "line": 210,
    "theorem": "decay_rhs",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "`decay_rhs`${}= \\lambda y. -\\alpha y$ и `decay_rhs_lipschitz` (константа $\\alpha$) в `ProcessODEExamples.v`.",
@@ -279,7 +270,7 @@
    "note": "decay_rhs alpha y := - alpha * y (:111). Что метод Эйлера с этой правой частью даёт y0·(1 − α·h)^n, в файле не записано (decay_solution_bounded говорит о gronwall_iterate (- alpha) 0 h y0 n); доказано в пробном файле (decay_euler_closed)."
   },
   {
-   "line": 212,
+   "line": 210,
    "theorem": "decay_rhs_lipschitz",
    "file": "src/process/ProcessODEExamples.v",
    "claim": "`decay_rhs`${}= \\lambda y. -\\alpha y$ и `decay_rhs_lipschitz` (константа $\\alpha$) в `ProcessODEExamples.v`.",
@@ -288,7 +279,7 @@
    "note": "decay_rhs_lipschitz (:114): forall alpha, 0 < alpha -> is_lipschitz_auto (decay_rhs alpha) alpha; условие α > 0 страница называет (стр. 64). Closed under the global context."
   },
   {
-   "line": 213,
+   "line": 211,
    "theorem": "sys_euler_fst_S",
    "file": "src/process/ProcessODESystem.v",
    "claim": "`sys_euler` в `ProcessODESystem.v`: векторный Эйлер для системы $y'=f_1$, $v'=f_2$; законы шага `sys_euler_fst_S`, `sys_euler_snd_S`. 0 аксиом.",
@@ -298,7 +289,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 213,
+   "line": 211,
    "theorem": "sys_euler_snd_S",
    "file": "src/process/ProcessODESystem.v",
    "claim": "`sys_euler` в `ProcessODESystem.v`: векторный Эйлер для системы $y'=f_1$, $v'=f_2$; законы шага `sys_euler_fst_S`, `sys_euler_snd_S`. 0 аксиом.",
@@ -308,7 +299,7 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 214,
+   "line": 212,
    "theorem": "order2_position_step",
    "file": "src/process/ProcessODESystem.v",
    "claim": "`order2_euler` в `ProcessODESystem.v`; `order2_position_step`: в редуцированной системе позиция растёт на $h\\cdot v$, то есть уравнение $y'=v$ выполнено. 0 аксиом.",
@@ -317,7 +308,7 @@
    "note": "order2_position_step (:78): fst (order2_euler g h y0 v0 (S k)) == fst (order2_euler g h y0 v0 k) + h * snd (order2_euler g h y0 v0 k) — развёртывание определения (первая правая часть есть v по построению). Closed under the global context."
   },
   {
-   "line": 215,
+   "line": 213,
    "theorem": "sho_energy2",
    "file": "src/process/ProcessODESystem.v",
    "claim": "`sho_euler` (осциллятор $y''=-y$) в `ProcessODESystem.v`: `sho_energy2` ($E_2 = 10201/10000$) и `sho_energy_drifts` ($1 < E_2$).",
@@ -326,7 +317,7 @@
    "note": "sho_energy2 (:97): y_2·y_2 + v_2·v_2 == 10201 # 10000 при h = 1/10, y0 = 1, v0 = 0 (vm_compute); число совпадает с (1 + 1/100)². Closed under the global context."
   },
   {
-   "line": 216,
+   "line": 214,
    "theorem": "price_step",
    "file": "src/process/PriceDynamicsODE.v",
    "claim": "`price_step`${}= \\lambda p f. p+f$ и `price_trajectory` в `PriceDynamicsODE.v` (`process/`). Это Эйлеров шаг с внешним притоком — частный случай правой части $f(t, p)$.",
@@ -335,7 +326,7 @@
    "note": "price_step p f_val := p + f_val (:15): воздействие от цены не зависит, шаг сетки равен единице. Совпадение с euler_step (fun _ _ => f) t p 1 в файле не записано; доказано в пробном файле (price_step_is_euler_step). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
-   "line": 216,
+   "line": 214,
    "theorem": "price_trajectory",
    "file": "src/process/PriceDynamicsODE.v",
    "claim": "`price_step`${}= \\lambda p f. p+f$ и `price_trajectory` в `PriceDynamicsODE.v` (`process/`). Это Эйлеров шаг с внешним притоком — частный случай правой части $f(t, p)$.",
@@ -344,7 +335,7 @@
    "note": "price_trajectory (:19): рекурсия по списку воздействий, возвращает последнюю цену; промежуточные цены собирает price_history (:26). Каталог src/process/ есть. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
-   "line": 217,
+   "line": 215,
    "theorem": "traj_step1",
    "file": "src/process/PriceDynamicsODE.v",
    "claim": "`traj_final` в `PriceDynamicsODE.v`: `price_trajectory p0_ex forces_ex == 203#2`; промежуточные шаги — `traj_step1`–`traj_step4`. Точная арифметика над ℚ.",
@@ -353,7 +344,7 @@
    "note": "traj_step1 (:67): price_step 100 1 = 101 (равенство Лейбница); traj_step2–traj_step4 (:70–77) — с Qeq. Это вычисления price_step на числах; фрагмент кода в сноске совпадает с утверждением traj_final (:79) дословно. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
-   "line": 217,
+   "line": 215,
    "theorem": "traj_step4",
    "file": "src/process/PriceDynamicsODE.v",
    "claim": "`traj_final` в `PriceDynamicsODE.v`: `price_trajectory p0_ex forces_ex == 203#2`; промежуточные шаги — `traj_step1`–`traj_step4`. Точная арифметика над ℚ.",
@@ -362,14 +353,14 @@
    "note": "traj_step4 (:76): price_step (405#4) (-(1#4)) == 101. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана)."
   },
   {
-   "line": 36,
+   "line": 213,
    "page_price": "аксиом не требует",
    "verdict": "ok",
-   "note": "«Дрейф энергии осциллятора к данному моменту t становится меньше любого ε при измельчении сетки»: sho_energy_drift_vanishes : forall t y0 v0 eps, 0 < eps -> exists N : nat, forall k, (N <= k)%nat -> 0 <= sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) /\\ sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) < eps (ProcessODELinearLaws.v:772). Это утверждение о дрейфе энергии, а не о сохранении её какой-либо схемой. Closed under the global context.",
+   "note": "«Дрейф энергии осциллятора к данному моменту t становится меньше любого ε при измельчении сетки»: sho_energy_drift_vanishes : forall t y0 v0 eps, 0 < eps -> exists N : nat, forall k, (N <= k)%nat -> 0 <= sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) /\\ sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) < eps (ProcessODELinearLaws.v:772). Это утверждение о дрейфе энергии, а не о сохранении её какой-либо схемой. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "sho_energy_drift_vanishes",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Сама $\\varepsilon$-сходимость аксиом не требует: лестница $(1+s/N)^N$ есть процесс Коши при всяком рациональном $s$, а дрейф энергии осциллятора к данному моменту $t$ становится меньше любого $\\varepsilon$ при измельчении сетки; для $\\sin$ и $\\cos$ утверждение о сходимости не записано."
+   "claim": "(`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше $2t^2/n$ от $E_0$ (`sho_energy_at_time_drift`) и становится меньше любого $\\varepsilon$ при измельчении сетки (`sho_energy_drift_vanishes`). Знак скорости: из $(1, 0)$ первый шаг даёт $v_1 = -h$ (`sho_v1`). Все — `ProcessODELinearLaws.v`, 0 аксиом. Сходимость самих пар $(y_{N+1}, v_{N+1})$ с шагом"
   },
   {
    "line": 35,
@@ -381,7 +372,7 @@
    "claim": "Эти объекты — роль-пределы; завершённым объектом ни один из них здесь не предъявлен."
   },
   {
-   "line": 44,
+   "line": 41,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (формализацией; текст фразы не менялся): «за n шагов получается (1+h)^n» — о самом методе Эйлера: exp_euler_is_euler_method : forall t0 y0 h n, euler_method (fun _ y => exp_rhs y) t0 y0 h n == exp_euler y0 h n (ProcessODELinearLaws.v:150); euler_method — общий метод Эйлера (ProcessODE.v:48), exp_euler y0 h n := y0 * Qpow (1 + h) n (ProcessODEExamples.v:76). Локальная рекурсия euler_yeqy — тот же процесс: euler_yeqy_is_exp_euler (:160); e-процесс — exp1_is_exp_euler (:168). Closed under the global context.",
@@ -391,27 +382,27 @@
    "claim": "Метод Эйлера для него особенно прозрачен: поскольку наклон равен значению, каждый шаг умножает на $(1+h)$, и за $n$ шагов получается $(1+h)^n$."
   },
   {
-   "line": 53,
+   "line": 209,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (формализацией; текст фразы не менялся): «e^t — роль-предел процесса (1+t/N)^N»: expt_process_is_Cauchy_all : forall s, is_Cauchy (expt_process s) (ProcessODELinearLaws.v:418) — при всяком рациональном s; для s >= 0 — expt_process_is_Cauchy (ProcessExpLadder.v:565), для s <= 0 — expt_process_neg_is_Cauchy (:392). Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (формализацией; текст фразы не менялся): «e^t — роль-предел процесса (1+t/N)^N»: expt_process_is_Cauchy_all : forall s, is_Cauchy (expt_process s) (ProcessODELinearLaws.v:418) — при всяком рациональном s; для s >= 0 — expt_process_is_Cauchy (ProcessExpLadder.v:565), для s <= 0 — expt_process_neg_is_Cauchy (:392). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "expt_process_is_Cauchy_all",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Для произвольного времени аналогично: $e^t$ — роль-предел процесса $(1+t/N)^N$, чьи стадии суть рациональные числа."
+   "claim": "1 0 = 2$ (первая стадия $e^1$). Стадия есть траектория Эйлера уравнения $y'=y$ с шагом $t/(N{+}1)$ — `expt_is_euler_method`; лестница есть процесс Коши при всяком рациональном $t$ — `expt_process_is_Cauchy_all` (оба — `ProcessODELinearLaws.v`); при $t \\ge 0$ явный модуль — `expt_modulus` (`ProcessExpLadder.v`), при $t \\le 0$ — `expt_neg_modulus`. В"
   },
   {
-   "line": 53,
+   "line": 209,
    "page_price": "",
    "verdict": "ok",
-   "note": "expt_is_euler_method : forall t N, expt_process t N == euler_method (fun _ y => exp_rhs y) 0 1 (t / inject_Z (Z.of_nat (S N))) (S N) (ProcessODELinearLaws.v:182) — стадия N есть траектория общего метода Эйлера уравнения y′ = y от 1 с шагом t/(N+1) за N+1 шаг. Closed under the global context.",
+   "note": "expt_is_euler_method : forall t N, expt_process t N == euler_method (fun _ y => exp_rhs y) 0 1 (t / inject_Z (Z.of_nat (S N))) (S N) (ProcessODELinearLaws.v:182) — стадия N есть траектория общего метода Эйлера уравнения y′ = y от 1 с шагом t/(N+1) за N+1 шаг. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "expt_is_euler_method",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Для произвольного времени аналогично: $e^t$ — роль-предел процесса $(1+t/N)^N$, чьи стадии суть рациональные числа."
+   "claim": "конкретно $\\texttt{expt\\_process} 0 0 = 1$ (значение $e^0$), $\\texttt{expt\\_process} 1 0 = 2$ (первая стадия $e^1$). Стадия есть траектория Эйлера уравнения $y'=y$ с шагом $t/(N{+}1)$ — `expt_is_euler_method`; лестница есть процесс Коши при всяком рациональном $t$ — `expt_process_is_Cauchy_all` (оба — `ProcessODELinearLaws.v`); при $t \\ge 0$ явный модуль — `expt_modulus`"
   },
   {
-   "line": 63,
+   "line": 60,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (формализацией; текст фразы не менялся): «ведёт себя как масштабированная экспонента»: linear_euler_at_time : forall L t y0 k, euler_method (fun _ y => L * y) 0 y0 (t / inject_Z (Z.of_nat (S k))) (S k) == y0 * expt_process (L * t) k (ProcessODELinearLaws.v:234) — n на странице есть k + 1. Closed under the global context.",
@@ -421,7 +412,7 @@
    "claim": "Уравнение $y' = L y$ — общее линейное однородное — ведёт себя как масштабированная экспонента: шаг Эйлера умножает на $(1+Lh)$, и знак $L$ решает судьбу процесса."
   },
   {
-   "line": 64,
+   "line": 61,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): к фразе поставлена сноска 12. «При L > 0 — рост»: linear_euler_growth : forall L t0 y0 h n, 0 < L -> 0 < h -> 0 < y0 -> euler_method (fun _ y => L * y) t0 y0 h n < euler_method (fun _ y => L * y) t0 y0 h (S n) (ProcessODELinearLaws.v:225). Closed under the global context. «При L < 0 — затухание»: траектория есть однородная итерация Гронуолла (linear_euler_gronwall, :203), и при |1 + L·h| <= 1 её модуль не растёт (gronwall_iterate_abs_decay, ProcessGronwallInequality.v:570); при L·h < −2 модуль растёт.",
@@ -431,7 +422,7 @@
    "claim": "При $L > 0$ — рост (множитель больше единицы), при $L < 0$ — затухание.[^12]"
   },
   {
-   "line": 69,
+   "line": 66,
    "page_price": "",
    "verdict": "ok",
    "note": "«При начале любого знака убывает модуль»: decay_euler_abs_monotone : forall alpha t0 y0 h n, Qabs (1 - alpha * h) <= 1 -> Qabs (euler_method (fun _ y => decay_rhs alpha y) t0 y0 h (S n)) <= Qabs (euler_method (fun _ y => decay_rhs alpha y) t0 y0 h n) (ProcessODELinearLaws.v:488) — начало любого знака; сравнение с началом — decay_euler_abs_bounded (:500). Closed under the global context.",
@@ -441,7 +432,7 @@
    "claim": "Здесь множитель шага есть $1 - \\alpha h$, и при $0 \\le 1 - \\alpha h \\le 1$ процесс с неотрицательным началом не растёт, а убывает — ровно случай затухающего Гронуолла из Главы 8.4: $u_{n+1} \\le u_n \\le u_0$; при начале любого знака убывает модуль."
   },
   {
-   "line": 69,
+   "line": 66,
    "page_price": "",
    "verdict": "ok",
    "note": "«Ровно случай затухающего Гронуолла из Главы 8.4»: decay_euler_is_gronwall : forall alpha t0 y0 h n, euler_method (fun _ y => decay_rhs alpha y) t0 y0 h n == gronwall_iterate (- alpha) 0 h y0 n (ProcessODELinearLaws.v:456). Closed under the global context.",
@@ -451,7 +442,7 @@
    "claim": "Здесь множитель шага есть $1 - \\alpha h$, и при $0 \\le 1 - \\alpha h \\le 1$ процесс с неотрицательным началом не растёт, а убывает — ровно случай затухающего Гронуолла из Главы 8.4: $u_{n+1} \\le u_n \\le u_0$; при начале любого знака убывает модуль."
   },
   {
-   "line": 87,
+   "line": 84,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (формализацией; текст фразы не менялся): сведение записано и для второго порядка: order2_second_difference : forall g h y0 v0 k, fst (order2_euler g h y0 v0 (S (S k))) - 2 * fst (order2_euler g h y0 v0 (S k)) + fst (order2_euler g h y0 v0 k) == h * h * g (tg h k) (fst (order2_euler g h y0 v0 k)) (snd (order2_euler g h y0 v0 k)) (ProcessODELinearLaws.v:604). Closed under the global context. В формализации только второй порядок и только пары.",
@@ -461,7 +452,7 @@
    "claim": "Векторная форма позволяет свести *уравнение высшего порядка* к системе первого: $y'' = g(t, y, y')$ становится парой $y' = v$, $v' = g(t, y, v)$ — введение скорости как самостоятельной роли расширяет пространство состояний и понижает порядок."
   },
   {
-   "line": 91,
+   "line": 88,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (вопрос 1 шага 5, вариант 1): «(cos t, sin t)» → «при начале (1, 0) — (cos t, −sin t)». Для пары y′ = v, v′ = −y с y(0) = 1, v(0) = 0 вторая координата есть −sin t. sho_v1 : forall h, snd (sho_euler h 1 0 1) == - h (ProcessODELinearLaws.v:713) — из (y, v) = (1, 0) первый шаг даёт отрицательную скорость; вычисленная стадия sho_v2 (ProcessODESystem.v) — −1/5. Функций sin и cos в формализации нет: теорема говорит о знаке стадии. Closed under the global context.",
@@ -471,27 +462,27 @@
    "claim": "При начале $(y, v) = (1, 0)$ его точное решение — $(\\cos t, -\\sin t)$, и эта траектория — роль-предел векторного Эйлерова процесса;"
   },
   {
-   "line": 102,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (вопрос 2 шага 5, вариант 1): новая фраза в основном тексте. «Каждый шаг умножает энергию на 1 + h²»: sho_energy_step : forall h y0 v0 k, sho_E h y0 v0 (S k) == (1 + h * h) * sho_E h y0 v0 k (ProcessODELinearLaws.v:640); sho_E h y0 v0 n := y_n·y_n + v_n·v_n для sho_euler (:622). Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора) (вопрос 2 шага 5, вариант 1): новая фраза в основном тексте. «Каждый шаг умножает энергию на 1 + h²»: sho_energy_step : forall h y0 v0 k, sho_E h y0 v0 (S k) == (1 + h * h) * sho_E h y0 v0 k (ProcessODELinearLaws.v:640); sho_E h y0 v0 n := y_n·y_n + v_n·v_n для sho_euler (:622). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "sho_energy_step",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Закон дрейфа точен: каждый шаг умножает энергию на $1+h^2$; к данному моменту $t$ дрейф тем меньше, чем мельче сетка."
+   "claim": "`stdlib/OscillatorRational.v`, `stdlib/ComplexOscillator.v`, 49 утверждений, 0 аксиом). Общий закон для явного Эйлера: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше"
   },
   {
-   "line": 102,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
-   "note": "«К данному моменту t дрейф тем меньше, чем мельче сетка»: sho_energy_at_time_drift : forall t y0 v0 k, 2 * (t * t) <= inject_Z (Z.of_nat (S k)) -> sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) <= 2 * (t * t / inject_Z (Z.of_nat (S k))) * (y0 * y0 + v0 * v0) (ProcessODELinearLaws.v:742) — n на странице есть k + 1. Closed under the global context. Исчезновение — sho_energy_drift_vanishes (:772).",
+   "note": "«К данному моменту t дрейф тем меньше, чем мельче сетка»: sho_energy_at_time_drift : forall t y0 v0 k, 2 * (t * t) <= inject_Z (Z.of_nat (S k)) -> sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) <= 2 * (t * t / inject_Z (Z.of_nat (S k))) * (y0 * y0 + v0 * v0) (ProcessODELinearLaws.v:742) — n на странице есть k + 1. Closed under the global context. Исчезновение — sho_energy_drift_vanishes (:772). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "sho_energy_at_time_drift",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Закон дрейфа точен: каждый шаг умножает энергию на $1+h^2$; к данному моменту $t$ дрейф тем меньше, чем мельче сетка."
+   "claim": "$E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше $2t^2/n$ от $E_0$ (`sho_energy_at_time_drift`) и становится меньше любого $\\varepsilon$ при измельчении сетки (`sho_energy_drift_vanishes`). Знак скорости: из $(1, 0)$ первый шаг даёт $v_1 = -h$ (`sho_v1`)."
   },
   {
-   "line": 126,
+   "line": 124,
    "page_price": "",
    "verdict": "ok",
    "note": "lipschitz_check_spec : forall L, lipschitz_check L = true <-> L <= 1 (PriceDynamicsStability.v:118) — нестрогое сравнение; lipschitz_check_at_one (:121): lipschitz_check 1 = true. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -501,7 +492,7 @@
    "claim": "Файл вводит и проверку устойчивости через липшицев коэффициент — условие того же рода, что $LT<1$ сжатия Пикара (Глава 8.3), прочитанное как признак устойчивой динамики."
   },
   {
-   "line": 128,
+   "line": 126,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_traj_shift : forall forces p q, price_trajectory p forces - price_trajectory q forces == p - q (PriceDynamicsStability.v:96) — коэффициент шага p |-> p + f по цене равен единице, сжатия нет. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -511,7 +502,7 @@
    "claim": "У самой динамики $p_{n+1} = p_n + f_n$ коэффициент равен единице: две траектории под одними воздействиями сохраняют расстояние."
   },
   {
-   "line": 130,
+   "line": 128,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. «Коэффициент шага равен $\\lvert 1-\\alpha\\rvert$»: mr_step_lipschitz : forall p q target alpha, Qabs ((p + mean_reverting_force p target alpha) - (q + mean_reverting_force q target alpha)) == Qabs (1 - alpha) * Qabs (p - q) (PriceDynamicsStability.v:195) — равенство: коэффициент шага есть в точности |1 − alpha|. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -521,7 +512,7 @@
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
   {
-   "line": 130,
+   "line": 128,
    "page_price": "",
    "verdict": "ok",
    "note": "«Если он не больше единицы, отклонение от цели не растёт»: mr_stable : forall p0 target alpha n, Qabs (1 - alpha) <= 1 -> Qabs (mr_trajectory p0 target alpha n - target) <= Qabs (p0 - target) (PriceDynamicsStability.v:236); от шага к шагу — mr_stable_monotone (:244). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -531,7 +522,7 @@
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
   {
-   "line": 130,
+   "line": 128,
    "page_price": "",
    "verdict": "ok",
    "note": "«Если меньше — становится меньше любого ε»: mr_converges : forall p0 target alpha, Qabs (1 - alpha) < 1 -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (mr_trajectory p0 target alpha n - target) < eps (PriceDynamicsStability.v:265). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -541,7 +532,7 @@
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
   {
-   "line": 130,
+   "line": 128,
    "page_price": "",
    "verdict": "ok",
    "note": "«Если больше — растёт»: mr_unstable_grows : forall p0 target alpha n, 1 < Qabs (1 - alpha) -> ~ p0 == target -> Qabs (mr_trajectory p0 target alpha n - target) < Qabs (mr_trajectory p0 target alpha (S n) - target) (PriceDynamicsStability.v:328). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -551,7 +542,7 @@
    "claim": "Содержательна проверка для динамики возврата к среднему $p_{n+1} = p_n + \\alpha(\\bar p - p_n)$: коэффициент шага равен $\\lvert 1-\\alpha\\rvert$; если он не больше единицы, отклонение от цели $\\bar p$ не растёт, если меньше — становится меньше любого $\\varepsilon$, если больше — растёт.[^13]"
   },
   {
-   "line": 152,
+   "line": 150,
    "page_price": "",
    "verdict": "ok",
    "note": "«Откуда Коши-сходимость процесса»: picard_iter_sup_cauchy (ProcessPicardGridSolution.v:611): при L·T < 1 итерации Пикара на сетке — процесс Коши в sup-норме. Closed under the global context.",
@@ -561,7 +552,7 @@
    "claim": "Над ними — гарантии: при липшицевости и $LT<1$ итерация сжимает (Глава 8.3), откуда Коши-сходимость процесса; при одной липшицевости расхождение контролируется по Гронуоллу (Глава 8.4)."
   },
   {
-   "line": 152,
+   "line": 150,
    "page_price": "",
    "verdict": "ok",
    "note": "«При одной липшицевости расхождение контролируется по Гронуоллу»: euler_divergence_gronwall (ProcessGronwallInequality.v:227): Qabs (euler f h y0 n - euler f h z0 n) <= gronwall_iterate L 0 h (Qabs (y0 - z0)) n; посылки — 0 <= L, липшицевость f по y, 0 <= h. Closed under the global context.",
@@ -571,7 +562,7 @@
    "claim": "Над ними — гарантии: при липшицевости и $LT<1$ итерация сжимает (Глава 8.3), откуда Коши-сходимость процесса; при одной липшицевости расхождение контролируется по Гронуоллу (Глава 8.4)."
   },
   {
-   "line": 176,
+   "line": 174,
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "«$\\varepsilon$-сходимость итераций — свойство Коши самих процессов»: picard_iter_sup_cauchy (ProcessPicardGridSolution.v:611): при L·T < 1 итерации Пикара на сетке — процесс Коши в sup-норме. Closed under the global context.",
@@ -581,7 +572,7 @@
    "claim": "*Доказано над ℚ без аксиом*: метод Эйлера и его конкретные траектории; оператор Пикара как сжатие на грид-функциях ($ℚ^{N+1}$, sup-метрика) при $LT<1$ с геометрическим зазором итератов; существование и единственность решения на сетке; пошаговый и геометрический контроль расхождения; неравенство Гронуолла и затухание; экспонента, линейные уравнения, осциллятор и динамика цены как конкретные рациональные процессы; $\\varepsilon$-сходимость итераций и множителей — свойство Коши самих процессов."
   },
   {
-   "line": 176,
+   "line": 174,
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "«$\\varepsilon$-сходимость множителей — свойство Коши самих процессов»: expt_process_is_Cauchy_all : forall s, is_Cauchy (expt_process s) (ProcessODELinearLaws.v:418) — при всяком рациональном s; для s >= 0 — expt_process_is_Cauchy (ProcessExpLadder.v:565), для s <= 0 — expt_process_neg_is_Cauchy (:392). Closed under the global context.",
@@ -591,7 +582,7 @@
    "claim": "*Доказано над ℚ без аксиом*: метод Эйлера и его конкретные траектории; оператор Пикара как сжатие на грид-функциях ($ℚ^{N+1}$, sup-метрика) при $LT<1$ с геометрическим зазором итератов; существование и единственность решения на сетке; пошаговый и геометрический контроль расхождения; неравенство Гронуолла и затухание; экспонента, линейные уравнения, осциллятор и динамика цены как конкретные рациональные процессы; $\\varepsilon$-сходимость итераций и множителей — свойство Коши самих процессов."
   },
   {
-   "line": 176,
+   "line": 174,
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "«Существование и единственность решения на сетке»: picard_fixed_exists (ProcessPicardGridSolution.v:243) и picard_unique_any_rate (:330) — без условия на L·T; при L·T < 1 через конечный максимум — picard_unique (ProcessPicardOperator.v:183). Closed under the global context.",
@@ -601,7 +592,7 @@
    "claim": "*Доказано над ℚ без аксиом*: метод Эйлера и его конкретные траектории; оператор Пикара как сжатие на грид-функциях ($ℚ^{N+1}$, sup-метрика) при $LT<1$ с геометрическим зазором итератов; существование и единственность решения на сетке; пошаговый и геометрический контроль расхождения; неравенство Гронуолла и затухание; экспонента, линейные уравнения, осциллятор и динамика цены как конкретные рациональные процессы; $\\varepsilon$-сходимость итераций и множителей — свойство Коши самих процессов."
   },
   {
-   "line": 176,
+   "line": 174,
    "page_price": "без аксиом",
    "verdict": "ok",
    "note": "«Неравенство Гронуолла»: gronwall_inequality (ProcessGronwallInequality.v:104) — для произвольной последовательности под рекуррентной оценкой при неотрицательном множителе. Closed under the global context.",
@@ -611,36 +602,36 @@
    "claim": "*Доказано над ℚ без аксиом*: метод Эйлера и его конкретные траектории; оператор Пикара как сжатие на грид-функциях ($ℚ^{N+1}$, sup-метрика) при $LT<1$ с геометрическим зазором итератов; существование и единственность решения на сетке; пошаговый и геометрический контроль расхождения; неравенство Гронуолла и затухание; экспонента, линейные уравнения, осциллятор и динамика цены как конкретные рациональные процессы; $\\varepsilon$-сходимость итераций и множителей — свойство Коши самих процессов."
   },
   {
-   "line": 207,
+   "line": 205,
    "page_price": "",
    "verdict": "ok",
-   "note": "Файл src/process/ProcessExpLadder.v (шаг 1 Части VIII): 44 Qed; рост — expt_monotone (:396), ограниченность — expt_bounded (:519), свойство Коши — expt_process_is_Cauchy (:565), exp1_is_Cauchy (:729).",
+   "note": "Файл src/process/ProcessExpLadder.v (шаг 1 Части VIII): 44 Qed; рост — expt_monotone (:396), ограниченность — expt_bounded (:519), свойство Коши — expt_process_is_Cauchy (:565), exp1_is_Cauchy (:729). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
    "theorem": null,
    "file": "src/process/ProcessExpLadder.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`)."
+   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `Pr"
   },
   {
-   "line": 207,
+   "line": 205,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новый опорный файл. src/process/ProcessODELinearLaws.v: 50 Qed и одно определение (sho_E); строк Axiom, Parameter, Admitted нет.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новый опорный файл. src/process/ProcessODELinearLaws.v: 50 Qed и одно определение (sho_E); строк Axiom, Parameter, Admitted нет. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
    "theorem": null,
    "file": "src/process/ProcessODELinearLaws.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`).",
+   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `Pr",
    "assumptions": "все 51 объявление ProcessODELinearLaws.v: Closed under the global context"
   },
   {
-   "line": 207,
+   "line": 205,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новый опорный файл. src/process/PriceDynamicsStability.v: 32 Qed и одно определение (mr_map); строк Axiom, Parameter, Admitted нет. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новый опорный файл. src/process/PriceDynamicsStability.v: 32 Qed и одно определение (mr_map); строк Axiom, Parameter, Admitted нет. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
    "theorem": null,
    "file": "src/process/PriceDynamicsStability.v",
-   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `PriceDynamicsODE.v` и `PriceDynamicsStability.v` (динамика цены и её устойчивость, каталог `process/`).",
+   "claim": "Опорные файлы — `ProcessODEExamples.v` (экспонента `exp_rhs`, затухание `decay_rhs`, линейное), `ProcessExpProcess.v` ($e$-процесс), `ProcessExpLadder.v` (лестница $(1+s/N)^N$: рост, ограниченность, свойство Коши), `ProcessODESystem.v` (системы и осциллятор), `ProcessODELinearLaws.v` (траектории за $n$ шагов, затухание, закон энергии осциллятора), `Pr",
    "assumptions": "все 33 объявления PriceDynamicsStability.v: Closed under the global context"
   },
   {
-   "line": 208,
+   "line": 206,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. exp_euler_is_euler_method : forall t0 y0 h n, euler_method (fun _ y => exp_rhs y) t0 y0 h n == exp_euler y0 h n (ProcessODELinearLaws.v:150); euler_method — общий метод Эйлера (ProcessODE.v:48), exp_euler y0 h n := y0 * Qpow (1 + h) n (ProcessODEExamples.v:76). Локальная рекурсия euler_yeqy — тот же процесс: euler_yeqy_is_exp_euler (:160); e-процесс — exp1_is_exp_euler (:168). Closed under the global context.",
@@ -650,7 +641,7 @@
    "claim": "Что общий метод Эйлера с правой частью `exp_rhs` даёт именно `exp_euler` — `exp_euler_is_euler_method` (`ProcessODELinearLaws.v`), 0 аксиом."
   },
   {
-   "line": 210,
+   "line": 208,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. exp1_increasing : forall N, exp1_process N < exp1_process (S N) (ProcessExpLadder.v:657); exp1_upper : forall N, exp1_process N < 3 (:601); вместе с нижней границей — exp1_ladder (:669). Closed under the global context.",
@@ -660,7 +651,7 @@
    "claim": "Что стадии растут, лежат ниже тройки и образуют процесс Коши с явным модулем — `exp1_increasing`, `exp1_upper`, `exp1_is_Cauchy`, `exp1_modulus` в `ProcessExpLadder.v`, 0 аксиом."
   },
   {
-   "line": 210,
+   "line": 208,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "exp1_increasing : forall N, exp1_process N < exp1_process (S N) (ProcessExpLadder.v:657); exp1_upper : forall N, exp1_process N < 3 (:601); вместе с нижней границей — exp1_ladder (:669). Closed under the global context.",
@@ -670,7 +661,7 @@
    "claim": "Что стадии растут, лежат ниже тройки и образуют процесс Коши с явным модулем — `exp1_increasing`, `exp1_upper`, `exp1_is_Cauchy`, `exp1_modulus` в `ProcessExpLadder.v`, 0 аксиом."
   },
   {
-   "line": 210,
+   "line": 208,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "exp1_is_Cauchy : is_Cauchy exp1_process (ProcessExpLadder.v:729); exp1_modulus : forall N0 m n, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (exp1_process m - exp1_process n) < 3 / inject_Z (Z.of_nat (S N0)) (:699). Closed under the global context.",
@@ -680,7 +671,7 @@
    "claim": "Что стадии растут, лежат ниже тройки и образуют процесс Коши с явным модулем — `exp1_increasing`, `exp1_upper`, `exp1_is_Cauchy`, `exp1_modulus` в `ProcessExpLadder.v`, 0 аксиом."
   },
   {
-   "line": 210,
+   "line": 208,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "exp1_is_Cauchy : is_Cauchy exp1_process (ProcessExpLadder.v:729); exp1_modulus : forall N0 m n, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (exp1_process m - exp1_process n) < 3 / inject_Z (Z.of_nat (S N0)) (:699). Closed under the global context.",
@@ -690,7 +681,7 @@
    "claim": "Что стадии растут, лежат ниже тройки и образуют процесс Коши с явным модулем — `exp1_increasing`, `exp1_upper`, `exp1_is_Cauchy`, `exp1_modulus` в `ProcessExpLadder.v`, 0 аксиом."
   },
   {
-   "line": 211,
+   "line": 209,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. expt_is_euler_method : forall t N, expt_process t N == euler_method (fun _ y => exp_rhs y) 0 1 (t / inject_Z (Z.of_nat (S N))) (S N) (ProcessODELinearLaws.v:182) — стадия N есть траектория общего метода Эйлера уравнения y′ = y от 1 с шагом t/(N+1) за N+1 шаг. Closed under the global context.",
@@ -700,7 +691,7 @@
    "claim": "Стадия есть траектория Эйлера уравнения $y'=y$ с шагом $t/(N{+}1)$ — `expt_is_euler_method`; лестница есть процесс Коши при всяком рациональном $t$ — `expt_process_is_Cauchy_all` (оба — `ProcessODELinearLaws.v`);"
   },
   {
-   "line": 211,
+   "line": 209,
    "page_price": "",
    "verdict": "ok",
    "note": "expt_process_is_Cauchy_all : forall s, is_Cauchy (expt_process s) (ProcessODELinearLaws.v:418) — при всяком рациональном s; для s >= 0 — expt_process_is_Cauchy (ProcessExpLadder.v:565), для s <= 0 — expt_process_neg_is_Cauchy (:392). Closed under the global context.",
@@ -710,27 +701,27 @@
    "claim": "Стадия есть траектория Эйлера уравнения $y'=y$ с шагом $t/(N{+}1)$ — `expt_is_euler_method`; лестница есть процесс Коши при всяком рациональном $t$ — `expt_process_is_Cauchy_all` (оба — `ProcessODELinearLaws.v`);"
   },
   {
-   "line": 211,
+   "line": 209,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "expt_modulus (ProcessExpLadder.v:538): при 0 <= s < k0 + 1 и n >= k0 выполнено expt_process s m − expt_process s n <= B·s²/(n + 1), B = (1 − s/(k0+1))^(−(k0+1)). Closed under the global context.",
+   "note": "expt_modulus (ProcessExpLadder.v:538): при 0 <= s < k0 + 1 и n >= k0 выполнено expt_process s m − expt_process s n <= B·s²/(n + 1), B = (1 − s/(k0+1))^(−(k0+1)). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "expt_modulus",
    "file": "src/process/ProcessExpLadder.v",
    "assumptions": "Closed under the global context",
-   "claim": "при $t \\ge 0$ явный модуль — `expt_modulus` (`ProcessExpLadder.v`), при $t \\le 0$ — `expt_neg_modulus`. 0 аксиом."
+   "claim": "$t/(N{+}1)$ — `expt_is_euler_method`; лестница есть процесс Коши при всяком рациональном $t$ — `expt_process_is_Cauchy_all` (оба — `ProcessODELinearLaws.v`); при $t \\ge 0$ явный модуль — `expt_modulus` (`ProcessExpLadder.v`), при $t \\le 0$ — `expt_neg_modulus`. В `ProcessEulerCayleyUnification.v` (62 Qed, **0 аксиом**) снята зависимость от `classic` со сходимости ряда"
   },
   {
-   "line": 211,
+   "line": 209,
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "expt_neg_modulus : forall a k0, 0 <= a -> a < inject_Z (Z.of_nat (S k0)) -> forall N m n, (k0 <= N)%nat -> (N <= m)%nat -> (N <= n)%nat -> Qabs (expt_process (- a) m - expt_process (- a) n) <= 2 * (1 / qpow (1 - a / inject_Z (Z.of_nat (S k0))) (S k0)) * (a * a / inject_Z (Z.of_nat (S N))) (ProcessODELinearLaws.v:336); опора — (1 − a/n)^n (1 + a/n)^n = (1 − a²/n²)^n (expt_neg_times_pos, :251). Closed under the global context.",
+   "note": "expt_neg_modulus : forall a k0, 0 <= a -> a < inject_Z (Z.of_nat (S k0)) -> forall N m n, (k0 <= N)%nat -> (N <= m)%nat -> (N <= n)%nat -> Qabs (expt_process (- a) m - expt_process (- a) n) <= 2 * (1 / qpow (1 - a / inject_Z (Z.of_nat (S k0))) (S k0)) * (a * a / inject_Z (Z.of_nat (S N))) (ProcessODELinearLaws.v:336); опора — (1 − a/n)^n (1 + a/n)^n = (1 − a²/n²)^n (expt_neg_times_pos, :251). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "expt_neg_modulus",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "при $t \\ge 0$ явный модуль — `expt_modulus` (`ProcessExpLadder.v`), при $t \\le 0$ — `expt_neg_modulus`. 0 аксиом."
+   "claim": "Коши при всяком рациональном $t$ — `expt_process_is_Cauchy_all` (оба — `ProcessODELinearLaws.v`); при $t \\ge 0$ явный модуль — `expt_modulus` (`ProcessExpLadder.v`), при $t \\le 0$ — `expt_neg_modulus`. В `ProcessEulerCayleyUnification.v` (62 Qed, **0 аксиом**) снята зависимость от `classic` со сходимости ряда Тейлора и его теоремы сложения (`exp_series_is_Cauchy_0ax`,"
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. decay_euler_closed : forall alpha t0 y0 h n, euler_method (fun _ y => decay_rhs alpha y) t0 y0 h n == y0 * Qpow (1 - alpha * h) n (ProcessODELinearLaws.v:446); она же итерация Гронуолла с темпом −alpha — decay_euler_is_gronwall (:456). Closed under the global context.",
@@ -740,7 +731,7 @@
    "claim": "Метод Эйлера с этой правой частью даёт $y_0(1-\\alpha h)^n$ — `decay_euler_closed`; убывание от шага к шагу при $0 \\le 1-\\alpha h \\le 1$ и $y_0 \\ge 0$ — `decay_euler_monotone`; при начале любого знака и $\\lvert 1-\\alpha h\\rvert \\le 1$ убывает модуль — `decay_euler_abs_monotone`; при $\\lvert 1-\\alpha h\\rvert < 1$ траектория стремится к нулю — `decay_euler_vanishes`."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "",
    "verdict": "ok",
    "note": "decay_euler_monotone : forall alpha t0 y0 h n, 0 <= 1 - alpha * h -> 1 - alpha * h <= 1 -> 0 <= y0 -> euler_method (fun _ y => decay_rhs alpha y) t0 y0 h (S n) <= euler_method (fun _ y => decay_rhs alpha y) t0 y0 h n (ProcessODELinearLaws.v:466); сравнение с началом — decay_euler_bounded (:477). Closed under the global context.",
@@ -750,7 +741,7 @@
    "claim": "Метод Эйлера с этой правой частью даёт $y_0(1-\\alpha h)^n$ — `decay_euler_closed`; убывание от шага к шагу при $0 \\le 1-\\alpha h \\le 1$ и $y_0 \\ge 0$ — `decay_euler_monotone`; при начале любого знака и $\\lvert 1-\\alpha h\\rvert \\le 1$ убывает модуль — `decay_euler_abs_monotone`; при $\\lvert 1-\\alpha h\\rvert < 1$ траектория стремится к нулю — `decay_euler_vanishes`."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "",
    "verdict": "ok",
    "note": "decay_euler_abs_monotone : forall alpha t0 y0 h n, Qabs (1 - alpha * h) <= 1 -> Qabs (euler_method (fun _ y => decay_rhs alpha y) t0 y0 h (S n)) <= Qabs (euler_method (fun _ y => decay_rhs alpha y) t0 y0 h n) (ProcessODELinearLaws.v:488) — начало любого знака; сравнение с началом — decay_euler_abs_bounded (:500). Closed under the global context.",
@@ -760,7 +751,7 @@
    "claim": "Метод Эйлера с этой правой частью даёт $y_0(1-\\alpha h)^n$ — `decay_euler_closed`; убывание от шага к шагу при $0 \\le 1-\\alpha h \\le 1$ и $y_0 \\ge 0$ — `decay_euler_monotone`; при начале любого знака и $\\lvert 1-\\alpha h\\rvert \\le 1$ убывает модуль — `decay_euler_abs_monotone`; при $\\lvert 1-\\alpha h\\rvert < 1$ траектория стремится к нулю — `decay_euler_vanishes`."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "",
    "verdict": "ok",
    "note": "decay_euler_vanishes : forall alpha t0 y0 h, Qabs (1 - alpha * h) < 1 -> forall eps, 0 < eps -> exists N : nat, forall n, (N <= n)%nat -> Qabs (euler_method (fun _ y => decay_rhs alpha y) t0 y0 h n) < eps (ProcessODELinearLaws.v:512). Closed under the global context.",
@@ -770,7 +761,7 @@
    "claim": "Метод Эйлера с этой правой частью даёт $y_0(1-\\alpha h)^n$ — `decay_euler_closed`; убывание от шага к шагу при $0 \\le 1-\\alpha h \\le 1$ и $y_0 \\ge 0$ — `decay_euler_monotone`; при начале любого знака и $\\lvert 1-\\alpha h\\rvert \\le 1$ убывает модуль — `decay_euler_abs_monotone`; при $\\lvert 1-\\alpha h\\rvert < 1$ траектория стремится к нулю — `decay_euler_vanishes`."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "decay_euler_at_time : forall alpha t y0 k, euler_method (fun _ y => decay_rhs alpha y) 0 y0 (t / inject_Z (Z.of_nat (S k))) (S k) == y0 * expt_process (- (alpha * t)) k (ProcessODELinearLaws.v:525); границы стадии — decay_euler_at_time_bounds (:550). Closed under the global context.",
@@ -780,7 +771,7 @@
    "claim": "В момент $t$ за $n$ шагов — стадия $y_0(1-\\alpha t/n)^n$ (`decay_euler_at_time`), и эти стадии образуют процесс Коши (`decay_euler_at_time_is_Cauchy`). Все — `ProcessODELinearLaws.v`, 0 аксиом."
   },
   {
-   "line": 212,
+   "line": 210,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "decay_euler_at_time_is_Cauchy : forall alpha t y0, is_Cauchy (fun k => euler_method (fun _ y => decay_rhs alpha y) 0 y0 (t / inject_Z (Z.of_nat (S k))) (S k)) (ProcessODELinearLaws.v:538). Closed under the global context.",
@@ -790,7 +781,7 @@
    "claim": "В момент $t$ за $n$ шагов — стадия $y_0(1-\\alpha t/n)^n$ (`decay_euler_at_time`), и эти стадии образуют процесс Коши (`decay_euler_at_time_is_Cauchy`). Все — `ProcessODELinearLaws.v`, 0 аксиом."
   },
   {
-   "line": 213,
+   "line": 211,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. Статус честный: в ProcessODESystem.v и ProcessODELinearLaws.v о парах записаны законы шага, первое уравнение редукции порядка, разностное уравнение второго порядка и закон энергии осциллятора; липшицевости, сжатия и оценки расхождения для систем нет.",
@@ -799,7 +790,7 @@
    "claim": "Липшицевость, сжатие и оценка расхождения для систем в формализации не записаны."
   },
   {
-   "line": 214,
+   "line": 212,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. order2_second_difference : forall g h y0 v0 k, fst (order2_euler g h y0 v0 (S (S k))) - 2 * fst (order2_euler g h y0 v0 (S k)) + fst (order2_euler g h y0 v0 k) == h * h * g (tg h k) (fst (order2_euler g h y0 v0 k)) (snd (order2_euler g h y0 v0 k)) (ProcessODELinearLaws.v:604). Closed under the global context.",
@@ -809,37 +800,37 @@
    "claim": "Что позиция удовлетворяет разностному уравнению второго порядка $y_{k+2} - 2y_{k+1} + y_k = h^2 g(t_k, y_k, v_k)$ — `order2_second_difference` (`ProcessODELinearLaws.v`), 0 аксиом."
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. sho_energy_step : forall h y0 v0 k, sho_E h y0 v0 (S k) == (1 + h * h) * sho_E h y0 v0 k (ProcessODELinearLaws.v:640); sho_E h y0 v0 n := y_n·y_n + v_n·v_n для sho_euler (:622). Closed under the global context.",
+   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. sho_energy_step : forall h y0 v0 k, sho_E h y0 v0 (S k) == (1 + h * h) * sho_E h y0 v0 k (ProcessODELinearLaws.v:640); sho_E h y0 v0 n := y_n·y_n + v_n·v_n для sho_euler (:622). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "sho_energy_step",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Общий закон: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`)."
+   "claim": "`stdlib/OscillatorRational.v`, `stdlib/ComplexOscillator.v`, 49 утверждений, 0 аксиом). Общий закон для явного Эйлера: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше"
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
-   "note": "sho_energy_closed : forall h y0 v0 n, sho_E h y0 v0 n == Qpow (1 + h * h) n * sho_E h y0 v0 0 (ProcessODELinearLaws.v:647); число главы 10201/10000 = (1 + 1/100)² — sho_energy2_from_law (:707). Closed under the global context.",
+   "note": "sho_energy_closed : forall h y0 v0 n, sho_E h y0 v0 n == Qpow (1 + h * h) n * sho_E h y0 v0 0 (ProcessODELinearLaws.v:647); число главы 10201/10000 = (1 + 1/100)² — sho_energy2_from_law (:707). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "sho_energy_closed",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Общий закон: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`)."
+   "claim": "49 утверждений, 0 аксиом). Общий закон для явного Эйлера: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше $2t^2/n$ от $E_0$ (`sho_energy_at_time_drift`)"
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
-   "note": "sho_energy_strict : forall h y0 v0 k, ~ h == 0 -> 0 < sho_E h y0 v0 0 -> sho_E h y0 v0 k < sho_E h y0 v0 (S k) (ProcessODELinearLaws.v:689); нестрогий рост при любом шаге — sho_energy_nondecreasing (:667). Closed under the global context.",
+   "note": "sho_energy_strict : forall h y0 v0 k, ~ h == 0 -> 0 < sho_E h y0 v0 0 -> sho_E h y0 v0 k < sho_E h y0 v0 (S k) (ProcessODELinearLaws.v:689); нестрогий рост при любом шаге — sho_energy_nondecreasing (:667). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "sho_energy_strict",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "Общий закон: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`)."
+   "claim": "Эйлера: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше $2t^2/n$ от $E_0$ (`sho_energy_at_time_drift`) и становится меньше любого $\\varepsilon$ при измельчении сетки"
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
    "note": "sho_energy_at_time_drift : forall t y0 v0 k, 2 * (t * t) <= inject_Z (Z.of_nat (S k)) -> sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) <= 2 * (t * t / inject_Z (Z.of_nat (S k))) * (y0 * y0 + v0 * v0) (ProcessODELinearLaws.v:742) — n на странице есть k + 1. Closed under the global context.",
@@ -849,7 +840,7 @@
    "claim": "К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше $2t^2/n$ от $E_0$ (`sho_energy_at_time_drift`) и становится меньше любого $\\varepsilon$ при измельчении сетки (`sho_energy_drift_vanishes`)."
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "",
    "verdict": "ok",
    "note": "sho_energy_drift_vanishes : forall t y0 v0 eps, 0 < eps -> exists N : nat, forall k, (N <= k)%nat -> 0 <= sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) /\\ sho_E (t / inject_Z (Z.of_nat (S k))) y0 v0 (S k) - (y0 * y0 + v0 * v0) < eps (ProcessODELinearLaws.v:772). Это утверждение о дрейфе энергии, а не о сохранении её какой-либо схемой. Closed under the global context.",
@@ -859,7 +850,7 @@
    "claim": "К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше $2t^2/n$ от $E_0$ (`sho_energy_at_time_drift`) и становится меньше любого $\\varepsilon$ при измельчении сетки (`sho_energy_drift_vanishes`)."
   },
   {
-   "line": 215,
+   "line": 213,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "sho_v1 : forall h, snd (sho_euler h 1 0 1) == - h (ProcessODELinearLaws.v:713) — из (y, v) = (1, 0) первый шаг даёт отрицательную скорость; вычисленная стадия sho_v2 (ProcessODESystem.v) — −1/5. Функций sin и cos в формализации нет: теорема говорит о знаке стадии. Closed under the global context.",
@@ -869,16 +860,7 @@
    "claim": "Знак скорости: из $(1, 0)$ первый шаг даёт $v_1 = -h$ (`sho_v1`). Все — `ProcessODELinearLaws.v`, 0 аксиом."
   },
   {
-   "line": 215,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза, горизонт назван. Статус честный: Чисел e^t, e^{−alpha t} и функций sin, cos как завершённых объектов в файлах главы нет (шапки ProcessODELinearLaws.v и ProcessExpLadder.v, раздел «NOT claimed»); сходимость векторного процесса осциллятора к траектории не записана.",
-   "theorem": null,
-   "file": "src/process/ProcessODELinearLaws.v",
-   "claim": "Сходимость самих пар $(y_n, v_n)$ к траектории не записана."
-  },
-  {
-   "line": 216,
+   "line": 214,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_step_is_euler_step : forall p f t, price_step p f == euler_step (fun _ _ => f) t p 1 (PriceDynamicsStability.v:110) — шаг Эйлера с шагом сетки 1 и правой частью, не зависящей от цены. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -888,7 +870,7 @@
    "claim": "Совпадение с шагом Эйлера — `price_step_is_euler_step`; траектория есть начальная цена плюс сумма воздействий — `price_trajectory_sum` (оба — `PriceDynamicsStability.v`), 0 аксиом."
   },
   {
-   "line": 216,
+   "line": 214,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "price_trajectory_sum : forall forces p, price_trajectory p forces == p + fold_right Qplus 0 forces (PriceDynamicsStability.v:86). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -898,7 +880,7 @@
    "claim": "Совпадение с шагом Эйлера — `price_step_is_euler_step`; траектория есть начальная цена плюс сумма воздействий — `price_trajectory_sum` (оба — `PriceDynamicsStability.v`), 0 аксиом."
   },
   {
-   "line": 217,
+   "line": 215,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая фраза. price_history_ex : map Qred (price_history p0_ex forces_ex) = [100; 101; 201 # 2; 405 # 4; 101; 203 # 2] (PriceDynamicsStability.v:103). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -908,7 +890,7 @@
    "claim": "Все шесть стадий одним утверждением — `price_history_ex` (`PriceDynamicsStability.v`)."
   },
   {
-   "line": 218,
+   "line": 216,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая сноска. linear_euler_step (ProcessODEExamples.v:216): euler_step (fun _ y => L * y) t y h == (1 + L * h) * y. Closed under the global context.",
@@ -918,7 +900,7 @@
    "claim": "`linear_euler_step` в `ProcessODEExamples.v` — один шаг: $y \\mapsto (1+Lh)y$. Траектория за $n$ шагов есть $y_0(1+Lh)^n$ (`linear_euler_closed`), она же однородная итерация Гронуолла (`linear_euler_gronwall`); при $L>0$, $h>0$, $y_0>0$ она строго растёт (`linear_euler_growth`)."
   },
   {
-   "line": 218,
+   "line": 216,
    "page_price": "",
    "verdict": "ok",
    "note": "linear_euler_closed : forall L t0 y0 h n, euler_method (fun _ y => L * y) t0 y0 h n == y0 * Qpow (1 + L * h) n (ProcessODELinearLaws.v:194) — при любом знаке L. Closed under the global context.",
@@ -928,7 +910,7 @@
    "claim": "`linear_euler_step` в `ProcessODEExamples.v` — один шаг: $y \\mapsto (1+Lh)y$. Траектория за $n$ шагов есть $y_0(1+Lh)^n$ (`linear_euler_closed`), она же однородная итерация Гронуолла (`linear_euler_gronwall`); при $L>0$, $h>0$, $y_0>0$ она строго растёт (`linear_euler_growth`)."
   },
   {
-   "line": 218,
+   "line": 216,
    "page_price": "",
    "verdict": "ok",
    "note": "linear_euler_gronwall : forall L t0 y0 h n, euler_method (fun _ y => L * y) t0 y0 h n == gronwall_iterate L 0 h y0 n (ProcessODELinearLaws.v:203). Прежняя лемма с похожим именем, linear_euler_is_gronwall (ProcessODEExamples.v:210), есть равенство терма самому себе. Closed under the global context.",
@@ -938,7 +920,7 @@
    "claim": "`linear_euler_step` в `ProcessODEExamples.v` — один шаг: $y \\mapsto (1+Lh)y$. Траектория за $n$ шагов есть $y_0(1+Lh)^n$ (`linear_euler_closed`), она же однородная итерация Гронуолла (`linear_euler_gronwall`); при $L>0$, $h>0$, $y_0>0$ она строго растёт (`linear_euler_growth`)."
   },
   {
-   "line": 218,
+   "line": 216,
    "page_price": "",
    "verdict": "ok",
    "note": "linear_euler_growth : forall L t0 y0 h n, 0 < L -> 0 < h -> 0 < y0 -> euler_method (fun _ y => L * y) t0 y0 h n < euler_method (fun _ y => L * y) t0 y0 h (S n) (ProcessODELinearLaws.v:225). Closed under the global context.",
@@ -948,7 +930,7 @@
    "claim": "`linear_euler_step` в `ProcessODEExamples.v` — один шаг: $y \\mapsto (1+Lh)y$. Траектория за $n$ шагов есть $y_0(1+Lh)^n$ (`linear_euler_closed`), она же однородная итерация Гронуолла (`linear_euler_gronwall`); при $L>0$, $h>0$, $y_0>0$ она строго растёт (`linear_euler_growth`)."
   },
   {
-   "line": 218,
+   "line": 216,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "linear_euler_at_time : forall L t y0 k, euler_method (fun _ y => L * y) 0 y0 (t / inject_Z (Z.of_nat (S k))) (S k) == y0 * expt_process (L * t) k (ProcessODELinearLaws.v:234) — n на странице есть k + 1. Closed under the global context.",
@@ -958,7 +940,7 @@
    "claim": "В момент $t$ за $n$ шагов — стадия лестницы $y_0(1+Lt/n)^n$ (`linear_euler_at_time`), и эти стадии образуют процесс Коши при любых рациональных $L$, $t$, $y_0$ (`linear_euler_at_time_is_Cauchy`). Все — `ProcessODELinearLaws.v`, 0 аксиом."
   },
   {
-   "line": 218,
+   "line": 216,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "linear_euler_at_time_is_Cauchy : forall L t y0, is_Cauchy (fun k => euler_method (fun _ y => L * y) 0 y0 (t / inject_Z (Z.of_nat (S k))) (S k)) (ProcessODELinearLaws.v:430). Closed under the global context.",
@@ -968,7 +950,7 @@
    "claim": "В момент $t$ за $n$ шагов — стадия лестницы $y_0(1+Lt/n)^n$ (`linear_euler_at_time`), и эти стадии образуют процесс Коши при любых рациональных $L$, $t$, $y_0$ (`linear_euler_at_time_is_Cauchy`). Все — `ProcessODELinearLaws.v`, 0 аксиом."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 23.11 (Часть VIII, шаг 5, слово автора): новая сноска. Definition lipschitz_check (L : Q) : bool := Qle_bool L 1 (PriceDynamicsODE.v:38). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -977,7 +959,7 @@
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "Definition stability_signal (L : Q) : Z (PriceDynamicsODE.v:43): 1 при L < 1/2, 0 при 1/2 <= L < 1, −1 при 1 <= L. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -986,7 +968,7 @@
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "lipschitz_check_spec : forall L, lipschitz_check L = true <-> L <= 1 (PriceDynamicsStability.v:118) — нестрогое сравнение; lipschitz_check_at_one (:121): lipschitz_check 1 = true. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -996,7 +978,7 @@
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "stability_signal_spec : forall L, stability_signal L <> (-1)%Z <-> L < 1 (PriceDynamicsStability.v:128); stability_signal_at_one (:124): stability_signal 1 = −1. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1006,7 +988,7 @@
    "claim": "`lipschitz_check` и `stability_signal` в `PriceDynamicsODE.v` — сравнения числа с порогами: `lipschitz_check L = true` равносильно $L \\le 1$ (`lipschitz_check_spec`), а `stability_signal L` отличен от $-1$ в точности при $L<1$ (`stability_signal_spec`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "Fixpoint price_trajectory (PriceDynamicsODE.v:19): рекурсия по списку воздействий. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1015,7 +997,7 @@
    "claim": "Для `price_trajectory` расстояние между траекториями сохраняется — `price_traj_shift`."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "price_traj_shift : forall forces p q, price_trajectory p forces - price_trajectory q forces == p - q (PriceDynamicsStability.v:96) — коэффициент шага p |-> p + f по цене равен единице, сжатия нет. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1025,7 +1007,7 @@
    "claim": "Для `price_trajectory` расстояние между траекториями сохраняется — `price_traj_shift`."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "Fixpoint mr_trajectory p0 target alpha n (PriceDynamicsODE.v:170): следующая цена есть prev + mean_reverting_force prev target alpha, где mean_reverting_force p target alpha := alpha * (target - p) (:153). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1034,7 +1016,7 @@
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "mr_deviation : forall p0 target alpha n, mr_trajectory p0 target alpha n - target == (p0 - target) * Qpow (1 - alpha) n (PriceDynamicsStability.v:178); шаг — mr_step (:171); по модулю — mr_abs_deviation (:187). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1044,7 +1026,7 @@
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "mr_step_lipschitz : forall p q target alpha, Qabs ((p + mean_reverting_force p target alpha) - (q + mean_reverting_force q target alpha)) == Qabs (1 - alpha) * Qabs (p - q) (PriceDynamicsStability.v:195) — равенство: коэффициент шага есть в точности |1 − alpha|. Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1054,7 +1036,7 @@
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "Definition lipschitz_ratio (x1 y1 x2 y2 : Q) : Q := Qabs (y2 - y1) / Qabs (x2 - x1) (PriceDynamicsODE.v:35); при совпадающих абсциссах равно нулю — lipschitz_ratio_degenerate (PriceDynamicsStability.v:142). Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1063,7 +1045,7 @@
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "mr_lipschitz_ratio : forall p q target alpha, ~ p == q -> lipschitz_ratio p (p + mean_reverting_force p target alpha) q (q + mean_reverting_force q target alpha) == Qabs (1 - alpha) (PriceDynamicsStability.v:206). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1073,7 +1055,7 @@
    "claim": "Для возврата к среднему (`mr_trajectory`): отклонение от цели на каждом шаге умножается на $1-\\alpha$ (`mr_deviation`), коэффициент шага — `mr_step_lipschitz`, он же `lipschitz_ratio` шага (`mr_lipschitz_ratio`);"
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "mr_stable_by_check : forall p0 target alpha, lipschitz_check (Qabs (1 - alpha)) = true -> forall n, Qabs (mr_trajectory p0 target alpha n - target) <= Qabs (p0 - target) (PriceDynamicsStability.v:257). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1083,7 +1065,7 @@
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "mr_converges_by_signal : forall p0 target alpha, stability_signal (Qabs (1 - alpha)) <> (-1)%Z -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (mr_trajectory p0 target alpha n - target) < eps (PriceDynamicsStability.v:294). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1093,7 +1075,7 @@
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "mr_marginal_no_convergence : forall p0 target n, Qabs (mr_trajectory p0 target 2 n - target) == Qabs (p0 - target) (PriceDynamicsStability.v:319); проверка при этом проходит — mr_check_passes_at_two (:316). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1103,7 +1085,7 @@
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "mr_unstable_grows : forall p0 target alpha n, 1 < Qabs (1 - alpha) -> ~ p0 == target -> Qabs (mr_trajectory p0 target alpha n - target) < Qabs (mr_trajectory p0 target alpha (S n) - target) (PriceDynamicsStability.v:328). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1113,7 +1095,7 @@
    "claim": "из проверки следует, что отклонение не растёт (`mr_stable_by_check`), из сигнала — что траектория приходит к цели (`mr_converges_by_signal`); на пороге, при $\\alpha = 2$, проверка проходит, а отклонение сохраняет величину (`mr_marginal_no_convergence`); за порогом оно растёт (`mr_unstable_grows`)."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "mr_map_is_contraction : forall target alpha R, Qabs (1 - alpha) < 1 -> 0 <= R -> is_contraction (mr_map target alpha) (target - R) (target + R) (Qabs (1 - alpha)) (PriceDynamicsStability.v:356); is_contraction — FixedPoint.v:47, тот же предикат, что у скалярной итерации Эйлера–Пикара; цель — неподвижная точка (mr_map_fixed, :168); траектория есть итерация шага (mr_trajectory_is_iterate, :161). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1123,7 +1105,7 @@
    "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`process/`), 0 аксиом."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "mr_deviation_is_gronwall : forall p0 target alpha n, mr_trajectory p0 target alpha n - target == gronwall_iterate (- alpha) 0 1 (p0 - target) n (PriceDynamicsStability.v:377); сама траектория есть метод Эйлера с шагом 1 для p′ = alpha (target − p) — mr_trajectory_is_euler_method (:388). Closed under the global context. Файл перенесён из src/stdlib/trading в src/process 01.12.2026 (слово автора; папка trading убрана).",
@@ -1133,13 +1115,130 @@
    "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`process/`), 0 аксиом."
   },
   {
-   "line": 219,
+   "line": 217,
    "page_price": "",
    "verdict": "ok",
    "note": "Файл src/FixedPoint.v: Definition is_contraction (:47) — предикат сжатия на отрезке рациональных чисел; на него опирается mr_map_is_contraction.",
    "theorem": null,
    "file": "src/FixedPoint.v",
    "claim": "Шаг возврата к среднему — сжатие в смысле `FixedPoint.v` (`mr_map_is_contraction`), а отклонение — однородная итерация Гронуолла с темпом $-\\alpha$ (`mr_deviation_is_gronwall`). Все — `PriceDynamicsStability.v` (`process/`), 0 аксиом."
+  },
+  {
+   "line": 209,
+   "theorem": "exp_series_is_Cauchy_0ax",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "0$ — `expt_neg_modulus`. В `ProcessEulerCayleyUnification.v` (62 Qed, **0 аксиом**) снята зависимость от `classic` со сходимости ряда Тейлора и его теоремы сложения (`exp_series_is_Cauchy_0ax`, `exp_series_add_0ax`), доказана процессная эквивалентность двух экспонент тома `expt_eq_taylor_process` (`expt_process s ~~ exp_series s` при всех $s\\inℚ$) и",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 209,
+   "theorem": "exp_series_add_0ax",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "В `ProcessEulerCayleyUnification.v` (62 Qed, **0 аксиом**) снята зависимость от `classic` со сходимости ряда Тейлора и его теоремы сложения (`exp_series_is_Cauchy_0ax`, `exp_series_add_0ax`), доказана процессная эквивалентность двух экспонент тома `expt_eq_taylor_process` (`expt_process s ~~ exp_series s` при всех $s\\inℚ$) и перенесён групповой гомоморфизм",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 209,
+   "theorem": "expt_eq_taylor_process",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "`classic` со сходимости ряда Тейлора и его теоремы сложения (`exp_series_is_Cauchy_0ax`, `exp_series_add_0ax`), доказана процессная эквивалентность двух экспонент тома `expt_eq_taylor_process` (`expt_process s ~~ exp_series s` при всех $s\\inℚ$) и перенесён групповой гомоморфизм `expt_group_add_0ax` на лестницу ОДУ.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 209,
+   "theorem": "expt_group_add_0ax",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "доказана процессная эквивалентность двух экспонент тома `expt_eq_taylor_process` (`expt_process s ~~ exp_series s` при всех $s\\inℚ$) и перенесён групповой гомоморфизм `expt_group_add_0ax` на лестницу ОДУ.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 213,
+   "theorem": "cos_series_is_Cauchy_0ax",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "рядам Тейлора $(\\cos t, -\\sin t)$ доказана за 0 аксиом в `ProcessEulerCayleyUnification.v` (`sho_euler_converges_to_cos_sin`, наряду с безаксиомной сходимостью `cos_series_is_Cauchy_0ax`, `sin_series_is_Cauchy_0ax` и пифагоровым тождеством `cos_sin_pythagorean_0ax`), как и сходимость бездрейфового вращения Кэли `cayley_trig_eq_taylor_series` с",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 213,
+   "theorem": "sin_series_is_Cauchy_0ax",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "t, -\\sin t)$ доказана за 0 аксиом в `ProcessEulerCayleyUnification.v` (`sho_euler_converges_to_cos_sin`, наряду с безаксиомной сходимостью `cos_series_is_Cauchy_0ax`, `sin_series_is_Cauchy_0ax` и пифагоровым тождеством `cos_sin_pythagorean_0ax`), как и сходимость бездрейфового вращения Кэли `cayley_trig_eq_taylor_series` с точным сохранением окружности",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 213,
+   "theorem": "cos_sin_pythagorean_0ax",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "(`sho_euler_converges_to_cos_sin`, наряду с безаксиомной сходимостью `cos_series_is_Cauchy_0ax`, `sin_series_is_Cauchy_0ax` и пифагоровым тождеством `cos_sin_pythagorean_0ax`), как и сходимость бездрейфового вращения Кэли `cayley_trig_eq_taylor_series` с точным сохранением окружности `cayley_trig_unit_circle` и скоростью $O(1/N^2)$ по",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 213,
+   "theorem": "sho_euler_converges_to_cos_sin",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "Сходимость самих пар $(y_{N+1}, v_{N+1})$ с шагом $t/(N+1)$ к каноническим рядам Тейлора $(\\cos t, -\\sin t)$ доказана за 0 аксиом в `ProcessEulerCayleyUnification.v` (`sho_euler_converges_to_cos_sin`, наряду с безаксиомной сходимостью `cos_series_is_Cauchy_0ax`, `sin_series_is_Cauchy_0ax` и пифагоровым тождеством `cos_sin_pythagorean_0ax`), как и",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 213,
+   "theorem": "cayley_trig_unit_circle",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "и пифагоровым тождеством `cos_sin_pythagorean_0ax`), как и сходимость бездрейфового вращения Кэли `cayley_trig_eq_taylor_series` с точным сохранением окружности `cayley_trig_unit_circle` и скоростью $O(1/N^2)$ по амплитуде (`cayley_vs_taylor3_rate_N4`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 213,
+   "theorem": "cayley_trig_eq_taylor_series",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "сходимостью `cos_series_is_Cauchy_0ax`, `sin_series_is_Cauchy_0ax` и пифагоровым тождеством `cos_sin_pythagorean_0ax`), как и сходимость бездрейфового вращения Кэли `cayley_trig_eq_taylor_series` с точным сохранением окружности `cayley_trig_unit_circle` и скоростью $O(1/N^2)$ по амплитуде (`cayley_vs_taylor3_rate_N4`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 213,
+   "theorem": "cayley_vs_taylor3_rate_N4",
+   "file": "src/process/ProcessEulerCayleyUnification.v",
+   "claim": "и сходимость бездрейфового вращения Кэли `cayley_trig_eq_taylor_series` с точным сохранением окружности `cayley_trig_unit_circle` и скоростью $O(1/N^2)$ по амплитуде (`cayley_vs_taylor3_rate_N4`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.2, 2026-12-02): Модуль P1.2 ProcessEulerCayleyUnification.v (62 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 34,
+   "theorem": "cayley_step_isometry",
+   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
+   "claim": "трансцендентности, не получает точного сохранения энергии осциллятора в *явной схеме Эйлера* (точное рациональное сохранение на каждом шаге даёт симметричная схема средней точки Кэли, уже доказанная за 0 аксиом в Главе VI.6, `cayley_step_isometry`) и не строит",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. process/ProcessOperatorSpectrumEvolution.v:291: Theorem cayley_step_isometry : forall t : Q, Isometry (rotation (cn_c t) (cn_s t)) 2."
+  },
+  {
+   "line": 213,
+   "theorem": "cayley_step_equation",
+   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
+   "claim": "[^9]: `sho_euler` (осциллятор $y''=-y$) в `ProcessODESystem.v`: `sho_energy2` ($E_2 = 10201/10000$) и `sho_energy_drifts` ($1 < E_2$). Дрейф явного Эйлера на сетке — точный рациональный факт, тогда как для кососимметричного генератора $J$ симметричный шаг Кэли",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. process/ProcessOperatorSpectrumEvolution.v:299: Theorem cayley_step_equation : forall (t : Q) (v : nat -> Q), let w := op_apply (rotation (cn_c t) (cn_s t)) v 2 in w 0%nat - v 0%nat == - t * (w 1%nat + v 1%nat) /\\ w 1%nat - v 1%nat == t * (w 0%nat + v 0%nat)."
   }
  ]
 }

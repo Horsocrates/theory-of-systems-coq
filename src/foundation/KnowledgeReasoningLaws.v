@@ -17,8 +17,8 @@
       - the exact fiber of each law (which operations it governs): fiber_*;
       - Identity brackets the process — entry (rank 0) and close (rank 5): identity_brackets;
       - the derived law (ExcludedMiddle) governs exactly one operation: fiber_ExcludedMiddle;
-      - SufficientReason grounds every positing operation: sr_grounds_positing;
-      - Order is the follows-from at Synthesize AND the whole dependency of layer 1: order_throughgoing;
+      - SufficientReason stands at Interpret, Frame, Synthesize (three cells): sr_grounds_positing;
+      - Order stands at Synthesize; beside it one fact of the layer-1 ranks: order_throughgoing;
       - Relate is nodal — governed by the four primary laws, the most of any op: relate_nodal/relate_max;
       - the law-classes are 2 load-bearing + 1 derived + 2 meta: law_classes_2_1_2;
       - domain <-> principle: each domain's governing laws = governs of its operation (principle lemmas).
@@ -33,7 +33,7 @@
               follows-from, ExcludedMiddle = bivalent inference forms; Relate = the nodal join.
     Rules:    (1) fidelity-ops -> Identity; (2) positing-ops -> SufficientReason; (3) the free
               choice -> NonContradiction; (4) the inference -> ExcludedMiddle + Order; (5) the
-              between-op inherits the laws of what it joins (nodal).
+              between-op holds the laws of what it joins, and Order besides (nodal).
     P4 diagnostic: the assignment is forced by each operation's validity condition, not chosen;
               multi-law principles (Objectivity, Rationalism, the nodal Comparison) are honest
               bundles; "forced" rests on "validity = a law's condition" (philosophical, in prose);
@@ -44,7 +44,7 @@
     value is the verified STRUCTURE of the derived mapping (bracket / recurrence / nodal join /
     2+1+2), exactly per the prose; the necessity itself is the prose argument.
 
-    STATUS: 18 Qed, 0 Admitted, 0 axioms
+    STATUS: 26 Qed, 0 Admitted, 0 axioms (what the formulas hold: the closing note)
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -128,15 +128,15 @@ Lemma identity_brackets :
   In Identity (governs Reflect)  /\ rank Reflect = 5.
 Proof. repeat split; simpl; intuition congruence. Qed.
 
-(** ★ SufficientReason RECURS at every content-positing operation (the pervasive "ground" demand). *)
+(** ★ SufficientReason stands at Interpret, Frame, Synthesize (the reading: each positing operation). *)
 Lemma sr_grounds_positing :
   In SufficientReason (governs Interpret) /\
   In SufficientReason (governs Frame) /\
   In SufficientReason (governs Synthesize).
 Proof. repeat split; simpl; intuition congruence. Qed.
 
-(** ★ Order is the follows-from at the inference AND the dependency of the whole traversal
-    (layer 1): the сквозной Law of Order. *)
+(** ★ Order stands at the inference; beside it stands one fact of the layer-1 ranks, Register before
+    Reflect.  The reading: the сквозной Law of Order. *)
 Lemma order_throughgoing :
   In Order (governs Synthesize) /\ depends_before Register Reflect.
 Proof.
@@ -182,7 +182,7 @@ Proof. reflexivity. Qed.
 (** ★★★ The architecture of the laws maps onto the operations: the derived law governs the single
     composite inference; load-bearing Identity brackets the process (entry rank 0 / close rank 5);
     load-bearing NonContradiction governs the choice (and the nodal join); meta SufficientReason
-    grounds every positing operation; meta Order is the follows-from plus the whole dependency; and
+    stands at the three positing cells; meta Order stands at the inference (with one fact of ranks); and
     the nodal operation carries the most laws. *)
 Theorem laws_capstone :
   (forall o, In ExcludedMiddle (governs o) <-> o = Synthesize) /\
@@ -204,7 +204,7 @@ Print Assumptions laws_capstone.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  18 Qed, 0 Admitted, 0 axioms.                                            *)
+(*  26 Qed, 0 Admitted, 0 axioms (see the closing note).                     *)
 (*  Each operation of the срез-network is held to the law whose condition its *)
 (*  validity is.  Fidelity-ops -> Identity (Register out / Reflect in, the    *)
 (*  bracket: identity_brackets, ranks 0 and 5).  Positing-ops -> Sufficient   *)
@@ -218,3 +218,113 @@ Print Assumptions laws_capstone.
 (*  derivation «Размышление» §«Второй слой».  Second layer over               *)
 (*  KnowledgeReasoning.v.                                                      *)
 (* ========================================================================= *)
+
+(* ===================================================================== *)
+(*  DECEMBER 2026: THE CLASSES OF THE LAWS MEET THE OPERATIONS           *)
+(* ===================================================================== *)
+
+(** Every operation is governed, and every law governs. *)
+Theorem every_operation_is_governed : forall o, governs o <> [].
+Proof. intro o; destruct o; simpl; discriminate. Qed.
+
+Theorem every_law_governs_some_operation : forall l, exists o, In l (governs o).
+Proof.
+  intro l; destruct l.
+  - exists Register; simpl; auto.
+  - exists Frame; simpl; auto.
+  - exists Synthesize; simpl; auto.
+  - exists Interpret; simpl; auto.
+  - exists Synthesize; simpl; auto.
+Qed.
+
+(** The between-operation.  Relate holds every law of the operations before it ... *)
+Theorem relate_holds_every_law_of_the_operations_before_it :
+  forall o l, depends_before o Relate -> In l (governs o) -> In l (governs Relate).
+Proof.
+  intros o l Hd Hin. unfold depends_before in Hd.
+  destruct o; simpl in Hd; try lia; destruct l; simpl in Hin |- *; intuition congruence.
+Qed.
+
+(** ... and one law more, Order, which none of them holds. *)
+Theorem order_at_relate_is_held_by_no_operation_before_it :
+  In Order (governs Relate) /\ (forall o, depends_before o Relate -> ~ In Order (governs o)).
+Proof.
+  split.
+  - simpl; auto.
+  - intros o Hd Hin. unfold depends_before in Hd.
+    destruct o; simpl in Hd; try lia; simpl in Hin; intuition congruence.
+Qed.
+
+(** The classes meet the operations.  A law of the class Derived governs exactly the inference. *)
+Theorem a_derived_law_governs_exactly_the_inference :
+  forall l o, law_class l = Derived -> (In l (governs o) <-> o = Synthesize).
+Proof.
+  intros l o Hc. destruct l; simpl in Hc; try discriminate. apply fiber_ExcludedMiddle.
+Qed.
+
+(** The operations held to load-bearing laws only are exactly the entry and the close. *)
+Theorem only_load_bearing_laws_exactly_at_entry_and_close :
+  forall o, (forall l, In l (governs o) -> law_class l = LoadBearing) <-> (o = Register \/ o = Reflect).
+Proof.
+  intro o. split.
+  - intro Hall. destruct o; auto.
+    + assert (E : law_class SufficientReason = LoadBearing) by (apply Hall; simpl; auto).
+      discriminate E.
+    + assert (E : law_class SufficientReason = LoadBearing) by (apply Hall; simpl; auto).
+      discriminate E.
+    + assert (E : law_class SufficientReason = LoadBearing) by (apply Hall; simpl; auto 6).
+      discriminate E.
+    + assert (E : law_class SufficientReason = LoadBearing) by (apply Hall; simpl; auto).
+      discriminate E.
+  - intros [E | E] l Hin; subst o; simpl in Hin; destruct Hin as [E | []]; subst l; reflexivity.
+Qed.
+
+(** A law of the class Meta is present exactly at the four operations between them. *)
+Theorem a_meta_law_is_present_exactly_between_entry_and_close :
+  forall o, (exists l, In l (governs o) /\ law_class l = Meta) <-> (o <> Register /\ o <> Reflect).
+Proof.
+  intro o. split.
+  - intros [l [Hin Hc]]. destruct o; split; try discriminate;
+      simpl in Hin; destruct Hin as [E | []]; subst l; discriminate Hc.
+  - intros [H1 H2]. destruct o; try congruence;
+      exists SufficientReason; (split; [ simpl; auto 6 | reflexivity ]).
+Qed.
+
+(** By the table Order governs two operations of the six. *)
+Theorem order_governs_two_operations_of_six :
+  length (filter (fun o => existsb (fun l => match l with Order => true | _ => false end) (governs o))
+                 all_ops) = 2.
+Proof. reflexivity. Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (Audit of foundation, second reading, step 52, December 2026.)
+    1. Two tables.  governs is a table written by hand: operation -> list of laws.  law_class is
+       a second table: law -> class.  The fibers (fiber_Identity ... fiber_Order), the cells
+       (identity_brackets, sr_grounds_positing, relate_nodal), relate_max and the six principle
+       lemmas read the first table; law_classes_2_1_2 reads the second.  Every operation is
+       governed and every law governs (every_operation_is_governed,
+       every_law_governs_some_operation).
+    2. The classes and the operations.  laws_capstone names the laws one by one; law_class is not
+       in its formula.  The two tables meet in three statements: a law of the class Derived
+       governs exactly Synthesize (a_derived_law_governs_exactly_the_inference); the operations
+       held to load-bearing laws only are exactly Register and Reflect
+       (only_load_bearing_laws_exactly_at_entry_and_close); a law of the class Meta is present
+       exactly at the four operations between them
+       (a_meta_law_is_present_exactly_between_entry_and_close).
+    3. Order.  order_throughgoing has two conjuncts: Order is in the cell of Synthesize, and
+       Register is before Reflect in rank.  The second is one fact of the ranks and does not name
+       governs.  By the table Order governs two operations of the six (fiber_Order,
+       order_governs_two_operations_of_six).
+    4. Relate.  It holds every law of the operations before it
+       (relate_holds_every_law_of_the_operations_before_it) and Order besides, which none of
+       them holds (order_at_relate_is_held_by_no_operation_before_it): the inheritance of the
+       header is an inclusion, with one law added.
+    5. sr_grounds_positing is three cells; a predicate of a positing operation is not in the
+       file.
+    6. In no formula of this file: that the validity of an operation is the condition of its law
+       (the header says it: the necessity is the prose), and the grounds of the three classes of
+       the laws.  They are the reading.
+    PRICE: all 26 statements are closed under the global context. *)

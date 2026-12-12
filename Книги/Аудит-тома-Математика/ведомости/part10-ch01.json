@@ -492,6 +492,24 @@
    "theorem": "level_foundation_form",
    "file": "src/foundation/TransfiniteInductionLevel.v",
    "claim": "в форме самой аксиомы — `level_foundation_form`"
+  },
+  {
+   "line": 183,
+   "theorem": "multiset_mode_cannot_see_order",
+   "file": "src/settheory/ListModes.v",
+   "claim": "[^1]: Базовые определения — `Level`, `System`, `element_at`, критерий — в `TheoryOfSystems_Core_ERR.v`. Уровень системы строго выше уровня её критерий-домена (принцип P2). Финитарная факторизация режимов «список → мультимножество (`Permutation`) → множество (`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. settheory/ListModes.v:134: Theorem multiset_mode_cannot_see_order : forall (B : Type) (g : list nat -> B), (forall l1 l2, same_multiset nat Nat.eq_dec l1 l2 -> g l1 = g l2) -> g [1; 2] = g [2; 1]."
+  },
+  {
+   "line": 183,
+   "theorem": "set_mode_cannot_see_multiplicity",
+   "file": "src/settheory/ListModes.v",
+   "claim": "[^1]: Базовые определения — `Level`, `System`, `element_at`, критерий — в `TheoryOfSystems_Core_ERR.v`. Уровень системы строго выше уровня её критерий-домена (принцип P2). Финитарная факторизация режимов «список → мультимножество (`Permutation`) → множество (`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. settheory/ListModes.v:126: Theorem set_mode_cannot_see_multiplicity : forall (B : Type) (g : list nat -> B), (forall l1 l2, same_set nat l1 l2 -> g l1 = g l2) -> g [1; 1] = g [1]."
   }
  ]
 }

@@ -1,11 +1,11 @@
-(** * D1_DerivedFunctor.v — Derived Functors as ToS Process
+(** * D1_DerivedFunctor.v — A numeric model of derived-functor corrections: c / 2^n
 
-    Elements: chain complexes, derived functor levels, corrections
-    Roles:    level_n -> Resolution, correction -> Approximation
+    Elements: rational corrections c / 2^n and their partial sums
+    Roles:    level n -> the n-th correction; partial sum -> accumulated correction
     Rules:    level 0 = identity, levels decrease geometrically
     Status:   connected to Adjunction + ChainComplex
 
-    STATUS: 19 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -21,8 +21,8 @@ Open Scope Q_scope.
 (*  Part I: Derived Functor Levels                                     *)
 (* ================================================================== *)
 
-(** R^n F: n-th derived functor level *)
-(** Model: correction at level n decreases as 1/2^n *)
+(** A numeric model of the n-th correction: c / 2^n. *)
+(** The derived functors R^n F themselves (resolution, functor) are a horizon. *)
 
 Fixpoint pow2_pos (n : nat) : positive :=
   match n with
@@ -30,29 +30,29 @@ Fixpoint pow2_pos (n : nat) : positive :=
   | S k => 2 * pow2_pos k
   end.
 
-Definition derived_functor_level (n : nat) (correction : Q) : Q :=
+Definition correction_level (n : nat) (correction : Q) : Q :=
   correction / inject_Z (Z.pos (pow2_pos n)).
 
 (** Level 0 = identity (correction / 1 = correction) *)
 Lemma derived_level_0 : forall c,
-  derived_functor_level 0 c == c.
+  correction_level 0 c == c.
 Proof.
-  intros c. unfold derived_functor_level. simpl.
+  intros c. unfold correction_level. simpl.
   field.
 Qed.
 
 (** Level 1 = half *)
 Lemma derived_level_1 : forall c,
-  derived_functor_level 1 c == c / 2.
+  correction_level 1 c == c / 2.
 Proof.
-  intros c. unfold derived_functor_level. simpl. field.
+  intros c. unfold correction_level. simpl. field.
 Qed.
 
 (** Level 2 = quarter *)
 Lemma derived_level_2 : forall c,
-  derived_functor_level 2 c == c / 4.
+  correction_level 2 c == c / 4.
 Proof.
-  intros c. unfold derived_functor_level. simpl. field.
+  intros c. unfold correction_level. simpl. field.
 Qed.
 
 (** Levels decrease monotonically *)
@@ -69,16 +69,16 @@ Proof.
 Qed.
 
 Lemma derived_level_01 :
-  derived_functor_level 1%nat 1 <= derived_functor_level 0%nat 1.
+  correction_level 1%nat 1 <= correction_level 0%nat 1.
 Proof.
-  unfold derived_functor_level. simpl.
+  unfold correction_level. simpl.
   unfold Qle. simpl. lia.
 Qed.
 
 Lemma derived_level_12 :
-  derived_functor_level 2%nat 1 <= derived_functor_level 1%nat 1.
+  correction_level 2%nat 1 <= correction_level 1%nat 1.
 Proof.
-  unfold derived_functor_level. simpl.
+  unfold correction_level. simpl.
   unfold Qle. simpl. lia.
 Qed.
 
@@ -87,23 +87,23 @@ Qed.
 (* ================================================================== *)
 
 (** Derived functor at correction = 1 *)
-Lemma derived_1_at_0 : derived_functor_level 0 1 == 1.
+Lemma derived_1_at_0 : correction_level 0 1 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma derived_1_at_1 : derived_functor_level 1 1 == 1 # 2.
+Lemma derived_1_at_1 : correction_level 1 1 == 1 # 2.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma derived_1_at_2 : derived_functor_level 2 1 == 1 # 4.
+Lemma derived_1_at_2 : correction_level 2 1 == 1 # 4.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma derived_1_at_3 : derived_functor_level 3 1 == 1 # 8.
+Lemma derived_1_at_3 : correction_level 3 1 == 1 # 8.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Sum of first n+1 levels: 1 + 1/2 + 1/4 + ... *)
 Fixpoint derived_sum (n : nat) (c : Q) : Q :=
   match n with
-  | 0%nat => derived_functor_level 0 c
-  | S k => derived_functor_level (S k) c + derived_sum k c
+  | 0%nat => correction_level 0 c
+  | S k => correction_level (S k) c + derived_sum k c
   end.
 
 Lemma derived_sum_0 : derived_sum 0 1 == 1.
@@ -131,13 +131,13 @@ Proof. vm_compute. reflexivity. Qed.
     the failure of G to be exact *)
 
 Definition derived_defect (n : nat) (base_defect : Q) : Q :=
-  derived_functor_level n base_defect.
+  correction_level n base_defect.
 
 (** Exact functor: all derived levels vanish *)
 Lemma exact_functor_derived : forall n,
   derived_defect n 0 == 0.
 Proof.
-  intros n. unfold derived_defect, derived_functor_level.
+  intros n. unfold derived_defect, correction_level.
   unfold Qdiv. rewrite Qmult_0_l. reflexivity.
 Qed.
 
@@ -151,7 +151,7 @@ Qed.
 Lemma derived_defect_bounded_1 :
   derived_defect 1 1 <= 1.
 Proof.
-  unfold derived_defect, derived_functor_level. simpl.
+  unfold derived_defect, correction_level. simpl.
   unfold Qle. simpl. lia.
 Qed.
 
@@ -160,8 +160,8 @@ Qed.
 (* ================================================================== *)
 
 Theorem derived_functor_framework :
-  derived_functor_level 0 1 == 1 /\
-  derived_functor_level 3 1 == 1 # 8 /\
+  correction_level 0 1 == 1 /\
+  correction_level 3 1 == 1 # 8 /\
   derived_sum 3 1 < 2 /\
   derived_defect 0 0 == 0.
 Proof.

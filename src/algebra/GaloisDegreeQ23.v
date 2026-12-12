@@ -2,7 +2,7 @@
     Elements: the four automorphisms acting distinctly on the basis surds
     Roles:    Galois order as a role-count; extension degree as basis-dimension
     Rules:    4 pairwise-distinct automorphisms => |Gal| = 4 = [E:Q]; tower 2·2=4
-    STATUS:   8 Qed, 0 Admitted, 0 axioms
+    STATUS:   7 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: June 2026
 
     Builds on GaloisQ23.v. Establishes the degree-order match for the ToS model

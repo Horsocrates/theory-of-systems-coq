@@ -3,7 +3,7 @@
     Roles:    each λ_n is a sum over zeros → computable for ζ_K
     Rules:    RH ⟺ λ_n ≥ 0 for all n ≥ 1
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 35 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -19,7 +19,7 @@
 (*  This means: on-line zeros give |modulus|=1 → bounded contribution       *)
 (*  Off-line zeros can give |modulus|>1 → eventually negative λ_n           *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 35 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

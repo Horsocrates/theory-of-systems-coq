@@ -2,7 +2,7 @@
 title: Charter
 lang: en
 translationOf: "Устав.md"
-sourceBlob: 38229efb99c39be7a46df3c021a6e87240b15b8e
+sourceBlob: baff957b122c7d64b326a9028f1897d9fcc55289
 translated: 2026-10-20
 status: draft
 ---
@@ -13,20 +13,20 @@ The Charter of the community “Faith in Wisdom” answers the questions: **what
 
 ## What the Charter Is
 
-**Definition.** A charter is the written constitution of a community: it **forms the system**. Our Charter is the rules of life for the community of those who have faith in wisdom and follow the path of wisdom. The generating order: the goal—from the goal, the rules—the rules specify the roles; the charter sets this road down so that it stands without depending on memory or arbitrariness ([[Theory of Systems]]).
+**Definition.** A charter is the written constitution of a community: it **forms the system**. Our Charter is the rules of life for the community of those who have faith in wisdom and follow the path of wisdom. The generating order: the goal—from the goal, the rules—the rules specify the roles; the charter sets this road down so that it stands without depending on memory or arbitrariness ([[theory-of-systems/index|Theory of Systems]]).
 
 **The goal.** Every charter begins with a goal. **The goal of one who has faith in wisdom is the capacity to find absolute truth and to understand it (to follow). The goal of the path of wisdom is to carry wisdom: to help others see absolute truth and understand it.** Hence the two names are two sides of one community: “Faith in Wisdom” is who we are, and “the Path of Wisdom” is how we walk; hence also the two tasks of the roles of the [[Code of Ethics|Code]]: the follower’s, to find truth rightly; the philosopher’s, to carry wisdom.
 
 **Components of the goal**—each stands on a derived base:
 
-- **Capacity** is a graded scale; the sufficient reason for starting on the path is an act of will, a desire ([[Metaphysics|will]]); and will is never zero—entry onto the path is open to everyone ([[What Is Not and Cannot Be|What Is Not, and Cannot Be]]);
-- **To find** is to determine: to draw the boundary *A* | not-*A* ([[Logic|the act of distinction]]);
+- **Capacity** is a graded scale; the sufficient reason for starting on the path is an act of will, a desire ([[metaphysics/index|will]]); and will is never zero—entry onto the path is open to everyone ([[What Is Not and Cannot Be|What Is Not, and Cannot Be]]);
+- **To find** is to determine: to draw the boundary *A* | not-*A* ([[logic/index|the act of distinction]]);
 - **Absolute truth** is objective truth: how exactly things are ([[Truth and Absolute Truth]]);
-- **To understand** is to see the structure and its interrelations ([[Truth and Absolute Truth#The Rungs of Representation|the rungs of representation]]; [[Theory of Systems|the analysis of a system]]);
-- **To help see** is to show, not to impose ([[Ethics|virtue toward another]]);
+- **To understand** is to see the structure and its interrelations ([[Truth and Absolute Truth#The Rungs of Representation|the rungs of representation]]; [[theory-of-systems/index|the analysis of a system]]);
+- **To help see** is to show, not to impose ([[ethics/index|virtue toward another]]);
 - **To help understand** is to explain, not to persuade: persuasion produces opinion, explanation produces understanding ([[Truth and Absolute Truth#The Rungs of Representation|the rungs of representation]]).
 
-**The task of the Charter** is to set out the rules that guide one on the path of wisdom—for those who are ready to carry wisdom and to be united in a community. A follower is bound by nothing but an inner attunement: the whole corpus is given as help, [[Ethics|ethics]] included. One becomes a member of the **Guild of Philosophers** through initiation—the Oath of Maat; initiation gives the role of a member of the Guild, and thereby of a philosopher (Article 2.3). The rules of the Charter outline the field that corresponds to the role of a philosopher and of a member of the Guild: to leave the field is to leave the role, and this leads to the loss of status.
+**The task of the Charter** is to set out the rules that guide one on the path of wisdom—for those who are ready to carry wisdom and to be united in a community. A follower is bound by nothing but an inner attunement: the whole corpus is given as help, [[ethics/index|ethics]] included. One becomes a member of the **Guild of Philosophers** through initiation—the Oath of Maat; initiation gives the role of a member of the Guild, and thereby of a philosopher (Article 2.3). The rules of the Charter outline the field that corresponds to the role of a philosopher and of a member of the Guild: to leave the field is to leave the role, and this leads to the loss of status.
 
 **“Faith” in the name.** The Russian word for faith, *vera*, shares a root with Latin *verus* “true” and *veritas* “truth”: a holding to the true, fidelity. The faith of the community is fidelity to the ground—an attunement to absolute truth—not opinion without grounds; belief as a status and fidelity are told apart in [[Truth and Absolute Truth#The Rungs of Representation|the rungs of representation]].
 

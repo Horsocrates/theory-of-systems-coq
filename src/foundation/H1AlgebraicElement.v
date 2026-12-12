@@ -38,7 +38,7 @@
       role-limit = иррациональное алгебр. число. Граница H1 расширена с чистых радикалов/собств.значений до произвольных корней.
       Уровень: `новая теорема` (общий немонический RRT — отмечен в RationalRootTest как «не собрано»; классика, но в репо не было) + H1-обрамление (`синтез`).
 
-    STATUS: 11 Qed, 0 Admitted, 0 axioms  (builds on algebra.RationalRootTest)
+    STATUS: 10 Qed, 0 Admitted, 0 axioms  (builds on algebra.RationalRootTest)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

@@ -1,7 +1,7 @@
 (* L5_StructurePreservation.v *)
-(* E/R/R: Elements = SDistinctions, Roles = structure preservation, Rules = finer + functor *)
+(* E/R/R: Elements = SDistinctions, Roles = structure preservation, Rules = finer + closure *)
 (* Standalone — only Stdlib imports *)
-(* STATUS: 15 Qed, 0 Admitted, 0 axioms *)
+(* STATUS: 19 Qed, 0 Admitted, 0 axioms (what the formulas hold: the closing note at the end) *)
 (* Author: Horsocrates | Date: March 2026 *)
 
 From Stdlib Require Import Nat.
@@ -17,7 +17,7 @@ Definition SDistinction := (nat * nat)%type.
 Definition sd_level (sd : SDistinction) : nat := fst sd.
 Definition sd_index (sd : SDistinction) : nat := snd sd.
 
-(** * Finer relation: higher level = finer distinction *)
+(** * Finer relation: higher level = finer distinction (the relation reads the level only) *)
 
 Definition sd_finer (sd1 sd2 : SDistinction) : Prop :=
   (sd_level sd2 < sd_level sd1)%nat.
@@ -140,3 +140,59 @@ Lemma shift_compose : forall n m sd,
 Proof.
   intros n m [l i]. unfold level_shift, sd_level, sd_index. simpl. f_equal. lia.
 Qed.
+
+(** * December 2026: what the relation reads and what preservation gives *)
+
+(** The relation reads the level only: two distinctions of one level are not comparable,
+    whatever their indices. *)
+Theorem two_distinctions_of_one_level_are_not_comparable : forall l i j : nat,
+  ~ sd_finer (l, i) (l, j) /\ ~ sd_finer (l, j) (l, i).
+Proof. intros l i j. unfold sd_finer, sd_level. simpl. split; lia. Qed.
+
+(** So the order is strict and partial: two different distinctions may be incomparable. *)
+Theorem sd_finer_is_not_a_linear_order :
+  exists s1 s2 : SDistinction, s1 <> s2 /\ ~ sd_finer s1 s2 /\ ~ sd_finer s2 s1.
+Proof.
+  exists (1, 0), (1, 1). split; [ discriminate | ].
+  exact (two_distinctions_of_one_level_are_not_comparable 1 0 1).
+Qed.
+
+(** The converse of sd_map_preserves_monotone: for a map of levels, preserving the structure is
+    strict monotonicity, exactly. *)
+Theorem a_level_map_preserves_structure_iff_it_is_strictly_monotone : forall f : nat -> nat,
+  struct_preserved (sd_map_obj f) <-> (forall a b, a < b -> f a < f b).
+Proof.
+  intro f. split.
+  - intros H a b Hab. exact (H (b, 0) (a, 0) Hab).
+  - exact (sd_map_preserves_monotone f).
+Qed.
+
+(** A structure-preserving map merges no two levels. *)
+Theorem a_structure_preserving_map_keeps_levels_apart : forall f : SDistinction -> SDistinction,
+  struct_preserved f ->
+  forall s1 s2, sd_level (f s1) = sd_level (f s2) -> sd_level s1 = sd_level s2.
+Proof.
+  intros f Hf s1 s2 E.
+  destruct (Nat.lt_trichotomy (sd_level s1) (sd_level s2)) as [H | [H | H]].
+  - exfalso. pose proof (Hf s2 s1 H) as H'. unfold sd_finer in H'. lia.
+  - exact H.
+  - exfalso. pose proof (Hf s1 s2 H) as H'. unfold sd_finer in H'. lia.
+Qed.
+
+(** * Closing note: WHAT THE FORMULAS OF THIS FILE HOLD *)
+
+(** (Audit of foundation, second reading, step 48, December 2026.)
+    1. An SDistinction is a pair of numbers (level, index).  sd_finer compares the levels and
+       does not read the index: it is transitive, irreflexive, asymmetric, and it is not linear
+       (two_distinctions_of_one_level_are_not_comparable, sd_finer_is_not_a_linear_order).
+    2. struct_preserved f: the map f keeps the relation sd_finer.  The identity, the shift, the
+       composition and the doubling keep it; a constant map does not.  For a map of levels this
+       is strict monotonicity, exactly
+       (a_level_map_preserves_structure_iff_it_is_strictly_monotone), and such a map merges no
+       two levels (a_structure_preserving_map_keeps_levels_apart).
+    3. No category and no functor is defined in the file: id_preserves and compose_preserves are
+       the closure of struct_preserved under the identity and the composition; the section
+       calls the rest an analogy.
+    4. The reading: L5 as preservation of structure.  The formulas hold: properties of the order
+       of nat on the first component of a pair.  The law L5 is in no formula of this file.
+    PRICE: all 19 statements are closed under the global context. *)

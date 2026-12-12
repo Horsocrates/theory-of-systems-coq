@@ -1,6 +1,6 @@
 (** * MandelbrotERR.v -- Mandelbrot set as universal classifier in Q^2
 
-    STATUS: 28 Qed, 0 Admitted, 0 new axioms
+    STATUS: 35 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: May 2026
 
     ===================================================================

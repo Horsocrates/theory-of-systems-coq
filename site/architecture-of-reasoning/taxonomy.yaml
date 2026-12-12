@@ -1,0 +1,74 @@
+# Ветка /architecture-of-reasoning/: страницы раздела и меню раздела.
+# Слово автора 09.12.2026: «Сначала закончим новую структуру для всех направлений, затем соберем файл для Алега и
+# коммит» — направления выносятся на свои ветки по образцу /logic/ (решения 35–38). Папка
+# content/Библиотека/Направления/Архитектура Рассуждения → content/architecture-of-reasoning (EN —
+# content-en/architecture-of-reasoning), перенос — tools/move-branch.cjs.
+# Меню: Обзор (разделы обзора якорями) · Пролог · Вопрос · Домены (шесть доменов) · Каталог ошибок (пять типов,
+# подпункты — группы внутри типа: 1.A, 1.B, 2.1 …) · Каталог парадоксов (три вида). Карточки ошибок и парадоксов в
+# меню не входят — до них ведут страницы типов и видов (как и в проводнике, где карточки скрыты).
+# Порядок — как в проводнике до переноса (веса пролог 42, вопрос 43, домены 44, каталог ошибок 90, каталог парадоксов
+# 91; виды парадоксов 81–83). Среза базы формализации у ветки пока нет.
+# Пары RU ↔ EN — по translationOf английских страниц. Список собран по страницам раздела: при новой группе в каталоге
+# её строку добавить руками (меню собирает tools/math/branch.cjs build; описание подпунктов — в его заголовке).
+
+slug: architecture-of-reasoning
+title: {ru: Архитектура Рассуждения, en: Architecture of Reasoning}
+
+# страницы раздела: page — файл в content/architecture-of-reasoning, page_en — его пара в content-en/architecture-of-reasoning; id — имя пункта;
+# у пункта со страницей и pages ссылка ведёт на страницу, pages — его подпункты
+hub: {page: index.md, page_en: "index.md", title: {ru: Обзор, en: Overview}}   # разделы обзора (## …) — пункты меню якорями
+groups:
+  - {id: prologue, page: "Пролог.md", page_en: "Prologue.md"}
+  - {id: question, page: "Вопрос.md", page_en: "Question.md"}
+  - id: domains
+    page: "Домены/index.md"
+    page_en: "Domains/index.md"
+    pages:
+      - {page: "Домены/1. Распознавание.md", page_en: "Domains/1 Recognition.md", title: {ru: "1. Распознавание", en: "1. Recognition"}}
+      - {page: "Домены/2. Прояснение.md", page_en: "Domains/2 Clarification.md", title: {ru: "2. Прояснение", en: "2. Clarification"}}
+      - {page: "Домены/3. Выбор рамки.md", page_en: "Domains/3 Framework Selection.md", title: {ru: "3. Выбор рамки", en: "3. Framework Selection"}}
+      - {page: "Домены/4. Сравнение.md", page_en: "Domains/4 Comparison.md", title: {ru: "4. Сравнение", en: "4. Comparison"}}
+      - {page: "Домены/5. Вывод.md", page_en: "Domains/5 Inference.md", title: {ru: "5. Вывод", en: "5. Inference"}}
+      - {page: "Домены/6. Рефлексия.md", page_en: "Domains/6 Reflection.md", title: {ru: "6. Рефлексия", en: "6. Reflection"}}
+  - id: fallacies
+    title: {ru: Каталог ошибок, en: Fallacy Catalog}
+    page: "Каталог ошибок/index.md"
+    page_en: "Fallacy Catalog/index.md"
+    pages:
+      - page: "Каталог ошибок/01 Нарушения условий/index.md"
+        page_en: "Fallacy Catalog/01 Violations of Conditions/index.md"
+        pages:
+          - {page: "Каталог ошибок/01 Нарушения условий/1.A Ошибки постановки вопроса.md", page_en: "Fallacy Catalog/01 Violations of Conditions/1.A Question Framing Errors.md"}
+          - {page: "Каталог ошибок/01 Нарушения условий/1.B Подмены рассуждения (манипуляции).md", page_en: "Fallacy Catalog/01 Violations of Conditions/1.B Reasoning Substitutions Manipulations.md"}
+      - page: "Каталог ошибок/02 Нарушения доменов/index.md"
+        page_en: "Fallacy Catalog/02 Domain Violations/index.md"
+        pages:
+          - {page: "Каталог ошибок/02 Нарушения доменов/2.1 Домен 1 — Распознавание.md", page_en: "Fallacy Catalog/02 Domain Violations/2.1 Domain 1 Recognition.md"}
+          - {page: "Каталог ошибок/02 Нарушения доменов/2.2 Домен 2 — Прояснение.md", page_en: "Fallacy Catalog/02 Domain Violations/2.2 Domain 2 Clarification.md"}
+          - {page: "Каталог ошибок/02 Нарушения доменов/2.3 Домен 3 — Выбор рамки.md", page_en: "Fallacy Catalog/02 Domain Violations/2.3 Domain 3 Framework Selection.md"}
+          - {page: "Каталог ошибок/02 Нарушения доменов/2.4 Домен 4 — Сравнение.md", page_en: "Fallacy Catalog/02 Domain Violations/2.4 Domain 4 Comparison.md"}
+          - {page: "Каталог ошибок/02 Нарушения доменов/2.5 Домен 5 — Вывод.md", page_en: "Fallacy Catalog/02 Domain Violations/2.5 Domain 5 Inference.md"}
+          - {page: "Каталог ошибок/02 Нарушения доменов/2.6 Домен 6 — Рефлексия.md", page_en: "Fallacy Catalog/02 Domain Violations/2.6 Domain 6 Reflection.md"}
+      - page: "Каталог ошибок/03 Нарушения последовательности/index.md"
+        page_en: "Fallacy Catalog/03 Sequence Violations/index.md"
+        pages:
+          - {page: "Каталог ошибок/03 Нарушения последовательности/3.2 Обратное движение.md", page_en: "Fallacy Catalog/03 Sequence Violations/3.2 Backward Movement.md"}
+          - {page: "Каталог ошибок/03 Нарушения последовательности/3.3 Инверсия бремени.md", page_en: "Fallacy Catalog/03 Sequence Violations/3.3 Burden Inversion.md"}
+      - page: "Каталог ошибок/04 Синдромы/index.md"
+        page_en: "Fallacy Catalog/04 Syndromes/index.md"
+        pages:
+          - {page: "Каталог ошибок/04 Синдромы/4.1 Когнитивный диссонанс.md", page_en: "Fallacy Catalog/04 Syndromes/4.1 Cognitive Dissonance.md"}
+          - {page: "Каталог ошибок/04 Синдромы/4.2 Системное искажение.md", page_en: "Fallacy Catalog/04 Syndromes/4.2 Systemic Distortion.md"}
+      - page: "Каталог ошибок/05 Контекстные методы/index.md"
+        page_en: "Fallacy Catalog/05 Context Methods/index.md"
+        pages:
+          - {page: "Каталог ошибок/05 Контекстные методы/5.1 Интуитивное познание.md", page_en: "Fallacy Catalog/05 Context Methods/5.1 Intuitive Cognition.md"}
+          - {page: "Каталог ошибок/05 Контекстные методы/5.2 Традиционное познание.md", page_en: "Fallacy Catalog/05 Context Methods/5.2 Traditional Cognition.md"}
+          - {page: "Каталог ошибок/05 Контекстные методы/5.3 Косвенное познание.md", page_en: "Fallacy Catalog/05 Context Methods/5.3 Indirect Cognition.md"}
+  - id: paradoxes
+    page: "Каталог парадоксов/index.md"
+    page_en: "Paradox Catalog/index.md"
+    pages:
+      - {page: "Каталог парадоксов/Структурные парадоксы/index.md", page_en: "Paradox Catalog/Structural Paradoxes/index.md"}
+      - {page: "Каталог парадоксов/Дефектные парадоксы/index.md", page_en: "Paradox Catalog/Defective Paradoxes/index.md"}
+      - {page: "Каталог парадоксов/Не-парадоксы/index.md", page_en: "Paradox Catalog/Non Paradoxes/index.md"}

@@ -12,10 +12,10 @@
               PREMISES; membership — a relation that lowers the level;
               the position (role) occupied by a side of a distinction.
     Rules:    (1) P1, no self-membership, FOLLOWS from L1 and L5 taken as
-                  premises, and each premise is needed (counter-models);
+                  premises (three in all), and each is needed (counter-models);
               (2) under a level-lowering membership Russell's condition holds
-                  of everything, a collector over the whole universe does not
-                  exist, a collector over the lower levels is harmless;
+                  of everything; a collector over the whole universe does not
+                  exist (for ANY relation); over the lower levels it is harmless;
               (3) the level label of [Criterion] is independent of its
                   content; a criterion whose label is tied to the content
                   excludes "S is what satisfies S";
@@ -35,7 +35,7 @@
               the type nat -> Q). The reading of L1 as "one level per
               system" is a modelling decision and is stated as a premise.
 
-    STATUS: 28 Qed, 0 Admitted
+    STATUS: 32 Qed, 0 Admitted
     AXIOMS: none — except [complete_foundation_with_sides], whose first
             conjunct builds a distinction for every proposition and so
             rests on Classical_Prop.classic; the same statement without that
@@ -151,7 +151,7 @@ Section RussellHierarchy.
   Proof. exact (no_self_membership_Level U lev mem mem_lowers). Qed.
 
   (** There is no collector of Russell's condition over the whole universe:
-      it would contain everything, itself included. *)
+      it would contain everything, itself included. Holds of any relation. *)
   Theorem no_russell_collector : forall r,
     ~ (forall x, mem x r <-> ~ mem x x).
   Proof.
@@ -177,8 +177,8 @@ End RussellHierarchy.
 (*  3. P2 — the level label of a criterion                                   *)
 (* ========================================================================= *)
 
-(** In the record [Criterion] the level label is independent of the domain
-    and the predicate: any content carries any admissible label. *)
+(** In the record [Criterion] the level label is independent of the domain:
+    any domain carries any admissible label (with the predicate: Section 7). *)
 Theorem level_label_is_free : forall (L l : Level) (D : Type) (p : D -> Prop),
   l << L ->
   exists C : Criterion L,
@@ -396,3 +396,104 @@ Theorem wf4_check_is_identity : forall (L : Level) (G : Context) (S : System L),
   HasType L G S =
   (ctx_well_formed G /\ crit_level_witness L (sys_criterion L S) << L).
 Proof. reflexivity. Qed.
+
+(* ========================================================================= *)
+(*  7. THE THIRD PREMISE; WHAT THE HIERARCHY ADDS; THE LABEL AND THE         *)
+(*     PREDICATE                                                             *)
+(* ========================================================================= *)
+
+(** The third premise of [P1_from_L1_and_L5] is needed too: a model where a
+    system has one level, the order of levels is irreflexive, and a system
+    contains itself (membership does not lower the level). *)
+Theorem P1_needs_organized_below :
+  exists (U Lv : Type) (lt : Lv -> Lv -> Prop)
+         (at_level : U -> Lv -> Prop) (mem : U -> U -> Prop),
+    L1_determinate_level U Lv at_level /\
+    L5_irreflexive Lv lt /\
+    exists x, mem x x.
+Proof.
+  exists unit, unit, (fun _ _ => False), (fun _ _ => True), (fun _ _ => True).
+  split; [| split].
+  - intros x l1 l2 _ _. destruct l1, l2. reflexivity.
+  - intros l H. exact H.
+  - exists tt. exact I.
+Qed.
+
+(** What the hierarchy adds. The conclusion of [no_russell_collector] holds
+    of ANY relation (cs/RussellViaLawvere.v, russell_no_universal_set): it
+    does not read the hypothesis [mem_lowers]. What a level-lowering
+    membership gives beyond it: nothing contains everything, and a collector
+    of Russell's condition would be exactly such a container. *)
+Section HierarchyAdds.
+  Variable U : Type.
+  Variable lev : U -> Level.
+  Variable mem : U -> U -> Prop.
+  Hypothesis mem_lowers : forall x y, mem x y -> lev x << lev y.
+
+  Theorem no_universal_container : forall r, ~ (forall x, mem x r).
+  Proof.
+    intros r H. exact (no_self_membership_Level U lev mem mem_lowers r (H r)).
+  Qed.
+
+  Theorem russell_collector_iff_universal_container : forall r,
+    (forall x, mem x r <-> ~ mem x x) <-> (forall x, mem x r).
+  Proof.
+    intro r. split.
+    - intros H x. apply (proj2 (H x)).
+      exact (no_self_membership_Level U lev mem mem_lowers x).
+    - intro H. exfalso. exact (no_universal_container r H).
+  Qed.
+End HierarchyAdds.
+
+(** The label and the WHOLE content. [level_label_is_free] states the
+    domain only. Here the content is the pair (domain, predicate): any such
+    pair carries any admissible label. *)
+Theorem level_label_is_free_of_content :
+  forall (L l : Level) (D : Type) (p : D -> Prop),
+    l << L ->
+    exists C : Criterion L,
+      existT (fun T : Type => T -> Prop) (crit_domain L C) (crit_predicate L C)
+        = existT (fun T : Type => T -> Prop) D p /\
+      crit_level_witness L C = l.
+Proof.
+  intros L l D p H. exists (mkCriterion L D p l H). split; reflexivity.
+Qed.
+
+Print Assumptions P1_needs_organized_below.
+Print Assumptions russell_collector_iff_universal_container.
+Print Assumptions level_label_is_free_of_content.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. P1. P1_from_L1_and_L5 has three premises: a system has one level      *)
+(*     (the reading of L1 taken in this file; the header calls it a          *)
+(*     modelling decision), the order of levels is irreflexive, what is      *)
+(*     organized lies below its organizer. Counter-models: P1_needs_L1,      *)
+(*     P1_needs_L5, P1_needs_organized_below: one for each premise.          *)
+(*  2. Russell. The conclusion of no_russell_collector holds of any          *)
+(*     relation on any type (cs/RussellViaLawvere.v,                         *)
+(*     russell_no_universal_set): the hypothesis mem_lowers is not needed    *)
+(*     for it. What a level-lowering membership gives: the condition holds   *)
+(*     of everything (russell_condition_holds_everywhere) and a collector    *)
+(*     over the lower levels is harmless (levelled_collector_is_harmless).   *)
+(*     Also: nothing contains everything (no_universal_container), and a     *)
+(*     collector of the condition would be exactly such a container          *)
+(*     (russell_collector_iff_universal_container).                          *)
+(*  3. The label. level_label_is_free states the domain; the variable p      *)
+(*     stands under the quantifier and does not enter the conclusion. The    *)
+(*     whole content, domain and predicate together:                         *)
+(*     level_label_is_free_of_content.                                       *)
+(*  4. Intensional equality of systems is equality of the records            *)
+(*     (intensional_iff_eq); the same criterion alone is not enough          *)
+(*     (same_criterion_not_enough).                                          *)
+(*  5. Two. The sides of a distinction are two distinct elements (both       *)
+(*     fields of the record are read); two positions are needed and two      *)
+(*     suffice.                                                              *)
+(*  6. HasType L G S is equivalent to the well-formedness of the context     *)
+(*     and does not read the system (HasType_iff_ctx). P2, P3 and P4 are     *)
+(*     not derived in this file; the header says so.                         *)
+(*                                                                           *)
+(*  PRICE: 32 statements. 31 are closed. complete_foundation_with_sides      *)
+(*         rests on Classical_Prop.classic through its first conjunct.       *)
+(* ========================================================================= *)

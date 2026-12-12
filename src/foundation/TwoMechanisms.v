@@ -1,7 +1,7 @@
 (* TwoMechanisms.v *)
 (* Two Mechanisms of Creation: Analysis and Synthesis *)
 (* E: distinction energies, R: interaction (combination), R: potential > actual *)
-(* All Qed, no Admitted. Standalone. *)
+(* STATUS: 18 Qed, 0 Admitted, 0 axioms. Standalone. *)
 
 From Stdlib Require Import QArith Lia ZArith List Bool.
 From Stdlib Require Import Lqa.

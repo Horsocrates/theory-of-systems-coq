@@ -2,7 +2,7 @@
     Elements: residues 0..p-1; operations mod p
     Roles:    nonzero residue = unit (has multiplicative inverse)
     Rules:    for prime p every nonzero residue is invertible => F_p is a field
-    STATUS:   7 Qed, 0 Admitted, 0 axioms
+    STATUS:   6 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: June 2026
 
     Closes the "no finite fields F_p" gap with CONCRETE instances F_5 and F_7:
@@ -10,8 +10,8 @@
     theorem a^(p-1) ≡ 1 (mod p) for these primes, and 0 has no inverse.
 
     HONEST SCOPE: concrete primes (5, 7) by computation. The GENERAL theorem
-    "p prime => F_p is a field" needs Bezout / modular inverse from gcd
-    (a coprime to p => exists inverse) and is left as the next step (frontier).
+    "p prime => F_p is a field" via Bezout / modular inverse is proved for 0
+    axioms in algebra/PrimeField.v.
 *)
 
 From Stdlib Require Import Arith Lia.

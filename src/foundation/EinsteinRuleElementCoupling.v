@@ -22,7 +22,7 @@
       уравнение/G/решения; Бианки взят как структурное тождество Правила (в континууме автоматично). Уровень:
       `синтез+наблюдение`.
 
-    STATUS: 7 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 4 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

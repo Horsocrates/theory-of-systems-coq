@@ -1,9 +1,9 @@
 (** * RH_Phase1_Synthesis.v — What We Have Toward RH as ToS System
     Elements: zero-free region, squeeze, P4 constructive RH
     Roles:    Mertens -> repulsion from Re=1, symmetry -> repulsion from Re=0
-    Rules:    squeeze + concentration → zeros at Re=1/2 (process)
+    Rules:    model walls: width c/(1+|t|) < eps for large |t|; the gap to 1/2 tends to 1/2, not to 0 (zeros of zeta: horizon)
     Status:   complete
-    STATUS: 13 Qed, 0 Admitted, 1 axiom (classic)
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -23,8 +23,8 @@
 (*    8. Zero-free Re=1 + symmetry → zeros pushed to Re=1/2                *)
 (*    9. Resolution-based: at each N, zeros are COMPUTABLE                  *)
 (*                                                                            *)
-(*  STATUS: ~25 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic                                                           *)
+(*  STATUS: 13 Qed, 0 Admitted                                                *)
+(*  AXIOMS: none (Print Assumptions, 2026-12-05: all 15 closed)               *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith.QArith.
@@ -159,9 +159,12 @@ Proof.
   lra.
 Qed.
 
-(** What RH needs: the gap → 0 (NOT proved, this is the open problem!) *)
-(** The current bound gives gap → 1/2 which is NOT sufficient *)
-Definition rh_requires_gap_to_zero : Prop :=
+(** Model statement: the gap of the model width c/(1+|t|) can be made
+    arbitrarily small. Not a statement of RH (no zero of zeta occurs in it);
+    it is FALSE: the gap approaches 1/2 (rh_gap_approaches_half above).
+    Refuted in zeta/RH_ModelStatementsRefuted.v.
+    Renamed 2026-12-04 from rh_requires_gap_to_zero. *)
+Definition model_gap_to_zero : Prop :=
   forall eps, 0 < eps ->
     exists T c, 0 < T /\ 0 < c /\
       forall t, T < Qabs t ->
@@ -253,8 +256,8 @@ Proof.
   - intros k N. apply zeta_partial_positive.
 Qed.
 
-(** The complete Phase 1 synthesis *)
-Theorem rh_phase1_complete :
+(** The complete Phase 1 synthesis. Renamed 2026-12-05 from rh_phase1_complete. *)
+Theorem zeta_phase1_complete :
   (* 1. Pole at s=1 *)
   (~ is_cauchy (zeta_process 1)) /\
   (* 2. Convergence for k ≥ 2 *)
@@ -287,7 +290,7 @@ Check squeeze.
 Check rh_gap.
 Check rh_gap_approaches_half.
 Check rh_gap_positive.
-Check rh_requires_gap_to_zero.
+Check model_gap_to_zero.
 Check p4_computability.
 Check p4_deterministic.
 Check p4_monotone.
@@ -296,6 +299,6 @@ Check ym_elementary_inequality.
 Check ns_uses_mertens.
 Check rh_uses_mertens.
 Check three_millennium.
-Check rh_phase1_complete.
+Check zeta_phase1_complete.
 
-Print Assumptions rh_phase1_complete.
+Print Assumptions zeta_phase1_complete.

@@ -2,7 +2,7 @@
     Elements: process = nat→Q, not completed object; completeness via diagonal
     Roles:    P4 (finiteness) → process ontology → metric → completeness
     Rules:    infinity = process (potential), not object (completed)
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:    9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE PHILOSOPHICAL CORE OF ToS:

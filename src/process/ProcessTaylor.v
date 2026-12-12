@@ -3,7 +3,9 @@
     Roles:    Cauchy process converging to function value
     Rules:    exp_series_cauchy, power_series_converges from PowerSeries.v
     Status:   complete
-    STATUS: 11 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted; no axiom declared here; two theorems
+            (exp_process_cauchy, exp_is_taylor_construction) rest on classic
+            (through PowerSeries.v), the other declarations are closed
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -19,8 +21,9 @@
 (*    Roles:    Cauchy process converging to function value                  *)
 (*    Rules:    ratio test convergence from PowerSeries.v                    *)
 (*                                                                            *)
-(*  STATUS: 11 Qed, 0 Admitted                                               *)
-(*  AXIOMS: none                                                              *)
+(*  STATUS: 13 Qed, 0 Admitted                                               *)
+(*  AXIOMS: none declared; exp_process_cauchy, exp_is_taylor_construction    *)
+(*          rest on classic (Print Assumptions); the rest are closed          *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.

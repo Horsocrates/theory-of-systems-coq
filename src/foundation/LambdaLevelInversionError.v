@@ -47,7 +47,7 @@
       Ω_Λ эволюционирует (совпадает с данными), динамич. предсказания нет, малость = свободная магнитуда
       (OpenFrontierLedger подтверждён). Уровень: ИСПРАВЛЕНИЕ ошибки деривации (не новый результат).
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 10 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

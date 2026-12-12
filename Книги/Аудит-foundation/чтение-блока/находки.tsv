@@ -1,0 +1,162 @@
+файл	номер	класс	строки	имена	вес	уверенность	группа
+AsymmetricDistinction.v	1	ШАПКА / ОПОРА / ПОДПИСЬ	1, 18–35, 92, 108	distinction_asymmetric, swap_changes_positive_of_any, sides_distinct	существенно	высокая	A1
+AsymmetricDistinction.v	2	ФОРМУЛА	59	negation_presupposes_affirmation	существенно	высокая	A1
+AsymmetricDistinction.v	3	ФОРМУЛА / ШАПКА	121–130	mark, unmark, marked_greater_than_unmarked	существенно	высокая	A1
+AsymmetricDistinction.v	4	ФОРМУЛА / ИМЯ	189	asymmetry_inherent, swap_distinction	существенно	высокая	A1
+AsymmetricDistinction.v	5	ФОРМУЛА	132–141	one_precedes_zero_in_distinction	умеренно	высокая	A1
+AsymmetricDistinction.v	6	ФОРМУЛА / ШАПКА	164	direction_stable	умеренно	высокая	A1
+AsymmetricDistinction.v	7	ИМЯ / ДУБЛЬ / ШАПКА	157–186	distinction_direction, before, after	умеренно	высокая	A1
+AsymmetricDistinction.v	8	ФОРМУЛА	144	positive_has_content	умеренно	высокая	A1
+AsymmetricDistinction.v	9	ДУБЛЬ	47, 51, 149, 169, 198–199	negative_depends_on_positive, positive_is_given, co_constitution	мелко	высокая	A1
+Distinction.v	1	ИМЯ / ШАПКА	240	five_properties_of_distinction, LawsFromDistinction	существенно	высокая	A1
+Distinction.v	2	ИМЯ / ДУБЛЬ	132, 137	L4_self_grounding, L4_contrapositive, L4_form_iff_L2_form	существенно	высокая	A1
+Distinction.v	3	ФОРМУЛА	97, 101	L1_stability, L1_negative_stable	умеренно	высокая	A1
+Distinction.v	4	ФОРМУЛА	156–187	distinction_count, distinction_count_any, n	умеренно	высокая	A1
+Distinction.v	5	ФОРМУЛА	206	co_constitution, reflexivity, distinction_of	умеренно	высокая	A1
+Distinction.v	6	ИМЯ / ОПОРА	226	distinction_decidable, Distinction	умеренно	высокая	A1
+Distinction.v	7	ДУБЛЬ	211–218, 230, 235	distinction_and, distinction_or, every_prop_distinguishes	мелко	высокая	A1
+DistinctionCoDefinition.v	1	ФОРМУЛА / ОПОРА	185, 189	L2_from_codefinition, L4_from_codefinition, Distinction	умеренно	высокая	A1
+DistinctionCoDefinition.v	2	ШАПКА	23–29	potential_on, no_partial_distinction, classic	умеренно	средняя	A1
+DistinctionCoDefinition.v	3	ДУБЛЬ	434, 467	potential_cannot_be_absent, no_partial_distinction	мелко	высокая	A1
+DistinctionCoDefinition.v	4	ДУБЛЬ / ФОРМУЛА	359	every_distinction_canonical_up_to_iff, negative_iff_not_positive, classic	мелко	высокая	A1
+DistinctionSideRole.v	1	ДУБЛЬ	74	mark_unmark_premises_incompatible, exclusive, L2_exclusivity	мелко	высокая	A1
+ERRFromDistinction.v	1	ФОРМУЛА	51–57, 64, 69, 77, 189, 194, 199	minimum_two_roles, err_element_count, err_rule_count	существенно	высокая	A1
+ERRFromDistinction.v	2	ИМЯ / ФОРМУЛА	108	L5_err_hierarchy, L1, L2	существенно	высокая	A1
+ERRFromDistinction.v	3	ИМЯ / ДУБЛЬ	86–103	L1_for_elements, L2_for_roles, L3_for_completeness	умеренно	высокая	A1
+ERRFromDistinction.v	4	ШАПКА / ОПОРА	153	distinction_gives_ERR	существенно	высокая	A1
+ERRFromDistinction.v	5	ИМЯ / ФОРМУЛА	117–142	sm_roles, su2_from_distinction, su2_generators	существенно	высокая	A1
+ERRFromDistinction.v	6	ИМЯ / ШАПКА / ФОРМУЛА	148–174, 203–223	complete_foundation, foundation_summary, complete_foundation	существенно	высокая	A1
+ERRFromDistinction.v	7	ОПОРА / ФОРМУЛА	204–223	foundation_summary, classic, one_distinction_exists	мелко	высокая	A1
+LawsFromDistinction.v	1	ФОРМУЛА, ПОДПИСЬ	208	five_laws_from_distinction, D, exclusive	существенно	высокая	A2
+LawsFromDistinction.v	2	ШАПКА	1–4, 34–41, 201	classic, Level, Distinction	умеренно	высокая	A2
+LawsFromDistinction.v	3	ФОРМУЛА, ПОДПИСЬ	52 и 58	L1_through_distinction, L1_distinction_preserves, distinction_of	умеренно	высокая	A2
+LawsFromDistinction.v	4	ОПОРА	117	L4_double_negation, classic	умеренно	высокая	A2
+LawsFromDistinction.v	5	ИМЯ	153 и 174	L5_no_infinite_descent, L4_grounds_are_founded, laws_by_own_content	умеренно	средняя	A2
+LawsFromDistinction.v	6	ИМЯ	226	laws_consistent	умеренно	высокая	A2
+LawsFromDistinction.v	7	ИМЯ	275	L3_L4_combined, L4_grounds_are_founded, Prop	умеренно	высокая	A2
+LawsFromDistinction.v	8	ИМЯ	102, 107, 112	Law_of_SufficientReason, L4_contra, L4_canonical	мелко	высокая	A2
+LawsFromDistinction.v	9	ФОРМУЛА	248	L3_independence, p, n	мелко	высокая	A2
+LawsFromDistinction.v	10	ДУБЛЬ	66	L2_canonical, L1_L2_combined, L2_canonical	мелко	высокая	A2
+PrinciplesFromLaws.v	1	ШАПКА, ОПОРА	1–4, 19–24, 239–269	four_principles_from_five_laws, derivation_chain, level_lt_irrefl	существенно	высокая	A2
+PrinciplesFromLaws.v	2	ИМЯ, ДУБЛЬ	43, 47, 51	P1_from_L1_L5, P1_no_self_membership, P1_blocks_russell	существенно	высокая	A2
+PrinciplesFromLaws.v	3	ФОРМУЛА, ИМЯ	155	P3_from_L1_L4, same_criterion_not_enough, P3_reflexivity	существенно	высокая	A2
+PrinciplesFromLaws.v	4	ИМЯ, ОПОРА	91	P2_from_L5, crit_level_valid, Criterion	умеренно	высокая	A2
+PrinciplesFromLaws.v	5	ИМЯ, ДУБЛЬ	191–233	P4_from_L5, P4_no_completed_infinity, P4_finite_at_each_stage	умеренно	высокая	A2
+PrinciplesFromLawsDerived.v	1	ОПОРА	155	no_russell_collector, mem	умеренно	высокая	A2
+PrinciplesFromLawsDerived.v	2	ШАПКА	14–15, 91–122	P1_needs_L1, P1_needs_L5, L1_determinate_level	мелко	высокая	A2
+PrinciplesFromLawsDerived.v	3	ФОРМУЛА	182	level_label_is_free, p	мелко	высокая	A2
+PrinciplesToERR.v	1	ПОДПИСЬ, ШАПКА	78	principles_err_correspondence, is_well_formed, rules_above_elements	существенно	средняя	A2
+PrinciplesToERR.v	2	ФОРМУЛА	53 и 59	err_self_well_formed, self_application_not_self_membership	умеренно	высокая	A2
+PrinciplesToERR.v	3	ФОРМУЛА	129	every_distinction_err_well_formed, D, distinction_content	умеренно	высокая	A2
+PrinciplesToERR.v	4	ФОРМУЛА	64 и 145	err_meta_has_all_three, distinction_has_all_three	мелко	высокая	A2
+GroundedOrderedStructure.v	1	ИМЯ, ШАПКА	1, 8–9, 147–150	no_self_ground, identity_cannot_cross_edges, ground_neq	умеренно	высокая	A2
+ParadoxDiagnosis.v	1	ФОРМУЛА, ИМЯ	120	well_formed_paradox_free, true, false	существенно	высокая	A2
+ParadoxDiagnosis.v	2	ФОРМУЛА, ШАПКА	132–142, 168–179	russell_violation, liar_violation, grelling_violation	существенно	высокая	A2
+ParadoxDiagnosis.v	3	ОПОРА	79–113	all_paradoxes_ill_formed, is_well_formed, false	умеренно	высокая	A2
+ParadoxDiagnosis.v	4	ДУБЛЬ, ИМЯ	84–85, 100, 104, 109	cantor_is_ill_formed, buraliforti_is_ill_formed, all_paradoxes_ill_formed	умеренно	высокая	A2
+Binarity.v	1	ФОРМУЛА / ПОДПИСЬ	58	new_dist_doubles, Side, two_pow	умеренно	высокая	B
+Binarity.v	2	ШАПКА	3–4 и 62	discriminate, destruct, Side	умеренно	высокая	B
+Binarity.v	3	ШАПКА	61 и 72		мелко	высокая	B
+Binarity.v	4	ДУБЛЬ	19, 55, 68	exactly_two_sides, L3_exhaustive, L2_exclusive	мелко	высокая	B
+Binarity.v	5	ИМЯ	74	pow_strict_monotone	мелко	высокая	B
+BinarityVsTotality.v	1	ФОРМУЛА	61	side_binarity, Side, PendingDistinction	умеренно	высокая	B
+BinarityVsTotality.v	2	ШАПКА	28–31, 155–160, 204–206	classic, eternalism, classic	умеренно	средняя	B
+BinarityVsTotality.v	3	ОПОРА	6–8 и 104	L3_binarity, P, pending_binarity	мелко	высокая	B
+BinarityVsTotality.v	4	ДУБЛЬ	104	pending_binarity, PendingDistinction, P	мелко	высокая	B
+BinarityVsTotality.v	5	ШАПКА	10–13 и 32–35	actualize	мелко	высокая	B
+H1ConstructivityDecidable.v	1	ИМЯ	149	H1_constructive_half_is_theorem, rolelimit_5, rolelimit_32	умеренно	средняя	B
+H1ConstructivityDecidable.v	2	ФОРМУЛА	101	not_both	мелко	высокая	B
+H1ConstructivityDecidable.v	3	ШАПКА	108–129	ElementZ	мелко	высокая	B
+RoleLimitLadder.v	1	ШАПКА	1–4, 28–29, 54, 145, 163	lpo_omega_lpo	умеренно	высокая	B
+RoleLimitLadder.v	2	ШАПКА	24–27 и 41–42	Delta1, DecidableBoundary, LPO	умеренно	высокая	B
+RoleLimitLadder.v	3	ШАПКА	35	lpo_omega_lpo, lpo_wlpo, wlpo_llpo	мелко	высокая	B
+TotalityNow.v	1	ИМЯ	155 и 161	eternalism, eternalism_refuted, decided	умеренно	средняя	B
+TotalityNow.v	2	ФОРМУЛА	176	totality_now, totality_is_about_now, bool	мелко	высокая	B
+TotalityNow.v	3	ФОРМУЛА	68, 72, 92, 100	permitted_without_realized, realized_without_permission_left, reflexivity	мелко	высокая	B
+RoleToSUNGrounding.v	1	ФОРМУЛА	197–231 и 252	status, linearity_is_potentiality_not_posit, no_antilaw_posit	существенно	высокая	B
+RoleToSUNGrounding.v	2	ИМЯ	223	born_exponent_is_derived, rot, apply2	существенно	высокая	B
+RoleToSUNGrounding.v	3	ШАПКА	1, 29–30, 163	phase_preserves_dist, swap, swap_preserves_dist	умеренно	высокая	B
+RoleToSUNGrounding.v	4	ФОРМУЛА	82, 90, 111	L2_holds_on_actualized, superposition_is_potential_not_both, resolution_actualizes	умеренно	высокая	B
+RoleToSUNGrounding.v	5	ШАПКА	211–213 и 237–244	no_antilaw_posit, ToSStatus	умеренно	высокая	B
+RoleToSUNGrounding.v	6	ИМЯ	160 и 176	one_norm_broken_by_rotation, interference_cancels, RoleState	мелко	высокая	B
+EquipartitionFromL4.v	1	ОПОРА / ИМЯ	62 и 67	L4_sufficient_reason, indifference_from_L4, Hypothesis	существенно	высокая	B
+EquipartitionFromL4.v	2	ШАПКА	12–14 и 29	equipartition_value, Config, weight	умеренно	высокая	B
+MetaPairStrength.v	1	ШАПКА	1, 9–10, 154–156	meta_pair_demands, tos_hierarchy_models_meta_pair, level_lt_wf	умеренно	высокая	B
+MetaPairStrength.v	2	ШАПКА	17 и 106		мелко	высокая	B
+MetaPairStrength.v	3	ФОРМУЛА	157	meta_pair_strength_capstone, level_lt, strict_order	мелко	высокая	B
+MetaPairStrength.v	4	ИМЯ	119	finitization_boundary_on_order, nat, Z	мелко	высокая	B
+MetaPairStrength.v	5	ДУБЛЬ	108, 133, 137, 142	wf_no_infinite_descent, no_infinite_descent, P1_from_meta_pair	мелко	высокая	B
+L5_Arrow.v	1	ИМЯ	99	no_universal_backward	существенно	высокая	C
+L5_Arrow.v	2	ФОРМУЛА / ОПОРА	108	arrow_preserves_info, arrow_forward, entropy'	существенно	высокая	C
+L5_Arrow.v	3	ФОРМУЛА	32, 36, 56, 62, 93		умеренно	высокая	C
+L5_Arrow.v	4	ИМЯ / ПОДПИСЬ	42	cannot_unmake_distinction, distinction_permanent	умеренно	высокая	C
+L5_Arrow.v	5	ИМЯ	77 и 80	start_minimal, entropy_start_minimal	мелко	высокая	C
+L5_Preservation.v	1	ИМЯ / ОПОРА	123	second_law_from_L5, info_conservation, count_chain	существенно	высокая	C
+L5_Preservation.v	2	ДУБЛЬ / ФОРМУЛА	34, 139, 146, 165, 189	distinction_permanent, L5_implies_reliable_forever, L5_all_conserved	умеренно	высокая	C
+L5_Preservation.v	3	ШАПКА	4–8	tree_embed, FTree, dist_subset	умеренно	высокая	C
+L5_ResolutionGeneral.v	1	ФОРМУЛА	25, 31, 35	L5_total, reflexivity, L5_deterministic	существенно	высокая	C
+L5_ResolutionGeneral.v	2	ИМЯ	63	no_banach_tarski	существенно	высокая	C
+L5_ResolutionGeneral.v	3	ШАПКА	1–2, 13–15		умеренно	высокая	C
+L5_ResolutionGeneral.v	4	ДУБЛЬ	25, 68, 74, 80	L5_total, L5_resolve_cons, L5_prepend	умеренно	высокая	C
+L5_ResolutionGeneral.v	5	ИМЯ	68 и 74	L5_prepend, L5_singleton_idem	мелко	высокая	C
+L5_as_Theorem.v	1	ПОДПИСЬ	75, 222, 229		умеренно	высокая	C
+L5_as_Theorem.v	2	ФОРМУЛА	22–32	s	умеренно	средняя	C
+L5_as_Theorem.v	3	ШАПКА	342–348		умеренно	высокая	C
+L5_as_Theorem.v	4	ИМЯ	99, 114, 127, 238, 284	L5_from_consecutive, L5_from_chains, L5_from_forks	умеренно	высокая	C
+L5_as_Theorem.v	5	ИМЯ / ДУБЛЬ	263	L5_resolution_exists, growing_history_has_pair	мелко	высокая	C
+LandauerFromP4.v	1	ФОРМУЛА	68, 95, 100, 120	floor_positive_from_permanence, floor_iff_permanent, landauer_floor_reduced	существенно	высокая	C
+LandauerFromP4.v	2	ШАПКА / ПОДПИСЬ	1–8, 41–48		существенно	высокая	C
+LandauerFromP4.v	3	ИМЯ	79 и 83	cost_value_from_binarity, binary_retains_one_bit, reflexivity	умеренно	высокая	C
+RecordingFromP4.v	1	ФОРМУЛА / ИМЯ	65, 72, 95, 110	actualize_conserves_past, actualize_only_appends, recording_from_p4	умеренно	высокая	C
+RecordingFromP4.v	2	ИМЯ	91	forgetting_not_actualization, actualize	умеренно	высокая	C
+LevelNatIso.v	1	ШАПКА	14–21 и 128–144	core_hier_core, hier_core_hier, LS	мелко	высокая	C
+P4_Eliminates_AC.v	1	ИМЯ	139 и 201	AC_is_L5, P4_eliminates_AC	существенно	высокая	C
+P4_Eliminates_AC.v	2	ШАПКА / ИМЯ	148–171		умеренно	высокая	C
+P4_Eliminates_AC.v	3	ФОРМУЛА	71	L5_choice_deterministic	умеренно	высокая	C
+P4_Eliminates_AC.v	4	ДУБЛЬ	47, 83, 139, 201, 217	finite_choice_fn, process_choice, finite_choice	умеренно	высокая	C
+P4_Eliminates_AC.v	5	ИМЯ	124	finite_zorn, finite_zorn_general	мелко	высокая	C
+StatusMechanism.v	1	ФОРМУЛА	258 и 265	gen_process_stage_extends, gen_process_never_completed, reflexivity	умеренно	средняя	C
+StatusMechanism.v	2	ФОРМУЛА	213	status_maximum_unique, st, status_run	мелко	высокая	C
+StructuralPath.v	1	ФОРМУЛА	93	one_position_one_element, option, injection	мелко	высокая	C
+TransfiniteInductionLevel.v	1	ИМЯ / ПОДПИСЬ	109	russell_blocked_every_level, L	умеренно	высокая	C
+TransfiniteInductionLevel.v	2	ИМЯ / ШАПКА	16–18, 81–82	Level	мелко	высокая	C
+TransfiniteInductionLevel.v	3	ФОРМУЛА	96	criterion_label_never_own_level, Criterion, crit_domain	мелко	высокая	C
+KnowledgeAnswerExists.v	1	ОПОРА	78	valid_question_has_answer, _, content	существенно	высокая	D
+KnowledgeAnswerExists.v	2	ШАПКА	85	answer_road_but_not_totality, p, A	существенно	высокая	D
+KnowledgeAnswerExists.v	3	ДУБЛЬ	102	road_is_concrete	мелко	высокая	D
+KnowledgeFinitization.v	1	ИМЯ	124	learnability_is_finitization, learnable, element_side	существенно	высокая	D
+KnowledgeFinitization.v	2	ФОРМУЛА	104 и 110	totality_is_role_limit, trit_is_role_limit, log2_3_irrational	умеренно	высокая	D
+KnowledgeFinitization.v	3	ДУБЛЬ	75, 84, 104	element_side_learnable, knowledge_completes_when_bounded, role_limit_unlearnable	мелко	высокая	D
+KnowledgeGap.v	1	ИМЯ	173	knowledge_race_phase_transition, g, r	умеренно	высокая	D
+KnowledgeGap.v	2	ИМЯ	85	deficit_never_vanishes	умеренно	высокая	D
+KnowledgeGap.v	3	ИМЯ	155	self_deepening_gap_nondecreasing	мелко	высокая	D
+KnowledgeGap.v	4	ШАПКА	36–42	RoleLimitSpecies, known	мелко	высокая	D
+KnowledgeIdentityRoles.v	1	ФОРМУЛА	61	essence_always_manifest, forbidden_never_manifest, forbidden_never_manifest	существенно	высокая	D
+KnowledgeIdentityRoles.v	2	ИМЯ	142	critical_mutable_impossible, RPermitted, RForbidden	умеренно	высокая	D
+KnowledgeIdentityRoles.v	3	ФОРМУЛА	116	manifestation_varies_identity_stands, same_A_refl, well_manifested	умеренно	высокая	D
+KnowledgeIdentityRoles.v	4	ФОРМУЛА	211	hobbes_table, process_identity, continuous	умеренно	высокая	D
+KnowledgeIdentityRoles.v	5	ФОРМУЛА	163	square_covered, essence_layer_stable, layer_of	мелко	высокая	D
+KnowledgeIdentityRoles.v	6	ДУБЛЬ	251	essence_change_is_other_A, change_necessary_is_other_A	мелко	высокая	D
+KnowledgeMutability.v	1	ФОРМУЛА	109, 115, 121	variant_change_keeps_identity, essence_change_breaks_identity, change_kinds_exclusive	существенно	высокая	D
+KnowledgeMutability.v	2	ОПОРА	8–9 и 47–51	essence_known_as_object, essence_known_as_object	умеренно	высокая	D
+KnowledgeMutability.v	3	ИМЯ	164 и 172	variant_underdetermined, essence_variant_is_that_how, var_of	умеренно	высокая	D
+KnowledgeMutability.v	4	ИМЯ	192 и 204	constant_essence_completes, variant_diverges, deficit_diverges	умеренно	высокая	D
+KnowledgeMutability.v	5	ШАПКА	272	interaction_opens_the_variant, iota, variant_driven	умеренно	высокая	D
+KnowledgeMutability.v	6	ШАПКА	224	stable_window_keeps_identity, W, W	мелко	высокая	D
+KnowledgeMutability.v	7	ИМЯ	258	isolated_system_fully_learnable, learnable, KnowledgeFinitization	мелко	средняя	D
+KnowledgeProcess.v	1	ФОРМУЛА	150, 184, 325	witnessed, as_object_fails, knowledge_process_capstone	умеренно	высокая	D
+KnowledgeProcess.v	2	ИМЯ	307	transfer_asymmetry, nat, testifies	умеренно	высокая	D
+KnowledgeProcess.v	3	ШАПКА	36–38 и 256–271	negb_no_fixpoint, record_underdetermines_bool, finite_record_underdetermines	умеренно	средняя	D
+KnowledgeProcess.v	4	ДУБЛЬ	163 и 221	witnessing_monotone, knowledge_irrevocable, knowledge_grows	мелко	высокая	D
+KnowledgeQuestionPath.v	1	ФОРМУЛА	210–237	intent_of, all_defects_distort, truth_moves_on_root	существенно	высокая	D
+KnowledgeQuestionPath.v	2	ШАПКА	10–29	Tier, OnRoot, Motion	умеренно	высокая	D
+KnowledgeQuestionPath.v	3	ФОРМУЛА	96, 100, 136 и 104, 113, 126	source_inside_logic, logic_self_grounded, inward_open	умеренно	высокая	D
+KnowledgeQuestionPath.v	4	ФОРМУЛА	175–195	answer_has_root, rootless_not_answer, sophistry_conceals	умеренно	высокая	D
+KnowledgeQuestionPath.v	5	ФОРМУЛА	62, 264, 299, 302	aside_illegal, deep_beyond_slice, cycle_opens_with_ask	мелко	высокая	D
+KnowledgeTruthLadder.v	1	ФОРМУЛА	362–365 и 287–292	truth_stands, truth_stands_free, Result	существенно	высокая	D
+KnowledgeTruthLadder.v	2	ИМЯ	57 и 168	matches_binary, tuning_no_third, classic	умеренно	высокая	D
+KnowledgeTruthLadder.v	3	ФОРМУЛА	85, 91, 130, 134	know_that_never_wrong, understanding_never_wrong, gettier_dissolved	умеренно	высокая	D
+KnowledgeTruthLadder.v	4	ФОРМУЛА	217 и 223	consistency_not_truth, possibility_not_guarantee, possibility_not_guarantee	умеренно	высокая	D
+KnowledgeTruthLadder.v	5	ДУБЛЬ	301–358	distortion_stands, substitution_stands, distortion_falls_at_first_gap	умеренно	высокая	D
+KnowledgeTruthLadder.v	6	ФОРМУЛА	194, 202, 206, 256, 260	structure_always_open, no_meeting_only_projection, meeting_ends_projection	умеренно	высокая	D
+KnowledgeTruthLadder.v	7	ИМЯ	151	true_knowledge_is_understanding, understanding_deepest, link_depth	мелко	средняя	D

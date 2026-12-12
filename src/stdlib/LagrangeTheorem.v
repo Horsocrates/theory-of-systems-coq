@@ -3,7 +3,7 @@
     Roles:    Period matrix = transfer matrix of associated SFT
     Rules:    Periodic CF [a;b,b,...] → M = A(b), eigenvalue = quadratic irrational
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

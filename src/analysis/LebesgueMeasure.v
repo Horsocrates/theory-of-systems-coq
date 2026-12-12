@@ -2,7 +2,7 @@
     Elements: Characteristic step functions, measure as integral
     Roles:    Measure of intervals, additivity, monotonicity
     Rules:    mu(A) = I(chi_A), measure from integration not sigma-algebras
-    STATUS:   20 Qed, 0 Admitted, 0 axioms
+    STATUS:   22 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: March 2026
 
     In the Bishop-Cheng approach, MEASURE IS DERIVED FROM INTEGRAL.

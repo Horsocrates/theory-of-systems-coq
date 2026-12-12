@@ -28,7 +28,7 @@
       (H1'). ЧЕСТНО: формализую УСЛОВИЕ (rho+3p<0<->отталкивание) и ИНСТАНС (Lambda), НЕ «устройство» и НЕ реализуемость
       произвольного отрицательного давления; не «доказываю антигравитацию реальной». Уровень: `новое обрамление известного`.
 
-    STATUS: 11 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 12 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

@@ -562,3 +562,9 @@ Theorem resolve_role_opt_agrees : … resolve_role_opt L S decide positions = So
   места», п. 9).
 - Имя `Candidate` инструмент `tom-status` отнёс к записи `ethics/EthicsEgoism.v:198`; в главе это конструктор
   типа `Status` (`ERRProcess.v:65`), в ведомости файл указан явно.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 1; записей снято (фраза убрана или заменена правкой): 0.
+

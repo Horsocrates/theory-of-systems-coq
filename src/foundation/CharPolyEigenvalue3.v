@@ -22,7 +22,7 @@
       ДИАГНОСТИКА (P4): рациональное собств. значение РЕАЛЬНОЙ 3×3 ⟹ ЦЕЛОЕ — критерий доведён до матриц (n=3).
       ЧЕСТНО: 3×3 общий символьный; общий n требует индуктивного det (матричная библиотека). Уровень: `синтез`.
 
-    STATUS: 4 Qed, 0 Admitted, 0 axioms  (builds on foundation.MonicRationalRoot)
+    STATUS: 5 Qed, 0 Admitted, 0 axioms  (builds on foundation.MonicRationalRoot)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

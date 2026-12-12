@@ -31,7 +31,7 @@
       рациональный cos=a/c с углом ∉ πℚ — апериодический процесс. НЕ иррациональность π-объекта (интеграл Нивена — стена).
       Уровень: `новая теорема` (общий критерий 2a≡1 mod p ⟹ беск. порядок + семейство; в репо был лишь 3-4-5) + `синтез` (Element/role-limit угла).
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms  (self-contained: ZArith / Znumtheory / Lia; 3-4-5 machinery generalised)
+    STATUS: 12 Qed, 0 Admitted, 0 axioms  (self-contained: ZArith / Znumtheory / Lia; 3-4-5 machinery generalised)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

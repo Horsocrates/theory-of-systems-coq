@@ -2,7 +2,7 @@
     Elements: PhysicalProcess record, 7 instantiations
     Roles:    R(Rules) = equation of motion, R(Roles) = spectral decomp, E = field
     Rules:    generative order: Rules → Roles → Elements
-    STATUS:   18 Qed, 0 Admitted, 0 new axioms
+    STATUS:   14 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THEOREM:

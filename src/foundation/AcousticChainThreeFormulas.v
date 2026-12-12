@@ -1,6 +1,6 @@
 (** * AcousticChainThreeFormulas.v -- Acoustic chain = N coupled SHOs in E/R/R
 
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 17 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

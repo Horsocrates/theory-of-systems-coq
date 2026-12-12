@@ -3,7 +3,7 @@
     Roles:    norm is monotone increasing, bounded = in L²
     Rules:    Cauchy from monotone+bounded, completeness, Parseval
     Status:   complete
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 21 Qed, 0 Admitted (0 own axioms; L2_norm_cauchy uses classic)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -14,8 +14,8 @@
 (*  It is the process of Q^n with n increasing.                              *)
 (*  An element is "in L²" if its norm process is bounded.                    *)
 (*                                                                            *)
-(*  STATUS: 25 Qed, 0 Admitted                                               *)
-(*  AXIOMS: none                                                              *)
+(*  STATUS: 21 Qed, 0 Admitted                                               *)
+(*  AXIOMS: classic (via monotone_bounded_Cauchy in L2_norm_cauchy)          *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.

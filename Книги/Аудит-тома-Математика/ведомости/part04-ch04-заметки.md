@@ -105,3 +105,9 @@ Theorem process_uncountable :
 
 - `diagonal_is_process_construction` (`src/process/ProcessUncountable.v:114`) — та же несчётность через
   `ProcessCore.in_interval 0 1 D`; `diagonal_rate_valid` (`:134`).
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 2; записей снято (фраза убрана или заменена правкой): 0.
+

@@ -1,0 +1,36 @@
+@@FILE Направления/Математика/Том Математика/13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md
+@@OLD
+`rh_phase1_complete` сводит в одну конъюнкцию
+@@NEW
+`zeta_phase1_complete` (до декабря 2026 года — `rh_phase1_complete`) сводит в одну конъюнкцию
+@@END
+@@FILE Направления/Математика/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+(`conditional_rh`, `p4_each_check_passes`): каждое слагаемое
+@@NEW
+(`li_nonneg_on_line` (до декабря 2026 года — `conditional_rh`), `p4_each_check_passes`): каждое слагаемое
+@@END
+@@FILE Направления/Математика/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+синтезы `rh_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`conditional_rh_proved`, `li_sym_criterion`).
+@@NEW
+синтезы `zeta_phase1_complete`, `zeta_phase2_complete` (до декабря 2026 года — `rh_phase1_complete`, `rh_phase2_complete`)); модельный критерий Ли в обе стороны (`li_nonneg_on_line_proved`, `li_sym_criterion`).
+@@END
+@@FILE Направления/Математика/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+— `conditional_rh`, `p4_each_check_passes` —
+@@NEW
+— `li_nonneg_on_line`, `p4_each_check_passes` —
+@@END
+@@FILE Направления/Математика/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+(`conditional_rh_proved`: если все точки списка на прямой
+@@NEW
+(`li_nonneg_on_line_proved`, до декабря 2026 года — `conditional_rh_proved`: если все точки списка на прямой
+@@END
+@@FILE Направления/Математика/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+(`proved_zeta_converges`, `rh_grand_summary`, `tos_rh_verified`)
+@@NEW
+(`proved_zeta_converges`, `zeta_grand_summary`, `tos_zeta_err_verified`; до декабря 2026 года — `rh_grand_summary`, `tos_rh_verified`)
+@@END

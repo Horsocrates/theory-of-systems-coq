@@ -3,7 +3,7 @@
     Roles:    σ -> real part, t -> imaginary part, N -> truncation
     Rules:    Mertens bound + pole → zero repulsion from Re=1
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 21 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -18,7 +18,7 @@
 (*                                                                            *)
 (*  As N→∞, ε→0: the process {ζ_N} stays nonzero near Re=1.               *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                               *)
+(*  STATUS: 21 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

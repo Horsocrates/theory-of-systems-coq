@@ -611,21 +611,21 @@
    "line": 241,
    "page_price": "",
    "verdict": "ok",
-   "note": "wave_dependence_cone_n : forall s N (u0 u1 v0 v1 : grid_fn) a b, (forall k, (a <= k <= b)%nat -> u0 k == v0 k) -> (forall k, (a <= k <= b)%nat -> u1 k == v1 k) -> forall n j, (a + n <= j)%nat -> (j + n <= b)%nat -> fst (wave_iter s N u0 u1 n) j == fst (wave_iter s N v0 v1 n) j /\\ snd (wave_iter s N u0 u1 n) j == snd (wave_iter s N v0 v1 n) j (ProcessWaveProcess.v:183). Closed under the global context.",
+   "note": "wave_dependence_cone_n : forall s N (u0 u1 v0 v1 : grid_fn) a b, (forall k, (a <= k <= b)%nat -> u0 k == v0 k) -> (forall k, (a <= k <= b)%nat -> u1 k == v1 k) -> forall n j, (a + n <= j)%nat -> (j + n <= b)%nat -> fst (wave_iter s N u0 u1 n) j == fst (wave_iter s N v0 v1 n) j /\\ snd (wave_iter s N u0 u1 n) j == snd (wave_iter s N v0 v1 n) j (ProcessWaveProcess.v:183). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "wave_dependence_cone_n",
    "file": "src/process/ProcessWaveProcess.v",
    "assumptions": "Closed under the global context",
-   "claim": "То же для совпадающих начальных данных — `wave_dependence_cone_n`: значение в узле $j$ после $n$ шагов определяется начальными данными на $[j-n,j+n]$ (`wave_value_depends_on_cone`)."
+   "claim": "уровня равны нулю на $[a,b]$, то после $n$ шагов оба уровня равны нулю на $[a+n,b-n]$ — при всяком $s$; состояние после $n$ шагов — `wave_iter`. То же для совпадающих начальных данных — `wave_dependence_cone_n`: во внутренних узлах ($n\\le j$) значение в узле $j$ после $n$ шагов определяется начальными данными на $[j-n,j+n]$ (`wave_value_depends_on_cone`). Граница"
   },
   {
    "line": 241,
    "page_price": "",
    "verdict": "ok",
-   "note": "wave_value_depends_on_cone : forall s N (u0 u1 v0 v1 : grid_fn) n j, (n <= j)%nat -> (forall k, (j - n <= k <= j + n)%nat -> u0 k == v0 k) -> (forall k, (j - n <= k <= j + n)%nat -> u1 k == v1 k) -> snd (wave_iter s N u0 u1 n) j == snd (wave_iter s N v0 v1 n) j (ProcessWaveProcess.v:204). Closed under the global context.",
+   "note": "wave_value_depends_on_cone : forall s N (u0 u1 v0 v1 : grid_fn) n j, (n <= j)%nat -> (forall k, (j - n <= k <= j + n)%nat -> u0 k == v0 k) -> (forall k, (j - n <= k <= j + n)%nat -> u1 k == v1 k) -> snd (wave_iter s N u0 u1 n) j == snd (wave_iter s N v0 v1 n) j (ProcessWaveProcess.v:204). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "wave_value_depends_on_cone",
    "file": "src/process/ProcessWaveProcess.v",
    "assumptions": "Closed under the global context",
-   "claim": "То же для совпадающих начальных данных — `wave_dependence_cone_n`: значение в узле $j$ после $n$ шагов определяется начальными данными на $[j-n,j+n]$ (`wave_value_depends_on_cone`)."
+   "claim": "То же для совпадающих начальных данных — `wave_dependence_cone_n`: во внутренних узлах ($n\\le j$) значение в узле $j$ после $n$ шагов определяется начальными данными на $[j-n,j+n]$ (`wave_value_depends_on_cone`). Граница достигается: за два шага возмущение доходит до узла на расстоянии $2$ и не доходит до узла на расстоянии $3$ (`wave_two_steps_reach`). При $s=1$"
   },
   {
    "line": 241,

@@ -16,13 +16,13 @@
               constitutive; "LS is S" is definitional; the order rule
               level_lt l1 l2 <-> level_to_nat l1 < level_to_nat l2 holds BOTH ways (the
               standalone had only level_lt_size, one direction).
-    P4:       could the iso be otherwise? NO -- Level is nat up to renaming. The two separate
+    P4:       could the iso be otherwise? NO (level_count_is_unique, Part VI). The two separate
               Coq declarations were a formal-system artifact, not a real difference; F-12
               removes it (proofs on Core + explicit type iso Core.Level <~> standalone.Level).
               Ties to MetaPairStrength (level_lt is well-founded = the Element/terminating side
               of H1) and P1 (irreflexivity).
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 23 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -168,8 +168,106 @@ Print Assumptions core_level_is_peano.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  15 Qed, 0 Admitted, 0 axioms.                                            *)
+(*  23 Qed, 0 Admitted, 0 axioms.                                            *)
 (*  The Core Level type (L1/LS) is Peano/nat: bijection, "LS is S", order iso  *)
 (*  level_lt <-> nat < (both ways), irreflexivity = P1, depth = position+1;    *)
 (*  and Core.Level <~> standalone L5_NatFromHierarchy.Level explicitly. F-12.  *)
+(* ========================================================================= *)
+
+(* ================================================================== *)
+(*  Part VI: the count is the only one; the type iso keeps structure   *)
+(* ================================================================== *)
+
+(** The count is forced: a map that sends L1 to 0 and LS to S is
+    level_to_nat. *)
+Theorem level_count_is_unique : forall f : Level -> nat,
+  f L1 = O -> (forall l, f (LS l) = S (f l)) -> forall l, f l = level_to_nat l.
+Proof.
+  intros f H1 HS l. induction l as [| l IH]; simpl.
+  - exact H1.
+  - rewrite HS, IH. reflexivity.
+Qed.
+
+(** The same for the inverse. *)
+Theorem level_of_count_is_unique : forall g : nat -> Level,
+  g O = L1 -> (forall n, g (S n) = LS (g n)) -> forall n, g n = nat_to_level n.
+Proof.
+  intros g H0 HS n. induction n as [| n IH]; simpl.
+  - exact H0.
+  - rewrite HS, IH. reflexivity.
+Qed.
+
+(** The transfer to the standalone copy keeps the base and the successor. *)
+Lemma core_to_hier_L1 : core_to_hier L1 = L5_NatFromHierarchy.LBase.
+Proof. reflexivity. Qed.
+
+Lemma core_to_hier_LS : forall l,
+  core_to_hier (LS l) = L5_NatFromHierarchy.LSucc (core_to_hier l).
+Proof. reflexivity. Qed.
+
+Lemma hier_to_core_LBase : hier_to_core L5_NatFromHierarchy.LBase = L1.
+Proof. reflexivity. Qed.
+
+Lemma hier_to_core_LSucc : forall h,
+  hier_to_core (L5_NatFromHierarchy.LSucc h) = LS (hier_to_core h).
+Proof. reflexivity. Qed.
+
+(** It is the only map that keeps them. *)
+Theorem core_to_hier_is_unique :
+  forall f : Level -> L5_NatFromHierarchy.Level,
+  f L1 = L5_NatFromHierarchy.LBase ->
+  (forall l, f (LS l) = L5_NatFromHierarchy.LSucc (f l)) ->
+  forall l, f l = core_to_hier l.
+Proof.
+  intros f H1 HS l. induction l as [| l IH].
+  - exact H1.
+  - rewrite HS, IH. reflexivity.
+Qed.
+
+(** The transfer keeps the order, both ways. *)
+Theorem core_to_hier_order : forall l1 l2,
+  level_lt l1 l2 <->
+  L5_NatFromHierarchy.level_lt (core_to_hier l1) (core_to_hier l2).
+Proof.
+  intros l1 l2. revert l1. induction l2 as [| l2 IH]; intro l1.
+  - simpl. split; intro H; exact H.
+  - rewrite core_to_hier_LS. simpl. split.
+    + intros [E | H].
+      * left. subst l1. reflexivity.
+      * right. apply IH. exact H.
+    + intros [E | H].
+      * left. rewrite <- (core_hier_core l1), <- (core_hier_core l2), E.
+        reflexivity.
+      * right. apply IH. exact H.
+Qed.
+
+Print Assumptions level_count_is_unique.
+Print Assumptions core_to_hier_order.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The count. level_to_nat and nat_to_level are mutually inverse; that   *)
+(*     LS goes to S (level_to_nat_LS) is the defining equation of the        *)
+(*     count. The count is the only map that sends L1 to 0 and LS to S       *)
+(*     (level_count_is_unique); the same for the inverse                     *)
+(*     (level_of_count_is_unique). This is the formula behind the words of   *)
+(*     the header: forced by the constructor shape.                          *)
+(*  2. The order. level_lt_iff_nat_lt holds both ways, by induction.         *)
+(*     hierarchy_irrefl and level_lt_trans_via_nat repeat level_lt_irrefl    *)
+(*     and level_lt_trans of Core_ERR, derived through the count.            *)
+(*  3. The two depth conventions. level_depth_eq: the depth of Core_ERR is   *)
+(*     the count plus one.                                                   *)
+(*  4. The standalone copy. core_hier_core and hier_core_hier: the           *)
+(*     transfers are mutually inverse. The transfer keeps the base, the      *)
+(*     successor and the order (core_to_hier_L1, core_to_hier_LS,            *)
+(*     hier_to_core_LBase, hier_to_core_LSucc, core_to_hier_order) and is    *)
+(*     the only map that keeps the base and the successor                    *)
+(*     (core_to_hier_is_unique).                                             *)
+(*  5. What is put in. Level is declared with a base and one successor; the  *)
+(*     file reads that declaration. That the hierarchy of levels and the     *)
+(*     number series are one structure is the thesis of the prose; the       *)
+(*     formulas say that the two types are counted alike and ordered alike.  *)
+(*                                                                           *)
+(*  PRICE: all 23 statements are closed (no axioms).                         *)
 (* ========================================================================= *)

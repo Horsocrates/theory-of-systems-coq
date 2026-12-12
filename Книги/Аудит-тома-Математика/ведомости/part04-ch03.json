@@ -508,7 +508,7 @@
    "note": "ProcessNinePoint.v:83; Print Assumptions: Closed under the global context."
   },
   {
-   "line": 955,
+   "line": 959,
    "theorem": null,
    "claim": "`ProcessBridge.v` Rocq-репозитория ToS (каталог `src/process/`), 10 доказанных утверждений, 0 `Admitted`, 0 аксиом.",
    "page_price": "0 аксиом",
@@ -518,7 +518,7 @@
    "assumptions": "Closed under the global context (все 10 лемм файла)"
   },
   {
-   "line": 956,
+   "line": 960,
    "theorem": "apart0",
    "claim": "Отделённость от нуля — это предикат `apart0` (предъявленный рациональный зазор $q<|x|$)",
    "page_price": "",
@@ -526,7 +526,7 @@
    "note": "RealFieldApart.v:56: exists q > 0, exists N, forall n >= N, q < |x_n| — предъявленный рациональный зазор."
   },
   {
-   "line": 956,
+   "line": 960,
    "theorem": "invertible_iff_apart",
    "claim": "теорема `invertible_iff_apart` даёт: обратный по умножению существует *в точности* для апартных от нуля элементов",
    "page_price": "",
@@ -535,7 +535,7 @@
    "file": "src/RealFieldApart.v"
   },
   {
-   "line": 956,
+   "line": 960,
    "theorem": "apart_has_inverse",
    "file": "src/RealFieldApart.v",
    "claim": "в одну сторону — `apart_has_inverse`",
@@ -544,7 +544,7 @@
    "note": "apart0 x -> exists y, cauchy_equiv (cauchy_mul x y) cauchy_one (RealFieldApart.v:103); Closed under the global context"
   },
   {
-   "line": 956,
+   "line": 960,
    "theorem": "inverse_implies_apart",
    "file": "src/RealFieldApart.v",
    "claim": "в обратную — `inverse_implies_apart`",
@@ -553,7 +553,7 @@
    "note": "исправлено 12.11 (шаг 9, слово автора «А»): теорема добавлена шагом 9; forall x y, cauchy_equiv (cauchy_mul x y) cauchy_one -> apart0 x; Closed under the global context"
   },
   {
-   "line": 956,
+   "line": 960,
    "theorem": "apartness_field",
    "claim": "всё вместе — `apartness_field`",
    "page_price": "",
@@ -561,7 +561,7 @@
    "note": "RealFieldApart.v — конъюнкция трёх: апартный в конце концов одного знака (apart0_sign); апартность равносильна обратимости (после шага 9 второй член — invertible_iff_apart, было: только apart_has_inverse); ~ apart0 0."
   },
   {
-   "line": 956,
+   "line": 960,
    "theorem": null,
    "claim": "Машинно проверено, 8 Qed, 0 аксиом.",
    "page_price": "0 аксиом",
@@ -571,7 +571,7 @@
    "assumptions": "Closed under the global context (все 8 утверждений файла)"
   },
   {
-   "line": 957,
+   "line": 961,
    "theorem": null,
    "claim": "E/R/R-разметка в шапках `ProcessCore.v` и `ProcessBridge.v`",
    "page_price": "",

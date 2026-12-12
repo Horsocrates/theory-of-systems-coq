@@ -1,0 +1,156 @@
+{
+  "format": "section-menu/1",
+  "section": "ethics",
+  "source": "site/ethics/taxonomy.yaml + content/ethics (tools/math/branch.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "Этика",
+    "en": "Ethics"
+  },
+  "url": "/ethics",
+  "url_en": "/en/ethics",
+  "groups": [
+    {
+      "id": "overview",
+      "ru": "Обзор",
+      "en": "Overview",
+      "url": "/ethics",
+      "url_en": "/en/ethics",
+      "items": [
+        {
+          "ru": "Этимология",
+          "en": "Etymology",
+          "url": "/ethics#etimologiya",
+          "url_en": "/en/ethics#etymology",
+          "url_dev": "/ethics#этимология"
+        },
+        {
+          "ru": "Опоры",
+          "en": "The Supports",
+          "url": "/ethics#opory",
+          "url_en": "/en/ethics#the-supports",
+          "url_dev": "/ethics#опоры"
+        },
+        {
+          "ru": "Определение и цель",
+          "en": "Definition and Goal",
+          "url": "/ethics#opredelenie-i-tsel",
+          "url_en": "/en/ethics#definition-and-goal",
+          "url_dev": "/ethics#определение-и-цель"
+        },
+        {
+          "ru": "Этика как система",
+          "en": "Ethics as a System",
+          "url": "/ethics#etika-kak-sistema",
+          "url_en": "/en/ethics#ethics-as-a-system",
+          "url_dev": "/ethics#этика-как-система"
+        },
+        {
+          "ru": "Три полярности",
+          "en": "Three Polarities",
+          "url": "/ethics#tri-polyarnosti",
+          "url_en": "/en/ethics#three-polarities",
+          "url_dev": "/ethics#три-полярности"
+        },
+        {
+          "ru": "Корневой вопрос и знание",
+          "en": "The Root Question and Knowledge",
+          "url": "/ethics#kornevoy-vopros-i-znanie",
+          "url_en": "/en/ethics#the-root-question-and-knowledge",
+          "url_dev": "/ethics#корневой-вопрос-и-знание"
+        },
+        {
+          "ru": "Правильное, порядок, истинный порядок",
+          "en": "The Right, Order, the True Order",
+          "url": "/ethics#pravilnoe-poryadok-istinnyy-poryadok",
+          "url_en": "/en/ethics#the-right-order-the-true-order",
+          "url_dev": "/ethics#правильное-порядок-истинный-порядок"
+        },
+        {
+          "ru": "Статус: два значения и степени",
+          "en": "Status: Two Values and Degrees",
+          "url": "/ethics#status-dva-znacheniya-i-stepeni",
+          "url_en": "/en/ethics#status-two-values-and-degrees",
+          "url_dev": "/ethics#статус-два-значения-и-степени"
+        },
+        {
+          "ru": "Оператор и добродетель",
+          "en": "The Operator and Virtue",
+          "url": "/ethics#operator-i-dobrodetel",
+          "url_en": "/en/ethics#the-operator-and-virtue",
+          "url_dev": "/ethics#оператор-и-добродетель"
+        },
+        {
+          "ru": "Зло: происхождение и статус",
+          "en": "Evil: Origin and Status",
+          "url": "/ethics#zlo-proishozhdenie-i-status",
+          "url_en": "/en/ethics#evil-origin-and-status",
+          "url_dev": "/ethics#зло-происхождение-и-статус"
+        },
+        {
+          "ru": "Ответственность",
+          "en": "Responsibility",
+          "url": "/ethics#otvetstvennost",
+          "url_en": "/en/ethics#responsibility",
+          "url_dev": "/ethics#ответственность"
+        },
+        {
+          "ru": "Справедливость",
+          "en": "Justice",
+          "url": "/ethics#spravedlivost",
+          "url_en": "/en/ethics#justice",
+          "url_dev": "/ethics#справедливость"
+        },
+        {
+          "ru": "Путь и мудрость",
+          "en": "The Path and Wisdom",
+          "url": "/ethics#put-i-mudrost",
+          "url_en": "/en/ethics#the-path-and-wisdom",
+          "url_dev": "/ethics#путь-и-мудрость"
+        },
+        {
+          "ru": "Как узнаётся правильное",
+          "en": "How the Right Is Learned",
+          "url": "/ethics#kak-uznayotsya-pravilnoe",
+          "url_en": "/en/ethics#how-the-right-is-learned",
+          "url_dev": "/ethics#как-узнаётся-правильное"
+        },
+        {
+          "ru": "Обязанность, границы, открытое",
+          "en": "Obligation, Boundaries, the Open",
+          "url": "/ethics#obyazannost-granitsy-otkrytoe",
+          "url_en": "/en/ethics#obligation-boundaries-the-open",
+          "url_dev": "/ethics#обязанность-границы-открытое"
+        },
+        {
+          "ru": "Карта аспектов",
+          "en": "The Map of Aspects",
+          "url": "/ethics#karta-aspektov",
+          "url_en": "/en/ethics#the-map-of-aspects",
+          "url_dev": "/ethics#карта-аспектов"
+        },
+        {
+          "ru": "Намерение и ложь",
+          "en": "Intention and the Lie",
+          "url": "/ethics#namerenie-i-lozh",
+          "url_en": "/en/ethics#intention-and-the-lie",
+          "url_dev": "/ethics#намерение-и-ложь"
+        },
+        {
+          "ru": "Эгоизм: установка на запись",
+          "en": "Egoism: An Orientation toward the Record",
+          "url": "/ethics#egoizm-ustanovka-na-zapis",
+          "url_en": "/en/ethics#egoism-an-orientation-toward-the-record",
+          "url_dev": "/ethics#эгоизм-установка-на-запись"
+        },
+        {
+          "ru": "Итог",
+          "en": "Summary",
+          "url": "/ethics#itog",
+          "url_en": "/en/ethics#summary",
+          "url_dev": "/ethics#итог"
+        }
+      ]
+    }
+  ]
+}

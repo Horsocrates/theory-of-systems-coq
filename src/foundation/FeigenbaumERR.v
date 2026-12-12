@@ -1,6 +1,6 @@
 (** * FeigenbaumERR.v -- Feigenbaum constant delta as universal R-process
 
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 24 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: May 2026
 
     ===================================================================

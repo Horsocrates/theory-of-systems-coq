@@ -1,6 +1,6 @@
 (** * HeliumStructure.v -- Helium as L3 nested composition with correlation
 
-    STATUS: 22 Qed, 0 Admitted, 0 new axioms
+    STATUS: 23 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

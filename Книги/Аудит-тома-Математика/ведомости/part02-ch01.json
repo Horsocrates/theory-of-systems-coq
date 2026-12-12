@@ -285,13 +285,13 @@
    "note": "Theorem zero_is_absence : zero_from_no_distinction = 0%nat. Proof. reflexivity. Qed. (PrimalityOfOne.v:51). Closed under the global context. Блок совпадает."
   },
   {
-   "line": 470,
+   "line": 472,
    "theorem": "one_distinction_exists",
    "file": "src/foundation/Distinction.v",
-   "claim": "тип `Distinction` населён (например, `distinction_of True` существует, и файл `Distinction.v` это фиксирует леммами `one_distinction_exists`, `two_distinctions_exist`).",
+   "claim": "`Distinction.v` это фиксирует леммами `one_distinction_exists`,",
    "page_price": "",
    "verdict": "ok",
-   "note": "Lemma one_distinction_exists : distinction_count 1 (Distinction.v:167), свидетель [distinction_of True]. Print Assumptions: Classical_Prop.classic (через distinction_of); страница цены не называет. Населённость типа без аксиом: distinction_exists_without_axiom (DistinctionCoDefinition.v:321, Closed). [13.11, Часть II, шаг 1: свидетель заменён на различение «истина | ложь» (distinction_true_false; в Distinction.v — тем же термом); теперь Closed under the global context.]"
+   "note": "Lemma one_distinction_exists : distinction_count 1 (Distinction.v:167), свидетель [distinction_of True]. Print Assumptions: Classical_Prop.classic (через distinction_of); страница цены не называет. Населённость типа без аксиом: distinction_exists_without_axiom (DistinctionCoDefinition.v:321, Closed). [13.11, Часть II, шаг 1: свидетель заменён на различение «истина | ложь» (distinction_true_false; в Distinction.v — тем же термом); теперь Closed under the global context.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 472,
@@ -468,7 +468,7 @@
    "note": "Для типа Level ядра взаимно обратные отображения доказаны: level_nat_level, nat_level_nat (LevelNatIso.v:43, :46, Closed under the global context); для отдельной копии типа — L5_NatFromHierarchy.v:29, :32. Общее утверждение («каким бы он ни был») показано на одном примере, как и сказано."
   },
   {
-   "line": 800,
+   "line": 799,
    "theorem": "orderings_dual_pairs",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "В репозитории оба порядка присутствуют явно, и их различённость зафиксирована формально (теорема `orderings_dual_pairs`, см. ниже).",
@@ -477,7 +477,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): было «зафиксирована формально» при одной паре (1,0). orderings_dual_pairs : fst tos_conceptual_ordering = snd number_ordering /\\ snd tos_conceptual_ordering = fst number_ordering /\\ tos_conceptual_ordering <> number_ordering. Closed under the global context."
   },
   {
-   "line": 814,
+   "line": 813,
    "theorem": "one_precedes_zero_in_distinction",
    "file": "src/foundation/AsymmetricDistinction.v",
    "claim": "`distinction_order` есть пара $(1, 0)$: единица на первом месте, нуль на втором. Это — онтологический порядок, порядок обоснования, записанный как объект.",
@@ -486,7 +486,7 @@
    "note": "Theorem one_precedes_zero_in_distinction : fst distinction_order = 1%nat /\\ snd distinction_order = 0%nat. Proof. split; reflexivity. Qed. (AsymmetricDistinction.v:128), Closed. Теорема читает компоненты пары-константы; страница называет объект парой. Блок отличается пометками %nat; дословный текст блока в окружении файла не собирается (CheckBlock.v)."
   },
   {
-   "line": 836,
+   "line": 835,
    "theorem": "tos_ordering",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "`tos_first` есть `1`, `tos_absence` есть `0`; теорема `tos_ordering` утверждает неравенство `tos_absence` `<` `tos_first`, то есть — поскольку `tos_absence` есть `0`, а `tos_first` есть `1`, — по существу $0 < 1$.",
@@ -495,7 +495,7 @@
    "note": "Theorem tos_ordering : (tos_absence < tos_first)%nat (PrimalityOfOne.v:144), Closed. Утверждение конвертируемо в 0 < 1 (Check.v, tos_ordering_is_numerical_ordering, рефлексивность). Блок совпадает."
   },
   {
-   "line": 842,
+   "line": 841,
    "theorem": "orderings_dual",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "Теорема `orderings_dual` в этом файле, строго говоря, не фиксирует две *противоположные пары*: обе её конъюнкты после раскрытия определений сводятся к одному и тому же неравенству $0 < 1$.",
@@ -504,7 +504,7 @@
    "note": "Theorem orderings_dual : (tos_absence < tos_first)%nat /\\ (0 < 1)%nat (PrimalityOfOne.v:148), Closed. Оба конъюнкта — одно неравенство 0 < 1; страница называет это точно."
   },
   {
-   "line": 845,
+   "line": 844,
    "theorem": "orderings_dual_pairs",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "*Формальная* запись двойственности двух порядков как пары $(1,0)$ против пары $(0,1)$ дана в том же файле отдельно: пары `tos_conceptual_ordering` $:= (1,0)$ и `number_ordering` $:= (0,1)$ и теорема `orderings_dual_pairs` — пары зеркальны и различны;",
@@ -513,7 +513,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): было «содержится именно в AsymmetricDistinction.v» — там одна пара. Теперь обе пары и теорема о них — в PrimalityOfOne.v (то, что предлагала сноска 5)."
   },
   {
-   "line": 851,
+   "line": 850,
    "theorem": "tos_first",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "Имена `tos_first` и `tos_absence` регистрируют ту же мысль в более слабой форме: числовой порядок $0 < 1$ налицо, и онтологическое имя начала (`tos_first`) сопоставлено единице, а не нулю.[^5]",
@@ -522,7 +522,7 @@
    "note": "Definition tos_first := 1%nat; tos_absence := 0%nat (PrimalityOfOne.v) — имена чисел; numerical_ordering : (0 < 1)%nat. Статус («регистрируют», «в более слабой форме») назван честно."
   },
   {
-   "line": 879,
+   "line": 878,
    "theorem": "tos_first",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "Файл `PrimalityOfOne.v` проводит этот сдвиг не через новый индуктивный тип, а через определения и теоремы, фиксирующие *чтение* стандартного `nat` — `tos_first`, отмечающее единицу как первую распознаваемую величину;",
@@ -531,7 +531,7 @@
    "note": "Нового индуктивного типа в файле нет (слово ToS_nat в шапке — не объявление). tos_first := 1%nat — имя числа; «чтение» закреплено именем."
   },
   {
-   "line": 883,
+   "line": 882,
    "theorem": "tos_absence",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "`tos_absence`, читающее нуль как границу;",
@@ -540,7 +540,7 @@
    "note": "Definition tos_absence := 0%nat (PrimalityOfOne.v:142) — имя числа 0; «чтение» закреплено именем."
   },
   {
-   "line": 884,
+   "line": 883,
    "theorem": "tos_ordering",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "`tos_ordering`, сохраняющее при этом чтении числовой порядок $0 < 1$;",
@@ -549,7 +549,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): было «задающее порядок обоснования». tos_ordering : (tos_absence < tos_first)%nat — после раскрытия 0 < 1, числовой порядок."
   },
   {
-   "line": 889,
+   "line": 888,
    "theorem": "nat",
    "external": true,
    "assumptions": "не применимо (тип стандартной библиотеки)",
@@ -559,7 +559,7 @@
    "note": "В названных главой файлах используется nat стандартной библиотеки; собственного типа чисел нет. Синтаксически тождественные nat типы уровней (Level) объявлены отдельно и изоморфны nat (запись к стр. 727)."
   },
   {
-   "line": 898,
+   "line": 897,
    "theorem": "Level",
    "file": "src/TheoryOfSystems_Core_ERR.v",
    "claim": "Глава II.3 возьмёт тип `Level`, синтаксически тождественный `nat`, и наделит его *иной* интерпретацией — иерархической.",
@@ -568,7 +568,7 @@
    "note": "Inductive Level : Set := L1 : Level | LS : Level -> Level (TheoryOfSystems_Core_ERR.v:59) — константа и один конструктор следования, как у nat. Объявлений Level в формализации пять; Глава II.3 называет файл ядра и отдельную копию в L5_NatFromHierarchy.v:13."
   },
   {
-   "line": 1109,
+   "line": 1108,
    "theorem": "Distinction",
    "file": "src/foundation/Distinction.v",
    "claim": "ToS своим путём — к записи `Distinction` и к единице как числовому отпечатку первого акта, разворачиваемому в Главах II.2–II.5 в полную конструкцию натурального ряда.",
@@ -577,7 +577,7 @@
    "note": "Record Distinction (Distinction.v:71) — четыре поля; Closed under the global context. «Числовой отпечаток» в формализации — константа one_from_distinction D := 1 (PrimalityOfOne.v:40), числа — значения типа nat стандартной библиотеки; построение ряда — предмет ведомостей глав II.2–II.5."
   },
   {
-   "line": 1180,
+   "line": 1179,
    "theorem": "nat",
    "external": true,
    "claim": "Эта картина согласована с теоретико-множественным построением (§ 1.1) и с синтаксическим порядком `nat` (§ 1.4): начинаем с `O`, применяем `S`, накапливаем.",
@@ -586,7 +586,7 @@
    "note": "Тип nat стандартной библиотеки (Corelib.Init.Datatypes): Inductive nat := O | S : nat -> nat; порядок конструкторов назван верно. В src своего типа натуральных чисел для этой главы нет."
   },
   {
-   "line": 1262,
+   "line": 1261,
    "theorem": "distinction_count_from_one",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "Этот предикат говорит: число $n$ *есть* в системе постольку, поскольку существует список из $n$ совершённых различий и $n \\ge 1$.",
@@ -595,7 +595,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора): добавлено второе условие определения. distinction_count_from_one n := exists Ds, length Ds = n /\\ 1 <= n."
   },
   {
-   "line": 1264,
+   "line": 1263,
    "theorem": "count_from_one_iff_positive",
    "file": "src/foundation/CountingPresence.v",
    "claim": "Он не описывает накопления от нуля; формально он равносилен условию $n \\ge 1$ (`count_from_one_iff_positive`) и выражает одно — границу: счёт наличного начинается с единицы.",
@@ -604,7 +604,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора): было «он регистрирует наличие совершённых актов и их число». count_from_one_iff_positive : forall n, distinction_count_from_one n <-> 1 <= n. Closed under the global context."
   },
   {
-   "line": 1273,
+   "line": 1272,
    "theorem": "counts_from_one",
    "file": "src/foundation/CountingPresence.v",
    "claim": "Картина присутствия — словесное выражение того, что отношение `counts_from_one` выражает формально.",
@@ -613,7 +613,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора): было «предикат distinction_count_from_one». Фиксацию наличного выражает отношение между данным списком и числом."
   },
   {
-   "line": 1769,
+   "line": 1768,
    "theorem": "RealProcess",
    "file": "src/process/ProcessCore.v",
    "claim": "Репозиторий уже содержит ядро этого аппарата: файл `src/process/ProcessCore.v` определяет `RealProcess` $:= \\texttt{nat} \\to ℚ$ (процесс над $ℚ$, индексированный стадиями)",
@@ -622,7 +622,7 @@
    "note": "ProcessCore.v:34: Definition RealProcess := nat -> Q. Closed under the global context."
   },
   {
-   "line": 1772,
+   "line": 1771,
    "theorem": "const_process",
    "file": "src/process/ProcessCore.v",
    "claim": "`const_process` $q$ (постоянный процесс, выдающий $q$ на каждой стадии)",
@@ -631,7 +631,7 @@
    "note": "ProcessCore.v:37: Definition const_process (q : Q) : RealProcess := fun _ => q. Closed under the global context."
   },
   {
-   "line": 1773,
+   "line": 1772,
    "theorem": "process_equiv",
    "file": "src/process/ProcessCore.v",
    "claim": "отношение `process_equiv` (обозначаемое `~~`), которое связывает два процесса, *расхождение которых с ростом стадии уходит ниже всякой точности*",
@@ -640,7 +640,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): было «сходящихся к одному пределу». ProcessCore.v:170: forall eps, 0 < eps -> exists N, forall n, N <= n -> Qabs (R1 n - R2 n) < eps. Сходимости определение не требует: equiv_does_not_require_convergence (src/process/ProcessEquivLimit.v), Closed under the global context."
   },
   {
-   "line": 1779,
+   "line": 1778,
    "theorem": "process_equiv_refl",
    "file": "src/process/ProcessCore.v",
    "claim": "`process_equiv` доказано отношением эквивалентности (рефлексивным, симметричным, транзитивным).",
@@ -649,7 +649,7 @@
    "note": "ProcessCore.v:177: forall R, R ~~ R. Closed under the global context. Три леммы собраны в Instance process_equiv_Equivalence : Equivalence process_equiv (RealPointSetoid.v:61, Closed)."
   },
   {
-   "line": 1779,
+   "line": 1778,
    "theorem": "process_equiv_sym",
    "file": "src/process/ProcessCore.v",
    "claim": "`process_equiv` доказано отношением эквивалентности (рефлексивным, симметричным, транзитивным).",
@@ -658,7 +658,7 @@
    "note": "ProcessCore.v:184: forall R1 R2, R1 ~~ R2 -> R2 ~~ R1. Closed under the global context."
   },
   {
-   "line": 1779,
+   "line": 1778,
    "theorem": "process_equiv_trans",
    "file": "src/process/ProcessCore.v",
    "claim": "`process_equiv` доказано отношением эквивалентности (рефлексивным, симметричным, транзитивным).",
@@ -667,7 +667,7 @@
    "note": "ProcessCore.v:194: forall R1 R2 R3, R1 ~~ R2 -> R2 ~~ R3 -> R1 ~~ R3. Closed under the global context."
   },
   {
-   "line": 1780,
+   "line": 1779,
    "theorem": "process_equiv",
    "file": "src/process/ProcessCore.v",
    "claim": "Существенно, что `process_equiv` есть *не* поточечное равенство: два процесса могут быть `process_equiv`, расходясь на каждой отдельной стадии.",
@@ -676,7 +676,7 @@
    "note": "В ProcessCore.v отдельной теоремы об этом нет; свидетель есть в ProcessNinePoint.v: nine_raw_lt_one (:72) и nine_equiv_one (:84), обе Closed. В пробном файле собрано одной теоремой equiv_is_not_pointwise (Closed)."
   },
   {
-   "line": 1785,
+   "line": 1784,
    "theorem": null,
    "file": "src/process/ProcessNinePoint.v",
    "claim": "В этом языке позиция ToS по поводу $0{,}999…$ формулируется точно — и в репозитории уже проверена.",
@@ -685,7 +685,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): было «удобный мост к будущей формализации». Формализация есть с 01.06.2026: src/process/ProcessNinePoint.v, теоремы nine_raw_lt_one и nine_equiv_one — Closed under the global context."
   },
   {
-   "line": 1786,
+   "line": 1785,
    "theorem": "nine_raw",
    "file": "src/process/ProcessNinePoint.v",
    "claim": "Запись $0{,}999…$ отвечает процессу $n \\mapsto 1 - 1/10^{ n+1}$ (в файле `src/process/ProcessNinePoint.v` — `nine_raw`); единица отвечает постоянному процессу `const_process` $1$.",
@@ -694,7 +694,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): имя названо. ProcessNinePoint.v:66: Definition nine_raw : RealProcess := fun n => 1 - 1 / ten_pow (S n) — та же формула."
   },
   {
-   "line": 1790,
+   "line": 1789,
    "theorem": "nine_raw_lt_one",
    "file": "src/process/ProcessNinePoint.v",
    "claim": "Эти два процесса *не* равны поточечно — на каждой стадии первый строго меньше второго, — но они `process_equiv`: сходятся к одному пределу.",
@@ -703,7 +703,7 @@
    "note": "ProcessNinePoint.v:72: forall n, nine_raw n < 1. Closed under the global context. Страница приводит это как факт без ссылки на теорему; теорема в репозитории есть."
   },
   {
-   "line": 1790,
+   "line": 1789,
    "theorem": "nine_equiv_one",
    "file": "src/process/ProcessNinePoint.v",
    "claim": "Эти два процесса *не* равны поточечно — на каждой стадии первый строго меньше второго, — но они `process_equiv`: сходятся к одному пределу.",
@@ -712,7 +712,7 @@
    "note": "ProcessNinePoint.v:84: nine_raw ~~ const_process 1. Closed under the global context. Для этой пары слова «сходятся к одному пределу» точны: эквивалентность постоянному процессу 1 и есть сходимость к 1."
   },
   {
-   "line": 1797,
+   "line": 1796,
    "theorem": "nine_raw_lt_one",
    "file": "src/process/ProcessNinePoint.v",
    "claim": "Формальная проверка этой картины в репозитории есть — файл `ProcessNinePoint.v`: теорема `nine_raw_lt_one` (на каждой стадии процесс девяток строго меньше единицы) и теорема `nine_equiv_one` (процесс девяток `process_equiv` `const_process` $1$), обе без аксиом;",
@@ -721,7 +721,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): было «самих этих теорем о девятках в репозитории пока нет». nine_raw_lt_one : forall n, nine_raw n < 1 (ProcessNinePoint.v:72). Closed under the global context."
   },
   {
-   "line": 1797,
+   "line": 1796,
    "theorem": "nine_equiv_one",
    "file": "src/process/ProcessNinePoint.v",
    "claim": "Формальная проверка этой картины в репозитории есть — файл `ProcessNinePoint.v`: теорема `nine_raw_lt_one` (на каждой стадии процесс девяток строго меньше единицы) и теорема `nine_equiv_one` (процесс девяток `process_equiv` `const_process` $1$), обе без аксиом;",
@@ -730,7 +730,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): было «пока нет». nine_equiv_one : nine_raw ~~ const_process 1 (ProcessNinePoint.v:84). Closed under the global context."
   },
   {
-   "line": 1834,
+   "line": 1833,
    "theorem": null,
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "Заголовок опорного файла размечает прямо: *элементы — счёт от различений; роли — единица есть первое различение, нуль есть отсутствие; правила — первое есть единица, нуль из отсутствия, следующее из различения*.",
@@ -739,7 +739,7 @@
    "note": "Шапка PrimalityOfOne.v:2–4: Elements: ToS_nat, primality of 1, distinction-based counting; Roles: 1 = first distinction, 0 = absence of distinction; Rules: one_is_first, zero_from_absence, succ_from_distinction. Пересказ верен; это комментарий, а не объявления (см. записи стр. 1816–1818, 1837)."
   },
   {
-   "line": 1840,
+   "line": 1839,
    "theorem": "one_from_distinction",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "`one_from_distinction` машинно проверяет *выбранную регистрацию* (каждому различению — отпечаток $1$), а не *доказывает* первичность",
@@ -748,7 +748,7 @@
    "note": "PrimalityOfOne.v:40: Definition one_from_distinction (D : Distinction) : nat := 1 — константа, от D не зависит; теорема one_is_first_from_existence (:46) закрыта reflexivity. Статус назван честно: регистрация, не доказательство. Closed under the global context."
   },
   {
-   "line": 1842,
+   "line": 1841,
    "theorem": "distinction_order",
    "file": "src/foundation/AsymmetricDistinction.v",
    "claim": "онтологический порядок «$1$ прежде $0$» в репозитории тоже *записан*, а не выведен — парой `distinction_order` (§ 1.2, § 1.4);",
@@ -757,7 +757,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): было «опирается на distinction_order». Definition distinction_order := (1%nat, 0%nat) — пара, вписанная рукой; страница теперь называет статус прямо."
   },
   {
-   "line": 1849,
+   "line": 1848,
    "theorem": "one_is_first",
    "file": "src/foundation/CountingPresence.v",
    "claim": "первый акт различения отмечается единицей (`one_is_first`)",
@@ -766,7 +766,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора) (формализацией): one_is_first : forall D : Distinction, counts_from_one [D] 1 /\\ (forall n, counts_from_one [D] n -> n = 1). Closed under the global context. Прежде имя стояло только в шапке PrimalityOfOne.v."
   },
   {
-   "line": 1850,
+   "line": 1849,
    "theorem": "succ_from_distinction",
    "file": "src/foundation/CountingPresence.v",
    "claim": "всякое следующее различение даёт следующее число (`succ_from_distinction`)",
@@ -775,7 +775,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора) (формализацией): succ_from_distinction : forall Ds (D : Distinction) n, counts Ds n -> counts_from_one (add_distinction Ds D) (S n). Различение произвольно. Closed under the global context."
   },
   {
-   "line": 1851,
+   "line": 1850,
    "theorem": "zero_from_absence",
    "file": "src/foundation/CountingPresence.v",
    "claim": "нуль — из отсутствия различения (`zero_from_absence`), а не из счёта.",
@@ -784,7 +784,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора) (формализацией): zero_from_absence : forall Ds : list Distinction, counts Ds 0 <-> Ds = []. Closed under the global context."
   },
   {
-   "line": 1853,
+   "line": 1852,
    "theorem": "distinction_order",
    "file": "src/foundation/AsymmetricDistinction.v",
    "claim": "К ним — правило асимметрии: единица предшествует нулю (`distinction_order`, § 1.2.3), не наоборот.",
@@ -793,7 +793,7 @@
    "note": "Ссылка на запись пары (1, 0) — AsymmetricDistinction.v:126; о её статусе см. запись стр. 1812. В § 1.2.3 носителем асимметрии названы mark и unmark, distinction_order там стоит только в сноске 3; основное место — § 1.4 (стр. 787–841)."
   },
   {
-   "line": 1870,
+   "line": 1869,
    "theorem": "ToS_nat",
    "file": "src/foundation/CountingPresence.v",
    "claim": "Элементы — сами акты различения, которые счёт и пересчитывает (`ToS_nat` — счёт, основанный на различениях).",
@@ -802,7 +802,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора) (формализацией; развилка — А): ToS_nat : Type := { Ds : list Distinction | presented Ds } — список, в котором предъявлен хотя бы один акт; tos_count_range : (exists c, tos_count c = n) <-> 1 <= n. Closed under the global context. Тип nat не переопределяется."
   },
   {
-   "line": 1885,
+   "line": 1884,
    "theorem": "ToS_nat",
    "file": "src/foundation/CountingPresence.v",
    "claim": "| акты различения (`ToS_nat`) | носители (конечны, $P4$) | Element |",
@@ -811,7 +811,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора) (формализацией): то же определение ToS_nat (src/foundation/CountingPresence.v)."
   },
   {
-   "line": 1923,
+   "line": 1922,
    "theorem": "nat",
    "external": true,
    "claim": "Инверсия первичности — не переопределение типа `nat`, а его переинтерпретация",
@@ -820,7 +820,7 @@
    "note": "В PrimalityOfOne.v и AsymmetricDistinction.v нет ни одного Inductive: числа — значения nat стандартной библиотеки, чтение задано определениями-константами (tos_first := 1, tos_absence := 0, one_from_distinction, distinction_order)."
   },
   {
-   "line": 1951,
+   "line": 1950,
    "theorem": "nat",
    "external": true,
    "assumptions": "не применимо (тип стандартной библиотеки)",
@@ -830,7 +830,7 @@
    "note": "Сноска 1 (знак на стр. 38). Corelib.Init.Datatypes.nat с конструкторами O и S."
   },
   {
-   "line": 1953,
+   "line": 1952,
    "theorem": "DistinctionSide",
    "external": true,
    "assumptions": "не применимо (в формализации объявления нет)",
@@ -841,7 +841,7 @@
    "file": "src/foundation/DistinctionSideRole.v"
   },
   {
-   "line": 1953,
+   "line": 1952,
    "theorem": "side_value",
    "external": true,
    "assumptions": "не применимо (в формализации объявления нет)",
@@ -852,7 +852,7 @@
    "file": "src/foundation/DistinctionSideRole.v"
   },
   {
-   "line": 1953,
+   "line": 1952,
    "theorem": "mark",
    "file": "src/foundation/AsymmetricDistinction.v",
    "claim": "Там же доказано, что `mark` и `unmark` возвращают именно эти значения ролей (`mark_is_marked_value`, `unmark_is_unmarked_value`)",
@@ -861,7 +861,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): сноска 3. mark, unmark (AsymmetricDistinction.v) — константы 1 и 0; их связь с ролями теперь теорема."
   },
   {
-   "line": 1954,
+   "line": 1953,
    "theorem": "classic",
    "external": true,
    "assumptions": "не применимо (аксиома стандартной библиотеки)",
@@ -871,7 +871,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): сноска 4. Верно: прежнее доказательство содержало destruct (classic P); нынешнее аксиому не применяет."
   },
   {
-   "line": 1954,
+   "line": 1953,
    "theorem": "distinction_asymmetric",
    "file": "src/foundation/AsymmetricDistinction.v",
    "claim": "Утверждение `distinction_asymmetric` — «$P$ и $\\neg P$ не совпадают» — доказано без допущений",
@@ -880,7 +880,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): сноска 4. Было: цена classic названа «формальным следом закона». Теперь утверждение доказано без аксиомы; Closed under the global context."
   },
   {
-   "line": 1955,
+   "line": 1954,
    "theorem": "orderings_dual",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "`orderings_dual` оставлена как есть.",
@@ -889,7 +889,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): сноска 5. orderings_dual : (tos_absence < tos_first)%nat /\\ (0 < 1)%nat — не менялась; Closed under the global context."
   },
   {
-   "line": 1955,
+   "line": 1954,
    "theorem": "tos_conceptual_ordering",
    "external": true,
    "assumptions": "не применимо (в формализации объявления нет)",
@@ -899,7 +899,7 @@
    "note": "Сноска 5. Предложенное имя; объявления в src нет, и страница его не утверждает («следовало бы»)."
   },
   {
-   "line": 1955,
+   "line": 1954,
    "theorem": "number_ordering",
    "external": true,
    "assumptions": "не применимо (в формализации объявления нет)",
@@ -909,7 +909,7 @@
    "note": "Сноска 5. Предложенное имя; объявления в src нет, и страница его не утверждает («следовало бы»)."
   },
   {
-   "line": 1955,
+   "line": 1954,
    "theorem": "orderings_dual_pairs",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "Обе пары вписаны рукой: теорема говорит об этих двух записях — что они зеркальны и различны, — а не выводит порядок обоснования.",
@@ -918,7 +918,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): сноска 5. Верно: обе пары — определения; orderings_dual_pairs сравнивает две записи. Порядок обоснования как теорема не получен — страница говорит это прямо."
   },
   {
-   "line": 1955,
+   "line": 1954,
    "theorem": "tos_conceptual_ordering",
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "Эта синхронизация внесена 13.11.2026: пары `tos_conceptual_ordering` $:= (1,0)$ и `number_ordering` $:= (0,1)$ и теорема `orderings_dual_pairs` — в `PrimalityOfOne.v`;",
@@ -927,7 +927,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): сноска 5. Определения и теорема добавлены в PrimalityOfOne.v после orderings_dual."
   },
   {
-   "line": 1965,
+   "line": 1964,
    "theorem": null,
    "file": "src/foundation/PrimalityOfOne.v",
    "claim": "E/R/R-разметка в шапке файла `PrimalityOfOne.v`; три правила шапки доказаны теоремами о данном списке различений — `one_is_first`, `zero_from_absence`, `succ_from_distinction` (файл `CountingPresence.v`; там же определён `ToS_nat` — список, в котором предъявлен хотя бы один акт различения);",
@@ -936,7 +936,7 @@
    "note": "исправлено 13.11 (Часть II, шаг 1, слово автора): названо, где объявлены три правила шапки и ToS_nat."
   },
   {
-   "line": 1965,
+   "line": 1964,
    "theorem": "one_precedes_zero_in_distinction",
    "file": "src/foundation/AsymmetricDistinction.v",
    "claim": "асимметрия «единица прежде нуля» — в `AsymmetricDistinction.v`.",
@@ -990,7 +990,7 @@
    "claim": "предикат говорит, что такой счёт есть у некоторого списка с хотя бы одним предъявленным актом (`from_one_iff_some_present_list`)."
   },
   {
-   "line": 1267,
+   "line": 1266,
    "page_price": "",
    "verdict": "ok",
    "note": "Отношение между ДАННЫМ списком и числом; every_list_has_exactly_one_count, counts_functional — Closed under the global context.",
@@ -999,7 +999,7 @@
    "claim": "*Наличие* совершённых актов и их число регистрирует отношение `counts_from_one` между списком совершённых различений и числом (файл `CountingPresence.v`)."
   },
   {
-   "line": 1271,
+   "line": 1270,
    "page_price": "",
    "verdict": "ok",
    "note": "presence_starts_at_one : forall Ds n, counts_from_one Ds n -> 1 <= n. Closed under the global context.",
@@ -1017,7 +1017,7 @@
    "claim": "Точнее это последнее утверждение формализуется не через доказательства, а через *роль-сторону* — так (файл `DistinctionSideRole.v`; тип сторон `Side := Marked | Unmarked` взят из `Binarity.v`):"
   },
   {
-   "line": 1953,
+   "line": 1952,
    "page_price": "",
    "verdict": "ok",
    "note": "mark_is_marked_value : forall (D : Distinction) (p : positive D), mark D p = side_value Marked. Closed under the global context.",
@@ -1026,7 +1026,7 @@
    "claim": "Там же доказано, что `mark` и `unmark` возвращают именно эти значения ролей (`mark_is_marked_value`, `unmark_is_unmarked_value`)"
   },
   {
-   "line": 1953,
+   "line": 1952,
    "page_price": "",
    "verdict": "ok",
    "note": "unmark_is_unmarked_value : forall (D : Distinction) (n : negative D), unmark D n = side_value Unmarked. Closed under the global context.",
@@ -1035,7 +1035,7 @@
    "claim": "Там же доказано, что `mark` и `unmark` возвращают именно эти значения ролей (`mark_is_marked_value`, `unmark_is_unmarked_value`)"
   },
   {
-   "line": 1953,
+   "line": 1952,
    "page_price": "",
    "verdict": "ok",
    "note": "exactly_one_side_holds : forall D, exists s, side_holds D s /\\ (forall s', side_holds D s' -> s' = s). Существование — из exhaustive, единственность — из exclusive. Closed under the global context.",
@@ -1044,7 +1044,7 @@
    "claim": "что из двух ролей всякого различения выполнена ровно одна (`exactly_one_side_holds`)"
   },
   {
-   "line": 1953,
+   "line": 1952,
    "page_price": "",
    "verdict": "ok",
    "note": "distinction_order_from_roles : distinction_order = (side_value Marked, side_value Unmarked). Closed under the global context.",
@@ -1053,7 +1053,7 @@
    "claim": "и что пара `distinction_order` есть пара значений двух ролей (`distinction_order_from_roles`)."
   },
   {
-   "line": 1953,
+   "line": 1952,
    "page_price": "",
    "verdict": "ok",
    "note": "Верно: side_value — определение (match), значения вписаны рукой; страница называет статус прямо.",
@@ -1062,7 +1062,7 @@
    "claim": "Само сопоставление «маркированной — $1$, немаркированной — $0$» остаётся определением — записью прочтения, а не выводом."
   },
   {
-   "line": 1954,
+   "line": 1953,
    "page_price": "",
    "verdict": "ok",
    "note": "swap_changes_positive_of_any : forall D : Distinction, positive D <> positive (swap_distinction D). Closed under the global context.",
@@ -1071,7 +1071,7 @@
    "claim": "В общей форме — для всякого различения, а не только канонического — то же дают `swap_changes_positive_of_any` (тот же файл) и `sides_distinct` (файл `DistinctionCoDefinition.v`)"
   },
   {
-   "line": 1954,
+   "line": 1953,
    "page_price": "",
    "verdict": "ok",
    "note": "sides_distinct : forall D : Distinction, positive D <> negative D (DistinctionCoDefinition.v:125). Closed under the global context.",
@@ -1080,7 +1080,7 @@
    "claim": "В общей форме — для всякого различения, а не только канонического — то же дают `swap_changes_positive_of_any` (тот же файл) и `sides_distinct` (файл `DistinctionCoDefinition.v`)"
   },
   {
-   "line": 1954,
+   "line": 1953,
    "page_price": "",
    "verdict": "ok",
    "note": "Верно: доказательство применяет поля exclusive и exhaustive записи Distinction; аксиома classic в терм не входит (Closed under the global context).",
@@ -1089,7 +1089,7 @@
    "claim": "различность сторон следует из двух правил записи, несовместности ($L2$) и исчерпанности ($L3$ для сторон). Закон $L3$ участвует здесь как правило самой записи, а не как аксиома `classic`."
   },
   {
-   "line": 845,
+   "line": 844,
    "page_price": "",
    "verdict": "ok",
    "note": "Definition tos_conceptual_ordering : nat * nat := (1%nat, 0%nat). Пара вписана рукой.",
@@ -1098,7 +1098,7 @@
    "claim": "*Формальная* запись двойственности двух порядков как пары $(1,0)$ против пары $(0,1)$ дана в том же файле отдельно: пары `tos_conceptual_ordering` $:= (1,0)$ и `number_ordering` $:= (0,1)$ и теорема `orderings_dual_pairs` — пары зеркальны и различны;"
   },
   {
-   "line": 845,
+   "line": 844,
    "page_price": "",
    "verdict": "ok",
    "note": "Definition number_ordering : nat * nat := (0%nat, 1%nat). Пара вписана рукой; number_ordering_is_numerical : fst < snd.",
@@ -1107,7 +1107,7 @@
    "claim": "*Формальная* запись двойственности двух порядков как пары $(1,0)$ против пары $(0,1)$ дана в том же файле отдельно: пары `tos_conceptual_ordering` $:= (1,0)$ и `number_ordering` $:= (0,1)$ и теорема `orderings_dual_pairs` — пары зеркальны и различны;"
   },
   {
-   "line": 849,
+   "line": 848,
    "page_price": "",
    "verdict": "ok",
    "note": "distinction_order_is_conceptual : distinction_order = tos_conceptual_ordering. Closed under the global context.",
@@ -1116,7 +1116,7 @@
    "claim": "пара `distinction_order` из `AsymmetricDistinction.v` есть первая из них (`distinction_order_is_conceptual`)."
   },
   {
-   "line": 885,
+   "line": 884,
    "page_price": "",
    "verdict": "ok",
    "note": "Пара (1, 0), вписанная рукой: запись порядка обоснования, а не его вывод (сноска 5 страницы говорит это прямо).",
@@ -1125,7 +1125,7 @@
    "claim": "пара `tos_conceptual_ordering`, записывающая порядок обоснования."
   },
   {
-   "line": 1955,
+   "line": 1954,
    "page_price": "",
    "verdict": "ok",
    "note": "conceptual_ordering_from_counts : forall D : Distinction, tos_conceptual_ordering = (length [D], length (@nil Distinction)). Closed under the global context.",
@@ -1134,7 +1134,7 @@
    "claim": "Что считают компоненты пары $(1,0)$, сказано теоремой `conceptual_ordering_from_counts` (файл `CountingPresence.v`): первая — счёт одного совершённого акта, вторая — счёт пустого списка."
   },
   {
-   "line": 1776,
+   "line": 1775,
    "page_price": "",
    "verdict": "ok",
    "note": "equiv_iff_same_limit_when_one_converges : forall R1 R2 q, R1 ~~ const_process q -> (R1 ~~ R2 <-> R2 ~~ const_process q). Closed under the global context.",
@@ -1143,7 +1143,7 @@
    "claim": "для процессов с рациональным пределом это и значит: *сходятся к одному пределу* (`equiv_iff_same_limit_when_one_converges`, файл `ProcessEquivLimit.v`);"
   },
   {
-   "line": 1802,
+   "line": 1801,
    "page_price": "",
    "verdict": "ok",
    "note": "nines_three_modes : (forall n, nine_raw n < const_process 1 n) /\\ (forall n, ~ (nine_raw n == const_process 1 n)) /\\ nine_raw ~~ const_process 1. Closed under the global context. Отсылка верна: Глава IV.3, § 3.7.",
@@ -1152,13 +1152,22 @@
    "claim": "три режима сведены в одну теорему `nines_three_modes` (файл `ProcessEquivLimit.v`). Их разбор относится к Части IV (Глава IV.3)."
   },
   {
-   "line": 1844,
+   "line": 1843,
    "page_price": "",
    "verdict": "ok",
    "note": "conceptual_ordering_from_counts : forall D : Distinction, tos_conceptual_ordering = (length [D], length (@nil Distinction)); distinction_order = tos_conceptual_ordering (distinction_order_is_conceptual). Closed under the global context.",
    "theorem": "conceptual_ordering_from_counts",
    "file": "src/foundation/CountingPresence.v",
    "claim": "что считают её компоненты — счёт одного совершённого акта и счёт пустого списка, — сказано теоремой `conceptual_ordering_from_counts` (файл `CountingPresence.v`)."
+  },
+  {
+   "line": 1936,
+   "theorem": "Element",
+   "external": true,
+   "claim": "(§ 1.7; переход от счёта элементов списка без повторов к конечно-аддитивному объёму с точным замощением сегментов `seg x z = seg x y + seg y z` проверен в `NumberIsVolume.v`, а общая роль точного счёта на разрешимой `Element`-стороне границы финитизации $H1$ с",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Слово страницы, не имя формализации: сторона «Элемент» границы финитизации (термин E/R/R)."
   }
  ]
 }

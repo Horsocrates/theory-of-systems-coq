@@ -1,6 +1,6 @@
 (** * NumericalPredictions.v -- concrete numbers from three-formula physics
 
-    STATUS: 21 Qed, 0 Admitted, 0 new axioms
+    STATUS: 25 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

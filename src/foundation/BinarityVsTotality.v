@@ -4,13 +4,13 @@
 
     * BINARITY  — "no third option": the value-space of every distinction
       has exactly two cells. Constructively PROVABLE — no axiom. This is
-      the law derivable from the act of distinction itself (co-definition
-      of the sides + exclusivity, i.e. L1 + L2).
+      the law derivable from the act of distinction itself (thesis: from
+      co-definition + exclusivity, L1 + L2; what the proofs read: closing note).
 
     * TOTALITY  — "the assignment has always already happened": every
-      proposition already HAS one of the two values. NOT provable; this
-      is precisely the axiom `classic` (imported from Distinction.v, the
-      single canonical source — no re-declaration here). The formal
+      proposition already HAS one of the two values. NOT provable (a fact
+      about the calculus, cited; not a statement of this file): this is the
+      axiom `classic`, taken through Distinction.v — not re-declared. The formal
       status of the potential layer («может быть, но нет») is: a
       distinction whose assignment is pending.
 
@@ -27,11 +27,11 @@
                 `actualize` — the transition rule pending -> completed
                 (consumes a witness), totality (`classic`) — the single
                 ACCEPTED rule: every assignment already available — a
-                counting regime, not a world-thesis (its eternalist
-                reading is refuted in TotalityNow.v).
+                counting regime, not a world-thesis (TotalityNow.v refutes,
+                in a step-model, the reading «what may be, will be»).
       P4 check: binarity is forced by co-definition — could not be
-                otherwise (pure CIC). Totality is NOT forced (Kripke
-                models of CIC where it fails witness independence) —
+                otherwise (pure CIC). Totality is NOT forced (the Kripke
+                models where it fails are a cited fact, not proved here) —
                 a named door, not a wall painted to look structural.
 
     Resolution of the dual-status question for L3:
@@ -44,7 +44,7 @@
     (classic P)` holds by reflexivity — the axiom enters the canonical
     constructor EXACTLY at the assignment argument, nowhere else.
 
-    STATUS: 9 Qed, 0 Admitted, 0 new axioms (totality half rests on the
+    STATUS: 16 Qed, 0 Admitted, 0 new axioms (totality half rests on the
     central `classic` from foundation/Distinction.v only)
     Author: Horsocrates | Date: July 2026
 *)
@@ -52,8 +52,8 @@
 From ToS Require Import foundation.Distinction.
 
 (* ========================================================================= *)
-(*  1. Binarity of the value-space: once a status is assigned, it is one     *)
-(*     of exactly two. No third value exists to assign.                      *)
+(*  1. Binarity of the value-space: an assigned status is one of two.        *)
+(*     Here: Side is declared with two constructors; the lemma reads that.   *)
 (* ========================================================================= *)
 
 Inductive Side : Type := Pos | Neg.
@@ -124,7 +124,7 @@ Definition pending_of (P : Prop) : PendingDistinction :=
 (*     `exhaustive` read correctly is not a structural constant — it is      *)
 (*     the RECORD OF AN EVENT: the act of actualization. `actualize` is      *)
 (*     literally the function carrying a pending act plus a witness into     *)
-(*     a completed one. D(K) grows by applications of `actualize`.           *)
+(*     a completed one. Reading (D(K) is not in this file): it grows so.     *)
 (* ========================================================================= *)
 
 Definition actualize
@@ -152,12 +152,12 @@ Proof. intro C. exact (exhaustive C). Qed.
 (*  6. TOTALITY — the accepted counting regime, stated as what it is:        *)
 (*     every proposition's assignment is already available; every pending    *)
 (*     act already completable, no witness supplied. Does not follow from    *)
-(*     anything above — and its eternalist ontological reading («every       *)
-(*     potential is already secretly answered») is REFUTED in the sister     *)
-(*     file TotalityNow.v: potential can expire unrealized (the apples       *)
-(*     rot); totality is a predicate of the current actual slice, never      *)
-(*     of the future. What `classic` accepts is a regime of reckoning,       *)
-(*     not a thesis about the world.                                         *)
+(*     anything above. Its eternalist ontological reading is refuted in      *)
+(*     the sister file TotalityNow.v in the form «what may be, will be»      *)
+(*     (a step-model: potential can expire unrealized, the apples rot;       *)
+(*     the formula does not contain `classic`). Thesis: totality is a        *)
+(*     predicate of the current actual slice, never of the future; what      *)
+(*     `classic` accepts is a regime of reckoning, not a world-thesis.       *)
 (*     We do NOT declare a fifth copy of the axiom:                          *)
 (*     `classic` is imported from Distinction.v, its single canonical        *)
 (*     home in the foundation layer.                                         *)
@@ -202,7 +202,7 @@ Proof. intro P. reflexivity. Qed.
 (*    classic_decides, totality_completes,                                   *)
 (*    distinction_of_is_actualization               — rest on `classic`.     *)
 (*      («назначение всегда уже доступно» — accepted counting regime,       *)
-(*       NOT a world-thesis: its eternalist reading is refuted in            *)
+(*       NOT a world-thesis; the form «what may be, will be» is refuted in   *)
 (*       TotalityNow.v; the price of case-splits on undecided propositions)  *)
 (*                                                                           *)
 (*  Both sides of the dispute are right: binarity is derivable,              *)
@@ -215,3 +215,144 @@ Print Assumptions pending_binarity.
 Print Assumptions pending_of.
 Print Assumptions totality_completes.
 Print Assumptions distinction_of_is_actualization.
+
+(* ========================================================================= *)
+(*  7. The two cells and the acts (audit, 08.12.2026).                       *)
+(*     The type Side of section 1 is tied here to the pending and to the     *)
+(*     completed act; the field p_exclusive is read; and the statement that  *)
+(*     every pending act already has its cell is measured against the        *)
+(*     excluded middle.                                                      *)
+(* ========================================================================= *)
+
+(** The cell s holds for a completed act / for a pending act. *)
+
+Definition cell_of_completed (C : Distinction) (s : Side) : Prop :=
+  match s with Pos => positive C | Neg => negative C end.
+
+Definition cell_of_pending (D : PendingDistinction) (s : Side) : Prop :=
+  match s with Pos => p_pos D | Neg => p_neg D end.
+
+(** A completed act occupies exactly one of the two cells. *)
+
+Theorem completed_occupies_exactly_one_cell :
+  forall C : Distinction,
+    exists s : Side,
+      cell_of_completed C s /\ forall s' : Side, cell_of_completed C s' -> s' = s.
+Proof.
+  intro C. destruct (exhaustive C) as [p | n].
+  - exists Pos. split; [ exact p | ].
+    intros s' H. destruct s'; [ reflexivity | ].
+    exfalso. exact (exclusive C (conj p H)).
+  - exists Neg. split; [ exact n | ].
+    intros s' H. destruct s'; [ | reflexivity ].
+    exfalso. exact (exclusive C (conj H n)).
+Qed.
+
+(** A pending act never occupies two cells: this reads the field p_exclusive. *)
+
+Theorem pending_never_two_cells :
+  forall (D : PendingDistinction) (s1 s2 : Side),
+    cell_of_pending D s1 -> cell_of_pending D s2 -> s1 = s2.
+Proof.
+  intros D s1 s2 H1 H2. destruct s1, s2; try reflexivity; exfalso.
+  - exact (p_exclusive D (conj H1 H2)).
+  - exact (p_exclusive D (conj H2 H1)).
+Qed.
+
+(** "No cell at all" is refutable for a pending act: pending_binarity in the
+    terms of the type Side. *)
+
+Theorem pending_no_cell_is_refutable :
+  forall D : PendingDistinction, ~ ~ exists s : Side, cell_of_pending D s.
+Proof.
+  intros D H. apply (pending_binarity D). intros [p | n].
+  - apply H. exists Pos. exact p.
+  - apply H. exists Neg. exact n.
+Qed.
+
+(** Exclusivity follows from co-definition: the field p_exclusive adds no
+    premise of its own. *)
+
+Theorem codef_gives_exclusive :
+  forall pos neg : Prop, (neg <-> ~ pos) -> ~ (pos /\ neg).
+Proof. intros pos neg Hc [p n]. exact (proj1 Hc n p). Qed.
+
+(** For a pending act "one of the sides holds" is the statement
+    "P or not P" about its positive side: pending_binarity is L3_binarity
+    read through the co-definition. *)
+
+Theorem pending_sides_are_P_or_not_P :
+  forall D : PendingDistinction,
+    (p_pos D \/ p_neg D) <-> (p_pos D \/ ~ p_pos D).
+Proof.
+  intro D. split; intros [p | n].
+  - left. exact p.
+  - right. exact (proj1 (p_codef D) n).
+  - left. exact p.
+  - right. exact (proj2 (p_codef D) n).
+Qed.
+
+(** The cell of a pending act is found exactly when its positive side is
+    decided. *)
+
+Theorem pending_cell_iff_decided :
+  forall D : PendingDistinction,
+    (exists s : Side, cell_of_pending D s) <-> decided (p_pos D).
+Proof.
+  intro D. unfold decided. split.
+  - intros [s H]. destruct s; [ left; exact H | right; exact (proj1 (p_codef D) H) ].
+  - intros [p | n]; [ exists Pos; exact p | exists Neg; exact (proj2 (p_codef D) n) ].
+Qed.
+
+(** Totality measured: "every pending act already has its cell" is the same
+    statement as the excluded middle. No axiom is used in either direction. *)
+
+Theorem every_pending_has_cell_iff_excluded_middle :
+  (forall D : PendingDistinction, exists s : Side, cell_of_pending D s) <->
+  (forall P : Prop, P \/ ~ P).
+Proof.
+  split.
+  - intros H P.
+    exact (proj1 (pending_cell_iff_decided (pending_of P)) (H (pending_of P))).
+  - intros EM D. exact (proj2 (pending_cell_iff_decided D) (EM (p_pos D))).
+Qed.
+
+Print Assumptions pending_never_two_cells.
+Print Assumptions every_pending_has_cell_iff_excluded_middle.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. Binarity. L3_binarity holds for every proposition and reads no        *)
+(*     premise. pending_binarity reads one half of the co-definition (from   *)
+(*     the negated positive side to the negative side); it is L3_binarity    *)
+(*     for the positive side (pending_sides_are_P_or_not_P). A               *)
+(*     PendingDistinction is a proposition together with a second one        *)
+(*     equivalent to its negation; every proposition yields one              *)
+(*     (pending_of). That the assignment is pending is not a field of the    *)
+(*     record.                                                               *)
+(*  2. The type Side. side_binarity reads the declaration of Side (two       *)
+(*     constructors). Section 7 ties the type to the acts: a completed act   *)
+(*     occupies exactly one cell (completed_occupies_exactly_one_cell); a    *)
+(*     pending act never two (pending_never_two_cells), and that it has no   *)
+(*     cell is refutable (pending_no_cell_is_refutable).                     *)
+(*  3. Exclusivity. The field p_exclusive follows from p_codef               *)
+(*     (codef_gives_exclusive). It is read by pending_never_two_cells and    *)
+(*     passed on by actualize.                                               *)
+(*  4. Totality. decided P is the disjunction of P and its negation;         *)
+(*     classic_decides is the axiom under that name.                         *)
+(*     every_pending_has_cell_iff_excluded_middle: that every pending act    *)
+(*     already has its cell is the same statement as the excluded middle;    *)
+(*     both directions are proved without the axiom. That totality is not    *)
+(*     provable in the calculus is a cited fact about the calculus, not a    *)
+(*     statement of this file.                                               *)
+(*  5. The sister file. TotalityNow.v refutes, in a step-model, the          *)
+(*     formula: what is permitted at the start is realized on every lawful   *)
+(*     run. That formula contains neither classic nor decided. That          *)
+(*     totality is a regime of reckoning about the present is the thesis of  *)
+(*     the prose.                                                            *)
+(*                                                                           *)
+(*  PRICE: classic_decides, totality_completes and                           *)
+(*         distinction_of_is_actualization rest on classic; the other 13     *)
+(*         statements are closed.                                            *)
+(* ========================================================================= *)

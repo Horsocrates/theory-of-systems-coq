@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**30 files / 298 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=15 / s1=14 / s0=0
+**41 files / 429 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=24 / s1=16 / s0=0
 
 ---
 
@@ -879,4 +879,550 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 3 (new-framing).** Ёмкость двоичного симметричного канала и максимум энтропии на равномерном закрыты над ℚ как РАВЕНСТВА-со-свидетелем, причём дефицит энтропии от равномерного выведен как перфектный квадрат (2p−1)² — связывая max-entropy с тем же Element-квадратом, что критерий рациональности дискриминанта.
 > _Caveat:_ Шенноновская ёмкость BSC и принцип max-энтропии классичны; вогнутость бинарной энтропии стандартна. Ново лишь (а) 0-ax точность через рациональный Паде-ПРОКСИ log (истинный log2 = role-limit, НЕ завершён) и (б) наблюдение «дефицит = квадрат». ГОРИЗОНТ (не берётся): общий n-арный max-энтропии (Schur-вогнутость/мажоризация), аксиоматич. единственность меры (M1), n-арный канал. Header заявляет 9 Qed — фактически 6.
+
+---
+
+## #2099 - `src/ethics/EthicsAI.v` - score 1 (exposition)
+
+**Conditional AI Alignment and Responsibility Bridge over Tech-Will Orthogonality**
+
+- **Topic.** Models an AI operator via a boolean freedom flag and evaluates acts on two independent axes from EthicsPathWisdom (technical threshold vs. truth-oriented will), proving that technical safety alone does not imply alignment and that punishability requires both operator freedom and untruthful will.
+- **Role.** Leaf conceptual bridge applying EthicsPathWisdom's Fill/wise definitions to an abstract AI alignment and responsibility taxonomy.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia; ToS: ethics.EthicsPathWisdom
+- **E/R/R.** _Elements:_ Substrate-agnostic Operator record (op_free : bool) and imported Fill acts pairing technical score (nat) with will orientation (bool). _Roles:_ Technical threshold gate (tech_safe), truth-orientation predicate, composite alignment vs. deceptive-yet-correct classification, and conditional AI punishability. _Rules:_ Alignment conjoins tech_safe and truth_oriented; AI punishability holds iff op_free = true and will = false; non-free or honest operators are unpunishable. _P4:_ Finite decidable boolean/nat predicates modeling conditional responsibility structure while leaving open in prose whether any concrete AI possesses free will.
+- **Classical counterpart.** AI alignment and machine ethics responsibility frameworks; here reduced to a finite two-axis record (nat threshold x bool truth-will) and a boolean operator-freedom flag without internal agent semantics
+- **Tags.** smalldirs, ethics, ai-alignment, exposition, 0-axioms
+- **Notes.** Фактический счёт: 7 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `Operator` | Record | Субстрат-агностичная запись оператора с булевым флагом свободы выбора |
+| `tech_safe` | Definition | Предикат технической безопасности акта как достижения числового порога качества |
+| `truth_oriented` | Definition | Предикат ориентации воли акта на правду |
+| `aligned` | Definition | Предикат выровненности (alignment) как конъюнкции технической безопасности и ориентации на правду |
+| `deceptive_yet_correct` | Definition | Предикат технически безупречного, но неправдивого по воле акта («софист-ИИ») |
+| `aligned_requires_tech` | Theorem | Необходимость технической безопасности для выровненности акта |
+| `tech_safe_not_imply_aligned` | Theorem | Недостаточность одной технической безопасности для выровненности на контрпримере (0, mkFill 100 false) |
+| `deceptive_yet_correct_exists` | Theorem | Существование технически безопасного, но обманного и невыровненного акта |
+| `aligned_not_deceptive` | Theorem | Несовместимость выровненности акта с обманной ориентацией воли |
+| `ai_punishable` | Definition | Условие наказуемости ИИ-оператора как конъюнкция его свободы и неправдивой воли |
+| `not_free_ai_not_punishable` | Theorem | Ненаказуемость несвободного ИИ-оператора при любом заполнении акта |
+| `honest_ai_not_punishable` | Theorem | Ненаказуемость правдиво ориентированного ИИ-оператора независимо от флага свободы |
+| `ai_wisdom_needs_both` | Theorem | Равносильное разложение предикатов мудрости на техническую безопасность и ориентацию на правду |
+
+**Key lemmas (deep):**
+
+- **`tech_safe_not_imply_aligned`** - Доказывает существование порога thr = 0 и заполнения mkFill 100 false, удовлетворяющих tech_safe (0 <= 100), но нарушающих aligned из-за will = false (без дополнительных посылок). _(ethics, ai-alignment, counterexample, 0-axioms)_
+- **`not_free_ai_not_punishable`** - При посылке op_free ai = false доказывает отрицание ai_punishable ai f для любого акта f : Fill прямой подстановкой в конъюнкцию op_free ai = true /\ will f = false. _(ethics, responsibility, 0-axioms)_
+- **`ai_wisdom_needs_both`** - При посылке wise thr f (определённой в EthicsPathWisdom как thr <= tech f /\ will f = true) выводит конъюнкцию tech_safe thr f /\ truth_oriented f, синтаксически совпадающую с определением aligned. _(ethics, wisdom, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Компактная иллюстративная проекция двухфакторной схемы «техника × воля» из EthicsPathWisdom на терминологию AI alignment и условной наказуемости оператора.
+> _Caveat:_ Все конструкции сведены к однобитным флагам и одному неравенству nat: связь с AIInterface и AI_FallacyDetector остаётся чисто комментарием, создатели формально не представлены в типах, а теорема ai_wisdom_needs_both лишь переупаковывает конъюнкцию из определения wise.
+
+---
+
+## #2100 - `src/ethics/EthicsCapstone.v` - score 1 (exposition)
+
+**Capstone Re-Export of Six Structural Axes of the ToS Ethics Branch**
+
+- **Topic.** Re-exports seven theorems from EthicsStatus, EthicsModality, EthicsEvil, EthicsResponsibility, and EthicsPathWisdom as six named structural axes (omitting prose Axis 5) plus a two-conjunct spine theorem.
+- **Role.** Top-level summary aggregator for the first-wave ethics modules, confirming closed global context across the imported branch.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS: ethics.EthicsStatus, ethics.EthicsModality, ethics.EthicsEvil, ethics.EthicsResponsibility, ethics.EthicsPathWisdom
+- **E/R/R.** _Elements:_ Imported types Status, Wrong, EvilAct, Fill, and PState from the five foundational ethics modules. _Roles:_ Six formalized capstone axes (decidable fit, bivalence without neutral third, intent hinge & recovery, relational punishability, tech-will orthogonality, wisdom unity). _Rules:_ Every axis theorem delegates directly via exact to its upstream proof; Axis 5 (demonstration vs. coercion) is explicitly left unformalized in prose. _P4:_ Strictly constructive, decidable finite-record summary with zero axioms and explicit demarcation of non-formalized normative claims.
+- **Classical counterpart.** Meta-ethical axiomatic summaries (bivalence of rightness, mens rea vs. strict liability, techne vs. phronesis); here assembled as zero-axiom Coq re-exports over finite nat/bool records
+- **Tags.** smalldirs, ethics, capstone, exposition, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 8 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (8):**
+
+| name | kind | role |
+|---|---|---|
+| `axis1_foundation` | Theorem | Переэкспорт решаемости соответствия порогу роли (ось 1 основания) |
+| `axis2_one_axis_no_third` | Theorem | Переэкспорт пустоты любого предиката вне Correct и Incorrect (ось 2 без третьего) |
+| `axis3_intent_hinge` | Theorem | Переэкспорт дизъюнкции зла и честной ошибки по виду намерения (ось 3 шарнира умысла) |
+| `axis3_freedom_inalienable` | Theorem | Переэкспорт достижимости состояния с правдивой волей из любого PState (ось 3 неотчуждаемости выхода) |
+| `axis4_relational` | Theorem | Переэкспорт ненаказуемости внутреннего акта без второго затронутого (ось 4 реляционности) |
+| `axis6_discipline_orthogonality` | Theorem | Переэкспорт независимости воли от уровня техники на двух заполнениях (ось 6 дисциплины) |
+| `axis7_wisdom_unity` | Theorem | Переэкспорт необходимости порога техники и правдивой воли для мудрости (ось 7 единства пути) |
+| `capstone_spine` | Theorem | Конъюнкция не-злокачественности честной ошибки любой глубины и ненаказуемости внутреннего акта |
+
+**Key lemmas (deep):**
+
+- **`axis1_foundation`** - Переэкспортирует correct_dec: для любых thr, fit : nat конструктивно возвращает {correct thr fit} + {~ correct thr fit} без дополнительных посылок. _(ethics, decidability, capstone, 0-axioms)_
+- **`capstone_spine`** - Объединяет в одну конъюнкцию два импортированных факта без внешних посылок: для всякого m : nat запись mkWrong true m классифицируется как is_error, а всякий внутренний акт internal a не наказуем (~ punishable a). _(ethics, capstone, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Сводный индексный файл первой волны этической ветки ToS, собирающий шесть формализованных структурных осей в единую точку проверки замкнутости без аксиом.
+> _Caveat:_ Файл не содержит новых доказательств: первые семь теорем состоят из одного шага exact, восьмая — из split двух импортированных теорем, а громкое имя axis3_freedom_inalienable сводится к подстановке константы true в булево поле записи PState.
+
+---
+
+## #2101 - `src/ethics/EthicsEgoism.v` - score 2 (methods)
+
+**Egoism as Standing Ego-Zone Attunement, Care Boundary, and Frozen Self-Record**
+
+- **Topic.** Defines Stance as a discrete chronicle (nat -> Center) over three centers of attention, distinguishing a single self-serving act from standing egoism, separating self-care from egoism by center rather than beneficiary, refuting the egoism/altruism binary via CTruth, and showing a constant self-record misses an alternating truth sequence unboundedly often.
+- **Role.** Standalone formalization of the ego-thread canon (R-119..R-121) within the ethics cluster, mirroring concepts from KnowledgeEgoZone and EthicsIntentDeep without direct ToS imports.
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Bool, Arith, Lia
+- **E/R/R.** _Elements:_ Three-constructor Center enum, Stance sequences (nat -> Center), Act (center x benefits_self), Entity (Witness \| RecordOfSelf), Candidate (fits x favors_zone), and bool chronicles. _Roles:_ Standing attunement (egoism, altruism, truth_stance), interest-axis orientation in evil_cell, care vs. egoism act classifier, fair vs. zone-favoring pick, and frozen vs. tracking record. _Rules:_ Egoism holds iff s n = COwnZone for all n; evil_cell requires both against_will and own_interest; displacement holds iff some step is not CTruth; frozen_record disagrees with alt infinitely often. _P4:_ Process-indexed attunement over nat steps with constructive witness generation (n or S n) for unbounded epistemic disagreement, using zero axioms.
+- **Classical counterpart.** Psychological/ethical egoism vs. altruism dichotomy; here reframed via a three-valued Center chronicle (CTruth \| COwnZone \| COtherZone) where both egoism and altruism displace truth
+- **Tags.** smalldirs, ethics, egoism, stance-chronicle, 0-axioms
+- **Notes.** Фактический счёт: 19 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 41 объявлений Closed under the global context. В строке 275 исходного файла оставлена диагностическая команда Print Assumptions egoism_canon. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (41):**
+
+| name | kind | role |
+|---|---|---|
+| `Center` | Inductive | Трёхзначный тип центра внимания: истина, собственная эго-зона или чужая зона |
+| `Stance` | Definition | Хроника установки как последовательность центров внимания по шагам nat -> Center |
+| `self_serving_act` | Definition | Предикат корыстного акта на шаге n как нахождения собственной зоны в центре |
+| `egoism` | Definition | Предикат эгоизма как постоянной установки на собственную зону на каждом шаге |
+| `altruism` | Definition | Предикат альтруизма как постоянной установки на чужую зону на каждом шаге |
+| `truth_stance` | Definition | Предикат установки на истину как удержания CTruth на каждом шаге |
+| `egoism_births_acts` | Theorem | Вывод корыстности каждого отдельного шага из постоянной эгоистической установки |
+| `one_act` | Definition | Конкретная хроника с единственным корыстным нулевым шагом и истиной на всех последующих |
+| `act_is_not_stance` | Theorem | Несводимость установки к одному шагу: корысть на нуле не делает хронику one_act эгоизмом |
+| `evil_cell` | Definition | Булева функция злой клетки матрицы намерения как конъюнкции попрания воли и своего интереса |
+| `orientation_alone_not_evil` | Theorem | Отсутствие зла при преследовании своего интереса с согласия воли Другого (законный обмен) |
+| `evil_needs_both` | Theorem | Критерий равенства evil_cell единице тогда и только тогда, когда оба булевых фактора истинны |
+| `egoism_plus_trampling_is_evil` | Theorem | Переход ориентации на свой интерес в полюс зла при соединении с попранием чужой воли |
+| `Act` | Record | Структура единичного поступка с центром внимания и булевым признаком пользы для себя |
+| `care_act` | Definition | Предикат заботы о себе: истина остаётся в центре при наличии пользы для себя |
+| `egoism_act` | Definition | Предикат эгоистического акта: в центре внимания стоит собственная зона |
+| `care_is_not_egoism` | Theorem | Несовместимость акта заботы о себе и эгоистического акта по различию их центра |
+| `boundary_is_center_not_beneficiary` | Theorem | Существование пары актов с одинаковой пользой для себя, различающихся как забота и эгоизм |
+| `Entity` | Inductive | Двухэлементный тип сущности: живой свидетель (Witness) или запись о себе (RecordOfSelf) |
+| `can_will` | Definition | Булев признак способности волить, истинный для свидетеля и ложный для записи |
+| `serves_record` | Definition | Предикат служения записи, когда на каждом шаге в центре стоит своя или чужая зона |
+| `egoism_serves_record` | Theorem | Включение эгоистической установки в класс установок, служащих записи вместо свидетеля |
+| `record_returns_no_will` | Theorem | Фиксация неспособности записи о себе к ответному волению (can_will RecordOfSelf = false) |
+| `displaced` | Definition | Предикат вытеснения истины из центра хотя бы на одном шаге хроники |
+| `egoism_displaces` | Theorem | Вытеснение истины всякой эгоистической установкой уже на нулевом шаге |
+| `altruism_displaces` | Theorem | Вытеснение истины всякой альтруистической установкой тем же замещением на нулевом шаге |
+| `third_center_exists` | Theorem | Попарная различимость трёх конструкторов центра внимания CTruth, COwnZone и COtherZone |
+| `antipode_is_truth_not_altruism` | Theorem | Сопоставление невытесняющей установки на истину и существующей вытесняющей альтруистической установки |
+| `Candidate` | Record | Структура кандидата с булевыми признаками соответствия роли и благоприятствования эго-зоне |
+| `fair_pick` | Definition | Справедливый отбор оператора, читающий только признак соответствия кандидата роли |
+| `egoist_pick` | Definition | Пристрастный отбор эгоистического оператора, читающий благоприятствование собственной зоне |
+| `egoist_assignment_unjust` | Theorem | Существование неподходящего кандидата, отвергаемого честным отбором и принимаемого эгоистическим |
+| `injustice_witnessed` | Theorem | Существование кандидата, на котором эгоистический и справедливый отборы дают разные ответы |
+| `alt` | Fixpoint | Рекурсивная чередующаяся булева последовательность как модель изменяющейся живой правды |
+| `frozen_record` | Definition | Постоянная ложная последовательность как модель замороженного образа себя |
+| `updated_record` | Definition | Следящая запись, тождественно совпадающая с чередующейся последовательностью alt |
+| `frozen_misses_unboundedly` | Theorem | Неограниченная расходимость замороженной записи с чередующейся правдой после любого шага n |
+| `updated_never_misses` | Theorem | Точное совпадение обновляемой записи с текущей правдой alt на каждом шаге |
+| `illusion_of_self_knowledge` | Definition | Предикат иллюзии самопознания как расхождения записи r с правдой alt на шаге n |
+| `egoism_breeds_illusion` | Theorem | Существование шага, на котором замороженная запись порождает иллюзию самопознания |
+| `egoism_canon` | Theorem | Итоговая семичленная конъюнкция всех структурных тезисов канона об эгоизме |
+
+**Key lemmas (deep):**
+
+- **`boundary_is_center_not_beneficiary`** - Доказывает без внешних посылок существование двух актов mkAct CTruth true и mkAct COwnZone true с равным полем benefits_self = true, первый из которых удовлетворяет care_act, а второй — egoism_act. _(ethics, egoism, taxonomy, 0-axioms)_
+- **`antipode_is_truth_not_altruism`** - Доказывает конъюнкцию двух утверждений о хрониках Stance: любая хроника с truth_stance никогда не удовлетворяет displaced, тогда как константная хроника COtherZone удовлетворяет одновременно altruism и displaced. _(ethics, egoism, trichotomy, 0-axioms)_
+- **`frozen_misses_unboundedly`** - Для любого порога n : nat конструктивно предъявляет шаг m >= n (равный n или S n по разбору значения alt n), на котором константа frozen_record m = false не равна чередующейся функции alt m. _(ethics, epistemic-blindness, process, 0-axioms)_
+- **`egoism_canon`** - Собирает в единую замкнутую семичленную конъюнкцию результаты о порождении актов установкой, булевой клетке зла, границе с заботой, безвольности записи, истинном антиподе, несправедливом отборе и неограниченных промахах замороженной записи. _(ethics, capstone, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Самодостаточная дискретная формализация этико-эпистемической схемы эгоизма как хронической установки nat -> Center с трёхзначным расщеплением дихотомии эгоизм/альтруизм через центр истины.
+> _Caveat:_ Все сущностные тезисы («запись не волит», «живая правда движется») закодированы минимальными игрушечными определениями (can_will RecordOfSelf := false и чередующимся битом alt), а связь с KnowledgeEgoZone и EthicsIntentDeep воспроизведена дублированием локальных типов без импорта.
+
+---
+
+## #2102 - `src/ethics/EthicsEvil.v` - score 2 (methods)
+
+**Taxonomy of Evil: Untruthful Intent, Relational Punishability, and Instrumental Motive**
+
+- **Topic.** Classifies Wrong values from EthicsModality into evil (intent = false) vs. honest error (intent = true) independently of magnitude, defines relational punishability requiring a distinct affected party, models illusion as filled yet non-corresponding Content, and defines Motive as a two-constructor instrumental type.
+- **Role.** Core first-wave ethics module building on EthicsStatus and EthicsModality, imported downstream by EthicsCapstone.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith; ToS: ethics.EthicsStatus, ethics.EthicsModality
+- **E/R/R.** _Elements:_ Imported Wrong (intent x magn), EvilAct (actor, affected : nat; w : Wrong), Content (filled, corresponds : bool), and two-constructor Motive. _Roles:_ Intent-based evil/error split, internal vs. external relational scope for punishability, illusion vs. empty_content ontological status, and instrumental motivation. _Rules:_ Evil holds iff intent = false regardless of magnitude; punishable requires is_evil and affected <> actor; illusion has filled = true and corresponds = false. _P4:_ Decidable finite boolean/nat classification with zero axioms; absence of radical evil is explicitly flagged in header comments as a constructor-level modeling choice.
+- **Classical counterpart.** Augustinian privatio boni and Kantian radical evil debates; here modeled via finite records opposing filled-but-non-corresponding content to emptiness and restricting Motive to instrumental constructors
+- **Tags.** smalldirs, ethics, evil-taxonomy, relational-ethics, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 22 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (22):**
+
+| name | kind | role |
+|---|---|---|
+| `is_evil` | Definition | Предикат зла на записи Wrong как ложности булева поля намерения (intent = false) |
+| `is_error` | Definition | Предикат честной ошибки на записи Wrong как истинности поля намерения (intent = true) |
+| `evil_xor_error` | Theorem | Исчерпывающая дизъюнкция зла и честной ошибки для любого значения Wrong |
+| `evil_not_error` | Theorem | Взаимоисключаемость предикатов зла и честной ошибки на одном значении Wrong |
+| `deep_error_not_evil` | Theorem | Классификация записи mkWrong true m как честной ошибки при любой глубине m |
+| `shallow_lie_is_evil` | Theorem | Классификация мелкой лжи mkWrong false 1 как зла |
+| `evil_independent_of_magn` | Theorem | Сохранение статуса зла у mkWrong false m при любых двух магнитудах m1 и m2 |
+| `EvilAct` | Record | Структура реляционного акта с номерами деятеля, затронутого лица и характеристикой Wrong |
+| `internal` | Definition | Предикат внутреннего акта, в котором затронутое лицо совпадает с деятелем |
+| `external` | Definition | Предикат внешнего акта, затрагивающего отличного от деятеля субъекта |
+| `punishable` | Definition | Предикат наказуемости акта как конъюнкции злого умысла и внешнего затронутого |
+| `internal_not_punishable` | Theorem | Ненаказуемость внутреннего акта (зла к самому себе) ввиду отсутствия второго пострадавшего |
+| `external_error_not_punishable` | Theorem | Ненаказуемость внешнего акта при честной ошибке намерения |
+| `Content` | Record | Двухбулева запись содержания с флагами заполненности и соответствия порядку |
+| `truth_content` | Definition | Предикат истинного содержания: заполнено и соответствует |
+| `illusion` | Definition | Предикат иллюзии (содержания зла): заполнено, но не соответствует |
+| `empty_content` | Definition | Предикат пустого содержания (незаполненности) |
+| `illusion_not_empty` | Theorem | Непустота иллюзии как отличие положительно заполненного зла от чистого ничто |
+| `illusion_not_corresponds` | Theorem | Ложность признака соответствия у всякого иллюзорного содержания |
+| `illusion_vs_truth_same_filled` | Theorem | Совпадение признака заполненности у иллюзии и истинного содержания при различии лишь в соответствии |
+| `Motive` | Inductive | Двухконструкторный индуктивный тип инструментальных мотивов: собственная выгода или избегание боли |
+| `no_radical_motive` | Theorem | Исчерпание типа Motive двумя инструментальными конструкторами OwnBenefit и AvoidPain |
+
+**Key lemmas (deep):**
+
+- **`internal_not_punishable`** - При посылке internal a (то есть affected a = actor a) доказывает ~ punishable a для любого a : EvilAct, поскольку punishable требует неравенства external a (affected a <> actor a). _(ethics, punishability, relational, 0-axioms)_
+- **`external_error_not_punishable`** - При посылках external a и is_error (w a) (то есть intent (w a) = true) доказывает ~ punishable a через несовместимость evil_not_error с требованием is_evil (w a). _(ethics, mens-rea, 0-axioms)_
+- **`illusion_not_empty`** - Для любой записи c : Content с посылкой illusion c (filled c = true /\ corresponds c = false) опровергает empty_content c (filled c = false), формализуя отличие иллюзии от пустой привации. _(ethics, ontology-of-evil, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Четырёхчастная булево-реляционная таксономия зла в Coq, разводящая вид умысла и магнитуду вреда, внутренние и внешние акты, а также заполненную иллюзию и пустую привацию.
+> _Caveat:_ Все доказательства элементарны (разбор булевых полей и конструкторов), а теорема no_radical_motive истинна исключительно по определению двухконструкторного типа Motive := OwnBenefit | AvoidPain, что честно оговорено в шапке файла.
+
+---
+
+## #2103 - `src/ethics/EthicsIntentDeep.v` - score 2 (methods)
+
+**Deep Intent Polarity: Will-by-Beneficiary Matrix, Attraction Split, and Address Test**
+
+- **Topic.** Classifies six-field Act records across the 2x2 matrix of (Other's will x beneficiary), placing evil and good on opposite diagonal poles while excluding off-diagonal paternalism and exchange, splitting good from merely_correct via absence of self-attraction, restricting pleasure_motive under well-formedness to non-good acts, and exposing paternalistic rationalization when claimed target (trouble) differs from actual address (choice).
+- **Role.** Self-contained second-wave ethics module refining the subjective intent polarity of EthicsEvil; echoed in Boolean shadow form by EthicsEgoism.
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Bool, List, Arith, Lia
+- **E/R/R.** _Elements:_ Two-valued enums WillRel, Beneficiary, Target, six-field Act record, and three-field Defense record (claimed, address, early). _Roles:_ Diagonal poles (evil, good), off-diagonal cells (paternalism, exchange), attraction-split cell (merely_correct), receiver endorsement, and honest defense vs. rationalization. _Rules:_ Well-formedness wf stipulates pleasure_motive -> attraction; good requires AccordingWill, OtherGoals, attraction = false, repulsion = true; honest_defense requires claimed = address. _P4:_ Boolean reflection lemmas (evil_b_reflect, good_b_reflect) ensure computable polarity classification over finite records with zero axioms.
+- **Classical counterpart.** Kantian duty vs. inclination (Pflicht vs. Neigung) and Volenti non fit injuria; here formalized as a six-field boolean/enum Act classification with decidable reflection and a target-address test
+- **Tags.** smalldirs, ethics, intent-matrix, boolean-reflection, 0-axioms
+- **Notes.** Фактический счёт: 16 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `WillRel` | Inductive | Двухзначный тип отношения поступка к воле Другого: против воли или согласно воле |
+| `Beneficiary` | Inductive | Двухзначный тип движущего интереса: собственные цели или цели Другого |
+| `Act` | Record | Шестипольная запись субъективной структуры акта (умысел, отношение к воле, бенефициар, притяжение, отталкивание, мотив удовольствия) |
+| `wf` | Definition | Условие корректности модели акта: мотив удовольствия влечёт наличие собственного притяжения |
+| `evil` | Definition | Предикат полюса зла: наличие умысла, действие против воли Другого и ради собственных целей |
+| `good` | Definition | Предикат полюса добра: согласие с волей Другого, ради его целей, без притяжения и из отталкивания от неделания |
+| `paternalism` | Definition | Предикат внеполярной клетки патернализма: против воли Другого, но ради его целей |
+| `exchange` | Definition | Предикат внеполярной клетки обмена: согласно воле Другого и ради собственных целей |
+| `merely_correct` | Definition | Предикат просто правильного поступка в клетке согласия при наличии собственного притяжения |
+| `no_intent_no_evil` | Theorem | Отсутствие зла при отсутствии умысла (has_intent = false) |
+| `evil_good_exclusive` | Theorem | Взаимоисключаемость полюсов зла и добра на любом акте |
+| `paternalism_not_evil` | Theorem | Непринадлежность патернализма к полюсу зла ввиду ориентации на цели Другого |
+| `paternalism_not_good` | Theorem | Непринадлежность патернализма к полюсу добра ввиду действия против воли Другого |
+| `exchange_not_evil` | Theorem | Непринадлежность добровольного обмена к полюсу зла |
+| `exchange_not_good` | Theorem | Непринадлежность обмена ради своих целей к полюсу добра |
+| `attraction_blocks_good` | Theorem | Блокировка статуса добра при наличии собственного притяжения к акту |
+| `merely_correct_not_good` | Theorem | Отличие просто правильного поступка по склонности от полюса добра |
+| `good_no_pleasure_motive` | Theorem | Невозможность мотива собственного удовольствия у доброго акта при условии дисциплины wf |
+| `sadistic_evil_exists` | Theorem | Существование корректного (wf) злого акта с активным мотивом удовольствия |
+| `good_act_exists` | Theorem | Существование корректного (wf) доброго акта (непротиворечивость определения good) |
+| `endorsed_by_receiver` | Definition | Предикат одобрения акта получателем (действие согласно его воле) |
+| `evil_fails_receiver_test` | Theorem | Непрохождение злым актом теста одобрения со стороны получателя |
+| `evil_b` | Definition | Вычислимая булева функция распознавания полюса зла |
+| `good_b` | Definition | Вычислимая булева функция распознавания полюса добра |
+| `evil_b_reflect` | Lemma | Эквивалентность булева распознавателя evil_b и пропозиционального предиката evil |
+| `good_b_reflect` | Lemma | Эквивалентность булева распознавателя good_b и пропозиционального предиката good |
+| `Target` | Inductive | Двухзначный тип мишени вмешательства: сама беда (TheTrouble) или чужой выбор (TheChoice) |
+| `Defense` | Record | Структура защитного заявления с заявленной целью, фактическим адресатом и признаком упреждения |
+| `honest_defense` | Definition | Предикат честной защиты как совпадения заявленной цели с фактическим адресатом действия |
+| `rationalization` | Definition | Предикат патерналистской рационализации: заявлена борьба с бедой, но атакован чужой выбор |
+| `rationalization_dishonest` | Theorem | Нечестность всякой защиты, подменяющей борьбу с бедой подавлением чужого выбора |
+| `genuine_anti_trouble_exists` | Theorem | Существование честного упреждающего действия, направленного непосредственно на беду |
+
+**Key lemmas (deep):**
+
+- **`good_no_pleasure_motive`** - При посылках wf a (pleasure_motive a = true -> attraction a = true) и good a (включающей attraction a = false) доказывает pleasure_motive a = false разбором булева значения мотива удовольствия. _(ethics, intent-polarity, asymmetry, 0-axioms)_
+- **`evil_b_reflect`** - Для произвольной записи a : Act устанавливает двустороннюю эквивалентность evil_b a = true <-> evil a полным конечным перебором полей has_intent, will_rel и benef. _(ethics, reflection, decidability, 0-axioms)_
+- **`rationalization_dishonest`** - При посылке rationalization d (claimed d = TheTrouble /\ address d = TheChoice) доказывает ~ honest_defense d (claimed d <> address d) прямой дискриминацией конструкторов типа Target. _(ethics, paternalism, rationalization, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конечная булево-рефлексивная формализация матрицы «воля Другого × бенефициар» с асимметричным расщеплением клетки согласия по притяжению/отталкиванию и проверкой патерналистской рационализации по адресату.
+> _Caveat:_ Модель целиком сводится к конечным таблицам истинности над 6-польной записью Act и 3-польной Defense; поле early в Defense используется только в экзистенциальном примере genuine_anti_trouble_exists и не входит в определение honest_defense.
+
+---
+
+## #2104 - `src/ethics/EthicsModality.v` - score 2 (methods)
+
+**Constructive Ethical Bivalence, Option Demarcation, and Intent-Magnitude Orthogonality**
+
+- **Topic.** Defines the two-valued Status core induced by threshold comparison from EthicsStatus, models ethical demarcation via Choice -> option Status so non-engagement yields None rather than a third truth value, and introduces the product record Wrong = Intent x Magnitude with constructive independence witnesses.
+- **Role.** Foundational modality layer above EthicsStatus, supplying Status and Wrong to EthicsEvil, EthicsResponsibility, and EthicsCapstone.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith; ToS: ethics.EthicsStatus
+- **E/R/R.** _Elements:_ Two-constructor Status (Correct \| Incorrect), Choice (at_stake : bool; cthr, cfit : nat), and Wrong (intent : bool; magn : nat). _Roles:_ Sharp bivalent evaluation core (status_of), domain demarcation gate (engaged / eth_status : option Status), and two-axis wrongness parameterization. _Rules:_ status_of returns Correct iff thr <=? fit; eth_status returns Some iff at_stake = true; Intent and Magnitude vary independently in Wrong. _P4:_ Constructive excluded middle on the decidable threshold fragment without invoking classical logic, separating domain applicability (option) from polarity values.
+- **Classical counterpart.** Three-valued / supervaluationist deontic logic vs. bivalence; here non-engagement is typed via option Status (None = no ethical question) keeping Status strictly bivalent without classic
+- **Tags.** smalldirs, ethics, modality, bivalence, 0-axioms
+- **Notes.** Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 22 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (22):**
+
+| name | kind | role |
+|---|---|---|
+| `Status` | Inductive | Двухзначный индуктивный тип этического статуса: Correct или Incorrect |
+| `status_of` | Definition | Вычисление статуса Correct/Incorrect сравнением соответствия fit с порогом thr |
+| `status_bivalent` | Theorem | Исчерпывающая двузначность любого элемента типа Status |
+| `status_exclusive` | Theorem | Несовпадение конструкторов Correct и Incorrect (закон исключающего L2) |
+| `status_correct_iff` | Theorem | Эквивалентность значения status_of = Correct и пропозиционального порога correct thr fit |
+| `status_incorrect_iff` | Theorem | Эквивалентность значения status_of = Incorrect и отрицания correct thr fit |
+| `no_neutral_third` | Theorem | Пустота любого предиката на Status, одновременно исключающего Correct и Incorrect |
+| `Choice` | Record | Структура выбора с булевым флагом задействования порядка (at_stake), порогом и соответствием |
+| `engaged` | Definition | Предикат вовлечённости выбора в этическую зону (at_stake = true) |
+| `eth_status` | Definition | Частичная функция этического статуса в option Status, возвращающая None вне зоны порядка |
+| `engaged_iff_status` | Theorem | Эквивалентность задействования выбора и существования определённого статуса Some s |
+| `not_engaged_no_status` | Theorem | Отсутствие этического статуса (eth_status = None) при незадействованном порядке |
+| `non_engagement_not_third_value` | Theorem | Несовместимость отсутствия статуса None с существованием какого-либо значения s : Status |
+| `sharp_core` | Theorem | Резкая дизъюнкция Some Correct или Some Incorrect для всякого задействованного выбора |
+| `Intent` | Definition | Булев тип вида намерения (true — ориентация на правду, false — на не-правду) |
+| `Magnitude` | Definition | Числовой тип глубины (магнитуды) отклонения как nat |
+| `Wrong` | Record | Двухпольная запись неправого исхода, спаривающая вид намерения и магнитуду |
+| `intent_magn_independent` | Theorem | Реализуемость любой пары вида намерения и магнитуды в записи Wrong |
+| `deep_honest_error` | Example | Конкретный свидетель глубокой честной ошибки с правдивым намерением и магнитудой 100 |
+| `shallow_lie` | Example | Конкретный свидетель мелкой лжи с неправдивым намерением и магнитудой 1 |
+| `magn_does_not_fix_intent` | Theorem | Существование двух записей Wrong с равной магнитудой 5 и противоположным намерением |
+| `intent_does_not_fix_magn` | Theorem | Существование двух записей Wrong с одинаковым неправдивым намерением и разной магнитудой |
+
+**Key lemmas (deep):**
+
+- **`no_neutral_third`** - Для любого предиката P : Status -> Prop при посылках (forall s, P s -> s <> Correct) и (forall s, P s -> s <> Incorrect) доказывает forall s, ~ P s разбором двух конструкторов типа Status. _(ethics, bivalence, constructive-l3, 0-axioms)_
+- **`engaged_iff_status`** - Для любой записи c : Choice устанавливает эквивалентность engaged c (at_stake c = true) <-> exists s, eth_status c = Some s разбором булева флага at_stake c. _(ethics, demarcation, option-type, 0-axioms)_
+- **`status_correct_iff`** - Для любых thr, fit : nat доказывает status_of thr fit = Correct <-> correct thr fit через стандартную эквивалентность Nat.leb_le без использования аксиом. _(ethics, reflection, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чистое типовое разделение двузначного этического ядра Status и области применимости этической оценки через option Status, дополненное декартовым разложением неправого исхода на вид и магнитуду.
+> _Caveat:_ Теоремы об отсутствии третьего значения и ортогональности Wrong являются прямыми следствиями двухконструкторности индуктивного типа Status и свободной записи из двух полей (bool * nat).
+
+---
+
+## #2105 - `src/ethics/EthicsPathWisdom.v` - score 2 (methods)
+
+**Tech-Will Orthogonality, Wisdom as Conjunction, and Non-Erasing Acknowledgment Spiral**
+
+- **Topic.** Models act-filling via Fill (tech : nat, will : bool) to separate technical skill from truth-will, defines wise as meeting both the technical threshold and truth-will (excluding both skilled sophists and low-tech truthful actors), and models path dynamics on PState (st_will x depth) where untruthful steps increment depth while acknowledgment restores st_will = true while preserving historical depth.
+- **Role.** First-wave ethics module formalizing path dynamics and wisdom, imported directly by EthicsAI and EthicsCapstone.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia
+- **E/R/R.** _Elements:_ Fill record (tech : nat; will : bool) and path state record PState (st_will : bool; depth : nat). _Roles:_ Sophist vs. truthful simpleton corners, composite wisdom predicate (wise / finds_truth), diverging untruth spiral (step), and exit operator (acknowledgment). _Rules:_ wise thr f holds iff thr <= tech f and will = true; step increments depth iff st_will = false; acknowledgment sets st_will := true while keeping depth unchanged. _P4:_ Discrete step-indexed state transition where untruthful persistence diverges unboundedly in depth while historical depth remains irreversible (L5) upon exit.
+- **Classical counterpart.** Aristotelian techne vs. phronesis (cleverness/deinotes vs. practical wisdom); here modeled as a product record Fill (nat x bool) and a discrete spiral step function on PState
+- **Tags.** smalldirs, ethics, wisdom, state-machine, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 20 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (20):**
+
+| name | kind | role |
+|---|---|---|
+| `Fill` | Record | Двухпольная запись заполнения акта: числовой уровень техники и булева ориентация воли |
+| `tech_will_independent` | Theorem | Реализуемость любой пары уровня техники и ориентации воли в типе Fill |
+| `sophist` | Definition | Предикат софиста как заполнения с неправдивой ориентацией воли (will = false) |
+| `simpleton_truthful` | Definition | Предикат правдиво ориентированного заполнения (will = true) при произвольной технике |
+| `sophist_example` | Theorem | Конкретный свидетель технически умелого софиста с уровнем техники 100 и неправдивой волей |
+| `tech_does_not_fix_will` | Theorem | Существование двух заполнений с одинаковой техникой 5 и противоположной волей |
+| `wise` | Definition | Предикат мудрости как конъюнкции достижения порога техники и правдивой воли |
+| `sophist_not_wise` | Theorem | Несовместимость статуса софиста с мудростью при любом пороге техники |
+| `low_tech_not_wise` | Theorem | Отсутствие полной мудрости при технике ниже порога (tech f < thr) даже у правдивого деятеля |
+| `wise_needs_both` | Theorem | Разложение условия мудрости на оба необходимых компонента: порог техники и правдивую волю |
+| `finds_truth` | Definition | Синонимичный предикат надёжного нахождения правды (thr <= tech f /\ will f = true) |
+| `wise_iff_finds_truth` | Theorem | Двусторонняя эквивалентность мудрости wise и нахождения правды finds_truth |
+| `PState` | Record | Структура состояния пути с булевой ориентацией воли и накопленной глубиной искажения |
+| `step` | Definition | Функция шага пути без признания: стабилизирует правду и увеличивает глубину при не-правде |
+| `acknowledgment` | Definition | Оператор признания: разворачивает волю к правде, сохраняя накопленную глубину |
+| `acknowledgment_exits` | Theorem | Истинность ориентации на правду сразу после применения оператора признания |
+| `spiral_deepens` | Theorem | Строгий рост глубины искажения на единицу за шаг при неправдивой воле (st_will = false) |
+| `truth_stable` | Theorem | Неподвижность состояния пути под действием step при правдивой ориентации воли |
+| `recovery_always_possible` | Theorem | Достижимость состояния с правдивой волей из любого исходного состояния PState через признание |
+| `acknowledgment_keeps_depth` | Theorem | Сохранение числовой глубины истории искажения при развороте воли оператором признания |
+
+**Key lemmas (deep):**
+
+- **`sophist_not_wise`** - Для любых thr : nat и f : Fill при посылке sophist f (will f = false) опровергает wise thr f (thr <= tech f /\ will f = true) прямой подстановкой булева поля will. _(ethics, wisdom, sophistry, 0-axioms)_
+- **`low_tech_not_wise`** - Для любых thr : nat и f : Fill при посылке tech f < thr доказывает ~ wise thr f арифметическим противоречием lia с условием thr <= tech f. _(ethics, wisdom, threshold, 0-axioms)_
+- **`spiral_deepens`** - При посылке st_will s = false для состояния s : PState доказывает depth (step s) = S (depth s), моделируя монотонное углубление искажения на каждом шаге без признания. _(ethics, spiral-process, 0-axioms)_
+- **`acknowledgment_keeps_depth`** - Для любого состояния s : PState без дополнительных посылок доказывает depth (acknowledgment s) = depth s: выход из спирали через признание меняет st_will на true, но сохраняет историю depth. _(ethics, irreversibility, l5, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Лаконичная автоматная модель этического пути на паре (st_will, depth), совмещающая обратимость ориентации воли (выход из спирали через acknowledgment) с необратимостью накопленной глубины искажения.
+> _Caveat:_ Предикаты wise и finds_truth определены буквально одной и той же формулой thr <= tech f /\ will f = true (поэтому wise_iff_finds_truth тавтологична), а recovery_always_possible сводится к конструированию пары mkPState true (depth s).
+
+---
+
+## #2106 - `src/ethics/EthicsResponsibility.v` - score 2 (methods)
+
+**Freedom-Conditioned Responsibility, Restitution vs. Punishment, and Honest Ignorance**
+
+- **Topic.** Defines responsibility on RAct as the conjunction of freedom and order-at-stake, separates restitution (triggered by factual harm) from punishment (triggered by untruthful intent), shows acknowledgment cancels punishment while preserving restitution, exempts unknown-unknowns with intent-to-know from inquiry duty, and scales punishment degree to zero when unfree.
+- **Role.** First-wave ethics module formalizing responsibility conditions above EthicsModality, imported by EthicsCapstone.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith; ToS: ethics.EthicsModality
+- **E/R/R.** _Elements:_ Four-field boolean record RAct (free, order_at_stake, harm, ra_intent : Intent) and three-constructor Epist enum (Known \| KnownUnknown \| UnknownUnknown). _Roles:_ Responsibility gate (responsible), bifurcated consequences (owes_restitution vs. deserves_punishment), post-acknowledgment state transformer, epistemic duty scope, and gated punish_degree. _Rules:_ responsible requires free = true and order_at_stake = true; restitution tracks harm = true while punishment tracks ra_intent = false; duty_applies holds only on KnownUnknown. _P4:_ Constructive boolean classification separating irreversible factual harm (restitution persists after acknowledgment) from reversible intent orientation.
+- **Classical counterpart.** Legal/moral distinction between civil restitution (tort harm) and criminal punishment (mens rea), plus Rumsfeld-style epistemic ignorance tiers; here encoded on a four-boolean record and three-valued enum
+- **Tags.** smalldirs, ethics, responsibility, restitution, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 20 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (20):**
+
+| name | kind | role |
+|---|---|---|
+| `RAct` | Record | Четырёхбулева запись подлежащего оценке акта: свобода, порядок на кону, факт вреда и вид намерения |
+| `responsible` | Definition | Предикат ответственности как конъюнкции свободы деятеля и задействованности порядка |
+| `forced_not_responsible` | Theorem | Полное отсутствие ответственности при несвободном (принуждённом) действии (free = false) |
+| `not_at_stake_not_responsible` | Theorem | Отсутствие этической ответственности вне зоны порядка (order_at_stake = false) |
+| `owes_restitution` | Definition | Предикат обязанности возмещения как конъюнкции ответственности и факта причинённого вреда |
+| `deserves_punishment` | Definition | Предикат заслуженности наказания как конъюнкции ответственности и неправдивого намерения |
+| `no_harm_no_restitution` | Theorem | Отсутствие обязанности возмещения при отсутствии фактического вреда (harm = false) |
+| `honest_harm_restitution_no_punishment` | Theorem | Наличие возмещения без наказания при ответственном причинении вреда с честным намерением |
+| `evil_harm_both` | Theorem | Одновременное наступление возмещения и наказания при ответственном причинении вреда со злым умыслом |
+| `honest_never_punished` | Theorem | Неприменимость наказания к любому акту с правдивым намерением (ra_intent = true) |
+| `after_acknowledgment` | Definition | Трансформация акта после признания: разворот намерения к true при неизменных остальных полях |
+| `acknowledgment_cancels_punishment` | Theorem | Снятие заслуженности наказания после признания для любого исходного акта |
+| `acknowledgment_keeps_restitution` | Theorem | Сохранение обязанности возмещения вреда после признания вины |
+| `Epist` | Inductive | Трёхзначный тип эпистемического статуса: известное, известное-неизвестное и неизвестное-неизвестное |
+| `duty_applies` | Definition | Предикат действия долга выяснения, срабатывающий на зоне KnownUnknown |
+| `honest_ignorance` | Definition | Предикат честного незнания как конъюнкции намерения знать и зоны UnknownUnknown |
+| `honest_ignorance_no_duty` | Theorem | Несрабатывание долга выяснения в ситуации честного незнания (UnknownUnknown) |
+| `punish_degree` | Definition | Функция степени наказания, возвращающая меру вины при свободе и ноль при принуждении |
+| `forced_zero_punish_degree` | Theorem | Обнуление числовой степени наказания при отсутствии свободы (free = false) |
+| `free_full_punish_degree` | Theorem | Сохранение полной числовой меры вины в степени наказания при свободном выборе (free = true) |
+
+**Key lemmas (deep):**
+
+- **`honest_harm_restitution_no_punishment`** - При посылках responsible a, harm a = true и ra_intent a = true доказывает конъюнкцию owes_restitution a /\ ~ deserves_punishment a, разводя гражданско-фактическое возмещение и карательную вину. _(ethics, restitution, punishment, 0-axioms)_
+- **`acknowledgment_keeps_restitution`** - При посылке owes_restitution a для акта a : RAct доказывает owes_restitution (after_acknowledgment a), так как оператор признания меняет только ra_intent на true, сохраняя free, order_at_stake и harm. _(ethics, acknowledgment, irreversibility, 0-axioms)_
+- **`honest_ignorance_no_duty`** - Для любых i : bool и e : Epist при посылке honest_ignorance i e (i = true /\ e = UnknownUnknown) опровергает duty_applies e (e = KnownUnknown) различением конструкторов Epist. _(ethics, epistemic-duty, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чёткая булева декомпозиция условий ответственности на ось фактического вреда (возмещение, инвариантное относительно признания) и ось умысла (наказание, снимаемое признанием и обнуляемое принуждением).
+> _Caveat:_ Все двадцать деклараций оперируют четырьмя булевыми полями и трёхэлементным перечислением Epist; градуальность свободы сведена к бинарному переключателю if free a then guilt else 0.
+
+---
+
+## #2107 - `src/ethics/EthicsStatus.v` - score 2 (methods)
+
+**Decidable Role-Fit Gate, Pool Filtering, Argmax Selection, and Anti-Overqualification**
+
+- **Topic.** Formalizes 'correct = fit >= threshold' over natural numbers with decidability and boolean reflection, filters candidate lists into valid pools, proves upper-bound and attainment properties for fold_right maximum selection (Mode A), models ties via distinct list indices, and proves Manhattan distance monotonicity above a target (anti-overqualification, Mode B).
+- **Role.** Root module of the ToS ethics branch, providing correct and correct_dec to EthicsModality, EthicsEvil, and EthicsCapstone.
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List
+- **E/R/R.** _Elements:_ Natural-number fit scores (fit : nat), role thresholds (thr : nat), target levels (tgt : nat), and finite candidate lists (list nat). _Roles:_ Primary sufficiency gate (correct / passes), filtered candidate pool, Mode A maximizer (maxfit), tie witness (tie_at), and Mode B target-deviation metric (dist). _Rules:_ A candidate enters pool iff thr <= fit; maxfit attains an element of any non-empty list and bounds all members; for tgt <= f1 <= f2, dist f1 tgt <= dist f2 tgt. _P4:_ Fully constructive decidable screening and finite-list selection over nat without axioms or infinite choice.
+- **Classical counterpart.** Teleological role-fit (Aristotelian ergon) vs. intuitionist moral non-naturalism; here formalized over nat fit scores with decidable threshold filtering and argmax / target-distance selection
+- **Tags.** smalldirs, ethics, role-fit, candidate-selection, 0-axioms
+- **Notes.** Фактический счёт: 15 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 21 объявлений Closed under the global context. Теорема tie_both_correct отбрасывает посылку tie_at l best и просто дублирует гипотезу correct thr best в конъюнкцию. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (21):**
+
+| name | kind | role |
+|---|---|---|
+| `correct` | Definition | Предикат соответствия элемента роли как достижения порога ЗДО (thr <= fit) |
+| `correct_dec` | Theorem | Конструктивная разрешимость статуса соответствия в типе суммы {correct} + {~ correct} |
+| `correct_or_not` | Theorem | Локальный закон исключённого третьего для предиката соответствия порогу |
+| `passes` | Definition | Булева функция прохождения порога через сравнение thr <=? fit |
+| `passes_reflect` | Theorem | Эквивалентность булева теста passes и пропозиционального предиката correct |
+| `pool` | Definition | Фильтрация списка кандидатов по прохождению порога соответствия |
+| `in_pool_iff` | Theorem | Характеризация членства в пуле как принадлежности исходному списку и прохождения порога |
+| `pool_correct` | Theorem | Гарантия прохождения порога для всякого элемента отфильтрованного пула |
+| `pool_nil_iff` | Theorem | Эквивалентность пустоты пула и отсутствия подходящих кандидатов в исходном списке |
+| `maxfit` | Definition | Максимальное значение соответствия в списке кандидатов через правую свёртку Nat.max |
+| `maxfit_upper` | Theorem | Доминирование maxfit над всеми элементами списка кандидатов |
+| `maxfit_attained` | Theorem | Достижимость максимума maxfit на некотором элементе любого непустого списка |
+| `tie_at` | Definition | Предикат ничьей как наличия двух различных индексов списка с одинаковым значением best |
+| `mult_correct_example` | Example | Конкретный пример ничьей двух лучших кандидатов со значением 5 в списке [5; 5; 3] |
+| `tie_both_correct` | Theorem | Дублирование свойства correct thr best в конъюнкцию при наличии ничьей на уровне best |
+| `dist` | Definition | Симметричное расстояние между натуральными числах (a - b) + (b - a) |
+| `dist_sym` | Theorem | Симметричность функции расстояния dist на натуральных числах |
+| `dist_refl` | Theorem | Равенство нулю расстояния dist от любого натурального числа до самого себя |
+| `anti_overqualified` | Theorem | Монотонность отклонения от цели tgt для кандидатов над целью (tgt <= f1 <= f2 -> dist f1 tgt <= dist f2 tgt) |
+| `exact_fit_zero` | Theorem | Нулевое отклонение кандидата, точно совпадающего с целевой меркой tgt |
+| `threshold_then_height` | Theorem | Одновременное выполнение порога и ограниченности сверху максимумом пула для всякого члена пула |
+
+**Key lemmas (deep):**
+
+- **`pool_nil_iff`** - Для любого порога thr : nat и списка кандидатов l : list nat доказывает индукцией по l эквивалентность pool thr l = [] <-> (forall v, In v l -> ~ correct thr v). _(ethics, filtering, list-induction, 0-axioms)_
+- **`maxfit_attained`** - При посылке непустоты списка l <> [] доказывает индукцией по l принадлежность In (maxfit l) l, гарантируя непустоту argmax-отбора в режиме A. _(ethics, argmax, finite-choice, 0-axioms)_
+- **`anti_overqualified`** - Для любых tgt, f1, f2 : nat при посылках tgt <= f1 и f1 <= f2 доказывает арифметикой lia неравенство dist f1 tgt <= dist f2 tgt (режим B отбора «впору» без избыточной квалификации). _(ethics, allocation, metric, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Конструктивная двухступенчатая модель ролевого отбора на конечных списках nat, объединяющая пороговый фильтр ЗДО с двумя режимами ранжирования (максимизацией и минимизацией перебора над целью).
+> _Caveat:_ Теорема tie_both_correct содержит неиспользуемую посылку tie_at l best и доказывает тавтологическое удвоение гипотезы correct thr best -> correct thr best /\ correct thr best без обращения к индексам списка.
+
+---
+
+## #2108 - `src/ethics/EthicsTrueOrder.v` - score 2 (methods)
+
+**True Order as Finite Upward-Consistent Hierarchy vs. Locally Optimal Mafia Counterexample**
+
+- **Topic.** Models a system embedded in a finite hierarchy Tower (0..height) with level-wise boolean correctness, contrasting locally_optimal (level 0) with true_order (all levels k <= height), refuting the converse via a two-level mafia witness, proving boolean decidability via forallb over seq, and showing non-uniqueness of true_order across towers.
+- **Role.** Standalone second-wave ethics module formalizing multi-level systemic alignment (R-110, R-113) using only Stdlib.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Bool, List, Arith, Lia
+- **E/R/R.** _Elements:_ Tower record pairing a finite apex index (height : nat) with a level-wise correctness predicate (correct_at : nat -> bool). _Roles:_ Internal task optimality (locally_optimal at level 0), full vertical alignment (true_order across 0..height), and finite boolean checker (true_order_b). _Rules:_ true_order holds iff correct_at t k = true for all k <= height t; failure at any enclosing level j <= height refutes true_order; finite height terminates regress. _P4:_ Finite upward verification over seq 0 (S height) avoids infinite regress and yields constructive reflection without axioms.
+- **Classical counterpart.** Internal/instrumental institutional efficiency (e.g. effective syndicate/mafia) vs. multi-level systemic harmony; here modeled as a bounded boolean tower 0..height
+- **Tags.** smalldirs, ethics, hierarchy, boolean-reflection, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 15 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (15):**
+
+| name | kind | role |
+|---|---|---|
+| `Tower` | Record | Структура конечной иерархии объемлющих систем с высотой вершины height и булевой функцией правильности по уровням |
+| `locally_optimal` | Definition | Предикат локальной оптимальности системы внутри собственной задачи на нулевом уровне |
+| `true_order` | Definition | Предикат истинного порядка как правильности задачи на каждом уровне иерархии от 0 до height |
+| `true_implies_local` | Theorem | Выводимость локальной оптимальности на уровне 0 из истинного порядка всей башни |
+| `mafia` | Definition | Двухуровневый контрпример («мафия»): правильна на уровне 0, но нарушает объемлющий уровень 1 |
+| `mafia_locally_optimal` | Theorem | Выполнение локальной оптимальности для башни mafia на нулевом уровне |
+| `mafia_not_true_order` | Theorem | Опровержение истинного порядка для башни mafia из-за провала на первом уровне |
+| `local_does_not_imply_true` | Theorem | Существование локально оптимальной башни, не являющейся истинным порядком |
+| `breaks_above_not_true` | Theorem | Опровержение истинного порядка при ложности correct_at на любом уровне j <= height |
+| `true_order_b` | Definition | Вычислимая булева проверка истинного порядка через forallb по отрезку seq 0 (S height) |
+| `true_order_b_reflect` | Lemma | Эквивалентность булевой функции true_order_b и универсального предиката true_order |
+| `apex_checked` | Theorem | Включение предельной инстанции (уровня height) в условие истинного порядка |
+| `all_true` | Definition | Семейство башен произвольной высоты h с тождественно истинной функцией правильности |
+| `all_true_is_true_order` | Theorem | Выполнение предиката истинного порядка для башни all_true любой высоты h |
+| `true_order_not_unique` | Theorem | Существование двух различных башен (высот 0 и 1), обе из которых образуют истинный порядок |
+
+**Key lemmas (deep):**
+
+- **`local_does_not_imply_true`** - Без внешних посылок предъявляет башню mafia высоты 1 (correct_at 0 = true, correct_at 1 = false), доказывая конъюнкцию locally_optimal mafia /\ ~ true_order mafia. _(ethics, true-order, counterexample, 0-axioms)_
+- **`true_order_b_reflect`** - Для любой башни t : Tower доказывает эквивалентность forallb (correct_at t) (seq 0 (S (height t))) = true <-> (forall k, k <= height t -> correct_at t k = true) через forallb_forall и in_seq. _(ethics, reflection, decidability, 0-axioms)_
+- **`true_order_not_unique`** - Доказывает неединственность структуры с истинным порядком (exists t1 t2, t1 <> t2 /\ true_order t1 /\ true_order t2), предъявляя башни all_true 0 и all_true 1 различной высоты. _(ethics, non-uniqueness, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Компактная конечная модель вертикального согласования систем по уровням 0..height с вычислимым булевым рефлектором и наглядным контрпримером локально эффективной, но системно разрушительной подсистемы.
+> _Caveat:_ Содержательная связь между уровнями башни не моделируется (Tower хранит просто произвольную функцию nat -> bool), а неединственность в true_order_not_unique доказана тривиальным различением высот 0 <> 1 у двух тождественно истинных башен.
+
+---
+
+## #2123 - `src/information/ShannonUniqueness.v` - score 2 (methods)
+
+**Dyadic uniqueness of additive information measures and rational trapping of f(3)**
+
+- **Topic.** Defines additive, normalized (f(2)=1), and strictly monotone Q-valued information measures on equiprobable outcome counts nat -> Q, proving f(1)=0, f(b^k)=k*f(b), and exact uniqueness f(2^k)=k on the dyadic lattice. Under strict monotonicity, proves the first two rational interval bounds 1 < f(3) < 2 and 3/2 < f(3) < 2 toward log_2(3).
+- **Role.** Standalone foundational leaf in src/information isolating the arithmetic Hartley/Khinchin skeleton over Q and its irrationality horizon.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lqa, Lia, ZArith
+- **E/R/R.** _Elements:_ Equiprobable outcome counts m, n : nat, dyadic powers 2^k, and rational information values f : nat -> Q. _Roles:_ Function f acts as equiprobable information measure, the dyadic lattice 2^k provides the exact bit skeleton, and rational bounds approximate non-dyadic values. _Rules:_ Logarithmic additivity f(m*n) = f(m) + f(n) for m,n > 0, bit normalization f(2) = 1, and strict monotonicity m < n -> f(m) < f(n). _P4:_ Uniqueness holds as a finite Element theorem on 2^k, while non-dyadic values like f(3) -> log_2(3) appear only via narrowing rational intervals.
+- **Classical counterpart.** Hartley's equiprobable logarithmic measure f(mn) = f(m) + f(n) and the Shannon-Khinchin-Faddeev uniqueness theorem for entropy; here restricted to Q-valued functions on positive naturals where dyadic values f(2^k) = k are exact and monotonicity traps f(3) inside rational intervals (1, 2) and (3/2, 2).
+- **Tags.** information-theory, hartley-measure, shannon-entropy, dyadic-lattice, methods, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `additive` | Definition | предикат логарифмической аддитивности f(m*n) == f(m) + f(n) меры информации на натуральных числах m, n > 0 |
+| `normalized` | Definition | условие нормировки информационной меры в один бит: f(2) == 1 |
+| `monotone` | Definition | строгая монотонность меры информации по числу равновероятных исходов |
+| `nat_pow_pos` | Lemma | строгая положительность натуральной степени b^k при положительном основании b |
+| `injZ_succ` | Lemma | перевод следования натурального числа S k в прибавление рациональной единицы через inject_Z |
+| `add_f1` | Lemma | вынужденное равенство нулю информации одного исхода f(1) == 0 из аддитивности |
+| `f_pow_self` | Lemma | степенной закон f(b^k) == k * f(b) для любой аддитивной меры при b > 0 |
+| `f_two_pow` | Lemma | точное совпадение аддитивной нормированной меры с k на диадической решётке 2^k |
+| `uniqueness_dyadic` | Theorem | совпадение любых двух аддитивных нормированных мер информации на всех степенях двойки 2^k |
+| `mono_traps_three` | Lemma | первичный интервальный зажим 1 < f(3) < 2 для аддитивной нормированной монотонной меры |
+| `mono_narrows_three` | Lemma | уточнённый рациональный зажим 3 < 2 * f(3) < 4 через сравнение f(9) с f(8) и f(16) |
+| `shannon_measure_M1` | Theorem | итоговая теорема M1: точные значения и единственность на 2^k плюс зажим 3/2 < f(3) < 2 при монотонности |
+
+**Key lemmas (deep):**
+
+- **`f_pow_self`** - При посылках additive f и (0 < b)%nat для любого показателя k : nat выполняется степенной закон f (b ^ k)%nat == inject_Z (Z.of_nat k) * f b, доказываемый индукцией по k с опорой на лемму add_f1 (f 1 == 0). _(hartley-measure, power-law, additive, 0-axioms)_
+- **`uniqueness_dyadic`** - Для любых двух функций f, g : nat -> Q, удовлетворяющих additive и normalized (f 2 == 1, g 2 == 1), гарантируется точное совпадение f (2 ^ k)%nat == g (2 ^ k)%nat при всех k : nat; вне степеней двойки единственность без монотонности не утверждается. _(dyadic-lattice, uniqueness, information-measure, 0-axioms)_
+- **`shannon_measure_M1`** - При условиях additive f и normalized f объединяет равенство f(2^k) == k, диадическую единственность с любой такой же мерой g и импликацию monotone f -> (3 # 2) < f 3 /\ f 3 < 2, полученную из сравнения f(8)=3 < f(9)=2*f(3) и f(3) < f(4)=2. _(shannon-khinchin, rational-bounds, monotone, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Арифметическая декомпозиция мотива единственности информационной меры Хартли–Хинчина над Q: безусловная единственность f(2^k) = k на диадической решётке и явный показ двух шагов интервального зажима f(3) монотонностью.
+> _Caveat:_ Формализована только мера Хартли f : nat -> Q на равновероятных исходах, а не энтропия Шеннона −Σ p_i log p_i на произвольных распределениях с аксиомой группировки; для f(3) доказаны лишь две конкретные оценки (1,2) и (3/2,2), а не бесконечный сходящийся процесс для всех простых.
 

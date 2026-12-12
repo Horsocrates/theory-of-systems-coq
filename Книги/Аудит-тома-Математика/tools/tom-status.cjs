@@ -149,7 +149,7 @@ function check() {
   for (const r of db) {
     if (r.file && r.file_sha && idx.files[r.file] && idx.files[r.file].sha !== r.file_sha) stale++;
     if (!r.claim || !r.chapter) continue;
-    const p = (r.root === 'library' ? path.dirname(path.dirname(path.dirname(L.TOM))) : L.TOM) + '/' + r.chapter; if (!fs.existsSync(p)) { problems.push(`${r.chapter}: страница не найдена`); continue; }
+    const p = L.pageRoot(r.root) + '/' + r.chapter; if (!fs.existsSync(p)) { problems.push(`${r.chapter}: страница не найдена`); continue; }
     const text = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n').replace(/\s+/g, ' ');
     if (!text.includes(r.claim.replace(/\s+/g, ' ').trim())) moved++;
   }

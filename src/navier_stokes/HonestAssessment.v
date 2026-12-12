@@ -14,8 +14,8 @@
 (*  Elements: alpha=2, per-mode balance, R(t) impossibility                *)
 (*  Roles:    wall as structural limit, honesty as scientific value        *)
 (*  Rules:    quadratic -> degree 2 -> no bounding reduction               *)
-(*  STATUS: target ~40 Qed, 0 Admitted                                     *)
-(*  AXIOMS: classic                                                         *)
+(*  STATUS: 26 Qed, 0 Admitted                                              *)
+(*  AXIOMS: none (NSCoupling premise)                                       *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 

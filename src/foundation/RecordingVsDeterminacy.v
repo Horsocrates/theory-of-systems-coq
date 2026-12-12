@@ -42,6 +42,11 @@
       сводится к P4 — он ЕСТЬ принцип записи. КОРРЕКЦИЯ LandauerFromP4 (R2 = настоящий импорт, не выводимое чтение).
       Уровень: `честная коррекция / точная локализация настоящего импорта`.
 
+    CORRECTION (see RecordingFromP4.v): "recording is a SEPARATE principle" above is the verdict under the
+    count-only reading of P4.  Under the append-only reading (the made distinction's content stays; the past
+    is fixed) recording follows from P4; what stays separate is the entropy = count bridge.  The distinction
+    drawn here stands: the determinacy of the fact is not yet its record.
+
     STATUS: 6 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)

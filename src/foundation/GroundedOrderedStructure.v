@@ -29,7 +29,7 @@
               T/N-SHAPED demands on subjects, not the laws themselves from axioms.
               (iii) the compat hypothesis on ident is the DEFINITION of "an identity
               that respects the structure", not a hidden axiom.
-    STATUS: 11 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -166,7 +166,7 @@ Proof.
   - exact (no_infinite_descent U dep WF).
 Qed.
 
-(** ★ Contrapositive display: a single loop already destroys the meta-pair.
+(** ★ Contrapositive display: a relation with a single loop is not founded.
     Where something is its own ground, there is no founded structure at all. *)
 Theorem cycle_breaks_foundedness :
   forall (U : Type) (dep : U -> U -> Prop),
@@ -192,3 +192,67 @@ Proof. exact (ground_asym nat lt lt_wf). Qed.
 Theorem levels_finite_descent :
   forall f : nat -> nat, ~ (forall n : nat, (f (S n) < f n)%nat).
 Proof. exact (no_infinite_descent nat lt lt_wf). Qed.
+
+(* ================================================================== *)
+(*  WHAT OF THE PREMISE THE T-SHAPED DEMANDS READ                      *)
+(*                                                                     *)
+(*  The two T-shaped statements (distinct endpoints, no identity       *)
+(*  across an edge) read one thing of well-foundedness: that nothing   *)
+(*  stands on itself. For ANY relation, distinct endpoints and         *)
+(*  irreflexivity are one fact in two notations.                       *)
+(* ================================================================== *)
+
+Theorem ground_neq_iff_no_self_ground :
+  forall (U : Type) (dep : U -> U -> Prop),
+    (forall x y, dep x y -> x <> y) <-> (forall x, ~ dep x x).
+Proof.
+  intros U dep. split.
+  - intros H x Hxx. exact (H x x Hxx eq_refl).
+  - intros H x y Hxy Heq. subst y. exact (H x Hxy).
+Qed.
+
+Theorem identity_cannot_cross_edges_of_irreflexive :
+  forall (U : Type) (dep ident : U -> U -> Prop),
+    (forall x, ~ dep x x) ->
+    (forall x x' y, ident x x' -> dep x y -> dep x' y) ->
+    forall x y, dep x y -> ~ ident x y.
+Proof.
+  intros U dep ident Hirr Hcompat x y Hdep Hid.
+  exact (Hirr y (Hcompat x y y Hid Hdep)).
+Qed.
+
+Print Assumptions ground_neq_iff_no_self_ground.
+Print Assumptions identity_cannot_cross_edges_of_irreflexive.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The premise is one: well_founded dep. L4 and L5 are not stated apart  *)
+(*     in it: the one relation dep carries both readings (is a ground of;    *)
+(*     lies below).                                                          *)
+(*  2. The N-shaped statements: no_self_ground, ground_asym,                 *)
+(*     no_mediated_cycle. They say that the relation is irreflexive,         *)
+(*     asymmetric and has no cycle through any number of links. The formula  *)
+(*     ~ (A /\ ~ A) is not among the statements of the file.                 *)
+(*  3. The T-shaped statements: ground_neq (the ends of an edge are          *)
+(*     distinct) and identity_cannot_cross_edges (a relation that carries    *)
+(*     edges along does not join the ends of an edge). The formula A = A is  *)
+(*     not among the statements: equality stands in the calculus before the  *)
+(*     file, as the header says. For any relation ground_neq and             *)
+(*     no_self_ground are one fact in two notations. This is                 *)
+(*     ground_neq_iff_no_self_ground; from the premise the T-shaped          *)
+(*     statements take irreflexivity alone                                   *)
+(*     (identity_cannot_cross_edges_of_irreflexive).                         *)
+(*  4. Finite descent (no_infinite_descent) is the statement that needs      *)
+(*     well-foundedness itself. Point (i) of the header — a strict order     *)
+(*     gives the N-shaped statements and does not give finite descent — is   *)
+(*     proved in MetaPairStrength.v: order_asym, order_no_mediated_cycle,    *)
+(*     order_does_not_give_anti_regress.                                     *)
+(*  5. The title reads these properties as Identity and Non-Contradiction    *)
+(*     demanded by the meta-pair; that is the reading under which the file   *)
+(*     is written. What the formulas hold is the list above: properties of   *)
+(*     a well-founded relation, consistent on the model of the natural       *)
+(*     numbers with their order.                                             *)
+(*                                                                           *)
+(*  PRICE: all 13 statements are closed (no axioms).                         *)
+(* ========================================================================= *)

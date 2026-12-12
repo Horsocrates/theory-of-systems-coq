@@ -2,11 +2,11 @@
 
     Formalizes the derivation "Знание" (Книги/Теория Знания/Знание.md, §7+§9): knowledge of a
     process at step n is the PREFIX of observations; the target theorem is that COMPLETE
-    knowledge of an unbounded process does not exist as a completed object — every stage is
+    knowledge of a process — of any process — does not exist as a completed object — every stage is
     knowable, knowledge grows monotonically, but the completed totality is never an object.
     This is the epistemological copy of "Q-bar is a process, not a wall" / potential-vs-actual
     infinity, stated in ToS's process vocabulary and machine-checked, with the connections to
-    the existing bricks made REAL (imported), not asserted.
+    L5_Arrow and GroundedOrderedStructure made REAL (imported); the diagonal link is named only.
 
     ============================== E/R/R разбор ==============================
     Rules (L5, the generative rule first):
@@ -33,9 +33,9 @@
       CONSTRUCTION — ~ known_as_object.  "Omniscience-as-object" reifies a role-limit into an
       Element — the same category error as actualizing potential infinity.  The strict form
       survives: known_along_the_way (all-encompassing ALONG THE WAY).
-    Generators: one diagonal generator negb b <> b (= circular_dep_is_paradox, Roles.v §XII)
+    Generators: a value other than the observed one (over bool: negb b <> b, cf. Roles.v §XII)
       yields the non-transmissibility of knowledge-how — a finite record UNDERDETERMINES the
-      process (finite_record_underdetermines).  The same diagonal as uncountability and halting.
+      process (finite_record_underdetermines): one stage changes.  Diagonal: KnowledgeDiagonalBridge.v.
     Nested: знание-о is the CONTENT; присутствие/знание-как are the two POSITIONS yielding it
       (KnowledgeInsight §8 — NOT «three kinds»); the formal weight is the contrast знание-о
       (completed-value-object, transfers by copying) vs the lived passing/прохождение (does not
@@ -47,7 +47,7 @@
     knowledge-how is not a transmissible object: a finite record underdetermines the process
     (finite_record_underdetermines, the diagonal).  House style (cf. MetaPairStrength).
 
-    STATUS: 24 Qed, 0 Admitted, 0 axioms
+    STATUS: 31 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -179,7 +179,7 @@ Definition known_as_object {A : Type} (p : GenProcess A) : Prop :=
 Lemma along_the_way_holds : forall (A : Type) (p : GenProcess A), known_along_the_way p.
 Proof. intros A p m. exists (S m). apply every_stage_knowable. Qed.
 
-(** ★★ Anti-omniscience: knowledge-how of an unbounded process is never a completed object
+(** ★★ Anti-omniscience: knowledge-how of a process — of any process — is never a completed object
     (exists-forall fails). §7 of the derivation. *)
 Theorem as_object_fails : forall (A : Type) (p : GenProcess A), ~ known_as_object p.
 Proof. intros A p [N H]. specialize (H N). rewrite witnessed_iff in H. lia. Qed.
@@ -254,12 +254,12 @@ Proof.
 Qed.
 
 (** The project's diagonal core: negation has no fixed point.
-    (= cs/HaltingRoleLimit.negb_no_fixpoint = circular_dep_is_paradox, Roles.v §XII.) *)
+    (The formula of cs/HaltingRoleLimit.negb_no_fixpoint, proved here again; cf. Roles.v §XII.) *)
 Lemma negb_no_fixpoint : forall b : bool, b <> negb b.
 Proof. intros [] H; discriminate. Qed.
 
-(** ★ Diagonal instance: over bool the witness is supplied with NO hypothesis — the same
-    diagonal that drives uncountability and undecidability forces underdetermination here. *)
+(** ★ Over bool the witness is supplied with NO hypothesis: negb gives a value other than the
+    observed one.  One stage is changed; no enumeration and no self-application enter here. *)
 Corollary record_underdetermines_bool :
   forall (p : GenProcess bool) (N : nat),
     exists q : GenProcess bool,
@@ -275,13 +275,13 @@ Qed.
 (* ===================================================================== *)
 
 (** §6: transfer = a record made on the basis of another's record.  Its ground is a
-    FOUNDED chain of witnessings — no infinite regress, no cycle, a root witnessing exists.
+    FOUNDED chain of witnessings — no infinite regress, no cycle (a root and its price: Part VI).
     Exactly the meta-pair demand (GroundedOrderedStructure / F-38). *)
 Theorem founded_testimony_chain :
   forall (R : Type) (testifies : R -> R -> Prop), well_founded testifies ->
     (forall r, ~ testifies r r)                                      (* no self-grounded testimony *)
     /\ (forall r, ~ clos_trans R testifies r r)                      (* no citation cycle *)
-    /\ (forall f : nat -> R, ~ (forall n, testifies (f (S n)) (f n))). (* no infinite regress: a root exists *)
+    /\ (forall f : nat -> R, ~ (forall n, testifies (f (S n)) (f n))). (* no infinite regress *)
 Proof.
   intros R testifies WF.
   destruct (meta_pair_demands R testifies WF) as [H1 [_ [_ [H4 H5]]]].
@@ -317,10 +317,10 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  CAPSTONE — the four-fold structure of knowing an unbounded process     *)
+(*  CAPSTONE — the four-fold structure of knowing a process (any process)  *)
 (* ===================================================================== *)
 
-(** ★★★ Knowing an unbounded process: (R1) knowable along the way; (R5) irrevocable /
+(** ★★★ Knowing a process (any process): (R1) knowable along the way; (R5) irrevocable /
     monotone; (R4) the field is always ahead; (§7) yet never a completed totality. *)
 Theorem knowledge_process_capstone :
   forall (A : Type) (p : GenProcess A),
@@ -343,7 +343,7 @@ Print Assumptions transfer_asymmetry.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  24 Qed, 0 Admitted, 0 axioms.                                            *)
+(*  31 Qed, 0 Admitted, 0 axioms.                                            *)
 (*  Knowledge-how of a process = the witnessed record (prefix); it only       *)
 (*  appends (R5, = L5_Arrow.cannot_unmake_distinction), every stage is        *)
 (*  knowable (R1) but no budget completes it (R4): all-encompassing ALONG     *)
@@ -351,5 +351,167 @@ Print Assumptions transfer_asymmetry.
 (*  fails — the epistemological "process, not wall".  Knowledge-THAT (a       *)
 (*  completed value) transfers along a FOUNDED chain (§6, = meta_pair_demands)*)
 (*  but knowledge-HOW does not: a finite record underdetermines the process   *)
-(*  (the project's diagonal negb b <> b).  Closes FORMALIZATION-BACKLOG F-39. *)
+(*  (a value other than the observed one).  Closes FORMALIZATION-BACKLOG F-39.*)
+(* ========================================================================= *)
+
+(* ===================================================================== *)
+(*  PART VI — what the record holds; record and rule; a root              *)
+(* ===================================================================== *)
+
+(** The witnessing relation does not read the process: it compares the stage with the budget.
+    (For the completed object: KnowledgeFinitization.as_object_counts_stages.) *)
+Lemma witnessed_does_not_read_the_process :
+  forall (A B : Type) (p : GenProcess A) (q : GenProcess B) (n m : nat),
+    witnessed p n m <-> witnessed q n m.
+Proof.
+  intros A B p q n m. split; intro H.
+  - apply (proj2 (witnessed_iff B q n m)). exact (proj1 (witnessed_iff A p n m) H).
+  - apply (proj2 (witnessed_iff A p n m)). exact (proj1 (witnessed_iff B q n m) H).
+Qed.
+
+(** The record does read the process — exactly the stages below the budget.  prefix_ext is one
+    half; this is the other. *)
+Lemma record_determines_stages_below :
+  forall (A : Type) (p q : GenProcess A) (n : nat),
+    knowledge_how p n = knowledge_how q n -> forall k, (k < n)%nat -> p k = q k.
+Proof.
+  intros A p q n Heq k Hk.
+  pose proof (stage_in_record A p n k (p k) Hk) as Hp.
+  pose proof (stage_in_record A q n k (p k) Hk) as Hq.
+  rewrite Heq in Hp. unfold observe in Hp, Hq.
+  transitivity (nth k (knowledge_how q n) (p k)); [ symmetry; exact Hp | exact Hq ].
+Qed.
+
+Theorem record_holds_exactly_the_stages_below :
+  forall (A : Type) (p q : GenProcess A) (n : nat),
+    knowledge_how p n = knowledge_how q n <-> (forall k, (k < n)%nat -> p k = q k).
+Proof.
+  intros A p q n. split.
+  - apply record_determines_stages_below.
+  - intro H. unfold knowledge_how. apply prefix_ext. exact H.
+Qed.
+
+(** Record and rule, on common variables.  Among the processes that obey the copy rule of
+    knowledge_that_transfers (each stage repeats the previous one) the record of ONE stage
+    determines the whole process ... *)
+Theorem copy_rule_record_determines_process :
+  forall (A : Type) (p q : GenProcess A),
+    (forall n, p (S n) = p n) -> (forall n, q (S n) = q n) ->
+    knowledge_how p 1 = knowledge_how q 1 -> forall n, p n = q n.
+Proof.
+  intros A p q Hp Hq Heq n.
+  assert (H0 : p 0%nat = q 0%nat).
+  { apply (record_determines_stages_below A p q 1 Heq). lia. }
+  rewrite (knowledge_that_transfers A p (p 0%nat) Hp eq_refl n).
+  rewrite (knowledge_that_transfers A q (q 0%nat) Hq eq_refl n). exact H0.
+Qed.
+
+(** ... and the rival of finite_record_underdetermines is not among them: a process that shares
+    a record of positive budget with a rule-obeying one and differs at the next stage does not
+    obey the rule. *)
+Theorem rival_is_off_the_copy_rule :
+  forall (A : Type) (p q : GenProcess A) (N : nat),
+    (0 < N)%nat -> (forall n, p (S n) = p n) ->
+    knowledge_how p N = knowledge_how q N -> observe p N <> observe q N ->
+    ~ (forall n, q (S n) = q n).
+Proof.
+  intros A p q N HN Hp Heq Hne Hq. apply Hne. unfold observe.
+  assert (H0 : p 0%nat = q 0%nat).
+  { apply (record_determines_stages_below A p q N Heq). exact HN. }
+  rewrite (knowledge_that_transfers A p (p 0%nat) Hp eq_refl N).
+  rewrite (knowledge_that_transfers A q (q 0%nat) Hq eq_refl N). exact H0.
+Qed.
+
+(** "A root exists", with its price.  Where the question "does r rest on some testimony?" is
+    decided for every r, every testimony goes back to a root — one that rests on none. *)
+Theorem founded_chain_has_root_when_decidable :
+  forall (R : Type) (testifies : R -> R -> Prop), well_founded testifies ->
+    (forall r, (exists s, testifies s r) \/ (forall s, ~ testifies s r)) ->
+    forall r, exists root, clos_refl_trans R testifies root r /\ (forall s, ~ testifies s root).
+Proof.
+  intros R testifies WF Hdec r.
+  induction (WF r) as [r _ IH].
+  destruct (Hdec r) as [[s Hs] | Hnone].
+  - destruct (IH s Hs) as [root [Hpath Hroot]].
+    exists root. split; [ | exact Hroot ].
+    apply (rt_trans R testifies root s r); [ exact Hpath | apply rt_step; exact Hs ].
+  - exists r. split; [ apply rt_refl | exact Hnone ].
+Qed.
+
+(** The price is exact: a root for every testimony of every founded chain is excluded middle. *)
+Theorem root_of_every_founded_chain_iff_excluded_middle :
+  (forall (R : Type) (testifies : R -> R -> Prop), well_founded testifies ->
+     forall r, exists root, clos_refl_trans R testifies root r /\ (forall s, ~ testifies s root))
+  <-> (forall P : Prop, P \/ ~ P).
+Proof.
+  split.
+  - intros Hroot P.
+    set (t := fun a b : bool => a = false /\ b = true /\ P).
+    assert (WF : well_founded t).
+    { assert (Hf : Acc t false).
+      { constructor. intros a [_ [Hb _]]. discriminate Hb. }
+      intros [|]; [ | exact Hf ].
+      constructor. intros a [Ha _]. subst a. exact Hf. }
+    assert (Hpath : forall x y, clos_refl_trans bool t x y -> x = y \/ P).
+    { intros x y H. induction H as [x y [_ [_ HP]] | x | x y z _ IH1 _ IH2].
+      - right. exact HP.
+      - left. reflexivity.
+      - destruct IH1 as [-> | HP]; [ exact IH2 | right; exact HP ]. }
+    destruct (Hroot bool t WF true) as [root [Hp Hmin]].
+    destruct root.
+    + right. intro HP. apply (Hmin false). unfold t.
+      split; [ reflexivity | split; [ reflexivity | exact HP ] ].
+    + left. destruct (Hpath false true Hp) as [Heq | HP]; [ discriminate Heq | exact HP ].
+  - intros EM R testifies WF.
+    apply (founded_chain_has_root_when_decidable R testifies WF).
+    intro r. destruct (EM (exists s, testifies s r)) as [H | H].
+    + left. exact H.
+    + right. intros s Hs. apply H. exists s. exact Hs.
+Qed.
+
+Print Assumptions record_holds_exactly_the_stages_below.
+Print Assumptions rival_is_off_the_copy_rule.
+Print Assumptions root_of_every_founded_chain_iff_excluded_middle.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The witnessing block (every_stage_knowable, witnessing_monotone,      *)
+(*     budget_incomplete, as_object_fails, the capstone) is, by              *)
+(*     witnessed_iff, the order of the natural numbers. Its statements hold  *)
+(*     for every process, a constant one included, and do not read the       *)
+(*     process (witnessed_does_not_read_the_process; for the completed       *)
+(*     object KnowledgeFinitization.as_object_counts_stages). The word       *)
+(*     unbounded does not stand in the formulas; the header says so itself   *)
+(*     (Honest scope).                                                       *)
+(*  2. What does read the process is the record: knowledge_how p n holds     *)
+(*     exactly the stages below n (record_holds_exactly_the_stages_below)    *)
+(*     and nothing about stage n (finite_record_underdetermines).            *)
+(*  3. transfer_asymmetry is three statements without common variables; its  *)
+(*     second conjunct holds for every boolean process, also for one that    *)
+(*     obeys the copy rule of the first. On common variables: among the      *)
+(*     processes that obey the copy rule the record of one stage determines  *)
+(*     the whole process (copy_rule_record_determines_process), and the      *)
+(*     rival of finite_record_underdetermines is not among them              *)
+(*     (rival_is_off_the_copy_rule). Reading of the audit: what passes on    *)
+(*     is the record together with the rule; the record alone does not hold  *)
+(*     the rule.                                                             *)
+(*  4. negb_no_fixpoint supplies a value other than the observed one. The    *)
+(*     construction of finite_record_underdetermines changes one stage; no   *)
+(*     enumeration and no self-application enter. The same formula is        *)
+(*     proved in cs/HaltingRoleLimit.v; the diagonal over a table of         *)
+(*     knowers is KnowledgeDiagonalBridge.v.                                 *)
+(*  5. founded_testimony_chain is three of the five conjuncts of             *)
+(*     meta_pair_demands; well-foundedness is its premise, and testifies is  *)
+(*     the name of a variable. That a root exists: where the question        *)
+(*     whether r rests on some testimony is decided, every testimony goes    *)
+(*     back to a root (founded_chain_has_root_when_decidable); for all       *)
+(*     founded chains at once the statement is equivalent to excluded        *)
+(*     middle (root_of_every_founded_chain_iff_excluded_middle).             *)
+(*  6. Repetitions: witnessing_monotone and knowledge_irrevocable are one    *)
+(*     formula; the second is routed through                                 *)
+(*     L5_Arrow.cannot_unmake_distinction, where known_indices p n is seq 0  *)
+(*     n and does not read p. knowledge_grows is definitional.               *)
+(*                                                                           *)
+(*  PRICE: all 31 statements are closed (no axioms).                         *)
 (* ========================================================================= *)

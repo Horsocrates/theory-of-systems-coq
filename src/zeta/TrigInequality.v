@@ -3,7 +3,7 @@
     Roles:    x -> cosine proxy, 2(1+x)^2 -> Mertens function
     Rules:    3 + 4cos(θ) + cos(2θ) ≥ 0 via algebraic identity
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 34 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -24,7 +24,7 @@
 (*  ★ This is the MERTENS TRICK used by de la Vallée-Poussin (1896) ★       *)
 (*  It is the ONLY ingredient needed for the zero-free region.                *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                               *)
+(*  STATUS: 34 Qed, 0 Admitted                                                *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

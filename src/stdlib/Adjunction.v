@@ -99,9 +99,9 @@ Proof. exact id_is_adjunction. Qed.
 (** Left adjoint preserves colimits (structural) *)
 (** Right adjoint preserves limits (structural) *)
 
-Theorem adjunction_unique_up_to_iso :
-  (* If F -| G and F -| G', then G ~= G' *)
-  (* This is a structural fact about adjunctions *)
+Theorem id_adjunction_is_adjunction :
+  (* Proved here: the identity adjunction is an adjunction. *)
+  (* Uniqueness of the right adjoint up to isomorphism is a horizon. *)
   forall C, is_adjunction (id_adjunction C).
 Proof. exact id_is_adjunction. Qed.
 

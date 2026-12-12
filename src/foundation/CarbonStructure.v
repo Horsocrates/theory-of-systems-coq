@@ -1,6 +1,6 @@
 (** * CarbonStructure.v -- Carbon (Z=6): p-subshell, Hund rule, tetravalence
 
-    STATUS: 27 Qed, 0 Admitted, 0 new axioms
+    STATUS: 31 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

@@ -20,9 +20,9 @@
 
     HONEST FRONTIER: proved here — concrete stages, the Euler-of-y'=y bridge (closed form),
     a Bernoulli lower bound (e-process ≥ 2), concrete climb and concrete < 3. Full monotonicity,
-    the uniform bound < 3 for all N (binomial), and the explicit is_cauchy limit are the
-    role-properties (the last classic-based) — left as the honest P4 frontier; e itself is the
-    role-limit, not a completed transcendental.
+    the uniform bound < 3 for all N, and the explicit is_Cauchy modulus are proved for 0 axioms
+    in ProcessExpLadder.v; e itself remains a role-limit (see EulerProcessRoleLimit.v), not a
+    completed transcendental.
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

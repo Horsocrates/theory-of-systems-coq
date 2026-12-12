@@ -112,16 +112,16 @@
    "note": "Верно: trisect_ref n := 48 * 3^n (ShrinkingIntervals_ERR.v:2835); шаг trisect_iter_v2 берёт приближение E n (trisect_ref n) (:2882–2892)."
   },
   {
-   "line": 348,
+   "line": 597,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
-   "claim": "Теорема доказана для *регулярных* перечислений; для произвольных перечислений процессов Коши — без гарантии скорости — она в репозитории не устанавливается.",
+   "claim": "`unit_interval_uncountable_trisect_v2`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Статус честен: теорем несчётности с условием valid_enumeration в src нет; устаревший DiagonalArgument_ERR.v (цифровая диагональ) доказывает лишь сходимость диагонали и её нахождение в отрезке, но не отличие от членов перечисления."
+   "note": "Статус честен: теорем несчётности с условием valid_enumeration в src нет; устаревший DiagonalArgument_ERR.v (цифровая диагональ) доказывает лишь сходимость диагонали и её нахождение в отрезке, но не отличие от членов перечисления. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 379,
+   "line": 385,
    "theorem": "diagonal_intervals",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "`ShrinkingIntervals_ERR.v` этот подход реализует (конструкция `avoid_E`, `diagonal_intervals`), но сам же помечает его как *вытесненный* лучшим — из-за краевой трудности.",
@@ -130,7 +130,7 @@
    "note": "Верно: раздел 10 файла помечен «SUPERSEDED: This section uses BISECTION which has edge cases» (ShrinkingIntervals_ERR.v:1243); avoid_E — :1287, diagonal_intervals — :1300."
   },
   {
-   "line": 402,
+   "line": 408,
    "theorem": "TrisectChoice",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Rocq-формализация вводит для выбора трети тип из трёх значений и три соответствующие операции:",
@@ -139,7 +139,7 @@
    "note": "Число верно: тип TrisectChoice из трёх конструкторов (ShrinkingIntervals_ERR.v:2184) и три операции trisect_left, trisect_middle, trisect_right (:2187–2195); блок кода совпадает."
   },
   {
-   "line": 417,
+   "line": 423,
    "theorem": "smart_trisect_choice",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Выбор свободной трети выполняет функция `smart_trisect_choice`; она устроена не как «выбор» в каком-либо проблемном смысле, а как *детерминированное ветвление* по рациональным неравенствам",
@@ -148,7 +148,7 @@
    "note": "Верно: определение (ShrinkingIntervals_ERR.v:2562) ветвится по conf_below / conf_above, которые решаются через Qlt_le_dec (:2554–2559); функция возвращает только левую или правую треть."
   },
   {
-   "line": 432,
+   "line": 438,
    "theorem": "trisect_delta",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "\\texttt{ref}(n) = 48\\cdot 3^{n}, \\quad \\delta(n) = \\frac{1}{24\\cdot 3^{n}}, \\quad \\text{ширина}(n) = \\frac{1}{3^{n}}.",
@@ -157,7 +157,7 @@
    "note": "Числа верны: trisect_ref n := 48 * 3^n (ShrinkingIntervals_ERR.v:2835), trisect_delta n := 1 / (24 * 3^n) (:2841), ширина после n шагов равна 1/3^n — лемма trisect_iter_v2_width (:2895)."
   },
   {
-   "line": 448,
+   "line": 454,
    "theorem": "trisect_delta_bound",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "и это — доказанная лемма (`trisect_delta_bound`): двойная полуширина доверительного интервала всегда меньше ширины трети.",
@@ -166,7 +166,7 @@
    "note": "Формулировка совпадает: forall n, 2 * (1 / (24 * 3^n)) < (1 / 3^n) / 3 (ShrinkingIntervals_ERR.v:289) — для всех n, как и сказано."
   },
   {
-   "line": 455,
+   "line": 461,
    "theorem": "diagonal_convergence_rate",
    "file": "src/process/ProcessUncountable.v",
    "claim": "Эту скорость в процессной переформулировке отмечают отдельной величиной — `diagonal_convergence_rate`, равной $1/3$.",
@@ -175,7 +175,7 @@
    "note": "Верно и сказано осторожно: это константа 1 # 3 (process/ProcessUncountable.v:132); теоремой с диагональным процессом она не связана — лемма diagonal_rate_valid (:134) проверяет лишь 0 < 1/3 < 1."
   },
   {
-   "line": 468,
+   "line": 474,
    "theorem": "diagonal_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "*Диагональный процесс* — это процесс их середин: на шаге $n$ он выдаёт середину $n$-го интервала. В Rocq-формализации он называется `diagonal_trisect_v2`.",
@@ -184,7 +184,7 @@
    "note": "Совпадает с определением: полусумма концов состояния trisect_iter_v2 E [0,1] n (ShrinkingIntervals_ERR.v:2987); шаг строится по E n (trisect_ref n) и trisect_delta n, как описано в абзаце."
   },
   {
-   "line": 478,
+   "line": 484,
    "theorem": "diagonal_trisect_v2_is_Cauchy",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Это лемма `diagonal_trisect_v2_is_Cauchy`. Доказательство опирается на стягивание интервалов: ширина $n$-го интервала есть $1/3^n$, а степени тройки растут неограниченно",
@@ -193,7 +193,7 @@
    "note": "Формулировка: forall E, is_Cauchy (diagonal_trisect_v2 E) — без условий на E; ход доказательства описан верно: Archimedean_pow3 и trisect_iter_v2_width (ShrinkingIntervals_ERR.v:3334–3382)."
   },
   {
-   "line": 480,
+   "line": 486,
    "theorem": "Archimedean_pow3",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "(архимедова лемма `Archimedean_pow3` из того же файла)",
@@ -202,7 +202,7 @@
    "note": "Имя и файл верны: forall eps > 0, exists N, 1 / 3^N < eps (ShrinkingIntervals_ERR.v:327); в файле объявлена словом Theorem, не Lemma."
   },
   {
-   "line": 490,
+   "line": 496,
    "theorem": "diagonal_trisect_v2_in_unit",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Это лемма `diagonal_trisect_v2_in_unit`: на всяком шаге значение диагонали заключено между $0$ и $1$.",
@@ -211,7 +211,7 @@
    "note": "Формулировка совпадает: forall E n, 0 <= diagonal_trisect_v2 E n <= 1 (ShrinkingIntervals_ERR.v:3385)."
   },
   {
-   "line": 502,
+   "line": 508,
    "theorem": "diagonal_trisect_v2_differs_from_E_n",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "диагональный процесс *не эквивалентен ни одному* перечисляемому. Это лемма `diagonal_trisect_v2_differs_from_E_n`.",
@@ -220,7 +220,7 @@
    "note": "Формулировка: forall E n, valid_regular_enumeration E -> not_equiv (diagonal_trisect_v2 E) (E n) (ShrinkingIntervals_ERR.v:3423) — условие регулярности стоит в самой лемме, глава называет его в § 4.4."
   },
   {
-   "line": 515,
+   "line": 521,
    "theorem": "not_equiv",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "существует $\\varepsilon > 0$, такой что после любого рубежа $N$ найдётся шаг $m > N$, на котором расхождение процессов не меньше $\\varepsilon$.",
@@ -229,7 +229,7 @@
    "note": "Пересказ совпадает с определением; блок кода (стр. 509) совпадает с ShrinkingIntervals_ERR.v:1109."
   },
   {
-   "line": 530,
+   "line": 536,
    "theorem": "diagonal_trisect_v2_differs_from_E_n",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Зазор имеет вычислимую положительную ширину (она получается из той же синхронизации $2\\delta < \\text{ширина}/3$). Этот зазор и служит порогом $\\varepsilon$ в `not_equiv`",
@@ -238,7 +238,7 @@
    "note": "По существу верно: зазор положителен по лемме regular_excluded_by_trisection_v2 (:3272); в доказательстве порогом взята половина зазора (exists (gap / 2), :3452 и :3512), а расхождение на поздних шагах не меньше всего зазора — различие техническое."
   },
   {
-   "line": 553,
+   "line": 559,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Для всякого перечисления $E$, если оно *регулярно допустимо*, существует процесс $D$, такой что: $D$ есть Коши; $D$ лежит в $[0,1]$; и для всякого $n$ процесс $D$ не эквивалентен $E(n)$.",
@@ -247,7 +247,7 @@
    "note": "Дословное чтение совпадает; блок кода (стр. 544–551) совпадает с ShrinkingIntervals_ERR.v:3569; свидетель в доказательстве — diagonal_trisect_v2 E (:3577)."
   },
   {
-   "line": 566,
+   "line": 572,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Регулярность диагонали в сигнатуру главной теоремы не входит, и глава её не утверждает",
@@ -256,7 +256,7 @@
    "note": "Статус честен: в выводе теоремы только is_Cauchy D, границы отрезка и not_equiv; is_Regular_Cauchy D не заявлено."
   },
   {
-   "line": 590,
+   "line": 596,
    "theorem": "process_uncountable",
    "file": "src/process/ProcessUncountable.v",
    "claim": "Его собственная теорема прямо опирается на `unit_interval_uncountable_trisect_v2`.",
@@ -265,7 +265,7 @@
    "note": "Верно: process/ProcessUncountable.v:97 — destruct (unit_interval_uncountable_trisect_v2 E Hvalid)."
   },
   {
-   "line": 596,
+   "line": 602,
    "theorem": "is_Cauchy",
    "file": "src/process/ProcessCore.v",
    "claim": "В `ShrinkingIntervals_ERR.v` рубеж берётся строгим неравенством — приближения сближаются для шагов *строго больше* $N$. В `ProcessCore.v` — нестрогим, для шагов *не меньше* $N$.",
@@ -274,7 +274,7 @@
    "note": "Верно: ShrinkingIntervals_ERR.v:163–166 — (m > N), (n > N); process/ProcessCore.v:68–71 — (N <= m), (N <= n)."
   },
   {
-   "line": 602,
+   "line": 608,
    "theorem": "si_cauchy_compat",
    "file": "src/process/ProcessUncountable.v",
    "claim": "`ProcessUncountable.v` связывает их леммой `si_cauchy_compat`: две записи свойства Коши равносильны.",
@@ -283,7 +283,7 @@
    "note": "Формулировка совпадает: forall R, ShrinkingIntervals_ERR.is_Cauchy R <-> ProcessCore.is_Cauchy R (process/ProcessUncountable.v:58)."
   },
   {
-   "line": 604,
+   "line": 610,
    "theorem": "is_Cauchy_iff_is_cauchy",
    "file": "src/CauchyProcessBridge.v",
    "claim": "Это — мост того же назначения, что мост между `is_Cauchy` и `is_cauchy` в Главе 4.2, но иного рода: там определения совпали буквально, здесь — не тождество термов, а доказанная равносильность двух формулировок одного содержания.",
@@ -292,7 +292,7 @@
    "note": "исправлено 12.11 (шаг 11, слово автора «А»): было «мост, как мост между is_Cauchy и is_cauchy в Главе 4.2» — сравнение неточно; мост Главы 4.2 (is_Cauchy_iff_is_cauchy, CauchyProcessBridge.v:47) доказан развёрткой, определения совпадают буква в букву; мост этой главы (si_cauchy_compat, ProcessUncountable.v) — равносильность строгого и нестрогого рубежа, доказанная в обе стороны сдвигом рубежа"
   },
   {
-   "line": 613,
+   "line": 619,
    "theorem": "not_equiv_implies_not_process_equiv",
    "file": "src/process/ProcessUncountable.v",
    "claim": "`ProcessUncountable.v` доказывает лемму `not_equiv_implies_not_process_equiv`: если процессы связаны `not_equiv`, то они *не* эквивалентны по `process_equiv`.",
@@ -301,7 +301,7 @@
    "note": "Формулировка совпадает: ShrinkingIntervals_ERR.not_equiv R1 R2 -> ~ ProcessCore.process_equiv R1 R2 (process/ProcessUncountable.v:69)."
   },
   {
-   "line": 624,
+   "line": 630,
    "theorem": "process_uncountable",
    "file": "src/process/ProcessUncountable.v",
    "claim": "Theorem process_uncountable : forall E : ShrinkingIntervals_ERR.Enumeration, ShrinkingIntervals_ERR.valid_regular_enumeration E -> exists D : RealProcess, ProcessCore.is_Cauchy D /\\ (forall m, 0 <= D m /\\ D m <= 1) /\\ (forall n, ~ ProcessCore.process_equiv D (E n)).",
@@ -310,7 +310,7 @@
    "note": "исправлено 12.11 (шаг 10, слово автора): блок кода приведён дословно, с приставками модулей (process/ProcessUncountable.v:88–94); было без приставок"
   },
   {
-   "line": 639,
+   "line": 645,
    "theorem": "process_uncountable",
    "file": "src/process/ProcessUncountable.v",
    "claim": "оно *разбирает* результат главной теоремы (`destruct … unit_interval_uncountable_trisect_v2`) и переоформляет три его конъюнкта через мосты.",
@@ -319,7 +319,7 @@
    "note": "Ход доказательства описан верно (process/ProcessUncountable.v:96–101): первый конъюнкт — si_cauchy_to_process, второй переносится как есть, третий — not_equiv_implies_not_process_equiv."
   },
   {
-   "line": 657,
+   "line": 663,
    "theorem": "not_equiv_implies_not_process_equiv",
    "file": "src/process/ProcessUncountable.v",
    "claim": "Обратной импликации — что из отрицания эквивалентности можно *извлечь* устойчивый зазор — в репозитории отдельной леммой не выделено.",
@@ -328,7 +328,7 @@
    "note": "Статус честен: поиск по src не нашёл леммы вида ~ process_equiv -> not_equiv; not_equiv используется только в ShrinkingIntervals_ERR.v, process/ProcessUncountable.v и устаревшем DiagonalArgument_ERR.v."
   },
   {
-   "line": 675,
+   "line": 681,
    "theorem": "cauchy_equiv_to_process_equiv",
    "file": "src/process/ProcessBridge.v",
    "claim": "мост между двумя отношениями доказан в `ProcessBridge.v`, § 3.3.1",
@@ -337,7 +337,7 @@
    "note": "Верно: леммы cauchy_equiv_to_process_equiv и process_equiv_to_cauchy_equiv (process/ProcessBridge.v:66, :78), обе без допущений; номер параграфа 3.3.1 на странице Главы 4.3 не проставлен (заголовки без номеров) — не проверялся."
   },
   {
-   "line": 687,
+   "line": 693,
    "theorem": null,
    "file": "src/RealPointSetoid.v",
    "claim": "Фактортип точек — тип, термами которого были бы сами классы, — в репозитории не построен (Глава 4.3, § 3.4.3)",
@@ -346,7 +346,7 @@
    "note": "Статус честен: RealPointSetoid.v:71–74 — «NOT a reified quotient object», RealPoint := CauchySeq; класс задан отношением, а не отдельным типом."
   },
   {
-   "line": 738,
+   "line": 744,
    "theorem": null,
    "file": "src/process/ProcessUncountable.v",
    "claim": "*элементы — вложенные интервалы, избегающие каждого перечисляемого процесса; роль — диагональ отлична от каждого перечисляемого; правило — на шаге $n$ избегать $E(n)$, выбирая свободную треть*.[^3]",
@@ -355,7 +355,7 @@
    "note": "Совпадает с шапкой process/ProcessUncountable.v:2–4 (Elements: nested intervals avoiding each enumerated process; Roles: diagonal process differs from every enumerated one; Rules: at step n, avoid E(n) by choosing the other third)."
   },
   {
-   "line": 751,
+   "line": 757,
    "theorem": "valid_regular_enumeration",
    "claim": "Условие допустимости — *регулярность* перечисления (`valid_regular_enumeration`), управляемый доступ к каждому процессу (§ 4.4).",
    "page_price": "",
@@ -364,7 +364,7 @@
    "file": "src/ShrinkingIntervals_ERR.v"
   },
   {
-   "line": 755,
+   "line": 761,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Честная граница средств: доказательство не опирается ни на одно допущение — ни на `classic`, ни на аксиому выбора, ни на завершённую бесконечность (§ 4.8.4 ниже).",
@@ -373,7 +373,7 @@
    "note": "Исправлено 12.11; совпадает с Print Assumptions: Closed under the global context."
   },
   {
-   "line": 761,
+   "line": 767,
    "theorem": null,
    "file": "src/process/ProcessUncountable.v",
    "claim": "диагональ $D$ — роль *соперника*, процесса, отличного от каждого перечисляемого (так роль и названа в заголовке файла)",
@@ -382,7 +382,7 @@
    "note": "В шапке роль названа «diagonal process differs from every enumerated one» (process/ProcessUncountable.v:3); слово «соперник» — слово главы, в файле его нет."
   },
   {
-   "line": 785,
+   "line": 791,
    "theorem": null,
    "claim": "| законы $L1$–$L5$ | универсальный слой | Rule (универс.) |",
    "page_price": "о цене не говорит",
@@ -390,7 +390,7 @@
    "note": "Исправлено 12.11: из строки таблицы снято «(здесь $L3$)»; старой цены в разборе E/R/R не осталось."
   },
   {
-   "line": 793,
+   "line": 799,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "а *правило* о процессах: ни один *регулярный* процесс-нумератор не охватывает все классы-роли.",
@@ -399,7 +399,7 @@
    "note": "исправлено 12.11 (шаг 10, слово автора): добавлено слово «регулярный» — теорема доказана для valid_regular_enumeration; ниже в том же разборе глава сама пишет «любой регулярный процесс-нумератор»"
   },
   {
-   "line": 809,
+   "line": 815,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Обе опорные теоремы — `unit_interval_uncountable_trisect_v2` в `ShrinkingIntervals_ERR.v` и `process_uncountable` в `ProcessUncountable.v` — проверены командой `Print Assumptions`, и ответ в обоих случаях один: «Closed under the global context» — доказательство не опирается ни на одно допущение.",
@@ -408,7 +408,7 @@
    "note": "Исправлено 12.11; подтверждено повторно на полной сборке 12.11: обе теоремы — Closed under the global context."
   },
   {
-   "line": 813,
+   "line": 819,
    "theorem": null,
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Файл `ShrinkingIntervals_ERR.v` импортирует классический модуль и снабжён философской заметкой о роли закона исключённого третьего, но в доказательстве главной теоремы аксиома `classic` не применяется.",
@@ -417,7 +417,7 @@
    "note": "Исправлено 12.11; верно: импорт ToS_Axioms и Classical_Pred_Type (ShrinkingIntervals_ERR.v:72–73), заметка — :76–85; ни classic, ни леммы Classical_Pred_Type не применяются ни в одном доказательстве файла (поиск по тексту: слово встречается только в комментариях :78, :83, :3621)."
   },
   {
-   "line": 816,
+   "line": 822,
    "theorem": "classic",
    "file": "src/ToS_Axioms.v",
    "external": true,
@@ -428,7 +428,7 @@
    "note": "Имя стандартной библиотеки: Classical_Prop.classic, переэкспортируется ToS_Axioms.v:31; одноимённые аксиомы в src (foundation/Distinction.v:36, EVT_idx.v:338, settheory/BorelDeterminacy.v:21) к теоремам главы отношения не имеют."
   },
   {
-   "line": 817,
+   "line": 823,
    "theorem": "process_uncountable",
    "file": "src/process/ProcessUncountable.v",
    "claim": "Результат о несчётности процессов *конструктивен*.",
@@ -437,7 +437,7 @@
    "note": "Исправлено 12.11; совпадает с Print Assumptions: Closed under the global context (и для process_uncountable, и для главной теоремы)."
   },
   {
-   "line": 824,
+   "line": 830,
    "theorem": "process_continuum_hypothesis",
    "file": "src/ProcessContinuumHypothesis.v",
    "claim": "$L3$ входит на следующем шаге — в дихотомии Главы 4.5, и там он назван.",
@@ -446,7 +446,7 @@
    "note": "Исправлено 12.11; верно: Print Assumptions называет classic и вместе с ним L4_witness — здесь упомянут только L3, L4 назван в Главе 4.5 и в Главе 4.6."
   },
   {
-   "line": 830,
+   "line": 836,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Доказательство *не* использует *аксиому выбора*.",
@@ -455,7 +455,7 @@
    "note": "Совпадает с Print Assumptions (допущений нет вовсе); выбор трети — вычислимая функция smart_trisect_choice."
   },
   {
-   "line": 844,
+   "line": 850,
    "theorem": null,
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Файл `ShrinkingIntervals_ERR.v` это машинно проверяет: для ключевых теорем он содержит команды `Print Assumptions`, выводящие список аксиом, от которых теорема зависит. В этих зависимостях *не* появляется ничего: ни классическая логика, ни отдельная аксиома выбора, ни аксиома бесконечности",
@@ -464,7 +464,7 @@
    "note": "Исправлено 12.11; число и факт верны: три команды — для shrinking_interval_Cauchy, bisect_width_n (ShrinkingIntervals_ERR.v:3588–3589) и главной теоремы (:3632); все три дают Closed under the global context."
   },
   {
-   "line": 868,
+   "line": 874,
    "theorem": null,
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Несчётность процессов получена средствами первого рода: правило порождения — да, завершённая актуальная бесконечность — нет; классическая логика при этом не понадобилась.",
@@ -473,7 +473,7 @@
    "note": "Исправлено 12.11; совпадает с Print Assumptions главной теоремы."
   },
   {
-   "line": 896,
+   "line": 902,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Никакое регулярное перечисление процессов Коши в отрезке $[0,1]$ не покрывает все процессные классы этого отрезка: для всякого такого перечисления строится диагональный процесс Коши, лежащий в $[0,1]$ и отделённый устойчивым зазором (`not_equiv`) от каждого члена.",
@@ -482,16 +482,16 @@
    "note": "Итоговая формулировка совпадает с теоремой: условие регулярности названо, вывод — not_equiv."
   },
   {
-   "line": 911,
+   "line": 816,
    "theorem": "process_uncountable",
    "file": "src/process/ProcessUncountable.v",
-   "claim": "Обе теоремы доказаны без допущений (`Print Assumptions`: «Closed under the global context»): ни `classic`, ни аксиома выбора, ни аксиома бесконечности не используются — трисекция детерминирована, завершённых бесконечностей нет.",
+   "claim": "в `ShrinkingIntervals_ERR.v` и `process_uncountable` в",
    "page_price": "без допущений",
    "verdict": "ok",
-   "note": "Исправлено 12.11; совпадает с Print Assumptions обеих теорем."
+   "note": "Исправлено 12.11; совпадает с Print Assumptions обеих теорем. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 916,
+   "line": 924,
    "theorem": "process_uncountable",
    "file": "src/process/ProcessUncountable.v",
    "claim": "Процессная теорема даёт $\\neg \\texttt{process\\_equiv}$ — отрицание эквивалентности; исходная `not_equiv` с явным зазором более информативна, и обратный переход отдельной леммой в коде не выделен.",
@@ -500,7 +500,7 @@
    "note": "Верно: вывод process_uncountable — ~ ProcessCore.process_equiv D (E n) (process/ProcessUncountable.v:94); обратной леммы в src нет."
   },
   {
-   "line": 930,
+   "line": 938,
    "theorem": null,
    "file": "src/process/ProcessUncountable.v",
    "claim": "`ProcessUncountable.v` Rocq-репозитория ToS (каталог `src/process/`); заголовочный комментарий файла.",
@@ -509,7 +509,7 @@
    "note": "Сноска 1 верна: файл лежит в src/process/, цитируемая мысль — строки 13–14 заголовочного комментария."
   },
   {
-   "line": 931,
+   "line": 939,
    "theorem": null,
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "часть пояснительных комментариев в `ShrinkingIntervals_ERR.v` использует более раннее численное обозначение параметров (с множителем $12$ вместо $48$ и $24$)",
@@ -518,7 +518,7 @@
    "note": "Сноска 2 верна: комментарии со старым множителем 12 — ShrinkingIntervals_ERR.v:282, 2817, 2827, 2831, 3270, 3599–3600; действующие определения — 48 (:2835) и 24 (:2841)."
   },
   {
-   "line": 932,
+   "line": 940,
    "theorem": null,
    "file": "src/process/ProcessUncountable.v",
    "claim": "E/R/R-разметка в шапке файла `ProcessUncountable.v`; здесь разворачивается по образцу Части I.",

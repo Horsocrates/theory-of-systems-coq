@@ -14,8 +14,8 @@
                   other (uses BOTH fields); the two sides are distinct;
               (2) the two fields are independent: neither follows from the
                   other, and with either one alone co-definition fails;
-              (3) from co-definition alone, L2, L4 and L3-as-binarity are
-                  theorems with no axiom;
+              (3) from co-definition alone: L2 and L4 — its forward half read
+                  off, one statement — and L3-as-binarity; no axiom;
               (4) L3-as-totality for co-defined sides is EXACTLY excluded
                   middle — an equivalence in both directions, no axiom;
               (5) a distinction with a given positive side exists iff that
@@ -37,12 +37,12 @@
       given by the calculus            : L1 as [x = x];
       derived from the two fields      : L4, co-determination and
                                          distinctness of the sides;
-      derived from co-definition alone : L2, L4, binarity;
+      derived from co-definition alone : L2 = L4 (forward half), binarity;
       equivalent to excluded middle    : totality for every co-definition;
                                          "every proposition is a side of
                                          some distinction".
 
-    STATUS: 40 Qed, 0 Admitted
+    STATUS: 45 Qed, 0 Admitted
     AXIOMS: none — except Section 6 (four statements), which rests on
             Classical_Prop.classic and says so.
     Author: Horsocrates | Date: November 2026
@@ -178,9 +178,9 @@ Qed.
 (*  3. ONE RULE — CO-DEFINITION — YIELDS L2, L4 AND BINARITY                 *)
 (* ========================================================================= *)
 
-(** Let the two sides be bound by the single rule [n <-> ~ p]. Then
-    non-overlap (L2), grounding (L4) and "no third" (L3 as binarity) are
-    THEOREMS — not fields — and need no axiom. *)
+(** Let the two sides be bound by the single rule [n <-> ~ p]. Then L2 and L4
+    are its forward half read off (one statement: L4_form_iff_L2_form), and
+    "no third" (L3 as binarity) is drawn from its backward half. No axiom. *)
 
 Theorem L2_from_codefinition : forall p n : Prop,
   (n <-> ~ p) -> ~ (p /\ n).
@@ -531,3 +531,126 @@ Proof.
   - intros em p n Hpot.
     exact (proj2 (potential_is_actual_iff_decided p n Hpot) (em p)).
 Qed.
+
+(* ========================================================================= *)
+(*  8. WHICH HALF OF CO-DEFINITION EACH THEOREM READS; IS OR IS NOT          *)
+(* ========================================================================= *)
+
+(** Co-definition is two statements at once. Its forward half [n -> ~ p] is
+    non-overlap in another notation; its backward half [~ p -> n] returns
+    the other side. [L2_from_codefinition] and [L4_from_codefinition] read
+    off the first conjunct of this decomposition. *)
+Theorem codefinition_is_nonoverlap_and_return : forall p n : Prop,
+  (n <-> ~ p) <-> (~ (p /\ n) /\ (~ p -> n)).
+Proof.
+  intros p n. split.
+  - intro c. split.
+    + exact (L2_from_codefinition p n c).
+    + exact (proj2 c).
+  - intros [He Hb]. split.
+    + intros hn hp. exact (He (conj hp hn)).
+    + exact Hb.
+Qed.
+
+(** Binarity reads the backward half only. *)
+Theorem binarity_from_backward_half : forall p n : Prop,
+  (~ p -> n) -> ~ ~ (p \/ n).
+Proof.
+  intros p n b H. apply H. right. apply b. intro hp. apply H. left. exact hp.
+Qed.
+
+(** IS or IS NOT. For a pair of sides it is contradictory that the
+    distinction neither is nor is absent. The disjunction itself is not
+    handed over here: only its double negation. *)
+Theorem is_or_is_not_irrefutable : forall p n : Prop,
+  ~ ~ (actual_on p n \/ ~ potential_on p n).
+Proof.
+  intros p n H. apply H. right. intro Hpot.
+  apply (potential_cannot_be_absent p n Hpot). intro Hact.
+  apply H. left. exact Hact.
+Qed.
+
+(** Handing the disjunction over for EVERY pair of sides is excluded
+    middle. The potential is the place where the choice between IS and
+    IS NOT is not yet given. *)
+Theorem is_or_is_not_everywhere_iff_EM :
+  (forall p n : Prop, actual_on p n \/ ~ potential_on p n) <->
+  (forall P : Prop, P \/ ~ P).
+Proof.
+  split.
+  - intros H P. destruct (H P (~ P)) as [Hact | Hno].
+    + exact (proj1 (potential_is_actual_iff_decided P (~ P)
+                      (actual_is_potential P (~ P) Hact)) Hact).
+    + exfalso. apply Hno.
+      apply (proj2 (potential_iff_codefinition P (~ P))). apply iff_refl.
+  - intros em p n. destruct (em (n <-> ~ p)) as [c | nc].
+    + left. apply (proj2 every_potential_completes_iff_EM em p n).
+      exact (proj2 (potential_iff_codefinition p n) c).
+    + right. intro Hpot.
+      exact (nc (proj1 (potential_iff_codefinition p n) Hpot)).
+Qed.
+
+(** [every_distinction_canonical_up_to_iff] without the axiom: the decision
+    of the positive side is taken from the distinction itself. *)
+Theorem every_distinction_canonical_closed : forall D : Distinction,
+  exists d : positive D \/ ~ positive D,
+    positive (distinction_of_decided (positive D) d) = positive D /\
+    (negative D <-> negative (distinction_of_decided (positive D) d)).
+Proof.
+  intro D.
+  assert (d : positive D \/ ~ positive D).
+  { destruct (exhaustive D) as [p | n].
+    - left. exact p.
+    - right. exact (proj1 (negative_iff_not_positive D) n). }
+  exists d. split.
+  - reflexivity.
+  - exact (negative_iff_not_positive D).
+Qed.
+
+Print Assumptions is_or_is_not_everywhere_iff_EM.
+Print Assumptions every_distinction_canonical_closed.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. Co-determination. For every distinction each side is equivalent to    *)
+(*     the negation of the other (negative_iff_not_positive,                 *)
+(*     positive_iff_not_negative); both fields of the record are read. The   *)
+(*     sides are distinct. No axiom.                                         *)
+(*  2. The two fields are independent (Section 2): the pairs True, True and  *)
+(*     False, False satisfy one field each and are not co-defined.           *)
+(*  3. What co-definition yields. L2_from_codefinition and                   *)
+(*     L4_from_codefinition read the forward half n -> ~ p only, and that    *)
+(*     half is non-overlap in another notation: here to follow means to      *)
+(*     read off a conjunct. For the record Distinction this half itself      *)
+(*     comes from the field exclusive (Section 1). The step of content is    *)
+(*     binarity_from_codefinition, drawn from the backward half. Section 8   *)
+(*     states this: codefinition_is_nonoverlap_and_return,                   *)
+(*     binarity_from_backward_half.                                          *)
+(*  4. Totality. One side assigned for every co-defined pair is excluded     *)
+(*     middle, in both directions (totality_from_codefinition_iff_EM); so    *)
+(*     is the statement that every proposition is a side of some             *)
+(*     distinction (every_prop_distinguishes_iff_EM).                        *)
+(*  5. Is, is not, potential. The formula potential_on is co-definition of   *)
+(*     the sides. It sets no clause on assignment, so it holds wherever the  *)
+(*     distinction is (actual_is_potential). A potential that is absent is   *)
+(*     refuted: no_partial_distinction, and potential_cannot_be_absent is    *)
+(*     the same statement in another notation. In the formulas the           *)
+(*     potential stands where the choice between is and is not has not been  *)
+(*     given; it is not a statement that excludes the first case (reading    *)
+(*     of the audit). Section 8: the choice between is and is not cannot be  *)
+(*     refuted (is_or_is_not_irrefutable), and handing it over for every     *)
+(*     pair is excluded middle (is_or_is_not_everywhere_iff_EM).             *)
+(*  6. Section 6 rests on classic: with it a distinction is determined by    *)
+(*     its two sides. In every_distinction_canonical_up_to_iff the first     *)
+(*     conjunct is A <-> A after unfolding and the second is                 *)
+(*     negative_iff_not_positive; the price comes from naming                *)
+(*     distinction_of in the statement. The same fact with no axiom:         *)
+(*     every_distinction_canonical_closed.                                   *)
+(*                                                                           *)
+(*  PRICE: 45 statements. 41 are closed. Four statements of Section 6 rest   *)
+(*         on Classical_Prop.classic: distinction_proof_fields_irrelevant,   *)
+(*         distinction_determined_by_sides,                                  *)
+(*         every_distinction_canonical_up_to_iff,                            *)
+(*         distinction_of_by_steps_eq.                                       *)
+(* ========================================================================= *)

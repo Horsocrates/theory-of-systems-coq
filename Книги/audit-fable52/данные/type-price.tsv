@@ -1,0 +1,15 @@
+файл	строка	вид	имя	определение в формулировке	файл определения	допущения определения
+src/LnMulReduction.v	181	Lemma	exp_R_stage	exp_R	src/ProcessExp.v	classic
+src/Log2Process.v	94	Lemma	cs_seq_ln2	ln2_process	src/Log2Process.v	classic
+src/foundation/Distinction.v	211	Lemma	true_distinction_positive	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/Distinction.v	214	Lemma	true_distinction_negative	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/Distinction.v	218	Lemma	false_distinction_positive	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/AsymmetricDistinction.v	47	Theorem	negative_depends_on_positive	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/AsymmetricDistinction.v	51	Theorem	positive_is_given	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/AsymmetricDistinction.v	77	Theorem	swap_changes_positive	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/AsymmetricDistinction.v	92	Theorem	distinction_asymmetric	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/AsymmetricDistinction.v	169	Theorem	direction_reversed_by_swap	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/LawsFromDistinction.v	58	Theorem	L1_distinction_preserves	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/BaryonFromFoundation.v	110	Theorem	step1_distinction_asymmetric	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/MatterAsymmetry.v	140	Theorem	C_violation_from_asymmetry	distinction_of	src/foundation/Distinction.v	classic
+src/foundation/IndivisibleDistinction.v	43	Lemma	positive_determines_negative	distinction_of	src/foundation/Distinction.v	classic

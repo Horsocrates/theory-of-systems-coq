@@ -729,7 +729,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 4, слово автора): было «Применение этого понятия к конкретному процессному пространству … в опорных файлах главы не проведено и честно оставлено направлением» (статус был честен). Шагом 4 создан src/RealPointComplete.v: regular_class_complete — Closed under the global context; class_complete_L4 — в допущениях только ToS_Axioms.L4_witness. Раздел переписан: понятие is_complete_metric остаётся понятием, теорема названа с ценой, полнота пространства процессов с process_dist оставлена направлением."
   },
   {
-   "line": 920,
+   "line": 925,
    "theorem": "Archimedean",
    "file": "src/Archimedean_ERR.v",
    "claim": "Конкретно для метрики важна такая её форма: для любого $\\varepsilon > 0$ существует натуральное $N$, при котором $(1/2)^N < \\varepsilon$.",
@@ -738,7 +738,7 @@
    "note": "Archimedean_ERR.v:104 — Theorem Archimedean : forall eps : Q, eps > 0 -> exists N : nat, 1 / Qpow2 N < eps — та же форма; Closed under the global context."
   },
   {
-   "line": 937,
+   "line": 942,
    "theorem": "Archimedean_width",
    "file": "src/Archimedean_ERR.v",
    "claim": "Архимедовость поставляет циклу *верхнюю границу числа шагов*",
@@ -747,7 +747,7 @@
    "note": "Archimedean_ERR.v:116 — width > 0 -> eps > 0 -> exists N, width / Qpow2 N < eps (половинное деление интервала ширины width). Существование — в Prop; оговорка главы о разнице между теоремой существования и исполняемой процедурой честна."
   },
   {
-   "line": 963,
+   "line": 968,
    "theorem": null,
    "file": "src/Archimedean_ERR.v",
    "claim": "| $1/10$ | $4$ | $(1/2)^4 = 1/16 < 1/10$ |",
@@ -756,7 +756,7 @@
    "note": "Все три строки таблицы проверены компилятором в пробном файле: 1 / Qpow2 4 < 1#10, 1 / Qpow2 7 < 1#100, 1 / Qpow2 10 < 1#1000, и для N − 1 неравенство ложно — числа 4, 7, 10 наименьшие. В формализации таблицы нет; глава этого и не утверждает."
   },
   {
-   "line": 970,
+   "line": 975,
    "theorem": null,
    "file": null,
    "claim": "Числа в среднем столбце не угаданы — они вычислены, и каждую строку можно проверить прямым сравнением дробей",
@@ -765,7 +765,7 @@
    "note": "Проверено (см. запись к стр. 923): 1/16 < 1/10 < 1/8; 1/128 < 1/100 < 1/64; 1/1024 < 1/1000 < 1/512."
   },
   {
-   "line": 984,
+   "line": 989,
    "theorem": null,
    "file": "src/stdlib/ProcessSpace.v",
    "claim": "Семь *основных* опорных файлов Главы 5.1 в своих шапках заявляют статус «0 axioms» — ни одной аксиомы; об этом сказано в § 1.1.",
@@ -774,7 +774,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 7, слово автора) — слова те же: седьмой файл, stdlib/ProcessSpace.v, получил шапку со статусом (см. запись к § 1.1)."
   },
   {
-   "line": 991,
+   "line": 996,
    "theorem": null,
    "file": "src/Archimedean_ERR.v",
    "claim": "Настоящий раздел, однако, опирается дополнительно на отдельный файл — `Archimedean_ERR.v`, где архимедовость $ℚ$ и формализована.",
@@ -783,7 +783,7 @@
    "note": "Archimedean_ERR.v: 14 Qed; Archimedean (:104), Archimedean_width (:116), shrinking_interval_Cauchy (:158)."
   },
   {
-   "line": 994,
+   "line": 999,
    "theorem": null,
    "file": "src/Archimedean_ERR.v",
    "claim": "семь основных файлов — без аксиом; раздел об архимедовости привлекает `Archimedean_ERR.v` дополнительно, и его зависимость от аксиом, если она есть, следует устанавливать отдельно — командой `Print Assumptions` для соответствующей теоремы",
@@ -792,7 +792,7 @@
    "note": "Установлено: Print Assumptions Archimedean — Closed under the global context; то же у всех 14 лемм файла; шапка файла: «AXIOMS: None». Слова «если она есть» можно заменить фактом (см. заметки, сомнительные места)."
   },
   {
-   "line": 1013,
+   "line": 1018,
    "theorem": null,
    "file": "src/stdlib/MetricSpace.v",
    "claim": "Рациональная метрика на $ℚ$: расстояние $|x-y|$ и четыре аксиомы метрики, все доказанные (одна конструкция под тремя именами — `Q_dist`, `qdist`, `Qdist`).",
@@ -801,7 +801,7 @@
    "note": "Q_dist_nonneg, Q_dist_zero, Q_dist_sym, Q_dist_triangle (MetricSpace.v:196–226); три имени конвертируемы."
   },
   {
-   "line": 1014,
+   "line": 1019,
    "theorem": null,
    "file": "src/stdlib/MetricSpace.v",
    "claim": "Абстрактная метрическая рамка: метрическое пространство как параметрическая `Section`, с понятиями Коши, предела, сжатия и общими леммами — без аксиом (в файле зафиксировано двадцать четыре проверенных результата, включая слои $ℚ$ и `QVec`).",
@@ -810,7 +810,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 7, слово автора): число на странице приведено к файлу — «двадцать четыре проверенных результата» (было «восемнадцать»)."
   },
   {
-   "line": 1015,
+   "line": 1020,
    "theorem": "metric_cauchy_equiv",
    "file": "src/process/ProcessTopMetric.v",
    "claim": "Процессное условие Коши через рациональное расстояние — `metric_cauchy`, доказанно эквивалентное обычному `is_Cauchy` (теорема `metric_cauchy_equiv`).",
@@ -819,7 +819,7 @@
    "note": "ProcessTopMetric.v:213 — эквивалентность в обе стороны (по определению qdist)."
   },
   {
-   "line": 1017,
+   "line": 1022,
    "theorem": null,
    "file": "src/process/ProcessBridge.v",
    "claim": "Мосты между типами процессов: `CauchySeq`, `RealProcess` и общий `GenProcess` сшиты в одну согласованную картину (`ProcessBridge.v`, `cauchy_seq_is_gen_process`).",
@@ -828,7 +828,7 @@
    "note": "ProcessBridge.v (10 Qed) и ProcessGeneral.v:228; см. записи к стр. 731 и 737."
   },
   {
-   "line": 1021,
+   "line": 1026,
    "theorem": "RealPoint",
    "file": "src/RealPointSetoid.v",
    "claim": "Фактор-тип `RealPoint` как Rocq-объект здесь не строится — глава работала с процессами и рациональными расстояниями.",
@@ -837,7 +837,7 @@
    "note": "RealPointSetoid.v:74 — Definition RealPoint := CauchySeq: носитель сетоида по cauchy_equiv, не фактортип; фактортипа в src нет (как и сказано в Главе 4.3)."
   },
   {
-   "line": 1022,
+   "line": 1027,
    "theorem": "rp_dist_Proper",
    "file": "src/RealPointMetric.v",
    "claim": "в репозитории она построена (файл `RealPointMetric.v`: `rp_dist` с аксиомами метрики и `rp_dist_Proper` — независимостью от выбора представителя)",
@@ -846,7 +846,7 @@
    "note": "RealPointMetric.v:127 — Instance rp_dist_Proper : Proper (cauchy_equiv ==> cauchy_equiv ==> cauchy_equiv) rp_dist; Closed under the global context."
   },
   {
-   "line": 1023,
+   "line": 1028,
    "theorem": null,
    "file": "src/RealPointComplete.v",
    "claim": "Полнота пространства этих классов в семи файлах *этой главы* не доказывается — но в репозитории она доказана (файл `RealPointComplete.v`: `regular_class_complete` без допущений, `class_complete_L4` на $L4$); см. § 1.6.",
@@ -855,7 +855,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 4, слово автора): было «Полная метрическая полнота пространства этих классов — не доказана; полнота введена как понятие». Цена обеих теорем сверена Print Assumptions (записи к § 1.6)."
   },
   {
-   "line": 1037,
+   "line": 1042,
    "theorem": "rp_dist",
    "file": "src/RealPointMetric.v",
    "claim": "Во-первых, поточечное расстояние как именованная конструкция — причём сразу со значениями в *вещественных*, а не рациональных: расстояние двух точек само есть точка (процесс),",
@@ -864,7 +864,7 @@
    "note": "RealPointMetric.v:113 — Definition rp_dist (a b : RealPoint) : RealPoint := cauchy_abs (cauchy_sub a b); формула главы (стр. 1002–1003) совпадает; cs_rp_dist (:115) — n-й член равен Qabs (cs_seq a n - cs_seq b n)."
   },
   {
-   "line": 1047,
+   "line": 1052,
    "theorem": "cauchy_dist_is_cauchy",
    "file": "src/RealPointMetric.v",
    "claim": "процесс расстояний есть Коши (`cauchy_dist_is_cauchy` — та оценка-набросок из § 1.4.2, ставшая теоремой)",
@@ -873,7 +873,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 7, слово автора): было — названа cauchy_abs_is_cauchy (лемма об одном процессе; она остаётся шагом построения rp_dist). Теперь названа лемма о двух процессах."
   },
   {
-   "line": 1048,
+   "line": 1053,
    "theorem": "rp_dist_compat",
    "file": "src/RealPointMetric.v",
    "claim": "Вторая: `rp_dist` *согласовано* с эквивалентностью — замена представителей на эквивалентные не меняет расстояния (`rp_dist_compat` и инстанс `rp_dist_Proper`).",
@@ -882,7 +882,7 @@
    "note": "RealPointMetric.v:120 — a ~~ a' -> b ~~ b' -> rp_dist a b ~~ rp_dist a' b'; «не меняет» — с точностью до cauchy_equiv, то есть на классах."
   },
   {
-   "line": 1051,
+   "line": 1056,
    "theorem": null,
    "file": "src/RealPointMetric.v",
    "claim": "Именно вторая лемма *спускает* расстояние с процессов на классы и превращает `RealPoint` в метрическое пространство.",
@@ -891,7 +891,7 @@
    "note": "Сомнительное место, не расхождение: верно в смысле доказанных для rp_dist аксиом; под абстрактную секцию § 1.3 (d : X -> X -> Q) rp_dist не подпадает — его значения лежат в RealPoint, и is_complete_metric к паре (RealPoint, rp_dist) в нынешнем виде не применим."
   },
   {
-   "line": 1054,
+   "line": 1059,
    "theorem": "rp_dist_nonneg",
    "file": "src/RealPointMetric.v",
    "claim": "неотрицательность (`rp_dist_nonneg`)",
@@ -900,7 +900,7 @@
    "note": "RealPointMetric.v:136 — forall a b n, 0 <= cs_seq (rp_dist a b) n: поточечно, на каждом приближении."
   },
   {
-   "line": 1054,
+   "line": 1059,
    "theorem": "rp_dist_self_zero",
    "file": "src/RealPointMetric.v",
    "claim": "нуль на диагонали (`rp_dist_self_zero`)",
@@ -909,7 +909,7 @@
    "note": "RealPointMetric.v:148 — rp_dist a a ~~ cauchy_const 0."
   },
   {
-   "line": 1055,
+   "line": 1060,
    "theorem": "rp_dist_sym",
    "file": "src/RealPointMetric.v",
    "claim": "симметрия (`rp_dist_sym`)",
@@ -918,7 +918,7 @@
    "note": "RealPointMetric.v:140 — rp_dist a b ~~ rp_dist b a."
   },
   {
-   "line": 1056,
+   "line": 1061,
    "theorem": "rp_dist_triangle",
    "file": "src/RealPointMetric.v",
    "claim": "треугольник (`rp_dist_triangle`)",
@@ -927,7 +927,7 @@
    "note": "RealPointMetric.v:175 — cauchy_le (rp_dist a c) (cauchy_add (rp_dist a b) (rp_dist b c)); cauchy_le — порядок на классах (CauchyReal.v:226), без условий."
   },
   {
-   "line": 1057,
+   "line": 1062,
    "theorem": "rp_dist_eq_zero_iff",
    "file": "src/RealPointMetric.v",
    "claim": "и сверх них разделимость (`rp_dist_eq_zero_iff`)",
@@ -936,7 +936,7 @@
    "note": "RealPointMetric.v:157 — rp_dist a b ~~ cauchy_const 0 <-> a ~~ b; обе стороны; разделимость на классах."
   },
   {
-   "line": 1060,
+   "line": 1065,
    "theorem": null,
    "file": "src/RealPointComplete.v",
    "claim": "Закрыт и следующий слой — метрическая *полнота* пространства классов: она доказана в `RealPointComplete.v` (§ 1.6).",
@@ -945,7 +945,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 4, слово автора): было «Открытым остаётся лишь следующий слой — метрическая полнота пространства классов». Пробное доказательство помощника перенесено в src/RealPointComplete.v и собрано в общей сборке (2042 из 2042)."
   },
   {
-   "line": 1066,
+   "line": 1071,
    "theorem": "list_max_dist",
    "file": "src/stdlib/MetricSpace.v",
    "claim": "*$L^\\infty$-метрику на рациональных векторах* `QVec` — расстояние, равное наибольшему из покоординатных расхождений (`list_max_dist`), с доказанными для него четырьмя свойствами метрики",
@@ -954,7 +954,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 7, слово автора) — слова те же, доведена формализация: четыре свойства были доказаны только для списков (треугольник — при равных длинах); добавлены QVec_dist_nonneg, QVec_dist_zero, QVec_dist_sym, QVec_dist_triangle — для самого расстояния на QVec n, треугольник без условия (длины равны по построению, qv_length). Closed under the global context."
   },
   {
-   "line": 1099,
+   "line": 1104,
    "theorem": null,
    "file": null,
    "claim": "Все семь опорных файлов — без аксиом.",
@@ -963,7 +963,7 @@
    "note": "Print Assumptions всех 107 лемм семи файлов — Closed under the global context."
   },
   {
-   "line": 1106,
+   "line": 1111,
    "theorem": null,
    "file": "src/process/ProcessTopMetric.v",
    "claim": "строгая разделимость в неё как общая гипотеза не входит, для рациональной метрики она доказана отдельно",
@@ -972,7 +972,7 @@
    "note": "qdist_zero_iff (ProcessTopMetric.v:63); для Q_dist в MetricSpace.v отдельной леммы о разделимости нет — она переносится с qdist, так как определения совпадают."
   },
   {
-   "line": 1114,
+   "line": 1119,
    "theorem": null,
    "file": "src/RealPointComplete.v",
    "claim": "Доказана и *метрическая полнота* пространства этих классов — в `RealPointComplete.v`: без допущений для регулярных представителей, на $L4$ для произвольных. Открытым остаётся реифицированный фактор-тип отдельным объектом — его ToS не строит сознательно, по $P4$ (Глава 4.3).",
@@ -981,7 +981,7 @@
    "note": "исправлено 12.11 (Часть V, шаг 4, слово автора): было «Открытыми остаются полная метрическая полнота … (полнота введена как понятие, не как доказанная теорема) и реифицированный фактор-тип». Фактор-типа в src по-прежнему нет — статус честен."
   },
   {
-   "line": 1125,
+   "line": 1130,
    "theorem": null,
    "file": "src/stdlib/MetricSpace.v",
    "claim": "Это дословная E/R/R-разметка в шапке файла `MetricSpace.v`; здесь она лишь разворачивается по образцу Части I.",
@@ -990,7 +990,7 @@
    "note": "Шапка MetricSpace.v:6–8; перевод дословный."
   },
   {
-   "line": 1126,
+   "line": 1131,
    "theorem": "close",
    "file": "src/stdlib/MetricSpace.v",
    "external": true,
@@ -1001,7 +1001,7 @@
    "note": "MetricSpace.v:9 — «Status: close (d < eps) | far (d >= eps) | convergent | divergent»; слово шапки, не объявление."
   },
   {
-   "line": 1126,
+   "line": 1131,
    "theorem": "far",
    "file": "src/stdlib/MetricSpace.v",
    "external": true,
@@ -1012,7 +1012,7 @@
    "note": "MetricSpace.v:9; слово шапки, не объявление."
   },
   {
-   "line": 1126,
+   "line": 1131,
    "theorem": "convergent",
    "file": "src/stdlib/MetricSpace.v",
    "external": true,
@@ -1023,7 +1023,7 @@
    "note": "MetricSpace.v:9; слово шапки, не объявление."
   },
   {
-   "line": 1126,
+   "line": 1131,
    "theorem": "divergent",
    "file": "src/stdlib/MetricSpace.v",
    "external": true,
@@ -1034,7 +1034,7 @@
    "note": "MetricSpace.v:9; слово шапки, не объявление."
   },
   {
-   "line": 1126,
+   "line": 1131,
    "theorem": "Status",
    "file": "src/stdlib/MetricSpace.v",
    "external": true,
@@ -1099,7 +1099,7 @@
    "claim": "а сама оценка записана леммой `dist_of_dists_le`."
   },
   {
-   "line": 1069,
+   "line": 1074,
    "page_price": "",
    "verdict": "ok",
    "note": "Новая лемма шага 7: 0 <= QVec_dist v1 v2. Closed under the global context.",
@@ -1108,7 +1108,7 @@
    "claim": "с доказанными для него четырьмя свойствами метрики (`QVec_dist_nonneg`, `QVec_dist_zero`, `QVec_dist_sym`, `QVec_dist_triangle`)."
   },
   {
-   "line": 1070,
+   "line": 1075,
    "page_price": "",
    "verdict": "ok",
    "note": "Новая лемма шага 7: QVec_dist v v == 0. Closed under the global context.",
@@ -1117,7 +1117,7 @@
    "claim": "(`QVec_dist_nonneg`, `QVec_dist_zero`, `QVec_dist_sym`, `QVec_dist_triangle`)"
   },
   {
-   "line": 1070,
+   "line": 1075,
    "page_price": "",
    "verdict": "ok",
    "note": "Новая лемма шага 7: QVec_dist v1 v2 == QVec_dist v2 v1. Closed under the global context.",
@@ -1126,7 +1126,7 @@
    "claim": "`QVec_dist_sym`, `QVec_dist_triangle`)."
   },
   {
-   "line": 1071,
+   "line": 1076,
    "page_price": "",
    "verdict": "ok",
    "note": "Новая лемма шага 7: QVec_dist v1 v3 <= QVec_dist v1 v2 + QVec_dist v2 v3 для v1 v2 v3 : QVec n — без условия на длины (у списков оно есть и необходимо). Closed under the global context.",

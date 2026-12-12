@@ -24,7 +24,7 @@
 (*     In Coq, this means Roles must be inhabited (have witnesses)."         *)
 (*    L4_witness is the DIRECT formalization of this statement.              *)
 (*                                                                           *)
-(*  STATUS: 3 Qed, 0 Admitted                                               *)
+(*  STATUS: 2 Qed, 1 Defined, 0 Admitted (1 Axiom: L4_witness)               *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -69,14 +69,18 @@ Require Export Coq.Logic.Classical_Prop.
     Extracting a witness is not an act of CHOICE but a recognition
     that existence is always determinate.
 
-  This is NOT the Axiom of Choice:
-    AC:  forall i, exists x, P(i,x) -> exists f, forall i, P(i,f(i))   (families of sets)
-    L4w: (exists x, P(x)) -> {x | P(x)}                   (single existential)
+  Ontological vs type-theoretic comparison with the Axiom of Choice:
+    AC (set-theoretic): simultaneous completed choice graph over an infinite family
+    L4w (type-theoretic): (exists x, P(x)) -> {x | P(x)}
 
-  AC extracts choice functions from ARBITRARY families.
-  L4w extracts witnesses from INDIVIDUAL existentials.
-  The difference is foundational: L4w says existence is determinate;
-  AC says arbitrary collections can be simultaneously selected from.
+  NOTE (synchronized with settheory/ChoicePriceMap.v):
+  As a raw CIC statement, L4_witness coincides with ConstructiveIndefiniteDescription,
+  and applying it pointwise (fun i => proj1_sig (L4_witness (R i) (H i))) yields a
+  choice rule I -> B (`l4_statement_gives_functional_choice`). What P4 prohibits is NOT
+  the rule-on-demand reading, but reading an infinite graph as a completed totality
+  (`P4ProhibitsAC.completed_graph_contradicts_P4`). Coq.Logic.{ClassicalDescription,
+  ClassicalEpsilon, IndefiniteDescription} are avoided solely for uniform Print Assumptions
+  accounting under the single identifier L4_witness.
 
    NOTE ON COMPARISON WITH OTHER FRAMEWORKS:
 ==========================================

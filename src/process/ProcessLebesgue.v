@@ -3,7 +3,7 @@
     Roles:    increasing (finer step = tighter approximation), bounded
     Rules:    step below f -> integral below integral of f, monotone convergence
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -14,7 +14,7 @@
 (*  P4: {integral_n(f)} where integral_n is n-piece Riemann sum              *)
 (*  For bounded measurable f on compact [a,b]: Lebesgue = Riemann.           *)
 (*                                                                            *)
-(*  STATUS: 15 Qed, 0 Admitted                                               *)
+(*  STATUS: 17 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

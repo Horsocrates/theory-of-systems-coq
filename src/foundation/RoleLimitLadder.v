@@ -25,14 +25,14 @@
        static algebraic boundary (Delta1 / DecidableBoundary)         -> rung 0  (Element, DECIDABLE);
        single dynamic eventual-constancy (N1++: MCT_nat <-> LPO)       -> rung LPO;
        cascade "infinitely many flows fire" (boundary-of-boundaries)   -> rung LPO_omega (this file).
-   The ascent LPO_omega -> LPO is PROVED here: the cascade boundary demands strictly more omniscience
-   than a single one.
+   The ascent LPO_omega -> LPO is PROVED here: the cascade boundary demands at least as much
+   omniscience as a single one (strictly more: cited, not proved — see HONEST SCOPE).
 
    HONEST SCOPE (this is the file to be most honest about).  Fully machine-closed, 0 axioms (LEM is a
    Prop HYPOTHESIS, never asserted).  NOVELTY IS MODEST:
      -- the ascending implications LPO->WLPO->LLPO, LPO->MP are STANDARD constructive reverse mathematics
         (Bishop, Ishihara, ...) -- re-checked here for the ladder, NOT new;
-     -- the STRICTNESS (the implications do NOT reverse: LPO_omega ↛ LPO, LPO ↛ WLPO, WLPO ↛ LLPO) is
+     -- the STRICTNESS (the implications do NOT reverse: LPO ↛ LPO_omega, WLPO ↛ LPO, LLPO ↛ WLPO) is
         NOT proved -- it needs realizability / Kripke / topological MODELS (Kleene, Kreisel-Lacombe-
         Shoenfield) which are NOT formalized here.  CITED and STOPPED.  (Asserting strictness needs a
         model; importing `classic` would FLATTEN the ladder.)
@@ -51,7 +51,7 @@
              (classical collapse); strictness = needs a model (cited).
 
    ============ E/R/R разбор (осн. + образующие + вложенные) ============
-     ОСН.: role-limit-сторона границы — её ГЛУБИНА: лестница всеведения LLPO<WLPO<LPO<LPO_omega.
+     ОСН.: role-limit-сторона границы — её ГЛУБИНА: лестница всеведения LLPO<-WLPO<-LPO<-LPO_omega.
      Rules (L5): восходящие импликации (конструктивны, доказаны); LEM->LPO, LEM->LPO_omega (классич.
                  схлопывание); строгость = модель (цитата, стоп).
      Roles (L4): ступень = «сколько завершённой бесконечности требует вопрос»; LEM = схлопывающий оракул;
@@ -66,7 +66,7 @@
    конструктивно градуировано), машинно проверяю LEM->…, не открываю. НЕ пересекается с P4_Eliminates_*
    (классич. Big-Five/Z_2 — другая иерархия). Это placement/синтез, ступень ниже H1/N1++.
 
-   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   STATUS: 14 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 
@@ -142,7 +142,7 @@ Lemma lpo_llpo : LPO -> LLPO.
 Proof. intro lpo. apply wlpo_llpo. apply lpo_wlpo. exact lpo. Qed.
 
 (* ===================================================================== *)
-(*  The cascade rung is genuinely ABOVE LPO:  LPO_omega -> LPO             *)
+(*  The cascade rung is not below LPO:  LPO_omega -> LPO                   *)
 (* ===================================================================== *)
 
 (** Bounded prefix search is decidable (constructive). *)
@@ -160,7 +160,7 @@ Proof.
         -- apply Hall. lia.
 Qed.
 
-(** ★ The cascade boundary demands strictly more omniscience than a single one: LPO_omega -> LPO.
+(** ★ The cascade boundary demands at least as much omniscience as a single one: LPO_omega -> LPO.
     (Encode g as a flow-of-flows constant in the inner index.) *)
 Lemma lpo_omega_lpo : LPO_omega -> LPO.
 Proof.
@@ -218,3 +218,73 @@ Proof.
   split; [ exact lpo_mp |].
   split; [ exact lem_lpo | exact lem_lpo_omega ].
 Qed.
+
+(* ===================================================================== *)
+(*  The side rung exactly; every rung under LEM; the single-flow rung      *)
+(* ===================================================================== *)
+
+(** The place of the side rung: LPO is exactly WLPO together with MP.  (Standard constructive reverse
+    mathematics, re-checked here.) *)
+Lemma lpo_iff_wlpo_and_mp : LPO <-> (WLPO /\ MP).
+Proof.
+  split.
+  - intro lpo. split; [ exact (lpo_wlpo lpo) | exact (lpo_mp lpo) ].
+  - intros [wlpo mp] g. destruct (wlpo g) as [H | H].
+    + right. exact H.
+    + left. exact (mp g H).
+Qed.
+
+(** Under LEM every rung holds: the classical collapse, all five principles at once. *)
+Lemma lem_gives_every_rung : LEM -> LPO_omega /\ LPO /\ WLPO /\ LLPO /\ MP.
+Proof.
+  intro lem. pose proof (lem_lpo lem) as lpo.
+  split; [ exact (lem_lpo_omega lem) | ].
+  split; [ exact lpo | ].
+  split; [ exact (lpo_wlpo lpo) | ].
+  split; [ exact (lpo_llpo lpo) | exact (lpo_mp lpo) ].
+Qed.
+
+(** The single-flow rung as a formula.  The LPO of this file is the LPO of DynamicBoundaryLPO.v (the
+    same definition), so the theorem of that file places the dynamic boundary on this rung: the
+    statement that every bounded nondecreasing flow of naturals is eventually constant is equivalent
+    to LPO; and the cascade rung gives it. *)
+From ToS Require foundation.DynamicBoundaryLPO.
+
+Lemma LPO_is_the_LPO_of_the_dynamic_boundary : DynamicBoundaryLPO.LPO <-> LPO.
+Proof. apply iff_refl. Qed.
+
+Theorem single_flow_rung_is_LPO : DynamicBoundaryLPO.MCT_nat <-> LPO.
+Proof. exact DynamicBoundaryLPO.boundary_frontier_is_lpo. Qed.
+
+Theorem cascade_rung_gives_single_flow : LPO_omega -> DynamicBoundaryLPO.MCT_nat.
+Proof. intro H. apply (proj2 single_flow_rung_is_LPO). exact (lpo_omega_lpo H). Qed.
+
+Print Assumptions lpo_iff_wlpo_and_mp.
+Print Assumptions cascade_rung_gives_single_flow.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The formulas are implications: LPO_omega -> LPO -> WLPO -> LLPO, LPO  *)
+(*     -> MP, and LEM -> LPO, LEM -> LPO_omega. That the rungs are distinct  *)
+(*     is not proved: no formula of the file excludes that the four          *)
+(*     principles are equivalent. Strictness needs a model and is cited in   *)
+(*     the header; the words NOT FLAT, LADDER and ABOVE are to be read with  *)
+(*     that.                                                                 *)
+(*  2. The reversals that remain unproved are LPO -> LPO_omega, WLPO -> LPO  *)
+(*     and LLPO -> WLPO. The header named them in the opposite direction;    *)
+(*     corrected.                                                            *)
+(*  3. The map from boundary objects to rungs stands in the comments. Rung   *)
+(*     0 (static, decidable): H1ConstructivityDecidable.v, decide_elementZ.  *)
+(*     The single flow: DynamicBoundaryLPO.v, boundary_frontier_is_lpo,      *)
+(*     with its own definition of LPO. Here the two definitions are          *)
+(*     identified and the placement is a formula: single_flow_rung_is_LPO,   *)
+(*     cascade_rung_gives_single_flow. The cascade rung is the definition    *)
+(*     LPO_omega itself.                                                     *)
+(*  4. lpo_iff_wlpo_and_mp gives the exact place of the side rung: LPO is    *)
+(*     WLPO together with MP. lem_gives_every_rung is the classical          *)
+(*     collapse for all five principles at once.                             *)
+(*                                                                           *)
+(*  PRICE: all 14 statements are closed (no axioms). LEM is a premise of     *)
+(*         the statements that name it; it is not asserted.                  *)
+(* ========================================================================= *)

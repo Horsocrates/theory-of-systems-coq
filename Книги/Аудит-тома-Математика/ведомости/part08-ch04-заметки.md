@@ -662,3 +662,9 @@ Corollary picard_unique_any_interval : forall y0 N (y z : nat -> Q),
   `ode_perturbation_vanish` (`:266`) — те же утверждения о числе `diff0 * Qpow r n`; `ode_error_gronwall`
   (`:219`) повторяет `gronwall_beta_zero` с двумя неиспользуемыми посылками; первый член `picard_lindelof`
   (`:180`) — `exists proc : RealProcess, is_Cauchy proc` — выполняется для постоянного процесса.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 4; записей снято (фраза убрана или заменена правкой): 0.
+

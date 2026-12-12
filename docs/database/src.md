@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**89 files / 1937 Qed.** Score distribution: s5=1 / s4=6 / s3=17 / s2=51 / s1=11 / s0=3
+**97 files / 2126 Qed.** Score distribution: s5=1 / s4=6 / s3=21 / s2=55 / s1=11 / s0=3
 
 ---
 
@@ -2863,4 +2863,465 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 **Uniqueness - score 2 (methods).** Сходимость Пелля к √2 упакована как переиспользуемый процесс-кирпич с ТОЧНОЙ ошибкой 1/qₖ² и готовым свидетелем sqrt2_uncovered для F-20/F-21; √2 — role-limit, приближения — Element-сторона.
 > _Caveat:_ Уравнение Пелля, рекуррентность сходимостей и оценка ошибки 1/qₖ² — классическая теория чисел (цепная дробь √2). Новизна — 0-аксиомная Coq-формализация и роль reusable-инструмента; сам файл честно помечает уровень «инструмент». Финитно, над ℚ/ℤ.
+
+---
+
+## #2124 - `src/CommensurationQ.v` - score 2 (methods)
+
+**Rationals as Commensuration: Equation q * u = p, Zero Divisor Analysis, and Cut Records**
+
+- **Topic.** Analyzes Coq's standard rational type Q through the commensuration equation q * u == p, contrasting type-level exclusion of zero denominators with total library division x / 0 = 0 and introducing subtype division step_of over NonZeroQ. Also formalizes the positional small-step reading, mediant insertion inside (0,1), and an isomorphic cut-indexed record Commens carrying steps and internal unit cuts.
+- **Role.** Foundational arithmetic audit module for Volume III Chapter III.2, bridging Stdlib QArith and SternBrocot mediants with the E/R/R commensuration reading of rationals.
+- **Counts.** Qed 35 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, ZArith, Lia, Qreduction, Qfield, Setoid, PArith.Pnat; ToS: stdlib.SternBrocot
+- **E/R/R.** _Elements:_ Finite rational records p # q in Q and commensurate pairs (cm_steps : Z, cm_cuts : nat) in Commens. _Roles:_ Small measuring step 1/q, measured position p * (1/q), and internal cuts (one fewer than parts) subdividing the unit. _Rules:_ Commensuration equation q * u == p uniquely determines u iff ~ q == 0; cross-product equivalence Qeq / cm_eq identifies records. _P4:_ Strictly finite pairs of integers and cut counts without quotient types or completed infinite sets of rationals.
+- **Classical counterpart.** Field of fractions Frac(Z) = Q and total division x / 0 = 0; here read via commensuration q * u = p, typed nonzero divisors NonZeroQ, and a cut-based record Commens.
+- **Tags.** src, Q-arithmetic, commensuration, Stern-Brocot, setoid, 0-axioms
+- **Notes.** Фактический счёт: 35 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 45 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (45):**
+
+| name | kind | role |
+|---|---|---|
+| `half_neq_two_quarters` | Lemma | несовпадение записей 1#2 и 2#4 по интенсиональному равенству |
+| `half_Qeq_two_quarters` | Lemma | равенство рациональных значений 1#2 и 2#4 по Qeq |
+| `Qeq_is_cross_product` | Lemma | критерий равенства дробей Qeq через равенство перекрёстных произведений в Z |
+| `denominator_never_zero` | Lemma | отличие от нуля любого положительного знаменателя записи Q |
+| `Qinv_m3_4` | Lemma | пример вычисления обратного к -3#4 в стандартной библиотеке |
+| `Qinv_neg_general` | Lemma | формула обращения отрицательной дроби Z.neg p # q |
+| `Qinv_pos_general` | Lemma | формула обращения положительной дроби Z.pos p # q |
+| `Qinv_of_zero` | Lemma | тотальное значение / 0 = 0 для обращения нуля в QArith |
+| `Qdiv_by_zero_example` | Lemma | пример тотального деления 1 / 0 = 0 в библиотеке |
+| `Qdiv_by_zero` | Lemma | тождество x / 0 == 0 для произвольного рационального x |
+| `inverse_law_fails_at_zero` | Lemma | нарушение закона мультипликативного обратного 0 * / 0 == 1 в нуле |
+| `commensuration_solved` | Theorem | разрешимость уравнения соизмерения q * (p / q) == p при ~ q == 0 |
+| `commensuration_unique` | Theorem | единственность с точностью до Qeq решения q * u == p при ~ q == 0 |
+| `zero_parts_no_step` | Theorem | отсутствие решений уравнения 0 * u == p при ненулевом p |
+| `zero_parts_any_step` | Theorem | вырожденное выполнение 0 * u == 0 для любого шага u |
+| `determines_step` | Definition | предикат однозначной определимости шага u уравнением q * u == p |
+| `commensuration_determines_iff` | Theorem | эквивалентность однозначной определимости шага в q * u == p условию ~ q == 0 |
+| `library_value_at_zero_is_not_a_solution` | Theorem | непригодность библиотечного значения p / 0 как решения 0 * u == p при ~ p == 0 |
+| `NonZeroQ` | Definition | подтип рациональных делителей q с доказательством ~ q == 0 |
+| `step_of` | Definition | операция деления p на типизированный ненулевой делитель из NonZeroQ |
+| `step_of_spec` | Theorem | существование и единственность решения уравнения соизмерения для step_of |
+| `two_has_no_integer_inverse` | Lemma | неразрешимость уравнения 2 * z = 1 в кольце целых чисел Z |
+| `Z_has_no_inverse_operation` | Lemma | отсутствие всюду на ненулевых целых операции мультипликативного обращения в Z |
+| `position_is_multiple_of_small_step` | Lemma | разложение дроби p # q как p-кратного малого шага 1 # q |
+| `small_steps_make_unit` | Lemma | сложение q малых шагов 1 # q обратно в единицу |
+| `new_step_reading` | Lemma | прочтение позиции p # q через равенство q * (p # q) == p |
+| `inner_point` | Lemma | строгая принадлежность правильной дроби k # n интервалу (0, 1) при k < n |
+| `mediant_between_Q` | Lemma | строгое расположение медианты (a+c)#(b+d) между дробями a#b < c#d |
+| `mediant_1_3_1_2` | Example | числовой пример медианты 2#5 строго между 1#3 и 1#2 |
+| `Commens` | Record | запись соизмеримой позиции из числа шагов Z и числа внутренних разрезов nat |
+| `cm_parts` | Definition | число долей единицы S (cm_cuts x) как положительное число positive |
+| `cm_to_Q` | Definition | перевод записи соизмеримой позиции Commens в стандартную дробь Q |
+| `cm_of_Q` | Definition | перевод стандартной дроби Q в запись Commens через число разрезов знаменателя |
+| `cm_eq` | Definition | отношение эквивалентности записей Commens по перекрёстному произведению |
+| `cm_parts_count` | Lemma | связь числа долей cm_parts со сдвигом S от числа разрезов cm_cuts |
+| `cm_to_of` | Lemma | строгое обращение композиции cm_to_Q и cm_of_Q на записях Q |
+| `cm_of_to` | Lemma | строгое обращение композиции cm_of_Q и cm_to_Q на записях Commens |
+| `cm_eq_iff_Qeq` | Lemma | совпадение эквивалентности cm_eq с равенством Qeq образов в Q |
+| `cm_no_cuts_is_integer` | Lemma | совпадение позиции без внутренних разрезов mkCm z 0 с целым числом inject_Z z |
+| `cm_position` | Lemma | представление образа cm_to_Q как кратного малому шагу единицы |
+| `cm_add` | Definition | сложение записей соизмеримых позиций Commens с пересчётом числа разрезов |
+| `cm_mul` | Definition | умножение записей соизмеримых позиций Commens с пересчётом числа разрезов |
+| `cm_parts_mul` | Lemma | мультипликативность Pos.of_succ_nat при комбинировании разрезов двух позиций |
+| `cm_add_to_Q` | Lemma | точное сохранение сложения при переводе cm_to_Q в стандартное Qplus |
+| `cm_mul_to_Q` | Lemma | точное сохранение умножения при переводе cm_to_Q в стандартное Qmult |
+
+**Key lemmas (deep):**
+
+- **`commensuration_determines_iff`** - Для любых рациональных q, p : Q уравнение q * u == p имеет единственное с точностью до Qeq решение (determines_step q p) тогда и только тогда, когда ~ q == 0; при q == 0 единственность рушится сдвигом u + 1. _(Q-arith, commensuration, uniqueness, 0-axioms)_
+- **`step_of_spec`** - Для любого p : Q и ненулевого делителя q : NonZeroQ (несущего свидетельство ~ proj1_sig q == 0) частное step_of p q удовлетворяет proj1_sig q * step_of p q == p и единственно с точностью до Qeq. _(Q-arith, subtype-division, 0-axioms)_
+- **`mediant_between_Q`** - При посылке строгого неравенства дробей a # b < c # d (для a, c : Z и b, d : positive) медианта (a + c) # (b + d) строго заключена между ними: a # b < (a + c) # (b + d) < c # d (через SternBrocot). _(mediant, Stern-Brocot, order, 0-axioms)_
+- **`cm_add_to_Q`** - Для любых записей x, y : Commens без дополнительных посылок перевод в Q сохраняет сложение буквально (пропозициональное равенство записей): cm_to_Q (cm_add x y) = cm_to_Q x + cm_to_Q y. _(isomorphism, Commens, Q-arith, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Систематическое сопоставление тотального деления QArith (x / 0 = 0), типизированного соизмерения по NonZeroQ и изоморфной на уровне конструкторов записи Commens (шаги и разрезы вместо долей).
+> _Caveat:_ Все результаты относятся к элементарной арифметике стандартного типа Q и сетоидному равенству Qeq; собственный фактор-тип рациональных чисел не строится.
+
+---
+
+## #2125 - `src/CoordinateIntegersLaws.v` - score 2 (methods)
+
+**Coordinate Integers: Repetition Multiplication, Sign Rule from Two Flips, and Anchor Shift**
+
+- **Topic.** Completes the setoid correspondence between FormalDiff pairs of natural counts and Coq's Z, proves every equivalence class has a unique one-sided reduced pair, and defines multiplication as iterated displacement fd_mul_rep. Derives (-x)*(-y) = x*y directly from two orientation flips and involutivity of fd_opp, and formalizes relative signs with respect to a movable series anchor.
+- **Role.** Extends CoordinateIntegers.v to audit Volume III Chapter III.1 on integer arithmetic laws, canonical representatives, and anchor relativity.
+- **Counts.** Qed 35 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Lia, PeanoNat; ToS: CoordinateIntegers
+- **E/R/R.** _Elements:_ FormalDiff pairs (fd_pos, fd_neg : nat) of step counts around an anchor and series indices k, n : nat. _Roles:_ Two-sided integer displacement, movable reference anchor k, and multiplier y acting as a repetition/flip instruction. _Rules:_ Equivalence a + d = b + c (fd_equiv), involutive sign flip fd_opp, and repeated addition fd_rep / fd_mul_rep. _P4:_ Finite step counts and finite repetition loops over nat without quotient types or completed infinite lines.
+- **Classical counterpart.** Grothendieck group construction of Z from N x N pairs; here proves the sign rule (-a)(-n) = a*n from two orientation flips of repeated displacement without unfolding pair multiplication.
+- **Tags.** src, integers, Grothendieck-group, sign-rule, canonical-representative, 0-axioms
+- **Notes.** Фактический счёт: 35 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 41 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (41):**
+
+| name | kind | role |
+|---|---|---|
+| `fd_of_to_Z` | Lemma | обратный обход fd_of_Z (fd_to_Z x) с точностью до эквивалентности пар fd_equiv |
+| `fd_of_to_Z_not_eq` | Lemma | опровержение буквального равенства пар fd_of_Z (fd_to_Z x) = x на неприведённом примере |
+| `fd_to_Z_not_injective` | Lemma | неинъективность отображения fd_to_Z на различных эквивалентных парах |
+| `fd_add_compat` | Lemma | согласованность сложения пар fd_add с отношением эквивалентности fd_equiv |
+| `fd_mul_compat` | Lemma | согласованность умножения пар fd_mul с отношением эквивалентности fd_equiv |
+| `fd_opp_compat` | Lemma | согласованность смены ориентации fd_opp с эквивалентностью fd_equiv |
+| `fd_one` | Definition | каноническая пара-единица mkFD 1 0 с одним шагом в положительную сторону |
+| `fd_one_to_Z` | Lemma | отображение канонической единицы fd_one в целую единицу 1 : Z |
+| `fd_le` | Definition | отношение порядка на парах FormalDiff через перекрёстную сумму натуральных счётчиков |
+| `fd_le_iff_Z` | Lemma | эквивалентность порядка пар fd_le стандартному порядку в Z после перевода fd_to_Z |
+| `FormalDiff_iso_Z` | Theorem | сводная теорема о сетоидном изоморфизме классов FormalDiff и кольца Z с порядком |
+| `fd_add_assoc` | Lemma | строгая ассоциативность покомпонентного сложения пар fd_add |
+| `fd_add_opp_r` | Lemma | аннигиляция пары с противоположной fd_opp в класс нуля fd_zero по fd_equiv |
+| `fd_add_zero_r` | Lemma | строгая правая нейтральность пары fd_zero относительно fd_add |
+| `fd_add_comm_eq` | Lemma | строгая коммутативность сложения пар fd_add на уровне записей |
+| `fd_mul_comm_eq` | Lemma | строгая коммутативность формульного умножения пар fd_mul на уровне записей |
+| `fd_mul_neg_neg_by_definition` | Example | вычислительный пример перехода двух отрицательных счётчиков на положительную сторону в fd_mul |
+| `fd_rep` | Fixpoint | рекурсивное n-кратное повторение смещения FormalDiff посредством fd_add |
+| `fd_mul_rep` | Definition | умножение пар как прямое повторение fd_pos y раз плюс перевёрнутое повторение fd_neg y раз |
+| `fd_rep_formula` | Lemma | явная покомпонентная формула n-кратного повторения смещения fd_rep |
+| `fd_opp_rep` | Lemma | перестановочность смены ориентации fd_opp с операцией повторения fd_rep |
+| `fd_opp_add` | Lemma | гомоморфность смены ориентации fd_opp относительно сложения пар fd_add |
+| `fd_mul_rep_eq` | Theorem | буквальное совпадение умножения через повторение fd_mul_rep с формулой fd_mul |
+| `fd_mul_rep_to_Z` | Corollary | сохранение умножения при переводе fd_mul_rep в стандартное произведение в Z |
+| `fd_mul_rep_opp_r` | Theorem | вынесение переворота второго сомножителя наружу в fd_mul_rep |
+| `fd_mul_rep_opp_l` | Theorem | вынесение переворота первого сомножителя наружу в fd_mul_rep |
+| `fd_sign_rule_from_two_flips` | Theorem | вывод правила знаков (-x)*(-y) = x*y из двух переворотов и инволютивности fd_opp |
+| `fd_sign_four_cases` | Corollary | разбор всех четырёх знаковых комбинаций односторонних пар для fd_mul_rep |
+| `fd_mul_rep_comm` | Corollary | коммутативность умножения через повторение fd_mul_rep |
+| `fd_reduced` | Definition | предикат приведённой пары со счётчиками только на одной из двух сторон |
+| `fd_of_Z_reduced` | Lemma | приведённость образа любого целого числа при отображении fd_of_Z |
+| `fd_reduced_round` | Lemma | точное восстановление приведённой пары композицией fd_of_Z и fd_to_Z |
+| `fd_of_Z_injective` | Lemma | инъективность канонического вложения целых чисел fd_of_Z в тип FormalDiff |
+| `unique_reduced_in_class` | Theorem | существование и единственность приведённой пары в каждом классе эквивалентности fd_equiv |
+| `fd_equiv_iff_reduced` | Lemma | критерий эквивалентности двух пар через совпадение их приведённых представителей |
+| `position_from` | Definition | пара-позиция точки ряда n относительно выбранного якоря k |
+| `position_sign` | Lemma | зависимость знака позиции точки n от взаимного расположения с якорем k |
+| `anchor_shift` | Lemma | уменьшение целой отметки позиции на единицу при сдвиге якоря с k на S k |
+| `same_point_both_signs` | Lemma | пример смены знака одной и той же точки S n при переходе между якорями 0 и S (S n) |
+| `every_integer_is_position` | Lemma | представимость любого целого числа z как позиции некоторой точки от некоторого якоря |
+| `position_order` | Lemma | инвариантность порядка позиций точек ряда относительно выбора якоря k |
+
+**Key lemmas (deep):**
+
+- **`FormalDiff_iso_Z`** - Без дополнительных посылок устанавливает полное сетоидное соответствие между парами FormalDiff (с отношением fd_equiv и порядком fd_le) и типом Z, сохраняющее 0, 1, сложение, умножение, противоположный элемент и порядок. _(integers, Grothendieck-pairs, setoid-isomorphism, 0-axioms)_
+- **`fd_sign_rule_from_two_flips`** - Для любых пар x, y : FormalDiff доказывает строгое равенство записей fd_mul_rep (fd_opp x) (fd_opp y) = fd_mul_rep x y исключительно переписыванием через fd_mul_rep_opp_l, fd_mul_rep_opp_r и инволютивность fd_opp_involutive без обращения к Z. _(sign-rule, operational-semantics, integers, 0-axioms)_
+- **`unique_reduced_in_class`** - Для любой пары x : FormalDiff существует единственная пара r (а именно fd_of_Z (fd_to_Z x)), которая приведена (fd_reduced r, т.е. fd_pos r = 0 \/ fd_neg r = 0) и эквивалентна x по fd_equiv. _(canonical-form, equivalence-class, integers, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Операциональное построение умножения пар FormalDiff через итерированное смещение fd_mul_rep с выводом правила минус-на-минус из двойной инволюции ориентации без раскрытия алгебраической формулы произведения.
+> _Caveat:_ Классы эквивалентности формализованы сетоидно через отношение fd_equiv (тип FormalDiff не изоморфен Z теоретико-множественно), а отсчёты используют готовый индуктивный тип nat.
+
+---
+
+## #2126 - `src/CountabilityQValues.v` - score 2 (methods)
+
+**Countability of Rational Values: Qeq Separation, Coprime Restriction, and Fuel Independence**
+
+- **Topic.** Proves that the Calkin-Wilf enumeration enum_Q and index map index_of_Q from Countability_Q.v induce a true value-level bijection on Q modulo Qeq (equal fractions get the exact same index, and distinct values never repeat). Also shows enum_QPos bijects onto coprime positive pairs while missing reducible pairs like (2,4), constructs an abstract counter-scheme showing roundtrips alone do not force value injectivity, and proves fuel independence of path_to_node_fuel.
+- **Role.** Strengthens Countability_Q.v for Volume III Chapters III.2-III.3 by upgrading raw round-trip identities to full setoid-value bijectivity.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qreduction, Qcanon (Required), ZArith, PArith.Pnat, PeanoNat, Lia; ToS: Countability_Q
+- **E/R/R.** _Elements:_ Natural indices nat, unreduced fraction records Q, and positive Calkin-Wilf node pairs QPos. _Roles:_ Rational value as a Qeq class, reduced coprime representative via Qred, and unique natural index of a value. _Rules:_ Calkin-Wilf traversal enum_Q / index_of_Q factoring through Qred, plus Euclidean path extraction bounded by fuel a + b. _P4:_ Pointwise finite traversal and fuel-stabilized recursion over finite pairs without forming a completed infinite set Q.
+- **Classical counterpart.** Calkin-Wilf bijection between N and Q+ / Q; here lifted explicitly to Qeq equivalence classes on raw Q records with fuel-independence and a counterexample showing two roundtrips alone fail value-injectivity.
+- **Tags.** src, countability, Q-values, Calkin-Wilf, fuel-independence, 0-axioms
+- **Notes.** Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. В заголовке присутствует строка From Stdlib Require Qcanon, не используемая в теле доказательств; счётчик 14 Qed полностью совпадает с STATUS. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `index_of_Q_Qeq` | Lemma | инвариантность индекса index_of_Q относительно равенства рациональных значений Qeq |
+| `enum_Q_Qeq_injective` | Theorem | отсутствие повторов рациональных значений по Qeq в перечислении enum_Q |
+| `index_of_Q_inj_Qeq` | Theorem | разделение неэквивалентных рациональных значений функцией индекса index_of_Q |
+| `Q_bijection_values` | Theorem | полная биекция между nat и рациональными значениями с учётом эквивалентности Qeq |
+| `qpos_coprime_Qeq_eq` | Lemma | совпадение взаимно простых положительных пар при равенстве их дробей по Qeq |
+| `enum_QPos_value_injective` | Theorem | инъективность положительного обхода enum_QPos на уровне рациональных значений |
+| `enum_QPos_value_surjective` | Theorem | достижимость каждого положительного рационального значения обходом enum_QPos с точностью до Qeq |
+| `enum_QPos_each_value_once` | Theorem | существование и единственность индекса в enum_QPos для любого положительного рационального q |
+| `enum_QPos_bijection_coprime` | Theorem | взаимная однозначность enum_QPos и index_of_QPos на подмножестве взаимно простых пар |
+| `enum_QPos_misses_2_4` | Lemma | недостижимость сократимой пары (2, 4) положительным перечислением enum_QPos |
+| `index_of_QPos_not_injective` | Lemma | совпадение индекса index_of_QPos на неравных парах (2, 4) и (1, 2) |
+| `roundtrip_fails_off_coprime` | Lemma | нарушение обратного перехода cw_node (path_to_node (2, 4)) на сократимой паре |
+| `roundtrips_do_not_force_value_injectivity` | Lemma | контрпример сетоидной схемы с двумя обходами, но повторением эквивалентных значений |
+| `path_fuel_indep` | Lemma | независимость пути path_to_node_fuel от запаса топлива при запасе не меньше a + b |
+
+**Key lemmas (deep):**
+
+- **`Q_bijection_values`** - Без дополнительных посылок объединяет четыре свойства перечисления Q: index_of_Q (enum_Q n) = n, enum_Q (index_of_Q q) == q, эквивалентность q == q' <-> index_of_Q q = index_of_Q q' и инъективность enum_Q n == enum_Q m <-> n = m. _(countability, Calkin-Wilf, setoid-bijection, 0-axioms)_
+- **`roundtrips_do_not_force_value_injectivity`** - Строит явную модель на nat (отношение R x y := div2 x = div2 y и тождественные E, I), где выполнены оба обхода I (E n) = n и R (E (I x)) x, но R (E 0) (E 1) при 0 <> 1, доказывая логическую независимость отсутствия повторов значений от одних лишь обходов. _(counterexample, setoid-bijection, methodology, 0-axioms)_
+- **`path_fuel_indep`** - Для любых запасов топлива f1, f2 : nat и любых положительных пар a, b : positive (включая сократимые) при посылках f1 >= Pos.to_nat a + Pos.to_nat b и f2 >= Pos.to_nat a + Pos.to_nat b доказывает path_to_node_fuel f1 a b = path_to_node_fuel f2 a b. _(fuel-invariance, Calkin-Wilf, termination, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чистое разведение биекции на типе записей и биекции на классах Qeq для дерева Калкина—Уилфа, дополненное формальным контрпримером о недостаточности пары полуобходов без согласованности индекса с эквивалентностью.
+> _Caveat:_ Базовые функции обхода дерева Калкина—Уилфа импортированы из Countability_Q.v; модуль Stdlib Qcanon подключён через Require, но в доказательствах не задействован.
+
+---
+
+## #2127 - `src/EVT_ArgmaxNotCauchy.v` - score 3 (new-framing)
+
+**EVT Counterexample: Uniformly Continuous Function Whose Grid Argmax Process Is Not Cauchy**
+
+- **Topic.** Constructs an explicit Lipschitz-6 (hence uniformly continuous) piecewise-linear bimodal function two_peaks : Q -> Q on [0,1] with equal peaks of height 1 at 1/3 and 1/2, and proves that its grid argmax_process oscillates by 1/6 between stages 6N+1 and 6N+2 and is therefore not Cauchy. Complements EVT_idx.v, where sup_process on the same grids is Cauchy.
+- **Role.** Provides the sharp constructive boundary companion to EVT_idx.v, separating convergence of maximum values from non-convergence of maximum positions.
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, ZArith, PeanoNat, List; ToS: EVT_idx
+- **E/R/R.** _Elements:_ Uniform rational grid nodes k/(n+1) on [0,1] and rational peak locations 1/3 and 1/2. _Roles:_ Stage-maximum position role (argmax_process) versus stage-maximum value role (sup_process) under L5 tie-breaking. _Rules:_ At resolution 6N+2 the grid hits 1/2 and misses 1/3; at resolution 6N+3 it hits 1/3 and misses 1/2, forcing a persistent 1/6 jump. _P4:_ Point-of-maximum as a single completed limit object fails to exist as a Cauchy process even for rational peaks, while the value process converges.
+- **Classical counterpart.** Constructive non-constructivity of point-of-maximum in the Extreme Value Theorem (Bishop-style bimodal counterexample); here realized purely on rational grids without irrational numbers or Brouwerian omniscience.
+- **Tags.** src, EVT, argmax, counterexample, constructive-analysis, Lipschitz, 0-axioms
+- **Notes.** Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 24 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (24):**
+
+| name | kind | role |
+|---|---|---|
+| `tent` | Definition | зубчатая кусочно-линейная функция пика 1 - 6 * \|x - c\| с наклоном 6 |
+| `two_peaks` | Definition | неотрицательная двухпиковая функция на Q с равными максимумами 1 в точках 1/3 и 1/2 |
+| `tent_at` | Lemma | достижение единичного значения функцией tent в её вершине x == c |
+| `tent_ge_1` | Lemma | единственность точки x == c достижения функцией tent уровня не ниже 1 |
+| `two_peaks_ge_1_at_half` | Lemma | оценка снизу единицей значения two_peaks в точке x == 1#2 |
+| `two_peaks_ge_1_at_third` | Lemma | оценка снизу единицей значения two_peaks в точке x == 1#3 |
+| `two_peaks_ge_1` | Lemma | локализация всех точек с two_peaks x >= 1 ровно в двух пиках 1#3 или 1#2 |
+| `grid_list_aux_elem` | Lemma | представимость любого элемента вспомогательного списка сетки в виде узла grid_point |
+| `argmax_point` | Lemma | принадлежность точки argmax_on_grid множеству узлов сетки при n > 0 |
+| `gp01_scale` | Lemma | масштабирование узла сетки на [0, 1] умножением на число ячеек M |
+| `gp01_eq_iff_cross` | Lemma | критерий совпадения узла сетки на [0, 1] с рациональным c через линейное уравнение |
+| `gp01_half_iff` | Lemma | арифметический критерий 2 * j = M попадания узла сетки [0, 1] в точку 1#2 |
+| `gp01_third_iff` | Lemma | арифметический критерий 3 * j = M попадания узла сетки [0, 1] в точку 1#3 |
+| `argmax_value_ge` | Lemma | мажорирование значения в любом узле сетки значением в точке argmax_on_grid |
+| `argmax_at_half` | Lemma | точное равенство позиции максимума 1#2 на сетке из 6*N + 2 ячеек |
+| `argmax_at_third` | Lemma | точное равенство позиции максимума 1#3 на сетке из 6*N + 3 ячеек |
+| `argmax_two_peaks_not_Cauchy` | Theorem | нарушение условия Коши у процесса позиций максимума argmax_process для two_peaks |
+| `sup_two_peaks_ge_1_half` | Lemma | достижение процессом супремума sup_process уровня не ниже 1 на подпоследовательности 6*N + 1 |
+| `tent_lip` | Lemma | односторонняя липшицева оценка с константой 6 для одиночного пика tent |
+| `two_peaks_nonneg` | Lemma | неотрицательность двухпиковой функции two_peaks при любом рациональном аргументе |
+| `two_peaks_lip_one` | Lemma | односторонняя липшицева оценка с константой 6 для двухпиковой функции two_peaks |
+| `two_peaks_lipschitz` | Lemma | двусторонняя липшицева оценка \|two_peaks x - two_peaks y\| <= 6 * \|x - y\| |
+| `two_peaks_uniformly_continuous` | Theorem | равномерная непрерывность функции two_peaks на любом отрезке [a, b] |
+| `argmax_process_need_not_be_Cauchy` | Theorem | существование равномерно непрерывной на [0, 1] функции с не-Коши процессом argmax_process |
+
+**Key lemmas (deep):**
+
+- **`argmax_two_peaks_not_Cauchy`** - Без аксиом доказывает ~ is_Cauchy (argmax_process two_peaks 0 1): при eps = 1#12 для любого порога N соседние стадии 6*N + 1 и 6*N + 2 дают позиции 1#2 и 1#3 (по argmax_at_half и argmax_at_third), расстояние между которыми равно 1#6 >= 1#12. _(EVT, counterexample, argmax, non-Cauchy, 0-axioms)_
+- **`two_peaks_uniformly_continuous`** - Для любых рациональных концов a, b : Q доказывает uniformly_continuous_on two_peaks a b, выбирая по eps > 0 модуль delta := eps / 6 на основании глобальной 6-липшицевости two_peaks_lipschitz. _(uniform-continuity, Lipschitz, EVT, 0-axioms)_
+- **`argmax_process_need_not_be_Cauchy`** - Итоговая теорема-контрпример: существует функция f : Q -> Q (свидетель two_peaks), удовлетворяющая посылке теоремы Вейерштрасса uniformly_continuous_on f 0 1, для которой сеточный процесс позиций максимума argmax_process f 0 1 не является фундаментальным. _(EVT, constructive-analysis, counterexample, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Конструктивный 0-аксиомный контрпример к фундаментальности сеточного процесса argmax_process из EVT_idx.v на полностью рациональных пиках 1/3 и 1/2, демонстрирующий расхождение ролей «значение максимума» и «позиция максимума» за счёт делимости шага сетки.
+> _Caveat:_ Результат относится к конкретному детерминированному сеточному оператору argmax_on_grid на равномерном разбиении из n+1 ячеек (не отрицая классического существования точки максимума через бисекцию с выбором).
+
+---
+
+## #2128 - `src/LevelForgetFunctor.v` - score 3 (new-framing)
+
+**Forgettable Systems Subcategory, Forgetful Functor, and Level Adjunction Record**
+
+- **Topic.** Cuts out the full subcategory ForgettableCat L of SystemCat (LS L) satisfying is_forgettable L, turns level forgetting and level embedding into genuine Functor instances, and packages them into an Adjunction record LevelAdj satisfying both triangle identities, naturality of unit/counit, and hom-set bijection. Also proves the domain restriction is forced because SystemCat L1 is empty (no_functor_to_base) and every level has non-forgettable systems.
+- **Role.** Upgrades the conditional lemmas of LevelFunctors.v and LevelAdjunction.v into first-class stdlib Category/Functor/Adjunction instances.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** ToS: TheoryOfSystems_Core_ERR, SystemMorphism, UniversePolymorphism, SystemCategory, LevelFunctors, LevelAdjunction; ToS stdlib: stdlib.Category, stdlib.Functor, stdlib.Adjunction
+- **E/R/R.** _Elements:_ Level-L systems in SystemCat L, sigma-paired forgettable systems in ForgettableCat L, and structure-preserving SystemMorphisms. _Roles:_ Predicate is_forgettable admitting downward passage, left-adjoint embedding functor, and right-adjoint forgetful functor. _Rules:_ Full subcategory inheritance of morphisms/identities/composition, triangle identities of LevelAdj, and P1 obstruction to total forgetting. _P4:_ Purely finitary categorical packaging across adjacent finite levels L and LS L without infinite towers or choice axioms.
+- **Classical counterpart.** Free/forgetful adjunction between stratified system categories restricted to a full subcategory where the partial forgetful map is defined.
+- **Tags.** src, category-theory, adjunction, functor, levels, ERR-core, 0-axioms
+- **Notes.** Фактический счёт: 8 Qed + 2 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Два конструктора функторов (ForgetFunctor и EmbedToForgettable) завершены прозрачно через Defined (8 Qed + 2 Defined = 10 доказанных деклараций). Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `full_subcat` | Definition | конструктор полной подкатегории произвольной категории C по предикату на объектах P |
+| `ForgettableCat` | Definition | полная подкатегория забываемых систем уровня LS L в категории SystemCat (LS L) |
+| `ForgetFunctor` | Definition | функтор забывания уровня из подкатегории ForgettableCat L в SystemCat L |
+| `EmbedToForgettable` | Definition | функтор вложения систем уровня L в подкатегорию забываемых систем ForgettableCat L |
+| `Forget_Embed_obj` | Theorem | строгое возвращение исходной системы при забывании после вложения на объектах |
+| `EmbedToForgettable_obj` | Theorem | совпадение первой проекции объекта EmbedToForgettable с исходным embed_obj |
+| `LevelAdj` | Definition | запись сопряжения Adjunction с левым функтором EmbedToForgettable и правым ForgetFunctor |
+| `level_adj_is_adjunction` | Theorem | выполнение обоих тождеств треугольника для межуровневого сопряжения LevelAdj |
+| `level_adj_unit_natural` | Theorem | естественность единицы сопряжения LevelAdj по морфизмам категории SystemCat L |
+| `level_adj_counit_natural` | Theorem | естественность коединицы сопряжения LevelAdj по морфизмам категории ForgettableCat L |
+| `embed_forget_hom_bijection` | Theorem | взаимная обратность отображений множеств морфизмов Hom(embed S, T) и Hom(S, forget T) |
+| `no_functor_to_base` | Theorem | несуществование тотального функтора из всей категории SystemCat (LS L1) в пустую SystemCat L1 |
+| `forgettable_subcategory_is_proper` | Theorem | собственность подкатегории ForgettableCat L на каждом уровне L из-за препятствия P1 |
+
+**Key lemmas (deep):**
+
+- **`level_adj_is_adjunction`** - Для любого уровня L : Level без аксиом доказывает предикат is_adjunction (LevelAdj L), проверяя оба тождества треугольника (triangle_left и triangle_right) поточечной рефлексивностью на элементах систем. _(category-theory, adjunction, levels, 0-axioms)_
+- **`no_functor_to_base`** - Доказывает (forall F : Functor (SystemCat (LS L1)) (SystemCat L1), False): категория верхнего уровня SystemCat (LS L1) населена объектом unit_system, тогда как любой объект в SystemCat L1 противоречит L1_criterion_absurd. _(impossibility, category-theory, L1-base, 0-axioms)_
+- **`forgettable_subcategory_is_proper`** - Для каждого уровня L : Level предъявляет систему S : System (LS L) (из P1_obstructs_total_forget), не лежащую в образе proj1_sig объектов полной подкатегории ForgettableCat L. _(P1-obstruction, full-subcategory, levels, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Замыкание межуровневого перехода embed/forget в полноценную запись сопряжения функторов LevelAdj за счёт выделения полной подкатегории ForgettableCat L и строгого доказательства невозможности тотального функтора забывания.
+> _Caveat:_ Единица и коединица сопряжения ведут себя на носителях тождественно, поэтому проверка тождеств треугольника и естественности сводится к рефлексивности после раскрытия определений из LevelAdjunction.v.
+
+---
+
+## #2129 - `src/RealPointComplete.v` - score 3 (new-framing)
+
+**Metric Completeness of RealPoint Classes: Regular Zero-Axiom Case vs L4_witness Case**
+
+- **Topic.** Defines Cauchy sequences and limits on RealPoint equivalence classes via the RealPoint-valued metric rp_dist, proves setoid invariance under representative replacement, and builds a parameterized diagonal limit core. Instantiates completeness in two regimes: regular_class_complete (0 axioms when representatives carry is_Regular_Cauchy moduli) and class_complete_L4 (arbitrary CauchySeq representatives using L4_witness without classic).
+- **Role.** Completes the RealPointSetoid / RealPointMetric / RealPointTopology stack by proving metric completeness of Cauchy-real classes and isolating the exact witness-extraction cost.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: CauchyReal, RealPointSetoid, RealPointMetric, RealPointTopology, process.ProcessCore (Required), ToS_Axioms (Required)
+- **E/R/R.** _Elements:_ Rational approximations cs_seq (s k) n and diagonal rational stages k \|-> cs_seq (s k) (idx k). _Roles:_ Diagonal process occupying the limit-point role diag_idx_limit and per-point convergence threshold role idx k. _Rules:_ Class-metric Cauchy condition class_cauchy via rp_dist and diagonal tail control bounded by vanishing radii r k. _P4:_ Completeness is a rule building a new rational process from finite stages of given processes rather than a property of a completed continuum.
+- **Classical counterpart.** Cauchy completeness of the quotient metric space R = Cauchy(Q)/~; here split by exact constructive cost between modulated (0 axioms) and unmodulated Prop-Cauchy representatives (countable L4_witness without LEM).
+- **Tags.** src, completeness, RealPoint, diagonal-process, L4_witness, reverse-constructive
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 15 объявлений 14 Closed under the global context; опираются на аксиомы (1): class_complete_L4. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (15):**
+
+| name | kind | role |
+|---|---|---|
+| `class_cauchy` | Definition | условие фундаментальности последовательности точек RealPoint в классовой метрике rp_dist |
+| `class_limit` | Definition | предикат сходимости последовательности точек RealPoint к предельной точке L по rp_dist |
+| `class_limit_compat` | Lemma | инвариантность предела class_limit при замене представителей точек на эквивалентные по ~~ |
+| `class_cauchy_compat` | Lemma | инвариантность фундаментальности class_cauchy при замене представителей последовательности по ~~ |
+| `rp_le_const_unfold` | Lemma | раскрытие оценки cauchy_le (rp_dist a b) (cauchy_const e) в рациональное неравенство с запасом delta |
+| `Qabs_tri3` | Lemma | тройное неравенство треугольника \|x - z\| <= \|x - a\| + \|a - b\| + \|b - z\| в Q |
+| `inv_nat_small` | Lemma | архимедово существование натурального N >= 1 с оценкой 1 / N < eps |
+| `diag_idx_is_cauchy` | Lemma | фундаментальность диагональной последовательности рациональных стадий вдоль порогов idx k |
+| `diag_idx_limit` | Definition | предельная точка RealPoint, собранная из диагонального процесса и доказательства его фундаментальности |
+| `diag_idx_converges` | Lemma | сходимость исходной последовательности точек к диагональному пределу diag_idx_limit по метрике rp_dist |
+| `inv_S` | Definition | гармонический радиус хвоста 1 / (k + 1) на стадии k |
+| `inv_S_pos` | Lemma | строгая положительность гармонического радиуса inv_S k при любом k |
+| `inv_S_small` | Lemma | стремление гармонического радиуса inv_S k к нулю при росте индекса k |
+| `regular_class_complete` | Theorem | безаксиомная полнота пространства классов RealPoint для регулярных представителей Коши |
+| `class_complete_L4` | Theorem | полнота пространства классов RealPoint для произвольных представителей Коши через L4_witness |
+
+**Key lemmas (deep):**
+
+- **`diag_idx_converges`** - Внутри секции DiagonalCore при посылках контроля хвостов Hidx (с радиусами r k), стремления r k -> 0 (Hr) и фундаментальности Hs : class_cauchy s доказывает class_limit s diag_idx_limit без каких-либо аксиом. _(completeness, diagonal-argument, Cauchy-reals, 0-axioms)_
+- **`regular_class_complete`** - Для любой последовательности s : nat -> RealPoint при посылках регулярности всех представителей (forall k, ProcessCore.is_Regular_Cauchy (cs_seq (s k))) и class_cauchy s строит предел L с class_limit s L полностью без аксиом (порог idx k := S k вычисляется явно). _(completeness, regular-Cauchy, constructive-analysis, 0-axioms)_
+- **`class_complete_L4`** - Для произвольной последовательности s : nat -> RealPoint из одной лишь посылки class_cauchy s выводит exists L, class_limit s L, извлекая пороги сходимости из Prop-доказательств cs_cauchy через счётное применение ToS_Axioms.L4_witness без использования classic. _(completeness, Cauchy-reals, choice-calibration, L4_witness)_
+
+**Uniqueness - score 3 (new-framing).** Точная калибровка логической цены метрической полноты вещественных точек RealPoint: единое диагональное ядро даёт 0-аксиомную полноту на регулярных представителях и требует ровно L4_witness (без закона исключённого третьего) при Prop-стёртых модулях сходимости.
+> _Caveat:_ Теорема class_complete_L4 опирается на аксиому ToS_Axioms.L4_witness (тогда как regular_class_complete и все остальные леммы файла замкнуты без аксиом; classic нигде не используется); кроме того, из-за значений rp_dist в RealPoint полнота сформулирована через собственный предикат class_cauchy/class_limit, а не через stdlib/MetricSpace.is_complete_metric.
+
+---
+
+## #2130 - `src/Sqrt2Processes.v` - score 2 (methods)
+
+**Square Root of Two as a Process Class: Newton, Continued Fraction, and Bisection Equivalence**
+
+- **Topic.** Defines the signed rational-process predicate gives_pos_sqrt2 (non-negative stages whose squares converge to 2) and proves that the Cauchy property and uniqueness up to process_equiv follow automatically, whereas the unsigned predicate gives_sqrt2 splits into two non-equivalent classes (+sqrt(2) and -sqrt(2)). Proves explicit convergence bounds and pairwise process equivalence for three concrete algorithms: continued fractions (identified stage-by-stage with Pell), Newton's method (|x_n^2 - 2| <= 1/2^n with strict per-step improvement), and rational midpoint bisection (|m_n^2 - 2| <= 4/2^n).
+- **Role.** Unifies Sqrt2Approx.v, RefinementSqrt.v, ShrinkingIntervals_ERR.v, Archimedean_ERR.v, ProcessCore.v, and QPhysicsProcesses.v for Volume III Chapter III.4.
+- **Counts.** Qed 52 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia; ToS: Sqrt2Approx, stdlib.RefinementSqrt, ShrinkingIntervals_ERR (Required), Archimedean_ERR (Required), process.ProcessCore (Required), stdlib.ProcessRefinement (Required), analysis.Sqrt2Irrational (Required), stdlib.qphysics.QPhysicsProcesses (Required)
+- **E/R/R.** _Elements:_ Finite-stage rational approximations R n : Q produced by Newton, continued-fraction/Pell, and bisection recurrences. _Roles:_ Role-limit predicate gives_pos_sqrt2 singling out the unique equivalence class of positive root-2 processes. _Rules:_ Algebraic gap inequality 2*\|x - y\| <= \|x^2 - y^2\| on [1, inf), quadratic Newton contraction, Pell identity, and midpoint square test. _P4:_ Irrational sqrt(2) exists strictly as an equivalence class of rational processes with explicit finite-stage error bounds, never as a single fraction.
+- **Classical counterpart.** Dedekind/Cauchy uniqueness of positive square root sqrt(2) in R and equivalence of Newton, Pell/continued-fraction, and bisection approximations.
+- **Tags.** src, sqrt2, Newton-method, continued-fractions, bisection, Cauchy-processes, 0-axioms
+- **Notes.** Фактический счёт: 52 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 58 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (58):**
+
+| name | kind | role |
+|---|---|---|
+| `newton_3` | Lemma | вычисление третьей итерации Ньютона sqrt2_newton 3 == 577#408 |
+| `cf_3` | Lemma | вычисление третьей подходящей цепной дроби sqrt2_cf 3 == 17#12 |
+| `newton_sq_1` | Lemma | квадрат первой итерации Ньютона sqrt2_newton 1, равный 9#4 |
+| `newton_sq_2` | Lemma | квадрат второй итерации Ньютона sqrt2_newton 2, равный 289#144 |
+| `newton_cf_not_process_eq` | Lemma | несовпадение процессов Ньютона и цепной дроби при постадийном сравнении process_eq |
+| `quality_comparable` | Lemma | линейная сравнимость погрешностей квадрата Ньютона и цепной дроби на любой стадии K |
+| `Cauchy_SI_iff_PC` | Lemma | эквивалентность определений фундаментальности из ShrinkingIntervals_ERR и ProcessCore |
+| `Cauchy_AR_iff_PC` | Lemma | эквивалентность определений фундаментальности из Archimedean_ERR и ProcessCore |
+| `sq_to_2` | Definition | предикат сходимости квадратов членов рационального процесса к числу 2 |
+| `gives_sqrt2` | Definition | беззнаковый предикат фундаментального процесса со стремящимся к 2 квадратом |
+| `gives_pos_sqrt2` | Definition | знаковый предикат неотрицательного процесса со стремящимся к 2 квадратом |
+| `Q01` | Lemma | вспомогательное строгое неравенство 0 < 1 в типе Q |
+| `sq_close_ge1` | Lemma | оценка снизу x >= 1 для неотрицательного рационального x при \|x^2 - 2\| < 1 |
+| `two_abs_le` | Lemma | оценка удвоенного расстояния 2 * \|x - y\| <= \|x^2 - y^2\| при x >= 1 и y >= 1 |
+| `sq_diff_triangle` | Lemma | оценка \|x^2 - y^2\| суммой невязок \|x^2 - 2\| + \|y^2 - 2\| |
+| `pos_sqrt2_unique` | Theorem | единственность с точностью до process_equiv любого процесса, удовлетворяющего gives_pos_sqrt2 |
+| `pos_sqrt2_Cauchy` | Theorem | автоматическая фундаментальность любого процесса, удовлетворяющего знаковому предикату gives_pos_sqrt2 |
+| `pos_gives_sqrt2` | Theorem | следствие беззнакового предиката gives_sqrt2 из знакового gives_pos_sqrt2 |
+| `sq_to_2_opp` | Lemma | сохранение сходимости квадрата к 2 при поточечной смене знака процесса |
+| `Cauchy_opp` | Lemma | сохранение фундаментальности процесса при поточечной смене знака |
+| `gives_sqrt2_opp` | Theorem | замкнутость беззнакового предиката gives_sqrt2 относительно смены знака процесса |
+| `pos_not_equiv_opp` | Theorem | неэквивалентность положительного процесса корня из двух и его противоположного процесса |
+| `inv_nat_small` | Lemma | архимедова малость обратной величины 1 / (n + 1) начиная с некоторого индекса N |
+| `sx_sq_to_2` | Theorem | сходимость квадратов процесса Пелля sx к числу 2 |
+| `cf_pell` | Lemma | одновременное совпадение числителей и знаменателей цепной дроби sqrt2_cf с последовательностями Пелля |
+| `cf_eq_sx` | Lemma | постадийное равенство Qeq процесса цепной дроби sqrt2_cf и процесса Пелля sx |
+| `cf_gives_pos_sqrt2` | Theorem | выполнение знакового предиката gives_pos_sqrt2 для процесса цепной дроби sqrt2_cf |
+| `newton_step_ge1` | Lemma | сохранение оценки снизу 1 <= x одним шагом метода Ньютона (x + 2/x)/2 |
+| `newton_ge1` | Lemma | оценка снизу единицей всех итераций Ньютона sqrt2_newton n |
+| `newton_step_sq` | Lemma | алгебраическое тождество квадратичного убывания невязки x'^2 - 2 = (x^2 - 2)^2 / (4*x^2) |
+| `newton_step_quality` | Lemma | уменьшение невязки квадрата минимум в четыре раза за шаг Ньютона при x >= 1 и \|x^2 - 2\| <= 1 |
+| `Qpow2_ge1` | Lemma | оценка снизу единицей степени двойки SI.Qpow2 n при любом натуральном n |
+| `newton_quality_bound` | Lemma | явная экспоненциальная оценка невязки \|x_n^2 - 2\| * 2^n <= 1 для процесса Ньютона |
+| `newton_sq_to_2` | Theorem | сходимость квадратов итераций Ньютона sqrt2_newton к числу 2 |
+| `newton_gives_pos_sqrt2` | Theorem | выполнение знакового предиката gives_pos_sqrt2 для процесса Ньютона sqrt2_newton |
+| `quality_pos` | Lemma | строгая положительность невязки \|x^2 - 2\| > 0 при любом рациональном x в силу иррациональности корня из 2 |
+| `newton_strictly_improves` | Theorem | строгое убывание невязки sqrt2_quality на каждом шаге процесса Ньютона |
+| `sqrt2_choose` | Definition | булево правило выбора левой или правой половины отрезка по сравнению квадрата середины с 2 |
+| `sqrt2_start` | Definition | начальный отрезок бисекции [1, 2] для локализации квадратного корня из двух |
+| `sqrt2_bisect` | Definition | рациональный процесс середин вложенных отрезков бисекции для корня из двух |
+| `sqrt2_bisect_Cauchy` | Theorem | фундаментальность процесса бисекции sqrt2_bisect в смысле ShrinkingIntervals_ERR |
+| `sqrt2_bisect_inv` | Lemma | инвариант отрезков бисекции: l_n in [1, 2], r_n in [1, 2], l_n^2 <= 2 <= r_n^2 и l_n <= r_n |
+| `sqrt2_bisect_quality` | Lemma | явная оценка невязки квадрата середины бисекции \|m_n^2 - 2\| <= 4 / 2^n |
+| `sqrt2_bisect_sq_to_2` | Theorem | сходимость квадратов процесса бисекции sqrt2_bisect к числу 2 |
+| `sqrt2_bisect_gives_pos_sqrt2` | Theorem | выполнение знакового предиката gives_pos_sqrt2 для процесса бисекции sqrt2_bisect |
+| `newton_gives_sqrt2` | Theorem | выполнение беззнакового предиката gives_sqrt2 для процесса Ньютона |
+| `cf_gives_sqrt2` | Theorem | выполнение беззнакового предиката gives_sqrt2 для процесса цепной дроби |
+| `bisect_gives_sqrt2` | Theorem | выполнение беззнакового предиката gives_sqrt2 для процесса бисекции |
+| `newton_Cauchy_SI` | Theorem | фундаментальность процесса Ньютона в формулировке модуля ShrinkingIntervals_ERR |
+| `cf_Cauchy_SI` | Theorem | фундаментальность процесса цепной дроби в формулировке модуля ShrinkingIntervals_ERR |
+| `newton_cf_equiv` | Theorem | эквивалентность процесса Ньютона и процесса цепной дроби по process_equiv |
+| `newton_bisect_equiv` | Theorem | эквивалентность процесса Ньютона и процесса бисекции по process_equiv |
+| `cf_bisect_equiv` | Theorem | эквивалентность процесса цепной дроби и процесса бисекции по process_equiv |
+| `page_predicate_two_classes` | Theorem | существование двух неэквивалентных процессов (+sqrt2_cf и -sqrt2_cf) для беззнакового предиката главы |
+| `interval_process_Cauchy` | Theorem | теорема о фундаментальности процесса внутри явно заданных вложенных отрезков ширины w / 2^m |
+| `newton_distance_bound` | Theorem | оценка расстояния между стадиями Ньютона \|x_m - x_n\| <= 1 / 2^m при m <= n |
+| `newton_Cauchy_by_shrinking` | Theorem | альтернативный вывод фундаментальности процесса Ньютона через теорему о стягивающихся отрезках |
+| `repo_sqrt2_process_is_newton` | Lemma | поточечное тождество функции QPhysicsProcesses.sqrt2_process с процессом Ньютона sqrt2_newton |
+
+**Key lemmas (deep):**
+
+- **`pos_sqrt2_unique`** - Для любых двух процессов R, S : nat -> Q, удовлетворяющих gives_pos_sqrt2 (неотрицательность всех членов и сходимость квадратов к 2, без предварительной посылки фундаментальности), доказывает их эквивалентность PC.process_equiv R S через оценку 2*\|x - y\| <= \|x^2 - y^2\| на [1, inf). _(sqrt2, process-equivalence, uniqueness, 0-axioms)_
+- **`pos_sqrt2_Cauchy`** - Показывает, что для любого R : nat -> Q из одних лишь условий (forall n, 0 <= R n) и sq_to_2 R вытекает фундаментальность PC.is_Cauchy R — в отличие от беззнакового предиката, где знак мог бы осциллировать между +sqrt(2) и -sqrt(2). _(sqrt2, Cauchy-criterion, sign-condition, 0-axioms)_
+- **`newton_strictly_improves`** - Для каждого натурального n доказывает строгое неравенство sqrt2_quality (sqrt2_newton (S n)) < sqrt2_quality (sqrt2_newton n), соединяя четырёхкратное сжатие невязки newton_step_quality с иррациональностью корня из двух (no_rational_sqrt2, гарантирующей \|x_n^2 - 2\| > 0). _(Newton-method, irrationality, convergence-rate, 0-axioms)_
+- **`page_predicate_two_classes`** - Демонстрирует неполноту беззнакового определения gives_sqrt2 из текста главы: процессы sqrt2_cf и (fun n => - sqrt2_cf n) оба удовлетворяют gives_sqrt2, но не эквивалентны по PC.process_equiv. _(specification-audit, sqrt2, equivalence-classes, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Единая 0-аксиомная верификация трёх классических алгоритмов приближения sqrt(2) (Ньютон, цепные дроби/Пелль, бисекция) с согласованием разных определений фундаментальности в репозитории и выявлением необходимости знакового условия для единственности класса.
+> _Caveat:_ Анализируется конкретная константа sqrt(2) над Q без обобщения на корни произвольной степени или произвольные положительные рациональные подкоренные числа.
+
+---
+
+## #2131 - `src/UnitIntervalUncountableGeneral.v` - score 3 (new-framing)
+
+**General Uncountability of [0,1]: Resampling Along Convergence Moduli and Axiom Price**
+
+- **Topic.** Extends the trisection uncountability theorem of ShrinkingIntervals_ERR.v from regular enumerations to arbitrary Cauchy enumerations on [0,1] by resampling each enumerated process along a convergence modulus (regularize) and transferring apartness back (not_equiv_transfer). Calibrates four exact versions: given modulus (0 axioms), explicit EM + unique-witness premises via least modulus (0 axioms), L4_witness alone without classic, and classic + L4_witness.
+- **Role.** Upgrades ShrinkingIntervals_ERR.v to arbitrary Cauchy enumerations while charting the reverse-constructive cost of modulus extraction.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, PeanoNat, Lqa, Wf_nat, PArith.Pnat; ToS: ToS_Axioms, ShrinkingIntervals_ERR
+- **E/R/R.** _Elements:_ Enumerations E : nat -> nat -> Q of Cauchy processes in [0,1] and per-process convergence moduli mu : nat -> nat -> nat. _Roles:_ Convergence modulus in three roles: given finite data, unique least witness determined by EM, or arbitrary witness extracted by L4_witness. _Rules:_ Subsequence resampling regularize E mu into a regular enumeration, trisection diagonalization, and apartness transfer back to E n. _P4:_ Separates constructive finite-data diagonalization (given rate) from logical extraction of Prop-erased convergence rates.
+- **Classical counterpart.** Cantor's uncountability of [0,1] for arbitrary sequences of Cauchy reals; here calibrated across explicit modulus (0 axioms), least-modulus via EM + unique choice (0 axioms with explicit premises), and countable L4_witness.
+- **Tags.** src, uncountability, Cantor-trisection, convergence-modulus, L4_witness, classic, reverse-constructive
+- **Notes.** Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 16 объявлений 14 Closed under the global context; опираются на аксиомы (2): unit_interval_uncountable_general_L3_L4, unit_interval_uncountable_general. Шапка указывает «no axioms of its own» (собственные Axiom не объявляются), однако две инстанциированные теоремы в конце файла опираются на импортированные из ToS_Axioms аксиомы L4_witness и classic. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `inv_nat_small` | Lemma | архимедова оценка 1 # Pos.of_nat m <= e для всех достаточно больших индексов m |
+| `tri3` | Lemma | неравенство треугольника для четырёх точек \|x - w\| <= \|x - y\| + \|y - z\| + \|z - w\| |
+| `not_equiv_stable_gap` | Lemma | стабилизация зазора \|D m - R m\| >= eps начиная с некоторого номера для неэквивалентных процессов Коши |
+| `modulus_for` | Definition | предикат модуля сходимости mu процесса R с точностью 1/k после индекса mu k |
+| `valid_modulated_enumeration` | Definition | корректное перечисление процессов в [0, 1], снабжённое явным семейством модулей сходимости |
+| `regularize` | Definition | прореживание каждого процесса перечисления E вдоль его собственного модуля сходимости mu |
+| `regularize_regular` | Lemma | регулярность прореженного перечисления regularize E mu при корректном модуле mu |
+| `not_equiv_transfer` | Lemma | перенос отделимости not_equiv с прореженной подпоследовательности R (S (mu k)) обратно на процесс R |
+| `unit_interval_uncountable_modulated` | Theorem | безаксиомная несчётность [0, 1] для любого перечисления с явно заданными модулями сходимости |
+| `regular_is_modulated` | Lemma | вложение регулярных перечислений в модулированные с линейным модулем mu n k = 2*k |
+| `rate_at` | Definition | предикат порога N, после которого колебание процесса E n меньше 1/k |
+| `rate_exists` | Lemma | существование порога сходимости rate_at на каждой точности 1/k для любого корректного перечисления Коши |
+| `least_witness_exists` | Lemma | существование и единственность наименьшего натурального свидетеля разрешимого по EM предиката |
+| `unit_interval_uncountable_general_definite` | Theorem | несчётность [0, 1] для произвольного перечисления Коши при явных посылках EM и единственного выбора |
+| `unit_interval_uncountable_general_L3_L4` | Theorem | несчётность [0, 1] для произвольного перечисления Коши через аксиомы classic и L4_definite |
+| `unit_interval_uncountable_general` | Theorem | несчётность [0, 1] для произвольного перечисления Коши с использованием только аксиомы L4_witness |
+
+**Key lemmas (deep):**
+
+- **`unit_interval_uncountable_modulated`** - Для любого перечисления E и семейства модулей mu при посылке valid_modulated_enumeration E mu без аксиом строит процесс D : RealProcess с is_Cauchy D, 0 <= D m <= 1 и forall n, not_equiv D (E n) через regularize и трисекцию из ShrinkingIntervals_ERR. _(uncountability, Cantor-diagonal, modulated-Cauchy, 0-axioms)_
+- **`unit_interval_uncountable_general_definite`** - При явных гипотезах закона исключённого третьего EM и дескрипции единственного свидетеля DD доказывает несчётность [0, 1] для любого valid_enumeration E без глобальных аксиом, канонически выбирая наименьший порог rate_at через least_witness_exists. _(uncountability, unique-choice, reverse-mathematics, 0-axioms)_
+- **`unit_interval_uncountable_general`** - Для любого произвольного перечисления Коши E с посылкой valid_enumeration E строит диагональный процесс D в [0, 1], отделённый по not_equiv от всех E n, опираясь исключительно на глобальную аксиому ToS_Axioms.L4_witness (без classic). _(uncountability, Cauchy-processes, L4_witness)_
+- **`unit_interval_uncountable_general_L3_L4`** - Выводит ту же общую теорему несчётности [0, 1] для любого valid_enumeration E подстановкой глобальных аксиом classic и L4_definite в unit_interval_uncountable_general_definite; зависит от Classical_Prop.classic и ToS_Axioms.L4_witness. _(uncountability, Cauchy-processes, classic, L4_witness)_
+
+**Uniqueness - score 3 (new-framing).** Трёхступенчатая декомпозиция аксиоматической цены теоремы Кантора для произвольных немодулированных процессов Коши на [0, 1]: сведение к трисекции через прореживание regularize отделяет 0-аксиомное ядро от выбора наименьшего порога (EM + единственный выбор) и произвольного порога (один лишь L4_witness).
+> _Caveat:_ Две финальные теоремы не замкнуты относительно глобального контекста: unit_interval_uncountable_general зависит от ToS_Axioms.L4_witness, а unit_interval_uncountable_general_L3_L4 зависит от Classical_Prop.classic и ToS_Axioms.L4_witness (так как L4_definite в ToS_Axioms построен через L4_witness); замкнутыми без аксиом являются unit_interval_uncountable_modulated и параметризованная unit_interval_uncountable_general_definite.
 

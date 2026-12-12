@@ -1,0 +1,997 @@
+{
+ "batch": "audit-part-12",
+ "chapter": "12 Геометрия, многообразия, группы Ли/01 Геометрия как рациональная и решёточная структура.md",
+ "checked": "2026-12-01",
+ "auto": true,
+ "records": [
+  {
+   "line": 29,
+   "theorem": null,
+   "file": null,
+   "claim": "Геометрический слой ToS при этом конструктивен и обходится без аксиом.[^1]",
+   "page_price": "конструктивен, без аксиом",
+   "verdict": "ok",
+   "note": "Print Assumptions всех 223 объявлений четырнадцати файлов, названных в главе, и src/geometry/RationalSO3.v (весь каталог src/geometry, 7 файлов) — Closed under the global context (пробный файл PA.v). Строк Axiom, Parameter, Admitted в этих файлах нет. Файлы, которые называют только другие главы Части XII, здесь не проверялись.",
+   "assumptions": "все 223 объявления 15 файлов: Closed under the global context"
+  },
+  {
+   "line": 38,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "рациональные кватернионы с *двойным накрытием* $SU(2)\\to SO(3)$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 38,
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "*кристаллографическое ограничение* — допустимы лишь порядки $1,2,3,4,6$ (глава 12.3);[^2]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (текст фразы не менялся; сноска переписана): сноска 2 теперь называет теоремы о порядке матриц. integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context. SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 39,
+   "theorem": "jacobi",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "инфинитезимальная симметрия получает *настоящую алгебру Ли над $ℚ$*: $so(3)$ как векторное произведение, структурные константы $[e_i,e_j]=\\varepsilon_{ijk}e_k$ и тождество Якоби (глава 12.4);[^3]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "jacobi (:101) — для всех a, b, c из ℚ³; антисимметрия bracket_antisym (:79) и билинейность по обоим аргументам (:83–98) — для всех векторов; три циклические скобки базиса (:63–70), остальные следуют из антисимметрии. Closed under the global context. Связь (ℚ³, ×) с кососимметрическими матрицами и коммутатором в файле не записана."
+  },
+  {
+   "line": 40,
+   "theorem": null,
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "кривизна получает *Element-сторону*: угловой дефект, и сумма дефектов всех пяти платоновых тел равна $2\\chi$ (в единицах $\\pi$ — рационально)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Пять вычислений total_defect_pi V m a == 4 (tetra_defect … icosa_defect, :52–69) и platonic_euler (:72): V − E + F = 2 для пяти наборов чисел; равенство Σδ/π = 2χ одной теоремой записано для тетраэдра (gauss_bonnet_tetra, :87), для остальных четырёх следует из названных. Числа V, E, F, число граней при вершине и угол в единицах π заданы постоянными; многогранник как объект не определён. Страница говорит именно о пяти телах и о единицах π.",
+   "assumptions": "tetra_defect, cube_defect, octa_defect, dodeca_defect, icosa_defect, platonic_euler, gauss_bonnet_tetra: Closed under the global context"
+  },
+  {
+   "line": 40,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "а многообразие оказывается *процессом* — окружность есть предел вписанных рациональных многоугольников (глава 12.2);[^4]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): были два многоугольника и не связанная с ними схема approx; теперь — circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context. Площади образуют процесс Коши (poly_area_is_cauchy, :710).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 41,
+   "theorem": "cay_orthogonal_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "экспонента $\\exp\\colon\\mathfrak{g}\\to G$ заменяется рациональным *отображением Кэли* (для $SO(2)$ и для $SO(3)$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "cay_orthogonal_scaled (:80): NᵀN = (1+|v|²)²·I для числителя N; cay_det_scaled (:89): det N = (1+|v|²)³ — для всякого рационального v. Нормированная матрица R = N/(1+|v|²) в файле не определена (её ортогональность и определитель 1 — пробный файл, cay_in_SO3). Для SO(2): cayley_on_circle (stdlib/RationalRotationGroup.v:96, целый параметр), param_on_circle (stdlib/PythagoreanTriples.v:89, рациональный параметр). Утверждений, связывающих отображение с экспонентой, в файлах нет; страница их не называет."
+  },
+  {
+   "line": 41,
+   "theorem": "straight_is_shortest",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "а геодезическая — *кратчайшим дискретным путём* (глава 12.4–12.5).[^5]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора) (формализацией; текст фразы не менялся): метрика теперь названа в сноске 5 (сумма модулей разностей координат). straight_is_shortest (DiscreteGeodesic.v:130) и plen_ge (:116) — для расстояния d1 (:46); для всякой метрики: glen_ge (DiscreteGeodesicsGravity.v:124): forall (P : Type) (d : P -> P -> Q), (forall a, d a a == 0) -> (forall a b c, d a c <= d a b + d b c) -> forall (l : list P) (a : P), d a (gend a l) <= glen d a l. Длина прежнего файла — частный случай (plen_is_glen, :136); квадрат евклидова расстояния такой метрикой не является (d2sq_no_triangle, :149). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 67,
+   "theorem": "barA_pyth",
+   "file": "src/stdlib/PythagoreanTree.v",
+   "claim": "формально проверены порождающие шаги (матрицы Барнинга сохраняют пифагоровость), корень, первые потомки",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "barA_pyth, barB_pyth, barC_pyth (:66, :77, :88) — для всех целых a, b, c с a² + b² = c²; pyth_seed (:103); barABC_345 (:109): потомки (5,12,13), (21,20,29), (15,8,17). Closed under the global context. Полнота дерева на странице отнесена к математическому чтению. Допущения названных имён (barA_pyth, barB_pyth, barC_pyth, pyth_seed, barABC_345) — Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 68,
+   "theorem": "bnode_child_hyp_grows",
+   "file": "src/geometry/RationalLoci.v",
+   "claim": "рост гипотенузы и невозможность равнобедренной примитивной тройки",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): рост был доказан для одной матрицы из трёх (barB_hyp_grows, PythagoreanTree.v:115); теперь — bnode_child_hyp_grows (RationalLoci.v:132): forall a b c, bnode (a, b, c) -> c < snd (barA a b c) /\\ c < snd (barB a b c) /\\ c < snd (barC a b c); bnode (:108) — узлы, получаемые из (3, 4, 5) тремя матрицами Барнинга. Для матриц A и C рост требует пифагоровости (barA_hyp_grows :93, barC_hyp_grows :98; без неё неверно — barA_hyp_grows_needs_pyth :103). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 73,
+   "theorem": "sphere_rational_points_exactly",
+   "file": "src/geometry/RationalLoci.v",
+   "claim": "Формально доказаны оба направления: всякая рациональная пара даёт точку сферы, и всякая рациональная точка сферы, кроме полюса, получается из единственной рациональной пары.[^7]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): «формально используется прямое направление» → «формально доказаны оба направления». Прежняя stereographic_on_sphere (RationalSphere.v:56) — тождество в целых числах для целых p, q. sphere_rational_points_exactly (RationalLoci.v:216): forall x y z : Q, x*x + y*y + z*z == 1 <-> ((x == 0 /\\ y == 0 /\\ z == 1) \\/ exists p q : Q, x == ster_x p q /\\ y == ster_y p q /\\ z == ster_z p q). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 78,
+   "theorem": "circle_rational_points_exactly",
+   "file": "src/geometry/RationalLoci.v",
+   "claim": "Рациональный наклон — это *правило*, перечисляющее *элементы* локуса.[^8]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): было доказано одно направление — формулы дают точки (diophantus_circle, ConicDuality.v:59; param_on_hyperbola, :91); теперь — circle_rational_points_exactly (RationalLoci.v:305): forall x y : Q, x*x + y*y == 1 <-> ((x == -1 /\\ y == 0) \\/ exists t : Q, x == px t /\\ y == py t). Closed under the global context. Для гиперболы — hyperbola_rational_points_exactly (:349).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 99,
+   "theorem": "pick_formula_rectangle",
+   "file": "src/geometry/LatticePick.v",
+   "claim": "Формально проверены шнуровка-через-определитель и базовые/репрезентативные случаи: прямоугольник, единичный и унимодулярный треугольник.[^9]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): в прежних леммах числа узлов были подставлены формулами; теперь узлы сосчитаны. Прямоугольник: pick_rectangle_counted (LatticePick.v:286): forall w h : nat, I_rect (S w) (S h) = w * h /\\ B_rect (S w) (S h) = 2 * (S w + S h) /\\ 2 * I_rect (S w) (S h) + B_rect (S w) (S h) = 2 * (S w * S h) + 2; I_rect, B_rect (:225–226) — длины отфильтрованного списка узлов rect_grid (:168); список без повторений — rect_grid_nodup (:214). Closed under the global context. pick_formula_rectangle (LatticePick.v:323): удвоенная площадь прямоугольника по шнуровке (сумма tarea двух треугольников, rectangle_shoelace :317) равна 2 * I_rect + B_rect − 2. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 108,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Эта же шнуровка вернётся в 12.2, где площадь вписанных рациональных многоугольников задаст окружность как монотонный ограниченный *процесс*, чей предел — мера круга — не достигается ни одной конечной стадией.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 112,
+   "theorem": "pick_rectangle_counted",
+   "file": "src/geometry/LatticePick.v",
+   "claim": "формула Пика проверена в базовых случаях, шнуровка даёт рациональную площадь.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): pick_rectangle_counted (LatticePick.v:286): forall w h : nat, I_rect (S w) (S h) = w * h /\\ B_rect (S w) (S h) = 2 * (S w + S h) /\\ 2 * I_rect (S w) (S h) + B_rect (S w) (S h) = 2 * (S w * S h) + 2; I_rect, B_rect (:225–226) — длины отфильтрованного списка узлов rect_grid (:168); список без повторений — rect_grid_nodup (:214). Closed under the global context. Треугольник — pick_unimodular_triangle (:128). Шнуровка: tarea (PickTheorem.v:60) — удвоенная площадь, целое число; для рациональных вершин — shoelace (geometry/ManifoldAsLimit.v:67).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 120,
+   "theorem": "no_lattice_equilateral",
+   "file": "src/stdlib/LatticeEquilateral.v",
+   "claim": "*ни один равносторонний треугольник не имеет всех трёх вершин в $ℤ^2$*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_lattice_equilateral (:98): для всех целых рёберных векторов (p,q), (r,t) из одной вершины условия |AB|² = |AC|², |AB|² = |BC|², |AB|² > 0 несовместны — общий случай (вершина перенесена в начало). В вершинах — пробный файл, no_lattice_equilateral_vertices. Closed under the global context."
+  },
+  {
+   "line": 125,
+   "theorem": "lagrange_identity",
+   "file": "src/stdlib/LatticeEquilateral.v",
+   "claim": "Алгебраически это тождество Лагранжа, форсирующее $3$ быть квадратом рационального.[^10]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "lagrange_identity (:60) и equilateral_forces_3sq (:74): (pt − rq)² = 3(pr + qt)² при pr + qt ≠ 0; противоречие — sqrt3_irrational_Z (analysis/Sqrt3Irrational.v:134). Доказательство в файле алгебраическое; довод о двух мерах площади — изложение страницы, отдельным утверждением стоит equilateral_area_role_limit (:126). Closed under the global context."
+  },
+  {
+   "line": 128,
+   "theorem": "no_regular_lattice_pentagon",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "claim": "В подтверждённом слое: квадрат на $ℤ^2$ реализуется; равносторонний треугольник и шестиугольник блокируются $\\sqrt3$, а правильный пятиугольник — $\\sqrt5$ (он потребовал бы рациональности золотого сечения $\\varphi$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): прежняя теорема говорила о двух целых числах; теперь — о пяти узлах: no_regular_lattice_pentagon (LatticeRegularPolygons.v:154): forall x0 y0 x1 y1 x2 y2 x3 y3 x4 y4 : Z, ~ regular_pentagon x0 y0 x1 y1 x2 y2 x3 y3 x4 y4; regular_pentagon (:144) — пять равных сторон (квадрат длины S > 0) и пять равных диагоналей. Closed under the global context. pentagon_relation (LatticeRegularPolygons.v:99): из шести равенств квадратов расстояний между точками (0,0), (a,b), (c,d), (e,f) — три стороны S, три диагонали D — следует (D + S) * (D*D - 3*D*S + S*S) = 0; довод — определитель Грама трёх векторов плоскости равен нулю (gram3_planar, :90). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 130,
+   "theorem": null,
+   "file": "src/stdlib/LatticePolygons.v",
+   "claim": "Полная формула «только квадрат» опирается ещё и на кристаллографическое ограничение (следовой аргумент, глава 12.3).[^11]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Страница не называет общую теорему доказанной, и её в формализации нет: утверждения «при n ≠ 4 правильного n-угольника на ℤ² нет» для всякого n нет ни в LatticePolygons.v (слова «the trace kills n≥7» — комментарий, :30–31), ни в CrystallographicOrders.v (там — порядок целочисленной матрицы, а не многоугольник)."
+  },
+  {
+   "line": 132,
+   "theorem": "no_rational_order5",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "«нет равностороннего на $ℤ^2$» — это $\\sqrt3\\notinℚ$, «нет правильного пятиугольника» — это $\\sqrt5\\notinℚ$, а запрет *оси симметрии порядка 5* (кристаллографическое ограничение главы 12.3) — та же $\\sqrt5$-преграда, что не пускает пятиугольник в решётку.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Обе теоремы выведены из иррациональности √5: no_lattice_pentagon — из sqrt5_irrational_Z, no_rational_order5 (:117) — из no_rational_sqrt5 через no_rational_golden. no_rational_order5 говорит о значении x (tau x 5 == 2 при x ≠ 2), не о матрице; запрет порядка 5 для целочисленной матрицы — no_integer_matrix_of_order_5 (CrystallographicOrders.v:689), он выведен из целочисленности следа. О самом пятиугольнике — запись к стр. 128."
+  },
+  {
+   "line": 140,
+   "theorem": "eisenstein_triples",
+   "file": "src/stdlib/EisensteinTriples.v",
+   "claim": "а её рациональные тройки — *тройки Эйзенштейна*, удовлетворяющие $a^2-ab+b^2=c^2$: точный $60^\\circ$-аналог пифагоровых троек.[^12]",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "eisenstein_triples (:68): три примера — enorm 3 8 = 7·7, enorm 5 8 = 7·7, enorm 5 21 = 19·19; eisenstein_norm_mult (:59) — мультипликативность формы для всех целых. Угол 60° и решётка ℤ[ω] в файле стоят в комментарии (теорема косинусов); описания всех троек нет, страница его и не утверждает. Равносторонний треугольник в координатах ℤ[ω] — equilateral_is_sixty (:73) и пробный файл, eisenstein_lattice_equilateral."
+  },
+  {
+   "line": 147,
+   "theorem": "no_regular_lattice_pentagon",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "claim": "Края рациональной геометрии суть теоремы: нет равностороннего на $ℤ^2$ ($\\sqrt3$), нет правильного пятиугольника ($\\sqrt5$, он же запрет оси 5)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): no_regular_lattice_pentagon (LatticeRegularPolygons.v:154): forall x0 y0 x1 y1 x2 y2 x3 y3 x4 y4 : Z, ~ regular_pentagon x0 y0 x1 y1 x2 y2 x3 y3 x4 y4; regular_pentagon (:144) — пять равных сторон (квадрат длины S > 0) и пять равных диагоналей. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 156,
+   "theorem": "poly_area_never_attains",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "окружность есть предел вписанных рациональных многоугольников, у которого *нет последней стадии*.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора) (формализацией; текст фразы не менялся): прежняя no_maximal_stage (ManifoldAsLimit.v:163) — о всякой строго возрастающей последовательности; теперь — poly_area_never_attains (CirclePolygonProcess.v:873): forall L : Q, (forall n, poly_area n <= L) -> forall n, poly_area n < L — ни одна стадия не достигает никакой верхней границы процесса; общая форма — strictly_increasing_never_attains (:444). Closed under the global context. Сам процесс — circle_is_a_polygon_process (:766).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 157,
+   "theorem": "finite_rotation_subgroups_over_Q",
+   "file": "src/geometry/FiniteRotationSubgroups.v",
+   "claim": "$SO(2,ℚ)$, рациональные кватернионы и двойное накрытие $SU(2)\\to SO(3)$, конечные подгруппы и кристаллографическое ограничение (порядки $1,2,3,4,6$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): «конечные подгруппы»: finite_rotation_subgroups_over_Q (FiniteRotationSubgroups.v:378): cyc3, klein4, tetra12, cube24 суть конечные подгруппы SO(3,ℚ) (finite_rotation_subgroup, :193) из 3, 4, 12 и 24 элементов; попарная различность — в теоремах о каждой (:266, :276, :286, :328); образ всякой конечной подгруппы единичных кватернионов есть конечная подгруппа поворотов (image_of_unit_subgroup, :226). Классификация конечных подгрупп — горизонт. Closed under the global context. «Двойное накрытие»: Rq_fibre (RotationGroupsOverQ.v:859). Порядки: SO3Q_orders_exactly (:1150).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 180,
+   "theorem": "circle_points_enumerated",
+   "file": "src/geometry/RationalLoci.v",
+   "claim": "Рациональная геометрия коник/сфер — перечислимые локусы, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): circle_points_enumerated (RationalLoci.v:370): forall x y : Q, x*x + y*y == 1 -> ~ x == -1 -> exists n : nat, x == px (enum_Q n) /\\ y == py (enum_Q n); enum_Q — перечисление ℚ из Countability_Q.v. Перечисление с повторениями. Closed under the global context. Сфера — sphere_rational_points_exactly (:216), гипербола — hyperbola_rational_points_exactly (:349). Цена верна: Print Assumptions всех 26 объявлений RationalLoci.v — Closed under the global context (_p12step1/VerifyStep1.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 181,
+   "theorem": "pick_formula_rectangle",
+   "file": "src/geometry/LatticePick.v",
+   "claim": "Решёточная мера — площадь Пика, целочисленно.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): pick_formula_rectangle (LatticePick.v:323): удвоенная площадь прямоугольника по шнуровке (сумма tarea двух треугольников, rectangle_shoelace :317) равна 2 * I_rect + B_rect − 2. Closed under the global context. Целыми числами даны I, B и удвоенная площадь.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 181,
+   "theorem": "no_rational_sqrt3",
+   "file": "src/analysis/Sqrt3Irrational.v",
+   "claim": "Края рациональной структуры — теоремы ($\\sqrt3$-, $\\sqrt5$-обструкции), а не «нехватка инструментов».",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_sqrt3 (:152) и sqrt3_irrational_Z (:134); no_rational_sqrt5 и sqrt5_irrational_Z (analysis/Sqrt5Irrational.v:146, :128) — на них стоят no_lattice_equilateral, no_integer_diagonal_sphere, no_lattice_pentagon, phi_sq_no_rational. Closed under the global context."
+  },
+  {
+   "line": 203,
+   "theorem": "no_regular_lattice_pentagon",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "claim": "Края этой структуры — сами теоремы: на квадратной решётке нет ни равностороннего треугольника ($\\sqrt3$), ни правильного пятиугольника ($\\sqrt5$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): no_regular_lattice_pentagon (LatticeRegularPolygons.v:154): forall x0 y0 x1 y1 x2 y2 x3 y3 x4 y4 : Z, ~ regular_pentagon x0 y0 x1 y1 x2 y2 x3 y3 x4 y4; regular_pentagon (:144) — пять равных сторон (квадрат длины S > 0) и пять равных диагоналей. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 209,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "Глава 12.3 строит группы вращений над $ℚ$ — кватернионы и двойное накрытие $SU(2)\\to SO(3)$, кристаллографическое ограничение.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора) (формализацией; текст фразы не менялся): Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3). Кристаллографическое ограничение: SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 223,
+   "theorem": null,
+   "file": null,
+   "claim": "сверены `Print Assumptions` как «Closed under the global context» (0 аксиом).",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "jacobi, double_cover, cay_orthogonal_scaled, no_maximal_stage, plen_ge — Closed under the global context; то же для всех 223 объявлений файлов главы (PA.v). О формулировках названных теорем — записи к той же строке.",
+   "assumptions": "jacobi, double_cover, cay_orthogonal_scaled, no_maximal_stage, plen_ge: Closed under the global context"
+  },
+  {
+   "line": 223,
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "claim": "двойное накрытие $SU(2)\\to SO(3)$ (`QuaternionRotation.v`; гомоморфизм, ядро и слой — `geometry/RotationGroupsOverQ.v`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): в сноску 1 дописано «гомоморфизм, ядро и слой — geometry/RotationGroupsOverQ.v». Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Цена названа верно: Print Assumptions всех 142 объявлений файла — Closed under the global context (_p12step4/VerifyStep4.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 223,
+   "theorem": "cay_orthogonal_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "ортогональность преобразования Кэли (`CayleySO3.v`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "cay_orthogonal_scaled (:80): NᵀN = (1+|v|²)²·I — для числителя N = (1+|v|²)·R; сама матрица R в файле не определена, её ортогональность получается делением на (1+|v|²)² (пробный файл, cay_in_SO3). Сноска 5 приводит формулу в точном виде. Closed under the global context."
+  },
+  {
+   "line": 223,
+   "theorem": "poly_area_never_attains",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "отсутствие последней стадии у процесса вписанных многоугольников (`geometry/CirclePolygonProcess.v`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): «отсутствие максимальной стадии у процесса-многообразия (ManifoldAsLimit.v)» → «отсутствие последней стадии у процесса вписанных многоугольников (geometry/CirclePolygonProcess.v)». poly_area_never_attains (CirclePolygonProcess.v:873): forall L : Q, (forall n, poly_area n <= L) -> forall n, poly_area n < L — ни одна стадия не достигает никакой верхней границы процесса; общая форма — strictly_increasing_never_attains (:444). Closed under the global context. Цена названа верно: Print Assumptions всех 108 объявлений файла — Closed under the global context (_p12step3/VerifyStep3.v).",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 223,
+   "theorem": "plen_ge",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "оценка длины дискретного пути (`DiscreteGeodesic.v`)",
+   "page_price": "Closed under the global context (0 аксиом)",
+   "verdict": "ok",
+   "note": "plen_ge (:116): forall l a, d1 a (pend a l) <= plen a l — для всякого конечного списка рациональных точек; d1 — расстояние L¹. Closed under the global context."
+  },
+  {
+   "line": 224,
+   "theorem": "double_cover",
+   "file": "src/geometry/QuaternionRotation.v",
+   "claim": "`QuaternionRotation.v`: `double_cover` ($q$ и $-q$ задают один поворот)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Пояснение в скобках точно передаёт утверждение (:151): действия q и −q совпадают — для всякого q (не только единичного) и всякого v. Что действие единичного q есть поворот (матрица из SO(3)), в файле не записано: доказаны сохранение нормы (rotation_preserves_norm, :144) и чистота образа (conjugate_action_pure, :134); пробный файл — Rq_unit_in_SO3."
+  },
+  {
+   "line": 224,
+   "theorem": "no_rational_order5",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "Кристаллографическое ограничение: следовая сторона — `CrystallographicRestriction.v`;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска 2 переписана — названный файл отнесён к следовой стороне. no_rational_order5 (stdlib/CrystallographicRestriction.v:117): ~ exists x : Q, tau x 5 == 2 /\\ ~ x == 2. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 225,
+   "theorem": "bracket_e1_e2",
+   "file": "src/geometry/LieAlgebraSO3.v",
+   "claim": "`LieAlgebraSO3.v`: `jacobi`, `bracket_e1_e2` и билинейность — полная алгебра Ли над $ℚ$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "bracket_e1_e2 (:63): Veq (bracket e1 e2) e3; рядом bracket_e2_e3, bracket_e3_e1. Билинейность: bracket_add_l, bracket_scale_l, bracket_add_r, bracket_scale_r (:83–98); антисимметрия (:79); jacobi (:101) — всё для всех векторов. Записи «алгебра Ли» как структуры в файле нет: аксиомы доказаны для конкретной скобки. Closed under the global context."
+  },
+  {
+   "line": 226,
+   "theorem": "gauss_bonnet_tetra",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "`DiscreteGaussBonnet.v`: $\\sum\\delta/\\pi=2\\chi$ для тел Платона.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В виде Σδ/π = 2χ записан тетраэдр (gauss_bonnet_tetra, :87); для пяти тел — Σδ/π == 4 (пять теорем, :52–69) и χ = 2 (platonic_euler, :72), откуда равенство следует. В gauss_bonnet_general (:79) число вершин в дефекте (Vn) и в эйлеровой характеристике (V) — разные переменные. Данные тел — постоянные."
+  },
+  {
+   "line": 226,
+   "theorem": "circle_is_a_polygon_process",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "claim": "Окружность как процесс — `geometry/CirclePolygonProcess.v`: стадии — вписанные многоугольники с рациональными вершинами, вершины стадии входят в следующую, площадь строго растёт и остаётся меньше $4$ (`circle_is_a_polygon_process`);",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 3, слово автора): вторая фраза сноски переписана. circle_is_a_polygon_process (CirclePolygonProcess.v:766) — для многоугольников circle_polygon n (:514): все вершины на окружности; вершин 4 * 2^n; вершины стадии n входят в стадию n + 1; площадь стадии 0 равна 2; shoelace (circle_polygon n) < shoelace (circle_polygon (S n)); shoelace (circle_polygon n) < 4; при n <= m разность площадей не больше (8 # 3) * (half_pow n * half_pow n). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 227,
+   "theorem": "cay_orthogonal_scaled",
+   "file": "src/geometry/CayleySO3.v",
+   "claim": "`CayleySO3.v`: $N^{\\mathsf T}N=(1+\\lvert v\\rvert^2)^2 I$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формула совпадает с утверждением cay_orthogonal_scaled (:80): Meq (Mmul (Mtrans (cay_num x y z)) (cay_num x y z)) (Mscale ((1 + (x*x+y*y+z*z)) * (1 + (x*x+y*y+z*z))) Mid) — для всех рациональных x, y, z. Closed under the global context."
+  },
+  {
+   "line": 227,
+   "theorem": "plen_ge",
+   "file": "src/geometry/DiscreteGeodesic.v",
+   "claim": "`DiscreteGeodesic.v`: `plen_ge` — любой путь не короче прямого расстояния (в метрике $\\ell^1$ — сумме модулей разностей координат); для всякой рациональнозначной метрики с неравенством треугольника — `glen_ge` (`geometry/DiscreteGeodesicsGravity.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 04.12 (Часть XII, шаг 6, слово автора): сноска 5 дополнена — «(в метрике $\\ell^1$ — сумме модулей разностей координат); для всякой рациональнозначной метрики с неравенством треугольника — `glen_ge`». plen_ge (DiscreteGeodesic.v:116) — для расстояния d1 (:46). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 228,
+   "theorem": "barABC_345",
+   "file": "src/stdlib/PythagoreanTree.v",
+   "claim": "`PythagoreanTree.v`: три матрицы Барнинга, сохраняющие пифагоровость, корень $(3,4,5)$, первые потомки, `no_isosceles_pyth` ($a\\neq b$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): слова «рост гипотенузы» вынесены в отдельную фразу сноски с новой теоремой. Три матрицы — barA_pyth, barB_pyth, barC_pyth; корень — pyth_seed; первые потомки — barABC_345. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 228,
+   "theorem": "no_isosceles_pyth",
+   "file": "src/stdlib/PythagoreanTree.v",
+   "claim": "`no_isosceles_pyth` ($a\\neq b$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_isosceles_pyth (:126): forall a c : Z, a <> 0 -> a·a + a·a <> c·c — для всякой тройки, не только примитивной; из sqrt2_irrational_Z. Closed under the global context."
+  },
+  {
+   "line": 228,
+   "theorem": null,
+   "file": "src/stdlib/PythagoreanTree.v",
+   "claim": "Полное *покрытие* дерева — математическое чтение.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Статус назван честно: теоремы о том, что всякая примитивная тройка есть узел дерева, в файле нет. Шапка самого файла называет дерево «COMPLETE enumeration» — заметки, раздел «вне главы»."
+  },
+  {
+   "line": 229,
+   "theorem": "stereographic_on_sphere",
+   "file": "src/stdlib/RationalSphere.v",
+   "claim": "`RationalSphere.v`: `stereographic_on_sphere` (пифагорова четвёрка для целых $p$, $q$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): уточнено «для целых p, q». stereographic_on_sphere (RationalSphere.v:56): forall p q : Z, (2*p)*(2*p) + (2*q)*(2*q) + (p*p + q*q - 1)*(p*p + q*q - 1) = (p*p + q*q + 1)*(p*p + q*q + 1). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 229,
+   "theorem": "no_integer_diagonal_sphere",
+   "file": "src/stdlib/RationalSphere.v",
+   "claim": "конкретные точки и `no_integer_diagonal_sphere` (нет целой точки с $x=y=z$).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): уточнено «целой». no_integer_diagonal_sphere (RationalSphere.v:85): forall a d : Z, a <> 0 -> a*a + a*a + a*a <> d*d. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 230,
+   "theorem": "param_on_hyperbola",
+   "file": "src/stdlib/ConicDuality.v",
+   "claim": "`ConicDuality.v`: `diophantus_circle`, `param_on_hyperbola` — формулы параметризации дают точки коник.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): «рациональная параметризация коник» → «формулы параметризации дают точки коник». param_on_hyperbola (ConicDuality.v:91): forall t : Q, ~ (t * t == 1) -> on_hyperbola (hx t) (hy t). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 231,
+   "theorem": "tarea_det",
+   "file": "src/stdlib/PickTheorem.v",
+   "claim": "`PickTheorem.v`: `tarea_det` (площадь через определитель${}={}$шнуровку)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tarea_det (:72): tarea 0 0 a b c d = a·d − b·c; tarea (:60) — удвоенная ориентированная площадь решёточного треугольника по шнуровке, целое число. Closed under the global context."
+  },
+  {
+   "line": 231,
+   "theorem": "unimodular_triangle_doubled_one",
+   "file": "src/stdlib/PickTheorem.v",
+   "claim": "В самом `PickTheorem.v` леммы `pick_rectangle` и `unimodular_triangle_doubled_one` — алгебраические тождества, в которые числа узлов подставлены формулами.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): прежние леммы названы тождествами. pick_rectangle (PickTheorem.v:95): forall w h : Z, (w - 1) * (h - 1) + (w + h) - 1 = w * h; unimodular_triangle_doubled_one (:84): a * d - b * c = 1 -> tarea 0 0 a b c d = 1 — посылка, переписанная по tarea_det. Страница теперь называет их тождествами. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 231,
+   "theorem": null,
+   "file": null,
+   "claim": "Полная индуктивная теорема Пика для произвольного многоугольника — следующий слой.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Статус назван честно: общей теоремы Пика в формализации нет (поиск по src: объявления о формуле Пика стоят только в PickTheorem.v — pick_rectangle, pick_unit_triangle, pick_synthesis)."
+  },
+  {
+   "line": 232,
+   "theorem": "equilateral_forces_3sq",
+   "file": "src/stdlib/LatticeEquilateral.v",
+   "claim": "`LatticeEquilateral.v`: `equilateral_forces_3sq` ($(pt-rq)^2=3(pr+qt)^2$) и `no_lattice_equilateral` (целочисленные рёбра не образуют равносторонний треугольник)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "equilateral_forces_3sq (:74): при трёх условиях равносторонности (p·t − r·q)² = 3·(p·r + q·t)² и p·r + q·t ≠ 0; no_lattice_equilateral (:98) — из неё и sqrt3_irrational_Z. Closed under the global context."
+  },
+  {
+   "line": 233,
+   "theorem": "square_on_lattice",
+   "file": "src/stdlib/LatticePolygons.v",
+   "claim": "`LatticePolygons.v`: `square_on_lattice`, `no_lattice_pentagon` (уравнение $D^2-3DS+S^2=0$ не имеет целых решений с $S\\neq0$), `phi_sq_no_rational` ($\\varphi^2=d^2/s^2$ иррационально).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "square_on_lattice (:65): у точек (0,0), (1,0), (1,1), (0,1) четыре квадрата сторон равны 1, два квадрата диагоналей равны 2 — вычисление на одном квадрате, для слова «реализуется» этого достаточно. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 233,
+   "theorem": "phi_sq_no_rational",
+   "file": "src/stdlib/LatticePolygons.v",
+   "claim": "`LatticePolygons.v`: `square_on_lattice`, `no_lattice_pentagon` (уравнение $D^2-3DS+S^2=0$ не имеет целых решений с $S\\neq0$), `phi_sq_no_rational` ($\\varphi^2=d^2/s^2$ иррационально).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "phi_sq_no_rational (:93): ~ (exists q : Q, q * q == 3 * q - 1) — у уравнения x² = 3x − 1 нет рационального корня; что φ² = d²/s² есть этот корень — в комментарии. Из no_rational_sqrt5. Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 233,
+   "theorem": "no_lattice_equilateral",
+   "file": "src/stdlib/LatticeEquilateral.v",
+   "claim": "у правильного шестиугольника вершины через одну образуют равносторонний треугольник, поэтому нет и его (`no_regular_lattice_hexagon`, через `no_lattice_equilateral`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): для шестиугольника теоремы не было; теперь — no_regular_lattice_hexagon. no_lattice_equilateral (LatticeEquilateral.v) — о рёберных векторах; в вершинах — no_lattice_equilateral_vertices (LatticeRegularPolygons.v:76). Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 234,
+   "theorem": "enorm",
+   "file": "src/stdlib/EisensteinTriples.v",
+   "claim": "`EisensteinTriples.v`: `enorm`${}=a^2-ab+b^2$, `eisenstein_triples`, `eisenstein_norm_mult` — целочисленные стороны с углом $60^\\circ$ ($60^\\circ$-аналог пифагоровых троек).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition enorm (a b : Z) : Z := a*a - a*b + b*b (:54) — совпадает со словами сноски."
+  },
+  {
+   "line": 234,
+   "theorem": "eisenstein_norm_mult",
+   "file": "src/stdlib/EisensteinTriples.v",
+   "claim": "`EisensteinTriples.v`: `enorm`${}=a^2-ab+b^2$, `eisenstein_triples`, `eisenstein_norm_mult` — целочисленные стороны с углом $60^\\circ$ ($60^\\circ$-аналог пифагоровых троек).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "eisenstein_norm_mult (:59): enorm a b * enorm c d = enorm (a*c - b*d) (a*d + b*c - b*d) — для всех целых. Что форма есть квадрат третьей стороны при угле 60°, в файле сказано в комментарии. Closed under the global context."
+  },
+  {
+   "line": 68,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Невозможность равнобедренной … тройки» для узлов дерева: bnode_not_isosceles (RationalLoci.v:141): forall a b c, bnode (a, b, c) -> a <> b — из no_isosceles_pyth (PythagoreanTree.v:126). Closed under the global context.",
+   "theorem": "bnode_not_isosceles",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рост гипотенузы и невозможность равнобедренной примитивной тройки"
+  },
+  {
+   "line": 228,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): сноска дополнена. bnode_child_hyp_grows (RationalLoci.v:132): forall a b c, bnode (a, b, c) -> c < snd (barA a b c) /\\ c < snd (barB a b c) /\\ c < snd (barC a b c); bnode (:108) — узлы, получаемые из (3, 4, 5) тремя матрицами Барнинга. Для матриц A и C рост требует пифагоровости (barA_hyp_grows :93, barC_hyp_grows :98; без неё неверно — barA_hyp_grows_needs_pyth :103). Closed under the global context.",
+   "theorem": "bnode_child_hyp_grows",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Рост гипотенузы у всякого потомка всякого узла дерева, для всех трёх матриц, — `bnode_child_hyp_grows` (`geometry/RationalLoci.v`);"
+  },
+  {
+   "line": 228,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "bnode_positive_pyth (RationalLoci.v:115): forall t, bnode t -> let '(a, b, c) := t in 0 < a /\\ 0 < b /\\ 5 <= c /\\ a*a + b*b = c*c. Closed under the global context.",
+   "theorem": "bnode_positive_pyth",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "всякий узел дерева — положительная пифагорова тройка (`bnode_positive_pyth`)."
+  },
+  {
+   "line": 72,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): «(в классическом чтении оно покрывает …)» → «оно покрывает …». stereographic_Q_complete (RationalLoci.v:180): forall x y z : Q, x*x + y*y + z*z == 1 -> ~ z == 1 -> ster_x (x / (1 - z)) (y / (1 - z)) == x /\\ ster_y … == y /\\ ster_z … == z. Closed under the global context.",
+   "theorem": "stereographic_Q_complete",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "параметризованное семейство: оно покрывает все рациональные точки сферы, кроме полюса."
+  },
+  {
+   "line": 73,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stereographic_Q_on_sphere (RationalLoci.v:171): forall p q : Q, ster_x p q * ster_x p q + ster_y p q * ster_y p q + ster_z p q * ster_z p q == 1; ster_x, ster_y, ster_z (:157–159) — 2p, 2q и p² + q² − 1, делённые на p² + q² + 1. Closed under the global context.",
+   "theorem": "stereographic_Q_on_sphere",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Формально доказаны оба направления: всякая рациональная пара даёт точку сферы, и всякая рациональная точка сферы, кроме полюса, получается из единственной рациональной пары.[^7]"
+  },
+  {
+   "line": 73,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Из единственной рациональной пары»: stereographic_Q_injective (RationalLoci.v:201): forall p q : Q, ~ ster_z p q == 1 /\\ ster_x p q / (1 - ster_z p q) == p /\\ ster_y p q / (1 - ster_z p q) == q. Closed under the global context.",
+   "theorem": "stereographic_Q_injective",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Формально доказаны оба направления: всякая рациональная пара даёт точку сферы, и всякая рациональная точка сферы, кроме полюса, получается из единственной рациональной пары.[^7]"
+  },
+  {
+   "line": 229,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): сноска дополнена. stereographic_Q_on_sphere (RationalLoci.v:171): forall p q : Q, ster_x p q * ster_x p q + ster_y p q * ster_y p q + ster_z p q * ster_z p q == 1; ster_x, ster_y, ster_z (:157–159) — 2p, 2q и p² + q² − 1, делённые на p² + q² + 1. Closed under the global context.",
+   "theorem": "stereographic_Q_on_sphere",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`stereographic_Q_on_sphere` (всякая рациональная пара даёт точку сферы)"
+  },
+  {
+   "line": 229,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stereographic_Q_complete (RationalLoci.v:180): forall x y z : Q, x*x + y*y + z*z == 1 -> ~ z == 1 -> ster_x (x / (1 - z)) (y / (1 - z)) == x /\\ ster_y … == y /\\ ster_z … == z. Closed under the global context.",
+   "theorem": "stereographic_Q_complete",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`stereographic_Q_complete` (всякая рациональная точка сферы, кроме полюса, получается из рациональной пары)"
+  },
+  {
+   "line": 229,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "stereographic_Q_injective (RationalLoci.v:201): forall p q : Q, ~ ster_z p q == 1 /\\ ster_x p q / (1 - ster_z p q) == p /\\ ster_y p q / (1 - ster_z p q) == q. Closed under the global context.",
+   "theorem": "stereographic_Q_injective",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`stereographic_Q_injective` (пара восстанавливается по точке);"
+  },
+  {
+   "line": 229,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sphere_rational_points_exactly (RationalLoci.v:216): forall x y z : Q, x*x + y*y + z*z == 1 <-> ((x == 0 /\\ y == 0 /\\ z == 1) \\/ exists p q : Q, x == ster_x p q /\\ y == ster_y p q /\\ z == ster_z p q). Closed under the global context.",
+   "theorem": "sphere_rational_points_exactly",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "свод — `sphere_rational_points_exactly`."
+  },
+  {
+   "line": 229,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_rational_diagonal_sphere (RationalLoci.v:238): forall x : Q, ~ x*x + x*x + x*x == 1 — из иррациональности √3. Closed under the global context.",
+   "theorem": "no_rational_diagonal_sphere",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Рациональной точки с $x=y=z$ нет — `no_rational_diagonal_sphere`."
+  },
+  {
+   "line": 77,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (формализацией; текст фразы не менялся): для окружности и прямой через точку (−1, 0): chord_second_intersection (RationalLoci.v:256): forall t x y : Q, y == t * (x + 1) -> x*x + y*y == 1 -> (x == -1 /\\ y == 0) \\/ (x == px t /\\ y == py t); px, py — из stdlib/PythagoreanTriples.v. Обратно — param_point_on_chord (:280). Closed under the global context.",
+   "theorem": "chord_second_intersection",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "проведя через известную рациональную точку коники прямую с рациональным наклоном, второе пересечение снова рационально."
+  },
+  {
+   "line": 180,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "sphere_rational_points_exactly (RationalLoci.v:216): forall x y z : Q, x*x + y*y + z*z == 1 <-> ((x == 0 /\\ y == 0 /\\ z == 1) \\/ exists p q : Q, x == ster_x p q /\\ y == ster_y p q /\\ z == ster_z p q). Closed under the global context.",
+   "theorem": "sphere_rational_points_exactly",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Рациональная геометрия коник/сфер — перечислимые локусы, 0 аксиом."
+  },
+  {
+   "line": 230,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "diophantus_circle (ConicDuality.v:59): forall p q : Z, (q*q - p*p) * (q*q - p*p) + (2*p*q) * (2*p*q) = (q*q + p*p) * (q*q + p*p) — тождество в целых числах. Closed under the global context.",
+   "theorem": "diophantus_circle",
+   "file": "src/stdlib/ConicDuality.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`ConicDuality.v`: `diophantus_circle`, `param_on_hyperbola` — формулы параметризации дают точки коник."
+  },
+  {
+   "line": 230,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): сноска дополнена. chord_second_intersection (RationalLoci.v:256): forall t x y : Q, y == t * (x + 1) -> x*x + y*y == 1 -> (x == -1 /\\ y == 0) \\/ (x == px t /\\ y == py t); px, py — из stdlib/PythagoreanTriples.v. Обратно — param_point_on_chord (:280). Closed under the global context.",
+   "theorem": "chord_second_intersection",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "прямая с рациональным наклоном через точку $(-1,0)$ пересекает окружность ещё ровно в одной точке, и она рациональна (`chord_second_intersection`);"
+  },
+  {
+   "line": 230,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "circle_rational_points_exactly (RationalLoci.v:305): forall x y : Q, x*x + y*y == 1 <-> ((x == -1 /\\ y == 0) \\/ exists t : Q, x == px t /\\ y == py t). Closed under the global context.",
+   "theorem": "circle_rational_points_exactly",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "рациональные точки окружности — в точности $(-1,0)$ и образ параметризации (`circle_rational_points_exactly`);"
+  },
+  {
+   "line": 230,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hyperbola_rational_points_exactly (RationalLoci.v:349): forall g s : Q, g*g - s*s == 1 <-> ((g == -1 /\\ s == 0) \\/ exists t : Q, ~ t * t == 1 /\\ g == hx t /\\ s == hy t); hx, hy — из ConicDuality.v. Closed under the global context.",
+   "theorem": "hyperbola_rational_points_exactly",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "то же для гиперболы $g^2-s^2=1$ (`hyperbola_rational_points_exactly`);"
+  },
+  {
+   "line": 230,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "circle_points_enumerated (RationalLoci.v:370): forall x y : Q, x*x + y*y == 1 -> ~ x == -1 -> exists n : nat, x == px (enum_Q n) /\\ y == py (enum_Q n); enum_Q — перечисление ℚ из Countability_Q.v. Перечисление с повторениями. Closed under the global context.",
+   "theorem": "circle_points_enumerated",
+   "file": "src/geometry/RationalLoci.v",
+   "assumptions": "Closed under the global context",
+   "claim": "точки окружности занумерованы натуральными числами (`circle_points_enumerated`)."
+  },
+  {
+   "line": 99,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Унимодулярный треугольник: pick_unimodular_triangle (LatticePick.v:128): forall a b c d : Z, a*d - b*c = 1 -> узлы замкнутого треугольника (0,0), (a,b), (c,d) суть в точности три вершины (in_tri, :70); вершины попарно различны; внутренних узлов нет; tarea 0 0 a b c d = 2 * 0 + 3 - 2. Closed under the global context.",
+   "theorem": "pick_unimodular_triangle",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Формально проверены шнуровка-через-определитель и базовые/репрезентативные случаи: прямоугольник, единичный и унимодулярный треугольник.[^9]"
+  },
+  {
+   "line": 99,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Единичный треугольник: pick_formula_unit_triangle (LatticePick.v:148) — pick_unimodular_triangle при (a, b, c, d) = (1, 0, 0, 1). Closed under the global context.",
+   "theorem": "pick_formula_unit_triangle",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Формально проверены шнуровка-через-определитель и базовые/репрезентативные случаи: прямоугольник, единичный и унимодулярный треугольник.[^9]"
+  },
+  {
+   "line": 105,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора) (вопрос 1 — вариант 1): «(а на решётке — целочисленная)» → «(а на решётке — полуцелая: удвоенная площадь есть целое число)». tarea (PickTheorem.v:60) — удвоенная площадь решёточного треугольника, значение в Z; у унимодулярного треугольника она равна 1 (pick_unimodular_triangle, LatticePick.v:128), то есть площадь 1/2.",
+   "theorem": "tarea",
+   "file": "src/stdlib/PickTheorem.v",
+   "assumptions": "Closed under the global context",
+   "claim": "(а на решётке — полуцелая: удвоенная площадь есть целое число)"
+  },
+  {
+   "line": 231,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "tarea_translation_invariant (PickTheorem.v:65): сдвиг всех трёх вершин на (e, f) не меняет tarea. Closed under the global context.",
+   "theorem": "tarea_translation_invariant",
+   "file": "src/stdlib/PickTheorem.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`PickTheorem.v`: `tarea_det` (площадь через определитель${}={}$шнуровку), инвариантность переноса."
+  },
+  {
+   "line": 231,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): сноска переписана. pick_rectangle_counted (LatticePick.v:286): forall w h : nat, I_rect (S w) (S h) = w * h /\\ B_rect (S w) (S h) = 2 * (S w + S h) /\\ 2 * I_rect (S w) (S h) + B_rect (S w) (S h) = 2 * (S w * S h) + 2; I_rect, B_rect (:225–226) — длины отфильтрованного списка узлов rect_grid (:168); список без повторений — rect_grid_nodup (:214). Closed under the global context.",
+   "theorem": "pick_rectangle_counted",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context",
+   "claim": "узлы прямоугольника перечислены списком без повторений и сосчитаны — внутренних $(w-1)(h-1)$, граничных $2(w+h)$ (`pick_rectangle_counted`)"
+  },
+  {
+   "line": 231,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "pick_formula_rectangle (LatticePick.v:323): удвоенная площадь прямоугольника по шнуровке (сумма tarea двух треугольников, rectangle_shoelace :317) равна 2 * I_rect + B_rect − 2. Closed under the global context.",
+   "theorem": "pick_formula_rectangle",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context",
+   "claim": "и счёт сведён с площадью по шнуровке (`pick_formula_rectangle`);"
+  },
+  {
+   "line": 231,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "pick_unimodular_triangle (LatticePick.v:128): forall a b c d : Z, a*d - b*c = 1 -> узлы замкнутого треугольника (0,0), (a,b), (c,d) суть в точности три вершины (in_tri, :70); вершины попарно различны; внутренних узлов нет; tarea 0 0 a b c d = 2 * 0 + 3 - 2. Closed under the global context.",
+   "theorem": "pick_unimodular_triangle",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context",
+   "claim": "в унимодулярном треугольнике узлов, кроме трёх вершин, нет, то есть $I=0$, $B=3$ (`pick_unimodular_triangle`);"
+  },
+  {
+   "line": 231,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "pick_formula_unit_triangle (LatticePick.v:148) — pick_unimodular_triangle при (a, b, c, d) = (1, 0, 0, 1). Closed under the global context.",
+   "theorem": "pick_formula_unit_triangle",
+   "file": "src/geometry/LatticePick.v",
+   "assumptions": "Closed under the global context",
+   "claim": "единичный треугольник — его частный случай (`pick_formula_unit_triangle`)."
+  },
+  {
+   "line": 231,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "pick_rectangle (PickTheorem.v:95): forall w h : Z, (w - 1) * (h - 1) + (w + h) - 1 = w * h; unimodular_triangle_doubled_one (:84): a * d - b * c = 1 -> tarea 0 0 a b c d = 1 — посылка, переписанная по tarea_det. Страница теперь называет их тождествами. Closed under the global context.",
+   "theorem": "pick_rectangle",
+   "file": "src/stdlib/PickTheorem.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В самом `PickTheorem.v` леммы `pick_rectangle` и `unimodular_triangle_doubled_one` — алгебраические тождества, в которые числа узлов подставлены формулами."
+  },
+  {
+   "line": 120,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Форма «в вершинах» для прежней теоремы о рёберных векторах: no_lattice_equilateral_vertices (LatticeRegularPolygons.v:76): forall x1 y1 x2 y2 x3 y3 : Z, sqdist x1 y1 x2 y2 = sqdist x1 y1 x3 y3 -> sqdist x1 y1 x2 y2 = sqdist x2 y2 x3 y3 -> 0 < sqdist x1 y1 x2 y2 -> False. Closed under the global context.",
+   "theorem": "no_lattice_equilateral_vertices",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "*ни один равносторонний треугольник не имеет всех трёх вершин в $ℤ^2$*"
+  },
+  {
+   "line": 128,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Шестиугольник блокируется √3»: no_regular_lattice_hexagon (LatticeRegularPolygons.v:182): forall x0 y0 … x5 y5 : Z, ~ regular_hexagon …; regular_hexagon (:171) — равные стороны и равные короткие диагонали; вершины через одну дали бы равносторонний решёточный треугольник (no_lattice_equilateral_vertices, :76). Closed under the global context.",
+   "theorem": "no_regular_lattice_hexagon",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В подтверждённом слое: квадрат на $ℤ^2$ реализуется; равносторонний треугольник и шестиугольник блокируются $\\sqrt3$, а правильный пятиугольник — $\\sqrt5$ (он потребовал бы рациональности золотого сечения $\\varphi$)."
+  },
+  {
+   "line": 232,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): сноска дополнена. no_lattice_equilateral_vertices (LatticeRegularPolygons.v:76): forall x1 y1 x2 y2 x3 y3 : Z, sqdist x1 y1 x2 y2 = sqdist x1 y1 x3 y3 -> sqdist x1 y1 x2 y2 = sqdist x2 y2 x3 y3 -> 0 < sqdist x1 y1 x2 y2 -> False. Closed under the global context.",
+   "theorem": "no_lattice_equilateral_vertices",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В вершинах: трёх узлов решётки с попарно равными ненулевыми расстояниями нет — `no_lattice_equilateral_vertices` (`geometry/LatticeRegularPolygons.v`)."
+  },
+  {
+   "line": 233,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): прежняя теорема названа утверждением об уравнении. no_lattice_pentagon (LatticePolygons.v:77): forall D S : Z, S <> 0 -> D * D - 3 * D * S + S * S <> 0. Closed under the global context.",
+   "theorem": "no_lattice_pentagon",
+   "file": "src/stdlib/LatticePolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`LatticePolygons.v`: `square_on_lattice`, `no_lattice_pentagon` (уравнение $D^2-3DS+S^2=0$ не имеет целых решений с $S\\neq0$), `phi_sq_no_rational` ($\\varphi^2=d^2/s^2$ иррационально)."
+  },
+  {
+   "line": 233,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): сноска переписана. pentagon_relation (LatticeRegularPolygons.v:99): из шести равенств квадратов расстояний между точками (0,0), (a,b), (c,d), (e,f) — три стороны S, три диагонали D — следует (D + S) * (D*D - 3*D*S + S*S) = 0; довод — определитель Грама трёх векторов плоскости равен нулю (gram3_planar, :90). Closed under the global context.",
+   "theorem": "pentagon_relation",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "из расстояний между четырьмя последовательными вершинами правильного пятиугольника выведено это уравнение (`pentagon_relation`)"
+  },
+  {
+   "line": 233,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_regular_lattice_pentagon (LatticeRegularPolygons.v:154): forall x0 y0 x1 y1 x2 y2 x3 y3 x4 y4 : Z, ~ regular_pentagon x0 y0 x1 y1 x2 y2 x3 y3 x4 y4; regular_pentagon (:144) — пять равных сторон (квадрат длины S > 0) и пять равных диагоналей. Closed under the global context.",
+   "theorem": "no_regular_lattice_pentagon",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "поэтому пяти узлов решётки, образующих правильный пятиугольник, нет (`no_regular_lattice_pentagon`);"
+  },
+  {
+   "line": 233,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "no_regular_lattice_hexagon (LatticeRegularPolygons.v:182): forall x0 y0 … x5 y5 : Z, ~ regular_hexagon …; regular_hexagon (:171) — равные стороны и равные короткие диагонали; вершины через одну дали бы равносторонний решёточный треугольник (no_lattice_equilateral_vertices, :76). Closed under the global context.",
+   "theorem": "no_regular_lattice_hexagon",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "у правильного шестиугольника вершины через одну образуют равносторонний треугольник, поэтому нет и его (`no_regular_lattice_hexagon`, через `no_lattice_equilateral`)."
+  },
+  {
+   "line": 234,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 1, слово автора): сноска дополнена. eisenstein_lattice_equilateral (LatticeRegularPolygons.v:208): forall a b : Z, enorm (a - b) a = enorm a b /\\ enorm (a - (a - b)) (b - a) = enorm a b. Closed under the global context.",
+   "theorem": "eisenstein_lattice_equilateral",
+   "file": "src/geometry/LatticeRegularPolygons.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Равносторонний треугольник на этой решётке: точки $0$, $a+b\\omega$ и $(a+b\\omega)(1+\\omega)$ попарно на одном расстоянии — `eisenstein_lattice_equilateral` (`geometry/LatticeRegularPolygons.v`)."
+  },
+  {
+   "line": 108,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Не достигается ни одной конечной стадией»: poly_area_never_attains (CirclePolygonProcess.v:873): forall L : Q, (forall n, poly_area n <= L) -> forall n, poly_area n < L — ни одна стадия не достигает никакой верхней границы процесса; общая форма — strictly_increasing_never_attains (:444). Closed under the global context.",
+   "theorem": "poly_area_never_attains",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Эта же шнуровка вернётся в 12.2, где площадь вписанных рациональных многоугольников задаст окружность как монотонный ограниченный *процесс*, чей предел — мера круга — не достигается ни одной конечной стадией."
+  },
+  {
+   "line": 226,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "poly_area_never_attains (CirclePolygonProcess.v:873): forall L : Q, (forall n, poly_area n <= L) -> forall n, poly_area n < L — ни одна стадия не достигает никакой верхней границы процесса; общая форма — strictly_increasing_never_attains (:444). Closed under the global context.",
+   "theorem": "poly_area_never_attains",
+   "file": "src/geometry/CirclePolygonProcess.v",
+   "assumptions": "Closed under the global context",
+   "claim": "ни одна стадия не достигает верхней границы процесса (`poly_area_never_attains`)."
+  },
+  {
+   "line": 157,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Rq_fibre (RotationGroupsOverQ.v:859): forall p q : H, Hunit p -> Hunit q -> Meq (Rq p) (Rq q) -> Heq p q \\/ Heq p (Hneg q); обратно — Rq_neg (:824): Meq (Rq (Hneg q)) (Rq q). Отображение q ↦ Rq q — гомоморфизм в SO(3,ℚ) (Rq_SO3Q :805, Rq_mul :815). Closed under the global context. Над ℚ отображение — два к одному на свой образ: образ единичных рациональных кватернионов — не вся SO(3,ℚ) (quarter_turn_not_covered, :916); страница это называет (основной текст и сноска 5 главы 12.3).",
+   "theorem": "Rq_fibre",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "$SO(2,ℚ)$, рациональные кватернионы и двойное накрытие $SU(2)\\to SO(3)$, конечные подгруппы и кристаллографическое ограничение (порядки $1,2,3,4,6$)."
+  },
+  {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 01.12 (Часть XII, шаг 4, слово автора): сноска дополнена. Rq_mul (RotationGroupsOverQ.v:815): forall p q : H, Meq (Rq (Hmul p q)) (Mmul (Rq p) (Rq q)); Rq_one (:820): Meq (Rq Hone) Mid. Closed under the global context.",
+   "theorem": "Rq_mul",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "отображение единичных кватернионов в $SO(3,ℚ)$ — гомоморфизм с ядром $\\{1,-1\\}$ (`Rq_mul`, `Rq_kernel`, `geometry/RotationGroupsOverQ.v`)."
+  },
+  {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Rq_kernel (RotationGroupsOverQ.v:843): forall q : H, Hunit q -> Meq (Rq q) Mid -> Heq q Hone \\/ Heq q (Hneg Hone). Closed under the global context.",
+   "theorem": "Rq_kernel",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "отображение единичных кватернионов в $SO(3,ℚ)$ — гомоморфизм с ядром $\\{1,-1\\}$ (`Rq_mul`, `Rq_kernel`, `geometry/RotationGroupsOverQ.v`)."
+  },
+  {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context.",
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "порядок целочисленной матрицы $2\\times2$ — ровно $1,2,3,4$ или $6$, порядка $5$ нет (`integer_matrix_orders_exactly`, `no_integer_matrix_of_order_5`, `stdlib/CrystallographicOrders.v`);"
+  },
+  {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "integer_matrix_orders_exactly (stdlib/CrystallographicOrders.v:679): forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); no_integer_matrix_of_order_5 (:689): ~ (exists A : M2Z, M_order A 5) — файл Части XI. Closed under the global context.",
+   "theorem": "no_integer_matrix_of_order_5",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "assumptions": "Closed under the global context",
+   "claim": "порядок целочисленной матрицы $2\\times2$ — ровно $1,2,3,4$ или $6$, порядка $5$ нет (`integer_matrix_orders_exactly`, `no_integer_matrix_of_order_5`, `stdlib/CrystallographicOrders.v`);"
+  },
+  {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "theorem": "SO3Q_orders_exactly",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "то же для рациональных поворотов пространства — `SO3Q_orders_exactly`, `SO3Q_no_order_5`."
+  },
+  {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "SO3Q_orders_exactly (RotationGroupsOverQ.v:1150): forall n : nat, (exists A : M3, SO3Q A /\\ Morder A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6); SO3Q_order_is_trace_order (:1102): порядок поворота есть порядок его следа; SO3Q_no_order_5 (:1166): ~ (exists A : M3, SO3Q A /\\ Morder A 5). Closed under the global context.",
+   "theorem": "SO3Q_no_order_5",
+   "file": "src/geometry/RotationGroupsOverQ.v",
+   "assumptions": "Closed under the global context",
+   "claim": "то же для рациональных поворотов пространства — `SO3Q_orders_exactly`, `SO3Q_no_order_5`."
+  },
+  {
+   "line": 227,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "glen_ge (DiscreteGeodesicsGravity.v:124): forall (P : Type) (d : P -> P -> Q), (forall a, d a a == 0) -> (forall a b c, d a c <= d a b + d b c) -> forall (l : list P) (a : P), d a (gend a l) <= glen d a l. Длина прежнего файла — частный случай (plen_is_glen, :136); квадрат евклидова расстояния такой метрикой не является (d2sq_no_triangle, :149). Closed under the global context.",
+   "theorem": "glen_ge",
+   "file": "src/geometry/DiscreteGeodesicsGravity.v",
+   "assumptions": "Closed under the global context",
+   "claim": "`DiscreteGeodesic.v`: `plen_ge` — любой путь не короче прямого расстояния (в метрике $\\ell^1$ — сумме модулей разностей координат); для всякой рациональнозначной метрики с неравенством треугольника — `glen_ge` (`geometry/DiscreteGeodesicsGravity.v`)."
+  }
+ ]
+}

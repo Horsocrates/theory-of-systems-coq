@@ -2698,7 +2698,7 @@ function concatenateResources(...resources) {
   const result = resources.filter((r2) => r2 !== void 0).flat();
   return result.length === 0 ? void 0 : result;
 }
-var suppressedFolderPages = ["библиотека/направления/математика/том-математика"];
+var suppressedFolderPages = ["math/том-математика"];
 function pagesFromTrie(folder, showSubfolders) {
   return folder.children.map((node) => {
     const nodeData = node.data;

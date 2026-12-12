@@ -1,0 +1,114 @@
+{
+  "format": "section-menu/1",
+  "section": "theory-of-systems",
+  "source": "site/theory-of-systems/taxonomy.yaml + content/theory-of-systems (tools/math/branch.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "Теория Систем",
+    "en": "Theory of Systems"
+  },
+  "url": "/theory-of-systems",
+  "url_en": "/en/theory-of-systems",
+  "groups": [
+    {
+      "id": "overview",
+      "ru": "Обзор",
+      "en": "Overview",
+      "url": "/theory-of-systems",
+      "url_en": "/en/theory-of-systems",
+      "items": [
+        {
+          "ru": "Этимология",
+          "en": "Etymology",
+          "url": "/theory-of-systems#etimologiya",
+          "url_en": "/en/theory-of-systems#etymology",
+          "url_dev": "/theory-of-systems#этимология"
+        },
+        {
+          "ru": "Триада: Правила · Роли · Элементы",
+          "en": "The Triad: Rules · Roles · Elements",
+          "url": "/theory-of-systems#triada-pravila--roli--elementy",
+          "url_en": "/en/theory-of-systems#the-triad-rules--roles--elements",
+          "url_dev": "/theory-of-systems#триада-правила--роли--элементы"
+        },
+        {
+          "ru": "Порождающий порядок и теорема представления",
+          "en": "The Generating Order and the Representation Theorem",
+          "url": "/theory-of-systems#porozhdayuschiy-poryadok-i-teorema-predstavleniya",
+          "url_en": "/en/theory-of-systems#the-generating-order-and-the-representation-theorem",
+          "url_dev": "/theory-of-systems#порождающий-порядок-и-теорема-представления"
+        },
+        {
+          "ru": "Уровни и иерархия",
+          "en": "Levels and Hierarchy",
+          "url": "/theory-of-systems#urovni-i-ierarhiya",
+          "url_en": "/en/theory-of-systems#levels-and-hierarchy",
+          "url_dev": "/theory-of-systems#уровни-и-иерархия"
+        },
+        {
+          "ru": "Мягкая и жёсткая система",
+          "en": "Soft and Hard System",
+          "url": "/theory-of-systems#myagkaya-i-zhyostkaya-sistema",
+          "url_en": "/en/theory-of-systems#soft-and-hard-system",
+          "url_dev": "/theory-of-systems#мягкая-и-жёсткая-система"
+        },
+        {
+          "ru": "Конституция и тождество системы",
+          "en": "Constitution and the Identity of a System",
+          "url": "/theory-of-systems#konstitutsiya-i-tozhdestvo-sistemy",
+          "url_en": "/en/theory-of-systems#constitution-and-the-identity-of-a-system",
+          "url_dev": "/theory-of-systems#конституция-и-тождество-системы"
+        },
+        {
+          "ru": "Взаимодействие систем",
+          "en": "The Interaction of Systems",
+          "url": "/theory-of-systems#vzaimodeystvie-sistem",
+          "url_en": "/en/theory-of-systems#the-interaction-of-systems",
+          "url_dev": "/theory-of-systems#взаимодействие-систем"
+        },
+        {
+          "ru": "Система во времени: динамика",
+          "en": "A System in Time: Dynamics",
+          "url": "/theory-of-systems#sistema-vo-vremeni-dinamika",
+          "url_en": "/en/theory-of-systems#a-system-in-time-dynamics",
+          "url_dev": "/theory-of-systems#система-во-времени-динамика"
+        },
+        {
+          "ru": "Целое сверх частей: эмерджентность",
+          "en": "The Whole beyond the Parts: Emergence",
+          "url": "/theory-of-systems#tseloe-sverh-chastey-emerdzhentnost",
+          "url_en": "/en/theory-of-systems#the-whole-beyond-the-parts-emergence",
+          "url_dev": "/theory-of-systems#целое-сверх-частей-эмерджентность"
+        },
+        {
+          "ru": "Процессы и математика",
+          "en": "Processes and Mathematics",
+          "url": "/theory-of-systems#protsessy-i-matematika",
+          "url_en": "/en/theory-of-systems#processes-and-mathematics",
+          "url_dev": "/theory-of-systems#процессы-и-математика"
+        },
+        {
+          "ru": "Граница теории: роль-предел",
+          "en": "The Boundary of the Theory: The Role-Limit",
+          "url": "/theory-of-systems#granitsa-teorii-rol-predel",
+          "url_en": "/en/theory-of-systems#the-boundary-of-the-theory-the-role-limit",
+          "url_dev": "/theory-of-systems#граница-теории-роль-предел"
+        },
+        {
+          "ru": "Мосты к ветвям",
+          "en": "Bridges to the Branches",
+          "url": "/theory-of-systems#mosty-k-vetvyam",
+          "url_en": "/en/theory-of-systems#bridges-to-the-branches",
+          "url_dev": "/theory-of-systems#мосты-к-ветвям"
+        },
+        {
+          "ru": "Итог",
+          "en": "Summary",
+          "url": "/theory-of-systems#itog",
+          "url_en": "/en/theory-of-systems#summary",
+          "url_dev": "/theory-of-systems#итог"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 (** * GenerationsPositReduction.v — closing weakness #1 for "exactly 3 generations": the genuine
       COUNT (>=3 for CP) is free, and the "exactly" is reduced to ONE named posit (L4-minimality),
-      whose cost is now QUANTIFIED.
+      which is recorded in a ledger and shown to be needed.
 
     Companion to GaugePositReduction.v.  The Part-C audit found: GenerationsFromL4.v proves the
     LOWER bound >=3 (a genuine count: CP violation needs >=3 generations) but the UPPER bound
@@ -15,8 +15,8 @@
           achieving the qualitative feature (CP violation);
       (3) ★ "exactly 3" becomes a UNIQUENESS theorem (`generations_unique`): the minimum achieving CP
           is uniquely 3 — proved from the named L4-minimality posit, not asserted in a comment;
-      (4) ★ the posit COST is QUANTIFIED (`exactly_costs_one_more_posit`): "exactly 3" grounds on
-          exactly ONE more named posit (L4-minimality) than the bare count ">=3".
+      (4) the posit is RECORDED: a ledger written by hand, whose leaves `exactly_costs_one_more_posit`
+          counts (2 = 1 + 1); that the premise cannot be dropped: `minimality_premise_is_needed`.
 
     Net: ">=3 for CP" is genuine and free; "exactly 3" is the unique minimum-achieving-CP, riding on
     exactly one explicit named posit (L4-minimality) over the framework floor — counted, not hidden.
@@ -33,9 +33,9 @@
       Elements  : n_cp_phases/has_cp_violation; `generations_unique`; счёт постулата (+1).
     ДИАГНОСТИКА (P4): 4-е поколение НЕ запрещено счётом; «ровно» = только L4-минимальность (+набл.).
     Закрытие ≠ обнуление: нижняя граница бесплатна, «ровно» стоит ТОЧНО один названный постулат —
-    явный и сосчитанный. Квантифицируем цену постулата.
+    явный и записанный в ведомость. Что без него «ровно» не держится — minimality_premise_is_needed.
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -102,7 +102,7 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  The posit cost of "exactly", QUANTIFIED                                *)
+(*  The posit ledger of "exactly" (written by hand; its leaves counted)    *)
 (* ===================================================================== *)
 
 (* The bare count ">=3" grounds on the framework alone; "exactly 3" adds the L4-minimality posit. *)
@@ -118,8 +118,8 @@ Proof. reflexivity. Qed.
 Lemma exactly3_two_posits : n_posits exactly3_just = 2.
 Proof. reflexivity. Qed.
 
-(** ★ "exactly 3" costs EXACTLY one more named posit (L4-minimality) than the bare count ">=3".
-    The lower bound is free; the upper bound's posit cost is precisely one, now explicit and counted. *)
+(** ★ The ledger of "exactly 3" has one leaf more than the ledger of the bare count ">=3": both
+    trees are written by hand above, and the lemma counts their leaves (2 = 1 + 1). *)
 Lemma exactly_costs_one_more_posit :
   n_posits exactly3_just = S (n_posits count_just).
 Proof. reflexivity. Qed.
@@ -132,7 +132,7 @@ Proof. reflexivity. Qed.
       (count)     CP violation forces >= 3 generations — genuine, no posit (generations_lower_bound);
       (unique)    the minimum achieving CP is uniquely 3 — proved from L4-minimality (was a comment);
       (witness)   3 is the L4-minimal generation count;
-      (cost)      "exactly 3" costs exactly +1 named posit (L4-minimality) over the bare count.
+      (cost)      the hand-written ledger of "exactly 3" has one leaf more than that of the count.
     ">=3" is genuine and free; "exactly 3" rides on exactly one explicit, counted named posit. *)
 Theorem generations_posit_reduction :
   (forall n, has_cp_violation n = true -> 3 <= n)
@@ -145,3 +145,47 @@ Proof.
   split; [ exact three_is_L4_minimal | ].
   exact exactly_costs_one_more_posit.
 Qed.
+
+(* ===================================================================== *)
+(*  The premise of minimality cannot be dropped                          *)
+(* ===================================================================== *)
+
+Lemma cp_4_true : has_cp_violation 4 = true.
+Proof. reflexivity. Qed.
+
+(** (December 2026.)  With the premise the number is 3 (generations_unique); without it the
+    conclusion fails: four generations have CP violation too.  This is a statement about the
+    theorem itself, whereas the ledger above is a record written by hand. *)
+Theorem minimality_premise_is_needed :
+  (forall gen, L4_minimal_generations gen -> gen = 3) /\
+  ~ (forall gen, has_cp_violation gen = true -> gen = 3).
+Proof.
+  split.
+  - exact generations_unique.
+  - intro H. pose proof (H 4 cp_4_true) as H4. discriminate H4.
+Qed.
+
+(* ===================================================================== *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD                    *)
+(* ===================================================================== *)
+
+(** (The notes stand at the end so that the lines above keep their numbers.)
+
+    1. The statements of content: generations_lower_bound (CP violation needs at least 3
+       generations), generations_unique (the least number with CP violation is 3) and
+       three_is_L4_minimal (3 is that least number).  L4-minimality enters as a premise, defined
+       as the least element of a set (is_minimal, GaugePositReduction.v).  That the law L4 says
+       this is the reading of the header; no formula derives the premise from the law.
+
+    2. count_just and exactly3_just are two trees written by hand; count_one_posit,
+       exactly3_two_posits and exactly_costs_one_more_posit count their leaves (1, 2,
+       2 = 1 + 1).  No relation ties a tree to the statement it stands for, and framework_posit
+       and L4min_posit are one and the same term Posit.  So the ledger records the count of
+       premises; it does not prove it.
+
+    3. What is proved about the premise itself: minimality_premise_is_needed -- with it the
+       number is 3, without it the conclusion fails (cp_4_true).
+
+    4. The observed number of generations (LEP in the header) enters no formula.
+
+    PRICE: all 12 statements are closed (no axioms). *)

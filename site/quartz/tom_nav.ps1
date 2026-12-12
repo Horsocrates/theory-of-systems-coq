@@ -2,8 +2,8 @@
 # Idempotent. Run after tex2md/batch_tom (and together with tom_concepts.ps1).
 $ErrorActionPreference = "Stop"
 $enc = New-Object System.Text.UTF8Encoding($false)
-$tom = "C:\Users\abary\quartz-put-mudrosti\content\Библиотека\Направления\Математика\Том Математика"
-$linkRoot = "Библиотека/Направления/Математика/Том Математика"
+$tom = "C:\Users\abary\quartz-put-mudrosti\content\math\Том Математика"
+$linkRoot = "math/Том Математика"
 $romans = @('I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX')
 
 # ordered chapter list: intro, then parts 01..20 with chapters sorted by filename

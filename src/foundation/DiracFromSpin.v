@@ -2,7 +2,7 @@
     Elements: clifford_min_dim, sigma matrices (Pauli over Q), Klein-Gordon factorization
     Roles:    spin-1/2 → Clifford algebra → minimum spinor dimension
     Rules:    anticommutation {σ_i, σ_j} = 2δ_{ij}
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE ARGUMENT:

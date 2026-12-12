@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**10 files / 128 Qed.** Score distribution: s5=0 / s4=4 / s3=3 / s2=2 / s1=1 / s0=0
+**20 files / 308 Qed.** Score distribution: s5=0 / s4=4 / s3=6 / s2=6 / s1=4 / s0=0
 
 ---
 
@@ -167,11 +167,12 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.
 - **Role.** Vein B meta-artifact: the honest AC-price ledger for the whole set-theory cluster. Machine-checked. Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ имена результатов ResultName; цены AxiomPrice (PZero/PL3/PL3_L4/PBoundary). _Roles:_ цена аксиомы как роль-стоимость результата; граница AC как role-limit-порог. _Rules:_ price r = аксиоматическая стоимость; below_boundary отделяет доказанное от AC. _P4:_ результаты ниже границы AC = Element (доказуемы при L3/L4); полная AC = role-limit-порог; карта — машинно-проверенный честный реестр цены.
 - **Classical counterpart.** Reverse mathematics / the axiom-of-choice hierarchy is classical; NEW is a small AUDITED in-repo price table assigning each set-theoretic result its exact axiom cost (0 / L3 / L3+L4 / AC-boundary) and proving the proven results sit BELOW the AC boundary — vein B, the honesty ledger made machine-checked.
 - **Tags.** axiom-price, choice, no-AC, vein-B, audit, reverse-mathematics
+- **Notes.** 06.12.2026 (author's decision 106-a, after settheory/KruskalTheorem.v): the row RFullKruskal moved PHorizon -> PL3 (KruskalTheorem.kruskal_full rests on classic alone); new lemma full_kruskal_costs_classic; horizon_rows_exactly now says price r = PHorizon <-> r = RBorelDeterminacy (one row); proven_results_below_boundary lists three rows (RBorelDeterminacy, RPowerSetObject, RCompletedChoiceGraph). Qed 22, all closed under the global context. The file is imported by settheory/HigmanGeneralAlphabet.v only; it is rebuilt.
 
 **Lemmas (9):**
 
@@ -193,7 +194,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **`cantor_general_zero`** - Общий Кантор / счётность Q / трансфинитные уровни стоят 0 аксиом — Element-сторона. Локализует, что именно бесплатно, отделяя от L3/L4/AC-порога. _(0-axiom, price)_
 
 **Uniqueness - score 4 (synthesis+observation).** Машинно-проверенная аудированная КАРТА цены выбора: каждому set-результату назначена точная стоимость (0/L3/L3+L4/AC), доказано, что всё доказанное лежит ниже порога AC — реестр честности вены B.
-> _Caveat:_ Иерархия силы аксиом (обратная математика) известна; уникальность — в формализованном внутрирепозиторном реестре цены, не в новой метаматематике.
+> _Caveat:_ Иерархия силы аксиом (обратная математика) известна; уникальность — в формализованном внутрирепозиторном реестре цены, не в новой метаматематике. [04.12.2026, третья очередь: строка RHigmanGeneralAlphabet переведена из PHorizon в PZero (higman_general_alphabet_costs_nothing); непостроенных строк две (horizon_rows_exactly), не лежащих ниже границы — четыре (proven_results_below_boundary). Карточка составлена по виду файла на июнь 2026: ярусы и строки с тех пор менялись (см. шапку файла); счёт Qed приведён к файлу.]
 
 ---
 
@@ -276,11 +277,12 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Well-quasi-order of finite trees on structured subfamilies: depth-0, chains, monotone-growing, forks, depth-1 (grows with children count); the full Kruskal statement as a Prop, and L5_from_kruskal tying it to the L5 constitutive order.
 - **Role.** Kruskal at the structured/Element side. Builds on FiniteTreeEmbedding. Ties wqo to L5. Self-contained.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List; settheory.FiniteTreeEmbedding
 - **E/R/R.** _Elements:_ последовательности конечных деревьев f: nat→FTree; структурные подсемейства. _Roles:_ wqo как роль «нет бесконечной антицепи»; Kruskal как подъём на деревья. _Rules:_ depth0/chain/growing/fork/depth1 — структурные wqo; L5_from_kruskal связывает с L5. _P4:_ структурированные случаи разрешимы (Element); полный Kruskal — сильная теорема (role-limit), заявлена как Prop.
 - **Classical counterpart.** Kruskal's tree theorem (finite trees are well-quasi-ordered by embedding) is classical and proof-theoretically strong; NEW: only restricted/structured cases (depth-0, chains, growing, forks, depth-1) proven directly, with the full statement stated and tied to L5. 
 - **Tags.** kruskal, wqo, trees, L5, new-framing
+- **Notes.** 06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged.
 
 **Lemmas (9):**
 
@@ -372,4 +374,439 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 4 (synthesis+observation).** Структурные носители (nat, иерархия Level) вполне-упорядочиваемы БЕЗ выбора через внутреннюю глубину — вена B: вполне-упорядочение бесплатно, где структура его даёт; общая теорема (=AC) не заявлена.
 > _Caveat:_ Что nat вполне-упорядочен — тривиально; уникальность — в систематическом «структура вместо выбора» и явном отказе от general well-ordering (=AC), не в новой теореме.
+
+---
+
+## #1921 - `src/settheory/DicksonGeneral.v` - score 3 (new-framing)
+
+**Constructive general d-dimensional Dickson lemma, including its monomial form (0 axioms)**
+
+- **Topic.** Inductive Good histories and constructive Bar accessibility trees, finite height-bucket induction (bar_capped_prod), ascending-ceiling spine induction closing Bar(Good) under product with Nat.le, general d-dimensional Dickson lemma for all d : nat, list formulation, and Dickson lemma in monomial form.
+- **Role.** Upgrades HigmanLemma.dickson_pair from dimension 2 to ALL dimensions d : nat in Part X.6 (0 axioms), and provides the monomial WQO foundation for multivariate algebra in Part XI.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia PeanoNat; ToS: settheory.HigmanLemma
+- **E/R/R.** _Elements:_ обратные конечные префиксы истории xs : list A, кортежи ntuple d и списки показателей мономов. _Roles:_ Bar (Good R) [] как конечный конструктивный сертификат неизбежности хорошей пары; SpineOrdered как растущий потолок высот. _Rules:_ разбиение высот < S M на верхнюю корзину = M и < M; сброс ограниченного бара при каждом новом рекорде высоты n >= M. _P4:_ бесконечное «минимально-плохое» рассуждение от противного полностью заменено конечным индуктивным деревом останова Bar.
+- **Classical counterpart.** Dickson lemma (1913), including its monomial form (no infinite antichain of monomials under divisibility). Classical proofs use non-constructive infinite Ramsey theorem or Nash-Williams minimal bad sequences (Dependent Choice + Excluded Middle); HERE proved 100% constructively via inductive Bar trees for 0 axioms.
+- **Tags.** wqo, dickson, gordan, bar-induction, no-AC, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (30):**
+
+| name | kind | role |
+|---|---|---|
+| `Good` | Inductive | Inductive Good |
+| `Bar` | Inductive | Inductive Bar |
+| `subseq` | Inductive | Inductive subseq |
+| `subseq_in` | Lemma | Lemma subseq_in |
+| `good_subseq` | Lemma | Lemma good_subseq |
+| `good_mono` | Lemma | Lemma good_mono |
+| `good_map_lift` | Lemma | Lemma good_map_lift |
+| `rev_prefix` | Fixpoint | Fixpoint rev_prefix |
+| `in_rev_prefix` | Lemma | Lemma in_rev_prefix |
+| `good_rev_prefix_to_pair` | Lemma | Lemma good_rev_prefix_to_pair |
+| `bar_good_implies_wqo` | Theorem | конструктивный переход от индуктивного бара Bar (Good R) [] к секвенциальному is_wqo R |
+| `bar_good_unit` | Lemma | Lemma bar_good_unit |
+| `prod_nat_le` | Definition | Definition prod_nat_le |
+| `eq_snd_R` | Definition | Definition eq_snd_R |
+| `eq_snd_R_implies_prod` | Lemma | Lemma eq_snd_R_implies_prod |
+| `capped_good` | Definition | Definition capped_good |
+| `bar_capped_prod` | Lemma | индукция по конечным корзинам высот < M для пар (A * nat) |
+| `SpineOrdered` | Inductive | Inductive SpineOrdered |
+| `good_fst_spine_to_prod` | Lemma | Lemma good_fst_spine_to_prod |
+| `bar_good_prod_nat` | Theorem | ★ замкнутость конструктивного бара Bar (Good R) [] относительно произведения с Nat.le (0 аксиом) |
+| `ntuple` | Fixpoint | Fixpoint ntuple |
+| `ntuple_le` | Fixpoint | Fixpoint ntuple_le |
+| `bar_good_ntuple` | Lemma | Lemma bar_good_ntuple |
+| `dickson_general_d` | Theorem | ★ общая d-мерная лемма Диксона для ВСЕХ размерностей d : nat (0 аксиом) |
+| `vec_coord_le` | Fixpoint | Fixpoint vec_coord_le |
+| `list_to_ntuple` | Fixpoint | Fixpoint list_to_ntuple |
+| `list_to_ntuple_le_iff` | Lemma | Lemma list_to_ntuple_le_iff |
+| `dickson_list_d` | Theorem | координатная формулировка леммы Диксона для последовательностей списков длины d |
+| `monomial_divides` | Definition | Definition monomial_divides |
+| `dickson_no_infinite_monomial_antichain` | Corollary | ★ лемма Диксона в мономиальной форме: нет бесконечной последовательности попарно неделимых одночленов от d переменных |
+
+**Key lemmas (deep):**
+
+- **`bar_good_prod_nat`** - Сердце конструктивного доказательства без теоремы Рамсея: внешняя структурная индукция по Bar (Good R) копит монотонно неубывающий по второй координате хребет SpineOrdered, а внутренняя индукция по ограниченному бару перехватывает все падения ниже потолка M. _(bar-induction, wqo-product, constructive, 0-axioms)_
+- **`dickson_general_d`** - Итерацией bar_good_prod_nat от базы unit даёт is_wqo (ntuple_le d) сразу для всех d : nat за 0 аксиом, закрывая разрыв между парами в HigmanLemma.v и многомерным случаем. _(dickson, wqo, all-dimensions, flagship)_
+
+**Uniqueness - score 3 (new-framing).** Полная d-мерная лемма Диксона, в том числе в мономиальной форме, за 0 аксиом через компактную двухуровневую индукцию по ограниченным барам и растущему потолку без леммы Рамсея и без аксиомы выбора.
+> _Caveat:_ Конструктивные bar-доказательства леммы Диксона известны в литературе по теории типов (Fridlender, Coquand); вклад — короткая самодостаточная формализация в связке с HigmanLemma.v корпуса ToS. [Сверка с литературой 04.12.2026, список 27: Л3 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).] [04.12.2026, пятая очередь: по слову автора оценка снижена с 4 до 3 — по сверке (Л3, исход А) то же утверждение в той же bar-форме уже записано в Coq (coq-community/buchberger, Dickson.v); следствие gordan_no_infinite_monomial_antichain переименовано в dickson_no_infinite_monomial_antichain: это лемма Диксона в мономиальной форме, леммой Гордана называют иное утверждение.] [04.12.2026, шестая очередь: по слову автора в заголовке, теме, роли и утверждении карточки слова о Гордане заменены словами «лемма Диксона в мономиальной форме».]
+
+---
+
+## #1932 - `src/settheory/HigmanGeneralAlphabet.v` - score 3 (new-framing)
+
+**Constructive Higman's Lemma for arbitrary finite alphabets, Haines's theorem, multi-channel words, and hybrid Higman-Dickson WQO (closes ChoicePriceMap.RHigmanGeneralAlphabet)**
+
+- **Topic.** Algebra of inductive Bar (Good R) WQOs, MultiBar Cartesian slot accessibility, Coquand-Fridlender head-stripping relation T_strip, three-level nested structural induction proving Higman WQO for all finite alphabets (bool, Fin k, enumerated A, bounded nat words), Haines subword antichain theorem, two-channel word products, and Ramsey-free hybrid Higman-Dickson WQO on Sigma^* x N^d.
+- **Role.** Closes former PHorizon row RHigmanGeneralAlphabet ('Higman's lemma for an alphabet of two or more letters') of ChoicePriceMap.v and Chapter X.6 on the PZero (0 axioms) tier.
+- **Counts.** Qed 58 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia Bool PeanoNat; ToS: settheory.HigmanLemma settheory.DicksonGeneral settheory.ChoicePriceMap
+- **E/R/R.** _Elements:_ Finite alphabets (A, A_eq_dec, alphabet), canonical finite types Fin k, words list A, stripped tail slots list (list A), and hybrid configurations list A * ntuple d. _Roles:_ Good R xs as finite increasing-pair witness; Bar (Good R) [] and MultiBar as constructive termination certificates; T_strip a zs ws as head-stripping correspondence. _Rules:_ Three-level nested structural induction (missing-letter bound m -> MultiBar over active slots -> word induction on w) plus Ramsey-free pullback/product composition with DicksonGeneral.bar_good_prod_nat. _P4:_ 
+- **Classical counterpart.** Higman's Lemma (1952) for arbitrary finite alphabets, Haines's finite-basis theorem for subword-closed languages (1969), and Cartesian products of word WQOs with Dickson's N^d (Abdulla-Jonsson lossy channel x Petri counter configuration WQO). Classical ZFC proofs rely on Nash-Williams's minimal bad sequence argument (Dependent Choice + Excluded Middle) and infinite Ramsey's theorem; HERE proved for 0 axioms (Closed under the global context) via Coquand-Fridlender's stripping relation T_strip, multi-slot Bar accessibility MultiBar, unique-delimiter channel encoding, and DicksonGeneral's ascending-ceiling product.
+- **Tags.** set-theory-without-choice, higman-lemma, wqo, haines-theorem, lossy-channel-systems, dickson-lemma, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis. Поправка 06.12.2026 (аудит foundation, шаг 5, слово автора 110-а): в шапке раздел NOT claimed приведён к карте цен — полная теорема Крускала не заявлена БЕЗ АКСИОМ; на одной classic она доказана в settheory/KruskalTheorem.v (kruskal_full), строка RFullKruskal — PL3. Только комментарий; 58 Qed.
+
+**Lemmas (73):**
+
+| name | kind | role |
+|---|---|---|
+| `bar_good_empty` | Lemma | конструктивный бар пустого типа Empty_set |
+| `wqo_empty` | Theorem | wqo пустого типа Empty_set |
+| `bar_good_mono_rel` | Lemma | монотонность Bar (Good R) относительно расширения отношения R -> S |
+| `bar_good_pullback` | Lemma | перенос Bar (Good RA) вдоль отражающего порядок отображения f : B -> A |
+| `wqo_retraction` | Theorem | замкнутость is_wqo относительно отражающих порядок отображений |
+| `sum_le` | Definition | Definition sum_le |
+| `bar_good_sum` | Theorem | ★ замкнутость Bar (Good R) [] относительно дизъюнктной суммы A + B без леммы Рамсея |
+| `wqo_sum` | Corollary | замкнутость wqo относительно дизъюнктной суммы A + B |
+| `option_le` | Definition | Definition option_le |
+| `bar_good_option` | Theorem | замкнутость Bar (Good R) [] относительно option A |
+| `list_remove` | Fixpoint | Fixpoint list_remove |
+| `list_remove_length_le` | Lemma | Lemma list_remove_length_le |
+| `remove_in_length_lt` | Lemma | Lemma remove_in_length_lt |
+| `in_list_remove` | Lemma | Lemma in_list_remove |
+| `bar_good_finite_eq` | Theorem | конструктивный принцип Дирихле Bar (Good (@eq A)) [] на любом конечном перечислимом типе |
+| `wqo_finite_eq` | Corollary | wqo дискретного равенства на любом конечном перечислимом типе |
+| `bar_good_cons` | Lemma | ★ трёхстрочная нерекурсивная монотонность Bar (Good R) zs -> Bar (Good R) (x :: zs) |
+| `step_one_slot` | Inductive | Inductive step_one_slot |
+| `MultiBar` | Inductive | индуктивная декартова доступность по списку активных буквенных корзин |
+| `mb_nil` | Lemma | Lemma mb_nil |
+| `mb_cons` | Lemma | ★ двойная структурная индукция, замыкающая MultiBar под добавлением новой корзины |
+| `forall_bar_to_multibar` | Theorem | переход Forall (Bar P) slots -> MultiBar P slots |
+| `step_one_slot_preserves_forall_bar` | Lemma | Lemma step_one_slot_preserves_forall_bar |
+| `list_le_refl` | Lemma | Lemma list_le_refl |
+| `list_le_mono` | Lemma | Lemma list_le_mono |
+| `list_le_trans` | Lemma | Lemma list_le_trans |
+| `list_le_eq_iff_subseq` | Theorem | точное совпадение list_le (@eq A) и разреженного вложения подслов subseq |
+| `T_strip` | Inductive | трёхконструкторное отношение отщепления головной буквы Кокана–Фридлендера |
+| `T_strip_in_lift` | Lemma | Lemma T_strip_in_lift |
+| `T_strip_good_lift` | Lemma | конструктивный подъём хорошей пары из отщеплённых хвостов zs в полную историю слов ws |
+| `forall2_TS_skip` | Lemma | Lemma forall2_TS_skip |
+| `step_active_slot` | Lemma | Lemma step_active_slot |
+| `bar_good_nil_word` | Lemma | Lemma bar_good_nil_word |
+| `exists_good_slots_to_ws` | Lemma | Lemma exists_good_slots_to_ws |
+| `all_active_bar` | Lemma | Lemma all_active_bar |
+| `partial_active_bar` | Lemma | ★★ трёхслойная вложенная структурная индукция (число неактивированных букв -> MultiBar -> слово w) |
+| `bar_good_higman_finite` | Theorem | ★★★ индуктивный бар Хигмана Bar (Good (list_le (@eq A))) [] для любого конечного алфавита |
+| `higman_general_alphabet` | Theorem | ★★★ общая конструктивная лемма Хигмана для любого конечного алфавита произвольного размера (0 аксиом) |
+| `bar_good_higman_finite_refl` | Theorem | индуктивный бар Хигмана для любого рефлексивного отношения R на конечном алфавите |
+| `higman_finite_refl_wqo` | Corollary | лемма Хигмана для любого рефлексивного отношения R на конечном алфавите |
+| `higman_bool_eq` | Theorem | лемма Хигмана для двухбуквенного алфавита bool |
+| `higman_bool_implb` | Corollary | лемма Хигмана для bool с порядком импликации false <= true |
+| `Fin` | Fixpoint | канонический k-элементный тип Fin k для всех k : nat (через Empty_set и option, 0 Defined) |
+| `fin_eq_dec` | Lemma | Lemma fin_eq_dec |
+| `all_fin` | Fixpoint | Fixpoint all_fin |
+| `all_fin_length` | Lemma | Lemma all_fin_length |
+| `in_all_fin` | Lemma | Lemma in_all_fin |
+| `bar_good_higman_fin_k` | Theorem | индуктивный бар Хигмана для канонического k-буквенного алфавита Fin k |
+| `higman_fin_k` | Theorem | ★★ лемма Хигмана для канонического k-буквенного алфавита Fin k при всех k : nat |
+| `nat_to_fin_S` | Fixpoint | Fixpoint nat_to_fin_S |
+| `nat_to_fin_S_inj_bounded` | Lemma | Lemma nat_to_fin_S_inj_bounded |
+| `list_le_map_inj_on` | Lemma | Lemma list_le_map_inj_on |
+| `higman_bounded_nat_words` | Theorem | лемма Хигмана для последовательностей слов в list nat с буквами < K |
+| `is_subword_antichain` | Definition | Definition is_subword_antichain |
+| `haines_no_infinite_antichain` | Theorem | ★ теорема Хейнса (1969): отсутствие бесконечной антицепи подслов над конечным алфавитом |
+| `in_subword_upward_closure` | Definition | Definition in_subword_upward_closure |
+| `upward_closure_redundant_step` | Theorem | конечная избыточность любой последовательности образующих вверх-замкнутого языка |
+| `prod_le` | Definition | Definition prod_le |
+| `subseq_sep_split` | Lemma | лемма расщепления подслов по уникальному разделителю sep |
+| `subseq_map_inj_reflect` | Lemma | Lemma subseq_map_inj_reflect |
+| `bar_good_higman_pair` | Theorem | ★ индуктивный бар декартова произведения двух словесных каналов list A * list B без Рамсея |
+| `higman_two_channel_wqo` | Corollary | двухканальный словесный wqo над конечными алфавитами A и B |
+| `iter_prod_nat` | Fixpoint | Fixpoint iter_prod_nat |
+| `iter_prod_nat_le` | Fixpoint | Fixpoint iter_prod_nat_le |
+| `bar_good_iter_prod_nat` | Lemma | Lemma bar_good_iter_prod_nat |
+| `pair_ntuple_to_iter` | Fixpoint | Fixpoint pair_ntuple_to_iter |
+| `pair_ntuple_to_iter_reflect` | Lemma | Lemma pair_ntuple_to_iter_reflect |
+| `bar_good_prod_ntuple` | Theorem | замыкание любого конструктивного Bar-WQO под умножением на (ntuple d, ntuple_le d) |
+| `bar_good_higman_dickson` | Theorem | ★★★ гибридный индуктивный бар Хигмана–Диксона на Sigma^* x N^d без Рамсея |
+| `higman_dickson_hybrid_wqo` | Theorem | ★★★ гибридная теорема Хигмана–Диксона is_wqo (prod_le (list_le eq) (ntuple_le d)) (0 аксиом) |
+| `higman_dickson_words_and_vectors` | Theorem | явная списково-векторная форма гибридного wqo слов и d-мерных счётчиков |
+| `higman_two_channel_dickson_wqo` | Corollary | гибридный wqo двухканальной ненадёжной системы с d-мерными счётчиками Петри |
+| `higman_horizon_resolved` | Theorem | ★ сводный сертификат закрытия позиции горизонта ChoicePriceMap.RHigmanGeneralAlphabet (0 аксиом) |
+
+**Key lemmas (deep):**
+
+- **`higman_general_alphabet`** - Закрывает открытую позицию PHorizon (RHigmanGeneralAlphabet) в ChoicePriceMap.v: доказывает is_wqo (list_le (@eq A)) для любого конечного перечислимого алфавита произвольного размера k >= 0 (и для всех канонических Fin k в higman_fin_k) за 0 аксиом через тройную структурную индукцию partial_active_bar без минимально-плохих последовательностей Нэша-Уильямса. _(higman-lemma, wqo, constructive-bar, choice-free, 0-axioms)_
+- **`T_strip_good_lift`** - Ключевой индуктивный инвариант отщепления головной буквы Кокана–Фридлендера: любая хорошая пара в истории хвостов zs слов, начинавшихся на букву a, конструктивно поднимается до хорошей пары подслов в исходной истории ws. _(coquand-fridlender, head-stripping, subword-embedding, 0-axioms)_
+- **`bar_good_higman_pair`** - Безрамсеевское декартово произведение двух словесных пространств list A * list B: кодировка u # v с единственным разделителем # = inr tt и лемма расщепления subseq_sep_split переносят индуктивный бар с одного расширенного конечного алфавита (A + B) + unit сразу на пару каналов. _(lossy-channel-systems, product-wqo, ramsey-free, 0-axioms)_
+- **`higman_dickson_hybrid_wqo`** - Поскольку для слов доказан именно индуктивный сертификат Bar (Good (list_le eq)) [] (bar_good_higman_finite), d-кратная подача его в DicksonGeneral.bar_good_prod_nat даёт за 0 аксиом и без теоремы Рамсея WQO на пространстве конфигураций Sigma^* x N^d ненадёжных каналов с d-мерными счётчиками Петри. _(higman-dickson, petri-nets, lossy-channels, wqo, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Полное 0-аксиомное закрытие бывшей позиции горизонта RHigmanGeneralAlphabet Части X: конструктивная лемма Хигмана для любого конечного алфавита и всех Fin k (0 Defined), теорема Хейнса, двухканальное произведение слов и безрамсеевский гибрид Хигмана–Диксона Sigma^* x N^d.
+> _Caveat:_ Конструктивное доказательство леммы Хигмана через индуктивные бары восходит к Мурти и Кокану–Фридлендеру (1994); вклад — самодостаточная безаксиомная формализация без конвойного зависимого паттерн-матчинга с прямым сцеплением с d-мерным баром Диксона и реестром ChoicePriceMap.v. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: лемма Хигмана для конечного алфавита — классика, её конструктивные доказательства и машинные записи известны (Кокан — Фридлендер и др.; сведения о литературе — по памяти, стоят в списке проверки); вклад — самодостаточная запись без аксиом внутри корпуса и сцепление с баром Диксона. Строка реестра ChoicePriceMap.RHigmanGeneralAlphabet = PHorizon после этого модуля устарела; правка существующего файла — за словом автора.] [04.12.2026, третья очередь: по слову автора реестр ChoicePriceMap.v обновлён — price RHigmanGeneralAlphabet = PZero; higman_horizon_resolved утверждает новую строку; пакет P2.3d применён к страницам X.5 и X.6.] [Сверка с литературой 04.12.2026, список 27: Л2 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).] [04.12.2026, пятая очередь: по слову автора оценка снижена с 4 до 3 — по сверке (Л2, исход А) лемма Хигмана уже записана машинно в других системах; вклад — самодостаточная запись внутри корпуса и сцепление с баром Диксона.]
+
+---
+
+## #2145 - `src/settheory/ListModes.v` - score 1 (exposition)
+
+**Finite Lists Viewed in Multiset and Set Modes: What Each Step Forgets**
+
+- **Topic.** Defines multiset multiplicity (count_occ) and set support (In) on finite lists with decidable equality, proving same_multiset <-> Permutation, support <-> mult > 0, same_multiset -> same_set, and existence of NoDup representatives via nodup. Shows on nat examples that multiset functions ignore order and set functions ignore multiplicity.
+- **Role.** Standalone pedagogical file in settheory illustrating the list -> multiset -> set forgetful chain via Stdlib.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Lists.List, Sorting.Permutation, Arith.PeanoNat, micromega.Lia
+- **E/R/R.** _Elements:_ Finite lists l : list A over A with decidable equality eq_dec. _Roles:_ List position (order) and occurrence count mult l x selectively kept or ignored. _Rules:_ Multiset mode equates lists up to Permutation; set mode keeps only positive-count membership In. _P4:_ Uses only finite lists and decidable equality without infinite sets or quotient types.
+- **Classical counterpart.** Quotient chain FinSeq(A) -> Bag(A) -> FinSet(A); here expressed on finite lists with decidable equality via count_occ, Permutation, and In.
+- **Tags.** set-theory, finite-lists, multisets, exposition, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `mult` | Definition | кратность элемента в списке через count_occ |
+| `support` | Definition | носитель списка как предикат принадлежности In |
+| `same_multiset` | Definition | совпадение кратностей всех элементов двух списков |
+| `same_set` | Definition | совпадение носителей двух списков |
+| `first_step_forgets_exactly_order` | Theorem | равносильность same_multiset и перестановочности Permutation |
+| `support_from_mult` | Theorem | принадлежность носителю тогда и только тогда, когда кратность положительна |
+| `second_step_well_defined` | Theorem | следование равенства множеств same_set из равенства мультимножеств |
+| `set_ignores_order` | Corollary | сохранение носителя same_set при перестановке списка |
+| `set_ignores_multiplicity` | Lemma | сохранение носителя same_set при дублировании головы списка |
+| `set_has_duplicate_free_list` | Theorem | существование списка без повторов NoDup с тем же носителем |
+| `order_is_forgotten` | Theorem | неравенство [1;2;3] и [3;2;1] при совпадении их мультимножеств |
+| `multiplicity_is_forgotten` | Theorem | равенство носителей [1;1;2;3] и [1;2;3] при различии мультимножеств |
+| `set_mode_cannot_see_multiplicity` | Theorem | равенство g [1;1] = g [1] для любой функции, уважающей same_set |
+| `multiset_mode_cannot_see_order` | Theorem | равенство g [1;2] = g [2;1] для любой функции, уважающей same_multiset |
+
+**Key lemmas (deep):**
+
+- **`first_step_forgets_exactly_order`** - При наличии разрешимого равенства eq_dec на A доказывает same_multiset l1 l2 <-> Permutation l1 l2 прямой ссылкой на Permutation_count_occ. _(multiset, permutation, 0-axioms)_
+- **`set_has_duplicate_free_list`** - При разрешимом равенстве eq_dec для каждого списка l предъявляет nodup eq_dec l со свойствами NoDup и same_set l l'. _(finite-sets, nodup, 0-axioms)_
+- **`set_mode_cannot_see_multiplicity`** - Для любой функции g : list nat -> B, инвариантной относительно same_set nat, выводит g [1; 1] = g [1]. _(information-loss, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Наглядная 10-леммовая упаковка цепочки забывания «список -> мультимножество -> множество» поверх готовых лемм Stdlib.
+> _Caveat:_ Все содержательные шаги прямо делегированы Permutation_count_occ, count_occ_In и nodup_In; остальные файлы settheory от этого модуля не зависят.
+
+---
+
+## #2146 - `src/settheory/ZermeloDeterminacy.v` - score 2 (methods)
+
+**Zermelo Determinacy for Finite-Horizon Games over Nat via Classic and L4_witness**
+
+- **Topic.** Defines backward-induction forcing WinI W r h for K-round games with nat moves and arbitrary payoff W : GameState -> Prop from BorelDeterminacy.v. Using Classical_Prop.classic and ToS_Axioms.L4_witness to build strategy functions sI_win and sII_spoil, proves invariant preservation and full determinacy zermelo_determinacy : forall W K, determined W K.
+- **Role.** Upgrades BorelDeterminacy.weak_determinacy from excluded middle on Player I winning to actual strategy construction for finite-horizon games with infinite move branching.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Lists.List, micromega.Lia, Bool, Arith.PeanoNat; ToS: ToS_Axioms, settheory.BorelDeterminacy
+- **E/R/R.** _Elements:_ Histories h : GameState (lists of nat), horizon K : nat, and payoff W : GameState -> Prop. _Roles:_ Forcing predicate WinI W r h and strategy functions sI_win / sII_spoil. _Rules:_ Excluded middle splits on WinI W K []; L4_witness picks at each history a move keeping WinI or ~ WinI. _P4:_ Exhibits the constructivity boundary: finite horizon K with infinite branching nat and undecidable W requires classic + L4_witness.
+- **Classical counterpart.** Zermelo's determinacy theorem for finite-horizon games of perfect information over countably infinite branching nat, proved via backward induction and choice.
+- **Tags.** set-theory, game-theory, zermelo-determinacy, classic, L4_witness
+- **Notes.** Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 10 объявлений 2 Closed under the global context; опираются на аксиомы (8): choose_ex, pick, pick_spec, sI_win, sII_spoil, winI_invariant, notwinI_invariant, zermelo_determinacy. Формулировка «no axioms of its own» в STATUS означает лишь отсутствие локальных объявлений Axiom; строки 17–18 шапки прямо указывают зависимость от Classical_Prop.classic и ToS_Axioms.L4_witness. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `WinI` | Fixpoint | рекурсивный предикат способности первого игрока форсировать W за r раундов из позиции h |
+| `choose_ex` | Lemma | существование условного свидетеля для предиката на nat по закону исключённого третьего |
+| `pick` | Definition | выбор натурального хода по предикату через L4_witness и choose_ex |
+| `pick_spec` | Lemma | выполнение предиката Q на выбранном ходе pick Q при непустоте Q |
+| `sI_win` | Definition | выигрывающая стратегия первого игрока, сохраняющая инвариант WinI |
+| `sII_spoil` | Definition | блокирующая стратегия второго игрока, сохраняющая отрицание WinI |
+| `play_step` | Lemma | одношаговое продолжение партии play очередным ходом активного игрока |
+| `winI_invariant` | Lemma | сохранение WinI вдоль первых k раундов при игре по стратегии sI_win |
+| `notwinI_invariant` | Lemma | сохранение ~ WinI вдоль первых k раундов при игре по стратегии sII_spoil |
+| `zermelo_determinacy` | Theorem | детерминированность всякой игры конечной длины K с произвольным предикатом W |
+
+**Key lemmas (deep):**
+
+- **`pick_spec`** - Для Q : nat -> Prop при посылке (exists m, Q m) доказывает Q (pick Q), опираясь на Classical_Prop.classic и ToS_Axioms.L4_witness. _(choice-operator, classic, L4_witness)_
+- **`notwinI_invariant`** - Для любых W, K, sI и k <= K из посылки ~ WinI W K [] выводит ~ WinI W (K - k) (play sI (sII_spoil W K) k) через классическое отрицание всеобщности. _(backward-induction, classic, L4_witness)_
+- **`zermelo_determinacy`** - Для произвольных W : GameState -> Prop и длины K : nat без дополнительных посылок доказывает determined W K с использованием classic и L4_witness. _(zermelo-determinacy, classic, L4_witness)_
+
+**Uniqueness - score 2 (methods).** Лаконичное доказательство теоремы Цермело для игр конечной длины со счётным ветвлением ходов nat и произвольным W, фиксирующее точную аксиоматическую разницу с конечными деревьями из FiniteGameDeterminacy.v.
+> _Caveat:_ 8 из 10 деклараций зависят от аксиом: choose_ex использует Classical_Prop.classic, а pick, pick_spec, sI_win, sII_spoil, winI_invariant, notwinI_invariant и zermelo_determinacy используют одновременно Classical_Prop.classic и ToS_Axioms.L4_witness (свободны от аксиом только WinI и play_step).
+
+---
+
+## #2179 - `src/settheory/MinimalBadRule.v` - score 2 (methods)
+
+**A history kept as a rule; the minimal bad history without choice**
+
+- **Topic.** Histories given by total single-valued relations (rseq, is_rseq); a single-valued step rule unfolds into one process (Start, run); the minimal bad history over a type with one fixed order (an injective code into nat); the minimal-bad-history lemma: the proper parts of its elements are well-quasi-ordered (parts_rwqo).
+- **Role.** First brick of the line "Kruskal's theorem with L5 in place of choice" (target: kruskal_full_statement, settheory/KruskalFull.v). A generic engine; not yet used by other files.
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms
+- **E/R/R.** _Elements:_ конечные начала истории (списки); элементы типа с одним закреплённым порядком (вложение в nat). _Roles:_ история как роль-предел: правило «стадия — элемент», всюду определённое и однозначное; функция nat -> A не образуется; «плохая» история и «наименьшая плохая» история. _Rules:_ однозначное правило шага разворачивается в один процесс: начала существуют, единственны, вложены; L5 (закреплённый порядок) делает шаг наименьшей плохой истории однозначным без аксиом; существование шага — L3 (classic). _P4:_ наименьшая плохая история нигде не берётся готовой функцией — только конечные начала; цена — classic на вопросе о всём развёртывании («продолжается ли начало историей без пары»); L4_witness и принципы выбора не участвуют.
+- **Classical counterpart.** Nash-Williams' minimal bad sequence argument, the core of the classical proofs of Higman's lemma and of Kruskal's tree theorem; classically the sequence is formed by dependent choice.
+- **Tags.** set-theory, wqo, minimal-bad-sequence, kruskal, L5, classic
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а: общая теорема Крускала отдельной линией). По Print Assumptions из 24 утверждений 17 Closed under the global context; на Classical_Prop.classic стоят 7: least_nat, mstep_tot, min_step_tot, min_bad_is_rseq, min_bad_is_bad, min_bad_stage, parts_rwqo. ToS_Axioms.L4_witness не используется.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `least_nat` | Lemma | принцип наименьшего числа (classic) |
+| `rseq/is_rseq/of_fun/of_fun_is_rseq/rgood/rwqo/rwqo_functions` | Definition/Lemma | история как правило; пара; хороший порядок для таких историй; переход к функциям |
+| `splice/splice_is_rseq/splice_starts_snoc` | Definition/Lemma | конечное начало, продолженное хвостом другой истории |
+| `Start/start_snoc_inv/start_unique/start_exists/run/run_is_rseq/start_nth_run/run_in_start` | Inductive/Lemma | однозначное правило шага разворачивается в один процесс |
+| `in_dom/starts/extendable/extendable_nil/mstep/mstep_fun/extendable_next/mstep_tot/start_extendable/min_step_fun/min_step_tot` | Definition/Lemma | шаг наименьшей плохой истории: однозначность (L5) и существование (L3) |
+| `min_bad/min_bad_is_rseq/min_bad_in_dom/min_bad_is_bad/min_bad_minimal/min_bad_stage` | Definition/Theorem | наименьшая плохая история: история, плохая, каждая стадия наименьшая |
+| `part/parts_rwqo` | Definition/Theorem | лемма о наименьшей плохой истории: части её элементов хорошо упорядочены |
+
+**Key lemmas (deep):**
+
+- **`mstep_fun`** - Шаг наименьшей плохой истории однозначен: два наименьших по закреплённому порядку элемента совпадают (вложение code). Без аксиом. Это место, где в классическом доводе стоит выбор. _(L5, no-choice)_
+- **`min_bad_is_rseq`** - При наличии плохой истории наименьшая плохая история — всюду определённое однозначное правило. На одной classic: существование шага — ответ на вопрос о всём развёртывании. Функция nat -> A не образуется, L4_witness не участвует. _(classic, role-limit)_
+- **`parts_rwqo`** - Лемма о наименьшей плохой истории в общем виде: если «часть» идёт раньше в закреплённом порядке и отношение к части даёт отношение к целому, то всякая история из частей элементов наименьшей плохой истории имеет пару. Довод: начало до наименьшей стадии, продолженное историей частей, было бы плохой историей с меньшим элементом. На одной classic. _(minimal-bad-sequence, wqo, classic)_
+
+**Uniqueness - score 2 (methods).** Довод наименьшей плохой последовательности записан без выбора: порядок на типе закреплён, шаг однозначен без аксиом, история держится отношением над конечными началами; цена по компилятору — одна classic (17 утверждений из 24 замкнуты, 7 на classic).
+> _Caveat:_ Сам довод (Нэш-Уильямс) известен; известно и то, что лемма Хигмана и теорема Крускала доказуемы в системах без выбора. Здесь — запись довода в строе ToS и его цена по Print Assumptions. Теорема Крускала этим файлом ещё не доказана.
+
+---
+
+## #2180 - `src/settheory/WordFixedOrder.v` - score 1 (infrastructure)
+
+**One fixed order on words: an injective code into nat**
+
+- **Topic.** The pairing 2^a * (2b+1) is injective and exceeds both components; the code of a word (lcode) is injective when the code of letters is; the tail and every letter of a word come earlier than the word.
+- **Role.** Second brick of the line "Kruskal's theorem with L5 in place of choice": supplies, for words, the fixed order that settheory/MinimalBadRule.v asks for. Used by TreeEmbedOrder.v, HigmanRule.v, KruskalTheorem.v.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List
+- **E/R/R.** _Elements:_ числа вида 2^a (2b+1); слова (списки) над алфавитом с кодом. _Roles:_ код слова — его место в одном закреплённом порядке (L5); хвост и буква слова — его собственные части. _Rules:_ спаривание взаимно однозначно и больше обеих компонент; отсюда код слова взаимно однозначен, хвост и всякая буква идут раньше слова. _P4:_ порядок задан вычислимым правилом на конечных объектах; ничего не выбирается.
+- **Classical counterpart.** Goedel-style coding of finite sequences by the pairing (a, b) -> 2^a (2b+1).
+- **Tags.** set-theory, coding, L5, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions все 10 утверждений Closed under the global context.
+
+**Lemmas (2):**
+
+| name | kind | role |
+|---|---|---|
+| `pow2_pair_inj/pow2_pos/pow2_pair_gt_left/pow2_pair_gt_right` | Lemma | спаривание: взаимная однозначность и оценки снизу |
+| `lcode/lcode_cons/lcode_cons_pos/lcode_tail_lt/lcode_elem_lt/lcode_inj_on/lcode_inj` | Fixpoint/Lemma | код слова: взаимная однозначность; хвост и буква раньше слова |
+
+**Key lemmas (deep):**
+
+- **`lcode_inj_on`** - Код слова взаимно однозначен, насколько взаимно однозначен код его букв (посылка — только о буквах самого слова). В этой форме лемма годится для вложенного кода деревьев. _(L5, coding)_
+
+**Uniqueness - score 1 (infrastructure).** Закреплённый порядок на словах — вложение в nat; все 10 утверждений замкнуты.
+> _Caveat:_ Стандартное кодирование конечных последовательностей.
+
+---
+
+## #2181 - `src/settheory/TreeEmbedOrder.v` - score 1 (infrastructure)
+
+**One fixed order on finite trees; the embedding is transitive**
+
+- **Topic.** Induction over a tree through the list of its children; the code of a tree (tree_code) is injective and a child comes earlier than its node; inversion of tree_embed and list_embed; transitivity of both by mutual induction; embedding into a child gives embedding into the node.
+- **Role.** Second brick of the line "Kruskal's theorem with L5 in place of choice": supplies, for trees, the fixed order, the proper part and the transitivity. Used by KruskalTheorem.v.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; settheory.FiniteTreeEmbedding; settheory.WordFixedOrder
+- **E/R/R.** _Elements:_ конечные деревья FTree; их коды в nat. _Roles:_ код дерева — его место в одном закреплённом порядке (L5); ребёнок узла — собственная часть; вложение — «прежняя структура сохранена в позднейшей». _Rules:_ код взаимно однозначен, ребёнок идёт раньше узла; вложение транзитивно; вложение в ребёнка есть вложение в узел. _P4:_ коды и вложения — правила на конечных объектах; завершённая бесконечность не используется.
+- **Classical counterpart.** Homeomorphic embedding of finite trees is a quasi-order (transitivity); coding of finite trees by natural numbers.
+- **Tags.** set-theory, trees, embedding, L5, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions все 13 утверждений Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `FTree_ind_children` | Lemma | индукция по дереву через список детей |
+| `tree_code/tree_code_leaf/tree_code_node/tree_code_inj/tree_code_child_lt` | Fixpoint/Theorem | закреплённый порядок на деревьях |
+| `tree_embed_leaf_inv/tree_embed_node_inv/list_embed_nil_r_inv/list_embed_cons_r_inv` | Lemma | чтение вложения назад |
+| `embed_trans_both/tree_embed_trans/list_embed_trans/tree_embed_into_child` | Lemma/Theorem | транзитивность вложения деревьев и списков; вложение в ребёнка |
+
+**Key lemmas (deep):**
+
+- **`tree_code_inj`** - Разные деревья стоят на разных местах одного порядка: код дерева взаимно однозначен. Индукция по дереву через список детей и lcode_inj_on. _(L5, coding)_
+- **`embed_trans_both`** - Транзитивность вложения деревьев и вложения списков взаимной индукцией по второму вложению; у списочной части второй пункт: вложенное в член меньшего списка вложено в член большего. _(transitivity, mutual-induction)_
+
+**Uniqueness - score 1 (infrastructure).** Закреплённый порядок на конечных деревьях и транзитивность вложения; все 13 утверждений замкнуты.
+> _Caveat:_ Стандартные факты о гомеоморфном вложении; до этого файла транзитивности tree_embed в корпусе не было.
+
+---
+
+## #2182 - `src/settheory/RuleSubsequence.v` - score 2 (methods)
+
+**An ascending sub-history kept as a rule**
+
+- **Topic.** A history read along a sub-history (compose); the chain of least admissible next stages (chain_rule); a transitive link between neighbouring positions holds between all (rseq_chain_trans); in a well-quasi-ordered history the terminal stages are bounded and an ascending sub-history exists as a rule (rwqo_ascending).
+- **Role.** Third brick of the line "Kruskal's theorem with L5 in place of choice": the step that classically takes an infinite ascending subsequence. Used by HigmanRule.v and KruskalTheorem.v.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.MinimalBadRule
+- **E/R/R.** _Elements:_ стадии истории (натуральные числа) и элементы, стоящие на них. _Roles:_ под-история — правило «позиция — стадия», всюду определённое и однозначное; «конечная» стадия — та, над которой позже ничего не стоит. _Rules:_ однозначный шаг «наименьшая допустимая следующая стадия» разворачивается в одну под-историю (L5: наименьшее число); в хорошо упорядоченной истории конечные стадии ограничены, дальше у каждой стадии есть более поздняя над ней. _P4:_ под-история — правило над конечными началами (роль-предел); функция nat -> nat не образуется; цена — classic на вопросах о всём развёртывании; L4_witness не участвует.
+- **Classical counterpart.** Every sequence in a well-quasi-order has an infinite ascending subsequence (a Ramsey-type argument through terminal elements); classically the subsequence is taken as a function.
+- **Tags.** set-theory, wqo, subsequence, L5, classic, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 13 утверждений 7 Closed under the global context; на Classical_Prop.classic стоят 6: cstep_tot, chain_idx_is_rseq, chain_idx_step, chain_rule, terminals_bounded, rwqo_ascending. ToS_Axioms.L4_witness не используется.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `compose/compose_is_rseq` | Definition/Lemma | история, читаемая вдоль под-истории |
+| `cstep/cstep_fun/cstart_D/cstep_tot/chain_idx/chain_idx_is_rseq/chain_idx_zero/chain_idx_D/chain_idx_step/chain_rule` | Definition/Lemma/Theorem | цепь наименьших допустимых следующих стадий |
+| `rseq_chain_trans` | Lemma | транзитивная связь соседних позиций держится между всеми |
+| `terminal/asc_link/asc_link_trans/terminals_bounded/rwqo_ascending` | Definition/Lemma/Theorem | возрастающая под-история хорошо упорядоченной истории |
+
+**Key lemmas (deep):**
+
+- **`cstep_fun`** - Шаг цепи однозначен без аксиом: следующая стадия — наименьшая из допустимых. Место, где классический довод выбирает следующий член подпоследовательности. _(L5, no-choice)_
+- **`rwqo_ascending`** - В истории из области с хорошим порядком (отношение транзитивно) есть возрастающая под-история, заданная правилом. Довод: неограниченный запас конечных стадий, прочитанный вдоль цепи наименьших, был бы историей без пары; значит, они ограничены, и дальше цепь наименьших «следующих над» возрастает. На одной classic. _(wqo, classic, role-limit)_
+
+**Uniqueness - score 2 (methods).** Возрастающая подпоследовательность получена правилом над конечными началами, без функции выбора: шаг однозначен без аксиом, цена по компилятору — одна classic (7 из 13 утверждений замкнуты, 6 на classic).
+> _Caveat:_ Сам факт и довод известны. Здесь — запись в строе ToS и цена по Print Assumptions.
+
+---
+
+## #2183 - `src/settheory/HigmanRule.v` - score 2 (methods)
+
+**Higman's lemma for histories kept as rules, over an arbitrary well-quasi-ordered alphabet**
+
+- **Topic.** The embedding of words over a relation on letters (lemb); the tail of a word as its proper part; if the letters of a domain are well-quasi-ordered by a transitive relation, the words over this domain are well-quasi-ordered by the embedding (higman_rule), also in the usual form for functions (higman_functions).
+- **Role.** Fourth brick of the line "Kruskal's theorem with L5 in place of choice". Complements settheory/HigmanGeneralAlphabet.v (finite alphabets, no axioms): here the alphabet is arbitrary, the price is classic. Used by KruskalTheorem.v.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.MinimalBadRule; settheory.WordFixedOrder; settheory.RuleSubsequence
+- **E/R/R.** _Elements:_ буквы алфавита с одним закреплённым порядком; слова — конечные списки букв. _Roles:_ вложение слов: прежнее слово сохранено внутри позднейшего, буква под буквой; хвост слова — его собственная часть; голова — буква, ведущая слово. _Rules:_ если буквы области хорошо упорядочены транзитивным отношением, слова над этой областью хорошо упорядочены вложением. _P4:_ наименьшая плохая история слов и возрастающая под-история голов — правила с однозначным шагом (L5); выбор и L4_witness не участвуют; цена — classic.
+- **Classical counterpart.** Higman's lemma (1952) for an arbitrary well-quasi-ordered alphabet; the minimal-bad-sequence proof is due to Nash-Williams (1963).
+- **Tags.** set-theory, wqo, higman, L5, classic, kruskal
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 5 утверждений 3 Closed under the global context (wsub_code, wsub_emb, wsub_dom); на Classical_Prop.classic стоят higman_rule и higman_functions. ToS_Axioms.L4_witness не используется.
+
+**Lemmas (3):**
+
+| name | kind | role |
+|---|---|---|
+| `lemb` | Inductive | вложение слов над отношением на буквах |
+| `wsub/wsub_code/wsub_emb/wsub_dom` | Definition/Lemma | хвост слова как собственная часть |
+| `higman_rule/higman_functions` | Theorem/Corollary | лемма Хигмана: для историй-правил и для функций |
+
+**Key lemmas (deep):**
+
+- **`higman_rule`** - Лемма Хигмана над произвольным хорошо упорядоченным алфавитом. Наименьшая плохая история слов: все слова непусты; у истории голов есть возрастающая под-история; хвосты вдоль неё — собственные части, у них есть пара; голова под головой и хвост под хвостом дают пару целых слов. На одной classic. _(higman, wqo, classic, minimal-bad-sequence)_
+
+**Uniqueness - score 2 (methods).** Лемма Хигмана для произвольного хорошо упорядоченного алфавита без выбора: цена по компилятору — одна classic; L4_witness нет.
+> _Caveat:_ Лемма и её доказательство через наименьшую плохую последовательность известны; известна и доказуемость без выбора. Для конечных алфавитов лемма в корпусе доказана без аксиом (HigmanGeneralAlphabet.v).
+
+---
+
+## #2184 - `src/settheory/KruskalTheorem.v` - score 3 (methods)
+
+**Kruskal's tree theorem with L5 in place of choice**
+
+- **Topic.** Every history of finite trees has a pair "earlier embeds into later": for histories kept as rules (kruskal_rule) and in the form of settheory/KruskalFull.v (kruskal_full : kruskal_full_statement); every history has an ascending sub-history as a rule (kruskal_ascending_rule, kruskal_ascending_functions); the sub-history as a function (kruskal_monotone_subseq).
+- **Role.** Fifth, closing brick of the line "Kruskal's theorem with L5 in place of choice": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Imported by foundation/L5_as_Theorem.v.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.FiniteTreeEmbedding; settheory.KruskalTree; settheory.KruskalFull; settheory.MinimalBadRule; settheory.WordFixedOrder; settheory.TreeEmbedOrder; settheory.RuleSubsequence; settheory.HigmanRule
+- **E/R/R.** _Elements:_ конечные деревья FTree; истории деревьев. _Roles:_ вложение — «прежняя структура сохранена в позднейшей»; ребёнок узла — собственная часть; история — правило над конечными началами (роль-предел). _Rules:_ во всякой истории конечных деревьев есть пара «прежнее вложено в позднейшее»; есть и возрастающая под-история. _P4:_ порядок на деревьях закреплён один раз (L5), поэтому шаг наименьшей плохой истории однозначен без аксиом; история держится правилом, функция nat -> FTree не образуется. Цена: classic (L3 — вопрос о всём развёртывании). Под-история, выданная функцией nat -> nat, стоит ещё L4_witness: граница между правилом и функцией-элементом.
+- **Classical counterpart.** Kruskal's tree theorem (1960) for finite trees under homeomorphic embedding; the proof by a minimal bad sequence is due to Nash-Williams (1963) and classically uses dependent choice.
+- **Tags.** set-theory, wqo, kruskal, L5, classic, L4_witness, role-limit
+- **Notes.** Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 9 утверждений 4 Closed under the global context (child_code, child_embed, lemb_list_embed, list_embed_lemb); на Classical_Prop.classic стоят kruskal_rule, kruskal_full, kruskal_ascending_rule, kruskal_ascending_functions; kruskal_monotone_subseq — на Classical_Prop.classic и ToS_Axioms.L4_witness. По слову автора (06.12.2026, вопросы 102–107) существующие файлы приведены к доказанному: строка RFullKruskal карты цен (ChoicePriceMap.v) стоит в ярусе classic, L5_as_Theorem.v получил общий случай, шапки KruskalFull.v и WqoProcessDecidable.v уточнены.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `child/child_code/child_embed` | Definition/Lemma | ребёнок как собственная часть дерева |
+| `lemb_list_embed/list_embed_lemb` | Lemma | вложение списков деревьев есть вложение слов |
+| `kruskal_rule/kruskal_full` | Theorem | теорема Крускала: для историй-правил и в записи KruskalFull.v |
+| `kruskal_ascending_rule/kruskal_ascending_functions/kruskal_monotone_subseq` | Theorem | возрастающая под-история: правилом (classic) и функцией (classic + L4_witness) |
+
+**Key lemmas (deep):**
+
+- **`kruskal_full`** - kruskal_full_statement (is_wqo tree_embed): во всякой последовательности конечных деревьев есть i < j с вложением f i в f j. По Print Assumptions — одна Classical_Prop.classic. _(kruskal, wqo, classic)_
+- **`kruskal_rule`** - То же для историй, заданных правилом. Наименьшая плохая история деревьев: ни один элемент не лист; дети её элементов хорошо упорядочены (parts_rwqo); по лемме Хигмана хорошо упорядочены и списки детей; пара списков даёт пару узлов. На одной classic. _(kruskal, minimal-bad-sequence, classic, L5)_
+- **`kruskal_monotone_subseq`** - has_monotone_subseq tree_embed f для всякой f. Под-история существует правилом на одной classic; выдать её функцией nat -> nat значит в каждой позиции превратить «существует» в свидетеля — это L4_witness. Цена: classic + L4_witness. _(L4_witness, rule-vs-function)_
+
+**Uniqueness - score 3 (methods).** Теорема Крускала для произвольных конечных деревьев доказана в корпусе; на месте выбора — один закреплённый порядок (L5), история держится правилом; цена по компилятору: classic для теоремы, classic + L4_witness для под-истории в виде функции.
+> _Caveat:_ Теорема и довод известны; известна и доказуемость без выбора; есть внешние механизации. Здесь — доказательство в строе ToS и его цена по Print Assumptions. О новизне не говорится.
 

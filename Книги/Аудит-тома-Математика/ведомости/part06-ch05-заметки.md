@@ -542,3 +542,9 @@ Theorem l2_limit_coord_is_Cauchy : forall (F : nat -> nat -> Q) (N : nat),
 - `ProcessL2.v`: `L2_complete_bound` (`:246`, комментарий «Completeness: bounded Cauchy sequence has bounded
   limit») имеет заключением свою посылку; `L2_is_process` (`:294`) повторяет `L2_norm_cauchy`.
 - `ProcessL2HilbertSynthesis.v`, шапка (стр. 20): «GENERAL Bessel … (any ON system)» — см. расхождение 1.
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 3; записей снято (фраза убрана или заменена правкой): 1.
+- СНЯТА 302 [—]: По шапкам этих файлов и синтез-файлу кластера — 0 аксиом; для полного аудита у ключевых теорем стоит `Print Assumptions`.

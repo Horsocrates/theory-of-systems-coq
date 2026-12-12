@@ -2,7 +2,7 @@
     Elements: quantum (gamma=0), classical (gamma=1), intermediate (0<gamma<1)
     Roles:    decoherence, damping, compression loss = SAME mechanism
     Rules:    amplitude(t+1) = (1-gamma) * amplitude(t)
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE UNIFICATION:

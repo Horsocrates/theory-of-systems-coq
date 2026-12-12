@@ -3,7 +3,7 @@
     Roles:    lower bound (Fatou), convergence (dominated), bounded
     Rules:    pointwise limit + domination -> process convergence
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,7 +16,7 @@
 (*  Dominated: |f_n| <= g, integral g < infinity -> integral f_n converges   *)
 (*  Process: dominated process of integrals is Cauchy                        *)
 (*                                                                            *)
-(*  STATUS: 15 Qed, 0 Admitted                                               *)
+(*  STATUS: 16 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

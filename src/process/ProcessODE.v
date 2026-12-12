@@ -19,7 +19,7 @@
 (*    Roles:    existence (Picard), uniqueness (contraction), stability       *)
 (*    Rules:    Gronwall for error bound, contraction for convergence         *)
 (*                                                                            *)
-(*  STATUS: 30 Qed, 0 Admitted                                               *)
+(*  STATUS: 20 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

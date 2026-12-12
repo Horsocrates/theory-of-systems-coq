@@ -3,7 +3,7 @@
 (*                                                                           *)
 (*  Part of: Theory of Systems - Coq Formalization                           *)
 (*                                                                           *)
-(*  PURPOSE: Demonstrate that ℚ is countable (bijection ℕ ↔ ℚ⁺)              *)
+(*  PURPOSE: Demonstrate that ℚ is countable (explicit bijection ℕ ↔ ℚ)      *)
 (*  This provides CONTRAST with the non-surjectivity theorem:                *)
 (*    - ℚ as a set of points is countable                                    *)
 (*    - ℚ-processes (Cauchy sequences) are NOT enumerable                    *)
@@ -559,8 +559,9 @@ Print Assumptions enum_coprime.
     ДИАГНОСТИКА: «ℚ счётно» — это ПРАВИЛО (сюръекция ℕ↠ℚ, обход), а НЕ «множество
     мощности ℵ₀». Принять счётность за завершённый размер-объект = смешать правило
     (обход) с элементом (множество как вещь) — частный случай корневой ошибки P4.
-    Доказана именно СЮРЪЕКЦИЯ (роль-правило), не реифицированная биекция-объект
-    (ср. F-10: точка-класс — тоже режим, не объект).
+    Сначала доказана сюръекция enum_Q : ℕ ↠ ℚ, а ниже в Q_bijection и в
+    CountabilityQValues.v установлена полная сетоидная биекция значений ℕ ↔ ℚ
+    как правило взаимно обратного кодирования (ср. F-10: точка-класс — тоже режим, не объект).
 *)
 
 Local Open Scope Q_scope.

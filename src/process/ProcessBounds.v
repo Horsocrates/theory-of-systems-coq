@@ -15,7 +15,7 @@
 (*    PMG2: Cauchy rate via geometric decay                                  *)
 (*    PMG3: monotone decreasing (gap narrows with lattice refinement)        *)
 (*                                                                            *)
-(*  STATUS: 14 Qed, 0 Admitted                                               *)
+(*  STATUS: 11 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

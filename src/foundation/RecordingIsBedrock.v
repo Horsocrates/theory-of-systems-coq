@@ -48,7 +48,7 @@
     independence shown here holds only against the weak count reading; recording reduces to P4-as-append-only.
     (The entropy = count proxy / unit bridge still stands.)
 
-    STATUS: 5 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 4 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

@@ -45,7 +45,7 @@
    u^(2^N) двойно-экспонент., фейк 1/N — РАЗЛИЧАЮТСЯ (1/256 =/= 1/3 на шаге 3) => 1/N не настоящий RG.
    Полугруппа (шаги складываются). Element (поток к u=0). ЧЕСТНО: 1D Ising эксемпляр; gauge SU(N) = дальше.
 
-   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   STATUS: 8 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

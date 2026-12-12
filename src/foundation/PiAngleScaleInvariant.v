@@ -29,7 +29,7 @@
       ядру (15-20-25 → 3-4-5, чего модуль-аргумент не достаёт). Граница: вырожденные (ось, cos=1) = соизмеримы; невырожденные = role-limit.
       Уровень: `новая теорема` (масштаб-инвариантность ⟹ ВСЕ тройки) + `синтез` (полная картина границы).
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms  (builds on foundation.PiAngleRoleLimit + algebra.RationalRootTest)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms  (builds on foundation.PiAngleRoleLimit + algebra.RationalRootTest)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

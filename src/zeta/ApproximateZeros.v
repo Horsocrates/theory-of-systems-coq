@@ -7,14 +7,14 @@
 (*  Main results:                                                            *)
 (*    - ε-zero tree: decidable tree of approximate zeros                     *)
 (*    - PCH dichotomy: enumerable or has perfect subset                      *)
-(*    - RH_epsilon: fourth reformulation of RH                               *)
+(*    - approx_zeros_enumerable (until 2026-12-05: RH_epsilon)             *)
 (*    - Concrete bounds for k >= 2                                           *)
 (*                                                                           *)
 (*  E/R/R: Elements = ε-zero paths, Roles = discrete/continuum,              *)
 (*         Rules = PCH classification (constitution)                         *)
 (*                                                                           *)
-(*  STATUS: target ~30 Qed, 0 Admitted                                       *)
-(*  AXIOMS: classic + L4_witness (via PCH)                                   *)
+(*  STATUS: 34 Qed, 0 Admitted                                               *)
+(*  AXIOMS: none by Print Assumptions (since 2026-12-05)                     *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -29,13 +29,13 @@ From Stdlib Require Import List.
 From Stdlib Require Import Classical_Pred_Type.
 Import ListNotations.
 
-From ToS Require Import ToS_Axioms.
 From ToS Require Import CauchyReal.
 From ToS Require Import ProcessTypes.
 From ToS Require Import ProcessContinuumHypothesis.
 From ToS Require Import SeriesConvergence.
 From ToS Require Import MonotoneConvergence.
 From ToS Require Import zeta.ZetaProcess.
+From ToS Require Import zeta.ZetaExplicitModulus.
 From ToS Require Import zeta.ZetaZeros.
 From ToS Require Import zeta.RH_Statement.
 From ToS Require Import zeta.ZeroStructure.
@@ -152,39 +152,13 @@ Proof.
   rewrite Qabs_pos in HN by lra. lra.
 Qed.
 
-(** At k=1, zeta partial sums grow unboundedly *)
+(** At k=1, zeta partial sums grow unboundedly; the stage is written out:
+    harmonic_index B (ZetaExplicitModulus.v). No excluded middle since 2026-12-05. *)
 Lemma zeta_1_unbounded : forall B,
   0 < B ->
   exists N, B < zeta_partial 1%nat N.
 Proof.
-  intros B HB.
-  (* zeta_process 1 diverges, so it's not Cauchy.
-     Since partial sums are increasing and not Cauchy, they're unbounded. *)
-  assert (Hge1 : forall N, 1 <= zeta_partial 1%nat N) by (intro; apply zeta_ge_1).
-  (* Suppose bounded by B. Then the sequence would be monotone increasing
-     and bounded, hence Cauchy. But zeta_process 1 is not Cauchy. *)
-  (* We use classical logic: either exists N with B < zeta_partial 1 N,
-     or all values <= B. *)
-  destruct (classic (exists N, B < zeta_partial 1%nat N)) as [H | H].
-  - exact H.
-  - exfalso. apply zeta_diverges_at_1.
-    (* If bounded by B, process is Cauchy *)
-    (* Actually, we need monotonicity + boundedness -> Cauchy.
-       Use q_inc_bounded_cauchy from MonotoneConvergence. *)
-    (* The zeta_process 1 is monotone increasing: each term adds a positive Q *)
-    assert (Hmon : forall n, zeta_process 1%nat n <= zeta_process 1%nat (S n)).
-    { intro n. unfold zeta_process.
-      assert (Hterm : 0 <= zeta_term 1 (S n)).
-      { apply Qlt_le_weak. apply zeta_term_pos. }
-      unfold zeta_partial, partial_sum.
-      simpl. lra. }
-    assert (Hbnd : forall n, zeta_process 1%nat n <= B).
-    { intro n. unfold zeta_process.
-      assert (Hn := not_ex_all_not _ _ H n).
-      destruct (Qlt_le_dec B (zeta_partial 1%nat n)) as [Hlt | Hle].
-      - exfalso. apply Hn. exact Hlt.
-      - exact Hle. }
-    exact (q_inc_bounded_cauchy (zeta_process 1%nat) B Hmon Hbnd).
+  intros B _. exists (harmonic_index B). apply harmonic_unbounded_explicit.
 Qed.
 
 (** zeta_1 is not an approx zero for any eps *)
@@ -271,14 +245,14 @@ Qed.
 (*  PART III: RH REFORMULATION                                               *)
 (* ========================================================================= *)
 
-(** Fourth formulation of RH: ε-zeros are enumerable *)
-Definition RH_epsilon : Prop :=
+(** The collection of ε-zeros is enumerable: a statement about approximate zeros, not the Riemann Hypothesis. Renamed 2026-12-05 from RH_epsilon. *)
+Definition approx_zeros_enumerable : Prop :=
   forall k, (2 <= k)%nat ->
   forall eps, 0 < eps ->
   is_enumerable (approx_zero_collection eps k).
 
-(** RH_epsilon is equivalent to saying zeros are "isolated" *)
-Lemma RH_epsilon_structural : RH_epsilon ->
+(** approx_zeros_enumerable is equivalent to saying zeros are "isolated". Renamed 2026-12-05 from RH_epsilon_structural. *)
+Lemma approx_zeros_enumerable_structural : approx_zeros_enumerable ->
   forall k, (2 <= k)%nat ->
   forall eps, 0 < eps ->
   exists f : nat -> BinProcess,
@@ -290,12 +264,12 @@ Proof.
   exists f. exact Hf.
 Qed.
 
-(** RH_epsilon is closed under larger epsilon *)
+(** approx_zeros_enumerable is closed under larger epsilon *)
 (* RH_epsilon_larger_eps: wrong direction (larger eps has more paths,
    so enumeration of smaller eps doesn't transfer upward).
    The correct direction is approx_collection_thin below. *)
 
-(** RH_epsilon thinning: if collection with eps is enumerable,
+(** approx_zeros_enumerable thinning: if collection with eps is enumerable,
     collection with smaller eps is also enumerable *)
 Lemma approx_collection_thin : forall eps1 eps2 k,
   eps1 <= eps2 ->
@@ -429,15 +403,17 @@ Proof.
     rewrite Qabs_pos by lra. rewrite Qabs_pos in HM by lra. lra.
 Qed.
 
-(** RH_zeros implies RH_process (trivial) *)
-Lemma RH_zeros_implies_process : RH_zeros -> RH_process.
+(** strip_processes_on_line implies strip_processes_re_to_half (trivial).
+    Renamed 2026-12-04 from RH_zeros_implies_process. *)
+Lemma strip_on_line_implies_re_to_half : strip_processes_on_line -> strip_processes_re_to_half.
 Proof.
   intros HRH rho Hnt eps Heps.
   exact (HRH rho Hnt eps Heps).
 Qed.
 
-(** RH_process implies RH_fixed *)
-Lemma RH_process_implies_fixed : RH_process -> RH_fixed.
+(** strip_processes_re_to_half implies strip_processes_re_self_reflect.
+    Renamed 2026-12-04 from RH_process_implies_fixed. *)
+Lemma strip_re_to_half_implies_self_reflect : strip_processes_re_to_half -> strip_processes_re_self_reflect.
 Proof.
   intros HRP rho Hnt eps Heps.
   destruct (HRP rho Hnt (eps * (1#2)) ltac:(lra)) as [N HN].
@@ -450,8 +426,9 @@ Proof.
   rewrite (Qabs_pos 2) by lra. lra.
 Qed.
 
-(** RH_fixed implies RH_zeros *)
-Lemma RH_fixed_implies_zeros : RH_fixed -> RH_zeros.
+(** strip_processes_re_self_reflect implies strip_processes_on_line.
+    Renamed 2026-12-04 from RH_fixed_implies_zeros. *)
+Lemma strip_self_reflect_implies_on_line : strip_processes_re_self_reflect -> strip_processes_on_line.
 Proof.
   intros HRF rho Hnt eps Heps.
   destruct (HRF rho Hnt eps ltac:(lra)) as [N HN].
@@ -465,14 +442,15 @@ Proof.
   lra.
 Qed.
 
-(** All three RH formulations are equivalent *)
-Theorem RH_three_equiv : RH_zeros <-> RH_process /\ RH_fixed.
+(** The three strip statements are equivalent (each of them is refutable,
+    see zeta/RH_Forms.v). Renamed 2026-12-04 from RH_three_equiv. *)
+Theorem strip_three_forms_equiv : strip_processes_on_line <-> strip_processes_re_to_half /\ strip_processes_re_self_reflect.
 Proof.
   split.
   - intro HRH. split.
-    + exact (RH_zeros_implies_process HRH).
-    + exact (RH_process_implies_fixed (RH_zeros_implies_process HRH)).
-  - intros [_ HRF]. exact (RH_fixed_implies_zeros HRF).
+    + exact (strip_on_line_implies_re_to_half HRH).
+    + exact (strip_re_to_half_implies_self_reflect (strip_on_line_implies_re_to_half HRH)).
+  - intros [_ HRF]. exact (strip_self_reflect_implies_on_line HRF).
 Qed.
 
 (* ========================================================================= *)
@@ -568,8 +546,8 @@ Check approx_tree_root_alive.
 Check approx_collection_well_defined.
 Check approx_tree_monotone.
 Check approx_collection_monotone.
-Check RH_epsilon.
-Check RH_epsilon_structural.
+Check approx_zeros_enumerable.
+Check approx_zeros_enumerable_structural.
 Check approx_collection_thin.
 Check zeta_partial_0.
 Check zeta_lower_bound.
@@ -580,10 +558,10 @@ Check is_critical_epsilon.
 Check critical_epsilon_concept.
 Check critical_epsilon_bracketed.
 Check zero_vs_approx.
-Check RH_zeros_implies_process.
-Check RH_process_implies_fixed.
-Check RH_fixed_implies_zeros.
-Check RH_three_equiv.
+Check strip_on_line_implies_re_to_half.
+Check strip_re_to_half_implies_self_reflect.
+Check strip_self_reflect_implies_on_line.
+Check strip_three_forms_equiv.
 Check tree_depth.
 Check margin_at_depth.
 Check margin_at_depth_pos.
@@ -592,6 +570,6 @@ Check zeta_partial_positive.
 Check integer_zeta_not_zero.
 Check zeta_partial_k0_grows.
 
-Print Assumptions RH_three_equiv.
+Print Assumptions strip_three_forms_equiv.
 Print Assumptions zeta_1_unbounded.
 Print Assumptions margin_vanishes.

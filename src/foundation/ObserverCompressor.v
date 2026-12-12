@@ -2,7 +2,7 @@
     Elements: born_is_spectral_energy, measurement_is_truncation, collapse_is_compression
     Roles:    Born rule = Parseval. Measurement = mode selection. Collapse = truncation.
     Rules:    uncertainty = DFT time-frequency limit. Complementarity = basis choice.
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE CROWN JEWEL:

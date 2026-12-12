@@ -1,20 +1,26 @@
-(** * ERRGaugeFunctorSynthesis.v — Grand synthesis: ERR IS a category, gauge = automorphism
-    Elements: distinction_is_category, gauge_is_automorphism, err_gauge_chain
-    Roles:    Distinction → ERRObject → ERRBMorphism → ERRAutomorphism → generators
-    Rules:    functor preserves identity and composition
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+(** * ERRGaugeFunctorSynthesis.v — Synthesis: from a distinction to an ERR object, its endomorphisms, automorphisms and a generator count
+    Elements: nd_to_err, distinction_is_category, gauge_is_automorphism, generators_match_sm
+    Roles:    Distinction → ERRObject → ERRBMorphism → ERRAutomorphism → generator count
+    Rules:    bounded endomorphisms of one object: identity and associativity;
+              automorphisms of one object: identity, associativity, left inverse
+    STATUS:   9 Qed, 0 Admitted, 0 axioms (all declarations closed under the global context)
     Author:   Horsocrates | Date: April 2026
 
-    THIS FILE CLOSES THE GAP:
-    Before: ERR had gauge group "correspondences" (numeric matches).
-    Now: ERR IS a category. Gauge groups ARE its automorphism groups.
-    The chain: Distinction → ERRCategory → Aut(ERR_N) → N²-1 generators → SM.
+    WHAT IS PROVED HERE:
+    nd_to_err assigns an ERR object to a nested distinction and a depth (an
+    assignment on objects). On each ERR object the bounded endomorphisms have
+    identity and associative composition, and the automorphisms satisfy the
+    group laws. The number N²-1 is the definition aut_generator_count
+    (foundation/ERRAutomorphism.v); generators_match_sm is arithmetic over
+    that definition: 8 + 3 + 1 = 12.
 
-    HONEST NOTE: We prove the algebraic structure (group laws, generator count).
-    The identification Aut(ERR_N) ≅ SU(N) requires continuous topology
-    which P4 (finiteness) handles via process limits. The discrete structure
-    (permutation groups on N elements) is proven here; the Lie group
-    identification is stated as the conceptual bridge.
+    WHAT IS PROVED ELSEWHERE (category/ERRCategoryRecord.v):
+    E/R/R as an instance of the record Category with arrows between different
+    objects; the automorphisms of every object nd_to_err produces are trivial,
+    so the number N²-1 is not read from these automorphism groups.
+
+    HORIZON: the derivation of N²-1 from a group, and the identification
+    with SU(N) (continuous structure).
 *)
 
 From Stdlib Require Import PeanoNat Lia.
@@ -137,16 +143,16 @@ Qed.
 
 (**
   WHAT THIS PROVES:
-  Distinction → ERRObject (finite role structure) → ERRBMorphism (role-preserving maps)
-  → ERRAutomorphism (invertible) → group with N²-1 generators → SU(3)×SU(2)×U(1).
+  Distinction → ERRObject (finite role structure); on each object, bounded
+  endomorphisms with identity and associative composition; automorphisms with
+  the group laws; arithmetic over the definition aut_generator_count:
+  8 + 3 + 1 = 12.
 
-  WHAT THIS DOES NOT PROVE (honestly):
-  — That Aut(ERR_N) is specifically SU(N) rather than some other group with N²-1 generators.
-    This requires continuity/topology (handled in process/ files via limits).
-  — That the [3,2,1] nesting is UNIQUE (argued in NestedDistinction.v but partially interpretive).
-
-  WHAT CHANGED FROM "BRIDGE" TO "FUNCTOR":
-  Before: "ERR has N roles, SU(N) has N²-1 generators, so they match."
-  Now: "ERR IS a category. Its automorphisms form a group. That group HAS N²-1 generators.
-        SU(N) is the connected component of this automorphism group."
+  WHAT STAYS A HORIZON:
+  — The number N²-1 as a property of a group: for the objects nd_to_err
+    produces the automorphism groups are trivial
+    (category/ERRCategoryRecord.v, automorphisms_of_objects_from_distinction_trivial);
+    here N²-1 enters as a definition.
+  — The identification of Aut(ERR_N) with SU(N): it needs continuous structure.
+  — The uniqueness of the [3,2,1] nesting.
 *)

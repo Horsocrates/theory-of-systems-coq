@@ -7,7 +7,7 @@ Theorem euler_unified : euler_from_betti SimplicialHomology.betti_S2 = 2%Z.
 Proof. exact euler_S2. Qed.
 Theorem euler_torus : euler_from_betti SimplicialHomology.betti_T2 = 0%Z.
 Proof. exact euler_T2. Qed.
-Theorem gauss_bonnet_unified : gauss_bonnet_predict 2 == 176 # 7.
+Theorem gauss_bonnet_unified : gauss_bonnet_predict 2 == 88 # 7.
 Proof. exact gb_S2. Qed.
 Theorem boundary_sq_unified :
   mat_mul_entry triangle_d1 triangle_d2 0 0 == 0.

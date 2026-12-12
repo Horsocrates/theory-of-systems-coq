@@ -1,9 +1,9 @@
 (** * PartialSumZeros.v — Zeros of ζ_N as ToS System
-    Elements: zeros of ζ_N(s) = 1 + 1/2^s + ... + 1/N^s
+    Elements: values of zeta_N(k) = 1 + 1/2^k + ... + 1/N^k at integer k (zeros of zeta_N need complex s: horizon)
     Roles:    N -> truncation level, zeros -> process elements
-    Rules:    zero-free for Re(s) ≥ 2, migration toward Re=1/2
+    Rules:    1 <= zeta_N(k) <= 2 for k >= 2 (no zero there); reflection sigma -> 1 - sigma fixes 1/2
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 23 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -18,8 +18,8 @@
 (*    - ζ_N has zeros that approach the critical line as N → ∞              *)
 (*    - The number of zeros of ζ_N with |Im(s)| ≤ T is ~ T·log N/(2π)      *)
 (*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic                                                           *)
+(*  STATUS: 23 Qed, 0 Admitted                                                *)
+(*  AXIOMS: none (Print Assumptions, 2026-12-05: all 29 closed)               *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith.QArith.

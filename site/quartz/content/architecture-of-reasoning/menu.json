@@ -1,0 +1,359 @@
+{
+  "format": "section-menu/1",
+  "section": "architecture-of-reasoning",
+  "source": "site/architecture-of-reasoning/taxonomy.yaml + content/architecture-of-reasoning (tools/math/branch.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "Архитектура Рассуждения",
+    "en": "Architecture of Reasoning"
+  },
+  "url": "/architecture-of-reasoning",
+  "url_en": "/en/architecture-of-reasoning",
+  "groups": [
+    {
+      "id": "overview",
+      "ru": "Обзор",
+      "en": "Overview",
+      "url": "/architecture-of-reasoning",
+      "url_en": "/en/architecture-of-reasoning",
+      "items": [
+        {
+          "ru": "Этимология",
+          "en": "Etymology",
+          "url": "/architecture-of-reasoning#etimologiya",
+          "url_en": "/en/architecture-of-reasoning#etymology",
+          "url_dev": "/architecture-of-reasoning#этимология"
+        },
+        {
+          "ru": "Определение",
+          "en": "Definition",
+          "url": "/architecture-of-reasoning#opredelenie",
+          "url_en": "/en/architecture-of-reasoning#definition",
+          "url_dev": "/architecture-of-reasoning#определение"
+        },
+        {
+          "ru": "Происхождение",
+          "en": "Origin",
+          "url": "/architecture-of-reasoning#proishozhdenie",
+          "url_en": "/en/architecture-of-reasoning#origin",
+          "url_dev": "/architecture-of-reasoning#происхождение"
+        },
+        {
+          "ru": "Рассуждение как система",
+          "en": "Reasoning as a System",
+          "url": "/architecture-of-reasoning#rassuzhdenie-kak-sistema",
+          "url_en": "/en/architecture-of-reasoning#reasoning-as-a-system",
+          "url_dev": "/architecture-of-reasoning#рассуждение-как-система"
+        },
+        {
+          "ru": "Основания",
+          "en": "Foundations",
+          "url": "/architecture-of-reasoning#osnovaniya",
+          "url_en": "/en/architecture-of-reasoning#foundations",
+          "url_dev": "/architecture-of-reasoning#основания"
+        },
+        {
+          "ru": "Домены",
+          "en": "Domains",
+          "url": "/architecture-of-reasoning#domeny",
+          "url_en": "/en/architecture-of-reasoning#domains",
+          "url_dev": "/architecture-of-reasoning#домены"
+        },
+        {
+          "ru": "Движение по доменам",
+          "en": "Movement through the Domains",
+          "url": "/architecture-of-reasoning#dvizhenie-po-domenam",
+          "url_en": "/en/architecture-of-reasoning#movement-through-the-domains",
+          "url_dev": "/architecture-of-reasoning#движение-по-доменам"
+        },
+        {
+          "ru": "Интуиция и рассуждение",
+          "en": "Intuition and Reasoning",
+          "url": "/architecture-of-reasoning#intuitsiya-i-rassuzhdenie",
+          "url_en": "/en/architecture-of-reasoning#intuition-and-reasoning",
+          "url_dev": "/architecture-of-reasoning#интуиция-и-рассуждение"
+        },
+        {
+          "ru": "Ошибки рассуждения",
+          "en": "Fallacies of Reasoning",
+          "url": "/architecture-of-reasoning#oshibki-rassuzhdeniya",
+          "url_en": "/en/architecture-of-reasoning#fallacies-of-reasoning",
+          "url_dev": "/architecture-of-reasoning#ошибки-рассуждения"
+        },
+        {
+          "ru": "Парадоксы",
+          "en": "Paradoxes",
+          "url": "/architecture-of-reasoning#paradoksy",
+          "url_en": "/en/architecture-of-reasoning#paradoxes",
+          "url_dev": "/architecture-of-reasoning#парадоксы"
+        },
+        {
+          "ru": "Итог",
+          "en": "Summary",
+          "url": "/architecture-of-reasoning#itog",
+          "url_en": "/en/architecture-of-reasoning#summary",
+          "url_dev": "/architecture-of-reasoning#итог"
+        }
+      ]
+    },
+    {
+      "id": "prologue",
+      "ru": "Пролог",
+      "en": "Prologue",
+      "url": "/architecture-of-reasoning/prologue",
+      "url_en": "/en/architecture-of-reasoning/prologue",
+      "url_dev": "/architecture-of-reasoning/пролог"
+    },
+    {
+      "id": "question",
+      "ru": "Вопрос",
+      "en": "Question",
+      "url": "/architecture-of-reasoning/question",
+      "url_en": "/en/architecture-of-reasoning/question",
+      "url_dev": "/architecture-of-reasoning/вопрос"
+    },
+    {
+      "id": "domains",
+      "ru": "Домены",
+      "en": "Domains",
+      "url": "/architecture-of-reasoning/domains",
+      "url_en": "/en/architecture-of-reasoning/domains",
+      "url_dev": "/architecture-of-reasoning/домены",
+      "items": [
+        {
+          "ru": "1. Распознавание",
+          "en": "1. Recognition",
+          "url": "/architecture-of-reasoning/domains/1-recognition",
+          "url_en": "/en/architecture-of-reasoning/domains/1-recognition",
+          "url_dev": "/architecture-of-reasoning/домены/1.-распознавание"
+        },
+        {
+          "ru": "2. Прояснение",
+          "en": "2. Clarification",
+          "url": "/architecture-of-reasoning/domains/2-clarification",
+          "url_en": "/en/architecture-of-reasoning/domains/2-clarification",
+          "url_dev": "/architecture-of-reasoning/домены/2.-прояснение"
+        },
+        {
+          "ru": "3. Выбор рамки",
+          "en": "3. Framework Selection",
+          "url": "/architecture-of-reasoning/domains/3-framework-selection",
+          "url_en": "/en/architecture-of-reasoning/domains/3-framework-selection",
+          "url_dev": "/architecture-of-reasoning/домены/3.-выбор-рамки"
+        },
+        {
+          "ru": "4. Сравнение",
+          "en": "4. Comparison",
+          "url": "/architecture-of-reasoning/domains/4-comparison",
+          "url_en": "/en/architecture-of-reasoning/domains/4-comparison",
+          "url_dev": "/architecture-of-reasoning/домены/4.-сравнение"
+        },
+        {
+          "ru": "5. Вывод",
+          "en": "5. Inference",
+          "url": "/architecture-of-reasoning/domains/5-inference",
+          "url_en": "/en/architecture-of-reasoning/domains/5-inference",
+          "url_dev": "/architecture-of-reasoning/домены/5.-вывод"
+        },
+        {
+          "ru": "6. Рефлексия",
+          "en": "6. Reflection",
+          "url": "/architecture-of-reasoning/domains/6-reflection",
+          "url_en": "/en/architecture-of-reasoning/domains/6-reflection",
+          "url_dev": "/architecture-of-reasoning/домены/6.-рефлексия"
+        }
+      ]
+    },
+    {
+      "id": "fallacies",
+      "ru": "Каталог ошибок",
+      "en": "Fallacy Catalog",
+      "url": "/architecture-of-reasoning/fallacy-catalog",
+      "url_en": "/en/architecture-of-reasoning/fallacy-catalog",
+      "url_dev": "/architecture-of-reasoning/каталог-ошибок",
+      "items": [
+        {
+          "ru": "Нарушения условий (Тип 1)",
+          "en": "Violations of Conditions (Type 1)",
+          "url": "/architecture-of-reasoning/fallacy-catalog/01-violations-of-conditions",
+          "url_en": "/en/architecture-of-reasoning/fallacy-catalog/01-violations-of-conditions",
+          "url_dev": "/architecture-of-reasoning/каталог-ошибок/01-нарушения-условий",
+          "items": [
+            {
+              "ru": "1.A Ошибки постановки вопроса",
+              "en": "1.A Errors of Question-Setting",
+              "url": "/architecture-of-reasoning/fallacy-catalog/01-violations-of-conditions/1.a-question-framing-errors",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/01-violations-of-conditions/1.a-question-framing-errors",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/01-нарушения-условий/1.a-ошибки-постановки-вопроса"
+            },
+            {
+              "ru": "1.B Подмены рассуждения (манипуляции)",
+              "en": "1.B Substitutes for Reasoning (Manipulations)",
+              "url": "/architecture-of-reasoning/fallacy-catalog/01-violations-of-conditions/1.b-reasoning-substitutions-manipulations",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/01-violations-of-conditions/1.b-reasoning-substitutions-manipulations",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/01-нарушения-условий/1.b-подмены-рассуждения-(манипуляции)"
+            }
+          ]
+        },
+        {
+          "ru": "Нарушения доменов (Тип 2)",
+          "en": "Domain Violations (Type 2)",
+          "url": "/architecture-of-reasoning/fallacy-catalog/02-domain-violations",
+          "url_en": "/en/architecture-of-reasoning/fallacy-catalog/02-domain-violations",
+          "url_dev": "/architecture-of-reasoning/каталог-ошибок/02-нарушения-доменов",
+          "items": [
+            {
+              "ru": "2.1 Домен 1 — Распознавание",
+              "en": "2.1 Domain 1: Recognition",
+              "url": "/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.1-domain-1-recognition",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.1-domain-1-recognition",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/02-нарушения-доменов/2.1-домен-1-—-распознавание"
+            },
+            {
+              "ru": "2.2 Домен 2 — Прояснение",
+              "en": "2.2 Domain 2: Clarification",
+              "url": "/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.2-domain-2-clarification",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.2-domain-2-clarification",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/02-нарушения-доменов/2.2-домен-2-—-прояснение"
+            },
+            {
+              "ru": "2.3 Домен 3 — Выбор рамки",
+              "en": "2.3 Domain 3: Framework Selection",
+              "url": "/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.3-domain-3-framework-selection",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.3-domain-3-framework-selection",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/02-нарушения-доменов/2.3-домен-3-—-выбор-рамки"
+            },
+            {
+              "ru": "2.4 Домен 4 — Сравнение",
+              "en": "2.4 Domain 4: Comparison",
+              "url": "/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.4-domain-4-comparison",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.4-domain-4-comparison",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/02-нарушения-доменов/2.4-домен-4-—-сравнение"
+            },
+            {
+              "ru": "2.5 Домен 5 — Вывод",
+              "en": "2.5 Domain 5: Inference",
+              "url": "/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.5-domain-5-inference",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.5-domain-5-inference",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/02-нарушения-доменов/2.5-домен-5-—-вывод"
+            },
+            {
+              "ru": "2.6 Домен 6 — Рефлексия",
+              "en": "2.6 Domain 6: Reflection",
+              "url": "/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.6-domain-6-reflection",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/02-domain-violations/2.6-domain-6-reflection",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/02-нарушения-доменов/2.6-домен-6-—-рефлексия"
+            }
+          ]
+        },
+        {
+          "ru": "Нарушения последовательности (Тип 3)",
+          "en": "Violations of Sequence (Type 3)",
+          "url": "/architecture-of-reasoning/fallacy-catalog/03-sequence-violations",
+          "url_en": "/en/architecture-of-reasoning/fallacy-catalog/03-sequence-violations",
+          "url_dev": "/architecture-of-reasoning/каталог-ошибок/03-нарушения-последовательности",
+          "items": [
+            {
+              "ru": "3.2 Обратный ход",
+              "en": "3.2 Reverse Movement",
+              "url": "/architecture-of-reasoning/fallacy-catalog/03-sequence-violations/3.2-backward-movement",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/03-sequence-violations/3.2-backward-movement",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/03-нарушения-последовательности/3.2-обратное-движение"
+            },
+            {
+              "ru": "3.3 Инверсия бремени",
+              "en": "3.3 Burden Inversion",
+              "url": "/architecture-of-reasoning/fallacy-catalog/03-sequence-violations/3.3-burden-inversion",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/03-sequence-violations/3.3-burden-inversion",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/03-нарушения-последовательности/3.3-инверсия-бремени"
+            }
+          ]
+        },
+        {
+          "ru": "Синдромы (Тип 4)",
+          "en": "Syndromes (Type 4)",
+          "url": "/architecture-of-reasoning/fallacy-catalog/04-syndromes",
+          "url_en": "/en/architecture-of-reasoning/fallacy-catalog/04-syndromes",
+          "url_dev": "/architecture-of-reasoning/каталог-ошибок/04-синдромы",
+          "items": [
+            {
+              "ru": "4.1 Когнитивный диссонанс",
+              "en": "4.1 Cognitive Dissonance",
+              "url": "/architecture-of-reasoning/fallacy-catalog/04-syndromes/4.1-cognitive-dissonance",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/04-syndromes/4.1-cognitive-dissonance",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/04-синдромы/4.1-когнитивный-диссонанс"
+            },
+            {
+              "ru": "4.2 Системное искажение",
+              "en": "4.2 Systemic Distortion",
+              "url": "/architecture-of-reasoning/fallacy-catalog/04-syndromes/4.2-systemic-distortion",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/04-syndromes/4.2-systemic-distortion",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/04-синдромы/4.2-системное-искажение"
+            }
+          ]
+        },
+        {
+          "ru": "Контекстно-зависимые методы (Тип 5)",
+          "en": "Context-Dependent Methods (Type 5)",
+          "url": "/architecture-of-reasoning/fallacy-catalog/05-context-methods",
+          "url_en": "/en/architecture-of-reasoning/fallacy-catalog/05-context-methods",
+          "url_dev": "/architecture-of-reasoning/каталог-ошибок/05-контекстные-методы",
+          "items": [
+            {
+              "ru": "5.1 Интуитивное познание",
+              "en": "5.1 Intuitive Cognition",
+              "url": "/architecture-of-reasoning/fallacy-catalog/05-context-methods/5.1-intuitive-cognition",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/05-context-methods/5.1-intuitive-cognition",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/05-контекстные-методы/5.1-интуитивное-познание"
+            },
+            {
+              "ru": "5.2 Традиционное познание",
+              "en": "5.2 Traditional Cognition",
+              "url": "/architecture-of-reasoning/fallacy-catalog/05-context-methods/5.2-traditional-cognition",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/05-context-methods/5.2-traditional-cognition",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/05-контекстные-методы/5.2-традиционное-познание"
+            },
+            {
+              "ru": "5.3 Косвенное познание",
+              "en": "5.3 Indirect Cognition",
+              "url": "/architecture-of-reasoning/fallacy-catalog/05-context-methods/5.3-indirect-cognition",
+              "url_en": "/en/architecture-of-reasoning/fallacy-catalog/05-context-methods/5.3-indirect-cognition",
+              "url_dev": "/architecture-of-reasoning/каталог-ошибок/05-контекстные-методы/5.3-косвенное-познание"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paradoxes",
+      "ru": "Каталог парадоксов",
+      "en": "Paradox Catalog",
+      "url": "/architecture-of-reasoning/paradox-catalog",
+      "url_en": "/en/architecture-of-reasoning/paradox-catalog",
+      "url_dev": "/architecture-of-reasoning/каталог-парадоксов",
+      "items": [
+        {
+          "ru": "Структурные парадоксы",
+          "en": "Structural Paradoxes",
+          "url": "/architecture-of-reasoning/paradox-catalog/structural-paradoxes",
+          "url_en": "/en/architecture-of-reasoning/paradox-catalog/structural-paradoxes",
+          "url_dev": "/architecture-of-reasoning/каталог-парадоксов/структурные-парадоксы"
+        },
+        {
+          "ru": "Дефектные парадоксы",
+          "en": "Defective Paradoxes",
+          "url": "/architecture-of-reasoning/paradox-catalog/defective-paradoxes",
+          "url_en": "/en/architecture-of-reasoning/paradox-catalog/defective-paradoxes",
+          "url_dev": "/architecture-of-reasoning/каталог-парадоксов/дефектные-парадоксы"
+        },
+        {
+          "ru": "Не-парадоксы",
+          "en": "Non-Paradoxes",
+          "url": "/architecture-of-reasoning/paradox-catalog/non-paradoxes",
+          "url_en": "/en/architecture-of-reasoning/paradox-catalog/non-paradoxes",
+          "url_dev": "/architecture-of-reasoning/каталог-парадоксов/не-парадоксы"
+        }
+      ]
+    }
+  ]
+}

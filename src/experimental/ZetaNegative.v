@@ -16,8 +16,8 @@
 
   Depends on: BernoulliNumbers, zeta/ZetaProcess, SeriesConvergence,
               MonotoneConvergence, CauchyReal
-  STATUS: target ~25 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence/ZetaProcess)
+  STATUS: 32 Qed, 0 Admitted
+  AXIOMS: none (Print Assumptions: all 32 statements are closed)
 *)
 
 From Stdlib Require Import QArith.

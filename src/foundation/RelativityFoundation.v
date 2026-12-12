@@ -2,6 +2,7 @@
 (* E: ObsSeq, rhas, simultaneous, interval *)
 (* R: Different observers, simultaneity = shared distinction *)
 (* R: Minkowski metric derived from L5 + observer structure *)
+(* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
 
 From Stdlib Require Import QArith Lia ZArith List Bool.
 From Stdlib Require Import Lqa.

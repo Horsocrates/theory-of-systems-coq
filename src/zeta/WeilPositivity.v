@@ -3,7 +3,7 @@
     Roles:    RH ⟺ Weil matrix is positive semi-definite
     Rules:    each level K → finite matrix → computable check
     Status:   complete
-    STATUS: ~35 Qed, 0 Admitted, 0 axioms
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -15,7 +15,7 @@
 (*  Connection: Weil PSD ⟹ Li coefficients ≥ 0                             *)
 (*  Process: at each K, Weil matrix is computable                            *)
 (*                                                                            *)
-(*  STATUS: ~35 Qed, 0 Admitted                                              *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

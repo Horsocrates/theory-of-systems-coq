@@ -3,7 +3,7 @@
     Roles:    compact = Noetherian = HB = process termination
     Rules:    bounded ascending stabilizes, finite covers exist
     Status:   complete
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted (0 own axioms; inherits classic where noted)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,7 +16,7 @@
 (*    - Noetherian: every ascending chain stabilizes                         *)
 (*    - HB: grid construction terminates in finite time                     *)
 (*                                                                           *)
-(*  STATUS: 20 Qed, 0 Admitted                                              *)
+(*  STATUS: 16 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic (from ProcessNoetherian)                                 *)
 (* ========================================================================= *)
 

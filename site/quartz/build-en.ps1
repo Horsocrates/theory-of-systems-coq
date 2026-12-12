@@ -43,6 +43,12 @@ finally {
   Write-Host "quartz.config.yaml restored"
 }
 
+# строка разделов на хабе /math/ и главах тома — вставляется в собранные страницы (tools\math\page-nav.cjs)
+if (Test-Path (Join-Path $PSScriptRoot "tools\math\page-nav.cjs")) {
+  node tools\math\page-nav.cjs --lang en
+  if ($LASTEXITCODE -ne 0) { throw "page-nav (en) failed" }
+}
+
 $slugArg = @()
 if (Test-Path $Slugs) { $slugArg = @("--slugs", $Slugs) } else { Write-Host "WARNING: slugs_en.tsv not found — links to untranslated pages stay as they are" }
 node tools\lang-pairs.cjs --ru public --en public/en --content-en content-en @slugArg

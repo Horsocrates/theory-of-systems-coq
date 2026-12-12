@@ -38,7 +38,7 @@
       (1/4, 2/9 мимо; конвергента цепной дроби) + 3,13 выведены ⟹ выводимое предсказание. Честный пересчёт: 1 (не 2);
       с тенью постдикции (r=3/10↦3/13) пол = 0. Уровень: `синтез+наблюдение` (плотность тривиальна; дефляция нумерологии — наблюдение).
 
-    STATUS: 8 Qed, 0 Admitted, 0 axioms  (self-contained: QArith / Lqa / Lia / List)
+    STATUS: 7 Qed, 0 Admitted, 0 axioms  (self-contained: QArith / Lqa / Lia / List)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

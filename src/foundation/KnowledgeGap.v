@@ -11,9 +11,9 @@
     and race them.  The result is NOT automatic: there is a PHASE TRANSITION at the threshold
     g = r (field-growth rate vs acquisition rate).
 
-      - SUBCRITICAL (bounded knowable, acquisition wins): knowledge COMPLETES — exists N, field N
+      - BOUNDED knowable (another regime: no g, no r): knowledge COMPLETES — exists N, field N
         <= known N.  Knowledge-THAT is absolute BY ITS (finite) FACT (§5).  Species I.
-      - CRITICAL/SUPERCRITICAL (g >= r): the deficit NEVER vanishes (known n <= field n always);
+      - CRITICAL/SUPERCRITICAL (g >= r): the known NEVER overtakes (known n <= field n always);
         for g > r it DIVERGES (forall B, exists n, known n + B < field n).  Knowledge-HOW of an
         unbounded knowable never completes (§7).  Species II.
       - RATE-INDEPENDENT (self-deepening, R4-depth + R5): when each new record opens at least as
@@ -28,16 +28,16 @@
     Rules:    R3 known (S n) <= known n + r;  R4 field n + g <= field (S n) (and, in depth, each
               new record opens >=1 new knowable);  R5 known monotone (= knowledge_irrevocable).
               The race: does known reach field?  Decided by the dial g vs r.
-    P4 diagnostic: the CRITICAL THRESHOLD g = r.  Subcritical (bounded field) completes (знание-о,
-              §5, Species I); supercritical (g >= r) the gap persists, (g > r) diverges (знание-как,
+    P4 diagnostic: the CRITICAL THRESHOLD g = r.  A bounded field completes (знание-о,
+              §5, Species I); at g >= r known never overtakes, at g > r the gap diverges (знание-как,
               §7, Species II).  Anti-omniscience is now a CONSEQUENCE of the field outrunning
               acquisition — not of bare nat-unboundedness.  Self-deepening makes it rate-independent.
 
     Cross-links (in prose, to keep this file stdlib-only and robust):
       - known monotone here = R5 = KnowledgeProcess.knowledge_irrevocable = L5_Arrow.cannot_unmake_distinction.
-      - the Species I / Species II split is exactly foundation/RoleLimitSpecies.v
-        (RegularLimit vs SingularLimit), here instantiated for KNOWLEDGE, with the critical
-        dial g = r mirroring that file's critical ratio.
+      - the Species I / Species II split is read after foundation/RoleLimitSpecies.v
+        (RegularLimit vs SingularLimit): a reading, not an instantiation of that file; the critical
+        dial g = r mirrors that file's critical ratio.
       - bounded field = знание-о of a completed fact (§5); unbounded self-deepening field =
         знание-как of an unbounded process (§7).
 
@@ -46,7 +46,7 @@
     split as RoleLimitSpecies, realizing §8's "shag konechen (R3), pole rastyot (R4) — dognat'
     nel'zya po postroeniyu" as a counted race rather than a bare existential.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -80,8 +80,8 @@ Qed.
 (*  PART II — supercritical: the field outruns acquisition (g >= r)        *)
 (* ===================================================================== *)
 
-(** ★ The known NEVER overtakes a field that grows at least as fast (g >= r): there is a
-    permanent deficit.  (If field 0 > known 0, the deficit is strictly positive forever.) *)
+(** ★ The known NEVER overtakes a field that grows at least as fast (g >= r): known n <= field n
+    at every step.  (If field 0 > known 0 the deficit is strictly positive forever: Part V.) *)
 Theorem deficit_never_vanishes :
   forall (field known : nat -> nat) (r g : nat),
     (forall n, known (S n) <= known n + r) ->
@@ -151,7 +151,7 @@ Qed.
 (** ★★ The deepest form of §8 ("dognat' nel'zya po postroeniyu"): if every new record opens at
     least as much NEW knowable as it closes (R4 in depth: each element opens as a system), and
     knowledge is irrevocable (R5: known monotone), then the gap is NON-DECREASING — for ANY
-    acquisition rate.  The frontier recedes by at least your step; the race cannot be won. *)
+    acquisition rate.  The frontier recedes by at least your step; an open gap stays open (Part V). *)
 Theorem self_deepening_gap_nondecreasing :
   forall (field known : nat -> nat),
     (forall n, known n <= field n) ->                                 (* P4: cannot know beyond the knowable *)
@@ -169,14 +169,14 @@ Qed.
 (*  CAPSTONES                                                              *)
 (* ===================================================================== *)
 
-(** ★★★ The phase transition at the threshold g = r. *)
+(** ★★★ Two regimes: the outrunning field (r < g) and the bounded field.  The threshold: Part V. *)
 Theorem knowledge_race_phase_transition :
-  (* SUPERCRITICAL (field grows faster than acquisition): no completion, deficit diverges *)
+  (* SUPERCRITICAL (field grows faster than acquisition): no overtaking, deficit diverges *)
   (forall (field known : nat -> nat) (r g : nat),
      (forall n, known (S n) <= known n + r) -> (forall n, field n + g <= field (S n)) ->
      r < g -> known 0 <= field 0 ->
      (forall n, known n <= field n) /\ (forall B, exists n, known n + B < field n))
-  /\ (* SUBCRITICAL (bounded knowable): completion *)
+  /\ (* BOUNDED knowable: completion at some step *)
   (forall (field known : nat -> nat) (Fcap : nat),
      (forall n, field n <= Fcap) -> (forall n, n <= known n) -> exists N, field N <= known N).
 Proof.
@@ -210,7 +210,7 @@ Print Assumptions knowledge_gap_synthesis.
 
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
-(*  9 Qed, 0 Admitted, 0 axioms.                                             *)
+(*  16 Qed, 0 Admitted, 0 axioms.                                            *)
 (*  The зазор (§8) as a counted RACE: known grows <= r/step (R3), field grows  *)
 (*  >= g/step (R4); a PHASE TRANSITION at g = r decides it — bounded knowable  *)
 (*  COMPLETES (знание-о, §5, Species I), g > r DIVERGES (знание-как, §7,       *)
@@ -218,4 +218,165 @@ Print Assumptions knowledge_gap_synthesis.
 (*  shrinking for ANY rate.  Anti-omniscience becomes a consequence of the     *)
 (*  field outrunning acquisition, not of bare nat-unboundedness.  Quantitative *)
 (*  companion to KnowledgeProcess.v (F-39); same Species I/II as RoleLimitSpecies. *)
+(* ========================================================================= *)
+
+(* ===================================================================== *)
+(*  PART V — the threshold g = r from both sides; what the words promise  *)
+(* ===================================================================== *)
+
+(** The parenthesis of deficit_never_vanishes as a formula: with a strict start the deficit is
+    strictly positive at every step — also at the threshold r = g. *)
+Theorem deficit_strictly_positive_forever :
+  forall (field known : nat -> nat) (r g : nat),
+    (forall n, known (S n) <= known n + r) ->
+    (forall n, field n + g <= field (S n)) ->
+    r <= g -> known 0 < field 0 ->
+    forall n, known n < field n.
+Proof.
+  intros field known r g Hacq Hfg Hrg H0 n.
+  pose proof (known_le_linear known r Hacq n) as Hk.
+  pose proof (field_ge_linear field g Hfg n) as Hf.
+  assert (r * n <= g * n) by nia.
+  lia.
+Qed.
+
+(** The threshold from below.  With an acquisition FLOOR r and a field-growth CAP g, g < r, the
+    field is caught from some step on.  (The envelopes are the two lemmas of Part I with the
+    roles exchanged.) *)
+Theorem acquisition_faster_catches_for_good :
+  forall (field known : nat -> nat) (r g : nat),
+    (forall n, known n + r <= known (S n)) ->
+    (forall n, field (S n) <= field n + g) ->
+    g < r ->
+    exists N, forall n, N <= n -> field n <= known n.
+Proof.
+  intros field known r g Hacq Hfg Hgr. exists (field 0). intros n Hn.
+  pose proof (field_ge_linear known r Hacq n) as Hk.
+  pose proof (known_le_linear field g Hfg n) as Hf.
+  assert (g * n + n <= r * n) by nia.
+  lia.
+Qed.
+
+(** At the threshold, with exactly equal rates, the gap stands still. *)
+Theorem gap_constant_at_threshold :
+  forall (field known : nat -> nat) (r : nat),
+    (forall n, known (S n) = known n + r) ->
+    (forall n, field (S n) = field n + r) ->
+    forall n, gap field known n = gap field known 0.
+Proof.
+  intros field known r Hk Hf n. unfold gap. induction n as [|n IH].
+  - reflexivity.
+  - rewrite Hk, Hf. lia.
+Qed.
+
+(** ★ The threshold g = r as one formula, for the exactly linear race field n = f0 + g * n,
+    known n = k0 + r * n with k0 <= f0:  r < g — the deficit diverges;  r = g — the gap stands
+    still;  g < r — the field is caught for good. *)
+Theorem linear_race_threshold :
+  forall (field known : nat -> nat) (f0 k0 r g : nat),
+    (forall n, field n = f0 + g * n) -> (forall n, known n = k0 + r * n) -> k0 <= f0 ->
+    (r < g -> forall B, exists n, known n + B < field n)
+    /\ (r = g -> forall n, gap field known n = f0 - k0)
+    /\ (g < r -> exists N, forall n, N <= n -> field n <= known n).
+Proof.
+  intros field known f0 k0 r g Hf Hk H0. split; [ | split ].
+  - intro Hrg. apply (deficit_diverges field known r g).
+    + intro n. rewrite !Hk. nia.
+    + intro n. rewrite !Hf. nia.
+    + exact Hrg.
+    + rewrite Hk, Hf. lia.
+  - intros Heq n. unfold gap. rewrite Hf, Hk. subst g. lia.
+  - intro Hgr. apply (acquisition_faster_catches_for_good field known r g).
+    + intro n. rewrite !Hk. nia.
+    + intro n. rewrite !Hf. nia.
+    + exact Hgr.
+Qed.
+
+(** Self-deepening, step by step: under the premises of self_deepening_gap_nondecreasing the gap
+    does not fall at any single step. *)
+Theorem self_deepening_gap_step :
+  forall (field known : nat -> nat),
+    (forall n, known n <= field n) ->
+    (forall n, known n <= known (S n)) ->
+    (forall n, field n + (known (S n) - known n) <= field (S n)) ->
+    forall n, gap field known n <= gap field known (S n).
+Proof.
+  intros field known Hle Hmono Hdepth n. unfold gap.
+  pose proof (Hle n). pose proof (Hle (S n)). pose proof (Hmono n). pose proof (Hdepth n). lia.
+Qed.
+
+(** What "the race cannot be won" holds as a formula: an open gap stays open ... *)
+Theorem self_deepening_open_gap_stays_open :
+  forall (field known : nat -> nat),
+    (forall n, known n <= field n) ->
+    (forall n, known n <= known (S n)) ->
+    (forall n, field n + (known (S n) - known n) <= field (S n)) ->
+    known 0 < field 0 -> forall n, known n < field n.
+Proof.
+  intros field known Hle Hmono Hdepth H0 n.
+  pose proof (self_deepening_gap_nondecreasing field known Hle Hmono Hdepth n). lia.
+Qed.
+
+(** ... and a level start admits a level race: the three premises hold for field = known, over
+    an unbounded field too. *)
+Lemma self_deepening_admits_level_race :
+  exists field known : nat -> nat,
+    (forall n, known n <= field n)
+    /\ (forall n, known n <= known (S n))
+    /\ (forall n, field n + (known (S n) - known n) <= field (S n))
+    /\ (forall n, field n <= known n)
+    /\ (forall Fcap, exists n, Fcap < field n).
+Proof.
+  exists (fun n => n), (fun n => n).
+  split; [ intro n; lia | split; [ intro n; lia | split; [ intro n; lia | split ] ] ].
+  - intro n. lia.
+  - intro Fcap. exists (S Fcap). lia.
+Qed.
+
+Print Assumptions linear_race_threshold.
+Print Assumptions self_deepening_open_gap_stays_open.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. Three regimes are counted. The outrunning field (acquisition cap r,   *)
+(*     growth floor g): with r <= g the known never overtakes the field      *)
+(*     (deficit_never_vanishes), with r < g the deficit diverges             *)
+(*     (deficit_diverges). The bounded field: knowledge reaches it at some   *)
+(*     step (knowledge_completes_when_bounded). Self-deepening: the gap      *)
+(*     never falls below its start (self_deepening_gap_nondecreasing).       *)
+(*  2. The threshold g = r is stated from both sides. From below, with an    *)
+(*     acquisition floor r and a growth cap g, g < r, the field is caught    *)
+(*     from some step on (acquisition_faster_catches_for_good). At exactly   *)
+(*     equal rates the gap stands still (gap_constant_at_threshold). For     *)
+(*     the exactly linear race the three cases stand in one formula          *)
+(*     (linear_race_threshold).                                              *)
+(*  3. deficit_never_vanishes says known n <= field n; a zero gap is         *)
+(*     admitted (known = field at r = g). With a strict start the deficit    *)
+(*     is strictly positive at every step, also at r = g                     *)
+(*     (deficit_strictly_positive_forever).                                  *)
+(*  4. knowledge_completes_when_bounded concludes at one step N. With a      *)
+(*     level start this is compatible with a diverging deficit               *)
+(*     (KnowledgeFinitization.learnable_is_one_touch). The stable notion —   *)
+(*     caught from some step on —, that a bounded field gives it and that    *)
+(*     it excludes divergence stand in KnowledgeFinitization.v               *)
+(*     (caught_for_good, element_side_caught_for_good,                       *)
+(*     caught_for_good_excludes_divergence).                                 *)
+(*  5. The bounded branch of knowledge_race_phase_transition names neither   *)
+(*     g nor r: it is another regime, not the side g < r of the dial. That   *)
+(*     side is acquisition_faster_catches_for_good.                          *)
+(*  6. Self-deepening: the gap does not fall at any single step              *)
+(*     (self_deepening_gap_step). The words that the race cannot be won      *)
+(*     hold as: an open gap stays open                                       *)
+(*     (self_deepening_open_gap_stays_open). A level start admits a level    *)
+(*     race, over an unbounded field too                                     *)
+(*     (self_deepening_admits_level_race).                                   *)
+(*  7. The cross-links of the header are prose. This file imports the        *)
+(*     standard library alone; no formula instantiates RoleLimitSpecies.v,   *)
+(*     L5_Arrow.v or KnowledgeProcess.v, and the monotonicity of known is a  *)
+(*     premise of one theorem. The model is counting: field and known are    *)
+(*     numbers per step, bounded by linear envelopes; gap is a truncated     *)
+(*     difference.                                                           *)
+(*                                                                           *)
+(*  PRICE: all 16 statements are closed (no axioms).                         *)
 (* ========================================================================= *)

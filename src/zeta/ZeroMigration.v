@@ -3,7 +3,7 @@
     Roles:    each zero is a process, perturbation ∼ 1/(√K · logK)
     Rules:    average Re = 1/2 (unconditional), variance bounded
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 28 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -19,7 +19,7 @@
 (*    3. Migration variance bounded (Σ1/(n·log²n) converges)                *)
 (*    4. Unbiased migration → convergence to 1/2 (conditional)              *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 28 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

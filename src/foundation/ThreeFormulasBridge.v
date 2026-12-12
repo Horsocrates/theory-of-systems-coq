@@ -1,6 +1,6 @@
 (** * ThreeFormulasBridge.v -- connects new three-formulas files to existing library
 
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 33 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: April 2026
 
     ===================================================================

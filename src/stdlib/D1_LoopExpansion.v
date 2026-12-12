@@ -98,7 +98,7 @@ Proof. vm_compute. reflexivity. Qed.
 (** Both decrease: derived by 1/2^n, loops by g^n/n! *)
 
 Lemma derived_vs_loop_at_0 :
-  derived_functor_level 0 1 == loop_correction 0 (1 # 10).
+  correction_level 0 1 == loop_correction 0 (1 # 10).
 Proof. vm_compute. reflexivity. Qed.
 
 (** Loop corrections bounded by geometric series when g < 1 *)

@@ -16,7 +16,7 @@
 (*                                                                         *)
 (*  STATUS: 8 Qed, 0 Admitted (100%)                                       *)
 (*                                                                         *)
-(*  AXIOMS: classic (from IVT_ERR, via Archimedean_ERR)                    *)
+(*  AXIOMS: none (0 axioms; Print Assumptions = Closed)                     *)
 (*                                                                         *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)

@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**713 files / 8256 Qed.** Score distribution: s5=1 / s4=28 / s3=99 / s2=245 / s1=318 / s0=22
+**703 files / 8184 Qed.** Score distribution: s5=1 / s4=28 / s3=102 / s2=250 / s1=299 / s0=23
 
 ---
 
@@ -304,7 +304,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ функторы adj_left/adj_right; компоненты unit/counit (семейства морфизмов); тождественный функтор id_functor. _Roles:_ Adjunction = роль-структура сопряжённости F -\| G; unit/counit = роли преобразований; triangle_left/right = роли-законы согласованности; is_adjunction = роль «настоящего сопряжения». _Rules:_ треугольные тождества: counit(F c) . F(unit c) = id и G(counit d) . unit(G d) = id (через cat_mor_eq, cat_comp, cat_id). _P4:_ конструктивно НАСЕЛЕНА только тождественная сопряжённость id_adjunction (Element: реально предъявлена и доказана); Level- и Geom<->Gauge-сопряжения только упомянуты, но не построены здесь — общая структура есть, нетривиальные обитатели за пределами файла.
 - **Classical counterpart.** Adjoint functors via unit/counit and the two triangle (zig-zag) identities; the theorem that adjoints are unique up to natural isomorphism (Mac Lane, CWM IV.1). WHAT DIFFERS: only the identity adjunction is constructed and verified; uniqueness-up-to-iso is asserted by a theorem NAME whose body merely re-proves the identity case, and adjunction_count:=7 is a bare literal.
 - **Tags.** category-theory, adjunction, triangle-identities, identity, over-branding, exposition
-- **Notes.** No STATUS-header Qed claim; actual Qed. count = 5. 0 own Axiom/Parameter. adjunction_unique_up_to_iso has a misleading name (body only proves the identity case). adjunction_count := 7%nat is a literal placeholder, not a derived count.
+- **Notes.** No STATUS-header Qed claim; actual Qed. count = 5. 0 own Axiom/Parameter. id_adjunction_is_adjunction (renamed 2026-12-06 from adjunction_unique_up_to_iso) proves the identity case only. adjunction_count := 7%nat is a literal placeholder, not a derived count.
 
 **Lemmas (12):**
 
@@ -320,16 +320,16 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `id_is_adjunction` | Theorem | ★ id_adjunction — настоящее сопряжение (оба треугольника) |
 | `adj_defect_type` | Definition | дефект = is_adjunction A (дефект 0 = точное сопряжение) |
 | `id_defect_zero` | Theorem | у тождественной сопряжённости дефект ноль (= id_is_adjunction) |
-| `adjunction_unique_up_to_iso` | Theorem | ЗАГЛАВИЕ обещает единственность G с точностью до изо, но тело = просто is_adjunction(id_adjunction C) |
+| `id_adjunction_is_adjunction` | Theorem | is_adjunction(id_adjunction C) — повтор id_is_adjunction. [06.12.2026: имя до переименования — adjunction_unique_up_to_iso; оно обещало единственность G с точностью до изо.] |
 | `adjunction_count` | Definition | литеральная константа 7%nat (плейсхолдер-счётчик, не доказательство) |
 
 **Key lemmas (deep):**
 
 - **`id_is_adjunction`** - Единственное содержательное утверждение файла: тождественная сопряжённость Id -\| Id удовлетворяет обоим треугольным тождествам, оба сводятся к закону единицы категории cat_id_l. Корректное, но тривиальное население общей структуры — показывает лишь, что определения непротиворечивы, на простейшем примере. _(adjunction, identity, triangle-identities, trivial-instance)_
-- **`adjunction_unique_up_to_iso`** - Over-branding: имя теоремы заявляет фундаментальный факт «правый сопряжённый единственен с точностью до изоморфизма», а доказываемое утверждение — снова всего лишь is_adjunction(id_adjunction C). Комментарий честно помечает это как 'structural fact', но СИГНАТУРА вводит в заблуждение: никакой единственности не формализовано. Аналогично adjunction_count:=7 — литерал без денотата. _(over-branding, misleading-name, placeholder)_
+- **`id_adjunction_is_adjunction`** - [06.12.2026: лемма переименована по слову автора; запись ниже — о прежнем имени adjunction_unique_up_to_iso.] Over-branding: имя теоремы заявляет фундаментальный факт «правый сопряжённый единственен с точностью до изоморфизма», а доказываемое утверждение — снова всего лишь is_adjunction(id_adjunction C). Комментарий честно помечает это как 'structural fact', но СИГНАТУРА вводит в заблуждение: никакой единственности не формализовано. Аналогично adjunction_count:=7 — литерал без денотата. _(over-branding, misleading-name, placeholder)_
 
 **Uniqueness - score 1 (exposition).** Стандартное определение сопряжённости (unit/counit + треугольники) над собственной категорией ToS, с проверенным тождественным примером и понятием 'дефекта' (отклонения от треугольников).
-> _Caveat:_ Учебная теория категорий (Mac Lane). Доказан ТОЛЬКО тождественный пример. adjunction_unique_up_to_iso — over-branded: тело не доказывает единственность, лишь дублирует id-случай. adjunction_count:=7 — литерал-плейсхолдер. Нет STATUS-заголовка с числом Qed; фактически 5 Qed.
+> _Caveat:_ Учебная теория категорий (Mac Lane). Доказан ТОЛЬКО тождественный пример. id_adjunction_is_adjunction (до 06.12.2026 — adjunction_unique_up_to_iso, имя обещало единственность) дублирует id-случай. adjunction_count:=7 — литерал-плейсхолдер. Нет STATUS-заголовка с числом Qed; фактически 5 Qed.
 
 ---
 
@@ -4340,21 +4340,21 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Derived-functor level := correction/2^n; geometric series 1+1/2+1/4+··· → 2 over Q**
 
-- **Topic.** Models the 'n-th derived functor' as derived_functor_level n c := c / 2^n, proves levels decrease geometrically, partial sums derived_sum approach 2, and an 'exact functor' has vanishing defect. The homological vocabulary is naming only — the actual content is the geometric series over Q.
-- **Role.** Head of the D1 loop/derived mini-chain. Imports stdlib.ChainComplex, stdlib.Adjunction (for vocabulary; not used in the proofs). Reused by stdlib.D1_LoopExpansion (derived_functor_level appears in derived_vs_loop_at_0) and via it D1_LoopConvergence.
+- **Topic.** Models the 'n-th derived functor' as correction_level n c := c / 2^n (renamed 2026-12-06 from derived_functor_level), proves levels decrease geometrically, partial sums derived_sum approach 2, and an 'exact functor' has vanishing defect. The homological vocabulary is naming only — the actual content is the geometric series over Q.
+- **Role.** Head of the D1 loop/derived mini-chain. Imports stdlib.ChainComplex, stdlib.Adjunction (for vocabulary; not used in the proofs). Reused by stdlib.D1_LoopExpansion (correction_level appears in derived_vs_loop_at_0) and via it D1_LoopConvergence.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa List; stdlib.ChainComplex; stdlib.Adjunction
 - **E/R/R.** _Elements:_ уровень n (nat), поправка c (Q), степени двойки pow2_pos; частичные суммы. _Roles:_ level_n = роль-резольвента (приближение), correction/2^n = роль-убывающая поправка, derived_defect = роль-мера неточности функтора. _Rules:_ level 0 = тождество (c/1=c), level n = c/2^n, суммы геометрически растут к 2c; точный функтор ⇒ все уровни 0. _P4:_ процесс приближения финитен на каждом шаге (рациональные c/2^n), предел 2c — role-limit, но файл его НЕ достигает: проверяет лишь конечные суммы derived_sum 3 < 2. Element-сторона геометрического ряда.
 - **Classical counterpart.** Производные функторы (R^n F, Tor/Ext) гомологической алгебры и геометрический ряд Σ 1/2^n=2. Здесь реализован ТОЛЬКО геометрический ряд: 'уровень производного функтора' = c/2^n по определению, без резольвент, цепных комплексов или когомологий. Отличие: связь с настоящими производными функторами (модуль, проективная резольвента, точность) лишь номинальна; доказана сходимость прогрессии, не свойство функтора.
 - **Tags.** geometric-series, derived-functor, naming-only, Q, over-branding, exposition
-- **Notes.** DRIFT: header STATUS and 'derived_functor_count := 19' claim 19 Qed; actual count is 20.
+- **Notes.** DRIFT: header STATUS and 'derived_functor_count := 19' claim 19 Qed; actual count is 20. [2026-12-06: the header now says 20 Qed and calls the file a numeric model; the definition derived_functor_count := 19 is unchanged.]
 
 **Lemmas (25):**
 
 | name | kind | role |
 |---|---|---|
 | `pow2_pos` | Fixpoint | 2^n как positive |
-| `derived_functor_level` | Definition | уровень n := correction / 2^n |
+| `correction_level` | Definition | уровень n := correction / 2^n [06.12.2026: имя до переименования — derived_functor_level] |
 | `derived_level_0` | Lemma | level 0 c == c (тождество, field) |
 | `derived_level_1` | Lemma | level 1 c == c/2 |
 | `derived_level_2` | Lemma | level 2 c == c/4 |
@@ -4372,7 +4372,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `derived_sum_2` | Lemma | sum 2 1 == 7/4 |
 | `derived_sum_3` | Lemma | sum 3 1 == 15/8 |
 | `derived_sum_bound` | Lemma | ★ sum 3 1 < 2 (частичная сумма < предел 2) |
-| `derived_defect` | Definition | дефект n := derived_functor_level n base_defect |
+| `derived_defect` | Definition | дефект n := correction_level n base_defect |
 | `exact_functor_derived` | Lemma | дефект n 0 == 0 (точный функтор) |
 | `derived_defect_bounded_0` | Lemma | дефект 0 d == d |
 | `derived_defect_bounded_1` | Lemma | дефект 1 1 <= 1 |
@@ -4439,7 +4439,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Loop correction := g^n/n! (perturbative loop expansion = exp Taylor terms) over Q, decreasing for small g**
 
 - **Topic.** Defines loop_correction n g := g^n / n! (with local fact and Qpow), proves R^0=1 (tree level), R^1=g, R^2=g^2/2, evaluates at g=1/10 (1, 1/10, 1/200, 1/6000), shows successive corrections decrease, and links to D1_DerivedFunctor at level 0. The QFT 'loop expansion from GG adjunction' is naming; content = Taylor terms of exp.
-- **Role.** Middle of the D1 loop chain: imports stdlib.D1_DerivedFunctor (derived_functor_level) and provides loop_correction to stdlib.D1_LoopConvergence. fact/Qpow defined locally here.
+- **Role.** Middle of the D1 loop chain: imports stdlib.D1_DerivedFunctor (correction_level) and provides loop_correction to stdlib.D1_LoopConvergence. fact/Qpow defined locally here.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia ZArith Lqa List; stdlib.D1_DerivedFunctor
 - **E/R/R.** _Elements:_ порядок петли n (nat), константа связи g (Q), факториал fact, степень Qpow. _Roles:_ R^0 = роль-древесный уровень, R^n = роль-n-петлевая поправка g^n/n!, убывание = роль-малость при g<1. _Rules:_ loop_correction(n,g)=g^n/n!; R^0=1, R^1=g, R^2=g^2/2; при g=1/10 поправки строго убывают с n. _P4:_ каждая петлевая поправка — конечный рациональный член (Element); полный ряд (сумма всех петель) = нетерминирующий процесс, здесь НЕ суммируется — только отдельные члены и их убывание. Element-сторона пертурбативного ряда.
@@ -4464,7 +4464,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `loop_3_at_tenth` | Lemma | lc 3 (1/10) == 1/6000 |
 | `loop_decreasing_12` | Lemma | ★ lc 2 < lc 1 при g=1/10 (2-петля < 1-петля) |
 | `loop_decreasing_23` | Lemma | lc 3 < lc 2 при g=1/10 |
-| `derived_vs_loop_at_0` | Lemma | derived_functor_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor) |
+| `derived_vs_loop_at_0` | Lemma | correction_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor) |
 | `loop_bounded_by_coupling` | Lemma | lc 1 (1/10) <= 1/10 (1-петля ограничена связью) |
 | `loop_expansion_framework` | Theorem | ★ свод: R^0=1, R^1=1/10, R^2<R^1, R^3<R^2 |
 | `loop_expansion_count` | Definition | счётчик := 16 (расходится с фактическими 13 Qed) |
@@ -27391,1607 +27391,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ---
 
-## #1712 - `src/stdlib/trading/AlphaClassification.v` - score 1 (exposition)
-
-**Threshold classifier of trading-alpha decay into three labelled buckets**
-
-- **Topic.** Defines AlphaType = Structural | Informational | Statistical and classify_alpha that buckets a decay rate by two rational cutoffs (1/10, 1/2), then proves concrete classifications, boundary cases, exhaustiveness-relevant monotone bounds and decidable equality on AlphaType.
-- **Role.** Leaf module of the 'trading' applied subcluster; reused by AlphaSynthesis.v (#1714) which conjoins it with AlphaFiniteSize.v. No deeper dependents. Imports only Stdlib QArith.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ AlphaType (3 конструктора); скорость распада decay : Q; пороги 1/10 и 1/2. _Roles:_ classify_alpha = роль-разрез: приписывает источнику alpha категорию по скорости распада (медленный=долговечный, быстрый=мимолётный). _Rules:_ decay < 1/10 -> Structural; decay < 1/2 -> Informational; иначе Statistical (вложенный Qlt_le_dec). _P4:_ Классификатор — Element-сторона: рациональное сравнение Qlt_le_dec РАЗРЕШИМО, граница падает в конкретный конструктор за конечное число шагов. Никакого role-limit; вся «таксономия» — конечный решатель над Q.
-- **Classical counterpart.** A threshold classifier (bucket a rational number into 3 intervals via comparisons) and decidable rational order Qlt_le_dec. Both standard; the 'alpha-source taxonomy' (structural/informational/statistical) is a finance heuristic label, not a derived/established result.
-- **Tags.** trading, classification, threshold, rational, decidable, over-branding, stdlib
-
-**Lemmas (14):**
-
-| name | kind | role |
-|---|---|---|
-| `AlphaType` | Inductive | три категории источника alpha: Structural \| Informational \| Statistical |
-| `classify_alpha` | Definition | разрез Q по порогам 1/10, 1/2 в AlphaType |
-| `classify_structural` | Lemma | decay 1/20 -> Structural (конкретно) |
-| `classify_informational` | Lemma | decay 1/5 -> Informational |
-| `classify_statistical` | Lemma | decay 3/5 -> Statistical |
-| `classify_zero` | Lemma | decay 0 -> Structural (нижняя граница) |
-| `classify_one` | Lemma | decay 1 -> Statistical (верхняя граница) |
-| `classify_half` | Lemma | decay 1/2 -> Statistical (граница включена в Statistical) |
-| `alpha_type_eqb` | Definition | булево равенство на AlphaType |
-| `alpha_type_eqb_refl` | Lemma | eqb a a = true |
-| `alpha_type_eqb_correct` | Lemma | eqb a b = true -> a = b (корректность) |
-| `structural_low_decay` | Lemma | ★ forall d < 1/10, classify = Structural (общая нижняя зона) |
-| `statistical_high_decay` | Lemma | ★ forall d >= 1/2, classify = Statistical (общая верхняя зона) |
-| `alpha_classification_synthesis` | Theorem | конъюнкция 3 конкретных + 2 общих фактов |
-
-**Key lemmas (deep):**
-
-- **`structural_low_decay`** - Единственная пара лемм с квантором (structural_low_decay / statistical_high_decay): доказывают, что классификатор согласован на всём луче ниже 1/10 (соотв. от 1/2). Содержательно это просто разворачивание Qlt_le_dec — корректность разреза, а не свойство финансовых alpha. Демонстрирует Element-сторону (разрешимое сравнение над Q). _(threshold, decidable, rational-order)_
-- **`classify_half`** - Фиксирует выбор полуинтервалов: порог 1/2 попадает в Statistical (правый конец открыт слева). Чисто конвенциональное решение о включении границы; интересно лишь как пример того, что выбор порогов и их сторон — постулат-ввод (1/10, 1/2 не выведены ниоткуда), что и делает файл over-branded. _(boundary, convention)_
-
-**Uniqueness - score 1 (exposition).** Разрешимый пороговый классификатор рационального параметра распада в три именованные категории, с разобранными граничными случаями.
-> _Caveat:_ Стандартное: разрез Q двумя порогами через разрешимое Qlt_le_dec. ОВЕР-БРЕНДИНГ: «классификация источников alpha» — финансовая эвристика-ярлык; пороги 1/10, 1/2 и сами категории постулированы, НЕ выведены и НЕ откалиброваны по данным. Установлено лишь, что булев классификатор корректен и разрешим — это математика сравнения, а не утверждение о рынках.
-
----
-
-## #1713 - `src/stdlib/trading/AlphaFiniteSize.v` - score 1 (exposition)
-
-**Geometric decay of trading alpha: A(t)=A0(1-p)^t with halflife/death rational bounds**
-
-- **Topic.** Defines qpow (rational power) and alpha_process A0 p t = A0*(1-p)^t, computes concrete values for A0=10,p=1/5, and proves rational inequalities standing in for 'halflife' ((4/5)^4 < 1/2), 'death' ((4/5)^8 < 1/5), monotone decay, and initial-value recovery.
-- **Role.** Leaf module of 'trading'; provides qpow and alpha_process reused by AlphaSynthesis.v (#1714). Imports only Stdlib QArith. No deeper dependents.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ alpha_process A(t)=A0*(1-p)^t; qpow (рациональная степень); конкретные значения дня 0..4; пороги halflife (1/2) и death (1/5). _Roles:_ alpha_process = роль убывающего процесса (потенциал, разворачиваемый по шагам t); decay_factor (1-p)^t = роль множителя затухания. _Rules:_ qpow рекурсивна (b^0=1, b^(S k)=b*b^k); процесс монотонно убывает при 0<1-p<1; начальное значение A(0)=A0. _P4:_ Процесс A(t) — конечно-вычислимый Element при каждом конкретном t: vm_compute даёт точную рациональную дробь. Предел t->oo (alpha->0) НЕ берётся как объект — это потенциальный процесс (P4): каждый шаг конечен, «смерть» лишь ограничена неравенством, не достигается равенством.
-- **Classical counterpart.** A geometric sequence A(t) = A0*(1-p)^t and its monotone decay to 0 — elementary exponential decay. The 'finite-size effect' / alpha-death framing is finance vocabulary; nothing about real markets is established beyond the arithmetic of one geometric progression.
-- **Tags.** trading, geometric-decay, qpow, rational, instance, over-branding, stdlib
-
-**Lemmas (17):**
-
-| name | kind | role |
-|---|---|---|
-| `qpow` | Fixpoint | рациональная степень b^n рекурсией по n |
-| `alpha_process` | Definition | A(t) = A0 * (1-p)^t — экспоненциально убывающий alpha |
-| `alpha_decay_factor` | Definition | множитель затухания (1-p)^t |
-| `alpha_day0` | Lemma | A(0)=10 (vm_compute) |
-| `alpha_day1` | Lemma | A(1)=8 |
-| `alpha_day2` | Lemma | A(2)=32/5 |
-| `alpha_day3` | Lemma | A(3)=128/25 |
-| `alpha_day4` | Lemma | A(4)=512/125 |
-| `decay_factor_0` | Lemma | (4/5)^0=1 |
-| `decay_factor_1` | Lemma | (4/5)^1=4/5 |
-| `decay_factor_3` | Lemma | (4/5)^3=64/125 |
-| `alpha_halflife` | Lemma | ★ (4/5)^4 < 1/2 (период полураспада ~4 шага) |
-| `alpha_dead` | Lemma | ★ (4/5)^8 < 1/5 (alpha «мёртв» за 8 шагов) |
-| `alpha_monotone_01` | Lemma | A(1) < A(0) |
-| `alpha_monotone_12` | Lemma | A(2) < A(1) |
-| `alpha_initial_value` | Lemma | ★ forall A0 p, A(0)=A0 (универсально, ring) |
-| `alpha_finite_size_synthesis` | Theorem | конъюнкция начального значения, halflife, death и монотонности |
-
-**Key lemmas (deep):**
-
-- **`alpha_halflife`** - Несущий пример: (4/5)^4 < 1/2 доказано как чистое рациональное неравенство (unfold Qlt; simpl; lia на числителях/знаменателях). Стоит за словом «halflife», но математически это одна точка геометрической прогрессии, сравнённая с 1/2 — не вывод полупериода, а проверка одного значения. Вместе с alpha_dead ((4/5)^8<1/5) даёт «затухание», но всё это арифметика одной прогрессии при фиксированном p=1/5. _(geometric-decay, rational-inequality, instance)_
-- **`alpha_initial_value`** - Единственное утверждение с квантором по (A0,p): A(0)=A0 для любых параметров (через ring). Тривиально (b^0=1), но это всё, что в файле доказано в общем виде — остальное привязано к конкретным A0=10, p=1/5. Показывает, насколько файл — набор vm_compute-инстансов, а не общая теория распада. _(universal, trivial, initial-condition)_
-
-**Uniqueness - score 1 (exposition).** Геометрическое затухание alpha A(t)=A0(1-p)^t над Q: точные значения шагов и рациональные оценки полупериода и «смерти».
-> _Caveat:_ Элементарная геометрическая прогрессия. ОВЕР-БРЕНДИНГ: «finite-size effect»/«alpha death» — финансовый ярлык на (1-p)^t; параметры p=1/5, пороги 1/2 и 1/5 ВЫБРАНЫ, не выведены и не подогнаны под данные. Все нетривиальные леммы — конкретные инстансы (vm_compute); общее доказано лишь A(0)=A0. Ничего о реальных рынках не установлено.
-
----
-
-## #1714 - `src/stdlib/trading/AlphaSynthesis.v` - score 0 (infrastructure)
-
-**Synthesis re-bundling geometric-alpha decay with the three-bucket classifier**
-
-- **Topic.** Cross-file glue: restates that the concrete alpha persists/dies (from AlphaFiniteSize) alongside its bucket label (from AlphaClassification), proves the classifier is exhaustive over all rationals, and packs everything into one grand-synthesis conjunction.
-- **Role.** Top of the small 'alpha' trio: imports AlphaFiniteSize.v (#1713) and AlphaClassification.v (#1712); reuses their lemmas verbatim. Terminal — nothing imports it. The 'Direction 2' capstone of this applied thread.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa; ToS.stdlib.trading.AlphaFiniteSize; ToS.stdlib.trading.AlphaClassification
-- **E/R/R.** _Elements:_ те же alpha_process, classify_alpha, пороги; новых конструкций нет. _Roles:_ synthesis = роль сборки: связывает убывающий процесс (FiniteSize) с категорией-разрезом (Classification) в одно утверждение. _Rules:_ правила унаследованы; новое лишь classification_exhaustive (тотальность разреза: всякий d попадает в один из трёх классов) через разбор Qlt_le_dec. _P4:_ Чистая консолидация Element-фактов: все компоненты конечно-вычислимы/разрешимы. Exhaustiveness = разрешимость разреза на всём Q (тотальная функция). Role-limit отсутствует — это сводка границы, а не выход за неё.
-- **Classical counterpart.** No classical result of its own: a pure consolidation file that conjoins lemmas already proved in AlphaFiniteSize.v (geometric decay) and AlphaClassification.v (threshold buckets). The only self-contained statement is the 3-way exhaustiveness of the classifier, itself an immediate case split on Qlt_le_dec.
-- **Tags.** trading, synthesis, consolidation, exhaustiveness, infrastructure, over-branding, stdlib
-
-**Lemmas (8):**
-
-| name | kind | role |
-|---|---|---|
-| `alpha_with_type` | Lemma | A(0)=10 И classify(1/5)=Informational (мост двух файлов) |
-| `structural_alpha_persists` | Lemma | classify(1/20)=Structural И (4/5)^4<1/2 |
-| `statistical_alpha_dies` | Lemma | classify(3/5)=Statistical И (4/5)^8<1/5 |
-| `alpha_always_starts_at_A0` | Lemma | forall A0 p, A(0)=A0 (реэкспорт alpha_initial_value) |
-| `classification_exhaustive` | Lemma | ★ forall d, classify d in {Structural, Informational, Statistical} (тотальность) |
-| `alpha_decays_monotonically` | Lemma | A(1)<A(0) (реэкспорт alpha_monotone_01) |
-| `boundary_types` | Lemma | classify 0=Structural И classify 1=Statistical |
-| `alpha_grand_synthesis` | Theorem | ★ финальная конъюнкция: начальное значение + halflife + death + exhaustiveness |
-
-**Key lemmas (deep):**
-
-- **`classification_exhaustive`** - Единственное утверждение, доказанное ЗДЕСЬ, а не реэкспортированное: всякое рациональное d классифицируется ровно в один из трёх типов (разбор двух Qlt_le_dec). Это тотальность разреза — что разрешимый классификатор покрывает всю прямую. Содержательно тривиально, но это вся добавленная стоимость файла над двумя импортируемыми. _(exhaustiveness, totality, case-split)_
-- **`alpha_grand_synthesis`** - Капстоун-конъюнкция, собирающая начальное значение, halflife, death и exhaustiveness в одну теорему. Чистая сборка через split + exact на уже доказанных леммах (0 нового содержания, кроме exhaustiveness). Ценность — оформительская/каталогизирующая (закрытие «Direction 2»), не математическая. _(capstone, consolidation, zero-content)_
-
-**Uniqueness - score 0 (infrastructure).** Кросс-файловая сводка: объединяет геометрическое затухание alpha и его пороговую классификацию в один набор утверждений, плюс тотальность классификатора.
-> _Caveat:_ Почти нулевое собственное содержание: 6 из 8 лемм — конъюнкции/реэкспорт ранее доказанного в #1712/#1713. Единственное новое (classification_exhaustive) — тривиальный разбор случаев. Наследует тот же ОВЕР-БРЕНДИНГ (alpha/рынок). Plumbing-капстоун, не результат.
-
----
-
-## #1715 - `src/stdlib/trading/CauchyCriterion.v` - score 1 (exposition)
-
-**Boolean adjacent-difference 'Cauchy' test on concrete finite PnL lists**
-
-- **Topic.** Defines adjacent_diffs, a boolean is_cauchy_seq (all adjacent |diffs| <= eps) and convergence_rate (max adjacent diff), then checks them by vm_compute on five hand-built sequences (converging, diverging, stable, oscillating, slow) at various epsilons.
-- **Role.** Leaf module of the 'trading' subcluster (PnL convergence diagnostics). Imports only Stdlib QArith. Self-contained; no known dependents.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia Lra List
-- **E/R/R.** _Elements:_ конечные PnL-списки (длины 4); eps-допуск; adjacent_diffs (список \|разностей соседей\|); конкретные последовательности pnl_converging/diverging/stable/oscillating/slow. _Roles:_ is_cauchy_seq = роль булевой проверки «Коши-в-окне» (все соседние разности <= eps); convergence_rate = роль оценки скорости (макс соседняя разность). _Rules:_ adjacent_diffs идёт по парам, all_le_eps конъюнктивно сравнивает с eps через Qle_bool; q_max_list берёт максимум списка. _P4:_ Это Element-сторона по построению: проверка определена на КОНЕЧНОМ списке, всегда терминирует и разрешима (булева, vm_compute). Настоящий критерий Коши (квантор forall eps exists N на бесконечной последовательности) — role-limit/процесс — здесь НЕ формализован; файл проверяет конечные срезы, а не сходимость предела.
-- **Classical counterpart.** The Cauchy convergence criterion (a sequence converges iff for all eps>0 there is N with \|x_m-x_n\|<eps for m,n>=N). Here only a FINITE, ADJACENT-difference boolean test on concrete length-4 PnL lists is defined — neither the eps-N quantifier alternation nor convergence to a limit is formalized.
-- **Tags.** trading, cauchy, pnl, finite-window, rational, instance, over-branding, stdlib
-
-**Lemmas (29):**
-
-| name | kind | role |
-|---|---|---|
-| `adjacent_diffs` | Fixpoint | список модулей разностей соседних элементов \|x_{i+1}-x_i\| |
-| `all_le_eps` | Fixpoint | булево: все элементы списка <= eps (Qle_bool) |
-| `is_cauchy_seq` | Definition | PnL «Коши» в допуске eps = все соседние разности <= eps |
-| `q_max_list` | Fixpoint | максимум Q-списка (0 на пустом) |
-| `convergence_rate` | Definition | скорость сходимости = макс соседняя разность |
-| `pnl_converging` | Definition | тест-ряд 1,1/2,1/4,1/8 |
-| `pnl_diverging` | Definition | тест-ряд 1,2,4,8 |
-| `pnl_stable` | Definition | тест-ряд 1,1,1,1 |
-| `pnl_oscillating` | Definition | тест-ряд 0,1,0,1 |
-| `pnl_slow` | Definition | медленный ряд 1,3/4,5/8,9/16 |
-| `diffs_converging_first` | Lemma | первая разность converging = 1/2 |
-| `diffs_stable_first` | Lemma | первая разность stable = 0 |
-| `diffs_diverging_first` | Lemma | первая разность diverging = 1 |
-| `diffs_oscillating_first` | Lemma | первая разность oscillating = 1 |
-| `cauchy_converging_eps1` | Lemma | converging Коши при eps=1 (true) |
-| `not_cauchy_converging_eps_quarter` | Lemma | ★ converging НЕ Коши при eps=1/4 (первая разность 1/2>1/4) |
-| `cauchy_stable` | Lemma | stable Коши при eps=1/100 |
-| `not_cauchy_diverging` | Lemma | diverging НЕ Коши при eps=1 |
-| `not_cauchy_oscillating` | Lemma | oscillating НЕ Коши при eps=1/2 |
-| `cauchy_oscillating_eps1` | Lemma | oscillating Коши при eps=1 (все разности =1) |
-| `cauchy_slow_eps_quarter` | Lemma | slow Коши при eps=1/4 |
-| `rate_converging` | Lemma | convergence_rate converging = 1/2 |
-| `rate_stable` | Lemma | convergence_rate stable = 0 |
-| `rate_diverging` | Lemma | convergence_rate diverging = 4 |
-| `rate_oscillating` | Lemma | convergence_rate oscillating = 1 |
-| `cauchy_empty` | Lemma | пустой ряд Коши (вакуумно true) |
-| `cauchy_singleton` | Lemma | одноэлементный ряд Коши (нет пар) |
-| `cauchy_synthesis` | Definition | Prop-сводка четырёх ключевых проверок |
-| `cauchy_synthesis_holds` | Lemma | ★ сводка выполняется (конъюнкция инстансов) |
-
-**Key lemmas (deep):**
-
-- **`not_cauchy_converging_eps_quarter`** - Самая показательная лемма: «сходящийся» ряд 1,1/2,1/4,1/8 ПРОВАЛИВАЕТ тест при eps=1/4, потому что первая соседняя разность = 1/2 > 1/4. Это вскрывает, что is_cauchy_seq — не критерий Коши, а проверка «соседние шаги малы в окне»: ряд, очевидно сходящийся к 0, объявляется не-Коши при малом eps. Честная иллюстрация того, что формализована конечно-оконная диагностика, а НЕ сходимость предела (для которой нужен квантор по хвосту, а не по всем соседям). _(finite-window, not-the-theorem, adjacent-diff)_
-- **`cauchy_synthesis_holds`** - Капстоун-сводка: converging Коши при eps=1, diverging нет, rate stable =0, stable Коши при eps=1/100. Чистая конъюнкция vm_compute-инстансов. Показывает жанр файла — таблица примеров булева предиката над пятью захардкоженными списками, а не теорема о сходимости. _(consolidation, instances, vm_compute)_
-
-**Uniqueness - score 1 (exposition).** Разрешимый булев тест «Коши-в-окне» (все соседние |разности| <= eps) и оценка скорости (макс соседняя разность) на конкретных конечных PnL-рядах.
-> _Caveat:_ НЕ критерий Коши: формализован конечный булев предикат над захардкоженными списками длины 4 — нет ни кванторной альтернации forall eps exists N, ни бесконечной последовательности, ни предела. ОВЕР-БРЕНДИНГ имени: not_cauchy_converging_eps_quarter сам показывает, что сходящийся ряд проваливает тест. Все 18 лемм — vm_compute-инстансы. Установлена конечно-оконная диагностика, а не сходимость.
-
----
-
-## #1716 - `src/stdlib/trading/ControlStability.v` - score 1 (exposition)
-
-**Lyapunov stability of a trading signal as a finite Q-list scan; V(x)=x^2 must not increase**
-
-- **Topic.** Defines a scalar Lyapunov function V(dV)=dV^2 on deviation values, a step test (V_now<=V_prev), a window scan over a list of deviations, and an unstable-step counter; then verifies them on four hand-picked rational sequences.
-- **Role.** Leaf example file in the trading sub-library (information-theoretic / quant-finance toys over Q). Imports only Stdlib QArith. Self-contained; nothing in the repo depends on it.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ конкретные значения отклонения dV : Q; списки отклонений; значения функции Ляпунова V=dV*dV. _Roles:_ is_stable_step / is_stable_window — роль-проверка устойчивости (булева); unstable_count — роль-счётчик нарушений; lyapunov — энергетическая координата. _Rules:_ шаг устойчив <-> V(now) <= V(prev) (Qle_bool); окно устойчиво <-> все соседние пары устойчивы; нестабильность = хоть один рост V. _P4:_ всё — конечные Element-вычисления: список фиксированной длины, vm_compute на рациональных; никакой предельной устойчивости (t->inf) нет, только пошаговая монотонность на заданном конечном окне.
-- **Classical counterpart.** Дискретный второй метод Ляпунова (Lyapunov 1892): для устойчивости достаточно положительно определённой V, не возрастающей вдоль траекторий. Здесь V=x^2 фиксирована, динамики нет — лишь булева проверка монотонности V на конкретном конечном списке отклонений. Классическая теорема (устойчивость в пределе при dV<=0) НЕ формализована.
-- **Tags.** trading, lyapunov, stability, Q-arith, finite, exposition, over-branding
-- **Notes.** STATUS header (20 Qed) matches actual Qed count (20).
-
-**Lemmas (29):**
-
-| name | kind | role |
-|---|---|---|
-| `lyapunov` | Definition | функция Ляпунова V(dV)=dV*dV |
-| `is_stable_step` | Definition | булев тест шага: Qle_bool(V now)(V prev) |
-| `is_stable_window` | Fixpoint | все последовательные пары списка устойчивы |
-| `unstable_count` | Fixpoint | число шагов с ростом V в окне |
-| `lyapunov_1` | Lemma | V(1)=1 (vm_compute) |
-| `lyapunov_half` | Lemma | V(1/2)=1/4 |
-| `lyapunov_quarter` | Lemma | V(1/4)=1/16 |
-| `lyapunov_zero` | Lemma | V(0)=0 |
-| `lyapunov_neg` | Lemma | V(-1)=1 (квадрат стирает знак) |
-| `step_stable_1_half` | Lemma | падение 1->1/2 устойчиво |
-| `step_stable_equal` | Lemma | равные отклонения устойчивы (нестрого) |
-| `step_unstable_half_1` | Lemma | рост 1/2->1 неустойчив |
-| `step_stable_neg` | Lemma | -1 -> 1/2 устойчиво (по модулю) |
-| `dev_stable` | Definition | убывающий список [1;1/2;1/4;1/8] |
-| `window_stable` | Lemma | убывающее окно устойчиво |
-| `dev_unstable` | Definition | возрастающий список [1/8;1/4;1/2;1] |
-| `window_unstable` | Lemma | возрастающее окно неустойчиво |
-| `dev_constant` | Definition | постоянный список [1/2;1/2;1/2;1/2] |
-| `window_constant_stable` | Lemma | постоянное окно устойчиво |
-| `dev_mixed` | Definition | список с одним всплеском [1;1/2;3/4;1/4] |
-| `window_mixed_unstable` | Lemma | один всплеск делает окно неустойчивым |
-| `unstable_count_stable` | Lemma | счётчик=0 на убывающем |
-| `unstable_count_unstable` | Lemma | счётчик=3 на возрастающем |
-| `unstable_count_mixed` | Lemma | счётчик=1 на смешанном |
-| `unstable_count_constant` | Lemma | счётчик=0 на постоянном |
-| `lyap_decreasing_step1` | Lemma | V(1/2)<V(1) строго |
-| `lyap_decreasing_step2` | Lemma | V(1/4)<V(1/2) строго |
-| `control_stability_synthesis` | Definition | конъюнкция четырёх ключевых фактов |
-| `control_stability_synthesis_holds` | Lemma | синтез выполнен (склейка лемм) |
-
-**Key lemmas (deep):**
-
-- **`is_stable_window`** - Несущая плита файла: рекурсия по списку, требующая для каждой соседней пары V(now)<=V(prev). Это дискретная конечная переформулировка критерия Ляпунова (V не возрастает вдоль траектории) на ЗАДАННОМ конечном окне — без какой-либо динамики/итерации отображения и без доказательства устойчивости в пределе. Всё остальное в файле — точечные vm_compute-проверки этой функции на четырёх списках. _(lyapunov, finite-window, Q-list)_
-- **`control_stability_synthesis_holds`** - Капстоун-склейка: убывающее окно устойчиво, возрастающее — нет, смешанное имеет ровно одно нарушение, и V строго убывает на шаге. Чистая конъюнкция уже доказанных фактов; ценность нулевая сверх примеров — это витрина, а не теорема. _(synthesis, example)_
-
-**Uniqueness - score 1 (exposition).** Чистая экспозиция: квадратичная функция Ляпунова и пошаговый тест её невозрастания на конечном списке рациональных отклонений, проверенные vm_compute на четырёх примерах.
-> _Caveat:_ Стандартный учебный материал (метод Ляпунова), сведённый к булевой проверке монотонности x^2 на 4-элементных списках. НЕТ динамической системы, НЕТ теоремы об устойчивости в пределе, НЕТ связи с реальной торговой моделью — 'trading' здесь только в названии (over-branding: это монотонность квадрата, не финансовая устойчивость). Всё — конечные Element-инстансы.
-
----
-
-## #1717 - `src/stdlib/trading/ConvexRisk.v` - score 1 (exposition)
-
-**Convexity of x^2 and the equal-weight portfolio-variance formula, checked on rational instances**
-
-- **Topic.** Defines sq(x)=x^2 and the equal-weight portfolio variance var(sigma2,rho,K)=sigma2/K + sigma2*rho*(K-1)/K, then verifies midpoint-convexity of sq at four point-pairs and the monotone decrease of var in K toward the limit sigma2*rho on concrete rationals.
-- **Role.** Leaf example file in the trading sub-library. Imports only Stdlib QArith. Self-contained; no downstream dependents.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ конкретные пары точек (x,y); параметры (sigma2, rho, K) как рациональные; значения дисперсии портфеля. _Roles:_ sq — мера риска (квадрат); portfolio_var — роль-диверсификация (дисперсия равновесного портфеля); K — роль-размер портфеля. _Rules:_ выпуклость: sq середины <= середина квадратов (середина-выпуклость в конкретных точках); диверсификация: var строго убывает с ростом K; предел var -> sigma2*rho. _P4:_ K подаётся как конечное рациональное число; предел K->inf лишь иллюстрируется одной точкой (K=100, отклонение 1/200); вся выпуклость проверяется в конечном числе точек через lia, не как общее неравенство.
-- **Classical counterpart.** Два классических факта: (1) x^2 выпукла (неравенство Йенсена / середина-выпуклость), здесь проверено лишь в 4 точках; (2) формула дисперсии равновесного портфеля var = sigma2/K + sigma2*rho*(K-1)/K -> sigma2*rho при K->inf (Markowitz, эффект диверсификации), здесь — vm_compute на 6 конкретных K. Общая выпуклость и общий предел НЕ доказаны.
-- **Tags.** trading, convexity, portfolio-variance, diversification, Q-arith, finite, exposition, over-branding
-- **Notes.** STATUS header (21 Qed) matches actual Qed count (21).
-
-**Lemmas (24):**
-
-| name | kind | role |
-|---|---|---|
-| `sq` | Definition | квадрат sq(x)=x*x (мера риска) |
-| `portfolio_var` | Definition | дисперсия равновесного K-портфеля: sigma2/K + sigma2*rho*(K-1)/K |
-| `sq_convex_0_2` | Lemma | выпуклость sq в (0,2): sq(1)=1<=2 |
-| `sq_convex_1_3` | Lemma | выпуклость sq в (1,3): sq(2)=4<=5 |
-| `sq_convex_2_4` | Lemma | выпуклость sq в (2,4): sq(3)=9<=10 |
-| `sq_convex_neg1_1` | Lemma | выпуклость sq в (-1,1): sq(0)=0<=1 |
-| `sq_nonneg_3` | Lemma | sq(3)>=0 |
-| `sq_nonneg_neg2` | Lemma | sq(-2)>=0 |
-| `sq_nonneg_half` | Lemma | sq(1/2)>=0 |
-| `sq_zero` | Lemma | sq(0)=0 |
-| `diversification_K1` | Lemma | K=1: var=sigma2=1 |
-| `diversification_K2` | Lemma | K=2, rho=1/2: var=3/4 |
-| `diversification_K4` | Lemma | K=4: var=5/8 |
-| `diversification_K5` | Lemma | K=5: var=3/5 |
-| `diversification_K10` | Lemma | K=10: var=11/20 |
-| `diversification_K2_lt_K1` | Lemma | var(K=2)<var(K=1) строго |
-| `diversification_K4_lt_K2` | Lemma | var(K=4)<var(K=2) строго |
-| `diversification_K10_lt_K4` | Lemma | var(K=10)<var(K=4) строго |
-| `diversification_K100` | Lemma | K=100: var=101/200 |
-| `diversification_limit_approx` | Lemma | var(K=100)-1/2 = 1/200 (близость к пределу) |
-| `zero_corr_K2` | Lemma | rho=0,K=2: var=1/2 (идеальная диверсификация) |
-| `zero_corr_K10` | Lemma | rho=0,K=10: var=1/10 |
-| `convex_risk_synthesis` | Definition | конъюнкция выпуклости + убывания + предела |
-| `convex_risk_synthesis_holds` | Lemma | синтез выполнен (склейка) |
-
-**Key lemmas (deep):**
-
-- **`portfolio_var`** - Несущее определение: стандартная формула дисперсии равновесного портфеля из K активов с общей дисперсией sigma2 и попарной корреляцией rho. Все 'диверсификационные' леммы — точечные vm_compute этой формулы при sigma2=1, rho=1/2 и K=1,2,4,5,10,100, показывающие монотонное убывание к пределу sigma2*rho=1/2. Это арифметическая проверка известной формулы на инстансах, не общая теорема о монотонности по K. _(portfolio-variance, diversification, finite-instance)_
-- **`sq_convex_0_2`** - Представитель четырёх лемм о середина-выпуклости x^2: sq((x+y)/2) <= (sq x + sq y)/2 в конкретных точках, доказываемых раскрытием Qle до Z-неравенства и lia. Это проверка частных случаев тождества (x-y)^2>=0, а НЕ доказанная общая выпуклость sq на Q. _(convexity, midpoint, instance)_
-
-**Uniqueness - score 1 (exposition).** Экспозиция: середина-выпуклость x^2 и убывание формулы дисперсии равновесного портфеля к пределу sigma2*rho, проверенные на конкретных рациональных значениях.
-> _Caveat:_ Стандартный материал (выпуклость x^2; формула диверсификации Марковица). Выпуклость доказана ТОЛЬКО в 4 точках (не общо); 'предел' — одна точка K=100 с отклонением 1/200, без определения предела. Финансовая интерпретация ('risk', 'diversification') — лишь имена; over-branding риск. Всё конечно/рационально.
-
----
-
-## #1718 - `src/stdlib/trading/CorrMatrix.v` - score 1 (exposition)
-
-**Mean/variance/covariance/correlation over rational return-lists + a threshold stress index**
-
-- **Topic.** Implements sample mean, variance, covariance and correlation as fold_left over Q-lists, plus a market stress index trC2/(K*K) with a 4-level threshold classifier; verifies them on a 3-asset, 4-period example where r1=r2 (corr=1) and r3 is orthogonal (corr=0).
-- **Role.** Leaf example file in the trading sub-library; the most computational of the five (sample statistics over lists). Imports only Stdlib QArith. Self-contained; no downstream dependents.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ списки доходностей (returns : list Q); записи корреляции/ковариации; индекс стресса. _Roles:_ mean_return/variance/covariance/correlation — статистические роли-сводки; stress_index — роль-агрегатор; stress_level — роль-классификатор по порогам. _Rules:_ выборочные формулы (sum/length, центрированные суммы); корреляция = cov/(v1*v2) (нестандартная нормировка, см. caveat); пороги стресса {1/5,2/5,7/10} задают 4 уровня. _P4:_ все статистики — конечные fold_left по спискам фиксированной длины (4 периода); деление на length как inject_Z; чистый Element-расчёт, проверяемый vm_compute; пороговая дискретизация = конечный L5-разрез на 4 уровня.
-- **Classical counterpart.** Выборочные среднее/дисперсия/ковариация/корреляция (классическая статистика) и понятие ковариационной/корреляционной матрицы рынка (RMT, индекс рыночного стресса как агрегат собственных значений). КРИТИЧНО: 'correlation' здесь определена как cov/(v1*v2), а классический коэффициент Пирсона = cov/(sqrt(v1)*sqrt(v2)); совпадение возникает лишь потому, что в примере v1=v2=1; stress_index trC2/K^2 — игрушечный прокси, не настоящий RMT-показатель.
-- **Tags.** trading, statistics, covariance, correlation, stress-index, Q-arith, finite, exposition, over-branding
-- **Notes.** File has no STATUS Qed header; actual Qed count = 25. Definition 'correlation' uses cov/(v1*v2), not Pearson cov/(sqrt v1 * sqrt v2) — flagged in caveat as a semantics caveat (corr=1/0 holds only because example variances equal 1).
-
-**Lemmas (38):**
-
-| name | kind | role |
-|---|---|---|
-| `sum_Q` | Definition | сумма списка через fold_left Qplus 0 |
-| `mean_return` | Definition | выборочное среднее = sum/length |
-| `sq_dev` | Definition | квадрат отклонения (x-mu)^2 |
-| `variance` | Definition | выборочная дисперсия (деление на N, не N-1) |
-| `cross_dev` | Definition | перекрёстное отклонение (x-mu1)(y-mu2) |
-| `covariance` | Definition | выборочная ковариация по combine двух списков |
-| `stress_index` | Definition | индекс стресса trC2/(K*K) |
-| `stress_level` | Definition | классификатор: 4 уровня по порогам 1/5,2/5,7/10 |
-| `correlation` | Definition | cov/(v1*v2) — НЕстандартная нормировка (см. caveat) |
-| `example_r1` | Definition | пример [1;-1;1;-1] |
-| `example_r2` | Definition | пример [1;-1;1;-1] (=r1) |
-| `example_r3` | Definition | пример [1;1;-1;-1] (ортогонален r1) |
-| `mean_r1` | Lemma | mean(r1)=0 |
-| `mean_r2` | Lemma | mean(r2)=0 |
-| `mean_r3` | Lemma | mean(r3)=0 |
-| `var_r1` | Lemma | var(r1)=1 |
-| `var_r2` | Lemma | var(r2)=1 |
-| `var_r3` | Lemma | var(r3)=1 |
-| `cov_12` | Lemma | cov(r1,r2)=1 (идентичные) |
-| `cov_13` | Lemma | cov(r1,r3)=0 (ортогональные) |
-| `cov_23` | Lemma | cov(r2,r3)=0 |
-| `cov_11` | Lemma | cov(r1,r1)=var(r1) (диагональ=дисперсия) |
-| `cov_22` | Lemma | cov(r2,r2)=var(r2) |
-| `cov_33` | Lemma | cov(r3,r3)=var(r3) |
-| `stress_example` | Lemma | stress_index 5 3 = 5/9 |
-| `stress_level_example` | Lemma | level(5/9)=2 (разбор порогов через Qlt_le_dec) |
-| `stress_low` | Lemma | level(1/10)=0 |
-| `stress_medium` | Lemma | level(3/10)=1 |
-| `stress_high` | Lemma | level(4/5)=3 |
-| `corr_12` | Lemma | corr(r1,r2)=1 |
-| `corr_13` | Lemma | corr(r1,r3)=0 |
-| `sum_r1` | Lemma | sum(r1)=0 |
-| `sum_r3` | Lemma | sum(r3)=0 |
-| `stress_index_unit` | Lemma | stress_index 1 1 = 1 |
-| `stress_index_two` | Lemma | stress_index 4 2 = 1 |
-| `single_return` | Definition | одноэлементный список [5] |
-| `mean_single` | Lemma | mean([5])=5 |
-| `var_single` | Lemma | var([5])=0 (одна точка) |
-
-**Key lemmas (deep):**
-
-- **`covariance`** - Несущее определение: выборочная ковариация центрированных доходностей через map cross_dev по combine двух списков, делённая на длину. Лемма cov_11=var(r1) (диагональ ковариационной матрицы = дисперсия) — единственное содержательное тождество, и оно проверено vm_compute на примере, а не доказано общо. Файл строит ковариационную матрицу как конкретные числа для одного 3x4-набора, не как объект с общими свойствами (симметрия/полуопределённость НЕ доказаны). _(covariance, sample-statistics, finite-instance)_
-- **`stress_level`** - L5-классификатор: непрерывный индекс стресса дискретизируется в 4 уровня порогами {1/5,2/5,7/10} через Qlt_le_dec. Леммы stress_low/medium/high/example — точечные проверки разбора порогов (вручную через destruct+lia, не vm_compute). Это типовая конечная дискретизация рационального признака; пороги выбраны произвольно (не выведены из модели). _(threshold, classification, L5, discretization)_
-
-**Uniqueness - score 1 (exposition).** Экспозиция выборочных статистик (mean/var/cov/corr) и порогового индекса стресса над рациональными списками, проверенная на одном 3-актив/4-период примере.
-> _Caveat:_ Стандартная статистика. ВАЖНО: определение correlation = cov/(v1*v2) НЕ совпадает с коэффициентом Пирсона cov/(sqrt v1 * sqrt v2) — равенство 1 и 0 в примере держится лишь потому, что дисперсии равны 1. Общие свойства ковариационной матрицы (симметрия, неотрицательная определённость) НЕ доказаны; пороги стресса произвольны; 'market stress' — over-branding (это trC2/K^2 на одном наборе, не RMT). В файле НЕТ STATUS-заголовка с числом Qed.
-
----
-
-## #1719 - `src/stdlib/trading/EigenvalueProcess.v` - score 1 (exposition)
-
-**Rayleigh-quotient ratios of a hardcoded trace sequence (3,3,5,9,17) as a toy power-iteration**
-
-- **Topic.** Hardcodes a 5-term 'trace' sequence ex_tr=3,3,5,9,17 (suggesting tr(M^n)), forms successive-ratio Rayleigh quotients and their gaps and the trace growth, then verifies the Rayleigh ratios increase (gaps shrink) and stay below 2 on these concrete values.
-- **Role.** Leaf example file in the trading sub-library; mimics power-iteration eigenvalue estimation. Imports only Stdlib QArith. Self-contained; no downstream dependents.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ захардкоженные следы ex_tr(m) для m=0..4 (значения 3,3,5,9,17); отношения Рэлея; зазоры. _Roles:_ rayleigh — роль-оценка ведущего собственного значения (tr(M^{n+1})/tr(M^n)); gap_indicator — роль-индикатор сходимости; trace_growth — роль-приращение следа. _Rules:_ отношения Рэлея растут, зазоры между ними убывают (сходимость), отношения ограничены сверху 2; рост следа удваивается (0,2,4,8). _P4:_ процесс задан конечной таблицей из 5 значений (m>=5 даёт 0) — это НЕ итеративное умножение матрицы и НЕ предельный переход; 'сходимость' проверена лишь на 3 зазорах, предел (=2, ведущее собственное число) только цитируется как граница, не достигается.
-- **Classical counterpart.** Степенной метод и итерация отношения Рэлея (power iteration / Rayleigh-quotient iteration): tr(M^{n+1})/tr(M^n) -> ведущее собственное значение lambda_max. Здесь следы захардкожены (3,5,9,17 = 2^n+1, спектр {2,1}); убывание зазоров и граница 2 проверены на конкретных значениях; настоящая сходимость степенного метода и определение собственных значений матрицы НЕ формализованы.
-- **Tags.** trading, rayleigh-quotient, power-iteration, eigenvalue, convergence, Q-arith, finite, exposition, over-branding
-- **Notes.** DRIFT: STATUS header says 20 Qed, actual Qed count = 21. ex_tr values 3,5,9,17 = 2^n+1 imply spectrum {2,1} but the matrix itself is never defined.
-
-**Lemmas (25):**
-
-| name | kind | role |
-|---|---|---|
-| `ex_tr` | Definition | захардкоженный след tr(M^m): 3,3,5,9,17, иначе 0 |
-| `rayleigh` | Definition | отношение Рэлея ex_tr(S m)/ex_tr m |
-| `gap_indicator` | Definition | разность соседних отношений Рэлея |
-| `trace_growth` | Definition | приращение следа ex_tr(S m)-ex_tr m |
-| `ray_0` | Lemma | rayleigh(0)=1 (3/3) |
-| `ray_1` | Lemma | rayleigh(1)=5/3 |
-| `ray_2` | Lemma | rayleigh(2)=9/5 |
-| `ray_3` | Lemma | rayleigh(3)=17/9 |
-| `gap_0` | Lemma | зазор(0)=2/3 |
-| `gap_1` | Lemma | зазор(1)=2/15 |
-| `gap_2` | Lemma | зазор(2)=4/45 |
-| `convergence_rate` | Lemma | зазор(шаг3)<зазор(шаг2): зазоры убывают |
-| `rayleigh_0_pos` | Lemma | rayleigh(0)>0 |
-| `rayleigh_1_pos` | Lemma | rayleigh(1)>0 |
-| `rayleigh_2_pos` | Lemma | rayleigh(2)>0 |
-| `rayleigh_3_pos` | Lemma | rayleigh(3)>0 |
-| `trace_growth_0` | Lemma | рост следа(0)=0 |
-| `trace_growth_1` | Lemma | рост следа(1)=2 |
-| `trace_growth_2` | Lemma | рост следа(2)=4 |
-| `trace_growth_3` | Lemma | рост следа(3)=8 |
-| `trace_growth_increasing` | Lemma | рост следа(1)<рост следа(2) |
-| `trace_growth_increasing_2` | Lemma | рост следа(2)<рост следа(3) |
-| `rayleigh_bounded` | Lemma | rayleigh(3)<2 (ограничен сверху) |
-| `ex_tr_0` | Lemma | ex_tr(0)=3 |
-| `ex_tr_4` | Lemma | ex_tr(4)=17 |
-
-**Key lemmas (deep):**
-
-- **`convergence_rate`** - Единственная содержательная лемма: разность отношений Рэлея на шаге 3 строго меньше, чем на шаге 2 — то есть зазоры между оценками ведущего собственного значения убывают. Это конечный иллюстративный аналог сходимости степенного метода (Rayleigh-quotient iteration), но на ЖЁСТКО заданной таблице из 5 следов, а не на реальном умножении матрицы; убывание проверено лишь на двух последовательных зазорах. Числа 3,5,9,17 = 2^n+1 намекают на собственные значения {2,1}, но матрица не вводится. _(power-iteration, convergence, finite-instance)_
-- **`rayleigh`** - Несущее определение: отношение Рэлея как частное соседних следов tr(M^{n+1})/tr(M^n) — стандартная оценка спектрального радиуса. Все ray_* и rayleigh_*_pos — vm_compute/lia на четырёх захардкоженных значениях; rayleigh_bounded (rayleigh(3)<2) цитирует предельное собственное значение 2 как верхнюю границу, но не доказывает предел. Это экспозиция идеи, а не теорема о сходимости отношения Рэлея. _(rayleigh-quotient, spectral-radius, exposition)_
-
-**Uniqueness - score 1 (exposition).** Экспозиция: отношения Рэлея из захардкоженной последовательности следов, с проверкой убывания зазоров и ограниченности сверху на конкретных рациональных значениях.
-> _Caveat:_ Стандартная идея (степенной метод / отношение Рэлея). НЕТ матрицы, НЕТ итеративного умножения, НЕТ собственных значений как объектов, НЕТ доказательства сходимости в пределе — лишь 5 захардкоженных следов и убывание двух зазоров. 'Eigenvalue process' / 'market transfer matrix' — over-branding. ВАЖНО: STATUS-заголовок утверждает 20 Qed, фактически 21 (drift). Всё конечно/рационально.
-
----
-
-## #1720 - `src/stdlib/trading/EntropyMarket.v` - score 1 (exposition)
-
-**Market 'memory'/entropy from a 2-state transition-matrix trace, with a 3-way entropy-change signal**
-
-- **Topic.** Defines market_memory and a complementary normalized entropy from tr(M^2) over B bins, a 3-valued entropy_signal comparing successive traces, and the 2-state tr(M^2)=p^2+q^2+2(1-p)(1-q); verifies memory/entropy on B=2,3,4, that memory and norm_entropy coincide, and that several 2-state matrices give tr(M^2)=1.
-- **Role.** Leaf example file in the trading sub-library; companion to EigenvalueProcess (both use transfer-matrix traces). Imports only Stdlib QArith. Self-contained; no downstream dependents.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ следы tr(M^2); число бинов/состояний B; вероятности перехода p,q (2-состояния). _Roles:_ market_memory / norm_entropy — комплементарные роли-сводки (память vs энтропия); entropy_signal — роль-детектор смены режима (3 значения); tr_M2_2state — роль-след 2-состояний. _Rules:_ память = 1-(trM2-1)/(B-1), энтропия = (B-trM2)/(B-1); сигнал: рост trM2->потеря памяти(1), убыль->рост памяти(0), равенство->стабильно(2); память=энтропия как тождество (см. key_lemmas). _P4:_ trM2 и B — конечные рациональные/натуральные входы; все 25 фактов — vm_compute/destruct на конкретных значениях; никакой шенноновской энтропии (-sum p log p), только линейный (по trM2) прокси; 'режимы' = конечный 3-значный L5-разрез.
-- **Classical counterpart.** Энтропийные/марковские меры рыночной памяти (entropy rate, mixing of a Markov chain) и спектр стохастической матрицы. Здесь 'энтропия' — линейный прокси (B-trM2)/(B-1) от tr(M^2), НЕ энтропия Шеннона -sum p log p; market_memory оказывается ТОЙ ЖЕ функцией. Связь tr(M^2) с собственными значениями {1, lambda2} стохастической матрицы (скорость перемешивания) лишь иллюстрируется на инстансах, не доказывается.
-- **Tags.** trading, entropy, markov, transition-matrix, trace, Q-arith, finite, exposition, over-branding
-- **Notes.** STATUS header (25 Qed) matches actual Qed count (25). memory_eq_entropy reveals market_memory and norm_entropy are the same function (1-(trM2-1)/(B-1) = (B-trM2)/(B-1)); proven only on instances, not generally.
-
-**Lemmas (29):**
-
-| name | kind | role |
-|---|---|---|
-| `market_memory` | Definition | память рынка = 1-(trM2-1)/(B-1) |
-| `entropy_signal` | Definition | 3-значный сигнал смены режима по сравнению trM2 |
-| `tr_M2_2state` | Definition | след M^2 для 2-состояний: p^2+q^2+2(1-p)(1-q) |
-| `norm_entropy` | Definition | нормированная энтропия = (B-trM2)/(B-1) |
-| `memory_example` | Lemma | B=4,trM2=3/2: память=5/6 |
-| `memory_uniform` | Lemma | B=4,trM2=1: память=1 (полная) |
-| `memory_identity` | Lemma | B=4,trM2=4: память=0 |
-| `memory_b2_uniform` | Lemma | B=2,trM2=1: память=1 |
-| `memory_b2_identity` | Lemma | B=2,trM2=2: память=0 |
-| `memory_b3_mid` | Lemma | B=3,trM2=2: память=1/2 |
-| `signal_entropy_increasing` | Lemma | сигнал(1/2,3/2)=1 (рост энтропии=потеря памяти) |
-| `signal_entropy_decreasing` | Lemma | сигнал(3/2,1/2)=0 (убыль энтропии) |
-| `signal_entropy_stable` | Lemma | сигнал(3/2,3/2)=2 (стабильно) |
-| `tr_identity_2` | Lemma | tr(M^2) для тождества p=q=1 = 2 |
-| `tr_uniform_2` | Lemma | tr(M^2) для p=q=1/2 = 1 |
-| `tr_asymmetric_2` | Lemma | tr(M^2) для p=3/4,q=1/4 = 1 |
-| `tr_persistent_2` | Lemma | tr(M^2) для p=q=9/10 = 41/25 |
-| `norm_entropy_uniform` | Lemma | B=4,trM2=1: энтропия=1 |
-| `norm_entropy_identity` | Lemma | B=4,trM2=4: энтропия=0 |
-| `norm_entropy_mid` | Lemma | B=4,trM2=5/2: энтропия=1/2 |
-| `memory_eq_entropy` | Lemma | память(3/2,4)=энтропия(3/2,4): тождество |
-| `memory_eq_entropy_b2` | Lemma | память=энтропия при B=2 |
-| `memory_persistent` | Lemma | память(41/25,2)=9/25 |
-| `tr_anticorr_2` | Lemma | tr(M^2) для p=1/4,q=3/4 = 1 |
-| `norm_entropy_persistent` | Lemma | энтропия(41/25,2)=9/25 |
-| `tr_thirdsym_2` | Lemma | tr(M^2) для p=1/3,q=2/3 = 1 |
-| `memory_b3_low` | Lemma | B=3,trM2=3/2: память=3/4 |
-| `norm_entropy_b3_low` | Lemma | B=3,trM2=3/2: энтропия=3/4 |
-| `norm_entropy_b3_half` | Lemma | B=3,trM2=2: энтропия=1/2 |
-
-**Key lemmas (deep):**
-
-- **`memory_eq_entropy`** - Единственное содержательное тождество файла: market_memory и norm_entropy дают одно значение. И вправду — алгебраически 1-(trM2-1)/(B-1) = (B-1-(trM2-1))/(B-1) = (B-trM2)/(B-1), так что 'память' и 'энтропия' — буквально одна функция под двумя именами (РАВНЫ, а не комплементарны). Доказано vm_compute на двух точках, а не как общее тождество — упущенная возможность доказать общо. Это вскрывает избыточность двух 'разных' понятий. _(identity, entropy, redundancy)_
-- **`tr_M2_2state`** - Несущее определение: след квадрата 2x2 стохастической матрицы [[p,1-p],[1-q,q]]. Серия лемм показывает, что при q=1-p (tr_uniform/asymmetric/anticorr/thirdsym) tr(M^2)=1 — это не случайность: при q=1-p строки совпадают, ранг 1, собственные значения {1,0}, так что tr(M^2)=1^2+0^2=1. Но этот общий факт НЕ доказан — лишь четыре точечные проверки. Линейная по (B,trM2) 'энтропия' — НЕ энтропия Шеннона. _(transition-matrix, trace, finite-instance)_
-
-**Uniqueness - score 1 (exposition).** Экспозиция: линейный прокси 'память/энтропия' от следа tr(M^2) 2-состояний и 3-значный сигнал смены режима, проверенные на конкретных B и матрицах перехода.
-> _Caveat:_ Стандартная идея (марковская память / энтропийная скорость), но реализован ЛИНЕЙНЫЙ прокси, а не энтропия Шеннона. Лемма memory_eq_entropy фактически вскрывает, что market_memory и norm_entropy — одна и та же функция (избыточность), причём тождество доказано лишь на точках, не общо. Связь tr(M^2)<->собственные значения не доказана. 'Market entropy/memory' — over-branding. STATUS-заголовок (25 Qed) совпадает с фактом.
-
----
-
-## #1721 - `src/stdlib/trading/FiniteSizePortfolio.v` - score 1 (exposition)
-
-**Marčenko-Pastur noise threshold (rational approximation) on concrete portfolio sizes**
-
-- **Topic.** Финитные эффекты в портфелях: noise_fraction q=K/N, рациональная аппроксимация порога Марченко-Пастура (1+q)^2 вместо (1+√q)^2, счёт сигнальных/шумовых собственных значений и булев фильтр над несколькими конкретными (K,N).
-- **Role.** Прикладной лист ветки trading/ (RMT-фильтрация ковариационных матриц). Не имеет внутрезависимостей в репо; чистые Q-вычисления над Stdlib QArith. Никто из ToS-ядра не переиспользует.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ конкретные пары (K,N) — размер портфеля и число выборок; рациональные собственные значения; порог-Element q=K/N. _Roles:_ noise_fraction — мера зашумлённости; mp_threshold_approx — роль-граница сигнал/шум; is_signal_eigenvalue — роль-классификатор собственного значения. _Rules:_ q=K/N; порог=(1+q)^2 (рациональная замена √q→q); сигнал ⟺ λ > порог; signal_count = K − K·q. _P4:_ всё — конечная актуальность: каждая лемма — vm_compute над фиксированными (K,N), наблюдаемое значение; настоящий порог (1+√q)^2 иррационален (√q) — здесь честно срезан до рационального приближения (Element-замена role-limit-корня).
-- **Classical counterpart.** Закон Марченко-Пастура (1967) и его край спектра (1+√q)^2 — классическая теория случайных матриц; фильтрация ковариационных матриц по MP-порогу (Laloux-Bouchaud-Potters-Cizeau 1999) стандартна в эконофизике. Здесь НЕ доказан ни сам MP-закон, ни сходимость спектра — только посчитаны рациональная сурогат-формула (1+q)^2 и счётчики на нескольких конкретных (K,N).
-- **Tags.** trading, econophysics, RMT, marcenko-pastur, rational-approx, instance-only, exposition, over-branding-risk
-- **Notes.** Header STATUS: 18 Qed — совпадает с фактическим (18). 0 собственных Axiom/Parameter. Литералы 10,100,… в Q_scope суть Q-константы. is_signal_eigenvalue использует Qle_bool (полуразрешимый Element-тест).
-
-**Lemmas (24):**
-
-| name | kind | role |
-|---|---|---|
-| `noise_fraction` | Definition | q = K/N — отношение активов к выборкам |
-| `mp_threshold_approx` | Definition | рациональное приближение порога Марченко-Пастура (1+q)^2 (вместо (1+√q)^2) |
-| `noise_eigenvalue_count` | Definition | приближённое число шумовых собственных значений K·(K/N) |
-| `signal_eigenvalue_count` | Definition | K − noise_count: число сигнальных собственных значений |
-| `noise_frac_10_100` | Lemma | q(10,100)=1/10 (vm_compute) |
-| `noise_frac_50_100` | Lemma | q(50,100)=1/2 |
-| `noise_frac_100_100` | Lemma | q(100,100)=1 (полностью шум) |
-| `noise_frac_200_100` | Lemma | q(200,100)=2 (переопределённый) |
-| `noise_frac_5_250` | Lemma | q(5,250)=1/50 |
-| `mp_threshold_10_100` | Lemma | порог(10,100)=121/100 |
-| `mp_threshold_50_100` | Lemma | порог(50,100)=9/4 |
-| `mp_threshold_100_100` | Lemma | порог(100,100)=4 |
-| `mp_threshold_monotone` | Lemma | больше зашумлённость → выше порог: порог(10,100)<порог(50,100) |
-| `signal_count_10_100` | Lemma | сигнал(10,100)=9 (шум=1) |
-| `signal_count_50_100` | Lemma | сигнал(50,100)=25 (шум=25) |
-| `signal_count_100_100` | Lemma | сигнал(100,100)=0 (всё шум) |
-| `more_samples_more_signal` | Lemma | больше выборок → больше сигнала: сигнал(10,100)>сигнал(10,20) |
-| `is_signal_eigenvalue` | Definition | булев фильтр: λ выше порога ⟹ сигнал |
-| `filter_signal_example` | Lemma | λ=5/2 > порог 121/100 ⟹ сигнал (true) |
-| `filter_noise_example` | Lemma | λ=1 < порог 121/100 ⟹ шум (false) |
-| `filter_signal_large` | Lemma | λ=5 > порог 9/4 ⟹ сигнал |
-| `filter_noise_large` | Lemma | λ=2 < порог 9/4 ⟹ шум |
-| `finite_size_synthesis` | Definition | конъюнкция четырёх ключевых фактов как Prop |
-| `finite_size_synthesis_holds` | Lemma | синтез выполняется (склейка четырёх лемм) |
-
-**Key lemmas (deep):**
-
-- **`mp_threshold_approx`** - Сердце файла и его главная оговорка: настоящий верхний край спектра Марченко-Пастура есть (1+√q)^2, а √q при q∉{полный квадрат} иррационален — типичный role-limit этого репо. Здесь он СОЗНАТЕЛЬНО заменён на (1+q)^2, чтобы остаться над Q. Это не теорема о MP-законе, а рациональная сурогат-формула; численно расходится с истинным порогом всюду, кроме q=0,1. Ценность нулевая сверх демонстрации Element-замены корня. _(marcenko-pastur, rational-approx, role-limit-cut, RMT)_
-- **`mp_threshold_monotone`** - Единственная не-точечная (сравнительная) лемма про порог: меньше данных (выше q) даёт выше порог — качественно верное монотонное утверждение MP-фильтрации, но доказано лишь для двух конкретных точек (10,100) vs (50,100) через vm_compute, а не forall. Несёт основную содержательную нагрузку среди порог-лемм, но это инстанс, не общее свойство. _(monotone, instance, vm_compute)_
-
-**Uniqueness - score 1 (exposition).** Точечная Q-иллюстрация RMT-фильтрации портфеля: noise_fraction, рациональный псевдо-MP-порог и счётчики сигнал/шум на горстке конкретных (K,N).
-> _Caveat:_ Чистая экспозиция стандартной эконофизики (Марченко-Пастур / RMT-cleaning). Over-branding: имя «Marčenko-Pastur» обещает спектральный закон, но истинный порог (1+√q)^2 ИРРАЦИОНАЛЕН и здесь подменён рациональным (1+q)^2 — расхождение всюду, кроме q∈{0,1}. Доказаны лишь точечные vm_compute и одно двухточечное сравнение; ни MP-закон, ни сходимость спектра НЕ установлены. 0 ToS-онтологии.
-
----
-
-## #1722 - `src/stdlib/trading/FundingMeanReversion.v` - score 1 (exposition)
-
-**AR(1) funding-rate mean reversion: concrete orbit, equilibrium c/(1-alpha), 3-state signal**
-
-- **Topic.** Модель возврата к среднему ставки финансирования как AR(1): ar1_step F'=αF+c, равновесие c/(1-α), оценка полупериода через (3/4)^3<1/2, и трёхзначный сигнал (short/flat/long) по отклонению от равновесия — всё на одном конкретном (α=3/4, c=1/100, F0=1/10).
-- **Role.** Прикладной лист trading/ (динамика ставок финансирования на бессрочных фьючерсах). Самодостаточный: локальный qpow, никаких ToS-импортов; не переиспользуется.
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ ставки финансирования F (Q); параметры α,c; равновесие c/(1-α); шаги-итерации ar1_N n. _Roles:_ ar1_step — правило перехода (L5-динамика); funding_equilibrium — аттрактор; funding_signal — роль-классификатор (short/flat/long). _Rules:_ F_{n+1}=αF_n+c; равновесие = неподвижная точка c/(1-α); сигнал по порогу \|отклонения\| ≷ 1/100. _P4:_ конечная актуальность: каждая итерация ar1_N — конкретное рациональное число (vm_compute); равновесие — Element c/(1-α), достижимое как ПРЕДЕЛ процесса при \|α\|<1, но сама сходимость F_n→equil здесь НЕ доказана (role-limit предела не вскрыт).
-- **Classical counterpart.** AR(1)/процесс Орнштейна-Уленбека (дискретная авторегрессия первого порядка) и его стационарное среднее c/(1-α), полупериод ln2/ln(1/α) — стандартная эконометрика/теория временных рядов; band-сигнал по отклонению от равновесия — стандартная торговая эвристика. Здесь доказана лишь алгебраическая рекуррента + точечные значения; стационарная сходимость и формула полупериода (логарифм — role-limit) НЕ установлены, полупериод лишь ограничен неравенством (3/4)^3<1/2.
-- **Tags.** trading, AR1, mean-reversion, ornstein-uhlenbeck, time-series, instance-only, exposition
-- **Notes.** Header STATUS: 15 Qed, фактически 14 (Grep 'Qed.'=14) — расхождение на 1 (header says 15, actual 14). 0 собственных Axiom/Parameter. Локальный qpow дублируется и в соседних файлах кластера.
-
-**Lemmas (22):**
-
-| name | kind | role |
-|---|---|---|
-| `qpow` | Fixpoint | локальное возведение Q в натуральную степень |
-| `ar1_step` | Definition | один шаг AR(1): αF+c |
-| `ar1_N` | Fixpoint | n-я итерация AR(1) из F0 |
-| `funding_equilibrium` | Definition | равновесие c/(1-α) (неподвижная точка) |
-| `funding_signal` | Definition | трёхзначный сигнал по отклонению: -1/0/+1 |
-| `alpha_ex` | Definition | пример α=3/4 |
-| `c_ex` | Definition | пример c=1/100 |
-| `F0_ex` | Definition | пример F0=1/10 |
-| `ar1_step_0` | Lemma | ar1_N …0 = 1/10 (начальное) |
-| `ar1_step_1` | Lemma | ar1_N …1 = 17/200 |
-| `ar1_step_2_val` | Lemma | ar1_N …2 = 59/800 |
-| `equilibrium_val` | Lemma | равновесие (1/100)/(1/4)=1/25 |
-| `half_life_check` | Lemma | (3/4)^3 = 27/64 |
-| `half_life_lt_half` | Lemma | (3/4)^3 < 1/2 (полупериод ≈3 шага) |
-| `qpow_0` | Lemma | (3/4)^0 = 1 |
-| `qpow_1` | Lemma | (3/4)^1 = 3/4 |
-| `qpow_2` | Lemma | (3/4)^2 = 9/16 |
-| `signal_at_start` | Lemma | F0=1/10 выше равновесия ⟹ сигнал -1 (short) |
-| `signal_near_equil` | Lemma | F=равновесие ⟹ сигнал 0 (flat) |
-| `signal_below_equil` | Lemma | F=1/200 ниже равновесия ⟹ сигнал +1 (long) |
-| `ar1_N_0` | Lemma | ar1_N …0 = F0 (общее, forall) |
-| `ar1_N_step` | Lemma | ar1_N …(S n) = α·ar1_N n + c (общее рекуррентное, forall) |
-
-**Key lemmas (deep):**
-
-- **`ar1_N_step`** - Единственная по-настоящему общая (forall α c F0 n) лемма файла — рекуррентное тождество ar1_N(S n)==α·ar1_N(n)+c, доказанное ring через ar1_step. Это формальное ядро AR(1): связывает Fixpoint-развёртку с алгебраической рекуррентой. Всё содержательное про сходимость к c/(1-α) ОСТАЁТСЯ за кадром — нет леммы вида \|α\|<1 ⟹ F_n→equil; равновесие лишь вычислено в точке. _(AR1, recurrence, general, ring)_
-- **`funding_signal`** - Трёхзначный решатель через двойной Qlt_le_dec с порогом 1/100 — разрешимый Element-классификатор отклонения (short/flat/long). Три леммы (start/near/below) покрывают все три ветви на конкретных значениях. Стандартная band-сигнализация mean-reversion; разрешимость тривиальна (порядок на Q разрешим). _(signal, decidable, three-valued, instance)_
-
-**Uniqueness - score 1 (exposition).** Q-экспозиция AR(1)-возврата к среднему: рекуррента, равновесие c/(1-α) и трёхзначный сигнал на одном конкретном наборе параметров.
-> _Caveat:_ Стандартная эконометрика (AR(1)/Орнштейн-Уленбек). Over-branding мягкий, но: «mean reversion» подразумевает СХОДИМОСТЬ к равновесию — она здесь НЕ доказана (нет леммы |α|<1⟹F_n→equil), равновесие лишь вычислено в точке; «half-life» — не формула ln2/ln(1/α) (логарифм иррационален/role-limit), а одно неравенство (3/4)^3<1/2. Содержательно общее — только рекуррентное тождество ar1_N_step. 0 ToS-онтологии.
-
----
-
-## #1723 - `src/stdlib/trading/GameTheoryTrading.v` - score 1 (exposition)
-
-**Strategy-crowding decay (1-p)^t + 2-player prisoner's-dilemma payoff matrix over Q**
-
-- **Topic.** Игротеоретическая эрозия преимущества: adoption=1-(1-p)^t и profit_decay=(1-p)^t (в сумме 1), сигнал ротации по порогу decay<1/2, оценка полупериода (4/5)^4<1/2<(4/5)^3, плюс классическая матрица выигрышей дилеммы заключённого (3/0/5/1) с тремя неравенствами.
-- **Role.** Прикладной лист trading/ (теория игр для краудинга стратегий + равновесие Нэша). Самодостаточный: локальный qpow, без ToS-импортов; не переиспользуется.
-- **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ уровень внедрения p; время t; конкретные степени (4/5)^t; матрица выигрышей (4 исхода кооперация/предательство). _Roles:_ adoption/profit_decay — комплементарные роли (внедрение vs остаток прибыли); strategy_signal — роль-решатель ротации; payoff — роль-функция исхода. _Rules:_ decay=(1-p)^t, adoption=1-decay (сумма=1); ротация ⟺ decay<1/2; матрица 3/0/5/1 (T>R>P>S — Нэш=обоюдное предательство). _P4:_ конечная актуальность: каждая степень (4/5)^t — конкретное рациональное число; полупериод как непрерывная величина ln2/ln(1/(1-p)) иррационален (role-limit), здесь обойдён точечными неравенствами на t=3,4; матрица выигрышей — конечный Element-объект (4 значения).
-- **Classical counterpart.** Геометрический распад преимущества (1-p)^t — стандартная модель диффузии/насыщения; равновесие Нэша и матрица дилеммы заключённого T>R>P>S — фон Нейман-Морґенштерн / Нэш 1950. Здесь не доказана ни теорема о доминирующей стратегии, ни общая характеризация полупериода (логарифм — role-limit) — только точечные степени, тождество дополнения и три числовых неравенства матрицы.
-- **Tags.** trading, game-theory, prisoners-dilemma, nash, geometric-decay, instance-only, exposition
-- **Notes.** Header STATUS: 25 Qed, фактически 23 (Grep 'Qed.'=23) — расхождение на 2 (header says 25, actual 23). 0 собственных Axiom/Parameter. Литералы 3/0/5/1 в payoff — Q-константы (Open Scope Q_scope).
-
-**Lemmas (29):**
-
-| name | kind | role |
-|---|---|---|
-| `qpow` | Fixpoint | локальное возведение Q в натуральную степень |
-| `adoption` | Definition | доля внедривших стратегию: 1-(1-p)^t |
-| `profit_decay` | Definition | остаточная прибыль: (1-p)^t |
-| `strategy_signal` | Definition | сигнал ротации: decay<1/2 ⟹ -1 (краудинг), иначе +1 |
-| `p_ex` | Definition | пример p=1/5 |
-| `qpow_4_5_0` | Lemma | (4/5)^0 = 1 |
-| `qpow_4_5_1` | Lemma | (4/5)^1 = 4/5 |
-| `qpow_4_5_2` | Lemma | (4/5)^2 = 16/25 |
-| `qpow_4_5_3` | Lemma | (4/5)^3 = 64/125 |
-| `qpow_4_5_4` | Lemma | (4/5)^4 = 256/625 |
-| `half_life_check` | Lemma | (4/5)^4 < 1/2 (полупериод ≈4 шага) |
-| `not_yet_at_3` | Lemma | 1/2 < (4/5)^3 (на t=3 ещё не достигнут) |
-| `adoption_1` | Lemma | adoption(t=1)=1/5 |
-| `adoption_2` | Lemma | adoption(t=2)=9/25 |
-| `adoption_3` | Lemma | adoption(t=3)=61/125 |
-| `adoption_4` | Lemma | adoption(t=4)=369/625 |
-| `decay_1` | Lemma | decay(t=1)=4/5 |
-| `decay_2` | Lemma | decay(t=2)=16/25 |
-| `decay_4` | Lemma | decay(t=4)=256/625 |
-| `signal_t1` | Lemma | сигнал(t=1)=+1 (ещё прибыльно) |
-| `signal_t3` | Lemma | сигнал(t=3)=+1 |
-| `signal_t4` | Lemma | сигнал(t=4)=-1 (краудинг, ротация) |
-| `adoption_plus_decay` | Lemma | ★ adoption+decay==1 (общее, forall p t; ring) |
-| `adoption_0` | Lemma | adoption(0)=0 (общее) |
-| `profit_decay_0` | Lemma | decay(0)=1 (общее) |
-| `payoff` | Definition | матрица выигрышей дилеммы заключённого (3/0/5/1) |
-| `nash_defect` | Lemma | payoff(defect,defect)=1 (равновесие Нэша) |
-| `temptation_gt_coop` | Lemma | T=5 > R=3 (искушение выше кооперации) |
-| `coop_gt_defect` | Lemma | R=3 > P=1 (кооперация выше обоюдного предательства) |
-
-**Key lemmas (deep):**
-
-- **`adoption_plus_decay`** - Единственное общее (forall p t) содержательное тождество: adoption(p,t)+profit_decay(p,t)==1, мгновенно по ring из определений 1-(1-p)^t и (1-p)^t. Это вся «теория» файла — бухгалтерское тождество дополнения, а не результат теории игр. Динамика эрозии edge остаётся точечной. _(complement, general, ring, identity)_
-- **`payoff`** - Каноническая матрица дилеммы заключённого с T(5)>R(3)>P(1)>S(0); три леммы (nash_defect/temptation_gt_coop/coop_gt_defect) фиксируют упорядочение, из которого предательство — доминирующая стратегия и Нэш. Полностью классика фон Неймана-Нэша, дословно над Q; решение игры (доминирование) не доказано как теорема, лишь предъявлены три неравенства между константами. _(prisoners-dilemma, nash, payoff-matrix, exposition)_
-
-**Uniqueness - score 1 (exposition).** Q-экспозиция краудинга стратегий ((1-p)^t-распад, сигнал ротации) и канонической матрицы дилеммы заключённого с упорядочением выигрышей.
-> _Caveat:_ Полностью классическая теория игр (Нэш, дилемма заключённого) + геометрический распад. Содержательно общее — только тождество adoption+decay=1 (тривиально по ring). «Half-life» — точечные неравенства на t=3,4, не формула (логарифм иррационален). Равновесие Нэша лишь предъявлено тремя неравенствами, не доказано как доминирование. 0 ToS-онтологии.
-
----
-
-## #1724 - `src/stdlib/trading/InterferenceSignals.v` - score 1 (exposition)
-
-**Multi-timeframe signal aggregation as linear superposition (analogy to amplitudes), exact over Q**
-
-- **Topic.** Сигналы по таймфреймам складываются линейно как «амплитуды»: group_sum суммирует значения внутри таймфрейма, final_signal берёт взвешенную комбинацию по {1,4,24}ч; деструктивная (противоположные гасятся) и конструктивная (одинаковые усиливаются) интерференция показаны на конкретных наборах, всё — точная Q-арифметика.
-- **Role.** Прикладной лист trading/ (мультитаймфреймовая агрегация торговых сигналов). Самодостаточный (Signal=Q×nat, локальный group_sum); без ToS-импортов; не переиспользуется.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa
-- **E/R/R.** _Elements:_ сигналы (значение, таймфрейм) ∈ Q×nat; конкретные списки сигналов; веса w1,w4,w24. _Roles:_ group_sum — агрегатор по таймфрейму; final_signal — взвешенный комбинатор поперёк таймфреймов; таймфрейм — роль-метка группировки. _Rules:_ group_sum складывает совпадающие по tf значения; final = w1·gs1+w4·gs4+w24·gs24; интерференция = знаковая суперпозиция (гашение/усиление). _P4:_ конечная актуальность: всё — точная Q-арифметика над конечными списками (interference_is_exact: любая сумма = num#den); «квантовая амплитуда» — лишь МЕТАФОРА (нет комплексных чисел, нет \|·\|^2, линейная сумма знаковых вещественных, не модуль).
-- **Classical counterpart.** Линейная суперпозиция знаковых сигналов и взвешенное агрегирование по горизонтам — стандартная обработка сигналов / мультитаймфреймовый анализ в трейдинге; «интерференция амплитуд» — лишь аналогия с принципом суперпозиции КМ, но БЕЗ комплексных амплитуд и без правила Борна \|ψ\|^2. Новизны над классической линейной алгеброй сумм нет; ToS-вклад — только наблюдение точной рациональности (P4).
-- **Tags.** trading, signal-processing, superposition, quantum-analogy, P4, exact-rational, instance-only, exposition, over-branding-risk
-- **Notes.** Header STATUS: 20 Qed — совпадает с фактическим (20). 0 собственных Axiom/Parameter. Литералы 1,4,24 в таймфреймах суть nat; значения сигналов — Q.
-
-**Lemmas (28):**
-
-| name | kind | role |
-|---|---|---|
-| `Signal` | Definition | тип сигнала: пара (Q, nat) = (значение, таймфрейм) |
-| `group_sum` | Fixpoint | сумма значений сигналов данного таймфрейма |
-| `final_signal` | Definition | взвешенная комбинация по таймфреймам {1,4,24} |
-| `destructive_1hr` | Definition | набор: два противоположных 1ч-сигнала |
-| `constructive_1hr` | Definition | набор: два одинаковых 1ч-сигнала |
-| `independent_signals` | Definition | набор: по одному на каждом таймфрейме |
-| `three_1hr` | Definition | набор: 2 бычьих + 1 медвежий 1ч |
-| `mixed_signals` | Definition | смешанный набор по таймфреймам |
-| `group_sum_nil` | Lemma | group_sum tf []==0 (общее) |
-| `group_sum_single` | Lemma | group_sum tf [(v,tf)]==v (общее) |
-| `group_sum_wrong_tf` | Lemma | несовпадающий tf даёт 0 (общее, tf1≠tf2) |
-| `destructive_cancel` | Lemma | противоположные 1ч гасятся: gs=0 |
-| `constructive_reinforce` | Lemma | одинаковые 1ч усиливаются: gs=2 |
-| `independent_1hr` | Lemma | gs1(independent)=1 |
-| `independent_4hr` | Lemma | gs4(independent)=1 |
-| `independent_24hr` | Lemma | gs24(independent)=1 |
-| `three_signals_1hr` | Lemma | 2-1=1 (бычьи минус медвежий) |
-| `mixed_1hr` | Lemma | gs1(mixed)=0 (1ч гасится) |
-| `mixed_4hr` | Lemma | gs4(mixed)=3 |
-| `mixed_24hr` | Lemma | gs24(mixed)=1 |
-| `final_equal_weights` | Lemma | равные веса 1/3 на independent ⟹ final=1 |
-| `final_destructive` | Lemma | деструктивный набор ⟹ final=0 |
-| `final_mixed` | Lemma | смешанный, равные веса ⟹ final=4/3 |
-| `final_4hr_dominant` | Lemma | веса с доминантой 4ч ⟹ final=21/10+2/10 |
-| `final_constructive_weighted` | Lemma | конструктивный, веса 1/2,1/4,1/4 ⟹ final=1 |
-| `group_sum_app_nil` | Lemma | group_sum tf (sigs++[])==group_sum tf sigs (общее) |
-| `interference_is_exact` | Lemma | ★ любая group_sum = num#den (точная рациональность, forall) |
-| `interference_synthesis` | Theorem | синтез: деструкция/конструкция/независимость/смесь в одной конъюнкции |
-
-**Key lemmas (deep):**
-
-- **`interference_is_exact`** - Единственная лемма с реальным ToS-привкусом: forall sigs tf, group_sum tf sigs = num#den — всякая агрегированная «интерференция» есть ТОЧНОЕ рациональное число (деструктурирует Q на num/den и предъявляет их). Это P4-наблюдение «вычисление конечно и точно», контрастирующее с непрерывными амплитудами КМ; доказательство тривиально (Q уже есть пара). Честно: содержательной квантовой механики здесь нет — лишь линейная знаковая сумма, названная интерференцией. _(exactness, P4, rational, general)_
-- **`group_sum_wrong_tf`** - Одна из трёх общих структурных лемм (nil/single/wrong_tf), задающих корректность агрегатора: сигнал чужого таймфрейма вносит 0. Вместе с group_sum_single это характеризует group_sum как селективную сумму-по-метке (ортогональность таймфреймов = «независимые каналы»). Базовая комбинаторика списков, не физика. _(orthogonality, general, list-sum)_
-
-**Uniqueness - score 1 (exposition).** Q-экспозиция мультитаймфреймовой агрегации сигналов как линейной суперпозиции, с деструктивным/конструктивным гашением на конкретных наборах и леммой точной рациональности.
-> _Caveat:_ Стандартная линейная обработка сигналов. Over-branding: «как квантовые амплитуды»/«интерференция» — лишь МЕТАФОРА; нет комплексных чисел, нет |·|^2/правила Борна — это знаковая вещественная сумма, а не амплитудная интерференция. Содержательно общего мало: три структурные леммы агрегатора + точная рациональность (тривиальна, т.к. Q есть пара). 0 настоящей КМ-онтологии; единственный ToS-штрих — P4-точность.
-
----
-
-## #1725 - `src/stdlib/trading/IsingMarketMap.v` - score 1 (exposition)
-
-**2-state Ising/Markov transfer matrix -> market regime via lambda2=2p-1; trending/random/reverting**
-
-- **Topic.** Изинговская/2-состоянийная марковская матрица перехода market_transfer (диагональ p, вне p — 1-p) сопоставляется рыночным режимам: второе собственное значение λ2=2p-1 классифицирует тренд (p>1/2)/случай (p=1/2)/возврат (p<1/2); market_momentum=(λ2)^t — память; доказаны двойная стохастичность, след, детерминант и затухание памяти на конкретных p.
-- **Role.** Прикладной лист trading/ (отображение модели Изинга на рыночные режимы через спектр трансфер-матрицы). Самодостаточный: локальный qpow, без ToS-импортов; не переиспользуется.
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ параметр памяти p; элементы матрицы перехода market_transfer i j; собственное значение λ2; степени (λ2)^t. _Roles:_ market_lambda2 — спектральный классификатор режима; market_momentum — роль-память (затухание); матрица перехода — L5-правило динамики между двумя состояниями. _Rules:_ λ2=2p-1=след-1; momentum=(λ2)^t; режим: λ2>0 тренд / =0 случай / <0 возврат; строки матрицы суммируются в 1 (двойная стохастичность). _P4:_ конечная актуальность: λ2 и (λ2)^t — конкретные рациональные числа; long-run поведение momentum→0 при \|λ2\|<1 есть ПРЕДЕЛ процесса, здесь дан лишь общий случай random (λ2=0⟹0 для t>0) и точечные затухания; сам предел при 0<\|λ2\|<1 (role-limit) не вскрыт.
-- **Classical counterpart.** 2-состоянийная цепь Маркова / трансфер-матрица 1D модели Изинга: второе собственное значение λ2=2p-1 управляет автокорреляцией (корреляционная длина ~ -1/ln\|λ2\|) — стандартная статфизика/теория цепей Маркова. Сопоставление λ2-знака рыночным режимам (momentum/mean-reversion) — известная эвристика. Здесь доказаны лишь точные значения λ2, двойная стохастичность, след/детерминант 2×2 и одно общее свойство p=1/2; ни статсумма, ни фазовый переход, ни корреляционная длина (логарифм — role-limit) НЕ затронуты.
-- **Tags.** trading, ising, markov-chain, transfer-matrix, spectrum-2x2, regime-classification, instance-only, exposition, over-branding-risk
-- **Notes.** Header STATUS: 16 Qed — совпадает с фактическим (16). 0 собственных Axiom/Parameter. market_transfer возвращает 0 для индексов вне {0,1}² (частичная 2×2-матрица). random_momentum_any аккуратно обходит CLAUDE-quirk: lra не работает с Qeq внутри произведения → Qmult_comp+transitivity.
-
-**Lemmas (20):**
-
-| name | kind | role |
-|---|---|---|
-| `market_transfer` | Definition | 2×2 матрица перехода: диагональ p, антидиагональ 1-p |
-| `market_lambda2` | Definition | второе собственное значение λ2=2p-1 |
-| `qpow` | Fixpoint | локальное возведение Q в натуральную степень |
-| `market_momentum` | Definition | память рынка (λ2)^t |
-| `transfer_row0_sums` | Lemma | ★ строка 0 суммируется в 1 (общее, forall p; ring) |
-| `transfer_row1_sums` | Lemma | строка 1 суммируется в 1 (общее, двойная стохастичность) |
-| `trending_lambda2` | Lemma | λ2(4/5)=3/5 (тренд) |
-| `random_lambda2` | Lemma | λ2(1/2)=0 (случайное блуждание) |
-| `reverting_lambda2` | Lemma | λ2(1/5)=-3/5 (возврат) |
-| `trending_momentum_1` | Lemma | momentum(4/5,1)=3/5 |
-| `trending_momentum_2` | Lemma | momentum(4/5,2)=9/25 |
-| `random_momentum_1` | Lemma | momentum(1/2,1)=0 |
-| `random_momentum_any` | Lemma | ★ momentum(1/2,t)=0 для всех t>0 (общее: нет памяти) |
-| `reverting_momentum_1` | Lemma | momentum(1/5,1)=-3/5 (осцилляция знака) |
-| `reverting_momentum_2` | Lemma | momentum(1/5,2)=9/25 |
-| `memory_3_periods` | Lemma | (3/5)^3 < 1/4 (память затухает за 3 периода) |
-| `imbalance_is_lambda2` | Lemma | ★ дисбаланс строки = λ2 (общее, forall p; ring) |
-| `transfer_trace` | Lemma | след матрицы = 2p (общее) |
-| `transfer_det` | Lemma | детерминант = 2p-1 = λ2 (общее) |
-| `ising_market_map_synthesis` | Theorem | синтез: три режима + затухание + двойная стохастичность в одной конъюнкции |
-
-**Key lemmas (deep):**
-
-- **`random_momentum_any`** - Единственная общая лемма про динамику с нетривиальным доказательством (не ring/не vm_compute): forall t>0, momentum(1/2,t)==0 — при p=1/2 (λ2=0) память исчезает на любом горизонте. Доказана через Qmult_comp + аккуратную замену λ2 на 0 (обходя CLAUDE-quirk про Qeq внутри произведения). Содержательно — точка λ2=0 = чисто случайный режим без автокорреляции; остальные режимы (тренд/возврат) покрыты лишь точечно, общего предела (λ2)^t→0 нет. _(random-walk, general, no-memory, Qmult_comp)_
-- **`imbalance_is_lambda2`** - Связка спектра с наблюдаемым: дисбаланс строки (p − (1-p)) тождественно равен λ2=2p-1 (forall p, ring). Вместе с transfer_trace (=2p) и transfer_det (=2p-1) это даёт мини-спектральную теорию 2×2-матрицы над Q: оба собственных значения суть 1 и 2p-1, и λ2 = trace−1 = det. Корректная, но школьная линейная алгебра 2×2; «Изинг» здесь — только название (нет температуры, нет статсуммы, нет фазового перехода). _(spectrum-2x2, trace-det, general, ising-in-name-only)_
-
-**Uniqueness - score 1 (exposition).** Q-экспозиция: спектр 2×2 марковской/изинговской трансфер-матрицы (λ2=2p-1=trace-1=det) классифицирует три рыночных режима, с точными значениями и затуханием памяти.
-> _Caveat:_ Стандартная статфизика/цепи Маркова + школьная линейная алгебра 2×2. Over-branding: «Изинг» — только имя (нет температуры/статсуммы/фазового перехода — лишь матрица перехода 2 состояний). Содержательно общего: двойная стохастичность, trace/det, imbalance=λ2 (все ring) и один случай p=1/2; режимы тренд/возврат и затухание памяти — точечные; корреляционная длина (логарифм/role-limit) не дана. 0 ToS-онтологии.
-
----
-
-## #1726 - `src/stdlib/trading/IsingMarketSynthesis.v` - score 1 (exposition)
-
-**Синтез Ising↔рынок: три режима, спад памяти, иерархия поправок — одна сборка**
-
-- **Topic.** Чисто связующий файл «Направления 1»: собирает уже доказанные факты из IsingMarketMap и MarketPartitionFunction (второе собственное значение λ2 трёх режимов, спад памяти, статсумма Z, поправочный член) в согласованные кросс-файловые леммы и одну гранд-теорему. Своего нового вычисления нет — всё через exact уже доказанного.
-- **Role.** Капстоун рыночной аналогии Изинга в кластере trading. Импортирует IsingMarketMap (market_lambda2, market_transfer, qpow) и MarketPartitionFunction (market_Z, market_correction). Листовой узел: только потребляет, ничего не реэкспортирует ниже.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa; ToS: stdlib.trading.IsingMarketMap; ToS: stdlib.trading.MarketPartitionFunction
-- **E/R/R.** _Elements:_ конкретные рациональные параметры режима p∈{4/5,1/2,1/5}, второе собственное значение λ2, статсумма Z(p,N), поправка \|2p−1\|^N. _Roles:_ p ↦ режим (трендовый/случайный/реверсивный) — роль-классификатор; λ2 = роль «памяти» переходной матрицы; Z, correction = роль количественной меры силы режима. _Rules:_ трендовый⟺λ2=3/5∧Z(4/5,1)=8/5; случайный⟺λ2=0∧Z(1/2,N)=1; строки переходной матрицы суммируются в 1 (дважды стохастична); поправка масштабируется как 27 при N=3. _P4:_ все утверждения — конечные рациональные тождества на фиксированных p и N (Element-сторона, vm_compute-проверяемо); единственный неконечный квантор ∀N (Z случайного =1) делегирован в MarketPartitionFunction. Аналогия Изинга=рынок — интерпретативная этикетка поверх арифметики, не выведенная динамика.
-- **Classical counterpart.** 1D Ising transfer-matrix method (Kramers–Wannier): корреляции спадают как (λ2/λ1)^N, λ2/λ1=tanh — здесь параметризовано рационально. Дважды стохастическая 2×2 матрица имеет собственные значения 1 и (trace−1). НОВОГО математического содержания нет: файл переименовывает спад собственного значения в «спад рыночной памяти» и собирает конкретные рациональные инстансы; «трендовый/случайный/реверсивный режим» — интерпретативные ярлыки, не выведенная рыночная динамика.
-- **Tags.** trading, ising, transfer-matrix, synthesis, plumbing, applied, rational-instance
-- **Notes.** Header: 10 Qed — совпадает с фактическим (10). 10 деклараций (9 Lemma + 1 Theorem), все доказаны через exact уже доказанного в импортах.
-
-**Lemmas (10):**
-
-| name | kind | role |
-|---|---|---|
-| `trending_regime_consistent` | Lemma | кросс-файл: трендовый p=4/5 даёт λ2=3/5 И Z=8/5 (склейка двух файлов) |
-| `random_regime_consistent` | Lemma | кросс-файл: случайный p=1/2 даёт λ2=0 И Z(N)=1 для всех N>0 |
-| `three_regimes_classified` | Lemma | ★ три режима по λ2: 4/5↦3/5, 1/2↦0, 1/5↦−3/5 |
-| `correction_hierarchy` | Lemma | поправки N=3: мягкий тренд 1/125, сильный 27/125 |
-| `memory_decay_bound` | Lemma | (3/5)^3 < 1/4 — память за 3 периода падает ниже четверти |
-| `doubly_stochastic` | Lemma | ∀p: строка 0 переходной матрицы суммируется в 1 |
-| `imbalance_eigenvalue` | Lemma | ∀p: разность элементов строки = λ2 (дисбаланс есть собственное значение) |
-| `correction_scales_as_27` | Lemma | поправка(4/5,3) = 27·поправка(3/5,3) |
-| `partition_function_N5` | Lemma | поправка(4/5,5)=243/3125 (=3^5/5^5) |
-| `ising_market_grand_synthesis` | Theorem | ★ гранд-сборка: три режима ∧ спад памяти ∧ иерархия поправок ∧ дважды стохастичность в одном ∧ |
-
-**Key lemmas (deep):**
-
-- **`ising_market_grand_synthesis`** - Конъюнкция четырёх ранее доказанных блоков; доказательство — четыре exact. Ценность чисто организационная: «спина» рыночно-изинговой главы, фиксирующая, что классификация режимов (λ2), экспоненциальный спад памяти и масштабирование поправки — части одной картины. Никакого нового математического содержания; всё держится на IsingMarketMap/MarketPartitionFunction. Сама аналогия (рынок = 1D-Изинг с переходной матрицей) классична и интерпретативна. _(synthesis, plumbing, ising, transfer-matrix)_
-- **`imbalance_eigenvalue`** - Единственная лемма с ∀p (а не фиксированным значением): разность диагональ−внедиагональ строки 2×2 переходной матрицы равна λ2. Это школьное свойство стохастической 2×2 матрицы (собственные значения 1 и trace−1), переименованное в «дисбаланс=память». Load-bearing для интерпретации, но математически тривиально (делегировано в imbalance_is_lambda2 импортированного файла). _(eigenvalue, doubly-stochastic, general-p)_
-
-**Uniqueness - score 1 (exposition).** Согласованная сборка рыночно-изинговой аналогии: классификация трёх режимов по λ2, экспоненциальный спад памяти и масштабирование поправки как 3^N/5^N, проверенные на рациональных инстансах.
-> _Caveat:_ Чистое связующее звено (0 нового, все доказательства = exact). Метод переходной матрицы Изинга и спад собственного значения классичны; «рыночные режимы» — интерпретативный слой поверх арифметики, не модель реального рынка. Over-branding: имя обещает «синтез Изинг↔рынок», содержание — конъюнкция конкретных Q-тождеств.
-
----
-
-## #1727 - `src/stdlib/trading/KellyOptimal.v` - score 1 (exposition)
-
-**Критерий Келли над ℚ: f*=(pb−q)/b, рост, переставка вредит — конкретные инстансы**
-
-- **Topic.** Определяет дробь Келли kelly p b=(p·b−(1−p))/b, half-Kelly и квадратичную аппроксимацию темпа роста, затем проверяет их на конкретных рациональных пари (55%/even, крипто 60%/2, отрицательное преимущество, честная монета) и доказывает несколько структурных свойств (нулевое преимущество ⟹ f=0, рост в 0 = 0, переставка снижает рост).
-- **Role.** Самостоятельный листовой модуль кластера trading: только Stdlib (QArith/Lra/List), без ToS-импортов. Ничего не реэкспортирует; иллюстративный.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ вероятность выигрыша p, коэффициент b, доля ставки f — рациональные; конкретные пари (55#100,1),(60#100,2),(40#100,1),(1#2,1),(30#100,5). _Roles:_ kelly = роль оптимального размера ставки; half_kelly = роль консервативного размера; growth_rate_approx = роль (квадратичной) меры темпа роста банка. _Rules:_ f*=(pb−q)/b с q=1−p; рост g(f)=f(pb−q)−f²(pb²+q)/2; нулевое преимущество pb=q⟹f*=0; g(0)=0; переставка f>f* ⟹ g меньше. _P4:_ почти всё — конкретные рациональные значения (vm_compute, Element-сторона). Три леммы общие (∀p,b: zero_edge, half=half, growth_at_zero), но это алгебраические тождества (ring), не предельные конструкции. Оптимальность Келли (что f* максимизирует log-рост) НЕ доказана — рост лишь квадратично аппроксимирован и сравнён в точках.
-- **Classical counterpart.** Критерий Келли (Kelly 1956): максимизация E[log(1+f·X)] даёт f*=(pb−q)/b для бинарного пари; полу-Келли — стандартная практика снижения дисперсии. Файл воспроизводит ФОРМУЛУ и проверяет конкретные значения над ℚ, но НЕ доказывает вариационную оптимальность (что f* — аргмаксимум log-роста): максимизируемая функция заменена квадратичной аппроксимацией и сравнивается лишь в точках. Логарифм/математическое ожидание не формализованы.
-- **Tags.** trading, kelly, betting, rational-instance, applied, exposition, calculator
-- **Notes.** Header: 15 Qed — совпадает с фактическим (15). 19 деклараций (4 Definition + 15 Lemma, включая kelly_synthesis_holds); 4 Definition не дают Qed.
-
-**Lemmas (19):**
-
-| name | kind | role |
-|---|---|---|
-| `kelly` | Definition | дробь Келли f*=(p·b−(1−p))/b |
-| `half_kelly` | Definition | консервативная половинная ставка kelly/2 |
-| `growth_rate_approx` | Definition | квадратичная аппроксимация темпа роста g(f) |
-| `kelly_55` | Lemma | p=55%,b=1 ⟹ f*=1/10 |
-| `half_kelly_55` | Lemma | half-Kelly того же = 1/20 |
-| `kelly_crypto` | Lemma | p=60%,b=2 ⟹ f*=2/5 |
-| `kelly_negative` | Lemma | отрицательное преимущество p=40%,b=1 ⟹ f*=−1/5 |
-| `kelly_even` | Lemma | честная монета p=1/2,b=1 ⟹ f*=0 |
-| `growth_positive_at_kelly_55` | Lemma | рост при f*=1/10 положителен |
-| `overbetting_hurts_55` | Lemma | рост при f=1/5 < рост при f=1/10 (переставка вредит) |
-| `kelly_zero_edge` | Lemma | ★ ∀p,b>0: pb=1−p ⟹ kelly=0 (общее тождество, ring) |
-| `half_kelly_is_half` | Lemma | ∀p,b: half_kelly = kelly/2 (по определению) |
-| `growth_at_zero` | Lemma | ∀p,b: g(0)=0 (общее, ring) |
-| `extreme_overbetting_55` | Lemma | 3×Келли (f=3/10) хуже Келли (1/10) |
-| `half_kelly_growth_positive_55` | Lemma | рост half-Kelly (1/20) положителен |
-| `half_kelly_less_than_full_55` | Lemma | рост half-Kelly < рост full-Kelly |
-| `kelly_high_odds` | Lemma | p=30%,b=5 ⟹ f*=4/25 |
-| `kelly_synthesis` | Definition | Prop-конъюнкция четырёх ключевых фактов 55%/even |
-| `kelly_synthesis_holds` | Lemma | ★ kelly_synthesis выполнена (сборка через exact) |
-
-**Key lemmas (deep):**
-
-- **`kelly_zero_edge`** - Единственное по-настоящему общее (∀p,b>0) и нетривиальное утверждение: при нулевом преимуществе pb=1−p дробь Келли обнуляется. Доказано честно (rewrite Hedge; ring; затем Qdiv-нормировка). Это классический угловой случай формулы Келли; ценность файла именно в нём, остальное — vm_compute на конкретных числах. _(kelly, zero-edge, general)_
-- **`overbetting_hurts_55`** - Сравнение значений КВАДРАТИЧНОЙ аппроксимации роста в двух точках f=1/5 vs 1/10 для одного пари. Честно отражает «переставка снижает рост», НО только для аппроксимации g (тейлор 2-го порядка), не для истинного логарифмического роста, и лишь в фиксированных точках — НЕ доказывает, что f* максимизирует рост. Это иллюстрация, а не теорема оптимальности Келли. _(growth, overbetting, approximation, instance)_
-
-**Uniqueness - score 1 (exposition).** Формула Келли и half-Kelly над ℚ с конкретными рациональными пари; общее тождество нулевого преимущества (kelly=0 при pb=1−p) и точечные демонстрации «переставка вредит».
-> _Caveat:_ Стандартная теория Келли. Ключевое НЕ доказано: оптимальность f* (нет log/E[·], рост лишь квадратично аппроксимирован, сравнения только в точках). Over-branding: «KellyOptimal» — оптимальность не установлена, файл = калькулятор формулы на инстансах + один общий угловой случай.
-
----
-
-## #1728 - `src/stdlib/trading/MarchenkoPasturFilter.v` - score 2 (methods)
-
-**Фильтр Марченко–Пастура над ℚ: порог (1+√q)², Ньютон-√, сигнал/шум на q=1/3**
-
-- **Topic.** Реализует верхнюю границу Марченко–Пастура (1+√q)² с √ через итерации Ньютона над ℚ, булев классификатор is_signal (собственное значение выше порога = сигнал) и фильтрацию списка собственных значений. Всё проверено на конкретном q=1/3: три шага Ньютона, три значения порога, классификация и подсчёт сигналов.
-- **Role.** Самостоятельный листовой модуль trading: только Stdlib. Даёт вычислимый рациональный √ (Ньютон) и MP-порог; не импортируется другими (иллюстративный фильтр шума).
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ собственные значения (рациональные), параметр q=1/3, шаги Ньютона (nat), порог mp_upper, список example_eigenvalues=[5;3;1;1/2;4;2/3]. _Roles:_ mp_upper = роль порога сигнал/шум; is_signal/classify_eigenvalue = роль булева классификатора; sqrt_newton = роль конечного процесса приближения √q сверху; filter_signals/count_signals = роль отбора сигнальной подматрицы. _Rules:_ сигнал ⟺ ¬(λ ≤ порог); порог=(1+√q)²; шаг Ньютона x↦(x+q/x)/2; на q=1/3 итерации монотонно убывают (сходятся к √(1/3) сверху от 1). _P4:_ ЯРКИЙ P4-пример: √(1/3) иррационален (role-limit), но sqrt_newton — КОНЕЧНЫЙ процесс, выдающий рациональные приближения (1, 2/3, 7/12, …); каждый порог и классификация — на конкретном числе шагов (Element-сторона). Истинный MP-порог = предел, не достигается; файл работает с конечными рациональными приближениями. Монотонное убывание доказано лишь для первых двух шагов (unfold;simpl;lia), не для всех.
-- **Classical counterpart.** Закон Марченко–Пастура (1967): предельная спектральная плотность Уишарт-матриц на [(1−√q)²,(1+√q)²]; собственные значения выше (1+√q)² трактуются как сигнал (RMT-денойзинг ковариационных матриц, Laloux/Bouchaud). Метод Ньютона для √ — стандартен. ОТЛИЧИЕ: МП-теорема (сходимость спектра к плотности) НЕ доказана; √ заменён конечным Ньютоном над ℚ; всё — на одном q=1/3 и шестиэлементном спектре. Монотонность Ньютона установлена лишь для 2 шагов.
-- **Tags.** trading, random-matrix, marchenko-pastur, newton-sqrt, signal-noise, P4, role-limit, rational-instance, applied
-- **Notes.** DRIFT: header says 20 Qed, actual 16. 25 деклараций (9 Definition/Fixpoint без Qed + 16 Lemma); 16 Qed подтверждено Grep. Расхождение 20 vs 16 — header устарел.
-
-**Lemmas (25):**
-
-| name | kind | role |
-|---|---|---|
-| `newton_step` | Definition | шаг Ньютона для √s: (x+s/x)/2 |
-| `sqrt_newton` | Fixpoint | конечная итерация Ньютона √s от x0 за steps шагов |
-| `mp_upper` | Definition | MP-верхняя граница (1+√q)² с √q через Ньютон |
-| `is_signal` | Definition | булево: собственное значение строго выше порога |
-| `classify_eigenvalue` | Definition | is_signal относительно mp_upper(q,steps) |
-| `q_ex` | Definition | конкретный пример q=1/3 |
-| `newton_0` | Lemma | √(1/3) шаг 0 = 1 (стартовое) |
-| `newton_1` | Lemma | √(1/3) шаг 1 = 2/3 |
-| `newton_2_val` | Lemma | √(1/3) шаг 2 = 7/12 |
-| `mp_upper_0` | Lemma | порог при 0 шагах = 4 |
-| `mp_upper_1` | Lemma | порог при 1 шаге = 25/9 |
-| `mp_upper_2` | Lemma | порог при 2 шагах = 361/144 |
-| `big_eigenvalue_is_signal` | Lemma | λ=5 выше порога = сигнал |
-| `small_eigenvalue_is_noise` | Lemma | λ=1 ниже порога = шум |
-| `borderline_eigenvalue` | Lemma | λ=3 (>361/144) = сигнал |
-| `classify_signal_5` | Lemma | classify 5 = true |
-| `classify_noise_1` | Lemma | classify 1 = false |
-| `newton_1_lt_0` | Lemma | шаг1 < шаг0 (убывание) |
-| `newton_2_lt_1` | Lemma | шаг2 < шаг1 (убывание) |
-| `mp_upper_1_lt_0` | Lemma | порог убывает по мере уточнения √ |
-| `filter_signals` | Definition | List.filter по is_signal |
-| `count_signals` | Definition | длина отфильтрованного списка сигналов |
-| `example_eigenvalues` | Definition | пример спектра [5;3;1;1/2;4;2/3] |
-| `count_signals_example` | Lemma | ★ 3 сигнала выше порога(2 шага) в примере |
-| `filter_signals_example` | Lemma | ровно 1 значение выше порога=4 |
-
-**Key lemmas (deep):**
-
-- **`newton_1_lt_0`** - Монотонное убывание Ньютон-приближений √(1/3) сверху: шаг1=2/3 < шаг0=1. Это локальное проявление того, что √(1/3) — role-limit (иррационален, не достигается конечной итерацией), а ToS работает с убывающей последовательностью рациональных приближений (Element-процесс). НО доказано лишь для двух первых шагов через unfold;simpl;lia на конкретных числах — общей монотонности/сходимости Ньютона нет. Сам метод Ньютона для √ классичен. _(newton, role-limit, P4, monotone, instance)_
-- **`count_signals_example`** - Капстоун-демонстрация фильтра: на спектре [5;3;1;1/2;4;2/3] ровно 3 значения превышают MP-порог (2 шага Ньютона) и классифицируются как сигнал. Чистый vm_compute. Конкретный финитный инстанс спектральной очистки RMT; теорема МП (форма предельной спектральной плотности) НЕ формализована — здесь лишь арифметическое применение порога к шести числам. _(spectral-filter, signal-noise, instance, RMT)_
-
-**Uniqueness - score 2 (methods).** Вычислимый рациональный MP-порог (1+√q)² через конечный Ньютон-√ над ℚ + булева сигнал/шум-фильтрация списка собственных значений, с конкретной демонстрацией убывания приближений (P4: √(1/3) как недостигаемый предел конечного процесса).
-> _Caveat:_ Закон Марченко–Пастура и Ньютон-√ классичны; сама МП-теорема НЕ формализована (нет предельной плотности). s=2 (а не 1) только за необычную финитную реализацию √-порога над ℚ и P4-чтение √(1/3). Всё на одном q=1/3 и одном спектре; монотонность Ньютона доказана для 2 шагов. Over-branding: «фильтр МП» здесь = арифметика порога на шести числах.
-
----
-
-## #1729 - `src/stdlib/trading/MarketHeisenberg.v` - score 2 (methods)
-
-**Рыночная «неопределённость» gap·memory ≤ 1/4 = AM–GM над ℚ; максимум при λ=1/2**
-
-- **Topic.** Доказывает рыночный аналог соотношения Гейзенберга: произведение gap(λ)·memory(λ)=(1−|λ|)·|λ| ограничено 1/4 (это неравенство AM–GM a(1−a)≤1/4 через (1−2a)²≥0), максимум достигается при λ=1/2, края λ=0,1 дают 0. Содержит честное доказательство неотрицательности квадрата и AM–GM, плюс конкретные значения и симметрию.
-- **Role.** Модуль trading, импортирует MarketUncertainty (uncertainty_product, market_gap, market_memory_param). Связывает рыночную неопределённость с границей 1/4; листовой (аналогия Гейзенберга как комментарий-таблица).
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa; ToS: stdlib.trading.MarketUncertainty
-- **E/R/R.** _Elements:_ параметр памяти λ (рациональный, \|λ\|∈[0,1]), gap(λ)=1−\|λ\|, memory=\|λ\|, произведение неопределённости. _Roles:_ gap = роль ошибки предсказания (аналог Δx); memory = роль автокорреляции (аналог Δp); произведение gap·memory = роль рыночного «соотношения неопределённости», ограниченного сверху 1/4 (аналог ħ/2). _Rules:_ gap·memory=(1−\|λ\|)\|λ\|≤1/4 (AM–GM); максимум 1/4 при λ=1/2; gap(1)=0 (полная память — нет ошибки), gap(0)=1 (нет памяти — полная ошибка); симметрия по λ↦−λ. _P4:_ неравенство общее (∀λ с \|λ\|∈[0,1]) и доказано честно через (1−2a)²≥0 и Qsquare_nonneg — не предельная конструкция, а алгебраическое неравенство над ℚ (Element-сторона полностью замкнута). Аналогия с Гейзенбергом — интерпретативная таблица в комментарии, НЕ выведенная из коммутаторов; «ħ/2 ↔ 1/4» — метафора.
-- **Classical counterpart.** AM–GM для двух чисел: √(ab)≤(a+b)/2 ⟹ a(1−a)≤1/4 (max при a=1/2). Соотношение Гейзенберга Δx·Δp≥ħ/2 — НИЖНЯЯ граница из некоммутативности. ОТЛИЧИЕ: файл доказывает AM–GM над ℚ честно, но «гейзенбергова» этикетка — лишь таблица-комментарий; физическая неопределённость не выводится (нет операторов/коммутатора), и направление неравенства противоположно (верхняя граница произведения детерминированных функций vs нижняя граница квантовых дисперсий).
-- **Tags.** trading, heisenberg-analogy, am-gm, inequality, uncertainty, applied, methods, metaphor
-- **Notes.** Header: 11 Qed — совпадает с фактическим (11). 11 деклараций (10 Lemma + 1 Theorem), все доказаны. Qsquare_nonneg/am_gm_quarter — единственные общие нетривиальные; остальное либо инстансы, либо делегировано в MarketUncertainty.
-
-**Lemmas (11):**
-
-| name | kind | role |
-|---|---|---|
-| `Qsquare_nonneg` | Lemma | ∀x:Q, 0≤x·x (неотрицательность квадрата, через знаковый разбор) |
-| `am_gm_quarter` | Lemma | ★ ∀a∈[0,1]: a(1−a)≤1/4 (AM–GM из (1−2a)²≥0) |
-| `uncertainty_bounded` | Lemma | ★ ∀λ,\|λ\|∈[0,1]: uncertainty_product λ ≤ 1/4 |
-| `heisenberg_max_at_half` | Lemma | максимум: uncertainty_product(1/2)=1/4 |
-| `perfect_memory_no_gap` | Lemma | gap(1)=0 (полная память ⟹ нет ошибки) |
-| `no_memory_full_gap` | Lemma | gap(0)=1 (нет памяти ⟹ полная ошибка) |
-| `uncertainty_at_one_fifth` | Lemma | uncertainty_product(1/5)=4/25 |
-| `uncertainty_at_three_fifths` | Lemma | uncertainty_product(3/5)=6/25 |
-| `one_fifth_below_max` | Lemma | 4/25 < 1/4 |
-| `three_fifths_below_max` | Lemma | 6/25 < 1/4 |
-| `heisenberg_market_synthesis` | Theorem | ★ сборка: max при 1/2 ∧ края=0 ∧ симметрия по λ↦−λ |
-
-**Key lemmas (deep):**
-
-- **`am_gm_quarter`** - Математическое ядро файла и единственный по-настоящему общий результат: a(1−a)≤1/4 на [0,1], доказано честно из (1−2a)²≥0 одним lra. Это AM–GM для двух чисел (равенство при a=1/2). Опора uncertainty_bounded. Стандартное неравенство — новизна только в переименовании в «рыночное соотношение неопределённости». _(am-gm, inequality, general, honest-proof)_
-- **`uncertainty_bounded`** - ∀λ с \|λ\|∈[0,1]: gap·memory ≤ 1/4. Прямое следствие am_gm_quarter после Qmult_comm (gap·memory=(1−\|λ\|)\|λ\|). Содержательное общее утверждение (не инстанс). Интерпретация как «Гейзенберг для рынка» — метафора: связь Δx·Δp≥ħ/2 идёт от некоммутативности операторов, тут же — детерминированное произведение двух функций одного λ. Это ВЕРХНЯЯ граница произведения, тогда как Гейзенберг — НИЖНЯЯ; аналогия структурно перевёрнута. _(uncertainty, upper-bound, general, metaphor)_
-
-**Uniqueness - score 2 (methods).** AM–GM-граница gap·memory≤1/4 над ℚ с честным конструктивным доказательством (через (1−2a)²≥0), максимум при λ=1/2 и симметрия — оформленная как рыночный аналог соотношения неопределённости.
-> _Caveat:_ Ядро = стандартное AM–GM; «соотношение Гейзенберга» — метафорическая таблица-комментарий, физика не выведена (нет коммутаторов), а направление неравенства даже противоположно (верхняя vs нижняя граница). s=2 за честное конструктивное доказательство неравенства над ℚ, не за новизну. Over-branding в названии «MarketHeisenberg».
-
----
-
-## #1730 - `src/stdlib/trading/MarketPartitionFunction.v` - score 1 (exposition)
-
-**Рыночная статсумма Z(p,N)=1+(2p−1)^N и поправка |2p−1|^N над ℚ (qpow)**
-
-- **Topic.** Определяет рациональную степень qpow, рыночную статсумму market_Z(p,N)=1+(2p−1)^N и поправочный член market_correction(p,N)=|2p−1|^N, затем вычисляет их на конкретных режимах: случайный p=1/2 даёт Z=1 для всех N>0 (единственная общая лемма), трендовые p=3/5,4/5 дают поправки 1/125, 27/125, 243/3125 и отношение 27.
-- **Role.** База рыночно-изинговой ветки trading: определяет qpow, market_Z, market_correction, потребляемые IsingMarketSynthesis (#1726). Самостоятелен (только Stdlib).
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ параметр режима p (рациональный), число периодов N (nat), статсумма Z, поправка, степень qpow. _Roles:_ market_Z = роль статсуммы режима (мера силы тренда); market_correction = роль экспоненциально спадающего поправочного члена; qpow = роль конечной рациональной степени. _Rules:_ Z(p,N)=1+(2p−1)^N; correction=\|2p−1\|^N; случайный p=1/2 ⟹ 2p−1=0 ⟹ Z=1 (∀N>0); трендовая поправка масштабируется как (3/5)^N,(4/5)^N… отношение сильный/мягкий = 27 при N=3. _P4:_ qpow — конечная индукция по N (Element-сторона, всё vm_compute). Единственная общая лемма Z_random_any (∀N>0) доказана честно индукцией+ring (0^k=0). Остальное — конкретные N∈{1,3,5}. Никаких пределов/бесконечных сумм: это конечная рациональная статсумма (2 состояния), не термодинамический предел.
-- **Classical counterpart.** Статсумма 1D-Изинга через переходную матрицу: Z=λ1^N+λ2^N, корреляции спадают как (λ2/λ1)^N. Здесь market_Z=1+(2p−1)^N — нормированная двусостоянийная статсумма с λ2=2p−1 (рационально параметризованным). ОТЛИЧИЕ: НЕТ термодинамического предела N→∞, нет свободной энергии −log Z/N — только конечные рациональные значения на N∈{1,3,5}; «рыночные режимы» (трендовый/случайный) — интерпретативные ярлыки. qpow и тождества элементарны.
-- **Tags.** trading, ising, partition-function, qpow, rational-instance, applied, exposition
-- **Notes.** Header: 10 Qed — совпадает с фактическим (10). 13 деклараций (1 Fixpoint + 2 Definition без Qed + 9 Lemma + 1 Theorem). Z_random_any — единственная общая лемма; база для IsingMarketSynthesis (#1726).
-
-**Lemmas (13):**
-
-| name | kind | role |
-|---|---|---|
-| `qpow` | Fixpoint | рациональная степень b^n индукцией по n |
-| `market_Z` | Definition | статсумма Z(p,N)=1+(2p−1)^N |
-| `market_correction` | Definition | поправка \|2p−1\|^N (модуль второго собственного значения в N-й степени) |
-| `qabs_one_fifth` | Lemma | \|2·(3/5)−1\|=1/5 |
-| `qabs_three_fifths` | Lemma | \|2·(4/5)−1\|=3/5 |
-| `Z_random_any` | Lemma | ★ ∀N>0: Z(1/2,N)=1 (общее, индукция+ring) |
-| `Z_trending_1` | Lemma | Z(4/5,1)=8/5 |
-| `Z_trending_3` | Lemma | Z(4/5,3)=152/125 |
-| `mild_trend_N3` | Lemma | поправка(3/5,3)=1/125 |
-| `strong_trend_N3` | Lemma | поправка(4/5,3)=27/125 |
-| `strong_trend_N5` | Lemma | поправка(4/5,5)=243/3125 |
-| `correction_ratio_N3` | Lemma | поправка(4/5,3)=27·поправка(3/5,3) |
-| `partition_function_synthesis` | Theorem | ★ сборка: три поправки ∧ Z случайного=1 для всех N |
-
-**Key lemmas (deep):**
-
-- **`Z_random_any`** - Единственная общая (∀N>0) лемма файла и его математическое ядро: для случайного режима p=1/2 имеем 2p−1=0, значит (2p−1)^N=0 при N≥1, и Z=1. Доказано честно: destruct N, затем 0·qpow…=0 через Qmult_comp+ring (а не vm_compute, т.к. квантор по N). Содержательное (хоть и элементарное) утверждение; остальные леммы — конкретные степени. _(partition-function, general-N, honest-proof, random-regime)_
-- **`correction_ratio_N3`** - Поправка(4/5,3)=27·поправка(3/5,3): отношение (3/5)³/(1/5)³=27. Конкретное vm_compute-тождество, иллюстрирующее «сильный тренд спадает в 27 раз медленнее по третьему периоду». Это просто (3/1)³; интерпретация как «иерархия силы режима» — этикетка. Потребляется IsingMarketSynthesis.correction_scales_as_27. _(correction, scaling, instance)_
-
-**Uniqueness - score 1 (exposition).** Рациональная рыночная статсумма Z(p,N)=1+(2p−1)^N и спадающая поправка |2p−1|^N; единственное общее утверждение — Z случайного режима =1 для всех N>0 (честная индукция).
-> _Caveat:_ Статсумма Изинга и спад собственного значения классичны; нет термодинамического предела, свободной энергии или реальной рыночной динамики — только конечные Q-значения + один общий случай p=1/2. Over-branding: «партиционная функция рынка» = два состояния и арифметика степеней. База для #1726.
-
----
-
-## #1731 - `src/stdlib/trading/MarketUncertainty.v` - score 1 (exposition)
-
-**Рыночный «принцип неопределённости»: gap + memory = 1, продукт максимален при l=1/2**
-
-- **Topic.** Определяет market_gap l = 1-|l|, market_memory_param l = |l|, их произведение uncertainty_product, и доказывает тождество gap+memory=1 плюс конкретные значения продукта (max 1/4 при l=1/2, 0 на краях) над Q.
-- **Role.** Корень мини-ветки «market uncertainty» (Direction 3) в trading. Базовые определения; реэкспортируется и собирается в MarketUncertaintySynthesis.v (#1732). Зависит только от Stdlib (QArith/Qabs).
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ конкретные рациональные параметры l (1/5, 1/2, 3/5, …); скаляры market_gap l, market_memory_param l, uncertainty_product l. _Roles:_ gap = роль «потери информации за шаг», memory = роль «удержания»; их сумма = единичный бюджет; продукт = роль «совместной неопределённости». _Rules:_ gap l := 1-\|l\|, memory l := \|l\|, product := gap*memory; тождество gap+memory==1 (ring); симметрия product(l)=product(-l) (Qabs_opp). _P4:_ всё конечно-актуально: каждое значение — рациональная константа, проверяемая vm_compute; никакого предельного перехода. «Принцип неопределённости» здесь = алгебраическое тождество над Q, а не спектральное неравенство операторов.
-- **Classical counterpart.** Имя отсылает к принципу неопределённости Гейзенберга (Dx·Dp >= h/2); РЕАЛЬНО же это алгебраическое тождество (1-\|l\|)+\|l\|=1 и значения параболы x(1-x) над Q. Никакой операторной/дисперсионной неопределённости здесь нет — связь чисто номинальная (название «memory/gap trade-off»).
-- **Tags.** trading, uncertainty, Q-arithmetic, identity, over-branding, exposition
-
-**Lemmas (20):**
-
-| name | kind | role |
-|---|---|---|
-| `market_gap` | Definition | разрыв = 1-\|l\| (доля потерянной информации за шаг) |
-| `market_memory_param` | Definition | память = \|l\| (удержанная доля) |
-| `uncertainty_product` | Definition | продукт gap*memory (совместная неопределённость) |
-| `market_uncertainty` | Theorem | ★ фундаментальное тождество: gap l + memory l == 1 для всех l (ring) |
-| `qabs_zero` | Lemma | \|0\| == 0 (vm_compute) |
-| `qabs_one` | Lemma | \|1\| == 1 (vm_compute) |
-| `qabs_half` | Lemma | \|1/2\| == 1/2 (vm_compute) |
-| `qabs_neg_three_fifths` | Lemma | \|-(3/5)\| == 3/5 (vm_compute) |
-| `max_uncertainty_product` | Lemma | ★ product(1/2) == 1/4 (максимум продукта) |
-| `uncertainty_at_zero` | Lemma | product(0) == 0 (нижний край) |
-| `uncertainty_at_one` | Lemma | product(1) == 0 (верхний край) |
-| `uncertainty_at_neg_one` | Lemma | product(-1) == 0 (зеркальный край) |
-| `gap_one_fifth` | Lemma | gap(1/5) == 4/5 |
-| `gap_four_fifths` | Lemma | gap(4/5) == 1/5 |
-| `memory_one_fifth` | Lemma | memory(1/5) == 1/5 |
-| `memory_four_fifths` | Lemma | memory(4/5) == 4/5 |
-| `uncertainty_one_fifth` | Lemma | product(1/5) == 4/25 |
-| `uncertainty_three_fifths` | Lemma | product(3/5) == 6/25 |
-| `uncertainty_symmetric` | Lemma | ★ product(l) == product(-l) (симметрия по \|l\|, через Qabs_opp) |
-| `market_uncertainty_synthesis` | Theorem | конъюнкция: тождество + max 1/4 + нули на краях + симметрия |
-
-**Key lemmas (deep):**
-
-- **`market_uncertainty`** - Единственное содержательное утверждение файла: gap+memory==1 — это (1-\|l\|)+\|l\|=1, тривиальное тождество, закрытое ring. Назначение «принцип неопределённости рынка» — метафорический бренд; формально это сохранение единичного бюджета между двумя дополнительными ролями. Классический аналог (соотношение неопределённости Гейзенберга) НЕ воспроизводится: нет ни дисперсий, ни коммутатора, ни произведения >= h/2. _(identity, trade-off, over-branding)_
-- **`max_uncertainty_product`** - product(1/2)=1/4 — вершина параболы x(1-x) при x=1/2, наблюдаемая на одной точке (общий максимум product<=1/4 в ЭТОМ файле форалл-теоремой НЕ доказан — общая граница живёт в MarketHeisenberg и собирается лишь в #1732). Честно: конкретное рациональное вычисление, не оптимизационная теорема. _(maximum, finite-instance, parabola)_
-
-**Uniqueness - score 1 (exposition).** Чистая экспозиция: дополнительная пара gap/memory с единичным бюджетом и параболическим продуктом, всё над Q, всё vm_compute/ring.
-> _Caveat:_ Содержание тривиально (тождество a+(1-a)=1 и парабола x(1-x)). ОВЕР-БРЕНДИНГ: «uncertainty principle for markets» НЕ устанавливает аналог Гейзенберга — нет дисперсий, коммутатора, нижней границы произведения. Прикладной/иллюстративный файл.
-
----
-
-## #1732 - `src/stdlib/trading/MarketUncertaintySynthesis.v` - score 0 (infrastructure)
-
-**Синтез рыночной неопределённости: сборка тождества, границы 1/4 и симметрии (Direction 3)**
-
-- **Topic.** Тонкий агрегатор: переэкспортирует результаты MarketUncertainty.v и MarketHeisenberg.v в укрупнённые конъюнкции (фундаментальный trade-off, граница product<=1/4 с максимумом, диапазон примеров, дуальность gap/memory, симметрия, grand synthesis).
-- **Role.** Капстоун-обёртка мини-ветки «market uncertainty». Не вводит нового содержания: каждая лемма — exact-ссылка на импортированный результат либо vm_compute. Зависит от #1731 (MarketUncertainty) и trading.MarketHeisenberg.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa; ToS: stdlib.trading.MarketUncertainty; ToS: stdlib.trading.MarketHeisenberg
-- **E/R/R.** _Elements:_ те же рациональные параметры l и значения product, что и в #1731; элементы заимствованы, не создаются. _Roles:_ файл играет роль «сборщика»: связывает gap/memory/продукт с границей Гейзенберг-аналога из MarketHeisenberg в единые утверждения. _Rules:_ правила не меняются; конъюнкции склеивают market_uncertainty, max_uncertainty_product, uncertainty_bounded, uncertainty_symmetric и краевые/под-максимумные факты. _P4:_ конечно-актуально и нульсодержательно по новизне: всё доказано через exact <импортированная лемма> или vm_compute; синтез = переупаковка уже актуализированных констант.
-- **Classical counterpart.** То же, что у #1731 (псевдо-Гейзенберг = парабола x(1-x) над Q). Граница product<=1/4 = неравенство о средних / вершина параболы (классика школьного уровня), импортированная из MarketHeisenberg, не доказанная заново здесь.
-- **Tags.** trading, synthesis, reexport, infrastructure, over-branding
-
-**Lemmas (7):**
-
-| name | kind | role |
-|---|---|---|
-| `fundamental_trade_off` | Lemma | gap+memory==1 (exact market_uncertainty из #1731) |
-| `bound_and_max` | Lemma | ★ product(1/2)==1/4 И форалл product l <= 1/4 (граница из MarketHeisenberg.uncertainty_bounded) |
-| `concrete_range` | Lemma | пять значений продукта 0, 4/25, 1/4, 6/25, 0 — диапазон по l |
-| `gap_memory_duality` | Lemma | gap0=1/memory0=0/gap1=0/memory1=1 (краевая дуальность) |
-| `direction3_symmetry` | Lemma | product(l)==product(-l) (exact uncertainty_symmetric) |
-| `sub_maximum_examples` | Lemma | product(1/5)<1/4 и product(3/5)<1/4 (под-максимум) |
-| `uncertainty_grand_synthesis` | Theorem | ★ grand-конъюнкция: тождество + max 1/4 + нули краёв + симметрия |
-
-**Key lemmas (deep):**
-
-- **`bound_and_max`** - Единственное место, где появляется ОБЩАЯ граница product<=1/4 (форалл l с 0<=\|l\|<=1) — но она не доказывается здесь, а импортируется из MarketHeisenberg.uncertainty_bounded; файл лишь конъюнктирует её с точечным максимумом. Это и есть «AM-GM / парабола»-факт x(1-x)<=1/4; в синтез-файле он только цитируется. _(bound, reexport, AM-GM)_
-- **`uncertainty_grand_synthesis`** - Капстоун-конъюнкция всей мини-ветки: тождество + максимум + краевые нули + симметрия, склеенные split-ами из импортов. Чистая консолидация (0 нового содержания) — типичный для trading «grand synthesis» паттерн. Ценность только организационная. _(capstone, synthesis, zero-content)_
-
-**Uniqueness - score 0 (infrastructure).** Агрегатор-обёртка: переэкспорт результатов #1731 и MarketHeisenberg в укрупнённые конъюнкции, 0 нового содержания.
-> _Caveat:_ Все 7 лемм — exact <импорт> или vm_compute; ничего не доказывается заново. Наследует ОВЕР-БРЕНДИНГ (название «uncertainty principle» не = Гейзенберг). Плумбинг/консолидация.
-
----
-
-## #1733 - `src/stdlib/trading/OrderBookAutomata.v` - score 2 (methods)
-
-**Книга заявок как DFA: 3 состояния × 4 типа сделок, детерминированные переходы, поглощающие состояния**
-
-- **Topic.** Моделирует биржевой стакан конечным автоматом: состояния BidHeavy/Balanced/AskHeavy, входы MarketBuy/Sell/LimitBid/Ask, тотальная функция переходов, прогон списка сделок, целочисленный сигнал {1,0,-1}; доказывает конкретные переходы, поглощение лимитных потоков, детерминизм и разрешимость равенства состояний.
-- **Role.** Самостоятельный игрушечный DFA-модуль ветки trading; только Stdlib-зависимости. Демонстрирует «память = конечная» сторону (Element-пол) на рыночном примере; не импортируется ядром.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ три состояния стакана (BidHeavy/Balanced/AskHeavy) и четыре типа сделок — конечные конструкторы; конкретные списки сделок (seq1..seq3). _Roles:_ состояние = роль «режим давления»; transition = L5-правило перехода; state_signal: BookState->Z = роль «бычий/нейтральный/медвежий». _Rules:_ детерминированная transition s t; run_automaton сворачивает список; поглощение: repeat LimitBid из BidHeavy стабилен. _P4:_ канонический Element-пол: конечный автомат, все переходы тотальны и разрешимы (reflexivity / перебор 3×4), равенство состояний разрешимо. Память РОВНО конечна — нет стека/ленты; это нижняя ступень лестницы Хомского, наблюдаемо в рыночной обёртке.
-- **Classical counterpart.** Детерминированный конечный автомат (DFA) и поглощающие/достижимые состояния — стандартная теория автоматов. НОВО только рыночная интерпретация состояний/входов и связка с ToS-нарративом «конечная память = Element-пол» (ср. cs/ChomskyHierarchy, нижняя ступень); сама математика — учебный DFA из 3 состояний.
-- **Tags.** trading, automata, DFA, order-book, absorbing-state, methods, header-drift
-- **Notes.** STATUS-заголовок утверждает 20 Qed; фактический счёт Qed. = 18 (header says 20, actual 18). Расхождение внесено в manifest drift.
-
-**Lemmas (27):**
-
-| name | kind | role |
-|---|---|---|
-| `BookState` | Inductive | три состояния стакана: BidHeavy \| Balanced \| AskHeavy |
-| `TradeType` | Inductive | четыре входа: MarketBuy \| MarketSell \| LimitBid \| LimitAsk |
-| `beq_state` | Definition | булево равенство состояний |
-| `transition` | Definition | тотальная функция переходов BookState×TradeType->BookState (12 случаев) |
-| `run_automaton` | Fixpoint | сворачивание списка сделок в финальное состояние |
-| `state_signal` | Definition | сигнал состояния в Z: BidHeavy=1, Balanced=0, AskHeavy=-1 |
-| `trans_balanced_buy` | Lemma | Balanced+MarketBuy=AskHeavy (reflexivity) |
-| `trans_balanced_sell` | Lemma | Balanced+MarketSell=BidHeavy |
-| `trans_bidheavy_sell` | Lemma | BidHeavy+MarketSell=Balanced |
-| `trans_askheavy_buy` | Lemma | AskHeavy+MarketBuy=Balanced |
-| `trans_bidheavy_limitbid` | Lemma | BidHeavy+LimitBid=BidHeavy (самопетля) |
-| `trans_askheavy_limitask` | Lemma | AskHeavy+LimitAsk=AskHeavy (самопетля) |
-| `seq1` | Definition | пример: [Buy;Sell;Buy] |
-| `run_seq1` | Lemma | run Balanced seq1 = Balanced |
-| `seq2` | Definition | пример: [Sell;Sell] |
-| `run_seq2` | Lemma | run Balanced seq2 = Balanced |
-| `seq3` | Definition | пример: [LimitBid;LimitAsk;LimitBid] |
-| `run_seq3` | Lemma | run Balanced seq3 = BidHeavy |
-| `run_empty` | Lemma | пустой список сохраняет состояние |
-| `signal_seq1` | Lemma | сигнал после seq1 = 0 |
-| `signal_seq3` | Lemma | сигнал после seq3 = 1 |
-| `bidheavy_absorbs_limitbid` | Lemma | ★ forall n, run BidHeavy (repeat LimitBid n)=BidHeavy (поглощение, индукция) |
-| `askheavy_absorbs_limitask` | Lemma | forall n, AskHeavy поглощает repeat LimitAsk (индукция) |
-| `state_eq_dec` | Lemma | разрешимость равенства состояний {s1=s2}+{s1<>s2} |
-| `transition_deterministic` | Lemma | ★ всякий переход попадает в одно из трёх именованных состояний (инспектируемо) |
-| `double_buy_balanced` | Lemma | Balanced после двух Buy возвращается в Balanced |
-| `double_sell_bidheavy` | Lemma | BidHeavy после двух Sell возвращается в BidHeavy |
-
-**Key lemmas (deep):**
-
-- **`bidheavy_absorbs_limitbid`** - Единственная общая (forall n) теорема файла: BidHeavy — поглощающее состояние для потока LimitBid любой длины, доказано индукцией по n. Это «фиксированная точка / самопетля» автомата — конкретное свойство, не просто вычисление одной точки. Классически: достижимость / поглощающее состояние в конечном автомате. _(absorbing, induction, fixed-point)_
-- **`transition_deterministic`** - Заявленный «детерминизм» формализован честно (комментарий отмечает, что раньше было вакуозное exists s', transition s t = s'): теперь утверждается, что результат — ИМЕННО одно из трёх перечисленных состояний (инспектируемая дизъюнкция), доказано перебором 3×4. Element-сторона: тотальность + разрешимость конечного перехода. _(determinism, totality, element)_
-
-**Uniqueness - score 2 (methods).** Нестандартная формализация: биржевой стакан как явный 3-состояний DFA с доказанными поглощающими состояниями (индукция) и инспектируемым детерминизмом над конкретной рыночной семантикой.
-> _Caveat:_ Математически — учебный конечный автомат; поглощение и детерминизм классичны. Семантика переходов (что куда тилтует) ЗАДАНА вручную, не выведена из рыночной микроструктуры. Прикладная игрушечная модель, не верифицирует реальную динамику стакана.
-
----
-
-## #1734 - `src/stdlib/trading/OrderBookModel.v` - score 1 (exposition)
-
-**Структура книги заявок над Q: best bid/ask, спред, объёмы, дисбаланс, стены, сигнал**
-
-- **Topic.** Моделирует стакан как пару списков (bids, asks) из пар (цена, размер) над Q; определяет best_bid/best_ask, mid_price, spread, объёмы по сторонам, imbalance=(bv-av)/(bv+av), детектор стен, глубину в диапазоне и трёхзначный book_signal; верифицирует всё на конкретных примерах.
-- **Role.** Базовый тип данных стакана ветки trading (Tier 4, File 1 по комментарию); только Stdlib. Вычислительные определения + примеры; смежен с OrderBookAutomata (#1733), но независим.
-- **Counts.** Qed 26 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ ордера = пары (цена,размер) над Q; стакан = (list Order, list Order); конкретные стаканы example_book / heavy_bid_book / heavy_ask_book. _Roles:_ две стороны bid/ask — роли; best_bid/best_ask = роль «лучшая цена» (свёртка с компаратором); imbalance/book_signal = роль агрегированного режима. _Rules:_ приоритет цены через best_price+Qle_bool; spread=ask-bid; imbalance=(bv-av)/(bv+av); book_signal по порогам ±1/5 (Qlt_le_dec). _P4:_ конечно-актуально: всё над конечными списками, агрегаты вычисляются vm_compute; пороговые решения book_signal разрешимы (Qlt_le_dec). Континуум цен лишь потенциален — реально каждая величина рациональна и проверяема.
-- **Classical counterpart.** Стандартная микроструктура рынка: лучшая цена/спред/мид, order-flow imbalance, обнаружение «стен» и глубины — общеизвестные определения биржевого стакана. НИЧЕГО нового математически; вклад = аккуратная рациональная (точная, без плавающей точки) формализация этих величин и проверка на примерах.
-- **Tags.** trading, order-book, market-microstructure, Q-arithmetic, exposition
-- **Notes.** Заголовок-комментарий без STATUS-строки (стиль '(* ... *)'); ни заявленного числа Qed, ни axioms. Фактический счёт Qed. = 26, axioms = 0. Дрейфа заголовок-vs-факт нет (числа не заявлены).
-
-**Lemmas (47):**
-
-| name | kind | role |
-|---|---|---|
-| `Order` | Definition | ордер = (Q*Q): цена, размер |
-| `OrderBook` | Definition | стакан = (list Order * list Order): биды, аски |
-| `best_price` | Fixpoint | свёртка списка с компаратором cmp до лучшей цены |
-| `best_bid` | Definition | максимальная цена среди бидов (Qle_bool b a) |
-| `best_ask` | Definition | минимальная цена среди асков (Qle_bool a b) |
-| `mid_price` | Definition | (best_bid+best_ask)/2 |
-| `spread` | Definition | best_ask - best_bid |
-| `total_volume_side` | Fixpoint | сумма размеров одной стороны |
-| `bid_volume` | Definition | суммарный объём бидов |
-| `ask_volume` | Definition | суммарный объём асков |
-| `total_volume` | Definition | bid_volume + ask_volume |
-| `imbalance` | Definition | (bv-av)/(bv+av) — дисбаланс сторон |
-| `has_wall` | Definition | существует ордер размером >=50 (стена) |
-| `depth_within` | Fixpoint | суммарный размер ордеров с ценой в [lo,hi] |
-| `book_signal` | Definition | сигнал Z по порогам imbalance: >1/5 ->1, <-1/5 ->-1, иначе 0 |
-| `example_bids` | Definition | пример бидов [(100,5);(99,10);(98,20)] |
-| `example_asks` | Definition | пример асков [(101,3);(102,8);(103,15)] |
-| `example_book` | Definition | пример стакана (example_bids, example_asks) |
-| `best_bid_example` | Lemma | best_bid example_book = 100 (vm_compute) |
-| `best_ask_example` | Lemma | best_ask example_book = 101 |
-| `mid_price_example` | Lemma | mid_price = 201/2 |
-| `spread_example` | Lemma | spread = 1 |
-| `bid_volume_example` | Lemma | bid_volume = 35 |
-| `ask_volume_example` | Lemma | ask_volume = 26 |
-| `total_volume_example` | Lemma | total_volume = 61 |
-| `imbalance_example` | Lemma | imbalance = 9/61 |
-| `no_bid_wall` | Lemma | в бидах примера стены нет |
-| `no_ask_wall` | Lemma | в асках примера стены нет |
-| `wall_asks` | Definition | аски со стеной [(101,3);(102,60);(103,15)] |
-| `has_ask_wall` | Lemma | has_wall wall_asks = true |
-| `depth_bids_98_100` | Lemma | глубина бидов [98,100] = 35 |
-| `depth_bids_99_100` | Lemma | глубина бидов [99,100] = 15 |
-| `depth_asks_101_102` | Lemma | глубина асков [101,102] = 11 |
-| `book_signal_example` | Lemma | ★ сигнал примера = 0 (9/61<1/5, разбор Qlt_le_dec) |
-| `heavy_bid_book` | Definition | сильно бид-тяжёлый стакан |
-| `heavy_bid_imbalance` | Lemma | imbalance = 127/133 |
-| `heavy_bid_signal` | Lemma | сигнал heavy_bid = 1 |
-| `heavy_ask_book` | Definition | сильно аск-тяжёлый стакан |
-| `heavy_ask_imbalance` | Lemma | imbalance = -(88/92) |
-| `heavy_ask_signal` | Lemma | сигнал heavy_ask = -1 |
-| `spread_eq` | Lemma | ★ spread book == best_ask-best_bid (структурное тождество, ring) |
-| `volume_sum` | Lemma | total_volume == bid_volume+ask_volume (ring) |
-| `empty_book_volume` | Lemma | пустой стакан: объём 0 |
-| `empty_book_bid` | Lemma | пустой стакан: best_bid 0 |
-| `empty_book_ask` | Lemma | пустой стакан: best_ask 0 |
-| `imbalance_symmetric_book` | Lemma | симметричный стакан: imbalance == 0 |
-| `depth_empty` | Lemma | глубина пустого списка = 0 |
-
-**Key lemmas (deep):**
-
-- **`book_signal_example`** - Представитель класса сигнальных лемм (плюс heavy_bid_signal/heavy_ask_signal): трёхзначный режим стакана разрешается перебором Qlt_le_dec по порогам ±1/5, с exfalso-ветками через unfold Qlt/Qle + lia. Демонстрирует, что пороговое решение над Q разрешимо и проверяемо на конкретике; ценность — рабочий разрешимый детектор, не теорема о рынке. _(signal, decidable-threshold, finite-instance)_
-- **`spread_eq`** - Одно из двух структурных (forall book) тождеств файла: spread==best_ask-best_bid и volume_sum — оба закрываются ring/unfold. Это единственные общие утверждения среди преимущественно vm_compute-примеров; тривиальны, но фиксируют корректность определений на всех стаканах. _(structural, identity, ring)_
-
-**Uniqueness - score 1 (exposition).** Чистая экспозиция: точная (над Q, без float) формализация структуры книги заявок — best/spread/volume/imbalance/wall/depth/signal — с верификацией на конкретных стаканах.
-> _Caveat:_ Все определения — стандартная микроструктура рынка; математической новизны нет. Пороги сигнала (±1/5) и порог стены (50) ЗАДАНЫ вручную. Прикладная модель: верифицирует вычисления на примерах, не общие рыночные утверждения.
-
----
-
-## #1735 - `src/stdlib/trading/PhaseDetector.v` - score 1 (exposition)
-
-**Детектор фазы рынка через дисперсионное отношение: трендовый/случайный/возвратный по порогам 1.1/0.9**
-
-- **Topic.** Классифицирует рыночный режим по отношению дисперсий: detect_phase ratio = Trending (>1.1) / MeanReverting (<0.9) / Random (иначе); variance_ratio = var(long)/var(short) с защитой деления; доказывает конкретные классификации, разрешимость фазы и согласованность с CorrMatrix.variance.
-- **Role.** Прикладной классификатор ветки trading; импортирует CorrMatrix (определение variance). Демонстрирует разрешимую трёхзначную классификацию над Q; не используется ядром.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith List Lqa; ToS: stdlib.trading.CorrMatrix
-- **E/R/R.** _Elements:_ рациональные отношения ratio и списки доходностей (short_ret, long_ret); конкретные дисперсии var=1, var=4. _Roles:_ MarketPhase {Trending/Random/MeanReverting} = роль режима; detect_phase = L5-правило классификации по двум порогам; variance_ratio = роль масштабирования дисперсии. _Rules:_ detect_phase: Qlt_le_dec против 11/10 и 9/10; variance_ratio защищает деление (vs<0 ->0, vs>0 ->vl/vs); границы 11/10 и 9/10 относятся к Random (консервативно). _P4:_ конечно-актуально и разрешимо: фаза вычисляется конечным числом сравнений Qlt_le_dec, итог — один из трёх конструкторов (phase_decidable). Никакого предельного перехода; «дисперсионное масштабирование» здесь = одно рациональное деление, а не асимптотический показатель Хёрста.
-- **Classical counterpart.** Идея «variance ratio test» (Lo-MacKinlay) и показатель Хёрста / масштабирование дисперсии для тренд-vs-возврат — известная эконометрика. ЗДЕСЬ воспроизведена лишь пороговая классификация одного рационального отношения дисперсий на двух окнах; НЕ статистический тест (нет выборочного распределения, гипотез, асимптотики, показателя Хёрста). Пороги 1.1/0.9 заданы вручную.
-- **Tags.** trading, phase-detection, variance-ratio, Q-arithmetic, decidable, over-branding, exposition
-
-**Lemmas (21):**
-
-| name | kind | role |
-|---|---|---|
-| `MarketPhase` | Inductive | три режима: TrendingPhase \| RandomPhase \| MeanRevertingPhase |
-| `detect_phase` | Definition | классификация ratio по порогам 11/10 (тренд) и 9/10 (возврат) |
-| `variance_ratio` | Definition | var(long)/var(short) с защитой от нулевой/отрицательной дисперсии |
-| `detect_trending` | Lemma | detect_phase(3/2)=Trending |
-| `detect_random` | Lemma | detect_phase(1)=Random |
-| `detect_reverting` | Lemma | detect_phase(1/2)=MeanReverting |
-| `detect_boundary_high` | Lemma | ★ detect_phase(11/10)=Random (верхняя граница консервативна) |
-| `detect_boundary_low` | Lemma | ★ detect_phase(9/10)=Random (нижняя граница консервативна) |
-| `detect_strong_trend` | Lemma | detect_phase(2)=Trending |
-| `detect_deep_reversion` | Lemma | detect_phase(1/10)=MeanReverting |
-| `phase_decidable` | Lemma | ★ forall ratio, фаза = один из трёх конструкторов (разрешимость) |
-| `short_ret` | Definition | пример коротких доходностей [1;-1;1;-1] |
-| `long_ret` | Definition | пример длинных доходностей [2;-2;2;-2] |
-| `var_short` | Lemma | variance short_ret == 1 (vm_compute, мост к CorrMatrix) |
-| `var_long` | Lemma | variance long_ret == 4 |
-| `ratio_example` | Lemma | variance_ratio short long == 4 (разбор защиты деления + field) |
-| `ratio_trending` | Lemma | detect_phase 4 = Trending |
-| `phase_eqb` | Definition | булево равенство фаз |
-| `phase_eqb_refl` | Lemma | phase_eqb p p = true |
-| `phase_eqb_eq` | Lemma | phase_eqb p1 p2 = true -> p1=p2 (корректность) |
-| `phase_detector_synthesis` | Theorem | ★ конъюнкция: три режима детектируются + границы консервативно Random |
-
-**Key lemmas (deep):**
-
-- **`phase_decidable`** - Единственное общее (forall ratio) утверждение о самой классификации: detect_phase всегда возвращает один из трёх конструкторов, доказано разбором двух Qlt_le_dec. Это Element-сторона — пороговая классификация над Q тотальна и разрешима. Содержательно тривиально (исчерпание ветвей), но фиксирует корректность детектора. _(decidable, totality, element)_
-- **`ratio_example`** - Единственная лемма, связывающая variance_ratio с реальной дисперсией из CorrMatrix: на сигналах амплитуды 1 и 2 отношение = 4 (масштаб амплитуды в квадрате). Доказательство аккуратно проходит защиту деления (три ветки Qlt_le_dec) и закрывает field. Демонстрирует, что отношение дисперсий = квадрат масштаба — но лишь на одном примере, не общее свойство. _(variance-ratio, finite-instance, bridge)_
-
-**Uniqueness - score 1 (exposition).** Чистая экспозиция: разрешимый трёхзначный классификатор режима по рациональному отношению дисперсий, с консервативными границами и мостом к CorrMatrix.variance.
-> _Caveat:_ Математически тривиально (исчерпание двух порогов). ОВЕР-БРЕНДИНГ: имя обещает variance-ratio / Hurst-тест, но это лишь сравнение одного отношения с порогами 1.1/0.9 — без статистики, асимптотики, показателя масштабирования. Пороги выбраны вручную; прикладной детектор.
-
----
-
-## #1736 - `src/stdlib/trading/PriceDynamicsODE.v` - score 1 (exposition)
-
-**Дискретная динамика цены как евклеров шаг ODE: траектории, Липшиц-сигнал устойчивости над Q**
-
-- **Topic.** Моделирует движение цены как форвардный (Эйлеров) шаг p_{n+1}=p_n+f, строит траекторию/историю по списку форсингов, добавляет mean-reverting силу alpha*(target-p) и трёхуровневый сигнал устойчивости по оценке Липшица. Всё на конкретных рациональных числах.
-- **Role.** Прикладной финансовый модуль в src/stdlib/trading/. Самодостаточен (импортирует только Stdlib QArith). Не переиспользуется другими файлами как библиотека; вычислительные примеры-леммы.
-- **Counts.** Qed 23 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ цены p, форсинги f, константа alpha, оценка Липшица L (всё рациональные Q); списки форсингов. _Roles:_ price_step = шаг-эволюция (L5-порядок во времени); траектория/история = развёртка; stability_signal = роль-классификатор режима устойчивости. _Rules:_ p_{n+1}=p+f (Эйлер); mean_reverting_force = alpha*(target-p); сигнал: L<1/2 сильно устойчив, L<1 маргинально, иначе нестабилен. _P4:_ конечный процесс: траектория — это РАЗВЁРНУТАЯ на конечном списке форсингов рекурсия (Element-сторона, всегда вычислима/терминирует); никакого предельного перехода/непрерывной ODE не берётся — непрерывный предел был бы role-limit, здесь его нет.
-- **Classical counterpart.** Форвардный (явный) метод Эйлера для ОДУ dp/dt=f и критерий устойчивости Липшица/контракции \|L\|<1 — стандартный численный анализ; модель Орнштейна-Уленбека/возврата к среднему dp=alpha*(target-p)dt — классическая стохастика. Отличие здесь: НЕТ предельного перехода h->0 и НЕТ доказательства сходимости/устойчивости — только конечная рациональная развёртка нескольких шагов и пороговая метка сигнала.
-- **Tags.** trading, ode, euler, lipschitz, mean-reverting, exposition, over-branding, Q-arithmetic
-- **Notes.** Header STATUS says 25 Qed; actual Qed count = 23 (drift). 0 Admitted, 0 own axioms/parameters.
-
-**Lemmas (33):**
-
-| name | kind | role |
-|---|---|---|
-| `price_step` | Definition | форвардный шаг p + f_val (Эйлеров метод) |
-| `price_trajectory` | Fixpoint | финальная цена после применения списка форсингов |
-| `price_history` | Fixpoint | список всех промежуточных цен траектории |
-| `lipschitz_ratio` | Definition | оценка \|Df/Dx\| = \|y2-y1\|/\|x2-x1\| (через Qabs) |
-| `lipschitz_check` | Definition | булев тест L <= 1 (Qle_bool) |
-| `stability_signal` | Definition | Z-сигнал: 1 (L<1/2), 0 (L<1), -1 (иначе) — три режима |
-| `p0_ex` | Definition | пример начальной цены 100 |
-| `forces_ex` | Definition | пример списка форсингов [1;-1/2;3/4;-1/4;1/2] |
-| `traj_step1` | Lemma | 100+1=101 (шаг 1, vm_compute) |
-| `traj_step2` | Lemma | 101-1/2=201/2 (шаг 2) |
-| `traj_step3` | Lemma | 201/2+3/4=405/4 (шаг 3) |
-| `traj_step4` | Lemma | 405/4-1/4=101 (шаг 4) |
-| `traj_final` | Lemma | полная траектория примера = 203/2 |
-| `lipschitz_small` | Lemma | lipschitz_ratio 1 2 3 3 = 1/2 |
-| `lipschitz_large` | Lemma | lipschitz_ratio 1 1 2 5 = 4 |
-| `check_small_lip` | Lemma | lipschitz_check 1/2 = true |
-| `check_large_lip` | Lemma | lipschitz_check 4 = false |
-| `signal_strong` | Lemma | stability_signal 1/4 = 1 (сильная устойчивость) |
-| `signal_marginal` | Lemma | stability_signal 3/4 = 0 (маргинальная) |
-| `signal_unstable` | Lemma | stability_signal 2 = -1 (нестабильно) |
-| `price_step_additive` | Lemma | price_step p f == p + f (общее свойство, ring) |
-| `traj_nil` | Lemma | пустой список форсингов => траектория = p0 |
-| `traj_single` | Lemma | один форсинг => p0 + f |
-| `history_length` | Lemma | длина истории = S (длина форсингов) — индукция |
-| `history_head` | Lemma | голова истории = p0 |
-| `mean_reverting_force` | Definition | сила возврата к среднему alpha*(target-p) |
-| `mr_force_at_target` | Lemma | сила в target = 0 (ring) |
-| `mr_force_above` | Lemma | p=110,target=100,alpha=1/10 => -1 |
-| `mr_force_below` | Lemma | p=90,target=100,alpha=1/10 => 1 |
-| `mr_trajectory` | Fixpoint | n-шаговая mean-reverting траектория |
-| `mr_traj_0` | Lemma | 0 шагов => p0=110 |
-| `mr_traj_1` | Lemma | 1 шаг => 109 |
-| `mr_traj_2` | Lemma | 2 шага => 1081/10 |
-
-**Key lemmas (deep):**
-
-- **`history_length`** - Единственная общая (forall) структурная лемма файла: длина истории цен = число шагов + 1, доказана индукцией по списку форсингов с revert p0. Остальное — vm_compute-проверки конкретных рациональных значений. Это и есть содержательное ядро (плюс price_step_additive/traj_single/mr_force_at_target по ring); всё прочее — арифметические свидетели одной развёртки. _(induction, trajectory, plumbing)_
-- **`stability_signal`** - Имя файла обещает анализ устойчивости ODE, но устойчивость здесь — лишь трёхпороговая классификация рациональной оценки Липшица L (L<1/2 / L<1 / иначе) через Qlt_le_dec. НИКАКОЙ теоремы о сходимости/устойчивости траектории к этому НЕ привязано: signal — определение + три примера. Контракционный критерий \|L\|<1 заявлен символически, не доказан как влекущий устойчивость (ср. честный FixedPoint.v, где банахова сходимость реально доказана). _(stability, over-branding, lipschitz, threshold)_
-
-**Uniqueness - score 1 (exposition).** Чистая экспозиция: Эйлеров шаг цены, mean-reverting сила и пороговый сигнал устойчивости, проверенные на конкретных Q-примерах + одна индуктивная лемма о длине истории.
-> _Caveat:_ Всё классично (метод Эйлера, критерий Липшица, OU-возврат к среднему). Over-branding: 'ODE' и 'stability' в названии, но непрерывная ОДУ и теорема устойчивости НЕ формализованы — сигнал лишь классифицирует пороги, сходимость не доказана. Header пишет 25 Qed, фактически 23.
-
----
-
-## #1737 - `src/stdlib/trading/SpectralFlowMarket.v` - score 2 (methods)
-
-**Классификация рыночных режимов и детекция переходов по порогам стресса/конвергенции над Q**
-
-- **Topic.** Вводит тип MarketRegime (Trending/Volatile/MeanReverting/Transitioning), пороговый классификатор classify_regime(stress,convergence), спектральную конвергенцию |s1-s2| и детектор смены режима. Интегрируется с CorrMatrix (stress_index) и EigenvalueProcess (rayleigh).
-- **Role.** Прикладной финансовый модуль в src/stdlib/trading/. Импортирует CorrMatrix и EigenvalueProcess (использует stress_index, rayleigh). Леммы — проверки классификатора на конкретных рациональных входах.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia Lra List Bool; ToS: stdlib.trading.CorrMatrix; ToS: stdlib.trading.EigenvalueProcess
-- **E/R/R.** _Elements:_ значения стресса и конвергенции (Q); конструкторы режимов MarketRegime (Set из 4 значений). _Roles:_ classify_regime = роль-классификатор (приписывает входу режим); regime_changed = роль-детектор перехода; spectral_convergence/signal_strength = скалярные роль-агрегаты. _Rules:_ вложенные пороги Qlt_le_dec: stress<1/5 & conv<1/2 => Trending; stress>=7/10 => Volatile; conv<1/10 => MeanReverting; иначе Transitioning. regime_changed = negb (regime_eqb). _P4:_ Element-сторона: пространство режимов КОНЕЧНО (4 значения), классификатор тотален и разрешим (decide equality + Qlt_le_dec), смена режима — булев тест на конечном множестве; никакого предельного/непрерывного объекта.
-- **Classical counterpart.** Пороговая классификация рыночных режимов (trending/volatile/mean-reverting) и детекция смены режима — стандартный приём количественных финансов (regime-switching, ср. модели Хэмилтона); 'спектральная конвергенция' = просто \|разность\| двух чисел, не спектральный поток в смысле Атьи-Патоди-Зингера. Отличие: всё над Q на конечном множестве из 4 меток, тотально разрешимо; никакой реальной спектральной/HMM-машинерии нет.
-- **Tags.** trading, regime-classification, decidable, spectral, thresholds, methods, Q-arithmetic
-- **Notes.** Header STATUS says 25 Qed; actual Qed count = 25 (matches). 0 Admitted, 0 own axioms/parameters. regime_eq_dec/regime_eqb use Defined (decision procedure).
-
-**Lemmas (32):**
-
-| name | kind | role |
-|---|---|---|
-| `MarketRegime` | Inductive | тип режима: Trending\|Volatile\|MeanReverting\|Transitioning |
-| `regime_eq_dec` | Definition | разрешимое равенство режимов (decide equality) |
-| `regime_eqb` | Definition | булево равенство режимов |
-| `regime_changed` | Definition | детектор смены = negb (regime_eqb) |
-| `classify_regime` | Definition | пороговый классификатор (stress,convergence) -> MarketRegime |
-| `spectral_convergence` | Definition | \|s1 - s2\| (Qabs) — близость спектров |
-| `signal_strength` | Definition | stress + convergence (скалярный агрегат) |
-| `classify_trending` | Lemma | (1/10,1/4) => Trending |
-| `classify_volatile` | Lemma | (4/5,1/2) => Volatile |
-| `classify_mean_reverting` | Lemma | (1/2,1/20) => MeanReverting |
-| `classify_transitioning` | Lemma | (1/2,1/2) => Transitioning |
-| `classify_low_stress_high_conv` | Lemma | (1/10,3/4) => Transitioning |
-| `regime_changed_diff` | Lemma | Trending->Volatile = смена (true) |
-| `regime_changed_same` | Lemma | Trending->Trending = нет смены (false) |
-| `regime_changed_mr_vol` | Lemma | MeanReverting->Volatile = true |
-| `regime_changed_trans` | Lemma | Transitioning->Trending = true |
-| `spectral_conv_same` | Lemma | конвергенция 1,1 = 0 |
-| `spectral_conv_sym` | Lemma | симметрия \|s1-s2\|=\|s2-s1\| (на 3/2,1) |
-| `stress_regime` | Lemma | ★ интеграция: classify_regime(stress_index 5 3, rayleigh 0) = Transitioning |
-| `signal_strength_example` | Lemma | signal_strength 1/4 1/3 = 7/12 |
-| `regime_eq_refl` | Lemma | regime_eqb r r = true (рефлексивность, по всем r) |
-| `regime_neq_trending_volatile` | Lemma | regime_eqb Trending Volatile = false |
-| `regime_transition_detected` | Lemma | ★ синтез: классиф. low-stress vs high-stress => смена обнаружена |
-| `regime_stable_no_change` | Lemma | ★ два близких входа => режим тот же, смены нет |
-| `classify_edge_transitioning` | Lemma | граничный (7/10,1/2) => Transitioning (порог не строгий) |
-| `classify_edge_trending` | Lemma | (0,0) => Trending |
-| `regime_changed_vol_mr` | Lemma | Volatile->MeanReverting = true |
-| `regime_changed_mr_mr` | Lemma | MeanReverting->MeanReverting = false |
-| `regime_changed_vol_vol` | Lemma | Volatile->Volatile = false |
-| `regime_changed_trans_trans` | Lemma | Transitioning->Transitioning = false |
-| `signal_strength_zero` | Lemma | signal_strength 0 0 = 0 |
-| `signal_strength_high` | Lemma | signal_strength 3/4 3/4 = 3/2 |
-
-**Key lemmas (deep):**
-
-- **`stress_regime`** - Единственная содержательная точка интеграции: классификатор применён к РЕАЛЬНО вычисленным входам из импортированных модулей — stress_index 5 3 = 5/9 (CorrMatrix) и rayleigh O (EigenvalueProcess, фактор Рэлея). Распаковка ex_tr/rayleigh + вложенные Qlt_le_dec дают Transitioning. Показывает, что цепочка корреляц.матрица->собств.процесс->классификатор режима собирается; но это один конкретный численный пример, не теорема об устойчивости классификации. _(integration, spectral, regime, concrete)_
-- **`regime_transition_detected`** - Декларативный 'синтез' файла: при переходе от (низкий стресс,низкая конв.) к (высокий стресс) классификатор даёт Trending->Volatile, и regime_changed=true. Содержание тривиально (два разных входа дают два разных значения конечного типа), значимость — постановочная: 'спектральный поток детектирует переход'. regime_stable_no_change — обратная сторона (близкие входы, та же метка). _(transition-detection, synthesis-claim, decidable)_
-
-**Uniqueness - score 2 (methods).** Разрешимый конечный классификатор рыночных режимов с decide-equality и пороговой логикой над Q, состыкованный с импортированными корреляц.-матрицей и собственно-значным процессом в одном численном примере.
-> _Caveat:_ Содержание классично (regime-switching из количественных финансов). 'Спектральный поток' — лишь |s1-s2|, не топологический инвариант; 'синтез детекции перехода' тривиален (разные входы -> разные метки). Один конкретный пример интеграции, не общая теорема.
-
----
-
-## #1738 - `src/stdlib/trading/TimeSeriesQ.v` - score 1 (exposition)
-
-**Анализ временных рядов над Q: EMA, MA-кроссовер-сигнал, lag-1 автокорреляция на конкретных ценах**
-
-- **Topic.** Реализует экспоненциальное скользящее среднее (EMA, рекурсия alpha*p+(1-alpha)*prev) и его серию, сигнал пересечения скользящих средних (bullish/bearish/neutral) и упрощённую lag-1 автокорреляцию; проверяет всё на трёх конкретных рациональных ценовых рядах, переиспользуя mean_return/variance/covariance/cross_dev из CorrMatrix.
-- **Role.** Прикладной финансовый модуль в src/stdlib/trading/. Импортирует CorrMatrix (mean_return, variance, covariance, cross_dev). Леммы — vm_compute-проверки на конкретных рядах + три булевых ветви сигнала.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia Lra List; ToS: stdlib.trading.CorrMatrix
-- **E/R/R.** _Elements:_ цены (списки Q), коэффициент сглаживания alpha, значения EMA/сигналов; пары lag-1 (combine xs (tl xs)). _Roles:_ ema = роль-сглаживание (фильтр); ma_signal = роль-детектор тренда (кроссовер); autocorr_lag1 = роль-агрегат зависимости соседних точек. _Rules:_ EMA-рекурсия new = alpha*p + (1-alpha)*prev; сигнал: slow<fast => 1 (бычий), fast<slow => 0 (медвежий), равно => 2 (нейтр.); автокорр = sum cross_dev / число пар. _P4:_ конечный процесс: EMA/серия/автокорр определены РЕКУРСИЕЙ на конечном списке цен (Element-сторона, всегда вычислимы); никакого бесконечного ряда или предельной автоковариации не берётся.
-- **Classical counterpart.** Экспоненциальное скользящее среднее, сигнал пересечения скользящих средних (golden/death cross) и автокорреляция временного ряда — стандартный технический/статистический анализ рядов. Отличие: всё на конкретных рациональных рядах через vm_compute, автокорреляция упрощённая и НЕнормированная (не коэффициент Пирсона), без выборочных оценок и без асимптотики.
-- **Tags.** trading, time-series, ema, moving-average, autocorrelation, exposition, Q-arithmetic
-- **Notes.** Header STATUS says 25 Qed; actual Qed count = 25 (matches). 0 Admitted, 0 own axioms/parameters. mean_return/variance/covariance/cross_dev imported from CorrMatrix.v.
-
-**Lemmas (35):**
-
-| name | kind | role |
-|---|---|---|
-| `ema_aux` | Fixpoint | хвостовая рекурсия EMA с аккумулятором prev |
-| `ema` | Definition | EMA списка цен (старт = первая цена; nil => 0) |
-| `ema_series_aux` | Fixpoint | список промежуточных EMA-значений |
-| `ema_series` | Definition | серия EMA (первый элемент = первая цена) |
-| `ma_signal` | Definition | кроссовер-сигнал fast/slow -> nat (1/0/2) |
-| `lag1_pairs` | Definition | пары соседних точек combine xs (tl xs) |
-| `autocorr_lag1` | Definition | lag-1 автокорреляция через cross_dev и mean_return |
-| `prices1` | Definition | ряд [100;102;104] (тренд вверх) |
-| `prices2` | Definition | ряд [100;98;96] (тренд вниз) |
-| `prices3` | Definition | ряд [10;20;10;20] (осцилляция) |
-| `ema_prices1` | Lemma | EMA(1/3) ряда1 = 916/9 |
-| `ema_prices2` | Lemma | EMA(1/3) ряда2 = 884/9 |
-| `ema_alpha1` | Lemma | alpha=1 => EMA = последняя цена (104) |
-| `ema_alpha0` | Lemma | alpha=0 => EMA = первая цена (100) |
-| `ema_series_length` | Lemma | длина серии EMA ряда1 = 3 |
-| `signal_bullish` | Lemma | ma_signal 105 100 = 1 (бычий) |
-| `signal_bearish` | Lemma | ma_signal 95 100 = 0 (медвежий) |
-| `signal_neutral` | Lemma | ma_signal 100 100 = 2 (нейтральный) |
-| `autocorr_prices3` | Lemma | автокорр осциллирующего ряда = -25 (антикорр.) |
-| `mean_prices1` | Lemma | среднее ряда1 = 102 (из CorrMatrix) |
-| `mean_prices2` | Lemma | среднее ряда2 = 98 |
-| `mean_prices3` | Lemma | среднее ряда3 = 15 |
-| `var_prices1` | Lemma | дисперсия ряда1 = 8/3 |
-| `var_prices2` | Lemma | дисперсия ряда2 = 8/3 |
-| `var_prices3` | Lemma | дисперсия ряда3 = 25 |
-| `ema_nil` | Lemma | EMA пустого = 0 |
-| `ema_single` | Lemma | EMA одиночного [42] = 42 |
-| `lag1_pairs_len` | Lemma | число lag-1 пар ряда1 = 2 |
-| `ema_series_head` | Lemma | голова серии EMA = первая цена (100) |
-| `cov_prices12` | Lemma | ковариация ряд1,ряд2 = -8/3 (антикорр.) |
-| `ema_half_prices3` | Lemma | EMA(1/2) ряда3 = 65/4 |
-| `autocorr_prices1` | Lemma | автокорр трендового ряда1 = 0 |
-| `autocorr_prices2` | Lemma | автокорр ряда2 = 0 |
-| `ema_series_len3` | Lemma | длина серии EMA ряда3 = 4 |
-| `lag1_pairs_len3` | Lemma | число lag-1 пар ряда3 = 3 |
-
-**Key lemmas (deep):**
-
-- **`ema_alpha1`** - Граничные свойства EMA проверены явно: alpha=1 даёт последнюю цену (без памяти), alpha=0 — первую (полная инерция). Это два корректных вырожденных предела рекурсии alpha*p+(1-alpha)*prev, подтверждающие определение. Содержательно тривиально (vm_compute), но фиксирует, что определение ведёт себя как классический EMA на концах диапазона alpha. _(ema, boundary-case, smoothing)_
-- **`autocorr_prices3`** - Самый информативный численный результат: на осциллирующем ряде [10;20;10;20] lag-1 автокорреляция = -25 (антикорреляция соседей), тогда как на монотонных рядах1/2 она = 0. Качественно правильное поведение детектора. Но autocorr_lag1 ненормирована (делит на число пар, а не на дисперсию*N), так что -25 — не коэффициент в [-1,1]; это эмпирическая сумма девиаций, и autocorr_prices1=0 совпадает с нулём из-за конкретной структуры, а не общей теоремы. _(autocorrelation, lag-1, unnormalized, concrete)_
-
-**Uniqueness - score 1 (exposition).** Чистая экспозиция инструментов анализа рядов над Q (EMA + серия, MA-кроссовер-сигнал из трёх ветвей, lag-1 автокорреляция), проверенных на трёх конкретных ценовых рядах с переиспользованием статистик CorrMatrix.
-> _Caveat:_ Всё классично (EMA, MA-кроссовер, автокорреляция). autocorr_lag1 НЕнормирована — значения вроде -25 не лежат в [-1,1] и не являются коэффициентом корреляции; никаких общих теорем, только конкретные ряды. Имя обещает 'анализ временных рядов', по сути — арифметические примеры.
-
----
-
-## #1739 - `src/stdlib/trading/TokenGraph.v` - score 1 (exposition)
-
-**Граф ликвидности токенов: степенная центральность и ранжирование на конкретном 4-узловом графе**
-
-- **Topic.** Кодирует взвешенный граф объёмов торгов между 4 токенами (BTC/ETH/SOL/USDT) как функцию trade_volume, считает степень узла (сумму строки), концентрацию (доля от суммарного объёма), проверяет симметрию рёбер, ранжирование ликвидности и подсчёт рёбер (полный граф K4 = 6 рёбер). Всё на одной конкретной матрице.
-- **Role.** Прикладной финансовый модуль в src/stdlib/trading/. Самодостаточен (только Stdlib QArith). Леммы — vm_compute/lia-проверки на единственном зашитом графе; не библиотека для переиспользования.
-- **Counts.** Qed 17 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ 4 токена (индексы nat 0..3), объёмы торгов trade_volume i j (Q); веса смежности. _Roles:_ degree4 = роль степенной центральности (сумма строки); concentration = роль доли; has_edge = роль связности; ранжирование = L5-порядок ликвидности. _Rules:_ степень = сумма объёмов по соседям; концентрация = степень/суммарный объём; ребро есть <=> объём > 0; больше степень => ликвиднее => меньше проскальзывание (декларативно). _P4:_ Element-сторона: граф КОНЕЧЕН и зашит явно (16 значений), все метрики вычисляются прямой суммой/делением и разрешимы; ранжирование — разрешимый порядок на конечном множестве, никакого предельного/растущего объекта.
-- **Classical counterpart.** Степенная центральность (degree centrality) и плотность/полнота графа — базовая теория графов и сетевой анализ; индекс концентрации (доля) родственен индексу Херфиндаля. Отличие: единственный зашитый 4-узловой пример с рациональными весами, метрики проверены vm_compute; общих графовых теорем (рукопожатие, связность) нет, а ребро SOL-USDT с объёмом 10 на грани (>0, поэтому K4).
-- **Tags.** trading, graph, degree-centrality, liquidity, complete-graph, exposition, Q-arithmetic
-- **Notes.** Header STATUS says 20 Qed; actual Qed count = 17 (drift). 0 Admitted, 0 own axioms/parameters.
-
-**Lemmas (24):**
-
-| name | kind | role |
-|---|---|---|
-| `n_tokens` | Definition | число токенов = 4 |
-| `trade_volume` | Definition | зашитая 4x4 матрица объёмов (симметричная, нулевая диагональ) |
-| `degree4` | Definition | степень узла = сумма строки (4 соседа) |
-| `degree_BTC` | Lemma | степень BTC = 150 |
-| `degree_ETH` | Lemma | степень ETH = 140 |
-| `degree_SOL` | Lemma | степень SOL = 40 |
-| `degree_USDT` | Lemma | степень USDT = 110 |
-| `vol_symmetric_BTC_ETH` | Lemma | объём BTC-ETH = ETH-BTC (симметрия) |
-| `vol_symmetric_BTC_SOL` | Lemma | объём BTC-SOL = SOL-BTC |
-| `vol_symmetric_BTC_USDT` | Lemma | объём BTC-USDT = USDT-BTC |
-| `vol_symmetric_ETH_SOL` | Lemma | объём ETH-SOL = SOL-ETH |
-| `BTC_most_liquid` | Lemma | степень BTC > ETH (ранжирование, lia) |
-| `ETH_gt_USDT` | Lemma | степень ETH > USDT |
-| `USDT_gt_SOL` | Lemma | степень USDT > SOL |
-| `total_graph_volume` | Definition | сумма всех степеней (каждое ребро дважды) |
-| `total_vol` | Lemma | суммарный объём = 440 |
-| `concentration` | Definition | доля узла = степень / суммарный объём |
-| `btc_concentration` | Lemma | доля BTC = 15/44 |
-| `sol_concentration` | Lemma | доля SOL = 4/44 |
-| `has_edge` | Definition | ребро есть <=> объём > 0 (negb Qle_bool ... 0) |
-| `btc_eth_connected` | Lemma | BTC-ETH связаны (true) |
-| `self_not_connected` | Lemma | BTC-BTC не связаны (false, нет петли) |
-| `edge_count` | Definition | подсчёт рёбер среди 6 неупоряд. пар |
-| `all_pairs_connected` | Lemma | ★ edge_count = 6 (полный граф K4) |
-
-**Key lemmas (deep):**
-
-- **`all_pairs_connected`** - Капстоун файла: на зашитом графе все 6 пар из 4 токенов имеют ненулевой объём, значит граф полный (K4, 6 рёбер). Доказано vm_compute по 6 проверкам has_edge. Содержательно — констатация структуры конкретного примера; ни рукопожатной леммы (sum degree = 2*edges) в общем виде, ни связности произвольного графа здесь нет (хотя total_vol=440=2*220 численно это иллюстрирует на одном примере). _(complete-graph, edge-count, concrete)_
-- **`BTC_most_liquid`** - Ранжирование ликвидности как цепочка строгих неравенств степеней BTC>ETH>USDT>SOL, каждое доказано unfold Qlt; simpl; lia на конкретных целых степенях. Реализует тезис 'больше степень = ликвиднее' как разрешимый L5-порядок на 4 узлах. Связь степень->проскальзывание остаётся декларативной (в комментарии), не формализована. _(ranking, degree-centrality, L5-order)_
-
-**Uniqueness - score 1 (exposition).** Экспозиция степенной центральности, концентрации и полноты на одном конкретном 4-токеновом графе ликвидности над Q, с разрешимым ранжированием и подсчётом рёбер K4.
-> _Caveat:_ Всё классично (degree centrality, плотность графа, Херфиндаль). Единственный зашитый пример, не общие теоремы; рукопожатная лемма и связь степень->проскальзывание лишь иллюстрируются/декларируются. Header пишет 20 Qed, фактически 17.
-
----
-
-## #1740 - `src/stdlib/trading/TransferMatrixPrice.v` - score 2 (methods)
-
-**Трансфер-матрица 2-состояний рынка: рациональные собственные значения 1 и 1/4, степени, стационарное распределение над Q**
-
-- **Topic.** Строит мини-алгебру 2x2-матриц (nat->nat->Q): след, определитель, произведение, единицу, степень; задаёт конкретную марковскую матрицу перехода Bull/Bear (3/4,1/4;1/2,1/2), проверяет её собственные значения 1 и 1/4 через характеристическое уравнение, степени M^2/M^3 и стационарное распределение (2/3,1/3). Сигнал памяти по |lambda2/lambda1|.
-- **Role.** Прикладной финансовый модуль в src/stdlib/trading/. Самодостаточен (только Stdlib QArith). Содержит переиспользуемую мини-алгебру Mat2, но применяется лишь к одной зашитой матрице; леммы — vm_compute-проверки.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs List Bool Lia Lra Lqa
-- **E/R/R.** _Elements:_ 2x2-матрицы как nat->nat->Q, входы M i j (рациональные); собственные значения 1 и 1/4; вектор состояний. _Roles:_ mat2_mul/mat2_pow = роль-эволюция состояния рынка; mat2_trace/mat2_det = роль-инварианты; memory_signal = роль-классификатор персистентности; стационарное распределение = неподвижная точка эволюции. _Rules:_ lambda^2 - trace*lambda + det = 0 (характеристическое); M^{k+1}=M*M^k; стационарность pi*M=pi; память сильна <=> \|lambda2/lambda1\|>1/2. _P4:_ Element-сторона: собственные значения 1 и 1/4 РАЦИОНАЛЬНЫ (дискриминант trace^2-4det = 9/16 = (3/4)^2 — полный квадрат), поэтому весь спектральный анализ остаётся в Q без role-limit; степени матрицы вычисляются конечной рекурсией; стационарность проверяется арифметически, без предельного перехода к равновесию.
-- **Classical counterpart.** Трансфер-матрица / марковская цепь 2 состояний, характеристическое уравнение lambda^2-tr*lambda+det=0, формулы Виета, теорема Перрона-Фробениуса (главное собств.значение 1 и стационарное распределение) — стандартная линейная алгебра и теория цепей Маркова. Отличие: одна конкретная 2x2-матрица с НАМЕРЕННО рациональным спектром {1,1/4} (дискриминант = полный квадрат), всё через vm_compute; общих теорем существования/единственности/сходимости нет.
-- **Tags.** trading, transfer-matrix, markov-chain, eigenvalue, rational-spectrum, perron-frobenius, discriminant, methods, Q-arithmetic
-- **Notes.** Header STATUS says 25 Qed; actual Qed count = 21 (drift). 0 Admitted, 0 own axioms/parameters. Mat2 mini-algebra is reusable but applied only to one matrix here. Discriminant trace^2-4det = 9/16 = (3/4)^2 ties this to the QuadraticDiscriminant 'perfect-square dial' vein.
-
-**Lemmas (30):**
-
-| name | kind | role |
-|---|---|---|
-| `Mat2` | Definition | тип 2x2-матрицы = nat -> nat -> Q |
-| `mat2_entry` | Definition | доступ к элементу M i j |
-| `mat2_trace` | Definition | след = M00 + M11 |
-| `mat2_det` | Definition | определитель = M00*M11 - M01*M10 |
-| `mat2_mul` | Definition | произведение 2x2-матриц |
-| `mat2_id` | Definition | единичная 2x2-матрица |
-| `mat2_pow` | Fixpoint | степень матрицы M^n рекурсией |
-| `market_2state` | Definition | марковская матрица Bull/Bear (3/4,1/4;1/2,1/2) |
-| `trace_market` | Lemma | след = 5/4 |
-| `det_market` | Lemma | определитель = 1/4 |
-| `eigen_check_1` | Lemma | ★ lambda=1 удовлетворяет char.уравнению (1-5/4+1/4=0) |
-| `eigen_check_quarter` | Lemma | ★ lambda=1/4 удовлетворяет char.уравнению |
-| `mul_entry_00` | Lemma | элемент (0,0) произведения M*M раскрыт |
-| `M2_00` | Lemma | M^2 элемент (0,0) = 11/16 |
-| `M2_01` | Lemma | M^2 (0,1) = 5/16 |
-| `M2_10` | Lemma | M^2 (1,0) = 5/8 |
-| `M2_11` | Lemma | M^2 (1,1) = 3/8 |
-| `M3_00` | Lemma | M^3 (0,0) = 43/64 |
-| `memory_signal` | Definition | сигнал памяти: 1 если lambda_ratio>1/2, иначе 0 |
-| `weak_memory` | Lemma | memory_signal 1/4 = 0 (слабая память) |
-| `strong_memory` | Lemma | memory_signal 9/10 = 1 (сильная память) |
-| `stationary_0` | Lemma | ★ (2/3)*3/4+(1/3)*1/2 = 2/3 (стационарность, комп. 0) |
-| `stationary_1` | Lemma | ★ (2/3)*1/4+(1/3)*1/2 = 1/3 (стационарность, комп. 1) |
-| `trace_eq_sum_eigen` | Lemma | след = 1 + 1/4 = сумма собств.значений |
-| `det_eq_prod_eigen` | Lemma | определитель = 1 * 1/4 = произведение собств.значений |
-| `mat2_id_trace` | Lemma | след единичной = 2 |
-| `mat2_id_det` | Lemma | определитель единичной = 1 |
-| `mat2_pow_0` | Lemma | M^0 = единичная (по всем i,j) |
-| `mat2_pow_1_eq` | Lemma | M^1 == M (разбор всех i,j) |
-| `trace_M2` | Lemma | след M^2 = 17/16 |
-
-**Key lemmas (deep):**
-
-- **`eigen_check_1`** - Спектр матрицы остаётся в Q: дискриминант trace^2-4det = 25/16-1 = 9/16 = (3/4)^2 — полный квадрат, поэтому собственные значения lambda=(5/4 +/- 3/4)/2 = {1, 1/4} рациональны. eigen_check_1/eigen_check_quarter подтверждают каждый корень подстановкой в lambda^2-trace*lambda+det=0. Это Element-сторона спектральной задачи (ср. вену QuadraticDiscriminant: рацион. корень <=> дискриминант полный квадрат); матрица подобрана так, чтобы избежать role-limit (иррационального корня). Леммы trace_eq_sum_eigen/det_eq_prod_eigen фиксируют формулы Виета. _(eigenvalue, rational-spectrum, discriminant, vein-discriminant, Element-side)_
-- **`stationary_0`** - Стационарное распределение pi=(2/3,1/3) для собств.значения 1 проверяется как неподвижная точка pi*M=pi покомпонентно (stationary_0/stationary_1). Это рациональный аналог теоремы Перрона-Фробениуса для стохастической матрицы: главное собств.значение 1, неотрицательный стационарный вектор. Но проверен лишь ОДИН конкретный pi на ОДНОЙ матрице vm_compute; ни существования/единственности стационарного распределения, ни сходимости M^n к проектору на pi (несмотря на M^2/M^3-вычисления) не доказано. _(stationary-distribution, perron-frobenius, fixed-point, concrete)_
-
-**Uniqueness - score 2 (methods).** Мини-алгебра 2x2 над Q + конкретная марковская трансфер-матрица рынка с рациональным спектром {1,1/4} (дискриминант = полный квадрат, Element-сторона), проверенными степенями и стационарным распределением (2/3,1/3).
-> _Caveat:_ Содержание классично (цепь Маркова 2 состояний, Виета, Перрон-Фробениус). Рациональность спектра — следствие специально подобранной матрицы (дискриминант 9/16=(3/4)^2), не общий результат; стационарность/степени проверены на одном примере, без теорем существования/единственности/сходимости M^n. Header пишет 25 Qed, фактически 21.
-
----
-
-## #1741 - `src/stdlib/trading/VolatilitySpectral.v` - score 1 (exposition)
-
-**Volatility regime detection over Q: variance-ratio band [3/4,4/3] -> CALM/NORMAL/EXCITED**
-
-- **Topic.** Defines a short-to-long variance ratio vol_ratio, a boolean alert when the ratio leaves the band [3/4,4/3], and a three-way regime classifier vol_regime, then verifies a battery of concrete rational instances and an alert<->regime consistency synthesis.
-- **Role.** Leaf applied module in the information-theoretic trading subtree (src/stdlib/trading/). Self-contained: imports only Stdlib QArith/Qabs/Lia/Lra/List; nothing in the repo imports it. Pure concrete-instance verification, no reused engine.
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith QArith.Qabs Lia Lra List
-- **E/R/R.** _Elements:_ конкретные дисперсии окон (var_short, var_long), их рациональное отношение ratio, метки режима CALM/NORMAL/EXCITED. _Roles:_ vol_ratio — спектральное сравнение окон; vol_alert — порождение тревоги (роль-предикат); vol_regime — классификация режима (роль-разметка). _Rules:_ ratio вне полосы [3/4,4/3] => alert=true; ratio<=3/4 => CALM, ratio>=4/3 => EXCITED, иначе NORMAL (пороговое правило L5-разметки). _P4:_ все утверждения — конкретные рациональные инстансы (ratio = 1, 2, 1/2, 5/4, 3/4 и т.д.), решаемые vm_compute; ни одного forall-кванта над Q — чистая Element-сторона (терминирующая проверка порогов), общий закон поведения волатильности НЕ формализован.
-- **Classical counterpart.** Volatility-regime / variance-ratio detection in quantitative finance (realized-variance ratio tests, regime switching a la Hamilton). Здесь НЕ статистическая модель и не общий результат: только булева пороговая разметка с фиксированной полосой [3/4,4/3], проверенная на горстке рациональных точек через vm_compute. Пороги постулированы.
-- **Tags.** trading, volatility, rational, thresholds, instance, element-side, exposition
-
-**Lemmas (25):**
-
-| name | kind | role |
-|---|---|---|
-| `vol_ratio` | Definition | отношение дисперсий var_short / var_long над Q |
-| `vol_alert` | Definition | тревога := ratio вне полосы [3/4,4/3] (булев предикат через Qle_bool) |
-| `VolRegime` | Inductive | тип режима: CALM \| NORMAL \| EXCITED |
-| `vol_regime` | Definition | классификатор режима по порогам 3/4 и 4/3 |
-| `regime_eq` | Definition | булево равенство режимов (для тестов) |
-| `vol_ratio_equal` | Lemma | vol_ratio 1 1 == 1 (равные дисперсии) |
-| `vol_ratio_excited` | Lemma | vol_ratio 2 1 == 2 |
-| `vol_ratio_calm` | Lemma | vol_ratio 1 2 == 1/2 |
-| `vol_ratio_normal` | Lemma | vol_ratio 5 4 == 5/4 |
-| `vol_ratio_boundary_low` | Lemma | vol_ratio 3 4 == 3/4 (нижняя граница полосы) |
-| `alert_normal` | Lemma | ratio=1 => нет тревоги |
-| `alert_excited` | Lemma | ratio=2 => тревога (выше 4/3) |
-| `alert_calm` | Lemma | ratio=1/2 => тревога (ниже 3/4) |
-| `alert_mild` | Lemma | ratio=5/4 => нет тревоги (в полосе) |
-| `alert_moderate_high` | Lemma | ratio=3/2 => тревога |
-| `alert_moderate_low` | Lemma | ratio=7/10 => тревога |
-| `regime_normal_1` | Lemma | vol_regime 1 = NORMAL |
-| `regime_excited_2` | Lemma | vol_regime 2 = EXCITED |
-| `regime_calm_half` | Lemma | vol_regime (1/2) = CALM |
-| `regime_normal_5_4` | Lemma | vol_regime (5/4) = NORMAL |
-| `normal_no_alert` | Lemma | NORMAL-режим <-> нет тревоги (согласованность) |
-| `excited_has_alert` | Lemma | EXCITED-режим => тревога |
-| `calm_has_alert` | Lemma | CALM-режим => тревога |
-| `vol_spectral_synthesis` | Definition | конъюнкция четырёх ключевых инстансов (нет/есть тревога, CALM, EXCITED) |
-| `vol_spectral_synthesis_holds` | Lemma | синтез доказан склейкой ранее проверенных инстансов |
-
-**Key lemmas (deep):**
-
-- **`vol_spectral_synthesis_holds`** - Капстоун-склейка файла: собирает четыре граничных инстанса (ratio=1 спокоен, ratio=2 тревога, 1/2->CALM, 2->EXCITED) в одно утверждение. Содержательно это не теорема, а проверка таблицы порогов; ценность — демонстрация, что три роли (ratio/alert/regime) согласованы на выбранных точках. Полоса [3/4,4/3] и пороги — постулированные параметры стратегии, не выведенные. _(synthesis, instance, trading, thresholds)_
-- **`vol_regime`** - Единственное содержательное определение: трёхзначная классификация дисперсионного отношения по двум фиксированным порогам. Это рациональная конечная разметка непрерывной величины (Element-сторона: решаемо булевыми сравнениями Qle_bool). Классический аналог — детекция режимов волатильности по отношению реализованных дисперсий; здесь только over-Q-формализация конкретных точек. _(classifier, rational, regime)_
-
-**Uniqueness - score 1 (exposition).** Чистая Element-сторона: трёхзначный классификатор волатильности и пороговая тревога над Q, проверенные на конкретных рациональных инстансах с согласованностью alert<->regime.
-> _Caveat:_ Стандартная финансовая эвристика (variance-ratio regime detection); пороги 3/4 и 4/3 ПОСТУЛИРОВАНЫ, не выведены. Нет общих теорем (все forall-свободны), нет связи с реальной статистикой волатильности — over-branding-риск, если читать как 'спектральную' теорию (никакого спектра нет, только отношение дисперсий).
-
----
-
-## #1742 - `src/stdlib/trading/ZeroGateTrading.v` - score 1 (exposition)
-
-**Zero-gate signal filter over Q: any failed check (0) annihilates the product => signal killed**
-
-- **Topic.** Models a trading signal as a Q product of independent boolean-valued gates (consistency, stress, confidence); proves on concrete instances that a 0 from any check forces the whole product to 0, and three general annihilation lemmas that each check zero kills the result for arbitrary inputs.
-- **Role.** Leaf applied module in src/stdlib/trading/. Self-contained: imports only Stdlib QArith/Qabs/Lia/ZArith/Lqa. Not imported elsewhere. The 'engine' is the trivial ring fact x*0=0; the file packages it as a signal-integrity filter.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
-- **Imports.** Stdlib: QArith Qabs Lia ZArith; Stdlib: Lqa
-- **E/R/R.** _Elements:_ сигнал (Q), направления сигнала/энтропии (Z), уровень стресса и скорость сходимости (Q), флаг систематичности (bool); каждая проверка = ворота со значением 0 или 1. _Roles:_ check_consistency / check_stress / check_confidence — ворота-предикаты (роли-фильтры); zero_gate — агрегатор-произведение (роль-конъюнкция через умножение). _Rules:_ аннигиляция: zero_gate = signal * c_cons * c_stress * c_conf; любая проверка == 0 => произведение == 0 (правило структурной целостности = x*0=0). _P4:_ большинство фактов — конкретные рациональные инстансы (good_signal=1, killed_*=0) на vm_compute/ring; три gate_annihilates_* — настоящие forall-леммы, но их содержание = тривиальное x*0=0 в Q. Element-сторона: всё решаемо/терминирует; общий торговый смысл порогов (7/10, 1/10) постулирован.
-- **Classical counterpart.** Multiplicative signal gating / veto logic in algorithmic trading (each risk check is a 0/1 multiplier, product=0 vetoes the trade). Математическое ядро = аннигилятор кольца x*0=0. НОВОГО результата нет: формализованы тривиальная аннигиляция плюс конкретные сценарии; пороги постулированы. Связь с E/R/R-веной 'обнуляющего вето' — обрамление, не теорема.
-- **Tags.** trading, veto, annihilation, ring, rational, instance, exposition
-
-**Lemmas (27):**
-
-| name | kind | role |
-|---|---|---|
-| `gate` | Definition | булев -> Q ворота: true \|-> 1, false \|-> 0 |
-| `check_consistency` | Definition | согласие направлений сигнала и энтропии (или нейтральная энтропия=0) -> 1, иначе 0 |
-| `check_stress` | Definition | при систематичности =1; иначе stress<7/10 -> 1, иначе 0 (убивает индивидуальные сигналы в кризис) |
-| `check_confidence` | Definition | convergence_rate<1/10 -> 1, иначе 0 (убивает при нестабильном режиме) |
-| `zero_gate` | Definition | произведение signal на все три проверки (агрегирующий фильтр) |
-| `gate_true` | Lemma | gate true == 1 |
-| `gate_false` | Lemma | gate false == 0 |
-| `consistency_agree` | Lemma | согласные направления (1,1) -> 1 |
-| `consistency_disagree` | Lemma | противоположные (1,-1) -> 0 |
-| `consistency_neutral` | Lemma | нейтральная энтропия (1,0) -> 1 |
-| `consistency_neg_agree` | Lemma | согласные (-1,-1) -> 1 |
-| `stress_low` | Lemma | stress=3/10 (несистем.) -> 1 |
-| `stress_high` | Lemma | stress=8/10 (несистем.) -> 0 |
-| `stress_systematic` | Lemma | stress=8/10 при систематичности -> 1 (выживает) |
-| `confidence_stable` | Lemma | conv=1/20 -> 1 (стабильно) |
-| `confidence_unstable` | Lemma | conv=2/10 -> 0 (нестабильно) |
-| `good_signal` | Lemma | все проверки пройдены -> zero_gate == 1 |
-| `killed_inconsistent` | Lemma | несогласованность убивает -> 0 |
-| `killed_stress` | Lemma | высокий стресс убивает -> 0 |
-| `killed_unstable` | Lemma | нестабильность убивает -> 0 |
-| `double_kill` | Lemma | две провальные проверки -> 0 |
-| `systematic_survives` | Lemma | систематический сигнал переживает стресс -> 1 |
-| `zero_gate_zero_signal` | Lemma | нулевой исходный сигнал -> 0 |
-| `gate_annihilates_consistency` | Lemma | ★ forall: check_consistency==0 => zero_gate==0 |
-| `gate_annihilates_stress` | Lemma | ★ forall: check_stress==0 => zero_gate==0 |
-| `gate_annihilates_confidence` | Lemma | ★ forall: check_confidence==0 => zero_gate==0 |
-| `zero_gate_trading_synthesis` | Theorem | капстоун: 5 сценариев (pass/3 kills/systematic survives) в одной конъюнкции |
-
-**Key lemmas (deep):**
-
-- **`gate_annihilates_consistency`** - Единственное по-настоящему общее утверждение класса (вместе с _stress/_confidence): для ЛЮБЫХ входов обнуление одной проверки обнуляет агрегат. Доказательство — rewrite H; ring, то есть прямое x*0=0 в Q. Содержательная новизна нулевая (кольцевой факт), но это структурный 'предохранитель' стратегии: фильтры комбинируются произведением, а не суммой, поэтому любой вето абсолютен. Перекликается с ZeroGate-идиомой обнуляющего вето в других trading-файлах. _(annihilation, ring, veto, general)_
-- **`zero_gate_trading_synthesis`** - Капстоун-таблица: хороший сигнал=1, три независимых убийцы (несогласованность/стресс/нестабильность)=0, систематический переживает стресс=1. Чистая склейка инстансов; демонстрирует дизайн фильтра, а не теорему. Пороги 7/10 (стресс) и 1/10 (сходимость) — постулированные параметры. _(synthesis, instance, trading)_
-
-**Uniqueness - score 1 (exposition).** Структурный фильтр сигнала как произведение 0/1-ворот: любой провал одной проверки абсолютно обнуляет результат (три общие forall-леммы аннигиляции + 5-сценарный синтез).
-> _Caveat:_ Содержательное ядро — кольцевой факт x*0=0; все 'kill'-леммы тривиальны. Конкретные пороги (7/10, 1/10, полоса согласия) ПОСТУЛИРОВАНЫ. Никакой связи с реальной торговой результативностью; over-branding-риск в названии 'ERR structural validation' — это просто мультипликативное вето.
-
----
-
 ## #1743 - `src/stdlib/TransferAlgebra.v` - score 2 (methods)
 
 **Spectral-gap detection without eigenvalues: trace-of-square Cauchy-Schwarz test on N-by-N matrices over Q**
@@ -30785,4 +29184,1080 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 3 (new-framing).** 0-аксиомный капстоун «информация = структурная величина», связывающий пик бинарной энтропии на равновероятном с явным разрезом границы финитизации: диадическое (2^k, точная длина) = Element, тритовое (log2 3 иррационально) = role-limit.
 > _Caveat:_ Пик энтропии и диадическое/тритовое различие — классическая теория информации (Шеннон). Чистая консолидация уже существующего слоя (dyadic_exact, log2_3_irrational из DyadicBits; остальное — проза), 0 нового содержания. log здесь = Паде-приближение (корректны лишь разности/пик, НЕ абсолютная энтропия); истинный log2-процесс, общий максимум по n исходов, пропускная способность канала и фон-Нейман явно вынесены как горизонт.
+
+---
+
+## #1935 - `src/stdlib/compression/IntegerHaarLossless.v` - score 2 (methods)
+
+**Reversible integer Haar transform: decode (encode x) = x for every list of length 2^k, 0 axioms**
+
+- **Topic.** The pair step s_fwd / s_inv on Z x Z and its two round trips (a bijection of Z x Z); the multi-level transform haar_encode k / haar_decode k on lists of length 2^k (layout: top-level average first, then differences from coarse to fine); length preservation; both round trips (the transform is a bijection on lists of length 2^k); injectivity; the constant list goes to its value followed by zeros; range: values within M give coefficients within 2M. An executable example on eight integers.
+- **Role.** Step S2 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the lossless mode gets a transform that stays inside the integers. Feeds the end-to-end theorems of step S4.
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool
+- **E/R/R.** _Elements:_ Lists of integers of length 2^k; a pair of neighbours (a, b). _Roles:_ s = floor((a + b) / 2) carries the coarse level (the average); d = a - b carries the detail; haar_encode k puts the top-level average first and the details after it. _Rules:_ One level replaces every pair (a, b) by s_fwd a b; the averages go to the next level; s_inv undoes the step exactly, so every level and the whole transform are bijections. _P4:_ 
+- **Classical counterpart.** The S-transform (sequential transform) and integer-to-integer wavelet transforms by lifting: Said, Pearlman (1996); Calderbank, Daubechies, Sweldens, Yeo (1998). The pair step s = floor((a+b)/2), d = a-b with the inverse a = s + floor((d+1)/2), b = a-d is the standard reversible integer Haar step used in lossless image coding.
+- **Tags.** compression, lossless, integer-Haar, S-transform, plan-C2, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 29 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 22 Qed.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `s_fwd` | Definition | шаг пары: среднее с округлением вниз и разность |
+| `s_inv` | Definition | обратный шаг пары |
+| `haar_encode` | Fixpoint | преобразование на k уровней |
+| `haar_decode` | Fixpoint | обратное преобразование |
+| `s_inv_fwd` | Theorem | круговой ход шага пары |
+| `s_fwd_inv` | Theorem | обратный круговой ход: шаг пары — биекция |
+| `s_fwd_range` | Theorem | размах: среднее в пределах M, разность в пределах 2M |
+| `haar_encode_length` | Theorem | длина сохраняется |
+| `haar_roundtrip` | Theorem | decode (encode x) = x для всякого списка длины 2^k |
+| `haar_encode_decode` | Theorem | encode (decode c) = c: преобразование — биекция |
+| `haar_encode_injective` | Theorem | разные списки дают разные коэффициенты |
+| `haar_constant` | Theorem | постоянный список переходит в своё значение и нули |
+| `haar_range` | Theorem | коэффициенты в пределах 2M при входе в пределах M |
+| `haar_example_8` | Example | исполняемый пример на восьми целых |
+
+**Key lemmas (deep):**
+
+- **`haar_roundtrip`** - Обещание режима без потерь для шага преобразования: для всякого списка целых длины 2^k распаковка возвращает исходный список. Доказано для всех входов, без аксиом. _(lossless, integer-transform, 0-axioms)_
+- **`haar_constant`** - Показывает, что преобразование действительно сжимает содержание: постоянный список переходит в одно значение и нули. Исключает пустое исполнение (тождественное отображение). _(compression, sanity)_
+- **`haar_range`** - Счёт разрядов: коэффициенты занимают не больше одного дополнительного бита на значение. _(range, bits)_
+
+**Uniqueness - score 2 (methods).** Обратимое целочисленное преобразование Хаара с доказанным круговым ходом для всех списков длины 2^k — шаг плана сжатия с машинной гарантией.
+> _Caveat:_ Преобразование известно (S-преобразование, лифтинг: Said, Pearlman 1996; Calderbank, Daubechies, Sweldens, Yeo 1998); машинно проверенные кодеки без потерь есть в других системах (список 27, Л19). Новое — только в корпусе: звено к сквозным теоремам шага С4. Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1936 - `src/stdlib/compression/PrefixCodeRoundtrip.v` - score 2 (methods)
+
+**Prefix code with a proved round trip: unary, fixed-width, Golomb-Rice, zigzag and a stream of integers with a length header, 0 axioms**
+
+- **Topic.** General layer: for any code enc with a one-symbol reader dec1 satisfying dec1 (enc a ++ rest) = Some (a, rest), reading n symbols off a concatenated record returns the list (decode_n_encode_list), the code is prefix-free (enc_prefix_free) and the record is injective on lists of equal length. Instances: unary; k-bit binary; Rice code with parameter k; zigzag Z <-> nat (a bijection); a stream of integers with a length header: decode_stream k (encode_stream k l) = Some l, injectivity, and the exact length of the record as a closed formula. An executable example with negative numbers.
+- **Role.** Step S3 of the plan 'compression with a machine-checked guarantee' (2.2): writing integers into a bit stream and back. Feeds the end-to-end theorems of step S4 and the coupling step K5.
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool
+- **E/R/R.** _Elements:_ Symbols (any type A; then nat and Z); bit strings (list bool). _Roles:_ enc writes one symbol; dec1 reads one symbol off the front of a stream and returns the rest; the header carries the length of the list. _Rules:_ dec1 (enc a ++ rest) = Some (a, rest) — the one law of the general layer; everything else (prefix-freeness, round trip of lists, injectivity) follows from it. _P4:_ 
+- **Classical counterpart.** Prefix (instantaneous) codes and unique decodability; unary code; Golomb (1966) and Rice (1979) codes; the zigzag map of signed integers to naturals; an Elias-gamma-style length header. Machine-checked lossless codecs exist elsewhere (DEFLATE in Coq — Senjak, Hofmann 2016; Huffman in Isabelle and Coq).
+- **Tags.** compression, lossless, prefix-code, Golomb-Rice, zigzag, plan-C3, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (первая пробная сдача по порядку «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все заданные утверждения стоят дословно; собрано вне дерева; все 44 объявления Closed under the global context (Print Assumptions, прогон аудитора); 27 Qed.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `encode_list` | Definition | склеенная запись списка |
+| `decode_n` | Fixpoint | чтение n знаков с начала потока |
+| `decode_n_encode_list` | Theorem | круговой ход списка для всякого кода с законом dec1_enc |
+| `enc_prefix_free` | Theorem | код префиксный: закон чтения влечёт беспрефиксность |
+| `encode_list_injective` | Theorem | запись однозначна на списках равной длины |
+| `unary` | Definition | унарный код |
+| `dec_unary_unary` | Theorem | круговой ход унарного кода |
+| `dec_bin_bin` | Theorem | круговой ход k-значной двоичной записи при n < 2^k |
+| `rice` | Definition | код Голомба — Райса с параметром k |
+| `dec_rice_rice` | Theorem | круговой ход кода Райса для всех n |
+| `rice_length` | Theorem | длина кода Райса: n / 2^k + 1 + k |
+| `unzig_zig` | Theorem | зигзаг обратим |
+| `zig_unzig` | Theorem | зигзаг — биекция Z и nat |
+| `zig_le_twice_abs` | Theorem | зигзаг не больше удвоенного модуля |
+| `stream_roundtrip` | Theorem | запись списка целых с заголовком читается обратно точно |
+| `stream_injective` | Theorem | разные списки дают разные записи |
+| `stream_length` | Theorem | длина записи явной формулой |
+| `stream_example` | Example | исполняемый пример с отрицательными числами |
+
+**Key lemmas (deep):**
+
+- **`stream_roundtrip`** - Обещание режима без потерь для шага записи: всякий список целых, записанный в поток битов, читается обратно в точности; читатель требует, чтобы поток был прочитан до конца. _(lossless, prefix-code, 0-axioms)_
+- **`decode_n_encode_list`** - Общий слой: один закон чтения знака даёт круговой ход списка для любого кода — следующий код (канонический, арифметический) подключается доказательством одного закона. _(prefix-code, general-layer)_
+- **`stream_length`** - Длина записи сосчитана явной формулой — основа для будущей теоремы о размере сжатого файла (шаги С4, К5). _(length, bits)_
+
+**Uniqueness - score 2 (methods).** Префиксный код с доказанным круговым ходом и сосчитанной длиной записи: общий слой и коды унарный, Голомба — Райса, зигзаг, поток целых с заголовком — шаг плана сжатия с машинной гарантией.
+> _Caveat:_ Коды известны (Golomb 1966; Rice 1979); машинно проверенные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq; список 27, Л19). Новое — только в корпусе: звено к сквозным теоремам шага С4. Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1937 - `src/stdlib/compression/LosslessCodec.v` - score 2 (methods)
+
+**End-to-end lossless codec for integer series: decompress (compress p d) = Some d for every list of integers, 0 axioms**
+
+- **Topic.** The record: the code parameter p in unary, the length of the data (length code), then the stream of integer Haar coefficients of the data padded with zeros to the nearest power of two, each written by the Rice code after the zigzag map. The reader takes no parameter: p, the length and the number of levels are read off the record. Main theorem decompress_compress — for every list d and every p. Injectivity across parameters; no padding for lengths 2^k; exact length of the record as a formula; worst-case bound of the length through the magnitude of the data; a constant series of 2^k values costs one bit per value besides headers; three executable examples.
+- **Role.** Step S4, lossless half, of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the first of the two proved promises of the program. Built on the accepted files of steps S2 and S3 (IntegerHaarLossless.v, PrefixCodeRoundtrip.v). Feeds steps S5 (executable program) and K5 (size of the record of a compressed model).
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v
+- **E/R/R.** _Elements:_ Finite lists of integers (the data); bit strings (the record). _Roles:_ compress p writes the record; decompress reads it back with no knowledge from outside; pad brings the length to a power of two; levels counts the Haar levels. _Rules:_ Reading undoes writing exactly: decompress (compress p d) = Some d for every d and p. P4: only finite lists; the guarantee is an equality of finite objects, no limit and no role-limit enters. _P4:_ 
+- **Classical counterpart.** Lossless transform coding of integer series: reversible integer wavelet (S-transform, lifting) followed by an entropy coder with a self-describing header — the scheme of lossless JPEG 2000 and of scientific lossless compressors. Machine-checked lossless codecs exist elsewhere (DEFLATE in Coq — Senjak, Hofmann 2016; DEFLATE/zlib/gzip in Lean 4, 2026; Huffman in Isabelle and Coq; QOI in Stainless; ANS in Agda).
+- **Tags.** compression, lossless, end-to-end, integer-Haar, Golomb-Rice, plan-C4, 0-axioms
+- **Notes.** Файл написан аудитором 04.12.2026 (шаг С4 плана, половина без потерь) поверх двух принятых файлов шагов С2 и С3. Собран вне дерева; все 21 объявление Closed under the global context (Print Assumptions); 17 Qed.
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `levels` | Definition | число уровней Хаара: наименьшее k с n <= 2^k |
+| `pad` | Definition | дополнение данных нулями до длины 2^k |
+| `compress` | Definition | запись: параметр, длина, поток коэффициентов Хаара |
+| `decompress` | Definition | чтение записи без внешних сведений |
+| `le_pow2_levels` | Lemma | n <= 2 ^ levels n |
+| `pad_length` | Lemma | длина дополненных данных — степень двойки |
+| `firstn_pad` | Lemma | отсечение дополнения возвращает данные |
+| `pad_pow2` | Lemma | при длине 2^k дополнения нет |
+| `decompress_compress` | Theorem | ★ сквозной круговой ход: для всякого списка целых и всякого p распаковка возвращает данные |
+| `compress_injective` | Theorem | разные данные дают разные записи, даже при разных параметрах |
+| `compress_pow2` | Theorem | вид записи при длине 2^k |
+| `compress_length` | Theorem | точная длина записи в битах |
+| `compress_length_le` | Theorem | граница длины записи через размах данных |
+| `compress_constant_length` | Theorem | постоянный ряд из 2^k значений: один бит на значение сверх заголовков |
+| `lossless_example` | Example | исполняемый пример: семь значений с отрицательными числами |
+| `lossless_example_constant` | Example | 1024 равных значения записаны в 1083 бита |
+
+**Key lemmas (deep):**
+
+- **`decompress_compress`** - Первое из двух обещаний программы сжатия: распаковка возвращает в точности исходные данные. Доказано для всех списков целых любой длины и всех значений параметра кода; читатель не получает ничего, кроме записи. _(lossless, end-to-end, 0-axioms)_
+- **`compress_length_le`** - Размер записи ограничен явным числом через размах данных: 4M / 2^p + 1 + p бит на место (haar_range и zig_le_twice_abs) плюс заголовки. Основа для таблицы «степень сжатия» шага С5 и для стыка К5. _(length, worst-case)_
+- **`compress_constant_length`** - Исключает пустое исполнение: преобразование действительно сжимает — постоянный ряд из 2^k значений занимает около одного бита на значение. _(compression, sanity)_
+
+**Uniqueness - score 2 (methods).** Сквозная теорема режима без потерь для рядов целых: преобразование Хаара в целых, префиксный код и самоописывающая запись сцеплены в одно равенство decompress (compress p d) = Some d для всех входов.
+> _Caveat:_ Доказанные кодеки без потерь есть в других системах (DEFLATE в Coq и Lean, Хаффман в Isabelle и Coq, QOI, ANS; список 27, Л19) — первенства здесь нет. Новое — только в корпусе: первое из двух обещаний плана; второе (режим с границей ошибки), где машинной записи в литературе не найдено, написано в тот же день: BoundedErrorCodec.v. Выборы, не вынужденные теоремой: дополнение нулями (до 1 + p бит на добавленное место), один параметр кода на все коэффициенты. О скорости и о степени сжатия на настоящих данных файл не говорит. Оценка 2 поставлена автором файла (аудитором) 04.12.2026.
+
+---
+
+## #1938 - `src/stdlib/compression/WeightPerturbationBound.v` - score 2 (methods)
+
+**Output deviation of a ReLU network under bounded shifts of weights and biases: explicit rational bound net_bound for every network, own tolerance for every layer, 0 axioms**
+
+- **Topic.** Two networks of one shape (lists of layers of stdlib/NeuralNet.v, ReLU between layers, the last layer linear). If every weight and every bias of layer l is moved by at most delta_l and the input lies in the box |x_i| <= R, every output of the second network is within net_bound of the output of the first. The bound is computed from the first network, the box and the tolerances alone. One step: eps' = N * eps + n * delta * (R + eps) + delta, box R' = N * R + beta, where N is the largest sum of absolute weights of a neuron, beta the largest absolute bias, n the number of inputs of the layer. Closed formulas for one and two layers; an example where the bound is attained exactly.
+- **Role.** Step K1 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the base of direction 2 (quantization of weights with a certificate). Feeds K2 (WeightQuantizationBound.v), K3 (preservation of the answer) and K5 (compressed model with a guarantee).
+- **Counts.** Qed 38 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List; stdlib/NeuralNet.v
+- **E/R/R.** _Elements:_ Rational vectors (list Q); layers (lists of neurons: weights and a bias); networks (lists of layers). _Roles:_ net and net' — two networks of one shape; deltas — the tolerance of every layer; R — the box of inputs; net_bound — the explicit rational bound; layer_norm and layer_bias — the two numbers of a layer that enter the bound. _Rules:_ Closeness of the weights within the tolerances and an input in the box give closeness of the outputs within net_bound (net_perturbation). P4: finite lists and rational numbers only; the bound is a rational number computed by a finite recursion over the layers, no limit and no role-limit enters. _P4:_ 
+- **Classical counterpart.** Sensitivity (perturbation) analysis of feed-forward ReLU networks: the deviation of the output under bounded shifts of the weights, propagated layer by layer through the largest absolute row sum of a layer (the operator norm for the max-norm) and the non-expansiveness of ReLU. Relatives: Lipschitz bounds of networks, interval bound propagation, CROWN; quantization error bound verification (QEBVerif, CAV 2023) — tools not machine-checked themselves; a weight-perturbation bound in unreviewed Lean repositories of 2026 (QuantCert).
+- **Tags.** compression, quantization, neural-network, perturbation-bound, ReLU, plan-K1, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (задание 28; порядок «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все 29 заданных определений и утверждений стоят дословно; собрано вне дерева прогоном аудитора; все 49 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 38 Qed; доказательства прочитаны аудитором. Имя Statistics.weighted_sum во вспомогательных леммах стоит с квалификацией: NeuralNet.v подключает Statistics.v без Export.
+
+**Lemmas (25):**
+
+| name | kind | role |
+|---|---|---|
+| `sum_abs` | Fixpoint | сумма модулей весов нейрона |
+| `close_vec` | Definition | два вектора одной длины, отличие в каждом месте не больше eps |
+| `in_box` | Definition | вход в коробке: модуль каждого места не больше R |
+| `close_layer` | Definition | два слоя одной формы, каждый вес и смещение сдвинуты не больше чем на delta |
+| `layer_norm` | Fixpoint | наибольшая сумма модулей весов нейрона в слое |
+| `layer_bias` | Fixpoint | наибольший модуль смещения в слое |
+| `step_eps` | Definition | шаг границы на слое: N*eps + n*delta*(R+eps) + delta |
+| `step_box` | Definition | шаг коробки на слое: N*R + beta |
+| `net_forward` | Fixpoint | прямой проход сети: ReLU между слоями, последний слой линейный |
+| `close_net` | Fixpoint | две сети одной формы, слой l сдвинут в пределах допуска delta_l |
+| `net_bound` | Fixpoint | граница отклонения выхода: рекурсия по слоям |
+| `relu_nonexpansive` | Theorem | ReLU не увеличивает расстояний |
+| `term_perturb` | Lemma | одно произведение: a*w - a'*w' = w*(a - a') + a'*(w - w') |
+| `ws_perturb` | Lemma | взвешенная сумма при сдвиге входа и весов |
+| `layer_linear_perturbation` | Theorem | граница на линейном слое |
+| `layer_forward_perturbation` | Theorem | граница на слое с ReLU |
+| `layer_forward_box` | Theorem | коробка переходит в коробку step_box |
+| `net_forward_two_layers` | Theorem | согласие с two_layer_forward из NeuralNet.v |
+| `net_perturbation_gen` | Theorem | общая теорема: сдвинуты и веса, и вход |
+| `net_perturbation` | Theorem | ★ сдвиг весов в допусках и вход в коробке дают отклонение выхода не больше net_bound |
+| `net_perturbation_uniform` | Theorem | один допуск на все слои |
+| `net_bound_one_layer` | Theorem | формула границы для одного слоя: n*d*R + d |
+| `net_bound_two_layers` | Theorem | формула границы для двух слоёв |
+| `bound_attained_value` | Example | граница на слое из одного нейрона равна 7/10 |
+| `bound_attained_outputs` | Example | действительное отклонение на том же слое равно 7/10: граница достигается |
+
+**Key lemmas (deep):**
+
+- **`net_perturbation`** - Основа направления 2 плана: для всякой сети из слоёв с ReLU, всяких допусков по слоям и всякого входа из коробки отклонение каждого выхода ограничено явным рациональным числом, которое считается по первой сети, коробке и допускам. У каждого слоя свой допуск, поэтому смешанная точность — общий случай, а не добавление. _(perturbation, network, 0-axioms)_
+- **`net_perturbation_gen`** - Индукция по слоям с двумя величинами, идущими вместе: бюджет отклонения (step_eps) и коробка (step_box). Скрытый слой закрывают layer_forward_perturbation и layer_forward_box, последний — layer_linear_perturbation. _(induction, layers)_
+- **`bound_attained_outputs`** - Исключает пустое исполнение: на слое из одного нейрона действительное отклонение равно границе, 7/10. Теорема для одного слоя неулучшаема в этой форме. _(tightness, sanity)_
+
+**Uniqueness - score 2 (methods).** Граница отклонения выхода сети при сдвиге весов, доказанная для всех сетей вида stdlib/NeuralNet.v, со своим допуском у каждого слоя и явной рациональной формулой — основа сертификата квантования.
+> _Caveat:_ Оценка классическая (чувствительность сети по нормам слоёв; ReLU не увеличивает расстояний). Родственные машинные записи есть: граница по возмущению весов в нерецензированных Lean-репозиториях 2026 года (QuantCert), корректность интервальных границ в Lean (TorchLean 2026); список 27, Л20 — первенства здесь нет. Новое — только в корпусе: первый шаг к сертификату с проверенным проверщиком (К3–К5), где рецензируемой машинной записи не найдено (04.12.2026). Граница — оценка сверху по нормам: с глубиной сети она растёт быстро; округления при исполнении сети в машине не покрыты (проход — точная рациональная арифметика). Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1939 - `src/stdlib/compression/WeightQuantizationBound.v` - score 2 (methods)
+
+**Output deviation of a network with quantized weights: within net_bound (half_steps steps) of the original on the whole box of inputs, own step for every layer, 0 axioms**
+
+- **Topic.** quantize_net rounds every weight and every bias of layer l to the nearest multiple of the step s_l (quantize of VerifiedQuantization.v). Rounding moves a number by at most half a step; hence the quantized network is close to the original within the tolerances s_l / 2, and the theorem of step K1 gives the bound of the output deviation on the whole box of inputs. Special cases: one step for all layers; the two-layer network of NeuralNet.v. A worked example: network 2-2-1, step 1/8, box 1 — the bound is 449/896, the actual deviation at a test point is 59/560.
+- **Role.** Step K2 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the bound for a real quantization scheme, mixed precision included. A corollary of K1 (WeightPerturbationBound.v). Feeds K3 (preservation of the answer), K4 (checker and trial) and K5 (compressed model with a guarantee).
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List; stdlib/NeuralNet.v; stdlib/compression/VerifiedQuantization.v; stdlib/compression/WeightPerturbationBound.v
+- **E/R/R.** _Elements:_ Networks with rational weights; quantization steps, one for every layer. _Roles:_ quantize_net steps net — the network whose weights and biases are rounded to multiples of the step of their layer; half_steps — the tolerances s_l / 2; net_bound — the bound of step K1. _Rules:_ Rounding to a multiple of the step moves a number by at most half a step; hence the quantized network is within net_bound (half_steps steps) of the original on the whole box. P4: finite lists and rational numbers only; no limit enters. _P4:_ 
+- **Classical counterpart.** Uniform (round-to-nearest) quantization of the weights of a neural network with its own step for every layer (mixed precision); the rounding error of one number is at most half a step. Relatives: post-training quantization, quantization error bound verification (QEBVerif, CAV 2023) — tools not machine-checked themselves; a toy kernel-checked example in unreviewed Lean repositories of 2026 (QuantCert).
+- **Tags.** compression, quantization, neural-network, mixed-precision, half-step, plan-K2, 0-axioms
+- **Notes.** Файл написан 04.12.2026 исполнителем на Opus 5.5 под формулировки, закреплённые аудитором (задание 28; порядок «формулировки и приёмка — Fable, доказательства — исполнитель»). Приёмка: все 15 заданных определений и утверждений стоят дословно; собрано вне дерева прогоном аудитора; все 17 объявлений Closed under the global context (Print Assumptions, прогон аудитора); 11 Qed; доказательства прочитаны аудитором. Лемма q_floor_bounds и ход доказательства оценки полшага перенесены из process/ProcessCyclotomicFFTCompression.v с пометкой; тот файл не импортируется.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `quantize_neuron` | Definition | нейрон с округлёнными весами и смещением |
+| `quantize_layer` | Definition | слой, округлённый с одним шагом |
+| `quantize_net` | Fixpoint | сеть, у каждого слоя свой шаг |
+| `half_steps` | Definition | допуски: половины шагов |
+| `q_floor_bounds` | Lemma | целая часть: floor y <= y < floor y + 1 (перенесено из ProcessCyclotomicFFTCompression.v) |
+| `quantize_error_le_half_step` | Theorem | округление к кратному шага сдвигает число не больше чем на полшага |
+| `quantize_layer_close` | Theorem | округлённый слой близок к исходному в пределах полшага |
+| `quantize_net_close` | Theorem | округлённая сеть близка к исходной в допусках half_steps |
+| `quantized_net_bound` | Theorem | ★ отклонение выхода квантованной сети на всей коробке не больше net_bound (half_steps steps) |
+| `quantized_net_bound_uniform` | Theorem | один шаг на все слои |
+| `quantized_two_layer_bound` | Theorem | двухслойная сеть two_layer_forward из NeuralNet.v |
+| `demo_bound_value` | Example | сеть 2-2-1, шаг 1/8, коробка 1: граница равна 449/896 |
+| `demo_actual_deviation` | Example | действительное отклонение в пробной точке равно 59/560 |
+| `demo_within_bound` | Example | 59/560 <= 449/896 |
+
+**Key lemmas (deep):**
+
+- **`quantized_net_bound`** - Граница для настоящей схемы квантования: шаги заданы по слоям, сеть всякая из вида NeuralNet.v, вход всякий из коробки. Число границы считается по исходной сети, коробке и шагам — до квантования и без пробных прогонов. _(quantization, mixed-precision, 0-axioms)_
+- **`quantize_error_le_half_step`** - Единственное место, где входит устройство округления; всё остальное — следствие шага К1. Замена схемы округления меняет только эту лемму и допуски. _(rounding, half-step)_
+- **`demo_actual_deviation`** - Мера запаса границы на малом примере: 449/896 (около 0,50) против действительных 59/560 (около 0,11) в пробной точке — граница по нормам верна и груба; насколько она тесна на настоящих сетях, покажет проба шага К4. _(example, slack)_
+
+**Uniqueness - score 2 (methods).** Граница отклонения выхода при квантовании весов со своим шагом у каждого слоя, доказанная для всех сетей вида stdlib/NeuralNet.v и всех входов из коробки, с исполняемым примером.
+> _Caveat:_ Следствие шага К1 и оценки полшага; обе классические. Родственные записи: QEBVerif (CAV 2023) и последующие инструменты дают такую границу без машинной проверки самих инструментов; в нерецензированных Lean-репозиториях 2026 года есть игрушечный пример с проверкой ядром (QuantCert); список 27, Л20 — первенства здесь нет. Новое — только в корпусе: звено к сертификату с проверенным проверщиком (К3–К5). В пробной точке граница почти впятеро больше действительного отклонения: оценка по нормам груба. Округления при исполнении сети в машине не покрыты. Оценка 2 поставлена при приёмке 04.12.2026.
+
+---
+
+## #1940 - `src/stdlib/compression/BoundedErrorCodec.v` - score 3 (new-framing)
+
+**End-to-end codec with a proved pointwise error bound: every restored number within eps of the original, for every list of rationals, 0 axioms**
+
+- **Topic.** The record: the grid step 2*eps (numerator and denominator by the length code), then the lossless record (LosslessCodec.v) of the grid indices of the data. The reader takes the record alone. Main theorem bounded_error_roundtrip — for every list of rationals of any length, every eps > 0 and every code parameter the reader returns a list of the same length with every number within eps of the original. The bound is attained and a coarser grid breaks it; restored data are a fixed point of the codec (no loss on the second pass); data on the grid return exactly, integers at eps = 1/2 are the lossless mode; the sum of squared errors is at most n * eps^2; the length of the record is bounded through the ratio of the range of the data to the step; executable examples.
+- **Role.** Step S4, second half, of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2): the second of the two proved promises of the program. Built on LosslessCodec.v (first half) and on the half-step estimate of WeightQuantizationBound.v. Feeds S5 (executable program), S6 (certificate and checker) and K5 (compressed model with a guarantee).
+- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lqa Lia PeanoNat ZArith List Bool; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/VerifiedQuantization.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v
+- **E/R/R.** _Elements:_ Finite lists of rational numbers (the data); the tolerance eps, a positive rational; bit strings (the record). _Roles:_ compress_eps p eps writes the record: the step of the grid, then the lossless record of the grid indices; decompress_eps reads it back with no knowledge from outside; indices sends a number to the nearest node of the grid, restore sends a node back to a number. _Rules:_ Every restored number is within eps of the original, for all inputs. P4: finite lists and rational numbers only; no limit and no role-limit enters. _P4:_ 
+- **Classical counterpart.** Error-bounded (near-lossless) compression of numerical series: uniform scalar quantization with step 2*eps followed by a lossless coder, as in the near-lossless mode of JPEG-LS and in the quantization stage of SZ; fixed-accuracy modes of ZFP and MGARD rest on paper analysis. Machine-checked lossless codecs exist (DEFLATE in Coq and Lean, Huffman in Isabelle and Coq, QOI, ANS); a compressor with a machine-checked error bound was not found in the literature check of 04.12.2026 (list 27, L19).
+- **Tags.** compression, error-bound, near-lossless, end-to-end, quantization, plan-C4, 0-axioms
+- **Notes.** Файл написан аудитором 04.12.2026 (шаг С4 плана, половина с границей ошибки) поверх LosslessCodec.v и оценки полшага из WeightQuantizationBound.v. Собран вне дерева; все 42 объявления Closed under the global context (Print Assumptions); 32 Qed.
+
+**Lemmas (25):**
+
+| name | kind | role |
+|---|---|---|
+| `q_floor_unique` | Lemma | целая часть — единственное целое z с z <= y < z + 1 |
+| `quantize_index_grid` | Lemma | узел сетки — сам себе ближайший узел |
+| `quantize_idempotent` | Theorem | повторное округление ничего не меняет |
+| `quantize_within_eps` | Theorem | сетка с шагом 2*eps держит число в пределах eps |
+| `bound_attained` | Theorem | граница eps достигается: для числа eps ошибка равна eps |
+| `coarser_step_breaks_bound` | Theorem | сетка грубее 2*eps нарушает обещание в своей середине |
+| `indices` | Definition | номера ближайших узлов сетки |
+| `restore` | Definition | узлы обратно в числа |
+| `compress_eps` | Definition | запись: шаг сетки, затем запись номеров без потерь |
+| `decompress_eps` | Definition | чтение записи без внешних сведений |
+| `dec_step_step_code` | Lemma | шаг читается из записи в точности |
+| `decompress_eps_compress_eps` | Theorem | что возвращает чтение: каждое число, сдвинутое в ближайший узел |
+| `bounded_error_roundtrip` | Theorem | ★ для всякого списка рациональных, всякого eps > 0 и всякого параметра кода каждое восстановленное число отстоит от исходного не больше чем на eps |
+| `decoded_within_eps` | Theorem | то же обещание в форме для проверщика |
+| `same_record_same_restored` | Theorem | два ряда с одной записью восстанавливаются в один ряд |
+| `recompress_stable` | Theorem | восстановленные данные при повторном сжатии возвращаются в точности |
+| `grid_data_exact` | Theorem | данные на сетке возвращаются в точности |
+| `integer_data_exact` | Theorem | целые при eps = 1/2: режим без потерь — частный случай |
+| `sq_error_le` | Theorem | сумма квадратов ошибок не больше n * eps^2 |
+| `bounded_sq_error` | Theorem | то же для результата чтения |
+| `quantize_index_bound` | Lemma | число в пределах M шагов от нуля имеет узел в пределах M шагов |
+| `compress_eps_length_le` | Theorem | граница длины записи через отношение размаха данных к шагу |
+| `bounded_example` | Example | семь рациональных чисел при допуске 1/20 |
+| `tolerance_and_length` | Example | один ряд при трёх допусках: 49, 87 и 138 бит |
+| `bounded_example_sq_error` | Example | сумма квадратов ошибок примера сосчитана точно |
+
+**Key lemmas (deep):**
+
+- **`bounded_error_roundtrip`** - Второе обещание программы сжатия: каждое восстановленное число отстоит от исходного не дальше заданного допуска. Доказано для всех списков рациональных чисел любой длины, всех допусков и всех параметров кода; читатель получает только запись. Округление делается до преобразования, поэтому обещание поточечно по построению и не зависит от устройства преобразования и кода. _(error-bound, end-to-end, 0-axioms)_
+- **`coarser_step_breaks_bound`** - Вынужденная часть: для равномерной сетки от нуля с округлением к ближайшему узлу шаг 2*eps — наибольший, при котором обещание держится; вместе с bound_attained это показывает, что граница не завышена. _(tightness, forced)_
+- **`recompress_stable`** - Восстановленные данные — неподвижная точка кодека: повторное сжатие с тем же допуском и любым параметром кода возвращает их в точности, ошибка не накапливается от поколения к поколению. _(idempotence, generations)_
+- **`compress_eps_length_le`** - Размер записи зависит от данных только через отношение их размаха к шагу: вдвое более грубый допуск вдвое уменьшает M в границе длины. _(length, rate-accuracy)_
+
+**Uniqueness - score 3 (new-framing).** Сквозная теорема режима с границей ошибки: запись, чтение и поточечная граница сцеплены в одно утверждение для всех входов. По сведениям сверки на 04.12.2026 (список 27, Л19) сжатия с границей ошибки, проверенного в системе доказательств, в литературе не найдено.
+> _Caveat:_ Схема известна (равномерное округление с шагом 2*eps и кодер без потерь — почти-без-потерь режим JPEG-LS, ступень квантования SZ); оценка полшага — школьная. Новое — машинная запись сквозного обещания для всех входов; слова о литературе — в пределах сверки 04.12.2026, без слова «впервые». Выборы, не вынужденные теоремой: равномерная сетка от нуля, округление до преобразования, один допуск на весь ряд. Режима относительной ошибки нет. Точное равенство энергий схемы «Уолш + маска + квантование коэффициентов» (process/ProcessCyclotomicFFTCompression.v) — другая схема: поточечной границы она по построению не даёт. О скорости и о степени сжатия на настоящих данных файл не говорит; данные — рациональные числа, перевод машинных чисел в рациональные лежит вне файла. Оценка 3 поставлена автором файла (аудитором) 04.12.2026 и принята автором проекта в тот же день.
+
+---
+
+## #1941 - `src/stdlib/compression/AnswerPreservation.v` - score 3 (new-framing)
+
+**The answer of a network survives quantization of its weights: margin theorem, interval bounds over a box of inputs, and a checker of the certificate with a soundness theorem, 0 axioms**
+
+- **Topic.** The answer of a network is the index of its largest output (top_index). Margin theorem: outputs within B of each other and a lead of more than 2*B leave the winner in place; the margin 2*B is sharp. For a network and its quantized copy: at one input (quantized_answer_preserved) and on a whole box of inputs when the interval bounds of the original network leave the margin (region_quantized_answer_preserved). Interval bounds of the outputs (net_ibox) with soundness for every network of lists of layers. Two checkers — for a box (certify) and for one input (certify_point) — with theorems: if the checker accepts, both networks give the claimed answer. A worked example: a classifier 2-2-2, step 1/16, a box around (1, 0) — the certificate is issued; with step 1/8 and on a wide box it is refused.
+- **Role.** Step K3 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the certificate 'on this region the answer is the same'. Built on K1 (WeightPerturbationBound.v) and K2 (WeightQuantizationBound.v). The functions certify and certify_point are the kernel of the checker of step K4 (extraction and a trial on a small network).
+- **Counts.** Qed 39 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v
+- **E/R/R.** _Elements:_ Outputs of a network (list Q); the answer — the index of the largest output; interval boxes of inputs (list (Q * Q)); two networks of one shape. _Roles:_ leads i m y — output i is ahead of every other by more than m; top_index — the answer as a function; net_ibox — interval bounds of the outputs over a box; certify, certify_point — the checkers of the certificate. _Rules:_ Outputs within B and a lead of more than 2*B give one answer for both networks; the checker accepts only when the theorem applies. P4: finite lists and rational numbers only; the box of inputs is not enumerated — the statement about all its points follows from finitely many rational comparisons. _P4:_ 
+- **Classical counterpart.** Robustness certification of classifiers: if the outputs move by at most B and the top output leads by more than 2*B, the predicted class does not change (margin argument); interval bound propagation (IBP) of the outputs over a box of inputs. Relatives: CROWN and alpha-beta-CROWN, verification of quantized networks (QEBVerif, CAV 2023) — tools not machine-checked themselves; soundness of IBP in Lean (TorchLean 2026); a toy kernel-checked example in unreviewed Lean repositories of 2026 (QuantCert).
+- **Tags.** compression, quantization, neural-network, certificate, checker, interval-bounds, argmax, plan-K3, 0-axioms
+- **Notes.** Файл написан аудитором 04.12.2026 (шаг К3 плана) поверх принятых файлов шагов К1 и К2. Собран вне дерева; все 60 объявлений Closed under the global context (Print Assumptions); 39 Qed.
+
+**Lemmas (27):**
+
+| name | kind | role |
+|---|---|---|
+| `wins` | Definition | выход i строго больше всех прочих |
+| `leads` | Definition | выход i опережает всякий другой больше чем на m |
+| `answer_preserved` | Theorem | ★ теорема о зазоре: выходы в пределах B и опережение больше 2*B оставляют победителя на месте |
+| `top_index` | Fixpoint | ответ как функция: номер наибольшего выхода |
+| `wins_top_index` | Theorem | у победителя номер top_index |
+| `answer_preserved_top` | Theorem | теорема о зазоре в форме ответа |
+| `leads_check` | Definition | проверщик зазора |
+| `leads_check_sound` | Theorem | проверщик зазора принимает только при выполненном зазоре |
+| `perturbed_answer_preserved` | Theorem | один вход: сеть со сдвинутыми весами даёт тот же ответ |
+| `quantized_answer_preserved` | Theorem | один вход: квантованная сеть даёт тот же ответ |
+| `in_ibox` | Definition | вход в интервальной коробке |
+| `ws_interval` | Lemma | концы взвешенной суммы над коробкой |
+| `net_ibox` | Fixpoint | интервальные границы выходов сети над коробкой входов |
+| `net_ibox_sound` | Theorem | границы верны: выход сети лежит в них при всяком входе из коробки |
+| `ibox_leads` | Definition | над коробкой нижний конец выхода i выше верхних концов прочих больше чем на m |
+| `region_answer_preserved` | Theorem | ★ вся коробка входов: обе сети дают ответ i |
+| `region_quantized_answer_preserved` | Theorem | вся коробка входов: исходная и квантованная сети дают ответ i |
+| `certify` | Definition | проверщик сертификата для коробки входов |
+| `certify_sound` | Theorem | ★ теорема о проверщике: если он принял, обе сети дают ответ i при всяком входе из коробки |
+| `certify_point` | Definition | проверщик сертификата для одного входа |
+| `certify_point_sound` | Theorem | теорема о проверщике для одного входа |
+| `margin_two_B_sharp` | Example | зазор 2*B точен: при опережении ровно 2*B победитель может потеряться |
+| `demo_certified` | Example | сеть 2-2-2, шаг 1/16, коробка вокруг (1, 0): сертификат выдан |
+| `demo_region` | Example | следствие: на всей коробке ответ обеих сетей — 0 |
+| `demo_networks_differ` | Example | сети различны: выходы в точке (1, 0) — 19/20 и 15/16 |
+| `demo_coarse_refused` | Example | шаг 1/8: сертификат не выдан |
+| `demo_wide_refused` | Example | широкая коробка у границы ответов: сертификат не выдан |
+
+**Key lemmas (deep):**
+
+- **`certify_sound`** - Проверщик — функция внутри системы доказательств, и его корректность доказана: принятый сертификат означает, что исходная и квантованная сети дают один и тот же ответ при всяком входе из коробки. Коробка не перебирается: утверждение обо всех её точках следует из конечного числа сравнений рациональных чисел. _(checker, certificate, 0-axioms)_
+- **`answer_preserved`** - Теорема о зазоре не знает о сетях: два вектора в пределах B и опережение больше 2*B. Зазор 2*B точен (margin_two_B_sharp). Вся зависимость от сети собрана в числе B из шага К1. _(margin, argmax)_
+- **`net_ibox_sound`** - Интервальные границы выходов — самые грубые из верных; этого достаточно для сертификата на малой коробке. Более тесные линейные границы (PInterval_CROWN.v, там — для одного нейрона) на слой здесь не подняты. _(interval-bounds, IBP)_
+
+**Uniqueness - score 3 (new-framing).** Сертификат «квантованная сеть даёт тот же ответ» для точки и для коробки входов с проверщиком, корректность которого доказана, — в одной записи с границами шагов К1 и К2. По сведениям сверки на 04.12.2026 (список 27, Л20) в рецензируемой литературе такой границы с проверенным проверщиком не найдено.
+> _Caveat:_ Составные части классические: довод о зазоре, интервальные границы. Родственные машинные записи есть: корректность интервальных границ в Lean (TorchLean 2026), граница по возмущению весов и игрушечный пример с проверкой ядром в нерецензированных Lean-репозиториях 2026 года (QuantCert) — слова о новизне держатся только в пределах сверки, без слова «впервые». Отказ проверщика значит «не выдан», а не «ответ меняется». Интервальные границы и граница по нормам грубы: на глубоких сетях и широких коробках сертификат выдаваться не будет; насколько — покажет проба К4. Округления при исполнении сети в машине не покрыты; при равенстве выходов победителя нет. Оценка 3 поставлена автором файла (аудитором) 04.12.2026 и принята автором проекта в тот же день.
+
+---
+
+## #1942 - `src/stdlib/compression/QuantizationTrial.v` - score 2 (methods)
+
+**Measures of a quantization trial and their link to the proved bound: the measured deviation never exceeds the bound, a certified input is an agreeing input, a certified box holds for all its inputs, 0 axioms**
+
+- **Topic.** Definitions of what a trial measures: deviation and max_deviation (the largest distance between the outputs of a network and of its quantized copy over a finite list of inputs), certified_points and certified_boxes (how often the checkers certify_point and certify of AnswerPreservation.v issue the certificate), agreeing_points and correct_points (what is observed without a certificate). Theorems: max_deviation is at most net_bound for every network, every list of positive steps and every list of inputs in the box; certified_points is at most agreeing_points; a certified box has one answer of both networks at every input of the box. The region of the trial: the square [-1,1]^2 cut into 256 boxes of side 1/8, with the theorem that the boxes cover the square.
+- **Role.** Step K4 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2): the general half of the trial. The data are in QuantizationTrialData.v, the numbers in QuantizationTrialResults.v. The checkers run inside the kernel (vm_compute); extraction to OCaml is not part of this step.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v; stdlib/compression/AnswerPreservation.v
+- **E/R/R.** _Elements:_ Networks (lists of layers), lists of steps, finite lists of trial inputs, labelled inputs, interval boxes of inputs. _Roles:_ deviation, max_deviation — the measured distance; certified_points, certified_boxes — how often the certificate is issued; agreeing_points, correct_points — what is observed without a certificate; trial_boxes — the 256 boxes of the trial. _Rules:_ The measured deviation never exceeds the proved bound; a certified input is an agreeing input; a certified box has one answer of both networks at every input of the box; the boxes cover the square. P4: finite lists and rational numbers; the statement about every point of a box follows from finitely many comparisons. _P4:_ 
+- **Classical counterpart.** Empirical evaluation of a robustness certificate: certified accuracy against empirical agreement, the certified share of a partition of the input region. Here the measures are definitions inside the proof system and their relation to the proved bound is a theorem.
+- **Tags.** compression, quantization, neural-network, certificate, trial, plan-K4, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 29), доказательства — исполнитель; принято 04.12.2026.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `deviation` | Fixpoint | наибольшее расстояние между двумя списками выходов |
+| `answer` | Definition | ответ сети на входе: номер наибольшего выхода |
+| `max_deviation` | Definition | наибольшее отклонение выходов квантованной сети от исходной на списке входов |
+| `certified_points` | Definition | число входов, на которых проверщик выдал сертификат |
+| `agreeing_points` | Definition | число входов, на которых ответы двух сетей совпали |
+| `correct_points` | Definition | число входов с верным ответом |
+| `box_certified` | Definition | коробка входов удостоверена для какого-нибудь из ответов |
+| `certified_boxes` | Definition | число удостоверенных коробок |
+| `points_ok` | Definition | проверщик посылок: входы в коробке и нужной длины |
+| `deviation_le` | Theorem | векторы в пределах B дают отклонение не больше B |
+| `net_bound_nonneg` | Lemma | граница неотрицательна при неотрицательных допусках |
+| `max_deviation_le_bound` | Theorem | ★ измеренное отклонение не превосходит доказанной границы |
+| `certified_point_agrees` | Theorem | вход с сертификатом — вход с совпавшим ответом |
+| `certified_le_agreeing` | Theorem | сертификатов не больше, чем совпавших ответов |
+| `box_certified_sound` | Theorem | ★ удостоверенная коробка: ответы двух сетей равны при всяком её входе |
+| `points_ok_sound` | Lemma | проверщик посылок принимает только при выполненных посылках |
+| `trial_boxes` | Definition | 256 коробок со стороной 1/8 на квадрате [-1,1]^2 |
+| `trial_boxes_cover` | Theorem | коробки покрывают квадрат: всякий вход лежит в какой-нибудь из них |
+
+**Key lemmas (deep):**
+
+- **`max_deviation_le_bound`** - Связывает измерение с теоремой: какое бы отклонение ни было найдено на конечном списке входов, оно не больше числа net_bound. Отношение границы к измеренному отклонению — мера грубости границы на данной сети. _(bound, measurement)_
+- **`box_certified_sound`** - Счётчик удостоверенных коробок считает области, на которых ответ сохранён для всех входов, а не для выборки; вместе с trial_boxes_cover доля удостоверенных коробок есть доля площади области с гарантией. _(certificate, region)_
+
+**Uniqueness - score 2 (methods).** Меры пробы — определения внутри системы доказательств, и их отношения к границе и к сертификату доказаны; число, которое печатает проба, по построению согласовано с теоремами шагов К1–К3.
+> _Caveat:_ Утверждения — прямые следствия теорем шагов К1–К3 и счёта по спискам; новых идей доказательства нет. Доказательства написаны исполнителем (Opus 5.5) под формулировки аудитора; приёмка аудитора 04.12.2026: 28 определений и утверждений дословно, собственная сборка, все 32 объявления Closed under the global context.
+
+---
+
+## #1943 - `src/stdlib/compression/QuantizationTrialData.v` - score 0 (infrastructure)
+
+**Data of the quantization trial: a network 2-8-3 with weights that are multiples of 1/4096 and 200 labelled inputs**
+
+- **Topic.** Two definitions: trial_net (hidden layer of 8 neurons, output layer of 3) and trial_labelled (200 inputs with coordinates k/64 and the class given by the rule of the task: class 0 if x2 > |x1| - 1/4, otherwise class 1 if x1 < 0, otherwise class 2). The file is written by tools/quantization-trial/gen-trial.cjs; a second run of the script gives the same bytes.
+- **Role.** Step K4 of the plan 'compression with a machine-checked guarantee': the data of the first trial. The network is trained inside the project on a synthetic task (multiclass hinge loss, weight decay); it is not a public model.
+- **Counts.** Qed 0 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith List; stdlib/NeuralNet.v
+- **E/R/R.** _Elements:_ One network; 200 labelled inputs. _Roles:_ trial_net — the network under trial; trial_labelled — the inputs with their classes. _Rules:_ None proved here: the file is data. _P4:_ 
+- **Classical counterpart.** A trained multilayer perceptron and a labelled test set, written as exact rational numbers.
+- **Tags.** compression, quantization, neural-network, trial, data, plan-K4
+- **Notes.** Файл написан сценарием исполнителя; повторяемость и данные проверены аудитором 04.12.2026.
+
+**Lemmas (2):**
+
+| name | kind | role |
+|---|---|---|
+| `trial_net` | Definition | сеть пробы 2–8–3 |
+| `trial_labelled` | Definition | 200 пробных входов с метками |
+
+**Key lemmas (deep):**
+
+
+**Uniqueness - score 0 (infrastructure).** Данные пробы; утверждений нет.
+> _Caveat:_ Сеть обучена с шарнирной функцией потерь и затуханием весов — такой выбор тянет к запасу между выходами и держит нормы малыми, то есть благоприятен для сертификата. Данные сверены аудитором внутри Rocq: метки стоят по правилу задачи, 200 входов различны и не лежат на обучающей сетке, веса кратны 1/4096 (40 из 51 не кратны 1/1024).
+
+---
+
+## #1944 - `src/stdlib/compression/QuantizationTrialResults.v` - score 2 (methods)
+
+**Numbers of the first quantization trial, computed by the kernel: bound, measured deviation, certified inputs and certified boxes at seven steps, 0 axioms**
+
+- **Topic.** For the network 2-8-3 of QuantizationTrialData.v and seven quantization steps from 1/16 to 1/1024 (the same step on both layers): the proved bound B (from 3.05 down to 0.047), the measured largest deviation of the outputs on 200 inputs (from 0.34 down to 0.0032; B is 9 to 16 times larger), the number of inputs with a certificate (96, 110, 192, 197, 198, 198, 199 of 200), of inputs with the same answer (199 or 200 of 200), of boxes with a certificate (102, 120, 194, 210, 212, 212, 212 of 256) and of correct answers (197 of 200 for the original network, 197 or 198 for the quantized ones). A theorem from the general one: at every step the measured deviation is within the bound.
+- **Role.** Step K4 of the plan 'compression with a machine-checked guarantee': the first numbers of the certificate on a trained network. The same numbers are printed by tools/quantization-trial/check-quantization.cjs, which carries a task to the kernel and back.
+- **Counts.** Qed 48 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v; stdlib/compression/AnswerPreservation.v; stdlib/compression/QuantizationTrial.v; stdlib/compression/QuantizationTrialData.v
+- **E/R/R.** _Elements:_ The trial network, seven quantization steps, 200 trial inputs, 256 boxes. _Roles:_ For every step: the bound, the measured deviation, the counts of certified inputs, agreeing inputs, certified boxes and correct answers. _Rules:_ Every number is an equality checked by vm_compute; at every step the measured deviation is within the proved bound. P4: finite data, exact rational arithmetic. _P4:_ 
+- **Classical counterpart.** A table of an empirical evaluation: bound against measured error, certified against empirical agreement. Here every number of the table is an equality checked by the kernel.
+- **Tags.** compression, quantization, neural-network, certificate, trial, results, plan-K4, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 29), числа вычислены ядром; принято 04.12.2026.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `trial_inputs` | Definition | 200 пробных входов |
+| `trial_steps` | Definition | семь шагов квантования от 1/16 до 1/1024 |
+| `trial_points_ok` | Example | входы лежат в коробке и имеют нужную длину |
+| `trial_net_shape` | Example | форма сети: 8 и 3 нейрона |
+| `trial_deviation_within_bound` | Theorem | ★ на каждом шаге измеренное отклонение не превосходит доказанной границы (из общей теоремы) |
+| `trial_correct_original` | Example | исходная сеть: 197 верных ответов из 200 |
+| `trial_bound_16` | Example | шаг 1/16: граница 399253/131072 ≈ 3,05 |
+| `trial_deviation_16` | Example | шаг 1/16: измеренное отклонение ≈ 0,344 |
+| `trial_certified_points_16` | Example | шаг 1/16: сертификат на 96 входах из 200 |
+| `trial_certified_boxes_16` | Example | шаг 1/16: сертификат на 102 коробках из 256 |
+| `trial_bound_64` | Example | шаг 1/64: граница 396949/524288 ≈ 0,757 |
+| `trial_certified_points_64` | Example | шаг 1/64: сертификат на 192 входах из 200 |
+| `trial_certified_boxes_64` | Example | шаг 1/64: сертификат на 194 коробках из 256 |
+| `trial_bound_1024` | Example | шаг 1/1024: граница 396229/8388608 ≈ 0,047 |
+| `trial_certified_points_1024` | Example | шаг 1/1024: сертификат на 199 входах из 200 |
+| `trial_agreeing_points_1024` | Example | шаг 1/1024: ответ совпал на 200 входах из 200 |
+| `trial_certified_boxes_1024` | Example | шаг 1/1024: сертификат на 212 коробках из 256 |
+
+**Key lemmas (deep):**
+
+- **`trial_certified_boxes_64`** - При шаге 1/64 (шесть двоичных знаков после запятой вместо двенадцати) проверщик ручается за 194 коробки из 256, то есть за три четверти площади области входов — для всех входов этих коробок, а не для выборки. Из 62 коробок без сертификата 58 касаются границ между классами по правилу задачи; при шаге 1/1024 без сертификата остаются 44 коробки, и все они касаются этих границ (сверка аудитора 04.12.2026). _(certificate, region, trial)_
+- **`trial_deviation_within_bound`** - Граница по нормам больше измеренного отклонения в 9–16 раз на этой сети: это мера её грубости. Сертификат выдаётся несмотря на грубость, потому что запас между выходами обученной сети велик. _(bound, tightness)_
+
+**Uniqueness - score 2 (methods).** Первые числа сертификата сохранения ответа на обученной сети, каждое — равенство, проверенное ядром: граница, измеренное отклонение, доля входов и доля области с сертификатом при семи шагах квантования.
+> _Caveat:_ Числа описывают одну малую сеть (51 параметр) и одну искусственную задачу; сеть обучена внутри проекта с функцией потерь, благоприятной для сертификата. О больших сетях и о настоящих данных числа не говорят. Шаг квантования один на оба слоя; смешанная точность не пробовалась. Округления при исполнении сети в машине не покрыты. Проверщик исполняется внутри ядра Rocq, отдельной программы ещё нет. Доказательства и числа подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: собственная сборка, все 50 объявлений Closed under the global context, сценарий проверки выдаёт те же числа.
+
+---
+
+## #1945 - `src/stdlib/compression/IrisTrialData.v` - score 0 (infrastructure)
+
+**Data of the second quantization trial: a network 4-8-3 with weights that are multiples of 1/4096 and the 150 rows of the Iris data set, normalized by exact rational formulas**
+
+- **Topic.** Three definitions: iris_net (hidden layer of 8 neurons, output layer of 3), iris_test (the 50 held-out rows: row numbers divisible by 3) and iris_train (the other 100 rows). Every input is the four measurements of a flower, normalized exactly: (k-60)/20, (k-30)/15, (k-40)/30, (2k-25)/25 for a recorded value k/10 cm. The file is written by tools/quantization-trial/gen-iris.cjs from tools/quantization-trial/iris/iris.data; a second run of the script gives the same bytes.
+- **Role.** Second trial of step K4 of the plan 'compression with a machine-checked guarantee' (decision of the author, question 27): the same trial on public data. Source of the data: UCI Machine Learning Repository, Iris, CC BY 4.0. The network is trained inside the project on the 100 training rows (multiclass hinge loss, weight decay); it is not a public model.
+- **Counts.** Qed 0 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith List; stdlib/NeuralNet.v
+- **E/R/R.** _Elements:_ One network; 150 labelled inputs in two parts. _Roles:_ iris_net — the network under trial; iris_test — the held-out rows; iris_train — the training rows. _Rules:_ None proved here: the file is data. _P4:_ 
+- **Classical counterpart.** A trained multilayer perceptron and the Iris data set (R. A. Fisher, 1936), written as exact rational numbers.
+- **Tags.** compression, quantization, neural-network, trial, data, iris, plan-K4
+- **Notes.** Файл написан сценарием исполнителя; повторяемость и совпадение с исходным файлом данных проверены аудитором 04.12.2026.
+
+**Lemmas (3):**
+
+| name | kind | role |
+|---|---|---|
+| `iris_net` | Definition | сеть пробы 4–8–3 |
+| `iris_test` | Definition | 50 отложенных строк с метками |
+| `iris_train` | Definition | 100 обучающих строк с метками |
+
+**Key lemmas (deep):**
+
+
+**Uniqueness - score 0 (infrastructure).** Данные пробы; утверждений нет.
+> _Caveat:_ Настройки обучения те же, что в первой пробе (шарнирная функция потерь, затухание весов) — выбор, благоприятный для сертификата. Данные сверены аудитором 04.12.2026: все 150 записей совпадают с файлом iris.data (контрольная сумма SHA-256 файла записана в задании 30), отложенные строки — каждая третья, по классам 17, 17 и 16 отложенных и 33, 33 и 34 обучающих; все 67 параметров сети кратны 1/4096, 52 из них не кратны 1/1024.
+
+---
+
+## #1946 - `src/stdlib/compression/IrisTrialResults.v` - score 2 (methods)
+
+**Numbers of the second quantization trial (Iris data), computed by the kernel: bound, measured deviation, certified inputs and certified boxes of the measurement tolerance at seven steps, 0 axioms**
+
+- **Topic.** For the network 4-8-3 of IrisTrialData.v and seven quantization steps from 1/16 to 1/1024 (the same step on both layers): the proved bound B (from 2.66 down to 0.041), the measured largest deviation of the outputs on the 150 inputs (from 0.096 down to 0.0034; B is 12 to 28 times larger), the number of inputs with a certificate (15, 34, 106, 145, 148, 148, 149 of 150), of inputs with the same answer (150 of 150 at every step), of boxes of the measurement tolerance with a certificate (8, 26, 83, 135, 138, 141, 143 of 150) and of correct answers on the 50 held-out rows (49 for the original network and for every quantized one; 97 of 100 on the training rows). The box of the measurement tolerance (box_around) is the set of all inputs within 0.05 cm of the recorded measurements: a certificate on it says that both networks give one answer whatever the true size within the precision of the record. Theorems from the general ones: at every step the measured deviation is within the bound; every recorded input lies in its tolerance box.
+- **Role.** Second trial of step K4 of the plan 'compression with a machine-checked guarantee': the certificate on public data, with a box that has a meaning outside the trial (the precision of the record). The same numbers for the step 1/64 are printed by tools/quantization-trial/check-quantization.cjs on tools/quantization-trial/iris/iris-trial.json.
+- **Counts.** Qed 53 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax Lqa Lia PeanoNat ZArith List Bool; stdlib/NeuralNet.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/WeightQuantizationBound.v; stdlib/compression/AnswerPreservation.v; stdlib/compression/QuantizationTrial.v; stdlib/compression/IrisTrialData.v
+- **E/R/R.** _Elements:_ The trial network 4-8-3, seven quantization steps, 150 inputs, 150 boxes of the measurement tolerance. _Roles:_ box_around — the box of all inputs within a tolerance of a recorded input; for every step: the bound, the measured deviation, the counts of certified inputs, agreeing inputs, certified tolerance boxes and correct answers on the held-out rows. _Rules:_ Every number is an equality checked by vm_compute; at every step the measured deviation is within the proved bound; every recorded input lies in its tolerance box. P4: finite data, exact rational arithmetic; the statement about every true size within the tolerance follows from finitely many comparisons. _P4:_ 
+- **Classical counterpart.** A table of an empirical evaluation on a public data set: bound against measured error, certified against empirical agreement, certified robustness to the rounding of the recorded measurements. Here every number of the table is an equality checked by the kernel.
+- **Tags.** compression, quantization, neural-network, certificate, trial, results, iris, public-data, plan-K4, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 30), числа вычислены ядром; принято 04.12.2026.
+
+**Lemmas (61):**
+
+| name | kind | role |
+|---|---|---|
+| `box_around` | Fixpoint | коробка допуска вокруг записанного входа |
+| `iris_R` | Definition | радиус коробки входов: 11/10 |
+| `iris_dim` | Definition | число признаков: 4 |
+| `iris_classes` | Definition | число классов: 3 |
+| `iris_tolerance` | Definition | допуск записи ±0,05 см в нормированных единицах |
+| `iris_inputs` | Definition | 150 входов: отложенные, затем обучающие |
+| `iris_steps` | Definition | семь шагов квантования от 1/16 до 1/1024 |
+| `iris_boxes` | Definition | 150 коробок допуска |
+| `box_around_contains` | Lemma | записанный вход лежит в своей коробке допуска |
+| `iris_test_count` | Example | отложенных строк 50 |
+| `iris_train_count` | Example | обучающих строк 100 |
+| `iris_points_ok` | Example | входы лежат в коробке и имеют нужную длину |
+| `iris_labels_ok` | Example | метки меньше числа классов |
+| `iris_net_shape` | Example | форма сети: 8 и 3 нейрона |
+| `iris_boxes_within` | Example | коробки допуска лежат в коробке входов |
+| `iris_boxes_contain` | Theorem | всякий записанный вход лежит в своей коробке допуска |
+| `iris_deviation_within_bound` | Theorem | ★ при каждом шаге измеренное отклонение не превосходит доказанной границы |
+| `iris_correct_test_original` | Example | исходная сеть: 49 верных ответов на 50 отложенных строках |
+| `iris_correct_train_original` | Example | исходная сеть: 97 верных ответов на 100 обучающих строках |
+| `iris_bound_16` | Example | шаг 1/16: доказанная граница |
+| `iris_deviation_16` | Example | шаг 1/16: измеренное отклонение |
+| `iris_certified_points_16` | Example | шаг 1/16: входов с сертификатом |
+| `iris_agreeing_points_16` | Example | шаг 1/16: входов с совпавшим ответом |
+| `iris_certified_boxes_16` | Example | шаг 1/16: коробок допуска с сертификатом |
+| `iris_correct_test_16` | Example | шаг 1/16: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_32` | Example | шаг 1/32: доказанная граница |
+| `iris_deviation_32` | Example | шаг 1/32: измеренное отклонение |
+| `iris_certified_points_32` | Example | шаг 1/32: входов с сертификатом |
+| `iris_agreeing_points_32` | Example | шаг 1/32: входов с совпавшим ответом |
+| `iris_certified_boxes_32` | Example | шаг 1/32: коробок допуска с сертификатом |
+| `iris_correct_test_32` | Example | шаг 1/32: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_64` | Example | шаг 1/64: доказанная граница |
+| `iris_deviation_64` | Example | шаг 1/64: измеренное отклонение |
+| `iris_certified_points_64` | Example | шаг 1/64: входов с сертификатом |
+| `iris_agreeing_points_64` | Example | шаг 1/64: входов с совпавшим ответом |
+| `iris_certified_boxes_64` | Example | шаг 1/64: коробок допуска с сертификатом |
+| `iris_correct_test_64` | Example | шаг 1/64: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_128` | Example | шаг 1/128: доказанная граница |
+| `iris_deviation_128` | Example | шаг 1/128: измеренное отклонение |
+| `iris_certified_points_128` | Example | шаг 1/128: входов с сертификатом |
+| `iris_agreeing_points_128` | Example | шаг 1/128: входов с совпавшим ответом |
+| `iris_certified_boxes_128` | Example | шаг 1/128: коробок допуска с сертификатом |
+| `iris_correct_test_128` | Example | шаг 1/128: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_256` | Example | шаг 1/256: доказанная граница |
+| `iris_deviation_256` | Example | шаг 1/256: измеренное отклонение |
+| `iris_certified_points_256` | Example | шаг 1/256: входов с сертификатом |
+| `iris_agreeing_points_256` | Example | шаг 1/256: входов с совпавшим ответом |
+| `iris_certified_boxes_256` | Example | шаг 1/256: коробок допуска с сертификатом |
+| `iris_correct_test_256` | Example | шаг 1/256: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_512` | Example | шаг 1/512: доказанная граница |
+| `iris_deviation_512` | Example | шаг 1/512: измеренное отклонение |
+| `iris_certified_points_512` | Example | шаг 1/512: входов с сертификатом |
+| `iris_agreeing_points_512` | Example | шаг 1/512: входов с совпавшим ответом |
+| `iris_certified_boxes_512` | Example | шаг 1/512: коробок допуска с сертификатом |
+| `iris_correct_test_512` | Example | шаг 1/512: верных ответов квантованной сети на отложенных строках |
+| `iris_bound_1024` | Example | шаг 1/1024: доказанная граница |
+| `iris_deviation_1024` | Example | шаг 1/1024: измеренное отклонение |
+| `iris_certified_points_1024` | Example | шаг 1/1024: входов с сертификатом |
+| `iris_agreeing_points_1024` | Example | шаг 1/1024: входов с совпавшим ответом |
+| `iris_certified_boxes_1024` | Example | шаг 1/1024: коробок допуска с сертификатом |
+| `iris_correct_test_1024` | Example | шаг 1/1024: верных ответов квантованной сети на отложенных строках |
+
+**Key lemmas (deep):**
+
+- **`iris_certified_boxes_1024`** - При шаге 1/1024 проверщик ручается за 143 коробки допуска из 150: для этих цветков ответ исходной и квантованной сетей один, каким бы ни был настоящий размер в пределах точности записи. Семь коробок без сертификата — два цветка вида versicolor и пять вида virginica (эти два вида в данных перекрываются), ни одного вида setosa; среди семи — все четыре цветка, на которых исходная сеть отвечает неверно (сверка аудитора 04.12.2026). Сертификат на коробку при каждом из семи шагов влечёт сертификат на её середину — на этих данных проверено счётом, общей теоремой не записано. _(certificate, region, trial, measurement-tolerance)_
+- **`iris_certified_points_64`** - При шаге 1/64 сертификат выдан на 106 входах из 150, при шаге 1/128 — на 145. Ответ совпал на всех 150 входах при каждом шаге: отказ проверщика значит «не удостоверено», а не «ответ меняется». Сертификату нужен запас между выходами больше удвоенной границы (при шаге 1/64 — больше 1,32), а шарнирная функция потерь тянет запас к единице; поэтому при грубых шагах без сертификата остаётся и хорошо отделённый вид setosa (при шаге 1/64 без сертификата на коробку 44 цветка setosa, 10 versicolor и 13 virginica). _(certificate, margin, trial)_
+- **`iris_deviation_within_bound`** - Граница по нормам больше измеренного отклонения в 12–28 раз на этой сети. Измеренное отклонение при шаге 1/1024 (0,00344) немного больше, чем при шаге 1/512 (0,00337): более мелкая сетка не обязана уменьшать отклонение в каждой точке; доказанная граница убывает при каждом измельчении. _(bound, tightness)_
+
+**Uniqueness - score 2 (methods).** Числа сертификата сохранения ответа на общедоступных данных, каждое — равенство, проверенное ядром: граница, измеренное отклонение, доля входов с сертификатом и доля коробок допуска измерения с сертификатом при семи шагах квантования.
+> _Caveat:_ Числа описывают одну малую сеть (67 параметров) и один малый набор (150 строк); разбиение на обучающие и отложенные строки одно, задано заранее (каждая третья строка отложена). Настройки обучения те же, что в первой пробе, и благоприятны для сертификата; по словам исполнителя, на отложенных строках сеть проверена один раз, настройки после этого не менялись (сценарий обучения отложенных строк не читает — проверено аудитором по тексту сценария). Коробка допуска описывает только округление записи до 0,1 см, а не погрешность самого измерения. Шаг квантования один на оба слоя. Округления при исполнении сети в машине не покрыты. Доказательства и числа подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: собственная сборка, все 61 объявление Closed under the global context, 64 формулировки стоят дословно, сценарий проверки выдаёт те же числа.
+
+---
+
+## #1947 - `src/stdlib/compression/FileContainer.v` - score 2 (methods)
+
+**A file of bytes around the proved codecs: the decompressed file equals the original byte for byte, integers return exactly, rationals within the tolerance — for every input, 0 axioms; the formal core of the executable program tosz**
+
+- **Topic.** Bits are packed into bytes (to_bytes, of_bytes), the record gets a self-delimiting length header and a padding to whole bytes (frame, unframe), two leading bits name one of four kinds of content: a file read as 8-bit bytes, a file read as 16-bit signed samples, a series of integers, a series of rationals with a tolerance. One reader decode serves all four writers. Theorems: from_file (to_file s) = Some s; decode (encode_bytes8 p b) = Some (CBytes b) for every list b and every code parameter p; the same for 16-bit samples when the values are bytes and the length is even; decode (encode_ints p d) = Some (CInts d); for eps > 0, decode (encode_rationals p eps d) returns a list within eps of d coordinate by coordinate; every written value is a byte; the length of the file is the record, the header and at most seven bits of padding.
+- **Role.** Step C5 of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.2). The definitions are extracted to OCaml with ExtrOcamlBasic only (numbers stay the inductive nat, positive, Z, Q of the proofs) and built into the programs of tools/tosz: tosz (compresses files; after every compression reads the record back from the disk, runs the extracted decode and compares with the input) and qcheck (the quantization checker of AnswerPreservation.v as a standalone program).
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lqa Lia PeanoNat ZArith List Bool; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/WeightPerturbationBound.v; stdlib/compression/BoundedErrorCodec.v
+- **E/R/R.** _Elements:_ Lists of bits; bytes (natural numbers below 256); files (lists of bytes); four kinds of content. _Roles:_ to_bytes / of_bytes — bits and bytes; frame / unframe — the length of the record and the padding; encode_bytes8, encode_bytes16, encode_ints, encode_rationals — the writers; decode — the one reader. _Rules:_ The reader returns the file byte for byte, the integers exactly, the rationals within the tolerance; every written value is a byte. P4: finite lists; the statements hold for every length. _P4:_ 
+- **Classical counterpart.** A container format around a codec: bit packing into bytes, a length header, padding, a tag of the content kind. Verified compressors with a file-level round-trip theorem exist for lossless codecs (DEFLATE in Coq and Lean).
+- **Tags.** compression, container, file-format, roundtrip, extraction, ocaml, plan-C5, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 31), доказательства исполнителя; принято 04.12.2026.
+
+**Lemmas (47):**
+
+| name | kind | role |
+|---|---|---|
+| `bit` | Definition | бит как число 0 или 1 |
+| `byte_of_bits` | Definition | байт из восьми битов, старший первым |
+| `to_bytes` | Fixpoint | биты — в байты, по восемь |
+| `bits_of_byte` | Definition | восемь битов байта |
+| `of_bytes` | Definition | байты — в биты |
+| `pad8` | Definition | дополнение нулями до целого числа байтов |
+| `frame` | Definition | рамка: длина записи, запись, дополнение |
+| `unframe` | Definition | чтение рамки: длина и ровно столько битов |
+| `to_file` | Definition | список битов — в файл байтов |
+| `from_file` | Definition | файл байтов — в список битов |
+| `sample16` | Definition | 16-битный знаковый отсчёт из двух байтов, младший первым |
+| `samples16` | Fixpoint | файл байтов как ряд 16-битных отсчётов |
+| `bytes16` | Definition | два байта 16-битного отсчёта |
+| `unsamples16` | Definition | ряд отсчётов — в байты |
+| `Content` | Inductive | три вида содержимого: байты, целые, рациональные |
+| `encode_bytes8` | Definition | писатель: файл как ряд байтов |
+| `encode_bytes16` | Definition | писатель: файл как ряд 16-битных отсчётов |
+| `encode_ints` | Definition | писатель: ряд целых |
+| `encode_rationals` | Definition | писатель: ряд рациональных с допуском |
+| `decode` | Definition | единственный читатель: вид содержимого читается из записи |
+| `is_byte` | Definition | число меньше 256 |
+| `bit_le_one` | Lemma | бит не больше единицы |
+| `byte_of_bits_lt` | Lemma | байт из восьми битов меньше 256 |
+| `bits_of_byte_of_bits` | Lemma | восемь битов записанного байта — те же |
+| `list8_ind` | Lemma | индукция по спискам битов по восемь |
+| `to_bytes_short` | Lemma | меньше восьми битов байта не дают |
+| `to_bytes_bytes` | Lemma | всё записанное — байты |
+| `of_bytes_to_bytes` | Theorem | биты, уложенные в байты, читаются обратно (длина кратна восьми) |
+| `to_bytes_length` | Lemma | число байтов — восьмая часть числа битов |
+| `pad8_length` | Lemma | после дополнения длина кратна восьми |
+| `pad8_extra_le` | Lemma | дополнение не длиннее семи битов |
+| `unframe_frame` | Theorem | рамка читается обратно |
+| `from_file_to_file` | Theorem | ★ файл байтов читается обратно в тот же список битов |
+| `to_file_bytes` | Theorem | всякое значение файла — байт |
+| `to_file_length` | Theorem | длина файла: запись, заголовок длины и не больше семи битов дополнения |
+| `bytes16_sample16` | Lemma | пара байтов через знаковый отсчёт возвращается той же |
+| `unsamples16_samples16` | Theorem | файл чётной длины через ряд отсчётов возвращается тем же |
+| `map_to_nat_of_nat` | Lemma | байты через целые возвращаются теми же |
+| `decode_bytes8` | Theorem | ★ распакованный файл побайтно равен исходному (всякий список чисел, всякий параметр) |
+| `decode_bytes16` | Theorem | ★ то же для режима 16-битных отсчётов (байты, чётная длина) |
+| `decode_ints` | Theorem | ★ целые возвращаются в точности |
+| `decode_rationals` | Theorem | ★ рациональные возвращаются в пределах допуска |
+| `encode_ints_injective` | Theorem | разные ряды целых дают разные файлы |
+| `container_example_bytes` | Example | пример: пять байтов |
+| `container_example_16` | Example | пример: четыре 16-битных отсчёта, в том числе крайние |
+| `container_example_rationals` | Example | пример: три рациональных числа при допуске 1/20 |
+| `container_rejects_noise` | Example | пример: посторонние байты читатель отвергает |
+
+**Key lemmas (deep):**
+
+- **`decode_bytes8`** - Сквозное обещание для настоящего файла: какой бы файл ни был записан и какой бы параметр кода ни был выбран, читатель возвращает его побайтно. Посылок нет. Выбор параметра (он влияет только на размер) поэтому можно оставить без доказательства. _(roundtrip, file, lossless)_
+- **`decode_rationals`** - То же для режима с границей: каждое возвращённое число отстоит от исходного не больше чем на допуск; вид содержимого, шаг сетки и длину читатель берёт из записи. _(roundtrip, file, bounded-error)_
+- **`from_file_to_file`** - Рамка: длина записи стоит в заголовке (len_code), дополнение до целого байта — в хвосте; читатель берёт ровно столько битов, сколько записано. Обратное не утверждается: о записи, испорченной после записи, теоремы не говорят. Проверка аудитора: порча одного бита в 60 местах записи из 5000 целых — 4 отказа, 38 чтений без сообщения с изменёнными числами, 18 чтений с исходными числами; контрольной суммы в записи нет. _(frame, integrity-horizon)_
+
+**Uniqueness - score 2 (methods).** Сквозные теоремы о файле байтов для четырёх видов содержимого с одним читателем и исполняемая программа, собранная из извлечённых определений без перевода чисел в машинные; после каждого сжатия программа сама распаковывает запись доказанным читателем и сравнивает с исходным.
+> _Caveat:_ Устройство контейнера обычное (укладка битов, заголовок длины, дополнение, метка вида). Доказанные компрессоры без потерь с теоремой о файле известны (DEFLATE в Coq и Lean). Не доказаны: чтение и запись файлов, перевод байтов и чисел OCaml в структуры доказательств, разбор и печать десятичной записи, выбор параметра, компилятор OCaml и перевод ExtrOcamlBasic; для данного файла эту часть закрывает проверка распаковкой. Запись не защищена от порчи (нет контрольной суммы). Натуральные числа в извлечённом коде унарные: программа медленнее gzip, bzip2 и xz на каждом файле пробы (131072 отсчёта размаха около 30000 — 11–13 с сжатия). По размеру на пробе запись меньше, чем у gzip -9, bzip2 -9, xz -9, в 23 прогонах из 29 (плавные ряды), больше — в 6, в том числе на тексте (запись больше исходного файла). Доказательства и программы подготовлены исполнителем (Opus 5.5); приёмка аудитора 04.12.2026: 40 формулировок дословно, собственная сборка, все объявления Closed under the global context, повторное извлечение дало тот же текст побайтно, программы собраны заново и проверены на своих файлах.
+
+---
+
+## #2147 - `src/stdlib/CrossEntropyDyadic.v` - score 1 (exposition)
+
+**Exact Rational Entropy, Cross-Entropy, and KL Sums on Dyadic Exponent Lists**
+
+- **Topic.** Defines dyadic probability pdyad k := (1/2)^k, bit surprisal nll k := k, and finite Q-sums H_dyad, CE_dyad, and KL_dyad over nat lists. Checks concrete values by vm_compute and combines them with unboundedness of nat and DyadicBits.log2_3_irrational in cross_entropy_boundary.
+- **Role.** Self-contained stdlib exposition file extending DyadicBits.v to toy dyadic KL/cross-entropy examples.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qpower, Lists.List, micromega.Lia; ToS: stdlib.DyadicBits
+- **E/R/R.** _Elements:_ Bit exponents k : nat, dyadic rationals 2^(-k), and finite exponent lists. _Roles:_ Exact rational sums H_dyad / CE_dyad / KL_dyad on dyadic lists versus irrational log2(3) as role-limit. _Rules:_ Dyadic surprisal -log2(2^(-k)) equals integer k in Q; uniform trit entropy requires 2^a = 3^b, impossible for b >= 1. _P4:_ Replaces extended-real KL = +infinity with unbounded integer surprisals k > B and finite dyadic sums.
+- **Classical counterpart.** Shannon entropy, cross-entropy, and KL divergence on [0, +infinity]; here finite rational sums over dyadic exponent lists p_i = 2^(-k_i).
+- **Tags.** stdlib, information-theory, dyadic-probabilities, exposition, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (17):**
+
+| name | kind | role |
+|---|---|---|
+| `pdyad` | Definition | диадическая вероятность (1/2)^k при суражизале k бит |
+| `pdyad_zero` | Lemma | равенство pdyad 0 == 1 |
+| `pdyad_half` | Lemma | равенство pdyad 1 == 1/2 |
+| `nll` | Definition | суражизал диадического события 2^(-k) как рациональное число k |
+| `nll_dyadic_integer` | Lemma | проверка равенства nll 3 == 3 |
+| `H_dyad` | Fixpoint | конечная сумма Σ 2^(-k_i) * k_i по списку показателей |
+| `CE_dyad` | Fixpoint | конечная сумма кросс-энтропии Σ 2^(-p_i) * q_i по двум спискам |
+| `KL_dyad` | Definition | разность CE_dyad ps qs и H_dyad ps |
+| `H_fair_coin` | Lemma | равенство единице энтропии честной монеты [1; 1] |
+| `H_half_quarter_quarter` | Lemma | равенство 3/2 энтропии распределения (1/2, 1/4, 1/4) |
+| `CE_dyadic_exact` | Lemma | вычисление CE_dyad [1; 1] [1; 2] == 3/2 |
+| `KL_self_zero` | Lemma | равенство нулю KL_dyad [1; 1] [1; 1] |
+| `KL_dyadic_exact` | Lemma | вычисление KL_dyad [1; 1] [1; 2] == 1/2 |
+| `surprisal_unbounded` | Lemma | неограниченность натурального ряда: для каждого B есть k > B |
+| `nll_exceeds_integer_bounds` | Lemma | превышение величиной nll k любой целой границы B в Q |
+| `trit_entropy_role_limit` | Theorem | переэкспорт неразрешимости 2^a = 3^b при b >= 1 из DyadicBits |
+| `cross_entropy_boundary` | Theorem | конъюнкция двух значений KL_dyad, неограниченности nat и иррациональности log2(3) |
+
+**Key lemmas (deep):**
+
+- **`KL_dyadic_exact`** - Без внешних посылок вычислением vm_compute проверяет равенство KL_dyad [1; 1]%nat [1; 2]%nat == 1 # 2 над Q. _(dyadic-probabilities, kl-divergence, 0-axioms)_
+- **`trit_entropy_role_limit`** - Без дополнительных посылок доказывает ~ (exists a b : nat, 1 <= b /\ 2^a = 3^b) прямой ссылкой на DyadicBits.log2_3_irrational. _(irrationality, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Иллюстрация точной рациональности энтропийных сумм на диадических вероятностях 2^(-k) в контрасте с иррациональностью log2(3).
+> _Caveat:_ Функции H_dyad, CE_dyad, KL_dyad не проверяют нормировку Σ 2^(-k_i) = 1 (в KL_dyadic_exact список [1; 2] имеет сумму весов 3/4, а не 1), общее неравенство Гиббса KL >= 0 не доказано, а surprisal_unbounded — тривиальное exists (S B).
+
+---
+
+## #2148 - `src/stdlib/CrystallographicOrders.v` - score 3 (new-framing)
+
+**Exact Classification of Finite Orders of Integer 2x2 Matrices as {1, 2, 3, 4, 6}**
+
+- **Topic.** Proves over Q that any trace x with tau_n(x) == 2 lies in {-2, -1, 0, 1, 2} (eliminating the fraction/bound premises of CrystallographicRestriction.v) with first-return orders {1, 2, 3, 4, 6}, while order 5 lives in Q[sqrt 5]. Formalizes 2x2 integer matrices M2Z, proves Cayley-Hamilton, bridges M_tr(A^k) with cheb and tau, handles unipotent shears and det = -1 reflections, and proves integer_matrix_orders_exactly : (exists A : M2Z, M_order A n) <-> n in {1, 2, 3, 4, 6}.
+- **Role.** Synthesizes CrystallographicRestriction.v, CrystallographicTrace.v, and ConstructiblePolygons.v into a complete, premise-free classification of finite-order matrices in GL_2(Z).
+- **Counts.** Qed 49 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, ZArith, Lia, Lqa, Compare_dec, Qcanon; ToS: stdlib.CrystallographicRestriction, stdlib.CrystallographicTrace, stdlib.ConstructiblePolygons
+- **E/R/R.** _Elements:_ Integer 2x2 matrices M2Z, rational traces x : Q, golden element g5 in Q[sqrt 5], and witness matrices M_id, R2, R3, R4, R6. _Roles:_ First-return order M_order / trace_order, trace M_tr as order invariant, det +-1 as Z-invertibility, and non-returning shears. _Rules:_ Cayley-Hamilton drives power traces; det = 1 with finite order forces tr A in {-2..2} fixing n in {1,2,3,4,6}, while det = -1 forces tr A = 0 and n = 2. _P4:_ Classifies finite return steps of 4-integer matrices without infinite lattice objects or transcendental cosine functions.
+- **Classical counterpart.** 2D crystallographic restriction classifying finite-order elements of GL_2(Z) into {1, 2, 3, 4, 6}; here proved purely algebraically without trigonometry or R.
+- **Tags.** stdlib, crystallographic-restriction, integer-matrices, gl2z, cayley-hamilton, 0-axioms
+- **Notes.** Фактический счёт: 49 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 63 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (63):**
+
+| name | kind | role |
+|---|---|---|
+| `tau_compat` | Lemma | морфизм последовательности tau по рациональному равенству Qeq |
+| `tau_grow` | Lemma | строгий рост последовательности tau x k выше 2 при x > 2 |
+| `tsgn` | Definition | знаковая последовательность (-1)^k в Q |
+| `tsgn_S` | Lemma | смена знака tsgn при переходе к S k |
+| `tsgn_cases` | Lemma | дизъюнкция значений +1 и -1 для tsgn k |
+| `tau_neg` | Lemma | связь tau (-x) k со знакопеременной формулой tsgn k * tau x k |
+| `tau_closing_bound` | Lemma | вывод границ -2 <= x <= 2 из возврата tau x n == 2 при n >= 1 |
+| `closing_trace_values` | Theorem | классификация рациональных следов с возвратом к 2 списком {-2,-1,0,1,2} |
+| `trace_order` | Definition | наименьший положительный номер возврата последовательности tau к 2 |
+| `trace_order_compat` | Lemma | инвариантность trace_order относительно Qeq |
+| `trace_order_only` | Theorem | принадлежность любого рационального порядка следа списку {1,2,3,4,6} |
+| `trace_order_realized` | Theorem | достижимость порядков следа 1, 2, 3, 4, 6 на целых следах |
+| `trace_orders_exactly` | Theorem | критерий реализуемости n как порядка рационального следа |
+| `no_trace_order_5` | Corollary | несуществование рационального следа порядка 5 |
+| `closing_is_not_order` | Lemma | кратные возвраты tau к 2, не совпадающие с минимальным порядком |
+| `tau_sqrt5` | Fixpoint | последовательность следов Чебышёва над полем Q[sqrt 5] |
+| `golden_trace_order_5` | Theorem | точный порядок следа 5 у величины (sqrt 5 - 1)/2 в Q[sqrt 5] |
+| `M2Z` | Record | структура целочисленной матрицы 2x2 из четырёх чисел Z |
+| `M_id` | Definition | единичная целочисленная матрица 2x2 |
+| `M_mul` | Definition | умножение целочисленных матриц 2x2 |
+| `M_pow` | Fixpoint | натуральная степень целочисленной матрицы 2x2 |
+| `M_tr` | Definition | след целочисленной матрицы 2x2 |
+| `M_det` | Definition | определитель целочисленной матрицы 2x2 |
+| `M_mul_id_r` | Lemma | правая единичность M_id при умножении матриц |
+| `M_mul_id_l` | Lemma | левая единичность M_id при умножении матриц |
+| `M_mul_assoc` | Lemma | ассоциативность умножения матриц M2Z |
+| `M_det_mul` | Lemma | мультипликативность определителя M_det |
+| `M_pow_add` | Lemma | сложение показателей степени матрицы M_pow A (n + m) |
+| `M_pow_sq` | Lemma | тождество (A^2)^n = A^(n + n) для матриц M2Z |
+| `cayley_hamilton_left` | Lemma | тождество Кэли–Гамильтона в форме A * (A * P) |
+| `cayley_hamilton` | Theorem | тождество Кэли–Гамильтона A^2 = (tr A) A - (det A) I |
+| `tr_pow_rec` | Lemma | линейная рекуррента следов последовательных степеней матрицы |
+| `tr_pow_cheb` | Theorem | совпадение следа A^k при det A = 1 с последовательностью cheb |
+| `sl2z_finite_order_trace` | Theorem | оценка -2 <= M_tr A <= 2 для матрицы конечного порядка с det = 1 |
+| `M_pow3` | Lemma | выражение куба матрицы A^3 через след и определитель |
+| `M_pow4` | Lemma | выражение четвёртой степени A^4 через след и определитель |
+| `M_pow6_sq` | Lemma | представление шестой степени A^6 как квадрата A^3 |
+| `unip_pow` | Lemma | формула k A - (k - 1) I для степеней матрицы со следом 2 и det = 1 |
+| `unip_finite_order_id` | Lemma | равенство A = I для матрицы конечного порядка со следом 2 и det = 1 |
+| `nunip_pow` | Lemma | знакопеременная линейная формула степеней при следе -2 и det = 1 |
+| `nunip_finite_order` | Lemma | равенство A = -I для матрицы конечного порядка со следом -2 и det = 1 |
+| `M_order` | Definition | точный мультипликативный порядок матрицы как первый n >= 1 с A^n = I |
+| `sl2z_order_trace` | Theorem | таблица соответствия между следом и порядком для элементов SL_2(Z) |
+| `sl2z_order` | Theorem | ограничение конечных порядков в SL_2(Z) списком {1,2,3,4,6} |
+| `R2` | Definition | матрица центральной инверсии -I порядка 2 |
+| `R3` | Definition | целочисленная матрица порядка 3 со следом -1 |
+| `R4` | Definition | целочисленная матрица порядка 4 со следом 0 |
+| `R6` | Definition | целочисленная матрица порядка 6 со следом 1 |
+| `sl2z_orders_realized` | Theorem | проверка det = 1 и порядков 1, 2, 3, 4, 6 на матрицах-свидетелях |
+| `sl2z_orders_exactly` | Theorem | критерий реализуемости n как порядка матрицы с определителем 1 |
+| `finite_order_det` | Lemma | равенство определителя +1 или -1 у любой матрицы конечного порядка |
+| `M_tr_square` | Lemma | формула следа квадрата tr(A^2) = (tr A)^2 - 2 det A |
+| `det_minus_one_finite_order` | Theorem | равенство tr A = 0 и A^2 = I при det A = -1 и конечном порядке |
+| `integer_matrix_order` | Theorem | принадлежность порядка любой целочисленной матрицы 2x2 списку {1,2,3,4,6} |
+| `det_minus_one_order` | Theorem | равенство порядка двойке и следа нулю при det A = -1 |
+| `reflection_order_2` | Example | проверка det = -1 и порядка 2 для матрицы отражения diag(1, -1) |
+| `integer_matrix_orders_exactly` | Theorem | точный критерий: порядок матрицы из M2Z равен n тогда и только тогда, когда n из {1,2,3,4,6} |
+| `no_integer_matrix_of_order_5` | Corollary | отсутствие целочисленных матриц 2x2 порядка 5 |
+| `no_integer_matrix_of_order_ge_7` | Corollary | отсутствие целочисленных матриц 2x2 любого конечного порядка n >= 7 |
+| `tau_inject_cheb` | Lemma | совпадение tau (inject_Z t) k и вложения cheb t k |
+| `tau_is_trace_of_power` | Theorem | равенство tau от следа матрицы из SL_2(Z) следу её k-й степени |
+| `sl2z_order_is_trace_order` | Theorem | совпадение матричного порядка и порядка следа при det A = 1 |
+| `crystallographic_orders_synthesis` | Theorem | сводная конъюнкция классификации порядков в GL_2(Z), таблицы следов и моста с tau |
+
+**Key lemmas (deep):**
+
+- **`closing_trace_values`** - Для любого x : Q из одной посылки (exists n, 1 <= n /\ tau x n == 2) выводит x in {-2, -1, 0, 1, 2}, снимая посылки о несократимой дроби и границах из CrystallographicRestriction.v через Qred и tau_closing_bound. _(chebyshev-trace, premise-elimination, 0-axioms)_
+- **`golden_trace_order_5`** - В расширении Q[sqrt 5] из ConstructiblePolygons.v доказывает tau_sqrt5 g5 5 = (2, 0) и отсутствие возврата при 1 <= k < 5 для g5 = (sqrt 5 - 1)/2. _(fivefold-symmetry, quadratic-field, 0-axioms)_
+- **`sl2z_order_trace`** - При M_det A = 1 и M_order A n доказывает точное разбиение на пять пар (M_tr A, n) из {(2,1), (-2,2), (-1,3), (0,4), (1,6)}, отсекая неединичные унипотентные матрицы. _(sl2z, cayley-hamilton, 0-axioms)_
+- **`integer_matrix_orders_exactly`** - Для любого n без посылок об определителе или следе доказывает (exists A : M2Z, M_order A n) <-> n in {1, 2, 3, 4, 6}. _(crystallographic-restriction, gl2z, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Замкнутый без-аксиомный синтез двумерного кристаллографического ограничения для произвольных целочисленных матриц 2x2 без тригонометрии и R, формально соединяющий CrystallographicRestriction.v, CrystallographicTrace.v и ConstructiblePolygons.v.
+> _Caveat:_ Геометрия плоских решёток в R^2, переход от симметрии решётки к целочисленной матрице в базисе, формула 2 cos(2 pi / n) и случай матриц 3x3 не формализованы.
+
+---
+
+## #2149 - `src/stdlib/ExpectationProcess.v` - score 1 (exposition)
+
+**Discrete Rational Weighted Sums versus Right-Riemann Sums of x on [0, 1]**
+
+- **Topic.** Defines rational list sum Qsum and weighted pair sum Eexp, proving scalar linearity, constant factorization, and concrete examples. Contrasts discrete sums with right-Riemann sums rsum n := tri n / n^2 of f(x) = x on [0, 1], proving 2 * tri n = n * (n + 1), strict overshoot n^2 < 2 * tri n for n >= 1, and grid unboundedness.
+- **Role.** Standalone stdlib exposition file contrasting finite discrete sums with Riemann-sum stages over Q.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lists.List, micromega.Lia
+- **E/R/R.** _Elements:_ Finite lists of rational pairs d : list (Q * Q) and grid sizes n : nat. _Roles:_ Discrete weighted sum Eexp as exact Element value versus integral 1/2 approached from above by rsum n. _Rules:_ Eexp scales linearly; right-Riemann sum of x on n intervals equals tri(n)/n^2 and strictly exceeds 1/2. _P4:_ Finite sums and Riemann grids are exact rationals, whereas completed continuum integrals are role-limits.
+- **Classical counterpart.** Discrete expectation sum p_i f_i versus integral_0^1 x dx = 1/2; here finite Q-weighted lists versus right-Riemann sums tri(n)/n^2.
+- **Tags.** stdlib, expectation, riemann-sum, exposition, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `Qsum` | Fixpoint | сумма списка рациональных чисел |
+| `Eexp` | Fixpoint | взвешенная сумма Σ p * v по списку рациональных пар |
+| `Eexp_concrete` | Lemma | проверка равенства 7/4 на трёхточечном списке |
+| `Eexp_scale` | Lemma | линейность Eexp при умножении значений на константу c |
+| `Eexp_const` | Lemma | вынесение константы c в виде c * Qsum ps |
+| `mc_stage_exact` | Lemma | вычисление суммы трёх рациональных чисел 3/2 |
+| `tri` | Fixpoint | рекурсивное вычисление n-го треугольного числа |
+| `tri_closed` | Lemma | тождество 2 * tri n = n * (n + 1) |
+| `rsum` | Definition | правая риманова сумма tri n / n^2 функции x на [0, 1] |
+| `rsum_2` | Lemma | равенство rsum 2 == 3/4 |
+| `riemann_exceeds_integral` | Lemma | неравенство n^2 < 2 * tri n при n >= 1 (превышение интеграла 1/2) |
+| `grid_unbounded` | Lemma | неограниченность размера сетки: для любого B есть n > B |
+| `expectation_boundary` | Theorem | сводная конъюнкция свойств Eexp, riemann_exceeds_integral и grid_unbounded |
+
+**Key lemmas (deep):**
+
+- **`Eexp_scale`** - Для любых c : Q и списка пар d : list (Q * Q) без условий нормировки индукцией по списку доказывает Eexp (map (fun pv => (fst pv, c * snd pv)) d) == c * Eexp d. _(discrete-expectation, linearity, 0-axioms)_
+- **`riemann_exceeds_integral`** - При условии 1 <= n выводит из 2 * tri n = n * (n + 1) строгое неравенство (n * n < 2 * tri n)%nat, означающее rsum n > 1/2. _(riemann-sum, triangular-numbers, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Элементарная иллюстрация разницы между конечной взвешенной суммой над Q и правой римановой суммой функции x на [0, 1].
+> _Caveat:_ Eexp не требует p_i >= 0 и Σ p_i = 1, mc_stage_exact не делит сумму на объём выборки, интегральная часть ограничена одной функцией f(x) = x, а grid_unbounded сводится к exists (S B).
+
+---
+
+## #2150 - `src/stdlib/WidthProcessKernel.v` - score 1 (exposition)
+
+**Monomial Gram Partial Sums over Q as a Toy Finite-Width Kernel Process**
+
+- **Topic.** Defines rational power rpow, geometric partial sum ksum, and monomial Gram sum Theta x y n := sum_{i < n} (x * y)^i over Q. Proves (1 - r) * ksum r n == 1 - r^n, strict growth in n when x * y > 0, strict bound Theta x y n * (1 - x * y) < 1 for 0 < x * y < 1, and width unboundedness.
+- **Role.** Standalone stdlib exposition file giving a geometric-series toy model for the width-as-process discussion.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, micromega.Lia, Lqa
+- **E/R/R.** _Elements:_ Rational inputs x, y : Q, finite width n : nat, and powers rpow (x * y) i. _Roles:_ Finite Gram sum Theta x y n as exact rational stage versus unattained limit 1 / (1 - x * y). _Rules:_ Incrementing n adds (x * y)^n > 0 when x * y > 0, and (1 - r) * ksum r n == 1 - r^n. _P4:_ Every finite width n gives an exact Q value strictly below the infinite geometric limit on (0, 1).
+- **Classical counterpart.** Infinite-width NTK/NNGP kernel limit; here a toy 1D monomial Gram partial sum sum_{i < n} (x y)^i approaching 1 / (1 - x y).
+- **Tags.** stdlib, geometric-series, gram-kernel, exposition, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `rpow` | Fixpoint | натуральная степень r^n рационального числа |
+| `rpow_pos` | Lemma | строгая положительность rpow r n при r > 0 |
+| `ksum` | Fixpoint | частичная геометрическая сумма первых n степеней r |
+| `Theta` | Definition | мономиальная сумма Грама ширины n от произведения x * y |
+| `Theta_zero_width` | Lemma | равенство нулю ядра Theta при нулевой ширине |
+| `Theta_finite_exact` | Lemma | равенство Theta (1#2) (1#2) 3 == 21/16 |
+| `Theta_finite_exact2` | Lemma | равенство Theta (1#3) (1#3) 2 == 10/9 |
+| `ksum_geom` | Lemma | телескопическое тождество (1 - r) * ksum r n == 1 - rpow r n |
+| `Theta_grows` | Lemma | строгий рост Theta x y n < Theta x y (S n) при x * y > 0 |
+| `infinite_width_never_reached` | Lemma | неравенство Theta x y n * (1 - x * y) < 1 при 0 < x * y < 1 |
+| `width_unbounded` | Lemma | неограниченность ширины: для всякого B существует n > B |
+| `width_kernel_boundary` | Theorem | сводная конъюнкция примера Theta, строгого роста, верхней оценки и неограниченности n |
+
+**Key lemmas (deep):**
+
+- **`ksum_geom`** - Для любых r : Q и n : nat без доп. посылок индукцией по n доказывает тождество (1 - r) * ksum r n == 1 - rpow r n. _(geometric-series, 0-axioms)_
+- **`infinite_width_never_reached`** - При условиях 0 < x * y и x * y < 1 для любого n выводит из ksum_geom и rpow_pos строгое неравенство Theta x y n * (1 - x * y) < 1. _(geometric-bound, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Самодостаточная демонстрация на геометрической сумме Σ_{i<n} (xy)^i строгого роста и недостижимости предела 1/(1 - xy) при конечной ширине n.
+> _Caveat:_ Несмотря на отсылки к NTK/NNGP в заголовке, нейронные сети, случайные веса, нелинейные активации и якобианы не формализованы: доказана только арифметика геометрической прогрессии и exists (S B) в width_unbounded.
+
+---
+
+## #2151 - `src/stdlib/compression/KraftInequality.v` - score 1 (exposition)
+
+**Kraft's inequality in natural numbers: for a prefix-free list of words not longer than N the sum of 2^(N - length) is at most 2^N; every code read by a decoder that returns the rest of the string is prefix-free, 0 axioms**
+
+- **Topic.** A word is a list of bits. prefix_free: no word of the list is a beginning of another one. kraft_sum N cs is the sum of 2^(N - length c): the classical sum of 2^(-length) multiplied by 2^N, so no fractions and no logarithms are needed. kraft_inequality: prefix_free cs and all lengths at most N give kraft_sum N cs <= 2^N (induction on N, the list is split by the first bit). decodable_prefix_free: if dec1 (enc a ++ rest) = Some (a, rest) for all a and rest, the codewords of pairwise different symbols form a prefix-free list. kraft_decodable: the inequality for such a code.
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). First of the four files: the inequality that the limit of CompressionLimit.v rests on. The premise of decodable_prefix_free is exactly the form of the roundtrip theorems of PrefixCodeRoundtrip.v, so the proved Rice code falls under it.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List Lia PeanoNat Bool
+- **E/R/R.** _Elements:_ Words (finite lists of bits); finite lists of words. _Roles:_ is_prefix — one word begins another; prefix_free — the property of the list; kraft_sum — the integer measure of the list. _Rules:_ The measure of a prefix-free list does not exceed 2^N. P4: finite lists, natural numbers only; the statement holds for every N. _P4:_ 
+- **Classical counterpart.** Kraft's inequality for prefix codes (L. G. Kraft, 1949): the sum of 2^(-length) over the codewords is at most 1.
+- **Tags.** compression, kraft, prefix-code, limit, plan-door3, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `is_prefix` | Definition | слово u — начало слова v |
+| `prefix_free` | Fixpoint | беспрефиксный список слов: ни одно слово не начало другого |
+| `kraft_sum` | Definition | сумма Крафта в целых числах: сумма 2^(N − длина) по словам |
+| `tails` | Fixpoint | хвосты слов, начинающихся с данного бита |
+| `in_tails` | Lemma | хвост лежит в списке хвостов тогда и только тогда, когда слово с этим битом лежит в списке |
+| `is_prefix_cons` | Lemma | начало сохраняется при добавлении общего первого бита |
+| `prefix_free_tails` | Lemma | хвосты беспрефиксного списка беспрефиксны |
+| `kraft_sum_cons` | Lemma | сумма Крафта списка с добавленным словом |
+| `kraft_sum_split` | Lemma | сумма Крафта разбивается по первому биту |
+| `prefix_free_nil` | Lemma | пустое слово в беспрефиксном списке стоит одно |
+| `kraft_inequality` | Theorem | ★ неравенство Крафта в целых числах: сумма 2^(N − длина) не больше 2^N |
+| `decodable_prefix_free` | Theorem | ★ код, читаемый декодером с остатком строки, беспрефиксен на разных символах |
+| `kraft_decodable` | Theorem | ★ неравенство Крафта для всякого читаемого кода |
+
+**Key lemmas (deep):**
+
+- **`kraft_inequality`** - Запись неравенства Крафта без дробей: обе части умножены на 2^N. Индукция по N; список делится по первому биту (tails), пустое слово в беспрефиксном списке может стоять только в одиночку (prefix_free_nil). _(kraft, prefix-code, integer-form)_
+- **`decodable_prefix_free`** - Связь с доказанными кодеками: посылка — теорема о чтении с остатком строки, в том виде, в каком она доказана для кода Райса. Беспрефиксность поэтому не предполагается отдельно, а выводится. _(decoder, prefix-code)_
+
+**Uniqueness - score 1 (exposition).** Неравенство Крафта в целых числах и вывод беспрефиксности из теоремы о чтении с остатком строки.
+> _Caveat:_ Неравенство Крафта (Крафт, 1949; Макмиллан, 1956) и теоремы Шеннона о кодировании источника (1948) классические; машинные формализации теорем Шеннона в других системах известны. Обратное утверждение (беспрефиксный код с заданными длинами существует) и неравенство Макмиллана для всякого однозначно читаемого кода не доказаны. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+---
+
+## #2152 - `src/stdlib/compression/CompressionLimit.v` - score 2 (methods)
+
+**The limit of a symbol code in integers, without logarithms: n^n <= 2^L * prod n_a^(n_a) for every decodable code that writes a series value by value; the proved Rice code and the whole record of compress do not go below it, 0 axioms**
+
+- **Topic.** For a series l of n values, where the value a occurs n_a times, type_weight l is the product of n_a^(n_a) over the different values. symbol_code_limit: if a code enc is read by a decoder that returns the rest of the string, then n^n <= 2^(length of the record) * type_weight l. Taking logarithms this is L >= n*H, the entropy bound; here it is one inequality between natural numbers. The proof: Kraft (KraftInequality.v), an integer Gibbs inequality (gibbs_integer), which rests on an integer inequality between the arithmetic and the geometric mean (am_gm_nat). limit_bits l is the least L with this inequality, computed in Z (limit_bits_spec). limit_attained_dyadic: for frequencies with n_a * 2^l = n the bound is an equality. rice_payload_limit: for every parameter p the Rice record of a list is at least limit_bits of that list. compress_limit: the whole record of compress p d is at least limit_bits of the Haar coefficients of d.
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). The main file of the step: it gives the number against which the size of a record is measured (tools/tosz/limit.cjs, table in the plan). The bound concerns codes that write one codeword per value; it says nothing about codes that use the order of the values or a transform.
+- **Counts.** Qed 33 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool Arith; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/KraftInequality.v
+- **E/R/R.** _Elements:_ A finite series of values; its different values with their frequencies; the record of the series (a list of bits). _Roles:_ type_weight — the weight of the type of the series (frequencies only, the order is forgotten); limit_bits — the least length allowed by the inequality; enc, dec1 — the code under the bound. _Rules:_ n^n <= 2^L * type_weight for every decodable symbol code; equality for dyadic frequencies. P4: the bound is an inequality between natural numbers for a given finite series; entropy as a real number is not introduced. _P4:_ 
+- **Classical counterpart.** The converse part of Shannon's source coding theorem for symbol codes: the expected length of a uniquely decodable code is at least the entropy; n*H(empirical distribution) as the lower bound for the length of a symbol-by-symbol record of a series.
+- **Tags.** compression, entropy-bound, kraft, gibbs, am-gm, rice, limit, plan-door3, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (37):**
+
+| name | kind | role |
+|---|---|---|
+| `prod_list` | Definition | произведение списка натуральных чисел |
+| `prod_list_cons` | Lemma | произведение списка с добавленным числом |
+| `prod_list_app` | Lemma | произведение сцепления списков |
+| `prod_list_repeat` | Lemma | произведение m одинаковых чисел — степень |
+| `list_sum_repeat` | Lemma | сумма m одинаковых чисел |
+| `pow_self_pos` | Lemma | n^n положительно |
+| `two_squares` | Lemma | 2cd не больше c² + d² |
+| `am_gm_two` | Lemma | неравенство о среднем для двух чисел с весами 1 и n |
+| `am_gm_step` | Lemma | шаг индукции неравенства о среднем |
+| `am_gm_nat` | Theorem | ★ среднее арифметическое не меньше среднего геометрического, в целых: k^k · ∏x ≤ (Σx)^k |
+| `gibbs_two` | Lemma | целочисленное неравенство Гиббса для двух слагаемых |
+| `gibbs_integer` | Theorem | ★ целочисленное неравенство Гиббса для списка пар (частота, вес) |
+| `prod_pow2` | Lemma | произведение степеней двойки — степень двойки с суммой показателей |
+| `sum_split_lengths` | Lemma | сумма длин и сумма дополнений до N дают N·n |
+| `kraft_code_limit` | Theorem | ★ из неравенства Крафта: n^n ≤ 2^L · ∏ n_a^(n_a), где L — сумма частота × длина |
+| `limit_attained_dyadic` | Theorem | ★ при частотах вида n_a · 2^l = n граница достигается равенством |
+| `list_sum_map_add` | Lemma | сумма поточечной суммы |
+| `list_sum_map_zero` | Lemma | сумма нулей |
+| `sum_indicator` | Lemma | сумма с индикатором одной точки |
+| `sum_count_occ` | Lemma | сумма по разным значениям с частотами равна сумме по ряду |
+| `length_flat_map_sum` | Lemma | длина записи ряда — сумма длин слов |
+| `length_enc_le` | Lemma | длина слова не больше длины всей записи |
+| `list_sum_ones` | Lemma | сумма единиц — длина |
+| `type_weight` | Definition | вес типа ряда: произведение n_a^(n_a) по разным значениям |
+| `symbol_code_limit` | Theorem | ★ предел знакового кода: n^n ≤ 2^(длина записи) · вес типа — для всякого читаемого кода «значение за значением» |
+| `type_weight_Z` | Definition | вес типа ряда целых, в Z (для вычисления ядром) |
+| `limit_bits` | Definition | предел в битах: наименьшее L с n^n ≤ 2^L · вес типа |
+| `type_weight_Z_spec` | Theorem | вес в Z равен весу в nat |
+| `type_weight_Z_pos` | Lemma | вес типа положителен |
+| `pow_self_pos_Z` | Lemma | n^n положительно в Z |
+| `limit_bits_spec` | Theorem | ★ limit_bits — в точности наименьшее L, при котором выполнено неравенство предела |
+| `symbol_code_limit_bits` | Theorem | ★ запись ряда целых читаемым знаковым кодом не короче limit_bits |
+| `rice_payload_limit` | Theorem | ★ код Райса доказанного кодека при любом параметре не короче предела ряда, который он пишет |
+| `compress_limit` | Theorem | ★ вся запись compress не короче предела своих коэффициентов Хаара |
+| `limit_bits_small` | Example | пример: предел ряда из восьми значений — 14 бит |
+| `limit_bits_const` | Example | пример: предел постоянного ряда — 0 |
+| `limit_bits_empty` | Example | пример: предел пустого ряда — 0 |
+
+**Key lemmas (deep):**
+
+- **`symbol_code_limit`** - Предел без логарифмов и вещественных чисел: n^n ≤ 2^L · ∏ n_a^(n_a). После логарифмирования это L ≥ n·H; здесь энтропия как число не вводится, остаётся одно неравенство между натуральными числами. Посылка — чтение с остатком строки; беспрефиксность выводится (decodable_prefix_free). _(entropy-bound, integer-form, symbol-code)_
+- **`gibbs_integer`** - Целочисленное неравенство Гиббса: n^n · ∏ w^c ≤ (Σw)^n · ∏ c^c. Выводится из неравенства о средних am_gm_nat, которое доказано индукцией в целых числах (am_gm_two, am_gm_step). _(gibbs, am-gm, integer-form)_
+- **`limit_bits_spec`** - limit_bits — не оценка, а в точности наименьшее L, при котором неравенство предела выполнено: (limit_bits l ≤ L) ⟺ n^n ≤ 2^L · вес. Поэтому числа, которые считает ядро в CompressionLimitExamples.v, и есть предел. _(specification, computation)_
+- **`compress_limit`** - Доказанный кодек под пределом не проходит: вся запись compress не короче предела своих коэффициентов Хаара, при любом параметре. О пределе исходного ряда теорема не говорит: преобразование меняет частоты, и на плавных рядах запись короче предела исходных значений. _(codec, rice, haar)_
+
+**Uniqueness - score 2 (methods).** Обратная часть теоремы о кодировании источника для знаковых кодов записана одним неравенством между натуральными числами и связана с доказанным кодеком корпуса: его запись этого предела не нарушает.
+> _Caveat:_ Неравенство Крафта (Крафт, 1949; Макмиллан, 1956) и теоремы Шеннона о кодировании источника (1948) классические; машинные формализации теорем Шеннона в других системах известны. Это предел кода «значение за значением»: коды, которые пользуются порядком значений или преобразованием (словари gzip и xz, код по группам, сам переход к коэффициентам Хаара), под него не подпадают. Не доказано: существование кода, подходящего к пределу ближе чем на бит на значение (прямая часть теоремы Шеннона); предел для кода со своим параметром на каждом уровне разложения. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+---
+
+## #2153 - `src/stdlib/compression/NoUniversalCompression.v` - score 1 (exposition)
+
+**No reversible record shortens all inputs: among the strings of length n there is one with a record not shorter than n; the proved codec is no exception, 0 axioms, the existence by finite search**
+
+- **Topic.** all_strings n is the list of the 2^n strings of bits of length n, without repetitions. short_codes_are_few: for a map into strings that is injective on a list without repetitions, fewer than 2^k elements have an image shorter than k. some_code_is_long: among 2^k different inputs there is one with a record of length at least k. no_universal_compressor: for every injective f on strings and every n there is x of length n with n <= length (f x). few_inputs_shrink: fewer than 2^(n+1-k) inputs of length n are shortened by k bits. compress_some_series_long: for every parameter p and every n there is a series of zeros and ones of length n whose record compress p is not shorter than n bits.
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). The third file: the general boundary that no codec crosses, stated for every reversible record and applied to the proved codec.
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v
+- **E/R/R.** _Elements:_ Strings of bits of a given length; a reversible record (an injective map into strings). _Roles:_ all_strings — the finite stock of inputs; shorter_than — the finite stock of short records; f — the record under the bound. _Rules:_ Short records are fewer than the inputs, so some input is not shortened. P4: the witness is found by a finite search over 2^n strings; the law of excluded middle is not used. _P4:_ 
+- **Classical counterpart.** The counting argument: no lossless compressor shortens every input; fewer than 2^(n+1-k) strings of length n can be shortened by k bits.
+- **Tags.** compression, pigeonhole, counting, limit, plan-door3, 0-axioms
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `all_strings` | Fixpoint | все строки битов длины n |
+| `all_strings_length` | Theorem | строк длины n ровно 2^n |
+| `all_strings_spec` | Theorem | строка лежит в списке тогда и только тогда, когда её длина n |
+| `NoDup_map_cons` | Lemma | приписывание бита сохраняет отсутствие повторов |
+| `NoDup_app_disjoint` | Lemma | сцепление непересекающихся списков без повторов |
+| `all_strings_NoDup` | Theorem | в списке всех строк длины n повторов нет |
+| `shorter_than` | Definition | все строки короче k |
+| `shorter_than_spec` | Lemma | строка лежит в списке тогда и только тогда, когда она короче k |
+| `shorter_than_length` | Lemma | строк короче k ровно 2^k − 1 |
+| `NoDup_map_inj_on` | Lemma | образ списка без повторов при обратимом на нём отображении — без повторов |
+| `short_codes_are_few` | Theorem | ★ записей короче k у обратимой записи меньше 2^k |
+| `filter_all` | Lemma | фильтр, пропускающий всё, списка не меняет |
+| `some_code_is_long` | Theorem | ★ среди 2^k разных входов есть вход с записью не короче k |
+| `no_universal_compressor` | Theorem | ★ обратимая запись не укорачивает все входы: при каждом n есть вход длины n с записью не короче n |
+| `few_inputs_shrink` | Theorem | ★ укоротить на k бит можно меньше 2^(n+1−k) входов длины n |
+| `bits_as_series` | Definition | строка битов как ряд из нулей и единиц |
+| `bits_as_series_injective` | Lemma | разные строки дают разные ряды |
+| `compress_some_series_long` | Theorem | ★ доказанный кодек не исключение: при каждом n и каждом параметре есть ряд длины n с записью не короче n |
+
+**Key lemmas (deep):**
+
+- **`no_universal_compressor`** - Счётный довод: строк короче n меньше, чем строк длины n, а обратимая запись разные входы пишет по-разному. Свидетель существования получен конечным перебором по списку all_strings n, без закона исключённого третьего. _(pigeonhole, counting, constructive)_
+- **`compress_some_series_long`** - Тот же довод для доказанного кодека: обратимость compress взята из теоремы о восстановлении LosslessCodec.v, строки битов вложены в ряды из нулей и единиц. _(codec, pigeonhole)_
+
+**Uniqueness - score 1 (exposition).** Счётный довод о невозможности записи, укорачивающей все входы, с конструктивным свидетелем и применением к доказанному кодеку.
+> _Caveat:_ Довод классический и входит в учебники. Утверждение говорит о существовании длинной записи при каждой длине входа, а не о доле таких входов сверх оценки few_inputs_shrink. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+---
+
+## #2154 - `src/stdlib/compression/CompressionLimitExamples.v` - score 0 (infrastructure)
+
+**The limit against the record on two real series and one short series, computed by the kernel: Iris petal length (limit of the coefficients 891 bits, Rice record 1151), a wave of 1024 samples (4662 and 5029), a series where the Rice code is one bit above the limit (30 and 31), 0 axioms**
+
+- **Topic.** Three series: iris_petal_x10 (the 150 petal lengths of the Iris data set in tenths of a centimetre), wave_1024 (the first 1024 samples of the test wave of the trial of step C5), halving_series (16 values with frequencies 8, 4, 2, 1, 1). For the first two the kernel computes limit_bits of the series, limit_bits of its Haar coefficients, the length of the Rice record at the chosen parameter and the length of the whole record of compress. For the Iris series the limit of the coefficients (891) is above the limit of the raw values (756): the series is short and padded to 256; for the wave the transform lowers the limit (8084 against 4662).
+- **Role.** Door 3 ('the limit of compression') of the plan 'compression with a machine-checked guarantee' (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 2.4; brief Книги/Аудит-тома-Математика/34). The fourth file: the numbers of the plan table that are certified by the kernel; the script tools/tosz/limit.cjs gives the same numbers on these series (17 of 17) and extends the table to the 29 files of the trial of step C5.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith List Lia PeanoNat Bool Arith; stdlib/compression/IntegerHaarLossless.v; stdlib/compression/PrefixCodeRoundtrip.v; stdlib/compression/LosslessCodec.v; stdlib/compression/KraftInequality.v; stdlib/compression/CompressionLimit.v
+- **E/R/R.** _Elements:_ Three concrete series of integers and the Haar coefficients of two of them. _Roles:_ The series under measurement; limit_bits — the measure; the Rice record and the record of compress — what is measured. _Rules:_ Each number is an equality computed by the kernel (vm_compute). P4: concrete finite data. _P4:_ 
+- **Classical counterpart.** A table of an empirical comparison of a compressor with the entropy bound of its input. Here the numbers of the table are equalities checked by the kernel.
+- **Tags.** compression, limit, trial, data, iris, kernel-computed, plan-door3
+- **Notes.** Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `iris_petal_x10` | Definition | ряд пробы: длина лепестка ирисов, 150 значений в десятых долях сантиметра |
+| `wave_1024` | Definition | ряд пробы: первые 1024 отсчёта волны wave1k |
+| `iris_petal_coeffs` | Definition | коэффициенты Хаара ряда ирисов (256 чисел) |
+| `iris_petal_length` | Example | в ряде ирисов 150 значений |
+| `iris_petal_coeffs_length` | Example | коэффициентов 256 |
+| `iris_petal_limit_raw` | Example | ирисы: предел исходного ряда — 756 бит |
+| `iris_petal_limit_coeffs` | Example | ирисы: предел коэффициентов — 891 бит |
+| `iris_petal_rice_payload` | Example | ирисы: код Райса при p = 2 — 1151 бит |
+| `iris_petal_record` | Example | ирисы: вся запись compress при p = 2 — 1188 бит |
+| `wave_1024_coeffs` | Definition | коэффициенты Хаара ряда волны |
+| `wave_1024_length` | Example | в ряде волны 1024 значения |
+| `wave_1024_limit_raw` | Example | волна: предел исходного ряда — 8084 бит |
+| `wave_1024_limit_coeffs` | Example | волна: предел коэффициентов — 4662 бит |
+| `wave_1024_rice_payload` | Example | волна: код Райса при p = 3 — 5029 бит |
+| `wave_1024_record` | Example | волна: вся запись compress при p = 3 — 5077 бит |
+| `halving_series` | Definition | ряд с частотами 8, 4, 2, 1, 1 из 16 |
+| `halving_limit` | Example | его предел — 30 бит |
+| `halving_rice_payload` | Example | код Райса при p = 0 — 31 бит: на один бит выше предела |
+
+**Key lemmas (deep):**
+
+- **`iris_petal_limit_coeffs`** - На коротком ряде преобразование предел поднимает: 891 бит у коэффициентов против 756 у исходных значений (150 значений дополняются до 256). Запись кодом Райса — 1151 бит, в 1,29 раза выше предела коэффициентов. _(iris, limit, kernel-computed)_
+- **`halving_rice_payload`** - Ряд, на котором код Райса отстоит от предела на один бит (31 против 30): показывает, что граница rice_payload_limit не грубая. _(tightness, rice)_
+
+**Uniqueness - score 0 (infrastructure).** Числа пробы, посчитанные ядром; общих утверждений нет.
+> _Caveat:_ То, что выбранный параметр кода Райса наименьший по длине среди 0..24, проверено сценарием, а не ядром. Остальная таблица «запись против предела» (29 файлов) посчитана сценарием tools/tosz/limit.cjs — кодом без доказательства; его числа на этих рядах совпали с числами ядра и с независимым расчётом аудитора. Данные ирисов: UCI Machine Learning Repository, Iris, CC BY 4.0. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
 

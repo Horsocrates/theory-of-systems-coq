@@ -2,7 +2,7 @@
     Elements: regions, gauge_dim, endo_dim at each depth
     Roles:    L5 (depth ordering) → C² → C³ → C¹ → fixpoint
     Rules:    gauge_dim = n²-1 for n>1, else 1. Fixpoint at depth 2.
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   16 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     Nested distinction: each depth level distinguishes the previous.

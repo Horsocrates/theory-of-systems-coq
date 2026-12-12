@@ -1,7 +1,7 @@
 (* EnergyFromContent.v *)
 (* E/R/R: Elements = Q matrices, Roles = energy from content, Rules = trace/det/eigenvalue *)
 (* Standalone — only Stdlib imports *)
-(* STATUS: 25 Qed, 0 Admitted, 0 axioms *)
+(* STATUS: 20 Qed, 0 Admitted, 0 axioms *)
 (* Author: Horsocrates | Date: March 2026 *)
 
 From Stdlib Require Import QArith.

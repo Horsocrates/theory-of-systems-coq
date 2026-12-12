@@ -2,7 +2,7 @@
     Elements: stage_diff, proc_dist_N, is_process_cauchy, diagonal_process
     Roles:    RealProcess with stagewise distance forms a P4-complete space
     Rules:    d_N(R,S) = Σ |R(k)-S(k)| (finite sum), completeness via diagonal
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     P4-COMPATIBLE METRIC:

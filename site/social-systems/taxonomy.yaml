@@ -1,0 +1,25 @@
+# Ветка /social-systems/: страницы раздела и меню раздела.
+# Слово автора 09.12.2026: «Сначала закончим новую структуру для всех направлений, затем соберем файл для Алега и
+# коммит» — направления выносятся на свои ветки по образцу /logic/ (решения 35–38). Папка
+# content/Библиотека/Направления/Социальные Системы → content/social-systems (EN — content-en/social-systems),
+# перенос — tools/move-branch.cjs.
+# Меню: Обзор (разделы обзора якорями) · Системы — шесть страниц в порядке раздела обзора «Системы» (Экономика,
+# Политика, Право, Образование, Технологии, Пространства). Среза базы формализации у ветки пока нет.
+#
+# Меню (content/social-systems/menu.json) собирает tools/math/branch.cjs build.
+
+slug: social-systems
+title: {ru: Социальные Системы, en: Social Systems}
+
+# страницы раздела: page — файл в content/social-systems, page_en — его пара в content-en/social-systems; id — имя группы
+hub: {page: index.md, page_en: index.md, title: {ru: Обзор, en: Overview}}   # разделы обзора (## …) — пункты меню якорями
+groups:
+  - id: systems
+    title: {ru: Системы, en: Systems}
+    pages:
+      - {page: Экономика.md, page_en: Economy.md}
+      - {page: Политика.md, page_en: Politics.md}
+      - {page: Право.md, page_en: Law.md}
+      - {page: Образование.md, page_en: Education.md}
+      - {page: Технологии.md, page_en: Technologies.md}
+      - {page: Пространства.md, page_en: Spaces.md}

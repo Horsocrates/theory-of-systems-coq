@@ -441,10 +441,10 @@
    "line": 285,
    "theorem": null,
    "file": "src/process/ProcessExpLadder.v",
-   "claim": "там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Все — 0 аксиом (проверено `Print Assumptions`).",
+   "claim": "там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`).",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): убрано слово «батч C»; цена относится к трём названным в сноске файлам. Print Assumptions: 12 утверждений ProcessExpProcess.v (команды для exp1_is_euler и exp1_lower стоят в конце самого файла, :166–:167), 44 объявления ProcessExpLadder.v и 19 объявлений EulerTrajectoryGeneral.v (_p08step1/VerifyA.v, VerifyB.v) — Closed under the global context.",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): убрано слово «батч C»; цена относится к трём названным в сноске файлам. Print Assumptions: 12 утверждений ProcessExpProcess.v (команды для exp1_is_euler и exp1_lower стоят в конце самого файла, :166–:167), 44 объявления ProcessExpLadder.v и 19 объявлений EulerTrajectoryGeneral.v (_p08step1/VerifyA.v, VerifyB.v) — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
    "assumptions": "все объявления трёх файлов (ProcessExpProcess.v — 12 утверждений, ProcessExpLadder.v — 44 объявления, EulerTrajectoryGeneral.v — 19 объявлений): Closed under the global context"
   },
   {
@@ -659,31 +659,31 @@
    "line": 285,
    "page_price": "",
    "verdict": "ok",
-   "note": "euler_traj_exp_sandwich_all : forall N : nat, 2 <= euler_traj f_identity 1 (S N) (S N) /\\ euler_traj f_identity 1 (S N) (S N) < 3 (EulerTrajectoryGeneral.v:191) — на траектории главы, при всяком разрешении N + 1. Closed under the global context.",
+   "note": "euler_traj_exp_sandwich_all : forall N : nat, 2 <= euler_traj f_identity 1 (S N) (S N) /\\ euler_traj f_identity 1 (S N) (S N) < 3 (EulerTrajectoryGeneral.v:191) — на траектории главы, при всяком разрешении N + 1. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "euler_traj_exp_sandwich_all",
    "file": "src/analysis/EulerTrajectoryGeneral.v",
    "assumptions": "Closed under the global context",
-   "claim": "там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Все — 0 аксиом (проверено `Print Assumptions`)."
+   "claim": "Что та же лестница есть `euler_traj` этой главы при $k = N$ — `exp1_is_euler_traj` в `EulerTrajectoryGeneral.v`; там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Аналитическая парная конструкция экспоненты через ряд Тейлора и теорему Мертенса (`exp_R : CauchySeq"
   },
   {
    "line": 285,
    "page_price": "",
    "verdict": "ok",
-   "note": "euler_traj_exp_increasing : forall N : nat, euler_traj f_identity 1 (S N) (S N) < euler_traj f_identity 1 (S (S N)) (S (S N)) (EulerTrajectoryGeneral.v:200). Closed under the global context.",
+   "note": "euler_traj_exp_increasing : forall N : nat, euler_traj f_identity 1 (S N) (S N) < euler_traj f_identity 1 (S (S N)) (S (S N)) (EulerTrajectoryGeneral.v:200). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "euler_traj_exp_increasing",
    "file": "src/analysis/EulerTrajectoryGeneral.v",
    "assumptions": "Closed under the global context",
-   "claim": "там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Все — 0 аксиом (проверено `Print Assumptions`)."
+   "claim": "этой главы при $k = N$ — `exp1_is_euler_traj` в `EulerTrajectoryGeneral.v`; там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Аналитическая парная конструкция экспоненты через ряд Тейлора и теорему Мертенса (`exp_R : CauchySeq -> CauchySeq` с групповым"
   },
   {
    "line": 285,
    "page_price": "",
    "verdict": "ok",
-   "note": "euler_exp_ladder_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (euler_exp_ladder m - euler_exp_ladder n) < 3 / inject_Z (Z.of_nat (S N0)) (EulerTrajectoryGeneral.v:210), где euler_exp_ladder N := euler_traj f_identity 1 (S N) (S N) (:207); euler_exp_ladder_is_Cauchy : is_Cauchy euler_exp_ladder (:217). Closed under the global context.",
+   "note": "euler_exp_ladder_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (euler_exp_ladder m - euler_exp_ladder n) < 3 / inject_Z (Z.of_nat (S N0)) (EulerTrajectoryGeneral.v:210), где euler_exp_ladder N := euler_traj f_identity 1 (S N) (S N) (:207); euler_exp_ladder_is_Cauchy : is_Cauchy euler_exp_ladder (:217). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "euler_exp_ladder_modulus",
    "file": "src/analysis/EulerTrajectoryGeneral.v",
    "assumptions": "Closed under the global context",
-   "claim": "там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Все — 0 аксиом (проверено `Print Assumptions`)."
+   "claim": "= N$ — `exp1_is_euler_traj` в `EulerTrajectoryGeneral.v`; там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Аналитическая парная конструкция экспоненты через ряд Тейлора и теорему Мертенса (`exp_R : CauchySeq -> CauchySeq` с групповым законом $e^{s+t}\\sim e^s e^t$,"
   },
   {
    "line": 286,
@@ -693,6 +693,24 @@
    "theorem": null,
    "file": "src/analysis/PicardLindelof.v",
    "claim": "Траектория как процесс (`nat -> Q`) названа там же, в строке о связи с P4."
+  },
+  {
+   "line": 285,
+   "theorem": "e_excludes_rational",
+   "file": "src/foundation/EulerProcessRoleLimit.v",
+   "claim": "[^9]: `exp1_is_euler` (тождество «$e$-процесс${}={}$траектория Эйлера для $y'=y$ при $t=1$»), `exp1_lower` ($e$-процесс${}\\ge 2$ *для всех* $N$, через Бернулли) и стадии $2, 9/4, 64/27$ (`exp1_0`, `_1`, `_2`) — в `ProcessExpProcess.v` (Глава 8.5). `exp1_upper`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/EulerProcessRoleLimit.v:122: Theorem e_excludes_rational : forall (a : Z) (b : nat), ~ ( epart (S (S b)) < inject_Z a / inject_Z (Z.of_nat (S b)) /\\ inject_Z a / inject_Z (Z.of_nat (S b)) < epart (S (S b)) + 1 / qfact (S b) )."
+  },
+  {
+   "line": 285,
+   "theorem": "e_is_role_limit",
+   "file": "src/foundation/EulerProcessRoleLimit.v",
+   "claim": "[^9]: `exp1_is_euler` (тождество «$e$-процесс${}={}$траектория Эйлера для $y'=y$ при $t=1$»), `exp1_lower` ($e$-процесс${}\\ge 2$ *для всех* $N$, через Бернулли) и стадии $2, 9/4, 64/27$ (`exp1_0`, `_1`, `_2`) — в `ProcessExpProcess.v` (Глава 8.5). `exp1_upper`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/EulerProcessRoleLimit.v:172: Lemma e_is_role_limit : e_process_is_role_limit."
   }
  ]
 }

@@ -3,7 +3,7 @@
     Roles:    finite sum over zeros of ζ_K, computable at each level
     Rules:    on-line zeros → λ ≥ 0, P4 process version of Li criterion
     Status:   complete
-    STATUS: ~40 Qed, 0 Admitted, 0 axioms
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -20,7 +20,7 @@
 (*  The process: {λ_n^{(K)}}_{K=1,2,...} for each fixed n                   *)
 (*  RH (under P4): this process is ≥ 0 at every stage                       *)
 (*                                                                            *)
-(*  STATUS: ~40 Qed, 0 Admitted                                              *)
+(*  STATUS: 22 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -175,8 +175,8 @@ Lemma ym_decidable : forall K,
 Proof.
   intros K. apply zeta_partial_positive.
 Qed.
-
-Lemma rh_decidable : forall n zeros,
+(** The value of li_process is a rational number. Renamed 2026-12-05 from rh_decidable. *)
+Lemma li_process_value_rational : forall n zeros,
   exists (num : Z) (den : BinNums.positive), li_process n zeros = num # den.
 Proof.
   intros n zeros. exact (li_process_rational n zeros).
@@ -315,7 +315,7 @@ Check rh_check.
 Check ym_check_passes.
 Check rh_check_on_line.
 Check ym_decidable.
-Check rh_decidable.
+Check li_process_value_rational.
 Check process_zeta_grows.
 Check process_bounded.
 Check process_zero_count.

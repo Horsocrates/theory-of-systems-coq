@@ -71,7 +71,16 @@ if (fs.existsSync(PUB)) {
 }
 
 // ---------- 2) content/: викиссылки, якоря, алиасы ----------
-const mdFiles = walk(CONTENT).filter(f => f.endsWith(".md"));
+const contentFiles = walk(CONTENT);
+const mdFiles = contentFiles.filter(f => f.endsWith(".md"));
+// вложения (картинки, PDF …): ![[файл.jpg]] находит файл по имени или по полному пути — как в Quartz и Obsidian
+const attachments = new Set();
+for (const f of contentFiles) {
+  if (f.endsWith(".md")) continue;
+  const rel = path.relative(CONTENT, f).split(path.sep).join("/").toLowerCase();
+  attachments.add(rel);
+  attachments.add(path.posix.basename(rel));
+}
 const nameToFile = new Map(), aliasToFile = new Map(), fullPathToFile = new Map();
 for (const f of mdFiles) {
   const rel = path.relative(CONTENT, f).split(path.sep).join("/");
@@ -110,9 +119,13 @@ for (const f of mdFiles) {
   while ((m = re.exec(body))) {
     const target = m[1].trim().replace(/\\/g, "");
     const anchor = m[2] ? m[2].slice(1).trim() : null;
-    const key = target.toLowerCase();
+    // [[путь.md]] — то же, что [[путь]] (так читают Quartz и Obsidian; раздел /math/ пишет ссылки на карточки X.v.md)
+    const key = target.toLowerCase().replace(/\.md$/, "");
     const hit = nameToFile.get(key) || aliasToFile.get(key) || fullPathToFile.get(key);
-    if (!hit) { badLinks++; fail(`БИТАЯ ВИКИССЫЛКА: [[${target}]] в ${rel}`); continue; }
+    if (!hit) {
+      if (attachments.has(target.toLowerCase())) continue; // вложение: у него нет заголовков для якоря
+      badLinks++; fail(`БИТАЯ ВИКИССЫЛКА: [[${target}]] в ${rel}`); continue;
+    }
     if (anchor) {
       // как в движке: код и формулы в заголовке дают в якорь только свой текст (без ` и $)
       const norm = s => s.replace(/[`$]/g, "").replace(/\s+/g, " ").trim().toLowerCase();

@@ -9,7 +9,7 @@
 (*  Version: 2.0 (E/R/R)                                                     *)
 (*  Date:    January 2026                                                    *)
 (*                                                                           *)
-(*  STATUS: 22 Qed, 0 Admitted (100% COMPLETE)                               *)
+(*  STATUS: 22 Qed, 1 Defined, 0 Admitted (100% COMPLETE)                    *)
 (*                                                                           *)
 (* ========================================================================= *)
 (*                                                                           *)

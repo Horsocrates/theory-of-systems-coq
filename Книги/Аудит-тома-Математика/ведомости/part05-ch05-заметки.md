@@ -705,3 +705,9 @@ $|(f(b)-f(a)) - (g(b)-g(a))|$ не превосходит $\varepsilon\cdot(b-a)
 - Устаревшие числа в шапках и счётчиках, на странице не приведённые: `ProcessIntegral.v` — 11 (действительно 12);
   `ProcessDerivative.v` — 16 (17); `ProcessCore.v` — 25 (19); `analysis_count := 22` в `ProcessAnalysis.v` (18 Qed);
   `integration_count := 5` в `ProcessIntegration.v` (6 Qed).
+
+
+## 04.12.2026 — сверка правок Carbon
+
+Цитаты обновлены: 2; записей снято (фраза убрана или заменена правкой): 0.
+

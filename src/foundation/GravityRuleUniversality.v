@@ -30,7 +30,7 @@
     Roles:    gauge coupling = a separate signed, selective charge (a Role-label).
     Rules:    grav coupling = content = what constitutes existence = what inertia is = universal.
 
-    STATUS: 11 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
+    STATUS: 9 Qed, 0 Admitted, 0 axioms  (self-contained: Stdlib only)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

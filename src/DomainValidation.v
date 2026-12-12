@@ -8,6 +8,9 @@
 
    All checks are DECIDABLE — boolean functions that extract.
    30 Qed, 0 Admitted
+
+   Status: historical layer (journal 08, Е.1 п. 14); the canon of the
+   domains is src/foundation/ReasoningConstitution.v
    ════════════════════════════════════════════════════════════ *)
 
 From Stdlib Require Import Init.Nat.

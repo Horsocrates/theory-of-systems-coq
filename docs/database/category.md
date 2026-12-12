@@ -2,7 +2,7 @@
 
 _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**13 files / 49 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=7 / s1=6 / s0=0
+**17 files / 143 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=9 / s0=0
 
 ---
 
@@ -412,4 +412,165 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 2 (methods).** Лемма Йонеды (Nat(Hom(x,−),F)≅F x) конструктивно над сетоидами через два транспонирования и roundtrip.
 > _Caveat:_ Лемма Йонеды — фундаментальная классика; вклад — setoid-формализация, не новый результат.
+
+---
+
+## #2174 - `src/category/LevelEmbeddingEquivalence.v` - score 2 (methods)
+
+**Neighbouring levels: embed is full, faithful and (above the bottom) essentially surjective; the P1 obstruction lives at identity of the witness**
+
+- **Topic.** embed is full and faithful at every level; the total way down that replaces the witness (RewitnessFunctor); the two round trips are isomorphisms; CatEquiv between Sys(LS L) and Sys(LS (LS L)); no system and no equivalence at the bottom level; an unforgettable system is isomorphic to an embedded one and equal to none; up to identity the image of embed is exactly the forgettable part.
+- **Role.** Part XIV, step 1 of the audit (author decision 79-a): replaces the page claim «the level adjunction is not an equivalence because embed is not essentially surjective» by what the formalization proves.
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Imports.** LevelFunctors.v (embed, forget, P1 obstruction); SystemCategory.v; category/EquivalenceOfCategories.v (CatEquiv, is_full, is_faithful, is_ess_surjective)
+- **E/R/R.** _Elements:_ системы двух соседних уровней; свидетель уровня в критерии системы; морфизмы систем. _Roles:_ embed поднимает систему и сохраняет свидетеля; смена свидетеля (rewitness) опускает систему и ставит свидетелем уровень под ней; изоморфизм сравнивает носитель и предикат; тождество сравнивает ещё и свидетеля. _Rules:_ морфизм — отображение носителей, сохраняющее предикат; свидетель в нём не участвует; у вложенной системы свидетель строго ниже нижнего уровня (P1). _P4:_ свидетель — свободная метка системы (любой уровень ниже); носитель и предикат морфизм обязан уважать; поэтому свидетеля видит тождество и не видит изоморфизм.
+- **Classical counterpart.** A full, faithful and essentially surjective functor is an equivalence of categories — classical. NEW: nothing in category theory; the content concerns the ToS level hierarchy: a morphism of systems does not mention the level witness, so neighbouring levels above the bottom are equivalent categories, and the P1 obstruction to forgetting holds at the level of identity of the witness.
+- **Tags.** category-theory, levels, equivalence, P1, P3, methods
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `embed_full/embed_faithful_functor` | Theorem | embed полон и верен на каждом уровне |
+| `rewitness_obj/rewitness_mor/RewitnessFunctor` | Definition | спуск со сменой свидетеля, определён на всех системах верхнего уровня |
+| `embed_rewitness_iso/rewitness_embed_iso` | Theorem | оба круговых пути — изоморфизмы |
+| `embed_ess_surjective_above_bottom/rewitness_ess_surjective` | Theorem | ★ над дном embed достигает каждой системы с точностью до изоморфизма |
+| `level_equiv_above_bottom` | Definition | ★ CatEquiv соседних уровней над дном, с явными обратными |
+| `no_system_at_bottom/embed_not_ess_surjective_at_bottom/no_equivalence_at_bottom` | Theorem | на дне систем нет и эквивалентности нет |
+| `embed_obj_witness/embed_never_equals_unforgettable/embed_misses_witness_system` | Theorem | незабываемая система не равна ни одной вложенной |
+| `level_lt_proof_unique/embed_forget_obj_eq/embed_image_is_forgettable_part` | Theorem | доказательство порядка уровней единственно; вниз-и-вверх возвращает забываемую систему саму (равенство Лейбница); образ embed с точностью до тождества — ровно забываемая часть |
+| `forgettable_not_iso_invariant/P1_obstruction_is_identity_level` | Theorem | ★ забываемость меняется при изоморфизме; обструкция P1 стоит на уровне тождества |
+| `level_embedding_synthesis` | Theorem | свод: полон, верен, над дном существенно сюръективен, на дне — нет |
+
+**Key lemmas (deep):**
+
+- **`level_equiv_above_bottom`** - Соседние уровни над дном — эквивалентные категории: embed и спуск со сменой свидетеля образуют CatEquiv, все компоненты — тождественные отображения носителей. Следует из того, что морфизм систем свидетеля не упоминает. _(equivalence, levels)_
+- **`P1_obstruction_is_identity_level`** - Система, свидетель которой равен нижнему уровню, незабываема, не равна ни одной вложенной системе и изоморфна вложенной. Обструкция P1 различима тождеством и неразличима изоморфизмом — то же разделение, что P3_strictly_stronger_than_iso, между уровнями. _(P1, P3, identity-vs-isomorphism)_
+- **`no_equivalence_at_bottom`** - Между дном и следующим уровнем эквивалентности нет никакой: обратный функтор дал бы систему уровня L1, а таких систем нет. _(bottom-level)_
+
+**Uniqueness - score 2 (methods).** Точная картина сопряжения уровней: над дном соседние уровни эквивалентны как категории; с точностью до тождества образ embed — ровно забываемая часть; частичность forget — свойство тождества свидетеля, изоморфизм его не различает.
+> _Caveat:_ Внутреннее уточнение иерархии ToS, не результат теории категорий: всё следует из определения морфизма систем (носитель и предикат без свидетеля). [05.12.2026, Часть XIV, шаг 1, решение автора 79-а: файл создан взамен утверждения страницы 14.4 «сопряжение не эквивалентность: embed не существенно сюръективен»; все утверждения замкнуты по компилятору.]
+
+---
+
+## #2176 - `src/category/ERRCategoryRecord.v` - score 1 (exposition)
+
+**E/R/R as an instance of the record Category: arrows between different objects, the forced bound, rigidity of the seeds and symmetry inside one role**
+
+- **Topic.** ERRArrow A B (a map that lands in the carrier of B and preserves roles and rules), arrow_eq (agreement on the carrier of the source), arrow_id, arrow_comp; ERRCat : Category; the bound is forced: two role-preserving maps without it whose composite breaks the roles; the bounded endomorphisms of foundation/ERRCategory.v are the endomorphism monoid of an object of ERRCat, the automorphisms of foundation/ERRAutomorphism.v are its isomorphisms A -> A; arrows between the seeds: reflexive -> primary -> ternary and none back; roles_distinct gives uniqueness of arrows into the object and rigidity; every nd_to_err object has distinct roles; swap of two elements of one role is a non-identity involutive arrow.
+- **Role.** Part XIV, step 3 of the audit (author decision 81-a): gives content to the page claim «E/R/R itself is a category» (foundation/ERRCategory.v had a monoid of bounded endomorphisms per object and two attempts at composition between objects ended by Abort). Also the fact needed for decision 82-a: the number N * N - 1 is not read off from the automorphisms of the seeds.
+- **Counts.** Qed 44 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List PeanoNat Lia Bool; stdlib.Category (Category, is_iso); foundation.ERRCategory (ERRObject, ERRMorphism, ERRBMorphism, err_primary, err_ternary, err_reflexive); foundation.ERRAutomorphism (ERRAutomorphism, aut_generator_count); foundation.NestedDistinction (NestedDistinction); foundation.ERRGaugeFunctorSynthesis (nd_to_err)
+- **E/R/R.** _Elements:_ объекты E/R/R (конечный носитель, назначение ролей, таблица правил); отображения индексов nat -> nat. _Roles:_ стрелка A -> B — отображение, которое попадает в носитель B и сохраняет роли и правила; тождество и композиция; равенство стрелок — совпадение на носителе источника; автоморфизм — обратимая стрелка A -> A. _Rules:_ граница: стрелка попадает в носитель цели — это правило делает композицию возможной; законы категории выполняются с точностью до равенства на носителе. _P4:_ значения отображения вне конечного носителя свободны, поэтому равенство стрелок читает только носитель; попадание в носитель вынуждено — без него композиция двух сохраняющих роли отображений роли нарушает. Есть ли у объекта симметрии, решает назначение ролей: элементы, различённые ролями, переставить нельзя, элементы одной роли — можно.
+- **Classical counterpart.** The category of finite labelled (coloured) structures with label-preserving maps; a structure whose points carry pairwise distinct labels is rigid; automorphisms permute points inside one label class — all classical. NEW: nothing in category theory; the content is that E/R/R is now an instance of the record Category with arrows between different objects, that the bound on arrows is forced by a counterexample, and that the automorphisms of the three seed objects, and of every object built from a nested distinction, are trivial.
+- **Tags.** category, E/R/R, automorphism, rigidity, exposition
+
+**Lemmas (16):**
+
+| name | kind | role |
+|---|---|---|
+| `arrow_id_map/arrow_comp_map` | Lemma | отображения тождества и композиции |
+| `arrow_eq_refl/_sym/_trans` | Lemma | равенство стрелок — отношение эквивалентности |
+| `arrow_comp_compat/arrow_comp_assoc/arrow_id_left/arrow_id_right` | Lemma | композиция уважает равенство; ассоциативность; единичные законы |
+| `ERRCat` | Definition | ★ E/R/R — экземпляр записи Category со стрелками между любыми двумя объектами |
+| `unbounded_composite_breaks_roles/unbounded_morphisms_do_not_compose` | Theorem | ★ граница вынуждена: два морфизма без границы, композиция которых не является морфизмом |
+| `arrow_of_bmor_map/bmor_of_arrow_map/endo_round_trip_bmor/endo_round_trip_arrow` | Lemma | ограниченные эндоморфизмы прежнего файла и стрелки A -> A — одно и то же |
+| `endo_id_agrees/endo_compose_agrees` | Theorem | моноид ограниченных эндоморфизмов — моноид эндоморфизмов объекта в ERRCat |
+| `automorphism_is_iso/iso_gives_automorphism` | Theorem | автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории |
+| `reflexive_into_ternary_map/no_arrow_primary_to_reflexive/no_arrow_ternary_to_primary/seeds_ordered_by_arrows` | Theorem | стрелки между семенами: reflexive -> primary -> ternary, обратных нет |
+| `arrows_into_distinct_roles_unique/distinct_roles_rigid` | Theorem | ★ в объект с попарно различными ролями ведёт не более одной стрелки; такой объект жёсток |
+| `primary_roles_distinct/ternary_roles_distinct/reflexive_roles_distinct/seed_automorphisms_trivial` | Theorem | у трёх семян роли различны; всякий их автоморфизм — тождество на носителе |
+| `identity_roles_distinct/objects_from_distinction_roles_distinct/objects_from_distinction_rigid/automorphisms_of_objects_from_distinction_trivial` | Theorem | ★ всякий объект, построенный из вложенного различения (nd_to_err), назначает каждому элементу свою роль; он жёсток, и всякий его автоморфизм тождествен на носителе |
+| `generator_count_not_read_from_seed_automorphisms` | Theorem | aut_generator_count 3 = 8 по определению, а автоморфизмы тернарного семени тождественны |
+| `swap_left/swap_right/swap_other/swap_involutive/swap_bounded/swap_role` | Lemma | перестановка двух индексов |
+| `shared_role_gives_symmetry/uniform_pair_has_symmetry/symmetry_stays_within_a_role` | Theorem | ★ два элемента одной роли дают симметрию — нетождественную стрелку, обратную самой себе; симметрия не выходит за пределы роли |
+| `err_category_record_synthesis` | Theorem | свод |
+
+**Key lemmas (deep):**
+
+- **`ERRCat`** - Экземпляр записи Category: объекты — ERRObject, стрелки A -> B — отображения, попадающие в носитель B и сохраняющие роли и правила, равенство — совпадение на носителе источника. Композиция между разными объектами определена, потому что граница первой стрелки помещает её значения в носитель, на котором вторая стрелка сохраняет роли и правила. _(category, E/R/R)_
+- **`unbounded_morphisms_do_not_compose`** - Существуют два морфизма без границы (ERRMorphism прежнего файла), композиция отображений которых не является отображением никакого морфизма: первое выводит элемент за носитель, где второе ролей не сохраняет. Граница — вынужденное правило, а не техническая оговорка. _(boundary, counterexample)_
+- **`distinct_roles_rigid`** - Если роли элементов носителя попарно различны, всякая стрелка A -> A равна тождественной. Следствия: группы автоморфизмов err_primary, err_ternary, err_reflexive тривиальны (seed_automorphisms_trivial), и тривиальна группа автоморфизмов всякого объекта, построенного из вложенного различения (automorphisms_of_objects_from_distinction_trivial), так что число N * N - 1 из них не считывается. _(rigidity, automorphism)_
+- **`shared_role_gives_symmetry`** - Два разных элемента одной роли при правилах, допускающих все пары, дают стрелку, меняющую их местами: она обратна самой себе и не равна тождественной. Симметрия объекта живёт внутри роли. _(symmetry, role)_
+
+**Uniqueness - score 1 (exposition).** E/R/R как экземпляр записи Category со стрелками между разными объектами; вынужденность границы; жёсткость объекта с различными ролями и симметрия внутри одной роли.
+> _Caveat:_ Математика классическая (категория конечных размеченных структур; жёсткость при различных метках). Файл закрывает расхождение страницы 14.7 с формализацией: прежний файл давал моноид ограниченных эндоморфизмов на каждом объекте, а не категорию. Группа автоморфизмов семян и всякого объекта, построенного из вложенного различения, тривиальна; связи между группой автоморфизмов и числом N * N - 1 в формализации нет — горизонт. [05.12.2026, Часть XIV, шаг 3, решение автора 81-а; все 63 объявления замкнуты по компилятору.]
+
+---
+
+## #2177 - `src/category/UniverseWall.v` - score 1 (exposition)
+
+**The universe wall of the record Category: functor categories and hom-setoids exclude each other at one pair of levels; with explicit levels the Yoneda embedding is one functor, its target one level up**
+
+- **Topic.** Session of FunctorCat: copresheaf_cat (the functor category into setoids is an object of the record); objects_at_arrow_level, arrows_at_object_level, setoids_at_object_level (the level constraints read off as typings); Fail: the body of hom_setoid of YonedaLemma.v is refused (Cannot enforce Category.u1 <= Setoid.u0 because Setoid.u0 < Category.u1); control: WideSetoid of a fresh level accepts the same body (hom_wide_setoid); Fail: wide setoids as an object level; Fail: all categories as an object level. Explicit levels (universe-polymorphic records LCat, LSet, LFun, LNat, LFunCat, LOp, lhom, lrep; data only): lyoneda — the Yoneda embedding as one functor; lyoneda_two_levels accepted, the same term at one level refused; functor categories alone and hom-setoids alone fit in one level, the category of the receiving setoids does not.
+- **Role.** Part XIV, step 4 of the audit (place П5): the page claims about the universe wall (14.2, 14.7) rested on the memory of a deleted file; now the refusal of the compiler is fixed by Fail with controls, and its exact place is named.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** stdlib.Category (Category); stdlib.Functor (Functor, NatTrans); category.SetoidCategory (Setoid, SetoidCat); category.FunctorCategory (FunctorCat)
+- **E/R/R.** _Elements:_ уровни (вселенные) записи Category — уровень объектов и уровень стрелок — и уровень носителей записи Setoid. _Roles:_ три конструкции, каждая связывает эти уровни: SetoidCat (сетоиды — объекты категории), FunctorCat (функторы — объекты, естественные преобразования — стрелки), hom_setoid (стрелки между двумя объектами образуют сетоид). _Rules:_ SetoidCat: уровень носителей сетоидов строго ниже уровня объектов; FunctorCat: уровень стрелок равен уровню объектов; hom_setoid: уровень стрелок не выше уровня носителей сетоидов. Вместе три правила решения не имеют. _P4:_ при одной паре уровней на все категории иначе быть не может — отказ принадлежит компилятору. С уровнями у каждой категории конструкции совместны, и цель вложения Йонеды стоит уровнем выше hom-множеств источника. Стена — цена одного уровня на все категории сразу, то есть совокупности категорий, взятой как одна завершённая. Законы категории живут в Prop и в уровни не входят; полная запись с законами и уровнями — горизонт.
+- **Classical counterpart.** Size issues of category theory: the presheaf category of a locally small category is large; there is no category of all categories at its own size; in proof assistants — universe levels and universe polymorphism. All classical. NEW: nothing in category theory; the content is a compiler witness of where exactly the wall of the monomorphic record Category stands, with controls, and a data-level check that explicit levels pass it.
+- **Tags.** category, universe, Yoneda, size, exposition
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `copresheaf_cat/copresheaf_cat_objects/copresheaf_cat_arrows` | Lemma | в сеансе FunctorCat категория функторов в сетоиды — объект записи Category; её объекты — функторы, стрелки — естественные преобразования |
+| `objects_at_arrow_level/arrows_at_object_level/setoids_at_object_level` | Definition | ограничения уровней, прочитанные как типизации |
+| `Fail hom_setoid_refused` | Fail | ★ стена: тело hom_setoid из YonedaLemma.v дословно — отказ компилятора (несовместимость уровней) |
+| `WideSetoid/hom_wide_setoid/hom_wide_setoid_eq` | Lemma | контроль: запись собственного уровня то же тело принимает |
+| `Fail wide_setoids_at_object_level; Fail categories_at_object_level; categories_one_level_up` | Fail | сетоиды, принявшие hom-множества, — не объекты категории; совокупность всех категорий — не уровень объектов |
+| `LCat/LSet/LSetMor/LSetCat/LFun/LNat/LFunCat/LOp/lhom/lrep` | Definition | записи с выписанными уровнями (данные: объекты, стрелки, равенство стрелок, тождество, композиция) |
+| `lyoneda/lyoneda_on_objects/lyoneda_on_arrows` | Lemma | ★ вложение Йонеды как один функтор C^op -> [C, Set] на данных; что он делает с объектом и со стрелкой |
+| `lyoneda_two_levels/lyoneda_two_levels_on_objects; Fail lyoneda_one_level` | Fail | ★ с двумя уровнями принято, с одним — отказ |
+| `functor_cat_one_level/hom_one_level/hom_one_level_carrier; Fail setoid_cat_one_level; setoid_cat_two_levels; Fail categories_at_own_level` | Fail | каждое требование порознь умещается в один уровень; категория принимающих сетоидов — нет; совокупность категорий стоит уровнем выше |
+
+**Key lemmas (deep):**
+
+- **`Fail hom_setoid_refused`** - В сеансе, где есть FunctorCat, определение hom-сетоида (тело из YonedaLemma.v) отвергается: «Cannot enforce Category.u1 <= Setoid.u0 because Setoid.u0 < Category.u1». Источники ограничений называет сам компилятор: Setoid.u0 < Category.u0 от SetoidCat, Category.u1 = Category.u0 от FunctorCat. Контроль hom_wide_setoid показывает, что препятствие — только уровень записи Setoid. _(universe, wall, Fail)_
+- **`lyoneda`** - С уровнями, выписанными у каждой категории, вложение Йонеды собирается в один функтор (на данных). Его ограничения: v < t <= w — объекты цели стоят строго выше hom-множеств источника. _(universe, Yoneda, levels)_
+- **`Fail lyoneda_one_level`** - Тот же терм, у которого все уровни совпадают, отвергается; с двумя уровнями (lyoneda_two_levels) принимается. Точное место отказа — категория сетоидов, принимающих hom-множества (Fail setoid_cat_one_level). _(universe, boundary)_
+
+**Uniqueness - score 1 (exposition).** Свидетель компилятора: стена вселенных мономорфной записи Category стоит между категорией функторов и hom-сетоидами; с выписанными уровнями вложение Йонеды — один функтор (на данных).
+> _Caveat:_ Явление классическое (размеры в теории категорий; уровни и полиморфизм по вселенным). Часть II держит только данные — объекты, стрелки, тождество, композицию; законы функтора для вложения с уровнями не доказаны — горизонт. Утверждение «файлы FunctorCategory.v и YonedaLemma.v вместе не загружаются» — запись опыта (05.12.2026), в файле закреплено дословное повторение тела под Fail. [05.12.2026, Часть XIV, шаг 4; все 29 объявлений замкнуты по компилятору; каждый из 6 отказов — несовместимость уровней, проверено снятием Fail.] [06.12.2026: полная запись с законами и уровнями построена — category/YonedaEmbeddingLevels.v, карточка № 2178.]
+
+---
+
+## #2178 - `src/category/YonedaEmbeddingLevels.v` - score 1 (exposition)
+
+**The Yoneda embedding as one law-carrying functor with levels written out: C^op -> [C, Set_v], full and faithful; its target stands one level above the hom-sets of the source**
+
+- **Topic.** Universe-polymorphic copies of the corpus records with their laws: UCat@{u v}, UOp, USetoid@{s}, USetoidMor, USetCat@{s t} (a category with all laws; s < t), UFunctor, UNat, un_eq, un_id, un_vcomp, UFunCat@{u v u' v' w x} (a category with all laws). uhom (hom-setoid at the level of arrows), upost, urep@{u v t} (Hom(x,-) as a functor with laws), upre, uy_mor (precomposition as a natural transformation; naturality = associativity), uyoneda@{u v t w x} — ONE functor UOp C -> UFunCat C USetCat with fmor_compat (uy_compat), identity (uy_id: unit law) and composition (uy_comp: associativity). The Yoneda lemma with levels: uyl_to, uyl_from, uyl_to_from, uyl_from_to, uyl_unique. uyoneda_faithful, uyoneda_full, uyoneda_fully_faithful. Levels: uyoneda_two_levels accepted; Fail: the same term at one level; Fail: urep with its target at the level of arrows. Corpus: of_Category (record Category -> UCat at Category.u0, Category.u1), corpus_yoneda, corpus_yoneda_on_arrows (= cat_comp C y x a g h), corpus_yoneda_fully_faithful; systems_yoneda, systems_yoneda_fully_faithful for SystemCat L.
+- **Role.** Part XIV, step by the author's decision 88-b (place П5): category/UniverseWall.v showed the embedding with levels on data only; this file carries the laws. The pages 14.2 and 14.7 named the full law-carrying record a horizon.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** TheoryOfSystems_Core_ERR (Level, System); stdlib.Category (Category); SystemCategory (SystemCat)
+- **E/R/R.** _Elements:_ категория, несущая два своих уровня (объекты, стрелки) вместе с законами; сетоиды данного уровня; функторы; естественные преобразования; категория функторов. _Roles:_ uhom — стрелки из x в a как сетоид уровня стрелок; urep — Hom(x,-), объект категории функторов; uy_mor — предкомпозиция со стрелкой, стрелка категории функторов; uyoneda — один функтор C^op -> [C, Set_v], несущий тождество и композицию. _Rules:_ уровни: v < t <= w — сетоиды, принимающие hom-множества, стоят как объекты строго выше стрелок источника, категория функторов — на этой высоте или выше. Законы: естественность предкомпозиции есть ассоциативность; образ тождества — тождество по закону единицы; образ композиции — композиция по ассоциативности; полнота и верность — вычислением в тождестве (лемма Йонеды). _P4:_ с одним уровнем на все категории вложение отвергается компилятором (Fail). С уровнями у каждой категории оно принимается, и цель стоит ступенью выше источника: «все функторы во все множества» — лестница уровней (процесс), каждая ступень которой — завершённая категория с законами.
+- **Classical counterpart.** The Yoneda embedding y : C^op -> [C, Set] is a full and faithful functor (Mac Lane, CWM III.2); size: for a locally small C the functor category into small sets is large. In proof assistants the same is done with universe polymorphism (for example in the category-theory libraries of Coq and Lean). All classical. NEW: nothing in category theory; the content is the law-carrying construction inside this corpus beside its monomorphic record Category, with the level constraints named by the compiler and the refusals fixed by Fail, and the transport to every category of the corpus, the category of systems Sys(L) among them.
+- **Tags.** category, universe, Yoneda, functor, levels, exposition
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `UCat/UOp/USetoid/USetoidMor/USetCat` | Definition | категория и сетоид с уровнями и законами; категория сетоидов уровня s — объекты на уровне t > s |
+| `UFunctor/UNat/un_eq/un_id/un_vcomp/UFunCat` | Definition | функтор и естественное преобразование с законами; категория функторов с полным набором законов |
+| `un_id_natural/un_vcomp_natural` | Lemma | естественность тождественного преобразования и вертикальной композиции |
+| `uhom/upost/urep; urep_compat/urep_id/urep_comp` | Lemma | hom-сетоид; Hom(x,-) как функтор с тремя законами |
+| `upre/uy_mor; uy_natural` | Lemma | предкомпозиция как естественное преобразование; естественность = ассоциативность |
+| `uy_compat/uy_id/uy_comp` | Lemma | три закона функтора для вложения: согласованность с равенством, тождество, композиция |
+| `uyoneda` | Definition | ★ вложение Йонеды как ОДИН функтор C^op -> [C, Set_v] со всеми законами |
+| `uyl_to/uyl_from; uyl_from_natural/uyl_to_from/uyl_from_to/uyl_unique/uy_mor_is_uyl_from` | Lemma | лемма Йонеды с уровнями: два отображения взаимно обратны; преобразование определено значением в тождестве |
+| `uyoneda_faithful/uyoneda_full/uyoneda_fully_faithful` | Theorem | ★ вложение верно и полно |
+| `uyoneda_on_objects/uyoneda_two_levels/uyoneda_two_levels_on_arrows; Fail uyoneda_one_level; Fail urep_at_arrow_level` | Fail | ★ с двумя уровнями принято; с одним — отказ; место отказа — цель Hom(x,-) на уровне самих стрелок |
+| `of_Category/corpus_yoneda/corpus_yoneda_on_arrows/corpus_yoneda_fully_faithful` | Theorem | перенос на каждую категорию корпуса (запись Category): на стрелках — cat_comp C y x a g h |
+| `systems_yoneda/systems_yoneda_on_objects/systems_yoneda_fully_faithful` | Theorem | категория систем Sys(L) каждого уровня: стрелки T -> S и естественные преобразования Hom(S,-) => Hom(T,-) соответствуют друг другу |
+
+**Key lemmas (deep):**
+
+- **`uyoneda`** - Один функтор UOp C -> UFunCat C USetCat. Ограничения уровней, названные компилятором: v < t, t <= w, u <= w, v <= w, u <= x, v <= x. Законы функтора — отдельные леммы: uy_compat, uy_id (закон единицы), uy_comp (ассоциативность); естественность компонент — uy_natural (ассоциативность). _(Yoneda, functor, universe, levels)_
+- **`uyoneda_fully_faithful`** - Стрелки y -> x и естественные преобразования Hom(x,-) => Hom(y,-) соответствуют друг другу с точностью до равенств двух категорий. Доказательство — лемма Йонеды с уровнями (uyl_to_from, uyl_from_to): прообраз преобразования — его значение в тождестве. _(Yoneda, full, faithful)_
+- **`Fail uyoneda_one_level`** - Тот же терм с одним уровнем отвергается: «Cannot enforce u < u». Точное место — urep с целью на уровне стрелок (Fail urep_at_arrow_level: «Cannot enforce v < v»). _(universe, boundary, Fail)_
+- **`systems_yoneda_fully_faithful`** - Экземпляр для SystemCat L: система определена стрелками из неё. Получено подстановкой категории систем в corpus_yoneda_fully_faithful; для L = L1 утверждение пусто (систем на дне нет). _(systems, Yoneda, instance)_
+
+**Uniqueness - score 1 (exposition).** Вложение Йонеды собрано как один функтор с законами и уровнями рядом с мономорфной записью Category корпуса; ограничения уровней названы компилятором, отказы закреплены командой Fail; результат перенесён на каждую категорию корпуса и на категорию систем каждого уровня.
+> _Caveat:_ Математика классическая (вложение Йонеды полно и верно; категория предпучков велика); в библиотеках теории категорий для систем доказательств то же делается полиморфизмом по вселенным. Записи файла — собственные копии с уровнями; общий Record Category корпуса остался мономорфным, и для него стена стоит по-прежнему (category/UniverseWall.v). Совпадение на стрелках с yoneda_embed_mor корпуса (reflexivity) и загрузка файла рядом с каждой из двух сторон стены — записи опыта (06.12.2026), в файле их нет. Естественность вложения по C и бикатегория категорий с уровнями — горизонт. [06.12.2026, Часть XIV, шаг по решению автора 88-б; все объявления замкнуты по компилятору; оба отказа — несовместимость уровней, проверено снятием Fail.]
 

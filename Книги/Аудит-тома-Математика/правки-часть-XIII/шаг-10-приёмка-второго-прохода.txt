@@ -1,0 +1,100 @@
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md
+@@OLD
+компилятору исключений в части три: три утверждения о дихотомии множества нулей берут закон
+исключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).
+@@NEW
+компилятору исключений в части три: три утверждения о дихотомии собрания процессов полосы берут закон
+исключённого третьего и свидетеля `L4_witness` (`ZeroStructure.v`).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md
+@@OLD
+[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (14 файлов, 287 `Qed`, 0 `Admitted`, 0 аксиом — все утверждения проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `stdlib/Primes.v` (21 `Qed`), `PrimeFactorization.v` (21 `Qed`), `EuclidInfinitude.v` (5 `Qed`), `PrimeCounting.v` (9 `Qed`) и `PrimesAsAlgorithm.v` (39 `Qed`).
+@@NEW
+[^1]: Элементарная теоретико-числовая основа этой главы собрана в каталоге `src/numbertheory/` (16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»). Глава 13.1 опирается на `src/stdlib/Primes.v` (21 `Qed`), `src/numbertheory/PrimeFactorization.v` (21 `Qed`), `src/numbertheory/EuclidInfinitude.v` (5 `Qed`), `src/numbertheory/PrimeCounting.v` (9 `Qed`), `src/numbertheory/PrimesAsAlgorithm.v` (39 `Qed`) и `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`). В том же слое оформлены алгоритм Евклида и альтернативный вывод основной теоремы арифметики (`src/numbertheory/Bezout.v`, 23 `Qed`; `src/numbertheory/FTA.v`, 34 `Qed`), арифметические функции $\tau,\sigma,\varphi$, теоремы Ферма и Эйлера и китайская теорема об остатках (`src/numbertheory/ArithmeticFunctions.v`, 23 `Qed`; `src/numbertheory/EulerFermat.v`, 14 `Qed`; `src/numbertheory/EulerTheorem.v`, 13 `Qed`; `src/numbertheory/ChineseRemainder.v`, 17 `Qed`), кольцо свёрток Дирихле, мультипликативность $\mu$, общее обращение Мёбиуса и тождество Гаусса $\sum_{d\mid n}\varphi(d)=n$ (`src/numbertheory/MobiusDirichlet.v`, 21 `Qed`; `src/numbertheory/DirichletMobiusComplete.v`, 51 `Qed`: `ext_gcd_bezout`, `dconv_assoc`, `mu_multiplicative`, `mobius_sum_general`, `mobius_inversion_iff`, `gauss_totient_sum_general`), а также экспоненцированный слой фон Мангольдта для Главы 13.6 (`src/numbertheory/VonMangoldt.v`, 15 `Qed`; `src/numbertheory/MangoldtIdentity.v`, 34 `Qed`; `src/numbertheory/PsiExpLcm.v`, 19 `Qed`).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md
+@@OLD
+Построение как функция — `next_prime` в `PrimesAsAlgorithm.v`: `next_prime_spec` (значение просто и больше $N$), `next_prime_least` (между $N$ и значением простых нет), `next_prime_le_euclid` (значение не превосходит $N!+1$).
+@@NEW
+Построение как функция — `next_prime` в `PrimesAsAlgorithm.v`: `next_prime_spec` (значение просто и больше $N$), `next_prime_least` (между $N$ и значением простых нет), `next_prime_le_euclid` (значение не превосходит $N!+1$). В `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`, 0 аксиом) доказан конструктивный постулат Бертрана `bertrand_postulate` ($\forall n\ge 1,\ \exists p,\ n<p\le 2n$), понижающий верхнюю границу поиска следующего простого с факториальной $N!+1$ до линейной $2N$ (`next_prime_le_2n`).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md
+@@OLD
+Неограниченность — в `PrimesAsAlgorithm.v`: процесс простых `nth_prime` ($k$ шагов `next_prime` от нуля), `pi_next_prime` (на следующем простом счётчик вырастает ровно на единицу), `pi_nth_prime` (на $k$-м простом счётчик равен $k$), `pi_unbounded`.
+@@NEW
+Неограниченность — в `PrimesAsAlgorithm.v`: процесс простых `nth_prime` ($k$ шагов `next_prime` от нуля), `pi_next_prime` (на следующем простом счётчик вырастает ровно на единицу), `pi_nth_prime` (на $k$-м простом счётчик равен $k$), `pi_unbounded`. Неасимптотические двусторонние оценки Чебышёва порядка $x/\log_2 x$ для счётчика $\pi(x)$ доказаны над $ℕ$ без аксиом в `src/numbertheory/ChebyshevPsiBounds.v`: `chebyshev_pi_lower_log2` ($x-2\le \pi(x)(\lfloor\log_2 x\rfloor+1)$ при $x\ge 2$), `chebyshev_pi_upper_log2` ($(\pi(x)-\lfloor\sqrt{x}\rfloor)\lfloor\log_2\lfloor\sqrt{x}\rfloor\rfloor\le 2x$ при $x\ge 4$) и `pi_2n_gt_pi_n` ($\pi(n)<\pi(2n)$ при $n\ge 1$).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md
+@@OLD
+Машинно проверены положительность, оценки $>1$ и $\le 2$ для множителей, а также положительность и
+*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\ge 2$,
+*без аксиом*.[^2]
+@@NEW
+Машинно проверены положительность, оценки $>1$ и $\le 2$ для множителей, а также положительность и
+*ненулевость* каждого конечного частичного произведения; всё — над $ℚ$, для целых $k\ge 1$,
+*без аксиом*.[^2]
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md
+@@OLD
+В репозитории формализована *конечная* сторона этого факта: каждое *частичное* эйлерово
+произведение (по простым из решета, при целом $k\ge 2$) положительно и не равно
+нулю.[^3]
+@@NEW
+В репозитории формализована *конечная* сторона этого факта: каждое *частичное* эйлерово
+произведение (по простым из решета, при целом $k\ge 1$) положительно и не равно
+нулю.[^3]
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/03 Произведение Эйлера и связь с простыми.md
+@@OLD
+[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения (`euler_partial_nonzero`). Cauchy-*сходимость* эйлерова процесса при $k\ge 2$ оформлена отдельно в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\varepsilon$ есть удвоенный знаменатель $\varepsilon$ (`euler_process_cauchy_explicit`). Файл `src/stdlib/EulerProductQ.v` даёт конкретный $ℚ$-слой первых множителей при $k=2$ и сравнение с рациональной аппроксимацией $\pi^2/6\approx 1645/1000$ (`pi_sq_from_euler`) — это конечное сравнение, а *не* доказательство $\zeta(2)=\pi^2/6$. Мост «сумма — произведение» — в `src/zeta/EulerSumProduct.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\ge 1$ частичная сумма со слагаемыми $1,\dots,1/(N+1)^k$ не превосходит `euler_partial k (N+1)`), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\tfrac14+\tfrac19=\tfrac{49}{36}\le\tfrac32$ (`euler_bridge_instance`).
+@@NEW
+[^2]: `src/zeta/EulerProduct.v` (в шапке: «AXIOMS: none», 0 аксиом): `Qprod` (конечное произведение над $ℚ$), `euler_factor`, `euler_partial`, свойства множителей при $k\ge 1$ (`euler_factor_pos`, `euler_factor_gt_1`, `euler_factor_le_2`) и ненулевость частичного произведения при $k\ge 1$ (`euler_partial_nonzero`). Cauchy-*сходимость* сдвинутого эйлерова процесса `euler_process_at` (стадия $N+2$) при $k\ge 2$ оформлена в `src/zeta/EulerExtension.v` (`euler_convergent_k2`) и по компилятору стоит без аксиом: номер стадии выписан — `euler_modulus` $\varepsilon$ есть удвоенный знаменатель $\varepsilon$ (`euler_process_cauchy_explicit`). Файл `src/stdlib/EulerProductQ.v` даёт конкретный $ℚ$-слой первых множителей при $k=2$ и сравнение с рациональной аппроксимацией $\pi^2/6\approx 1645/1000$ (`pi_sq_from_euler`) — это конечное сравнение, а *не* доказательство $\zeta(2)=\pi^2/6$. Нижняя оценка «сумма — произведение» — в `src/zeta/EulerSumProduct.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): `zeta_partial_le_euler_partial` (при $k\ge 1$ частичная сумма со слагаемыми $1,\dots,1/(N+1)^k$ не превосходит `euler_partial` при границе $N+1$), шаг решета `sieve_step_ineq`, итог решета `sum_times_defect_le_1`, связь дефектов $1-p^{-k}$ с множителями Эйлера `defect_euler`; проверенный пример: $1+\tfrac14+\tfrac19=\tfrac{49}{36}\le\tfrac32$ (`euler_bridge_instance`). Обратная оценка и равенство пределов Коши при всех целых $k\ge 2$ доказаны в `src/zeta/EulerProductConvergence.v` (34 `Qed`, 0 аксиом по `Print Assumptions`): отсутствие повторов в списке гладких чисел `smooth_numbers_NoDup` (через `euclid_lemma`), раскрытие конечного произведения геометрических сумм `wsum_smooth_eq_prod_geom`, двусторонняя оценка зазора $0\le E_{N+1}(k)-\zeta_N(k)<\tfrac{2}{N+1}$ (`euler_zeta_gap_explicit`), сходимость несдвинутого процесса `euler_unshifted_cauchy` и эквивалентность Коши `zeta_euler_cauchy_equiv` (а для сдвинутого процесса — `zeta_euler_at_cauchy_equiv`).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md
+@@OLD
+Условия на значение дзеты в предикате нет: ему удовлетворяет, например, постоянный процесс $\tfrac14$ (`quarter_in_strip_predicate`, `RH_Forms.v`).
+@@NEW
+Условия на значение дзеты в предикате нет: ему удовлетворяет, например, постоянный процесс $\tfrac14$ (`quarter_in_strip_predicate`, `RH_Forms.v`). В рациональных точках $\sigma=p/q$ интервала $(0,1)$ значение дзеты по формуле продолжения $\eta(\sigma)/(1-2^{1-\sigma})$ построено как процесс Коши без аксиом в `src/zeta/DirichletEtaCriticalStrip.v` (62 `Qed`): сходимость эта-процесса с выписанным модулем при всех рациональных $p/q>0$ (`eta_real_process_cauchy_explicit`, `eta_real_process_cauchy`), согласие с суммой при целых $k\ge 2$ — $\eta(k)\approx(1-2^{1-k})\zeta(k)$ (`eta_integer_eq_factor_zeta`), положительность $\eta(p/q)>0$ (`eta_strip_strictly_positive`); значение по формуле отрицательно и не равно нулю на $(0,1)\cap ℚ$ (`zeta_strip_strictly_negative`, `zeta_strip_real_never_zero`). То, что эта формула задаёт аналитическое продолжение, — классическое чтение. Там же — запись вычислителя полосы `StripEvaluator`, согласованного с этими значениями: для всякого такого вычислителя предикат нуля `is_zero_of_eval` исключает все постоянные $p/q\in(0,1)$, включая $\tfrac14$ (`quarter_not_evaluator_zero`); сам вычислитель не построен — это посылка.
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/05 Нули дзеты и свободная от нулей зона.md
+@@OLD
+Тригонометрическое прочтение ($x=\cos\theta$) — классическая интерпретация рациональной алгебраической леммы.
+@@NEW
+Тригонометрическое прочтение ($x=\cos\theta$) — классическая интерпретация рациональной алгебраической леммы. Комплексно-фазовая сборка этого неравенства с усечённым логарифмическим рядом Эйлера над `TComplex` оформлена в `src/zeta/MertensDirichletSynthesis.v` (41 `Qed`, 0 аксиом): рациональная параметризация Кэли единичной окружности `cayley_unit` (`cayley_unit_norm_sq`), формула удвоенного угла `unit_circle_double_angle` и `tc_pow_square_double_angle`, совпадение комплексной суммы `re_log_euler` при нулевой фазе с `log_zeta_approx` (`re_log_euler_at_zero_eq_log_zeta`), тождество и неотрицательность комбинации Мертенса $3\text{–}4\text{–}1$ для любых единичных фаз (`mertens_dirichlet_log_identity`, `mertens_dirichlet_log_nonneg`) и конечный барьер отталкивания провалов `mertens_repels_deep_dip`. Фазы здесь — произвольные единичные; связь $u(p)=p^{-it}$ не формализована.
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md
+@@OLD
+- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия множества нулей (`ZeroStructure.v`, три утверждения).
+@@NEW
+- **С `classic` (L3) и свидетелем `L4_witness`:** дихотомия собрания процессов полосы (`ZeroStructure.v`, три утверждения).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/06 Явная формула фон Мангольдта.md
+@@OLD
+Полная классическая явная формула $\psi(x)=x-\sum_\rho x^\rho/\rho-\dots$ — аналитическое чтение.
+@@NEW
+Количественные оценки для экспоненцированной функции Чебышёва `psi_exp` доказаны без аксиом в `src/numbertheory/ChebyshevPsiBounds.v` (75 `Qed`): формула Лежандра `legendre_vp_fact`, делимость $(2n+1)\binom{2n}{n}\mid \texttt{psi\_exp}(2n+1)$ (`central_binom_scaled_divides_psi_exp`), экспоненциальная нижняя граница $4^n\le \texttt{psi\_exp}(2n+1)$ (`psi_exp_lower_4_pow`), верхняя граница праймориала `primorial_le_4_pow` ($\prod_{p\le x}p\le 4^x$) и верхняя граница `psi_exp_le_x_pow_pi` ($\texttt{psi\_exp}(x)\le x^{\pi(x)}$). Полная классическая явная формула $\psi(x)=x-\sum_\rho x^\rho/\rho-\dots$ — аналитическое чтение.
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+*Элементарная теория чисел* (слой `src/numbertheory/`, 14 файлов, 287 `Qed`; по `Print Assumptions` все 328 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$), функции $\varphi/\tau/\sigma/\mu$, коммутативность свёртки Дирихле, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, мультипликативность $\varphi$.
+@@NEW
+*Элементарная теория чисел* (слой `src/numbertheory/`, 16 файлов, 413 `Qed`; по `Print Assumptions` все 465 объявлений без допущений): единственность факторизации, бесконечность простых ($N!+1$ и линейная граница Бертрана $2N$), расширенный алгоритм Евклида, функции $\varphi/\tau/\sigma/\mu$, коммутативность и ассоциативность свёртки Дирихле, мультипликативность $\varphi$ и $\mu$, общее обращение Мёбиуса и тождество Гаусса, малая теорема Ферма, теорема Эйлера, китайская теорема об остатках, формула Лежандра и двусторонние оценки Чебышёва для $\pi(x)$.
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1085 в `src/zeta/`, 328 в `src/numbertheory/`).
+@@NEW
+По `Print Assumptions` это единственные утверждения слоёв `src/zeta/` и `src/numbertheory/`, несущие допущения; остальные объявления обоих слоёв замкнуты (1295 в `src/zeta/`, 465 в `src/numbertheory/`; в `src/zeta/ZeroStructureParametric.v` без аксиом опровергнута ветвь пустоты полосы `ZC_Empty_prop_false` и доказана перечислимость кодов нулей при конечном коробочном исчерпании `box_certified_zeros_enumerable`).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+| нули $\zeta_N$; $\lambda_n^{(K)}\!\ge\!0$; конечные оценки тисков; условные проверки | вычислимые носители на каждой стадии | Элемент (L1${}+{}$P4) |
+@@NEW
+| частичные суммы $\zeta_N(k)$; $\lambda_n^{(K)}\!\ge\!0$; конечные оценки тисков; условные проверки | вычислимые носители на каждой стадии | Элемент (L1${}+{}$P4) |
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+Там же `critical_strip_width`: процесс полосы отстоит от $\tfrac12$ меньше чем на $\tfrac12$.
+@@NEW
+Там же `critical_strip_width`: процесс полосы отстоит от $\tfrac12$ меньше чем на $\tfrac12$. Для любого экстенсионального вычислителя полосы `StripEvaluator`, согласованного с продолженной через эта-ряд вещественной дзетой на $(0,1)\cap ℚ$ (`src/zeta/DirichletEtaCriticalStrip.v`, 62 `Qed`, 0 аксиом; сам вычислитель не построен — это посылка), предикат нуля `is_zero_of_eval` сохраняет эквивалентность форм (`rh_forms_equiv_for_evaluator`) и исключает все вещественные рациональные константы полосы (`rational_strip_constant_not_zero`, `quarter_not_evaluator_zero`, `half_const_not_evaluator_zero`); при посылке корректного и полного коробочного исчерпания нулей по высотам все четыре формы гипотезы равносильны пошаговой проверке на прямой на каждой высоте (`box_on_line_iff_RH_four_forms`, `src/zeta/ZeroStructureParametric.v`, 25 `Qed`, 0 аксиом).
+@@END

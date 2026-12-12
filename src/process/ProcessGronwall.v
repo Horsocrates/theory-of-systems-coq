@@ -21,7 +21,7 @@
 (*    Roles:    bounding process for ODE error                               *)
 (*    Rules:    inductive step u(n+1) ≤ factor·u(n) + forcing               *)
 (*                                                                            *)
-(*  STATUS: 22 Qed, 0 Admitted                                               *)
+(*  STATUS: 18 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

@@ -3,7 +3,7 @@
     Roles:    three problems under one framework, P4 process perspective
     Rules:    computable checks at each K, honest about limitations
     Status:   complete
-    STATUS: ~30 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -24,7 +24,7 @@
 (*                                                                            *)
 (*  The honest gap: P4 computable checks ≠ completed infinity              *)
 (*                                                                            *)
-(*  STATUS: ~30 Qed, 0 Admitted                                              *)
+(*  STATUS: 16 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 
@@ -117,23 +117,24 @@ Qed.
 (** "IF all zeros of ζ are on the critical line, THEN Li ≥ 0" *)
 (** This is NOT the same as proving RH *)
 
-(** The conditional statement *)
-Definition conditional_rh : Prop :=
+(** The conditional statement: points on the line give a non-negative model coefficient. Renamed 2026-12-05 from conditional_rh. *)
+Definition li_nonneg_on_line : Prop :=
   forall n zeros,
     (1 <= n)%nat ->
     Forall (fun bg => fst bg == (1#2)) zeros ->
     0 <= li_process n zeros.
 
-(** The conditional is proved *)
-Theorem conditional_rh_proved : conditional_rh.
+(** The conditional is proved. Renamed 2026-12-05 from conditional_rh_proved. *)
+Theorem li_nonneg_on_line_proved : li_nonneg_on_line.
 Proof.
   intros n zeros Hn Hall. apply li_nonneg_if_on_line. exact Hall.
 Qed.
 
-(** The gap: actual zeros might not be on the line *)
-(** This is EXACTLY what RH claims, and we don't prove it *)
-Definition the_honest_gap : Prop :=
-  (* We do NOT prove this *)
+(** Model statement: every rational strictly between 0 and 1 equals 1/2.
+    Not a statement of RH (no zero of zeta occurs in it); it is FALSE
+    (witness 1/4). Refuted in zeta/RH_ModelStatementsRefuted.v.
+    Renamed 2026-12-04 from the_honest_gap. *)
+Definition strip_rational_is_half : Prop :=
   forall sigma : Q, 0 < sigma -> sigma < 1 -> sigma == (1#2).
 
 (** What we CAN say: the gap is a question about nature, not logic *)
@@ -260,8 +261,8 @@ Definition tos_rh_rules : Prop :=
     psd_diagonal zeros <->
     (forall n, (1 <= n)%nat -> 0 <= li_process n zeros)).
 
-(** All three hold *)
-Theorem tos_rh_verified :
+(** All three hold. Renamed 2026-12-05 from tos_rh_verified. *)
+Theorem tos_zeta_err_verified :
   tos_rh_elements /\ tos_rh_roles /\ tos_rh_rules.
 Proof.
   split; [|split].
@@ -276,8 +277,8 @@ Proof.
     + exact weil_equals_li.
 Qed.
 
-(** Grand summary: everything we proved across three phases *)
-Theorem rh_grand_summary :
+(** Grand summary: everything we proved across three phases. Renamed 2026-12-05 from rh_grand_summary. *)
+Theorem zeta_grand_summary :
   (* Phase 1: zeta process *)
   (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\
   (forall K, 0 < zeta_partial 2 K) /\
@@ -321,16 +322,16 @@ Check proved_unbiased.
 Check proved_variance_bounded.
 Check proved_zeta_converges.
 Check proved_mertens_nonneg.
-Check conditional_rh.
-Check conditional_rh_proved.
-Check the_honest_gap.
+Check li_nonneg_on_line.
+Check li_nonneg_on_line_proved.
+Check strip_rational_is_half.
 Check p4_each_check_passes.
 Check ym_gap_positive.
 Check ns_bound_positive.
 Check rh_li_bound_nonneg.
 Check all_millennium_checks_pass.
 Check three_problems_one_framework.
-Check tos_rh_verified.
-Check rh_grand_summary.
+Check tos_zeta_err_verified.
+Check zeta_grand_summary.
 
-Print Assumptions rh_grand_summary.
+Print Assumptions zeta_grand_summary.

@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**340 files / 4472 Qed.** Score distribution: s5=0 / s4=10 / s3=168 / s2=116 / s1=33 / s0=13
+**382 files / 6166 Qed.** Score distribution: s5=0 / s4=19 / s3=177 / s2=137 / s1=36 / s0=13
 
 ---
 
@@ -390,7 +390,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ системы S на уровне L, забываемые T на LS L; морфизмы сопряжения; процессы R: nat->Q (чёт/нечёт-подпоследовательности, сумма/разность-компоненты). _Roles:_ Embed = правый сопряжённый (добавляет уровень), Forget = левый (снимает); монада/комонада = роль-круговой обход; unit/counit = роли-компоненты; P2 = закон-дополнительность. _Rules:_ биекция hom-множеств adj_forward/backward, треугольные тождества, unit/counit изо для забираемых; монада = тождество (Лейбниц); чёт/нечёт сохраняют Cauchy; сумма+разность восстанавливают R1,R2. _P4:_ комплементарность как P4-факт: уровневая структура «невидима снизу» (level_bridge: ElemOf(embed S)=ElemOf S), но не всякая система забираема (P1_obstructs_total_forget) — сопряжение НЕ эквивалентность; чёт/нечёт-расщепление процесса = два частичных вида, ни один сам по себе не определяет целое.
 - **Classical counterpart.** Сопряжённые функторы F⊣G, единица/коединица, треугольные тождества, порождённые монада/комонада (Эйленберг-Мур) — стандартная теория категорий (Mac Lane). Чёт/нечёт- и сумма/разность-разложения процессов — элементарный анализ. НОВО здесь: (1) отождествление сопряжения Embed⊣Forget с физическим законом P2 (дополнительность) — обрамляющее наблюдение; (2) монада ToS-уровней есть ТОЖДЕСТВО по Лейбницу (сильнее обычного «до изо»); (3) препятствие полному забыванию (P1) делает сопряжение не-эквивалентностью. Сама категорная машина классична.
 - **Tags.** P2, complementarity, adjunction, monad, comonad, category, new-framing, process, reframing
-- **Notes.** Дрейф: заголовок STATUS заявляет 35 Qed, фактически 28 Qed (37 именованных деклараций, из них 9 Definition без Qed: P2_categorical, odd_subseq, even_subseq, sum_component, diff_component, level_monad, monad_unit, level_comonad, comonad_counit). 0 собственных Axiom/Parameter, но импортирует classic (через Classical + Core). 39 Check-команд в конце (не декларации).
+- **Notes.** Дрейф: заголовок STATUS заявляет 35 Qed, фактически 28 Qed (37 именованных деклараций, из них 9 Definition без Qed: P2_categorical, odd_subseq, even_subseq, sum_component, diff_component, level_monad, monad_unit, level_comonad, comonad_counit). 0 собственных Axiom/Parameter, но импортирует classic (через Classical + Core). 39 Check-команд в конце (не декларации). [06.12.2026: шапка приведена к счёту — 28 Qed; направление в шапке — embed левый сопряжённый; строка AXIOMS — none: по компилятору все 37 объявлений замкнуты.]
 
 **Lemmas (37):**
 
@@ -409,7 +409,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `elements_criterion_complementary` | Theorem | P3 строго сильнее изо: критерий невидим ElementsFunctor (реэкспорт) |
 | `embed_forget_complementary` | Theorem | forget(embed S) = S (круговой обход вверх-вниз = id) |
 | `complementarity_asymmetry` | Theorem | обратный обход forget-затем-embed ≠ id: свидетель — коединица |
-| `complementarity_not_equivalence` | Theorem | не всякая система забираема ⟹ сопряжение НЕ эквивалентность (P1) |
+| `complementarity_forget_partial` | Theorem | существует система уровня LS L, которую нельзя опустить: forget частичен (P1). [06.12.2026: имя до переименования — complementarity_not_equivalence; над дном иерархии соседние уровни эквивалентны — category/LevelEmbeddingEquivalence.v.] |
 | `odd_subseq` | Definition | нечётная подпоследовательность процесса R(2n+1) |
 | `even_subseq` | Definition | чётная подпоследовательность R(2n) |
 | `odd_subseq_cauchy` | Lemma | нечётная подпоследовательность Cauchy, если R Cauchy |
@@ -1500,7 +1500,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конечно-ограниченные системы (sys_pos_bound = Finite n) на каждом уровне L; конкретные unit_system / embed_obj. _Roles:_ SystemCat-как-процесс {C_n} конечных подкатегорий; ProcessFunctor = роль-отображение систем; ProcessNatTransComponent = семейство морфизмов, индексированное уровнем. _Rules:_ level_bounded монотонна по стадии (n<=m); функторы образуют строгий моноид (assoc + id слева/справа, всё reflexivity); nat-trans подчиняются законам категории (морфизменное равенство morphism_eq). _P4:_ категория = НЕ завершённая коллекция объектов/морфизмов, а ПРОЦЕСС конечных подкатегорий: at_stage n даёт конечно-ограниченную грань, stage_monotone строит восходящую цепь (P4: колимит-интерпретация без актуальной бесконечности); Unbounded-системы исключены из всякой конечной стадии.
 - **Classical counterpart.** Standard category theory: a category as objects+morphisms, endofunctors forming a (strict) monoid under composition, and natural transformations obeying identity/associativity laws — plus the idea (filtered colimit / ind-object) of presenting a category as a directed system of finite subcategories. All laws are classical; what differs is the P4 reading (category = ascending chain {C_n} of FINITE level-bounded subcategories, no completed totality), the restriction to level-bounded ToS Systems, and the use of morphism_eq (pointwise) instead of Leibniz equality for the nat-transformation laws.
 - **Tags.** category, process, functor, natural-transformation, P4, finite-diagram, new-framing, system-morphism
-- **Notes.** STATUS-заголовок 'и 20 Qed' совпадает с фактическим (20). Заголовок честно помечает AXIOMS: classic (унаследован через SystemCategory/Classical), но собственных Axiom/Parameter в файле 0.
+- **Notes.** STATUS-заголовок 'и 20 Qed' совпадает с фактическим (20). Заголовок честно помечает AXIOMS: classic (унаследован через SystemCategory/Classical), но собственных Axiom/Parameter в файле 0. [06.12.2026: строка AXIOMS шапки — none: по компилятору все 30 объявлений замкнуты, classic в утверждения файла не входит.]
 
 **Lemmas (30):**
 
@@ -8289,10 +8289,10 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Role.** Process-category infrastructure: realizes the universal constructions in the nat->Q ontology. Imports process.ProcessCore + process.ProcessArithmetic (is_Cauchy, const_process, process_equiv). Sits in the process category/functor line alongside ProcessCategory / ProcessLimitColimit consumers.
 - **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa PeanoNat; process.ProcessCore; process.ProcessArithmetic
-- **E/R/R.** _Elements:_ точечные пары (R1 n, R2 n), разности f n - g n, чередующиеся последовательности, диагональ chain n n. _Roles:_ проекции process_fst/snd, инъекции coproduct_inj1/2, универсальный медиатор (единственность спаривания), ядро kernel. _Rules:_ универсальные свойства (product_universal), сохранение Коши (product_cauchy/equalizer_cauchy/sum_cauchy), коммутативность. _P4:_ ключевая P4-позиция файла: направленный КОЛИМИТ есть сам процесс (directed_colimit chain = fun n => chain n n) — НИКАКОГО завершённого колимита не нужно; стадии диаграммы и есть процесс. Колимит = потенциальное разворачивание, не актуальная бесконечность.
+- **E/R/R.** _Elements:_ точечные пары (R1 n, R2 n), разности f n - g n, чередующиеся последовательности, диагональ chain n n. _Roles:_ проекции process_fst/snd, инъекции coproduct_inj1/2, универсальный медиатор (единственность спаривания), ядро kernel. _Rules:_ универсальные свойства (product_projections), сохранение Коши (product_cauchy/equalizer_cauchy/sum_cauchy), коммутативность. _P4:_ ключевая P4-позиция файла: направленный КОЛИМИТ есть сам процесс (chain_diagonal chain = fun n => chain n n; имя до 06.12.2026 — directed_colimit) — НИКАКОГО завершённого колимита не нужно; стадии диаграммы и есть процесс. Колимит = потенциальное разворачивание, не актуальная бесконечность.
 - **Classical counterpart.** Категориальные пределы/копределы в Set/Top/Ab: бинарное произведение (UMP), эквалайзер ker(f-g), бинарное копроизведение (дизъюнктное объединение), направленный колимит lim->. Все четыре стандартны (Mac Lane). NEW здесь — реализация в онтологии RealProcess=nat->Q + переформулировка направленного колимита как самой диагонали процесса (колимит = потенциальное разворачивание, не завершённый объект); UMP даны поточечно (==), а не как полноценные категориальные универсальности.
 - **Tags.** process, category, limits, colimits, equalizer, cauchy, P4, new-framing
-- **Notes.** DRIFT: STATUS-заголовок заявляет '25 Qed', фактический grep даёт 20 Qed. Файл содержит 28 именованных деклараций (7 Definition без proof + 20 Lemma/Theorem с Qed + 1 счётная Definition нет; точнее 8 Definition + 20 проверяемых). Завершающий блок Check не влияет на счёт.
+- **Notes.** DRIFT: STATUS-заголовок заявляет '25 Qed', фактический grep даёт 20 Qed. Файл содержит 28 именованных деклараций (7 Definition без proof + 20 Lemma/Theorem с Qed + 1 счётная Definition нет; точнее 8 Definition + 20 проверяемых). Завершающий блок Check не влияет на счёт. [06.12.2026: шапка приведена к счёту — 20 Qed.]
 
 **Lemmas (28):**
 
@@ -8304,7 +8304,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `product_fst` | Lemma | fst восстанавливает первую компоненту |
 | `product_snd` | Lemma | snd восстанавливает вторую компоненту |
 | `product_cauchy` | Lemma | произведение Коши, если обе компоненты Коши |
-| `product_universal` | Lemma | универсальное свойство: спаривание единственно (== по компонентам) |
+| `product_projections` | Lemma | проекции произведения возвращают компоненты (== по компонентам). [06.12.2026: имя до переименования — product_universal; единственность спаривания — process/ProcessChainLimit.v, pairing_unique.] |
 | `product_comm` | Lemma | коммутативность произведения (fst(AxB)==snd(BxA)) |
 | `product_const` | Lemma | произведение констант = пара констант |
 | `equalizer_process` | Definition | эквалайзер f,g = разность fun n => f n - g n |
@@ -8318,9 +8318,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `process_coproduct` | Definition | копроизведение = чередование: чётные n→R1(n/2), нечётные→R2(n/2) |
 | `coproduct_inj1` | Lemma | инъекция 1: R1(k) на позиции 2k |
 | `coproduct_inj2` | Lemma | инъекция 2: R2(k) на позиции 2k+1 |
-| `directed_colimit` | Definition | ★ направленный колимит цепи = диагональ fun n => chain n n (сам процесс) |
-| `colimit_const` | Lemma | колимит постоянных цепей постоянен |
-| `colimit_diagonal` | Lemma | directed_colimit chain n = chain n n (определительная) |
+| `chain_diagonal` | Definition | ★ диагональ цепи: fun n => chain n n (сам процесс). [06.12.2026: имя до переименования — directed_colimit; для согласованной цепи диагональ — её предел: process/ProcessChainLimit.v, diagonal_is_the_limit.] |
+| `chain_diagonal_const` | Lemma | диагональ постоянной цепи постоянна [06.12.2026: имя до переименования — colimit_const] |
+| `chain_diagonal_unfold` | Lemma | chain_diagonal chain n = chain n n (определительная) [06.12.2026: имя до переименования — colimit_diagonal] |
 | `process_sum` | Definition | сумма процессов fun n => R1 n + R2 n |
 | `sum_cauchy` | Lemma | сумма Коши, если обе Коши |
 | `sum_comm` | Lemma | коммутативность суммы |
@@ -8329,9 +8329,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Key lemmas (deep):**
 
-- **`directed_colimit`** - Идейное ядро файла и его P4-вклад: колимит направленной цепи процессов определён как ДИАГОНАЛЬ fun n => chain n n — т.е. колимит НЕ строится как завершённый объект, а ОТОЖДЕСТВЛЯЕТСЯ с процессом, чьи стадии суть диаграмма. Это переформулировка классического直 colim в онтологии 'процесс=потенциал': нет 'предельного объекта на бесконечности', есть само разворачивание. Лем colimit_const/colimit_diagonal лишь фиксируют корректность; вся новизна — в самой дефиниции-наблюдении. _(colimit, diagonal, P4, process-ontology)_
+- **`chain_diagonal`** - Идейное ядро файла и его P4-вклад: колимит направленной цепи процессов определён как ДИАГОНАЛЬ fun n => chain n n — т.е. колимит НЕ строится как завершённый объект, а ОТОЖДЕСТВЛЯЕТСЯ с процессом, чьи стадии суть диаграмма. Это переформулировка классического直 colim в онтологии 'процесс=потенциал': нет 'предельного объекта на бесконечности', есть само разворачивание. Лем chain_diagonal_const/chain_diagonal_unfold лишь фиксируют корректность; вся новизна — в самой дефиниции-наблюдении. [06.12.2026: определение и леммы переименованы — было directed_colimit, colimit_const, colimit_diagonal.] _(colimit, diagonal, P4, process-ontology)_
 - **`equalizer_cauchy`** - Наиболее содержательное доказательство файла (а не одно reflexivity/lra): эквалайзер f-g сохраняет Коши через eps/2-расщепление, Nat.max двух порогов и ручную триангуляцию Qabs(a + -(b)) с разбором знака g m - g n (Qlt_le_dec, Qabs_pos/neg). Образцовое для process_sum/sum_cauchy. Классически тривиально; здесь — честная работа с Qabs из-за отсутствия R и автоматики по Qabs. _(cauchy, qabs, equalizer, method)_
-- **`product_universal`** - Универсальное свойство произведения сведено к product_fst/product_snd + lra: проекции точечно совпадают с компонентами. 'Единственность медиатора' здесь — поточечное равенство ==, а не категориальное доказательство в SystemCat; это упрощённая (поточечная) реализация UMP, что и есть граница честности файла. _(universal-property, product, pointwise)_
+- **`product_projections`** - Универсальное свойство произведения сведено к product_fst/product_snd + lra: проекции точечно совпадают с компонентами. 'Единственность медиатора' здесь — поточечное равенство ==, а не категориальное доказательство в SystemCat; это упрощённая (поточечная) реализация UMP, что и есть граница честности файла. [06.12.2026: лемма переименована — было product_universal.] _(universal-property, product, pointwise)_
 
 **Uniqueness - score 3 (new-framing).** Универсальные конструкции (произведение/эквалайзер/копроизведение/направленный колимит) переосмыслены как процессы над nat->Q, с центральной P4-точкой: колимит цепи = её диагональ, без завершённого предельного объекта.
 > _Caveat:_ Содержание классическое (пределы/копределы, теория категорий). Ново только обрамление 'процесс=потенциал' и диагональная реализация колимита. Универсальные свойства даны ПОТОЧЕЧНО (==), не как полные категориальные UMP в SystemCat. Дрейф заголовка: STATUS говорит 25 Qed, фактически 20 (плюс 7 Definition без доказательства и блок Check).
@@ -15589,4 +15589,3292 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 2 (methods).** Спутник s=2-файла: точные Q 5-членные суммы zeta(3), zeta(4), зажатые в (1,2) и упорядоченные по s (больше s -> меньше сумма) — процессная картина zeta для s=3,4.
 > _Caveat:_ Классические частичные суммы (zeta(3) Апери, zeta(4)=pi^4/90); монотонность по s элементарна. Доказательства = vm_compute/lia. Иррациональные пределы не достигаются; оценка ошибки s=3 опирается на ВНЕШНЮЮ константу 13/10 (заместитель zeta(3)), а не на собственный хвост процесса. Только онтологическая ценность.
+
+---
+
+## #1916 - `src/process/ProcessWalshUncertainty.v` - score 3 (new-framing)
+
+**Exact Donoho-Stark discrete uncertainty principle for Walsh-Hadamard over Q**
+
+- **Topic.** Support-size functional on rational signals of length 2^k, discrete Hausdorff-Young and restricted Cauchy-Schwarz bounds, exact Donoho-Stark product/sum uncertainty inequalities, and sharpness on Dirac delta and constant DC signals for all k.
+- **Role.** Completes the harmonic-analysis core of Part VII.2/VII.5 and provides the formal anchor cited in Part XVII.7. Builds on ProcessWalsh.v and ProcessL2.v.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: SeriesConvergence process.ProcessCore process.ProcessL2 process.ProcessWalsh
+- **E/R/R.** _Elements:_ конечные рациональные сигналы f : nat -> Q на диадической сетке 0..2^k-1, булев индикатор ненулевого отсчёта q_nonzero_b и счётчик носителя support_count. _Roles:_ носитель во времени и носитель по секвентности Уолша как сопряжённые ресурсы локализации; дельта-импульс и константа DC как экстремальные состояния. _Rules:_ равенство Парсеваля sum(Hf)^2 = 2^k sum f^2; квадратичная оценка Коши-Шварца (sum\|g\|)^2 <= \|supp g\| * sum g^2; поточечная граница \|(Hf)_w\| <= sum\|f\|. _P4:_ принцип неопределённости полностью конечен и конструктивен (Element-сторона на каждой диадической стадии 2^k, 0 аксиом) без привлечения трансцендентных exp/pi.
+- **Classical counterpart.** Donoho-Stark discrete uncertainty principle (1989) for DFT / unitary Hadamard matrices. Classical Fourier proofs use C, roots of unity e^(2pi i jk/N), and square roots for L2 norms; HERE proved purely over Q in squared/support form using +-1 Walsh signs.
+- **Tags.** harmonic-analysis, walsh-hadamard, uncertainty, compressed-sensing, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (34):**
+
+| name | kind | role |
+|---|---|---|
+| `walsh_transform` | Definition | ненормированное преобразование Уолша-Адамара размерности 2^k |
+| `q_nonzero_b` | Definition | Definition q_nonzero_b |
+| `q_nonzero_b_false_iff` | Lemma | Lemma q_nonzero_b_false_iff |
+| `q_nonzero_b_true_iff` | Lemma | Lemma q_nonzero_b_true_iff |
+| `q_nonzero_b_wd` | Lemma | Lemma q_nonzero_b_wd |
+| `support_count` | Fixpoint | точный счётчик числа ненулевых координат сигнала на 0..N-1 |
+| `support_count_ext` | Lemma | Lemma support_count_ext |
+| `support_count_le_N` | Lemma | Lemma support_count_le_N |
+| `inject_Z_of_nat_add` | Lemma | Lemma inject_Z_of_nat_add |
+| `inject_Z_of_nat_mul` | Lemma | Lemma inject_Z_of_nat_mul |
+| `inject_Z_of_nat_nonneg` | Lemma | Lemma inject_Z_of_nat_nonneg |
+| `inject_Z_of_nat_le_inv` | Lemma | Lemma inject_Z_of_nat_le_inv |
+| `q_sum_support_indicator` | Lemma | Lemma q_sum_support_indicator |
+| `support_mask_mul` | Lemma | Lemma support_mask_mul |
+| `nonzero_signal_pos_energy` | Lemma | Lemma nonzero_signal_pos_energy |
+| `had_abs_one` | Lemma | Lemma had_abs_one |
+| `q_sum_abs_triangle` | Lemma | Lemma q_sum_abs_triangle |
+| `walsh_linf_l1_bound` | Theorem | дискретная оценка Хаусдорфа-Янга \|(Hf)_w\| <= \|\|f\|\|_1 |
+| `l1_sq_le_support_l2` | Theorem | ограниченное по носителю неравенство Коши-Шварца \|\|g\|\|_1^2 <= \|supp g\| * \|\|g\|\|_2^2 |
+| `walsh_pointwise_support_bound` | Theorem | Theorem walsh_pointwise_support_bound |
+| `seq_inner_le_support_times_bound` | Lemma | Lemma seq_inner_le_support_times_bound |
+| `walsh_donoho_stark_uncertainty` | Theorem | ★ принцип неопределённости Донохо-Старка 2^k <= \|supp f\| * \|supp Hf\| над Q |
+| `walsh_uncertainty_from_witness` | Corollary | Corollary walsh_uncertainty_from_witness |
+| `walsh_quadratic_sum_uncertainty` | Corollary | аддитивно-квадратичная форма неопределённости 2^(k+1) <= \|supp f\|^2 + \|supp Hf\|^2 |
+| `walsh_even_dim_sum_uncertainty` | Corollary | Corollary walsh_even_dim_sum_uncertainty |
+| `walsh_sparse_incompressibility` | Corollary | ★ несжимаемость разреженных сигналов в базисе Уолша |
+| `had_col_zero` | Lemma | Lemma had_col_zero |
+| `had_row_zero` | Lemma | Lemma had_row_zero |
+| `support_count_all_nonzero` | Lemma | Lemma support_count_all_nonzero |
+| `support_count_ket0` | Lemma | Lemma support_count_ket0 |
+| `walsh_uncertainty_sharp_dirac` | Theorem | ★ точное равенство 1 * 2^k = 2^k на дельта-импульсе для всех k |
+| `dc_one` | Definition | Definition dc_one |
+| `support_count_scale_nonzero` | Lemma | Lemma support_count_scale_nonzero |
+| `walsh_uncertainty_sharp_dc` | Theorem | ★ точное равенство 2^k * 1 = 2^k на константном сигнале DC для всех k |
+
+**Key lemmas (deep):**
+
+- **`walsh_donoho_stark_uncertainty`** - Доказывает 2^k <= \|supp f\| * \|supp Hf\| для всякого ненулевого рационального сигнала длины 2^k без единого квадратного корня или комплексного числа — чистая алгебра над Q из Парсеваля и Коши-Шварца. _(uncertainty-principle, donoho-stark, walsh-hadamard, 0-axioms)_
+- **`walsh_uncertainty_sharp_dirac`** - В паре с walsh_uncertainty_sharp_dc доказывает неулучшаемость константы 2^k во всех размерностях k : nat. _(sharpness, dirac-delta, extremal)_
+
+**Uniqueness - score 3 (new-framing).** Точный принцип неопределённости время-секвентность (Донохо-Старк) и его достижимость для всех 2^k, выведенные целиком в рациональной арифметике без pi, C и корней.
+> _Caveat:_ Неравенство Донохо-Старка для матриц Адамара классическое; вклад — бестрансцендентная рациональная формализация за 0 аксиом в связке с ProcessWalsh.v. [Сверка с литературой 04.12.2026, список 27: Л13 — исход В (машинной записи не найдено (по сведениям на 04.12.2026)).]
+
+---
+
+## #1917 - `src/process/ProcessRiemannComplete.v` - score 4 (synthesis+observation)
+
+**Complete process Riemann calculus: ucont integrability, FTC Part 1, and 2D Fubini (closes F-1)**
+
+- **Topic.** Common M*N grid-refinement estimates over Q establishing Riemann integrability of all uniformly continuous functions, sharp Lipschitz convergence rate, genuine interval additivity for rational subdivisions, Fundamental Theorem of Calculus Part 1, and the continuous 2D Fubini Theorem.
+- **Role.** Closes named open problem F-1 of Part V and upgrades Chapters V.5, V.6, V.7 to full constructive calculus theorems (0 axioms).
+- **Counts.** Qed 40 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: SeriesConvergence RiemannIntegration process.ProcessCore process.ProcessIntegral process.ProcessFubini
+- **E/R/R.** _Elements:_ равномерные разбиения отрезка [a,b] на n частей, двумерные прямоугольные сетки m*n и конечные суммы Римана над Q. _Roles:_ модуль равномерной непрерывности delta(eps) как вычислимый свидетель интегрируемости; общее измельчение M*N как синхронизатор двух процессов. _Rules:_ блочное разбиение суммы q_sum_blocks; коммутативность конечных двойных сумм q_sum_swap; соизмеримость рациональных подотрезков. _P4:_ интеграл и повторные интегралы остаются процессами nat -> Q; равенство Фубини и производная верхнего предела доказаны как процессная эквивалентность без завершённой меры Лебега.
+- **Classical counterpart.** Cauchy/Riemann integrability of continuous functions on compact [a,b], FTC Part 1, and Fubini theorem on rectangles. Classical ZFC derives continuity -> uniform continuity via Heine-Borel (false on Q!) and general Fubini via Lebesgue L1 completion; HERE explicit uniform continuity ucont_on + synchronized M*N rational grids give all three for 0 axioms.
+- **Tags.** calculus, riemann, FTC, fubini, F-1, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (50):**
+
+| name | kind | role |
+|---|---|---|
+| `qmult_le_compat_l` | Lemma | Lemma qmult_le_compat_l |
+| `inject_Z_of_nat_pos` | Lemma | Lemma inject_Z_of_nat_pos |
+| `inject_Z_of_nat_nonneg` | Lemma | Lemma inject_Z_of_nat_nonneg |
+| `inject_Z_of_nat_le` | Lemma | Lemma inject_Z_of_nat_le |
+| `inject_Z_of_nat_add` | Lemma | Lemma inject_Z_of_nat_add |
+| `inject_Z_of_nat_mul` | Lemma | Lemma inject_Z_of_nat_mul |
+| `q_sum_ext_lt` | Lemma | Lemma q_sum_ext_lt |
+| `q_sum_minus` | Lemma | Lemma q_sum_minus |
+| `q_sum_const_val` | Lemma | Lemma q_sum_const_val |
+| `q_sum_abs_bound` | Lemma | Lemma q_sum_abs_bound |
+| `q_sum_le_lt` | Lemma | Lemma q_sum_le_lt |
+| `q_sum_abs_le_sum_abs` | Lemma | Lemma q_sum_abs_le_sum_abs |
+| `q_sum_split_at` | Lemma | Lemma q_sum_split_at |
+| `q_sum_blocks` | Lemma | Lemma q_sum_blocks |
+| `q_sum_indices_bound` | Lemma | Lemma q_sum_indices_bound |
+| `ucont_on` | Definition | Definition ucont_on |
+| `lipschitz_on` | Definition | Definition lipschitz_on |
+| `lipschitz_implies_ucont` | Lemma | Lemma lipschitz_implies_ucont |
+| `ucont_subinterval` | Lemma | Lemma ucont_subinterval |
+| `ucont_proper_on` | Lemma | Lemma ucont_proper_on |
+| `grid_pt` | Definition | Definition grid_pt |
+| `grid_pt_in_interval` | Lemma | Lemma grid_pt_in_interval |
+| `riemann_sum_as_q_sum` | Lemma | Lemma riemann_sum_as_q_sum |
+| `riemann_sum_grid_pt_eq` | Lemma | Lemma riemann_sum_grid_pt_eq |
+| `coarse_fine_pt_diff` | Lemma | Lemma coarse_fine_pt_diff |
+| `coarse_minus_fine_decomp` | Lemma | Lemma coarse_minus_fine_decomp |
+| `coarse_vs_fine_ucont_bound` | Lemma | Lemma coarse_vs_fine_ucont_bound |
+| `ucont_riemann_integrable` | Theorem | ★ всякая равномерно непрерывная на [a,b] функция интегрируема по Риману (процесс Коши, 0 аксиом) |
+| `lipschitz_riemann_rate` | Theorem | точная оценка скорости сходимости сумм Римана для липшицевых функций |
+| `rational_midpoint_grid_ratio` | Lemma | Lemma rational_midpoint_grid_ratio |
+| `riemann_interval_additivity` | Theorem | ★ истинная аддитивность интеграла по разбиению [a,m] cup [m,b] для всех m in Q cap [a,b] |
+| `short_interval_mean_approx` | Lemma | Lemma short_interval_mean_approx |
+| `ftc_part1_variable_upper_limit` | Theorem | ★ Первая основная теорема анализа с переменным верхним пределом (0 аксиом) |
+| `ucont_2d_on` | Definition | Definition ucont_2d_on |
+| `ucont_2d_proper_on` | Lemma | Lemma ucont_2d_proper_on |
+| `ucont_2d_slice_x` | Lemma | Lemma ucont_2d_slice_x |
+| `ucont_2d_slice_y` | Lemma | Lemma ucont_2d_slice_y |
+| `grid_sample_2d` | Definition | Definition grid_sample_2d |
+| `iter_xy_rect` | Definition | Definition iter_xy_rect |
+| `iter_yx_rect` | Definition | Definition iter_yx_rect |
+| `double_integral_process` | Definition | Definition double_integral_process |
+| `iterated_yx_process` | Definition | Definition iterated_yx_process |
+| `iter_xy_rect_eq_nested_integral` | Lemma | Lemma iter_xy_rect_eq_nested_integral |
+| `iter_yx_rect_eq_nested_integral` | Lemma | Lemma iter_yx_rect_eq_nested_integral |
+| `iter_xy_rect_swap` | Lemma | Lemma iter_xy_rect_swap |
+| `rect_grid_sum` | Definition | Definition rect_grid_sum |
+| `iter_xy_rect_as_grid_sum` | Lemma | Lemma iter_xy_rect_as_grid_sum |
+| `rect_grid_coarse_vs_fine` | Lemma | Lemma rect_grid_coarse_vs_fine |
+| `fubini_2d_joint_cauchy` | Theorem | совместная сходимость прямоугольных сумм Римана на [a,b]x[c,d] |
+| `continuous_fubini_process_theorem` | Theorem | ★ закрытие открытой задачи F-1: двумерная процессная теорема Фубини (0 аксиом) |
+
+**Key lemmas (deep):**
+
+- **`ucont_riemann_integrable`** - Сравнивает произвольные разбиения M и N через их общее измельчение M*N (coarse_vs_fine_ucont_bound), избегая верхних/нижних супремумов Дарбу, требующих полноты R. _(riemann-integral, uniform-continuity, grid-refinement)_
+- **`ftc_part1_variable_upper_limit`** - Соединяет истинную аддитивность интеграла по отрезку с оценкой среднего на малом шаге [x, x+h], давая классическую ОТА-1 чисто над Q. _(FTC, calculus, 0-axioms)_
+- **`continuous_fubini_process_theorem`** - Закрывает именованную открытую проблему F-1 Части V: диагональный двойной интеграл и оба повторных интеграла Римана эквивалентны как процессы Коши за 0 аксиом. _(fubini, open-problem-F1, flagship, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Закрытие открытой проблемы F-1 (непрерывная 2D-теорема Фубини) и ОТА-1 в процессном анализе одним комбинаторным механизмом синхронных рациональных сеток M*N без L1-пополнения и без выбора.
+> _Caveat:_ В конструктивном анализе Бишопа аналогичные теоремы известны для метрического пополнения R; вклад — прямая реализация над рациональными сетками в архитектуре RealProcess корпуса ToS. [Сверка с литературой 04.12.2026, список 27: Л22 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).]
+
+---
+
+## #1918 - `src/process/ProcessTunnelingConnectedness.v` - score 4 (synthesis+observation)
+
+**Irrational Lipschitz path tunneling across Q-punctures and 3-tier process connectedness**
+
+- **Topic.** Concatenation and reversal of Lipschitz paths over Q, explicit quadratic path 2t^2 tunneling across x=1 via irrationality of sqrt(2), global Lipschitz path-connectedness of ([0,2] cap Q)\{1}, obstruction by positive-width rational gaps, and sealing of point punctures in CauchySeq.
+- **Role.** Provides a striking constructive topological diagnostic in Chapter V.2 separating Q-stage geometry from Cauchy role-limits.
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: CauchyReal Irrationality IVT_ERR process.ProcessCore process.ProcessConnectedness
+- **E/R/R.** _Elements:_ рациональные липшицевы пути gamma : Q -> Q, проколотое множество ([0,2] cap Q)\{1} и интервальные щели (u,v). _Roles:_ иррациональная дыра 1/sqrt(2) как канал туннелирования над Q; пополнение Коши CauchySeq как запечатывающий role-limit. _Rules:_ склейка и обращение липшицевых путей; неразрешимость 2t^2 == 1 в Q (no_rational_sqrt2); конструктивная ТПЗ ivt_cauchy_real. _P4:_ наглядно разделяет три уровня: конечный шаг < рациональная траектория (пропускающая точечный прокол) < процессный континуум Коши (запечатывающий прокол).
+- **Classical counterpart.** Over completed R in ZFC, [0,2]\{1} is disconnected into two components by IVT, while Q in the subspace topology is totally disconnected. HERE for Lipschitz paths over Q, a point puncture does NOT disconnect [0,2] cap Q (quadratic tunneling through sqrt(2)/2!), whereas interval gaps do, and Cauchy completion restores classical disconnection.
+- **Tags.** topology, connectedness, tunneling, irrationality, IVT, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (21):**
+
+| name | kind | role |
+|---|---|---|
+| `clamp01` | Definition | Definition clamp01 |
+| `clamp01_bounds` | Lemma | Lemma clamp01_bounds |
+| `clamp01_id` | Lemma | Lemma clamp01_id |
+| `clamp01_nonexpansive` | Lemma | Lemma clamp01_nonexpansive |
+| `lip_path_qeq_compat` | Lemma | Lemma lip_path_qeq_compat |
+| `reverse_lip_path` | Lemma | обращение липшицева пути с сохранением константы Липшица |
+| `concat_lip_paths` | Lemma | склейка двух липшицевых путей с удвоением константы Липшица |
+| `punctured_02` | Definition | Definition punctured_02 |
+| `tunnel_path` | Definition | Definition tunnel_path |
+| `tunnel_path_never_one` | Lemma | Lemma tunnel_path_never_one |
+| `tunnel_path_lipschitz_4` | Lemma | Lemma tunnel_path_lipschitz_4 |
+| `lipschitz_irrational_tunneling_0_to_2` | Theorem | ★ квадратичный путь 2(clamp t)^2 соединяет 0 и 2 в Q, нигде не принимая значения 1 |
+| `linear_lip_in_punctured_left` | Lemma | Lemma linear_lip_in_punctured_left |
+| `linear_lip_in_punctured_right` | Lemma | Lemma linear_lip_in_punctured_right |
+| `punctured_interval_lip_connected` | Theorem | ★ проколотый отрезок ([0,2] cap Q)\{1} глобально линейно связен по Липшицу! |
+| `lip_trapped_below_gap` | Lemma | Lemma lip_trapped_below_gap |
+| `interval_gap_blocks_lip_path` | Theorem | ★ рациональная щель положительной ширины (u,v) блокирует любые липшицевы пути |
+| `cauchy_real_puncture_seals_path` | Theorem | ★ в пополнении Коши CauchySeq всякий равномерно непрерывный путь от 0 до 2 проходит через 1 |
+| `lip_implies_ivt_ucont` | Lemma | Lemma lip_implies_ivt_ucont |
+| `tunnel_path_sealed_in_cauchy_reals` | Corollary | Corollary tunnel_path_sealed_in_cauchy_reals |
+| `three_tier_process_connectedness` | Theorem | ★ сводная трёхуровневая теорема процессной связности (0 аксиом) |
+
+**Key lemmas (deep):**
+
+- **`punctured_interval_lip_connected`** - Парадоксальная конструктивная теорема: удаление рациональной точки x=1 НЕ нарушает глобальную липшицеву линейную связность рационального отрезка [0,2] cap Q, так как любые точки по разные стороны прокола соединяются через квадратичный туннель 2t^2. _(tunneling, lipschitz-connectedness, sqrt2, counterintuitive)_
+- **`three_tier_process_connectedness`** - Сводит в одну 0-аксиомную формулу три режима: туннелирование точечного прокола над Q, блокировку интервальной щелью над Q и запечатывание прокола на уровне CauchySeq. _(three-tier, ivt, cauchy-completion, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Глобальная липшицева связность проколотого рационального отрезка ([0,2] cap Q)\{1} через квадратичное туннелирование в паре с запечатыванием прокола в CauchySeq — точный топологический индикатор границы Element / role-limit.
+> _Caveat:_ Невыполнение ТПЗ для 2t^2 - 1 над Q элементарно; новым является доведение этого наблюдения до полной теоремы о глобальной липшицевой линейной связности выколотого отрезка и трёхуровневой классификации. [Сверка с литературой 04.12.2026, список 27: Л23 — исход Б (найдена близкая машинная запись, отличие названо в списке).]
+
+---
+
+## #1920 - `src/process/ProcessSignedBinary.v` - score 4 (synthesis+observation)
+
+**0-axiom Cauchy binary streams, Brouwer obstruction, and signed-binary bridge {-1,0,+1}^N <-> [-1,1] (closes F-19)**
+
+- **Topic.** Elimination of classic from bin_to_real_is_Cauchy, double binary representation of 1/2, Brouwerian impossibility of an extensional inverse into unsigned {0,1}^N, and constructive 0-axiom two-way signed-binary representation over {-1,0,+1}^N on [-1,1] and [0,1].
+- **Role.** Closes named open problem F-19 of Part IV.5 and removes the unnecessary L3 dependency noted in technical-debt item T-3.
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: CauchyReal ProcessTypes process.ProcessCore process.ProcessArithmetic process.ProcessBinReal
+- **E/R/R.** _Elements:_ беззнаковые потоки BinProcess : nat -> bool, знаковые цифры SDigit in {SD_Neg, SD_Zero, SD_Pos} и частичные диадические суммы sdigit_partial. _Roles:_ диадическая середина 1/2 как точка склейки беззнаковых кодов; нулевая цифра SD_Zero как буфер перекрытия подотрезков. _Rules:_ жадный рациональный выбор знаковой цифры с порогом +-1/(2*2^(n+1)); оценка геометрического хвоста \|R_n - S_n\| <= 1/2^n. _P4:_ каждый префикс знакового потока вычисляется по конечному диадическому приближению R(n+2) за 0 аксиом без подглядывания в бесконечный хвост.
+- **Classical counterpart.** In classical ZFC, every x in [0,1] has a binary expansion in {0,1}^N by trisecting/bisecting with Excluded Middle (classic) at dyadic rationals 1/2 = 0.1000... = 0.0111... Constructively (Brouwer, Wiedmer, Avizienis), unsigned {0,1}^N has no continuous/extensional section, whereas signed digits {-1,0,+1}^N give an exact constructive isomorphism.
+- **Tags.** continuum, signed-binary, brouwer, F-19, T-3, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (31):**
+
+| name | kind | role |
+|---|---|---|
+| `inv_two_pow_pos` | Lemma | Lemma inv_two_pow_pos |
+| `inv_two_pow_le` | Lemma | Lemma inv_two_pow_le |
+| `inv_two_pow_vanishes` | Lemma | Lemma inv_two_pow_vanishes |
+| `bin_tail_bound` | Lemma | Lemma bin_tail_bound |
+| `bin_to_real_is_Cauchy_0ax` | Theorem | ★ снятие classic: всякий беззнаковый двоичный поток фундаментален в CauchySeq за 0 аксиом |
+| `bin_half_upper` | Definition | Definition bin_half_upper |
+| `bin_half_lower` | Definition | Definition bin_half_lower |
+| `bin_half_reps_distinct` | Lemma | Lemma bin_half_reps_distinct |
+| `bin_half_upper_val` | Lemma | Lemma bin_half_upper_val |
+| `bin_half_lower_val` | Lemma | Lemma bin_half_lower_val |
+| `bin_midpoint_double_representation` | Theorem | двойное двоичное представление середины: 0.1000... ~~ 0.0111... ~~ 1/2 |
+| `no_bp_eq_extensional_section` | Theorem | ★ брауэровская невозможность экстенсионального по ~~ сечения в беззнаковый поток {0,1}^N |
+| `SDigit` | Inductive | Inductive SDigit |
+| `SDStream` | Definition | Definition SDStream |
+| `sdigit_val` | Definition | Definition sdigit_val |
+| `sdigit_val_abs` | Lemma | Lemma sdigit_val_abs |
+| `sdigit_partial` | Fixpoint | Fixpoint sdigit_partial |
+| `sdigit_to_real` | Definition | Definition sdigit_to_real |
+| `sdigit_tail_bound` | Lemma | Lemma sdigit_tail_bound |
+| `sdigit_to_real_in_interval` | Theorem | Theorem sdigit_to_real_in_interval |
+| `sdigit_to_real_is_Cauchy` | Theorem | всякий знаковый поток из {-1,0,+1}^N задаёт процесс Коши на [-1,1] |
+| `has_dyadic_modulus` | Definition | Definition has_dyadic_modulus |
+| `choose_sdigit` | Definition | Definition choose_sdigit |
+| `encode_prefix_sum` | Fixpoint | Fixpoint encode_prefix_sum |
+| `real_to_sdigit` | Definition | Definition real_to_sdigit |
+| `sdigit_partial_real_to_sdigit` | Lemma | Lemma sdigit_partial_real_to_sdigit |
+| `real_to_sdigit_error_bound` | Theorem | точная оценка ошибки кодирования \|sdigit_partial n - R(m)\| <= 3/2^(n+1) |
+| `real_to_sdigit_roundtrip` | Theorem | ★ двустороннее обращение sdigit_to_real (real_to_sdigit R) ~~ R за 0 аксиом |
+| `sdigit_to_unit_real` | Definition | Definition sdigit_to_unit_real |
+| `unit_real_to_sdigit` | Definition | Definition unit_real_to_sdigit |
+| `unit_interval_signed_binary_bridge` | Theorem | ★ закрытие F-19: полный 0-аксиомный знаковый мост на единичном отрезке [0,1] |
+
+**Key lemmas (deep):**
+
+- **`no_bp_eq_extensional_section`** - Объясняет точную причину открытой проблемы F-19: любое экстенсиональное отображение ~~-классов в потоки с побитовым равенством bp_eq обязано склеивать или разрывать диадические середины, пока не введён избыточный знаковый разряд. _(brouwer, unsigned-obstruction, dyadic)_
+- **`unit_interval_signed_binary_bridge`** - Закрывает F-19 на ярусе 0 аксиом: аффинно переносит знаковый кодек {-1,0,+1}^N на [0,1], давая конструктивное разложение и сборку любого вещественного процесса с диадическим модулем. _(signed-binary, open-problem-F19, flagship, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Закрытие открытой задачи F-19 и снятие лишнего classic с двоичных потоков: в одном 0-аксиомном модуле соединены невозможность беззнакового экстенсионального обратного кода и работающий знаковый мост {-1,0,+1}^N <-> [0,1].
+> _Caveat:_ Знаковое избыточное представление вещественных чисел классично в конструктивном анализе и exact real arithmetic; вклад — интеграция в систему BinProcess/RealProcess Части IV и закрытие F-19. [Сверка 04.12.2026: обратное направление моста unit_interval_signed_binary_bridge требует предъявленного модуля сходимости (has_dyadic_modulus).] [Сверка с литературой 04.12.2026, список 27: Л16 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).]
+
+---
+
+## #1923 - `src/process/ProcessBurgersGodunov.v` - score 4 (synthesis+observation)
+
+**Nonlinear Burgers shock-capturing Godunov process: L1 contraction, TVD, and Kruzhkov entropy over Q**
+
+- **Topic.** Exact Godunov Riemann flux max((uL^+)^2/2, (uR^-)^2/2) for sign-changing inviscid Burgers profiles on periodic grids, variational min/max characterization, agreement with ProcessBurgersStep on nonnegative data, mass conservation, invariant box under sharp CFL lam*M <= 1, Crandall-Majda L1 contraction, Harten TVD, cellwise/global Kruzhkov entropy inequalities, and concrete selection of compressive shocks vs dissolution of expansion shocks.
+- **Role.** Flagship P1.1 closure of the nonlinear shock-wave horizon of Part IX, Chapter 4. Extends ProcessBurgersStep.v from one nonnegative step to all sign-changing profiles and all time steps n.
+- **Counts.** Qed 48 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; ToS: navier_stokes.GridFunction process.ProcessPDEGreen process.ProcessTransport process.ProcessTransportProcess process.ProcessBurgersStep
+- **E/R/R.** _Elements:_ рациональные сеточные профили u^n_j in Q на периодическом кольце 0..N-1, отношение шагов lam = dt/dx и уровни энтропии k in [-M,M]. _Roles:_ поток Годунова как решатель задачи Римана; скорость Ранкина-Гюгонио s=(uL+uR)/2; полная вариация TV_N как индикатор осцилляций; семейство \|u-k\| Кружкова как фильтр физических ударных волн. _Rules:_ сохранение массы при всех lam; трёхточечная монотонность при lam*M <= 1 => сохранение бокса [-M,M], L1-сжатие, TVD и клеточное неравенство Кружкова. _P4:_ все нелинейные законы ударных волн и отбора по энтропии доказаны конструктивно на конечной сетке (Element, 0 аксиом), тогда как разрывный предел при dx,dt -> 0 остаётся честным role-limit.
+- **Classical counterpart.** Godunov scheme (1959), Kruzhkov L1 entropy solutions (1970), Crandall-Majda monotone difference schemes (1980), and Harten TVD theory (1983). Classical ZFC PDE theory constructs entropy weak solutions in completed L^infty(R x R_+) via Schwartz distributions and Helly/Kolmogorov compactness; HERE all defining shock-capturing laws hold as exact 0-axiom rational lattice theorems on finite grids, with dx,dt -> 0 kept as an honest role-limit.
+- **Tags.** PDE, burgers, shock-waves, godunov, TVD, kruzhkov-entropy, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (67):**
+
+| name | kind | role |
+|---|---|---|
+| `qmax` | Definition | Definition qmax |
+| `qmin` | Definition | Definition qmin |
+| `qpos` | Definition | Definition qpos |
+| `qneg` | Definition | Definition qneg |
+| `qmax_wd` | Lemma | Lemma qmax_wd |
+| `qmin_wd` | Lemma | Lemma qmin_wd |
+| `qmax_comm` | Lemma | Lemma qmax_comm |
+| `qmin_comm` | Lemma | Lemma qmin_comm |
+| `qmax_idem` | Lemma | Lemma qmax_idem |
+| `qmin_idem` | Lemma | Lemma qmin_idem |
+| `qmax_mono` | Lemma | Lemma qmax_mono |
+| `qmin_mono` | Lemma | Lemma qmin_mono |
+| `qmax_lub` | Lemma | Lemma qmax_lub |
+| `qmin_glb` | Lemma | Lemma qmin_glb |
+| `qmax_diff_le_l` | Lemma | Lemma qmax_diff_le_l |
+| `qmax_diff_le_r` | Lemma | Lemma qmax_diff_le_r |
+| `qabs_as_max_min` | Lemma | Lemma qabs_as_max_min |
+| `psucc` | Definition | Definition psucc |
+| `psucc_lt` | Lemma | Lemma psucc_lt |
+| `ppred_psucc_id` | Lemma | Lemma ppred_psucc_id |
+| `psucc_ppred_id` | Lemma | Lemma psucc_ppred_id |
+| `sum_psucc_shift_periodic` | Lemma | Lemma sum_psucc_shift_periodic |
+| `burgers_flux` | Definition | Definition burgers_flux |
+| `godunov_flux` | Definition | точный численный поток Римана-Годунова max((uL^+)^2/2, (uR^-)^2/2) |
+| `godunov_flux_wd` | Lemma | Lemma godunov_flux_wd |
+| `godunov_flux_consistent` | Theorem | согласованность F_God(u,u) == u^2/2 на всём Q |
+| `godunov_flux_rarefaction_min` | Theorem | ★ вариационный минимум потока Римана в режиме волны разрежения uL <= uR |
+| `godunov_flux_shock_max` | Theorem | ★ вариационный максимум потока Римана в режиме ударной волны uR <= uL |
+| `godunov_flux_mono_l` | Lemma | Lemma godunov_flux_mono_l |
+| `godunov_flux_antimono_r` | Lemma | Lemma godunov_flux_antimono_r |
+| `godunov_flux_jump_bound` | Lemma | Lemma godunov_flux_jump_bound |
+| `godunov_cell` | Definition | Definition godunov_cell |
+| `godunov_step` | Definition | Definition godunov_step |
+| `godunov_iter` | Fixpoint | Fixpoint godunov_iter |
+| `godunov_cell_const` | Lemma | Lemma godunov_cell_const |
+| `godunov_eq_burgers_step_nonneg` | Theorem | ★ точное совпадение с ProcessBurgersStep.burgers_step на неотрицательных профилях |
+| `godunov_step_mass` | Theorem | Theorem godunov_step_mass |
+| `godunov_iter_mass` | Theorem | ★ сохранение полной массы на всём процессе при всех lam и n |
+| `godunov_cell_monotone` | Theorem | ★ точная трёхточечная монотонность шага Годунова при условии Куранта lam*M <= 1 |
+| `le_on_grid` | Definition | Definition le_on_grid |
+| `godunov_step_comparison` | Theorem | Theorem godunov_step_comparison |
+| `godunov_step_box_grid` | Theorem | Theorem godunov_step_box_grid |
+| `godunov_iter_box_grid` | Theorem | ★ инвариантность бокса [-M,M] на всех шагах n (сохранение CFL-режима) |
+| `godunov_iter_comparison` | Theorem | Theorem godunov_iter_comparison |
+| `gf_max` | Definition | Definition gf_max |
+| `gf_min` | Definition | Definition gf_min |
+| `gf_max_min_in_box` | Lemma | Lemma gf_max_min_in_box |
+| `godunov_cellwise_l1_lattice` | Lemma | Lemma godunov_cellwise_l1_lattice |
+| `godunov_step_l1_contraction` | Theorem | Theorem godunov_step_l1_contraction |
+| `godunov_iter_l1_contraction` | Theorem | ★ нелинейная теорема L1-сжатия Крэндалла-Майды на всём процессе |
+| `shift_pred` | Definition | Definition shift_pred |
+| `total_variation` | Definition | Definition total_variation |
+| `godunov_step_commutes_shift` | Lemma | Lemma godunov_step_commutes_shift |
+| `shift_pred_in_box` | Lemma | Lemma shift_pred_in_box |
+| `godunov_step_tvd` | Theorem | Theorem godunov_step_tvd |
+| `godunov_iter_tvd` | Theorem | ★ закон неувеличения полной вариации Хартена (TVD) на всём процессе |
+| `kruzhkov_num_flux` | Definition | Definition kruzhkov_num_flux |
+| `kruzhkov_flux_consistent` | Theorem | согласованность численного потока энтропии с потоком Кружкова \|u-k\|(u+k)/2 |
+| `godunov_kruzhkov_cell_entropy` | Theorem | ★ клеточное дискретное энтропийное неравенство Кружкова для всех k in [-M,M] |
+| `godunov_iter_kruzhkov_dissipation` | Theorem | глобальное неубывание диссипации (убывание энтропии Кружкова) на всём процессе |
+| `rh_speed` | Definition | Definition rh_speed |
+| `rankine_hugoniot_identity` | Lemma | тождество скорости скачка Ранкина-Гюгонио s = (uL+uR)/2 |
+| `lax_entropy_iff_compressive` | Lemma | критерий допустимости ударной волны Лакса uR < s < uL <=> uR < uL |
+| `square_wave4` | Definition | Definition square_wave4 |
+| `square_wave4_shock_selection` | Theorem | ★ эксперимент отбора на (+1,+1,-1,-1): скачок сжатия остаётся острым, скачок разрежения плавится со сбросом энтропии 4 -> 7/2 |
+| `shock_step4` | Definition | Definition shock_step4 |
+| `moving_shock_rh_speed_1` | Lemma | Lemma moving_shock_rh_speed_1 |
+
+**Key lemmas (deep):**
+
+- **`godunov_iter_l1_contraction`** - Выводит нелинейное L1-сжатие полугруппы Крэндалла-Майды на всех шагах n чисто решёточным тождеством \|a-b\| = max(a,b)-min(a,b) из трёхточечной монотонности и сохранения массы. _(crandall-majda, L1-contraction, nonlinear-semigroup, 0-axioms)_
+- **`godunov_kruzhkov_cell_entropy`** - Доказывает точное дискретное клеточное неравенство Кружкова в каждой ячейке j < N и для всякого уровня k in [-M,M] с согласованным потоком энтропии Q_k. _(kruzhkov-entropy, shock-waves, irreversibility, 0-axioms)_
+- **`square_wave4_shock_selection`** - Машинно демонстрирует асимметрию времени на профиле (+1,+1,-1,-1): оба скачка имеют нулевую скорость Ранкина-Гюгонио, но скачок сжатия (+1->-1) сохраняется острым, а нефизический скачок разрежения (-1->+1) мгновенно расплывается со сбросом энтропии 4 -> 7/2. _(rankine-hugoniot, lax-entropy, concrete-witness)_
+
+**Uniqueness - score 4 (synthesis+observation).** Полная 0-аксиомная решёточная теория ударных волн Годунова-Крэндалла-Майды-Хартена-Кружкова над Q, закрывающая нелинейный горизонт Главы IX.4 с честным отделением сеточного механизма от континуального role-limit.
+> _Caveat:_ Дискретная теория монотонных схем Крэндалла-Майды классична; вклад — безаксиомная формализация над Q с явной демонстрацией отбора ударной волны сжатия против ложного скачка разрежения в архитектуре ToS. [Сверка с литературой 04.12.2026, список 27: Л14 — исход В (машинной записи не найдено (по сведениям на 04.12.2026)).]
+
+---
+
+## #1924 - `src/process/ProcessEulerCayleyUnification.v` - score 4 (synthesis+observation)
+
+**0-axiom unification of Euler & Taylor exponentials, harmonic oscillator convergence, and O(1/N^2) Cayley-Schrodinger propagator over Q**
+
+- **Topic.** Constructive geometric tail bounds and Mertens convolution on Gaussian-rational plane Q2 = Q * Q lifting classic from PowerSeries.v and ExpFunctionalEquation.v, proving expt_process s ~~ exp_series s for all s in Q, explicit Euler harmonic oscillator convergence to (cos_series, -sin_series), and exact circle/probability/energy conservation with O(1/N^4) squared-L2 (O(1/N^2) amplitude) closeness for the Cayley-Crank-Nicolson Schrodinger propagator.
+- **Role.** Flagship P1.2 cross-part unification bridging Part IV (power series), Part VI.6 (quantum Cayley-Schrodinger evolution), and Part VIII.5 (ODE exponential ladder and harmonic oscillator).
+- **Counts.** Qed 62 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa PeanoNat; ToS: SeriesConvergence PowerSeries CauchyProduct process.ProcessCore process.ProcessArithmetic process.ProcessMCT process.ProcessCompactSpectral process.ProcessSelfAdjointSpectral process.ProcessExpProcess process.ProcessODESystem process.ProcessSchrodingerEvolution process.ProcessEnergyConservation process.ProcessOperatorSpectrumEvolution
+- **E/R/R.** _Elements:_ рациональные усечения рядов exp_series, cos_series, sin_series, лестница Эйлера expt_process и sho_euler, а также шаги вращения Кэли cayley_unit на парах Q2 = Q * Q. _Roles:_ Q2 как единое фазовое пространство вещественного роста (s,0) и квантово-колебательной фазы (0,t); лестница Эйлера и ряд Тейлора как два представления одного role-limit; шаг Кэли как точный рациональный хранитель окружности, нормы и энергии. _Rules:_ конструктивный потолок qceil_nat и геометрический хвост; безаксиомная оценка Мертенса на Q2; телескоп степеней и сжимаемость кубического полинома Тейлора \|T_3(h)\|^2 <= 1 при \|h\|<=1. _P4:_ ни e^s, ни cos t / sin t, ни континуальная группа Стоуна exp(-iHt) не вводятся как завершённые объекты над R или C; их совпадение, групповой закон и скорость O(1/N^2) доказаны как точные соотношения между конечными рациональными процессами за 0 аксиом.
+- **Classical counterpart.** Euler limit (1+z/N)^N = sum z^k/k!, Mertens Cauchy product theorem, and Crank-Nicolson / Cayley second-order unitary approximation to Stone group exp(-iHt). Classical ZFC uses completed R/C, MCT (classic), and spectral calculus; HERE unified constructively on Q^2 with 0 axioms.
+- **Tags.** exponential, cayley-transform, schrodinger, harmonic-oscillator, power-series, mertens, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (94):**
+
+| name | kind | role |
+|---|---|---|
+| `qceil_nat` | Definition | конструктивный рациональный потолок x < qceil_nat x без аксиом |
+| `qceil_nat_pos` | Lemma | Lemma qceil_nat_pos |
+| `qceil_nat_gt` | Lemma | Lemma qceil_nat_gt |
+| `inject_Z_nat_nonneg` | Lemma | Lemma inject_Z_nat_nonneg |
+| `inject_Z_nat_pos` | Lemma | Lemma inject_Z_nat_pos |
+| `inject_Z_nat_le` | Lemma | Lemma inject_Z_nat_le |
+| `Qmult_le_compat_l` | Lemma | Lemma Qmult_le_compat_l |
+| `exp_tail_K` | Definition | Definition exp_tail_K |
+| `exp_term_nonneg_0ax` | Lemma | Lemma exp_term_nonneg_0ax |
+| `exp_term_abs_0ax` | Lemma | Lemma exp_term_abs_0ax |
+| `exp_term_half_decay` | Lemma | Lemma exp_term_half_decay |
+| `exp_term_geom_tail` | Lemma | Lemma exp_term_geom_tail |
+| `geom_half_sum_identity` | Lemma | Lemma geom_half_sum_identity |
+| `geom_half_sum_le_2` | Lemma | Lemma geom_half_sum_le_2 |
+| `qpow_half_le_inv_succ` | Lemma | Lemma qpow_half_le_inv_succ |
+| `exp_nonneg_tail_bound` | Lemma | явная геометрическая оценка хвоста частичной суммы exp_term R |
+| `exp_abs_ub` | Definition | Definition exp_abs_ub |
+| `exp_abs_ub_pos` | Lemma | Lemma exp_abs_ub_pos |
+| `exp_nonneg_partial_ub` | Lemma | Lemma exp_nonneg_partial_ub |
+| `exp_dominated_tail_small` | Lemma | Lemma exp_dominated_tail_small |
+| `exp_dominated_series_Cauchy_0ax` | Theorem | ★ 0-аксиомный критерий Коши для любого ряда, мажорируемого exp_term R |
+| `exp_series_is_Cauchy_0ax` | Theorem | ★ снятие classic с PowerSeries.exp_series_cauchy: фундаментальность exp_series s за 0 аксиом |
+| `mertens_exp_dom_0ax` | Theorem | ★ безаксиомная теорема Мертенса о произведении Коши экспоненциально мажорируемых рядов |
+| `Q2` | Definition | плоскость гауссовых рациональных пар Q * Q |
+| `q2_eq` | Definition | Definition q2_eq |
+| `q2_zero` | Definition | Definition q2_zero |
+| `q2_one` | Definition | Definition q2_one |
+| `q2_add` | Definition | Definition q2_add |
+| `q2_sub` | Definition | Definition q2_sub |
+| `q2_conj` | Definition | Definition q2_conj |
+| `q2_scale` | Definition | Definition q2_scale |
+| `q2_mul` | Definition | Definition q2_mul |
+| `q2_pow` | Fixpoint | Fixpoint q2_pow |
+| `q2_l1` | Definition | Definition q2_l1 |
+| `q2_norm2` | Definition | Definition q2_norm2 |
+| `q2_l1_nonneg` | Lemma | Lemma q2_l1_nonneg |
+| `q2_l1_triangle` | Lemma | Lemma q2_l1_triangle |
+| `q2_l1_submul` | Lemma | Lemma q2_l1_submul |
+| `q2_l1_pow` | Lemma | Lemma q2_l1_pow |
+| `q2_norm2_nonneg` | Lemma | Lemma q2_norm2_nonneg |
+| `q2_norm2_mul` | Lemma | Lemma q2_norm2_mul |
+| `q2_norm2_pow` | Lemma | Lemma q2_norm2_pow |
+| `q2_norm2_le_l1_sq` | Lemma | Lemma q2_norm2_le_l1_sq |
+| `q2_pow_wd` | Lemma | Lemma q2_pow_wd |
+| `q2_pow_snd0` | Lemma | Lemma q2_pow_snd0 |
+| `cexp_term` | Definition | Definition cexp_term |
+| `cexp_re` | Definition | Definition cexp_re |
+| `cexp_im` | Definition | Definition cexp_im |
+| `cexp_sum` | Definition | частичная сумма комплексно-рациональной экспоненты на Q2 |
+| `cos_series` | Definition | канонический процесс ряда Тейлора косинуса над Q |
+| `sin_series` | Definition | канонический процесс ряда Тейлора синуса над Q |
+| `cexp_term_l1_bound` | Lemma | Lemma cexp_term_l1_bound |
+| `cexp_re_im_dom` | Lemma | Lemma cexp_re_im_dom |
+| `cos_series_is_Cauchy_0ax` | Theorem | фундаментальность ряда Тейлора cos_series t за 0 аксиом |
+| `sin_series_is_Cauchy_0ax` | Theorem | фундаментальность ряда Тейлора sin_series t за 0 аксиом |
+| `cexp_real_axis` | Lemma | Lemma cexp_real_axis |
+| `cexp_term_ratio` | Lemma | Lemma cexp_term_ratio |
+| `q2_conv_re` | Definition | Definition q2_conv_re |
+| `q2_conv_im` | Definition | Definition q2_conv_im |
+| `q2_conv_eq_sum_mul` | Lemma | Lemma q2_conv_eq_sum_mul |
+| `local_partial_sum_head` | Lemma | Lemma local_partial_sum_head |
+| `cexp_conv_id` | Lemma | тождество свёртки Вандермонда для cexp_term на Q2 |
+| `cexp_add_0ax` | Theorem | ★ безаксиомный закон сложения гауссово-рациональной экспоненты E(z+w) ~~ E(z)*E(w) |
+| `process_mul_pt` | Definition | Definition process_mul_pt |
+| `process_mul_pt_compat_bounded` | Lemma | Lemma process_mul_pt_compat_bounded |
+| `exp_series_add_0ax` | Theorem | ★ снятие classic с ExpFunctionalEquation: групповой закон exp_series(u+v) ~~ exp_series u * exp_series v за 0 аксиом |
+| `cos_sin_pythagorean_0ax` | Theorem | ★ пифагорово тождество cos_series^2 + sin_series^2 ~~ 1 за 0 аксиом |
+| `q2_pow_diff_l1` | Lemma | Lemma q2_pow_diff_l1 |
+| `cexp_pow_limit_0ax` | Lemma | Lemma cexp_pow_limit_0ax |
+| `cexp_minus_euler_one_step` | Lemma | Lemma cexp_minus_euler_one_step |
+| `euler_q2_converges_to_cexp` | Theorem | ★ главная теорема сходимости лестницы Эйлера (1 + z0/(N+1))^(N+1) к ряду Тейлора cexp_sum z0 на Q2 |
+| `expt_eq_taylor_process` | Theorem | ★ единство двух экспонент тома: expt_process s ~~ exp_series s для всех s in Q (0 аксиом) |
+| `qpow_eq_Qpow` | Lemma | Lemma qpow_eq_Qpow |
+| `expt_group_add_0ax` | Theorem | ★ перенос группового гомоморфизма e^(u+v) ~~ e^u * e^v на лестницу ОДУ Эйлера (0 аксиом) |
+| `sho_euler_eq_q2_pow` | Lemma | Lemma sho_euler_eq_q2_pow |
+| `sho_euler_converges_to_cos_sin` | Theorem | ★ закрытие сноски [^9] Главы VIII.5: сходимость sho_euler осциллятора к (cos_series t, -sin_series t) |
+| `cayley_unit` | Definition | рациональный шаг вращения Кэли ((1-tau^2)/(1+tau^2), 2*tau/(1+tau^2)) |
+| `cos_cayley` | Definition | Definition cos_cayley |
+| `sin_cayley` | Definition | Definition sin_cayley |
+| `cayley_unit_norm2` | Lemma | Lemma cayley_unit_norm2 |
+| `cayley_trig_unit_circle` | Theorem | ★ точное сохранение окружности cos_cayley^2 + sin_cayley^2 == 1 на каждой стадии N |
+| `evolve_cayley_eq_q2_pow` | Lemma | Lemma evolve_cayley_eq_q2_pow |
+| `t3_rot` | Definition | Definition t3_rot |
+| `t3_rot_contraction` | Lemma | ★ строгая сжимаемость кубического полинома Тейлора \|T_3(h)\|^2 = 1 - h^4(3-h^2)/36 <= 1 при \|h\| <= 1 |
+| `cayley_vs_t3_local_h6` | Lemma | локальная точность шестого порядка по квадрату нормы \|cayley_unit(h/2) - T_3(h)\|^2 <= h^6 |
+| `q2_contraction_pow_diff_norm2` | Lemma | безделение-телескоп для сжатий \|A^n - B^n\|^2 <= n^2 \|A - B\|^2 на Q2 |
+| `cayley_vs_taylor3_rate_N4` | Theorem | ★ скорость O(1/N^4) по квадрату нормы (O(1/N^2) по амплитуде) вращения Кэли |
+| `cayley_trig_eq_taylor_series` | Theorem | процессная эквивалентность cos_cayley/sin_cayley и рядов Тейлора cos_series/sin_series |
+| `schrodinger_cayley_state` | Definition | Definition schrodinger_cayley_state |
+| `schrodinger_t3_state` | Definition | Definition schrodinger_t3_state |
+| `schrodinger_taylor_re` | Definition | Definition schrodinger_taylor_re |
+| `schrodinger_taylor_im` | Definition | Definition schrodinger_taylor_im |
+| `cayley_schrodinger_quartic_l2_bound` | Theorem | ★ закрытие рубежа Главы VI.6: оценка O((Et)^6 / (N+1)^4) квадрата L2-ошибки эволюции Кэли-Шрёдингера |
+| `cayley_schrodinger_conserves_and_converges` | Theorem | ★ точное сохранение вероятности и энергии + покомпонентная сходимость к волновой функции Шрёдингера exp(-iEt)psi0 |
+
+**Key lemmas (deep):**
+
+- **`expt_eq_taylor_process`** - Отождествляет за 0 аксиом два главных представления экспоненты в томе — динамическую лестницу ОДУ (1 + s/(N+1))^(N+1) из Части VIII и степенной ряд Тейлора sum s^k/k! из Части IV при всех рациональных s, перенося безаксиомный групповой закон expt_group_add_0ax. _(exponential, euler-ladder, taylor-series, unification, 0-axioms)_
+- **`cexp_add_0ax`** - Доказывает теорему сложения экспоненты сразу на всей гауссово-рациональной плоскости Q2 за 0 аксиом через рекуррентное тождество Вандермонда и конструктивную оценку Мертенса, снимая classic с PowerSeries.v и ExpFunctionalEquation.v. _(mertens, addition-theorem, gaussian-rationals, axiom-removal, 0-axioms)_
+- **`sho_euler_converges_to_cos_sin`** - Закрывает пробел сноски [^9] Главы VIII.5: явный метод Эйлера для осциллятора y'' = -y с шагом t/(N+1) сходится покомпонентно к (cos_series t, -sin_series t) за 0 аксиом. _(harmonic-oscillator, explicit-euler, trig-convergence, 0-axioms)_
+- **`cayley_schrodinger_quartic_l2_bound`** - Закрывает открытый рубеж Главы VI.6 и ProcessOperatorSpectrumEvolution.v: за счёт полиномиального сжатия \|T_3(h)\|^2 = 1 - h^4(3-h^2)/36 <= 1 доказывает без квадратных корней оценку квадрата L2-ошибки <= ((Et)^6 / (N+1)^4)*\|\|psi0\|\|^2 (второй порядок O(1/N^2) по амплитуде) при точном сохранении нормы и энергии. _(cayley-transform, crank-nicolson, schrodinger, rate-O(1/N^2), 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Безаксиомное сведение на Q^2 четырёх задач корпуса (снятие classic с экспоненты Тейлора и её группового закона, единство Эйлера=Тейлора, сходимость осциллятора и скорость O(1/N^2) пропагатора Кэли-Шрёдингера через полиномиальную сжимаемость T_3(h)).
+> _Caveat:_ Классические аналитические формулы общеизвестны; вклад — единый безделение-механизм над Q^2 за 0 аксиом и честное разведение с инфинитарной группой Стоуна на полном L^2. [Сверка с литературой 04.12.2026, список 27: Л15 — исход Б (найдена близкая машинная запись, отличие названо в списке).]
+
+---
+
+## #1926 - `src/process/ProcessLebesgueHaarRadonNikodym.v` - score 4 (synthesis+observation)
+
+**Vector Space & Completeness of L1On, Embedding C_unif([a,b]) -> L1On (Lebesgue = Riemann), True Beppo Levi MCT, Multiscale Haar Wavelets, and Constructive Martingale Radon-Nikodym over Q**
+
+- **Topic.** Seam-free dyadic step-function engine dyadic_sf with exact norm minimality among all step-list representations; vector space operations and regular diagonal Riesz-Fischer completeness of L1On a b; canonical embedding C_unif([a,b]) -> L1On a b with constructive Lebesgue = Riemann agreement, lattice closure, and concrete witness f(x)=x on [0,1]; two-way 0-axiom Beppo Levi Monotone Convergence Theorem in L1On a b and resolution of the rational-grid counterexample enum_Q_prefix_l1_zero; single N-independent multiscale Haar wavelet basis on [0,1] with rational squared norms 2^-j, exact Parseval identity, conditional-expectation partial sums, and simultaneous uniform/L2/L1On convergence on C_unif([0,1]); and constructive Martingale Radon-Nikodym Theorem on DyadicMeasureTower with exact cell-mass recovery, explicit witness f(x)=2x, and sharp singular Dirac delta_0 obstruction.
+- **Role.** Flagship P1.4 functional-analysis, measure, and harmonic-analysis synthesis uniting Parts VI and VII across Chapters VI.3, VI.4, VI.5, and VII.4.
+- **Counts.** Qed 139 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax List Lqa Lia ZArith PeanoNat Bool; ToS: analysis.StepIntegral RiemannIntegration process.ProcessCore process.ProcessArithmetic process.ProcessIntegral process.ProcessSimple process.ProcessMCT process.ProcessLebesgue process.ProcessRationalsNull process.ProcessL1Integrable process.ProcessL2CauchySchwarz process.ProcessRiemannComplete
+- **E/R/R.** _Elements:_ конечные списки ступеней StepIntegral.StepFun, бесшовные диадические ступенчатые функции dyadic_sf, стадии процессов L1On a b, вейвлеты haar_step_fun k и массы двоичных ячеек dm_mass mu n i. _Roles:_ dyadic_sf как разбиение полуинтервалов без краевого удвоения; ucont_to_l1_on как каноническое вложение непрерывных функций в L1; haar_step_fun как единый многомасштабный ортогональный базис без перестройки при N -> infty; rn_derivative как конструктивная плотность Радона–Никодима d(mu)/d(lambda). _Rules:_ компенсация внутренних швов нулевой ширины минимизирует норму (dyadic_sf_norm_minimal); при монотонном росте \|\|f_m - f_k\|\|_1 == I(f_m) - I(f_k) (Беппо Леви за 0 аксиом); локальная бабочка Хаара даёт точный рациональный Парсеваль, мартингальный закон Пифагора \|\|f_n - f_m\|\|_2^2 = E_n - E_m и сходимость Радона–Никодима через мост Коши–Шварца \|\|w\|\|_1^2 <= \|\|w\|\|_2^2. _P4:_ все интегрируемые функции, ряды Хаара и производные Радона–Никодима строятся как процессы конечных рациональных ступеней за 0 аксиом без завершённых сигма-алгебр Каратеодори, без корней sqrt(2^j) и без аксиомы выбора.
+- **Classical counterpart.** Daniell / Bishop-Cheng L1 completion and Lebesgue = Riemann theorem on C([a,b]), Beppo Levi Monotone Convergence Theorem, Haar (1910) multiscale wavelet basis of L2([0,1]), and Doob / von Neumann martingale Radon-Nikodym Theorem. Classical ZFC uses Caratheodory sigma-algebras, nonconstructive subsequence extraction, and Riesz representation; HERE unified constructively over Q with 0 axioms.
+- **Tags.** process, lebesgue, L1On, beppo-levi, haar-wavelets, radon-nikodym, martingale, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis.
+
+**Lemmas (186):**
+
+| name | kind | role |
+|---|---|---|
+| `SI_norm_scale_any` | Lemma | Lemma SI_norm_scale_any |
+| `l1_close_add` | Lemma | Lemma l1_close_add |
+| `l1_close_scale` | Lemma | Lemma l1_close_scale |
+| `l1_on_add` | Definition | Definition l1_on_add |
+| `l1_on_scale` | Definition | Definition l1_on_scale |
+| `l1_on_sub` | Definition | Definition l1_on_sub |
+| `on_integral_add` | Theorem | Theorem on_integral_add |
+| `on_integral_scale` | Theorem | Theorem on_integral_scale |
+| `l1_on_add_compat` | Theorem | Theorem l1_on_add_compat |
+| `l1_on_scale_compat` | Theorem | Theorem l1_on_scale_compat |
+| `qpow2_inv` | Fixpoint | Fixpoint qpow2_inv |
+| `qpow2_inv_pos` | Lemma | Lemma qpow2_inv_pos |
+| `qpow2_inv_nonneg` | Lemma | Lemma qpow2_inv_nonneg |
+| `qpow2_inv_mono` | Lemma | Lemma qpow2_inv_mono |
+| `qpow2_inv_eq_half_pow` | Lemma | Lemma qpow2_inv_eq_half_pow |
+| `qpow2_inv_small` | Lemma | Lemma qpow2_inv_small |
+| `reg_l1_seq_cauchy` | Definition | Definition reg_l1_seq_cauchy |
+| `l1_on_diag_limit` | Definition | Definition l1_on_diag_limit |
+| `l1_on_riesz_fischer_complete` | Theorem | Theorem l1_on_riesz_fischer_complete |
+| `dpow2` | Fixpoint | Fixpoint dpow2 |
+| `dpow2_pos` | Lemma | Lemma dpow2_pos |
+| `dpow2_Q_inv` | Lemma | Lemma dpow2_Q_inv |
+| `d_step_len` | Definition | Definition d_step_len |
+| `d_pt` | Definition | Definition d_pt |
+| `d_step_len_nonneg` | Lemma | Lemma d_step_len_nonneg |
+| `d_pt_0` | Lemma | Lemma d_pt_0 |
+| `d_pt_top` | Lemma | Lemma d_pt_top |
+| `d_pt_mono` | Lemma | Lemma d_pt_mono |
+| `d_pt_succ` | Lemma | Lemma d_pt_succ |
+| `d_pt_in_seg` | Lemma | Lemma d_pt_in_seg |
+| `d_pt_double` | Lemma | Lemma d_pt_double |
+| `d_cell_steps` | Definition | Definition d_cell_steps |
+| `dyadic_sf_aux` | Fixpoint | Fixpoint dyadic_sf_aux |
+| `dyadic_sf` | Definition | Definition dyadic_sf |
+| `d_cell_inside` | Lemma | Lemma d_cell_inside |
+| `dyadic_sf_inside` | Lemma | Lemma dyadic_sf_inside |
+| `d_cell_integral` | Lemma | Lemma d_cell_integral |
+| `d_cell_norm` | Lemma | Lemma d_cell_norm |
+| `dyadic_sf_integral` | Lemma | Lemma dyadic_sf_integral |
+| `dyadic_sf_norm` | Lemma | Lemma dyadic_sf_norm |
+| `d_cell_eval_half_open` | Lemma | Lemma d_cell_eval_half_open |
+| `d_cell_eval_last` | Lemma | Lemma d_cell_eval_last |
+| `chi_dcell` | Definition | Definition chi_dcell |
+| `d_cell_eval_chi` | Lemma | Lemma d_cell_eval_chi |
+| `dyadic_sf_eval_sum` | Lemma | Lemma dyadic_sf_eval_sum |
+| `dyadic_sf_eval_ext` | Lemma | Lemma dyadic_sf_eval_ext |
+| `dyadic_sf_eval_add` | Lemma | Lemma dyadic_sf_eval_add |
+| `dyadic_sf_eval_sub` | Lemma | Lemma dyadic_sf_eval_sub |
+| `chi_dcell_split` | Lemma | Lemma chi_dcell_split |
+| `q_sum_pairs` | Lemma | Lemma q_sum_pairs |
+| `dyadic_sf_prolong1` | Theorem | Theorem dyadic_sf_prolong1 |
+| `div_pow2` | Fixpoint | Fixpoint div_pow2 |
+| `dyadic_sf_prolong` | Theorem | Theorem dyadic_sf_prolong |
+| `dpow2_add` | Lemma | Lemma dpow2_add |
+| `div_pow2_mul_bounds` | Lemma | Lemma div_pow2_mul_bounds |
+| `div_pow2_bound` | Lemma | Lemma div_pow2_bound |
+| `dpow2_step_len_prolong` | Lemma | Lemma dpow2_step_len_prolong |
+| `d_pt_prolong_le_step` | Lemma | Lemma d_pt_prolong_le_step |
+| `chi_dcell_01` | Lemma | Lemma chi_dcell_01 |
+| `chi_dcell_1_interval` | Lemma | Lemma chi_dcell_1_interval |
+| `chi_dcell_disjoint` | Lemma | Lemma chi_dcell_disjoint |
+| `chi_dcell_at_d_pt` | Lemma | Lemma chi_dcell_at_d_pt |
+| `dyadic_sf_eval_at_d_pt` | Theorem | Theorem dyadic_sf_eval_at_d_pt |
+| `dyadic_sf_eval_mono_vals` | Lemma | Lemma dyadic_sf_eval_mono_vals |
+| `ucont_dyadic_stage` | Definition | Definition ucont_dyadic_stage |
+| `ucont_dyadic_stage_cauchy` | Lemma | Lemma ucont_dyadic_stage_cauchy |
+| `ucont_to_l1_on` | Definition | Definition ucont_to_l1_on |
+| `n_le_pred_dpow2` | Lemma | Lemma n_le_pred_dpow2 |
+| `ucont_stage_eq_riemann_pow2` | Lemma | Lemma ucont_stage_eq_riemann_pow2 |
+| `ucont_lebesgue_eq_riemann` | Theorem | Theorem ucont_lebesgue_eq_riemann |
+| `id_lipschitz_01` | Lemma | Lemma id_lipschitz_01 |
+| `id_ucont_01` | Lemma | Lemma id_ucont_01 |
+| `zero_lt_one_Q` | Lemma | Lemma zero_lt_one_Q |
+| `id_on_01` | Definition | Definition id_on_01 |
+| `q_sum_nat_exact` | Lemma | Lemma q_sum_nat_exact |
+| `q_sum_scale_l` | Lemma | Lemma q_sum_scale_l |
+| `q_sum_add` | Lemma | Lemma q_sum_add |
+| `id_on_01_integral_exact` | Theorem | Theorem id_on_01_integral_exact |
+| `qabs_sub_abs_le` | Lemma | Lemma qabs_sub_abs_le |
+| `ucont_lattice_closed` | Theorem | Theorem ucont_lattice_closed |
+| `nonneg_tail_norm_eq_integral_gap` | Lemma | Lemma nonneg_tail_norm_eq_integral_gap |
+| `beppo_levi_nonneg_series_iff` | Theorem | Theorem beppo_levi_nonneg_series_iff |
+| `beppo_levi_series_limit` | Corollary | Corollary beppo_levi_series_limit |
+| `mono_nat_le` | Lemma | Lemma mono_nat_le |
+| `mono_eval_le` | Lemma | Lemma mono_eval_le |
+| `dyadic_monotone_norm_eq_integral_gap` | Lemma | Lemma dyadic_monotone_norm_eq_integral_gap |
+| `beppo_levi_dyadic_iff` | Theorem | Theorem beppo_levi_dyadic_iff |
+| `q_pt_step` | Definition | Definition q_pt_step |
+| `q_pt_prefix_norm_zero` | Lemma | Lemma q_pt_prefix_norm_zero |
+| `q_pt_tail_norm_zero` | Lemma | Lemma q_pt_tail_norm_zero |
+| `q_pt_summable` | Lemma | Lemma q_pt_summable |
+| `q_pt_prefix_eval_nonneg` | Lemma | Lemma q_pt_prefix_eval_nonneg |
+| `q_pt_prefix_hits_enum` | Lemma | Lemma q_pt_prefix_hits_enum |
+| `enum_Q_l1` | Definition | Definition enum_Q_l1 |
+| `enum_Q_prefix_l1_zero` | Theorem | Theorem enum_Q_prefix_l1_zero |
+| `q_sum_disjoint_01_abs` | Lemma | Lemma q_sum_disjoint_01_abs |
+| `dyadic_sf_eval_abs` | Theorem | Theorem dyadic_sf_eval_abs |
+| `abs_step_fun` | Definition | Definition abs_step_fun |
+| `abs_step_fun_integral_eq_norm` | Lemma | Lemma abs_step_fun_integral_eq_norm |
+| `step_eval_abs_le_abs_step_fun` | Lemma | Lemma step_eval_abs_le_abs_step_fun |
+| `dyadic_sf_norm_minimal` | Theorem | Theorem dyadic_sf_norm_minimal |
+| `chi_dcell_partition_of_unity` | Lemma | Lemma chi_dcell_partition_of_unity |
+| `Qle_0_1` | Lemma | Lemma Qle_0_1 |
+| `dpow2_mono` | Lemma | Lemma dpow2_mono |
+| `haar_jm_pred` | Fixpoint | Fixpoint haar_jm_pred |
+| `haar_jm_pred_spec` | Lemma | Lemma haar_jm_pred_spec |
+| `haar_jm_unique` | Lemma | Lemma haar_jm_unique |
+| `haar_jm_of_index` | Lemma | Lemma haar_jm_of_index |
+| `haar_scale` | Definition | Definition haar_scale |
+| `haar_scale_le_iff` | Lemma | Lemma haar_scale_le_iff |
+| `haar_wavelet_vals` | Definition | Definition haar_wavelet_vals |
+| `haar_base_vals` | Definition | Definition haar_base_vals |
+| `haar_step_fun` | Definition | Definition haar_step_fun |
+| `haar_no_N_rebuild_inside` | Theorem | Theorem haar_no_N_rebuild_inside |
+| `haar_norm_sq_val` | Definition | Definition haar_norm_sq_val |
+| `haar_norm_sq_pos` | Lemma | Lemma haar_norm_sq_pos |
+| `haar_at_scale` | Definition | Definition haar_at_scale |
+| `haar_step_fun_eval_at_scale` | Lemma | Lemma haar_step_fun_eval_at_scale |
+| `dyadic_inner_n` | Definition | Definition dyadic_inner_n |
+| `dyadic_norm2_n` | Definition | Definition dyadic_norm2_n |
+| `dyadic_inner_sym` | Lemma | Lemma dyadic_inner_sym |
+| `dyadic_inner_ext` | Lemma | Lemma dyadic_inner_ext |
+| `dyadic_norm2_nonneg` | Lemma | Lemma dyadic_norm2_nonneg |
+| `dyadic_inner_prolong1` | Lemma | Lemma dyadic_inner_prolong1 |
+| `dyadic_inner_prolong` | Theorem | Theorem dyadic_inner_prolong |
+| `q_sum_delta_lt` | Lemma | Lemma q_sum_delta_lt |
+| `inner_with_haar_wavelet` | Lemma | Lemma inner_with_haar_wavelet |
+| `div_pow2_compose` | Lemma | Lemma div_pow2_compose |
+| `haar_norm_sq` | Theorem | Theorem haar_norm_sq |
+| `haar_orthogonal` | Theorem | Theorem haar_orthogonal |
+| `avg1` | Definition | Definition avg1 |
+| `avg_down` | Fixpoint | Fixpoint avg_down |
+| `avg_down_comm` | Lemma | Lemma avg_down_comm |
+| `dyadic_inner_avg_adj` | Lemma | Lemma dyadic_inner_avg_adj |
+| `haar_coeff_n` | Definition | Definition haar_coeff_n |
+| `haar_coeff_0_eq_avg` | Lemma | Lemma haar_coeff_0_eq_avg |
+| `haar_coeff_detail_eq_diff` | Lemma | Lemma haar_coeff_detail_eq_diff |
+| `haar_series_sf` | Fixpoint | Fixpoint haar_series_sf |
+| `haar_series_sf_inside` | Lemma | Lemma haar_series_sf_inside |
+| `haar_series_sf_eval_sum` | Lemma | Lemma haar_series_sf_eval_sum |
+| `haar_detail_layer_eval` | Lemma | Lemma haar_detail_layer_eval |
+| `haar_partial_sum_is_dyadic_avg` | Theorem | Theorem haar_partial_sum_is_dyadic_avg |
+| `haar_completeness_dyadic` | Corollary | Corollary haar_completeness_dyadic |
+| `haar_butterfly_energy` | Lemma | Lemma haar_butterfly_energy |
+| `haar_parseval_scale_n` | Theorem | Theorem haar_parseval_scale_n |
+| `haar_parseval_exact` | Corollary | Corollary haar_parseval_exact |
+| `haar_ucont_stage` | Definition | Definition haar_ucont_stage |
+| `l1_close_eval_compat` | Lemma | Lemma l1_close_eval_compat |
+| `haar_ucont_stage_eval` | Lemma | Lemma haar_ucont_stage_eval |
+| `haar_ucont_l1` | Definition | Definition haar_ucont_l1 |
+| `haar_converges_ucont` | Theorem | Theorem haar_converges_ucont |
+| `DyadicMeasureTower` | Record | Record DyadicMeasureTower |
+| `dm_total_mass_const` | Lemma | Lemma dm_total_mass_const |
+| `rn_val` | Definition | Definition rn_val |
+| `rn_step_fun` | Definition | Definition rn_step_fun |
+| `rn_step_fun_inside` | Lemma | Lemma rn_step_fun_inside |
+| `rn_step_fun_total_integral` | Lemma | Lemma rn_step_fun_total_integral |
+| `rn_martingale_property` | Theorem | Theorem rn_martingale_property |
+| `rn_avg_down_martingale` | Lemma | Lemma rn_avg_down_martingale |
+| `rn_inner_prolong` | Theorem | Theorem rn_inner_prolong |
+| `haar_coeff_tower` | Definition | Definition haar_coeff_tower |
+| `haar_coeff_tower_agrees` | Lemma | Lemma haar_coeff_tower_agrees |
+| `rn_eq_haar_partial_sum` | Theorem | Theorem rn_eq_haar_partial_sum |
+| `rn_energy` | Definition | Definition rn_energy |
+| `rn_energy_eq_haar_parseval` | Theorem | Theorem rn_energy_eq_haar_parseval |
+| `rn_energy_monotone` | Theorem | Theorem rn_energy_monotone |
+| `rn_l2_diff_eq_energy_gap` | Theorem | Theorem rn_l2_diff_eq_energy_gap |
+| `dyadic_l1_sq_le_l2_sq` | Theorem | Theorem dyadic_l1_sq_le_l2_sq |
+| `rn_stages_l1_cauchy` | Lemma | Lemma rn_stages_l1_cauchy |
+| `rn_derivative` | Definition | Definition rn_derivative |
+| `rn_cell_stage` | Definition | Definition rn_cell_stage |
+| `rn_cell_stage_cauchy` | Lemma | Lemma rn_cell_stage_cauchy |
+| `rn_cell_restriction` | Definition | Definition rn_cell_restriction |
+| `radon_nikodym_l2_tower` | Theorem | Theorem radon_nikodym_l2_tower |
+| `lin_mass` | Definition | Definition lin_mass |
+| `linear_density_tower` | Definition | Definition linear_density_tower |
+| `linear_density_haar_coeffs` | Lemma | Lemma linear_density_haar_coeffs |
+| `linear_density_energy_exact` | Theorem | Theorem linear_density_energy_exact |
+| `linear_density_energy_cauchy` | Lemma | Lemma linear_density_energy_cauchy |
+| `two_x_ucont_01` | Lemma | Lemma two_x_ucont_01 |
+| `linear_density_rn_is_2x` | Theorem | Theorem linear_density_rn_is_2x |
+| `dirac0_mass` | Definition | Definition dirac0_mass |
+| `dirac0_tower` | Definition | Definition dirac0_tower |
+| `dirac0_energy_exact` | Lemma | Lemma dirac0_energy_exact |
+| `dirac0_step_l1_norm_eq_1` | Lemma | Lemma dirac0_step_l1_norm_eq_1 |
+| `dirac0_singular_not_radon_nikodym` | Theorem | Theorem dirac0_singular_not_radon_nikodym |
+
+**Key lemmas (deep):**
+
+- **`ucont_lebesgue_eq_riemann`** - Через бесшовный диадический движок dyadic_sf вкладывает любую равномерно непрерывную функцию f на [a,b] в разбиение-независимое пространство L1On a b (ucont_to_l1_on) и доказывает за 0 аксиом эквивалентность её L1-интеграла Лебега с процессом интеграла Римана (включая id_on_01_integral_exact для f(x)=x). _(lebesgue-integral, riemann-integral, L1On, uniform-continuity, 0-axioms)_
+- **`dyadic_sf_norm_minimal`** - Доказывает через монотонность ступенчатого интеграла, что бесшовная диадическая запись dyadic_sf достигает точного минимума step_fun_norm среди всех конечных списков ступеней с тем же поточечным поведением. _(step-functions, norm-minimality, dyadic-partition, 0-axioms)_
+- **`beppo_levi_dyadic_iff`** - Истинная двусторонняя теорема Беппо Леви о монотонной сходимости в L1On a b за 0 аксиом: для любой поточечно возрастающей последовательности диадических ступенчатых функций (как и для неотрицательных рядов beppo_levi_nonneg_series_iff) сходимость в L1 равносильна условию Коши для интегралов, а в enum_Q_prefix_l1_zero парадокс рациональной сетки разрешается нулевой L1-нормой. _(beppo-levi, monotone-convergence, L1On, 0-axioms)_
+- **`haar_converges_ucont`** - Строит единое счётно-индексированное семейство вейвлетов Хаара haar_step_fun без перестройки пространства при N -> infty с рациональными квадратами норм haar_norm_sq, ортогональностью haar_orthogonal, точным равенством Парсеваля haar_parseval_exact и одновременной равномерной, L2- и L1On-сходимостью для всех f из C_unif([0,1]). _(haar-wavelets, multiscale-basis, parseval, harmonic-analysis, 0-axioms)_
+- **`radon_nikodym_l2_tower`** - Конструктивная мартингальная теорема Радона–Никодима на проективных диадических башнях мер DyadicMeasureTower: при условии Коши для монотонной энергии Реньи строит производную rn_derivative в L1On 0 1, точно восстанавливающую массу каждой двоичной ячейки, отождествляет плотность 2x в linear_density_rn_is_2x и отсекает сингулярную меру Дирака в dirac0_singular_not_radon_nikodym. _(radon-nikodym, martingales, measure-theory, renyi-energy, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Безаксиомное слияние бесшовного пространства L1On (с минимальностью нормы dyadic_sf и теоремой Лебег = Риман на C_unif), двустороннего критерия Беппо Леви, неперестраиваемого вейвлет-базиса Хаара над Q и конструктивного мартингала Радона–Никодима.
+> _Caveat:_ Энергетический критерий Радона–Никодима покрывает плотности из L2([0,1]) subset L1([0,1]); чисто L1-плотности с бесконечной энергией Реньи (вроде x^{-1/2}) и классический вывод is_Cauchy из голой ограниченности без скорости (L3) честно отделены. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: конструктивное L1, Беппо Леви, базис Хаара и мартингальная теорема Радона — Никодима — классика в процессной записи.] [Сверка с литературой 04.12.2026, список 27: Л10 — исход Б (найдена близкая машинная запись, отличие названо в списке).]
+
+---
+
+## #1928 - `src/process/ProcessCauchyCylinderODE.v` - score 4 (synthesis+observation)
+
+**True process solution of y' = f(t, y) on a local invariant cylinder: cross-stage Picard convergence, FTC-1 ODE verification, Volterra uniqueness, and non-autonomous Euler == Picard over Q**
+
+- **Topic.** Local Cauchy cylinder [t0, t0+T] x [y0-b, y0+b] with cone fit M*T <= b removing global boundedness on Q; quantitative Lipschitz Riemann additivity O(1/(N+1)) and uniform temporal Lipschitz invariant Cy* = (M + T*Kt)/(1 - L*T) proving joint (n, N)-Cauchy convergence of Riemann-Picard iterates; uniform-delta difference-quotient verification Y'(t) = f(t, Y(t)); supremum-free 2b-bootstrapped Volterra uniqueness; and non-autonomous dyadic Euler convergence & equivalence euler_cyl_dyadic ~~ picard_diag, showcased on y' = y and nonlinear Riccati y' = t + y^2.
+- **Role.** Flagship P1.6 module closing the named formal frontiers of Part VIII (Ch. 8.1 Footnote [^9], Ch. 8.3 Footnote [^10], and Ch. 8.4 continuous Volterra uniqueness) with 0 axioms.
+- **Counts.** Qed 49 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax ZArith Lia Lqa PeanoNat; ToS: CauchyReal SeriesConvergence FixedPoint MeanValueTheorem RiemannIntegration process.ProcessCore process.ProcessArithmetic process.ProcessDerivative process.ProcessIntegral process.ProcessPicard process.ProcessPicardStepContraction process.ProcessMCT process.ProcessFubiniGeneral process.ProcessRiemannComplete process.ProcessExpProcess process.ProcessExpLadder
+- **E/R/R.** _Elements:_ локальный цилиндр Коши C = [t0, t0+T] x [y0-b, y0+b] над Q, двухиндуктивные приближения Пикара-Римана y^(n)_N(t), диагональный процесс Y_k(t) = y^(k)_k(t) и неавтономные диадические ломаные Эйлера euler_cyl_dyadic. _Roles:_ CauchyCylinder как локальная инвариантная арена (снимающая глобальное is_bounded_auto); Cy_star и Kg_star как не зависящие от (n, N) временные инварианты регулярности; picard_diag и euler_cyl_dyadic как два эквивалентных конструктивных представления одного role-limit решения ОДУ. _Rules:_ условие конуса M*T <= b удерживает Пикара и Эйлера в полосе; при L*T < 1 синхронизированная аддитивность Римана O(1/(N+1)) даёт совместную сходимость по (n, N), проверку уравнения Y'(t)=f(t,Y(t)), 2b-бутстрап единственности и совпадение Эйлера с Пикаром. _P4:_ завершённая функция y : R -> R не актуализируется как теоретико-множественный элемент и супремум по бесконечному множеству точек Q не берётся; истинным решением выступает согласованный класс эквивалентности конечных рациональных процессов с явно предъявленными модулями сходимости за 0 аксиом.
+- **Classical counterpart.** Picard-Lindelof local existence and uniqueness theorem on C([t0, t0+T], R) with supremum norm and Peano-Cauchy-Lipschitz convergence of Euler polygons. Classical ZFC relies on completeness of R, suprema over uncountable intervals, and Arzela-Ascoli subsequence extraction to identify Euler limits; HERE proved constructively over Q with explicit rates, 2b-bootstrapping without suprema, and 0 axioms.
+- **Tags.** ODE, picard-lindelof, cauchy-cylinder, euler-method, volterra-uniqueness, riccati-equation, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Счёт Qed по файлу 49 (в карточке было 48). Оценка в карточке Carbon: 5 structural-theorem+synthesis.
+
+**Lemmas (64):**
+
+| name | kind | role |
+|---|---|---|
+| `lipschitz_subinterval` | Lemma | Lemma lipschitz_subinterval |
+| `integral_process_degenerate` | Lemma | Lemma integral_process_degenerate |
+| `integral_process_eq_endpoints` | Lemma | Lemma integral_process_eq_endpoints |
+| `inv_Sn_pos` | Lemma | Lemma inv_Sn_pos |
+| `lipschitz_riemann_rate_le` | Lemma | Lemma lipschitz_riemann_rate_le |
+| `inv_Sn_antitone` | Lemma | Lemma inv_Sn_antitone |
+| `lipschitz_riemann_additivity_rate` | Theorem | ★ количественная аддитивность левых сумм Римана со скоростью 2 K T^2 / (N + 1) |
+| `short_interval_lip_approx` | Lemma | локальная оценка среднего значения интеграла Римана липшицевой функции K (v - u)^2 |
+| `CauchyCylinder` | Record | локальный инвариантный цилиндр Коши [t0, t0+T] x [y0-b, y0+b] с условием конуса M * T <= b |
+| `cc_f_wd_in_cyl` | Lemma | Lemma cc_f_wd_in_cyl |
+| `in_cyl_band` | Definition | Definition in_cyl_band |
+| `picard_step_cyl` | Definition | интегральный шаг Пикара на локальном цилиндре Коши |
+| `picard_iter_cyl` | Fixpoint | двухиндуктивные итерации Пикара y^(n)_N(t) по номеру n и стадии Римана N |
+| `walk_point_t0_range` | Lemma | Lemma walk_point_t0_range |
+| `picard_step_cyl_maps_into_band` | Theorem | ★ самоотображение полосы [y0 - b, y0 + b] оператором Пикара при M * T <= b |
+| `picard_iter_cyl_in_band` | Theorem | ★ удержание всех итераций Пикара y^(n)_N(t) в полосе цилиндра |
+| `picard_step_cyl_contraction` | Theorem | сжатие цилиндрического шага Пикара с коэффициентом L * (t - t0) |
+| `picard_iter_cyl_gap` | Theorem | геометрический зазор соседних итераций (L * T)^n * (M * T) при любой стадии N |
+| `cyl_integrand_lipschitz` | Lemma | Lemma cyl_integrand_lipschitz |
+| `picard_step_cyl_lipschitz_map` | Lemma | Lemma picard_step_cyl_lipschitz_map |
+| `Cy_star` | Definition | априорный временной инвариант Липшица траекторий (M + T * Kt) / (1 - L * T) |
+| `Kg_star` | Definition | равномерная по всем (n, N) константа Липшица подынтегральных функций Kt + L * Cy_star |
+| `Cy_Kg_star_nonneg` | Lemma | Lemma Cy_Kg_star_nonneg |
+| `picard_iter_uniform_t_lipschitz` | Theorem | ★ равномерная по всем (n, N) липшицевость траекторий y^(n)_N и подынтегральных функций f(s, y^(n)_N(s)) |
+| `picard_cross_stage_bound` | Theorem | ★ явная межуровневая оценка \|y^(m)_N1(t) - y^(n)_N2(t)\| (закрытие ч. 1 сноски [^9] Гл. 8.1) |
+| `picard_diag` | Definition | канонический диагональный процесс решения Y_k(t) = y^(k)_k(t) |
+| `picard_joint_and_diag_cauchy` | Theorem | ★ совместная (n, N)-сходимость Коши и фундаментальность диагонали picard_diag при L * T < 1 |
+| `picard_diag_volterra_residual` | Theorem | ★ геометрическое затухание невязки Вольтерра диагонального процесса (L * T)^k * (M * T) |
+| `integral_increment_lip_bound` | Lemma | двусторонняя оценка приращения левой суммы Римана при h > 0 и h < 0 |
+| `qabs_div_sub` | Lemma | Lemma qabs_div_sub |
+| `qabs_sq_eq` | Lemma | Lemma qabs_sq_eq |
+| `picard_diag_ode_quotient_bound` | Theorem | явная рациональная оценка разностного отношения \|(Y_k(t+h)-Y_k(t))/h - f(t, Y_k(t))\| |
+| `picard_diag_solves_ode` | Theorem | ★ равномерное по t выполнение дифференциального уравнения Y'(t) = f(t, Y(t)) (закрытие ч. 2 сноски [^9] Гл. 8.1) |
+| `volterra_process_unique` | Theorem | ★ конструктивная единственность процессов Вольтерра методом 2b-бутстрапа без супремумов |
+| `euler_cyl` | Fixpoint | неавтономная ломаная Эйлера на локальном цилиндре Коши |
+| `euler_cyl_in_band` | Theorem | удержание всех узлов неавтономной ломаной Эйлера внутри цилиндра при M * T <= b |
+| `euler_cyl_step_wd` | Lemma | Lemma euler_cyl_step_wd |
+| `K_eul` | Definition | Definition K_eul |
+| `K_eul_nonneg` | Lemma | Lemma K_eul_nonneg |
+| `eul_refine_bound` | Fixpoint | Fixpoint eul_refine_bound |
+| `euler_cyl_refine_step` | Lemma | Lemma euler_cyl_refine_step |
+| `euler_cyl_refine_bound` | Theorem | Theorem euler_cyl_refine_bound |
+| `qpow_ge_1_local` | Lemma | Lemma qpow_ge_1_local |
+| `eul_refine_bound_le` | Lemma | Lemma eul_refine_bound_le |
+| `euler_cyl_dyadic` | Definition | диадический процесс ломаных Эйлера с 2^j шагами длины tau / 2^j |
+| `pow2_half_local` | Lemma | Lemma pow2_half_local |
+| `half_pow_pos_local` | Lemma | Lemma half_pow_pos_local |
+| `half_pow_antitone_local` | Lemma | Lemma half_pow_antitone_local |
+| `euler_cyl_dyadic_is_Cauchy` | Theorem | ★ фундаментальность диадических ломаных Эйлера на цилиндре при всех 0 <= tau <= T без условия L * T < 1 (закрытие сноски [^10] Гл. 8.3) |
+| `bernoulli_lower_sub` | Lemma | Lemma bernoulli_lower_sub |
+| `qpow_prod_one_minus_sq` | Lemma | Lemma qpow_prod_one_minus_sq |
+| `one_plus_x_over_m_pow_bound` | Lemma | Lemma one_plus_x_over_m_pow_bound |
+| `Qpow_ge_1` | Lemma | Lemma Qpow_ge_1 |
+| `gronwall_zero_start_le` | Lemma | Lemma gronwall_zero_start_le |
+| `euler_eq_picard_on_cylinder` | Theorem | ★ эквивалентность процессов euler_cyl_dyadic C tau ~~ picard_diag C (t0 + tau) на цилиндре при L * T < 1 |
+| `lin_exp_cyl` | Definition | локальный цилиндр Коши [0, 1/2] x [0, 2] для экспоненты y' = y, y(0) = 1 |
+| `lin_exp_cylinder_complete` | Theorem | ★ полное 0-аксиомное решение y' = y, y(0) = 1 на цилиндре (Пикар + Эйлер + эквивалентность) |
+| `riccati_vf` | Definition | Definition riccati_vf |
+| `riccati_cyl` | Definition | локальный цилиндр Коши [0, 1/3] x [-1/3, 1/3] для нелинейного уравнения Риккати y' = t + y^2, y(0) = 0 |
+| `riccati_computational_checkpoints` | Lemma | точные рациональные проверки vm_compute для уравнения Риккати y' = t + y^2 |
+| `riccati_nonlinear_complete_solution` | Theorem | ★ полное 0-аксиомное решение нелинейного неавтономного уравнения Риккати y' = t + y^2 |
+| `is_volterra_cyl_process` | Definition | предикат семейства процессов Вольтерра со значениями в полосе цилиндра |
+| `picard_diag_is_volterra_cyl_process` | Lemma | принадлежность диагонального процесса Пикара классу процессов Вольтерра |
+| `cauchy_cylinder_ode_synthesis` | Theorem | ★★★ сводная теорема P1.6 о задаче Коши на инвариантном цилиндре |
+
+**Key lemmas (deep):**
+
+- **`lipschitz_riemann_additivity_rate`** - Синхронизирует разбиения [t0,v], [t0,u] и [u,v] множителем Ks = S N в один конечный шаг и доказывает количественную аддитивность левых сумм Римана с явной скоростью 2 K T^2 / (N + 1), зависящей только от константы Липшица K. _(riemann-integral, quantitative-additivity, mesh-synchronization, 0-axioms)_
+- **`picard_iter_uniform_t_lipschitz`** - Устанавливает при L*T < 1 априорный временной инвариант Cy* = (M + T*Kt)/(1 - L*T), не зависящий ни от номера итерации n, ни от стадии интеграла N, разрывая порочный круг зависимости модуля непрерывности от стадии N в picard_cross_stage_bound и picard_joint_and_diag_cauchy. _(picard-lindelof, uniform-lipschitz-invariant, cross-stage-convergence, 0-axioms)_
+- **`picard_diag_solves_ode`** - Через затухание невязки Вольтерра picard_diag_volterra_residual и двустороннюю оценку приращения интеграла доказывает равномерную по t сходимость разностных отношений (Y_k(t+h)-Y_k(t))/h к f(t, Y_k(t)) с единым шагом delta(eps) > 0. _(ode-verification, ftc-part1, volterra-residual, 0-axioms)_
+- **`volterra_process_unique`** - Заменяет невычислимый на бесконечном множестве Q cap [t0, t0+T] супремум методом 2b-бутстрапа: полосная оценка \|U_k - V_k\| <= 2b за m проходов сжимается до (LT)^m * 2b + 2 eta / (1 - LT), доказывая U t ~~ V t за 0 аксиом. _(uniqueness, volterra-equation, supremum-free, 0-axioms)_
+- **`euler_eq_picard_on_cylinder`** - Доказывает фундаментальность неавтономных диадических ломаных Эйлера на всём цилиндре (euler_cyl_dyadic_is_Cauchy) и через развязку индексов (j0, k0) и дискретную лемму Гронуолла отождествляет их с диагональным процессом Пикара, замыкая эталоны y'=y и нелинейного уравнения Риккати y'=t+y^2 (riccati_nonlinear_complete_solution). _(euler-polygons, process-equivalence, riccati-equation, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Полное безаксиомное конструктивное замыкание локальной задачи Коши y' = f(t, y) на инвариантном цилиндре над Q: совместная (n, N)-сходимость Римана-Пикара через априорный инвариант Cy*, равномерная проверка ОДУ в разностных отношениях, бессупремумная 2b-единственность Вольтерра и эквивалентность неавтономных ломаных Эйлера с диагональю Пикара (включая нелинейное уравнение Риккати y' = t + y^2).
+> _Caveat:_ Теория построена на одном локальном инвариантном цилиндре при M*T <= b (и L*T < 1 для оператора Пикара и единственности); глобальное продолжение через цепочку цилиндров до границы области, теорема Пеано без условия Липшица и многомерные системы в Q^d остаются отдельными задачами. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: теорема Пикара — Линделёфа и её согласование с ломаными Эйлера — классика без аксиом над Q; счёт Qed в шапке файла исправлен при сверке (48 -> 49).] [Сверка с литературой 04.12.2026, список 27: Л9 — исход А (то же утверждение уже записано машинно в других системах; первенство — только в корпусе).]
+
+---
+
+## #1929 - `src/process/ProcessCyclotomicFFTCompression.v` - score 4 (synthesis+observation)
+
+**Universal cyclotomic DFT for all N >= 1, radix-2 Cooley-Tukey FFT with butterfly cost, nonlinear best-K Stechkin compression, quantized codec, and Walsh-Paley Gray-code sequency over Q**
+
+- **Topic.** Euler's totient divisor sum Sum_{d|N} phi(d) = N, squarefreeness of x^N - 1 over Q[x], constructive cyclotomic polynomials Phi_N(x) of degree phi(N) with Gauss-Euler product Prod_{d|N} Phi_d(x) == x^N - 1 and palindromicity for N >= 2; universal N-point cyclotomic DFT in Q[x]/(Phi_N(x)) with polynomial-composition Hermitian conjugation a(x^(N-1)), vanishing character sums, Hermitian orthogonality, exact inversion, Plancherel, and cyclic convolution for ALL N >= 1; radix-2 Cooley-Tukey FFT over Q[x]/(x^(2^(k-1))+1) in certified k*2^(k-1) butterflies; insertion-sorted nonlinear best-K mask optimality, sharp Stechkin rate ||f - f_{M_K*}||_2^2 <= ||Hf||_1^2/(4NK), universal <= Delta/2 quantization bound, Pythagorean rate-distortion, and exact Walsh-Paley bit-reversed Gray-code sequency.
+- **Role.** Tier P2.3a flagship closure for Part VII (Harmonic Analysis, Chapters 7.2, 7.3, 7.5): closes the general-N cyclotomic DFT frontier of Ch. 7.3, the 'first K vs best K' nonlinear compression frontier of Ch. 7.5, the universal quantization bound of VerifiedQuantization.v, and the Gray-code sequency remark of Ch. 7.2.
+- **Counts.** Qed 201 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Qminmax ZArith Lia Lqa Bool List PeanoNat Sorting Permutation Setoid Morphisms Ring Ring_theory; ToS: CauchyReal SeriesConvergence stdlib.GroupTheory stdlib.RingField algebra.FieldExtension algebra.QuadraticExtension algebra.KroneckerTowerQuintic process.ProcessCore process.ProcessArithmetic process.ProcessMCT process.ProcessFubiniGeneral process.ProcessCanonicalCommutator process.ProcessCompactSpectral process.ProcessSelfAdjointSpectral process.ProcessL2CauchySchwarz process.ProcessL2BesselGeneral process.ProcessWalshHadamard process.ProcessWalshCharacter process.ProcessFourierON process.ProcessFourierCompression process.ProcessFastWalsh process.ProcessFastWalshCost process.ProcessWalshCompaction process.ProcessWalshReconstruction process.ProcessDiscreteTrig process.ProcessDiscreteCharacters stdlib.compression.VerifiedQuantization
+- **E/R/R.** _Elements:_ круговые многочлены Phi_N(x) in Q[x], классы вычетов в Q[x]/(Phi_N(x)), пары бабочек Кули–Тьюки со счётчиком k*2^(k-1), булевы маски веса <= K, шаг квантования Delta > 0, код Грея и бит-реверс. _Roles:_ Phi_N как универсальное алгебраическое соотношение корней из единицы; cyclo_conj как бескорневое эрмитово сопряжение; fft_ct как быстрый процесс-алгоритм; best_K_mask как адаптивный нелинейный проектор; bit_rev o gray_code как перестановка секвентности. _Rules:_ Sum_{d\|N} phi(d) = N и Prod_{d\|N} Phi_d = x^N - 1; эрмитова ортогональность, обращение, Планшерель и циклическая свёртка в Q[x]/(Phi_N) для всех N >= 1; FFT = DFT за k*2^(k-1) бабочек; глобальная оптимальность best-K, оценка Стечкина \|\|Hf\|\|_1^2/(4NK), граница квантования <= Delta/2 и точное число знакоперемен s. _P4:_ весь конечный гармонический анализ на всех циклических группах Z_N (включая быстрый алгоритм и нелинейное сжатие) конструктивен в конечных факторкольцах Q[x]/(Phi_N(x)) за 0 аксиом; граница P4 проходит строго по трансцендентному вложению exp(2*pi*i/N) in C, непрерывным sin/cos и числу pi.
+- **Classical counterpart.** Cyclotomic discrete Fourier transform over Q(zeta_N), Cooley-Tukey radix-2 FFT (1965), Stechkin's nonlinear m-term approximation theorem (1955), uniform scalar quantization rate-distortion theory, and Walsh-Paley Gray-code sequency ordering. Classical ZFC treatments define the general-N DFT over analytic C via exp(2*pi*i/N) (or over Q(zeta_N) using Gauss's irreducibility of Phi_N) and prove Stechkin's theorem in infinite-dimensional l^1 -> l^2 spaces; HERE all results hold in 0 axioms over Q and the finite commutative quotient rings Q[x]/(Phi_N(x)) without C, pi, sin/cos, or Gauss irreducibility.
+- **Tags.** harmonic-analysis, cyclotomic-polynomials, DFT, Cooley-Tukey-FFT, Stechkin-theorem, nonlinear-approximation, quantization, Gray-code, Walsh-Paley, P4, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions).
+
+**Lemmas (268):**
+
+| name | kind | role |
+|---|---|---|
+| `list_nat_sum` | Fixpoint | Fixpoint list_nat_sum |
+| `divisors_of` | Definition | Definition divisors_of |
+| `proper_divisors` | Definition | Definition proper_divisors |
+| `totient` | Definition | Definition totient |
+| `totient_pos` | Lemma | Lemma totient_pos |
+| `divisors_of_spec` | Lemma | Lemma divisors_of_spec |
+| `proper_divisors_spec` | Lemma | Lemma proper_divisors_spec |
+| `divisors_of_nodup` | Lemma | Lemma divisors_of_nodup |
+| `proper_divisors_nodup` | Lemma | Lemma proper_divisors_nodup |
+| `divisors_of_split` | Lemma | Lemma divisors_of_split |
+| `sum_filter_cons_nodup` | Lemma | Lemma sum_filter_cons_nodup |
+| `partition_length_by_key` | Lemma | Lemma partition_length_by_key |
+| `strongly_sorted_lt_eq` | Lemma | Lemma strongly_sorted_lt_eq |
+| `seq_strongly_sorted` | Lemma | Lemma seq_strongly_sorted |
+| `filter_strongly_sorted` | Lemma | Lemma filter_strongly_sorted |
+| `map_mul_strongly_sorted` | Lemma | Lemma map_mul_strongly_sorted |
+| `totient_divisor_sum` | Theorem | ★ тождество Гаусса–Эйлера Sum_{d\|N} phi(d) = N для всех N >= 1 через разбиение {1..N} по gcd(k, N) |
+| `qp_coeff` | Definition | Definition qp_coeff |
+| `qp_eq` | Definition | Definition qp_eq |
+| `qp_trim` | Definition | Definition qp_trim |
+| `qp_len` | Definition | Definition qp_len |
+| `qp_add` | Definition | Definition qp_add |
+| `qp_opp` | Definition | Definition qp_opp |
+| `qp_sub` | Definition | Definition qp_sub |
+| `qp_scale` | Definition | Definition qp_scale |
+| `qp_mul` | Definition | Definition qp_mul |
+| `qp_monom` | Definition | Definition qp_monom |
+| `qp_divmod` | Definition | Definition qp_divmod |
+| `qp_rem` | Definition | Definition qp_rem |
+| `qp_egcd` | Definition | Definition qp_egcd |
+| `qp_divides` | Definition | Definition qp_divides |
+| `qp_sth` | Lemma | Lemma qp_sth |
+| `qp_ext` | Lemma | Lemma qp_ext |
+| `qp_rth` | Lemma | Lemma qp_rth |
+| `qp_len_compat` | Lemma | Lemma qp_len_compat |
+| `qp_len_zero_iff` | Lemma | Lemma qp_len_zero_iff |
+| `qp_len_mul_nonzero` | Lemma | Lemma qp_len_mul_nonzero |
+| `qp_mul_compat` | Lemma | Lemma qp_mul_compat |
+| `qp_len_le_iff` | Lemma | Lemma qp_len_le_iff |
+| `qp_mul_coeff_top` | Lemma | Lemma qp_mul_coeff_top |
+| `qp_divides_compat` | Lemma | Lemma qp_divides_compat |
+| `qp_divides_refl` | Lemma | Lemma qp_divides_refl |
+| `qp_divides_trans` | Lemma | Lemma qp_divides_trans |
+| `qp_divides_add` | Lemma | Lemma qp_divides_add |
+| `qp_divides_sub` | Lemma | Lemma qp_divides_sub |
+| `qp_divides_mul_l` | Lemma | Lemma qp_divides_mul_l |
+| `qp_scale_as_mul` | Lemma | Lemma qp_scale_as_mul |
+| `qp_monic` | Definition | Definition qp_monic |
+| `qp_monic_compat` | Lemma | Lemma qp_monic_compat |
+| `qp_monic_mul` | Lemma | Lemma qp_monic_mul |
+| `qp_prod` | Fixpoint | Fixpoint qp_prod |
+| `qp_monom_add` | Lemma | Lemma qp_monom_add |
+| `qp_monic_monom` | Lemma | Lemma qp_monic_monom |
+| `poly_xn_m1` | Definition | Definition poly_xn_m1 |
+| `poly_xn_m1_0` | Lemma | Lemma poly_xn_m1_0 |
+| `poly_xn_m1_monic` | Lemma | Lemma poly_xn_m1_monic |
+| `geom_poly` | Fixpoint | Fixpoint geom_poly |
+| `geom_poly_telescope` | Lemma | Lemma geom_poly_telescope |
+| `poly_xn_m1_div_mult` | Lemma | Lemma poly_xn_m1_div_mult |
+| `poly_xn_m1_add_split` | Lemma | Lemma poly_xn_m1_add_split |
+| `common_div_xn_m1_gcd` | Lemma | общий делитель x^a - 1 и x^b - 1 над Q[x] делит x^{gcd(a,b)} - 1 |
+| `qp_deriv_aux` | Fixpoint | Fixpoint qp_deriv_aux |
+| `qp_deriv` | Definition | Definition qp_deriv |
+| `qp_coeff_deriv` | Lemma | Lemma qp_coeff_deriv |
+| `qp_deriv_compat` | Lemma | Lemma qp_deriv_compat |
+| `qp_deriv_add` | Lemma | Lemma qp_deriv_add |
+| `qp_deriv_scale` | Lemma | Lemma qp_deriv_scale |
+| `qp_deriv_shift` | Lemma | Lemma qp_deriv_shift |
+| `qp_deriv_mul` | Lemma | Lemma qp_deriv_mul |
+| `qp_sq_div_imp_deriv` | Lemma | Lemma qp_sq_div_imp_deriv |
+| `qp_deriv_xn_m1` | Lemma | Lemma qp_deriv_xn_m1 |
+| `xn_m1_squarefree` | Lemma | ★ бесквадратность x^N - 1 над Q[x] через формальную производную и тождество Безу (1/N)*x*(x^N - 1)' - (x^N - 1) == 1 |
+| `qp_coprime` | Definition | Definition qp_coprime |
+| `qp_coprime_from_unit_gcd` | Lemma | Lemma qp_coprime_from_unit_gcd |
+| `qp_coprime_mul_r` | Lemma | Lemma qp_coprime_mul_r |
+| `qp_coprime_divides_mul` | Lemma | Lemma qp_coprime_divides_mul |
+| `qp_prod_sublist_divides` | Lemma | Lemma qp_prod_sublist_divides |
+| `qp_pairwise_coprime_prod_divides` | Lemma | Lemma qp_pairwise_coprime_prod_divides |
+| `cyclotomic_fuel` | Fixpoint | Fixpoint cyclotomic_fuel |
+| `cyclotomic_fuel_indep` | Lemma | Lemma cyclotomic_fuel_indep |
+| `cyclotomic` | Definition | конструктивный N-й круговой многочлен Phi_N(x) in Q[x] для всех N >= 1 |
+| `cyclotomic_unfold` | Lemma | Lemma cyclotomic_unfold |
+| `qp_monic_prod_list` | Lemma | Lemma qp_monic_prod_list |
+| `qp_prod_app` | Lemma | Lemma qp_prod_app |
+| `cyclotomic_master_spec` | Theorem | ★ мастер-теорема Phi_N(x): унитарность степени phi(N) >= 1 и факторизация Prod_{d\|N} Phi_d(x) == x^N - 1 для всех N >= 1 |
+| `cyclotomic_monic` | Lemma | Lemma cyclotomic_monic |
+| `cyclotomic_divisor_product` | Lemma | Lemma cyclotomic_divisor_product |
+| `qp_mul_cancel_monic_l` | Lemma | Lemma qp_mul_cancel_monic_l |
+| `cyclotomic_pow2_succ` | Theorem | ★ замкнутая формула Phi_{2^(k+1)}(x) == x^(2^k) + 1 для всех k |
+| `cyclotomic_concrete_catalog` | Lemma | машинная проверка каталога Phi_N(x) для N in {1,2,3,4,5,6,8,12} через vm_compute |
+| `qp_rev_poly_aux` | Fixpoint | Fixpoint qp_rev_poly_aux |
+| `qp_rev_poly` | Definition | Definition qp_rev_poly |
+| `qp_coeff_rev_poly` | Lemma | Lemma qp_coeff_rev_poly |
+| `qp_rev_poly_compat` | Lemma | Lemma qp_rev_poly_compat |
+| `qp_rev_poly_add` | Lemma | Lemma qp_rev_poly_add |
+| `qp_rev_poly_monom` | Lemma | Lemma qp_rev_poly_monom |
+| `qp_rev_poly_monom_mul` | Lemma | Lemma qp_rev_poly_monom_mul |
+| `qp_poly_monom_expand` | Lemma | Lemma qp_poly_monom_expand |
+| `qp_rev_poly_mul` | Lemma | Lemma qp_rev_poly_mul |
+| `qp_rev_xn_m1` | Lemma | Lemma qp_rev_xn_m1 |
+| `cyclotomic_palindromic` | Theorem | ★ палиндромность всех круговых многочленов Phi_N(x) при N >= 2 |
+| `cyclo_eq` | Definition | Definition cyclo_eq |
+| `zeta` | Definition | Definition zeta |
+| `c_pow` | Fixpoint | Fixpoint c_pow |
+| `c_sum` | Fixpoint | Fixpoint c_sum |
+| `qp_eq_implies_cyclo` | Lemma | Lemma qp_eq_implies_cyclo |
+| `cyclo_add_compat` | Lemma | Lemma cyclo_add_compat |
+| `cyclo_opp_compat` | Lemma | Lemma cyclo_opp_compat |
+| `cyclo_sub_compat` | Lemma | Lemma cyclo_sub_compat |
+| `cyclo_mul_compat` | Lemma | Lemma cyclo_mul_compat |
+| `c_pow_compat` | Lemma | Lemma c_pow_compat |
+| `c_pow_add` | Lemma | Lemma c_pow_add |
+| `c_pow_mul` | Lemma | Lemma c_pow_mul |
+| `zeta_pow_is_monom` | Lemma | Lemma zeta_pow_is_monom |
+| `xn_m1_implies_cyclo` | Lemma | Lemma xn_m1_implies_cyclo |
+| `zeta_pow_N` | Lemma | Lemma zeta_pow_N |
+| `zeta_pow_mod` | Lemma | Lemma zeta_pow_mod |
+| `cyclo_scalar_inj` | Theorem | инъективность канонического вложения скаляров Q -> Q[x]/(Phi_N(x)) для всех N >= 1 |
+| `c_sum_ext_bounded` | Lemma | Lemma c_sum_ext_bounded |
+| `c_sum_zero` | Lemma | Lemma c_sum_zero |
+| `c_sum_add` | Lemma | Lemma c_sum_add |
+| `c_sum_mul_l` | Lemma | Lemma c_sum_mul_l |
+| `c_sum_mul_r` | Lemma | Lemma c_sum_mul_r |
+| `c_sum_swap` | Lemma | Lemma c_sum_swap |
+| `list_c_sum` | Fixpoint | Fixpoint list_c_sum |
+| `list_c_sum_perm` | Lemma | Lemma list_c_sum_perm |
+| `c_sum_as_list` | Lemma | Lemma c_sum_as_list |
+| `coprime_mul_mod_perm` | Lemma | Lemma coprime_mul_mod_perm |
+| `cyclo_geom_sum_zero` | Theorem | ★ зануление геометрической суммы характеров Sum_{j<N} zeta_N^(m*j) == 0 в Q[x]/(Phi_N(x)) при всех N >= 2, 0 < m < N |
+| `qp_comp` | Fixpoint | Fixpoint qp_comp |
+| `qp_comp_add` | Lemma | Lemma qp_comp_add |
+| `qp_comp_scale` | Lemma | Lemma qp_comp_scale |
+| `qp_comp_shift` | Lemma | Lemma qp_comp_shift |
+| `qp_comp_opp` | Lemma | Lemma qp_comp_opp |
+| `qp_comp_mul` | Lemma | Lemma qp_comp_mul |
+| `qp_comp_compat_l` | Lemma | Lemma qp_comp_compat_l |
+| `qp_comp_monom` | Lemma | Lemma qp_comp_monom |
+| `cyclo_conj` | Definition | алгебраическое эрмитово сопряжение a(x) \|-> a(x^(N-1)) на Q[x]/(Phi_N(x)) без комплексных чисел |
+| `cyclo_conj_zeta_pow` | Lemma | Lemma cyclo_conj_zeta_pow |
+| `cyclo_conj_phi_zero` | Lemma | Lemma cyclo_conj_phi_zero |
+| `cyclo_conj_compat` | Lemma | Lemma cyclo_conj_compat |
+| `cyclo_conj_add` | Lemma | Lemma cyclo_conj_add |
+| `cyclo_conj_mul` | Lemma | Lemma cyclo_conj_mul |
+| `cyclo_conj_scalar` | Lemma | Lemma cyclo_conj_scalar |
+| `cyclo_conj_sum` | Lemma | Lemma cyclo_conj_sum |
+| `cyclo_conj_invol` | Lemma | инволютивность эрмитова сопряжения cyclo_conj N (cyclo_conj N a) == a при всех N >= 1 |
+| `zeta_pow_unit_norm` | Lemma | Lemma zeta_pow_unit_norm |
+| `chi_cyclo` | Definition | Definition chi_cyclo |
+| `cyclo_instantiates_discrete_char_gen` | Theorem | ★ прямая инстанциация ProcessDiscreteCharacters.discrete_orthogonality_gen для всех N >= 2 |
+| `c_sum_ones` | Lemma | Lemma c_sum_ones |
+| `cyclo_dft_hermitian_orthogonality` | Theorem | ★ полная модульная эрмитова ортогональность характеров в Q[x]/(Phi_N(x)) для всех N >= 1 и всех k, k' < N |
+| `cyclo_dft` | Definition | Definition cyclo_dft |
+| `cyclo_idft` | Definition | Definition cyclo_idft |
+| `chi_cyclo_sym` | Lemma | Lemma chi_cyclo_sym |
+| `c_sum_qp_ext` | Lemma | Lemma c_sum_qp_ext |
+| `c_sum_delta` | Lemma | Lemma c_sum_delta |
+| `cyclo_dft_inversion` | Theorem | ★ точное обращение N-точечного кругового DFT для всех N >= 1 |
+| `cyclo_dft_plancherel` | Theorem | ★ эрмитово тождество Планшереля–Парсеваля для кругового DFT при всех N >= 1 |
+| `cyclo_conv` | Definition | Definition cyclo_conv |
+| `cyclic_shift_perm` | Lemma | Lemma cyclic_shift_perm |
+| `cyclo_cyclic_convolution` | Theorem | ★ универсальная теорема о циклической свёртке F_N(f *_N g)_k == (F_N f)_k * (F_N g)_k для всех N >= 1 |
+| `qp_qred` | Definition | Definition qp_qred |
+| `qp_qred_eq` | Lemma | Lemma qp_qred_eq |
+| `cyclo_norm` | Definition | Definition cyclo_norm |
+| `cyclo_norm_equiv` | Lemma | Lemma cyclo_norm_equiv |
+| `cyclo_dft_exec` | Definition | Definition cyclo_dft_exec |
+| `cyclo_idft_exec` | Definition | Definition cyclo_idft_exec |
+| `cyclo_dft_exec_equiv` | Lemma | Lemma cyclo_dft_exec_equiv |
+| `cyclo_idft_exec_equiv` | Lemma | Lemma cyclo_idft_exec_equiv |
+| `cyclo_dft5_pentagonal_showcase` | Lemma | вычислительная демонстрация vm_compute пятиугольного кругового DFT и IDFT при N = 5 на всех 5 координатах |
+| `evens` | Fixpoint | Fixpoint evens |
+| `odds` | Fixpoint | Fixpoint odds |
+| `evens_length_even` | Lemma | Lemma evens_length_even |
+| `odds_length_even` | Lemma | Lemma odds_length_even |
+| `nth_evens_even` | Lemma | Lemma nth_evens_even |
+| `nth_odds_even` | Lemma | Lemma nth_odds_even |
+| `fft_top_half` | Definition | Definition fft_top_half |
+| `fft_bot_half` | Definition | Definition fft_bot_half |
+| `fft_ct` | Fixpoint | быстрое преобразование Фурье Кули–Тьюки с прореживанием по времени и счётчиком поворотных бабочек |
+| `fft_ct_length` | Lemma | Lemma fft_ct_length |
+| `fft_ct_butterflies_double` | Theorem | Theorem fft_ct_butterflies_double |
+| `fft_ct_butterflies` | Theorem | точное число поворотных бабочек алгоритма Кули–Тьюки B(k) = k * 2^(k-1) при k >= 1 |
+| `dft_twiddle` | Definition | Definition dft_twiddle |
+| `is_radix2_twiddle` | Definition | Definition is_radix2_twiddle |
+| `c_sum_even_odd_split` | Lemma | Lemma c_sum_even_odd_split |
+| `dft_twiddle_ext_bounded` | Lemma | Lemma dft_twiddle_ext_bounded |
+| `qp_mul_m1_m1` | Lemma | Lemma qp_mul_m1_m1 |
+| `qp_mul_m1_opp` | Lemma | Lemma qp_mul_m1_opp |
+| `fft_ct_correct_gen` | Theorem | общая корректность рекурсии Кули–Тьюки для любого поворотного множителя с w^(2^(k-1)) == -1 |
+| `cyclo_pow2_twiddle_valid` | Lemma | Lemma cyclo_pow2_twiddle_valid |
+| `cyclo_fft_correct_and_cost` | Theorem | ★ мастер-теорема FFT Кули–Тьюки при N = 2^k: точное совпадение с cyclo_dft в Q[x]/(Phi_{2^k}(x)) ровно за k * 2^(k-1) бабочек |
+| `cyclo_fft_8_showcase` | Lemma | вычислительная проверка FFT Кули–Тьюки при N = 8: 12 бабочек и точное совпадение спектра на всех 8 частотах |
+| `mask_weight` | Fixpoint | Fixpoint mask_weight |
+| `spec_mask` | Definition | Definition spec_mask |
+| `captured_mask` | Definition | Definition captured_mask |
+| `dropped_mask` | Definition | Definition dropped_mask |
+| `walsh_rec_mask` | Definition | Definition walsh_rec_mask |
+| `captured_plus_dropped_mask` | Lemma | Lemma captured_plus_dropped_mask |
+| `dropped_mask_as_inner` | Lemma | Lemma dropped_mask_as_inner |
+| `pow2_Q_pos` | Lemma | Lemma pow2_Q_pos |
+| `pow2_Q_neq0` | Lemma | Lemma pow2_Q_neq0 |
+| `walsh_mask_resid_transform` | Lemma | Lemma walsh_mask_resid_transform |
+| `walsh_mask_error_eq` | Theorem | точная формула Парсеваля для ошибки восстановления по произвольной булевой спектральной маске |
+| `list_q_sum` | Fixpoint | Fixpoint list_q_sum |
+| `list_q_sum_app` | Lemma | Lemma list_q_sum_app |
+| `list_q_sum_perm` | Lemma | Lemma list_q_sum_perm |
+| `q_sum_as_list_q_sum` | Lemma | Lemma q_sum_as_list_q_sum |
+| `is_sorted_desc_by` | Fixpoint | Fixpoint is_sorted_desc_by |
+| `insert_desc` | Fixpoint | Fixpoint insert_desc |
+| `sort_idx_desc` | Definition | Definition sort_idx_desc |
+| `insert_desc_perm` | Lemma | Lemma insert_desc_perm |
+| `sort_idx_desc_perm` | Lemma | Lemma sort_idx_desc_perm |
+| `insert_desc_sorted` | Lemma | Lemma insert_desc_sorted |
+| `sort_idx_desc_sorted` | Lemma | Lemma sort_idx_desc_sorted |
+| `count_true_list` | Fixpoint | Fixpoint count_true_list |
+| `count_true_perm` | Lemma | Lemma count_true_perm |
+| `mask_weight_as_count_true` | Lemma | Lemma mask_weight_as_count_true |
+| `sorted_mask_sum_le_firstn` | Lemma | Lemma sorted_mask_sum_le_firstn |
+| `best_K_list` | Definition | Definition best_K_list |
+| `best_K_mask` | Definition | нелинейный селектор K наибольших по квадрату модуля спектральных коэффициентов (через сортировку вставками) |
+| `existsb_eqb_iff` | Lemma | Lemma existsb_eqb_iff |
+| `best_K_mask_captured_eq_firstn` | Lemma | Lemma best_K_mask_captured_eq_firstn |
+| `best_K_global_optimality` | Theorem | ★ глобальная оптимальность best_K_mask среди всех булевых масок веса <= K |
+| `walsh_best_K_minimal_error` | Theorem | ★ минимизация L2-ошибки восстановления Уолша по лучшим K коэффициентам среди всех масок веса <= K |
+| `best_K_strictly_beats_first_K` | Lemma | свидетель N = 4, K = 1 на строке w_3: линейные первые K дают ошибку 4, нелинейные лучшие K — ошибку 0 |
+| `is_sorted_Q_desc` | Fixpoint | Fixpoint is_sorted_Q_desc |
+| `list_q_sum_nonneg` | Lemma | Lemma list_q_sum_nonneg |
+| `sorted_Q_desc_app` | Lemma | Lemma sorted_Q_desc_app |
+| `list_q_sum_ge_const` | Lemma | Lemma list_q_sum_ge_const |
+| `list_sq_sum_le_max_l1` | Lemma | Lemma list_sq_sum_le_max_l1 |
+| `stechkin_sorted_tail_bound` | Theorem | точное элементарное неравенство Стечкина 4*K*Sum_{r>=K} a_r^2 <= (Sum a_r)^2 на убывающем списке над Q |
+| `qabs_sq` | Lemma | Lemma qabs_sq |
+| `sq_le_imp_qabs_le` | Lemma | Lemma sq_le_imp_qabs_le |
+| `stechkin_best_K_bound` | Theorem | ★ конструктивная оценка Стечкина отброшенной энергии <= \|\|c\|\|_1^2 / (4*K) для best_K_mask |
+| `walsh_stechkin_compression_rate` | Theorem | ★ скорость нелинейного сжатия Уолша–Стечкина \|\|f - f_{M_K*}\|\|_2^2 <= \|\|H_k f\|\|_1^2 / (4*N*K) |
+| `q_floor_spec` | Theorem | универсальная спецификация рациональной целой части inject_Z (q_floor y) <= y < inject_Z (q_floor y) + 1 на всём Q |
+| `quant_error_le_half_step` | Theorem | ★ универсальная оценка ошибки равномерного квантования quant_error x step <= step * (1#2) для всех x in Q, step > 0 |
+| `spec_mask_quant` | Definition | Definition spec_mask_quant |
+| `mask_quant_noise` | Definition | Definition mask_quant_noise |
+| `walsh_quantized_rec` | Definition | Definition walsh_quantized_rec |
+| `spec_mask_quant_pythagoras_inner` | Lemma | Lemma spec_mask_quant_pythagoras_inner |
+| `mask_quant_noise_bound` | Lemma | Lemma mask_quant_noise_bound |
+| `walsh_quantized_codec_pythagoras` | Theorem | точное пифагорово разложение искажения квантованного кодека Уолша на хвост усечения и шум квантования |
+| `walsh_quantized_codec_rate_distortion` | Theorem | ★ двухчленная оценка скорость–искажение квантованного кодека \|\|f - f_tilde\|\|_2^2 <= \|\|H_k f\|\|_1^2 / (4*N*K) + K*Delta^2 / (4*N) |
+| `nat_odd_double` | Lemma | Lemma nat_odd_double |
+| `nat_odd_double_plus1` | Lemma | Lemma nat_odd_double_plus1 |
+| `nat_odd_div2_decomp` | Lemma | Lemma nat_odd_div2_decomp |
+| `nat_div2_double_bit` | Lemma | Lemma nat_div2_double_bit |
+| `nat_odd_double_bit` | Lemma | Lemma nat_odd_double_bit |
+| `gray_code` | Definition | Definition gray_code |
+| `bit_rev` | Fixpoint | Fixpoint bit_rev |
+| `seq_to_had` | Fixpoint | Fixpoint seq_to_had |
+| `had_to_seq` | Fixpoint | Fixpoint had_to_seq |
+| `seq_to_had_eq_bitrev_gray` | Theorem | замкнутая формула индекса секвентности через бит-реверс двоичного кода Грея bit_rev k (gray_code s) |
+| `seq_to_had_bound` | Lemma | Lemma seq_to_had_bound |
+| `had_to_seq_bound` | Lemma | Lemma had_to_seq_bound |
+| `seq_to_had_bijection` | Theorem | полная конструктивная биекция между секвентностью s < 2^k и номером строки Адамара i < 2^k |
+| `sign_changes_from` | Fixpoint | Fixpoint sign_changes_from |
+| `sign_changes` | Definition | Definition sign_changes |
+| `sign_changes_from_add` | Lemma | Lemma sign_changes_from_add |
+| `sign_changes_from_shift` | Lemma | Lemma sign_changes_from_shift |
+| `sign_changes_from_ext` | Lemma | Lemma sign_changes_from_ext |
+| `sign_changes_from_pm1_scale` | Lemma | Lemma sign_changes_from_pm1_scale |
+| `had_zero_right` | Lemma | Lemma had_zero_right |
+| `walsh_sequency_and_endpoint` | Lemma | Lemma walsh_sequency_and_endpoint |
+| `walsh_sequency_exact` | Theorem | ★ точная теорема секвентности Уолша–Пэли: строка bit_rev k (gray_code s) матрицы H_{2^k} имеет ровно s перемен знака |
+| `walsh_sequency_8_showcase` | Lemma | проверка vm_compute порядка секвентности [0;4;6;2;3;7;5;1] со знакопеременами [0..7] при N = 8 |
+| `cyclotomic_fft_compression_synthesis` | Theorem | ★ сводная теорема синтеза P2.3a: круговой DFT для всех N >= 1, FFT Кули–Тьюки, сжатие Стечкина, квантованный кодек и секвентность Грея |
+
+**Key lemmas (deep):**
+
+- **`cyclotomic_master_spec`** - Строит все круговые многочлены Phi_N(x) in Q[x] рекурсивным делением x^N - 1 на произведение собственных круговых факторов и без леммы Гаусса доказывает их унитарность степени phi(N) >= 1 и тождество Prod_{d\|N} Phi_d(x) == x^N - 1 через бесквадратность x^N - 1 (xn_m1_squarefree) и сумму делителей Эйлера (totient_divisor_sum). _(cyclotomic, euler-totient, squarefree, 0-axioms)_
+- **`cyclo_dft_hermitian_orthogonality`** - Реализует полную модульную эрмитову ортогональность DFT для ВСЕХ N >= 1 в коммутативном кольце Q[x]/(Phi_N(x)) без предположения его целостности или неприводимости Phi_N: палиндромность Phi_N (cyclotomic_palindromic) гарантирует корректность инволюции a(x) \|-> a(x^(N-1)), а перестановка вычетов по модулю d = N/gcd(m,N) зануляет геометрические суммы характеров. _(DFT, cyclotomic-ring, hermitian-orthogonality, flagship, 0-axioms)_
+- **`cyclo_fft_correct_and_cost`** - Доказывает для всех N = 2^k (k >= 1), что рекурсивный алгоритм Кули–Тьюки с прореживанием по времени над Q[x]/(x^(2^(k-1)) + 1) вычисляет в точности круговой DFT ровно за k * 2^(k-1) поворотных бабочек (при N = 8 проверено vm_compute: 12 бабочек). _(Cooley-Tukey, FFT, butterfly-complexity, 0-axioms)_
+- **`walsh_quantized_codec_rate_distortion`** - Объединяет глобальную оптимальность сортированного отбора best_K_mask, точную конструктивную оценку Стечкина \|\|c - c_{M_K*}\|\|_2^2 <= \|\|c\|\|_1^2/(4K) и универсальную границу равномерного квантователя <= Delta/2 в единое пифагорово неравенство скорость–искажение \|\|f - f_tilde\|\|_2^2 <= \|\|Hf\|\|_1^2/(4NK) + K*Delta^2/(4N). _(Stechkin, best-K-approximation, quantization, rate-distortion, 0-axioms)_
+- **`walsh_sequency_exact`** - Формализует классическое соответствие Уолша–Пэли: композиция двоичного кода Грея g(s) = s xor (s/2) и бит-реверса bit_rev_k биективно переводит секвентность s < 2^k в строку матрицы Сильвестра–Адамара H_{2^k} с ровно s переменами знака. _(Walsh-Paley, Gray-code, sequency, bit-reversal, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Единое 0-аксиомное замыкание конечного гармонического анализа и нелинейного сжатия над Q: круговой N-точечный DFT, Планшерель и циклическая свёртка для всех N >= 1 в Q[x]/(Phi_N(x)) без неприводимости Гаусса и без C, сертифицированный по числу бабочек FFT Кули–Тьюки, точная оценка Стечкина и скорость–искажение квантованного кодека Уолша, плюс формула секвентности Грея.
+> _Caveat:_ Алгебраический DFT над коммутативными кольцами, алгоритм Кули–Тьюки и неравенство Стечкина классичны; вклад — безразрывная конструктивная реализация всех четырёх компонентов над Q в едином формальном каркасе ToS с точной демаркацией трансцендентной границы Главы VII.3. [Сверка с литературой 04.12.2026, список 27: Л12 — исход Б (найдена близкая машинная запись, отличие названо в списке).]
+
+---
+
+## #1931 - `src/process/ProcessMeasureWeakKonig.v` - score 4 (synthesis+observation)
+
+**Positive measure of segments, self-similar singular-cover amplification, constructive Measure-Fan / Yu-Simpson WWKL equivalence, and choice-free WKL proof**
+
+- **Topic.** Unordered finite cover subadditivity, 0-or-(d-c) outer measure dichotomy, binary tree mass conservation, singular trees, WWKL, and leftmost-branch WKL without AC
+- **Role.** flagship-synthesis
+- **Counts.** Qed 100 / Admitted 0 / axioms 0
+- **Imports.** process.ProcessCore; process.ProcessArithmetic; process.ProcessMCT; ProcessTypes; process.ProcessBinReal; process.ProcessSignedBinary; process.ProcessRationalsNull; process.ProcessCantorMeasure; process.ProcessNullCovers; process.ProcessMeasureIntervals; analysis.LebesgueMeasure
+- **E/R/R.** _Elements:_ рациональные сегменты [a, b], неупорядоченные конечные покрытия, счётные покрытия (lo, hi : nat -> Q), разрешимые двоичные деревья T : list bool -> bool, битовые потоки BinProcess и процессы Коши RealProcess. _Roles:_ total_len l как конечный бюджет покрытия; композиция Кантора comp_lo/comp_hi как самоподобный усилитель коротких покрытий; tree_measure T n как доля выжившей диадической массы; Measure_Fan_Neg, WWKL и WKL как точные калибры положительности меры; LeftmostPrefix как детерминированный L5-селектор самой левой ветви. _Rules:_ total_len l >= d - c для любого конечного покрытия (c, d) cap Q; самоподобное усиление границы r < 1 со скоростью r^m -> 0 и дихотомия ~ null_set <-> NonSingularCoverOn; точный баланс массы мёртвых и выживших вершин = 1 на 2^(<N); Measure_Fan_Neg <-> ~ null_set coded_segment, Ю–Симпсон WWKL <-> ~ null_set над EM/BinRep и L3 + UC_bool -> WKL -> ~ null_set без произвольного выбора. _P4:_ положительность меры отрезка — правило о конечных и стадийных покрытиях без завершённой сигма-алгебры P(R): в отличие от множеств Витали (требующих произвольного выбора из несчётных классов), на дереве 2^(<N) порядок 0 < 1 (L5) однозначно фиксирует каждый бит самой левой бесконечной ветви.
+- **Classical counterpart.** Positive outer Lebesgue measure m*([c, d]) = d - c > 0, Kreisel-Lacombe-Shoenfield / Zaslavsky / Kucera singular coverings in recursive analysis, Yu & Simpson's theorem (1990) equating positive measure with Weak Weak Konig's Lemma (WWKL_0), and choice-free proof of WKL in ZF via leftmost branch selection. Classical ZFC treatments take infima over the completed powerset of open covers and invoke Heine-Borel without separating WWKL from WKL or arbitrary choice from unique witness extraction; HERE all 100 theorems hold in 0 global axioms.
+- **Tags.** lebesgue-measure, null-set, singular-cover, weak-konig-lemma, wwkl, reverse-mathematics, choice-free, 0-axioms
+- **Notes.** Карточка Carbon (сдача 04.12.2026), принята при сверке 04.12.2026: файл собран вне дерева, все объявления Closed under the global context (Print Assumptions). Оценка в карточке Carbon: 5 structural-theorem+synthesis.
+
+**Lemmas (100):**
+
+| name | kind | role |
+|---|---|---|
+| `total_len_nonneg` | Lemma |  |
+| `total_len_app` | Lemma |  |
+| `qmin_le_compat` | Lemma |  |
+| `qmax_le_compat` | Lemma |  |
+| `clamp_interval_props` | Lemma |  |
+| `split_piece_len_le` | Lemma |  |
+| `clip_left_valid` | Lemma |  |
+| `clip_right_valid` | Lemma |  |
+| `clip_left_right_len_sum` | Lemma |  |
+| `finite_cover_length_lower_bound` | Theorem |  |
+| `seq_intervals_valid` | Lemma |  |
+| `seq_intervals_total_len` | Lemma |  |
+| `prefix_cover_q_sum_lower_bound` | Corollary |  |
+| `hb_open_implies_segment_not_null` | Theorem |  |
+| `nat_pair_unpair` | Lemma |  |
+| `tri_num_mono_strict` | Lemma |  |
+| `nat_pair_inj` | Lemma |  |
+| `unpair_nat_pair` | Lemma |  |
+| `unpair_coords_le` | Lemma |  |
+| `sum_list_Q_seq` | Lemma |  |
+| `remove_one_nat_in_sum` | Lemma |  |
+| `remove_one_nat_nodup_not_in` | Lemma |  |
+| `remove_one_nat_preserves_other` | Lemma |  |
+| `sum_list_Q_sublist_nonneg` | Lemma |  |
+| `in_box_pairs_codes` | Lemma |  |
+| `sum_list_Q_app` | Lemma |  |
+| `sum_box_pairs_product` | Lemma |  |
+| `affine_proc_Cauchy` | Lemma |  |
+| `inv_affine_proc_Cauchy` | Lemma |  |
+| `affine_proc_in_closed` | Lemma |  |
+| `inv_affine_proc_in_01` | Lemma |  |
+| `proc_in_closed_clamp_01` | Lemma |  |
+| `compose_covers_segment_01` | Lemma |  |
+| `qpow_nonneg` | Lemma |  |
+| `bernoulli_pow_pos` | Lemma |  |
+| `qpow_tends_to_zero` | Lemma |  |
+| `unit_trivial_cover` | Lemma |  |
+| `short_cover_amplifies_to_null_01` | Theorem |  |
+| `null_set_segment_affine_iff` | Lemma |  |
+| `segment_not_null_iff_non_singular_cover` | Theorem |  |
+| `stream_prefix_length` | Lemma |  |
+| `stream_prefix_S_app` | Lemma |  |
+| `in_all_bitlists_iff` | Lemma |  |
+| `bits_lo_bounds` | Lemma |  |
+| `bits_lo_app` | Lemma |  |
+| `two_pow_inv_eq_half_pow` | Lemma |  |
+| `bin_partial_shift` | Lemma |  |
+| `bits_lo_stream_prefix` | Lemma |  |
+| `bin_to_real_in_subcell` | Lemma |  |
+| `dyadic_cells_cover_rationals` | Lemma |  |
+| `Qle_b_iff` | Lemma |  |
+| `avoid_cover_tree_is_bin_tree` | Lemma |  |
+| `surviving_cells_total_len` | Lemma |  |
+| `avoid_cover_tree_measure_lower_bound` | Theorem |  |
+| `dyadic_weight_sum_app` | Lemma |  |
+| `tree_surviving_S` | Lemma |  |
+| `partition_children_weight` | Lemma |  |
+| `tree_dead_plus_surviving_eq_1` | Theorem |  |
+| `pos_to_bits_inv` | Lemma |  |
+| `bits_to_pos_inv` | Lemma |  |
+| `pos_to_bits_len_le` | Lemma |  |
+| `decode_encode_bits` | Lemma |  |
+| `encode_decode_bits` | Lemma |  |
+| `decode_bits_len_le` | Lemma |  |
+| `is_min_dead_in_words` | Lemma |  |
+| `first_dead_len_spec` | Lemma |  |
+| `coded_segment_in_segment` | Lemma |  |
+| `null_set_coded_affine_iff` | Lemma |  |
+| `dead_chains_upto_weight` | Lemma |  |
+| `is_dead_chain_in_upto` | Lemma |  |
+| `is_dead_chain_concat` | Lemma |  |
+| `stream_prefix_add` | Lemma |  |
+| `stream_hit_dead_chain` | Lemma |  |
+| `remove_one_word_sum` | Lemma |  |
+| `dyadic_weight_sum_nonneg` | Lemma |  |
+| `dyadic_weight_sublist_le` | Lemma |  |
+| `singular_tree_yields_null_coded_segment` | Theorem |  |
+| `wkl_implies_wwkl` | Theorem |  |
+| `wwkl_implies_contrapos` | Theorem |  |
+| `contrapos_implies_measure_fan_neg` | Theorem |  |
+| `half_pow_k5_cov_radius2` | Lemma |  |
+| `null_coded_segment_gives_singular_tree` | Lemma |  |
+| `measure_fan_iff_coded_segment_not_null` | Theorem |  |
+| `coded_not_null_implies_segment_not_null` | Theorem |  |
+| `wwkl_implies_segment_not_null` | Corollary |  |
+| `wkl_implies_segment_not_null` | Corollary |  |
+| `wwkl_implies_closed_not_null` | Corollary |  |
+| `dd_implies_uc_bool` | Lemma |  |
+| `em_wwkl_iff_coded_segment_not_null` | Theorem |  |
+| `bin_rep_segment_iff_measure_fan` | Theorem |  |
+| `em_bin_rep_wwkl_iff_segment_not_null` | Corollary |  |
+| `tree_prefix_multi` | Lemma |  |
+| `inf_subtree_pigeonhole` | Lemma |  |
+| `lp_length` | Lemma |  |
+| `lp_unique` | Lemma |  |
+| `lp_exists` | Lemma |  |
+| `em_uc_bool_proves_wkl` | Theorem |  |
+| `em_uc_bool_segment_not_null` | Corollary |  |
+| `em_dd_segment_not_null` | Corollary |  |
+| `continuum_measure_triad_and_wkl_synthesis` | Theorem |  |
+
+**Key lemmas (deep):**
+
+- **`finite_cover_length_lower_bound`** - Доказывает за 0 аксиом без сортировки и общих разбиений (двусторонним усечением q_min/q_max по длине списка), что любой конечный неупорядоченный список перекрывающихся рациональных сегментов, накрывающий рациональные точки (c, d), имеет суммарную длину >= d - c. _(finite-subadditivity, interval-cover, partition-free, 0-axioms)_
+- **`segment_not_null_iff_non_singular_cover`** - Устанавливает жёсткую дихотомию внешней меры отрезка за 0 аксиом: если segment_points c d допускает хотя бы одно счётное покрытие границы < d - c, самоподобная итерация Кантора сжимает его как r^m -> 0 в null_set (short_cover_amplifies_to_null_01), поэтому ~ null_set равносильно границе >= d - c для всех счётных покрытий. _(self-similar-amplification, outer-measure-dichotomy, 0-axioms)_
+- **`singular_tree_yields_null_coded_segment`** - Формально обосновывает оговорку NOT claimed строки 40 ProcessNullCovers.v: из точного баланса диадической массы tree_dead_plus_surviving_eq_1 выводит, что любое сингулярное дерево Клини–Кучеры (выжившая мера >= delta > 0 при обрыве каждого потока f) порождает покрывающий процесс кодируемого отрезка с бюджетом (1 - delta)^m -> 0. _(singular-cover, kleene-tree, recursive-analysis, 0-axioms)_
+- **`measure_fan_iff_coded_segment_not_null`** - Чисто конструктивная (0 аксиом, без EM, принципа Маркова и выбора) двусторонняя эквивалентность между мерным веерным принципом Measure_Fan_Neg и положительностью меры ~ null_set (coded_segment c d) всех невырожденных отрезков, поднимающаяся над EM + BinRep до теоремы Ю–Симпсона WWKL <-> ~ null_set (segment_points c d). _(constructive-reverse-mathematics, measure-fan, wwkl, yu-simpson, 0-axioms)_
+- **`em_uc_bool_proves_wkl`** - Доказывает WKL и положительность меры ~ null_set (segment_points c d) (em_uc_bool_segment_not_null) без L4_witness и без зависимого выбора DC — только из исключённого третьего L3_statement и извлечения единственного булева свидетеля UC_bool через индуктивный предикат самой левой бесконечной ветви LeftmostPrefix. _(weak-konig-lemma, choice-free, unique-choice, leftmost-branch, 0-axioms)_
+
+**Uniqueness - score 4 (synthesis+observation).** Полное 0-аксиомное решение открытого вопроса о положительности меры отрезка в процессной теории меры ToS: самоподобная дихотомия внешней меры 0-или-(d-c), строгое объяснение сингулярных покрытий Клини–Кучеры, конструктивная эквивалентность с Measure_Fan_Neg и WWKL Ю–Симпсона и безвыборный вывод WKL через детерминированную левую ветвь L5.
+> _Caveat:_ Теорема Ю–Симпсона (1990) об эквивалентности WWKL_0 положительности меры в RCA_0 и сингулярные покрытия вычислимого континуума известны в обратной и конструктивной математике; вклад — единая безаксиомная реализация всех уровней над RealProcess в Rocq с прямой стыковкой Части VI и реестра ChoicePriceMap Части X. [Сверка 04.12.2026: оценка Carbon 5 снижена до 4: положительность меры отрезка и равносильность с WWKL (Ю — Симпсон) известны; вклад — единая безаксиомная реализация.] [Сверка с литературой 04.12.2026, список 27: Л11 — исход В (машинной записи не найдено (по сведениям на 04.12.2026)).]
+
+---
+
+## #2068 - `src/process/PriceDynamicsODE.v` - score 1 (exposition)
+
+**Discrete rational price trajectories, Lipschitz ratios, and mean-reverting steps**
+
+- **Topic.** Defines additive rational price steps, finite force-list trajectories and histories, pairwise Lipschitz ratios, boolean/ternary stability threshold indicators, and a discrete mean-reverting trajectory over Q. Proves six basic structural identities alongside seventeen vm_compute numerical trajectory and signal examples.
+- **Role.** Standalone elementary dynamical model over Stdlib QArith (relocated from stdlib/trading) whose threshold definitions and trajectories are later analyzed and connected to contraction and Gronwall theory in PriceDynamicsStability.v.
+- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Bool, Lia, Lra, Lqa
+- **E/R/R.** _Elements:_ Rational prices p, external force lists over Q, pairwise input-output samples, and mean-reversion rates alpha _Roles:_ Additive Euler-like price_step, trajectory/history accumulators, empirical lipschitz_ratio, and threshold classifiers _Rules:_ Stepwise additive update p + f, linear restoring force alpha*(target - p), and fixed rational threshold cutoffs at 1/2 and 1 _P4:_ All trajectories and histories are computed over finite force lists or finite step counts n in Q with no completed continuum time
+- **Classical counterpart.** Explicit Euler discretization of scalar price ODEs dp/dt = f(t, p) and Ornstein-Uhlenbeck deterministic drift dp/dt = alpha*(target - p); here reduced to exact rational step summation and threshold helpers without proving dynamical stability
+- **Tags.** process, price-dynamics, euler-step, mean-reversion, rational-arithmetic, 0-axioms
+- **Notes.** Фактический счёт: 23 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 33 объявлений Closed under the global context. Файл перенесён из src/stdlib/trading/PriceDynamicsODE.v (ранее карточка #1736). Заголовок обещает правило «Lipschitz < 1 implies stable dynamics», однако реальная связь пороговых проверок с поведением траекторий доказана только в парном аудит-файле src/process/PriceDynamicsStability.v. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (33):**
+
+| name | kind | role |
+|---|---|---|
+| `price_step` | Definition | один аддитивный шаг изменения рациональной цены на величину внешней силы |
+| `price_trajectory` | Fixpoint | итоговая цена после последовательного применения списка внешних сил |
+| `price_history` | Fixpoint | полный список промежуточных цен вдоль конечной последовательности сил |
+| `lipschitz_ratio` | Definition | отношение модуля приращения выхода к модулю приращения входа для пары точек |
+| `lipschitz_check` | Definition | булева проверка нестрогого неравенства константы Липшица единице |
+| `stability_signal` | Definition | трёхзначный целочисленный индикатор режима по порогам 1/2 и 1 |
+| `p0_ex` | Definition | начальная цена 100 для модельного числового примера траектории |
+| `forces_ex` | Definition | тестовый список из пяти рациональных внешних воздействий на цену |
+| `traj_step1` | Lemma | числовая проверка первого шага модельной траектории от 100 к 101 |
+| `traj_step2` | Lemma | числовая проверка второго шага модельной траектории к 201/2 |
+| `traj_step3` | Lemma | числовая проверка третьего шага модельной траектории к 405/4 |
+| `traj_step4` | Lemma | числовая проверка четвёртого шага модельной траектории обратно к 101 |
+| `traj_final` | Lemma | вычисление финальной цены 203/2 на всём тестовом списке сил |
+| `lipschitz_small` | Lemma | вычисление малого модельного отношения Липшица, равного 1/2 |
+| `lipschitz_large` | Lemma | вычисление большого модельного отношения Липшица, равного 4 |
+| `check_small_lip` | Lemma | проверка истинности булева теста Липшица при значении 1/2 |
+| `check_large_lip` | Lemma | проверка ложности булева теста Липшица при значении 4 |
+| `signal_strong` | Lemma | значение индикатора сильной устойчивости (+1) при коэффициенте 1/4 |
+| `signal_marginal` | Lemma | значение индикатора пограничной устойчивости (0) при коэффициенте 3/4 |
+| `signal_unstable` | Lemma | значение индикатора неустойчивости (-1) при коэффициенте 2 |
+| `price_step_additive` | Lemma | рациональное равенство шага цены сумме текущей цены и силы |
+| `traj_nil` | Lemma | тождество траектории на пустом списке сил начальной цене |
+| `traj_single` | Lemma | вычисление траектории из одного внешнего импульса как суммы p0 + f |
+| `history_length` | Lemma | длина списка истории цен на единицу больше длины списка сил |
+| `history_head` | Lemma | совпадение первого элемента истории цен с начальной ценой p0 |
+| `mean_reverting_force` | Definition | линейная возвращающая сила alpha * (target - p) к целевой цене |
+| `mr_force_at_target` | Lemma | обращение возвращающей силы в нуль при совпадении цены с целью |
+| `mr_force_above` | Lemma | отрицательный знак возвращающей силы (-1) при цене 110 выше цели 100 |
+| `mr_force_below` | Lemma | положительный знак возвращающей силы (+1) при цене 90 ниже цели 100 |
+| `mr_trajectory` | Fixpoint | рекурсивная траектория цены за n шагов под действием возврата к среднему |
+| `mr_traj_0` | Lemma | начальное значение траектории возврата к среднему на нулевом шаге |
+| `mr_traj_1` | Lemma | значение траектории возврата к среднему после первого шага (109) |
+| `mr_traj_2` | Lemma | значение траектории возврата к среднему после второго шага (1081/10) |
+
+**Key lemmas (deep):**
+
+- **`history_length`** - Для любой начальной цены p0 : Q и любого конечного списка воздействий forces : list Q без дополнительных посылок доказывает по индукции точное равенство List.length (price_history p0 forces) = S (List.length forces). _(list-induction, discrete-trajectory, 0-axioms)_
+- **`mr_force_at_target`** - Для любых рациональных p, alpha : Q без дополнительных посылок устанавливает рациональное равенство mean_reverting_force p p alpha == 0, фиксируя целевую цену как точку равновесия линейной силы. _(equilibrium, mean-reversion, 0-axioms)_
+- **`traj_final`** - Без внешних посылок прямым вычислением vm_compute проверяет, что пятишаговая траектория price_trajectory p0_ex forces_ex от начальной цены 100 даёт рациональное значение 203#2. _(computation, example, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Элементарная вычислительная заготовка дискретных ценовых шагов, истории цен и линейной силы возврата к среднему над Q.
+> _Caveat:_ Вопреки заголовку файла («Lipschitz < 1 implies stable dynamics»), сам модуль содержит лишь определения пороговых функций, 6 базовых тождеств и 17 числовых примеров vm_compute без единой теоремы об устойчивости или аппроксимации ОДУ; содержательные теоремы доказаны отдельно в PriceDynamicsStability.v.
+
+---
+
+## #2069 - `src/process/PriceDynamicsStability.v` - score 2 (methods)
+
+**Exact stability, convergence, and contraction bridges for discrete price dynamics**
+
+- **Topic.** Proves what the threshold functions of PriceDynamicsODE.v actually guarantee for additive and mean-reverting rational trajectories: non-contractive shift invariance for exogenous forces, closed-form geometric deviation (p0 - target)*(1 - alpha)^n for mean reversion, non-growth under |1 - alpha| <= 1, convergence under |1 - alpha| < 1, marginal non-convergence at alpha = 2, and strict divergence when |1 - alpha| > 1. Connects mean reversion directly to FixedPoint.is_contraction, ProcessGronwall.gronwall_iterate, and ProcessPicard.euler_method.
+- **Role.** Audit and bridge module for Part VIII Chapter 5 linking PriceDynamicsODE.v to FixedPoint.v, SeriesConvergence.v, ProcessGronwall.v, and ProcessPicard.v.
+- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, List, Bool, Lia, Lqa; ToS: SeriesConvergence, FixedPoint, process.ProcessPicard, process.ProcessGronwall, process.ProcessODE, process.PriceDynamicsODE
+- **E/R/R.** _Elements:_ Rational prices p_n, target price, rate alpha, step deviations p_n - target, and finite lists of external forces _Roles:_ Multiplier 1 - alpha as step contraction factor, target as fixed point, and lipschitz_check / stability_signal as exact threshold predicates _Rules:_ Additive forces preserve trajectory distance, whereas mean reversion scales deviation by \|1 - alpha\|, separating decay (< 1), neutral oscillation (= 1), and growth (> 1) _P4:_ Convergence to target is expressed purely over finite steps n and rational tolerances eps > 0 without completed real limits
+- **Classical counterpart.** Discrete linear stability analysis of first-order difference equations p_{n+1} = p_n + alpha*(target - p_n) and Banach contraction / Gronwall decay; here formalized purely over Q with explicit threshold characterizations of PriceDynamicsODE helpers
+- **Tags.** process, price-dynamics, stability, contraction, gronwall, euler-method, 0-axioms
+- **Notes.** Фактический счёт: 32 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 33 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (33):**
+
+| name | kind | role |
+|---|---|---|
+| `Qabs_eq0` | Lemma | равенство рационального числа нулю при равенстве нулю его модуля |
+| `Qabs_Qpow` | Lemma | перестановочность рационального модуля и возведения в натуральную степень Qpow |
+| `price_trajectory_sum` | Lemma | представление аддитивной траектории цены как суммы старта и свёртки списка сил |
+| `price_traj_shift` | Lemma | сохранение разности двух траекторий при одинаковом списке внешних сил |
+| `price_history_ex` | Lemma | единая проверка всех шести приведённых рациональных стадий модельной истории цен |
+| `price_step_is_euler_step` | Lemma | совпадение аддитивного шага цены с шагом Эйлера длины 1 для постоянной правой части |
+| `lipschitz_check_spec` | Lemma | эквивалентность булевой проверки lipschitz_check L = true нестрогому неравенству L <= 1 |
+| `lipschitz_check_at_one` | Lemma | прохождение булевой проверки Липшица в граничной точке L = 1 |
+| `stability_signal_at_one` | Lemma | значение сигнала неустойчивости (-1) в граничной точке L = 1 |
+| `stability_signal_spec` | Lemma | эквивалентность отличия сигнала устойчивости от -1 строгому неравенству L < 1 |
+| `lipschitz_ratio_degenerate` | Lemma | вырождение эмпирического отношения Липшица в нуль при совпадающих абсциссах из-за деления на 0 в Q |
+| `stability_signal_degenerate` | Lemma | ложноположительный сигнал сильной устойчивости (+1) на вырожденной паре с одинаковым входом |
+| `mr_map` | Definition | шаговое отображение возврата к среднему p + alpha * (target - p) |
+| `mr_trajectory_is_iterate` | Lemma | представление траектории возврата к среднему как n-кратной итерации mr_map |
+| `mr_map_fixed` | Lemma | неподвижность целевой цены target относительно шагового отображения mr_map |
+| `mr_step` | Lemma | одношаговое умножение отклонения от цели на коэффициент 1 - alpha |
+| `mr_deviation` | Theorem | замкнутая формула отклонения (p0 - target) * (1 - alpha)^n на шаге n |
+| `mr_abs_deviation` | Theorem | замкнутая формула модуля отклонения через \|p0 - target\| и \|1 - alpha\|^n |
+| `mr_step_lipschitz` | Lemma | точное равенство приращения отображения mr_map произведению \|1 - alpha\| на \|p - q\| |
+| `mr_lipschitz_ratio` | Lemma | совпадение отношения Липшица шага возврата к среднему с \|1 - alpha\| при различных ценах |
+| `mr_two_trajectories` | Theorem | закон изменения разности двух траекторий с общей целью как (p0 - q0) * (1 - alpha)^n |
+| `mr_stable` | Theorem | невозрастание отклонения от начального уровня при \|1 - alpha\| <= 1 |
+| `mr_stable_monotone` | Theorem | пошаговое убывание или сохранение модуля отклонения при \|1 - alpha\| <= 1 |
+| `mr_stable_by_check` | Theorem | гарантия невозрастания отклонения при успешной проверке lipschitz_check (\|1 - alpha\|) |
+| `mr_converges` | Theorem | сходимость траектории к целевой цене по любому eps > 0 при \|1 - alpha\| < 1 |
+| `mr_converges_by_signal` | Theorem | гарантия сходимости к цели при сигнале stability_signal (\|1 - alpha\|) <> -1 |
+| `mr_converges_rate` | Corollary | сходимость траектории к цели в стандартном интервале скорости 0 < alpha < 1 |
+| `mr_check_passes_at_two` | Lemma | прохождение булевой проверки Липшица при пограничной скорости alpha = 2 |
+| `mr_marginal_no_convergence` | Theorem | постоянство ненулевого модуля отклонения на всех шагах при пограничном значении alpha = 2 |
+| `mr_unstable_grows` | Theorem | строгий рост модуля отклонения на каждом шаге при \|1 - alpha\| > 1 и p0 <> target |
+| `mr_map_is_contraction` | Theorem | доказательство сжимаемости отображения mr_map на любом симметричном отрезке [target - R, target + R] |
+| `mr_deviation_is_gronwall` | Theorem | тождество отклонения от цели с однородной итерацией Гронуолла скорости -alpha и шага 1 |
+| `mr_trajectory_is_euler_method` | Theorem | совпадение траектории возврата к среднему с методом Эйлера шага 1 для p' = alpha*(target - p) |
+
+**Key lemmas (deep):**
+
+- **`mr_converges_by_signal`** - Для любых p0, target, alpha : Q при посылке stability_signal (Qabs (1 - alpha)) <> (-1)%Z доказывает, что для всякого eps > 0 найдётся шаг N, начиная с которого Qabs (mr_trajectory p0 target alpha n - target) < eps. _(convergence, mean-reversion, threshold-spec, 0-axioms)_
+- **`mr_marginal_no_convergence`** - Для любых p0, target : Q и любого шага n : nat устанавливает точное равенство Qabs (mr_trajectory p0 target 2 n - target) == Qabs (p0 - target), показывая, что условие lipschitz_check = true допускает незатухающие колебания. _(Counterexample, marginal-stability, 0-axioms)_
+- **`mr_map_is_contraction`** - При условиях Qabs (1 - alpha) < 1 и 0 <= R доказывает предикат FixedPoint.is_contraction для отображения mr_map target alpha на отрезке [target - R, target + R] с коэффициентом сжатия \|1 - alpha\|. _(contraction, fixed-point, bridge, 0-axioms)_
+- **`mr_deviation_is_gronwall`** - Для любых рациональных p0, target, alpha и натурального n без дополнительных посылок отождествляет отклонение mr_trajectory p0 target alpha n - target с однородной итерацией gronwall_iterate (-alpha) 0 1 (p0 - target) n. _(gronwall, bridge, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Полная формальная ревизия пороговых индикаторов ценовой динамики: точное разделение нестрогой устойчивости (<= 1) и сходимости (< 1), выявление вырождения lipschitz_ratio при делении на нуль в Q и тройной мост к сжимающим отображениям, схеме Гронуолла и методу Эйлера.
+> _Caveat:_ Рассматриваются только линейный возврат к среднему и аддитивные внешние силы с единичным шагом; нелинейные силы, зависящие от цены, и стохастические рыночные модели не заявляются.
+
+---
+
+## #2070 - `src/process/ProcessBurgersStep.v` - score 2 (methods)
+
+**Conservative upwind step for Burgers flux: mass conservation, box invariance, and steepening**
+
+- **Topic.** Defines one explicit conservative upwind step for the quadratic flux u^2/2 on a periodic N-node rational grid and factors it as a linear transport step with local Courant number lam*(u_j + u_{j-1})/2. Proves exact discrete mass conservation for all lam, box invariance [lo, hi] for nonnegative profiles under CFL bound lam*hi <= 1, and concrete one-step slope steepening from 1/4 to 5/16 on an 8-node ramp.
+- **Role.** Entry-level nonlinear hyperbolic PDE step module (Part IX Chapter 4) extending ProcessTransport.v and ProcessTransportProcess.v using periodic grid sums from navier_stokes.GridFunction.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: navier_stokes.GridFunction, process.ProcessPDEGreen, process.ProcessTransport, process.ProcessTransportProcess
+- **E/R/R.** _Elements:_ Periodic rational grid profiles u : grid_fn on N nodes, mesh ratio lam = dt/dx, and quadratic node fluxes u^2/2 _Roles:_ Solution-dependent local Courant factor lam*(u_j + u_{j-1})/2, conserved grid sum as mass, and backward difference bdiff as local slope _Rules:_ Conservative flux-difference step telescopes on the periodic ring and forms a convex combination of neighbor values whenever 0 <= u_k <= hi and lam*hi <= 1 _P4:_ All results describe a single algebraic step on a finite N-node rational grid without shock discontinuities, weak entropy limits, or multi-step asymptotics
+- **Classical counterpart.** Conservative upwind finite-difference step for the 1D inviscid Burgers equation u_t + (u^2/2)_x = 0 on a periodic grid; here analyzed for a single discrete step over Q via solution-dependent local Courant numbers
+- **Tags.** process, burgers-equation, upwind-scheme, conservation-law, cfl-condition, 0-axioms
+- **Notes.** Фактический счёт: 5 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 7 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `burgers_step` | Definition | один консервативный шаг против потока для нелинейного потока u^2/2 на периодической сетке |
+| `burgers_step_local_courant` | Lemma | разложение шага Бюргерса как линейного шага переноса с локальным числом Куранта lam*(u_j + u_{j-1})/2 |
+| `burgers_mass` | Theorem | точное сохранение периодической сеточной суммы (массы) на шаге Бюргерса при любом lam и N > 0 |
+| `burgers_step_box` | Theorem | сохранение неотрицательного диапазона [lo, hi] при условии Куранта lam * hi <= 1 |
+| `ramp8` | Definition | конкретный нисходящий ступенчатый профиль на 8 узлах со значениями 1, 3/4, 1/2, 1/4 и нулями |
+| `ramp8_in_box` | Lemma | принадлежность модельного профиля ramp8 единичному диапазону [0, 1] |
+| `burgers_steepens_concrete` | Lemma | числовое свидетельство увеличения крутизны спада с 1/4 до 5/16 за один шаг при сохранении массы |
+
+**Key lemmas (deep):**
+
+- **`burgers_step_local_courant`** - Для любых lam : Q, N : nat, профиля u : grid_fn и узла j тождественно в кольце Q выражает burgers_step lam N u j через transport_step с зависящим от решения числом Куранта lam * (1#2) * (u j + u (ppred N j)). _(nonlinear-pde, burgers, local-courant, 0-axioms)_
+- **`burgers_mass`** - При условии (0 < N)%nat для любого шага lam : Q и любого сеточного профиля u доказывает точное сохранение массы sum_Q_ns (burgers_step lam N u) N == sum_Q_ns u N за счёт периодического сдвига квадратичного потока. _(conservation-law, periodic-grid, 0-axioms)_
+- **`burgers_step_box`** - При посылках 0 <= lam, 0 <= lo, lam * hi <= 1 и in_box u lo hi доказывает in_box (burgers_step lam N u) lo hi путём представления обновлённого значения в узле k как выпуклой комбинации u k и u (ppred N k). _(maximum-principle, cfl-condition, 0-axioms)_
+- **`burgers_steepens_concrete`** - Прямым вычислением vm_compute на 8-узловой сетке при lam = 1 показывает рост модуля разности соседей на профиле ramp8 с 1/4 до 5/16 с одновременным сохранением полной суммы, отделяя схему Бюргерса от линейного переноса. _(steepening, concrete-witness, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Компактная алгебраическая редукция консервативного шага Бюргерса к линейному переносу с локальным числом Куранта, дающая сохранение массы, принцип максимума при lam*hi <= 1 и явный пример укручения наклона.
+> _Caveat:_ Доказаны свойства только одного шага схемы на конечной периодической сетке; многошаговая эволюция, опрокидывание волны, энтропийные решения и сходимость при измельчении сетки явно вынесены за рамки модуля.
+
+---
+
+## #2071 - `src/process/ProcessConvergenceTheorems.v` - score 3 (new-framing)
+
+**Stagewise Fatou bounds, rational-grid failure of pointwise DCT, and almost-uniform DCT**
+
+- **Topic.** Establishes finite-minimum Fatou inequalities and majorant bounds on both fixed grids and refining Lebesgue processes, proves equivalence between L1-residual vanishing and nodewise convergence on fixed finite grids, constructs a monotone bounded counterexample (indicators of the first k rationals via enum_Q) refuting pointwise dominated convergence on rational-grid integral processes, and proves dominated convergence when explicit almost-uniform Egorov witness data is supplied.
+- **Role.** Foundational measure/integration diagnostic synthesis connecting ProcessMCT, ProcessDCT, ProcessLebesgue, ProcessFatou, ProcessMeasureIntervals, and Countability_Q.
+- **Counts.** Qed 37 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: process.ProcessCore, process.ProcessIntegral, process.ProcessSimple, Countability_Q, process.ProcessMCT, process.ProcessDCT, process.ProcessLebesgue, process.ProcessFatou, process.ProcessMeasureTheory, process.ProcessMeasureIntervals
+- **E/R/R.** _Elements:_ Function sequences fs : nat -> Q -> Q, finite minima q_min_seq, majorants g, boolean bad-set masks, and stagewise Lebesgue/Riemann sums _Roles:_ Lower envelopes on functions vs integrals for Fatou, majorant 2g as residual envelope, enum_Q indicators as obstruction, and bad-set witness as explicit Egorov data _Rules:_ Stagewise monotonicity yields finite-horizon Fatou; on refining rational grids, integral exchange fails under bare pointwise domination but succeeds under almost-uniform convergence outside small-majorant sets _P4:_ No completed sigma-additive measure or liminf function is formed; the classical infinitary Egorov step is isolated as explicit witness data (bad, S0) at finite grid stages
+- **Classical counterpart.** Fatou's lemma and Lebesgue's Dominated Convergence Theorem (via Egorov's theorem); here dissected on rational-grid integral processes, proving that monotone pointwise dominated convergence fails over Q-grids and isolating explicit almost-uniform Egorov data
+- **Tags.** process, measure-theory, fatou, dominated-convergence, egorov-data, counterexample, 0-axioms
+- **Notes.** Фактический счёт: 37 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 40 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (40):**
+
+| name | kind | role |
+|---|---|---|
+| `q_min_seq_glb` | Lemma | свойство точной нижней грани для конечного минимума последовательности рациональных чисел |
+| `grid_fatou` | Theorem | сеточное неравенство Фату: сумма конечных минимумов не превосходит минимума римановых сумм |
+| `process_fatou_inf` | Theorem | неравенство Фату для конечных нижних огибающих на каждой стадии процесса Лебега |
+| `process_fatou_tail` | Corollary | хвостовая форма неравенства Фату для минимума по сдвинутому окну индексов [m, m + n] |
+| `lebesgue_abs_le_majorant` | Lemma | оценка модуля стадии интеграла Лебега интегралом неотрицательной мажоранты g |
+| `process_fatou_bounded_g` | Theorem | ограниченность нижней огибающей последовательности интегралов интегралом общей мажоранты g |
+| `dominated_integral_bound_g` | Theorem | оценка модуля разности двух мажорируемых интегралов интегралом удвоенной мажоранты 2g |
+| `envelope_from_domination` | Lemma | поточечная оценка \|f1(x) - f2(x)\| <= 2*g(x) из мажорирования \|f1\| <= g и \|f2\| <= g |
+| `q_sum_null` | Lemma | стремление к нулю конечной суммы процессов, каждый из которых эквивалентен нулю |
+| `scale_null` | Lemma | сохранение сходимости процесса к нулю при умножении на постоянный рациональный вес |
+| `grid_residual_from_pointwise` | Theorem | вывод стремления к нулю сеточной L1-невязки из поточечной сходимости в узлах фиксированной сетки |
+| `grid_dct_pointwise` | Theorem | предельный переход под знаком римановой суммы на фиксированной сетке из одной поточечной сходимости |
+| `q_sum_term_le` | Lemma | оценка отдельного неотрицательного слагаемого сверху всей конечной суммой q_sum |
+| `grid_pointwise_from_residual` | Theorem | обратный вывод поточечной сходимости в узлах фиксированной сетки при w > 0 из стремления L1-невязки к нулю |
+| `lebesgue_engine` | Lemma | оценка модуля разности интегральных стадий интегральной стадией модуля разности \|f1 - f2\| |
+| `lebesgue_envelope` | Lemma | монотонная оценка интеграла модуля разности интегралом удвоенной мажоранты 2g |
+| `integrals_converge` | Definition | двухступенчатый предикат сходимости последовательности интегральных процессов (сначала по сетке s, затем по k) |
+| `process_dct_lebesgue` | Theorem | сведение сходимости интегралов Лебега к стремлению к нулю интегральных невязок \|fs_k - f\| |
+| `hit_sum` | Fixpoint | сумма индикаторов попадания точки x в первые k элементов нумерации e : nat -> Q |
+| `hit_sum_nonneg` | Lemma | неотрицательность счётчика попаданий hit_sum в каждой рациональной точке |
+| `hit_sum_mono` | Lemma | монотонное неубывание суммы попаданий hit_sum с ростом числа учтённых элементов k |
+| `hit_sum_reaches` | Lemma | достижение суммой hit_sum порога 1 после появления точки x в префиксе нумерации |
+| `first_ind` | Definition | обрезанный до {0, 1} индикатор принадлежности точки x первым k элементам последовательности e |
+| `first_ind_cases` | Lemma | дихотомия значений индикатора first_ind между 1 (при hit_sum >= 1) и 0 (при hit_sum < 1) |
+| `first_ind_nonneg` | Lemma | неотрицательность индикатора первых k точек в любой рациональной точке |
+| `first_ind_le_one` | Lemma | ограниченность индикатора первых k точек сверху единицей |
+| `first_ind_le_hit` | Lemma | мажорирование булева индикатора first_ind целочисленной суммой попаданий hit_sum |
+| `first_ind_mono` | Lemma | монотонное возрастание индикатора first_ind по номеру k в каждой точке x |
+| `first_ind_pointwise` | Lemma | поточечная сходимость индикаторов first_ind к 1 в каждой достижимой для нумерации точке |
+| `riemann_process_zero` | Lemma | обращение в нуль риманова процесса от тождественно нулевой функции на любой стадии |
+| `nat_Q_nonneg` | Lemma | неотрицательность вложения натурального числа в поле рациональных чисел Q |
+| `hit_sum_riemann` | Lemma | оценка стадии риманова процесса от hit_sum произведением k на шаг сетки integral_step |
+| `first_ind_integral_null` | Lemma | эквивалентность нулю процесса Лебега от индикатора любого конечного набора из k точек |
+| `one_integral` | Lemma | сходимость процесса Лебега от тождественной единицы на [0, 1] к константе 1 |
+| `pointwise_dominated_not_enough` | Theorem | контрпример монотонных мажорируемых единицей функций на Q с нулевыми интегралами и единичным интегралом поточечного предела |
+| `dct_fails_on_rational_grid` | Corollary | опровержение сходимости интегралов Лебега для индикаторов первых k рациональных чисел enum_Q на [0, 1] |
+| `almost_uniform_residual` | Theorem | стремление к нулю интегральных невязок при почти равномерной сходимости вне множества малого интеграла мажоранты |
+| `dominated_almost_uniform_convergence` | Theorem | конструктивная теорема о мажорируемой сходимости при явно заданных данных почти равномерной сходимости (типа Егорова) |
+| `uniform_convergence_integral` | Theorem | равномерная по стадии сетки s сходимость интегралов при наличии явной равномерной оценки \|fs_n - f\| <= e_n -> 0 |
+| `uniform_is_almost_uniform` | Corollary | вложение равномерной сходимости в почти равномерную при выборе пустого плохого множества |
+
+**Key lemmas (deep):**
+
+- **`process_fatou_inf`** - При условии a < b для любой последовательности fs : nat -> Q -> Q и любых n, s : nat доказывает на стадии s неравенство Фату для конечных нижних огибающих: интеграл Лебега от q_min_seq (fs _ x) n не превосходит q_min_seq от интегралов. _(fatou-inequality, lebesgue-process, 0-axioms)_
+- **`pointwise_dominated_not_enough`** - Без аксиом предъявляет на [0, 1] последовательность fs_k = first_ind enum_Q k, предел f = 1 и мажоранту g = 1 такие, что 0 <= fs_k <= fs_{k+1} <= 1 и fs_k(x) -> 1 в каждой точке x : Q, но интеграл каждой fs_k эквивалентен 0, а интеграл f эквивалентен 1. _(Counterexample, dominated-convergence, rational-grid, countability-of-Q, 0-axioms)_
+- **`grid_pointwise_from_residual`** - На фиксированной конечной сетке из N узлов с положительным весом w > 0 доказывает, что стремление сеточной невязки riemann_sum \|fs_n - f\| к нулю влечёт поточечную сходимость fs_n(pts i) -> f(pts i) во всех узлах i < N (эквивалентность с grid_residual_from_pointwise). _(fixed-grid, equivalence, 0-axioms)_
+- **`dominated_almost_uniform_convergence`** - При a < b, мажорировании \|fs_n\| <= g, \|f\| <= g и явном задании для каждого delta > 0 булева плохого множества bad и порога стадии S0 (где интеграл 2g по bad меньше delta, а вне bad сходимость равномерна) доказывает integrals_converge интегралов fs_k к интегралу f. _(dominated-convergence, almost-uniform, egorov-data, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Точная конструктивная локализация инфинитарного зазора теоремы Лебега о мажорируемой сходимости в процессно-сеточной модели: доказательство эквивалентности невязки и поточечной сходимости на фиксированной сетке, опровержение поточечной теоремы на измельчающихся рациональных сетках через нумерацию Q и восстановление теоремы при явной подаче почти равномерных данных Егорова.
+> _Caveat:_ Неравенство Фату доказано для конечных минимумов q_min_seq на стадии, а теорема Егорова (переход от поточечной сходимости к почти равномерной) не выводится, поскольку на чисто рациональном носителе она ложна без пополнения меры.
+
+---
+
+## #2072 - `src/process/ProcessDiscreteCharacters.v` - score 3 (new-framing)
+
+**Degeneracy of rational DFT characters for N >= 3 and exact 4-point and 3-point DFTs**
+
+- **Topic.** Proves that the discrete character axioms over Q force all non-zero frequencies to vanish identically whenever N >= 3 (leaving only the trivial family and the N = 2 Walsh sign character), generalizes bilinear character orthogonality to an arbitrary setoid carrier with compatible addition, and instantiates non-degenerate bilinear and Hermitian DFT orthogonality for N = 4 over Gaussian rationals Q[i] and N = 3 over Eisenstein rationals Q[omega].
+- **Role.** Audit and algebraic carrier-extension module bridging ProcessDiscreteTrig.v, ProcessGaussianQ.v, and stdlib.EisensteinMUB.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, PeanoNat; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessFubiniGeneral, process.ProcessL2Parseval, process.ProcessDiscreteTrig, process.ProcessGaussianQ, stdlib.EisensteinMUB
+- **E/R/R.** _Elements:_ Character tables chi : nat -> nat -> R over an abstract carrier R, rational values Q, Gaussian rationals Qi = Q[i], and Eisenstein rationals GQw = Q[omega] _Roles:_ Frequency index k, sample node j, abstract finite sum r_sum, 4-th root powers i_pow, and 3-rd root powers w_pow _Rules:_ Multiplicative frequency law chi_k * chi_{k'} = chi_{k+k'} and zero-sum rule for 0 < m < N force sum_j chi_1(j)^2 = 0 (collapsing over Q for N >= 3, non-zero in cyclotomic extensions) _P4:_ Roots of unity of orders 3 and 4 enter as exact algebraic pairs of rationals with finite multiplicative order rather than continuum trigonometric approximations
+- **Classical counterpart.** Discrete Fourier Transform (DFT) character orthogonality over C via N-th roots of unity e^{2*pi*i*k*j/N}; here proved degenerately impossible over Q for N >= 3 and lifted to arbitrary setoid carriers instantiated over Q[i] (N=4) and Q[omega] (N=3)
+- **Tags.** process, dft, discrete-characters, gaussian-rationals, eisenstein-rationals, no-go-theorem, 0-axioms
+- **Notes.** Фактический счёт: 30 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 41 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (41):**
+
+| name | kind | role |
+|---|---|---|
+| `chi_forced_zero` | Theorem | вынужденное тождественное зануление всех ненулевых рациональных характеров при N >= 3 |
+| `chi_forced_zero_bounded` | Theorem | зануление ненулевых рациональных характеров при N >= 3 даже с ослабленным законом сложения частот k + k' < N |
+| `orthogonality_terms_zero` | Corollary | вырождение всех попарных произведений рациональных характеров в нуль при k + k' > 0 и N >= 3 |
+| `char_square_sum_zero` | Corollary | равенство нулю суммы квадратов рационального характера частоты k > 0 при 2k < N |
+| `chi_triv` | Definition | тривиальное семейство характеров: 1 на нулевой частоте и 0 на всех остальных |
+| `chi_triv_model` | Lemma | выполнение трёх аксиом дискретных характеров для тривиального семейства при любом N |
+| `sgn` | Definition | знаковая последовательность (-1)^n по чётности натурального аргумента |
+| `chi_w` | Definition | характер Уолша (-1)^(k*j) для двухточечного преобразования N = 2 |
+| `sgn_add` | Lemma | мультипликативность знаковой функции sgn относительно сложения показателей |
+| `chi_w_model` | Lemma | выполнение трёх аксиом дискретных характеров для знакового семейства Уолша при N = 2 |
+| `chi_w_nonzero` | Lemma | нетривиальность знакового характера Уолша в точке k = 1, j = 1 |
+| `chi_w_norm_11` | Lemma | равенство суммы квадратов нетривиального характера Уолша числу узлов 2 |
+| `r_sum` | Fixpoint | конечная сумма первых N значений последовательности в произвольном носителе R |
+| `r_sum_ext` | Lemma | экстенсиональность конечной суммы r_sum относительно эквивалентности req на носителе |
+| `discrete_orthogonality_gen` | Theorem | общая теорема билинейной ортогональности характеров при k + k' < N над произвольным носителем |
+| `r_sum_Q_is_q_sum` | Lemma | совпадение общей суммы r_sum над полем Q со стандартной рациональной суммой q_sum |
+| `discrete_orthogonality_Q_from_gen` | Corollary | вывод рациональной ортогональности характеров как частного случая общей теоремы |
+| `qi_eq_refl` | Lemma | рефлексивность покоординатного равенства гауссовых рациональных чисел Qi |
+| `qi_eq_trans` | Lemma | транзитивность покоординатного равенства гауссовых рациональных чисел Qi |
+| `qi_add_compat` | Lemma | совместимость сложения гауссовых рациональных чисел с эквивалентностью qi_eq |
+| `i_pow` | Definition | периодические по модулю 4 степени мнимой единицы в расширении Q[i] |
+| `i_pow_add` | Lemma | закон умножения степеней мнимой единицы i^a * i^b = i^(a + b) в Q[i] |
+| `chi4` | Definition | таблица характеров 4-точечного ДПФ chi_k(j) = i^(k*j) над Q[i] |
+| `qi_sum` | Definition | конечное суммирование последовательностей гауссовых рациональных чисел |
+| `chi4_model` | Lemma | проверка выполнения всех трёх правил характеров для 4-точечного ДПФ над Q[i] |
+| `chi4_nonzero` | Lemma | ненулевое значение характера первой частоты 4-точечного ДПФ в узле j = 1 |
+| `dft4_bilinear` | Theorem | билинейная ортогональность характеров 4-точечного ДПФ при k + k' < 4 по общей теореме |
+| `qi_sum_ones4` | Lemma | равенство суммы четырёх единиц в Q[i] гауссову числу 4 + 0*i |
+| `dft4_hermitian` | Theorem | полная эрмитова ортогональность с сопряжением для всех частот k, k' < 4 в Q[i] |
+| `w_pow` | Definition | периодические по модулю 3 степени примитивного кубического корня из единицы в Q[w] |
+| `gw_eq` | Definition | покоординатное рациональное равенство элементов поля Эйзенштейна GQw |
+| `gw_eq_refl` | Lemma | рефлексивность отношения равенства gw_eq в расширении Эйзенштейна |
+| `gw_eq_trans` | Lemma | транзитивность отношения равенства gw_eq в расширении Эйзенштейна |
+| `gwadd_compat` | Lemma | совместимость сложения чисел Эйзенштейна с отношением равенства gw_eq |
+| `w_pow_add` | Lemma | мультипликативный закон w^a * w^b = w^(a + b) для степеней кубического корня из единицы |
+| `chi3` | Definition | таблица характеров 3-точечного ДПФ chi_k(j) = w^(k*j) над Q[w] |
+| `gw_sum` | Definition | конечное суммирование последовательностей рациональных чисел Эйзенштейна |
+| `chi3_model` | Lemma | выполнение трёх аксиом дискретных характеров для 3-точечного ДПФ над Q[w] |
+| `chi3_nonzero` | Lemma | отличие от нуля характера первой частоты 3-точечного ДПФ в узле j = 1 |
+| `dft3_bilinear` | Theorem | билинейная ортогональность характеров 3-точечного ДПФ при k + k' < 3 по общей теореме |
+| `dft3_hermitian` | Theorem | полная эрмитова ортогональность с сопряжением для всех частот k, k' < 3 в Q[w] |
+
+**Key lemmas (deep):**
+
+- **`chi_forced_zero`** - При условии (3 <= N)%nat доказывает, что любое рациональное семейство chi : nat -> nat -> Q, удовлетворяющее chi 0 j == 1, мультипликативности по частоте и занулению сумм при 0 < m < N, обязано обращаться в нуль при всех m > 0 и j < N (так как сумма квадратов chi 1 j равна сумме chi 2 j == 0). _(no-go-theorem, vacuity-audit, characters, 0-axioms)_
+- **`discrete_orthogonality_gen`** - Над произвольным типом R с рефлексивным транзитивным отношением req и совместимым сложением radd из трёх правил характеров выводит билинейную ортогональность r_sum (chi_k * chi_{k'}) N при k + k' < N без обращения к свойствам порядка или поля. _(abstract-algebra, orthogonality, setoid-carrier, 0-axioms)_
+- **`dft4_hermitian`** - Для всех частот k < 4 и k' < 4 над гауссовыми рациональными числами Qi доказывает полную эрмитову ортогональность суммы произведений chi4 k j на сопряжённый характер qi_conj (chi4 k' j), равную 4 при k = k' и 0 иначе. _(dft, gaussian-rationals, hermitian-orthogonality, 0-axioms)_
+- **`dft3_hermitian`** - Для всех частот k < 3 и k' < 3 над рациональными числами Эйзенштейна GQw доказывает полную эрмитову ортогональность 3-точечного ДПФ с сопряжением gwconj: сумма равна (3, 0) при k = k' и нулю иначе. _(dft, eisenstein-rationals, hermitian-orthogonality, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Вскрытие полного вырождения аксиоматики рациональных тригонометрических характеров при N >= 3 и точная безошибочная реализация 4-точечного и 3-точечного ДПФ за счёт алгебраической смены носителя значений на конечные расширения Q[i] и Q[w] без континуальных пределов.
+> _Caveat:_ Построены только круговые расширения порядков 3 и 4 (и знаковый случай N = 2 над Q); общее круговое поле Q[zeta_N] для произвольного N не строится, а общая билинейная теорема формулируется в диапазоне k + k' < N без редукции индексов по модулю N.
+
+---
+
+## #2073 - `src/process/ProcessEquivLimit.v` - score 1 (exposition)
+
+**Scope and limits of process_equiv: divergent self-equivalence, shared limits, and 0.999...**
+
+- **Topic.** Clarifies three foundational properties of ProcessCore.process_equiv on rational stage processes: (1) process_equiv does not imply Cauchyness or convergence, witnessed by the unbounded stage_process n |-> n; (2) when one process converges to a rational q, process_equiv holds iff the second converges to the same q; (3) process_equiv differs from stagewise equality, witnessed by the 0.999... process nine_raw versus const_process 1.
+- **Role.** Pedagogical audit module for Part II Chapter II.1 refining the interpretation of ProcessCore.v and ProcessNinePoint.v.
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia; ToS: process.ProcessCore, process.ProcessNinePoint
+- **E/R/R.** _Elements:_ Rational stage sequences RealProcess := nat -> Q, including stage_process, const_process q, and nine_raw _Roles:_ Raw stagewise sequence vs equivalence representative under process_equiv vs constant rational limit process _Rules:_ Asymptotic closeness \|R1 n - R2 n\| < eps is reflexive on all processes, preserves rational limits, and identifies strictly separated sequences whose gap vanishes _P4:_ Statements compare finite-stage values and asymptotic rational tolerances without forming quotient types or irrational limit objects
+- **Classical counterpart.** Equivalence of Cauchy sequences in Bishop/Cantor real constructions and the 0.999... = 1 identity; here clarifying that ProcessCore.process_equiv is asymptotic vanishing of differences on all Q-sequences (even divergent ones) rather than stagewise equality
+- **Tags.** process, process-equiv, cauchy-sequences, decimal-nines, foundations-audit, 0-axioms
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 10 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (10):**
+
+| name | kind | role |
+|---|---|---|
+| `stage_process` | Definition | неограниченный линейный процесс n \|-> n как последовательность рациональных стадий |
+| `stage_process_not_Cauchy` | Lemma | опровержение фундаментальности Коши для линейно растущего процесса stage_process |
+| `equiv_does_not_require_convergence` | Theorem | совместимость рефлексивности process_equiv с отсутствием свойства Коши у stage_process |
+| `stage_process_has_no_rational_limit` | Theorem | отсутствие какого-либо рационального предела const_process q у процесса stage_process |
+| `same_limit_gives_equiv` | Lemma | эквивалентность двух процессов, сходящихся к одному и тому же рациональному пределу q |
+| `equiv_transfers_limit` | Lemma | перенос сходимости к рациональному пределу q вдоль отношения эквивалентности процессов |
+| `equiv_iff_same_limit_when_one_converges` | Theorem | критерий эквивалентности сходящегося к q процесса другому процессу как совпадение их предела q |
+| `nines_not_pointwise_equal` | Lemma | пошаговое неравенство приближений 0.999... и константы 1 на каждом конечном этапе n |
+| `nines_three_modes` | Theorem | три одновременных свойства процесса девяток: строго меньше 1 на каждом шаге, не равен 1 поточечно, но эквивалентен 1 |
+| `equiv_is_not_pointwise` | Theorem | существование пары эквивалентных процессов, различающихся между собой на каждой стадии n |
+
+**Key lemmas (deep):**
+
+- **`equiv_does_not_require_convergence`** - Без дополнительных посылок доказывает конъюнкцию stage_process ~~ stage_process /\ ~ is_Cauchy stage_process, фиксируя, что отношение process_equiv в ProcessCore определено как затухание разности на всех последовательностях, а не только на процессах Коши. _(process-equiv, non-cauchy, semantic-audit, 0-axioms)_
+- **`equiv_iff_same_limit_when_one_converges`** - Для любых R1, R2 : RealProcess и q : Q при посылке R1 ~~ const_process q доказывает двустороннюю эквивалентность R1 ~~ R2 <-> R2 ~~ const_process q через симметричность и транзитивность process_equiv. _(rational-limit, process-equiv, 0-axioms)_
+- **`nines_three_modes`** - Сводит в одну теорему три аспекта представления 0.999... над Q: на каждом конечном шаге n выполняется nine_raw n < 1 и ~ (nine_raw n == 1), но для процессов в целом верно nine_raw ~~ const_process 1. _(decimal-nines, three-modes, 0-axioms)_
+
+**Uniqueness - score 1 (exposition).** Чёткая формальная фиксация границ отношения process_equiv: оно не требует фундаментальности каждого аргумента по отдельности, совпадает с равенством рациональных пределов при наличии сходимости и строго слабее пошагового равенства.
+> _Caveat:_ Короткий разъясняющий модуль из 9 элементарных следствий ProcessCore и ProcessNinePoint; фактор-тип классов эквивалентности и иррациональные пределы не вводятся.
+
+---
+
+## #2074 - `src/process/ProcessEulerRefinement.v` - score 2 (methods)
+
+**Explicit O(2^-n) Cauchy modulus for dyadic Euler refinement of bounded Lipschitz ODEs**
+
+- **Topic.** Compares one coarse step of size 2d against two fine steps of size d for an autonomous ODE y' = g(y) with global Lipschitz constant L >= 0 and bound |g| <= M, deriving the defect recurrence e_{k+1} <= (1 + 2*L*d)*e_k + L*M*d^2. Uses the uniform rational ceiling growth_cap from ProcessExpLadder.v to prove that the dyadic grid values euler_dyadic T j at time T >= 0 form a Cauchy process with explicit O(2^{-n}) modulus, bridging to PicardLindelof.euler_traj and instantiating on clamp1.
+- **Role.** Core numerical ODE convergence module connecting ProcessODEStability.v, analysis.PicardLindelof, and the rational exponential ceilings of ProcessExpLadder.v.
+- **Counts.** Qed 31 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: process.ProcessCore, process.ProcessExpProcess, process.ProcessExpLadder, analysis.PicardLindelof, process.ProcessODEStability
+- **E/R/R.** _Elements:_ Dyadic Euler values euler_dyadic T j at step T/2^j, defect bounds refine_bound d k, powers half_pow j = 2^{-j}, and clamped identity clamp1 _Roles:_ Refinement level j as resolution, refine_bound as coarse-vs-fine defect majorant, and growth_cap (L*T) k0 as level-independent ceiling replacing exp(L*T) _Rules:_ Local half-step defect L*M*d^2 amplified by (1 + 2*L*d)^k telescopes across dyadic levels j -> j+1 with geometric decay K * 2^{-j} _P4:_ Every stage is a finite rational recursion; Cauchyness provides an explicit refinement index J(eps) without constructing a completed real solution curve
+- **Classical counterpart.** First-order O(h) Cauchy convergence of Euler polygons under dyadic mesh refinement for autonomous Lipschitz ODEs y' = g(y); here proved purely over Q with an explicit modulus using a rational growth ceiling instead of exp(L*T)
+- **Tags.** process, ode, euler-method, dyadic-refinement, cauchy-modulus, 0-axioms
+- **Notes.** Фактический счёт: 31 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 36 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (36):**
+
+| name | kind | role |
+|---|---|---|
+| `Qle_of_Qeq` | Lemma | переход от рационального равенства Qeq к нестрогому неравенству Qle |
+| `abs_scale_bound` | Lemma | оценка модуля произведения неотрицательного множителя на ограниченную по модулю величину |
+| `qpow_ge_1` | Lemma | сохранение нижней оценки единицей при возведении основания b >= 1 в натуральную степень |
+| `half_pow` | Definition | последовательность степеней одной второй (1/2)^j для диадического измельчения шага |
+| `half_pow_S'` | Lemma | рекуррентное соотношение удвоения знаменателя half_pow (S j) == (1/2) * half_pow j |
+| `half_pow_pos` | Lemma | строгая положительность степени (1/2)^j на каждом уровне измельчения j |
+| `half_pow_antitone` | Lemma | монотонное убывание последовательности (1/2)^j с ростом показателя |
+| `pow2_half` | Lemma | точное сокращение произведения 2^j на (1/2)^j в единицу над Q |
+| `half_pow_vanish` | Lemma | архимедово убывание A * (1/2)^J ниже любого eps > 0 на некотором уровне J |
+| `growth_cap` | Definition | равномерный рациональный потолок (1 - s/(k0+1))^(-(k0+1)) для множителей роста всех сеток |
+| `growth_cap_ge_1` | Lemma | нижняя оценка рационального потолка роста единицей при 0 <= s < k0 + 1 |
+| `euler_traj_eq_euler` | Theorem | мост эквивалентности между euler_traj из PicardLindelof и euler из ProcessODEStability при шаге 1/N |
+| `bound_nonneg` | Lemma | неотрицательность константы ограниченности M правой части \|g(y)\| <= M |
+| `g_compat` | Lemma | морфизмность липшицевой функции g относительно рационального равенства Qeq |
+| `eul_step_wd` | Lemma | независимость значений ломаной Эйлера от выбора представителя рационального шага d |
+| `refine_step` | Lemma | одношаговая оценка расхождения между одним крупным шагом 2d и двумя мелкими шагами d |
+| `refine_bound` | Fixpoint | рекуррентная мажоранта дефекта e_{k+1} = (1 + 2*L*d)*e_k + L*M*d^2 между сетками 2d и d |
+| `euler_refine_bound` | Theorem | оценка разности ломаных Эйлера с шагами 2d и d в общем узле времени t = 2*d*k |
+| `refine_bound_closed` | Lemma | замкнутое алгебраическое тождество без деления для мажоранты дефекта refine_bound |
+| `refine_bound_le` | Lemma | бесчастно-делительная верхняя оценка мажоранты дефекта через k * L*M*d^2 * (1 + 2*L*d)^k |
+| `euler_dyadic` | Definition | значение ломаной Эйлера в момент T на диадической сетке из 2^j шагов длины T/2^j |
+| `euler_dyadic_step_raw` | Lemma | сведение разности соседних диадических уровней j и j+1 к мажоранте refine_bound |
+| `dyadic_growth_bound` | Lemma | равномерная оценка диадического множителя роста потолком growth_cap (L*T) k0 |
+| `dyadic_const_nonneg` | Lemma | неотрицательность главной константы ошибки K = (L*M*T^2 / 4) * growth_cap |
+| `euler_dyadic_step` | Lemma | геометрическая оценка K * (1/2)^j разности соседних диадических уровней ломаной Эйлера |
+| `euler_dyadic_modulus` | Theorem | телескопическая оценка разности уровней m и n через 2*K*(2^{-n} - 2^{-m}) при n <= m |
+| `euler_dyadic_modulus_tail` | Corollary | хвостовой модуль сходимости 2*K * 2^{-n} для диадических приближений Эйлера |
+| `euler_dyadic_is_Cauchy` | Theorem | фундаментальность Коши диадического процесса значений ломаных Эйлера в любой момент T >= 0 |
+| `euler_traj_dyadic` | Lemma | отождествление диадической траектории PicardLindelof.euler_traj в момент t = 1 с euler_dyadic 1 j |
+| `euler_traj_dyadic_is_Cauchy` | Theorem | фундаментальность Коши диадического измельчения euler_traj на единичном отрезке времени |
+| `refine_bound_zero_L` | Lemma | обращение мажоранты дефекта в нуль при нулевой константе Липшица (постоянной правой части) |
+| `clamp1` | Definition | срезанная на уровне [-1, 1] тождественная функция как нетривиальная правая часть ОДУ |
+| `clamp1_bounded` | Lemma | глобальная ограниченность функции clamp1 по модулю единицей на всей прямой Q |
+| `clamp1_lipschitz` | Lemma | глобальная липшицевость функции clamp1 с константой Липшица L = 1 |
+| `clamp1_inside` | Lemma | совпадение clamp1 y == y внутри полосы [-1, 1], где ОДУ имеет вид y' = y |
+| `clamp1_dyadic_is_Cauchy` | Theorem | безусловная фундаментальность Коши диадических ломаных Эйлера для y' = clamp1(y) при T >= 0 |
+
+**Key lemmas (deep):**
+
+- **`euler_refine_bound`** - Для автономного ОДУ y' = g(y) с константой Липшица L >= 0, границей \|g\| <= M и любого шага d >= 0 доказывает по индукции по узлу k оценку \|eul (2*d) y0 k - eul d y0 (2*k)\| <= refine_bound d k. _(euler-method, mesh-refinement, error-bound, 0-axioms)_
+- **`euler_dyadic_modulus`** - При L >= 0, глобальной липшицевости g с константой L, ограниченности \|g\| <= M, времени T >= 0 и пороге L*T < k0 + 1 для всех n <= m доказывает точную телескопическую оценку \|euler_dyadic T m - euler_dyadic T n\| <= 2 * ((L*M*T^2/4) * growth_cap (L*T) k0) * (2^{-n} - 2^{-m}). _(explicit-modulus, dyadic-grid, telescoping, 0-axioms)_
+- **`euler_dyadic_is_Cauchy`** - При посылках 0 <= L, липшицевости g с константой L, глобальной ограниченности \|g(y)\| <= M и любого T >= 0 доказывает is_Cauchy (euler_dyadic T) над Q без построения экспоненты e^{L*T}. _(cauchy-process, ode-convergence, 0-axioms)_
+- **`clamp1_dyadic_is_Cauchy`** - Для конкретной непостоянной правой части clamp1 (совпадающей с y на [-1, 1]) и любых y0, T >= 0 безусловно выводит is_Cauchy (euler_dyadic clamp1 y0 T), подтверждая совместность и нетривиальность всех посылок секции Refinement. _(witness, satisfiability, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Полностью рациональное доказательство фундаментальности Коши диадических ломаных Эйлера с явным модулем O(2^{-n}), в котором экспонента e^{L*T} заменена элементарным рациональным потолком growth_cap из ProcessExpLadder.
+> _Caveat:_ Требуются автономность правой части g(y), глобальная липшицевость и глобальная ограниченность |g| <= M (неограниченный случай y' = y требует локальной срезки clamp1 или прямого анализа в ProcessExpLadder.v); предельная функция и её дифференцируемость не строятся.
+
+---
+
+## #2075 - `src/process/ProcessExpLadder.v` - score 2 (methods)
+
+**Elementary rational bounds, monotonicity, and explicit Cauchy moduli for (1 + s/n)^n**
+
+- **Topic.** Develops extended Bernoulli inequalities (x >= -1), the dual Bernoulli bound (1+x)^n*(1 - n*x) <= 1, a lower tangent power inequality, and a factorial-free quadratic step bound to analyze exp1_process N = (1 + 1/(N+1))^(N+1) and expt_process s N = (1 + s/(N+1))^(N+1) for s >= 0. Proves 2 <= exp1_process N < exp1_process (N+1) < 3 with Cauchy modulus 3/(N0+1), and establishes monotonicity, uniform rational ceilings, and explicit O(1/n) Cauchy moduli for expt_process s.
+- **Role.** Load-bearing analytical engine supplying uniform rational growth ceilings and Cauchy moduli to ProcessEulerRefinement.v, ProcessGronwallInequality.v, and ProcessGrowthExponentGap.v.
+- **Counts.** Qed 44 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: process.ProcessCore, process.ProcessExpProcess
+- **E/R/R.** _Elements:_ Rational stage values exp1_process N = (1 + 1/(N+1))^(N+1) and expt_process s N = (1 + s/(N+1))^(N+1) indexed by N : nat _Roles:_ Stage index N as resolution, rational companion (1 - s/(k0+1))^(-(k0+1)) and 3 as uniform ceilings, and 3/(N0+1) as explicit Cauchy modulus _Rules:_ Extended/dual Bernoulli and tangent power inequalities trap all stages between lower linear bounds and uniform rational upper ceilings without infinite series _P4:_ Euler's constant e and e^s remain open-ended Cauchy processes with explicit stagewise moduli over Q rather than completed irrational numbers
+- **Classical counterpart.** Classical monotone convergence and Cauchy bounds for Euler's sequences (1 + 1/n)^n -> e and (1 + s/n)^n -> e^s; here proved purely over Q without binomial coefficients or completed reals, yielding explicit rational ceilings and O(1/n) Cauchy moduli
+- **Tags.** process, exponential-ladder, bernoulli-inequality, cauchy-modulus, elementary-analysis, 0-axioms
+- **Notes.** Фактический счёт: 44 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 44 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (44):**
+
+| name | kind | role |
+|---|---|---|
+| `inj_S` | Lemma | представление рационального образа S n как суммы образа n и единицы |
+| `inj_nonneg` | Lemma | неотрицательность канонического вложения натурального числа в Q |
+| `inj_pos` | Lemma | строгая положительность рационального образа положительного натурального числа |
+| `inj_le` | Lemma | монотонность вложения натуральных чисел в Q относительно порядка |
+| `qmul_le_l` | Lemma | сохранение нестрогого неравенства при умножении слева на неотрицательное рациональное число |
+| `inc_le_nat` | Lemma | монотонность последовательности на любых m <= n из пошагового неубывания d n <= d (S n) |
+| `ladder_archimedean` | Lemma | архимедова оценка: превышение любого порога gap кратным K * eps при eps > 0 |
+| `qpow_wd` | Lemma | совместимость локального возведения в степень qpow с рациональным равенством основания |
+| `qpow_one` | Lemma | равенство любой натуральной степени единицы самой единице |
+| `qpow_nonneg_base` | Lemma | неотрицательность натуральной степени неотрицательного рационального основания |
+| `qpow_pos` | Lemma | строгая положительность натуральной степени строго положительного основания |
+| `qpow_add` | Lemma | закон сложения показателей степени qpow b (m + n) == qpow b m * qpow b n |
+| `qpow_mul` | Lemma | закон произведения показателей степени qpow b (a * c) == qpow (qpow b a) c |
+| `qpow_mult` | Lemma | дистрибутивность возведения в степень относительно произведения оснований |
+| `qpow_mult_distr` | Lemma | симметричная запись произведения одинаковых степеней двух оснований |
+| `qpow_le_base` | Lemma | монотонность возведения в степень qpow на неотрицательных основаниях |
+| `Qsq_nonneg` | Lemma | неотрицательность квадрата произвольного рационального числа |
+| `Qsq_pos` | Lemma | строгая положительность квадрата любого ненулевого рационального числа |
+| `bernoulli_ge_m1` | Lemma | обобщённое неравенство Бернулли 1 + n*x <= (1 + x)^n при всех x >= -1 |
+| `bernoulli_strict` | Lemma | строгое неравенство Бернулли при x >= -1, x <> 0 и показателе степени не менее двух |
+| `qpow_bernoulli_upper` | Lemma | двойственное неравенство Бернулли: (1 + x)^n * (1 - n*x) <= 1 при x >= 0 |
+| `qpow_uniform_bound` | Corollary | равномерная по показателю n оценка (1 + x)^n <= 1 / (1 - s) при n*x <= s < 1 |
+| `qpow_lower_tangent` | Lemma | касательная оценка снизу x^m * (x - (m+1)*(x - y)) <= y^(m+1) при 0 <= y <= x |
+| `quad_step` | Lemma | индуктивный шаг квадратичной мажоранты (1 + h)*P < 1 + (m+1)*h + ((m+1)*h)^2 при m*h <= 1 |
+| `qpow_quad_strict` | Lemma | бесфакториальная строгая верхняя оценка (1 + h)^k < 1 + k*h + (k*h)^2 при k*h <= 1 |
+| `expt_at_one` | Lemma | совпадение параметрической лестницы expt_process 1 k с лестницей Эйлера exp1_process k |
+| `expt_at_zero` | Lemma | тождественное равенство единице лестницы expt_process 0 k при нулевом параметре |
+| `expt_nonneg` | Lemma | неотрицательность всех стадий лестницы (1 + s/n)^n при s >= 0 |
+| `expt_lower` | Lemma | нижняя оценка Бернулли 1 + s <= expt_process s k на каждой стадии при s >= 0 |
+| `expt_upper` | Lemma | равномерная верхняя оценка expt_process s k <= 1 / (1 - s) в области 0 <= s < 1 |
+| `expt_monotone` | Lemma | пошаговое неубывание лестницы (1 + s/n)^n <= (1 + s/(n+1))^(n+1) при s >= 0 |
+| `expt_monotone_le` | Lemma | монотонное неубывание expt_process s m <= expt_process s n при m <= n и s >= 0 |
+| `expt_times_companion` | Lemma | ключевое произведение со спутником: (1 + s/m)^m * (1 - s/n)^n <= 1 при 0 <= s < n |
+| `expt_gap_one_sided` | Lemma | бесчастно-делительная односторонняя оценка зазора a_m * (1 - s^2 / n) <= a_n при n > s |
+| `expt_bounded` | Lemma | единая для всех стадий m рациональная верхняя граница лестницы expt_process s m при любом s >= 0 |
+| `expt_modulus` | Theorem | явная оценка разности стадий a_m - a_n <= B * s^2 / (n + 1) при n >= k0 и s < k0 + 1 |
+| `expt_process_is_Cauchy` | Theorem | фундаментальность Коши процесса (1 + s/n)^n для всякого неотрицательного рационального s |
+| `exp1_upper` | Theorem | строгая верхняя оценка exp1_process N < 3 для классической лестницы (1 + 1/n)^n на всех стадиях |
+| `mono_core` | Lemma | строгое возрастание (1 + 1/d)^(n+1) < (1 + 1/(d+1))^(n+2) через строгое неравенство Бернулли |
+| `exp1_increasing` | Theorem | строгое возрастание классической лестницы Эйлера exp1_process N < exp1_process (S N) |
+| `exp1_ladder` | Theorem | сводная двусторонняя локализация лестницы Эйлера: 2 <= a_N < a_{N+1} < 3 |
+| `exp1_gap` | Lemma | односторонняя оценка превышения любой стадии m над стадией n >= 1 величиной 3 / (n + 1) |
+| `exp1_modulus` | Theorem | явный модуль Коши 3 / (N0 + 1) для любых двух стадий m, n >= N0 лестницы Эйлера |
+| `exp1_is_Cauchy` | Theorem | фундаментальность Коши классического процесса Эйлера (1 + 1/(N+1))^(N+1) |
+
+**Key lemmas (deep):**
+
+- **`expt_times_companion`** - Для любых s >= 0 и натуральных m, k с условием s < S k доказывает без бинома Ньютона неравенство expt_process s m * qpow (1 - s / S k) (S k) <= 1 путём подъёма к общей кратной стадии S m * S k и применения двойственного неравенства Бернулли. _(companion-bound, bernoulli-dual, elementary-analysis, 0-axioms)_
+- **`expt_modulus`** - При 0 <= s < S k0 для любого m и любого n >= k0 устанавливает явную верхнюю оценку expt_process s m - expt_process s n <= (1 / (1 - s / S k0)^(S k0)) * (s^2 / S n), из которой немедленно следует expt_process_is_Cauchy. _(cauchy-modulus, exponential-process, 0-axioms)_
+- **`exp1_upper`** - Для каждого этапа N : nat без факториалов и формулы бинома доказывает строгую оценку exp1_process N < 3 с помощью индуктивного квадратичного неравенства qpow_quad_strict при h = 1/(N+1). _(euler-number, upper-bound, factorial-free, 0-axioms)_
+- **`exp1_modulus`** - Для любого порога N0 и любых стадий m >= N0, n >= N0 доказывает явный модуль фундаментальности Qabs (exp1_process m - exp1_process n) < 3 / inject_Z (Z.of_nat (S N0)). _(cauchy-modulus, euler-number, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Изящный бесфакториальный вывод монотонности, равномерных рациональных потолков и явных модулей Коши O(1/n) для (1 + 1/n)^n и (1 + s/n)^n через двойственное неравенство Бернулли, касательную оценку и метод общей кратной стадии S m * S k.
+> _Caveat:_ Покрывается только область s >= 0; случай отрицательного показателя s < 0, функциональное тождество e^(s+t) = e^s * e^t и иррациональность предела e здесь не заявляются.
+
+---
+
+## #2076 - `src/process/ProcessFastWalshCost.v` - score 2 (methods)
+
+**List-based Fast Walsh-Hadamard butterfly with exact k * 2^k operation count**
+
+- **Topic.** Implements the recursive Fast Walsh-Hadamard butterfly fwht_c on rational lists of length 2^k paired with an exact counter of rational additions and subtractions performed. Proves output length 2^k, exact arithmetic count k * 2^k, elementwise agreement with both functional fwht and matrix multiplication op_apply (had k), and a concrete N = 8 trace taking 24 operations.
+- **Role.** Algorithmic cost-verification extension of ProcessFastWalsh.v and ProcessWalshHadamard.v.
+- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Bool, List; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessSelfAdjointSpectral, process.ProcessWalshHadamard, process.ProcessFastWalsh, process.ProcessWalshReconstruction
+- **E/R/R.** _Elements:_ Input/output lists l : list Q of dyadic length 2^k and exact operation counts in nat _Roles:_ Pointwise list combiner zipw for butterfly sums/differences and instrumented recursive transform fwht_c returning (values, op_count) _Rules:_ Divide-and-conquer recurrence T(0) = 0, T(k+1) = 2*T(k) + 2^(k+1) solves to k * 2^k while preserving exact Hadamard matrix values _P4:_ Complexity is an exact finite stage count (k * 2^k)%nat computed alongside the output list rather than an asymptotic Big-O class
+- **Classical counterpart.** Cooley-Tukey / Fast Walsh-Hadamard butterfly complexity T(N) = N log_2 N additions/subtractions vs O(N^2) matrix-vector multiplication; here tracked as an exact natural operation counter paired with list execution over Q
+- **Tags.** process, fast-walsh-hadamard, butterfly-algorithm, operation-count, verified-algorithms, 0-axioms
+- **Notes.** Фактический счёт: 10 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (12):**
+
+| name | kind | role |
+|---|---|---|
+| `zipw` | Fixpoint | поэлементное применение бинарной рациональной операции к двум спискам |
+| `fwht_c` | Fixpoint | рекурсивная бабочка Уолша-Адамара на списке с подсчётом числа сложений и вычитаний |
+| `zipw_length` | Lemma | сохранение общей длины двух равновеликих списков при поэлементной операции zipw |
+| `zipw_nth` | Lemma | формула i-го элемента результата zipw через i-е элементы входных списков |
+| `nth_firstn_lt` | Lemma | совпадение i-го элемента префикса firstn n l с i-м элементом исходного списка при i < n |
+| `nth_skipn_add` | Lemma | сдвиг индекса при обращении к i-му элементу суффикса skipn n l как (n + i)-му элементу l |
+| `fwht_c_length` | Lemma | сохранение длины 2^k выходного списка инструментированной бабочки fwht_c |
+| `fwht_c_ops` | Theorem | точное равенство счётчика сложений и вычитаний величине k * 2^k на входе длины 2^k |
+| `fwht_ext_bounded` | Lemma | зависимость функционального преобразования fwht k только от первых 2^k значений аргумента |
+| `fwht_c_correct` | Theorem | покоординатное совпадение выходного списка fwht_c с функциональным быстрым преобразованием fwht |
+| `fwht_c_cost_and_value` | Theorem | совместная теорема о точном числе операций k * 2^k и совпадении результата с матричным действием had k |
+| `fwht_c_8` | Example | вычислительный пример преобразования восьмиэлементного списка [1..8] ровно за 24 операции |
+
+**Key lemmas (deep):**
+
+- **`fwht_c_ops`** - Для любого уровня k : nat и списка l : list Q при условии length l = pow2 k по индукции решает рекурренту стоимости и доказывает точное равенство snd (fwht_c k l) = (k * pow2 k)%nat. _(operation-count, fwht, recurrence, 0-axioms)_
+- **`fwht_c_cost_and_value`** - При условии length l = pow2 k объединяет точную арифметическую сложность snd (fwht_c k l) = k * 2^k и покоординатное равенство всех i < 2^k элементов выходного списка матричному преобразованию op_apply (had k). _(correctness, complexity, walsh-hadamard, 0-axioms)_
+- **`fwht_c_8`** - Прямым вычислением vm_compute проверяет, что на списке [1; 2; 3; 4; 5; 6; 7; 8] длины 2^3 бабочка fwht_c 3 возвращает спектр [36; -4; -8; 0; -16; 0; 0; 0] и счётчик 24%nat. _(computation, example, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Прямая верификация списочной реализации бабочки Уолша-Адамара со встроенным счётчиком арифметических операций, связывающая точное число сложений/вычитаний k * 2^k с матричным оператором Адамара.
+> _Caveat:_ Считаются только рациональные сложения и вычитания внутри zipw; накладные расходы списочных операций firstn, skipn, append и нижние оценки сложности не моделируются.
+
+---
+
+## #2077 - `src/process/ProcessFourierConvergenceStd.v` - score 2 (methods)
+
+**Truncation-uniform L2 Fourier convergence in the standard basis and Riesz-Fischer audit**
+
+- **Topic.** Analyzes K-term Fourier partial sums in the standard orthonormal basis delta across arbitrary coordinate truncations N, proving that the residual ferr delta f N K equals captured f N - captured f K for K <= N and 0 beyond. Establishes that truncation-uniform L2 residual vanishing is equivalent to Cauchyness of the cumulative energy process captured f, feeds the partial sums into Riesz-Fischer, verifies geometric-decay and finite-support witnesses, and explicitly notes that fixed-N l2_riesz_fischer restates its own premise.
+- **Role.** Audit and convergence bridge module connecting ProcessOrthonormalFourier.v, ProcessFourierCompression.v, and ProcessL2RieszFischer.v when coordinate truncation N varies.
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessFubiniGeneral, process.ProcessCompactSpectral, process.ProcessL2CauchySchwarz, process.ProcessL2Triangle, process.ProcessL2BesselGeneral, process.ProcessL2Parseval, process.ProcessL2RieszFischer, process.ProcessDCT, process.ProcessPositionMomentum, process.ProcessFourierCompression, process.ProcessL2Orthonormal, process.ProcessOrthonormalFourier
+- **E/R/R.** _Elements:_ Rational coordinate sequences f : nat -> Q, truncation dimension N, partial-sum cutoff K, and cumulative energies captured f n _Roles:_ Standard basis delta, squared Fourier error ferr delta f N K, partial-sum vectors std_psum f N K, and coordinatewise limit l2_limit _Rules:_ Exact energy-tail identity ferr delta f N K == captured f N - captured f K (for K <= N) equates uniform-in-N residual convergence with Cauchyness of captured f _P4:_ Infinite l^2 norm is never summed; convergence means a single cutoff M(eps) controls finite residual sums simultaneously at all truncations N, with Cauchy energy stated explicitly rather than deduced classically from boundedness
+- **Classical counterpart.** l^2 Fourier series convergence \|\|f - S_K f\|\|_2^2 = sum_{i >= K} \|f_i\|^2 -> 0 and Riesz-Fischer completeness in the standard basis; here formulated uniformly across all finite coordinate truncations N over Q
+- **Tags.** process, fourier-series, l2-convergence, riesz-fischer, truncation-uniform, 0-axioms
+- **Notes.** Фактический счёт: 26 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 28 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (28):**
+
+| name | kind | role |
+|---|---|---|
+| `seq_inner_self_ext_bounded` | Lemma | совпадение конечных квадратичных норм seq_inner двух последовательностей, равных на первых N координатах |
+| `std_partial_sum` | Lemma | вычисление m-й координаты K-членной частичной суммы в стандартном базисе delta как срезки по m < K |
+| `std_error_formula` | Lemma | представление квадрата ошибки Фурье ferr в базисе delta как суммы квадратов координат с индексами m >= K |
+| `std_tail_zero` | Lemma | обращение хвостовой суммы квадратов в нуль, когда размерность усечения N не превосходит числа членов K |
+| `std_tail_formula` | Lemma | выражение хвостовой суммы квадратов при K <= N как разности накопленных энергий captured f N - captured f K |
+| `std_error_is_tail` | Theorem | точное равенство ошибки Фурье ferr delta f N K разности энергий между N и K при K <= N |
+| `std_error_zero_beyond` | Theorem | точное зануление ошибки Фурье ferr delta f N K при числе гармоник K >= N |
+| `std_fourier_tail_to_zero` | Theorem | равномерное по всем усечениям N стремление остатка Фурье к нулю для последовательности с фундаментальной энергией |
+| `std_fourier_tail_to_zero_conv` | Theorem | обратный вывод фундаментальности Коши энергетического процесса captured f из равномерного затухания остатка Фурье |
+| `std_fourier_l2_convergence_iff` | Theorem | двусторонний критерий: энергия captured f фундаментальна по Коши тогда и только тогда, когда остаток Фурье мал равномерно по N |
+| `std_psum` | Definition | последовательность векторов K-членных частичных сумм ряда Фурье в стандартном базисе |
+| `std_partial_sums_cauchy` | Theorem | равномерная по размерности усечения N L2-фундаментальность частичных сумм std_psum при фундаментальной энергии |
+| `std_partial_sums_L2CauchySq` | Corollary | выполнение посылки L2CauchySq теоремы Рисса-Фишера для частичных сумм std_psum при каждом N |
+| `std_limit_is_f` | Lemma | стабилизация m-й координаты построенного предела l2_limit частичных сумм на исходном значении f m при s > m |
+| `std_fourier_riesz_fischer` | Corollary | применение процессной формы теоремы Рисса-Фишера к частичным суммам стандартного ряда Фурье |
+| `captured_stationary` | Lemma | стабилизация накопленной энергии captured f n после индекса финитного носителя n0 |
+| `finite_support_energy_cauchy` | Example | фундаментальность Коши энергетического процесса для любой финитной последовательности |
+| `half_pow` | Fixpoint | геометрическая последовательность 2^(-i) с бесконечно многими ненулевыми координатами |
+| `half_pow_sq_S` | Lemma | рекуррентное сжатие квадрата члена последовательности half_pow в 4 раза на каждом шаге |
+| `half_pow_sq_le_1` | Lemma | ограниченность квадратов последовательности 2^(-n) единицей |
+| `half_pow_sq_antitone` | Lemma | монотонное убывание квадратов геометрической последовательности 4^(-n) |
+| `geometric_energy_closed` | Lemma | замкнутое линейное тождество 3 * captured half_pow n == 4 - 4 * 4^(-n) для частичной энергии |
+| `natQ_S` | Lemma | аддитивное раскрытие вложения S K в поле рациональных чисел |
+| `natQ_nonneg` | Lemma | неотрицательность рационального вложения натурального индекса K |
+| `natQ_half_pow_sq_le_1` | Lemma | элементарная оценка K * 4^(-K) <= 1 по индукции для всех натуральных K |
+| `geometric_energy_cauchy` | Example | фундаментальность Коши энергетического процесса геометрической последовательности 2^(-i) |
+| `geometric_fourier_converges` | Corollary | равномерная по усечению N сходимость ряда Фурье для бесконечной последовательности 2^(-i) |
+| `rf_conclusion_is_hypothesis` | Lemma | диагностическая эквивалентность: при фиксированном N заключение l2_riesz_fischer совпадает с её раскрытой посылкой L2CauchySq |
+
+**Key lemmas (deep):**
+
+- **`std_fourier_l2_convergence_iff`** - Для любой последовательности f : nat -> Q без аксиом доказывает эквивалентность is_Cauchy (captured f) и существования для каждого eps > 0 единого порога M, при котором ferr delta f N K < eps для всех K >= M и всех усечений N одновременно. _(fourier-convergence, uniform-in-truncation, iff, 0-axioms)_
+- **`std_partial_sums_cauchy`** - При условии is_Cauchy (captured f) доказывает с помощью l2_dist_sq_triangle, что частичные суммы std_psum f N образуют L2-фундаментальную последовательность с порогом M(eps), не зависящим от размерности усечения N. _(partial-sums, l2-cauchy, 0-axioms)_
+- **`geometric_energy_cauchy`** - Для бесконечной последовательности half_pow i = 2^(-i) доказывает is_Cauchy (captured half_pow) через точную формулу 3 * captured half_pow n == 4 - 4 * 4^(-n) и архимедову оценку K * 4^(-K) <= 1. _(witness, geometric-series, 0-axioms)_
+- **`rf_conclusion_is_hypothesis`** - Для любых F : nat -> nat -> Q и N : nat фиксирует дефинициальную тавтологичность фиксированно-усечённой теоремы Рисса-Фишера (L2CauchySq F N совпадает с её заключением после раскрытия l2_limit), мотивируя независимое доказательство L2CauchySq в секциях 2-3. _(vacuity-audit, riesz-fischer, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Снятие фиксации размерности N в задаче сходимости ряда Фурье для стандартного базиса: точный критерий равномерного по N затухания остатка через фундаментальность процесса энергии и честная диагностика тавтологичности фиксированно-конечномерного l2_riesz_fischer.
+> _Caveat:_ Рассмотрен только канонический координатный базис delta (поскольку другие ортонормированные системы не заданы единообразно для неограниченного N), а фундаментальность энергии берётся честной посылкой, не выводимой конструктивно из одной ограниченности.
+
+---
+
+## #2078 - `src/process/ProcessGronwallInequality.v` - score 2 (methods)
+
+**General discrete Gronwall comparison, Picard grid uniqueness, and mesh-free Euler stability**
+
+- **Topic.** Proves the general discrete Gronwall comparison inequality bounding any sequence u_n satisfying u_{n+1} <= (1 + alpha*h)*u_n + beta*h (when 1 + alpha*h >= 0, shown necessary by counterexample) above by gronwall_iterate and its closed form. Derives Euler polygon divergence bounds (sharp on f(t,y) = L*y), grid Picard fixed-point stability and uniqueness as zero perturbation, mesh-independent continuous dependence on [0, t] using rational ceilings from ProcessExpLadder.v, and decay/vanishing for |1 + alpha*h| <= 1 and < 1.
+- **Role.** Unifying ODE stability and comparison module bridging ProcessGronwall.v, ProcessODEStability.v, ProcessPicardOperator.v, ProcessPicardGridSolution.v, and ProcessExpLadder.v.
+- **Counts.** Qed 37 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: SeriesConvergence, process.ProcessCore, process.ProcessMCT, process.ProcessExpProcess, process.ProcessExpLadder, process.ProcessGronwall, process.ProcessODEStability, process.ProcessPicardOperator, process.ProcessPicardGridSolution
+- **E/R/R.** _Elements:_ Subordinate rational sequences u : nat -> Q, comparison iterates gronwall_iterate, Euler polygons, and grid Picard fixed points _Roles:_ Step factor 1 + alpha*h, inflow beta*h, gronwall_iterate as universal majorant, and (1 - L*t/(k0+1))^(-(k0+1)) as mesh-free growth ceiling _Rules:_ Nonnegative factor preserves order by induction; substituting h = t/(k+1) bounds Euler divergence across all meshes via ProcessExpLadder ceilings _P4:_ Replaces the completed exponential exp(L*t) in continuous dependence on [0, t] by an explicit rational ceiling serving every finite step count k + 1
+- **Classical counterpart.** Discrete Gronwall comparison lemma u_{n+1} <= (1 + alpha*h)*u_n + beta*h and mesh-independent exp(L*t) ODE stability/uniqueness; here proved for arbitrary subordinate Q-sequences with exp(L*t) replaced by a uniform rational ceiling
+- **Tags.** process, gronwall-inequality, ode-stability, picard-uniqueness, mesh-free-bounds, 0-axioms
+- **Notes.** Фактический счёт: 37 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 38 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (38):**
+
+| name | kind | role |
+|---|---|---|
+| `gronwall_inequality_from` | Theorem | общая теорема сравнения Гронуолла для произвольной последовательности с начальной мажорантой u 0 <= u0 и неотрицательным множителем шага |
+| `gronwall_inequality` | Corollary | сравнение произвольной рекуррентно ограниченной последовательности с итерацией Гронуолла от её собственного старта u 0 |
+| `gronwall_inequality_hom` | Corollary | однородная геометрическая оценка u n <= u 0 * (1 + alpha*h)^n при неотрицательном множителе роста |
+| `gronwall_iterate_closed` | Lemma | точное замкнутое равенство итерации Гронуолла с притоком выражению gronwall_bound при alpha <> 0 |
+| `gronwall_iterate_alpha_zero` | Lemma | линейное накопление притока u0 + n*(beta*h) в вырожденном случае нулевого самодействия alpha = 0 |
+| `gronwall_inequality_forced` | Corollary | замкнутая явная оценка Гронуолла с притоком для произвольной последовательности при alpha > 0 и h >= 0 |
+| `gronwall_cex` | Definition | знакопеременная последовательность-контрпример для случая отрицательного множителя шага 1 + alpha*h < 0 |
+| `gronwall_inequality_needs_nonneg_factor` | Lemma | опровержение неравенства сравнения Гронуолла при нарушении условия неотрицательности 0 <= 1 + alpha*h |
+| `qpow_is_Qpow` | Lemma | поточечное совпадение двух функций возведения в степень qpow и SeriesConvergence.Qpow |
+| `euler_bound_is_gronwall_iterate` | Lemma | отождествление правой части оценки расхождения Эйлера с однородной итерацией Гронуолла |
+| `qpow_ge_one` | Lemma | оценка снизу единицей натуральной степени основания b >= 1 |
+| `one_plus_Lh_nonneg` | Lemma | неотрицательность шагового множителя 1 + L*h при L >= 0 и h >= 0 |
+| `one_le_one_plus_Lh` | Lemma | нижняя оценка единицей шагового множителя 1 + L*h при неотрицательных L и h |
+| `euler_divergence_gronwall` | Theorem | вывод устойчивости ломаных Эйлера как прямое применение общего неравенства Гронуолла к \|Delta_n\| |
+| `euler_divergence_gronwall_Qpow` | Corollary | запись оценки расхождения двух ломаных Эйлера через \|y0 - z0\| * Qpow (1 + L*h) n |
+| `euler_same_start` | Corollary | совпадение двух ломаных Эйлера на всех узлах при совпадающих начальных данных y0 == z0 |
+| `picard_op_succ` | Lemma | одношаговая рекуррентная формула сеточного оператора Пикара picard_op на узле S k |
+| `euler_is_picard_fixed` | Theorem | неподвижность ломаной Эйлера относительно сеточного оператора Пикара без использования условия Липшица |
+| `picard_fixed_stability` | Theorem | оценка расхождения двух неподвижных точек сеточного оператора Пикара через (1 + L*h)^k * \|y0 - z0\| |
+| `picard_unique_as_zero_perturbation` | Corollary | единственность неподвижной точки сеточного оператора Пикара как частный случай устойчивости при нулевом возмущении |
+| `euler_continuous_dependence` | Theorem | эпсилон-дельта непрерывная зависимость ломаной Эйлера от начального значения на фиксированном шаге n |
+| `euler_linear_closed` | Lemma | замкнутая формула ломаной Эйлера y0 * (1 + L*h)^n для линейного уравнения f(t, y) = L*y |
+| `linear_is_lipschitz` | Lemma | проверка условия Липшица с константой L для линейной правой части f(t, y) = L*y |
+| `euler_diff_bound_sharp` | Theorem | достижимость (точность) оценки Гронуолла-Эйлера на линейной правой части f(t, y) = L*y |
+| `euler_divergence_expt` | Theorem | оценка расхождения ломаных Эйлера в момент t при шаге t/(k+1) через стадию лестницы expt_process (L*t) k |
+| `euler_divergence_uniform` | Corollary | равномерная по числу шагов сетки оценка расхождения ломаных Эйлера в момент t через рациональный потолок |
+| `euler_divergence_expt_small` | Corollary | бессеточная оценка расхождения \|y0 - z0\| / (1 - L*t) на коротком интервале времени L*t < 1 |
+| `euler_stability_uniform` | Theorem | равномерная оценка расхождения \|y0 - z0\| / (1 - s) при произвольном шаге h в режиме n*(L*h) <= s < 1 |
+| `euler_continuous_dependence_uniform` | Theorem | равномерная по всем разбиениям отрезка [0, t] непрерывная зависимость ломаных Эйлера от начальных данных |
+| `growth_factor_is_Cauchy` | Corollary | фундаментальность Коши последовательности сеточных множителей роста (1 + L*t/n)^n при L, t >= 0 |
+| `decay_factor_needs_u0_nonneg` | Lemma | контрпример при u0 = -1, доказывающий необходимость условия u0 >= 0 в лемме о затухании без модуля |
+| `gronwall_iterate_decay` | Lemma | невозрастание однородной итерации Гронуолла относительно u0 >= 0 при множителе в [0, 1] |
+| `gronwall_iterate_hom_nonneg` | Lemma | сохранение неотрицательности однородной итерации Гронуолла при u0 >= 0 и 1 + alpha*h >= 0 |
+| `gronwall_iterate_decay_monotone` | Lemma | пошаговое монотонное невозрастание однородной итерации Гронуолла при u0 >= 0 и множителе в [0, 1] |
+| `gronwall_iterate_abs` | Lemma | формула модуля однородной итерации Гронуолла \|u0\| * \|1 + alpha*h\|^n для произвольного знака старта |
+| `gronwall_iterate_abs_decay` | Lemma | невозрастание модуля однородной итерации Гронуолла при \|1 + alpha*h\| <= 1 без ограничения знака u0 |
+| `gronwall_iterate_abs_monotone` | Lemma | пошаговое убывание модуля однородной итерации Гронуолла при \|1 + alpha*h\| <= 1 |
+| `gronwall_iterate_vanishes` | Theorem | стремление к нулю однородной итерации Гронуолла при строгом сжатии \|1 + alpha*h\| < 1 |
+
+**Key lemmas (deep):**
+
+- **`gronwall_inequality_from`** - При условии 0 <= 1 + alpha * h, начальной оценке u 0 <= u0 и пошаговом неравенстве u (S n) <= (1 + alpha*h) * u n + beta*h для произвольной последовательности u : nat -> Q доказывает u n <= gronwall_iterate alpha beta h u0 n на всех шагах n (снимая ограничение ProcessGronwall.v, где оценивалась лишь сама итерация). _(gronwall-inequality, comparison-principle, 0-axioms)_
+- **`gronwall_inequality_needs_nonneg_factor`** - Строит явную последовательность gronwall_cex при alpha = -2, beta = 0, h = 1 (множитель шага равен -1 < 0), которая на каждом шаге удовлетворяет рекуррентному неравенству Гронуолла, но на шаге n = 2 строго превышает gronwall_iterate. _(Counterexample, sharp-hypotheses, 0-axioms)_
+- **`picard_unique_as_zero_perturbation`** - При L >= 0, липшицевости f по y с константой L, шаге h >= 0 и равенстве стартов y0 == z0 выводит поточечное совпадение y k == z k на всех узлах k <= N любых двух неподвижных точек сеточного оператора Пикара как следствие устойчивости при нулевом возмущении. _(picard-operator, uniqueness, stability, 0-axioms)_
+- **`euler_continuous_dependence_uniform`** - Для любых L >= 0, липшицевой по y функции f, момента t >= 0 и точности eps > 0 предъявляет единое рациональное delta > 0, обслуживающее сразу все разбиения k + 1 отрезка [0, t]: при \|y0 - z0\| < delta расхождение ломаных Эйлера в момент t меньше eps. _(mesh-independent, continuous-dependence, rational-ceiling, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Обобщение дискретной схемы Гронуолла до полноценного принципа сравнения для произвольных последовательностей (с доказательством точности оценки и необходимости посылок контрпримерами) и вывод равномерной по шагу сетки непрерывной зависимости на [0, t] без вещественной экспоненты.
+> _Caveat:_ Сравниваются ломаные Эйлера с одинаковым шагом h (случай разных шагов вынесен в ProcessEulerRefinement.v), а интегральная непрерывная лемма Гронуолла не формулируется.
+
+---
+
+## #2079 - `src/process/ProcessGrowthExponentGap.v` - score 3 (new-framing)
+
+**Linear vs quadratic growth recurrences: step-uniform bounds and supercritical blowup**
+
+- **Topic.** Contrasts the discrete linear recurrence y_{n+1} = y_n + h*C*y_n against the quadratic recurrence y_{n+1} = y_n + h*C*y_n^2 at step h = T/(N+1): proves a step-uniform upper bound at every T >= 0 for exponent 1, proves the step-uniform bound y_0/(1 - C*y_0*T) in the subcritical quadratic regime C*y_0*T < 1, proves that no step-uniform bound exists in the supercritical regime C*y_0*T > 1 (exceeding any M on a sufficiently fine grid), and shows unboundedness in mode count K of GronwallAnalysis.k_dependent_rate.
+- **Role.** Conceptual diagnostic bridge (Part IX Chapter 5) connecting ProcessExpLadder.v to the 3D Navier-Stokes enstrophy barrier in navier_stokes.EnstrophyProduction and navier_stokes.GronwallAnalysis.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: process.ProcessExpProcess, process.ProcessExpLadder, navier_stokes.EnstrophyProduction, navier_stokes.GronwallAnalysis
+- **E/R/R.** _Elements:_ Discrete iterates lin_iter and quad_iter over Q, rate C, target time T, grid step count N+1, and Galerkin cutoff K _Roles:_ Linear vs quadratic growth exponents, step-uniform bound across all N as global control, and T_crit = 1/(C*y_0) as critical threshold _Rules:_ Exact inductive invariants y_n*(1 - n*h*C*y_0) <= y_0 and y_0 <= y_n*(1 - n*h*C*y_0 + n*(h*C)^2*y_0*M) separate subcritical boundedness from supercritical unboundedness _P4:_ Finite-time blowup is expressed without completed infinity or continuum limits: for C*y_0*T > 1 and any M, an explicit finite mesh N+1 pushes the rational iterate past M
+- **Classical counterpart.** Linear ODE global existence (y' = C*y <= y_0*e^{CT}) vs Riccati finite-time blowup (y' = C*y^2, blowup at T* = 1/(C*y_0)) in Navier-Stokes enstrophy estimates; here recast as presence vs loss of step-uniform rational bounds across grid refinements
+- **Tags.** process, growth-exponents, riccati-blowup, navier-stokes, step-uniformity, 0-axioms
+- **Notes.** Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 14 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (14):**
+
+| name | kind | role |
+|---|---|---|
+| `inject_nat_S_gap` | Lemma | раскрытие рационального вложения следующего натурального числа S n как суммы с 1 |
+| `inject_nat_nonneg_gap` | Lemma | неотрицательность рационального вложения натурального числа n |
+| `lin_iter` | Fixpoint | линейная рекуррента сравнения y_{n+1} = y_n + h*C*y_n с показателем роста 1 |
+| `lin_iter_closed` | Lemma | замкнутая геометрическая формула y0 * (1 + h*C)^n для линейной рекурренты |
+| `linear_growth_uniform_in_step` | Theorem | существование единой для всех шагов T/(N+1) верхней границы линейной рекурренты при любом T >= 0 |
+| `quad_iter` | Fixpoint | квадратичная рекуррента сравнения y_{n+1} = y_n + h*C*y_n^2 с показателем роста 2 |
+| `quad_iter_pos` | Lemma | сохранение строгой положительности квадратичной рекурренты при y0 > 0 и C, h >= 0 |
+| `quad_iter_step_le` | Lemma | пошаговое неубывание значений квадратичной рекурренты при C, h >= 0 |
+| `quad_iter_mono` | Lemma | монотонное неубывание квадратичной рекурренты по номеру шага n <= m |
+| `quad_iter_upper_key` | Lemma | ключевой верхний инвариант квадратичной схемы: y_n * (1 - n*h*C*y0) <= y0 на всех шагах |
+| `quadratic_growth_subcritical` | Theorem | равномерная по шагу сетки оценка y0 / (1 - C*y0*T) в докритическом режиме C*y0*T < 1 |
+| `quad_iter_lower_key` | Lemma | ключевой обратный инвариант y0 <= y_n * (1 - n*h*C*y0 + n*(h*C)^2*y0*M) пока итерации не превосходят M |
+| `quadratic_growth_not_uniform_in_step` | Theorem | отсутствие равномерной по шагу границы за критическим порогом C*y0*T > 1: превышение любого уровня M на мелкой сетке |
+| `k_rate_unbounded` | Theorem | неограниченный рост константы линейной оценки k_dependent_rate из слоя Навье-Стокса с числом мод K |
+
+**Key lemmas (deep):**
+
+- **`linear_growth_uniform_in_step`** - Для любых C >= 0, y0 >= 0 и произвольно большого момента T >= 0 с помощью expt_bounded предъявляет рациональное число U, ограничивающее сверху lin_iter C (T / S N) y0 (S N) сразу для всех разбиений N : nat. _(linear-growth, uniform-bound, 0-axioms)_
+- **`quadratic_growth_subcritical`** - При C >= 0, y0 > 0, T >= 0 и докритическом условии C * y0 * T < 1 доказывает для всех разбиений N оценку quad_iter C (T / S N) y0 (S N) <= y0 / (1 - C * y0 * T) через алгебраический инвариант quad_iter_upper_key. _(riccati-recurrence, subcritical-regime, uniform-bound, 0-axioms)_
+- **`quadratic_growth_not_uniform_in_step`** - При C > 0, y0 > 0 и закритическом условии 1 < C * y0 * T для любого наперёд заданного рационального порога M конструктивно предъявляет число шагов S N, при котором quad_iter C (T / S N) y0 (S N) > M, используя обратный инвариант quad_iter_lower_key. _(blowup-barrier, supercritical-regime, constructive-witness, 0-axioms)_
+- **`k_rate_unbounded`** - Для любых положительных констант C_lady, E_0, nu и любого порога M предъявляет число галёркинских мод K : nat, на котором константа GronwallAnalysis.k_dependent_rate C_lady E_0 nu K превышает M. _(navier-stokes-bridge, galerkin-cutoff, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Беспредельная (P4) формулировка энергетического барьера между показателями роста 1 и 2: конечное время взрыва уравнения Риккати выражено без актуальной бесконечности как точная потеря равномерной по измельчению сетки ограниченности при переходе через C*y0*T = 1, доказанная парой элементарных полиномиальных инвариантов.
+> _Caveat:_ Не утверждается, что энстрофия траекторий Галёркина обязана расти по квадратичной рекурренте или что барьер Навье-Стокса принципиально непреодолим; пограничный случай C*y0*T = 1 не рассматривается.
+
+---
+
+## #2080 - `src/process/ProcessHadamardGateSqrt2.v` - score 2 (methods)
+
+**Impossibility of a rational Hadamard involution and exact gate realization over Q[sqrt 2]**
+
+- **Topic.** Proves via irrationality of sqrt(2) that the section hypothesis s * s * 2 == 1 of ProcessHadamardGate.v has no solution in Q, so no rationally scaled Hadamard gate hgate s is ever an involution over Q (whereas unnormalized (1/2^k)*H inverts H). Lifts amplitudes to CliffordField.RQ = Q[sqrt 2] with factor s2 = (0, 1/2) = 1/sqrt(2), proving unconditional involution, equal-superposition preparation with rational Born probability 1/2, and exact norm-squared isometry.
+- **Role.** Vacuity-audit and algebraic carrier-extension module linking ProcessHadamardGate.v, analysis.Sqrt2Irrational, and stdlib.CliffordField.
+- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Bool, Arith; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessFubiniGeneral, process.ProcessCompactSpectral, process.ProcessSelfAdjointSpectral, process.ProcessWalshHadamard, process.ProcessFourierON, process.ProcessHadamardGate, process.ProcessOrthogonalWalsh, analysis.Sqrt2Irrational, stdlib.CliffordField
+- **E/R/R.** _Elements:_ Rational state vectors, quadratic-extension amplitudes (a, b) in CliffordField.RQ = Q[sqrt 2], and 2x2 Hadamard sign entries _Roles:_ Rationally scaled gate hgate s (unsatisfiable involution over Q), exact normalized gate hgateR with s2 = (0, 1/2), and basis state e0R _Rules:_ Applying H twice scales by 2*s^2; impossible for s in Q, exact identity for s2 in Q[sqrt 2] where s2^2 = (1/2, 0) keeps Born probabilities rational _P4:_ Irrational normalization 1/sqrt(2) is represented algebraically as the exact pair (0, 1/2) in Q[sqrt 2] without Cauchy approximation processes
+- **Classical counterpart.** Single-qubit quantum Hadamard gate H = (1/sqrt(2)) * [[1, 1], [1, -1]] with H^2 = I and l^2 unitarity; here shown impossible over Q and realized exactly over the quadratic extension Q[sqrt 2] without real approximations
+- **Tags.** process, hadamard-gate, quadratic-extension, clifford-field, quantum-gates, vacuity-audit, 0-axioms
+- **Notes.** Фактический счёт: 14 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `hgate_premise_unsat` | Lemma | неразрешимость в поле Q нормировочного уравнения s * s * 2 == 1 из секции Gate модуля ProcessHadamardGate |
+| `hgate_sq_scale` | Lemma | действие квадрата рационально масштабированного гейта Адамара как умножения на 2 * s^2 |
+| `hgate_involution_iff` | Lemma | критерий инволютивности рационального гейта hgate s как выполнение равенства s * s * 2 == 1 |
+| `hgate_never_involution_over_Q` | Theorem | невозможность инволютивного гейта Адамара ни при каком рациональном множителе s |
+| `walsh_inverse` | Theorem | рациональная формула обращения преобразования Уолша-Адамара H^(-1) = (1 / 2^k) * H при любом k |
+| `half_HH_is_identity` | Corollary | рациональное тождество (1/2) * H * (H * f) == f для двухмерной матрицы Адамара |
+| `rscale` | Definition | умножение элемента квадратичного расширения Q[sqrt 2] на рациональный скаляр |
+| `rsum` | Definition | покоординатная конечная сумма последовательности элементов расширения Q[sqrt 2] |
+| `hgateR` | Definition | нормированный однокубитный гейт Адамара над Q[sqrt 2] с множителем 1/sqrt(2) = (0, 1/2) |
+| `s2_relation_holds` | Lemma | выполнение в Q[sqrt 2] нормировочного соотношения s2^2 * 2 = 1 для s2 = (0, 1/2) |
+| `s2_sq_half` | Lemma | рациональность квадрата амплитуды s2^2 = (1/2, 0) в расширении Q[sqrt 2] |
+| `had1_entries` | Lemma | значения четырёх элементов (+1, +1, +1, -1) базовой матрицы Адамара размера 2x2 |
+| `hgateR_rows` | Lemma | построчное совпадение оператора hgateR с матрицей Клиффорда mH со строками (s2, s2) и (s2, -s2) |
+| `hgateR_involution` | Theorem | безусловная инволютивность hgateR (hgateR f) == f нормированного гейта Адамара над Q[sqrt 2] |
+| `e0R` | Definition | базисное квантовое состояние \|0> со значениями (1, 0) в нуле и (0, 0) вне нуля |
+| `hgateR_superposition` | Theorem | перевод базисного состояния \|0> гейтом hgateR в равновесную суперпозицию (1/sqrt 2, 1/sqrt 2) |
+| `hgateR_isometry` | Theorem | точное сохранение суммы квадратов амплитуд однокубитным гейтом Адамара над Q[sqrt 2] |
+| `hgateR_on_rationals` | Lemma | действие hgateR на чисто рациональные амплитуды с выходом в чисто иррациональную компоненту (0, (H*f)_m / 2) |
+
+**Key lemmas (deep):**
+
+- **`hgate_never_involution_over_Q`** - Для любого рационального множителя s : Q выводит из иррациональности корня из двух (Sqrt2Irrational.no_rational_sqrt2 (2*s)) отрицание инволютивности hgate s (hgate s f) == f, закрывая вакуумную посылку секции Gate в ProcessHadamardGate.v. _(no-go-theorem, vacuity-audit, sqrt2-irrational, 0-axioms)_
+- **`hgateR_involution`** - Для любого вектора амплитуд f : nat -> CliffordField.RQ и индекса m < 2 без каких-либо внешних гипотез доказывает CliffordField.req (hgateR (hgateR f) m) (f m) над расширением Q[sqrt 2]. _(hadamard-gate, involution, quadratic-extension, 0-axioms)_
+- **`hgateR_isometry`** - Для любого однокубитного состояния f над Q[sqrt 2] доказывает точное алгебраическое сохранение суммы квадратов амплитуд (hgateR f 0)^2 + (hgateR f 1)^2 == (f 0)^2 + (f 1)^2. _(isometry, unitarity, clifford-field, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аудит невыполнимости рациональной нормировки гейта Адамара из ProcessHadamardGate.v и безусловная реализация инволютивного изометрического гейта переходом к точному квадратичному расширению Q[sqrt 2] при сохранении рациональности наблюдаемых вероятностей 1/2.
+> _Caveat:_ Построен только однокубитный вещественный гейт над Q[sqrt 2]; многокубитные регистры нечётного числа кубитов и комплексные фазы Q[sqrt 2, i] не включены.
+
+---
+
+## #2081 - `src/process/ProcessHeatProcess.v` - score 2 (methods)
+
+**Multi-Step Periodic Heat Scheme over Q: Energy Balance, Mass, and Exact CFL**
+
+- **Topic.** Extends the one-step explicit heat scheme over Q to arbitrary finite iteration counts by proving that full N-periodicity (unlike endpoint equality u N == u 0) is preserved at every step, yielding multi-step L2 energy monotonicity, exact node-wise dissipation balance, mass conservation, and L_infty stability. Also proves that 0 <= r <= 1/2 is both necessary and sufficient for the discrete maximum principle and exhibits counterexamples of two-step energy blow-up and five-step mass leakage when full periodicity is omitted.
+- **Role.** Upgrades ProcessHeatEquation.v and ProcessPeriodicGrid.v from single-step bounds to full finite-horizon discrete PDE dynamics with exact algebraic dissipation identities and boundary-premise diagnostics.
+- **Counts.** Qed 42 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Arith; ToS: navier_stokes.GridFunction, navier_stokes.FiniteDifference; ToS: process.ProcessPDEGreen, process.ProcessHeatEquation, process.ProcessPeriodicGrid
+- **E/R/R.** _Elements:_ Rational grid profiles u^n = heat_iter r N u n at each finite step n, Courant rate r : Q, node-wise dissipation heat_diss, and finite sums/norms over 0..N-1. _Roles:_ Full periodicity gperiodic N acts as the step-invariant grid closure; gf_norm_sq is the dissipating L2 energy; sum_Q_ns is conserved mass; 0 <= r <= 1/2 is the averaging stability regime. _Rules:_ heat_step preserves gperiodic N, inductively unlocking exact energy-dissipation balance, mass conservation, strict energy decay on nonconstant profiles, and iff box-stability. _P4:_ 'On the whole process' means universally quantified over every finite step n : nat on a fixed N-node rational grid; neither n -> infinity convergence nor mesh refinement N -> infinity is claimed.
+- **Classical counterpart.** Explicit FTCS finite-difference scheme for the 1D periodic heat equation (von Neumann stability 0 <= r <= 1/2, discrete L2 energy dissipation, mass conservation, and L_infty maximum principle); here formulated strictly over Q at finite time steps n without spatial continuum or t -> infinity limits, diagnosing why full N-periodicity rather than endpoint equality u_N = u_0 is required across multi-step iteration.
+- **Tags.** process, heat-equation, finite-difference, cfl-stability, energy-dissipation, periodic-grid, 0-axioms
+- **Notes.** Фактический счёт: 42 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 47 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (47):**
+
+| name | kind | role |
+|---|---|---|
+| `u_bad` | Definition | контрпример сеточного профиля при N = 2 с выбросом u 3 = 100 вне основного периода |
+| `u_bad_premise` | Lemma | выполнение точечного краевого условия u_bad 2 == u_bad 0 для профиля u_bad |
+| `premise_not_preserved` | Lemma | нарушение равенства u' 2 == u' 0 после одного шага схемы теплопроводности на u_bad |
+| `u_bad_energies` | Lemma | точные значения квадрата нормы u_bad на шагах 0, 1 и 2 (1, 1/2 и 733/16) |
+| `energy_two_steps_fails` | Theorem | существование профиля с u N == u 0 и 0 <= r <= 1/2, чья энергия на втором шаге превышает начальную |
+| `heat_step_gperiodic` | Lemma | сохранение полной N-периодичности профиля одним шагом явной схемы теплопроводности |
+| `heat_iter_gperiodic` | Lemma | сохранение полной N-периодичности профиля на любом конечном шаге n итерации heat_iter |
+| `heat_iter_energy_step` | Theorem | невозрастание квадрата L2-нормы от шага n к S n для N-периодического профиля при 0 <= r <= 1/2 |
+| `heat_iter_energy_mono` | Theorem | монотонное невозрастание энергии между шагами n <= m для периодического профиля при 0 <= r <= 1/2 |
+| `heat_iter_energy` | Theorem | ограниченность энергии на любом шаге n начальной энергией периодического профиля при 0 <= r <= 1/2 |
+| `heat_step_mass` | Theorem | сохранение суммы значений по узлам 0..N-1 за один шаг при u N == u 0 без ограничений на r |
+| `heat_iter_mass` | Theorem | сохранение суммарной массы по узлам 0..N-1 на любом шаге n для N-периодического профиля |
+| `heat_step_const` | Lemma | неподвижность постоянного профиля относительно оператора одного шага heat_step |
+| `spike1` | Definition | пробный профиль-пик со значением 1 в узле 1 и 0 в остальных узлах |
+| `dip1` | Definition | пробный профиль-провал со значением 0 в узле 1 и 1 в остальных узлах |
+| `spike1_box` | Lemma | принадлежность значений профиля spike1 отрезку [0, 1] во всех узлах |
+| `dip1_box` | Lemma | принадлежность значений профиля dip1 отрезку [0, 1] во всех узлах |
+| `heat_step_spike1` | Lemma | вычисление значения heat_step r N spike1 в узле 1, равного 1 - 2*r |
+| `heat_step_dip1` | Lemma | вычисление значения heat_step r N dip1 в узле 1, равного 2*r |
+| `heat_box_iff` | Theorem | эквивалентность сеточного принципа максимума для всех профилей условию устойчивости 0 <= r <= 1/2 |
+| `heat_alt` | Definition | знакопеременный профиль со значениями 1 на чётных и -1 на нечётных узлах |
+| `heat_alt_gperiodic` | Lemma | двухузловая периодичность знакопеременного профиля heat_alt |
+| `heat_alt_energy0` | Lemma | равенство начальной энергии знакопеременного профиля heat_alt на двух узлах числу 2 |
+| `heat_alt_step_energy` | Lemma | формула 2 * (1 - 4*r)^2 для энергии профиля heat_alt после одного шага |
+| `heat_alt_energy_grows` | Theorem | строгий рост энергии двухузлового периодического профиля heat_alt за шаг при 2*r > 1 |
+| `heat_alt_energy_conserved_half` | Lemma | сохранение энергии профиля heat_alt без строгого убывания в граничном режиме r = 1/2 |
+| `heat_diss` | Definition | узловая плотность диссипации энергии за шаг в виде суммы трёх взвешенных квадратов разностей |
+| `heat_diss_nonneg` | Lemma | неотрицательность узловой диссипации heat_diss при условии устойчивости 0 <= r <= 1/2 |
+| `heat_energy_balance` | Theorem | точный одношаговый баланс энергии и суммарной диссипации при u N == u 0 для любого r |
+| `heat_iter_energy_balance` | Theorem | точный баланс энергии и диссипации на каждом шаге n для N-периодического профиля |
+| `sum_ns_pos` | Lemma | строгая положительность конечной суммы неотрицательных слагаемых при наличии строго положительного члена |
+| `heat_sq_pos` | Lemma | строгая положительность квадрата ненулевого рационального числа |
+| `heat_energy_strict` | Theorem | строгое убывание энергии за шаг при 0 < r < 1/2 и наличии соседних узлов с различными значениями |
+| `heat_step_euler_form` | Lemma | запись шага heat_step в форме явного метода Эйлера с центральной второй разностью |
+| `heat_step_dd` | Lemma | связь шага heat_step во внутреннем узле S k со второй разностью dd u k |
+| `heat_step_ext` | Lemma | экстенсиональность оператора heat_step относительно поточечного равенства сеточных функций |
+| `heat_iter_sub` | Lemma | линейность итерации heat_iter относительно поточечной разности двух начальных профилей |
+| `heat_iter_stable` | Theorem | равномерная по узлам L_infty-устойчивость процесса heat_iter по начальным данным при 0 <= r <= 1/2 |
+| `heat_impulse_profile` | Lemma | значения импульсного профиля u_imp в четырёх узлах после одного шага с r = 1/4 |
+| `imp_mass` | Lemma | равенство единице суммарной массы профиля u_imp до и после первого шага на сетке N = 4 |
+| `u_imp_not_gperiodic` | Lemma | опровержение полной 4-периодичности непериодически продолженного импульса u_imp |
+| `imp_premise_lost_step4` | Lemma | расхождение значений в узлах 4 и 0 (71/256 и 9/32) для u_imp на четвёртом шаге |
+| `imp_mass_leaks_step5` | Lemma | утечка массы профиля u_imp на пятом шаге (1023/1024 вместо 1) из-за потери периодичности |
+| `pext_impulse_gperiodic` | Lemma | полная 4-периодичность периодического продолжения pext 4 u_imp импульсного профиля |
+| `pext_impulse_profile` | Lemma | значения периодического импульса pext 4 u_imp в узлах 0..3 после одного шага с r = 1/4 |
+| `pext_impulse_energy` | Lemma | уменьшение энергии периодического импульса с 1 до 3/8 за первый шаг при r = 1/4 |
+| `pext_impulse_step5` | Lemma | сохранение единичной массы и точное значение энергии 513/2048 периодического импульса на пятом шаге |
+
+**Key lemmas (deep):**
+
+- **`energy_two_steps_fails`** - Доказывает существование шага r = 1/4 (при 0 <= r и 2*r <= 1), размера сетки N = 2 (0 < N) и профиля u_bad с выполненным одношаговым условием u N == u 0, для которых на втором шаге gf_norm_sq N u < gf_norm_sq N (heat_iter r N u 2) (рост с 1 до 733/16 из-за просачивания значения u 3 = 100). _(counterexample, boundary-premise, heat-equation, 0-axioms)_
+- **`heat_iter_energy_balance`** - Для любых r : Q, N : nat, профиля u и номера шага n при посылках (0 < N)%nat и полной периодичности gperiodic N u устанавливает точное рациональное равенство gf_norm_sq N (heat_iter r N u (S n)) + sum_Q_ns (heat_diss r N (heat_iter r N u n)) N == gf_norm_sq N (heat_iter r N u n) без ограничений на знак или величину r. _(energy-balance, dissipation, periodic-grid, 0-axioms)_
+- **`heat_box_iff`** - Для любых r : Q и N : nat доказывает двустороннюю эквивалентность сеточного принципа максимума (сохранения двусторонней оценки in_box u lo hi оператором heat_step r N для всех u, lo, hi) и условия Куранта 0 <= r /\ 2*r <= 1; необходимость извлекается подстановкой пробных профилей spike1 и dip1. _(cfl-condition, maximum-principle, iff-characterization, 0-axioms)_
+- **`heat_energy_strict`** - При строгих неравенствах 0 < r и 2*r < 1, условии (0 < N)%nat, краевом равенстве u N == u 0 и наличии узла (k < N)%nat с ~ u k == u (S k) доказывает строгое убывание энергии gf_norm_sq N (heat_step r N u) < gf_norm_sq N u через положительность одного из слагаемых heat_diss. _(strict-dissipation, heat-equation, 0-axioms)_
+- **`heat_iter_stable`** - При 0 <= r, 2*r <= 1 и поточечной оценке начального расхождения forall k, Qabs (u k - v k) <= d доказывает равномерную по всем узлам k и любому конечному шагу n оценку Qabs (heat_iter r N u n k - heat_iter r N v n k) <= d за счёт линейности heat_iter_sub и инвариантности ящика [-d, d]. _(stability, linf-bound, heat-equation, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Замкнутая над Q многошаговая теория явной разностной схемы теплопроводности с тождеством дисперсионной диссипации (без условий на r), двусторонним критерием устойчивости 0 <= r <= 1/2 и явной диагностикой недостаточности точечного условия u N == u 0 по сравнению с полной периодичностью gperiodic N.
+> _Caveat:_ Все результаты относятся к фиксированной конечной сетке из N узлов при конечных номерах шага n; сходимость к среднему при n -> inf и непрерывный предел при измельчении сетки не рассматриваются.
+
+---
+
+## #2082 - `src/process/ProcessL1Integrable.v` - score 3 (new-framing)
+
+**Partition-Free L1 Integrable Processes over Q and Alignment Diagnostics**
+
+- **Topic.** Evaluates step lists pointwise on Q, proves convergence of their Riemann processes to the step integral, derives partition-independent monotonicity and well-definedness of step integrals, and builds L1On [a,b] as L1-Cauchy processes of step functions with Cauchy integrals, equivalence, summable step series, and an infinite staircase inequivalent to all its finite stages. In Section 10, proves that the earlier L1Space.L1Process model requires a common-partition invariant and refutes unaligned Cauchyness and transitivity via explicit counterexamples.
+- **Role.** Provides the partition-independent L1 process foundation over [a,b] bridging StepIntegral, RiemannIntegration, ProcessMeasureIntervals, and ProcessLebesgue while auditing and repairing L1Space.v.
+- **Counts.** Qed 83 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Qminmax, List, Lqa, Lia, ZArith; ToS: analysis.StepIntegral, analysis.L1Space, MeanValueTheorem, RiemannIntegration; ToS: process.ProcessCore, process.ProcessIntegral, process.ProcessSimple, process.ProcessLebesgue; ToS: process.ProcessRationalsNull, process.ProcessNullCovers, process.ProcessMeasureIntervals
+- **E/R/R.** _Elements:_ Rational steps, finite lists SI.StepFun, pointwise rational evaluations step_eval f x, and stage sequences on_seq F n of step lists inside [a, b]. _Roles:_ step_eval interprets a list as a point function; l1_close witnesses partition-free L1-distance below eps; L1On a b represents integrable functions; l1_on_equiv captures L1 a.e. equality. _Rules:_ Riemann sums approximate step integrals within total_abs * grid_step, transferring pointwise inequalities to integrals; \|I(h)\| <= \|\|h\|\| makes on_integral Cauchy and l1_on_equiv-invariant. _P4:_ An integrable function is a stagewise rational process of finite step lists whose L1-closeness is witnessed by an explicit finite difference list, avoiding completed quotient spaces or partition suprema.
+- **Classical counterpart.** Bishop-Cheng constructive L1([a,b]) completion of step functions via Cauchy sequences in L1-seminorm (avoiding measure-theoretic sigma-algebras and suprema over partitions); here realized purely over Q with finite witness lists for L1-closeness, while exposing soundness bugs in an earlier positional-difference L1Process model.
+- **Tags.** process, l1-integrable, step-functions, partition-independence, bishop-cheng, specification-audit, 0-axioms
+- **Notes.** Фактический счёт: 83 Qed + 4 Defined (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 109 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (109):**
+
+| name | kind | role |
+|---|---|---|
+| `step_eval` | Fixpoint | вычисление значения списка ступенек в рациональной точке x как суммы вкладов с индикаторами отрезков |
+| `total_abs` | Fixpoint | сумма модулей высот всех ступенек конечного списка SI.StepFun |
+| `total_abs_nonneg` | Lemma | неотрицательность суммы модулей высот total_abs f для любого списка ступенек |
+| `inside` | Definition | предикат вложенности всех сегментов списка ступенек f в основной отрезок [a, b] |
+| `inside_nil` | Lemma | выполнимость условия вложенности inside a b для пустого списка ступенек |
+| `step_eval_single_inside` | Lemma | равенство значения одноэлементного списка [s] высоте ступеньки внутри её отрезка |
+| `step_eval_single_outside` | Lemma | обращение в нуль значения одноэлементного списка [s] вне отрезка ступеньки |
+| `step_eval_app` | Lemma | поточечная аддитивность вычисления step_eval при конкатенации списков ступенек |
+| `step_eval_scale` | Lemma | поточечная однородность step_eval при умножении высот ступенек на скаляр c |
+| `inside_app` | Lemma | сохранение вложенности в [a, b] при конкатенации двух списков ступенек |
+| `inside_scale` | Lemma | сохранение вложенности в [a, b] при масштабировании списка ступенек |
+| `inside_weaken` | Lemma | монотонность предиката inside при расширении объемлющего отрезка [a, b] до [a', b'] |
+| `inside_exists` | Lemma | существование невырожденного отрезка [a, b] с a < b, содержащего любой конечный список ступенек |
+| `indicator_riemann_close` | Lemma | оценка уклонения римановой суммы индикатора [c, d] от длины d - c одним шагом сетки |
+| `riemann_sum_zero` | Lemma | равенство нулю частичной римановой суммы тождественно нулевой функции |
+| `step_eval_riemann_close` | Lemma | количественная оценка разности риманова процесса step_eval f и ступенчатого интеграла через total_abs f и шаг сетки |
+| `step_riemann_equiv` | Theorem | эквивалентность риманова процесса функции step_eval f стационарному процессу её ступенчатого интеграла |
+| `step_riemann_cauchy` | Corollary | фундаментальность риманова процесса ступенчатой функции step_eval f на отрезке [a, b] при a < b |
+| `lebesgue_step_equiv` | Corollary | эквивалентность процесса PL.lebesgue_process от step_eval f константному процессу ступенчатого интеграла |
+| `step_fun_integral_scale` | Lemma | однородность ступенчатого интеграла SI.step_fun_integral при умножении на рациональный скаляр |
+| `step_integral_monotone_inside` | Lemma | монотонность ступенчатого интеграла относительно поточечного неравенства step_eval внутри [a, b] |
+| `step_integral_monotone` | Theorem | независимая от разбиения монотонность ступенчатого интеграла при поточечном неравенстве функций на Q |
+| `step_integral_depends_on_function` | Theorem | независимость ступенчатого интеграла от способа записи при поточечном совпадении step_eval |
+| `step_fun_integral_nonneg` | Corollary | неотрицательность ступенчатого интеграла функции с поточечно неотрицательным step_eval |
+| `le_0_2` | Lemma | вспомогательное рациональное неравенство 0 <= 2 для построения тестовой ступеньки |
+| `le_0_0` | Lemma | вспомогательное рациональное неравенство 0 <= 0 для построения вырожденной ступеньки |
+| `step_values_do_not_compare_integrals` | Example | контрпример немонотонности интеграла ступеньки по одной лишь высоте при разных отрезках носителя |
+| `SI_norm_cons` | Lemma | рекуррентное раскрытие L1-нормы непустого списка ступенек s :: r |
+| `SI_norm_nil` | Lemma | равенство нулю L1-нормы пустого списка ступенек |
+| `SI_norm_app` | Lemma | аддитивность списочной нормы SI.step_fun_norm относительно конкатенации списков |
+| `SI_norm_scale_opp` | Lemma | инвариантность списочной нормы SI.step_fun_norm при умножении высот на -1 |
+| `integral_abs_le_norm` | Lemma | оценка модуля ступенчатого интеграла списочной L1-нормой SI.step_fun_norm |
+| `l1_close` | Definition | не зависящая от разбиения eps-близость в L1 через существование списка-свидетеля разности с нормой меньше eps |
+| `l1_close_integral` | Theorem | оценка модуля разности ступенчатых интегралов величиной eps при L1-близости l1_close a b f g eps |
+| `l1_close_refl` | Lemma | рефлексивность отношения l1_close при любом положительном пороге 0 < eps |
+| `l1_close_sym` | Lemma | симметричность отношения L1-близости l1_close |
+| `l1_close_trans` | Lemma | аддитивное неравенство треугольника для l1_close с суммированием порогов e1 + e2 |
+| `l1_close_le` | Lemma | монотонность отношения l1_close по верхнему порогу погрешности |
+| `l1_close_same_function` | Lemma | L1-близость с произвольным eps > 0 двух списков, задающих одну и ту же поточечную функцию |
+| `L1On` | Record | запись интегрируемой по L1 функции на [a, b] как фундаментального в смысле l1_close процесса ступенчатых списков |
+| `on_integral` | Definition | интеграл элемента L1On a b, определённый как вещественный процесс интегралов его этапов |
+| `l1_on_integral_is_Cauchy` | Theorem | фундаментальность вещественного процесса интегралов on_integral F для любой F : L1On a b при a < b |
+| `l1_on_equiv` | Definition | отношение L1-эквивалентности процессов из L1On a b через стремление l1_close-расстояния этапов к нулю |
+| `l1_on_equiv_equivalence` | Theorem | рефлексивность, симметричность и транзитивность отношения l1_on_equiv на L1On a b |
+| `l1_on_equiv_integral` | Theorem | эквивалентность интегральных процессов on_integral для l1_on_equiv-эквивалентных функций при a < b |
+| `step_to_l1_on` | Definition | каноническое вложение списка ступенек с носителем в [a, b] в L1On a b стационарным процессом |
+| `step_to_l1_on_integral` | Lemma | совпадение каждого этапа интеграла вложенной ступенчатой функции с SI.step_fun_integral f |
+| `step_to_l1_on_ext` | Lemma | l1_on_equiv-эквивалентность вложений двух списков ступенек с одинаковым поточечным значением |
+| `lebesgue_step_agrees` | Theorem | эквивалентность процесса PL.lebesgue_process и L1-интеграла вложенной ступенчатой функции |
+| `const_step` | Definition | одноэлементный список ступенек, задающий константу v на отрезке [0, 1] |
+| `inside_const_step` | Lemma | вложенность ступеньки const_step v в отрезок [0, 1] |
+| `norm_const_step` | Lemma | равенство списочной нормы const_step v модулю Qabs v |
+| `step_eval_const_step` | Lemma | поточечное выражение step_eval (const_step v) x через v * indicator 0 1 x |
+| `half_pow_small` | Lemma | сходимость двоичных степеней (1/2)^n к нулю при росте показателя n |
+| `shrinking` | Definition | нестационарный элемент L1On 0 1 с этапами-константами (1/2)^n на [0, 1] |
+| `zero_on` | Definition | нулевой элемент пространства L1On a b, заданный пустым списком ступенек |
+| `shrinking_equiv_zero` | Example | L1-эквивалентность нестационарного процесса shrinking и стационарного нуля zero_on 0 1 |
+| `one_not_equiv_zero` | Example | нетривиальность l1_on_equiv, отделяющая единичную константу на [0, 1] от нуля |
+| `inside_point` | Lemma | вложенность вырожденной одноточечной ступеньки в узле c в отрезок [a, b] |
+| `point_differs_but_equivalent` | Example | эквивалентность нулю ступеньки на вырожденном отрезке [c, c] при ненулевом значении в точке c |
+| `prefix` | Fixpoint | частичная сумма первых n элементов последовательности ступенек в виде списка SI.StepFun |
+| `tail` | Fixpoint | отрезок хвоста из d ступенек последовательности s, начиная с индекса n |
+| `prefix_split` | Lemma | разложение префикса длины n + d в конкатенацию префикса длины n и хвоста tail s n d |
+| `inside_prefix` | Lemma | вложенность любого конечного префикса последовательности ступенек в [a, b] |
+| `inside_tail` | Lemma | вложенность любого конечного хвоста tail s n d последовательности ступенек в [a, b] |
+| `summable` | Definition | условие суммируемости норм ряда ступенек через малость нормы конечных хвостов tail s n d |
+| `series_l1` | Definition | построение элемента L1On a b по ряду ступенек в [a, b] с суммируемыми нормами |
+| `prefix_integral_S` | Lemma | рекуррентная формула интеграла частичной суммы prefix s (S n) при добавлении очередной ступеньки |
+| `stair_step` | Definition | ступенька бесконечной лестницы высоты (1/2)^k на отрезке [0, (1/2)^k] |
+| `stair_inside` | Lemma | принадлежность носителя каждой ступеньки stair_step k отрезку [0, 1] |
+| `stair_step_norm` | Lemma | равенство нормы одной ступеньки stair_step k величине (1/2)^k * (1/2)^k |
+| `stair_tail_bound` | Lemma | геометрическая оценка сверху нормы хвоста лестницы через 2 * (1/2)^n - 2 * (1/2)^(n+d) |
+| `stair_summable` | Lemma | доказательство суммируемости норм последовательности ступенек stair_step |
+| `staircase` | Definition | интегрируемая функция-лестница в L1On 0 1 из бесконечно многих ступенек, сгущающихся к нулю |
+| `staircase_integral` | Lemma | совпадение n-го этапа интеграла staircase с интегралом конечного префикса prefix stair_step n |
+| `stair_integral_S` | Lemma | шаг приращения интеграла префикса лестницы на положительную величину (1/2)^n * (1/2)^n |
+| `stair_integral_mono` | Lemma | монотонное неубывание интегралов частичных сумм лестницы с ростом числа ступенек |
+| `staircase_beyond_every_stage` | Example | неэквивалентность процесса staircase в L1On 0 1 ни одному из его собственных конечных этапов |
+| `SI_aligned` | Definition | согласованность двух списков SI.StepFun на общем разбиении с попарно равными концами сегментов |
+| `indicator_wd` | Lemma | морфизм индикатора отрезка относительно рационального равенства концов сегмента |
+| `step_eval_diff_aligned` | Lemma | совпадение step_eval позиционной разности SI.step_fun_diff с разностью функций на общем разбиении |
+| `inside_diff` | Lemma | сохранение вложенности в [a, b] для позиционной разности SI.step_fun_diff f g по первому аргументу |
+| `aligned_close` | Lemma | сведение l1_close на согласованном разбиении к малости нормы позиционной разности SI.step_fun_diff |
+| `to_l1_step` | Definition | конвертация записи одной ступеньки из представления StepIntegral.Step в L1Space.Step |
+| `to_l1` | Definition | покомпонентный перевод списка ступенек SI.StepFun в тип L1.StepFun |
+| `to_l1_integral` | Lemma | точное сохранение ступенчатого интеграла при переводе to_l1 |
+| `lebesgue_step_agrees_l1space` | Corollary | согласованность PL.lebesgue_process с интегральным приближением вложения L1.step_to_l1 |
+| `L1_aligned` | Definition | согласованность двух списков L1.StepFun по концам сегментов в одинаковом порядке |
+| `L1_diff_norm_cons` | Lemma | рекуррентное раскрытие нормы позиционной разности для непустых списков L1.StepFun |
+| `L1_integral_diff_le_norm` | Lemma | оценка модуля разности интегралов нормой позиционной разности при согласованности L1_aligned |
+| `l1_aligned` | Definition | условие записи всех этапов процесса L1.L1Process на одном общем разбиении |
+| `l1_integral_cauchy_aligned` | Theorem | фундаментальность интегрального процесса L1.l1_integral_approx f при условии общего разбиения l1_aligned f |
+| `L1_aligned_refl` | Lemma | рефлексивность отношения согласованности разбиений L1_aligned |
+| `L1_aligned_sym` | Lemma | симметричность отношения согласованности разбиений L1_aligned |
+| `L1_aligned_trans` | Lemma | транзитивность отношения согласованности разбиений L1_aligned |
+| `L1_diff_norm_sym` | Lemma | симметричность нормы позиционной разности L1.step_fun_diff на согласованных списках |
+| `L1_diff_norm_triangle` | Lemma | неравенство треугольника для нормы позиционной разности на попарно согласованных списках L1.StepFun |
+| `aligned_pair` | Definition | поэтапная согласованность разбиений пары процессов L1.L1Process |
+| `l1_equiv_al` | Definition | усиленное отношение эквивалентности L1.L1Process, объединяющее L1.l1_equiv с поэтапной согласованностью aligned_pair |
+| `l1_equiv_al_equivalence` | Theorem | доказательство того, что l1_equiv_al образует отношение эквивалентности на L1.L1Process |
+| `l1_equiv_al_integral` | Theorem | эквивалентность интегральных процессов L1.l1_integral_approx для l1_equiv_al-эквивалентных процессов |
+| `nat_Q_nonneg` | Lemma | неотрицательность рационального вложения натурального числа inject_Z (Z.of_nat n) |
+| `wide_seq` | Definition | расширяющаяся последовательность единичных ступенек на отрезках [0, n] |
+| `wide_seq_diff_norm` | Lemma | зануление нормы позиционной разности L1.step_fun_diff между любыми этапами wide_seq |
+| `wide` | Definition | корректный объект L1.L1Process с этапами wide_seq, демонстрирующий дефект несогласованной разности |
+| `wide_integral` | Lemma | равенство n-го интегрального приближения процесса wide числу n |
+| `l1_process_integral_unbounded` | Example | контрпример неограниченного и нефундаментального интеграла у корректного L1.L1Process без общего разбиения |
+| `L1_diff_nil_r` | Lemma | тождественное зануление позиционной разности L1.step_fun_diff f [] с пустым списком справа |
+| `l1_equiv_not_transitive` | Example | опровержение транзитивности отношения L1.l1_equiv из L1Space.v без посылки общего разбиения |
+
+**Key lemmas (deep):**
+
+- **`step_integral_monotone`** - Для любых двух конечных списков ступенек f, g : SI.StepFun без всяких предположений о согласованности разбиений или дизъюнктности сегментов доказывает из поточечного неравенства forall x : Q, step_eval f x <= step_eval g x неравенство интегралов SI.step_fun_integral f <= SI.step_fun_integral g путём предельного перехода по римановым суммам на общем объемлющем отрезке. _(step-integral, partition-independence, riemann-bridge, 0-axioms)_
+- **`l1_close_integral`** - При a < b, вложенности inside a b f и inside a b g и наличии свидетеля близости l1_close a b f g eps (списка h в [a, b] с поточечным равенством step_eval h x == step_eval f x - step_eval g x и SI.step_fun_norm h < eps) устанавливает строгую оценку Qabs (SI.step_fun_integral f - SI.step_fun_integral g) < eps независимо от разбиений f и g. _(l1-space, integral-bound, partition-independence, 0-axioms)_
+- **`l1_on_integral_is_Cauchy`** - Для любого невырожденного отрезка a < b и любой интегрируемой функции F : L1On a b (процесса списков ступенек в [a, b], фундаментального относительно l1_close) доказывает фундаментальность вещественного процесса этапов интеграла is_Cauchy (on_integral F). _(l1-space, cauchy-process, integration, 0-axioms)_
+- **`staircase_beyond_every_stage`** - Для построенного по суммируемому ряду ступенек [0, (1/2)^k] высоты (1/2)^k элемента staircase : L1On 0 1 доказывает forall n, ~ l1_on_equiv staircase (step_to_l1_on 0 1 (prefix stair_step n) ...), используя строгий прирост интеграла (1/2)^n * (1/2)^n на следующем шаге и монотонность хвоста. _(infinite-series, l1-completion, non-stationary, 0-axioms)_
+- **`l1_equiv_not_transitive`** - Строит три явно заданных объекта f, g, h : L1.L1Process (единичная ступенька на [0, 1], пустой список [] и нулевая ступенька на [0, 1]), для которых выполнены L1.l1_equiv f g и L1.l1_equiv g h, но ~ L1.l1_equiv f h, вскрывая дефект усечения L1.step_fun_diff f [] = [] в модуле analysis/L1Space.v без условия общего разбиения. _(counterexample, specification-audit, l1-space, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Конструктивное построение над Q не зависящего от разбиений пространства L1On [a, b] с выводом корректности ступенчатого интеграла через скорость сходимости римановых сумм индикаторов, дополненное формальным аудитом модуля L1Space.v (контрпримеры к фундаментальности интеграла и транзитивности l1_equiv без общего разбиения и их исправление через aligned_pair).
+> _Caveat:_ Фактор-пространство по l1_on_equiv и полнота Рисса—Фишера для самого L1On не строятся (тип хранит представителей); лемма lebesgue_step_agrees опирается на то, что ProcessLebesgue.lebesgue_process по определению совпадает с riemann_process, а для staircase доказана неэквивалентность всем её собственным префиксам, но не произвольной ступенчатой функции.
+
+---
+
+## #2083 - `src/process/ProcessL2Orthonormal.v` - score 2 (methods)
+
+**Satisfiable Orthonormal Systems, Lagrange Identity, and Finite-N L2 Process Limits**
+
+- **Topic.** Proves that orthonormality for all natural indices on N coordinates is unsatisfiable (on_all_indices_unsat), then re-establishes the general residual identity, Bessel's inequality, best approximation, and Parseval's completeness criterion under a satisfiable K <= K0 bound, instantiated on the standard basis and a 2D Pythagorean rotation (3/5, 4/5). Also proves Lagrange's sum-of-squares identity for Cauchy-Schwarz, polarization, L1-vs-L2 norm bounds, and upgrades fixed-N Riesz-Fischer limits to ProcessCore Cauchy processes.
+- **Role.** Repairs the vacuous premise of ProcessL2BesselGeneral.v and ProcessL2Parseval.v, and bridges ProcessL2RieszFischer.v with the standard is_Cauchy predicate of ProcessCore.v.
+- **Counts.** Qed 36 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, List; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessFubiniGeneral, process.ProcessCompactSpectral; ToS: process.ProcessL2CauchySchwarz, process.ProcessL2Triangle, process.ProcessL2Bessel, process.ProcessL2BesselGeneral; ToS: process.ProcessL2Parseval, process.ProcessL2RieszFischer, process.ProcessDCT
+- **E/R/R.** _Elements:_ Vectors nat -> Q read on coordinates 0..N-1, finite sums q_sum, Fourier coefficients seq_inner (e k) f N, and vector sequences F : nat -> nat -> Q. _Roles:_ seq_inner provides rational Euclidean pairing; Hon bounds orthonormality to K0 <= N directions; l2_limit F i and dist_to_limit F N n act as coordinate and squared-distance processes. _Rules:_ Orthogonality yields exact quadratic residual splitting, Bessel, best approximation, and Parseval iff coordinate recovery; Lagrange's identity expresses the Cauchy-Schwarz gap as a sum of squares. _P4:_ All inner products and expansions use finite truncations N and K <= K0 without square roots or infinite-dimensional l2 series; limits of Cauchy vector sequences at fixed N are represented coordinatewise as rational processes.
+- **Classical counterpart.** Finite-dimensional Euclidean inner-product geometry (Bessel's inequality, best L2 approximation, Parseval completeness criterion, Lagrange's identity, polarization, and coordinatewise Cauchy completeness of R^N); here formulated over Q without square roots, explicitly refuting an unsatisfiable all-indices orthonormality hypothesis used in earlier L2 modules.
+- **Tags.** process, l2-space, orthonormal-system, bessel-parseval, lagrange-identity, specification-audit, 0-axioms
+- **Notes.** Фактический счёт: 36 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 39 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 06, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (39):**
+
+| name | kind | role |
+|---|---|---|
+| `delta` | Definition | вектор стандартного базиса с единицей на координате m и нулями на остальных индексах |
+| `q_sum_zero_bounded` | Lemma | равенство нулю конечной суммы q_sum g N при обращении слагаемых в нуль для всех i < N |
+| `q_sum_le_bounded` | Lemma | монотонность конечной суммы q_sum при поточечном неравенстве на индексах i < N |
+| `seq_inner_delta` | Lemma | выделение m-й координаты вектора a скалярным произведением с delta m при m < N |
+| `seq_inner_scale_r` | Lemma | линейность конечномерного скалярного произведения seq_inner по скалярному множителю во втором аргументе |
+| `seq_inner_self_zero_of_coords` | Lemma | обращение в нуль квадрата нормы seq_inner g g N при занулении первых N координат |
+| `on_all_indices_unsat` | Theorem | невыполнимость условия ортонормированности на N координатах сразу для всех натуральных индексов i, j |
+| `std_basis_fails_all_indices` | Lemma | зануление скалярного квадрата вектора delta N на первых N координатах |
+| `q_sum_neg_sq` | Lemma | алгебраическое упрощение суммы c_k^2 - 2 c_k^2 к минус сумме квадратов коэффициентов |
+| `proj_ortho_b` | Lemma | ортогональность K-го вектора ортонормированной системы линейным комбинациям первых K векторов при K < K0 |
+| `gen_resid` | Lemma | тождество квадрата нормы невязки для произвольных коэффициентов разложения по K <= K0 ортонормированным векторам |
+| `resid_norm_b` | Lemma | формула Пифагора для квадрата нормы невязки ортогональной проекции при K <= K0 |
+| `bessel_b` | Theorem | неравенство Бесселя для первых K <= K0 векторов конечной ортонормированной системы на N координатах |
+| `best_approx_b` | Theorem | минимизация квадрата нормы невязки коэффициентами Фурье среди всех линейных комбинаций длины K <= K0 |
+| `energy_split_b` | Lemma | разложение квадрата нормы вектора в сумму энергии проекции и квадрата нормы остатка при K <= K0 |
+| `parseval_iff_resid_zero_b` | Lemma | эквивалентность равенства Парсеваля обращению в нуль квадрата нормы невязки при K <= K0 |
+| `parseval_iff_complete_b` | Theorem | конечномерный критерий полноты Парсеваля как точного покоординатного восстановления вектора на m < N |
+| `std_basis_on` | Lemma | выполнимость ограниченного условия ортонормированности для стандартного базиса delta при K0 = N |
+| `bessel_std` | Theorem | специализация неравенства Бесселя на первые K <= N векторов стандартного базиса |
+| `parseval_std_all` | Theorem | тождество Парсеваля на полном стандартном базисе из N векторов для любого f |
+| `rot` | Definition | двумерный рационально повёрнутый ортонормированный базис (3/5, 4/5) и (-4/5, 3/5) пифагоровой тройки |
+| `rot_orthonormal` | Example | проверка ортонормированности двумерного рационального базиса rot на двух координатах |
+| `bessel_rot` | Example | неравенство Бесселя для разложения по базису rot при K <= 2 |
+| `parseval_rot` | Example | тождество Парсеваля на двумерном повёрнутом базисе rot для произвольного вектора |
+| `q_sum_lin3` | Lemma | линейное вынесение констант из конечной суммы трёхчленной квадратичной комбинации |
+| `lagrange_identity` | Theorem | конечномерное тождество Лагранжа, выражающее удвоенный зазор Коши—Буняковского двойной суммой квадратов |
+| `cs_gap_is_sum_of_squares` | Corollary | представление дефекта неравенства Коши—Буняковского половиной двойной суммы квадратов определителей 2x2 |
+| `cauchy_schwarz_via_lagrange` | Corollary | вывод неравенства Коши—Буняковского для конечных сумм напрямую из тождества Лагранжа |
+| `q_sum_ones` | Lemma | равенство суммы N единиц рациональному образу натурального числа N |
+| `l1_sq_le_N_l2_sq` | Theorem | конечномерная оценка квадрата L1-нормы через N-кратный квадрат L2-нормы по неравенству Коши—Буняковского |
+| `l2_polarization` | Theorem | поляризационное тождество, восстанавливающее взвешенное скалярное произведение l2_inner по квадратам норм |
+| `resid_ortho_one` | Theorem | ортогональность остатка f - <e, f> e единичному направлению e |
+| `best_approx_one` | Theorem | свойство наилучшего приближения вдоль одного нормированного вектора e |
+| `sq_cauchy_is_Cauchy` | Lemma | переход от квадратичной формы условия Коши (x_m - x_n)^2 <= eps к стандартному предикату is_Cauchy |
+| `l2_limit_coord_is_Cauchy` | Theorem | фундаментальность каждого координатного процесса l2_limit F i при i < N для L2CauchySq F N |
+| `q_sum_split3` | Lemma | трёхчленное алгебраическое разложение суммы квадратов разностей (x_i - z_i)^2 через промежуточный вектор y |
+| `dist_to_limit` | Definition | процесс квадрата L2-расстояния на N координатах от фиксированного члена F n до s-го этапа предела |
+| `dist_to_limit_sq_cauchy` | Lemma | квадратичная фундаментальность процесса расстояний dist_to_limit F N n по индексу этапа s |
+| `riesz_fischer_process_form` | Theorem | процессная форма конечномерной полноты на N координатах с фундаментальностью координат, расстояний и сходимостью к нулю |
+
+**Key lemmas (deep):**
+
+- **`on_all_indices_unsat`** - Для любого семейства векторов e : nat -> nat -> Q и любой размерности N : nat опровергает неограниченную посылку forall i j, seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0) из модулей ProcessL2BesselGeneral и ProcessL2Parseval, применяя неравенство Бесселя к S N векторам на базисе delta m и меняя порядок суммирования через q_sum_swap (получая S N <= N). _(specification-audit, vacuous-premise, pigeonhole-dimension, 0-axioms)_
+- **`best_approx_b`** - При выполнимом условии ортонормированности первых K0 векторов на N координатах (forall i j, i < K0 -> j < K0 -> ...) доказывает для любых коэффициентов a : nat -> Q и любого K <= K0 минимальность квадрата нормы невязки проекции Фурье по сравнению с любой линейной комбинацией q_sum (fun k => a k * e k m) K. _(best-approximation, orthonormal-system, l2-geometry, 0-axioms)_
+- **`parseval_iff_complete_b`** - При ортонормированности первых K0 векторов на N координатах и условии (K <= K0)%nat устанавливает эквивалентность равенства Парсеваля q_sum (fun k => <e_k, f>^2) K == <f, f>_N покоординатному восстановлению forall m < N, q_sum (fun k => <e_k, f> * e k m) K == f m. _(parseval, completeness-criterion, finite-dimensional, 0-axioms)_
+- **`lagrange_identity`** - Для любых последовательностей a, b : nat -> Q и размерности N : nat доказывает точное алгебраическое тождество Лагранжа Sum_{j<N} Sum_{i<N} (a_i b_j - a_j b_i)^2 == 2 * (\|\|a\|\|_N^2 * \|\|b\|\|_N^2 - <a, b>_N^2), из которого неравенство Коши—Буняковского следует как неотрицательность суммы квадратов. _(lagrange-identity, cauchy-schwarz, sum-of-squares, 0-axioms)_
+- **`riesz_fischer_process_form`** - Для последовательности векторов F : nat -> nat -> Q, удовлетворяющей квадратичному условию Коши L2CauchySq F N на фиксированном числе координат N, доказывает три свойства: фундаментальность is_Cauchy каждого координатного процесса l2_limit F i (i < N), фундаментальность is_Cauchy процесса квадратов расстояний dist_to_limit F N n при каждом n и сходимость dist_to_limit F N n s к нулю при больших n и s. _(riesz-fischer, cauchy-process, finite-truncation, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Формальное доказательство невыполнимости посылки ортонормированности по всем индексам (on_all_indices_unsat) из предшествующих L2-файлов, корректная переформулировка теории Бесселя—Парсеваля при K <= K0 с нетривиальным рациональным базисом вращения (3/5, 4/5), тождество Лагранжа и доведение конечномерного предела L2CauchySq до стандартных процессов Коши.
+> _Caveat:_ Все суммы и теорема riesz_fischer_process_form работают при фиксированной конечной размерности N (полнота Q^N в терминах процессов без квадратных корней, а не бесконечномерного l2); ортогонализация Грама—Шмидта не строится из-за отсутствия точных квадратных корней в Q.
+
+---
+
+## #2084 - `src/process/ProcessLadderRational.v` - score 3 (new-framing)
+
+**Rational Two-Weight Oscillator Ladder, Factorial Adjointness, and Truncation Defect**
+
+- **Topic.** Proves that the single-weight premise s(n)^2 = n of ProcessHarmonicLadder.v is unsatisfiable over Q, and replaces it with a two-weight rational ladder al(n)*be(n) = n satisfying [a, a+] = 1, a+a + 1/2 = H, weighted mutual adjointness, and K-level truncations whose commutator is 1 below level K-1 and -(K-1) at the top. Instantiates the unconditional realization al(n)=n, be(n)=1 with factorial weights n! and shows that every realization has unbounded squared weights.
+- **Role.** Remedies the vacuous rational-root assumption of ProcessHarmonicLadder.v and provides an axiom-free rational Fock-ladder and finite-truncation algebra.
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, PeanoNat; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessL2CauchySchwarz, process.ProcessHarmonicLadder, analysis.Sqrt2Irrational
+- **E/R/R.** _Elements:_ Rational Fock-state sequences psi : nat -> Q, weight pairs al, be : nat -> Q, factorial weights fq(n) = n!, and K-level truncations _Roles:_ gann al as lowering operator, gcre be as raising operator, trunc/tann/tcre as K-level truncated operators, and w as adjointness weight _Rules:_ Product law al(n)*be(n) = n yields a+a = N, [a, a+] = 1, (a+a + 1/2) = H, weighted adjointness under w(n+1)be(n+1) = w(n)al(n+1), and top-level commutator defect -(K-1) _P4:_ Square roots sqrt(n) and completed Fock space are avoided: rational dual weights realize the algebra on unnormalized states (<n\|n> = n!), while K-truncations push the commutator defect to the moving boundary
+- **Classical counterpart.** Quantum harmonic oscillator ladder operators a, a+ with sqrt(n) weights on completed Fock space l^2(N); here replaced over Q by dual rational weights al(n)*be(n)=n, factorial-weighted pairing, and K-level truncations
+- **Tags.** process, quantum-mechanics, harmonic-oscillator, ladder-operators, fock-space, truncation, 0-axioms
+- **Notes.** Фактический счёт: 24 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Явно закрывает методологический пробел секции Ladder в ProcessHarmonicLadder.v: лемма ladder_premise_unsatisfiable доказывает пустоту посылки s(n)^2 = n над Q и заменяет её безусловной двухвесовой реализацией al1(n)=n, be1(n)=1. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `ladder_premise_unsatisfiable` | Lemma | противоречивость гипотезы s(n)^2 = n для рациональной последовательности s (через иррациональность корня из 2 при n = 2) |
+| `gann` | Definition | обобщённый оператор уничтожения с рациональным весом al: (a psi)(n) = al(n+1) * psi(n+1) |
+| `gcre` | Definition | обобщённый оператор рождения с рациональным весом be: 0 в нуле и be(n) * psi(n-1) при n > 0 |
+| `gcre_gann_eq_num` | Lemma | покоординатное равенство композиции a+ a оператору числа частиц при al(n) * be(n) = n |
+| `gann_gcre_eq` | Lemma | покоординатное равенство композиции a a+ умножению на (n + 1) при al(n) * be(n) = n |
+| `gcommutator_canonical` | Theorem | каноническое коммутационное соотношение [a, a+] = 1 на всех рациональных последовательностях при al(n) * be(n) = n |
+| `gham_from_ladder` | Theorem | представление гамильтониана осциллятора H через лестничные операторы в виде a+ a + 1/2 |
+| `gham_ladder_eigen` | Corollary | собственное значение n + 1/2 оператора a+ a + 1/2 на базисном состоянии \|n> |
+| `gann_ket_S` | Lemma | действие обобщённого оператора уничтожения на возбуждённое базисное состояние \|n+1> с множителем al(n+1) |
+| `gann_ket_O` | Lemma | зануление вакуумного состояния \|0> обобщённым оператором уничтожения |
+| `gcre_ket` | Lemma | действие обобщённого оператора рождения на базисное состояние \|n> с переходом в be(n+1)\|n+1> |
+| `ladder_adjoint_weighted` | Theorem | взаимная сопряжённость операторов a и a+ в конечных суммах с весом w при условии w(n+1)*be(n+1) = w(n)*al(n+1) |
+| `trunc` | Definition | проектор усечения последовательности рациональных амплитуд до первых K уровней |
+| `tann` | Definition | усечённый до первых K уровней оператор уничтожения trunc K (gann (trunc K psi)) |
+| `tcre` | Definition | усечённый до первых K уровней оператор рождения trunc K (gcre (trunc K psi)) |
+| `trunc_in` | Lemma | сохранение координаты psi(n) при усечении до K уровней для индекса n < K |
+| `trunc_out` | Lemma | зануление координаты при усечении до K уровней для индекса n >= K |
+| `tcre_tann_eq` | Lemma | совпадение усечённой композиции tcre K (tann K psi) с умножением на n ниже порога K |
+| `truncated_commutator_below_top` | Theorem | равенство единице коммутатора усечённых операторов на всех уровнях строго ниже верхнего (S n < K) |
+| `truncated_commutator_top` | Theorem | формула граничного дефекта коммутатора усечённой лестницы на верхнем уровне k = K - 1, равного -k * psi(k) |
+| `al1` | Definition | канонический рациональный вес понижения al1(n) = n без квадратных корней |
+| `be1` | Definition | канонический единичный вес повышения be1(n) = 1 |
+| `al1_be1` | Lemma | тождество произведения канонических весов al1(n) * be1(n) = n |
+| `commutator_canonical_rational` | Theorem | безусловное каноническое коммутационное соотношение [a, a+] = 1 для рациональной реализации al1(n)=n, be1(n)=1 |
+| `number_operator_rational` | Theorem | безусловное представление оператора числа частиц через gcre be1 (gann al1 psi) |
+| `ham_rational_eigen` | Theorem | собственное уравнение гамильтониана с энергией n + 1/2 в безусловной рациональной реализации лестницы |
+| `fq` | Definition | факториальный рациональный вес fq(n) = n! для ненормированного базиса чисел заполнения |
+| `fq_succ` | Lemma | рекуррентное соотношение согласования факториального веса fq(n+1) * be1(n+1) = fq(n) * al1(n+1) |
+| `ladder_adjoint_factorial` | Theorem | точное тождество взаимной сопряжённости рациональных операторов a и a+ относительно скалярного спаривания с весами n! |
+| `truncated_rational_below_top` | Theorem | единичный коммутатор усечённой рациональной лестницы al1/be1 на уровнях S n < K |
+| `truncated_rational_top` | Theorem | дефект -k * psi(k) коммутатора усечённой рациональной лестницы al1/be1 на верхнем уровне k |
+| `ladder_weights_unbounded` | Theorem | неограниченность максимума квадратов весов al(n)^2 и be(n)^2 для любой лестницы с условием al(n) * be(n) = n |
+
+**Key lemmas (deep):**
+
+- **`ladder_premise_unsatisfiable`** - Доказывает, что не существует рациональной последовательности s : nat -> Q с условием forall n, s n * s n == inject_Z (Z.of_nat n), так как при n = 2 значение s(2) нарушает иррациональность корня из двух (Sqrt2Irrational.no_rational_sqrt2). _(no-go, irrationality, harmonic-oscillator, 0-axioms)_
+- **`gcommutator_canonical`** - При гипотезе Hab : forall n, al n * be n == inject_Z (Z.of_nat n) устанавливает точное покоординатное каноническое коммутационное соотношение gann (gcre psi) n - gcre (gann psi) n == psi n для любой последовательности psi : nat -> Q. _(commutator, ladder-operators, rational-algebra, 0-axioms)_
+- **`ladder_adjoint_factorial`** - Без дополнительных гипотез доказывает взаимную сопряжённость рациональных операторов gann al1 (al1 n = n) и gcre be1 (be1 n = 1) в конечных суммах с весами fq n = n!: сумма до K от n! (a psi)_n phi_n равна сумме до K+1 от n! psi_n (a+ phi)_n. _(adjointness, fock-space, factorial-weights, 0-axioms)_
+- **`truncated_commutator_top`** - При условии al n * be n == n вычисляет точный граничный дефект коммутатора усечённых до S k уровней операторов на старшем уровне k: tann (S k) (tcre (S k) psi) k - tcre (S k) (tann (S k) psi) k == - k * psi k, тогда как при S n < K коммутатор равен psi n. _(truncation, commutator-defect, finite-dimensional, 0-axioms)_
+- **`ladder_weights_unbounded`** - Для любых последовательностей al, be : nat -> Q с условием forall n, al n * be n == n и любого порога K : Q конструктивно строит индекс n (через архимедовость Q), при котором выполняется дизъюнкция K < al n * al n или K < be n * be n. _(unbounded-operators, archimedean, constructive-quantifiers, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Конструктивное переосмысление лестничных операторов квантового осциллятора над Q без квадратных корней: диагностика пустоты однокорневой посылки ProcessHarmonicLadder.v, разделение весов al(n)*be(n)=n с факториальной метрикой сопряжённости и точная локализация дефекта коммутатора на границе конечного усечения.
+> _Caveat:_ Нормированные состояния с множителем sqrt(n), операторная норма и пополненное пространство Фока не строятся; в ladder_weights_unbounded доказана конструктивная форма forall K, exists n, (K < al(n)^2 или K < be(n)^2) без классического расщепления дизъюнкции по всему ряду.
+
+---
+
+## #2085 - `src/process/ProcessMeasureIntervals.v` - score 3 (new-framing)
+
+**Interval Measure Process and Separation of Finite vs Process Distinguishability**
+
+- **Topic.** Establishes an O(step) convergence rate and process additivity up to shared endpoints for Riemann-sum interval measure processes, and introduces two set predicates on RealProcess: finite distinguishability (squeezing between inner and outer finite rational chains, Jordan level) and distinguishability (approximation by a finite chain up to an arbitrarily small cover). Using a sweep lower bound on rational covers and a trisection diagonal construction of irrational points, proves that the rationals in [c, d] (c < d) are null and distinguishable, yet not finitely distinguishable.
+- **Role.** Connects grid-based Riemann indicator processes from ProcessMeasureTheory with covering-process null sets from ProcessNullCovers to separate Jordan-level finite chains from Lebesgue-level step approximations.
+- **Counts.** Qed 48 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, List; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessIntegral, process.ProcessSimple, process.ProcessMCT, RiemannIntegration, MeanValueTheorem, Countability_Q, analysis.LebesgueMeasure, process.ProcessMeasureTheory, process.ProcessNullCovers
+- **E/R/R.** _Elements:_ Rational segments [c, d], stage indicator sums measure_process a b c d n, ordered non-overlapping segment chains list (Q * Q), and point-processes RealProcess _Roles:_ measure_process as stage-wise length estimator, finitely_distinguishable and has_content as Jordan-level chain bounds, and distinguishable as step-chain approximation up to a small cover _Rules:_ Stage error is bounded by integral_step a b n; adjacent interval processes add up to a single-point term bounded by one step; chains covering rationals of (c,d) have length >= d-c; trisection diagonalization avoids any rational sequence _P4:_ Interval length is the limit of non-monotone finite grid sums rather than a supremum, and measurability is expressed via finite chains plus stage-wise covers without completed point sets or Choice
+- **Classical counterpart.** Jordan content versus Lebesgue measurability of subsets of R and interval measure d - c; here formulated via non-monotone Riemann indicator processes, finite rational segment chains, and process null covers without completed R or infima
+- **Tags.** process, measure-theory, jordan-content, distinguishable-sets, trisection-diagonal, rationals, 0-axioms
+- **Notes.** Фактический счёт: 48 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 58 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (58):**
+
+| name | kind | role |
+|---|---|---|
+| `ind_cases` | Lemma | разбор трёх случаев положения точки относительно отрезка [c, d] со значениями индикатора 1 или 0 |
+| `ind_sum_nonneg` | Lemma | неотрицательность частичной суммы Римана от индикатора отрезка при неотрицательном шаге h |
+| `ind_sum_upper` | Lemma | верхний инвариант частичной суммы Римана индикатора через min(x_k, d + h) - c |
+| `ind_sum_lower` | Lemma | нижний инвариант частичной суммы Римана индикатора через min(x_k, d) - c - h при a <= c <= d |
+| `measure_process_rate` | Theorem | оценка погрешности процесса меры отрезка [c, d] внутри [a, b] величиной одного шага сетки integral_step a b n |
+| `measure_process_converges` | Theorem | эквивалентность процесса меры отрезка [c, d] константному процессу d - c |
+| `measure_process_Cauchy` | Corollary | фундаментальность (свойство Коши) процесса меры вложенного отрезка [c, d] |
+| `measure_process_not_sup` | Example | численный пример немонотонности и перелёта процесса меры для [1/3, 2/3] в [0, 1] (значения 1/2, 2/3, 1/4 при длине 1/3) |
+| `measure_scaling` | Lemma | масштабирование меры интервала LebesgueMeasure при умножении концов на коэффициент k |
+| `scale_le` | Lemma | сохранение нестрогого неравенства a <= b при умножении слева на неотрицательное k |
+| `measure_scaling_nonneg` | Lemma | масштабирование меры интервала при явной посылке неотрицательности множителя 0 <= k |
+| `measure_shift_general` | Lemma | инвариантность меры интервала относительно параллельного сдвига концов на рациональное t |
+| `measure_chain_sum` | Lemma | телескопическая сумма мер примыкающих интервалов монотонной последовательности точек p_0 <= ... <= p_n |
+| `measure_finite_additive_chain` | Theorem | конечная аддитивность меры вдоль монотонной цепочки примыкающих интервалов от p_0 до p_n |
+| `indicator_split` | Lemma | точечное тождество расщепления индикатора объединения смежных отрезков [c, d] и [d, e] с выделением общей точки d |
+| `measure_process_additive_upto_point` | Theorem | пошаговая аддитивность процесса меры смежных отрезков [c, d] и [d, e] с точностью до вклада граничной точки d |
+| `walk_point_lt` | Lemma | строгая монотонность узлов равномерной сетки walk_point по индексу при положительном шаге |
+| `rs_point_zero_below` | Lemma | равенство нулю суммы Римана одноточечного индикатора indicator d d, когда все узлы лежат строго левее d |
+| `rs_point_le_step` | Lemma | оценка сверху суммы Римана одноточечного индикатора indicator d d величиной одного шага step |
+| `measure_process_point_le_step` | Lemma | оценка вклада вырожденного одноточечного отрезка [d, d] в процесс меры одним шагом сетки |
+| `measure_process_additive_equiv` | Theorem | процессная аддитивность меры: эквивалентность суммы процессов мер [c, d] и [d, e] процессу меры [c, e] |
+| `total_len` | Definition | суммарная длина списка рациональных сегментов (пар концов) |
+| `in_union` | Definition | принадлежность точки-процесса хотя бы одному замкнутому сегменту из конечного списка |
+| `chain` | Fixpoint | рекурсивный предикат упорядоченной неперекрывающейся цепочки рациональных сегментов правее границы lo |
+| `finitely_distinguishable_within` | Definition | зажатость множества процессов между внутренней (на точках Коши) и внешней конечными цепями с зазором длин не более eps |
+| `finitely_distinguishable` | Definition | конечная различимость множества процессов (аналог измеримости по Жордану для любого eps > 0) |
+| `has_content` | Definition | наличие рационального жорданова объёма v, зажатого между длинами внутренней и внешней цепей с любой точностью eps |
+| `has_content_finitely_distinguishable` | Lemma | выводимость конечной различимости множества из наличия у него числового объёма v |
+| `interval_has_content` | Theorem | наличие объёма d - c у замкнутого рационального сегмента [c, d] |
+| `interval_finitely_distinguishable` | Theorem | конечная различимость любого замкнутого рационального сегмента [c, d] при c <= d |
+| `interval_content_is_measure` | Corollary | совпадение жорданова объёма сегмента [c, d] с интервальной мерой LM.measure_interval |
+| `const_in_closed_inv` | Lemma | извлечение двустороннего рационального неравенства lo <= q <= hi из принадлежности константного процесса сегменту [lo, hi] |
+| `chain_total_nonneg` | Lemma | неотрицательность суммарной длины упорядоченной цепи сегментов |
+| `chain_union_lower` | Lemma | оценка снизу lo <= q для любой рациональной точки q, попавшей в объединение цепи с левой границей lo |
+| `chain_cover_lower_bound` | Theorem | правило заметания: цепь сегментов, покрывающая все рациональные точки интервала (c, d), имеет суммарную длину не менее d - c |
+| `stage_w` | Definition | ширина сегмента k-го шага трисекции w * 3^(-k) |
+| `stage_w_S` | Lemma | уменьшение ширины сегмента трисекции в три раза при переходе к следующему шагу |
+| `stage_w_0` | Lemma | совпадение начальной ширины нулевого шага трисекции с исходной шириной w |
+| `stage_w_pos` | Lemma | строгая положительность ширины сегмента трисекции на любом шаге при 0 < w |
+| `diag_left` | Fixpoint | левый конец вложенного сегмента трисекции на шаге m, выбирающего треть в обход рациональной точки e(k) |
+| `diag_step_cases` | Lemma | дизъюнктивный разбор выбора левой или правой трети на шаге k конструкции diag_left в зависимости от положения e(k) |
+| `diag_tail` | Lemma | вложенность отрезков диагональной трисекции на шаге n + d внутрь отрезка шага n |
+| `diag_window` | Lemma | удержание левых концов диагональной трисекции при m >= n внутри одного сегмента шага n |
+| `diag_gap` | Lemma | равномерный отступ левых концов diag_left от точки e(k) минимум на (1/6) * w * 3^(-k) при всех m > k |
+| `stage_w_below` | Lemma | уменьшение ширины шага трисекции w * 3^(-n) ниже любого положительного порога eps |
+| `diagonal_point_avoids` | Theorem | конструктивное построение фундаментального процесса в [p, p + w], не эквивалентного ни одной точке заданной последовательности e : nat -> Q |
+| `segment_has_irrational_point` | Theorem | существование иррациональной точки Коши на любом невырожденном рациональном отрезке [p, q] при p < q |
+| `rational_chain_degenerate` | Lemma | вырожденность (нулевая суммарная длина) любой упорядоченной цепи сегментов, содержащей только рациональные точки Коши |
+| `segment_rational_is_rational` | Lemma | принадлежность рациональной точки сегмента [c, d] классу всех рациональных точек-процессов |
+| `segment_rationals_not_finitely_distinguishable` | Theorem | неразличимость в конечном (жордановом) смысле множества рациональных точек невырожденного отрезка [c, d] |
+| `sym_diff` | Definition | симметрическая разность множества A и объединения конечной цепи сегментов l (с условием Коши на внешнюю часть) |
+| `distinguishable` | Definition | процессная различимость множества A: аппроксимация конечной цепью с точностью до покрытия симметрической разности длины меньше eps |
+| `null_set_distinguishable` | Theorem | различимость любого множества меры нуль за счёт аппроксимации пустой цепью сегментов |
+| `q_sum_zero` | Lemma | равенство нулю конечной суммы разностей 0 - 0 длины N |
+| `segment_distinguishable` | Theorem | процессная различимость замкнутого рационального сегмента [c, d] при c <= d |
+| `segment_rationals_distinguishable` | Theorem | процессная различимость множества рациональных точек отрезка [c, d] как следствие его нулевой меры |
+| `cantor_distinguishable` | Theorem | процессная различимость канторова множества процессов как множества нулевой меры |
+| `rationals_distinguishable_not_finitely` | Theorem | сводная теорема разделения: рациональные точки отрезка [c, d] (c < d) имеют меру нуль и различимы процессно, но не конечно различимы |
+
+**Key lemmas (deep):**
+
+- **`measure_process_rate`** - При условиях a < b и a <= c <= d <= b доказывает равномерную оценку скорости сходимости риманова процесса меры индикатора: \|PMT.measure_process a b c d n - (d - c)\| <= integral_step a b n на каждом шаге n. _(measure-process, convergence-rate, riemann-sum, 0-axioms)_
+- **`measure_process_additive_equiv`** - Для любых a < b и c <= d <= e доказывает эквивалентность процессов (measure_process a b c d + measure_process a b d e) ~~ measure_process a b c e, оценивая повторный учёт общей граничной точки d величиной одного шага сетки. _(additivity, measure-process, boundary-point, 0-axioms)_
+- **`chain_cover_lower_bound`** - Правило заметания (индукцией по списку l): если упорядоченная неперекрывающаяся цепь сегментов chain lo l покрывает все рациональные константные процессы из открытого интервала (c, d), то её суммарная длина total_len l не меньше d - c. _(jordan-content, cover-bound, interval-chains, 0-axioms)_
+- **`diagonal_point_avoids`** - По началу p, ширине w > 0 и любой последовательности рациональных чисел e : nat -> Q явно строит трисекцией фундаментальный процесс y : RealProcess в [p, p + w], отделимый на (1/6)*w*3^(-k) от каждого e(k) и потому не эквивалентный const_process (e k). _(diagonalization, trisection, irrational-points, 0-axioms)_
+- **`rationals_distinguishable_not_finitely`** - При c < d объединяет три свойства множества рациональных точек отрезка segment_rational_point c d: оно имеет меру нуль по покрытиям, различимо процессно (distinguishable), но не конечно различимо (~ finitely_distinguishable), строго отделяя уровень конечных цепей от уровня процессных покрытий. _(jordan-vs-lebesgue, rationals, distinguishable-sets, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Безаксиоматическое построение и строгое разделение двух уровней измеримости множеств точек-процессов над Q — конечно-цепного (жорданова) и процессно-аппроксимационного — на примере рациональных точек отрезка с явной оценкой O(step) немонотонного процесса меры интервала.
+> _Caveat:_ Общая импликация finitely_distinguishable -> distinguishable доказана только для одиночного сегмента (а не произвольной конечной цепи), числовая мера для произвольного distinguishable множества и единственность объёма has_content в общем виде в этом файле не вводятся, а внутренняя цепь и внешняя часть sym_diff тестируются только на точках is_Cauchy.
+
+---
+
+## #2086 - `src/process/ProcessNullCovers.v` - score 2 (methods)
+
+**Measure Zero by Covering Processes, Nullness of Rationals, and Cantor Code Space**
+
+- **Topic.** Defines point-class invariant closed-segment membership proc_in_closed and measure-zero sets via stage-wise rational segment covers whose partial length sums stay below a budget process tending to 0. Proves nullness of sets exhausted by rational enumerations (including Q and Q intersect [c, d]) and constructs the middle-third Cantor set stages and 0/2-digit Cauchy point-processes, proving the Cantor set is simultaneously null and not enumerable by any sequence of digit codes.
+- **Role.** Provides the foundational covering-process notion of null_set, rational cover constructions, and Cantor set representation consumed by ProcessMeasureIntervals.v.
+- **Counts.** Qed 55 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, List, Bool; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessRationalsNull, process.ProcessCantorMeasure, process.ProcessMeasureTheory, Countability_Q
+- **E/R/R.** _Elements:_ Point-processes x : RealProcess, stage-indexed rational segment endpoints lo, hi : nat -> nat -> Q, Cantor stage lists cantor_stage n, and binary digit codes dg : nat -> bool _Roles:_ proc_in_closed as point-class segment membership, covering_process and null_set as stage-wise vanishing covers, in_cantor as stage intersection, and cantor_point as ternary 0/2 point constructor _Rules:_ Geometric budget (1/2)^n * (1/2)^(k+1) covers enumerated rationals within (1/2)^n; trisection produces 2^n segments of width 3^(-n) and total length (2/3)^n; codes splitting at index i stay >= 3^(-(i+1)) apart _P4:_ Covers are explicit stage-by-stage processes with bounded finite partial sums rather than infima over all covers, and Cantor uncountability is proved constructively against code enumerations via negation of digit diagonal
+- **Classical counterpart.** Lebesgue measure-zero sets via countable open covers with infimum 0, nullness of Q, and Cantor's uncountable middle-third null set; here formulated via explicit stage-wise rational segment covers and binary code processes without infima or Choice
+- **Tags.** process, measure-zero, covering-process, cantor-set, rationals, diagonalization, 0-axioms
+- **Notes.** Фактический счёт: 55 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 73 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (73):**
+
+| name | kind | role |
+|---|---|---|
+| `proc_in_closed` | Definition | принадлежность точки-процесса x замкнутому сегменту [lo, hi] через эпсилон-окрестности на хвосте процесса |
+| `proc_in_closed_equiv` | Lemma | инвариантность предиката proc_in_closed относительно эквивалентности процессов ~~ |
+| `proc_in_closed_mono` | Lemma | монотонность принадлежности proc_in_closed при расширении объемлющего сегмента [lo, hi] до [lo', hi'] |
+| `proc_in_closed_const` | Lemma | принадлежность константного процесса const_process q сегменту [lo, hi] при lo <= q <= hi |
+| `covers_at` | Definition | одношаговое покрытие множества A счётным семейством сегментов [lo k, hi k] с оценкой всех частичных сумм длин сверху числом bound |
+| `covering_process` | Definition | покрывающий процесс: наличие одношагового покрытия множества A на каждом этапе n с бюджетом длин mu(n) |
+| `null_set` | Definition | множество меры нуль: существование покрывающего процесса, чей бюджет длин mu эквивалентен нулевому процессу |
+| `tends_to_zero_below` | Lemma | существование этапа n со значением mu(n) < eps для процесса mu, стремящегося к нулю |
+| `null_set_eps` | Theorem | эпсилон-характеризация множества меры нуль через существование покрытия с частичными суммами длин строго меньше eps |
+| `null_set_subset` | Lemma | наследование свойства нулевой меры любым подмножеством множества меры нуль |
+| `covering_measure_nonneg` | Lemma | неотрицательность бюджета длин mu(n) покрывающего процесса на каждом этапе n |
+| `covering_measure_is_null` | Theorem | мост к числовому предикату PMT.is_null_set для бюджета длин покрывающего процесса, стремящегося к нулю |
+| `half_pow_pos` | Lemma | строгая положительность степени одной второй half_pow n при любом натуральном n |
+| `cov_radius` | Definition | полуширина (1/2)^n * (1/2)^(k+2) сегмента вокруг k-й рациональной точки на этапе n |
+| `cov_radius_pos` | Lemma | строгая положительность радиуса покрытия cov_radius n k |
+| `cov_lo` | Definition | левый конец e(k) - cov_radius n k сегмента геометрического покрытия вокруг точки e(k) |
+| `cov_hi` | Definition | правый конец e(k) + cov_radius n k сегмента геометрического покрытия вокруг точки e(k) |
+| `cov_radius_sum` | Lemma | формула конечной геометрической суммы удвоенных радиусов покрытия: (1/2)^n * (1 - (1/2)^N) |
+| `cov_sum` | Lemma | точное значение суммы первых N длин сегментов геометрического покрытия на этапе n |
+| `geometric_budget_lt` | Lemma | строгая оценка (1/2)^n * (1 - (1/2)^N) < (1/2)^n для частичной суммы геометрического бюджета |
+| `cov_sum_lt` | Lemma | строгая ограниченность любой частичной суммы длин сегментов этапа n величиной (1/2)^n |
+| `const_point_in_cov` | Lemma | попадание константного процесса e(k) в свой k-й сегмент геометрического покрытия на этапе n |
+| `countable_covering_process` | Theorem | построение покрывающего процесса с бюджетом (1/2)^n для любого множества, исчерпываемого последовательностью рациональных точек e |
+| `countable_null` | Theorem | нулевая мера любого множества точек-процессов, исчерпываемого счётно-индексированной последовательностью рациональных точек |
+| `point_null` | Corollary | нулевая мера одноточечного класса эквивалентности рационального числа q |
+| `rational_point` | Definition | предикат рациональной точки континуума (процесса, эквивалентного некоторому const_process q) |
+| `segment_rational_point` | Definition | предикат рациональной точки из замкнутого отрезка [c, d] |
+| `rational_point_enumerated` | Lemma | нахождение индекса в глобальной нумерации enum_Q для любой рациональной точки-процесса |
+| `rationals_covering_process` | Theorem | явный покрывающий процесс для всех рациональных точек континуума с бюджетом (1/2)^n |
+| `rationals_null` | Theorem | нулевая мера множества всех рациональных точек континуума |
+| `segment_rationals_null` | Theorem | нулевая мера множества рациональных точек любого отрезка [c, d] |
+| `rationals_open_cover` | Theorem | учебная эпсилон-форма открытого покрытия всех рациональных чисел интервалами вокруг enum_Q k с частичными суммами длин меньше eps |
+| `rationals_cover_measure_is_null` | Corollary | выполнение предиката PMT.is_null_set для геометрического бюджета half_pow покрытия рациональных чисел |
+| `list_lo` | Definition | левый конец k-го сегмента покрытия, построенного по конечному списку левых концов с дополнением нулями |
+| `list_hi` | Definition | правый конец k-го сегмента фиксированной ширины w при k < length l (и пустой вырожденный сегмент при k >= length l) |
+| `list_cover_le` | Lemma | корректность концов list_lo <= list_hi при неотрицательной ширине сегмента w |
+| `list_cover_hit` | Lemma | нахождение индекса k < length l, реализующего сегмент [a, a + w] для любого элемента a из списка l |
+| `list_cover_sum_eq` | Lemma | равенство частичной суммы первых N длин списочного покрытия величине min(N, length l) * w |
+| `list_cover_sum` | Lemma | оценка сверху любой частичной суммы длин списочного покрытия произведением length l * w |
+| `third_pow` | Fixpoint | степень одной трети (1/3)^n как ширина сегмента n-го этапа канторова построения |
+| `third_pow_pos` | Lemma | строгая положительность степени (1/3)^n при всех n |
+| `third_pow_le_half_pow` | Lemma | мажорирование степени (1/3)^n степенью (1/2)^n |
+| `third_pow_below` | Lemma | существование номера n, при котором (1/3)^n становится строго меньше заданного eps > 0 |
+| `split_third` | Definition | разбиение сегмента [a, a + 3w] на пару левых концов крайних третей [a; a + 2w] |
+| `cantor_stage` | Fixpoint | рекурсивный список левых концов 2^n сегментов n-го этапа построения канторова множества |
+| `flat_split_length` | Lemma | удвоение длины списка левых концов при применении операции выделения крайних третей split_third |
+| `cantor_stage_count` | Theorem | равенство числа сегментов n-го этапа канторова построения точной степени 2^n |
+| `cantor_stage_total` | Theorem | совпадение суммарной длины сегментов n-го канторова этапа с процессом (2/3)^n из ProcessCantorMeasure |
+| `in_stage` | Definition | принадлежность точки-процесса x объединению сегментов n-го этапа канторова построения |
+| `in_cantor` | Definition | принадлежность точки-процесса канторову множеству (пересечению всех этапов in_stage n) |
+| `stage_nested` | Lemma | вложенность этапов канторова множества: из принадлежности этапу n + 1 следует принадлежность этапу n |
+| `in_cantor_equiv` | Lemma | инвариантность принадлежности канторову множеству относительно эквивалентности процессов ~~ |
+| `zero_in_stage_list` | Lemma | присутствие нуля в списке левых концов cantor_stage n на каждом этапе n |
+| `zero_in_cantor` | Lemma | непустота канторова множества: принадлежность константного процесса 0 пересечению всех этапов |
+| `half_not_in_cantor` | Lemma | непринадлежность середины отрезка 1/2 канторову множеству (исключение уже на первом этапе) |
+| `cantor_stage_cover` | Theorem | сводная характеристика этапа n канторова множества: 2^n сегментов, суммарная длина (2/3)^n и покрытие всех точек in_cantor |
+| `cantor_covering_process` | Theorem | покрывающий процесс канторова множества с бюджетом длин (2/3)^n |
+| `cantor_null` | Theorem | нулевая мера канторова множества in_cantor |
+| `cantor_cover_measure_is_null` | Corollary | выполнение числового предиката PMT.is_null_set для канторова бюджета длин (2/3)^n |
+| `cantor_approx` | Fixpoint | частичная троичная сумма m цифр 0/2 по булеву коду dg : nat -> bool |
+| `cantor_point` | Definition | точка-процесс канторова множества, заданная бесконечным булевым кодом цифр 0 и 2 |
+| `cantor_approx_in_stage` | Lemma | принадлежность m-го приближения cantor_approx dg m списку левых концов cantor_stage m |
+| `cantor_approx_tail` | Lemma | вложенность хвостового сегмента приближений кода dg на шаге n + d внутрь сегмента шага n |
+| `cantor_approx_window` | Lemma | локализация всех приближений cantor_approx dg m при m >= n внутри сегмента длины 3^(-n) с началом cantor_approx dg n |
+| `cantor_point_in_stage` | Theorem | попадание кодовой точки cantor_point dg в n-й этап канторова множества |
+| `cantor_point_in_cantor` | Theorem | принадлежность каждой кодовой точки cantor_point dg канторову множеству in_cantor |
+| `cantor_point_Cauchy` | Theorem | фундаментальность (свойство Коши) кодового процесса cantor_point dg для любого булева кода dg |
+| `cantor_approx_agree` | Lemma | совпадение i-х приближений двух кодов при совпадении их первых i булевых цифр |
+| `cantor_split_gap` | Lemma | равномерная оценка снизу 3^(-(i+1)) разности приближений двух кодов с первой позицией расхождения i (true против false) |
+| `first_difference` | Lemma | разрешимая альтернатива для двух булевых последовательностей на префиксе длины n: полное совпадение или первая позиция различия |
+| `cantor_points_distinct` | Theorem | неэквивалентность процессов cantor_point dg и cantor_point dg' при различии кодов хотя бы в одной позиции i |
+| `cantor_points_not_enumerable` | Theorem | неперечислимость кодовых точек канторова множества никакой последовательностью булевых кодов f : nat -> (nat -> bool) |
+| `cantor_not_enumerable_and_null` | Theorem | соединение нулевой меры канторова множества, корректности кодовых точек Коши и их кодовой неперечислимости |
+
+**Key lemmas (deep):**
+
+- **`countable_null`** - При посылке forall x, A x -> exists k, x ~~ const_process (e k) (исчерпание множества A последовательностью рациональных констант e : nat -> Q) строит явный геометрический покрывающий процесс с бюджетом (1/2)^n и доказывает null_set A. _(null-set, geometric-cover, rationals, 0-axioms)_
+- **`rationals_open_cover`** - Для любого eps > 0 строит последовательность положительных радиусов rad : nat -> Q вокруг enum_Q k, строго покрывающую каждое рациональное число q (\|q - enum_Q k\| < rad k) при оценке всех частичных сумм q_sum (2 * rad) N < eps. _(open-cover, countability-of-Q, measure-zero, 0-axioms)_
+- **`cantor_null`** - Без дополнительных гипотез доказывает null_set in_cantor, упаковывая на каждом этапе n список из 2^n крайних третей cantor_stage n ширины 3^(-n) в счётное покрытие с суммарным бюджетом cantor_cover_measure n = (2/3)^n -> 0. _(cantor-set, trisection, measure-zero, 0-axioms)_
+- **`cantor_points_distinct`** - Если булевы коды dg, dg' : nat -> bool различаются на позиции i (dg i <> dg' i), то находимая через first_difference первая точка расхождения j гарантирует зазор >= 3^(-(j+1)) на хвосте приближений, откуда ~ (cantor_point dg ~~ cantor_point dg'). _(cantor-set, ternary-codes, separation, 0-axioms)_
+- **`cantor_not_enumerable_and_null`** - Объединяет в одной замкнутой без аксиом теореме три факта: null_set in_cantor, принадлежность и фундаментальность cantor_point dg для любого кода dg : nat -> bool, и отсутствие последовательности кодов f : nat -> (nat -> bool), покрывающей все кодовые точки канторова множества. _(cantor-set, diagonalization, uncountability, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Аккуратная формализация нулевой меры над Q через поэтапные рациональные покрытия с конечными частичными суммами и классических конструкций покрытия Q и канторова множества с диагонализацией по 0/2-кодам без аксиом.
+> _Caveat:_ Теорема countable_null относится к множествам, исчерпываемым последовательностью рациональных точек e : nat -> Q (для произвольных процессов потребовались бы модули сходимости), а cantor_points_not_enumerable опровергает перечислимость последовательностями кодов nat -> (nat -> bool), но не произвольными последовательностями RealProcess; счётная аддитивность нулевой меры и ненулевая мера всего отрезка в смысле покрытий не заявляются.
+
+---
+
+## #2087 - `src/process/ProcessODELinearLaws.v` - score 2 (methods)
+
+**Linear ODE Euler Ladders on All of Q and Vanishing Oscillator Grid-Energy Drift**
+
+- **Topic.** Unifies the explicit Euler trajectories of y' = y, y' = L y, and y' = -alpha y with Gronwall iterations and the exponential ladder (1 + s/n)^n, extending Cauchy convergence of expt_process s to negative rational exponents via an explicit Bernoulli-based modulus. Also establishes Lipschitz-only scalar Euler-Picard Cauchyness for unbounded linear right-hand sides, derives the second-difference equation from order reduction, and proves that explicit Euler multiplies oscillator energy by (1 + h^2) per step while its fixed-time drift <= 2(t^2/(k+1))E0 vanishes under grid refinement.
+- **Role.** Synthesizes ProcessODE, ProcessExpLadder, ProcessGronwallInequality, ProcessPicardLipschitz, and ProcessODESystem into quantitative finite-step laws for linear equations, decay, and the harmonic oscillator.
+- **Counts.** Qed 50 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS: SeriesConvergence, process.ProcessCore, process.ProcessPicard, process.ProcessGronwall, process.ProcessODE, process.ProcessODEExamples, process.ProcessExpProcess, process.ProcessExpLadder, process.ProcessGronwallInequality, process.ProcessPicardLipschitz, process.ProcessODESystem, CauchyReal
+- **E/R/R.** _Elements:_ Rational Euler stages for y'=y, y'=Ly, y'=-alpha*y, exponential ladder stages (1 + s/(k+1))^(k+1) for all s : Q, and oscillator pairs (y_n, v_n) with grid energy sho_E = y_n^2 + v_n^2 _Roles:_ 1 + Lh and 1 - alpha*h as step growth/decay factors, expt_process s as fixed-time refinement ladder, v as reduced-order velocity, and 1 + h^2 as single-step explicit Euler energy amplification _Rules:_ Euler recursion reproduces closed power laws and ladder stages at h = t/(k+1); product (1-a/n)^n(1+a/n)^n = (1-a^2/n^2)^n yields Cauchy modulus for s < 0; sho_E_{k+1} = (1+h^2)sho_E_k has O(t^2/n) drift at time t _P4:_ Transcendental values e^(Lt), sin(t), cos(t) never appear as completed numbers: exact exponential laws and energy conservation emerge as Cauchy moduli and vanishing-drift limits of finite rational grid stages
+- **Classical counterpart.** Exact exponential solutions y0*e^(Lt), y0*e^(-alpha*t) of linear ODEs and energy conservation y^2 + v^2 = E0 of the harmonic oscillator y'' = -y; here expressed as rational Euler stages, full-Q Cauchy ladders (1 + s/n)^n, and O(t^2/n) vanishing grid-energy drift
+- **Tags.** process, ode, euler-method, exponential-ladder, gronwall, harmonic-oscillator, energy-drift, 0-axioms
+- **Notes.** Фактический счёт: 50 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 51 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (51):**
+
+| name | kind | role |
+|---|---|---|
+| `is_Cauchy_ext` | Lemma | перенос свойства Коши is_Cauchy между поточечно равными рациональными процессами |
+| `cauchy_scale_ext` | Lemma | сохранение свойства Коши при поточечном умножении рационального процесса на константу c |
+| `Qabs_mul_bound` | Lemma | оценка модуля произведения двух рациональных чисел произведением верхних границ их модулей |
+| `sq_over_mono` | Lemma | невозрастание дроби a^2 / (j + 1) при увеличении натурального индекса j >= N |
+| `exp_euler_is_euler_method` | Lemma | совпадение замкнутой формулы exp_euler y0 h n = y0*(1+h)^n с общим методом Эйлера для правой части exp_rhs |
+| `euler_yeqy_is_exp_euler` | Lemma | совпадение локальной рекурсии euler_yeqy из ProcessExpProcess с замкнутой формулой exp_euler |
+| `exp1_is_exp_euler` | Lemma | представление процесса числа e (exp1_process N) как результата N+1 шагов exp_euler с шагом 1/(N+1) |
+| `expt_is_euler` | Lemma | представление этапа лестницы expt_process t N через рекурсию euler_yeqy с шагом t/(N+1) |
+| `expt_is_euler_method` | Theorem | отождествление этапа экспоненциальной лестницы expt_process t N с траекторией общего euler_method в момент t |
+| `linear_euler_closed` | Lemma | замкнутая формула y0 * (1 + L*h)^n для n шагов метода Эйлера линейного уравнения y' = L*y |
+| `linear_euler_gronwall` | Lemma | совпадение эйлеровой траектории линейного уравнения y' = L*y с однородной итерацией Гронуолла |
+| `linear_growth` | Lemma | строгое возрастание степени y0 * (1 + L*h)^n с ростом n при положительных L, h и y0 |
+| `linear_euler_growth` | Theorem | строгий пошаговый рост эйлеровой траектории уравнения y' = L*y при L > 0, h > 0, y0 > 0 |
+| `linear_euler_at_time` | Theorem | выражение эйлеровой траектории y' = L*y в момент t за k+1 шагов через y0 * expt_process (L * t) k |
+| `expt_neg_times_pos` | Lemma | алгебраическое тождество произведения встречных лестниц (1 - a/d)^d * (1 + a/d)^d = (1 - a^2/d^2)^d при d = k + 1 |
+| `sq_ladder_bounds` | Lemma | двусторонние оценки Бернулли 1 - a^2/(k+1) <= (1 - a^2/(k+1)^2)^(k+1) <= 1 и неотрицательность при 0 <= a <= k + 1 |
+| `expt_neg_pos_product_bounds` | Lemma | равномерные оценки произведения expt_process (-a) j * expt_process a j на хвосте j >= N через 1 - a^2/(N+1) |
+| `expt_neg_bounds` | Lemma | двусторонние границы 1 - a <= (1 - a/(k+1))^(k+1) <= 1 и неотрицательность этапа отрицательной экспоненциальной лестницы |
+| `expt_neg_modulus` | Theorem | явная оценка модуля сходимости 2*B*a^2/(N+1) для этапов лестницы expt_process (-a) с отрицательным показателем |
+| `expt_process_neg_is_Cauchy` | Theorem | фундаментальность (свойство Коши) экспоненциальной лестницы expt_process (-a) при любом неотрицательном рациональном a |
+| `expt_process_is_Cauchy_all` | Theorem | фундаментальность экспоненциальной лестницы (1 + s/(n+1))^(n+1) для произвольного рационального s любого знака |
+| `linear_euler_at_time_is_Cauchy` | Theorem | фундаментальность последовательности эйлеровых приближений уравнения y' = L*y в фиксированный момент t при измельчении шага |
+| `decay_euler_closed` | Lemma | замкнутая формула y0 * (1 - alpha*h)^n для траектории метода Эйлера уравнения затухания y' = -alpha*y |
+| `decay_euler_is_gronwall` | Lemma | отождествление эйлеровой траектории затухания с однородной итерацией Гронуолла при коэффициенте -alpha |
+| `decay_euler_monotone` | Theorem | пошаговое невозрастание эйлеровой траектории затухания при 0 <= 1 - alpha*h <= 1 и y0 >= 0 |
+| `decay_euler_bounded` | Theorem | ограниченность сверху начальным значением y0 неотрицательной эйлеровой траектории затухания |
+| `decay_euler_abs_monotone` | Theorem | пошаговое убывание модуля эйлеровой траектории затухания при \|1 - alpha*h\| <= 1 для любого знака y0 |
+| `decay_euler_abs_bounded` | Theorem | равномерная оценка модуля траектории затухания величиной \|y0\| при \|1 - alpha*h\| <= 1 |
+| `decay_euler_vanishes` | Theorem | стремление к нулю эйлеровой траектории затухания по числу шагов при строгом условии устойчивости \|1 - alpha*h\| < 1 |
+| `decay_euler_at_time` | Theorem | представление эйлеровой траектории затухания в момент t за k+1 шагов через y0 * expt_process (-(alpha * t)) k |
+| `decay_euler_at_time_is_Cauchy` | Theorem | фундаментальность эйлеровых приближений уравнения затухания в момент t при неограниченном измельчении сетки |
+| `decay_euler_at_time_bounds` | Theorem | вилка значений y0*(1 - alpha*t) <= y_k(t) <= y0 для траектории затухания в момент t при 0 <= alpha*t <= k+1 и y0 >= 0 |
+| `exp_picard_cauchy` | Theorem | свойство Коши скалярной итерации Эйлера—Пикара для неограниченной правой части y' = y при 0 <= h < 1 только из условия Липшица |
+| `decay_picard_cauchy` | Theorem | свойство Коши скалярной итерации Эйлера—Пикара для y' = -alpha*y при alpha > 0, 0 <= h и alpha*h < 1 |
+| `linear_picard_cauchy` | Theorem | свойство Коши скалярной итерации Эйлера—Пикара для y' = L*y при L > 0, 0 <= h и L*h < 1 без глобальной ограниченности |
+| `order2_second_difference` | Lemma | разностное уравнение второго порядка y_{k+2} - 2*y_{k+1} + y_k = h^2 * g(t_k, y_k, v_k) для первой компоненты редуцированной системы |
+| `sho_E` | Definition | сеточная полная энергия гармонического осциллятора y_n^2 + v_n^2 вдоль явной схемы Эйлера |
+| `sho_fst_S` | Lemma | формула шага по координате y_{k+1} = y_k + h * v_k для эйлеровой схемы гармонического осциллятора |
+| `sho_snd_S` | Lemma | формула шага по скорости v_{k+1} = v_k - h * y_k для эйлеровой схемы гармонического осциллятора |
+| `sho_energy_step` | Theorem | точный закон мультипликативного роста сеточной энергии осциллятора на одном шаге явного метода Эйлера: E_{k+1} = (1 + h^2) * E_k |
+| `sho_energy_closed` | Theorem | замкнутая формула сеточной энергии осциллятора на шаге n: E_n = (1 + h^2)^n * E_0 |
+| `sho_E_0` | Lemma | выражение начальной сеточной энергии осциллятора sho_E на нулевом шаге в виде y0^2 + v0^2 |
+| `sho_E_nonneg` | Lemma | неотрицательность сеточной энергии гармонического осциллятора при любых параметрах и номере шага |
+| `sho_energy_nondecreasing` | Lemma | неубывание сеточной энергии осциллятора при каждом шаге явного метода Эйлера независимо от знака h |
+| `sho_energy_ge_start` | Lemma | оценка снизу текущей сеточной энергии осциллятора начальной энергией E_0 |
+| `sho_energy_strict` | Theorem | строгий пошаговый дрейф (возрастание) сеточной энергии осциллятора при ненулевом шаге h и ненулевой начальной энергии |
+| `sho_energy2_from_law` | Lemma | численная проверка энергии осциллятора после двух шагов при h = 1/10 из (1, 0): 10201 / 10000 |
+| `sho_v1` | Lemma | отрицательное приращение скорости v_1 = -h на первом шаге осциллятора из начального состояния (1, 0) |
+| `qpow_drift_bound` | Lemma | верхняя оценка степени (1 + x)^n <= 1 + 2*n*x при условиях 0 <= x и 2*n*x <= 1 (через верхнюю оценку Бернулли) |
+| `sho_energy_at_time_drift` | Theorem | количественная оценка дрейфа энергии осциллятора в момент t за k+1 шагов величиной 2 * (t^2 / (k + 1)) * E_0 при 2*t^2 <= k + 1 |
+| `sho_energy_drift_vanishes` | Theorem | исчезновение энергетического дрейфа явного метода Эйлера для осциллятора в фиксированный момент t при измельчении сетки |
+
+**Key lemmas (deep):**
+
+- **`expt_neg_modulus`** - При 0 <= a < k0 + 1 и k0 <= N <= m, n доказывает явную оценку модуля Коши для отрицательной экспоненциальной лестницы: \|expt_process (-a) m - expt_process (-a) n\| <= 2 * B * (a^2 / (N + 1)), где B = 1 / (1 - a/(k0+1))^(k0+1), комбинируя модуль для положительного a и оценку Бернулли для (1 - a^2/d^2)^d. _(exponential-ladder, cauchy-modulus, bernoulli-inequality, 0-axioms)_
+- **`expt_process_is_Cauchy_all`** - Для произвольного рационального показателя s : Q (как положительного, так и отрицательного) доказывает is_Cauchy (expt_process s), объединяя ранее доказанный случай s >= 0 из ProcessExpLadder с новой теоремой expt_process_neg_is_Cauchy. _(exponential-process, cauchy-sequence, all-rationals, 0-axioms)_
+- **`sho_energy_step`** - Без ограничений на рациональный шаг h и начальные данные y0, v0 устанавливает точное алгебраическое тождество sho_E h y0 v0 (S k) == (1 + h * h) * sho_E h y0 v0 k для явного метода Эйлера системы гармонического осциллятора. _(harmonic-oscillator, explicit-euler, energy-drift, 0-axioms)_
+- **`sho_energy_at_time_drift`** - При условии достаточно мелкой сетки 2 * t^2 <= k + 1 доказывает, что избыток сеточной энергии осциллятора в момент t (шаг h = t/(k+1) за k+1 шагов) над начальной энергией E0 = y0^2 + v0^2 не превосходит 2 * (t^2 / (k + 1)) * E0. _(energy-conservation, convergence-rate, grid-refinement, 0-axioms)_
+- **`sho_energy_drift_vanishes`** - Для любых рациональных t, y0, v0 и eps > 0 строит по архимедовости порог N такой, что при всех k >= N дрейф энергии явного метода Эйлера в момент t неотрицателен и строго меньше eps, выражая закон сохранения энергии как предел при измельчении сетки. _(harmonic-oscillator, asymptotic-conservation, refinement-limit, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Полный набор количественных оценок над Q для линейных ОДУ и гармонического осциллятора: явный модуль Коши лестницы (1 + s/n)^n при s < 0 через произведение сопряжённых степеней и точная оценка O(t^2/n) затухания энергетического дрейфа явной схемы Эйлера.
+> _Caveat:_ Теоремы exp_picard_cauchy, decay_picard_cauchy и linear_picard_cauchy относятся к скалярной неподвижно-точечной итерации одного неявного шага y_{n+1} = y0 + h*g(y_n) из ProcessPicardLipschitz.v, а не к траектории на отрезке; сходимость самой векторной траектории осциллятора (y_k(t), v_k(t)) здесь не доказывается.
+
+---
+
+## #2088 - `src/process/ProcessOperatorSpectrumEvolution.v` - score 2 (methods)
+
+**Diagonal Point Spectrum, Complex Finite CCR No-Go, Commuting Isometries, and Cayley Step**
+
+- **Topic.** Proves point-spectrum properties and uniform finite-rank tail approximation for diagonal operators with lam -> 0, establishes the finite-dimensional no-go theorem [A, B] = (c1 + i*c2)I => c1 = c2 = 0 for pairs of rational matrices alongside zero-diagonal position commutators, and proves via polarization that any isometry commuting with H conserves both norm and energy. Instantiates exact rational norm-and-energy-conserving discrete evolution with the 2x2 Cayley (Crank-Nicolson) rotation and exhibits a symmetric 2x2 rational matrix with no non-zero rational eigenvector.
+- **Role.** Unites spectral, commutator, and discrete-evolution strands of the operator-process cluster and provides the exact Cayley conservation counterpart to the explicit-Euler drift in ProcessODELinearLaws.v.
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, PeanoNat; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessFubiniGeneral, process.ProcessDCT, process.ProcessL2CauchySchwarz, process.ProcessL2BesselGeneral, process.ProcessCompactSpectral, process.ProcessSelfAdjointSpectral, process.ProcessCanonicalCommutator, process.ProcessPositionMomentum, process.ProcessSchrodingerEvolution, process.ProcessEnergyConservation, analysis.Sqrt2Irrational
+- **E/R/R.** _Elements:_ N-coordinate rational matrices and vectors, diagonal sequences lam : nat -> Q, real/imaginary matrix pairs (A1, A2), and discrete evolution states evolve U N v n _Roles:_ diag_op lam as compact-like diagonal operator, comm as traceless commutator, Isometry U as norm-preserving propagator, H as Hamiltonian, and rotation (cn_c t) (cn_s t) as rational Cayley step _Rules:_ lam -> 0 forces finite multiplicity and finite-rank tail bounds; trace linearity forces c1 = c2 = 0 in [A, B] = (c1 + i*c2)I; polarization + [U, H] = 0 preserves <v, H v>; Cayley step solves midpoint equation w - v = t J (w + v) _P4:_ Irrational eigenvalues (+-sqrt(2)) and transcendental propagators exp(-iHt) are absent over Q: spectral decay is a process condition lam ~~ 0 and unitary steps are built algebraically via the rational Cayley transform
+- **Classical counterpart.** Point spectrum and compact approximation of diagonal operators on l^2, Wintner-Wielandt / finite-trace obstruction to [A, B] = c*I over C, unitary energy conservation under [U, H] = 0, and Cayley transform U = (1 + tJ)(1 - tJ)^(-1)
+- **Tags.** process, spectral-theory, commutator, cayley-transform, isometry, energy-conservation, 0-axioms
+- **Notes.** Фактический счёт: 24 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 29 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (29):**
+
+| name | kind | role |
+|---|---|---|
+| `to_zero_unfold` | Lemma | равносильность сходимости диагонали lam ~~ const_process 0 стандартному эпсилон-условию малости хвоста \|lam n\| < eps |
+| `diag_eigen_is_entry` | Theorem | совпадение рационального собственного значения mu диагонального оператора diag_op lam с диагональным элементом lam n на ненулевой координате v n |
+| `diag_nonzero_value_finitely_often` | Theorem | конечность числа вхождений любого ненулевого значения mu в стремящуюся к нулю диагональ lam |
+| `diag_eigenspace_finite` | Theorem | финитность носителя (зануление начиная с некоторого индекса N) любого собственного вектора ненулевого собственного значения при lam ~~ 0 |
+| `lam_tail` | Definition | хвост диагональной последовательности lam с занулением первых N координат |
+| `diag_finite_rank_approx` | Theorem | равномерная по вектору f и размерности усечения M оценка квадрата нормы хвоста диагонального оператора через eps^2 * \|\|f\|\|^2 при lam ~~ 0 |
+| `commutator_concrete_entries` | Example | вычисление матричных элементов коммутатора [E_01, E_10] = diag(1, -1) на двух координатах |
+| `commutator_concrete_not_scalar` | Example | невозможность представить коммутатор [E_01, E_10] = diag(1, -1) в виде скалярного кратного единичной матрицы |
+| `comm` | Definition | матричный коммутатор AB - BA размера N x N над Q |
+| `mat_add` | Definition | поэлементное сложение двух рациональных матриц |
+| `trace_add` | Lemma | аддитивность следа матрицы размера N при поэлементном сложении |
+| `scal_zero_of_trace` | Lemma | обращение в нуль рационального множителя c из равенства c * N == 0 при N >= 1 |
+| `no_finite_ccr_complex` | Theorem | теорема о неразрешимости комплексного канонического коммутационного соотношения [A, B] = (c1 + i*c2)*I в конечномерных матрицах N >= 1 (c1 = c2 = 0) |
+| `position_commutator_entry` | Theorem | формула матричного элемента коммутатора оператора координаты qhat x с произвольной матрицей B: (x_i - x_j) * B_ij |
+| `position_commutator_zero_diagonal` | Corollary | равенство нулю всех диагональных элементов коммутатора [qhat x, B] на любой конечной решётке |
+| `isometry_not_energy_preserving` | Example | контрпример изометрии (пифагорова вращения 3-4-5), не сохраняющей энергию диагонального гамильтониана H = diag(1, 0) |
+| `cn_c` | Definition | косинусная рациональная компонента (1 - t^2) / (1 + t^2) шага Кэли (Кранка—Николсон) |
+| `cn_s` | Definition | синусная рациональная компонента 2*t / (1 + t^2) шага Кэли (Кранка—Николсон) |
+| `one_plus_sq_nonzero` | Lemma | строгая необратимость в нуль знаменателя 1 + t^2 при любом рациональном t |
+| `cayley_step_isometry` | Theorem | точная изометричность двумерного вращения Кэли rotation (cn_c t) (cn_s t) при любом рациональном шаге t |
+| `cayley_step_equation` | Theorem | удовлетворение шага Кэли w = U(t)v неявной схеме средней точки w - v = t * J * (w + v) |
+| `cayley_half_is_345` | Example | совпадение шага Кэли при параметре t = 1/2 с классическим пифагоровым вращением (3/5, 4/5) |
+| `op_apply_add` | Lemma | линейность применения конечномерного матричного оператора U к сумме двух векторов |
+| `seq_inner_add_sq` | Lemma | разложение квадрата евклидовой нормы суммы двух векторов через скалярное произведение |
+| `isometry_polarization` | Theorem | поляризационное тождество: сохранение скалярного произведения <Ua, Ub> = <a, b> любой конечномерной изометрией U |
+| `isometry_commuting_preserves_energy` | Theorem | сохранение квадратичной энергии <w, Hw> любой изометрией U, коммутирующей с гамильтонианом H на N координатах |
+| `commuting_isometric_evolution_conserves_both` | Corollary | одновременное точное сохранение нормы и энергии на всех шагах n дискретной эволюции под действием коммутирующей с H изометрии |
+| `cayley_evolution_conserves_both` | Example | точное сохранение нормы и энергии скалярного двумерного уровня Hdiag e e вдоль эволюции Кэли при любом рациональном шаге t |
+| `symmetric_without_rational_eigenvector` | Example | пример симметричной рациональной матрицы [[1, 1], [1, -1]], не имеющей ни одного ненулевого рационального собственного вектора (из-за собственных чисел +-sqrt(2)) |
+
+**Key lemmas (deep):**
+
+- **`diag_finite_rank_approx`** - При условии затухания диагонали lam ~~ const_process 0 для любого eps > 0 находит ранг усечения N такой, что при всех векторах f и любой длине суммы M квадрат нормы хвоста diag_op (lam_tail lam N) f не превосходит eps^2 * seq_inner f f M. _(compact-operators, finite-rank-approximation, diagonal-spectrum, 0-axioms)_
+- **`no_finite_ccr_complex`** - Для любых четырёх рациональных матриц A1, A2, B1, B2 (вещественных и мнимых частей A = A1 + i*A2, B = B1 + i*B2) при N >= 1 доказывает: если вещественная и мнимая части коммутатора [A, B] равны c1*I и c2*I на индексах i, j < N, то зануление следа коммутаторов вынуждает c1 == 0 и c2 == 0. _(canonical-commutation, trace-obstruction, complex-matrices, 0-axioms)_
+- **`isometry_commuting_preserves_energy`** - Показывает через поляризационное тождество isometry_polarization, что если матрица U изометрична на N координатах (Isometry U N) и поточечно коммутирует с гамильтонианом H (H(Uw)_i == U(Hw)_i для i < N), то U сохраняет энергию EnergyPreserving U H N. _(isometry, polarization, energy-conservation, 0-axioms)_
+- **`cayley_step_equation`** - Для любого рационального шага t : Q и вектора v : nat -> Q доказывает, что изометричное вращение Кэли w = rotation ((1-t^2)/(1+t^2)) (2t/(1+t^2)) v удовлетворяет неявной симплектической схеме средней точки w_0 - v_0 == -t*(w_1 + v_1), w_1 - v_1 == t*(w_0 + v_0). _(cayley-transform, crank-nicolson, symplectic-integrator, 0-axioms)_
+- **`symmetric_without_rational_eigenvector`** - Доказывает, что симметричная 2x2 матрица T = [[1, 1], [1, -1]] не допускает ненулевых рациональных собственных пар: из T v = lam v выводится (lam^2 - 2) * v_1 == 0, что в силу Sqrt2Irrational.no_rational_sqrt2 влечёт v_0 == 0 и v_1 == 0. _(spectral-theory, counterexample, sqrt2, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Чистая конечномерная и последовательностная операторная алгебра над Q: распространение запрета на ККС [A, B] = c*I на комплексные константы через пары матриц, вывод сохранения энергии из поляризации и коммутирования, и точная рациональная схема Кэли.
+> _Caveat:_ В примере cayley_evolution_conserves_both двумерный гамильтониан Hdiag e e скалярен (представляет один комплексный уровень энергии e в координатах Re/Im); близость шага Кэли к экспоненте exp(-iHt) и теорема компактного спектра вне диагональных операторов не рассматриваются.
+
+---
+
+## #2089 - `src/process/ProcessOrthogonalWalsh.v` - score 2 (methods)
+
+**Root-Free Orthogonal Fourier Theory, Walsh Completeness, and Parity of Rational Normalization**
+
+- **Topic.** Develops finite-dimensional orthogonal expansion theory (residual orthogonality, Bessel's inequality, best-approximation uniqueness, and the Parseval completeness criterion) for unnormalized orthogonal systems with positive squared norms d_k, avoiding division by square roots. Applies this root-free framework to Hadamard-Walsh rows on N = 2^k coordinates for all k, and proves that a rational normalizing factor s with s^2 = 2^k exists if and only if k is even (giving orthonormal systems for N = 4^j and none over Q for odd k).
+- **Role.** Extends ProcessOrthonormalFourier.v and ProcessWalshHadamard.v to unnormalized orthogonal systems over Q and characterizes when ProcessHadamardGate-style rational normalization is inhabited.
+- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Bool, PeanoNat, Arith; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessFubiniGeneral, process.ProcessCompactSpectral, process.ProcessL2CauchySchwarz, process.ProcessL2Bessel, process.ProcessL2BesselGeneral, process.ProcessL2Parseval, process.ProcessDCT, process.ProcessPositionMomentum, process.ProcessSelfAdjointSpectral, process.ProcessWalshHadamard, process.ProcessFourierON, process.ProcessL2Orthonormal, process.ProcessOrthonormalFourier, analysis.Sqrt2Irrational
+- **E/R/R.** _Elements:_ N-coordinate rational vectors, orthogonal families e with squared norms d_k > 0, +-1 Hadamard-Walsh rows had k i on N = 2^k coordinates, and divided coefficients <e_k, f> / d_k _Roles:_ og_coef k = <e_k, f> / d_k as root-free Fourier coefficient, d_k as squared-norm weight, had k as universal orthogonal Walsh basis, and walsh_n k s as conditionally normalized rows _Rules:_ Residual norm equals \|\|f\|\|^2 - Sum <e_k, f>^2 / d_k, yielding Bessel, unique best approximation, and Parseval <-> completeness; s^2 = 2^k has a solution in Q iff Nat.Even k _P4:_ Square roots 1/sqrt(N) are eliminated from observable projections and Parseval energies by dividing once by rational squared norms d_k = 2^k, while odd-k normalization is proved impossible in Q
+- **Classical counterpart.** Orthonormal Walsh-Hadamard basis H_i / sqrt(2^k) with Bessel's inequality and Parseval's identity over R; here developed root-free over Q via weighted orthogonal norms d_k = 2^k, with rational normalization proved to exist iff k is even
+- **Tags.** process, walsh-hadamard, orthogonal-system, parseval, bessel, best-approximation, sqrt2, 0-axioms
+- **Notes.** Фактический счёт: 32 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 34 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (34):**
+
+| name | kind | role |
+|---|---|---|
+| `pow2_Q_pos` | Lemma | строгая положительность рационального представления степени двойки pow2 k |
+| `pow2_Q_neq0` | Lemma | отличие от нуля рационального числа pow2 k при любом натуральном k |
+| `proj_ortho_og` | Lemma | ортогональность K-го вектора ортогональной системы любой линейной комбинации первых K векторов |
+| `proj_coord_og` | Lemma | формула скалярного произведения <e_j, Sum_{k<K} coef_k e_k> = d_j * coef_j в ненормированной ортогональной системе |
+| `gen_resid_og` | Lemma | общее тождество квадрата нормы невязки для произвольных коэффициентов a_k с весами квадратов норм d_k |
+| `og_coef` | Definition | коэффициент Фурье <e_k, f> / d_k относительно ненормированной ортогональной системы без извлечения корней |
+| `og_weight_nz` | Lemma | необращение в нуль положительного квадрата нормы d_k при k < K0 |
+| `resid_ortho_og` | Theorem | ортогональность остатка f - P_K каждому из первых K направлений ненормированной ортогональной системы |
+| `resid_norm_og` | Lemma | тождество квадрата нормы остатка \|\|f - P_K\|\|^2 = \|\|f\|\|^2 - Sum_{k<K} <e_k, f>^2 / d_k |
+| `bessel_og` | Theorem | неравенство Бесселя Sum_{k<K} <e_k, f>^2 / d_k <= \|\|f\|\|^2 для ненормированной ортогональной системы над Q |
+| `best_approx_eq_og` | Theorem | точное разложение квадрата ошибки произвольной комбинации через ошибку суммы Фурье плюс взвешенную сумму d_k * (a_k - og_coef k)^2 |
+| `best_approx_og` | Corollary | минимальность квадрата евклидовой ошибки частичной суммы Фурье среди всех линейных комбинаций первых K ортогональных векторов |
+| `best_approx_unique_og` | Theorem | критерий единственности наилучшего приближения: минимум достигается тогда и только тогда, когда a_k == <e_k, f> / d_k при всех k < K |
+| `parseval_iff_complete_og` | Theorem | равносильность взвешенного равенства Парсеваля и поточечного восстановления вектора f на всех N координатах |
+| `on_is_og` | Lemma | бета-сведение ортонормированной системы к частному случаю ортогональной системы с единичными весами d_k = 1 |
+| `walsh_og` | Lemma | попарная ортогональность строк матрицы Адамара—Уолша had k на N = 2^k координатах с квадратами норм d_i = 2^k |
+| `walsh_coef_is_transform` | Lemma | определяющее совпадение скалярного произведения <H_i, f> с i-й координатой преобразования Уолша—Адамара op_apply (had k) f |
+| `walsh_bessel` | Theorem | бескорневое неравенство Бесселя для первых K <= 2^k строк Уолша при любом натуральном k |
+| `walsh_best_approx` | Theorem | свойство наилучшего среднеквадратичного приближения для частичной суммы Уолша с коэффициентами <H_i, f> / 2^k |
+| `walsh_parseval_divided` | Theorem | равенство Парсеваля с делением на N = 2^k для полной системы Уолша при любом k без квадратных корней |
+| `walsh_complete` | Theorem | точное поточечное восстановление любого вектора длины 2^k его разложением по системе Уолша с коэффициентами <H_i, f> / 2^k |
+| `walsh_rows_distinct` | Theorem | попарная различимость всех 2^k строк матрицы Уолша—Адамара как функций на узлах 0..2^k - 1 |
+| `walsh_n` | Definition | нормированная рациональным делителем s система строк Уолша H_i / s |
+| `walsh_normalized_on` | Theorem | ортонормированность системы walsh_n k s на 2^k координатах при наличии рационального корня s^2 == 2^k |
+| `walsh_normalized_bessel` | Corollary | неравенство Бесселя для нормированной системы Уолша при условии s^2 == 2^k |
+| `walsh_normalized_parseval` | Theorem | равенство Парсеваля для нормированной системы Уолша при условии s^2 == 2^k |
+| `walsh_normalized_complete` | Corollary | полнота (поточечное восстановление вектора) нормированной системы Уолша при условии s^2 == 2^k |
+| `pow2_double` | Lemma | арифметическое тождество чётной степени двойки pow2 (2 * j) = pow2 j * pow2 j |
+| `walsh_even_norm_exists` | Lemma | существование рационального нормирующего множителя s = 2^j (удовлетворяющего s^2 == 2^(2j)) для всех чётных показателей |
+| `walsh_4j_orthonormal` | Theorem | безусловная ортонормированность рациональной системы Уолша на размерностях N = 4^j с делителем 2^j |
+| `walsh_4_orthonormal` | Example | конкретный пример рациональной ортонормированной системы Уолша на N = 4 координатах с делителем s = 2 |
+| `walsh_odd_no_rational_norm` | Theorem | отсутствие рационального нормирующего множителя s со свойством s^2 == 2^(2j + 1) для всех нечётных показателей (через иррациональность sqrt(2)) |
+| `walsh_2_no_rational_norm` | Corollary | невозможность рациональной нормировки матрицы Адамара размера N = 2 (следствие отсутствия рационального корня из 2) |
+| `walsh_rational_norm_iff_even` | Theorem | необходимое и достаточное условие: рациональный нормирующий множитель для системы Уолша размера 2^k существует тогда и только тогда, когда k чётно |
+
+**Key lemmas (deep):**
+
+- **`best_approx_unique_og`** - При положительности весов Hd : forall k < K0, 0 < d k и попарной ортогональности Hog доказывает при K <= K0, что равенство квадрата нормы невязки комбинации Sum a_k e_k минимальной норме невязки суммы Фурье равносильно forall k < K, a k == og_coef k. _(best-approximation, orthogonal-system, uniqueness, 0-axioms)_
+- **`parseval_iff_complete_og`** - В условиях ненормированной ортогональной системы с весами d_k > 0 при K <= K0 доказывает эквивалентность взвешенного равенства Парсеваля Sum_{k<K} <e_k, f>^2 / d_k == \|\|f\|\|^2 и поточечного восстановления forall m < N, Sum_{k<K} og_coef k * e_k(m) == f(m). _(parseval, completeness, root-free, 0-axioms)_
+- **`walsh_complete`** - Для любого показателя k : nat, любого рационального вектора f : nat -> Q и любой координаты m < 2^k безо всяких гипотез о корнях доказывает точное восстановление f(m) суммой Sum_{i < 2^k} (<had k i, f> / 2^k) * had k i m. _(walsh-hadamard, fourier-inversion, all-dimensions, 0-axioms)_
+- **`walsh_rational_norm_iff_even`** - Устанавливает точную арифметическую дихотомию над Q для любого натурального k: (exists s : Q, s * s == inject_Z (Z.of_nat (pow2 k))) <-> Nat.Even k, комбинируя явный свидетель s = 2^m при k = 2m и сведение к Sqrt2Irrational.no_rational_sqrt2 (s / 2^m) при k = 2m + 1. _(walsh-hadamard, rational-normalization, parity-dichotomy, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Бескорневая теория ортогональных разложений Бесселя—Парсеваля над Q с применением к полным системам Уолша—Адамара любой размерности 2^k и критерием чётности k для существования рациональной ортонормировки.
+> _Caveat:_ Порядок следования строк по числу перемен знака (sequency) и предельный переход N -> infinity к функциям Уолша на отрезке не рассматриваются; леммы on_is_og и walsh_coef_is_transform являются синтаксическими связками по определению.
+
+---
+
+## #2090 - `src/process/ProcessOrthonormalFourier.v` - score 2 (methods)
+
+**Orthonormal Best Approximation, Dimension Bound, Monotone Fourier Error, and Full Completeness**
+
+- **Topic.** Proves bilinearity and symmetry of the N-coordinate inner product, residual orthogonality, best-approximation uniqueness, and the cardinality bound K0 <= N for any orthonormal family on N rational coordinates. Analyzes the squared truncation error ferr e f N K (proving energy balance, step decrease by <e_K, f>^2, monotonicity, and failure without orthonormality) and establishes dual column orthonormality and exact coordinate recovery when K0 = N.
+- **Role.** Completes the finite-dimensional orthonormal Fourier layer above ProcessL2Orthonormal.v and ProcessFourierCompression.v, and underpins the orthogonal generalization in ProcessOrthogonalWalsh.v.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Bool, PeanoNat, Arith; ToS: process.ProcessCore, process.ProcessArithmetic, process.ProcessMCT, process.ProcessFubiniGeneral, process.ProcessCompactSpectral, process.ProcessL2CauchySchwarz, process.ProcessL2Bessel, process.ProcessL2BesselGeneral, process.ProcessL2Parseval, process.ProcessDCT, process.ProcessPositionMomentum, process.ProcessFourierCompression, process.ProcessL2Orthonormal
+- **E/R/R.** _Elements:_ N-coordinate rational vectors f : nat -> Q, K0-element orthonormal families e : nat -> nat -> Q, Fourier coefficients <e_k, f>, and K-term squared errors ferr e f N K _Roles:_ seq_inner as symmetric bilinear pairing, partial sum P_K as best K-term projection, captured cf K as captured energy, and ferr e f N K as stage-K truncation residual energy _Rules:_ Orthonormality forces K0 <= N, ferr(S K) = ferr(K) - <e_K, f>^2, and ferr == 0 <-> Parseval <-> coordinate recovery; at K0 = N column duality forces exact recovery ferr e f N N == 0 _P4:_ Truncation index K ranges over finitely given vectors K <= K0 <= N and terminates with exact zero error at stage N without invoking an infinite Hilbert basis or irrational square-root norms
+- **Classical counterpart.** Finite orthonormal projections, Bessel inequality, dimension bound K0 <= N, and orthonormal basis completeness in R^N; here formalized over Q with squared truncation error ferr as a finite stage monotone decreasing to 0 at K = N
+- **Tags.** process, fourier, orthonormal-basis, best-approximation, parseval, dimension-bound, 0-axioms
+- **Notes.** Фактический счёт: 30 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 31 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (31):**
+
+| name | kind | role |
+|---|---|---|
+| `seq_inner_lin_r` | Lemma | линейность конечномерного скалярного произведения seq_inner по правому аргументу |
+| `seq_inner_lin_l` | Lemma | линейность конечномерного скалярного произведения seq_inner по левому аргументу |
+| `seq_inner_bilinear_symmetric` | Theorem | сводная теорема симметричности и билинейности спаривания seq_inner на N координатах |
+| `proj_coord_b` | Lemma | извлечение j-го коэффициента линейной комбинации ортонормированных векторов скалярным умножением на e_j |
+| `resid_ortho_b` | Theorem | ортогональность остатка K-членной суммы Фурье всем уже включённым ортонормированным направлениям e_j (j < K) |
+| `coef_e_resid_b` | Lemma | неизменность коэффициента Фурье <e_K, f - P_K> == <e_K, f> вдоль ещё не включённого ортонормированного направления e_K |
+| `best_approx_eq_b` | Theorem | пифагорово разложение квадрата ошибки произвольной комбинации в сумму квадрата ошибки Фурье и Sum_{k<K} (a_k - <e_k, f>)^2 |
+| `best_approx_unique_b` | Theorem | достижение минимума среднеквадратичной ошибки тогда и только тогда, когда все коэффициенты совпадают с коэффициентами Фурье |
+| `on_count_le_dim` | Theorem | оценка мощности ортонормированной системы размерностью пространства: K0 <= N (через неравенство Бесселя на базисе delta_m и перемену сумм) |
+| `parseval_3_4_from_criterion` | Example | восстановление вектора (3, 4) по стандартному базису из критерия полноты Парсеваля (9 + 16 = 25) |
+| `ferr` | Definition | квадрат евклидовой ошибки K-членной частичной суммы Фурье на N координатах |
+| `ferr_nonneg` | Lemma | безусловная неотрицательность квадрата ошибки Фурье ferr для произвольного семейства векторов e |
+| `monotone_fails_without_on` | Example | контрпример возрастания квадрата ошибки Фурье (с 1 до 9) при нарушении ортонормированности вектора e_0 = (2) |
+| `fourier_error_eq_b` | Lemma | формула квадрата ошибки Фурье как разности полной энергии \|\|f\|\|^2 и захваченной энергии первых K коэффициентов |
+| `fourier_energy_balance_b` | Lemma | закон баланса энергии \|\|f\|\|^2 == captured cf K + ferr e f N K для ортонормированной системы |
+| `bessel_from_error_b` | Lemma | вывод неравенства Бесселя из баланса энергии и неотрицательности квадрата ошибки ferr |
+| `fourier_error_step_b` | Lemma | пошаговое уменьшение квадрата ошибки Фурье ровно на квадрат очередного коэффициента <e_K, f>^2 |
+| `fourier_error_monotone_b` | Lemma | монотонное невозрастание квадрата ошибки Фурье ferr при увеличении числа удерживаемых гармоник K <= K' <= K0 |
+| `fourier_error_zero_iff_b` | Lemma | равносильность обнуления квадрата ошибки Фурье и выполнения равенства Парсеваля на уровне K |
+| `fourier_error_zero_iff_recovers_b` | Theorem | равносильность обнуления квадрата ошибки Фурье и точного покоординатного восстановления вектора f |
+| `fourier_partial_best_b` | Theorem | минимальность квадрата ошибки Фурье ferr среди всех K-членных линейных комбинаций |
+| `fourier_error_is_tail_b` | Lemma | представление квадрата ошибки K-членной суммы через энергию отброшенного хвоста коэффициентов от K до K0 при полноте на K0 |
+| `q_sum_nonneg_bounded` | Lemma | неотрицательность конечной суммы длины N при неотрицательности слагаемых на индексах i < N |
+| `q_sum_nonneg_zero_bounded` | Lemma | обращение в нуль каждого слагаемого при i < N, если сумма неотрицательных слагаемых равна нулю |
+| `full_on_column_norm` | Lemma | единичность суммы квадратов столбца Sum_{k<N} e_k(m)^2 == 1 для полной ортонормированной системы из N векторов в Q^N |
+| `full_on_dual` | Lemma | соотношение двойственной ортонормированности столбцов Sum_{k<N} e_k(m) * e_k(m') == [m' = m] для полной системы размера N |
+| `full_on_recovers` | Theorem | точное покоординатное восстановление произвольного вектора f его N-членной суммой Фурье по полной ортонормированной системе |
+| `full_on_parseval` | Theorem | безусловное равенство Парсеваля на шаге K = N для любого вектора f и любой полной ортонормированной системы размера N |
+| `fourier_truncation_ends_exactly` | Theorem | динамика усечения полной ортонормированной системы: старт ошибки с \|\|f\|\|^2 при K=0, монотонное убывание и точный нуль при K=N |
+| `std_truncation_ends_exactly` | Corollary | зануление ошибки усечения при K = N для стандартного координатного базиса delta любой размерности N |
+| `rot_truncation_ends_exactly` | Example | зануление ошибки усечения при K = 2 для повернутого рационального базиса (3/5, 4/5), (-4/5, 3/5) |
+
+**Key lemmas (deep):**
+
+- **`on_count_le_dim`** - Для любого семейства e : nat -> nat -> Q из K0 попарно ортонормированных на N координатах векторов доказывает (K0 <= N)%nat: применяет неравенство Бесселя к каждому delta m (m < N), суммирует по m и переставляет двойную сумму через q_sum_swap. _(dimension-bound, orthonormal-system, bessel-inequality, 0-axioms)_
+- **`best_approx_unique_b`** - При ортонормированности первых K0 векторов Hon и K <= K0 доказывает, что квадрат нормы отклонения \|\|f - Sum_{k<K} a_k e_k\|\|^2 совпадает с квадратом ошибки суммы Фурье тогда и только тогда, когда forall k < K, a k == seq_inner (e k) f N. _(best-approximation, fourier-coefficients, uniqueness, 0-axioms)_
+- **`full_on_dual`** - Если N векторов e_0, ..., e_{N-1} ортонормированы на N координатах, то сначала выводит единичность норм столбцов full_on_column_norm, а затем через критерий Парсеваля на векторах delta m доказывает ортонормированность столбцов Sum_{k<N} e_k(m) * e_k(m') == [m' = m]. _(orthogonal-matrix, column-orthonormality, duality, 0-axioms)_
+- **`fourier_truncation_ends_exactly`** - Для полной ортонормированной системы из N векторов на N координатах и любого f : nat -> Q устанавливает три свойства процесса усечения ferr e f N K: старт ferr 0 == \|\|f\|\|^2, монотонное невозрастание при K <= K' <= N и точное завершение ferr N == 0. _(completeness, truncation-error, parseval, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Замкнутое алгебраическое изложение конечномерной ортонормированной аппроксимации над Q: комбинаторный вывод оценки размерности K0 <= N и двойственной ортонормированности столбцов матрицы без определителей и спектральной теоремы.
+> _Caveat:_ Рассматриваются только конечные суммы на фиксированном числе координат N и квадрат ошибки ||f - P_K||^2 (без извлечения квадратного корня); существование ортонормированных базисов вне рациональных пифагоровых вращений и стандартного базиса не утверждается.
+
+---
+
+## #2091 - `src/process/ProcessPeriodicGrid.v` - score 2 (methods)
+
+**Full Grid Periodicity, Unconditional Discrete Green Boundary Terms, and Sharpness**
+
+- **Topic.** Defines full shift periodicity gperiodic N u (forall j, u(j + N) == u j) and modular periodic extension pext, contrasting them with the single-equation predicate is_periodic N u (u N == u 0) of FiniteDifference.v. Proves discrete Green's identity and the Laplacian bound ||dd u||^2 <= 4||fd u||^2 both under full periodicity and unconditionally for every grid function with explicit boundary terms, alongside counterexamples showing single-equation periodicity is insufficient and a zigzag witness attaining constant 4.
+- **Role.** Bridges navier_stokes.FiniteDifference and process.ProcessPDEGreen by clarifying exact periodicity hypotheses and providing unconditional boundary-term identities for discrete PDE estimates.
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Arith; ToS: navier_stokes.GridFunction, navier_stokes.FiniteDifference, process.ProcessPDEGreen
+- **E/R/R.** _Elements:_ Grid functions u : nat -> Q, period N : nat, modular periodic extensions pext N u, and finite node sums sum_Q_ns over 0..N-1 _Roles:_ gperiodic N u as full circular closure of the grid, u N * fd u N - u 0 * fd u 0 as boundary flux in Green's formula, and zigzag as Nyquist saw-tooth extremizer _Rules:_ gperiodic implies both u_N = u_0 and u_{N+1} = u_1, annihilating boundary terms in Green's formula and \|\|dd u\|\|^2 <= 4\|\|fd u\|\|^2; single-point u_N = u_0 fails without u_{N+1} = u_1 _P4:_ A periodic grid is modeled as an index-shift rule on u : nat -> Q with finite N-node sums rather than a quotient manifold, exposing exact discrete boundary fluxes at nodes 0 and N
+- **Classical counterpart.** Periodic Sobolev/Green identity int u u'' = -int (u')^2 and discrete Laplacian norm bound \|\|Delta_h u\|\|^2 <= 4\|\|nabla_h u\|\|^2 with boundary flux terms on [0, L]
+- **Tags.** process, pde, finite-difference, periodic-grid, green-formula, discrete-laplacian, sharp-bound, 0-axioms
+- **Notes.** Фактический счёт: 27 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 32 объявлений Closed under the global context. Теорема green_not_from_is_periodic явно фиксирует важную тонкость модуля navier_stokes/FiniteDifference.v: предикат is_periodic N u задаёт лишь одно равенство u N == u 0, чего недостаточно для дискретной формулы Грина второго порядка без второго условия u (S N) == u 1 (обеспечиваемого полной периодичностью gperiodic). Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (32):**
+
+| name | kind | role |
+|---|---|---|
+| `gperiodic` | Definition | полная периодичность сеточного профиля с периодом N: равенство u(j + N) == u(j) при всех натуральных j |
+| `gperiodic_N0` | Lemma | граничное равенство u(N) == u(0) как частный случай полной периодичности при j = 0 |
+| `gperiodic_SN` | Lemma | граничное равенство вторых концов u(N + 1) == u(1) как частный случай полной периодичности при j = 1 |
+| `gperiodic_is_periodic` | Lemma | выводимость одноточечного условия FiniteDifference.is_periodic из полной периодичности gperiodic |
+| `gperiodic_mult` | Lemma | сохранение значения полностью периодического профиля при сдвиге индекса на любое кратное m * N периода |
+| `gperiodic_mod` | Lemma | сведение значения периодического профиля в любом узле j к каноническому узлу j mod N при N > 0 |
+| `pext` | Definition | периодическое продолжение сеточного профиля с узлов 0..N-1 на все натуральные индексы через остаток j mod N |
+| `pext_gperiodic` | Lemma | полная N-периодичность периодического продолжения pext N u при N > 0 |
+| `pext_agrees` | Lemma | совпадение периодического продолжения pext N u с исходным профилем u на основных узлах j < N |
+| `gperiodic_pext` | Lemma | совпадение уже периодического профиля со своим периодическим продолжением pext N u при всех индексах |
+| `gperiodic_const` | Lemma | полная N-периодичность постоянного сеточного профиля |
+| `gperiodic_linear` | Lemma | замкнутость класса полностью N-периодических профилей относительно линейных комбинаций |
+| `gperiodic_shift` | Lemma | сохранение полной N-периодичности при сдвиге индекса на единицу вправо |
+| `gperiodic_ppred` | Lemma | согласованность циклического предшественника ppred N с полным периодом N при N > 0 |
+| `gperiodic_pred` | Lemma | сохранение полной N-периодичности при подстановке циклического предшественника ppred N |
+| `gperiodic_sum_shift` | Lemma | инвариантность конечной суммы sum_Q_ns длины N при сдвиге индекса периодического профиля на единицу |
+| `gperiodic_sum_pred` | Lemma | инвариантность конечной суммы по узлам 0..N-1 при циклической перестановке ppred N без предположения периодичности |
+| `gperiodic_green` | Theorem | дискретная формула Грина Sum u(i+1)*dd u(i) == -\|\|fd u\|\|^2 для любого полностью N-периодического профиля |
+| `gperiodic_lap_bound` | Theorem | оценка квадрата нормы дискретного лапласиана \|\|dd u\|\|^2 <= 4 * \|\|fd u\|\|^2 при полной N-периодичности |
+| `green_boundary` | Theorem | безусловная дискретная формула Грина для произвольной сеточной функции с явным граничным членом u_N*fd u_N - u_0*fd u_0 |
+| `green_zero_boundary` | Corollary | исчезновение граничного члена в дискретной формуле Грина при нулевых краевых условиях Дирихле u(0) == 0 и u(N) == 0 |
+| `lap_norm_bound_boundary` | Theorem | безусловная оценка квадрата нормы дискретного лапласиана с явной граничной поправкой 2*((fd u N)^2 - (fd u 0)^2) |
+| `cex_lap` | Definition | пробный профиль с единичным всплеском в узле j = 2, нарушающий периодичность разности fd на сетке N = 1 |
+| `lap_bound_fails_without_condition` | Lemma | численное нарушение оценки \|\|dd u\|\|^2 <= 4*\|\|fd u\|\|^2 на профиле cex_lap при N = 1 без краевого условия |
+| `lap_bound_not_unconditional` | Theorem | опровержение безусловной справедливости оценки \|\|dd u\|\|^2 <= 4*\|\|fd u\|\|^2 на произвольных сеточных функциях |
+| `cex_green` | Definition | профиль (1, 1, 0, 1, ...), удовлетворяющий u(1) == u(0), но нарушающий второе равенство u(2) == u(1) |
+| `cex_green_is_periodic` | Lemma | выполнение слабой одноуравненной периодичности is_periodic 1 для контрпримера cex_green |
+| `green_fails_with_one_equation` | Lemma | нарушение безграничной формулы Грина на профиле cex_green при N = 1 |
+| `green_not_from_is_periodic` | Theorem | невыводимость безграничной дискретной формулы Грина из одного лишь условия FiniteDifference.is_periodic N u |
+| `zigzag` | Definition | пилообразный профиль чередования 0, 1, 0, 1, ... периода 2 |
+| `zigzag_gperiodic` | Lemma | полная 2-периодичность пилообразного профиля zigzag |
+| `lap_bound_sharp` | Lemma | достижение точной константы 4 в неравенстве \|\|dd u\|\|^2 == 4 * \|\|fd u\|\|^2 на пилообразном профиле zigzag при N = 2 |
+
+**Key lemmas (deep):**
+
+- **`green_boundary`** - Для любого N : nat и произвольной сеточной функции u : grid_fn безо всяких краевых условий выводит из суммирования Абеля точное тождество sum_Q_ns (fun i => u (S i) * dd u i) N == - gradient_norm_sq N u + (u N * fd u N - u 0 * fd u 0). _(discrete-green, boundary-terms, summation-by-parts, 0-axioms)_
+- **`lap_norm_bound_boundary`** - Для любого N : nat и любой функции u : grid_fn доказывает безусловную верхнюю оценку gf_norm_sq N (dd u) <= 4 * gradient_norm_sq N u + 2 * (fd u N * fd u N - fd u 0 * fd u 0), из которой при совпадении краевых разностей следует классическая оценка с константой 4. _(discrete-laplacian, norm-bound, boundary-flux, 0-axioms)_
+- **`green_not_from_is_periodic`** - Строит явный контрпример cex_green = (1, 1, 0, 1, ...) при N = 1, доказывающий, что одноточечного предиката FiniteDifference.is_periodic N u (требующего только u N == u 0 без u (S N) == u 1) недостаточно для выполнения формулы Грина без граничных членов. _(counterexample, periodicity, premise-audit, 0-axioms)_
+- **`lap_bound_sharp`** - На полностью 2-периодическом пилообразном профиле zigzag = (0, 1, 0, 1, ...) проверяет точное равенство gf_norm_sq 2 (dd zigzag) == 4 * gradient_norm_sq 2 zigzag, доказывая неулучшаемость мультипликативной константы 4. _(sharp-constant, nyquist-mode, discrete-laplacian, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Полный аудит краевых условий дискретной формулы Грина и оценки лапласиана на конечной сетке: явные граничные поправки без краевых гипотез, точность константы 4 и контрпример к неполному определению периодичности is_periodic.
+> _Caveat:_ Непрерывный предел при измельчении сетки h -> 0 и граничные условия Неймана/Робена не рассматриваются; разностные операторы fd и dd берутся в безразмерной сеточной нормировке без деления на шаг сетки.
+
+---
+
+## #2092 - `src/process/ProcessPicardGridSolution.v` - score 3 (new-framing)
+
+**Discrete Grid Picard Fixed Point, Uniqueness at Any Rate, and Grid-Free Modulus**
+
+- **Topic.** Proves that the discrete left-point Picard operator on a finite rational grid stabilizes in N+1 iterations to a fixed point that coincides with the explicit Euler polygon (`ProcessODEStability.euler` and `PicardLindelof.euler_traj`) and is unique at every value of L*T for Lipschitz right-hand sides. Also establishes a uniform grid-independent Cauchy iteration modulus over [0, T] under the contraction regime L*T < 1.
+- **Role.** Bridges `ProcessPicardOperator` with `ProcessODEStability` and `PicardLindelof`, separating finite-grid triangular stabilization at arbitrary rate from uniform contraction convergence when L*T < 1.
+- **Counts.** Qed 44 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS core: SeriesConvergence, FixedPoint; ToS process/analysis: ProcessCore, ProcessMCT, ProcessPicardOperator, ProcessODEStability (Require), PicardLindelof (Require)
+- **E/R/R.** _Elements:_ Rational grid functions y : nat -> Q evaluated at nodes k <= N, Picard iterates picard_iter f h y0 n, and finite grid/iteration indices. _Roles:_ picard_fix f h y0 N as the grid solution (explicit Euler polygon), iteration index n as stage, L * T as contraction rate, and M as grid-free convergence modulus. _Rules:_ Strict lower-triangularity of left-sum Picard operator stabilizes node k by step k+1 for all f, h, N; L * T < 1 yields a grid-independent geometric Cauchy modulus. _P4:_ Every theorem operates on finitely many rational grid values; the grid fixed point is reached exactly at step N+1 without completed infinite limits.
+- **Classical counterpart.** Picard-Lindelof fixed-point iteration on C([0,T]) vs. discrete left-hand Picard operator on a finite rational grid, which is strictly lower-triangular and stabilizes in N+1 steps to the explicit Euler polygon at any L*T
+- **Tags.** process, ode, picard-operator, euler-method, contraction, grid-solution, 0-axioms
+- **Notes.** Фактический счёт: 44 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 46 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (46):**
+
+| name | kind | role |
+|---|---|---|
+| `q_sum_ext_eq` | Lemma | Экстенсиональность конечной суммы q_sum по равенству Лейбница на индексах j < k |
+| `q_sum_ext_Qeq` | Lemma | Экстенсиональность конечной суммы q_sum относительно рационального равенства Qeq на j < k |
+| `Qle_of_Qeq` | Lemma | Переход от рационального равенства a == b к нестрогому неравенству a <= b |
+| `lt_of_scaled` | Lemma | Строгая оценка X < eps из масштабированных неравенств a * X <= B и B < eps * a при a > 0 |
+| `nat_Q_S` | Lemma | Представление рациональной инъекции S n как суммы инъекции n и единицы |
+| `nat_Q_pos` | Lemma | Строгая положительность рациональной инъекции натурального числа n > 0 |
+| `nat_Q_le` | Lemma | Монотонность вложения натуральных чисел в Q по нестрогому порядку |
+| `q_sum_abs_bound` | Lemma | Оценка модуля конечной суммы k слагаемых величиной k * F при поточечной границе F |
+| `Qpow_le_base` | Lemma | Монотонность неотрицательной рациональной степени Qpow по основанию |
+| `picard_op_ext_eq` | Lemma | Зависимость значения сеточного оператора Пикара в узле k только от значений в узлах j < k |
+| `picard_iter_stable` | Lemma | Стабилизация итераций Пикара в узле k начиная с шага n + 1 при k <= n |
+| `picard_iter_stable_ge` | Lemma | Неизменность значения итерации Пикара в узле k <= n для всех номеров m >= n + 1 |
+| `picard_iter_eventually_constant` | Theorem | Точное совпадение всех итераций Пикара на сетке 0..N начиная с номера N + 1 |
+| `picard_fix` | Definition | Сеточная неподвижная точка оператора Пикара как (N + 1)-я итерация |
+| `picard_fix_is_fixed` | Theorem | Точное равенство Лейбница Phi(picard_fix N) = picard_fix N во всех узлах k <= N без условий на f |
+| `picard_iter_reaches_fix` | Theorem | Достижение неподвижной точки picard_fix N всеми итерациями с номерами m >= N + 1 |
+| `picard_fix_extends` | Theorem | Согласованность сеточного решения при продолжении сетки с N до N' >= N на общих узлах |
+| `picard_fixed_exists` | Theorem | Безусловное существование неподвижной точки сеточного оператора Пикара для любых f, h, y0, N |
+| `picard_fixed_is_euler` | Theorem | Удовлетворение любой неподвижной точкой сеточного оператора Пикара рекуррентности явной ломаной Эйлера |
+| `picard_iter_sup_cauchy_triangular` | Theorem | Равномерная eps-близость сеточных итераций Пикара при m, n >= N + 1 за счёт их точного совпадения |
+| `lipschitz_compat` | Lemma | Согласованность липшицевой по второму аргументу правой части f с рациональным равенством Qeq |
+| `picard_unique_triangular` | Theorem | Единственность неподвижной точки строго треугольного сеточного оператора Пикара при Qeq-морфизме f |
+| `picard_unique_any_rate` | Theorem | Единственность сеточной неподвижной точки для липшицевой f при произвольном значении L * T |
+| `picard_grid_exists_unique` | Theorem | Одновременное существование и единственность сеточного решения Пикара для липшицевой f при любом L * T |
+| `picard_fixed_eq_euler` | Theorem | Совпадение любой сеточной неподвижной точки Пикара с явной ломаной ProcessODEStability.euler |
+| `picard_fix_eq_euler` | Corollary | Совпадение канонической неподвижной точки picard_fix N с ProcessODEStability.euler на узлах k <= N |
+| `picard_fix_eq_euler_traj` | Theorem | Мост между picard_fix с шагом 1/N и траекторией Эйлера PicardLindelof.euler_traj разрешения N |
+| `rpow_Qpow` | Lemma | Эквивалентность рекурсивной степени rpow L h N n и стандартной степени Qpow (L * Tlen h N) n |
+| `rate_nonneg` | Lemma | Неотрицательность коэффициента сжатия L * Tlen h N при L > 0 и h >= 0 |
+| `geom_tail_small` | Lemma | Убывание геометрического хвоста C * r^M ниже порога eps * (1 - r) при 0 <= r < 1 |
+| `picard_iter_tel` | Lemma | Телескопическая оценка разности m-й и n-й сеточных итераций Пикара через C * (r^n - r^m) |
+| `picard_iter_tail` | Lemma | Оценка хвоста разности сеточных итераций Пикара величиной C * r^M / (1 - r) при M <= n <= m |
+| `picard_iter_modulus_uniform` | Theorem | Единый модуль eps-близости итераций Пикара для всех правых частей и сеток с L * T <= r < 1 |
+| `picard_iter_sup_cauchy_C` | Theorem | Равномерная по узлам сетки фундаментальность итераций Пикара при L * Tlen h N < 1 и заданной границе C |
+| `picard_iter_sup_cauchy` | Theorem | Равномерная по узлам фундаментальность итераций Пикара при L * Tlen h N < 1 через максимум первого шага |
+| `picard_first_gap` | Lemma | Равномерная по числу узлов оценка первого зазора итераций Пикара величиной Tlen h N * F |
+| `picard_iter_modulus_grid_free` | Theorem | Независимый от числа шагов сетки N модуль равномерной eps-сходимости итераций Пикара на интервале длины T при L * T < 1 |
+| `picard_op_contraction_sup` | Theorem | Оценка сжатия сеточного оператора Пикара в равномерной сеточной метрике gmax с коэффициентом L * Tlen h N |
+| `picard_iter_gap_sup` | Theorem | Геометрическая оценка шага итераций Пикара в равномерной сеточной метрике gmax |
+| `f_lin` | Definition | Тестовая линейная правая часть f(t, y) = y для примера вне режима сжатия |
+| `f_lin_lipschitz` | Lemma | Липшицевость линейной правой части f_lin с константой L = 1 |
+| `rate_3_not_below_1` | Example | Опровержение условия сжатия L * T < 1 для линейного примера с h = 1 и N = 3 (L * T = 3) |
+| `fix_lin_values` | Example | Явные узловые значения (1, 2, 4, 8) неподвижной точки Пикара для y' = y при h = 1, N = 3 |
+| `fix_lin_unique` | Example | Единственность сеточной неподвижной точки в линейном примере вне режима сжатия (L * T = 3) |
+| `rate_attained` | Example | Точная достижимость константы L * T = 3 в sup-оценке сеточного оператора Пикара на константах 1 и 0 |
+| `iterate_2_short_of_fix` | Example | Несовпадение второй итерации Пикара с неподвижной точкой в узле 3 (значение 7 вместо 8) |
+
+**Key lemmas (deep):**
+
+- **`picard_iter_eventually_constant`** - Для произвольных f : Q -> Q -> Q, шага h, начального значения y0 и размера сетки N без условия Липшица и без L * T < 1 доказывает точное равенство Лейбница picard_iter f h y0 m k = picard_iter f h y0 n k при m, n >= S N и k <= N за счёт строгой треугольности левой суммы. _(picard-iteration, triangular-operator, exact-stabilization, 0-axioms)_
+- **`picard_grid_exists_unique`** - При глобальном условии Липшица \|f(t, y1) - f(t, y2)\| <= L * \|y1 - y2\| (при произвольных L, h, y0, N, без ограничения L * T < 1) устанавливает, что picard_fix f h y0 N является единственной с точностью до Qeq неподвижной точкой сеточного оператора Пикара на узлах k <= N. _(existence-uniqueness, lipschitz, grid-ode, 0-axioms)_
+- **`picard_fix_eq_euler_traj`** - При Qeq-морфизме правой части f по обоим аргументам доказывает совпадение сеточной неподвижной точки picard_fix f (1 / N) y0 N k с явной траекторией Эйлера PicardLindelof.euler_traj f y0 N k во всех узлах k <= N (а picard_fix_eq_euler даёт аналогичный мост к ProcessODEStability.euler). _(euler-polygon, module-bridge, picard-lindelof, 0-axioms)_
+- **`picard_iter_modulus_grid_free`** - При 0 < L, глобальной липшицевости f с константой L, оценке \|f(t, y0)\| <= F, 0 <= T и условии сжатия L * T < 1 строит единый номер итерации M (зависящий от L*T, T*F и eps, но выбираемый до числа разбиений сетки N > 0), начиная с которого итерации Пикара с шагом T/N равномерно eps-близки на всех узлах k <= N. _(uniform-modulus, contraction, grid-independent, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Конструктивно разделяет два механизма сходимости дискретного оператора Пикара на рациональной сетке: безусловную нильпотентную стабилизацию за N + 1 шагов к явной ломаной Эйлера при любом L * T и равномерный по всем измельчениям сетки геометрический модуль сходимости при L * T < 1, связывая три модуля ОДУ корпуса.
+> _Caveat:_ Дискретный оператор Пикара построен по левым прямоугольникам (суммирование по j < k), поэтому он строго нижнетреуголен и сводится к явному методу Эйлера на фиксированной сетке; сходимость ломаных при измельчении сетки N -> infinity в этом файле не рассматривается.
+
+---
+
+## #2093 - `src/process/ProcessPicardLipschitz.v` - score 3 (new-framing)
+
+**Lipschitz Scalar Euler-Picard Contraction, Implicit Step Limit, and Q-Incompleteness**
+
+- **Topic.** Proves contraction and Cauchy convergence of the scalar Euler-Picard iteration under Lipschitz continuity and L*h < 1 alone (dropping the global boundedness hypothesis of `ProcessPicard` that excluded nonzero linear ODEs), links a vanishing geometric error process to the iterates, proves the scalar limit solves one implicit Euler step rather than matching explicit Euler trajectories on [0, h], and shows `x |-> x/2 + 1/x` contracts `[1, 2]` over Q with no rational fixed point.
+- **Role.** Refines and audits `ProcessPicard` and `ProcessODE` using `FixedPoint`, `Sqrt2Irrational`, `PicardLindelof`, and `ProcessExpLadder`.
+- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS core/analysis: CauchyReal, SeriesConvergence, FixedPoint, Sqrt2Irrational (Require), PicardLindelof (Require), EulerTrajectoryGeneral (Require); ToS process: ProcessCore, ProcessPicard, ProcessODE, ProcessExpProcess (Require), ProcessExpLadder (Require)
+- **E/R/R.** _Elements:_ Rationals y0, h, L, scalar iterates euler_picard_iterate g y0 h n, invariant radius ep_radius, and geometric error bounds ep_err. _Roles:_ Autonomous velocity law g, invariant interval [y0 - R, y0 + R] as step arena, ep_err as linked Cauchy tail bound, and implicit Euler fixed point p as role-limit. _Rules:_ Under L * h < 1, E(y) = y0 + h * g(y) maps [y0 - R, y0 + R] into itself with factor L * h, forcing Cauchy convergence and geometric error decay without global boundedness of g. _P4:_ All bounds operate on rational stages; contraction on Q yields a Cauchy process even when no rational fixed point exists (as shown for newton2 on [1, 2]).
+- **Classical counterpart.** Scalar implicit Euler step fixed-point iteration y_{n+1} = y0 + h*g(y_n) under local invariance on [y0 - R, y0 + R], plus Banach contraction on Q without completeness (Newton's step for sqrt(2) on [1, 2])
+- **Tags.** process, ode, implicit-euler, lipschitz, contraction, sqrt2, audit, 0-axioms
+- **Notes.** Фактический счёт: 32 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 35 объявлений Closed under the global context. Файл явно диагностирует и исправляет два дефекта предшествующих файлов ProcessPicard.v и ProcessODE.v: (1) невыполнимость посылки is_bounded_auto на линейных функциях (id_not_bounded_auto, linear_not_bounded_auto) и (2) тривиальность несвязанного процесса ошибки в ProcessODE.ode_is_process (ode_is_process_with_zero_err), а также разъясняет в scalar_limit_apart_from_euler_stages, что скалярная итерация сходится к одному неявному шагу Эйлера, а не к точному решению ОДУ. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (35):**
+
+| name | kind | role |
+|---|---|---|
+| `ep_radius` | Definition | Радиус инвариантного отрезка R = \|g(y0)\| * h / (1 - L * h) для скалярного шага Эйлера—Пикара |
+| `ep_radius_eq` | Lemma | Алгебраическое тождество R * (1 - L * h) == \|g(y0)\| * h при условии L * h < 1 |
+| `ep_radius_nonneg` | Lemma | Неотрицательность радиуса ep_radius при неотрицательном шаге h и L * h < 1 |
+| `euler_picard_interval_lip` | Lemma | Инвариантность отрезка [y0 - R, y0 + R] относительно скалярного отображения euler_picard при условии Липшица |
+| `euler_picard_contraction_lip` | Theorem | Сжимаемость отображения euler_picard на отрезке [y0 - R, y0 + R] с коэффициентом L * h без глобальной ограниченности g |
+| `euler_picard_cauchy_lip` | Theorem | Фундаментальность процесса euler_picard_process при одном лишь условии Липшица и L * h < 1 |
+| `euler_picard_cauchy_vf` | Corollary | Фундаментальность скалярного процесса Эйлера—Пикара для векторного поля f(t, y) при фиксированном t |
+| `id_lipschitz_auto` | Lemma | Липшицевость тождественной правой части g(y) = y с константой L = 1 |
+| `id_not_bounded_auto` | Lemma | Невыполнимость глобальной ограниченности is_bounded_auto ни при каком M для g(y) = y |
+| `linear_not_bounded_auto` | Lemma | Невыполнимость глобальной ограниченности is_bounded_auto для любой ненулевой линейной функции g(y) = a * y |
+| `const_satisfies_both_premises` | Lemma | Совместная выполнимость условий Липшица и глобальной ограниченности на константной правой части |
+| `linear_scalar_iteration_cauchy` | Example | Фундаментальность скалярной итерации для y' = y, y0 = 1, h = 1/2 по усиленной теореме без ограниченности |
+| `euler_picard_fixed_iff` | Lemma | Эквивалентность неподвижной точки euler_picard и уравнения одного неявного шага Эйлера p == y0 + h * g(p) |
+| `euler_picard_iterate_succ` | Lemma | Рекуррентное раскрытие следующего шага скалярной итерации euler_picard_iterate |
+| `euler_picard_iterate_to_fixed` | Lemma | Геометрическая оценка расстояния от n-й итерации до рациональной неподвижной точки p со скоростью (L * h)^n |
+| `euler_picard_iterate_limit` | Theorem | Сходимость скалярных итераций euler_picard_iterate к рациональному решению p == y0 + h * g(p) при L * h < 1 |
+| `linear_scalar_iteration_value` | Lemma | Явная формула 2 - (1/2)^n для скалярных итераций задачи y' = y, y0 = 1, h = 1/2 |
+| `linear_scalar_fixed_point` | Lemma | Проверка того, что рациональное число 2 является неподвижной точкой шага для y' = y, y0 = 1, h = 1/2 |
+| `linear_scalar_iteration_limit` | Theorem | Сходимость скалярных итераций для y' = y, y0 = 1, h = 1/2 к пределу 2 (значению неявного шага Эйлера) |
+| `explicit_euler_one_step` | Lemma | Вычисление одного явного шага Эйлера длины 1/2 для y' = y, y0 = 1 с результатом 3/2 |
+| `explicit_euler_two_half_steps` | Lemma | Вычисление двух явных шагов Эйлера длины 1/4 для y' = y, y0 = 1 с результатом 25/16 |
+| `euler_half_closed` | Lemma | Замкнутая формула (1 + 1/(2N))^N для ломаной Эйлера с 2N шагами задачи y' = y в момент t = 1/2 |
+| `euler_half_below` | Theorem | Строгая оценка сверху 7/4 для всех явных ломаных Эйлера задачи y' = y в точке t = 1/2 через границу e-лестницы < 3 |
+| `scalar_limit_apart_from_euler_stages` | Theorem | Строгое отделение предела скалярной итерации (равного 2) от всех явных ломаных Эйлера в t = 1/2 (лежащих ниже 7/4) |
+| `ep_err` | Definition | Геометрический процесс ошибки \|g(y0) * h\| * (L * h)^n / (1 - L * h) для скалярной итерации |
+| `ep_err_nonneg` | Lemma | Неотрицательность членов процесса ошибки ep_err при h >= 0, липшицевой g и L * h < 1 |
+| `euler_picard_error_process` | Theorem | Оценка хвоста скалярных итераций \|y_m - y_n\| <= ep_err n при всех n <= m |
+| `ep_err_vanishes` | Theorem | Стремление процесса ошибки ep_err к нулю при L * h < 1 |
+| `ode_is_process_err` | Theorem | Усиленная пара процессов решения и ошибки со связанной оценкой хвоста \|sol_proc m - sol_proc n\| <= err_proc n и стремлением err_proc к нулю |
+| `ode_is_process_with_zero_err` | Lemma | Демонстрация вырожденности прежней формулировки ProcessODE.ode_is_process, выполняющейся с тождественно нулевым err_proc |
+| `newton2` | Definition | Итерационное отображение Ньютона x \|-> x/2 + 1/x для извлечения квадратного корня из 2 |
+| `inv_bounds_1_2` | Lemma | Двусторонняя оценка 1/2 <= 1/x <= 1 для обратного элемента на рациональном отрезке [1, 2] |
+| `newton2_contraction` | Lemma | Доказательство сжимаемости отображения newton2 на рациональном отрезке [1, 2] с коэффициентом 1/2 |
+| `newton2_no_rational_fixed_point` | Theorem | Отсутствие рациональной неподвижной точки у сжимающего отображения newton2 на [1, 2] в силу иррациональности sqrt(2) |
+| `contraction_without_rational_fixed_point` | Theorem | Существование сжимающего отображения на рациональном отрезке [1, 2] с фундаментальными итерациями, но без рациональной неподвижной точки |
+
+**Key lemmas (deep):**
+
+- **`euler_picard_contraction_lip`** - При 0 <= h, глобальной липшицевости автономной функции g с константой L и условии L * h < 1 доказывает is_contraction для шага y \|-> y0 + g(y) * h на самоинвариантном отрезке [y0 - R, y0 + R] с R = \|g(y0)\| * h / (1 - L * h), полностью устраняя невыполнимую на линейных функциях посылку is_bounded_auto из ProcessPicard. _(contraction, lipschitz, premise-strengthening, 0-axioms)_
+- **`scalar_limit_apart_from_euler_stages`** - Для задачи Коши y' = y, y(0) = 1 при t = 1/2 доказывает конъюнкцию двух фактов: скалярная итерация euler_picard_iterate сходится к 2 (решению одного неявного шага Эйлера p = 1 + p/2), тогда как при любом N > 0 явная ломаная Эйлера с 2N шагами в узле N строго меньше 7/4 (так как её квадрат ограничен сверху числом 3 по ProcessExpLadder). _(implicit-vs-explicit-euler, counterexample, exp-ladder, 0-axioms)_
+- **`ode_is_process_err`** - При is_lipschitz_auto g L, 0 <= h и L * h < 1 строит пару процессов sol_proc и err_proc (равных euler_picard_process и ep_err), для которых \|sol_proc m - sol_proc n\| <= err_proc n при n <= m, err_proc -> 0 и sol_proc фундаментален, исправляя несвязанный err_proc из ProcessODE.ode_is_process (продемонстрированный в ode_is_process_with_zero_err). _(error-process, cauchy-process, api-audit, 0-axioms)_
+- **`contraction_without_rational_fixed_point`** - Безусловно доказывает, что отображение newton2(x) = x/2 + 1/x является сжатием на рациональном отрезке [1, 2] с константой 1/2 и порождает фундаментальную последовательность итераций из точки 1, но не имеет ни одной рациональной неподвижной точки p в [1, 2] (сведение к Sqrt2Irrational.no_rational_sqrt2). _(banach-over-Q, sqrt2, incompleteness-witness, 0-axioms)_
+
+**Uniqueness - score 3 (new-framing).** Проводит строгий внутренний аудит модулей ProcessPicard и ProcessODE: снимает ложную для линейных ОДУ посылку глобальной ограниченности, доказывает несовпадение предела скалярной итерации Эйлера—Пикара (одного неявного шага) с траекторией ОДУ через оценку e-лестницы, связывает процесс ошибки с хвостом Коши и строит явный пример сжатия на Q без рациональной неподвижной точки.
+> _Caveat:_ Теорема ode_is_process_err сохраняет историческое имя из ProcessODE.v, хотя построенный в ней sol_proc (euler_picard_iterate) вычисляет неподвижную точку одного неявного шага Эйлера p = y0 + h*g(p), а не решение задачи Коши на интервале (что прямо доказано в этом же файле теоремой scalar_limit_apart_from_euler_stages).
+
+---
+
+## #2094 - `src/process/ProcessPicardStepContraction.v` - score 2 (methods)
+
+**Stage-Free Contraction and Uniform Cauchy Modulus for Integral-Process Picard Iterates**
+
+- **Topic.** Proves that the Picard step defined via the N-th stage Riemann-sum integral process contracts uniform rational distance on [0, t] by L*t at every stage N, yielding a geometric iterate gap (L*T)^n * C on [0, T]. Deduces uniform Cauchy convergence of the iterates for L*T < 1 with an iteration modulus K chosen independently of the integral stage N.
+- **Role.** Extends `ProcessPicard` and `ProcessIntegral` with uniform functional contraction and stage-free Cauchy moduli over rational intervals.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS core/analysis: CauchyReal, SeriesConvergence, FixedPoint, MeanValueTheorem, RiemannIntegration; ToS process: ProcessCore, ProcessDerivative, ProcessIntegral, ProcessPicard
+- **E/R/R.** _Elements:_ Candidate functions Q -> Q on rational points of [0, T], stage-N Riemann sums, and two-parameter iterates picard_iterate f y0 n t N. _Roles:_ picard_step as functional operator at stage N, uniform rational bound D on [0, t] as metric role, L * T as contraction rate, and K as stage-free Cauchy modulus. _Rules:_ Linearity and node range [0, t] of Riemann sums give \|Phi_N(y)(t) - Phi_N(z)(t)\| <= L * t * D; geometric iterate gaps force uniform Cauchy convergence for L * T < 1. _P4:_ No completed space C([0, T]) or completed integral limit is invoked: iteration index n and quadrature stage N remain finite parameters of rational inequalities.
+- **Classical counterpart.** Banach-Picard contraction on C([0, T]) with exact Lebesgue/Riemann integrals vs. stage-indexed Riemann-sum Picard operator on Q -> Q with an N-independent iteration Cauchy modulus
+- **Tags.** process, ode, picard-iteration, riemann-sum, contraction, uniform-cauchy, 0-axioms
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 11 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (11):**
+
+| name | kind | role |
+|---|---|---|
+| `geom_gap_tel` | Lemma | Телескопическая оценка (1 - r) * \|a_m - a_n\| <= C * (r^n - r^m) для последовательности с геометрическим шагом |
+| `geom_gap_modulus` | Theorem | Единый модуль фундаментальности K(r, C, eps) для всех рациональных последовательностей с оценкой шага r^n * C при r < 1 |
+| `geom_gap_is_cauchy` | Corollary | Фундаментальность произвольной рациональной последовательности с геометрически убывающим шагом при 0 <= r < 1 |
+| `riemann_sum_sub` | Lemma | Линейность конечной суммы Римана riemann_sum относительно поточечной разности подынтегральных функций |
+| `walk_point_0_range` | Lemma | Принадлежность всех узлов разбиения walk_point стадии N на отрезке [0, t] этому же отрезку [0, t] |
+| `picard_step_contraction` | Theorem | Сжатие оператора picard_step на функциях Q -> Q в точке t с коэффициентом L * t на любой стадии интеграла N |
+| `picard_iterate_gap` | Theorem | Равномерная на отрезке [0, T] геометрическая оценка шага итераций Пикара величиной (L * T)^n * C при фиксированном N |
+| `picard_iterate_uniformly_cauchy` | Theorem | Равномерная по рациональным точкам t из [0, T] фундаментальность итераций Пикара при L * T < 1 на каждой стадии N |
+| `picard_first_gap_bound` | Lemma | Равномерная по t из [0, T] и по стадии N оценка первого зазора итераций Пикара величиной M0 * T при \|f(s, y0)\| <= M0 |
+| `picard_iterate_modulus_stage_free` | Theorem | Независимый от номера стадии интеграла N равномерный модуль eps-близости итераций Пикара на [0, T] при L * T < 1 |
+| `picard_iterate_linear_uniformly_cauchy` | Example | Проверка выполнимости посылок и единого по N модуля сходимости на линейной задаче f(t, y) = y, y0 = 1 на [0, 1/2] |
+
+**Key lemmas (deep):**
+
+- **`geom_gap_modulus`** - При 0 <= r < 1, 0 <= C и 0 < eps конструктивно строит натуральное K (через Qpow_limit_zero), общее для всех последовательностей a : nat -> Q с условием \|a(S n) - a n\| <= r^n * C, такое что \|a m - a n\| < eps при всех m, n >= K. _(cauchy-modulus, geometric-series, uniform-bound, 0-axioms)_
+- **`picard_step_contraction`** - При глобальном условии Липшица is_lipschitz f L по второму аргументу, 0 <= t, 0 <= D и равномерной близости \|y(s) - z(s)\| <= D на всех рациональных s из [0, t] доказывает \|picard_step f y0 y t N - picard_step f y0 z t N\| <= (L * t) * D для любого номера разбиения Римана N. _(picard-operator, riemann-sum, contraction, 0-axioms)_
+- **`picard_iterate_modulus_stage_free`** - При is_lipschitz f L, 0 <= T, L * T < 1, 0 <= M0 и оценке \|f(s, y0)\| <= M0 на [0, T] строит единый порог итераций K, выбираемый до номера стадии интеграла N, такой что \|picard_iterate f y0 m t N - picard_iterate f y0 n t N\| < eps для всех N, всех m, n >= K и всех рациональных t из [0, T]. _(stage-free-modulus, uniform-cauchy, picard-lindelof, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Переносит оценку сжатия оператора Пикара на функциональный уровень Q -> Q с интегральным процессом сумм Римана и доказывает, что при L * T < 1 модуль фундаментальности по номеру итерации n не зависит от стадии дробления интеграла N.
+> _Caveat:_ Модуль K в picard_iterate_modulus_stage_free оценивает разность m-й и n-й итераций при одной и той же стадии квадратуры N; взаимная близость итераций на разных стадиях N и N' (требующая равномерной непрерывности по времени) здесь не доказывается.
+
+---
+
+## #2095 - `src/process/ProcessTransportProcess.v` - score 2 (methods)
+
+**Upwind Transport Process: Conservation, Exact CFL Positivity, Diffusion, and Shift**
+
+- **Topic.** Establishes full-process properties of the periodic upwind transport iteration over Q: exact mass conservation for every Courant number nu, iff equivalence between single-step nonnegativity and the CFL condition 0 <= nu <= 1 (for N >= 2), unbounded alternating-mode growth outside [0, 1] on even grids, L1/sup/comparison stability, the exact L2 numerical diffusion identity with rate nu*(1 - nu), exact shift and N-periodicity at nu = 1, and non-steepening of backward differences.
+- **Role.** Extends single-step `ProcessTransport` to full multi-step discrete PDE dynamics using `ProcessPDEGreen`, `ProcessPeriodicGrid`, and `ProcessExpLadder`.
+- **Counts.** Qed 40 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa; ToS navier_stokes: GridFunction; ToS process: ProcessPDEGreen, ProcessTransport, ProcessPeriodicGrid, ProcessExpProcess, ProcessExpLadder
+- **E/R/R.** _Elements:_ Rational grid profiles u^n = transport_iter nu N u n, Courant number nu, periodic sums of values/moduli/squares over 0..N-1, and backward node differences. _Roles:_ Discrete sum as conserved mass, 0 <= nu <= 1 as convex averaging CFL regime, nu*(1 - nu) as numerical diffusion rate, and alternating profile (-1)^j as instability witness. _Rules:_ Upwind step preserves sum for all nu; under 0 <= nu <= 1 it preserves order, box bounds, L1/L2 norms, and difference bounds, while outside [0, 1] the Nyquist mode grows without bound. _P4:_ Process-wide invariance means validity at every finite time step n, and instability means exceeding any rational threshold B at a constructively computed finite step K.
+- **Classical counterpart.** First-order upwind finite-difference scheme for linear advection u_t + a u_x = 0: conservation, monotone/TVD positivity under CFL 0 <= nu <= 1, numerical diffusion nu*(1-nu), and von Neumann instability outside CFL
+- **Tags.** process, pde, upwind-scheme, transport-equation, cfl-condition, numerical-diffusion, 0-axioms
+- **Notes.** Фактический счёт: 40 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 45 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (45):**
+
+| name | kind | role |
+|---|---|---|
+| `p_prof_mass` | Lemma | Вычисление начальной массы модельного четырёхузлового профиля (5, 3, 0, 0), равной 8 |
+| `p_prof_half_step` | Lemma | Узловые значения модельного профиля после одного полушага при числе Куранта nu = 1/2 |
+| `p_prof_full_step` | Lemma | Точный циклический сдвиг модельного профиля (5, 3, 0, 0) -> (0, 5, 3, 0) за один шаг при nu = 1 |
+| `p_prof_full_cycle` | Lemma | Возврат модельного профиля в исходное состояние после четырёх полных шагов при nu = 1 на сетке N = 4 |
+| `transport_step_zero` | Lemma | Неподвижность произвольного сеточного профиля за шаг переноса при нулевом числе Куранта nu = 0 |
+| `transport_iter_mass` | Theorem | Сохранение полной сеточной массы sum_Q_ns на любом конечном шаге n при произвольном числе Куранта nu |
+| `transport_iter_nonneg` | Theorem | Сохранение поточечной неотрицательности профиля на всём процессе переноса при условии Куранта 0 <= nu <= 1 |
+| `ppred_lt` | Lemma | Замкнутость периодического предшественника ppred N j относительно диапазона узлов сетки j < N |
+| `in_box_grid` | Definition | Предикат принадлежности значений профиля отрезку [lo, hi] только на узлах сетки k < N |
+| `transport_step_box_grid` | Lemma | Сохранение сеточного коридора in_box_grid за один шаг схемы против потока при 0 <= nu <= 1 |
+| `transport_iter_box_grid` | Theorem | Инвариантность сеточного коридора in_box_grid на всех шагах n процесса переноса при 0 <= nu <= 1 |
+| `transport_iter_nonneg_grid` | Theorem | Сохранение неотрицательности на узлах сетки k < N на всём процессе при 0 <= nu <= 1 |
+| `off_grid` | Definition | Контрпример профиля, лежащего в [0, 3] на узлах 0..3 и равного 10 вне сетки |
+| `off_grid_in_box_grid` | Lemma | Выполнение локализованного условия in_box_grid [0, 3] на первых четырёх узлах для профиля off_grid |
+| `off_grid_not_in_box` | Lemma | Опровержение глобального условия in_box [0, 3] для профиля off_grid из-за значений вне узлов сетки |
+| `delta0` | Definition | Сеточный единичный импульс в нулевом узле для проверки необходимости условия Куранта |
+| `delta0_nonneg` | Lemma | Поточечная неотрицательность пробного импульсного профиля delta0 |
+| `transport_nonneg_needs_cfl` | Theorem | Необходимость условия Куранта 0 <= nu <= 1 для сохранения неотрицательности одним шагом на сетке N >= 2 |
+| `transport_nonneg_iff_cfl` | Theorem | Критерий (тогда и только тогда) сохранения неотрицательности шагом переноса при N >= 2 через 0 <= nu <= 1 |
+| `transport_alt` | Definition | Знакопеременный сеточный профиль (-1)^j как собственная мода неустойчивости схемы |
+| `transport_alt_S` | Lemma | Смена знака знакопеременного профиля transport_alt при переходе к соседнему узлу S k |
+| `transport_alt_in_box` | Lemma | Принадлежность знакопеременного профиля transport_alt единичному коридору [-1, 1] |
+| `alt_mode_step` | Lemma | Умножение знакопеременного профиля на собственный множитель 1 - 2*nu за один шаг на чётной сетке |
+| `transport_step_ext` | Lemma | Экстенсиональность одного шага схемы переноса относительно поточечного равенства Qeq |
+| `transport_iter_ext` | Lemma | Экстенсиональность n-шаговой итерации переноса относительно поточечного равенства Qeq начальных профилей |
+| `qpow_abs` | Lemma | Мультипликативность модуля рационального числа при возведении в натуральную степень qpow |
+| `alt_mode_iter` | Theorem | Явная формула (1 - 2*nu)^n * transport_alt j для эволюции знакопеременного профиля на чётной сетке |
+| `alt_mode_growth` | Theorem | Линейная снизу оценка роста модуля (1 - 2*nu)^n через неравенство Бернулли при \|1 - 2*nu\| >= 1 |
+| `transport_unstable_outside_cfl` | Theorem | Неограниченный рост значений профиля из [-1, 1] вне условия Куранта (nu < 0 или nu > 1) на чётной сетке |
+| `transport_step_mono` | Lemma | Принцип сравнения (поточечная монотонность) одного шага схемы против потока при 0 <= nu <= 1 |
+| `transport_iter_mono` | Theorem | Принцип сравнения для двух траекторий процесса переноса на любом шаге n при 0 <= nu <= 1 |
+| `transport_iter_sup` | Theorem | Невозрастание равномерной sup-границы M модуля профиля на всём процессе при 0 <= nu <= 1 |
+| `transport_iter_diff` | Lemma | Линейность итерации переноса относительно поточечной разности двух начальных профилей |
+| `transport_iter_stable` | Theorem | Равномерная устойчивость траектории переноса по начальным данным в sup-норме при 0 <= nu <= 1 |
+| `transport_step_l1` | Lemma | Невозрастание сеточной L1-нормы (суммы модулей по узлам 0..N-1) за один шаг при 0 <= nu <= 1 |
+| `transport_step_energy` | Theorem | Точный энергетический баланс суммы квадратов за шаг переноса с диссипативным членом nu * (1 - nu) |
+| `transport_step_energy_le` | Corollary | Невозрастание дискретной L2-энергии за шаг схемы против потока при 0 <= nu <= 1 |
+| `transport_full_step_energy` | Corollary | Точное сохранение суммы квадратов узловых значений за полный шаг сдвига при nu = 1 |
+| `transport_step_gperiodic` | Lemma | Сохранение глобальной N-периодичности gperiodic за один шаг схемы переноса |
+| `transport_iter_gperiodic` | Lemma | Сохранение глобальной N-периодичности gperiodic на любом конечном шаге n процесса переноса |
+| `transport_iter_shift` | Theorem | Точный сдвиг профиля на n узлов за n шагов схемы переноса при единичном числе Куранта nu = 1 |
+| `transport_full_cycle` | Theorem | Точный возврат любого N-периодического профиля в исходное состояние через N шагов при nu = 1 |
+| `bdiff` | Definition | Оператор левой (назад по потоку) периодической разности соседних узлов u j - u (ppred N j) |
+| `transport_step_bdiff` | Lemma | Коммутирование шага линейного переноса с оператором разности соседних узлов bdiff |
+| `transport_no_steepening` | Theorem | Отсутствие увеличения крутизны профиля: сохранение границ разностей соседей bdiff при 0 <= nu <= 1 |
+
+**Key lemmas (deep):**
+
+- **`transport_nonneg_iff_cfl`** - На любой сетке размера N >= 2 доказывает точное двустороннее условие: шаг схемы против потока сохраняет неотрицательность на узлах j < N для всех неотрицательных u : grid_fn тогда и только тогда, когда число Куранта удовлетворяет 0 <= nu <= 1 (необходимость проверяется на импульсе delta0 в узлах 0 и 1). _(cfl-condition, positivity, iff-characterization, 0-axioms)_
+- **`transport_unstable_outside_cfl`** - При 0 < N, чётном числе узлов сетки (Nat.even N = true) и нарушении условия Куранта (nu < 0 или 1 < nu) для любого рационального порога B строит шаг n, на котором \|transport_iter nu N transport_alt n 0\| > B, используя собственное число 1 - 2*nu и оценку Бернулли—Архимеда. _(instability, nyquist-mode, cfl-violation, 0-axioms)_
+- **`transport_step_energy`** - При 0 < N для произвольного nu и произвольной сеточной функции u доказывает точное рациональное тождество диссипации: сумма квадратов после шага равна исходной сумме квадратов минус nu * (1 - nu) * сумма квадратов разностей соседних узлов u j - u (ppred N j). _(numerical-diffusion, energy-balance, upwind-scheme, 0-axioms)_
+- **`transport_full_cycle`** - При 0 < N и условии глобальной периодичности gperiodic N u доказывает точное восстановление профиля transport_iter 1 N u N k == u k после N шагов при единичном числе Куранта nu = 1. _(exact-shift, periodic-grid, courant-one, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Даёт замкнутую рациональную формализацию многошаговой схемы переноса против потока на периодической сетке: точный критерий неотрицательности через условие Куранта, конструктивный взрыв знакопеременной моды вне [0, 1], тождество численной диффузии с множителем nu*(1 - nu) и сохранение границ разностей соседей.
+> _Caveat:_ Теорема о неограниченном росте вне условия Куранта (transport_unstable_outside_cfl) сформулирована для сеток с чётным числом узлов N, где мода (-1)^j согласована с периодической склейкой; предельный переход при измельчении сетки к непрерывному уравнению переноса не рассматривается.
+
+---
+
+## #2096 - `src/process/ProcessWalshReconstruction.v` - score 2 (methods)
+
+**Walsh Spectral Truncation Error, Band-Limited Lossless Recovery, and FWHT Convolution**
+
+- **Topic.** Defines K-term Walsh-Hadamard signal reconstruction over Q on N = 2^k coordinates, proving via Plancherel that N * ||f - f_K||^2 equals the sum of squares of the dropped raw Walsh coefficients (and N * ||f||^2 minus captured energy), characterizing lossless reconstruction iff f is K-band-limited, deriving normalized error when s^2 = 2^k, and proving inverse dyadic convolution via both `had` and `fwht`.
+- **Role.** Synthesizes the Walsh-Hadamard and L2 Fourier compression hierarchy (`ProcessWalshHadamard`, `ProcessFourierCompression`, `ProcessFastWalsh`, `ProcessWalshConvolutionGeneral`) into signal reconstruction and fast convolution.
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, Bool; ToS spectral/L2: ProcessCore, ProcessArithmetic, ProcessMCT, ProcessFubiniGeneral, ProcessCompactSpectral, ProcessSelfAdjointSpectral, ProcessL2CauchySchwarz, ProcessL2BesselGeneral, ProcessL2Parseval, ProcessL2Orthonormal (Require); ToS Walsh/Fourier: ProcessWalshHadamard, ProcessWalshCharacter, ProcessFourierON, ProcessFourierCompression, ProcessWalshCompaction, ProcessFastWalsh, ProcessWalshConvolution, ProcessWalshConvolutionGeneral, ProcessOrthonormalFourier, ProcessOrthogonalWalsh
+- **E/R/R.** _Elements:_ Rational signals f on N = 2^k points, raw Walsh spectra op_apply (had k) f N, truncation cutoff K, and dyadic convolutions dconv. _Roles:_ spec_trunc as low-sequency filter, walsh_rec as K-term rebuilt signal, dropped tail sum of squares as scaled MSE, and fwht as fast transform engine. _Rules:_ Involution H(Hf) = N*f and unnormalized Plancherel \|\|Hd\|\|^2 = N*\|\|d\|\|^2 yield exact rational energy conservation N*\|\|f - f_K\|\|^2 = tail energy without square roots. _P4:_ Every identity is an exact finite rational sum on 2^k coordinates; normalized formulas avoid irrational sqrt(2) by assuming a rational witness s with s^2 = 2^k.
+- **Classical counterpart.** Orthogonal Walsh-Hadamard K-term spectral truncation, Plancherel tail error formula, band-limited sampling/reconstruction, and fast dyadic convolution on L^2({0,1}^k)
+- **Tags.** process, walsh-hadamard, signal-compression, parseval, fwht, dyadic-convolution, 0-axioms
+- **Notes.** Фактический счёт: 16 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 18 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (18):**
+
+| name | kind | role |
+|---|---|---|
+| `op_apply_ext_bounded` | Lemma | Зависимость линейного оператора op_apply на длине N только от значений входного вектора на индексах j < N |
+| `op_apply_sub` | Lemma | Линейность конечномерного оператора op_apply относительно разности двух векторов |
+| `seq_inner_ext_bounded` | Lemma | Экстенсиональность конечного скалярного произведения seq_inner по первым N координатам обоих аргументов |
+| `spec_trunc` | Definition | Усечение спектральной последовательности с сохранением первых K коэффициентов и обнулением хвоста |
+| `walsh_rec` | Definition | Восстановление сигнала на 2^k узлах по первым K ненормированным коэффициентам Уолша—Адамара |
+| `walsh_rec_partial_sum` | Lemma | Представление восстановленного сигнала walsh_rec в виде частичной суммы первых K гармоник Уолша с множителем 1/N |
+| `dropped_energy` | Lemma | Равенство квадрата нормы отброшенной части спектра хвосту суммы квадратов коэффициентов с индексами >= K |
+| `walsh_resid_as_transform` | Lemma | Выражение остатка реконструкции f - f_K как обратного преобразования Адамара от отброшенной части спектра |
+| `walsh_compression_error` | Theorem | Точная формула ошибки сжатия N * \|\|f - f_K\|\|^2 как суммы квадратов отброшенных коэффициентов Уолша |
+| `walsh_tail_eq` | Theorem | Выражение хвоста квадратов коэффициентов Уолша через разность полной энергии N * \|\|f\|\|^2 и захваченной энергии captured |
+| `walsh_compression_error_energy` | Corollary | Тождество баланса ошибки сжатия N * \|\|f - f_K\|\|^2 == N * \|\|f\|\|^2 - captured(Hf, K) |
+| `walsh_compression_error_mono` | Corollary | Невозрастание среднеквадратичной ошибки реконструкции Уолша при увеличении числа удерживаемых коэффициентов K <= K' |
+| `walsh_bandlimited_lossless` | Theorem | Точное восстановление сигнала без потерь при равенстве нулю всех коэффициентов Уолша с номерами K <= i < 2^k |
+| `walsh_lossless_iff` | Theorem | Критерий (тогда и только тогда) безошибочного восстановления по K коэффициентам через финитность спектра Уолша |
+| `walsh_normalized_error_is_tail` | Corollary | Формула ошибки K-членной нормированной аппроксимации Уолша через хвост спектра при наличии рационального s с s^2 == 2^k |
+| `walsh_4j_error_is_tail` | Example | Специализация нормированной формулы ошибки сжатия Уолша для чётных размерностей N = 4^j с нормировкой s = 2^j |
+| `walsh_convolution_inverse` | Theorem | Формула обращения диадической свёртки N * (f * g) == H((Hf) . (Hg)) через матрицу Адамара |
+| `convolution_via_fwht` | Theorem | Вычисление диадической свёртки двух сигналов через быстрое преобразование Уолша—Адамара fwht с делением на 2^k |
+
+**Key lemmas (deep):**
+
+- **`walsh_compression_error`** - Для любого k, сигнала f : nat -> Q и порога усечения K <= 2^k доказывает без квадратных корней над Q точное равенство 2^k * \|\|f - walsh_rec k K f\|\|^2 == sum_{i=0}^{2^k - K - 1} (Hf)_{K+i}^2 с помощью инволютивности had и равенства Парсеваля—Уолша. _(walsh-hadamard, plancherel, compression-error, 0-axioms)_
+- **`walsh_lossless_iff`** - При K <= 2^k устанавливает двустороннюю эквивалентность: реконструированный сигнал walsh_rec k K f поточечно совпадает с f на всех узлах m < 2^k тогда и только тогда, когда все ненормированные коэффициенты Уолша (Hf)_i при K <= i < 2^k равны нулю. _(bandlimited-signal, lossless-reconstruction, iff-characterization, 0-axioms)_
+- **`walsh_normalized_error_is_tail`** - При наличии рационального нормирующего множителя s со свойством s * s == 2^k и при K <= 2^k доказывает равенство ошибки ортонормированной проекции ferr (walsh_n k s) f (2^k) K сумме квадратов отброшенных нормированных коэффициентов (реализуемо над Q при чётных k, пример walsh_4j_error_is_tail). _(orthonormal-walsh, rational-scaling, parseval-tail, 0-axioms)_
+- **`convolution_via_fwht`** - Для всех k, сигналов f, g : nat -> Q и индексов n < 2^k доказывает точное совпадение диадической свёртки dconv f g (2^k) n с выражением fwht k (fun i => fwht k f i * fwht k g i) n / 2^k на основе корректности быстрого преобразования fwht_correct. _(fast-walsh-transform, dyadic-convolution, inversion-formula, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Завершает ветку преобразования Уолша—Адамара над Q точными формулами ошибки линейного K-членного сжатия, критерием восстановления финитных по спектру сигналов и алгоритмическим обращением диадической свёртки через быстрое преобразование fwht без привлечения иррациональных корней.
+> _Caveat:_ Рассматривается линейное усечение по первым K индексам (а не нелинейная наилучшая K-членная аппроксимация с сортировкой коэффициентов); ортонормированная шкала над Q применима только при существовании рационального корня s^2 = 2^k (то есть при чётном k).
+
+---
+
+## #2097 - `src/process/ProcessWaveConservation.v` - score 2 (methods)
+
+**Leapfrog Wave Scheme Cross-Energy Conservation, Exact CFL Positivity, and Blow-Up**
+
+- **Topic.** Defines the two-level cross-gradient discrete energy for the periodic leapfrog wave scheme over Q and proves its exact conservation for all Courant squares s via periodic summation by parts (contrasting it with the non-conserved single-level naive energy). Proves E >= (1 - s) * ||b - a||^2 for s >= 0, establishes iff equivalence between nonnegativity of E and the CFL bound s <= 1 on even periodic grids, reduces the alternating mode to a scalar oscillator recurrence with unbounded growth for s > 1, and exhibits linear zero-mode drift.
+- **Role.** Completes the chapter-3 discrete wave equation analysis atop `ProcessWaveEnergy`, `ProcessWaveProcess`, `ProcessPDEGreen`, and `ProcessExpLadder`.
+- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, PeanoNat; ToS navier_stokes: GridFunction, FiniteDifference; ToS process: ProcessPDEGreen, ProcessWaveEnergy, ProcessPeriodicGrid, ProcessExpLadder, ProcessWaveProcess
+- **E/R/R.** _Elements:_ Pairs of rational grid levels (a, b), finite sums over 0..N-1, squared Courant parameter s, and step counter n. _Roles:_ Cross-level functional wave_energy as conserved invariant, 0 <= s <= 1 as energy-nonnegative CFL regime, alternating mode walt as super-CFL blow-up witness, and constant velocity mode as zero-frequency drift witness. _Rules:_ Periodic summation by parts cancels kinetic increment against cross-gradient increment at every s; discrete Wirtinger-type bound \|\|fd d\|\|^2 <= 4*\|\|d\|\|^2 yields E >= (1 - s)*\|\|b - a\|\|^2. _P4:_ Conservation holds as exact rational equality at every finite step n, and super-CFL instability constructively produces a step n exceeding any rational bound B.
+- **Classical counterpart.** Discrete energy conservation and Courant-Friedrichs-Lewy stability analysis (s = (c*dt/dx)^2 <= 1) for the explicit three-level leapfrog scheme of the 1D periodic wave equation
+- **Tags.** process, pde, wave-equation, leapfrog-scheme, energy-conservation, cfl-condition, 0-axioms
+- **Notes.** Фактический счёт: 34 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 41 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (41):**
+
+| name | kind | role |
+|---|---|---|
+| `wave_energy` | Definition | Двухуровневая дискретная энергия схемы чехарды с перекрёстным потенциальным членом s * sum (fd b)(fd a) |
+| `wlap` | Definition | Пространственный трёхточечный сеточный лапласиан с периодическим предшественником ppred N |
+| `wave_step_eq` | Lemma | Запись шага волновой схемы чехарды через центральную разность и сеточный лапласиан wlap |
+| `wave_green` | Lemma | Формула суммирования по частям (дискретная формула Грина) для fd и wlap на периодической сетке |
+| `wave_energy_step` | Theorem | Точное сохранение перекрёстной энергии wave_energy за один шаг чехарды при любом s на периодическом стыке |
+| `wave_energy_conserved` | Theorem | Сохранение перекрёстной энергии wave_energy на любом конечном шаге n для периодических начальных уровней и любого s |
+| `wave_energy_naive` | Definition | Наивная одноуровневая дискретная энергия с потенциальным членом s * sum (fd b)^2 на одном слое |
+| `wimpP` | Definition | Периодический импульсный профиль периода 5 с единичным пиком в узлах j mod 5 = 2 |
+| `wimpP_gperiodic` | Lemma | Доказательство 5-периодичности тестового импульсного профиля wimpP |
+| `wave_energy_naive_not_conserved` | Lemma | Численное опровержение сохранения наивной энергии wave_energy_naive на одном шаге чехарды (переход 2 -> 1) |
+| `wave_energy_cross_example` | Lemma | Сохранение перекрёстной энергии wave_energy (равной 1) на том же периодическом импульсе wimpP при s = 1/2 |
+| `sum_fd_sq_bound` | Lemma | Периодическая оценка суммы квадратов разностей \|\|fd d\|\|^2 <= 4 * \|\|d\|\|^2 |
+| `wave_energy_lower` | Theorem | Нижняя оценка перекрёстной энергии (1 - s) * sum (b - a)^2 <= wave_energy s N a b при s >= 0 |
+| `wave_energy_nonneg` | Corollary | Неотрицательность перекрёстной энергии wave_energy для периодических уровней в режиме Куранта 0 <= s <= 1 |
+| `wave_cfl_increment_bound` | Theorem | Равномерная по всем шагам n оценка суммы квадратов временных приращений через начальную энергию при s >= 0 |
+| `inject_nat_S` | Lemma | Представление рационального вложения S n как суммы вложения n и единицы |
+| `inject_nat_nonneg` | Lemma | Неотрицательность рационального вложения произвольного натурального числа n |
+| `inject_nat_pos` | Lemma | Строгая положительность рационального вложения натурального числа n > 0 |
+| `sum_ns_const` | Lemma | Вычисление конечной суммы константы c по N узлам как N * c |
+| `walt` | Definition | Знакопеременная пространственная мода (+1, -1, ...) на узлах сетки |
+| `wnalt` | Definition | Противофазная знакопеременная мода -walt для задания начального скачка скорости |
+| `walt_S` | Lemma | Антисимметрия знакопеременной моды walt при сдвиге на один узел вперёд |
+| `walt_sq` | Lemma | Тождественное равенство единице квадрата знакопеременной моды walt в каждом узле |
+| `walt_ppred` | Lemma | Антисимметрия знакопеременной моды walt относительно периодического предшественника ppred N на чётной сетке |
+| `walt_add_even` | Lemma | Инвариантность знакопеременной моды walt при сдвиге аргумента на чётный период N |
+| `walt_gperiodic` | Lemma | Глобальная N-периодичность знакопеременной моды walt при чётном N |
+| `wnalt_gperiodic` | Lemma | Глобальная N-периодичность противофазной моды wnalt при чётном N |
+| `wave_alt_energy` | Lemma | Точное значение энергии 4 * N * (1 - s) на паре противофазных знакопеременных уровней (wnalt, walt) |
+| `wave_energy_nonneg_iff_cfl` | Theorem | Точный критерий (тогда и только тогда) неотрицательности wave_energy на всех периодических состояниях чётной сетки: s <= 1 |
+| `wave_alt_mode_step` | Lemma | Сведение действия шага чехарды на знакопеременной моде к линейному преобразованию амплитуд (2 - 4*s)*b - a |
+| `wosc` | Fixpoint | Скалярная трёхчленная рекуррентность осциллятора y_{n+1} = q * y_n - y_{n-1} в виде пары соседних уровней |
+| `wosc_second_difference` | Lemma | Уравнение центральной второй разности y_{n+2} - 2*y_{n+1} + y_n == (q - 2) * y_{n+1} для скалярного осциллятора wosc |
+| `wave_alt_mode_iter` | Theorem | Точное разложение n-шаговой эволюции волновой схемы на знакопеременной моде через скалярный осциллятор с q = 2 - 4*s |
+| `wave_alt_iter_values` | Corollary | Явное выражение узловых значений траектории из (wnalt, walt) через вторую компоненту осциллятора wosc |
+| `wosc_growth` | Lemma | Знакочередование и линейная снизу оценка роста амплитуд 1 + n*d рекуррентности wosc при q = -2 - d и d >= 0 |
+| `wosc_abs_growth` | Lemma | Линейная снизу оценка 1 + n*d <= \|y_{n+1}\| модуля скалярного осциллятора в закритическом режиме q = -2 - d |
+| `wave_unstable_beyond_cfl` | Theorem | Неограниченный рост периодического решения волновой схемы чехарды за пределом Куранта s > 1 на чётной сетке |
+| `wave_growth_example` | Lemma | Явные быстрорастущие значения (-5, 29, -169) первых трёх шагов неустойчивой моды при s = 2 на двухузловой сетке |
+| `wave_step_const` | Lemma | Действие шага чехарды на пространственно постоянных уровнях a и b с результатом 2*b - a |
+| `wave_const_mode_drift` | Theorem | Линейный дрейф уровней (n и n + 1) пространственно постоянного профиля с единичной начальной скоростью при любом s |
+| `wave_const_mode_energy` | Lemma | Постоянство энергии wave_energy == N на линейно растущей нулевой моде (энергия контролирует приращения, а не сами уровни) |
+
+**Key lemmas (deep):**
+
+- **`wave_energy_conserved`** - При 0 < N и глобальной периодичности начальных слоёв gperiodic N u0, gperiodic N u1 доказывает точное сохранение двухуровневой перекрёстной энергии wave_energy s N на любом шаге n и при произвольном рациональном параметре s (на основе периодического суммирования по частям wave_green). _(energy-conservation, leapfrog-scheme, summation-by-parts, 0-axioms)_
+- **`wave_energy_nonneg_iff_cfl`** - При 0 < N, чётном числе узлов сетки (Nat.even N = true) и 0 <= s доказывает точный критерий: перекрёстная энергия wave_energy s N a b неотрицательна на всех N-периодических парах (a, b) тогда и только тогда, когда выполнено условие Куранта s <= 1. _(cfl-condition, iff-characterization, cross-energy, 0-axioms)_
+- **`wave_unstable_beyond_cfl`** - При 0 < N, чётном N и нарушении условия Куранта 1 < s для любого рационального порога B строит номер шага n, на котором \|snd (wave_iter s N wnalt walt n) 0\| > B, сводя эволюцию моды Найквиста к скалярному осциллятору с q = 2 - 4*s < -2. _(super-cfl-instability, oscillator-recurrence, archimedean-growth, 0-axioms)_
+- **`wave_const_mode_drift`** - Для любых s, N, шага n и узла j доказывает, что при постоянных начальных уровнях 0 и 1 состояния схемы равны n и n + 1 (неограниченный линейный дрейф амплитуды при постоянной энергии N из wave_const_mode_energy, показывающий, что энергия ограничивает приращения, а не сами значения). _(zero-mode-drift, increment-bound, diagnostic-witness, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Строит чисто рациональную теорию устойчивости трёхслойной схемы чехарды для волнового уравнения без комплексного спектрального анализа Фурье: точное сохранение перекрёстной энергии при всех s, критерий Куранта s <= 1 для её неотрицательности, конструктивный взрыв знакопеременной моды при s > 1 и отделение контроля приращений от линейного дрейфа константы.
+> _Caveat:_ Необходимость условия s <= 1 и неограниченный рост при s > 1 доказаны для сеток с чётным числом узлов N (где знакопеременная мода периодична); оценка wave_cfl_increment_bound содержательно ограничивает сумму квадратов приращений только при строгом неравенстве s < 1.
+
+---
+
+## #2098 - `src/process/ProcessWaveProcess.v` - score 2 (methods)
+
+**Leapfrog Wave Process: n-Step Light Cone, Finite Speed, and Exact Travelling Waves**
+
+- **Topic.** Defines the n-step state evolution `wave_iter` of the leapfrog wave scheme over Q and proves n-step finite propagation speed, the discrete cone of dependence `[j - n, j + n]`, preservation of grid periodicity, and exact one-node-per-step propagation of periodic travelling profiles at Courant square s = 1.
+- **Role.** Provides the multi-step state transition and causal cone foundation on top of `ProcessWaveEnergy` and `ProcessPeriodicGrid`, imported directly by `ProcessWaveConservation`.
+- **Counts.** Qed 17 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, ZArith, Lia, Lqa, PeanoNat; ToS navier_stokes: GridFunction; ToS process: ProcessPDEGreen, ProcessWaveEnergy, ProcessPeriodicGrid
+- **E/R/R.** _Elements:_ Pairs of rational grid functions representing previous and current time levels, step index n, and node intervals [a, b]. _Roles:_ Level pair as wave state, [a + n, b - n] as unperturbed interior after n steps, [j - n, j + n] as causal dependence cone of node j, and s = 1 as exact shift regime. _Rules:_ Each leapfrog step reads only j - 1, j, j + 1 on the current level and j on the previous level, shrinking agreement/quiet intervals by one node per end at each step. _P4:_ Causality and travelling waves are expressed at every finite step n on finite node ranges [j - n, j + n] without continuous spacetime cones.
+- **Classical counterpart.** Discrete domain of dependence, finite propagation speed, and exact d'Alembert travelling waves at Courant number 1 for the 1D leapfrog wave equation
+- **Tags.** process, pde, wave-equation, leapfrog-scheme, domain-of-dependence, travelling-wave, 0-axioms
+- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 19 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 07, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+
+**Lemmas (19):**
+
+| name | kind | role |
+|---|---|---|
+| `wave_impulse_profile` | Lemma | Явные значения шага чехарды на 5-узловой сетке при s = 1/2 от нулевого прошлого уровня и единичного импульса в узле 2 |
+| `wave_example_velocity_nonzero` | Lemma | Ненулевая начальная сеточная скорость (равная 1 в узле 2) у данных модельного импульса (wzero, wimp) |
+| `wave_zero_velocity_profile` | Lemma | Расщепление единичного импульса с нулевой начальной скоростью (wimp, wimp) при s = 1/2 на две полуволны по 1/2 |
+| `wave_step_dep` | Lemma | Локальная зависимость одного шага чехарды в узле j только от значений c(ppred N j), c(j), c(S j) и p(j) |
+| `wave_step_ext` | Lemma | Экстенсиональность одного шага волновой схемы wave_step относительно поточечного равенства Qeq обоих уровней |
+| `wave_iter` | Fixpoint | Рекурсивный оператор n-шаговой эволюции волновой схемы чехарды, возвращающий пару (прошлый уровень, текущий уровень) |
+| `wave_iter_ext` | Lemma | Экстенсиональность n-шаговой эволюции wave_iter относительно поточечного равенства начальных уровней |
+| `wave_finite_speed_n` | Theorem | Конечная скорость распространения за n шагов: нулевые на [a, b] начальные данные остаются нулевыми на [a + n, b - n] |
+| `wave_quiet_n` | Corollary | Сохранение покоя в узле j на всех шагах m <= n при нулевых начальных данных в окрестности [j - n, j + n] (при n <= j) |
+| `wave_dependence_cone_n` | Theorem | Теорема о конусе зависимости на отрезке: совпадение начальных данных на [a, b] влечёт совпадение состояний на [a + n, b - n] через n шагов |
+| `wave_value_depends_on_cone` | Corollary | Точечный конус зависимости: значение решения в узле j на шаге n полностью определяется начальными данными на [j - n, j + n] при n <= j |
+| `wimp3` | Definition | Тестовый единичный импульс в узле 3 на семиузловой сетке для проверки точности радиуса конуса зависимости |
+| `wave_two_steps_reach` | Lemma | Достижимость границы конуса за два шага при s = 1/2: узел 1 (расстояние 2) получает вклад 1/4, а узел 0 (расстояние 3) остаётся нулём |
+| `wave_step_gperiodic` | Lemma | Сохранение глобальной N-периодичности gperiodic за один шаг волновой схемы чехарды при N > 0 |
+| `wave_iter_gperiodic` | Lemma | Сохранение глобальной N-периодичности gperiodic обоими уровнями волновой схемы на любом шаге n |
+| `wave_step_courant_one` | Lemma | Упрощённая формула шага чехарды b(S j) + b(ppred N j) - a(j) при единичном квадрате числа Куранта s = 1 |
+| `wave_travelling_step` | Lemma | Точный сдвиг периодического бегущего профиля F(j), F(j + 1) -> F(j + 2) за один шаг при s = 1 |
+| `wave_travelling_n` | Theorem | Точный перенос периодической бегущей волны на n узлов влево за n шагов схемы чехарды при s = 1 |
+| `wave_travelling_right` | Lemma | Точный сдвиг бегущего в противоположную сторону профиля F(j + 1), F(j) -> F(j - 1) за один шаг во внутреннем узле S k при s = 1 |
+
+**Key lemmas (deep):**
+
+- **`wave_finite_speed_n`** - Для любых s, N, начальных функций u0, u1, равных нулю на целочисленном отрезке [a, b], и любого шага n доказывает равенство нулю обоих уровней wave_iter s N u0 u1 n в каждом узле j при a + n <= j и j + n <= b (при n >= 1 условие a + n <= j автоматически отделяет j >= 1 от циклического узла 0). _(finite-propagation-speed, leapfrog-scheme, causality, 0-axioms)_
+- **`wave_dependence_cone_n`** - Для любых s, N и двух пар начальных состояний (u0, u1) и (v0, v1), совпадающих по Qeq на отрезке узлов [a, b], доказывает совпадение обоих уровней траекторий wave_iter на суженном отрезке a + n <= j <= b - n после n шагов при любом параметре s. _(domain-of-dependence, light-cone, uniqueness-local, 0-axioms)_
+- **`wave_travelling_n`** - При 0 < N, глобальной периодичности профиля gperiodic N F и единичном параметре Куранта s = 1 доказывает, что начальная пара (F(j), F(j + 1)) через любое число шагов n переходит точно в сдвинутую пару (F(n + j), F(n + j + 1)) без численной дисперсии. _(travelling-wave, courant-one, exact-propagation, 0-axioms)_
+
+**Uniqueness - score 2 (methods).** Формально выводит многошаговый дискретный световой конус [j - n, j + n], его точную достижимость и бездисперсионный перенос периодических бегущих профилей при s = 1 для трёхслойной схемы чехарды над Q.
+> _Caveat:_ Точечные следствия о конусе зависимости (wave_quiet_n, wave_value_depends_on_cone) требуют условия n <= j, исключающего периодический переброс ppred N 0 = N - 1 через левый край нумерации; при произвольном s конус зависимости верен алгебраически даже вне режима устойчивости s <= 1.
+
+---
+
+## #2175 - `src/process/ProcessChainLimit.v` - score 1 (exposition)
+
+**The diagonal as the limit of a coherent chain; uniqueness of the pairing; a process is the limit of its own stages exactly when it is Cauchy**
+
+- **Topic.** pair_process_eq and uniqueness of the pairing (setoid and Leibniz form), the universal property of the product; coherent_chain (double Cauchy condition), chain_tends_to (far members eventually within eps); the limit of a chain is unique up to process equivalence; for a coherent chain the diagonal is Cauchy and is the limit; stage_chain: coherence of the chain of stages is the Cauchy condition; spike_chain: a chain with a limit whose diagonal is not a limit; step_chain: coherence is sufficient, not necessary.
+- **Role.** Part XIV, step 2 of the audit (author decision 80-a): gives content to the page claims «the pairing is unique» and «the colimit of a chain is the process itself» (process/ProcessLimitColimit.v had the diagonal as a bare definition).
+- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa PeanoNat; process.ProcessCore (RealProcess, is_Cauchy, process_equiv); process.ProcessLimitColimit (process_product, chain_diagonal)
+- **E/R/R.** _Elements:_ процессы nat -> Q; процессы пар nat -> Q * Q; цепи процессов (таблица chain k n: член k, стадия n). _Roles:_ проекция читает компоненту процесса пар; спаривание — процесс пар с двумя данными компонентами; диагональ n \|-> chain n n — кандидат в пределы цепи; предел цепи — процесс, к которому дальние члены подходят, начиная с некоторой стадии, ближе любого eps. _Rules:_ процесс пар определён двумя проекциями постадийно; согласованность цепи — дальние члены согласуются на дальних стадиях (двойное условие Коши); расстояние между процессами читается на дальних стадиях, поэтому предел определён с точностью до эквивалентности процессов. _P4:_ для произвольной цепи диагональ — только определение: игольчатая цепь стремится к нулевому процессу, а её диагональ постоянно равна 1. Согласованность — правило, которое делает диагональ пределом; оно достаточно и не необходимо (ступенчатая цепь). Завершённого предельного объекта нет нигде: предел цепи сам есть процесс.
+- **Classical counterpart.** Uniqueness of the mediating map into a product; a uniformly Cauchy double sequence has its diagonal as limit; limits in a pseudometric space are unique up to distance zero — all classical. NEW: nothing in analysis; the content is the exact condition under which the page thesis «the colimit of a chain is the process itself (the diagonal)» is a theorem, and a counterexample outside it.
+- **Tags.** process, limit, colimit, product, Cauchy, exposition
+
+**Lemmas (13):**
+
+| name | kind | role |
+|---|---|---|
+| `Qabs_dist_triangle/Qabs_dist_sym` | Lemma | неравенство треугольника и симметрия для расстояния \|a - b\| |
+| `pair_process_eq_refl/_sym/_trans` | Lemma | постадийное равенство процессов пар — отношение эквивалентности |
+| `pairing_unique/pairing_unique_leibniz/two_pairings_agree` | Theorem | ★ спаривание единственно: процесс пар с данными проекциями постадийно совпадает с process_product |
+| `product_universal_property` | Theorem | универсальное свойство произведения: существование и единственность |
+| `pairing_respects_equiv` | Theorem | спаривание уважает эквивалентность процессов в обеих компонентах |
+| `process_equiv_eventually` | Lemma | эквивалентность процессов — «в конце концов ближе любого eps» |
+| `coherent_diagonal_cauchy/coherent_members_near_diagonal/coherent_chain_tends_to_diagonal` | Theorem | диагональ согласованной цепи — процесс Коши; дальние члены близки к ней; цепь к ней стремится |
+| `chain_limit_unique/chain_limit_respects_equiv` | Theorem | предел любой цепи единствен с точностью до эквивалентности; эквивалентный пределу — предел |
+| `diagonal_is_the_limit/coherent_limit_is_cauchy` | Theorem | ★ пределы согласованной цепи — ровно процессы, эквивалентные диагонали; всякий предел — Коши |
+| `stage_chain_diagonal/stage_chain_coherent_iff_cauchy/stages_tend_to_process_iff_cauchy` | Theorem | ★ процесс есть предел цепи своих стадий ровно тогда, когда он Коши |
+| `spike_chain_off_diagonal/spike_chain_diagonal/spike_chain_tends_to_zero/spike_diagonal_not_zero/spike_chain_not_coherent/diagonal_not_limit_without_coherence` | Theorem | граница: цепь с пределом, диагональ которой пределом не является |
+| `step_chain_late/step_chain_early/step_chain_diagonal/step_chain_tends_to_diagonal/step_chain_not_coherent/coherence_sufficient_not_necessary` | Theorem | согласованность достаточна и не необходима |
+| `process_chain_limit_synthesis` | Theorem | свод |
+
+**Key lemmas (deep):**
+
+- **`diagonal_is_the_limit`** - Для согласованной цепи: цепь стремится к L тогда и только тогда, когда L эквивалентен диагонали. Диагональ — предел, и предел единствен с точностью до эквивалентности процессов. _(limit, diagonal, coherence)_
+- **`stages_tend_to_process_iff_cauchy`** - Цепь стадий процесса R (член k — постоянный процесс со значением R k) стремится к R тогда и только тогда, когда R — процесс Коши; согласованность этой цепи и есть условие Коши. _(stages, Cauchy)_
+- **`diagonal_not_limit_without_coherence`** - Игольчатая цепь (член k равен 1 на стадии k и 0 на остальных) стремится к нулевому процессу; её диагональ постоянно равна 1 и пределом цепи не является. Без правила согласованности диагональ — только определение. _(boundary, counterexample)_
+
+**Uniqueness - score 1 (exposition).** Точное условие, при котором диагональ цепи процессов есть её предел, и контрпример вне этого условия; единственность спаривания для процесса пар.
+> _Caveat:_ Математика классическая (двойная последовательность Коши и её диагональ; единственность предела с точностью до нулевого расстояния). Файл закрывает расхождение страницы 14.6 с формализацией: chain_diagonal (до 06.12.2026 — directed_colimit) был голым определением. [05.12.2026, Часть XIV, шаг 2, решение автора 80-а; все 34 утверждения замкнуты по компилятору.]
 

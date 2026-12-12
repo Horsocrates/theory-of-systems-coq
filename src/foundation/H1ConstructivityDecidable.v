@@ -36,7 +36,7 @@
       аксиома. ЧЕСТНО: конструктивная половина на квадратично-дискриминантном классе; НЕ общий сорт (halting),
       НЕ «role-limit требует РОВНО classic» (аксиом-бюджет/мета), НЕ степень>2 (H8-фронтир). Уровень: `синтез`.
 
-    STATUS: 11 Qed, 0 Admitted, 0 axioms  (builds on foundation.SortDecidable + stdlib.GeneralSqrt)
+    STATUS: 9 Qed, 0 Admitted, 0 axioms  (builds on foundation.SortDecidable + stdlib.GeneralSqrt)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 
@@ -97,7 +97,7 @@ Qed.
 Lemma element_or_rolelimit : forall D : Z, ElementZ D \/ role_limit D.
 Proof. intro D. destruct (decide_elementZ D) as [H | H]; [ left | right ]; exact H. Qed.
 
-(** The dichotomy is EXCLUSIVE: nothing is both Element and role-limit (nothing between). *)
+(** The two sides exclude each other by definition: role_limit D is ~ ElementZ D. *)
 Lemma not_both : forall D : Z, ~ (ElementZ D /\ role_limit D).
 Proof. intros D [HE HR]. apply HR. exact HE. Qed.
 
@@ -139,11 +139,11 @@ Qed.
 (** H1's constructive half, made a theorem on the quadratic-discriminant class:
       (decidable)  the Element/role-limit sort is a constructive total decider (decide_elementZ);
       (LEM = thm)  hence `ElementZ D ∨ role_limit D` is a THEOREM, 0-axiom — H1's "Element = constructive";
-      (exclusive)  nothing is both Element and role-limit (nothing between);
+      (exclusive)  the two sides exclude each other by definition (role_limit D is ~ ElementZ D);
       (Element)    Δ=36 (3-4-5 boost) has a rational root — Element;
       (role-limit) Δ=5 (√5), Δ=32 (√2 Pell), Δ=−3 (order-6) have none — role-limit.
-    The finitization boundary IS the constructivity boundary HERE, as a theorem: the LEM-instance is
-    provable (no `classic`).  Honest: this is the constructive HALF on this class; the general sort is
+    What the formula holds: on this class the sort is DECIDED, with no axiom — the LEM-instance is
+    provable (no `classic`) and both sides are proved constructively here; the general sort is
     undecidable (halting), the "role-limit needs exactly classic" direction is the axiom-budget meta (not
     internalized), and degree > 2 remains observation (the H8 frontier). *)
 Theorem H1_constructive_half_is_theorem :
@@ -161,3 +161,46 @@ Proof.
   split. exact rolelimit_32.
   exact rolelimit_neg3.
 Qed.
+
+(* ===================================================================== *)
+(*  What the predicate is: D is the square of an integer                   *)
+(* ===================================================================== *)
+
+(** ElementZ D holds exactly when D is the square of an INTEGER: a rational square root of an integer
+    is itself an integer (GeneralSqrt.rational_square_is_perfect).  The sort decided above is therefore
+    the sort "perfect square / not a perfect square" on Z. *)
+Lemma ElementZ_iff_integer_square : forall D : Z, ElementZ D <-> exists m : Z, m * m = D.
+Proof.
+  intro D. split.
+  - intros [q Hq]. destruct (rational_square_is_perfect q D Hq) as [m Hm].
+    exists m. symmetry. exact Hm.
+  - intros [m Hm]. exists (inject_Z m). rewrite <- inject_Z_mult. rewrite Hm. reflexivity.
+Qed.
+
+Print Assumptions ElementZ_iff_integer_square.
+
+(* ========================================================================= *)
+(*  CLOSING NOTE: WHAT THE FORMULAS OF THIS FILE HOLD (audit, 08.12.2026)    *)
+(*                                                                           *)
+(*  1. The statement of content is decide_elementZ: for every integer D the  *)
+(*     question whether D is the square of a rational number is decided,     *)
+(*     with no axiom. It stands on decide_sqrt (SortDecidable.v) and         *)
+(*     rational_square_is_perfect (GeneralSqrt.v). element_or_rolelimit is   *)
+(*     its propositional form.                                               *)
+(*  2. On this class both sides are proved constructively: element_36,       *)
+(*     rolelimit_5, rolelimit_32 and rolelimit_neg3 use no axiom. So the     *)
+(*     formulas say: here the sort is decidable. The place where excluded    *)
+(*     middle becomes an axiom is not stated by any formula of this file;    *)
+(*     that part of H1 stands in the comments, and the header marks its      *)
+(*     limits (not the general sort, not the exact price of the role-limit   *)
+(*     side, not degree above 2).                                            *)
+(*  3. not_both has the form ~ (A /\ ~ A): role_limit D is defined as ~      *)
+(*     ElementZ D.                                                           *)
+(*  4. The comments to the examples name 2x2 matrices; the lemmas are about  *)
+(*     the numbers 36, 5, 32 and -3. The discriminant of a matrix enters     *)
+(*     the formulas in H1ConstructivityComputable.v (mdiscZ, sort_matrix).   *)
+(*     ElementZ_iff_integer_square says what the predicate is: D is the      *)
+(*     square of an integer.                                                 *)
+(*                                                                           *)
+(*  PRICE: all 9 statements are closed (no axioms).                          *)
+(* ========================================================================= *)

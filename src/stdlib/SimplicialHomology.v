@@ -42,20 +42,20 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part II: Gauss-Bonnet connection                                   *)
 (* ================================================================== *)
 
-(** Gauss-Bonnet: total_deficit = 4π·χ *)
-(** For S²: total_deficit = 4·(22/7) = 88/7 *)
+(** Gauss-Bonnet: total_deficit = 2π·χ, with the approximation π ≈ 22/7 *)
+(** For S²: total_deficit = 2·(22/7)·2 = 88/7 *)
 (** For torus: total_deficit = 0 *)
 
 Definition gauss_bonnet_predict (chi : Z) : Q :=
-  4 * (22 # 7) * inject_Z chi.
+  2 * (22 # 7) * inject_Z chi.
 
-Lemma gb_S2 : gauss_bonnet_predict 2 == 176 # 7.
+Lemma gb_S2 : gauss_bonnet_predict 2 == 88 # 7.
 Proof. vm_compute. reflexivity. Qed.
 
 Lemma gb_torus : gauss_bonnet_predict 0 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma gb_genus2 : gauss_bonnet_predict (-2) == -(176 # 7).
+Lemma gb_genus2 : gauss_bonnet_predict (-2) == -(88 # 7).
 Proof. vm_compute. reflexivity. Qed.
 
 (** ★ ∂² = 0 verified for triangle (from ChainComplex) *)

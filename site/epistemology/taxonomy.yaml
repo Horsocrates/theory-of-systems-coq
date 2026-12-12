@@ -1,0 +1,21 @@
+# Ветка /epistemology/: страницы раздела и меню раздела.
+# Слово автора 09.12.2026: «Сначала закончим новую структуру для всех направлений, затем соберем файл для Алега и
+# коммит … Эпистемология (сюда же - Чего нет, и быть не может)». Папка content/Библиотека/Направления/Эпистемология →
+# content/epistemology (EN — content-en/epistemology); страница content/Библиотека/Чего нет, и быть не может.md —
+# в ту же папку под своим именем (перенос — tools/move-branch.cjs, режимы папки и --into).
+# Меню: Обзор (разделы обзора якорями) · четыре страницы раздела пунктами: сначала три страницы о знании
+# (правда и истина → объективность и субъективность → интуиция), затем реестр «Чего нет, и быть не может».
+# Среза базы формализации у ветки пока нет (у «Логики» он собран по таблице разметки файлов).
+#
+# Меню (content/epistemology/menu.json) собирает tools/math/branch.cjs build.
+
+slug: epistemology
+title: {ru: Эпистемология, en: Epistemology}
+
+# страницы раздела: page — файл в content/epistemology, page_en — его пара в content-en/epistemology; id — имя пункта
+hub: {page: index.md, page_en: index.md, title: {ru: Обзор, en: Overview}}   # разделы обзора (## …) — пункты меню якорями
+groups:
+  - {id: truth, page: Правда и истина.md, page_en: Truth and Absolute Truth.md}
+  - {id: objectivity, page: Объективность и субъективность.md, page_en: Objectivity and Subjectivity.md}
+  - {id: intuition, page: Интуиция.md, page_en: Intuition.md}
+  - {id: what-is-not, page: "Чего нет, и быть не может.md", page_en: What Is Not and Cannot Be.md}

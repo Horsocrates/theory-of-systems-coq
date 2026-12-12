@@ -214,4 +214,4 @@ Proof.
   - reflexivity.
 Qed.
 
-Definition depth_three_necessity_count := 20%nat.
+Definition depth_three_necessity_count := 16%nat.

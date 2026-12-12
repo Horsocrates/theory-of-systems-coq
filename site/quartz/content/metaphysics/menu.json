@@ -1,0 +1,107 @@
+{
+  "format": "section-menu/1",
+  "section": "metaphysics",
+  "source": "site/metaphysics/taxonomy.yaml + content/metaphysics (tools/math/branch.cjs build)",
+  "note": "url — адрес русской страницы на проде (транслит и slugs_en.tsv), url_en — английской; url_dev — адрес русской страницы в копии DEV, когда он отличается от url (тема его не читает); items — вложенные пункты.",
+  "title": {
+    "ru": "Метафизика",
+    "en": "Metaphysics"
+  },
+  "url": "/metaphysics",
+  "url_en": "/en/metaphysics",
+  "groups": [
+    {
+      "id": "overview",
+      "ru": "Обзор",
+      "en": "Overview",
+      "url": "/metaphysics",
+      "url_en": "/en/metaphysics",
+      "items": [
+        {
+          "ru": "Этимология",
+          "en": "Etymology",
+          "url": "/metaphysics#etimologiya",
+          "url_en": "/en/metaphysics#etymology",
+          "url_dev": "/metaphysics#этимология"
+        },
+        {
+          "ru": "Онтологические принципы",
+          "en": "Ontological Principles",
+          "url": "/metaphysics#ontologicheskie-printsipy",
+          "url_en": "/en/metaphysics#ontological-principles",
+          "url_dev": "/metaphysics#онтологические-принципы"
+        },
+        {
+          "ru": "Свидетель",
+          "en": "The Witness",
+          "url": "/metaphysics#svidetel",
+          "url_en": "/en/metaphysics#the-witness",
+          "url_dev": "/metaphysics#свидетель"
+        },
+        {
+          "ru": "Наблюдатель как система",
+          "en": "The Observer as a System",
+          "url": "/metaphysics#nablyudatel-kak-sistema",
+          "url_en": "/en/metaphysics#the-observer-as-a-system",
+          "url_dev": "/metaphysics#наблюдатель-как-система"
+        },
+        {
+          "ru": "Время из наблюдения",
+          "en": "Time from Observation",
+          "url": "/metaphysics#vremya-iz-nablyudeniya",
+          "url_en": "/en/metaphysics#time-from-observation",
+          "url_dev": "/metaphysics#время-из-наблюдения"
+        },
+        {
+          "ru": "Проявления Логики",
+          "en": "The Manifestations of Logic",
+          "url": "/metaphysics#proyavleniya-logiki",
+          "url_en": "/en/metaphysics#the-manifestations-of-logic",
+          "url_dev": "/metaphysics#проявления-логики"
+        },
+        {
+          "ru": "Разум",
+          "en": "The Intellect",
+          "url": "/metaphysics#razum",
+          "url_en": "/en/metaphysics#the-intellect",
+          "url_dev": "/metaphysics#разум"
+        },
+        {
+          "ru": "Оператор и воля",
+          "en": "The Operator and the Will",
+          "url": "/metaphysics#operator-i-volya",
+          "url_en": "/en/metaphysics#the-operator-and-the-will",
+          "url_dev": "/metaphysics#оператор-и-воля"
+        },
+        {
+          "ru": "Ментал",
+          "en": "The Mental",
+          "url": "/metaphysics#mental",
+          "url_en": "/en/metaphysics#the-mental",
+          "url_dev": "/metaphysics#ментал"
+        },
+        {
+          "ru": "Ментальное поле",
+          "en": "The Mental Field",
+          "url": "/metaphysics#mentalnoe-pole",
+          "url_en": "/en/metaphysics#the-mental-field",
+          "url_dev": "/metaphysics#ментальное-поле"
+        },
+        {
+          "ru": "Реализм различений",
+          "en": "Distinction Realism",
+          "url": "/metaphysics#realizm-razlicheniy",
+          "url_en": "/en/metaphysics#distinction-realism",
+          "url_dev": "/metaphysics#реализм-различений"
+        },
+        {
+          "ru": "Итог",
+          "en": "Summary",
+          "url": "/metaphysics#itog",
+          "url_en": "/en/metaphysics#summary",
+          "url_dev": "/metaphysics#итог"
+        }
+      ]
+    }
+  ]
+}

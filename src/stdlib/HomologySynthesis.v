@@ -17,10 +17,10 @@ Proof.
   - exact icosahedron_euler.
 Qed.
 
-(** Gauss-Bonnet: total_deficit = 4π·χ *)
-(** For S²: 88/7 = 4·(22/7)·2 *)
+(** Gauss-Bonnet: total_deficit = 2π·χ, with the approximation π ≈ 22/7 *)
+(** For S²: 88/7 = 2·(22/7)·2 *)
 Theorem gauss_bonnet_S2 :
-  gauss_bonnet_predict 2 == 176 # 7.
+  gauss_bonnet_predict 2 == 88 # 7.
 Proof. exact gb_S2. Qed.
 
 (** For torus: total_deficit = 0 *)
@@ -53,7 +53,7 @@ Qed.
 Theorem homology_complete :
   euler_from_betti betti_S2 = 2%Z /\
   euler_from_betti betti_T2 = 0%Z /\
-  gauss_bonnet_predict 2 == 176 # 7.
+  gauss_bonnet_predict 2 == 88 # 7.
 Proof.
   split; [|split].
   - exact euler_S2.

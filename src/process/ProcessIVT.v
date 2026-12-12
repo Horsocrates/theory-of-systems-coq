@@ -19,7 +19,7 @@
 (*    Rules:    bisection — evaluate sign at midpoint, choose half           *)
 (*                                                                            *)
 (*  STATUS: 14 Qed, 0 Admitted                                               *)
-(*  AXIOMS: none (inherits classic from IVT_ERR)                             *)
+(*  AXIOMS: none (0 axioms; Print Assumptions = Closed)                       *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs.

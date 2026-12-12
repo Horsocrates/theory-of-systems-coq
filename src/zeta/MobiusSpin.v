@@ -81,7 +81,9 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma mertens_30 : mertens 30 = (-3).
 Proof. vm_compute. reflexivity. Qed.
 
-(* === Mertens bounded (|M(x)| <= sqrt(x) conjecture data) === *)
+(* === Finite checks of |M(x)| at x = 10, 20, 30. Historical motive: the
+       Mertens conjecture |M(x)| < sqrt(x), disproved by Odlyzko and
+       te Riele (1985) === *)
 
 Lemma mertens_abs_10 : Z.abs (mertens 10) <= 3.
 Proof.

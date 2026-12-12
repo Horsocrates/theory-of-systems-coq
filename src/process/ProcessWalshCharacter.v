@@ -23,7 +23,7 @@
     ДИАГНОСТИКА: характер — точное тождество над ℚ (0 акс); общая свёртка (B2) =
     характер + переиндексация q_sum под XOR-биекцией (фронтир).
 
-    STATUS: 7 Qed, 0 Admitted, 0 axioms
+    STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
