@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**423 files / 5699 Qed.** Score distribution: s5=0 / s4=26 / s3=119 / s2=228 / s1=50 / s0=0
+**424 files / 5711 Qed.** Score distribution: s5=0 / s4=26 / s3=119 / s2=229 / s1=50 / s0=0
 
 ---
 
@@ -10363,7 +10363,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ Abstract carrier E (with concrete witness nat: 0, 1, 2) and status codomain St (witness bool) _Roles:_ Membership predicate member, role predicate role_filter, and status-assigning rule E -> St _Rules:_ L5 presupposition hypothesis (forall e, role_filter e -> member e) and functional determination of status by (rule, element) _P4:_ Minimalist finite/elementary predicate encoding; explicitly disclaims ontological depth beyond strict implication and relationality
 - **Classical counterpart.** Nested unary predicates (role_filter -> member -> True) with a 3-point nat separating model, and plain function application (rule : E -> St).
 - **Tags.** foundation, ERR, levels-of-being, status, exposition, 0-axioms
-- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Философские имена err_three_levels_of_being и err_status_derived заметно громче своих Coq-формулировок (предикат True + посылка импликации и обычное применение функции rule e), хотя сам автор честно предупреждает об этом в шапке файла. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 242-а): слова приведены к формулам на 14 строках. Что держат формулы: being_exists есть True по определению; being_belongs и being_functions — два данных предиката под новыми именами; functioning_presupposes_belonging — посылка раздела role_needs_member, belonging_presupposes_existence имеет заключением True. Модель: члены — n >= 1, функционирующие — n >= 2, строгие свидетельства 0, 1, 2. Часть B: status rule e := rule e — применение функции; status_determined — равные аргументы дают равные значения, status_realizable — всякая функция есть статус самой себя, status_needs_rule — две постоянные функции различаются на одном элементе. Добавлены три утверждения без аксиом: in_the_model_the_premise_holds (модель выполняет посылку), without_the_premise_the_ladder_fails (тремя определениями лестница не вынуждена: без посылки есть элемент, который функционирует и не принадлежит), in_a_well_formed_system_the_premise_is_the_field_wf_L4 (связка с ядром: в правильно построенной системе посылка лестницы есть поле wf_L4 записи ERR_WellFormed из Roles.v). Последний раздел подключает TheoryOfSystems_Core_ERR и Roles без Import; части A и B остаются на стандартной библиотеке. Метка three_levels_of_being := True в файле ядра стоит на месте (строка 485); этот файл стоит рядом с ней. Чтение: три уровня бытия, лестница предполагания; статус производен. L1, L4, L5 и P4 в формулы файла не входят. Утверждений 14 (было 11), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
+- **Notes.** Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 17 объявлений Closed under the global context. Философские имена err_three_levels_of_being и err_status_derived заметно громче своих Coq-формулировок (предикат True + посылка импликации и обычное применение функции rule e), хотя сам автор честно предупреждает об этом в шапке файла. Карточка Carbon (этап 1, порция 02, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 09.12.2026 (аудит foundation, шаг 45, слово автора «Все А - делай»: 242-а): слова приведены к формулам на 14 строках. Что держат формулы: being_exists есть True по определению; being_belongs и being_functions — два данных предиката под новыми именами; functioning_presupposes_belonging — посылка раздела role_needs_member, belonging_presupposes_existence имеет заключением True. Модель: члены — n >= 1, функционирующие — n >= 2, строгие свидетельства 0, 1, 2. Часть B: status rule e := rule e — применение функции; status_determined — равные аргументы дают равные значения, status_realizable — всякая функция есть статус самой себя, status_needs_rule — две постоянные функции различаются на одном элементе. Добавлены три утверждения без аксиом: in_the_model_the_premise_holds (модель выполняет посылку), without_the_premise_the_ladder_fails (тремя определениями лестница не вынуждена: без посылки есть элемент, который функционирует и не принадлежит), in_a_well_formed_system_the_premise_is_the_field_wf_L4 (связка с ядром: в правильно построенной системе посылка лестницы есть поле wf_L4 записи ERR_WellFormed из Roles.v). Последний раздел подключает TheoryOfSystems_Core_ERR и Roles без Import; части A и B остаются на стандартной библиотеке. До 15.12.2026 в файле ядра стояла метка three_levels_of_being := True; теперь ядро ссылается на этот файл (329-а). Чтение: три уровня бытия, лестница предполагания; статус производен. L1, L4, L5 и P4 в формулы файла не входят. Утверждений 14 (было 11), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были.
 
 **Lemmas (17):**
 
@@ -15321,4 +15321,40 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (new-framing).** Зависимости одного прохода рассуждения представлены как роли FunctionalSystem. Одна таблица входов служит и для доказательства ацикличности, и для сохранения ранее принятых записей при возвратах. Отсюда видно, почему выбранная рамка удерживается до пересмотра шага 3 или более раннего шага.
 > _Caveat:_ Топологическая нумерация, индуктивный инвариант и убывающая мера стандартны. Проверены свойства параметрической модели. Связь вердиктов с содержанием записей и соответствие программы модели требуют дополнительных доказательств. Правило шага — произвольный параметр: правило, принимающее всё, закрывает проход за восемь подач. Граница в 216 подач относится к подачам записей, команды оператора в неё не входят. Таблица pass_err — отдельная от зависимости feeds: её проверка не доказывает ацикличности.
+
+---
+
+## #2197 - `src/foundation/CoreRecordsDerived.v` - score 2 (methods)
+
+**What the core records give and what they leave open**
+
+- **Topic.** A productive generator may return (negation on bool); a growing measure makes all elements of an unfolding distinct; the natural numbers with the successor as a complete system; no element of a functional system carries the label of its own level; two universe checks.
+- **Role.** Companion of TheoryOfSystems_Core_ERR.v: proofs and examples the comments of the core refer to.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia; ToS: TheoryOfSystems_Core_ERR
+- **E/R/R.** _Elements:_ генератор-переключатель на bool; натуральные числа на своих местах; критерии на одной области. _Roles:_ мера, растущая с каждым шагом; метка элемента в FunctionalSystem. _Rules:_ продуктивный шаг не холостой; растущая мера исключает возврат; ни один элемент не несёт метку уровня самой системы. _P4:_ развёртка генератора конечной глубины n: список из n+1 элементов; у натуральных чисел повторов нет на любой глубине.
+- **Classical counterpart.** Elementary facts about iterating a step: a fixed-point-free map may have cycles, a strictly growing measure excludes them. Coq universe checks for records with a Type field.
+- **Tags.** core, generator, P4, L4, L5, levels
+- **Notes.** Создан 15.12.2026 (аудит foundation, шаг 55, 329-а). 12 Qed, 4 Defined; все объявления Closed under the global context. Две команды Fail показывают отказ Rocq принять System L2 областью критерия уровня L2 и уровня L3.
+
+**Lemmas (8):**
+
+| name | kind | role |
+|---|---|---|
+| `flip_generator/flip_returns/productive_unfolding_may_repeat` | Definition/Lemma/Corollary | ★ каждый шаг даёт другое, а через два шага процесс там, где начал |
+| `unfolding_head_is_highest/ranked_unfolding_distinct` | Lemma/Theorem | ★ если мера растёт с каждым шагом, все элементы развёртки различны |
+| `idle_generator/idle_generator_stands_still/unfolding_valid` | Definition/Lemma/Theorem | условие годности может быть пустым; при годном начале годны все элементы |
+| `nat_places_criterion/nat_in_places/successor_generator/nat_complete_system` | Definition | пример полной системы: число p стоит на месте p, шаг — следующее число |
+| `successor_unfolding_distinct/successor_unfolding_head/every_number_has_its_place` | Corollary/Lemma | развёртка без повторов; шаг n прибавляет число n; у каждого числа есть место |
+| `fs_no_element_of_own_level` | Theorem | ★ ни один элемент функциональной системы уровня L не несёт метку L |
+| `empty_criteria_extensionally_same` | Lemma | два всюду ложных условия на одной области равнообъёмны |
+| `system_types/no_system_for_every_level` | Definition/Lemma | типы систем разных уровней лежат в одном универсе; системы на каждом уровне сразу нет, потому что нет системы уровня L1 |
+
+**Key lemmas (deep):**
+
+- **`ranked_unfolding_distinct`** - Премисса: мера rank строго растёт на каждом шаге генератора. Заключение: список unfold_productive любой глубины без повторов. Условия pgen_productive (шаг даёт другое) для этого мало: flip_returns. Чтение аудита: L4 даёт шагу основание, L5 — порядок, в котором процесс не возвращается. _(generator, L4, L5, P4)_
+- **`fs_no_element_of_own_level`** - Из поля fs_level_valid и строгости порядка: метка элемента не равна уровню системы, какова бы ни была область. err_self_reference_blocked ядра — частный случай. _(P1, levels)_
+
+**Uniqueness - score 2 (methods).** Точные границы записей ядра: что исключает условие продуктивности, что — растущая мера; пример полной системы.
+> _Caveat:_ Математика элементарна; ценность — в границах обещаний ядра.
 

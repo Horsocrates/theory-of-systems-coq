@@ -36,6 +36,7 @@
         ],
         "files": [
           "src/TheoryOfSystems_Core_ERR.v",
+          "src/foundation/CoreRecordsDerived.v",
           "src/Roles.v"
         ]
       },
@@ -546,6 +547,8 @@
     }
   ],
   "read_before": [
+    "src/TheoryOfSystems_Core_ERR.v",
+    "src/foundation/CoreRecordsDerived.v",
     "src/foundation/ReasoningConstitution.v"
   ]
 }

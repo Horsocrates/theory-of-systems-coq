@@ -98,7 +98,7 @@ F1	96	src/foundation/TimeFromObservation.v	1	да	заготовка	15
 F1	97	src/foundation/TotalityNow.v	1	да	заготовка	19
 F1	98	src/foundation/VariationalEinsteinSourced.v	1	да	заготовка	14
 F1	99	src/foundation/ZFCAxiomLedger.v	1	да	заготовка	9
-F2	100	src/TheoryOfSystems_Core_ERR.v	3		нет	36
+F2	100	src/TheoryOfSystems_Core_ERR.v	3	да	нет	38
 F2	102	src/Roles.v	3	да	нет	40
 F2	103	src/foundation/ERRSystemBridge.v	4		нет	6
 F2	104	src/foundation/ERRRepresentation.v	4		нет	8
@@ -144,6 +144,7 @@ F2	149	src/foundation/ERRProperty.v	4		нет	5
 F2	150	src/foundation/ERRSubobjectClassifier.v	3		нет	7
 F2	151	src/foundation/ERRTerminalInitial.v	4		нет	8
 F2	152	src/foundation/MandelbrotERR.v	4		нет	35
+F2		src/foundation/CoreRecordsDerived.v	2	да	нет	12
 F3	107	src/foundation/ERRProcess.v	3		нет	12
 F3	153	src/foundation/KnowledgeInteractionResolution.v	4		нет	11
 F3	154	src/foundation/KnowledgeInquiry.v	4		нет	10

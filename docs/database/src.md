@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**97 files / 2136 Qed.** Score distribution: s5=1 / s4=6 / s3=21 / s2=55 / s1=11 / s0=3
+**97 files / 2138 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=55 / s1=11 / s0=3
 
 ---
 
@@ -2105,38 +2105,47 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 ---
 
-## #1789 - `src/TheoryOfSystems_Core_ERR.v` - score 5 (synthesis+observation)
+## #1789 - `src/TheoryOfSystems_Core_ERR.v` - score 4 (synthesis+observation)
 
-**The ToS core: Level hierarchy, P1-P4 principles, paradox blocking, the E/R/R FunctionalSystem**
+**The ToS core: levels, criteria, systems, places, generators, the E/R/R FunctionalSystem**
 
-- **Topic.** The Level inductive (L1/LS), level_lt well-founded and irreflexive, P1 (no self-membership), the Criterion/System types, P3 intensional separation, the L5 deterministic resolve, and the FunctionalSystem record bundling Elements/Roles/Rules. Russell and Cantor blocked structurally.
-- **Role.** THE foundational hub of the whole repo (53+ downstream files). Defines Level/System/Criterion/ElemOf. Imports ToS_Axioms.
-- **Counts.** Qed 36 / Admitted 0 / axioms 0
+- **Topic.** Level (L1/LS) with the strict order level_lt; Criterion and System, whose label lies below their level; StructuredSystem, where one element has one place; generators whose step gives something other; the record FunctionalSystem with Elements, Roles and Rules. The theorems about the paradoxes say that no criterion carries the label of its own level.
+- **Role.** The foundational hub of the repo: 112 files import it directly, 350 depend on it. Defines Level, Criterion, System, StructuredSystem, FunctionalSystem. Imports ToS_Axioms, but no theorem of the file uses an axiom.
+- **Counts.** Qed 38 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; ToS_Axioms
-- **E/R/R.** _Elements:_ Level (L1/LS); System; Criterion; элементы ElemOf на уровне. _Roles:_ уровни как роли иерархии; Criterion как роль-различитель; FunctionalSystem собирает E/R/R. _Rules:_ level_lt фундирован/иррефлексивен; P1 нет самочленства; P3 интенсиональная сепарация; L5_resolve детерминированный минимум. _P4:_ иерархия конечно-актуальна; самочленство/Рассел/Кантор блокированы НА ТИПОВОМ уровне (level_lt_irrefl), не патчем — категориальная защита от реификации.
-- **Classical counterpart.** A cumulative type/level hierarchy blocking self-membership (Russell) is the standard set-theoretic fix (ranks / Russell-Whitehead types); NEW is only the E/R/R framing: a minimal Level inductive with P1 (no self-membership), P3 (intensional separation) and the L5 deterministic resolve, paradoxes blocked at the TYPE level (level_lt_irrefl), 0-axiom.
-- **Tags.** core, ERR, level-hierarchy, paradox-blocking, P1, P3, L5, foundation
+- **E/R/R.** _Elements:_ Level (L1/LS); Criterion, System; позиции (nat) и элементы на них; шаг процесса — номер вместе со значением (process_steps). _Roles:_ место элемента в StructuredSystem; отношение в FunctionalSystem (get_Roles); роли-функции с требованиями — в Roles.v. _Rules:_ метка критерия строго ниже уровня системы (crit_level_valid); порядок уровней строгий (level_lt_irrefl, level_lt_trans); один элемент — одно место (ss_L5_valid); шаг генератора даёт не то, с чего начал (pgen_productive). _P4:_ генератор и процесс конечной глубины; башня уровней без последнего этажа. Собрание всех систем не формируется: критерий не несёт метку собственного уровня.
+- **Classical counterpart.** A strict order on labels of levels (ranks, types) against self-membership is a standard move. Here it stands in one set of records with places (one element, one place), generators of finite depth and the triad Elements / Roles / Rules.
+- **Tags.** core, ERR, level-hierarchy, P1, P2, P3, L4, L5, foundation
+- **Notes.** 15.12.2026 (аудит foundation, шаг 55, слово автора «Все А - делай»: 329-а … 332-а). Исправлен пример двух пустых систем (прежнему критерию отвечало число 4); L4_equiv_Difference доказано без classic; шаги процесса вместо значений; настоящее условие Коши; заглушка three_levels_of_being снята (теорема — foundation/ERRBeingAndStatus.v); слова об уровнях и о сущности — по страницам «Теория Систем» и «Тождество»; восстановлены знаки. Оценка 5 → 4. Определения Level, Criterion, System, StructuredSystem, FunctionalSystem не менялись.
 
-**Lemmas (8):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
-| `Level/L2/L3/level_lt/level_depth` | Inductive/Definition | иерархия уровней и её порядок |
-| `level_lt_irrefl/trans/level_lt_depth/L1_lt_L2/L2_lt_L3` | Lemma | ★ порядок фундирован и иррефлексивен (блок самочленства) |
-| `P1_no_self_membership/russell_paradox_blocked/cantor_paradox_blocked_v1/cantor_no_system_of_all_L2_systems` | Theorem | ★ P1 + Рассел/Кантор блокированы структурно |
-| `Criterion/P2_valid/P2_always_holds/System/example_nat_system` | Definition/Lemma | критерии, P2, системы |
-| `P3_different_predicates/systems_intensionally_equal/distinguishable_by_predicate/L4_principle/L4_equiv_Difference` | Lemma | ★ P3 интенсиональная сепарация; L4 = различие |
-| `L5_resolve/L5_resolve_le_all/le_default/StructuredSystem/element_at/PositionedAccess/positioned_access_unique` | Definition/Lemma | ★ L5 детерминированный резолв; позиционный доступ |
-| `FunctionalSystem/get_Elements/get_Roles/get_Rules/NatOrderFunctionalSystem` | Definition | ★ E/R/R-запись (Элементы/Роли/Правила) |
-| `ERR_Process/ERR_CauchyProcess/err_cauchy_equiv*/EnumerationFunctionalSystem/err_self_reference_blocked` | Definition/Lemma | процессные E/R/R-системы; самоссылка блокирована |
+| `Level/L2/L3/level_lt/level_depth` | Inductive/Definition | метки уровней и порядок на них |
+| `level_lt_irrefl/trans/level_lt_depth/L1_lt_L2/L2_lt_L3` | Lemma | ★ порядок уровней строгий: иррефлексивен и транзитивен |
+| `P1_no_self_membership` | Theorem | ★ P1 об уровнях: никакой уровень не предшествует самому себе |
+| `russell_paradox_blocked/cantor_paradox_blocked_v1/no_self_level_elements/cantor_no_system_of_all_L2_systems` | Theorem | критерий не несёт метку собственного уровня; условие об области в доказательствах не участвует |
+| `Criterion/P2_valid/P2_always_holds/System/example_nat_system` | Record/Definition/Lemma | критерии и системы; P2 — поле записи критерия |
+| `systems_intensionally_equal/P3_two_empty_systems_differ` | Definition/Theorem | ★ P3: «чётные простые больше двух» и «круглые квадраты» пусты, и это две системы |
+| `L4_principle/Difference_Exists/L4_holds_by_place/L4_equiv_Difference` | Definition/Theorem/Lemma | ★ в системе с местами у всякого различия есть основание — место; без аксиом |
+| `StructuredSystem/element_at/PositionedAccess/access_determined_by_position/positioned_access_unique` | Record/Definition/Lemma | ★ место определяет элемент, элемент определяет место |
+| `L5_resolve/L5_resolve_le_all/L5_resolve_le_default` | Definition/Lemma | наименьшее из кандидатов и умолчания |
+| `system_update/update_preserves_L5/update_preserves_L4/update_increases_size` | Definition/Lemma | допустимая вставка сохраняет места и прибавляет ровно один элемент |
+| `ProductiveGenerator/StructuredProcess/sp_L4_implies_grounded/unfold_productive` | Record/Definition/Lemma | генератор без холостого шага; повтор он не исключает (CoreRecordsDerived.v) |
+| `constant_values_break_L5/injective_assignment_L5/functional_assignment_L5/process_steps/cauchy_like` | Lemma/Definition | ★ всякий процесс — система своих шагов; одних значений мало |
+| `FunctionalSystem/get_Elements/get_Roles/get_Rules/NatOrderFunctionalSystem` | Record/Definition | ★ запись E/R/R: область, отношение, конституция |
+| `ERR_Process/ERR_CauchyProcess/err_cauchy_equiv*/EnumerationFunctionalSystem/err_self_reference_blocked` | Definition/Lemma/Theorem | процессы и их перечисления как функциональные системы |
 
 **Key lemmas (deep):**
 
-- **`russell_paradox_blocked`** - Парадокс Рассела блокирован НА ТИПОВОМ уровне: level_lt_irrefl делает самочленство невыразимым, а не запрещённым патчем. Та же структурная защита покрывает Кантор (cantor_no_system_of_all_L2_systems). Ядро вены E на уровне самой системы типов ToS. _(russell, paradox-blocking, structural, vein-E)_
-- **`FunctionalSystem`** - E/R/R как формальная запись: FunctionalSystem связывает get_Elements/get_Roles/get_Rules в один объект — структурная триада ToS (WHAT/WHY/HOW) как тип. Делает методологию E/R/R машинно-представимой, а не только прозаической. _(ERR, functional-system, core)_
+- **`L4_holds_by_place`** - В StructuredSystem одно место несёт один элемент, а один элемент стоит на одном месте. Поэтому разные элементы всегда стоят на разных местах: место уже есть основание различия. L4_principle и Difference_Exists выполнены в каждой такой системе без аксиом; их равносильность (L4_equiv_Difference) — следствие. До 15.12.2026 она доказывалась с classic. _(L4, L5, places)_
+- **`P3_two_empty_systems_differ`** - Обе системы пусты, и они различны: критерий одной говорит о числах, другой — о фигурах. Различие доказано через области критериев. Два всюду ложных условия на одной области эта запись не различает. _(P3, identity)_
+- **`russell_paradox_blocked`** - Критерий уровня L2 не несёт метку L2: поле crit_level_valid потребовало бы L2 << L2, а это опровергнуто. Условие crit_domain = System L2 в доказательстве не используется. Само собрание Рассела разобрано в foundation/TransfiniteInductionLevel.v. Чтение: парадокс не формируется. _(russell, P1, P2)_
+- **`FunctionalSystem`** - Запись E/R/R: область (Элементы), отношение на ней (Роли), конституция (Правила) и метка уровня каждого элемента ниже уровня системы. _(ERR, functional-system, core)_
 
-**Uniqueness - score 5 (synthesis+observation).** Ядро ToS: минимальная Level-иерархия со структурным блоком Рассела/Кантора (level_lt_irrefl, не патч) + P1-P4 + детерминированный L5-резолв + E/R/R FunctionalSystem-запись, 0 аксиом. Хаб всего репо.
-> _Caveat:_ Кумулятивная иерархия против самочленства — стандарт (типы/ранги); уникальность — в E/R/R/P4-обрамлении, структурном (типовом) блоке парадоксов и L5-детерминизме, не в новой теории множеств.
+**Uniqueness - score 4 (synthesis+observation).** Несущее основание библиотеки: законы, уровни, места и триада Элементы / Роли / Правила в одном наборе записей; основание различия в системе с местами доказано из самих мест, без аксиом.
+> _Caveat:_ Иерархия против самочленства известна (типы, ранги). Теоремы о парадоксах говорят о метке критерия, а не о самом собрании всех систем. Уровень критерия с типом его области не связан.
 
 ---
 
