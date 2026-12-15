@@ -1,0 +1,317 @@
+check_role_positions_spec
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (rows : list (RoleAssignment L S)),
+       check_role_positions L S rows = true <->
+       unique_role_positions L S rows
+Closed under the global context
+unique_role_bearers_iff
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (rows : list (RoleAssignment L S)),
+       unique_role_positions L S rows <->
+       (forall a b : RoleAssignment L S,
+        List.In a rows ->
+        List.In b rows ->
+        assignment_role_id L S a = assignment_role_id L S b ->
+        ra_element L S a = ra_element L S b)
+Closed under the global context
+grounded_unique_bearer
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (rows : list (RoleAssignment L S)),
+       L4_grounded L S rows ->
+       TheoryOfSystems_Core_ERR.sys_uniqueness L
+         (TheoryOfSystems_Core_ERR.ss_base L S) =
+       TheoryOfSystems_Core_ERR.UniquePerRole ->
+       forall a b : RoleAssignment L S,
+       List.In a rows ->
+       List.In b rows ->
+       assignment_role_id L S a = assignment_role_id L S b ->
+       ra_element L S a = ra_element L S b
+Closed under the global context
+L4_grounded_implies_no_orphans
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (assignments : list (RoleAssignment L S)),
+       L4_grounded L S assignments ->
+       forall p : TheoryOfSystems_Core_ERR.Position,
+       TheoryOfSystems_Core_ERR.position_occupied S p ->
+       exists ra : RoleAssignment L S,
+         List.In ra assignments /\ ra_position L S ra = p
+Closed under the global context
+err_cat_eq_dec
+     : forall c1 c2 : ERR_Category, {c1 = c2} + {c1 <> c2}
+Closed under the global context
+err_element_not_rule
+     : forall (components : list CategorizedComponent)
+         (c : CategorizedComponent),
+       categories_exclusive components ->
+       List.In c components ->
+       cc_category c = Cat_Element ->
+       ~
+       (exists c' : CategorizedComponent,
+          List.In c' components /\
+          cc_id c' = cc_id c /\ cc_category c' = Cat_Rule)
+Closed under the global context
+err_rule_not_element
+     : forall (components : list CategorizedComponent)
+         (c : CategorizedComponent),
+       categories_exclusive components ->
+       List.In c components ->
+       cc_category c = Cat_Rule ->
+       ~
+       (exists c' : CategorizedComponent,
+          List.In c' components /\
+          cc_id c' = cc_id c /\ cc_category c' = Cat_Element)
+Closed under the global context
+role_instance_respects_P2
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (ri : TheoryOfSystems_Core_ERR.RoleInstance L),
+       TheoryOfSystems_Core_ERR.level_lt
+         (TheoryOfSystems_Core_ERR.crit_level_witness L
+            (TheoryOfSystems_Core_ERR.sys_criterion L
+               (TheoryOfSystems_Core_ERR.ri_system L ri)))
+         L
+Closed under the global context
+resolve_role_deterministic
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (decide : TheoryOfSystems_Core_ERR.crit_domain L
+                     (TheoryOfSystems_Core_ERR.sys_criterion L
+                        (TheoryOfSystems_Core_ERR.ss_base L S)) ->
+                   bool)
+         (positions : list TheoryOfSystems_Core_ERR.Position)
+         (default : TheoryOfSystems_Core_ERR.Position),
+       resolve_role L S decide positions default =
+       resolve_role L S decide positions default
+Closed under the global context
+resolve_role_le_all_candidates
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (decide : TheoryOfSystems_Core_ERR.crit_domain L
+                     (TheoryOfSystems_Core_ERR.sys_criterion L
+                        (TheoryOfSystems_Core_ERR.ss_base L S)) ->
+                   bool)
+         (positions : list TheoryOfSystems_Core_ERR.Position)
+         (default p : TheoryOfSystems_Core_ERR.Position),
+       List.In p (role_candidates L S decide positions) ->
+       role_candidates L S decide positions <> nil ->
+       resolve_role L S decide positions default <= p
+Closed under the global context
+status_deterministic
+     : forall (E : Type) (sf : StatusFunction E) (e : E)
+         (rules : list (TheoryOfSystems_Core_ERR.RoleSpec E)),
+       sf e rules = sf e rules
+Closed under the global context
+status_context_independent
+     : forall (E : Type) (sf : StatusFunction E) (e : E)
+         (rules1 rules2 : list (TheoryOfSystems_Core_ERR.RoleSpec E)),
+       rules1 = rules2 -> sf e rules1 = sf e rules2
+Closed under the global context
+concrete_assignments_grounded
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (rows : list (RoleAssignment L S)),
+       concrete_assignments L S rows -> L4_grounded L S rows
+Closed under the global context
+wf_L5_from_structure
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L)
+         (p1 p2 : TheoryOfSystems_Core_ERR.Position)
+         (e : TheoryOfSystems_Core_ERR.crit_domain L
+                (TheoryOfSystems_Core_ERR.sys_criterion L
+                   (TheoryOfSystems_Core_ERR.ss_base L S))),
+       TheoryOfSystems_Core_ERR.ss_assignment L S p1 = Some e ->
+       TheoryOfSystems_Core_ERR.ss_assignment L S p2 = Some e -> p1 = p2
+Closed under the global context
+wf_has_L5
+     : forall (L : TheoryOfSystems_Core_ERR.Level)
+         (S : TheoryOfSystems_Core_ERR.StructuredSystem L),
+       ERR_WellFormed L S ->
+       forall (p1 p2 : TheoryOfSystems_Core_ERR.Position)
+         (e : TheoryOfSystems_Core_ERR.crit_domain L
+                (TheoryOfSystems_Core_ERR.sys_criterion L
+                   (TheoryOfSystems_Core_ERR.ss_base L S))),
+       TheoryOfSystems_Core_ERR.ss_assignment L S p1 = Some e ->
+       TheoryOfSystems_Core_ERR.ss_assignment L S p2 = Some e -> p1 = p2
+Closed under the global context
+zero_fulfills_zero_role
+     : TheoryOfSystems_Core_ERR.rspec_filter nat zero_role 0
+Closed under the global context
+succ_fulfills_successor_role
+     : forall n : nat,
+       TheoryOfSystems_Core_ERR.rspec_filter nat successor_role (S n)
+Closed under the global context
+nat_role_coverage
+     : forall n : nat,
+       TheoryOfSystems_Core_ERR.rspec_filter nat zero_role n \/
+       TheoryOfSystems_Core_ERR.rspec_filter nat successor_role n
+Closed under the global context
+nat_roles_disjoint
+     : forall n : nat,
+       ~
+       (TheoryOfSystems_Core_ERR.rspec_filter nat zero_role n /\
+        TheoryOfSystems_Core_ERR.rspec_filter nat successor_role n)
+Closed under the global context
+ConcreteRoles.slot_zero_or_one
+     : forall (plan : ConcreteRoles.Plan ?S) (s : ConcreteRoles.State plan)
+         (r : ConcreteRoles.Key ?S plan),
+       ConcreteRoles.count plan s r = 0 /\
+       ConcreteRoles.occupant plan s r = None \/
+       ConcreteRoles.count plan s r = 1 /\
+       (exists ! e : ElemOf ?L ?S, ConcreteRoles.occupant plan s r = Some e)
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.key_eq
+     : forall (plan : ConcreteRoles.Plan ?S)
+         (r t : ConcreteRoles.Key ?S plan),
+       {r = t} + {r <> t}
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.fill
+     : forall (plan : ConcreteRoles.Plan ?S) (s : ConcreteRoles.State plan)
+         (r : ConcreteRoles.Key ?S plan) (e : ElemOf ?L ?S),
+       ConcreteRoles.occupant plan s r = None ->
+       ConcreteRoles.eligible plan r e -> ConcreteRoles.State plan
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.fill_at
+     : forall (plan : ConcreteRoles.Plan ?S) (s : ConcreteRoles.State plan)
+         (r : ConcreteRoles.Key ?S plan) (e : ElemOf ?L ?S)
+         (free : ConcreteRoles.occupant plan s r = None)
+         (ok : ConcreteRoles.eligible plan r e),
+       ConcreteRoles.occupant plan (ConcreteRoles.fill plan s r e free ok) r =
+       Some e
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.fill_other
+     : forall (plan : ConcreteRoles.Plan ?S) (s : ConcreteRoles.State plan)
+         (r : ConcreteRoles.Key ?S plan) (e : ElemOf ?L ?S)
+         (free : ConcreteRoles.occupant plan s r = None)
+         (ok : ConcreteRoles.eligible plan r e)
+         (k : ConcreteRoles.Key ?S plan),
+       k <> r ->
+       ConcreteRoles.occupant plan (ConcreteRoles.fill plan s r e free ok) k =
+       ConcreteRoles.occupant plan s k
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.release
+     : forall plan : ConcreteRoles.Plan ?S,
+       ConcreteRoles.State plan ->
+       ConcreteRoles.Key ?S plan -> ConcreteRoles.State plan
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.release_at
+     : forall (plan : ConcreteRoles.Plan ?S) (s : ConcreteRoles.State plan)
+         (r : ConcreteRoles.Key ?S plan),
+       ConcreteRoles.occupant plan (ConcreteRoles.release plan s r) r = None
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.release_other
+     : forall (plan : ConcreteRoles.Plan ?S) (s : ConcreteRoles.State plan)
+         (r k : ConcreteRoles.Key ?S plan),
+       k <> r ->
+       ConcreteRoles.occupant plan (ConcreteRoles.release plan s r) k =
+       ConcreteRoles.occupant plan s k
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+ConcreteRoles.essential_has_one
+     : forall (plan : ConcreteRoles.Plan ?S) (s : ConcreteRoles.State plan)
+         (r : ConcreteRoles.Key ?S plan),
+       ConcreteRoles.staffed plan s ->
+       TheoryOfSystems_Core_ERR.rspec_necessity (ElemOf ?L ?S)
+         (ConcreteRoles.spec ?S plan r) =
+       TheoryOfSystems_Core_ERR.Essential 1 ->
+       exists ! e : ElemOf ?L ?S, ConcreteRoles.occupant plan s r = Some e
+where
+?L : [ |- TheoryOfSystems_Core_ERR.Level]
+?S : [ |- TheoryOfSystems_Core_ERR.System ?L]
+Closed under the global context
+role_instances_per_level
+     : forall (L1_lev L2_lev : TheoryOfSystems_Core_ERR.Level)
+         (ri : TheoryOfSystems_Core_ERR.RoleInstance L1_lev),
+       TheoryOfSystems_Core_ERR.ri_parent_level L1_lev ri = L2_lev ->
+       L2_lev = TheoryOfSystems_Core_ERR.ri_parent_level L1_lev ri
+Closed under the global context
+err_category_exhaustive
+     : forall c : ERR_Category,
+       c = Cat_Element \/ c = Cat_Role \/ c = Cat_Rule
+Closed under the global context
+err_categories_distinct
+     : Cat_Element <> Cat_Role /\
+       Cat_Role <> Cat_Rule /\ Cat_Element <> Cat_Rule
+Closed under the global context
+math_status_eq_dec
+     : forall s1 s2 : MathStatus, {s1 = s2} + {s1 <> s2}
+Closed under the global context
+ep_status_eq_dec
+     : forall s1 s2 : EpistemicStatus, {s1 = s2} + {s1 <> s2}
+Closed under the global context
+status_assignment_deterministic
+     : forall (D S : Type) (assign : D -> S) (e : D), assign e = assign e
+Closed under the global context
+vertical_deps_acyclic
+     : forall deps : list Dependency,
+       (forall d : Dependency,
+        List.In d deps ->
+        dep_direction d = Dep_Vertical -> dep_from d < dep_to d) ->
+       ~
+       (exists idx : nat,
+          List.In
+            {|
+              dep_from := idx; dep_to := idx; dep_direction := Dep_Vertical
+            |} deps)
+Closed under the global context
+wf4_implies_category_separation
+     : forall (wf : ERR_WellFormed_Full) (c : CategorizedComponent),
+       List.In c (wf4_components wf) ->
+       cc_category c = Cat_Element ->
+       ~
+       (exists c' : CategorizedComponent,
+          List.In c' (wf4_components wf) /\
+          cc_id c' = cc_id c /\ cc_category c' = Cat_Rule)
+Closed under the global context
+wf4_no_self_dep
+     : forall (wf : ERR_WellFormed_Full) (idx : nat),
+       ~
+       List.In
+         {|
+           dep_from := idx; dep_to := idx; dep_direction := Dep_Horizontal
+         |} (wf4_deps wf)
+Closed under the global context
+circular_dep_is_paradox
+     : forall s : bool, ~ circular_status s
+Closed under the global context
+russell_is_circular_status
+     : ~ (exists mem : bool, mem = negb mem)
+Closed under the global context
+liar_is_circular_status
+     : ~ (exists truth : bool, truth = negb truth)
+Closed under the global context
+no_fixpoint_no_status
+     : forall f : bool -> bool,
+       (forall b : bool, f b <> b) -> ~ (exists s : bool, s = f s)
+Closed under the global context
+negb_no_fixpoint
+     : forall b : bool, negb b <> b
+Closed under the global context
+well_formed_no_paradox
+     : forall wf : ERR_WellFormed_Full, deps_acyclic (wf4_deps wf) -> True
+Closed under the global context
