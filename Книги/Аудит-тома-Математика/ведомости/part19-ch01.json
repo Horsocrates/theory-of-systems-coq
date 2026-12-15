@@ -1,0 +1,200 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/01 Бесконечно малое как процесс.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 61,
+   "theorem": null,
+   "claim": "используется. Это и есть кольцо ростков $ℚ^{ℕ}/\\text{Фреше}$: все законы кольца проверены, а",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П2. закрыто 15.12.2026 (слово автора 356-а…360-а): GermRing.germs_are_a_ring, rationals_stand_in_the_ring."
+  },
+  {
+   "line": 84,
+   "theorem": null,
+   "claim": "отбросить бесконечно малую поправку — значит факторизовать по этому идеалу. Слово «конечных» здесь",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П2. закрыто 15.12.2026 (слово автора 356-а…360-а): infinitesimals_are_an_ideal_of_the_finite_germs; слово «конечных» необходимо: infinitesimals_are_not_an_ideal_of_all_germs."
+  },
+  {
+   "line": 86,
+   "theorem": null,
+   "claim": "А для процессов Коши эта факторизация уже знакома: два таких процесса задают одно число Части IV ровно",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П4. закрыто 15.12.2026 (слово автора 356-а…360-а): GermRing.equal_numbers_iff_infinitesimal_difference."
+  },
+  {
+   "line": 100,
+   "theorem": null,
+   "claim": "не выходящий за данную границу, *бесконечно большое* — с некоторой ступени превосходящий всякую границу,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 356-а…360-а): определения совпадают с g_finite и g_infinite."
+  },
+  {
+   "line": 103,
+   "theorem": null,
+   "claim": "процесс $\\omega\\cdot E$ растёт на чётных ступенях и возвращается к нулю на нечётных — он и не конечен, и не",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 356-а…360-а): GermRing.the_three_roles_do_not_exhaust_the_germs."
+  },
+  {
+   "line": 119,
+   "theorem": null,
+   "claim": "Главы 4. «Построено» ещё не значит «решено»: вопрос «равен росток нулю или отличен от него сколь угодно",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П3. закрыто 15.12.2026 (слово автора 356-а…360-а): GermDichotomy.zero_or_not_is_LPO_omega."
+  },
+  {
+   "line": 129,
+   "theorem": "delta_nonzero",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\\delta\\not\\sim 0$ как росток), `delta_infinitesimal` (роль $\\infty$-малого: $\\forall\\varepsil",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:151): Lemma delta_nonzero : ~ geq delta (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "delta_infinitesimal",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\\delta\\not\\sim 0$ как росток), `delta_infinitesimal` (роль $\\infty$-малого: $\\forall\\varepsilon>0\\;\\exists N\\;\\forall n\\ge N\\;|\\delta_n|<\\vare",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:159): Lemma delta_infinitesimal : g_infinitesimal delta. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "omega_infinite",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^2]: `omega` $=n{+}1$, `omega_infinite` (роль $\\infty$-большого), `omega_delta_one` ($\\omega\\cdot\\delta\\sim 1$ как ростки). Машинно пр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:173): Lemma omega_infinite : g_infinite omega. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "omega_delta_one",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^2]: `omega` $=n{+}1$, `omega_infinite` (роль $\\infty$-большого), `omega_delta_one` ($\\omega\\cdot\\delta\\sim 1$ как ростки). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:184): Lemma omega_delta_one : geq (gmul omega delta) (gconst 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "zero_divisors_exist",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^3]: `even_ind`, `odd_ind`, `zero_divisors_exist`: $E\\not\\sim 0$, $O\\not\\sim 0$, но $E\\cdot O\\sim 0$. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:197): Lemma zero_divisors_exist : (~ geq even_ind (gconst 0)) /\\ (~ geq odd_ind (gconst 0)) /\\ geq (gmul even_ind odd_ind) (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "infinitesimal_add",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^4]: `infinitesimal_add` (замкнутость по сложению) и `finite_times_infinitesimal` (конечное $\\times \\infty$-малое $=",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:219): Lemma infinitesimal_add : forall x y, g_infinitesimal x -> g_infinitesimal y -> g_infinitesimal (gadd x y). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "finite_times_infinitesimal",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^4]: `infinitesimal_add` (замкнутость по сложению) и `finite_times_infinitesimal` (конечное $\\times \\infty$-малое $=\\infty$-малое), при определениях `g_finite`/`g_i",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:235): Lemma finite_times_infinitesimal : forall x y, g_finite x -> g_infinitesimal y -> g_infinitesimal (gmul x y). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "germ_ring_infinitesimal_summary",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^5]: `germ_ring_infinitesimal_summary` (в `GermInfinitesimal`): свод Element-ядра. Машинно проверено, 19 Qed, 0 акси",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:264): Theorem germ_ring_infinitesimal_summary : g_infinitesimal delta /\\ (~ geq delta (gconst 0)) /\\ g_infinite omega /\\ geq (gmul omega delta) (gconst 1) /\\ ((~ geq even_ind (gconst 0)) /\\ (~ geq odd_ind (gconst 0)) /\\ geq (gmul even_ind odd_ind) (gconst 0)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 134,
+   "theorem": "germs_are_a_ring",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "[^6]: `germs_are_a_ring` и `rationals_stand_in_the_ring` (в `GermRing`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:49): Theorem germs_are_a_ring : ring_theory (gconst 0) (gconst 1) gadd gmul gsub gopp geq. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 134,
+   "theorem": "rationals_stand_in_the_ring",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "[^6]: `germs_are_a_ring` и `rationals_stand_in_the_ring` (в `GermRing`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:56): Theorem rationals_stand_in_the_ring : forall p q : Q, geq (gadd (gconst p) (gconst q)) (gconst (p + q)) /\\ geq (gmul (gconst p) (gconst q)) (gconst (p * q)) /\\ (geq (gconst p) (gconst q) <-> p == q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "equal_numbers_iff_infinitesimal_difference",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "[^7]: `equal_numbers_iff_infinitesimal_difference`; конечные ростки — кольцо с единицей, бесконечно малые — его идеал",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:307): Theorem equal_numbers_iff_infinitesimal_difference : forall P R : CauchySeq, cauchy_equiv P R <-> g_infinitesimal (gsub (cs_seq P) (cs_seq R)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "infinitesimals_are_an_ideal_of_the_finite_germs",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "itesimal_difference`; конечные ростки — кольцо с единицей, бесконечно малые — его идеал: `infinitesimals_are_an_ideal_of_the_finite_germs`; без слова «конечных» это неверно: `infinitesimals_are_not_an",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:113): Theorem infinitesimals_are_an_ideal_of_the_finite_germs : ((forall q, g_finite (gconst q)) /\\ (forall x y, g_finite x -> g_finite y -> g_finite (gadd x y)) /\\ (forall x, g_finite x -> g_finite (gopp x)) /\\ (forall x y, g_finite x -> g_finite y -> g_finite (gmul x y))) /\\ ((forall x, g_infinitesimal  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "infinitesimals_are_not_an_ideal_of_all_germs",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "ал: `infinitesimals_are_an_ideal_of_the_finite_germs`; без слова «конечных» это неверно: `infinitesimals_are_not_an_ideal_of_all_germs` (в `GermRing`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:132): Theorem infinitesimals_are_not_an_ideal_of_all_germs : g_infinitesimal delta /\\ geq (gmul omega delta) (gconst 1) /\\ ~ g_infinitesimal (gmul omega delta). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 136,
+   "theorem": "the_three_roles_do_not_exhaust_the_germs",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "[^8]: `the_three_roles_do_not_exhaust_the_germs` (в `GermRing`). Бесконечно большой росток обратим, и обратный к нему",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:189): Theorem the_three_roles_do_not_exhaust_the_germs : ~ g_finite jumps /\\ ~ g_infinite jumps /\\ ~ g_infinitesimal jumps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 136,
+   "theorem": "an_infinite_germ_has_an_infinitesimal_inverse",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "ms` (в `GermRing`). Бесконечно большой росток обратим, и обратный к нему бесконечно мал: `an_infinite_germ_has_an_infinitesimal_inverse`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:151): Theorem an_infinite_germ_has_an_infinitesimal_inverse : forall x, g_infinite x -> geq (gmul x (fun n => / x n)) (gconst 1) /\\ g_infinitesimal (fun n => / x n). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "zero_or_not_is_LPO_omega",
+   "file": "src/nonstandard/GermDichotomy.v",
+   "claim": "[^9]: `zero_or_not_is_LPO_omega` (в `GermDichotomy`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermDichotomy.v:158): Theorem zero_or_not_is_LPO_omega : (forall x : GProc, geq x (gconst 0) \\/ UZ.cofinal_nz x) <-> LPO_omega. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

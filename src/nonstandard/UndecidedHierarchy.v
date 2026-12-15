@@ -39,6 +39,10 @@
    ДИАГНОСТИКА (P4): конструктивно (decidable_pred явно; singleton finite явно) => 0 акс. ЧЕСТНО: Тьюринг-рунг =
                  цитата (non-computable нельзя предъявить в Coq); genuine = LPO-анкор + градация.
 
+   ДОПОЛНЕНИЕ (декабрь 2026).  Для самих чётных ответ доказан и ничего не стоит; цену LPO_omega имеет вопрос о
+   всех множествах сразу (three_answers_are_LPO_omega, given_sets_have_free_answers; GermDichotomy.v).  Величина
+   и членство — две разные оси; порядок «⊏» между ними здесь не доказан.
+
    STATUS: 6 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)

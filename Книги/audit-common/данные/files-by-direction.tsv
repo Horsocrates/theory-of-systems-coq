@@ -775,6 +775,14 @@ F8		src/category/SetoidToposCalibration.v	2		нет	26
 F8		src/combinatorics/CatalanSeries.v	2		нет	7
 F8		src/combinatorics/FiniteRamsey.v	2		нет	16
 F8		src/combinatorics/InfinitePigeonholePrice.v	2		нет	19
+F8		src/nonstandard/DerivativeEveryInfinitesimal.v	2		нет	20
+F8		src/nonstandard/GermDichotomy.v	2		нет	22
+F8		src/nonstandard/GermFieldByMeasure.v	2		нет	29
+F8		src/nonstandard/GermRing.v	2		нет	31
+F8		src/nonstandard/IntegralPowerShadow.v	2		нет	18
+F8		src/nonstandard/OneSeedFourFaces.v	2		нет	8
+F8		src/nonstandard/ParadoxicalDoubling.v	2		нет	33
+F8		src/nonstandard/UltrafilterMeasure.v	2		нет	25
 F8		src/settheory/WqoOverDecidable.v	2		нет	24
 F9	432	src/process/ProcessAxiomAudit.v	3		нет	10
 F9	437	src/process/ProcessCore.v	3		нет	19

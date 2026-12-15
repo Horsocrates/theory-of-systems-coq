@@ -1,0 +1,406 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/02 Тень, производная, интеграл исчисление как одна операция st.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 12,
+   "theorem": null,
+   "claim": "$f'(x)=\\st\\big((f(x+h)-f(x))/h\\big)$ — одна и та же при всяком бесконечно малом $h$, ненулевом на каждом шаге;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 356-а…360-а): производная определена тенью вдоль всякого приращения: one_shadow."
+  },
+  {
+   "line": 17,
+   "theorem": null,
+   "claim": "Тень — *частичная* функция, и случаев здесь три. У процесса есть рациональная тень (Element-сторона). Ступени",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 356-а…360-а): GermRing.three_cases_of_the_shadow."
+  },
+  {
+   "line": 29,
+   "theorem": null,
+   "claim": "Есть и средний случай. Процесс приближений к $\\sqrt2$ — процесс Коши: его ступени сходятся между собой. Но",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 356-а…360-а): a_cauchy_process_without_a_rational_shadow; shadow_is_rational_iff_number_is_an_element."
+  },
+  {
+   "line": 49,
+   "theorem": null,
+   "claim": "шаге. Одного приращения мало: у модуля в нуле отношение вдоль $\\delta$ имеет тень $1$, вдоль $-\\delta$ — тень $-1$, и",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 356-а…360-а): one_step_does_not_define_the_derivative, derivative_is_the_shadow_along_every_step, one_shadow_gives_the_derivative."
+  },
+  {
+   "line": 74,
+   "theorem": null,
+   "claim": "многочлена*: вдоль любого бесконечно малого приращения отношение имеет одну тень — значение производного многочлена, тоже",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П7. закрыто 15.12.2026 (слово автора 356-а…360-а): polynomial_has_one_shadow, power_has_one_shadow."
+  },
+  {
+   "line": 97,
+   "theorem": null,
+   "claim": "долей многочлена $p$ по отрезку $[a,b]$ отличается от $F(b)-F(a)$ на бесконечно малое, где $F$ — многочлен, производная",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П8. закрыто 15.12.2026 (слово автора 356-а…360-а): IntegralPowerShadow.integral_of_a_polynomial."
+  },
+  {
+   "line": 99,
+   "theorem": null,
+   "claim": "взаимно обратны: производная интеграла по верхнему концу есть сам $p$[^15]. У всякой функции, равномерно непрерывной на",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П8. закрыто 15.12.2026 (слово автора 356-а…360-а): the_integral_and_the_derivative; число Части IV — the_integral_is_a_number."
+  },
+  {
+   "line": 136,
+   "theorem": "shadow_unique",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^1]: `shadow_unique`: из `converges` $x L_1$ и `converges` $x L_2$ следует $L_1=L_2$; сходимость взята двусторонне (",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:117): Lemma shadow_unique : forall x L1 L2, converges x L1 -> converges x L2 -> L1 == L2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 136,
+   "theorem": "const_has_shadow",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "-\\varepsilon<x_n-L<\\varepsilon$), чисто линейно. Константы сходятся к себе и имеют тень (`const_has_shadow`). В `StandardPart`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:132): Lemma const_has_shadow : forall q, has_shadow (gconst q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "alt_bounded",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\\mathrm{alt}$ ограничен ($|\\cdot|\\le 1$), но соседние чл",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:153): Lemma alt_bounded : bounded alt. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "alt_not_cauchy",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\\mathrm{alt}$ ограничен ($|\\cdot|\\le 1$), но соседние члены отличаются",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:161): Lemma alt_not_cauchy : ~ is_cauchy alt. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "no_shadow_for_alt",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\\mathrm{alt}$ ограничен ($|\\cdot|\\le 1$), но соседние члены отличаются на $2$, и предпола",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:175): Lemma no_shadow_for_alt : ~ has_shadow alt. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 138,
+   "theorem": "alt_shadow_mod_evens",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^3]: `alt_shadow_mod_evens` (тень $=1$) и `alt_shadow_mod_odds` (тень $=-1$). В `StandardPart`. Машинно проверено, 0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:196): Lemma alt_shadow_mod_evens : geq_on_evens alt (gconst 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 138,
+   "theorem": "alt_shadow_mod_odds",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^3]: `alt_shadow_mod_evens` (тень $=1$) и `alt_shadow_mod_odds` (тень $=-1$). В `StandardPart`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:202): Lemma alt_shadow_mod_odds : geq_on_odds alt (gconst (Qopp 1)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 139,
+   "theorem": "alt_decomp",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^4]: `alt_decomp`: $\\mathrm{alt}_n=E_n-O_n$. В `StandardPart`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:216): Lemma alt_decomp : forall n, alt n == even_ind n - odd_ind n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 140,
+   "theorem": "dq_sq",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^5]: `dq_sq`: $\\mathrm{diffquot} f_{\\mathrm{sq}} x n = 2x+\\delta_n$, при $\\delta_n\\neq 0$ (`delta_nonzero`). В `Deri",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:162): Lemma dq_sq : forall x n, diffquot f_sq x n == 2 * x + delta n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 140,
+   "theorem": "delta_nonzero",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "]: `dq_sq`: $\\mathrm{diffquot} f_{\\mathrm{sq}} x n = 2x+\\delta_n$, при $\\delta_n\\neq 0$ (`delta_nonzero`). В `DerivativeViaInfinitesimal`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:151): Lemma delta_nonzero : ~ geq delta (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 141,
+   "theorem": "deriv_sq",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^6]: `deriv_sq` (флагман): `converges`$(\\mathrm{diffquot} f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:183): Lemma deriv_sq : forall x, converges (diffquot f_sq x) (2 * x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 141,
+   "theorem": "deriv_id",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "_sq` (флагман): `converges`$(\\mathrm{diffquot} f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f'(c)=0$ (`deriv_const`). Свод `derivative_summary`. Машинно проверено, 15 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:191): Lemma deriv_id : forall x, converges (diffquot f_id x) 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 141,
+   "theorem": "deriv_const",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "s`$(\\mathrm{diffquot} f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f'(c)=0$ (`deriv_const`). Свод `derivative_summary`. Машинно проверено, 15 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:197): Lemma deriv_const : forall c x, converges (diffquot (f_const c) x) 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 141,
+   "theorem": "derivative_summary",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f'(c)=0$ (`deriv_const`). Свод `derivative_summary`. Машинно проверено, 15 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:247): Theorem derivative_summary : (forall n, ~ delta n == 0) /\\ (forall x n, diffquot f_sq x n == 2 * x + delta n) /\\ (forall x, converges (diffquot f_sq x) (2 * x)) /\\ (forall x, converges (diffquot f_cube x) (3 * x * x)) /\\ (forall x, converges (diffquot f_id x) 1) /\\ (forall c x, converges (diffquot ( По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
+   "theorem": "dq_cube",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^7]: `dq_cube` (точное тождество) и `deriv_cube`: $f'(x^3)=3x^2$ через тень, остаток оценён через $Q_{\\mathrm{abs}}$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:166): Lemma dq_cube : forall x n, diffquot f_cube x n == 3 * x * x + 3 * x * delta n + delta n * delta n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
+   "theorem": "deriv_cube",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^7]: `dq_cube` (точное тождество) и `deriv_cube`: $f'(x^3)=3x^2$ через тень, остаток оценён через $Q_{\\mathrm{abs}}$. В `DerivativeViaInfinitesimal",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:204): Lemma deriv_cube : forall x, converges (diffquot f_cube x) (3 * x * x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 143,
+   "theorem": "rsumlin_closed",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^8]: `rsumlin_closed` (почленная сумма в закрытой форме, не подставленная формула) и `sumk_closed_Q` ($2\\sum k=n(n-1",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:131): Lemma rsumlin_closed : forall n h, rsumlin n h == Qof (sumk n) * h * h. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 143,
+   "theorem": "sumk_closed_Q",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^8]: `rsumlin_closed` (почленная сумма в закрытой форме, не подставленная формула) и `sumk_closed_Q` ($2\\sum k=n(n-1)$). В `HyperfiniteSum`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:87): Lemma sumk_closed_Q : forall n, 2 * Qof (sumk n) == Qof n * (Qof n - 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "integral_x_closed",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^9]: `integral_x_closed` ($=\\tfrac12-\\tfrac12\\cdot\\tfrac1n$) и `integral_x_converges` ($\\int_0^1 x=\\tfrac12$). Свод",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:156): Lemma integral_x_closed : forall m, integral_x (S m) == (1#2) - (1#2) * / Qof (S m). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "integral_x_converges",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^9]: `integral_x_closed` ($=\\tfrac12-\\tfrac12\\cdot\\tfrac1n$) и `integral_x_converges` ($\\int_0^1 x=\\tfrac12$). Свод `hyperfinite_sum_summary`. Машинно проверено, 16 Qed, 0 ак",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:240): Lemma integral_x_converges : converges integral_x (1#2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "hyperfinite_sum_summary",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "=\\tfrac12-\\tfrac12\\cdot\\tfrac1n$) и `integral_x_converges` ($\\int_0^1 x=\\tfrac12$). Свод `hyperfinite_sum_summary`. Машинно проверено, 16 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:288): Theorem hyperfinite_sum_summary : (forall n h, rsumlin n h == Qof (sumk n) * h * h) /\\ (forall m, integral_x (S m) == (1#2) - (1#2) * / Qof (S m)) /\\ converges integral_x (1#2) /\\ (forall n h, rsumquad n h == Qof (sumk2 n) * h * h * h) /\\ converges integral_xsq (1#3). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "rsumquad_closed",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (в `HyperfiniteSum`). Машинно проверено, 0 аксиом",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:144): Lemma rsumquad_closed : forall n h, rsumquad n h == Qof (sumk2 n) * h * h * h. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "sumk2_closed_Q",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (в `HyperfiniteSum`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:108): Lemma sumk2_closed_Q : forall n, 6 * Qof (sumk2 n) == Qof n * (Qof n - 1) * (2 * Qof n - 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "integral_xsq_converges",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (в `HyperfiniteSum`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:257): Lemma integral_xsq_converges : converges integral_xsq (1#3). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 146,
+   "theorem": "shadow_is_an_infinitesimal_difference",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "[^11]: `shadow_is_an_infinitesimal_difference` (в `GermRing`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:296): Theorem shadow_is_an_infinitesimal_difference : forall (x : GProc) (L : Q), StandardPart.converges x L <-> g_infinitesimal (gsub x (gconst L)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "a_cauchy_process_without_a_rational_shadow",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "[^12]: `a_cauchy_process_without_a_rational_shadow`, `shadow_is_rational_iff_number_is_an_element`; свод `three_cases_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:322): Theorem a_cauchy_process_without_a_rational_shadow : exists P : CauchySeq, cauchy_equiv (cauchy_mul P P) (cauchy_const 2) /\\ ~ StandardPart.has_shadow (cs_seq P). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "shadow_is_rational_iff_number_is_an_element",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "[^12]: `a_cauchy_process_without_a_rational_shadow`, `shadow_is_rational_iff_number_is_an_element`; свод `three_cases_of_the_shadow` (в `GermRing`). Машинно провере",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:312): Theorem shadow_is_rational_iff_number_is_an_element : forall P : CauchySeq, StandardPart.has_shadow (cs_seq P) <-> number_element P. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "three_cases_of_the_shadow",
+   "file": "src/nonstandard/GermRing.v",
+   "claim": "_process_without_a_rational_shadow`, `shadow_is_rational_iff_number_is_an_element`; свод `three_cases_of_the_shadow` (в `GermRing`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermRing.v:331): Theorem three_cases_of_the_shadow : (forall q, StandardPart.has_shadow (gconst q)) /\\ (exists P : CauchySeq, cauchy_equiv (cauchy_mul P P) (cauchy_const 2) /\\ ~ StandardPart.has_shadow (cs_seq P)) /\\ (g_finite StandardPart.alt /\\ ~ StandardPart.is_cauchy StandardPart.alt /\\ ~ StandardPart.has_shadow По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "one_step_does_not_define_the_derivative",
+   "file": "src/nonstandard/DerivativeEveryInfinitesimal.v",
+   "claim": "[^13]: `one_step_does_not_define_the_derivative`, `derivative_is_the_shadow_along_every_step`, `one_shadow_gives_the_d",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:83): Theorem one_step_does_not_define_the_derivative : StandardPart.converges (quotient Qabs 0 delta) 1 /\\ StandardPart.converges (quotient Qabs 0 (fun n => - delta n)) (- (1)) /\\ ~ (exists L, one_shadow Qabs 0 L) /\\ ~ (exists L, has_derivative Qabs 0 L). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "derivative_is_the_shadow_along_every_step",
+   "file": "src/nonstandard/DerivativeEveryInfinitesimal.v",
+   "claim": "[^13]: `one_step_does_not_define_the_derivative`, `derivative_is_the_shadow_along_every_step`, `one_shadow_gives_the_derivative` (в `DerivativeEveryInfinitesimal",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:51): Theorem derivative_is_the_shadow_along_every_step : forall f x L, has_derivative f x L -> one_shadow f x L. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "one_shadow_gives_the_derivative",
+   "file": "src/nonstandard/DerivativeEveryInfinitesimal.v",
+   "claim": "`one_step_does_not_define_the_derivative`, `derivative_is_the_shadow_along_every_step`, `one_shadow_gives_the_derivative` (в `DerivativeEveryInfinitesimal`). Машинно проверено, 0 аксиом; $\\mathrm{LPO",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:210): Theorem one_shadow_gives_the_derivative : LPO_omega -> forall f x L, one_shadow f x L -> has_derivative f x L. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 149,
+   "theorem": "polynomial_has_one_shadow",
+   "file": "src/nonstandard/DerivativeEveryInfinitesimal.v",
+   "claim": "[^14]: `polynomial_has_one_shadow`, `power_has_one_shadow` (в `DerivativeEveryInfinitesimal`). Машинно проверено, 0 ак",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:136): Theorem polynomial_has_one_shadow : forall p x, one_shadow (poly p) x (poly (dpoly p) x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 149,
+   "theorem": "power_has_one_shadow",
+   "file": "src/nonstandard/DerivativeEveryInfinitesimal.v",
+   "claim": "[^14]: `polynomial_has_one_shadow`, `power_has_one_shadow` (в `DerivativeEveryInfinitesimal`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:140): Theorem power_has_one_shadow : forall n x, one_shadow (fun w => Qpow w (S n)) x (inject_Z (Z.of_nat (S n)) * Qpow x n). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "integral_of_a_polynomial",
+   "file": "src/nonstandard/IntegralPowerShadow.v",
+   "claim": "[^15]: `integral_of_a_polynomial`, `integral_of_a_power`, `the_integral_and_the_derivative` (в `IntegralPowerShadow`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IntegralPowerShadow.v:146): Theorem integral_of_a_polynomial : forall p a b, a < b -> StandardPart.converges (integral_process (poly p) a b) (poly (prim p) b - poly (prim p) a). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "integral_of_a_power",
+   "file": "src/nonstandard/IntegralPowerShadow.v",
+   "claim": "[^15]: `integral_of_a_polynomial`, `integral_of_a_power`, `the_integral_and_the_derivative` (в `IntegralPowerShadow`). Машинно проверено, 0 аксиом",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IntegralPowerShadow.v:175): Theorem integral_of_a_power : forall k b, 0 < b -> StandardPart.converges (integral_process (poly (zeros_then_one k)) 0 b) (Qpow b (S k) * over k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "the_integral_and_the_derivative",
+   "file": "src/nonstandard/IntegralPowerShadow.v",
+   "claim": "[^15]: `integral_of_a_polynomial`, `integral_of_a_power`, `the_integral_and_the_derivative` (в `IntegralPowerShadow`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IntegralPowerShadow.v:187): Theorem the_integral_and_the_derivative : forall p a b, a < b -> StandardPart.converges (integral_process (poly p) a b) (poly (prim p) b - poly (prim p) a) /\\ one_shadow (fun t => poly (prim p) t - poly (prim p) a) b (poly p b). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 151,
+   "theorem": "the_integral_is_a_number",
+   "file": "src/nonstandard/IntegralPowerShadow.v",
+   "claim": "[^16]: `the_integral_is_a_number` (в `IntegralPowerShadow`) — чтение теоремы `ucont_riemann_integrable` (в `ProcessRie",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IntegralPowerShadow.v:199): Theorem the_integral_is_a_number : forall f a b, a < b -> ucont_on f a b -> StandardPart.is_cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 151,
+   "theorem": "ucont_riemann_integrable",
+   "file": "src/process/ProcessRiemannComplete.v",
+   "claim": "[^16]: `the_integral_is_a_number` (в `IntegralPowerShadow`) — чтение теоремы `ucont_riemann_integrable` (в `ProcessRiemannComplete`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessRiemannComplete.v:426): Theorem ucont_riemann_integrable : forall (f : Q -> Q) (a b : Q), a < b -> ucont_on f a b -> is_Cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 666; записей с файлом: 8072.**
+**Файлов формализации, названных в проверенных главах: 690; записей с файлом: 8282.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -113,6 +113,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 104 | `src/cs/HaltingRoleLimit.v` | 15 | 3 | 0 |
 | 105 | `src/cs/KolmogorovRoleLimit.v` | 8 | 3 | 0 |
 | 2202 | `src/cs/KonigLemma.v` | 3 | 1 | 0 |
+| 106 | `src/cs/LambdaGrounding.v` | 1 | 1 | 0 |
 | 108 | `src/cs/LawvereFixedPoint.v` | 7 | 2 | 0 |
 | 2201 | `src/cs/OneDiagonal.v` | 10 | 2 | 0 |
 | 109 | `src/cs/PumpingPigeonhole.v` | 5 | 2 | 0 |
@@ -198,10 +199,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1884 | `src/foundation/HierarchyDepthLadder.v` | 7 | 1 | 0 |
 | 290 | `src/foundation/IndivisibleDistinction.v` | 2 | 1 | 0 |
 | 2023 | `src/foundation/KnowledgeDeterminacy.v` | 1 | 1 | 0 |
+| 2027 | `src/foundation/KnowledgeEgoZone.v` | 1 | 1 | 0 |
 | 2042 | `src/foundation/KnowledgeProbabilityEpistemic.v` | 1 | 1 | 0 |
 | 2045 | `src/foundation/KnowledgeQuestion.v` | 1 | 1 | 0 |
 | 298 | `src/foundation/L5_as_Theorem.v` | 1 | 1 | 0 |
 | 302 | `src/foundation/L5_NatFromHierarchy.v` | 14 | 2 | 0 |
+| 1851 | `src/foundation/LambdaRunningVacuumBound.v` | 1 | 1 | 0 |
 | 1885 | `src/foundation/LandauerFromP4.v` | 1 | 1 | 0 |
 | 313 | `src/foundation/LawsFromDistinction.v` | 81 | 6 | 0 |
 | 2058 | `src/foundation/LevelAscent.v` | 15 | 1 | 0 |
@@ -223,7 +226,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2061 | `src/foundation/OrdinalOrders.v` | 22 | 3 | 0 |
 | 342 | `src/foundation/P4_Eliminates_AC.v` | 36 | 3 | 0 |
 | 343 | `src/foundation/P4_Eliminates_ATR.v` | 15 | 4 | 0 |
-| 344 | `src/foundation/P4_Eliminates_Infinity.v` | 17 | 4 | 0 |
+| 344 | `src/foundation/P4_Eliminates_Infinity.v` | 18 | 5 | 0 |
 | 345 | `src/foundation/P4_Eliminates_Pi11.v` | 22 | 4 | 0 |
 | 346 | `src/foundation/P4CompletedInfinity.v` | 41 | 9 | 0 |
 | 347 | `src/foundation/P4ProhibitionSynthesis.v` | 11 | 2 | 0 |
@@ -244,10 +247,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1889 | `src/foundation/RecordingFromP4.v` | 2 | 1 | 1 |
 | 1890 | `src/foundation/RecordingIsBedrock.v` | 1 | 1 | 0 |
 | 1891 | `src/foundation/RecordingVsDeterminacy.v` | 1 | 1 | 0 |
-| 1856 | `src/foundation/RoleLimitLadder.v` | 5 | 2 | 0 |
+| 1856 | `src/foundation/RoleLimitLadder.v` | 9 | 3 | 0 |
 | 1913 | `src/foundation/RoleLimitSpecies.v` | 1 | 1 | 0 |
 | 1933 | `src/foundation/SequentialOrderP4.v` | 17 | 2 | 0 |
-| 381 | `src/foundation/SheafLaplacianQ.v` | 1 | 1 | 0 |
+| 381 | `src/foundation/SheafLaplacianQ.v` | 2 | 2 | 0 |
 | 396 | `src/foundation/StatusFromERR.v` | 4 | 1 | 0 |
 | 2065 | `src/foundation/StatusMechanism.v` | 10 | 1 | 0 |
 | 2066 | `src/foundation/StructuralPath.v` | 25 | 3 | 0 |
@@ -258,7 +261,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 408 | `src/foundation/TransfiniteInductionLevel.v` | 23 | 6 | 0 |
 | 411 | `src/foundation/UnistochasticFromGraph.v` | 6 | 2 | 0 |
 | 1893 | `src/foundation/WqoProcessDecidable.v` | 4 | 1 | 0 |
-| 1857 | `src/foundation/ZFCAxiomLedger.v` | 7 | 2 | 0 |
+| 1857 | `src/foundation/ZFCAxiomLedger.v` | 10 | 3 | 0 |
 | 1836 | `src/FPSEval.v` | 10 | 2 | 0 |
 | 503 | `src/gauge/SU2Group.v` | 10 | 2 | 0 |
 | 540 | `src/geometry/CayleySO3.v` | 17 | 3 | 0 |
@@ -331,7 +334,28 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 631 | `src/navier_stokes/InvariantRegion.v` | 4 | 1 | 2 |
 | 636 | `src/navier_stokes/PerModeBound.v` | 1 | 1 | 0 |
 | 643 | `src/navier_stokes/TriadicInteraction.v` | 8 | 2 | 0 |
-| 1904 | `src/nonstandard/SeedMeasureBridge.v` | 1 | 1 | 0 |
+| 1895 | `src/nonstandard/BoundaryIsInvertibility.v` | 3 | 1 | 0 |
+| 2235 | `src/nonstandard/DerivativeEveryInfinitesimal.v` | 6 | 1 | 0 |
+| 1896 | `src/nonstandard/DerivativeViaInfinitesimal.v` | 9 | 2 | 0 |
+| 1897 | `src/nonstandard/FinitizationBoundaryGeneratingStructure.v` | 6 | 2 | 0 |
+| 2234 | `src/nonstandard/GermDichotomy.v` | 20 | 5 | 0 |
+| 2238 | `src/nonstandard/GermFieldByMeasure.v` | 13 | 2 | 0 |
+| 1898 | `src/nonstandard/GermInfinitesimal.v` | 13 | 3 | 0 |
+| 2233 | `src/nonstandard/GermRing.v` | 16 | 3 | 0 |
+| 1899 | `src/nonstandard/HyperfiniteSum.v` | 9 | 1 | 0 |
+| 1900 | `src/nonstandard/IllusoryConstructions.v` | 11 | 1 | 0 |
+| 2236 | `src/nonstandard/IntegralPowerShadow.v` | 5 | 1 | 0 |
+| 1901 | `src/nonstandard/NonstandardOverProcessesSynthesis.v` | 12 | 2 | 0 |
+| 2239 | `src/nonstandard/OneSeedFourFaces.v` | 3 | 1 | 0 |
+| 2240 | `src/nonstandard/ParadoxicalDoubling.v` | 8 | 1 | 0 |
+| 1902 | `src/nonstandard/RoleLimitIsP1Shadow.v` | 6 | 1 | 0 |
+| 1903 | `src/nonstandard/SeedDiagonalBridge.v` | 6 | 2 | 0 |
+| 1904 | `src/nonstandard/SeedMeasureBridge.v` | 8 | 3 | 0 |
+| 1905 | `src/nonstandard/StandardPart.v` | 10 | 2 | 0 |
+| 2237 | `src/nonstandard/UltrafilterMeasure.v` | 11 | 2 | 0 |
+| 1906 | `src/nonstandard/UltrafilterRoleLimit.v` | 9 | 3 | 0 |
+| 1907 | `src/nonstandard/UndecidedHierarchy.v` | 4 | 1 | 0 |
+| 1908 | `src/nonstandard/UnitZeroDivisorBoundary.v` | 8 | 2 | 0 |
 | 647 | `src/numbertheory/ArithmeticFunctions.v` | 1 | 1 | 0 |
 | 2142 | `src/numbertheory/Bezout.v` | 1 | 1 | 0 |
 | 2187 | `src/numbertheory/ChebyshevPsiBounds.v` | 15 | 2 | 0 |
@@ -456,7 +480,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 938 | `src/process/ProcessRationalsNull.v` | 4 | 2 | 0 |
 | 939 | `src/process/ProcessRegge.v` | 16 | 2 | 0 |
 | 942 | `src/process/ProcessReggeVariation.v` | 2 | 1 | 0 |
-| — | `src/process/ProcessRiemannComplete.v` | 14 | 4 | 0 |
+| — | `src/process/ProcessRiemannComplete.v` | 16 | 5 | 0 |
 | 952 | `src/process/ProcessSchrodingerEvolution.v` | 4 | 1 | 0 |
 | 954 | `src/process/ProcessSelfAdjointSpectral.v` | 14 | 2 | 0 |
 | 956 | `src/process/ProcessSigmaAdditive.v` | 14 | 2 | 0 |
@@ -631,7 +655,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1785 | `src/SystemMorphism.v` | 13 | 1 | 0 |
 | 1839 | `src/Tannery.v` | 2 | 1 | 0 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
-| 1789 | `src/TheoryOfSystems_Core_ERR.v` | 125 | 31 | 0 |
+| 1789 | `src/TheoryOfSystems_Core_ERR.v` | 126 | 32 | 0 |
 | 1793 | `src/ToS_Axioms.v` | 84 | 25 | 0 |
 | 1795 | `src/TypeChecker.v` | 1 | 1 | 0 |
 | 2203 | `src/TypedTermination.v` | 6 | 1 | 0 |
@@ -2899,6 +2923,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #106 — `src/cs/LambdaGrounding.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `omega` (88) | Definition | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 130 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 5 (файл в главе не назван; объявлений 5) |
+
+---
+
 ## #108 — `src/cs/LawvereFixedPoint.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4340,6 +4372,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #2027 — `src/foundation/KnowledgeEgoZone.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `Construction` (267) | Record | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 115 | верно | упоминание имени (Record); проверено существование; объявлений с таким именем 3 (файл в главе не назван; объявлений 3) |
+
+---
+
 ## #2042 — `src/foundation/KnowledgeProbabilityEpistemic.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4382,6 +4422,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `nat_level_nat` (32) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1193 | верно | level_nat_level (L5_NatFromHierarchy.v:29) и nat_level_nat (:32): обе композиции отображений тождественны. Основание и шаг согласованы по определению level_to_nat. Closed under the global context. Речь о типе, объявленном в самом файле (LBase/LSucc). |
 | `hierarchy_irrefl` (84) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1093, 1134 | верно | hierarchy_irrefl : forall l, ~ level_lt l l (L5_NatFromHierarchy.v:84 — о копии; об основном типе — LevelNatIso.v:102 и level_lt_irrefl основного файла). Конечность снизу и счёт с единицы — названные теоремы LevelAscent.v. Closed under the global context. |
 | `hierarchy_irrefl` (84) | Lemma | Closed under the global context | II.3 Иерархический путь число как уровень, стр. 1093, 1134 | верно | hierarchy_irrefl (L5_NatFromHierarchy.v:84; об основном типе — LevelNatIso.v:102). «Без петель» любой длины — tos_hierarchy_models_meta_pair : … ~ clos_trans Level level_lt L L … (foundation/MetaPairStrength.v:142). Closed under the global context. |
+
+---
+
+## #1851 — `src/foundation/LambdaRunningVacuumBound.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `verdict` (151) | Definition | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 115 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 5 (файл в главе не назван; объявлений 5) |
 
 ---
 
@@ -4796,6 +4844,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | IV.1 P4 бесконечность как процесс, стр. 1360 | верно | исправлено 12.11 (шаг 5, слово автора): было 12; в файле 10 Qed (9 лемм и 1 теорема); шапка файла исправлена тем же шагом (12 → 10) [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.] |
 | _файл целиком_ |  |  | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 177 | верно | исправлено 13.11 (Часть X, шаг 6, слово автора): было 12; в P4_Eliminates_Infinity.v 13 Qed. |
 | `converges` (40) | Definition | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 177 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл назван в главе) |
+| `converges` (40) | Definition | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 136, 136, 141 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл в главе не назван; объявлений 4) |
 | `converges_iff_stabilizes` (51) | Lemma | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 177 | верно | converges_iff_stabilizes : converges a L <-> exists N, forall n, n >= N -> a n = L. Closed under the global context. |
 | `converges_unique` (64) | Lemma | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 177 | верно | исправлено 13.11 (Часть X, шаг 6, слово автора): определение converges усилено до строгого неравенства (прежде постоянная последовательность 1 «сходилась» к 0, 1 и 2). converges_unique : converges a L1 -> converges a L2 -> L1 = L2. Closed under the global context. |
 | `factorial_5` (96) | Lemma | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 929 | верно | `Lemma factorial_5 : factorial 5 = 120` (:96), `Lemma partial_sum_3 : partial_sum (fun n => n) 3 = 6` (:36); обе без допущений. В Rocq пишется `factorial 5`, без скобок. |
@@ -5277,7 +5326,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | `RoleLimitLadder` | модуль |  | XVIII.2 Глубина = рунг всеведения, стр. 200 | верно | имя модуля; файл существует |
 | `RoleLimitLadder` | модуль |  | XVIII.3 Детерминированность вверх по иерархии, стр. 148 | верно | имя модуля; файл существует |
+| `RoleLimitLadder` | модуль |  | XIX.7 Синтез карта математики за границей, стр. 129 | верно | имя модуля; файл существует |
+| `lpo_wlpo` (123) | Lemma | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:123): Lemma lpo_wlpo : LPO -> WLPO. По компилятору: замкнуто (Closed under the global context). |
+| `wlpo_llpo` (131) | Lemma | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:131): Lemma wlpo_llpo : WLPO -> LLPO. По компилятору: замкнуто (Closed under the global context). |
 | `lpo_omega_lpo` (165) | Lemma | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 205 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:165): Lemma lpo_omega_lpo : LPO_omega -> LPO. По компилятору: замкнуто (Closed under the global context). |
+| `lpo_omega_lpo` (165) | Lemma | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:165): Lemma lpo_omega_lpo : LPO_omega -> LPO. По компилятору: замкнуто (Closed under the global context). |
 | `lem_lpo_omega` (191) | Lemma | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 206 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:191): Lemma lem_lpo_omega : LEM -> LPO_omega. По компилятору: замкнуто (Closed under the global context). |
 | `role_limit_ladder` (211) | Theorem | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 204 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:211): Theorem role_limit_ladder : (LPO_omega -> LPO) /\ (LPO -> WLPO) /\ (WLPO -> LLPO) /\ (LPO -> MP) /\ (LEM -> LPO) /\ (LEM -> LPO_omega). По компилятору: замкнуто (Closed under the global context). |
 
@@ -5320,6 +5373,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | IX.5 Навье–Стокс и синтез, стр. 170 | верно | упоминание файла; проверено существование |
+| `delta` (73) | Definition | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 129 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 7 (файл в главе не назван; объявлений 7) |
 
 ---
 
@@ -5497,11 +5551,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | I.6 Аксиоматический минимум и механизм статуса, стр. 1060 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | Статус назван честно. Файлы, названные у вердиктов-якорей (P4_Eliminates_Infinity.v, P4_Eliminates_AC.v, P4ProhibitsImpredicative.v, P1_no_self_membership в TheoryOfSystems_Core_ERR.v), — Closed. В перечне «образующих» шапки есть P4_Eliminates_Pi11.v с Parameter eval_program; вердикт Replacement файла не называет. |
+| `ZFCAxiomLedger` | модуль |  | XIX.7 Синтез карта математики за границей, стр. 130 | верно | имя модуля; файл существует |
 | `tos_verdict` (74) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | Пересказ совпадает с таблицей tos_verdict (ZFCAxiomLedger.v:74), записанной рукой; глава называет это аудитом, сноска 6 — «синтез/классификация, не новая теорема». Леммы-якоря со ссылкой на файл есть у четырёх вердиктов из девяти (Infinity, Choice, Foundation, Separation); у Replacement и трёх «тривиальных» ссылки на доказанное нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `bitvectors_length` (119) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | ZFCAxiomLedger.v:119: forall n, length (bitvectors n) = 2 ^ n — Closed. |
 | `only_powerset_is_role_limit` (132) | Lemma | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1060 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ZFCAxiomLedger.v:132: Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. |
 | `only_powerset_is_role_limit` (132) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | ZFCAxiomLedger.v:132: forall a, tos_verdict a = RoleLimit <-> a = Powerset — свойство таблицы tos_verdict, доказано перебором девяти случаев; Closed. Сноска 6 называет реестр классификацией. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
+| `only_powerset_is_role_limit` (132) | Lemma | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 130 | верно | Формулировка сверена с файлом (ZFCAxiomLedger.v:132): Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. По компилятору: замкнуто (Closed under the global context). |
 | `eight_axioms_eliminated` (141) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | Счёт верен: 9 Qed (в шапке файла — 10), все 9 лемм — Closed. eight_axioms_eliminated (:141): forall a, a <> Powerset -> tos_verdict a <> RoleLimit — свойство таблицы; страница называет файл реестром. |
+| `zfc_axiom_ledger` (169) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 130 | верно | Формулировка сверена с файлом (ZFCAxiomLedger.v:169): Theorem zfc_axiom_ledger : (forall n, length (bitvectors n) = 2 ^ n) /\ (forall a, tos_verdict a = RoleLimit <-> a = Powerset) /\ (forall a, a <> Powerset -> tos_verdict a <> RoleLimit) /\ tos_verdict Infinity = ReplacedBy P4 /\ tos_verdict Choice = ReplacedBy L5 /\ tos_verdict Foundation = Replaced По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -6905,11 +6962,353 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1895 — `src/nonstandard/BoundaryIsInvertibility.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `BoundaryIsInvertibility` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 123 | верно | имя модуля; файл существует |
+| `det_pm1_iff_invertible` (124) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 123 | верно | Формулировка сверена с файлом (BoundaryIsInvertibility.v:124): Lemma det_pm1_iff_invertible : forall M, invertible2 M <-> det2 M = 1 \/ det2 M = -1. По компилятору: замкнуто (Closed under the global context). |
+| `two_atlases_one_invertibility` (172) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 124 | верно | Формулировка сверена с файлом (BoundaryIsInvertibility.v:172): Theorem two_atlases_one_invertibility : (forall M, invertible2 M <-> (det2 M = 1 \/ det2 M = -1)%Z) /\ invertible2 fib_gen /\ ~ invertible2 scale2 /\ (forall q, ~ q == 0 -> g_unit (gconst q)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2235 — `src/nonstandard/DerivativeEveryInfinitesimal.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `DerivativeEveryInfinitesimal` | модуль |  | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 148, 149 | верно | имя модуля; файл существует |
+| `derivative_is_the_shadow_along_every_step` (51) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 148 | верно | Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:51): Theorem derivative_is_the_shadow_along_every_step : forall f x L, has_derivative f x L -> one_shadow f x L. По компилятору: замкнуто (Closed under the global context). |
+| `one_step_does_not_define_the_derivative` (83) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 148 | верно | Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:83): Theorem one_step_does_not_define_the_derivative : StandardPart.converges (quotient Qabs 0 delta) 1 /\ StandardPart.converges (quotient Qabs 0 (fun n => - delta n)) (- (1)) /\ ~ (exists L, one_shadow Qabs 0 L) /\ ~ (exists L, has_derivative Qabs 0 L). По компилятору: замкнуто (Closed under the global context). |
+| `polynomial_has_one_shadow` (136) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 149 | верно | Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:136): Theorem polynomial_has_one_shadow : forall p x, one_shadow (poly p) x (poly (dpoly p) x). По компилятору: замкнуто (Closed under the global context). |
+| `power_has_one_shadow` (140) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 149 | верно | Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:140): Theorem power_has_one_shadow : forall n x, one_shadow (fun w => Qpow w (S n)) x (inject_Z (Z.of_nat (S n)) * Qpow x n). По компилятору: замкнуто (Closed under the global context). |
+| `one_shadow_gives_the_derivative` (210) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 148 | верно | Формулировка сверена с файлом (DerivativeEveryInfinitesimal.v:210): Theorem one_shadow_gives_the_derivative : LPO_omega -> forall f x L, one_shadow f x L -> has_derivative f x L. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1896 — `src/nonstandard/DerivativeViaInfinitesimal.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `DerivativeViaInfinitesimal` | модуль |  | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 140, 142 | верно | имя модуля; файл существует |
+| `dq_sq` (162) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 140 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:162): Lemma dq_sq : forall x n, diffquot f_sq x n == 2 * x + delta n. По компилятору: замкнуто (Closed under the global context). |
+| `dq_cube` (166) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 142 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:166): Lemma dq_cube : forall x n, diffquot f_cube x n == 3 * x * x + 3 * x * delta n + delta n * delta n. По компилятору: замкнуто (Closed under the global context). |
+| `deriv_sq` (183) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 141 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:183): Lemma deriv_sq : forall x, converges (diffquot f_sq x) (2 * x). По компилятору: замкнуто (Closed under the global context). |
+| `deriv_sq` (183) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 116 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:183): Lemma deriv_sq : forall x, converges (diffquot f_sq x) (2 * x). По компилятору: замкнуто (Closed under the global context). |
+| `deriv_id` (191) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 141 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:191): Lemma deriv_id : forall x, converges (diffquot f_id x) 1. По компилятору: замкнуто (Closed under the global context). |
+| `deriv_const` (197) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 141 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:197): Lemma deriv_const : forall c x, converges (diffquot (f_const c) x) 0. По компилятору: замкнуто (Closed under the global context). |
+| `deriv_cube` (204) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 142 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:204): Lemma deriv_cube : forall x, converges (diffquot f_cube x) (3 * x * x). По компилятору: замкнуто (Closed under the global context). |
+| `derivative_summary` (247) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 141 | верно | Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:247): Theorem derivative_summary : (forall n, ~ delta n == 0) /\ (forall x n, diffquot f_sq x n == 2 * x + delta n) /\ (forall x, converges (diffquot f_sq x) (2 * x)) /\ (forall x, converges (diffquot f_cube x) (3 * x * x)) /\ (forall x, converges (diffquot f_id x) 1) /\ (forall c x, converges (diffquot ( По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1897 — `src/nonstandard/FinitizationBoundaryGeneratingStructure.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `FinitizationBoundaryGeneratingStructure` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 130 | верно | имя модуля; файл существует |
+| `even_ind` (77) | Definition | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 131 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 5 (файл в главе не назван; объявлений 5) |
+| `odd_ind` (78) | Definition | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 131 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл в главе не назван; объявлений 4) |
+| `pole_of` (149) | Definition | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 130 | верно | упоминание имени (Definition); проверено существование |
+| `only_unit_is_element` (153) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 130 | верно | Формулировка сверена с файлом (FinitizationBoundaryGeneratingStructure.v:153): Lemma only_unit_is_element : forall p, pole_of p = ElementPole <-> p = UnitPhen. По компилятору: замкнуто (Closed under the global context). |
+| `finitization_boundary_generating_structure` (173) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 130 | верно | Формулировка сверена с файлом (FinitizationBoundaryGeneratingStructure.v:173): Theorem finitization_boundary_generating_structure : (forall b : bool, negb b <> b) /\ g_unit (gconst 1) /\ g_zero_divisor even_ind /\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem) /\ (forall p, pole_of p = ElementPole По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2234 — `src/nonstandard/GermDichotomy.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `GermDichotomy` | модуль |  | XIX.1 Бесконечно малое как процесс, стр. 137 | верно | имя модуля; файл существует |
+| `GermDichotomy` | модуль |  | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 118, 119, 120 | верно | имя модуля; файл существует |
+| `GermDichotomy` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 132, 134 | верно | имя модуля; файл существует |
+| `GermDichotomy` | модуль |  | XIX.7 Синтез карта математики за границей, стр. 131, 132 | верно | имя модуля; файл существует |
+| `cofinite` (31) | Definition | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 126 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл в главе не назван; объявлений 3) |
+| `finite` (32) | Definition | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 126 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл в главе не назван; объявлений 3) |
+| `undecided` (34) | Definition | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 115 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл в главе не назван; объявлений 4) |
+| `undecided` (34) | Definition | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 126 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл в главе не назван; объявлений 4) |
+| `three_answers_are_LPO_omega` (79) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 120 | верно | Формулировка сверена с файлом (GermDichotomy.v:79): Theorem three_answers_are_LPO_omega : ThreeAnswers <-> LPO_omega. По компилятору: замкнуто (Closed under the global context). |
+| `three_answers_are_LPO_omega` (79) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 132 | верно | Формулировка сверена с файлом (GermDichotomy.v:79): Theorem three_answers_are_LPO_omega : ThreeAnswers <-> LPO_omega. По компилятору: замкнуто (Closed under the global context). |
+| `given_sets_have_free_answers` (99) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 120 | верно | Формулировка сверена с файлом (GermDichotomy.v:99): Theorem given_sets_have_free_answers : cofinite (fun _ => true) /\ finite (fun n => Nat.eqb n 0) /\ undecided Nat.even. По компилятору: замкнуто (Closed under the global context). |
+| `unit_or_zero_divisor_is_LPO_omega` (144) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 120 | верно | Формулировка сверена с файлом (GermDichotomy.v:144): Theorem unit_or_zero_divisor_is_LPO_omega : UnitOrZeroDivisor <-> LPO_omega. По компилятору: замкнуто (Closed under the global context). |
+| `unit_or_zero_divisor_is_LPO_omega` (144) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 134 | верно | Формулировка сверена с файлом (GermDichotomy.v:144): Theorem unit_or_zero_divisor_is_LPO_omega : UnitOrZeroDivisor <-> LPO_omega. По компилятору: замкнуто (Closed under the global context). |
+| `zero_or_not_is_LPO_omega` (158) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 137 | верно | Формулировка сверена с файлом (GermDichotomy.v:158): Theorem zero_or_not_is_LPO_omega : (forall x : GProc, geq x (gconst 0) \/ UZ.cofinal_nz x) <-> LPO_omega. По компилятору: замкнуто (Closed under the global context). |
+| `three_readings_of_a_decided_set` (221) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 119 | верно | Формулировка сверена с файлом (GermDichotomy.v:221): Theorem three_readings_of_a_decided_set : forall S, ((cofinite S \/ finite S) <-> rational_germ (ind S)) /\ ((cofinite S \/ finite S) <-> (unit_germ (ind S) \/ geq (ind S) (gconst 0))). По компилятору: замкнуто (Closed under the global context). |
+| `three_readings_of_a_decided_set` (221) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 132 | верно | Формулировка сверена с файлом (GermDichotomy.v:221): Theorem three_readings_of_a_decided_set : forall S, ((cofinite S \/ finite S) <-> rational_germ (ind S)) /\ ((cofinite S \/ finite S) <-> (unit_germ (ind S) \/ geq (ind S) (gconst 0))). По компилятору: замкнуто (Closed under the global context). |
+| `undecided_iff_two_zero_divisors` (232) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 119 | верно | Формулировка сверена с файлом (GermDichotomy.v:232): Theorem undecided_iff_two_zero_divisors : forall S, undecided S <-> (UZ.cofinal_nz (ind S) /\ UZ.g_zero_divisor (ind S)). По компилятору: замкнуто (Closed under the global context). |
+| `undecided_iff_two_zero_divisors` (232) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 132 | верно | Формулировка сверена с файлом (GermDichotomy.v:232): Theorem undecided_iff_two_zero_divisors : forall S, undecided S <-> (UZ.cofinal_nz (ind S) /\ UZ.g_zero_divisor (ind S)). По компилятору: замкнуто (Closed under the global context). |
+| `the_oscillator_has_no_shadow` (247) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 118 | верно | Формулировка сверена с файлом (GermDichotomy.v:247): Theorem the_oscillator_has_no_shadow : forall S, undecided S -> forall L, ~ StandardPart.converges (fun n => if S n then 1 else - (1)) L. По компилятору: замкнуто (Closed under the global context). |
+| `the_oscillator_has_no_shadow` (247) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 131 | верно | Формулировка сверена с файлом (GermDichotomy.v:247): Theorem the_oscillator_has_no_shadow : forall S, undecided S -> forall L, ~ StandardPart.converges (fun n => if S n then 1 else - (1)) L. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2238 — `src/nonstandard/GermFieldByMeasure.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `GermFieldByMeasure` | модуль |  | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 112 | верно | имя модуля; файл существует |
+| `GermFieldByMeasure` | модуль |  | XIX.4 Ультрафильтр как role-limit-движок, стр. 132, 134, 135, 136, 137 | верно | имя модуля; файл существует |
+| `eventually_passes_and` (70) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 135 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:70): Theorem eventually_passes_and : forall e A B, eventually (stages e (And A B)) <-> (eventually (stages e A) /\ eventually (stages e B)). По компилятору: замкнуто (Closed under the global context). |
+| `eventually_stops_at_or` (90) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 135 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:90): Theorem eventually_stops_at_or : (forall n, stages even_stage (Or even_is_zero even_is_one) n = true) /\ ~ eventually (stages even_stage even_is_zero) /\ ~ eventually (stages even_stage even_is_one) /\ ~ eventually (stages even_stage (Not even_is_zero)). По компилятору: замкнуто (Closed under the global context). |
+| `with_a_measure_the_germs_are_a_field` (156) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 134 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:156): Theorem with_a_measure_the_germs_are_a_field : ~ meq (gconst 1) (gconst 0) /\ forall x, meq x (gconst 0) \/ meq (gmul x (fun n => / x n)) (gconst 1). По компилятору: замкнуто (Closed under the global context). |
+| `with_a_measure_the_order_is_total` (170) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 134 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:170): Theorem with_a_measure_the_order_is_total : forall x y, (mlt x y \/ meq x y \/ mlt y x) /\ ~ (mlt x y /\ meq x y) /\ ~ (mlt y x /\ meq x y) /\ ~ (mlt x y /\ mlt y x). По компилятору: замкнуто (Closed under the global context). |
+| `truth_is_read_stage_by_stage` (204) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 134 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:204): Theorem truth_is_read_stage_by_stage : forall e A, true_of e A <-> m (stages e A) = true. По компилятору: замкнуто (Closed under the global context). |
+| `transfer_without_quantifiers` (220) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 134 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:220): Theorem transfer_without_quantifiers : forall A, (forall v, holds v A = true) <-> (forall e, true_of e A). По компилятору: замкнуто (Closed under the global context). |
+| `a_bounded_process_gets_a_shadow` (351) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 136 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:351): Theorem a_bounded_process_gets_a_shadow : exists P : CauchySeq, forall eps, 0 < eps -> exists K, forall k, (K <= k)%nat -> m (near x (cs_seq P k) eps) = true. По компилятору: замкнуто (Closed under the global context). |
+| `the_shadow_does_not_depend_on_the_measure` (368) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 137 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:368): Theorem the_shadow_does_not_depend_on_the_measure : forall x L, StandardPart.converges x L -> forall m, ultrafilter m -> free m -> mshadow m x L /\ forall M, mshadow m x M -> M == L. По компилятору: замкнуто (Closed under the global context). |
+| `a_look_gives_the_rationals` (413) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 112 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:413): Theorem a_look_gives_the_rationals : forall k, (forall x y, meq (look k) x y <-> x k == y k) /\ (forall x, meq (look k) x (gconst (x k))). По компилятору: замкнуто (Closed under the global context). |
+| `a_look_gives_the_rationals` (413) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 132 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:413): Theorem a_look_gives_the_rationals : forall k, (forall x y, meq (look k) x y <-> x k == y k) /\ (forall x, meq (look k) x (gconst (x k))). По компилятору: замкнуто (Closed under the global context). |
+| `the_shadow_of_the_oscillator_is_the_measure_s_own` (423) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 137 | верно | Формулировка сверена с файлом (GermFieldByMeasure.v:423): Theorem the_shadow_of_the_oscillator_is_the_measure_s_own : forall m, ultrafilter m -> free m -> exists m1 m2, (ultrafilter m1 /\ free m1 /\ mshadow m1 StandardPart.alt 1) /\ (ultrafilter m2 /\ free m2 /\ mshadow m2 StandardPart.alt (- (1))). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1898 — `src/nonstandard/GermInfinitesimal.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `GermInfinitesimal` | модуль |  | XIX.1 Бесконечно малое как процесс, стр. 129, 132, 133 | верно | имя модуля; файл существует |
+| `GermInfinitesimal` | модуль |  | XIX.6 Иллюзорные конструкции ZFC, стр. 116 | верно | имя модуля; файл существует |
+| `g_infinitesimal` (128) | Definition | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 129, 132 | верно | упоминание имени (Definition); проверено существование |
+| `g_finite` (130) | Definition | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 132 | верно | упоминание имени (Definition); проверено существование |
+| `delta_nonzero` (151) | Lemma | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 129 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:151): Lemma delta_nonzero : ~ geq delta (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `delta_nonzero` (151) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 140 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:151): Lemma delta_nonzero : ~ geq delta (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `delta_infinitesimal` (159) | Lemma | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 129 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:159): Lemma delta_infinitesimal : g_infinitesimal delta. По компилятору: замкнуто (Closed under the global context). |
+| `omega_infinite` (173) | Lemma | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 130 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:173): Lemma omega_infinite : g_infinite omega. По компилятору: замкнуто (Closed under the global context). |
+| `omega_delta_one` (184) | Lemma | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 130 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:184): Lemma omega_delta_one : geq (gmul omega delta) (gconst 1). По компилятору: замкнуто (Closed under the global context). |
+| `zero_divisors_exist` (197) | Lemma | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 131 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:197): Lemma zero_divisors_exist : (~ geq even_ind (gconst 0)) /\ (~ geq odd_ind (gconst 0)) /\ geq (gmul even_ind odd_ind) (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `infinitesimal_add` (219) | Lemma | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 132 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:219): Lemma infinitesimal_add : forall x y, g_infinitesimal x -> g_infinitesimal y -> g_infinitesimal (gadd x y). По компилятору: замкнуто (Closed under the global context). |
+| `finite_times_infinitesimal` (235) | Lemma | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 132 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:235): Lemma finite_times_infinitesimal : forall x y, g_finite x -> g_infinitesimal y -> g_infinitesimal (gmul x y). По компилятору: замкнуто (Closed under the global context). |
+| `germ_ring_infinitesimal_summary` (264) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 133 | верно | Формулировка сверена с файлом (GermInfinitesimal.v:264): Theorem germ_ring_infinitesimal_summary : g_infinitesimal delta /\ (~ geq delta (gconst 0)) /\ g_infinite omega /\ geq (gmul omega delta) (gconst 1) /\ ((~ geq even_ind (gconst 0)) /\ (~ geq odd_ind (gconst 0)) /\ geq (gmul even_ind odd_ind) (gconst 0)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2233 — `src/nonstandard/GermRing.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `GermRing` | модуль |  | XIX.1 Бесконечно малое как процесс, стр. 134, 135, 136 | верно | имя модуля; файл существует |
+| `GermRing` | модуль |  | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 146, 147 | верно | имя модуля; файл существует |
+| `GermRing` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 131, 133 | верно | имя модуля; файл существует |
+| `germs_are_a_ring` (49) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 134 | верно | Формулировка сверена с файлом (GermRing.v:49): Theorem germs_are_a_ring : ring_theory (gconst 0) (gconst 1) gadd gmul gsub gopp geq. По компилятору: замкнуто (Closed under the global context). |
+| `rationals_stand_in_the_ring` (56) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 134 | верно | Формулировка сверена с файлом (GermRing.v:56): Theorem rationals_stand_in_the_ring : forall p q : Q, geq (gadd (gconst p) (gconst q)) (gconst (p + q)) /\ geq (gmul (gconst p) (gconst q)) (gconst (p * q)) /\ (geq (gconst p) (gconst q) <-> p == q). По компилятору: замкнуто (Closed under the global context). |
+| `infinitesimals_are_an_ideal_of_the_finite_germs` (113) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 135 | верно | Формулировка сверена с файлом (GermRing.v:113): Theorem infinitesimals_are_an_ideal_of_the_finite_germs : ((forall q, g_finite (gconst q)) /\ (forall x y, g_finite x -> g_finite y -> g_finite (gadd x y)) /\ (forall x, g_finite x -> g_finite (gopp x)) /\ (forall x y, g_finite x -> g_finite y -> g_finite (gmul x y))) /\ ((forall x, g_infinitesimal  По компилятору: замкнуто (Closed under the global context). |
+| `infinitesimals_are_not_an_ideal_of_all_germs` (132) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 135 | верно | Формулировка сверена с файлом (GermRing.v:132): Theorem infinitesimals_are_not_an_ideal_of_all_germs : g_infinitesimal delta /\ geq (gmul omega delta) (gconst 1) /\ ~ g_infinitesimal (gmul omega delta). По компилятору: замкнуто (Closed under the global context). |
+| `an_infinite_germ_has_an_infinitesimal_inverse` (151) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 136 | верно | Формулировка сверена с файлом (GermRing.v:151): Theorem an_infinite_germ_has_an_infinitesimal_inverse : forall x, g_infinite x -> geq (gmul x (fun n => / x n)) (gconst 1) /\ g_infinitesimal (fun n => / x n). По компилятору: замкнуто (Closed under the global context). |
+| `the_three_roles_do_not_exhaust_the_germs` (189) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 136 | верно | Формулировка сверена с файлом (GermRing.v:189): Theorem the_three_roles_do_not_exhaust_the_germs : ~ g_finite jumps /\ ~ g_infinite jumps /\ ~ g_infinitesimal jumps. По компилятору: замкнуто (Closed under the global context). |
+| `invertible_and_finitely_given_are_two_questions` (238) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 131 | верно | Формулировка сверена с файлом (GermRing.v:238): Theorem invertible_and_finitely_given_are_two_questions : (unit_germ (gconst 1) /\ rational_germ (gconst 1)) /\ (~ unit_germ (gconst 0) /\ rational_germ (gconst 0)) /\ (unit_germ delta /\ ~ rational_germ delta) /\ (~ unit_germ even_ind /\ ~ rational_germ even_ind). По компилятору: замкнуто (Closed under the global context). |
+| `invertibility_depends_on_the_ring` (257) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 133 | верно | Формулировка сверена с файлом (GermRing.v:257): Theorem invertibility_depends_on_the_ring : unit_germ delta /\ ~ (exists y, g_finite y /\ geq (gmul delta y) (gconst 1)) /\ (forall x, (exists y, g_finite y /\ geq (gmul x y) (gconst 1)) <-> (exists c N, 0 < c /\ forall n, (N <= n)%nat -> c <= Qabs (x n))). По компилятору: замкнуто (Closed under the global context). |
+| `shadow_is_an_infinitesimal_difference` (296) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 146 | верно | Формулировка сверена с файлом (GermRing.v:296): Theorem shadow_is_an_infinitesimal_difference : forall (x : GProc) (L : Q), StandardPart.converges x L <-> g_infinitesimal (gsub x (gconst L)). По компилятору: замкнуто (Closed under the global context). |
+| `equal_numbers_iff_infinitesimal_difference` (307) | Theorem | Closed under the global context | XIX.1 Бесконечно малое как процесс, стр. 135 | верно | Формулировка сверена с файлом (GermRing.v:307): Theorem equal_numbers_iff_infinitesimal_difference : forall P R : CauchySeq, cauchy_equiv P R <-> g_infinitesimal (gsub (cs_seq P) (cs_seq R)). По компилятору: замкнуто (Closed under the global context). |
+| `shadow_is_rational_iff_number_is_an_element` (312) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 147 | верно | Формулировка сверена с файлом (GermRing.v:312): Theorem shadow_is_rational_iff_number_is_an_element : forall P : CauchySeq, StandardPart.has_shadow (cs_seq P) <-> number_element P. По компилятору: замкнуто (Closed under the global context). |
+| `a_cauchy_process_without_a_rational_shadow` (322) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 147 | верно | Формулировка сверена с файлом (GermRing.v:322): Theorem a_cauchy_process_without_a_rational_shadow : exists P : CauchySeq, cauchy_equiv (cauchy_mul P P) (cauchy_const 2) /\ ~ StandardPart.has_shadow (cs_seq P). По компилятору: замкнуто (Closed under the global context). |
+| `three_cases_of_the_shadow` (331) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 147 | верно | Формулировка сверена с файлом (GermRing.v:331): Theorem three_cases_of_the_shadow : (forall q, StandardPart.has_shadow (gconst q)) /\ (exists P : CauchySeq, cauchy_equiv (cauchy_mul P P) (cauchy_const 2) /\ ~ StandardPart.has_shadow (cs_seq P)) /\ (g_finite StandardPart.alt /\ ~ StandardPart.is_cauchy StandardPart.alt /\ ~ StandardPart.has_shadow По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1899 — `src/nonstandard/HyperfiniteSum.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `HyperfiniteSum` | модуль |  | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 143, 145 | верно | имя модуля; файл существует |
+| `sumk_closed_Q` (87) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 143 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:87): Lemma sumk_closed_Q : forall n, 2 * Qof (sumk n) == Qof n * (Qof n - 1). По компилятору: замкнуто (Closed under the global context). |
+| `sumk2_closed_Q` (108) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 145 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:108): Lemma sumk2_closed_Q : forall n, 6 * Qof (sumk2 n) == Qof n * (Qof n - 1) * (2 * Qof n - 1). По компилятору: замкнуто (Closed under the global context). |
+| `rsumlin_closed` (131) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 143 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:131): Lemma rsumlin_closed : forall n h, rsumlin n h == Qof (sumk n) * h * h. По компилятору: замкнуто (Closed under the global context). |
+| `rsumquad_closed` (144) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 145 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:144): Lemma rsumquad_closed : forall n h, rsumquad n h == Qof (sumk2 n) * h * h * h. По компилятору: замкнуто (Closed under the global context). |
+| `integral_x_closed` (156) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 144 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:156): Lemma integral_x_closed : forall m, integral_x (S m) == (1#2) - (1#2) * / Qof (S m). По компилятору: замкнуто (Closed under the global context). |
+| `integral_x_converges` (240) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 144 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:240): Lemma integral_x_converges : converges integral_x (1#2). По компилятору: замкнуто (Closed under the global context). |
+| `integral_xsq_converges` (257) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 145 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:257): Lemma integral_xsq_converges : converges integral_xsq (1#3). По компилятору: замкнуто (Closed under the global context). |
+| `hyperfinite_sum_summary` (288) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 144 | верно | Формулировка сверена с файлом (HyperfiniteSum.v:288): Theorem hyperfinite_sum_summary : (forall n h, rsumlin n h == Qof (sumk n) * h * h) /\ (forall m, integral_x (S m) == (1#2) - (1#2) * / Qof (S m)) /\ converges integral_x (1#2) /\ (forall n h, rsumquad n h == Qof (sumk2 n) * h * h * h) /\ converges integral_xsq (1#3). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1900 — `src/nonstandard/IllusoryConstructions.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `IllusoryConstructions` | модуль |  | XIX.6 Иллюзорные конструкции ZFC, стр. 115, 119 | верно | имя модуля; файл существует |
+| `needs_AC` (96) | Definition | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 116, 117, 118 | верно | упоминание имени (Definition); проверено существование |
+| `has_element_witness` (102) | Definition | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 116, 118 | верно | упоминание имени (Definition); проверено существование |
+| `is_conservative_scaffold` (108) | Definition | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 117, 118 | верно | упоминание имени (Definition); проверено существование |
+| `illusory_hallmark` (119) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 118 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:119): Lemma illusory_hallmark : forall c, verdict c = Illusory -> needs_AC c = true /\ has_element_witness c = false /\ is_conservative_scaffold c = false. По компилятору: замкнуто (Closed under the global context). |
+| `element_core_props` (124) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 116 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:124): Lemma element_core_props : forall c, verdict c = ElementCore -> needs_AC c = false /\ has_element_witness c = true. По компилятору: замкнуто (Closed under the global context). |
+| `role_limit_scaffold` (129) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 117 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:129): Lemma role_limit_scaffold : forall c, verdict c = RoleLimitTool -> is_conservative_scaffold c = true /\ needs_AC c = true. По компилятору: замкнуто (Closed under the global context). |
+| `verdict_total` (134) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 115 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:134): Lemma verdict_total : forall c, verdict c = ElementCore \/ verdict c = RoleLimitTool \/ verdict c = Illusory. По компилятору: замкнуто (Closed under the global context). |
+| `element_not_illusory` (142) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 115 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:142): Lemma element_not_illusory : forall c, verdict c = ElementCore -> verdict c <> Illusory. По компилятору: замкнуто (Closed under the global context). |
+| `banach_tarski_contradicts_measure` (152) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 119 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:152): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context). |
+| `illusory_constructions_summary` (172) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 119 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:172): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\ has_element_witness c = false /\ is_conservative_scaffold c = false) /\ (forall c, verdict c = ElementCore -> needs_AC c = false /\ has_element_witness c = true) /\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2236 — `src/nonstandard/IntegralPowerShadow.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `IntegralPowerShadow` | модуль |  | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 150, 151 | верно | имя модуля; файл существует |
+| `integral_of_a_polynomial` (146) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 150 | верно | Формулировка сверена с файлом (IntegralPowerShadow.v:146): Theorem integral_of_a_polynomial : forall p a b, a < b -> StandardPart.converges (integral_process (poly p) a b) (poly (prim p) b - poly (prim p) a). По компилятору: замкнуто (Closed under the global context). |
+| `integral_of_a_power` (175) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 150 | верно | Формулировка сверена с файлом (IntegralPowerShadow.v:175): Theorem integral_of_a_power : forall k b, 0 < b -> StandardPart.converges (integral_process (poly (zeros_then_one k)) 0 b) (Qpow b (S k) * over k). По компилятору: замкнуто (Closed under the global context). |
+| `the_integral_and_the_derivative` (187) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 150 | верно | Формулировка сверена с файлом (IntegralPowerShadow.v:187): Theorem the_integral_and_the_derivative : forall p a b, a < b -> StandardPart.converges (integral_process (poly p) a b) (poly (prim p) b - poly (prim p) a) /\ one_shadow (fun t => poly (prim p) t - poly (prim p) a) b (poly p b). По компилятору: замкнуто (Closed under the global context). |
+| `the_integral_is_a_number` (199) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 151 | верно | Формулировка сверена с файлом (IntegralPowerShadow.v:199): Theorem the_integral_is_a_number : forall f a b, a < b -> ucont_on f a b -> StandardPart.is_cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1901 — `src/nonstandard/NonstandardOverProcessesSynthesis.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `NonstandardOverProcessesSynthesis` | модуль |  | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 115 | верно | имя модуля; файл существует |
+| `NonstandardOverProcessesSynthesis` | модуль |  | XIX.7 Синтез карта математики за границей, стр. 128 | верно | имя модуля; файл существует |
+| `undecided_evens` (100) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 117 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:100): Lemma undecided_evens : undecided evens. По компилятору: замкнуто (Closed under the global context). |
+| `undecided_evens` (100) | Lemma | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 128 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:100): Lemma undecided_evens : undecided evens. По компилятору: замкнуто (Closed under the global context). |
+| `undecided_zero_divisor` (124) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 115 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:124): Theorem undecided_zero_divisor : forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0) /\ ~ geq (ind (fun n => negb (S n))) (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `undecided_zero_divisor` (124) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 128 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:124): Theorem undecided_zero_divisor : forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0) /\ ~ geq (ind (fun n => negb (S n))) (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `undecided_no_shadow` (144) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 115, 118 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:144): Theorem undecided_no_shadow : forall S, undecided S -> ~ exists L, geq (osc S) (gconst L). По компилятору: замкнуто (Closed under the global context). |
+| `undecided_no_shadow` (144) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 128 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:144): Theorem undecided_no_shadow : forall S, undecided S -> ~ exists L, geq (osc S) (gconst L). По компилятору: замкнуто (Closed under the global context). |
+| `undecided_non_unit` (162) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 115 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:162): Theorem undecided_non_unit : forall S, undecided S -> ~ g_invertible (ind S). По компилятору: замкнуто (Closed under the global context). |
+| `undecided_non_unit` (162) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 128 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:162): Theorem undecided_non_unit : forall S, undecided S -> ~ g_invertible (ind S). По компилятору: замкнуто (Closed under the global context). |
+| `nonstandard_synthesis` (186) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 115 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0)) /\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). |
+| `nonstandard_synthesis` (186) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 128 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0)) /\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2239 — `src/nonstandard/OneSeedFourFaces.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `OneSeedFourFaces` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 135 | верно | имя модуля; файл существует |
+| `the_only_such_map_is_negation` (23) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 135 | верно | Формулировка сверена с файлом (OneSeedFourFaces.v:23): Theorem the_only_such_map_is_negation : forall f, turns_every_answer f <-> forall x, f x = negb x. По компилятору: замкнуто (Closed under the global context). |
+| `one_seed` (124) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 135 | верно | Формулировка сверена с файлом (OneSeedFourFaces.v:124): Theorem one_seed : forall f : bool -> bool, (turns_every_answer f <-> forall x, f x = negb x) /\ (diagonal_is_no_row f <-> turns_every_answer f) /\ (no_list_has_the_turned_diagonal f <-> turns_every_answer f) /\ (indicators_split_the_unit f <-> turns_every_answer f) /\ (measure_separates f <-> turns По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2240 — `src/nonstandard/ParadoxicalDoubling.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ParadoxicalDoubling` | модуль |  | XIX.6 Иллюзорные конструкции ZFC, стр. 119, 120 | верно | имя модуля; файл существует |
+| `a_doubled_set_has_measure_zero` (95) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 119 | верно | Формулировка сверена с файлом (ParadoxicalDoubling.v:95): Theorem a_doubled_set_has_measure_zero : forall P L1 L2 R1 R2, inside (L1 ++ L2) P -> Forall2 moves L1 R1 -> Forall2 moves L2 R2 -> fill R1 P -> fill R2 P -> mu P == 0. По компилятору: замкнуто (Closed under the global context). |
+| `the_words_are_doubled` (166) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 120 | верно | Формулировка сверена с файлом (ParadoxicalDoubling.v:166): Theorem the_words_are_doubled : let D := fun w => reduced w = true in inside word D ([piece a; piece a'] ++ [piece b; piece b']) whole /\ fill word D [piece a; moved a (piece a')] whole /\ fill word D [piece b; moved b (piece b')] whole. По компилятору: замкнуто (Closed under the global context). |
+| `no_measure_is_kept_by_the_letters` (181) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 119 | верно | Формулировка сверена с файлом (ParadoxicalDoubling.v:181): Theorem no_measure_is_kept_by_the_letters : ~ exists mu : set word -> Q, measure_kept_by_motions word (fun w => reduced w = true) by_a_letter mu /\ mu whole == 1. По компилятору: замкнуто (Closed under the global context). |
+| `turns_are_motions_of_the_sphere` (213) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 120 | верно | Формулировка сверена с файлом (ParadoxicalDoubling.v:213): Theorem turns_are_motions_of_the_sphere : forall s p q, dot (turn s p) (turn s q) == dot p q /\ peq (turn (inv s) (turn s p)) p. По компилятору: замкнуто (Closed under the global context). |
+| `the_word_moves_the_point` (242) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 120 | верно | Формулировка сверена с файлом (ParadoxicalDoubling.v:242): Theorem the_word_moves_the_point : forall s w, peq (place (mul s w)) (turn s (place w)). По компилятору: замкнуто (Closed under the global context). |
+| `different_words_give_different_points` (379) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 120 | верно | Формулировка сверена с файлом (ParadoxicalDoubling.v:379): Theorem different_words_give_different_points : forall w u, reduced w = true -> reduced u = true -> peq (place w) (place u) -> w = u. По компилятору: замкнуто (Closed under the global context). |
+| `the_doubling_without_choice` (403) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 120 | верно | Формулировка сверена с файлом (ParadoxicalDoubling.v:403): Theorem the_doubling_without_choice : (forall w, dot (place w) (place w) == 1) /\ (forall w u, reduced w = true -> reduced u = true -> peq (place w) (place u) -> w = u) /\ (forall s w, peq (place (mul s w)) (turn s (place w))) /\ (let D := fun w => reduced w = true in inside word D ([piece a; piece  По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1902 — `src/nonstandard/RoleLimitIsP1Shadow.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `RoleLimitIsP1Shadow` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 128 | верно | имя модуля; файл существует |
+| `negb_no_fixpoint` (54) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 125 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:54): Lemma negb_no_fixpoint : forall b : bool, negb b <> b. По компилятору: замкнуто (Closed under the global context). |
+| `lawvere` (66) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 128 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:66): Theorem lawvere : forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context). |
+| `cantor_uncountable` (90) | Corollary | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:90): Corollary cantor_uncountable : forall g : nat -> (nat -> bool), ~ point_surjective g. По компилятору: замкнуто (Closed under the global context). |
+| `russell_no_comprehension` (96) | Corollary | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:96): Corollary russell_no_comprehension : forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem. По компилятору: замкнуто (Closed under the global context). |
+| `rolelimit_is_p1_shadow` (112) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:112): Theorem rolelimit_is_p1_shadow : (forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b) /\ (forall b : bool, negb b <> b) /\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1903 — `src/nonstandard/SeedDiagonalBridge.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `SeedDiagonalBridge` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 127 | верно | имя модуля; файл существует |
+| `cantor_no_surjection` (69) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 127 | верно | Формулировка сверена с файлом (SeedDiagonalBridge.v:69): Lemma cantor_no_surjection : forall (e : nat -> (nat -> bool)), exists d, forall n, d <> e n. По компилятору: замкнуто (Closed under the global context). |
+| `is_uf_measure` (83) | Definition | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 131 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
+| `uf_complement_distinct` (90) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 127 | верно | Формулировка сверена с файлом (SeedDiagonalBridge.v:90): Lemma uf_complement_distinct : forall m S, is_uf_measure m -> m S <> m (fun n => negb (S n)). По компилятору: замкнуто (Closed under the global context). |
+| `complement_product_zero` (110) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 127 | верно | Формулировка сверена с файлом (SeedDiagonalBridge.v:110): Lemma complement_product_zero : forall S, geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `seed_diagonal_bridge` (128) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 127 | верно | Формулировка сверена с файлом (SeedDiagonalBridge.v:128): Theorem seed_diagonal_bridge : (forall b, negb b <> b) /\ (forall (e : nat -> (nat -> bool)), exists d, forall n, d <> e n) /\ (forall m S, is_uf_measure m -> m S <> m (fun n => negb (S n))) /\ (forall S, geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0)) /\ (forall b, negb (negb b) = b). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1904 — `src/nonstandard/SeedMeasureBridge.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VI.2 Мера Лебега на процессном континууме, стр. 252 | верно | упоминание файла; проверено существование |
+| `SeedMeasureBridge` | модуль |  | XIX.4 Ультрафильтр как role-limit-движок, стр. 131 | верно | имя модуля; файл существует |
+| `undecided_premeasure_undetermined` (120) | Lemma | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 126 | верно | Формулировка сверена с файлом (SeedMeasureBridge.v:120): Lemma undecided_premeasure_undetermined : forall S, undecided S -> ~ cofinite S /\ ~ finite S. По компилятору: замкнуто (Closed under the global context). |
+| `undecided_premeasure_undetermined` (120) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 126 | верно | Формулировка сверена с файлом (SeedMeasureBridge.v:120): Lemma undecided_premeasure_undetermined : forall S, undecided S -> ~ cofinite S /\ ~ finite S. По компилятору: замкнуто (Closed under the global context). |
+| `evens_premeasure_undetermined` (127) | Lemma | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 126 | верно | Формулировка сверена с файлом (SeedMeasureBridge.v:127): Lemma evens_premeasure_undetermined : ~ cofinite evens /\ ~ finite evens. По компилятору: замкнуто (Closed under the global context). |
+| `uf_measure_prime` (135) | Lemma | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 127 | верно | Формулировка сверена с файлом (SeedMeasureBridge.v:135): Lemma uf_measure_prime : forall m S, is_uf_measure m -> m S = true \/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context). |
+| `uf_measure_resolves_undecided` (144) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 127 | верно | Формулировка сверена с файлом (SeedMeasureBridge.v:144): Theorem uf_measure_resolves_undecided : forall m S, is_uf_measure m -> undecided S -> m S = true \/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context). |
+| `seed_measure_bridge` (160) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 127 | верно | Формулировка сверена с файлом (SeedMeasureBridge.v:160): Theorem seed_measure_bridge : (forall S, undecided S -> ~ cofinite S /\ ~ finite S) /\ (~ cofinite evens /\ ~ finite evens) /\ (forall m S, is_uf_measure m -> m S = true \/ m (fun n => negb (S n)) = true) /\ undecided evens. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1905 — `src/nonstandard/StandardPart.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `StandardPart` | модуль |  | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 136, 137, 138, 139 | верно | имя модуля; файл существует |
+| `StandardPart` | модуль |  | XIX.6 Иллюзорные конструкции ZFC, стр. 116 | верно | имя модуля; файл существует |
+| `shadow_unique` (117) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 136 | верно | Формулировка сверена с файлом (StandardPart.v:117): Lemma shadow_unique : forall x L1 L2, converges x L1 -> converges x L2 -> L1 == L2. По компилятору: замкнуто (Closed under the global context). |
+| `const_has_shadow` (132) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 136 | верно | Формулировка сверена с файлом (StandardPart.v:132): Lemma const_has_shadow : forall q, has_shadow (gconst q). По компилятору: замкнуто (Closed under the global context). |
+| `alt_bounded` (153) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 137 | верно | Формулировка сверена с файлом (StandardPart.v:153): Lemma alt_bounded : bounded alt. По компилятору: замкнуто (Closed under the global context). |
+| `alt_not_cauchy` (161) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 137 | верно | Формулировка сверена с файлом (StandardPart.v:161): Lemma alt_not_cauchy : ~ is_cauchy alt. По компилятору: замкнуто (Closed under the global context). |
+| `no_shadow_for_alt` (175) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 137 | верно | Формулировка сверена с файлом (StandardPart.v:175): Lemma no_shadow_for_alt : ~ has_shadow alt. По компилятору: замкнуто (Closed under the global context). |
+| `alt_shadow_mod_evens` (196) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 138 | верно | Формулировка сверена с файлом (StandardPart.v:196): Lemma alt_shadow_mod_evens : geq_on_evens alt (gconst 1). По компилятору: замкнуто (Closed under the global context). |
+| `alt_shadow_mod_odds` (202) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 138 | верно | Формулировка сверена с файлом (StandardPart.v:202): Lemma alt_shadow_mod_odds : geq_on_odds alt (gconst (Qopp 1)). По компилятору: замкнуто (Closed under the global context). |
+| `alt_decomp` (216) | Lemma | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 139 | верно | Формулировка сверена с файлом (StandardPart.v:216): Lemma alt_decomp : forall n, alt n == even_ind n - odd_ind n. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2237 — `src/nonstandard/UltrafilterMeasure.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `UltrafilterMeasure` | модуль |  | XIX.4 Ультрафильтр как role-limit-движок, стр. 125, 131, 132, 133 | верно | имя модуля; файл существует |
+| `UltrafilterMeasure` | модуль |  | XIX.7 Синтез карта математики за границей, стр. 132 | верно | имя модуля; файл существует |
+| `ultrafilter_iff_two_valued_measure` (143) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 125 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:143): Theorem ultrafilter_iff_two_valued_measure : forall m, ultrafilter m <-> two_valued_measure m. По компилятору: замкнуто (Closed under the global context). |
+| `majority_respects_complement_and_is_not_an_ultrafilter` (153) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 131 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:153): Theorem majority_respects_complement_and_is_not_an_ultrafilter : SeedMeasureBridge.is_uf_measure majority /\ ~ ultrafilter majority. По компилятору: замкнуто (Closed under the global context). |
+| `every_look_is_an_ultrafilter` (178) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 132 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:178): Theorem every_look_is_an_ultrafilter : forall k, ultrafilter (look k) /\ ~ free (look k). По компилятору: замкнуто (Closed under the global context). |
+| `two_valued_measures_are_given` (193) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 132 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:193): Theorem two_valued_measures_are_given : exists m : rule, two_valued_measure m /\ reads_a_beginning m /\ (forall S, m S = true \/ m (compl S) = true). По компилятору: замкнуто (Closed under the global context). |
+| `a_free_measure_gives_WLPO` (243) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 133 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:243): Theorem a_free_measure_gives_WLPO : WLPO. По компилятору: замкнуто (Closed under the global context). |
+| `a_free_measure_gives_WLPO` (243) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 132 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:243): Theorem a_free_measure_gives_WLPO : WLPO. По компилятору: замкнуто (Closed under the global context). |
+| `a_free_measure_and_markov_give_LPO` (255) | Corollary | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 133 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:255): Corollary a_free_measure_and_markov_give_LPO : MP -> LPO. По компилятору: замкнуто (Closed under the global context). |
+| `a_free_measure_reads_no_beginning` (259) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 133 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:259): Theorem a_free_measure_reads_no_beginning : ~ reads_a_beginning m. По компилятору: замкнуто (Closed under the global context). |
+| `another_free_measure_disagrees` (284) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 133 | верно | Формулировка сверена с файлом (UltrafilterMeasure.v:284): Theorem another_free_measure_disagrees : ultrafilter swapped /\ free swapped /\ swapped Nat.even = negb (m Nat.even). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1906 — `src/nonstandard/UltrafilterRoleLimit.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `UltrafilterRoleLimit` | модуль |  | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 112 | верно | имя модуля; файл существует |
+| `UltrafilterRoleLimit` | модуль |  | XIX.4 Ультрафильтр как role-limit-движок, стр. 128 | верно | имя модуля; файл существует |
+| `UltrafilterRoleLimit` | модуль |  | XIX.6 Иллюзорные конструкции ZFC, стр. 117 | верно | имя модуля; файл существует |
+| `even_ind_not_zero` (120) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 112 | верно | Формулировка сверена с файлом (UltrafilterRoleLimit.v:120): Lemma even_ind_not_zero : ~ geq even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `even_ind_not_invertible` (134) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 112 | верно | Формулировка сверена с файлом (UltrafilterRoleLimit.v:134): Lemma even_ind_not_invertible : ~ g_invertible even_ind. По компилятору: замкнуто (Closed under the global context). |
+| `germ_ring_not_field` (148) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 112 | верно | Формулировка сверена с файлом (UltrafilterRoleLimit.v:148): Theorem germ_ring_not_field : exists x, ~ geq x (gconst 0) /\ ~ g_invertible x. По компилятору: замкнуто (Closed under the global context). |
+| `germ_ring_not_field` (148) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 128 | верно | Формулировка сверена с файлом (UltrafilterRoleLimit.v:148): Theorem germ_ring_not_field : exists x, ~ geq x (gconst 0) /\ ~ g_invertible x. По компилятору: замкнуто (Closed under the global context). |
+| `ultrafilter_decision_required` (184) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 129 | верно | Формулировка сверена с файлом (UltrafilterRoleLimit.v:184): Theorem ultrafilter_decision_required : (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+| `ultrafilter_role_limit_summary` (205) | Theorem | Closed under the global context | XIX.4 Ультрафильтр как role-limit-движок, стр. 129 | верно | Формулировка сверена с файлом (UltrafilterRoleLimit.v:205): Theorem ultrafilter_role_limit_summary : (exists x, ~ geq x (gconst 0) /\ ~ g_invertible x) /\ (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1907 — `src/nonstandard/UndecidedHierarchy.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `UndecidedHierarchy` | модуль |  | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 116, 117 | верно | имя модуля; файл существует |
+| `bool_pred_decidable` (72) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 116 | верно | Формулировка сверена с файлом (UndecidedHierarchy.v:72): Lemma bool_pred_decidable : forall (S : nat -> bool), decidable_pred (fun n => S n = true). По компилятору: замкнуто (Closed under the global context). |
+| `singleton_finite` (102) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 117 | верно | Формулировка сверена с файлом (UndecidedHierarchy.v:102): Lemma singleton_finite : finite singleton. По компилятору: замкнуто (Closed under the global context). |
+| `undecided_hierarchy` (119) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 117 | верно | Формулировка сверена с файлом (UndecidedHierarchy.v:119): Theorem undecided_hierarchy : undecided evens /\ finite singleton. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1908 — `src/nonstandard/UnitZeroDivisorBoundary.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `UnitZeroDivisorBoundary` | модуль |  | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 113, 114 | верно | имя модуля; файл существует |
+| `UnitZeroDivisorBoundary` | модуль |  | XIX.5 Граница — это обратимость; одно семя negb, стр. 121 | верно | имя модуля; файл существует |
+| `unit_iff_eventually_nonzero` (105) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 113 | верно | Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:105): Lemma unit_iff_eventually_nonzero : forall x, g_unit x <-> eventually_nonzero x. По компилятору: замкнуто (Closed under the global context). |
+| `zero_divisor_iff_cofinal_z` (143) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 113 | верно | Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:143): Lemma zero_divisor_iff_cofinal_z : forall x, g_zero_divisor x <-> cofinal_z x. По компилятору: замкнуто (Closed under the global context). |
+| `delta_is_unit` (160) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 114 | верно | Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:160): Lemma delta_is_unit : g_unit delta. По компилятору: замкнуто (Closed under the global context). |
+| `delta_is_unit` (160) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 121 | верно | Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:160): Lemma delta_is_unit : g_unit delta. По компилятору: замкнуто (Closed under the global context). |
+| `even_ind_is_zero_divisor` (179) | Lemma | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 114 | верно | Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:179): Lemma even_ind_is_zero_divisor : g_zero_divisor even_ind. По компилятору: замкнуто (Closed under the global context). |
+| `even_ind_is_zero_divisor` (179) | Lemma | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 122 | верно | Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:179): Lemma even_ind_is_zero_divisor : g_zero_divisor even_ind. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -9686,8 +10085,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | V.6 Основная теорема анализа, стр. 658 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | V.7 Теорема Фубини на процессах, стр. 286, 291, 399 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XVI.6 Лестница реификации число → функция → функционал, стр. 122 | верно | упоминание файла; проверено существование |
+| `ProcessRiemannComplete` | модуль |  | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 151 | верно | имя модуля; файл существует |
 | `ucont_riemann_integrable` (426) | Theorem | Closed under the global context | V.5 Интеграл, стр. 150 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessRiemannComplete.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `ucont_riemann_integrable` (426) | Theorem | Closed under the global context | XVI.6 Лестница реификации число → функция → функционал, стр. 122 | верно | Формулировка сверена с файлом (ProcessRiemannComplete.v:426): Theorem ucont_riemann_integrable : forall (f : Q -> Q) (a b : Q), a < b -> ucont_on f a b -> is_Cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context). |
+| `ucont_riemann_integrable` (426) | Theorem | Closed under the global context | XIX.2 Тень, производная, интеграл исчисление как одна операция st, стр. 151 | верно | Формулировка сверена с файлом (ProcessRiemannComplete.v:426): Theorem ucont_riemann_integrable : forall (f : Q -> Q) (a b : Q), a < b -> ucont_on f a b -> is_Cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context). |
 | `lipschitz_riemann_rate` (465) | Theorem | Closed under the global context | V.5 Интеграл, стр. 150 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessRiemannComplete.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `riemann_interval_additivity` (605) | Theorem | Closed under the global context | V.5 Интеграл, стр. 150 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessRiemannComplete.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `riemann_interval_additivity` (605) | Theorem | Closed under the global context | V.6 Основная теорема анализа, стр. 658 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. process/ProcessRiemannComplete.v:605: Theorem riemann_interval_additivity : forall (f : Q -> Q) (a m b : Q), a < m -> m < b -> ucont_on f a b -> integral_process f a b ~~ process_add (integral_process f a m) (integral_process f m b). |
@@ -12689,6 +13090,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `System` (203) | Record | Closed under the global context | X.1 Множество как Система, а не объект, стр. 183 | верно | Поле crit_level_valid : crit_level_witness << L записи Criterion (Core_ERR.v:167); P2_always_holds (Core_ERR.v:174). «Уровень критерий-домена» — поле-метка crit_level_witness; с типом crit_domain оно не связано (пробный файл Check.v: домен nat принят с метками L1 и L2). |
 | `russell_paradox_blocked` (248) | Theorem | Closed under the global context | I.7 Онтологическое ядро сквозные мотивы, стр. 340 | верно | исправлено 13.11 (Часть I, шаг 10, слово автора): добавлено «для уровня L2» и названа общая теорема. russell_paradox_blocked — утверждение об одном уровне L2; Closed under the global context. |
 | `russell_paradox_blocked` (248) | Theorem | Closed under the global context | X.1 Множество как Система, а не объект, стр. 185 | верно | russell_paradox_blocked (Core_ERR.v:248): ~ exists C : Criterion L2, crit_domain L2 C = System L2 /\ crit_level_witness L2 C = L2. Слова передают утверждение: критерий с меткой собственного уровня невозможен. Условие о домене в доказательстве не используется, расселово условие x∉x в утверждение не входит — расхождение 1 и сомнительное место 1. |
+| `russell_paradox_blocked` (248) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 77 | верно | Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:248): Theorem russell_paradox_blocked : ~ exists (C : Criterion L2), crit_domain L2 C = System L2 /\ crit_level_witness L2 C = L2. По компилятору: замкнуто (Closed under the global context). |
 | `systems_intensionally_equal` (282) | Definition | Closed under the global context | I.4 ERR онтология системы, стр. 195 | верно | упоминание имени (Definition); проверено существование |
 | `Generator` (517) | Record | Closed under the global context | I.7 Онтологическое ядро сквозные мотивы, стр. 685 | верно | `Record Generator (ElemType : Type)` (:517): начальный элемент, шаг, сохраняемое свойство — определение; развёртка `unfold_gen` (:532). Статус «частично» честный. Какие файлы названы «физическим контуром», страница не уточняет (сноска 1 называет четыре). |
 | `Process` (525) | Record | Closed under the global context | I.7 Онтологическое ядро сквозные мотивы, стр. 685 | верно | `Record Process (L : Level)` (:525): система, необязательный генератор, конечная глубина `proc_depth : nat` — определение. Одноимённая запись есть в stdlib/ProcessRefinement.v; глава называет Core. |

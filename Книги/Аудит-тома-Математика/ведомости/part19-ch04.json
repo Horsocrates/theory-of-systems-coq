@@ -1,0 +1,314 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/04 Ультрафильтр как role-limit-движок.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 24,
+   "theorem": null,
+   "claim": "объединениях: каждому множеству $0$ или $1$, само $ℕ$ получает $1$. Эта равносильность доказана[^1]. Аддитивность",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 356-а…360-а): ultrafilter_iff_two_valued_measure; majority_respects_complement_and_is_not_an_ultrafilter."
+  },
+  {
+   "line": 29,
+   "theorem": null,
+   "claim": "Ультрафильтры бывают двух родов. *Главный* смотрит на одну ступень $k$: велико то, чему она принадлежит. Он дан — это",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 356-а…360-а): every_look_is_an_ultrafilter."
+  },
+  {
+   "line": 40,
+   "theorem": null,
+   "claim": "мера (ультрафильтр) и алгебра (делитель нуля Главы 3) говорят об одном — о выборе стороны для неразрешённого множества.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 356-а…360-а): слова «одним объектом» сняты."
+  },
+  {
+   "line": 44,
+   "theorem": null,
+   "claim": "двузначна и дана. Он в соединении двух требований — **двузначная и свободная**: назначить сторону каждому множеству и",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 356-а…360-а): two_valued_measures_are_given, a_free_measure_reads_no_beginning."
+  },
+  {
+   "line": 51,
+   "theorem": null,
+   "claim": "видно уже на одном неразрешённом множестве — Evens. Объяви «Evens велико» (фактор по равенству на",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 356-а…360-а): формулировка совпадает с ultrafilter_role_limit_summary."
+  },
+  {
+   "line": 57,
+   "theorem": null,
+   "claim": "Цена свободного ультрафильтра измерена снизу. Данной нити сопоставим множество ступеней, к которым она уже сработала: если",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П11. закрыто 15.12.2026 (слово автора 356-а…360-а): a_free_measure_gives_WLPO, a_free_measure_and_markov_give_LPO, another_free_measure_disagrees."
+  },
+  {
+   "line": 71,
+   "theorem": null,
+   "claim": "Добавляет он вот что. По нему всякий процесс равен нулю или обратим, любые два процесса сравнимы, и всякая формула",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 356-а…360-а): with_a_measure_the_germs_are_a_field, with_a_measure_the_order_is_total, truth_is_read_stage_by_stage, a_bounded_process_gets_a_shadow."
+  },
+  {
+   "line": 78,
+   "theorem": null,
+   "claim": "А вот чего он не меняет. Всё исчисление Главы 2 — производная, интеграл, тень — жило на *кольце* ростков,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 356-а…360-а): the_shadow_does_not_depend_on_the_measure, the_shadow_of_the_oscillator_is_the_measure_s_own."
+  },
+  {
+   "line": 83,
+   "theorem": null,
+   "claim": "В общем виде устранимость — мета-теорема о *консервативности*, и брать её надо точно. Теорема Нельсона говорит о теории над ZFC;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П14. закрыто 15.12.2026 (слово автора 356-а…360-а): основание каждой мета-теоремы названо; обе цитируются."
+  },
+  {
+   "line": 125,
+   "theorem": "ultrafilter_iff_two_valued_measure",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^1]: `ultrafilter_iff_two_valued_measure` (в `UltrafilterMeasure`): фильтр, решающий каждое множество, и двузначная",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:143): Theorem ultrafilter_iff_two_valued_measure : forall m, ultrafilter m <-> two_valued_measure m. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "undecided_premeasure_undetermined",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^2]: `undecided_premeasure_undetermined`: `undecided` $S$ влечёт ${\\sim}$`cofinite` $S$ и ${\\sim}$`finite` $S$; анке",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:120): Lemma undecided_premeasure_undetermined : forall S, undecided S -> ~ cofinite S /\\ ~ finite S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "evens_premeasure_undetermined",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "determined`: `undecided` $S$ влечёт ${\\sim}$`cofinite` $S$ и ${\\sim}$`finite` $S$; анкер `evens_premeasure_undetermined`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:127): Lemma evens_premeasure_undetermined : ~ cofinite evens /\\ ~ finite evens. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "uf_measure_prime",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:135): Lemma uf_measure_prime : forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "uf_measure_resolves_undecided",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:144): Theorem uf_measure_resolves_undecided : forall m S, is_uf_measure m -> undecided S -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "seed_measure_bridge",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:160): Theorem seed_measure_bridge : (forall S, undecided S -> ~ cofinite S /\\ ~ finite S) /\\ (~ cofinite evens /\\ ~ finite evens) /\\ (forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true) /\\ undecided evens. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "germ_ring_not_field",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "[^4]: `germ_ring_not_field` (в `UltrafilterRoleLimit`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:148): Theorem germ_ring_not_field : exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "ultrafilter_decision_required",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "[^5]: `ultrafilter_decision_required`: $E$ обратим mod Evens и нулевой mod Odds; свод `ultrafilter_role_limit_summary",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:184): Theorem ultrafilter_decision_required : (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "ultrafilter_role_limit_summary",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "[^5]: `ultrafilter_decision_required`: $E$ обратим mod Evens и нулевой mod Odds; свод `ultrafilter_role_limit_summary`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:205): Theorem ultrafilter_role_limit_summary : (exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x) /\\ (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "majority_respects_complement_and_is_not_an_ultrafilter",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^7]: `majority_respects_complement_and_is_not_an_ultrafilter` (в `UltrafilterMeasure`). Определение `is_uf_measure`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:153): Theorem majority_respects_complement_and_is_not_an_ultrafilter : SeedMeasureBridge.is_uf_measure majority /\\ ~ ultrafilter majority. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "every_look_is_an_ultrafilter",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure`); `a_look_gives_the_rat",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:178): Theorem every_look_is_an_ultrafilter : forall k, ultrafilter (look k) /\\ ~ free (look k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "two_valued_measures_are_given",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure`); `a_look_gives_the_rationals` (в `GermFieldByMeasure`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:193): Theorem two_valued_measures_are_given : exists m : rule, two_valued_measure m /\\ reads_a_beginning m /\\ (forall S, m S = true \\/ m (compl S) = true). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "a_look_gives_the_rationals",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure`); `a_look_gives_the_rationals` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:413): Theorem a_look_gives_the_rationals : forall k, (forall x y, meq (look k) x y <-> x k == y k) /\\ (forall x, meq (look k) x (gconst (x k))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "a_free_measure_gives_WLPO",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `anothe",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:243): Theorem a_free_measure_gives_WLPO : WLPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "a_free_measure_and_markov_give_LPO",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:255): Corollary a_free_measure_and_markov_give_LPO : MP -> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "a_free_measure_reads_no_beginning",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в `UltrafilterMeasure`). Это оценка сниз",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:259): Theorem a_free_measure_reads_no_beginning : ~ reads_a_beginning m. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "another_free_measure_disagrees",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в `UltrafilterMeasure`). Это оценка снизу: точная цена в лестнице не установл",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:284): Theorem another_free_measure_disagrees : ultrafilter swapped /\\ free swapped /\\ swapped Nat.even = negb (m Nat.even). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 134,
+   "theorem": "with_a_measure_the_germs_are_a_field",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `t",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:156): Theorem with_a_measure_the_germs_are_a_field : ~ meq (gconst 1) (gconst 0) /\\ forall x, meq x (gconst 0) \\/ meq (gmul x (fun n => / x n)) (gconst 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 134,
+   "theorem": "with_a_measure_the_order_is_total",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFie",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:170): Theorem with_a_measure_the_order_is_total : forall x y, (mlt x y \\/ meq x y \\/ mlt y x) /\\ ~ (mlt x y /\\ meq x y) /\\ ~ (mlt y x /\\ meq x y) /\\ ~ (mlt x y /\\ mlt y x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 134,
+   "theorem": "truth_is_read_stage_by_stage",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFieldByMeasure`). Машинно проверено, 0 а",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:204): Theorem truth_is_read_stage_by_stage : forall e A, true_of e A <-> m (stages e A) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 134,
+   "theorem": "transfer_without_quantifiers",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:220): Theorem transfer_without_quantifiers : forall A, (forall v, holds v A = true) <-> (forall e, true_of e A). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "eventually_passes_and",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^11]: `eventually_passes_and` и `eventually_stops_at_or` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:70): Theorem eventually_passes_and : forall e A B, eventually (stages e (And A B)) <-> (eventually (stages e A) /\\ eventually (stages e B)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "eventually_stops_at_or",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^11]: `eventually_passes_and` и `eventually_stops_at_or` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:90): Theorem eventually_stops_at_or : (forall n, stages even_stage (Or even_is_zero even_is_one) n = true) /\\ ~ eventually (stages even_stage even_is_zero) /\\ ~ eventually (stages even_stage even_is_one) /\\ ~ eventually (stages even_stage (Not even_is_zero)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 136,
+   "theorem": "a_bounded_process_gets_a_shadow",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^12]: `a_bounded_process_gets_a_shadow` (в `GermFieldByMeasure`): тень — процесс Коши. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:351): Theorem a_bounded_process_gets_a_shadow : exists P : CauchySeq, forall eps, 0 < eps -> exists K, forall k, (K <= k)%nat -> m (near x (cs_seq P k) eps) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "the_shadow_does_not_depend_on_the_measure",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^13]: `the_shadow_does_not_depend_on_the_measure` и `the_shadow_of_the_oscillator_is_the_measure_s_own` (в `GermField",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:368): Theorem the_shadow_does_not_depend_on_the_measure : forall x L, StandardPart.converges x L -> forall m, ultrafilter m -> free m -> mshadow m x L /\\ forall M, mshadow m x M -> M == L. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "the_shadow_of_the_oscillator_is_the_measure_s_own",
+   "file": "src/nonstandard/GermFieldByMeasure.v",
+   "claim": "[^13]: `the_shadow_does_not_depend_on_the_measure` и `the_shadow_of_the_oscillator_is_the_measure_s_own` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:423): Theorem the_shadow_of_the_oscillator_is_the_measure_s_own : forall m, ultrafilter m -> free m -> exists m1 m2, (ultrafilter m1 /\\ free m1 /\\ mshadow m1 StandardPart.alt 1) /\\ (ultrafilter m2 /\\ free m2 /\\ mshadow m2 StandardPart.alt (- (1))). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

@@ -41,7 +41,11 @@
    ДИАГНОСТИКА (P4): конструктивно (все представители явны) => 0 акс. ЧЕСТНО: СИНТЕЗ (не новые теоремы);
                  genuine в A1/A2/B1/B2/D; внешние H/Core_ERR — цитаты.
 
-   STATUS: 12 Qed, 0 Admitted, 0 axioms
+   ДОПОЛНЕНИЕ (декабрь 2026).  pole_of — таблица, записанная рукой; only_unit_is_element читает её ячейки.
+   Граница финитизации и обратимость — разные вопросы, на индикаторах они сходятся
+   (three_readings_of_a_decided_set, GermDichotomy.v); «одно семя» как теорема — one_seed (OneSeedFourFaces.v).
+
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

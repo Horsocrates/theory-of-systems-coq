@@ -1,0 +1,189 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/07 Синтез карта математики за границей.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 31,
+   "theorem": null,
+   "claim": "- **($+$) осциллятор без тени:** у $\\mathrm{osc} S$ (значения $\\pm1$) тени нет — предел не существует[^4];",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П9. закрыто 15.12.2026 (слово автора 356-а…360-а): the_oscillator_has_no_shadow."
+  },
+  {
+   "line": 57,
+   "theorem": null,
+   "claim": "| мера, интеграл | сумма тонких долей $=$ интеграл Римана; интеграл всякого многочлена | стандартизация | неизмеримое (Витали) |",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 15.12.2026 (слово автора 356-а…360-а): слова о мере Лёба как пределе сняты."
+  },
+  {
+   "line": 65,
+   "theorem": null,
+   "claim": "свободного ультрафильтра. Здесь стоят два разных вопроса. Спросить о всяком $S$, коконечно оно, конечно или неразрешено, —",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 15.12.2026 (слово автора 356-а…360-а): three_answers_are_LPO_omega и a_free_measure_gives_WLPO разведены."
+  },
+  {
+   "line": 70,
+   "theorem": null,
+   "claim": "томе; её общий тезис — предмет Части XX.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 15.12.2026 (слово автора 356-а…360-а): ярлык реестра снят."
+  },
+  {
+   "line": 79,
+   "theorem": null,
+   "claim": "(b) role-limit честно помечен (свободный ультрафильтр, Глава 4). Доказано, что там, где тень дана самим процессом, он ничего не меняет, а",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П14. закрыто 15.12.2026 (слово автора 356-а…360-а): доказанное отделено от цитируемого."
+  },
+  {
+   "line": 84,
+   "theorem": null,
+   "claim": "**Горизонт (математически, не как недоделка).** Перенос Лося для формул с кванторами, мера Лёба,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 15.12.2026 (слово автора 356-а…360-а): transfer_without_quantifiers доказан; горизонт — кванторы."
+  },
+  {
+   "line": 128,
+   "theorem": "nonstandard_synthesis",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "[^1]: `nonstandard_synthesis` (в `NonstandardOverProcessesSynthesis`, 11 Qed): из $\\mathrm{undecided} S$ выводятся `u",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "undecided_zero_divisor",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "is` (в `NonstandardOverProcessesSynthesis`, 11 Qed): из $\\mathrm{undecided} S$ выводятся `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; канон — `undecided_evens`. Машинно прове",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:124): Theorem undecided_zero_divisor : forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0) /\\ ~ geq (ind (fun n => negb (S n))) (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "undecided_no_shadow",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "cessesSynthesis`, 11 Qed): из $\\mathrm{undecided} S$ выводятся `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; канон — `undecided_evens`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:144): Theorem undecided_no_shadow : forall S, undecided S -> ~ exists L, geq (osc S) (gconst L). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "undecided_non_unit",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "d): из $\\mathrm{undecided} S$ выводятся `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; канон — `undecided_evens`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:162): Theorem undecided_non_unit : forall S, undecided S -> ~ g_invertible (ind S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "undecided_evens",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "выводятся `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; канон — `undecided_evens`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:100): Lemma undecided_evens : undecided evens. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": null,
+   "claim": "[^1]: `nonstandard_synthesis` (в `NonstandardOverProcessesSynthesis`, 11 Qed): из $\\mathrm{undecided} S$ выводятся `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; канон — `undecided_evens`. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 15.12.2026 (слово автора 356-а…360-а): счёт 11 совпадает с файлом."
+  },
+  {
+   "line": 129,
+   "theorem": "lpo_wlpo",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "[^2]: Лестница — `RoleLimitLadder` (14 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitLadder.v:123): Lemma lpo_wlpo : LPO -> WLPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "wlpo_llpo",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "[^2]: Лестница — `RoleLimitLadder` (14 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitLadder.v:131): Lemma wlpo_llpo : WLPO -> LLPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "lpo_omega_lpo",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "[^2]: Лестница — `RoleLimitLadder` (14 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitLadder.v:165): Lemma lpo_omega_lpo : LPO_omega -> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": null,
+   "claim": "[^2]: Лестница — `RoleLimitLadder` (14 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 15.12.2026 (слово автора 356-а…360-а): счёт 14 совпадает с файлом."
+  },
+  {
+   "line": 130,
+   "theorem": "zfc_axiom_ledger",
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "claim": "[^3]: `zfc_axiom_ledger` (в `ZFCAxiomLedger`, 9 Qed): в таблице реестра значение role-limit стоит у степенного множес",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:169): Theorem zfc_axiom_ledger : (forall n, length (bitvectors n) = 2 ^ n) /\\ (forall a, tos_verdict a = RoleLimit <-> a = Powerset) /\\ (forall a, a <> Powerset -> tos_verdict a <> RoleLimit) /\\ tos_verdict Infinity = ReplacedBy P4 /\\ tos_verdict Choice = ReplacedBy L5 /\\ tos_verdict Foundation = Replaced По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "only_powerset_is_role_limit",
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "claim": "ed): в таблице реестра значение role-limit стоит у степенного множества и только у него (`only_powerset_is_role_limit`); выбор записан как заменённый законом L5. Реестр — таблица, записанная рукой: пр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:132): Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "the_oscillator_has_no_shadow",
+   "file": "src/nonstandard/GermDichotomy.v",
+   "claim": "[^4]: `the_oscillator_has_no_shadow` (в `GermDichotomy`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermDichotomy.v:247): Theorem the_oscillator_has_no_shadow : forall S, undecided S -> forall L, ~ StandardPart.converges (fun n => if S n then 1 else - (1)) L. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "three_answers_are_LPO_omega",
+   "file": "src/nonstandard/GermDichotomy.v",
+   "claim": "[^5]: `three_answers_are_LPO_omega` (в `GermDichotomy`); `a_free_measure_gives_WLPO` (в `UltrafilterMeasure`) — оценк",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermDichotomy.v:79): Theorem three_answers_are_LPO_omega : ThreeAnswers <-> LPO_omega. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "a_free_measure_gives_WLPO",
+   "file": "src/nonstandard/UltrafilterMeasure.v",
+   "claim": "[^5]: `three_answers_are_LPO_omega` (в `GermDichotomy`); `a_free_measure_gives_WLPO` (в `UltrafilterMeasure`) — оценка снизу. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:243): Theorem a_free_measure_gives_WLPO : WLPO. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}
