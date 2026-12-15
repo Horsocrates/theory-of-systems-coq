@@ -1,0 +1,133 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 39,
+   "theorem": null,
+   "claim": "**Где появляется классический слой.** Закон Исключённого Третьего (L3) используется прежде всего",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П21. 15.12.2026, первая вычитка: L4_witness — аксиома, а не параметр; цена входит и с вопросом о всяком числе."
+  },
+  {
+   "line": 43,
+   "theorem": null,
+   "claim": "**Одна честная условность.** Есть единственное место, где том опирается на доменную оценку: в задаче",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П21. 15.12.2026, первая вычитка: теорем с названной посылкой много (цены WLPO, LPO, принцип Маркова); условность Навье–Стокса — главная содержательная, но не единственная."
+  },
+  {
+   "line": 53,
+   "theorem": null,
+   "claim": "- **Граница финитизации $=$ граница конструктивности** (H1). Element-сторона нуль-аксиомна, континуум-сторона требует L3 — проверено на конкретных аренах (повороты, спектр, корни)[^3]; единство — наблюдение.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П4. 15.12.2026, первая вычитка: см. Главу 1; внутренний ярлык H1 на странице."
+  },
+  {
+   "line": 54,
+   "theorem": null,
+   "claim": "- **Редукционный атлас** (H78): десятки доменных фактов читаются с одной $2\\times2$ матрицы[^4].",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П23. 15.12.2026, первая вычитка: внутренний ярлык, и номер чужой: H78 — другая запись."
+  },
+  {
+   "line": 55,
+   "theorem": null,
+   "claim": "- **Одно семя** (P1-тень): дальняя сторона границы порождена анти-неподвижностью $\\mathrm{negb}$[^5].",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П19. 15.12.2026, первая вычитка: семя держит четыре запрета, а не всю дальнюю сторону."
+  },
+  {
+   "line": 70,
+   "theorem": null,
+   "claim": "**Полный перенос и мера Лёба.** Нестандартный анализ дал Element-ядро (ростки, тень, производная,",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П22. 15.12.2026, первая вычитка: перенос формул без кванторов доказан; горизонт — с кванторами (19.7)."
+  },
+  {
+   "line": 77,
+   "theorem": null,
+   "claim": "**Выбор-требующий функциональный анализ.** Хан–Банах, Тихонов, Бэр имеют реальные Element-ядра (сепарабельные, счётные,",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П22. 15.12.2026, первая вычитка: «имеют реальные Element-ядра» — в хранилище их нет, это известное о случаях без полного выбора."
+  },
+  {
+   "line": 97,
+   "theorem": null,
+   "claim": "И — финальное слово. Том прошёл от числа-как-процесса к заключительной границе и собрал всю математику под",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П24. 15.12.2026, первая вычитка: «собрал всю математику»: том прошёл двадцать частей."
+  },
+  {
+   "line": 109,
+   "theorem": null,
+   "claim": "[^1]: Аксиомная картина узкая и аудируемая. Element-фрагменты массово закрыты *без аксиом* («закрыты под глобальным контекстом»); классические слои явно показывают зависимость — прежде всего `classic` (L3, Закон Исключённого Третьего: $\\forall P,\\ P\\vee\\neg P$). Свидетельный параметр `L4_witness` (с",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П21. 15.12.2026, первая вычитка: абстрактных параметров в формализации нет с 13.11.2026."
+  },
+  {
+   "line": 110,
+   "theorem": "B_coeff_bounded",
+   "file": "src/navier_stokes/TriadicInteraction.v",
+   "claim": "ена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling`, она же лемма `B_coeff_bounded`): регулярность *conditional* на этой оценке. Это не аксиома проекта, а явно названная посылка",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TriadicInteraction.v:126): Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 110,
+   "theorem": null,
+   "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling`, она же лемма `B_coeff_bounded`): регулярность *conditional* на этой оценке. Это не аксиома проекта, а явно названная посылка теорем раздела — ровно в одном месте тома.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П21. 15.12.2026, первая вычитка: то же, что об условности."
+  },
+  {
+   "line": 110,
+   "theorem": "B_raw_antisym_bounded",
+   "file": "src/navier_stokes/GalerkinSystem.v",
+   "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling`, она же лемма `B_coeff_bounded`): регулярность *conditional* на этой оценке. Это не аксиома ",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле класса посылок NSCoupling (GalerkinSystem.v): посылка, а не теорема; страница так его и называет. Лемма B_coeff_bounded выводится из него."
+  },
+  {
+   "line": 111,
+   "theorem": "finitization_principle",
+   "file": "src/stdlib/FinitizationPrinciple.v",
+   "claim": "[^3]: `finitization_principle` (`stdlib/FinitizationPrinciple`): свод Element-арен; «закрыт под глобальным контекстом",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationPrinciple.v:90): Theorem finitization_principle : (* ① kinematic Element: the Z₄ rotations close *) (fst (cpow (1, 0) 1) == 1 /\\ fst (cpow (-1, 0) 2) == 1 /\\ fst (cpow (0, 1) 4) == 1 /\\ fst (cpow (0, -1) 4) == 1) /\\ (* ① kinematic role-limit: the 3-4-5 rotation never closes (Niven) *) (forall k : nat, ~ (5 | c 6 5 ( По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 112,
+   "theorem": "reduction_atlas_synthesis",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^4]: `reduction_atlas_synthesis` (`stdlib/ReductionAtlasSynthesis`). Машинно проверено, 0 аксиом. Сжатие — структурн",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:152): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\\ det2 1 1 1 0 = -1 /\\ (tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3) /\\ (de По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 113,
+   "theorem": "rolelimit_is_p1_shadow",
+   "file": "src/nonstandard/RoleLimitIsP1Shadow.v",
+   "claim": "[^5]: `rolelimit_is_p1_shadow` (`nonstandard/RoleLimitIsP1Shadow`). Машинно проверено, 0 аксиом. Унификация классичес",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:112): Theorem rolelimit_is_p1_shadow : (forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b) /\\ (forall b : bool, negb b <> b) /\\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

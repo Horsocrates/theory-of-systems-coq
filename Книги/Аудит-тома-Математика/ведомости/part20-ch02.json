@@ -1,0 +1,109 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/02 Финитизация без обрезания.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 18,
+   "theorem": null,
+   "claim": "ничего нет. Будто финитизация *обрезает* мир снизу. Это прочтение неверно, и",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: доказано различие двух оценок на числах; о верности прочтения P4 теоремы нет."
+  },
+  {
+   "line": 48,
+   "theorem": null,
+   "claim": "ℚ-взгляд совпадает с обычным континуальным описанием. Вклад главы — не теория, конкурирующая с привычной, а *точная",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: доказано о приближениях к корню; о наблюдаемых величинах — чтение."
+  },
+  {
+   "line": 111,
+   "theorem": null,
+   "claim": "$p^2-Dq^2=1$ имеет решения со сколь угодно большим $q$, у которых целая щель минимальна, $|g(p,q)|=1$, а",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П7. 15.12.2026, первая вычитка: сказано о всяком неквадратном D, доказано для D=2."
+  },
+  {
+   "line": 146,
+   "theorem": null,
+   "claim": "опровергает[^9]. ℚ-взгляд предсказывает",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: «предсказывает ноль уклонения» — теоремы о числах; физической модели нет."
+  },
+  {
+   "line": 151,
+   "theorem": null,
+   "claim": "процесса эмпирически неотличима от обычной механики; отличается она от программ,",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 206,
+   "theorem": "tos_beats_granular",
+   "file": "src/stdlib/FinitizationVerdict.v",
+   "claim": "ез Закона Исключённого Третьего и без дополнительных свидетельных аксиом). Пеллева часть `tos_beats_granular` опирается на бесконечную последовательность решений Пелля и не следует из одной `nonsquare",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationVerdict.v:82): Theorem tos_beats_granular : forall Q : Z, exists p q : Z, 0 < q /\\ Q < q /\\ Z.abs (q * q * 2 - p * p) = 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 206,
+   "theorem": "nonsquare_gap_nonzero",
+   "file": "src/stdlib/GranularFloor.v",
+   "claim": "ranular` опирается на бесконечную последовательность решений Пелля и не следует из одной `nonsquare_gap_nonzero`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GranularFloor.v:79): Lemma nonsquare_gap_nonzero : forall D p q : Z, (forall m : Z, m * m <> D) -> 0 < q -> q * q * D - p * p <> 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 206,
+   "theorem": null,
+   "claim": "[^1]: Утверждения главы проверены как «закрытые под глобальным контекстом» (без Закона Исключённого Третьего и без дополнительных свидетельных аксиом). Пеллева часть `tos_beats_granular` опирается на бесконечную последовательность решений Пелля и не следует из одной `nonsquare_gap_nonzero`.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П7. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 208,
+   "theorem": "rational_square_is_perfect",
+   "file": "src/stdlib/GeneralSqrt.v",
+   "claim": "иде: рациональное значение квадратного корня заставило бы $D$ быть полным квадратом. Это `rational_square_is_perfect`; для каждого отдельного $D$ невозможность рационального значения — `not_perfect_sq",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GeneralSqrt.v:73): Lemma rational_square_is_perfect : forall (r : Q) (n : Z), (r * r == inject_Z n)%Q -> exists m : Z, n = m * m. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 208,
+   "theorem": "not_perfect_square_irrational",
+   "file": "src/stdlib/GeneralSqrt.v",
+   "claim": "al_square_is_perfect`; для каждого отдельного $D$ невозможность рационального значения — `not_perfect_square_irrational`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GeneralSqrt.v:94): Corollary not_perfect_square_irrational : forall n : Z, (forall m : Z, m * m <> n) -> ~ (exists r : Q, (r * r == inject_Z n)%Q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 211,
+   "theorem": "granular_deviation",
+   "file": "src/stdlib/FinitizationVerdict.v",
+   "claim": "[^6]: Равномерная нижняя граница для всех конфигураций разрешения $q\\le Q$ — `granular_deviation`; в целочисленном масштабе она есть $q^2 \\le Q^2 |q^2 D - p^2|$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationVerdict.v:64): Theorem granular_deviation : forall D p q Q : Z, (forall m : Z, m * m <> D) -> 0 < q -> q <= Q -> q * q <= Q * Q * Z.abs (q * q * D - p * p). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 212,
+   "theorem": null,
+   "claim": "[^7]: Существование таких приближений со сколь угодно большим знаменателем — свойство процесса, восходящего к уравнению Пелля: целая щель принимает значение $1$ на бесконечно многих ступенях, а знаменатель неограниченно растёт. Соответствующее утверждение — `tos_beats_granular`.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П7. 15.12.2026, первая вычитка: то же."
+  }
+ ]
+}

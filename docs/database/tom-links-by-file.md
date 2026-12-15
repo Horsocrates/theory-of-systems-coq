@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 690; записей с файлом: 8282.**
+**Файлов формализации, названных в проверенных главах: 694; записей с файлом: 8330.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2206 | `src/algebra/FormalSeriesRing.v` | 9 | 3 | 0 |
 | 21 | `src/algebra/GaloisCorrespondence.v` | 10 | 2 | 0 |
 | — | `src/algebra/GaloisCorrespondenceQ23.v` | 38 | 4 | 0 |
-| 22 | `src/algebra/GaloisDegreeQ23.v` | 7 | 3 | 0 |
+| 22 | `src/algebra/GaloisDegreeQ23.v` | 9 | 5 | 0 |
 | 23 | `src/algebra/GaloisGroup.v` | 9 | 2 | 0 |
 | 24 | `src/algebra/GaloisQ23.v` | 38 | 4 | 0 |
 | 25 | `src/algebra/IndependenceQ23.v` | 6 | 1 | 0 |
@@ -55,9 +55,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 59 | `src/analysis/PicardLindelof.v` | 35 | 3 | 0 |
 | 2208 | `src/analysis/SeriesEvaluation.v` | 7 | 2 | 0 |
 | 60 | `src/analysis/SpectralTheoremCompact.v` | 1 | 1 | 0 |
-| 61 | `src/analysis/Sqrt2Irrational.v` | 26 | 4 | 0 |
-| 62 | `src/analysis/Sqrt3Irrational.v` | 3 | 2 | 0 |
-| 63 | `src/analysis/Sqrt5Irrational.v` | 2 | 1 | 0 |
+| 61 | `src/analysis/Sqrt2Irrational.v` | 29 | 7 | 0 |
+| 62 | `src/analysis/Sqrt3Irrational.v` | 4 | 3 | 0 |
+| 63 | `src/analysis/Sqrt5Irrational.v` | 3 | 2 | 0 |
 | 64 | `src/analysis/StepIntegral.v` | 29 | 3 | 0 |
 | 1862 | `src/Andre_reflection.v` | 2 | 1 | 0 |
 | 66 | `src/Archimedean_ERR.v` | 16 | 4 | 0 |
@@ -261,7 +261,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 408 | `src/foundation/TransfiniteInductionLevel.v` | 23 | 6 | 0 |
 | 411 | `src/foundation/UnistochasticFromGraph.v` | 6 | 2 | 0 |
 | 1893 | `src/foundation/WqoProcessDecidable.v` | 4 | 1 | 0 |
-| 1857 | `src/foundation/ZFCAxiomLedger.v` | 10 | 3 | 0 |
+| 1857 | `src/foundation/ZFCAxiomLedger.v` | 13 | 4 | 0 |
 | 1836 | `src/FPSEval.v` | 10 | 2 | 0 |
 | 503 | `src/gauge/SU2Group.v` | 10 | 2 | 0 |
 | 540 | `src/geometry/CayleySO3.v` | 17 | 3 | 0 |
@@ -327,13 +327,13 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/navier_stokes/GalerkinEnergyEstimate.v` | 8 | 1 | 0 |
 | — | `src/navier_stokes/GalerkinEnstrophyRegion.v` | 22 | 1 | 0 |
 | 1914 | `src/navier_stokes/GalerkinFiniteRegularity.v` | 1 | 1 | 0 |
-| 627 | `src/navier_stokes/GalerkinSystem.v` | 10 | 2 | 0 |
+| 627 | `src/navier_stokes/GalerkinSystem.v` | 11 | 3 | 0 |
 | 1927 | `src/navier_stokes/GeometricGalerkinCayleyNS.v` | 35 | 1 | 0 |
 | 628 | `src/navier_stokes/GridFunction.v` | 4 | 2 | 0 |
 | 630 | `src/navier_stokes/HonestAssessment.v` | 1 | 1 | 0 |
 | 631 | `src/navier_stokes/InvariantRegion.v` | 4 | 1 | 2 |
 | 636 | `src/navier_stokes/PerModeBound.v` | 1 | 1 | 0 |
-| 643 | `src/navier_stokes/TriadicInteraction.v` | 8 | 2 | 0 |
+| 643 | `src/navier_stokes/TriadicInteraction.v` | 9 | 3 | 0 |
 | 1895 | `src/nonstandard/BoundaryIsInvertibility.v` | 3 | 1 | 0 |
 | 2235 | `src/nonstandard/DerivativeEveryInfinitesimal.v` | 6 | 1 | 0 |
 | 1896 | `src/nonstandard/DerivativeViaInfinitesimal.v` | 9 | 2 | 0 |
@@ -343,12 +343,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1898 | `src/nonstandard/GermInfinitesimal.v` | 13 | 3 | 0 |
 | 2233 | `src/nonstandard/GermRing.v` | 16 | 3 | 0 |
 | 1899 | `src/nonstandard/HyperfiniteSum.v` | 9 | 1 | 0 |
-| 1900 | `src/nonstandard/IllusoryConstructions.v` | 11 | 1 | 0 |
+| 1900 | `src/nonstandard/IllusoryConstructions.v` | 13 | 2 | 0 |
 | 2236 | `src/nonstandard/IntegralPowerShadow.v` | 5 | 1 | 0 |
-| 1901 | `src/nonstandard/NonstandardOverProcessesSynthesis.v` | 12 | 2 | 0 |
+| 1901 | `src/nonstandard/NonstandardOverProcessesSynthesis.v` | 14 | 4 | 0 |
 | 2239 | `src/nonstandard/OneSeedFourFaces.v` | 3 | 1 | 0 |
 | 2240 | `src/nonstandard/ParadoxicalDoubling.v` | 8 | 1 | 0 |
-| 1902 | `src/nonstandard/RoleLimitIsP1Shadow.v` | 6 | 1 | 0 |
+| 1902 | `src/nonstandard/RoleLimitIsP1Shadow.v` | 7 | 2 | 0 |
 | 1903 | `src/nonstandard/SeedDiagonalBridge.v` | 6 | 2 | 0 |
 | 1904 | `src/nonstandard/SeedMeasureBridge.v` | 8 | 3 | 0 |
 | 1905 | `src/nonstandard/StandardPart.v` | 10 | 2 | 0 |
@@ -375,6 +375,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 667 | `src/physics/GraphCurvature.v` | 9 | 3 | 0 |
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
 | 674 | `src/physics/Orthogonality.v` | 1 | 1 | 0 |
+| 681 | `src/physics/SpectralDichotomy.v` | 1 | 1 | 0 |
 | 689 | `src/PowerSeries.v` | 3 | 2 | 0 |
 | 690 | `src/Probability.v` | 8 | 1 | 0 |
 | — | `src/process/PriceDynamicsODE.v` | 12 | 1 | 0 |
@@ -390,7 +391,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1923 | `src/process/ProcessBurgersGodunov.v` | 15 | 1 | 0 |
 | — | `src/process/ProcessBurgersStep.v` | 7 | 1 | 0 |
 | 719 | `src/process/ProcessBW.v` | 8 | 2 | 0 |
-| 720 | `src/process/ProcessCanonicalCommutator.v` | 9 | 1 | 0 |
+| 720 | `src/process/ProcessCanonicalCommutator.v` | 10 | 2 | 0 |
 | 721 | `src/process/ProcessCantorMeasure.v` | 4 | 2 | 0 |
 | 723 | `src/process/ProcessCategory.v` | 4 | 1 | 0 |
 | 1928 | `src/process/ProcessCauchyCylinderODE.v` | 28 | 3 | 0 |
@@ -584,11 +585,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1204 | `src/stdlib/EulerProductQ.v` | 2 | 1 | 0 |
 | 1209 | `src/stdlib/FiniteGroup.v` | 1 | 1 | 0 |
 | 2218 | `src/stdlib/FiniteProbabilityModel.v` | 10 | 1 | 0 |
+| 1228 | `src/stdlib/FinitizationPrinciple.v` | 1 | 1 | 0 |
+| 1229 | `src/stdlib/FinitizationVerdict.v` | 2 | 1 | 0 |
 | 2220 | `src/stdlib/foundations/MixingGeneral.v` | 10 | 1 | 0 |
 | 1245 | `src/stdlib/Functor.v` | 11 | 2 | 0 |
 | 1252 | `src/stdlib/GaussianMUB.v` | 1 | 1 | 0 |
-| 1262 | `src/stdlib/GeneralSqrt.v` | 1 | 1 | 0 |
+| 1262 | `src/stdlib/GeneralSqrt.v` | 3 | 2 | 0 |
 | 1265 | `src/stdlib/GoldenFibonacci.v` | 4 | 1 | 0 |
+| 1268 | `src/stdlib/GranularFloor.v` | 1 | 1 | 0 |
 | 1269 | `src/stdlib/Graph.v` | 6 | 1 | 0 |
 | 2217 | `src/stdlib/graph/GraphLaplacianGeneral.v` | 7 | 1 | 0 |
 | 2216 | `src/stdlib/graph/GraphReachability.v` | 4 | 1 | 0 |
@@ -633,12 +637,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1596 | `src/stdlib/RationalQuaternions.v` | 12 | 3 | 0 |
 | 1597 | `src/stdlib/RationalRotationGroup.v` | 15 | 3 | 0 |
 | 1598 | `src/stdlib/RationalSphere.v` | 4 | 2 | 0 |
-| 1599 | `src/stdlib/ReductionAtlasNiven.v` | 1 | 1 | 0 |
-| 1600 | `src/stdlib/ReductionAtlasParity.v` | 1 | 1 | 0 |
-| 1601 | `src/stdlib/ReductionAtlasPell.v` | 1 | 1 | 0 |
-| 1602 | `src/stdlib/ReductionAtlasSurd.v` | 1 | 1 | 0 |
-| 1603 | `src/stdlib/ReductionAtlasSynthesis.v` | 8 | 1 | 0 |
-| 1604 | `src/stdlib/ReductionAtlasUnimodular.v` | 1 | 1 | 0 |
+| 1599 | `src/stdlib/ReductionAtlasNiven.v` | 2 | 2 | 0 |
+| 1600 | `src/stdlib/ReductionAtlasParity.v` | 2 | 2 | 0 |
+| 1601 | `src/stdlib/ReductionAtlasPell.v` | 2 | 2 | 0 |
+| 1602 | `src/stdlib/ReductionAtlasSurd.v` | 2 | 2 | 0 |
+| 1603 | `src/stdlib/ReductionAtlasSynthesis.v` | 18 | 3 | 0 |
+| 1604 | `src/stdlib/ReductionAtlasUnimodular.v` | 2 | 2 | 0 |
 | 1610 | `src/stdlib/RefinementSqrt.v` | 15 | 2 | 0 |
 | 1618 | `src/stdlib/RingField.v` | 9 | 3 | 0 |
 | 1912 | `src/stdlib/ShannonSynthesis.v` | 1 | 1 | 0 |
@@ -656,7 +660,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1839 | `src/Tannery.v` | 2 | 1 | 0 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
 | 1789 | `src/TheoryOfSystems_Core_ERR.v` | 126 | 32 | 0 |
-| 1793 | `src/ToS_Axioms.v` | 84 | 25 | 0 |
+| 1793 | `src/ToS_Axioms.v` | 86 | 27 | 0 |
 | 1795 | `src/TypeChecker.v` | 1 | 1 | 0 |
 | 2203 | `src/TypedTermination.v` | 6 | 1 | 0 |
 | 1796 | `src/TypeSafety.v` | 5 | 2 | 0 |
@@ -674,14 +678,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1808 | `src/zeta/ExplicitFormula.v` | 7 | 1 | 0 |
 | 1809 | `src/zeta/FunctionalEquation.v` | 17 | 4 | 0 |
 | 1810 | `src/zeta/LeeYangAnalogy.v` | 4 | 1 | 0 |
-| 2167 | `src/zeta/LineReflection.v` | 18 | 2 | 0 |
+| 2167 | `src/zeta/LineReflection.v` | 21 | 3 | 0 |
 | 2173 | `src/zeta/LiSymmetricPair.v` | 8 | 1 | 0 |
 | 1813 | `src/zeta/LogZeta.v` | 9 | 2 | 0 |
 | 2190 | `src/zeta/MertensDirichletSynthesis.v` | 10 | 1 | 0 |
 | 1815 | `src/zeta/PartialSumZeros.v` | 11 | 2 | 0 |
 | 1817 | `src/zeta/PrimeSumBounds.v` | 3 | 1 | 0 |
 | 1818 | `src/zeta/RH_FinalAssessment.v` | 11 | 1 | 0 |
-| 2165 | `src/zeta/RH_Forms.v` | 25 | 3 | 0 |
+| 2165 | `src/zeta/RH_Forms.v` | 27 | 5 | 0 |
 | 2166 | `src/zeta/RH_ModelStatementsRefuted.v` | 5 | 2 | 0 |
 | 1819 | `src/zeta/RH_Phase1_Synthesis.v` | 14 | 2 | 0 |
 | 1820 | `src/zeta/RH_Phase2_Synthesis.v` | 6 | 1 | 0 |
@@ -694,7 +698,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2191 | `src/zeta/ZeroStructureParametric.v` | 4 | 1 | 0 |
 | 2168 | `src/zeta/ZetaExplicitModulus.v` | 4 | 1 | 0 |
 | 1828 | `src/zeta/ZetaProcess.v` | 13 | 2 | 0 |
-| 1829 | `src/zeta/ZetaZeros.v` | 10 | 3 | 0 |
+| 1829 | `src/zeta/ZetaZeros.v` | 11 | 4 | 0 |
 | — | `YonedaEmbeddingFunctor.v` | 1 | 1 | 0 |
 
 ---
@@ -931,6 +935,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 225 | верно | упоминание файла; проверено существование |
 | `galois_group_four_distinct` (46) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 234 | верно | galois_group_four_distinct (:46) — шесть неравенств на r2 и r3, все шесть пар. Группа из этих четырёх отображений четырёхэлементна; что других автоморфизмов нет, в файлах не доказано (доказано в пробном файле: galois_group_exactly_four). Таблица умножения в GaloisQ23.v дана частично (три инволюции, σ∘τ = τ∘σ = στ); полная — пробный файл, V4_table. Closed under the global context. |
 | `galois_group_four_distinct` (46) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 234 | верно | исправлено 25.11 (Часть XI, шаг 1, слово автора): сноска переписана. galois_group_four_distinct (GaloisDegreeQ23.v:46): шесть отрицаний Eeq — id/σ, id/τ, id/στ, σ/τ, σ/στ, τ/στ, на элементах r2 и r3. Closed under the global context. |
+| `galois_group_four_distinct` (46) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 134 | верно | Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\ (~ Eeq (a_tau r3) r3) /\ (~ Eeq (a_st r2) r2) /\ (~ Eeq (a_sig r2) (a_tau r2)) /\ (~ Eeq (a_sig r3) (a_st r3)) /\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context). |
+| `galois_group_four_distinct` (46) | Theorem | Closed under the global context | XX.5 Карта Тома II всё — процесс, стр. 130 | верно | Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\ (~ Eeq (a_tau r3) r3) /\ (~ Eeq (a_st r2) r2) /\ (~ Eeq (a_sig r2) (a_tau r2)) /\ (~ Eeq (a_sig r3) (a_st r3)) /\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context). |
 | `degree_equals_galois_order` (67) | Theorem | Closed under the global context | XIV.5 Сопряжения как универсальный язык двойственностей, стр. 121, 225 | верно | Формулировка сверена с файлом (algebra/GaloisDegreeQ23.v:67): Theorem degree_equals_galois_order : ext_degree = galois_order. По компилятору: замкнуто (Closed under the global context). |
 
 ---
@@ -1827,6 +1833,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `no_rational_sqrt2` (200) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 233 | верно | Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2) (:200) — совпадает. Слова «в математическом чтении» честны: минимальность и базис в формализации не записаны. Closed under the global context. |
 | `no_rational_sqrt2` (200) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 170 | верно | Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2) (:200). Стадия всякого процесса nat -> Q есть рациональное число, так что утверждение о стадиях — прямое следствие (пробный файл, no_stage_closes_sqrt2). Closed under the global context. |
 | `no_rational_sqrt2` (200) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 170 | верно | Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2) (:200); доказательство — через sqrt2_irrational_Z (:182) и лемму спуска descent_to_zero (:146) по целым. Closed under the global context. |
+| `no_rational_sqrt2` (200) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 235, 241 | верно | Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context). |
+| `no_rational_sqrt2` (200) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 133 | верно | Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context). |
+| `no_rational_sqrt2` (200) | Theorem | Closed under the global context | XX.5 Карта Тома II всё — процесс, стр. 130 | верно | Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context). |
 | `sqrt2_not_in_Q` (217) | Corollary | Closed under the global context | III.4 От позиции к процессу, стр. 250, 966, 1068 | верно | Corollary sqrt2_not_in_Q : ~ (exists r : Q, r * r == 2) (:217) — в исходнике объявлено следствием теоремы no_rational_sqrt2. Closed. |
 | `sqrt2_not_in_Q` (217) | Corollary | Closed under the global context | III.4 От позиции к процессу, стр. 250, 966, 1068 | верно | Доказано: рационального числа с квадратом 2 нет (sqrt2_not_in_Q, :217); отсюда ни одна стадия процесса не даёт в квадрате двойку. Рациональность стадий — по типу: sqrt2_newton, sqrt2_cf : nat -> Q. |
 | `sqrt2_not_in_Q` (217) | Corollary | Closed under the global context | III.4 От позиции к процессу, стр. 250, 966, 1068 | верно | Print Assumptions sqrt2_not_in_Q: Closed under the global context. |
@@ -1841,6 +1850,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 170 | верно | упоминание файла; проверено существование |
 | `no_rational_sqrt3` (152) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 170 | верно | Theorem no_rational_sqrt3 : forall r : Q, ~ (r * r == 3) (:152); спуск descent_to_zero_3 (:98), делимость на 3 — через простоту (three_div_sq, :45). Файл лежит в src/analysis. Closed under the global context. |
 | `no_rational_sqrt3` (152) | Theorem | Closed under the global context | XII.1 Геометрия как рациональная и решёточная структура, стр. 181 | верно | no_rational_sqrt3 (:152) и sqrt3_irrational_Z (:134); no_rational_sqrt5 и sqrt5_irrational_Z (analysis/Sqrt5Irrational.v:146, :128) — на них стоят no_lattice_equilateral, no_integer_diagonal_sphere, no_lattice_pentagon, phi_sq_no_rational. Closed under the global context. |
+| `no_rational_sqrt3` (152) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 242 | верно | Формулировка сверена с файлом (Sqrt3Irrational.v:152): Theorem no_rational_sqrt3 : forall r : Q, ~ (r * r == 3). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -1850,6 +1860,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 170 | верно | упоминание файла; проверено существование |
 | `no_rational_sqrt5` (146) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 170 | верно | Theorem no_rational_sqrt5 : forall r : Q, ~ (r * r == 5) (:146); спуск descent_to_zero_5 (:93), делимость на 5 — через простоту (five_div_sq, :41). Файл лежит в src/analysis. Closed under the global context. |
+| `no_rational_sqrt5` (146) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 243 | верно | Формулировка сверена с файлом (Sqrt5Irrational.v:146): Theorem no_rational_sqrt5 : forall r : Q, ~ (r * r == 5). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -5552,13 +5563,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | I.6 Аксиоматический минимум и механизм статуса, стр. 1060 | верно | упоминание файла; проверено существование |
 | _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | Статус назван честно. Файлы, названные у вердиктов-якорей (P4_Eliminates_Infinity.v, P4_Eliminates_AC.v, P4ProhibitsImpredicative.v, P1_no_self_membership в TheoryOfSystems_Core_ERR.v), — Closed. В перечне «образующих» шапки есть P4_Eliminates_Pi11.v с Parameter eval_program; вердикт Replacement файла не называет. |
 | `ZFCAxiomLedger` | модуль |  | XIX.7 Синтез карта математики за границей, стр. 130 | верно | имя модуля; файл существует |
+| `ZFCAxiomLedger` | модуль |  | XX.4 Построить или назвать, стр. 132 | верно | имя модуля; файл существует |
 | `tos_verdict` (74) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | Пересказ совпадает с таблицей tos_verdict (ZFCAxiomLedger.v:74), записанной рукой; глава называет это аудитом, сноска 6 — «синтез/классификация, не новая теорема». Леммы-якоря со ссылкой на файл есть у четырёх вердиктов из девяти (Infinity, Choice, Foundation, Separation); у Replacement и трёх «тривиальных» ссылки на доказанное нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `bitvectors_length` (119) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | ZFCAxiomLedger.v:119: forall n, length (bitvectors n) = 2 ^ n — Closed. |
 | `only_powerset_is_role_limit` (132) | Lemma | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1060 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ZFCAxiomLedger.v:132: Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. |
 | `only_powerset_is_role_limit` (132) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | ZFCAxiomLedger.v:132: forall a, tos_verdict a = RoleLimit <-> a = Powerset — свойство таблицы tos_verdict, доказано перебором девяти случаев; Closed. Сноска 6 называет реестр классификацией. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `only_powerset_is_role_limit` (132) | Lemma | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 130 | верно | Формулировка сверена с файлом (ZFCAxiomLedger.v:132): Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. По компилятору: замкнуто (Closed under the global context). |
+| `only_powerset_is_role_limit` (132) | Lemma | Closed under the global context | XX.4 Построить или назвать, стр. 132 | верно | Формулировка сверена с файлом (ZFCAxiomLedger.v:132): Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. По компилятору: замкнуто (Closed under the global context). |
 | `eight_axioms_eliminated` (141) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 177 | верно | Счёт верен: 9 Qed (в шапке файла — 10), все 9 лемм — Closed. eight_axioms_eliminated (:141): forall a, a <> Powerset -> tos_verdict a <> RoleLimit — свойство таблицы; страница называет файл реестром. |
 | `zfc_axiom_ledger` (169) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 130 | верно | Формулировка сверена с файлом (ZFCAxiomLedger.v:169): Theorem zfc_axiom_ledger : (forall n, length (bitvectors n) = 2 ^ n) /\ (forall a, tos_verdict a = RoleLimit <-> a = Powerset) /\ (forall a, a <> Powerset -> tos_verdict a <> RoleLimit) /\ tos_verdict Infinity = ReplacedBy P4 /\ tos_verdict Choice = ReplacedBy L5 /\ tos_verdict Foundation = Replaced По компилятору: замкнуто (Closed under the global context). |
+| `zfc_axiom_ledger` (169) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 132 | верно | Формулировка сверена с файлом (ZFCAxiomLedger.v:169): Theorem zfc_axiom_ledger : (forall n, length (bitvectors n) = 2 ^ n) /\ (forall a, tos_verdict a = RoleLimit <-> a = Powerset) /\ (forall a, a <> Powerset -> tos_verdict a <> RoleLimit) /\ tos_verdict Infinity = ReplacedBy P4 /\ tos_verdict Choice = ReplacedBy L5 /\ tos_verdict Foundation = Replaced По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -6858,6 +6872,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | IX.5 Навье–Стокс и синтез, стр. 170, 171, 172 | верно | упоминание файла; проверено существование |
 | `NSCoupling` (216) | Class | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 24, 170 | верно | исправлено 23.11 (Часть IX, шаг 5, слово автора): названо, что записью посылок пользуется часть теорем, а прежние оценки по времени условны по своим посылкам. Запись получают аргументом 318 теорем каталога из 881 (первая вычитка); energy_bounded_by_initial, regularity_3d_small_data, unconditional_2d её не получают. |
 | `NSCoupling` (216) | Class | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 24, 170 | верно | исправлено 23.11 (Часть IX, шаг 5, слово автора): слова об условности по записи посылок сняты (они перенесены в предыдущие фразы сноски). Строк Axiom и Parameter в каталоге navier_stokes нет; запись NSCoupling — класс (GalerkinSystem.v:216). |
+| `NSCoupling` (216) | Class | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 110 | верно | упоминание имени (Class); проверено существование |
 | `B_coeff` (245) | Definition | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 171, 172 | верно | Definition B_coeff (k l m : nat) : Q := B_raw k l m - B_raw k m l (GalerkinSystem.v:245); B_raw — поле записи посылок NSCoupling (:216). |
 | `B_antisym` (249) | Lemma | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 171 | верно | Lemma B_antisym : forall k l m, B_coeff k l m == -(B_coeff k m l) (:249), доказана ring из определения B_coeff k l m := B_raw k l m - B_raw k m l (:245). Closed under the global context. О следствии этой антисимметрии — запись к стр. 60. |
 | `B_antisym` (249) | Lemma | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 171 | верно | исправлено 23.11 (Часть IX, шаг 4, слово автора) (развилка 1, вариант 1): прежний коэффициент назван с его антисимметрией. Lemma B_antisym : forall k l m, B_coeff k l m == -(B_coeff k m l) (GalerkinSystem.v:249); Definition B_coeff (k l m : nat) : Q := B_raw k l m - B_raw k m l (:245), B_raw — поле записи посылок NSCoupling. Closed under the global context. |
@@ -6958,6 +6973,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | IX.5 Навье–Стокс и синтез, стр. 135 | верно | исправлено 23.11 (Часть IX, шаг 6, слово автора): «доменные аксиомы» заменены посылками. По полной проверке допущений: в каталоге navier_stokes 39 файлов, 957 строк Qed; строк Axiom и Parameter нет; все теоремы и леммы, кроме одной, — Closed under the global context; galerkin_finite_regularity_capstone опирается на Classical_Prop.classic. Константа связи, её положительность и оценка связи — поля записи NSCoupling (GalerkinSystem.v:216), то есть посылки теорем. |
 | `B_coeff_bounded` (126) | Lemma | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1475 | верно | закрыто 13.11 (Часть I, шаг 8): страница не менялась, формализация доведена до её слов. Строка `Axiom` в src одна — L4_witness (ToS_Axioms.v:105); classic объявлен один раз, в стандартной библиотеке, и приходит через ToS_Axioms.v (местные объявления в Distinction.v и BorelDeterminacy.v сняты); объявления раздела Навье — Стокса переведены в посылки — запись NSCoupling (GalerkinSystem.v), строк Parameter нет. B_coeff_bounded — теперь лемма (TriadicInteraction.v) из поля B_raw_antisym_bounded записи посылок NSCoupling; Closed under the global context. |
 | `B_coeff_bounded` (126) | Lemma | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | исправлено 23.11 (Часть IX, шаг 5, слово автора): названо, что на оценку опирается. Theorem forcing_bound (TriadicInteraction.v:307) и Lemma B_coeff_bounded (:126) — в числе пяти объявлений, использующих поле B_raw_antisym_bounded (все в TriadicInteraction.v); теоремы о регулярности от этого поля не зависят. Closed under the global context. |
+| `B_coeff_bounded` (126) | Lemma | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 110 | верно | Формулировка сверена с файлом (TriadicInteraction.v:126): Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))). По компилятору: замкнуто (Closed under the global context). |
 | `forcing_bound` (307) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | Theorem forcing_bound (TriadicInteraction.v:307) и Lemma B_coeff_bounded (:126) — в числе пяти объявлений, использующих поле B_raw_antisym_bounded (все в TriadicInteraction.v); теоремы о регулярности от этого поля не зависят. Closed under the global context. |
 
 ---
@@ -7134,7 +7150,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `verdict_total` (134) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 115 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:134): Lemma verdict_total : forall c, verdict c = ElementCore \/ verdict c = RoleLimitTool \/ verdict c = Illusory. По компилятору: замкнуто (Closed under the global context). |
 | `element_not_illusory` (142) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 115 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:142): Lemma element_not_illusory : forall c, verdict c = ElementCore -> verdict c <> Illusory. По компилятору: замкнуто (Closed under the global context). |
 | `banach_tarski_contradicts_measure` (152) | Lemma | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 119 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:152): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context). |
+| `banach_tarski_contradicts_measure` (152) | Lemma | Closed under the global context | XX.4 Построить или назвать, стр. 138 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:152): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context). |
 | `illusory_constructions_summary` (172) | Theorem | Closed under the global context | XIX.6 Иллюзорные конструкции ZFC, стр. 119 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:172): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\ has_element_witness c = false /\ is_conservative_scaffold c = false) /\ (forall c, verdict c = ElementCore -> needs_AC c = false /\ has_element_witness c = true) /\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context). |
+| `illusory_constructions_summary` (172) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 131, 138 | верно | Формулировка сверена с файлом (IllusoryConstructions.v:172): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\ has_element_witness c = false /\ is_conservative_scaffold c = false) /\ (forall c, verdict c = ElementCore -> needs_AC c = false /\ has_element_witness c = true) /\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -7166,6 +7184,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `undecided_non_unit` (162) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 128 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:162): Theorem undecided_non_unit : forall S, undecided S -> ~ g_invertible (ind S). По компилятору: замкнуто (Closed under the global context). |
 | `nonstandard_synthesis` (186) | Theorem | Closed under the global context | XIX.3 Кольцо, а не поле один зазор — три формы, стр. 115 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0)) /\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). |
 | `nonstandard_synthesis` (186) | Theorem | Closed under the global context | XIX.7 Синтез карта математики за границей, стр. 128 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0)) /\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). |
+| `nonstandard_synthesis` (186) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 137 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0)) /\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). |
+| `nonstandard_synthesis` (186) | Theorem | Closed under the global context | XX.5 Карта Тома II всё — процесс, стр. 130 | верно | Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\ ~ geq (ind S) (gconst 0)) /\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -7204,6 +7224,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `cantor_uncountable` (90) | Corollary | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:90): Corollary cantor_uncountable : forall g : nat -> (nat -> bool), ~ point_surjective g. По компилятору: замкнуто (Closed under the global context). |
 | `russell_no_comprehension` (96) | Corollary | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:96): Corollary russell_no_comprehension : forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem. По компилятору: замкнуто (Closed under the global context). |
 | `rolelimit_is_p1_shadow` (112) | Theorem | Closed under the global context | XIX.5 Граница — это обратимость; одно семя negb, стр. 129 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:112): Theorem rolelimit_is_p1_shadow : (forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b) /\ (forall b : bool, negb b <> b) /\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem). По компилятору: замкнуто (Closed under the global context). |
+| `rolelimit_is_p1_shadow` (112) | Theorem | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 113 | верно | Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:112): Theorem rolelimit_is_p1_shadow : (forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b) /\ (forall b : bool, negb b <> b) /\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -7552,6 +7573,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #681 — `src/physics/SpectralDichotomy.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `spectral_dichotomy` (106) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XX.1 Граница финитизации, стр. 240 | верно | Формулировка сверена с файлом (SpectralDichotomy.v:106): Theorem spectral_dichotomy : forall (A : QObservable dim) (lambda : Q), is_closed (eigenspace A lambda) -> is_enumerable (eigenspace A lambda) \/ has_perfect_subset (eigenspace A lambda). По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x}. |
+
+---
+
 ## #689 — `src/PowerSeries.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -7859,6 +7888,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `no_finite_ccr` (125) | Theorem | Closed under the global context | VI.6 Операторы на L^2 самосопряжённость, спектр и мост в квантовую динамику, стр. 300 | верно | no_finite_ccr (:125): рациональные матрицы и рациональная постоянная c; при 1 <= N из [A,B] = c·1 на координатах < N следует c == 0. Closed under the global context. |
 | `no_finite_ccr` (125) | Theorem | Closed under the global context | VI.6 Операторы на L^2 самосопряжённость, спектр и мост в квантовую динамику, стр. 300 | верно | Теорема — no_finite_ccr (:125), для рациональных матриц и рациональной постоянной; о мнимой постоянной — запись стр. 150. Слова «живёт лишь как процесс / бесконечномерный предел» — тезис автора, теоремой не являются. |
 | `no_finite_ccr` (125) | Theorem | Closed under the global context | VI.6 Операторы на L^2 самосопряжённость, спектр и мост в квантовую динамику, стр. 300 | верно | no_finite_ccr (:125), рациональные матрицы и рациональная постоянная; о мнимой постоянной — запись стр. 150. |
+| `no_finite_ccr` (125) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 239 | верно | Формулировка сверена с файлом (ProcessCanonicalCommutator.v:125): Theorem no_finite_ccr : forall (A B : nat -> nat -> Q) (c : Q) (N : nat), (1 <= N)%nat -> (forall i j, (i < N)%nat -> (j < N)%nat -> mat_sub (mat_mul A B N) (mat_mul B A N) i j == mat_scal c mat_id i j) -> c == 0. По компилятору: замкнуто (Closed under the global context). |
 | `trace_commutator_concrete` (150) | Example | Closed under the global context | VI.6 Операторы на L^2 самосопряжённость, спектр и мост в квантовую динамику, стр. 300 | верно | исправлено 15.11 (Часть VI, шаг 7, слово автора): было — пример утверждал только нулевой след. Example trace_commutator_concrete (ProcessCanonicalCommutator.v:150): mat_trace (…) 2 == 0. Элементы коммутатора и «не кратен единичной» — отдельные утверждения нового файла. Closed under the global context. |
 
 ---
@@ -12081,6 +12111,23 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1228 — `src/stdlib/FinitizationPrinciple.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `finitization_principle` (90) | Theorem | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 111 | верно | Формулировка сверена с файлом (FinitizationPrinciple.v:90): Theorem finitization_principle : (* ① kinematic Element: the Z₄ rotations close *) (fst (cpow (1, 0) 1) == 1 /\ fst (cpow (-1, 0) 2) == 1 /\ fst (cpow (0, 1) 4) == 1 /\ fst (cpow (0, -1) 4) == 1) /\ (* ① kinematic role-limit: the 3-4-5 rotation never closes (Niven) *) (forall k : nat, ~ (5 \| c 6 5 ( По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1229 — `src/stdlib/FinitizationVerdict.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `granular_deviation` (64) | Theorem | Closed under the global context | XX.2 Финитизация без обрезания, стр. 211 | верно | Формулировка сверена с файлом (FinitizationVerdict.v:64): Theorem granular_deviation : forall D p q Q : Z, (forall m : Z, m * m <> D) -> 0 < q -> q <= Q -> q * q <= Q * Q * Z.abs (q * q * D - p * p). По компилятору: замкнуто (Closed under the global context). |
+| `tos_beats_granular` (82) | Theorem | Closed under the global context | XX.2 Финитизация без обрезания, стр. 206, 212 | верно | Формулировка сверена с файлом (FinitizationVerdict.v:82): Theorem tos_beats_granular : forall Q : Z, exists p q : Z, 0 < q /\ Q < q /\ Z.abs (q * q * 2 - p * p) = 1. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #2220 — `src/stdlib/foundations/MixingGeneral.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -12129,6 +12176,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | III.4 От позиции к процессу, стр. 1081 | верно | упоминание файла; проверено существование |
+| `rational_square_is_perfect` (73) | Lemma | Closed under the global context | XX.2 Финитизация без обрезания, стр. 208 | верно | Формулировка сверена с файлом (GeneralSqrt.v:73): Lemma rational_square_is_perfect : forall (r : Q) (n : Z), (r * r == inject_Z n)%Q -> exists m : Z, n = m * m. По компилятору: замкнуто (Closed under the global context). |
+| `not_perfect_square_irrational` (94) | Corollary | Closed under the global context | XX.2 Финитизация без обрезания, стр. 208 | верно | Формулировка сверена с файлом (GeneralSqrt.v:94): Corollary not_perfect_square_irrational : forall n : Z, (forall m : Z, m * m <> n) -> ~ (exists r : Q, (r * r == inject_Z n)%Q). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -12140,6 +12189,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `golden_never_exact` (124) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 171 | верно | golden_never_exact (:124): fib (S n) * fib (S n) - fib n * fib (S (S n)) <> 0 — это числитель разности x² − x − 1 при x = F(n+1)/F(n), так что отношение правилу не удовлетворяет (пробный файл, fib_ratio_not_phi); прямо о рациональных значениях подходящих дробей — cf_phi_never_reached. Вторая половина фразы — no_rational_golden (:137). Closed under the global context. |
 | `golden_never_exact` (124) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 171 | верно | Theorem golden_never_exact : forall n, fib (S n) * fib (S n) - fib n * fib (S (S n)) <> 0 (:124); из тождества Кассини cassini (:114). Closed under the global context. |
 | `no_rational_golden` (137) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 171 | верно | Theorem no_rational_golden : ~ (exists q : Q, (q * q == q + 1)%Q) (:137) — совпадает с формулой сноски; сводится к sqrt5_not_in_Q подстановкой 2q − 1. Одноимённое объявление есть в src/stdlib/CrystallographicRestriction.v:105. Closed under the global context. |
+
+---
+
+## #1268 — `src/stdlib/GranularFloor.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `nonsquare_gap_nonzero` (79) | Lemma | Closed under the global context | XX.2 Финитизация без обрезания, стр. 206, 209 | верно | Формулировка сверена с файлом (GranularFloor.v:79): Lemma nonsquare_gap_nonzero : forall D p q : Z, (forall m : Z, m * m <> D) -> 0 < q -> q * q * D - p * p <> 0. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -12688,6 +12745,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 169 | верно | упоминание файла; проверено существование |
+| `niven_trace_atlas` (189) | Theorem | Closed under the global context | XX.3 Редукционный атлас, стр. 238 | верно | Формулировка сверена с файлом (ReductionAtlasNiven.v:189): Theorem niven_trace_atlas : (forall m : Z, m * 0 - (-1) * 1 = 1) /\ (forall m : Z, 3 <= m -> forall k, (1 <= k)%nat -> tr m k <> 2) /\ (tr 2 1 = 2 /\ tr (-2) 2 = 2 /\ tr (-1) 3 = 2 /\ tr 0 4 = 2 /\ tr 1 6 = 2) /\ (forall k, ~ (5 \| dseq k)). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -12696,6 +12754,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 169 | верно | упоминание файла; проверено существование |
+| `parity_atlas` (159) | Theorem | Closed under the global context | XX.3 Редукционный атлас, стр. 239 | верно | Формулировка сверена с файлом (ReductionAtlasParity.v:159): Theorem parity_atlas : (forall p q, chi (p + q)%nat = chi p * chi q) /\ (forall p, chi p * chi p = 1) /\ (w1 0 0 * w1 0 0 + w1 0 1 * w1 0 1 = 2 /\ w1 1 0 * w1 1 0 + w1 1 1 * w1 1 1 = 2 /\ w1 0 0 * w1 1 0 + w1 0 1 * w1 1 1 = 0) /\ (w1 0 0 * w1 1 1 - w1 0 1 * w1 1 0 = -2). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -12704,6 +12763,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 169 | верно | упоминание файла; проверено существование |
+| `pell_atlas` (155) | Theorem | Closed under the global context | XX.3 Редукционный атлас, стр. 237 | верно | Формулировка сверена с файлом (ReductionAtlasPell.v:155): Theorem pell_atlas : (forall D x1 y1 x2 y2 : Z, norm2 D x1 y1 * norm2 D x2 y2 = norm2 D (x1 * x2 + D * y1 * y2) (x1 * y2 + y1 * x2)) /\ (forall D u v x y : Z, norm2 D u v = 1 -> norm2 D (u * x + D * v * y) (u * y + v * x) = norm2 D x y) /\ (forall D p q : Z, (forall m : Z, m * m <> D) -> 0 < q -> 1  По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -12712,6 +12772,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 169 | верно | упоминание файла; проверено существование |
+| `surd_atlas` (125) | Theorem | Closed under the global context | XX.3 Редукционный атлас, стр. 235 | верно | Формулировка сверена с файлом (ReductionAtlasSurd.v:125): Theorem surd_atlas : (forall n m k : Z, (forall j : Z, j * j <> n) -> 0 < k -> m * m <> n * (k * k)) /\ (forall m k : Z, 0 < k -> m * m <> 2 * (k * k)) /\ (forall m k : Z, 0 < k -> m * m <> 3 * (k * k)) /\ (forall m k : Z, 0 < k -> m * m <> 5 * (k * k)) /\ (forall m k : Z, 0 < k -> m * m <> 8 * (k * По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -12724,9 +12785,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `tr2` (66) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | упоминание имени (Definition); проверено существование |
 | `disc` (69) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
 | `disc_eq` (72) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:72): Lemma disc_eq : forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c). По компилятору: замкнуто (Closed under the global context). |
+| `disc_eq` (72) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 240 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:72): Lemma disc_eq : forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c). По компилятору: замкнуто (Closed under the global context). |
 | `char_poly_complete_square` (82) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:82): Lemma char_poly_complete_square : forall x t e : Z, 4 * (x * x - t * x + e) = (2 * x - t) * (2 * x - t) - (t * t - 4 * e). По компилятору: замкнуто (Closed under the global context). |
+| `char_poly_complete_square` (82) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 234 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:82): Lemma char_poly_complete_square : forall x t e : Z, 4 * (x * x - t * x + e) = (2 * x - t) * (2 * x - t) - (t * t - 4 * e). По компилятору: замкнуто (Closed under the global context). |
 | `eigenvalue_forces_square_disc` (91) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:91): Lemma eigenvalue_forces_square_disc : forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d. По компилятору: замкнуто (Closed under the global context). |
+| `eigenvalue_forces_square_disc` (91) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 234, 240 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:91): Lemma eigenvalue_forces_square_disc : forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d. По компилятору: замкнуто (Closed under the global context). |
+| `instance_unimodular` (106) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 241 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:106): Lemma instance_unimodular : det2 1 1 1 0 = -1. По компилятору: замкнуто (Closed under the global context). |
+| `instance_finite_order` (111) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 241 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:111): Lemma instance_finite_order : tr2 1 0 = 1 /\ det2 1 (-1) 1 0 = 1 /\ disc 1 (-1) 1 0 = -3. По компилятору: замкнуто (Closed under the global context). |
+| `instance_pell` (117) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 241 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:117): Lemma instance_pell : det2 3 4 2 3 = 1 /\ disc 3 4 2 3 = 32. По компилятору: замкнуто (Closed under the global context). |
+| `instance_hadamard` (122) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 241 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:122): Lemma instance_hadamard : det2 1 1 1 (-1) = -2 /\ disc 1 1 1 (-1) = 8. По компилятору: замкнуто (Closed under the global context). |
+| `no_square_8` (128) | Lemma | Closed under the global context | XX.3 Редукционный атлас, стр. 241 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:128): Lemma no_square_8 : forall m : Z, m * m <> 8. По компилятору: замкнуто (Closed under the global context). |
 | `reduction_atlas_synthesis` (152) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 169 | верно | Место П8 закрыто 15.12.2026 (слово автора 334-а…337-а): страница называет утверждение по формуле: мост и пять образцовых матриц. Формулировка сверена с файлом (ReductionAtlasSynthesis.v:152): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\ det2 1 1 1 0 = -1 /\ (tr2 1 0 = 1 /\ det2 1 (-1) 1 0 = 1 /\ disc 1 (-1) 1 0 = -3) /\ (de |
+| `reduction_atlas_synthesis` (152) | Theorem | Closed under the global context | XX.3 Редукционный атлас, стр. 233 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:152): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\ det2 1 1 1 0 = -1 /\ (tr2 1 0 = 1 /\ det2 1 (-1) 1 0 = 1 /\ disc 1 (-1) 1 0 = -3) /\ (de По компилятору: замкнуто (Closed under the global context). |
+| `reduction_atlas_synthesis` (152) | Theorem | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 112 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:152): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\ det2 1 1 1 0 = -1 /\ (tr2 1 0 = 1 /\ det2 1 (-1) 1 0 = 1 /\ disc 1 (-1) 1 0 = -3) /\ (de По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -12735,6 +12806,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 169 | верно | упоминание файла; проверено существование |
+| `unimodular_atlas` (122) | Theorem | Closed under the global context | XX.3 Редукционный атлас, стр. 236 | верно | Формулировка сверена с файлом (ReductionAtlasUnimodular.v:122): Theorem unimodular_atlas : (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d) /\ (forall x : Z, (x = 1 \/ x = -1) <-> x * x = 1) /\ (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d /\ det2 (a + c) (b + d) c d = det2 a b c d) /\ (forall a b u v : Z, u * a + v * b = det2 a b (-  По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -13194,6 +13266,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.4 Функциональное уравнение, стр. 188 | верно | упоминание имени (Axiom); проверено существование |
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.6 Явная формула фон Мангольдта, стр. 124 | верно | упоминание имени (Axiom); проверено существование |
 | `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.7 Гипотеза Римана три формы и карта границ, стр. 178 | верно | упоминание имени (Axiom); проверено существование |
+| `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XX.1 Граница финитизации, стр. 244 | верно | упоминание имени (Axiom); проверено существование |
+| `L4_witness` (109) | Axiom | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XX.6 Что доказано, что наблюдение, что горизонт, стр. 109 | верно | упоминание имени (Axiom); проверено существование |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.2 Акт различия запись Distinction, стр. 1371 | верно | `L3_informative : forall P : Prop, {P} + {~P}` (ToS_Axioms.v:119); Print Assumptions — Classical_Prop.classic и ToS_Axioms.L4_witness. Что одной `classic` недостаточно — метаутверждение, компилятором не проверяется. |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.6 Аксиоматический минимум и механизм статуса, стр. 188, 401, 421, 427 | верно | `Lemma L3_informative : forall P : Prop, {P} + {~P}` (:119), закрыта `Defined`; допущения — `Classical_Prop.classic` и `ToS_Axioms.L4_witness`. Применяется в двух файлах: analysis/BolzanoWeierstrass.v (8 мест) и ProcessContinuumHypothesis.v (3 места). |
 | `L3_informative` (123) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | I.6 Аксиоматический минимум и механизм статуса, стр. 188, 401, 421, 427 | верно | Совпадает с выводом компилятора: `Classical_Prop.classic`, `ToS_Axioms.L4_witness`. Доказательство (:120–130): `classic` даёт `exists b : bool, if b then P else ~P`, `L4_witness` извлекает `b`. Свидетель здесь единствен, так что достаточно определённого описания (`informative_em_from_definite`, Check.v). |
@@ -13481,14 +13555,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `reflect_line_fixed_iff` (121) | Theorem | Closed under the global context | XIII.4 Функциональное уравнение, стр. 186 | верно | Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == 1#2 — неподвижные точки отражения s ↦ 1 − s̄ в точности прямая. Вторая фраза врезки (центральная симметрия оставляет на месте одну точку) — reflect_fixed_point_unique. |
 | `reflect_line_fixed_iff` (121) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 90, 196, 247 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == 1#2, где reflect_line s := mkComplex (1 − tc_re s) (tc_im s) — отражение s ↦ 1 − s̄. Страница говорит то же и отделяет его от центральной симметрии s ↦ 1 − s. |
 | `reflect_line_fixed_iff` (121) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 90, 196, 247 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «45 - а»). Флагманская формула Части в точном чтении: критическая прямая — неподвижное множество отражения s ↦ 1 − s̄ (reflect_line_fixed_iff); «каждый нуль — неподвижная точка этого отражения» есть чтение гипотезы (RH_zeros_of_iff_mirror_fixed_of: форма нулей эквивалентна зеркальной форме при всяком предикате нуля). Истинность гипотезы не утверждается. |
+| `reflect_line_fixed_iff` (121) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 135 | верно | Формулировка сверена с файлом (LineReflection.v:121): Theorem reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == (1#2). По компилятору: замкнуто (Closed under the global context). |
 | `reflect_fixed_point_unique` (130) | Theorem | Closed under the global context | XIII.4 Функциональное уравнение, стр. 186 | верно | Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_fixed_point_unique : forall s, tc_eq (reflect s) s <-> (tc_re s == 1#2 /\ tc_im s == 0) — у центральной симметрии неподвижная точка одна, 1/2. |
 | `reflect_fixed_point_unique` (130) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 89 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_fixed_point_unique : forall s, tc_eq (reflect s) s <-> (tc_re s == 1#2 /\ tc_im s == 0). |
 | `reflect_on_line_is_conj` (152) | Lemma | Closed under the global context | XIII.4 Функциональное уравнение, стр. 186 | верно | Место 4.1. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_on_line_is_conj : forall s, tc_re s == 1#2 -> tc_eq (reflect s) (tc_conj s) — на прямой центральная симметрия совпадает с сопряжением, то есть меняет местами точки 1/2 + iγ и 1/2 − iγ. |
 | `reflect_line_dist_zero_iff` (215) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 247 | верно | Формулировка сверена с файлом (zeta/LineReflection.v:215): Theorem reflect_line_dist_zero_iff : forall s, euclidean_dist s (reflect_line s) == 0 <-> tc_re s == (1#2). По компилятору: замкнуто (Closed under the global context). |
 | `reflect_dist_zero_iff` (224) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 247 | верно | Формулировка сверена с файлом (zeta/LineReflection.v:224): Theorem reflect_dist_zero_iff : forall s, euclidean_dist s (reflect s) == 0 <-> (tc_re s == (1#2) /\ tc_im s == 0). По компилятору: замкнуто (Closed under the global context). |
 | `reflect_line_isometry` (260) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 108, 247 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_isometry : forall s t, euclidean_dist (reflect_line s) (reflect_line t) == euclidean_dist s t — для отражения s ↦ 1 − s̄ и суммы модулей разностей координат (сноска 2 называет расстояние верно — L¹). Для центральной симметрии страница называет reflect_isometry отдельно. |
+| `reflect_line_isometry` (260) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 135 | верно | Формулировка сверена с файлом (LineReflection.v:260): Theorem reflect_line_isometry : forall s t, euclidean_dist (reflect_line s) (reflect_line t) == euclidean_dist s t. По компилятору: замкнуто (Closed under the global context). |
 | `isometry_is_not_contraction` (270) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 111, 247 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). isometry_is_not_contraction : forall (d : CriticalMetric) (f : TComplex -> TComplex), (exists s t, 0 < cm_dist d s t) -> (forall s t, cm_dist d (f s) (f t) == cm_dist d s t) -> ~ exists c, c < 1 /\ forall s t, cm_dist d (f s) (f t) <= c * cm_dist d s t — для произвольного отображения. |
 | `reflect_line_not_contraction_euclidean` (289) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 109, 247 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). reflect_line_not_contraction_euclidean : ~ exists c, c < 1 /\ forall s t, euclidean_dist (reflect_line s) (reflect_line t) <= c * euclidean_dist s t. |
+| `reflect_line_not_contraction_euclidean` (289) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 135 | верно | Формулировка сверена с файлом (LineReflection.v:289): Theorem reflect_line_not_contraction_euclidean : ~ exists c, c < 1 /\ forall s t, euclidean_dist (reflect_line s) (reflect_line t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context). |
 | `on_line_iff_line_reflection_fixes` (379) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 94, 247 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). on_line_iff_line_reflection_fixes : forall rho, on_critical_line rho <-> line_reflection_fixes rho, где line_reflection_fixes — расстояние от стадии процесса до её образа при reflect_line стремится к нулю. |
 | `RH_four_forms_equivalent` (521) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 95, 247 | верно | Место 7.2. Исправлено 05.12.2026 (шаг 2, слово автора «44 - а»). RH_four_forms_equivalent : forall is_zero, (RH_zeros_of is_zero <-> RH_process_of is_zero) /\ (RH_zeros_of is_zero <-> RH_fixed_of is_zero) /\ (RH_zeros_of is_zero <-> RH_mirror_fixed_of is_zero) — при произвольном предикате нуля; о нулях дзеты утверждение не говорит. |
 
@@ -13610,6 +13687,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `RH_fixed_of_implies_process_of` (102) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 246 | верно | Формулировка сверена с файлом (zeta/RH_Forms.v:102): Lemma RH_fixed_of_implies_process_of : RH_fixed_of -> RH_process_of. По компилятору: замкнуто (Closed under the global context). |
 | `RH_forms_equivalent` (111) | Theorem | Closed under the global context | XIII.4 Функциональное уравнение, стр. 187 | верно | Место 4.3. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 4-А). RH_forms_equivalent — эквивалентность трёх форм при произвольном предикате нуля; замкнута. Содержание гипотезы несёт предикат нуля; при предикате полосы форма ложна (formal_predicate_is_not_RH). Условие обращения дзеты в нуль в полосе — горизонт. |
 | `RH_forms_equivalent` (111) | Theorem | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 177, 202, 246 | верно | Место 7.1. Флагман Части. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-А). Страница говорит о форме постановки для всякого предиката нуля. RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\ (RH_process_of <-> RH_fixed_of) /\ (RH_zeros_of <-> RH_fixed_of) при произвольном предикате is_zero; замкнута. Содержание гипотезы несёт предикат нуля: при предикате полосы in_strip_cauchy форма ложна (formal_predicate_is_not_RH), и одной формой истинность не решается (form_alone_decides_nothing). Предикат «дзета обращается в нуль» в полосе — горизонт. То же в рамке (стр. 51–53), на карте границ, в разборе E/R/R и в итоге главы (правки 7-Б, 7-Е, 7-З, 7-К). |
+| `RH_forms_equivalent` (111) | Theorem | Closed under the global context | XX.4 Построить или назвать, стр. 135 | верно | Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\ (RH_process_of <-> RH_fixed_of) /\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context). |
+| `RH_forms_equivalent` (111) | Theorem | Closed under the global context | XX.5 Карта Тома II всё — процесс, стр. 130 | верно | Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\ (RH_process_of <-> RH_fixed_of) /\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context). |
 | `strip_constant_in_predicate` (159) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 72, 246 | верно | Формулировка сверена с файлом (zeta/RH_Forms.v:159): Lemma strip_constant_in_predicate : forall a b : Q, 0 < a -> a < 1 -> in_strip_cauchy (cc_const (mkComplex a b)). По компилятору: замкнуто (Closed under the global context). |
 | `constant_on_line_iff` (168) | Lemma | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 246 | верно | Формулировка сверена с файлом (zeta/RH_Forms.v:168): Lemma constant_on_line_iff : forall a b : Q, on_critical_line (cc_const (mkComplex a b)) <-> a == (1#2). По компилятору: замкнуто (Closed under the global context). |
 | `quarter_in_strip_predicate` (192) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 157 | верно | Формулировка сверена с файлом (zeta/RH_Forms.v:192): Lemma quarter_in_strip_predicate : in_strip_cauchy quarter. По компилятору: замкнуто (Closed under the global context). |
@@ -13797,6 +13876,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `in_strip_cauchy` (136) | Definition | Closed under the global context | XIII.4 Функциональное уравнение, стр. 188 | верно | упоминание имени (Definition); проверено существование |
 | `in_strip_cauchy` (136) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 17, 157, 157 | верно | Место 5.1. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 67). Тезис автора «нуль — процесс, чьё значение сходится к нулю» оставлен дословно; страница говорит, что в формализации записана первая половина роли — процесс Коши в критической полосе: in_strip_cauchy rho := is_cauchy_complex rho /\ in_critical_strip rho, — а условие обращения дзеты в нуль есть горизонт формализации (нужна дзета при комплексном аргументе). |
 | `in_strip_cauchy` (136) | Definition | Closed under the global context | XIII.7 Гипотеза Римана три формы и карта границ, стр. 70, 246 | верно | Место 7.1. Исправлено 04.12.2026 (шаг 1, слово автора «40 - а»; правка 7-Б). in_strip_cauchy rho := is_cauchy_complex rho /\ in_critical_strip rho (Definition, ZetaZeros.v; до 04.12.2026 — is_nontrivial_zero, решение автора 38-а): процесс Коши, вещественная часть которого на каждой стадии лежит между 0 и 1; дзета в определении не участвует. |
+| `in_strip_cauchy` (136) | Definition | Closed under the global context | XX.4 Построить или назвать, стр. 135 | верно | упоминание имени (Definition); проверено существование |
 | `on_critical_line` (140) | Definition | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 157 | верно | упоминание имени (Definition); проверено существование |
 | `nontrivial_zero_cauchy` (146) | Lemma | Closed under the global context | XIII.5 Нули дзеты и свободная от нулей зона, стр. 157 | верно | Место 5.1. Исправлено 05.12.2026 словами (слово автора «Все А - делай», вопрос 67). Сноска 1 называет лемму как она есть: nontrivial_zero_cauchy : forall rho, in_strip_cauchy rho -> is_cauchy_complex rho — первая половина определения; свидетель того, что условия на дзету в предикате нет: quarter_in_strip_predicate : in_strip_cauchy quarter (RH_Forms.v). |
 | `conj_zero` (211) | Definition | Closed under the global context | XIII.4 Функциональное уравнение, стр. 188 | верно | упоминание имени (Definition); проверено существование |

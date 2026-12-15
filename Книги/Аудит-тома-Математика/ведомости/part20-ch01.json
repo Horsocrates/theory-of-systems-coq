@@ -1,0 +1,197 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 16,
+   "theorem": null,
+   "claim": "либо *замыкается* в конечное число шагов — и тогда у него есть терминус,",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: Element определяется равенством конечному данному, а не остановкой (343-а): у всякого рационального числа есть и останавливающаяся, и неостанавливающаяся запись (both_records)."
+  },
+  {
+   "line": 28,
+   "theorem": null,
+   "claim": "*аксиомной цены*: сторона Элемента (и сама незавершаемость процессов) доказуема без аксиом, а",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П3. 15.12.2026, первая вычитка: обе стороны границы у данного процесса без аксиом; цена входит с вопросом о всяком. Снизу не стояло ничего: ни для числа, ни для совокупности."
+  },
+  {
+   "line": 59,
+   "theorem": null,
+   "claim": "**Завершающийся процесс** замыкается в конечное число шагов. Его терминус —",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 73,
+   "theorem": null,
+   "claim": "решающего эту дихотомию *для всех* процессов, мы не утверждаем: «между ними пусто» означает не общий",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П3. 15.12.2026, первая вычитка: у такого решателя есть точная цена — WLPO; это доказывается."
+  },
+  {
+   "line": 78,
+   "theorem": null,
+   "claim": "осмысленно спросить лишь, замыкается ли он. «Иррациональность» $\\sqrt2$ — это не",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 95,
+   "theorem": null,
+   "claim": "| Спектр | дискретный (перечислимый) | континуальный (совершенное подмножество) |",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: теорема говорит о совокупности состояний при одном собственном значении; перечислимая сторона при нём пуста, собственные значения диагональной наблюдаемой — конечный список."
+  },
+  {
+   "line": 111,
+   "theorem": null,
+   "claim": "реализации и есть предел-роль[^5]. А спектральная дихотомия — «спектр дискретен либо",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: то же; дихотомия стоит по направлениям и решается списком без аксиом."
+  },
+  {
+   "line": 123,
+   "theorem": null,
+   "claim": "(стороны почти равнобедренных пифагоровых треугольников — катеты отличаются на единицу) улучшается вечно,",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П6. 15.12.2026, первая вычитка: общего утверждения о катетах, отличающихся на единицу, в файлах не было: проверено на четырёх примерах."
+  },
+  {
+   "line": 153,
+   "theorem": null,
+   "claim": "## Граница финитизации есть граница конструктивности",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П4. 15.12.2026, первая вычитка: заголовок говорит «есть», текст раздела — «рабочая карта, не доказанное тождество»; а по самому разделу обе стороны границы конструктивны, то есть линии разные."
+  },
+  {
+   "line": 162,
+   "theorem": null,
+   "claim": "цена появляется не у предела-роли как процесса, а там, где речь о *завершённом* континуальном объекте:",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П3. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 169,
+   "theorem": null,
+   "claim": "*Закон Исключённого Третьего нужен для разговора о *завершённом* континууме — о совершенном",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П3. 15.12.2026, первая вычитка: показано только достаточное; снизу доказывается WLPO для числа и LPO для совокупности."
+  },
+  {
+   "line": 174,
+   "theorem": null,
+   "claim": "Отсюда — рабочая карта: в рассмотренных инстансах граница финитизации совпадает с границей *аксиомной",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П4. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 187,
+   "theorem": null,
+   "claim": "таковой, а для разговора о *завершённом* бесконечном объекте — которого в",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П3. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 197,
+   "theorem": null,
+   "claim": "**Rules (L5).** Удерживающее правило — *критерий завершаемости*:",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 235,
+   "theorem": "no_rational_sqrt2",
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "claim": "лоя порождающего порядка; точное утверждение о невозможности рационального значения есть `no_rational_sqrt2`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 237,
+   "theorem": null,
+   "claim": "[^3]: «Рациональный ортогональный поворот конечного порядка $\\Leftrightarrow$ один из четырёх» (теорема Нивена для рациональных $\\cos,\\sin$): доказано через мост между орбитой и целочисленным следом. Речь именно об ортогональной арене с рациональными $\\cos,\\sin$; в иных представлениях (напр. $GL_2(ℚ",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: теорема есть, имени в сноске нет: capstone_only_Z4_terminates, Z4_terminates."
+  },
+  {
+   "line": 239,
+   "theorem": "no_finite_ccr",
+   "file": "src/process/ProcessCanonicalCommutator.v",
+   "claim": "[^5]: Соответствующее утверждение для произвольной конечной размерности — `no_finite_ccr`; в синтезе используется его $2\\times2$-представитель.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessCanonicalCommutator.v:125): Theorem no_finite_ccr : forall (A B : nat -> nat -> Q) (c : Q) (N : nat), (1 <= N)%nat -> (forall i j, (i < N)%nat -> (j < N)%nat -> mat_sub (mat_mul A B N) (mat_mul B A N) i j == mat_scal c mat_id i j) -> c == 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 240,
+   "theorem": "spectral_dichotomy",
+   "file": "src/physics/SpectralDichotomy.v",
+   "claim": "[^6]: `spectral_dichotomy`: в рамках принятой в проекте *процессной* гипотезы континуума, не произвольная ZFC-теорема",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SpectralDichotomy.v:106): Theorem spectral_dichotomy : forall (A : QObservable dim) (lambda : Q), is_closed (eigenspace A lambda) -> is_enumerable (eigenspace A lambda) \\/ has_perfect_subset (eigenspace A lambda). По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}."
+  },
+  {
+   "line": 240,
+   "theorem": null,
+   "claim": "[^6]: `spectral_dichotomy`: в рамках принятой в проекте *процессной* гипотезы континуума, не произвольная ZFC-теорема о всех спектрах; в текущей формализации наследует $L3$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 242,
+   "theorem": "no_rational_sqrt3",
+   "file": "src/analysis/Sqrt3Irrational.v",
+   "claim": "[^8]: `no_rational_sqrt3`, доказано бесконечным спуском через простоту тройки.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Sqrt3Irrational.v:152): Theorem no_rational_sqrt3 : forall r : Q, ~ (r * r == 3). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 243,
+   "theorem": "no_rational_sqrt5",
+   "file": "src/analysis/Sqrt5Irrational.v",
+   "claim": "5 вынуждает $x^2+x-1=0$, откуда $x=(-1\\pm\\sqrt5)/2$; рациональный корень исключён через `no_rational_sqrt5`. Это кристаллографическое ограничение над ℚ.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Sqrt5Irrational.v:146): Theorem no_rational_sqrt5 : forall r : Q, ~ (r * r == 5). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 245,
+   "theorem": null,
+   "claim": "[^11]: Файл-синтез, связывающий представителей всех конструктивных областей в одно утверждение, проверяется как «закрытый под глобальным контекстом» — то есть без аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: имени в сноске нет: finitization_principle."
+  },
+  {
+   "line": 246,
+   "theorem": null,
+   "claim": "[^12]: Это прямо проверено на процессной формализации Гизиновых чисел, раскрывающих цифры во времени: процесс $\\sqrt2$ имеет точную ненулевую погрешность на каждой ступени и не достигает рационального терминуса — всё без аксиом. «Индетерминизм как незавершаемость» конструктивен.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: имени в сноске нет: gisin_never_exact, gisin_indeterminism."
+  }
+ ]
+}

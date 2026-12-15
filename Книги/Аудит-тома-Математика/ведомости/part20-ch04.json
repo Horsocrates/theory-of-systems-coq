@@ -1,0 +1,171 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/04 Построить или назвать.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 8,
+   "theorem": null,
+   "claim": "конструктивности; вторая уточнила дальнюю сторону как неограниченный процесс, а не обрезание; третья сжала",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П4. 15.12.2026, первая вычитка: «совпадение с границей конструктивности» — см. Главу 1; «одним вентилем» — см. Главу 3."
+  },
+  {
+   "line": 44,
+   "theorem": null,
+   "claim": "конструкция *консервативна* — в соответствующем метатеоретическом смысле, для стандартных утверждений",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: теорема Нельсона — над ZFC; об устранении выбора говорит Хрбачек и Кац, над ZF (слово 358-а)."
+  },
+  {
+   "line": 70,
+   "theorem": null,
+   "claim": "- вычисление — финитизация; остановка — role-limit (Часть о вычислениях)[^7];",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П18. 15.12.2026, первая вычитка: номер Части не назван: XV."
+  },
+  {
+   "line": 89,
+   "theorem": null,
+   "claim": "*заявляет*: шар режется на конечно много кусков и собирается движениями в *два* шара. Если бы",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: удвоение одной орбиты дано без выбора, мера не формируется, выбор входит при переходе ко всему шару (19.6)."
+  },
+  {
+   "line": 94,
+   "theorem": null,
+   "claim": "растворение — на уровне референта.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: слово расходится с каноном тома: «не формируется»."
+  },
+  {
+   "line": 117,
+   "theorem": null,
+   "claim": "как система: «куски» (Elements) объявляются меросохраняющими (Roles), но Element-сохранение это запрещает",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 131,
+   "theorem": "illusory_constructions_summary",
+   "file": "src/nonstandard/IllusoryConstructions.v",
+   "claim": "[^2]: Трёхзначный вердикт — функция на перечислении конструкций (`illusory_constructions_summary`, 8 Qed): иллюзорное $\\Rightarrow$ нужен выбор, нет свидетеля, не леса; Element",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:172): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\\ has_element_witness c = false /\\ is_conservative_scaffold c = false) /\\ (forall c, verdict c = ElementCore -> needs_AC c = false /\\ has_element_witness c = true) /\\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": null,
+   "claim": "[^2]: Трёхзначный вердикт — функция на перечислении конструкций (`illusory_constructions_summary`, 8 Qed): иллюзорное $\\Rightarrow$ нужен выбор, нет свидетеля, не леса; Element-ядро $\\Rightarrow$ 0 выбора, есть свидетель; role-limit $\\Rightarrow$ консервативные леса. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П16. 15.12.2026, первая вычитка: статусы — таблица, записанная рукой; счёт Qed: 8 вместо 7."
+  },
+  {
+   "line": 132,
+   "theorem": "zfc_axiom_ledger",
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "claim": "[^3]: `zfc_axiom_ledger` (в `ZFCAxiomLedger`, 9 Qed): в таблице реестра значение role-limit стоит у степенного множес",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:169): Theorem zfc_axiom_ledger : (forall n, length (bitvectors n) = 2 ^ n) /\\ (forall a, tos_verdict a = RoleLimit <-> a = Powerset) /\\ (forall a, a <> Powerset -> tos_verdict a <> RoleLimit) /\\ tos_verdict Infinity = ReplacedBy P4 /\\ tos_verdict Choice = ReplacedBy L5 /\\ tos_verdict Foundation = Replaced По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "only_powerset_is_role_limit",
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "claim": "ed): в таблице реестра значение role-limit стоит у степенного множества и только у него (`only_powerset_is_role_limit`); выбор записан как заменённый законом L5. Реестр — таблица, записанная рукой: пр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:132): Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "no_rational_sqrt2",
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "claim": "[^4]: $\\sqrt2$ не достигает рационального значения — `no_rational_sqrt2` (`analysis/Sqrt2Irrational`). Это доказательство *незавершаемости*, конструктивное; Element",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 134,
+   "theorem": "galois_group_four_distinct",
+   "file": "src/algebra/GaloisDegreeQ23.v",
+   "claim": "[^5]: `galois_group_four_distinct` (`algebra/`): $V_4$ как четыре различных автоморфизма; $\\overline{ℚ}$ дана как вос",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\\ (~ Eeq (a_tau r3) r3) /\\ (~ Eeq (a_st r2) r2) /\\ (~ Eeq (a_sig r2) (a_tau r2)) /\\ (~ Eeq (a_sig r3) (a_st r3)) /\\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "RH_forms_equivalent",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "[^6]: `RH_forms_equivalent` (`zeta/RH_Forms`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_f",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "reflect_line_fixed_iff",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "ms_equivalent` (`zeta/RH_Forms`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (`zeta/LineReflecti",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LineReflection.v:121): Theorem reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == (1#2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "reflect_line_isometry",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "orms`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (`zeta/LineReflection`): критическая прямая —",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LineReflection.v:260): Theorem reflect_line_isometry : forall s t, euclidean_dist (reflect_line s) (reflect_line t) == euclidean_dist s t. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 135,
+   "theorem": "reflect_line_not_contraction_euclidean",
+   "file": "src/zeta/LineReflection.v",
+   "claim": "вивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (`zeta/LineReflection`): критическая прямая — неподвижное множество от",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LineReflection.v:289): Theorem reflect_line_not_contraction_euclidean : ~ exists c, c < 1 /\\ forall s t, euclidean_dist (reflect_line s) (reflect_line t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "nonstandard_synthesis",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "[^8]: `nonstandard_synthesis` (`nonstandard/`, 10 Qed): один корень $\\to$ три формы зазора. Машинно проверено, 0 акси",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": null,
+   "claim": "[^8]: `nonstandard_synthesis` (`nonstandard/`, 10 Qed): один корень $\\to$ три формы зазора. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П17. 15.12.2026, первая вычитка: счёт Qed: 10 вместо 11."
+  },
+  {
+   "line": 138,
+   "theorem": "banach_tarski_contradicts_measure",
+   "file": "src/nonstandard/IllusoryConstructions.v",
+   "claim": "[^9]: `banach_tarski_contradicts_measure` (свод `illusory_constructions_summary`): $\\mu=p_1+p_2$, $p_1=\\mu$, $p_2=\\mu",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:152): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

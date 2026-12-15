@@ -1,0 +1,84 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/05 Карта Тома II всё — процесс.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 70,
+   "theorem": null,
+   "claim": "Одиннадцать строк — одиннадцать доменов, одна замена. Левый столбец — завершённый объект, на который классика",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П20. 15.12.2026, первая вычитка: сказано «через весь том», а Частей I, II, VII, VIII, IX, XVII в карте нет."
+  },
+  {
+   "line": 83,
+   "theorem": null,
+   "claim": "доказываем невозможность данного терминуса (предел-роль), либо помечаем вопрос как горизонт — общего",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: «дискретный спектр против континуального» — см. Главу 1; «решателя не утверждаем» — у него есть цена."
+  },
+  {
+   "line": 88,
+   "theorem": null,
+   "claim": "**Один корень.** Дальняя сторона границы — не россыпь патологий, а *одна схема*: неразрешённое",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П19. 15.12.2026, первая вычитка: семя держит четыре запрета; незавершаемость √2 на нём не стоит — у неё другое основание."
+  },
+  {
+   "line": 92,
+   "theorem": null,
+   "claim": "*Том — это три единства, сводящиеся к одному: одна онтология (процесс), одна граница (финитизация",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П19. 15.12.2026, первая вычитка: «финитизация = обратимость» — два независимых вопроса (19.5); сведение трёх единств к одному нигде не доказано."
+  },
+  {
+   "line": 120,
+   "theorem": null,
+   "claim": "**Что даёт разбор.** Он показывает, что разнообразие частей — кажущееся: один ход (объект $\\to$",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П19. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 130,
+   "theorem": "no_rational_sqrt2",
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "claim": "[^2]: Якоря сверяются по соответствующим главам: $\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурны",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "galois_group_four_distinct",
+   "file": "src/algebra/GaloisDegreeQ23.v",
+   "claim": "[^2]: Якоря сверяются по соответствующим главам: $\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурный* якорь, не доказательство R",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\\ (~ Eeq (a_tau r3) r3) /\\ (~ Eeq (a_st r2) r2) /\\ (~ Eeq (a_sig r2) (a_tau r2)) /\\ (~ Eeq (a_sig r3) (a_st r3)) /\\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "RH_forms_equivalent",
+   "file": "src/zeta/RH_Forms.v",
+   "claim": "$\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурный* якорь, не доказательство RH); вычисление — `cs/HaltingRoleLimit`; $\\infty$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "nonstandard_synthesis",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "рный* якорь, не доказательство RH); вычисление — `cs/HaltingRoleLimit`; $\\infty$-малое — `nonstandard_synthesis`; $ℝ$ как процесс Коши, многообразие, функция — файлами своих частей. Предъявленные Elem",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

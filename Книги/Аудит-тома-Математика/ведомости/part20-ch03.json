@@ -1,0 +1,230 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/03 Редукционный атлас.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 20,
+   "theorem": null,
+   "claim": "$\\pm1$. Каждый такой случай доказывался отдельно, своим приёмом; накопилось шестьдесят",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: списка шестидесяти восьми фактов в хранилище нет; доказано для четырёх индексов."
+  },
+  {
+   "line": 27,
+   "theorem": null,
+   "claim": "одна матрица с одним вентилем[^1]. Вентиль этот — одно целое число, и вопрос о",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: вопросов два и они независимы: у сдвига Δ=0, степени не возвращаются; у матрицы порядка шесть Δ=−3."
+  },
+  {
+   "line": 34,
+   "theorem": null,
+   "claim": "связующая петля — «рациональное собственное значение влечёт квадратный",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: доказано в одну сторону, глава пользуется обеими."
+  },
+  {
+   "line": 77,
+   "theorem": null,
+   "claim": "унимодулярного преобразования. Поворот имеет конечный порядок тогда и только тогда,",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: верно для рационального следа: у поворота пятого порядка след иррационален."
+  },
+  {
+   "line": 159,
+   "theorem": null,
+   "claim": "конечно-актуальный Элемент или предел-роль — читается с его матрицы $2\\times2$ *одним* вопросом:",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 170,
+   "theorem": null,
+   "claim": "К этому вентилю и сходятся шестьдесят восемь частных случаев. Нет равностороннего",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 177,
+   "theorem": null,
+   "claim": "*Шестьдесят восемь доменных фактов — пять движков — одна матрица с одним вентилем.*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 218,
+   "theorem": null,
+   "claim": "**Что даёт разбор.** Во-первых, он показывает, что разнообразие шестидесяти восьми",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 221,
+   "theorem": null,
+   "claim": "вопрос «конечно-актуален ли объект?» есть в точности «есть ли у его матрицы $2\\times2$",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 227,
+   "theorem": null,
+   "claim": "всех частных случаев, как один арифметический вентиль: квадратность дискриминанта",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 233,
+   "theorem": "reduction_atlas_synthesis",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "файлов составляют этот атлас: по одному на каждый движок и один синтезирующий. Синтез — `reduction_atlas_synthesis`; ниже мы ссылаемся на отдельные движки по их синтез-теоремам. Все утверждения прове",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:152): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\\ det2 1 1 1 0 = -1 /\\ (tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3) /\\ (de По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 234,
+   "theorem": "eigenvalue_forces_square_disc",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "Закона Исключённого Третьего и без дополнительных свидетельных аксиом. Связующая петля — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:91): Lemma eigenvalue_forces_square_disc : forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 234,
+   "theorem": "char_poly_complete_square",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "ьных аксиом. Связующая петля — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:82): Lemma char_poly_complete_square : forall x t e : Z, 4 * (x * x - t * x + e) = (2 * x - t) * (2 * x - t) - (t * t - 4 * e). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 235,
+   "theorem": "surd_atlas",
+   "file": "src/stdlib/ReductionAtlasSurd.v",
+   "claim": "[^3]: Синтез движка — `surd_atlas`. Один и тот же вопрос «полон ли квадрат?» к разным $D$ объясняет, почему нет равностороннего треуг",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSurd.v:125): Theorem surd_atlas : (forall n m k : Z, (forall j : Z, j * j <> n) -> 0 < k -> m * m <> n * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 2 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 3 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 5 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 8 * (k * По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 236,
+   "theorem": "unimodular_atlas",
+   "file": "src/stdlib/ReductionAtlasUnimodular.v",
+   "claim": "[^4]: Синтез — `unimodular_atlas`. Медианта, касание Форда, низшие члены, площадь Пика — одно тождество о столбцах и один инва",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasUnimodular.v:122): Theorem unimodular_atlas : (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d) /\\ (forall x : Z, (x = 1 \\/ x = -1) <-> x * x = 1) /\\ (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d /\\ det2 (a + c) (b + d) c d = det2 a b c d) /\\ (forall a b u v : Z, u * a + v * b = det2 a b (-  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 237,
+   "theorem": "pell_atlas",
+   "file": "src/stdlib/ReductionAtlasPell.v",
+   "claim": "[^5]: Синтез — `pell_atlas`. Норма есть определитель регулярного представления числа $x+y\\sqrt D$ — что прямо связывает движок",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasPell.v:155): Theorem pell_atlas : (forall D x1 y1 x2 y2 : Z, norm2 D x1 y1 * norm2 D x2 y2 = norm2 D (x1 * x2 + D * y1 * y2) (x1 * y2 + y1 * x2)) /\\ (forall D u v x y : Z, norm2 D u v = 1 -> norm2 D (u * x + D * v * y) (u * y + v * x) = norm2 D x y) /\\ (forall D p q : Z, (forall m : Z, m * m <> D) -> 0 < q -> 1  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 238,
+   "theorem": "niven_trace_atlas",
+   "file": "src/stdlib/ReductionAtlasNiven.v",
+   "claim": "[^6]: Синтез — `niven_trace_atlas`. След есть второй инвариант матрицы $2\\times2$ — родной брат определителя движка II; вместе",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasNiven.v:189): Theorem niven_trace_atlas : (forall m : Z, m * 0 - (-1) * 1 = 1) /\\ (forall m : Z, 3 <= m -> forall k, (1 <= k)%nat -> tr m k <> 2) /\\ (tr 2 1 = 2 /\\ tr (-2) 2 = 2 /\\ tr (-1) 3 = 2 /\\ tr 0 4 = 2 /\\ tr 1 6 = 2) /\\ (forall k, ~ (5 | dseq k)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 239,
+   "theorem": "parity_atlas",
+   "file": "src/stdlib/ReductionAtlasParity.v",
+   "claim": "[^7]: Синтез — `parity_atlas`. На этом характере держится вся элементная сторона построений Уолша; единственный её контакт с п",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasParity.v:159): Theorem parity_atlas : (forall p q, chi (p + q)%nat = chi p * chi q) /\\ (forall p, chi p * chi p = 1) /\\ (w1 0 0 * w1 0 0 + w1 0 1 * w1 0 1 = 2 /\\ w1 1 0 * w1 1 0 + w1 1 1 * w1 1 1 = 2 /\\ w1 0 0 * w1 1 0 + w1 0 1 * w1 1 1 = 0) /\\ (w1 0 0 * w1 1 1 - w1 0 1 * w1 1 0 = -2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 239,
+   "theorem": null,
+   "claim": "[^7]: Синтез — `parity_atlas`. На этом характере держится вся элементная сторона построений Уолша; единственный её контакт с пределом-ролью — множитель нормировки $\\sqrt2$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: ортогональность при любом числе битов доказана, имени в сноске нет: walsh_orthogonality."
+  },
+  {
+   "line": 240,
+   "theorem": "disc_eq",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "lta)/2$ (целое — при чётностном условии). Тождество дискриминанта $\\Delta=(a-d)^2+4bc$ — `disc_eq`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:72): Lemma disc_eq : forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 240,
+   "theorem": null,
+   "claim": "[^8]: В ядре доказано необходимое направление: целый корень характеристического многочлена влечёт квадратный дискриминант (`eigenvalue_forces_square_disc`). Обратное — «квадратный $\\Delta\\ge0$ $\\Rightarrow$ рациональное собственное значение» — по квадратичной формуле $\\lambda=(t\\pm\\sqrt\\Delta)/2$ (ц",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: обратное доказывается; условие на чётность выполнено само."
+  },
+  {
+   "line": 241,
+   "theorem": "instance_unimodular",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:106): Lemma instance_unimodular : det2 1 1 1 0 = -1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 241,
+   "theorem": "instance_finite_order",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:111): Lemma instance_finite_order : tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 241,
+   "theorem": "instance_pell",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:117): Lemma instance_pell : det2 3 4 2 3 = 1 /\\ disc 3 4 2 3 = 32. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 241,
+   "theorem": "instance_hadamard",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:122): Lemma instance_hadamard : det2 1 1 1 (-1) = -2 /\\ disc 1 1 1 (-1) = 8. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 241,
+   "theorem": "no_square_8",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": ", `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:128): Lemma no_square_8 : forall m : Z, m * m <> 8. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}
