@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-15T10:08:15.435Z",
+ "generated": "2026-12-15T10:36:24.640Z",
  "directions": [
   {
    "id": "F1",
@@ -60,8 +60,8 @@
    "acceptor": "Fable",
    "order": 1,
    "state": "идёт",
-   "now": "В примере до акта исключения появился новый спонсор с тем же требованием. Статус Основания сменился с «есть основание исключить» на «есть основание оставить». Статус правила сохранился.",
-   "next": "Различить сохранение действующего правила и действие организатора по рассмотрению вопроса. Уточнить, что считать решением оставить правило.",
+   "now": "Автор подтвердил, что решение оставить правило — самостоятельное действие организатора. В обоих случаях правило продолжает действовать с момента первоначального включения. По неизменности регламента нельзя установить факт решения.",
+   "next": "Уточнить, даёт ли решение оставить правило ещё одно достаточное основание для его дальнейшего действия наряду с первоначальным актом включения.",
    "waiting": "",
    "updated": "2026-12-15",
    "by": "Codex",
@@ -403,6 +403,11 @@
      "date": "2026-12-15",
      "quote": "Да, произошло снова изменение статуса Основания - из есть основание исключить, на есть основание оставить.",
      "about": "Пересказ контекста. Новый спонсор потребовал то же интервью до исключения правила. Для организатора возникло положительное основание оставить правило. Повторное включение не требуется."
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "Да",
+     "about": "Вопрос Codex к этому ответу — «Является ли решение «оставить правило» самостоятельным действием первого организатора, тогда как у второго мы наблюдаем лишь сохранение результата первоначального действия?» Пересказ контекста. Первый организатор рассмотрел новые обстоятельства и решил оставить правило об интервью. Второй не знал о переменах. Правило продолжило действовать у обоих."
     }
    ],
    "claims": [],
@@ -1057,9 +1062,9 @@
    "title": "Приёмка и main (Fable)",
    "journal": "`Книги/Аудит-foundation/02 Журнал шагов.md`",
    "state": "идёт",
-   "now": "Принятое за 15 декабря — в main; кабинет Carbon принят",
-   "next": "карточки F1 от Codex; чтение TheoryOfSystems_Core_ERR.v (302-а)",
-   "waiting": "ответ автора на вопрос 328",
+   "now": "Чтение ядра: TheoryOfSystems_Core_ERR.v (302-а)",
+   "next": "приёмка карточек F1 от Codex",
+   "waiting": "",
    "updated": "2026-12-15",
    "percent": null
   },
@@ -1068,9 +1073,9 @@
    "title": "Сайт: «Математика» и база /db/",
    "journal": "`site/math/README.md`",
    "state": "ждёт автора",
-   "now": "15.12: страницы тем собраны по новым главам 14.4–14.7 (5516b7ed) и II.5 (4f912eda, numbers/natural-numbers RU и EN; заголовок § 5.2 «Закон L4: основание назначения»); проверка ссылок с якорями без ошибок; оценки карточек 811 и 813 на /db/ обновлены; исходники и Qed на /db/ — по main f7717ee",
+   "now": "15.12: база /db/ собрана по main b8333ff2 — Roles.v 40 Qed и 3 Defined, в ProcessGGAdjSynthesis.v теорема level2_round_trips_collapse, категорная часть из 5516b7ed; всего в базе 33 096 Qed; страницы тем — по главам 14.4–14.7 (5516b7ed) и II.5 (4f912eda); проверка ссылок с якорями без ошибок, сборки RU и EN чистые",
    "next": "после каждой правки аудита или Codex в главах тома и в базе — пересборка тем /math/ и базы /db/, перенос в копию хранилища",
-   "waiting": "слово автора о коммите моих файлов (страницы /math/, taxonomy.yaml, инструменты, витрина; вопрос 40 — «Не сейчас»); обновление main — тогда на /db/ придут Roles.v (40 Qed) и новые имена теорем ProcessGGAdjSynthesis.v",
+   "waiting": "слово автора о коммите моих файлов (страницы /math/, taxonomy.yaml, инструменты, витрина; вопрос 40 — «Не сейчас»)",
    "updated": "2026-12-15",
    "percent": null
   },
@@ -1398,8 +1403,8 @@
    "advice": "А",
    "place": "src/stdlib/complexity/LandscapeZones.v, SolutionClustering.v, ClusteringSynthesis.v",
    "file": "Книги/Аудит-foundation/правки/вопрос-328-стек.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "а"
   }
  ],
  "packages": [
@@ -1504,17 +1509,22 @@
   "cards_accepted": 23,
   "cards_draft": 0,
   "chapters": 120,
-  "questions_open": 1,
+  "questions_open": 0,
   "packages_waiting": 0,
   "mail_waiting": 0
  },
  "git": {
   "branch": "log2-process-and-catalog",
-  "head": "ea96ae91",
-  "main": "f5594533",
+  "head": "863a2bf4",
+  "main": "b8333ff2",
   "ahead_of_main": 0,
   "not_pushed": 0,
   "last_commits": [
+   {
+    "hash": "863a2bf4",
+    "date": "2026-12-15",
+    "subject": "audit-common: the author's cabinet (C1-01, Carbon) is accepted -- one page with questions, handovers, directions and decisions"
+   },
    {
     "hash": "ea96ae91",
     "date": "2026-12-15",
@@ -1569,16 +1579,11 @@
     "hash": "23d3fbce",
     "date": "2026-12-15",
     "subject": "audit-common: one plan of the audit for all chats -- directions with computed status, rules of exchange, the task for the author's cabinet (author's word of 2026-12-15)"
-   },
-   {
-    "hash": "20b78a7e",
-    "date": "2026-12-15",
-    "subject": "audit of the tome, Part XIV: Carbon's second pass, step 1 -- author's word \"all A\" (311-a ... 314-a): four new files of src/category, a strengthening, footnotes; a database card for ReasoningConstitution.v"
    }
   ],
   "uncommitted": {
    "не определено": {
-    "modified": 6,
+    "modified": 10,
     "untracked": 2
    },
    "чат /math/": {
@@ -1598,22 +1603,18 @@
     "untracked": 0
    },
    "Fable": {
-    "modified": 11,
-    "untracked": 2
+    "modified": 7,
+    "untracked": 0
+   },
+   "прочие черновики в Книги/": {
+    "modified": 4,
+    "untracked": 74
    },
    "чат «Корпус»": {
     "modified": 2,
     "untracked": 7
    },
-   "прочие черновики в Книги/": {
-    "modified": 2,
-    "untracked": 74
-   },
    "AoR-soft": {
-    "modified": 0,
-    "untracked": 1
-   },
-   "Carbon (C1)": {
     "modified": 0,
     "untracked": 1
    },

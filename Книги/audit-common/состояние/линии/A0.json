@@ -3,9 +3,9 @@
   "state": "идёт",
   "updated": "2026-12-15",
   "by": "Fable",
-  "now": "Принятое за 15 декабря — в main; кабинет Carbon принят",
-  "next": "карточки F1 от Codex; чтение TheoryOfSystems_Core_ERR.v (302-а)",
-  "waiting": "ответ автора на вопрос 328",
+  "now": "Чтение ядра: TheoryOfSystems_Core_ERR.v (302-а)",
+  "next": "приёмка карточек F1 от Codex",
+  "waiting": "",
   "percent": null,
   "questions": [
     {
@@ -194,8 +194,8 @@
       "advice": "А",
       "place": "src/stdlib/complexity/LandscapeZones.v, SolutionClustering.v, ClusteringSynthesis.v",
       "file": "Книги/Аудит-foundation/правки/вопрос-328-стек.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     }
   ]
 }

@@ -68,7 +68,11 @@ Proof. vm_compute. lia. Qed.
 (** Volume fraction: ball_volume / 2^n shows how much of space is covered *)
 Lemma volume_fraction_small :
   (ball_volume 16 < Nat.pow 2 16)%nat.
-Proof. vm_compute. lia. Qed.
+Proof.
+  rewrite volume_n16. apply Nat.lt_le_trans with (Nat.pow 2 8).
+  - vm_compute. lia.
+  - apply Nat.pow_le_mono_r; lia.
+Qed.
 
 (** Hamming distance is symmetric (concrete example) *)
 Lemma hamming_sym_example :
