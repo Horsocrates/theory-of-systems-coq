@@ -1,0 +1,131 @@
+{
+ "batch": "audit-part-18",
+ "chapter": "18 Процессная иерархия/05 Синтез иерархия есть процесс.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 22,
+   "theorem": null,
+   "claim": "процесса[^1]. Это не совпадение обозначений: обе структуры порождаются *одним*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: обе теоремы об индексе — равенства по определению одной константы ω; ни башни, ни игр они не читают."
+  },
+  {
+   "line": 41,
+   "theorem": null,
+   "claim": "И та же доза всеведения — LPO — есть $\\Sigma^0_1$-«край» метода вполне-квазиупорядоченности над разрешимым (Глава 4): там, где разрешимость продолжений",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П16. 15.12.2026, первая вычитка: формулы, связывающей LPO с методом вполне-упорядоченности, в хранилище не было."
+  },
+  {
+   "line": 59,
+   "theorem": null,
+   "claim": "Неконструктивность же входит *не сплошь*, а в точно названных рунгах — и это всегда один",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П16. 15.12.2026, первая вычитка: «всегда один рунг LPO» неверно: полная теорема Крускала стоит classic, каскад — LPO_ω."
+  },
+  {
+   "line": 69,
+   "theorem": null,
+   "claim": "построены как процессы. Борелевская башня стоит в статусе *«частично откачено»*; стена Крускала — в статусе *«достигнуто свободно»*: полная теорема доказана ценой L3 (`kruskal_full`, файл `settheory/KruskalTheorem.v`), вне этой части[^4].",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П17. 15.12.2026, первая вычитка: «достигнуто свободно» рядом с «доказана ценой L3» читается как противоречие; статус значит «без завершённой башни»."
+  },
+  {
+   "line": 127,
+   "theorem": null,
+   "claim": "иерархия не содержит саму себя как этаж. Именно это самонесодержание и отделяет",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П17. 15.12.2026, первая вычитка: предложение формулой не подкреплено."
+  },
+  {
+   "line": 142,
+   "theorem": "tower_height_is_limit_process",
+   "file": "src/foundation/ProcessHierarchyCore.v",
+   "claim": "дъёма детерминированности — суть один $\\omega$ как $\\mathrm{OLim}$ нумерующего процесса (`tower_height_is_limit_process`, `determinacy_ascent_height_is_omega`). 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessHierarchyCore.v:83): Theorem tower_height_is_limit_process : omega = OLim level_index. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
+   "theorem": "determinacy_ascent_height_is_omega",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "один $\\omega$ как $\\mathrm{OLim}$ нумерующего процесса (`tower_height_is_limit_process`, `determinacy_ascent_height_is_omega`). 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:89): Theorem determinacy_ascent_height_is_omega : omega = OLim determinacy_rank_index. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 143,
+   "theorem": "level1_equiv_open_determinacy",
+   "file": "src/foundation/ProcessHierarchySynthesis.v",
+   "claim": "[^2]: `level1_equiv_open_determinacy`: разрешимость вопроса этажа 1 башни *равносильна* разрешимости открытой детерми",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:67): Corollary level1_equiv_open_determinacy : decide_level1 <-> (forall gp, eventual_decided gp). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "process_hierarchy_synthesis",
+   "file": "src/foundation/ProcessHierarchySynthesis.v",
+   "claim": "[^3]: Свод `process_hierarchy_synthesis` собирает обе нити (единый $\\omega$-индекс $\\wedge$ повторяющийся рунг LPO $\\wedge",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:99): Theorem process_hierarchy_synthesis : (omega = OLim level_index /\\ omega = OLim determinacy_rank_index) /\\ (forall n : nat, exists m : nat, (n < m)%nat) /\\ ((decide_level1 <-> LPO) /\\ ((forall gp, eventual_decided gp) <-> LPO)) /\\ ((LEM -> decide_level1) /\\ (LEM -> forall gp, eventual_decided gp)) / По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "wqo_nat_le",
+   "file": "src/settheory/KruskalTree.v",
+   "claim": "e$ конструктивность градации) вместе с 0-ax базой (конечная детерминированность $\\wedge$ `wqo_nat_le`) и обновлённым реестром. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalTree.v:255): Lemma wqo_nat_le : is_wqo Nat.le. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "к процессы (Главы 3–4); полная теорема Крускала доказана в `settheory/KruskalTheorem.v` (`kruskal_full`, цена `classic`); полная борелевская детерминированность остаётся consistency-strength горизонто",
+   "page_price": "L3 (classic)",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P."
+  },
+  {
+   "line": 145,
+   "theorem": "walls_upgraded_by_direction",
+   "file": "src/foundation/ProcessHierarchySynthesis.v",
+   "claim": "[^4]: `walls_upgraded_by_direction`: в реестре «бывших стен» борелевская башня стоит в статусе «частично откачено» (`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:82): Theorem walls_upgraded_by_direction : status WMinimalBadSequence = ReachedFreely /\\ status WBorelTower = PartiallyReached. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "PartiallyReached",
+   "external": true,
+   "claim": "[^4]: `walls_upgraded_by_direction`: в реестре «бывших стен» борелевская башня стоит в статусе «частично откачено» (`PartiallyReached`), минимально-плохая последовательность (Крускал) — в статусе «дос",
+   "page_price": "",
+   "verdict": "ok",
+   "assumptions": "не применимо",
+   "note": "Имя статуса в реестре src/foundation/FormerWallsLedger.v (конструктор типа Status), а не теорема."
+  },
+  {
+   "line": 145,
+   "theorem": "ReachedFreely",
+   "external": true,
+   "claim": "[^4]: `walls_upgraded_by_direction`: в реестре «бывших стен» борелевская башня стоит в статусе «частично откачено» (`PartiallyReached`), минимально-плохая последовательность (Крускал) — в статусе «дос",
+   "page_price": "",
+   "verdict": "ok",
+   "assumptions": "не применимо",
+   "note": "Имя статуса в реестре src/foundation/FormerWallsLedger.v (конструктор типа Status), а не теорема."
+  }
+ ]
+}

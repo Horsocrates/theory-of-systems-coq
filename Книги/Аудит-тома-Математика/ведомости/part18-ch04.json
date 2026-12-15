@@ -1,0 +1,118 @@
+{
+ "batch": "audit-part-18",
+ "chapter": "18 Процессная иерархия/04 Вполне-упорядоченность как процесс над разрешимым.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 20,
+   "theorem": null,
+   "claim": "Тезис главы — тот же откат: над *разрешимым* пространством и сама вполне-квазиупорядоченность, и её метод суть *аксиомо-свободные процессы*.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: разрешимость порядка не решает условие шага метода Нэша — Уильямса («начало продолжается до плохой последовательности»)."
+  },
+  {
+   "line": 30,
+   "theorem": null,
+   "claim": "wqo; а выбор минимально-плохой над *разрешимым* порядком есть детерминированный",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 34,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "деревьев (`kruskal_full`, файл `settheory/KruskalTheorem.v`). Она опирается на лемму Хигмана над произвольными wqo-алфави",
+   "page_price": "L3 (classic)",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P."
+  },
+  {
+   "line": 34,
+   "theorem": "higman_rule",
+   "file": "src/settheory/HigmanRule.v",
+   "claim": "ory/KruskalTheorem.v`). Она опирается на лемму Хигмана над произвольными wqo-алфавитами (`higman_rule`) и на общую",
+   "page_price": "L3 (classic)",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HigmanRule.v:68): Lemma wsub_emb : forall x v w, lemb R x v -> wsub v w -> lemb R x w. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P."
+  },
+  {
+   "line": 36,
+   "theorem": null,
+   "claim": "Без аксиом закрыта *разрешимая, ℕ-измеримая подчасть*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: без аксиом доказаны также наборы из d чисел (Диксон) и слова над конечным алфавитом (Хигман); страница их не называет."
+  },
+  {
+   "line": 62,
+   "theorem": null,
+   "claim": "*измеримости в $ℕ$*: если у структуры есть монотонная мера $h$ со значениями",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: в wqo_pullback_nat монотонности нет: используется только отражение порядка, и оно делает сравнимыми любые два элемента, чего страница не говорит."
+  },
+  {
+   "line": 68,
+   "theorem": null,
+   "claim": "Это ровно приём, которым в основаниях получается wqo для деревьев ограниченной",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: числом потомков взяты деревья глубины не больше одного (depth_le1_wqo)."
+  },
+  {
+   "line": 79,
+   "theorem": null,
+   "claim": "Пусть на каждом шаге допустимое продолжение определяется *разрешимым* условием",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: посылка минимального выбора — разрешимость именно этого условия; её цена не измерена."
+  },
+  {
+   "line": 83,
+   "theorem": null,
+   "claim": "допустимый» делает каждый шаг однозначным, цепь *каноничной* и",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: единственность стоит на dc_chain_unique, сноска её не называет; единственность самой минимально-плохой последовательности не доказана."
+  },
+  {
+   "line": 130,
+   "theorem": "wqo_nat_le",
+   "file": "src/settheory/KruskalTree.v",
+   "claim": "[^1]: Файл `WqoProcessDecidable`; машинно проверено, 0 аксиом. Опирается на базовую `wqo_nat_le` (вполне-упорядоченность ℕ) и на аксиомо-свободный зависимый выбор над разрешимым `CountableDepende",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalTree.v:255): Lemma wqo_nat_le : is_wqo Nat.le. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "no_bad_seq_nat",
+   "file": "src/foundation/WqoProcessDecidable.v",
+   "claim": "[^2]: `no_bad_seq_nat`: над ℕ плохой последовательности не существует. Прямое следствие `wqo_nat_le`, доказанной фунд",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoProcessDecidable.v:63): Lemma no_bad_seq_nat : forall f : nat -> nat, ~ bad_seq Nat.le f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "wqo_pullback_nat",
+   "file": "src/foundation/WqoProcessDecidable.v",
+   "claim": "[^3]: `wqo_pullback_nat`: монотонная ℕ-мера, отражающая порядок, влечёт wqo. Хорошая пара — образ пары, найденной спу",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoProcessDecidable.v:76): Theorem wqo_pullback_nat {A : Type} (le : A -> A -> Prop) (h : A -> nat) : (forall a b : A, (h a <= h b)%nat -> le a b) -> is_wqo le. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "minimal_selection_is_process",
+   "file": "src/foundation/WqoProcessDecidable.v",
+   "claim": "[^4]: `minimal_selection_is_process`: над разрешимым тотальным отношением траектория наименьшего-преемника есть цепь,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoProcessDecidable.v:97): Theorem minimal_selection_is_process : forall (R : nat -> nat -> bool) (Htot : forall x, exists y, R x y = true) (x0 : nat), (forall n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true) /\\ (forall x y, R x y = true -> next R Htot x <= y). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

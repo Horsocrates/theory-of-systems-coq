@@ -1,0 +1,93 @@
+{
+ "batch": "audit-part-18",
+ "chapter": "18 Процессная иерархия/03 Детерминированность вверх по иерархии.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 32,
+   "theorem": null,
+   "claim": "*Не доказано здесь (горизонт)*: *полная* стратегическая детерминированность",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: стратегии обоих игроков в открытых играх отнесены к горизонту; для двух ходов на каждом шаге теорема Гейла — Стюарта доказывается, цена — LPO."
+  },
+  {
+   "line": 69,
+   "theorem": null,
+   "claim": "LPO — ведь всякая булева нить есть нить исхода подходящей игры (игры из одних",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: eventual_decided_is_LPO стоит на играх из одного листа; дихотомия по усечениям открытых игр (the_eventual_dichotomy_over_truncations_of_open_games_is_LPO) уже доказана, а страница её не называет."
+  },
+  {
+   "line": 86,
+   "theorem": null,
+   "claim": "Соберём картину. Рунги детерминированности индексируются ординалом-процессом: их",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: determinacy_ascent_height_is_omega — то же равенство по определению под новым именем; игр оно не читает. Рунга для игр каждой длины не было."
+  },
+  {
+   "line": 96,
+   "theorem": null,
+   "claim": "LPO), а выше — открытый путь, а не запертая дверь.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: подъём сведён к двум рунгам."
+  },
+  {
+   "line": 138,
+   "theorem": "finite_depth_decidable",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "[^2]: `finite_depth_decidable`: на конечном дереве принадлежность к выигрышу *разрешима* (Rocq-решение $\\{ \\cdot \\}+\\",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:52): Lemma finite_depth_decidable : forall g : GameTree, {mover_wins g = true} + {mover_wins g = false}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 138,
+   "theorem": null,
+   "claim": "[^2]: `finite_depth_decidable`: на конечном дереве принадлежность к выигрышу *разрешима* (Rocq-решение $\\{ \\cdot \\}+\\{ \\cdot \\}$), не просто «классически определена». Обратная индукция `mover_wins` тотальна. 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: finite_depth_decidable — разбор двух значений булевой величины; что ответ верен, говорит finite_game_strategically_determined (FiniteGameDeterminacy), страница её не называет."
+  },
+  {
+   "line": 139,
+   "theorem": "eventual_decided_is_LPO",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "[^3]: `eventual_decided_is_LPO`: дихотомия «игрок I выигрывает на какой-то ступени $\\vee$ не выигрывает ни на одной»,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:70): Theorem eventual_decided_is_LPO : (forall gp, eventual_decided gp) <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 140,
+   "theorem": "eventual_decided_classical",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "[^4]: `eventual_decided_classical`: Закон Исключённого Третьего влечёт разрешимость дихотомии исхода (через $\\text{LE",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:79): Theorem eventual_decided_classical : LEM -> forall gp, eventual_decided gp. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 141,
+   "theorem": "determinacy_ascent_height_is_omega",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "[^5]: `determinacy_ascent_height_is_omega`: индекс рунга детерминированности есть $\\omega$ как предел процесса. 0 акс",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:89): Theorem determinacy_ascent_height_is_omega : omega = OLim determinacy_rank_index. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
+   "theorem": "determinacy_is_ordinal_process_ascent",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "[^6]: `determinacy_is_ordinal_process_ascent`: конечная детерминированность $\\wedge$ (открытый рунг $=$ LPO) $\\wedge$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:106): Theorem determinacy_is_ordinal_process_ascent : (forall g : GameTree, mover_wins g = true \\/ mover_wins g = false) (* конечный рунг: решён, без оракула *) /\\ ((forall gp, eventual_decided gp) <-> LPO) (* открытый Σ⁰₁-рунг = LPO *) /\\ (LEM -> forall gp, eventual_decided gp) (* классически схлопываетс По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

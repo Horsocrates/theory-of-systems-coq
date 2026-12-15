@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 653; записей с файлом: 7960.**
+**Файлов формализации, названных в проверенных главах: 659; записей с файлом: 8001.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2205 | `src/cs/ComputationBoundary.v` | 4 | 3 | 0 |
 | 99 | `src/cs/ComputationModel.v` | 7 | 2 | 0 |
 | 2200 | `src/cs/ContextFreeLanguages.v` | 9 | 1 | 0 |
-| 100 | `src/cs/CountableDependentChoiceFree.v` | 6 | 2 | 0 |
+| 100 | `src/cs/CountableDependentChoiceFree.v` | 7 | 3 | 0 |
 | 101 | `src/cs/CountableSelectionFree.v` | 7 | 2 | 0 |
 | 102 | `src/cs/DecidableKonig.v` | 2 | 1 | 0 |
 | 103 | `src/cs/DecidableSelection.v` | 4 | 1 | 0 |
@@ -158,6 +158,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 202 | `src/foundation/CountingSideSynthesis.v` | 1 | 1 | 0 |
 | 1963 | `src/foundation/CountingStages.v` | 8 | 1 | 0 |
 | 209 | `src/foundation/DecidableBoundaryQ.v` | 3 | 1 | 0 |
+| 1874 | `src/foundation/DeterminacyAscent.v` | 7 | 2 | 0 |
 | 217 | `src/foundation/DeterminantModB.v` | 1 | 1 | 0 |
 | 227 | `src/foundation/DiscriminantCompleteEigenvalue.v` | 1 | 1 | 0 |
 | 228 | `src/foundation/Distinction.v` | 159 | 13 | 0 |
@@ -184,7 +185,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 251 | `src/foundation/ERRWellFormedness.v` | 14 | 1 | 0 |
 | 1848 | `src/foundation/EulerCharProtectedInteger.v` | 6 | 1 | 0 |
 | 255 | `src/foundation/EulerProcessRoleLimit.v` | 3 | 1 | 0 |
-| 1879 | `src/foundation/FiniteGameDeterminacy.v` | 8 | 1 | 0 |
+| 1879 | `src/foundation/FiniteGameDeterminacy.v` | 10 | 2 | 0 |
 | 1880 | `src/foundation/FiniteWqoPigeonhole.v` | 1 | 1 | 0 |
 | 1849 | `src/foundation/FixedPointTaxonomy.v` | 5 | 1 | 0 |
 | 1881 | `src/foundation/FormerWallsLedger.v` | 5 | 1 | 0 |
@@ -194,6 +195,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2017 | `src/foundation/GroundedOrderedStructure.v` | 1 | 1 | 0 |
 | 277 | `src/foundation/H1AlgebraicDecider.v` | 3 | 3 | 0 |
 | 278 | `src/foundation/H1AlgebraicElement.v` | 3 | 2 | 1 |
+| 1884 | `src/foundation/HierarchyDepthLadder.v` | 4 | 1 | 0 |
 | 290 | `src/foundation/IndivisibleDistinction.v` | 2 | 1 | 0 |
 | 2023 | `src/foundation/KnowledgeDeterminacy.v` | 1 | 1 | 0 |
 | 2045 | `src/foundation/KnowledgeQuestion.v` | 1 | 1 | 0 |
@@ -225,16 +227,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 349 | `src/foundation/P4ProhibitsImpredicative.v` | 17 | 5 | 0 |
 | 350 | `src/foundation/ParadoxDiagnosis.v` | 15 | 1 | 0 |
 | 1934 | `src/foundation/PlacesFromDistinction.v` | 13 | 2 | 0 |
-| 1886 | `src/foundation/PowersetRoleType.v` | 3 | 1 | 0 |
+| 1886 | `src/foundation/PowersetRoleType.v` | 4 | 2 | 0 |
 | 362 | `src/foundation/PrimalityOfOne.v` | 66 | 4 | 0 |
 | 364 | `src/foundation/PrinciplesFromLaws.v` | 27 | 4 | 0 |
 | 2063 | `src/foundation/PrinciplesFromLawsDerived.v` | 22 | 1 | 0 |
 | 365 | `src/foundation/PrinciplesToERR.v` | 9 | 2 | 0 |
+| 1887 | `src/foundation/ProcessHierarchyCore.v` | 6 | 2 | 0 |
+| 1888 | `src/foundation/ProcessHierarchySynthesis.v` | 3 | 1 | 0 |
 | 367 | `src/foundation/ProcessP4Synthesis.v` | 2 | 1 | 0 |
 | 2204 | `src/foundation/RationalSpectrumDecidable.v` | 4 | 2 | 0 |
 | 1889 | `src/foundation/RecordingFromP4.v` | 2 | 1 | 1 |
 | 1890 | `src/foundation/RecordingIsBedrock.v` | 1 | 1 | 0 |
 | 1891 | `src/foundation/RecordingVsDeterminacy.v` | 1 | 1 | 0 |
+| 1856 | `src/foundation/RoleLimitLadder.v` | 4 | 2 | 0 |
 | 1913 | `src/foundation/RoleLimitSpecies.v` | 1 | 1 | 0 |
 | 1933 | `src/foundation/SequentialOrderP4.v` | 17 | 2 | 0 |
 | 381 | `src/foundation/SheafLaplacianQ.v` | 1 | 1 | 0 |
@@ -246,6 +251,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 407 | `src/foundation/TransfiniteInduction.v` | 3 | 1 | 0 |
 | 408 | `src/foundation/TransfiniteInductionLevel.v` | 23 | 6 | 0 |
 | 411 | `src/foundation/UnistochasticFromGraph.v` | 6 | 2 | 0 |
+| 1893 | `src/foundation/WqoProcessDecidable.v` | 4 | 1 | 0 |
 | 1857 | `src/foundation/ZFCAxiomLedger.v` | 7 | 2 | 0 |
 | 1836 | `src/FPSEval.v` | 10 | 2 | 0 |
 | 503 | `src/gauge/SU2Group.v` | 10 | 2 | 0 |
@@ -501,10 +507,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1063 | `src/settheory/FiniteTreeEmbedding.v` | 3 | 1 | 0 |
 | 1932 | `src/settheory/HigmanGeneralAlphabet.v` | 22 | 1 | 0 |
 | 1064 | `src/settheory/HigmanLemma.v` | 13 | 3 | 0 |
-| — | `src/settheory/HigmanRule.v` | 3 | 1 | 0 |
+| — | `src/settheory/HigmanRule.v` | 4 | 2 | 0 |
 | 1065 | `src/settheory/KruskalFull.v` | 5 | 2 | 0 |
-| — | `src/settheory/KruskalTheorem.v` | 16 | 5 | 0 |
-| 1066 | `src/settheory/KruskalTree.v` | 8 | 2 | 0 |
+| — | `src/settheory/KruskalTheorem.v` | 22 | 8 | 0 |
+| 1066 | `src/settheory/KruskalTree.v` | 10 | 4 | 0 |
 | 2145 | `src/settheory/ListModes.v` | 11 | 3 | 0 |
 | — | `src/settheory/MinimalBadRule.v` | 1 | 1 | 0 |
 | — | `src/settheory/RuleSubsequence.v` | 1 | 1 | 0 |
@@ -2776,6 +2782,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 171 | верно | упоминание файла; проверено существование |
+| `CountableDependentChoiceFree` | модуль |  | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 130, 133 | верно | имя модуля; файл существует |
 | `dc_chain_step` (72) | Theorem | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableDependentChoiceFree.v:72: Theorem dc_chain_step : forall R Htot x0 n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true. |
 | `dc_chain_step` (72) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 171 | верно | Формулировка сверена с файлом (CountableDependentChoiceFree.v:72): Theorem dc_chain_step : forall R Htot x0 n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true. По компилятору: замкнуто (Closed under the global context). |
 | `dc_chain_unique` (77) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableDependentChoiceFree.v:77: Lemma dc_chain_unique : forall R Htot x0 (f : nat -> nat), f O = x0 -> (forall n, f (S n) = next R Htot (f n)) -> forall n, f n = dc_chain R Htot x0 n. |
@@ -3635,6 +3642,20 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1874 — `src/foundation/DeterminacyAscent.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `DeterminacyAscent` | модуль |  | XVIII.3 Детерминированность вверх по иерархии, стр. 137 | верно | имя модуля; файл существует |
+| `finite_depth_decidable` (52) | Lemma | Closed under the global context | XVIII.3 Детерминированность вверх по иерархии, стр. 138 | верно | Формулировка сверена с файлом (DeterminacyAscent.v:52): Lemma finite_depth_decidable : forall g : GameTree, {mover_wins g = true} + {mover_wins g = false}. По компилятору: замкнуто (Closed under the global context). |
+| `eventual_decided_is_LPO` (70) | Theorem | Closed under the global context | XVIII.3 Детерминированность вверх по иерархии, стр. 139 | верно | Формулировка сверена с файлом (DeterminacyAscent.v:70): Theorem eventual_decided_is_LPO : (forall gp, eventual_decided gp) <-> LPO. По компилятору: замкнуто (Closed under the global context). |
+| `eventual_decided_classical` (79) | Theorem | Closed under the global context | XVIII.3 Детерминированность вверх по иерархии, стр. 140 | верно | Формулировка сверена с файлом (DeterminacyAscent.v:79): Theorem eventual_decided_classical : LEM -> forall gp, eventual_decided gp. По компилятору: замкнуто (Closed under the global context). |
+| `determinacy_ascent_height_is_omega` (89) | Theorem | Closed under the global context | XVIII.3 Детерминированность вверх по иерархии, стр. 141 | верно | Формулировка сверена с файлом (DeterminacyAscent.v:89): Theorem determinacy_ascent_height_is_omega : omega = OLim determinacy_rank_index. По компилятору: замкнуто (Closed under the global context). |
+| `determinacy_ascent_height_is_omega` (89) | Theorem | Closed under the global context | XVIII.5 Синтез иерархия есть процесс, стр. 142 | верно | Формулировка сверена с файлом (DeterminacyAscent.v:89): Theorem determinacy_ascent_height_is_omega : omega = OLim determinacy_rank_index. По компилятору: замкнуто (Closed under the global context). |
+| `determinacy_is_ordinal_process_ascent` (106) | Theorem | Closed under the global context | XVIII.3 Детерминированность вверх по иерархии, стр. 142 | верно | Формулировка сверена с файлом (DeterminacyAscent.v:106): Theorem determinacy_is_ordinal_process_ascent : (forall g : GameTree, mover_wins g = true \/ mover_wins g = false) (* конечный рунг: решён, без оракула *) /\ ((forall gp, eventual_decided gp) <-> LPO) (* открытый Σ⁰₁-рунг = LPO *) /\ (LEM -> forall gp, eventual_decided gp) (* классически схлопываетс По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #217 — `src/foundation/DeterminantModB.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4168,7 +4189,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | упоминание файла; проверено существование |
+| `FiniteGameDeterminacy` | модуль |  | XVIII.3 Детерминированность вверх по иерархии, стр. 137 | верно | имя модуля; файл существует |
 | `mover_wins` (28) | Fixpoint | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 178 | верно | упоминание имени (Fixpoint); проверено существование |
+| `mover_wins` (28) | Fixpoint | Closed under the global context | XVIII.3 Детерминированность вверх по иерархии, стр. 138 | верно | упоминание имени (Fixpoint); проверено существование |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | finite_game_strategically_determined — Closed under the global context (шаг 7). |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась; слова теперь опираются на теорему, связывающую обратную индукцию с выигрышем. finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. Прежняя finite_game_determined утверждала лишь, что булево значение равно true или false. |
 | `finite_game_strategically_determined` (138) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 175, 178 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): страница не менялась. finite_game_strategically_determined : forall g, (Win g \/ Lose g) /\ ~ (Win g /\ Lose g) /\ (mover_wins g = true <-> Win g) /\ (mover_wins g = false <-> Lose g). Closed under the global context. zermelo_determinacy (settheory/ZermeloDeterminacy.v) : forall W K, determined W K — стратегия есть у одного из двух игроков; Axioms: BorelDeterminacy.classic, ToS_Axioms.L4_witness. [06.12.2026, 109-а: соседние слова страницы изменены; цитата обновлена, утверждение о детерминированности прежнее.] |
@@ -4274,6 +4297,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 167 | верно | упоминание файла; проверено существование |
 | `rational_root_criterion` (137) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | не проверено | теорема без ручной сверки формулировки |
+
+---
+
+## #1884 — `src/foundation/HierarchyDepthLadder.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `HierarchyDepthLadder` | модуль |  | XVIII.2 Глубина = рунг всеведения, стр. 172 | верно | имя модуля; файл существует |
+| `level0_decidable` (38) | Lemma | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 174 | верно | Формулировка сверена с файлом (HierarchyDepthLadder.v:38): Lemma level0_decidable : forall x y : Level 0, {x = y} + {x <> y}. По компилятору: замкнуто (Closed under the global context). |
+| `level1_decision_is_LPO` (46) | Lemma | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 175 | верно | Формулировка сверена с файлом (HierarchyDepthLadder.v:46): Lemma level1_decision_is_LPO : decide_level1 <-> LPO. По компилятору: замкнуто (Closed under the global context). |
+| `lem_decides_level1` (50) | Lemma | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 178 | верно | Формулировка сверена с файлом (HierarchyDepthLadder.v:50): Lemma lem_decides_level1 : LEM -> decide_level1. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -4936,6 +4970,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 178 | верно | Цена верна: все леммы PowersetRoleType.v (3), FiniteGameDeterminacy.v (2), FiniteWqoPigeonhole.v (1), FormerWallsLedger.v (4) — Closed. |
 | `powerset_card` (34) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 178 | верно | PowersetRoleType.v:34: forall l, length (powerset l) = 2 ^ length l — Closed. |
 | `cantor_bool_seq` (45) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 178 | верно | PowersetRoleType.v:45: forall f : nat -> (nat -> bool), exists g, forall n, g <> f n — Closed. |
+| `cantor_bool_seq` (45) | Theorem | Closed under the global context | XVIII.1 Восходящая башня роль-типов, стр. 197 | верно | Формулировка сверена с файлом (PowersetRoleType.v:45): Theorem cantor_bool_seq : forall f : nat -> (nat -> bool), exists g : nat -> bool, forall n, g <> f n. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -5091,6 +5126,29 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1887 — `src/foundation/ProcessHierarchyCore.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ProcessHierarchyCore` | модуль |  | XVIII.1 Восходящая башня роль-типов, стр. 195 | верно | имя модуля; файл существует |
+| `cantor_level` (56) | Theorem | Closed under the global context | XVIII.1 Восходящая башня роль-типов, стр. 197 | верно | Формулировка сверена с файлом (ProcessHierarchyCore.v:56): Theorem cantor_level : forall (n : nat) (f : Level n -> Level (S n)), exists g : Level (S n), forall x : Level n, g <> f x. По компилятору: замкнуто (Closed under the global context). |
+| `no_maximal_level` (66) | Theorem | Closed under the global context | XVIII.1 Восходящая башня роль-типов, стр. 198 | верно | Формулировка сверена с файлом (ProcessHierarchyCore.v:66): Theorem no_maximal_level : forall n : nat, exists m : nat, (n < m)%nat /\ (forall f : Level n -> Level m, exists g : Level m, forall x : Level n, g <> f x). По компилятору: замкнуто (Closed under the global context). |
+| `tower_height_is_limit_process` (83) | Theorem | Closed under the global context | XVIII.1 Восходящая башня роль-типов, стр. 199 | верно | Формулировка сверена с файлом (ProcessHierarchyCore.v:83): Theorem tower_height_is_limit_process : omega = OLim level_index. По компилятору: замкнуто (Closed under the global context). |
+| `tower_height_is_limit_process` (83) | Theorem | Closed under the global context | XVIII.5 Синтез иерархия есть процесс, стр. 142 | верно | Формулировка сверена с файлом (ProcessHierarchyCore.v:83): Theorem tower_height_is_limit_process : omega = OLim level_index. По компилятору: замкнуто (Closed under the global context). |
+| `tower_height_unbounded` (94) | Theorem | Closed under the global context | XVIII.1 Восходящая башня роль-типов, стр. 200 | верно | Формулировка сверена с файлом (ProcessHierarchyCore.v:94): Theorem tower_height_unbounded : forall B : nat, exists n : nat, (tower_height_flow n > B)%nat. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1888 — `src/foundation/ProcessHierarchySynthesis.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `level1_equiv_open_determinacy` (67) | Corollary | Closed under the global context | XVIII.5 Синтез иерархия есть процесс, стр. 143 | верно | Формулировка сверена с файлом (ProcessHierarchySynthesis.v:67): Corollary level1_equiv_open_determinacy : decide_level1 <-> (forall gp, eventual_decided gp). По компилятору: замкнуто (Closed under the global context). |
+| `walls_upgraded_by_direction` (82) | Theorem | Closed under the global context | XVIII.5 Синтез иерархия есть процесс, стр. 145 | верно | Формулировка сверена с файлом (ProcessHierarchySynthesis.v:82): Theorem walls_upgraded_by_direction : status WMinimalBadSequence = ReachedFreely /\ status WBorelTower = PartiallyReached. По компилятору: замкнуто (Closed under the global context). |
+| `process_hierarchy_synthesis` (99) | Theorem | Closed under the global context | XVIII.5 Синтез иерархия есть процесс, стр. 144 | верно | Формулировка сверена с файлом (ProcessHierarchySynthesis.v:99): Theorem process_hierarchy_synthesis : (omega = OLim level_index /\ omega = OLim determinacy_rank_index) /\ (forall n : nat, exists m : nat, (n < m)%nat) /\ ((decide_level1 <-> LPO) /\ ((forall gp, eventual_decided gp) <-> LPO)) /\ ((LEM -> decide_level1) /\ (LEM -> forall gp, eventual_decided gp)) / По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #367 — `src/foundation/ProcessP4Synthesis.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -5133,6 +5191,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1856 — `src/foundation/RoleLimitLadder.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `RoleLimitLadder` | модуль |  | XVIII.2 Глубина = рунг всеведения, стр. 172 | верно | имя модуля; файл существует |
+| `RoleLimitLadder` | модуль |  | XVIII.3 Детерминированность вверх по иерархии, стр. 137 | верно | имя модуля; файл существует |
+| `lpo_omega_lpo` (165) | Lemma | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 177 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:165): Lemma lpo_omega_lpo : LPO_omega -> LPO. По компилятору: замкнуто (Closed under the global context). |
+| `role_limit_ladder` (211) | Theorem | Closed under the global context | XVIII.2 Глубина = рунг всеведения, стр. 176 | верно | Формулировка сверена с файлом (RoleLimitLadder.v:211): Theorem role_limit_ladder : (LPO_omega -> LPO) /\ (LPO -> WLPO) /\ (WLPO -> LLPO) /\ (LPO -> MP) /\ (LEM -> LPO) /\ (LEM -> LPO_omega). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -5306,6 +5375,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `gamma_of` (31) | Definition | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1945 | верно | `Definition gamma_of (U : Mat) (i j : nat) : Q := U i j * U i j` (:31). |
 | `Gamma2_unistochastic` (160) | Lemma | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1945 | верно | `Gamma2_unistochastic : is_unistochastic Gamma2 2` (:160; U2 = [[3/5, −4/5], [4/5, 3/5]]) и `Gamma3_unistochastic : is_unistochastic Gamma3 3` (:234). Closed under the global context. |
 | `unistochastic_implies_DS` (312) | Theorem | Closed under the global context | I.6 Аксиоматический минимум и механизм статуса, стр. 1945 | верно | `unistochastic_implies_DS : forall (Gamma : Mat) (N : nat), is_unistochastic Gamma N -> is_doubly_stochastic Gamma N` (:312). `is_unistochastic` (:100): есть рациональная U с U·Uᵀ = I и Uᵀ·U = I на первых N индексах и Gamma = поэлементный квадрат U; `is_doubly_stochastic` (:94): суммы первых N элементов каждой строки и каждого столбца равны 1 (неотрицательность в определение не входит; для унистохастической матрицы она верна — пробный файл: `unistochastic_nonneg`). Closed under the global context. |
+
+---
+
+## #1893 — `src/foundation/WqoProcessDecidable.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `WqoProcessDecidable` | модуль |  | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 130 | верно | имя модуля; файл существует |
+| `no_bad_seq_nat` (63) | Lemma | Closed under the global context | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 131 | верно | Формулировка сверена с файлом (WqoProcessDecidable.v:63): Lemma no_bad_seq_nat : forall f : nat -> nat, ~ bad_seq Nat.le f. По компилятору: замкнуто (Closed under the global context). |
+| `wqo_pullback_nat` (76) | Theorem | Closed under the global context | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 132 | верно | Формулировка сверена с файлом (WqoProcessDecidable.v:76): Theorem wqo_pullback_nat {A : Type} (le : A -> A -> Prop) (h : A -> nat) : (forall a b : A, (h a <= h b)%nat -> le a b) -> is_wqo le. По компилятору: замкнуто (Closed under the global context). |
+| `minimal_selection_is_process` (97) | Theorem | Closed under the global context | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 133 | верно | Формулировка сверена с файлом (WqoProcessDecidable.v:97): Theorem minimal_selection_is_process : forall (R : nat -> nat -> bool) (Htot : forall x, exists y, R x y = true) (x0 : nat), (forall n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true) /\ (forall x y, R x y = true -> next R Htot x <= y). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -10777,6 +10857,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `HigmanRule` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | имя модуля; файл существует |
 | _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
 | `higman_rule` (75) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 56 | верно | Сверено 06.12.2026 (106-а). settheory/HigmanRule.v: Theorem higman_rule : rwqo (Forall Dom) (lemb R) при вложении code алфавита в nat, транзитивном R и rwqo Dom R. Print Assumptions: Classical_Prop.classic. Фраза страницы написана при этой сверке. |
+| `higman_rule` (75) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 34 | верно | Формулировка сверена с файлом (HigmanRule.v:68): Lemma wsub_emb : forall x v w, lemb R x v -> wsub v w -> lemb R x w. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P. |
 
 ---
 
@@ -10799,6 +10880,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | I.3 Вывод законов логики из Distinction, стр. 1083 | верно | упоминание файла; проверено существование |
 | `KruskalTheorem` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 56 | верно | имя модуля; файл существует |
 | _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173, 178 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVIII.1 Восходящая башня роль-типов, стр. 53 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 34 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVIII.5 Синтез иерархия есть процесс, стр. 69, 145 | верно | упоминание файла; проверено существование |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | I.3 Вывод законов логики из Distinction, стр. 1083 | верно | Сверено 06.12.2026 (103-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Сохранение на каждом шаге (forall k, tree_embed (D k) (D (S k))) остаётся посылкой — foundation/L5_as_Theorem.v, пункт (a) шапки. Фраза страницы написана при этой сверке. |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 163 | верно | Сверено 06.12.2026 (112-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Закреплённый порядок — вложение tree_code : FTree -> nat (settheory/TreeEmbedOrder.v, tree_code_inj, Closed); наименьшая плохая история — min_bad (settheory/MinimalBadRule.v): правило вида nat -> A -> Prop, заданное над конечными началами (Start, run). Фраза страницы написана при этой сверке. |
@@ -10810,6 +10894,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (109-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Число Qed по файлам: KruskalTheorem.v 9, MinimalBadRule.v 24, WordFixedOrder.v 10, TreeEmbedOrder.v 13, RuleSubsequence.v 13, HigmanRule.v 5. В KruskalTheorem.v одно утверждение (kruskal_monotone_subseq, восходящая под-история функцией) стоит на classic и L4_witness; сама kruskal_full — на classic. |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 32, 39, 56, 85, 173, 178 | верно | Сверено 06.12.2026 (111-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVIII.1 Восходящая башня роль-типов, стр. 53 | верно | Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 34, 121 | верно | Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P. |
+| `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVIII.5 Синтез иерархия есть процесс, стр. 69, 145 | верно | Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P. |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | Формализация, стр. 96 | верно | Строка добавлена 07.12.2026 (аудит foundation, шаг 5, слово автора 117-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. Фраза строки написана при этой сверке по утверждению теоремы. |
 | `kruskal_full` (146) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | math/index, стр. 54 | верно | Добавлено 07.12.2026 (аудит foundation, шаг 5, слово автора 118-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed: forall f : nat -> FTree, exists i j, i < j /\ tree_embed (f i) (f j)). Print Assumptions: Classical_Prop.classic. |
 
@@ -10820,6 +10907,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | упоминание файла; проверено существование |
+| `wqo_nat_le` (255) | Lemma | Closed under the global context | XVIII.4 Вполне-упорядоченность как процесс над разрешимым, стр. 130, 131, 132 | верно | Формулировка сверена с файлом (KruskalTree.v:255): Lemma wqo_nat_le : is_wqo Nat.le. По компилятору: замкнуто (Closed under the global context). |
+| `wqo_nat_le` (255) | Lemma | Closed under the global context | XVIII.5 Синтез иерархия есть процесс, стр. 144 | верно | Формулировка сверена с файлом (KruskalTree.v:255): Lemma wqo_nat_le : is_wqo Nat.le. По компилятору: замкнуто (Closed under the global context). |
 | `kruskal_chains` (265) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | Семейства цепей и вилок: kruskal_chains, kruskal_forks (KruskalTree.v:265, 276) — is_wqo по любой последовательности цепей (вилок); звёзды: depth1_wqo (KruskalFull.v:129); все Closed. «Растущие последовательности» — growing_wqo, утверждение повторяет свою посылку (см. запись строки 172). Последовательности, где листья чередуются со звёздами, depth1_wqo не покрывает (в пробном файле CheckKruskal.v покрыты, Closed). [06.12.2026, 109-а: фраза страницы дополнена полной теоремой; цитата обновлена. Эта запись — о семействах; полная теорема — отдельной записью той же строки.] |
 | `kruskal_chains` (265) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | исправлено 12.11 (перенесено из яруса classic); `kruskal_forks` (KruskalTree.v:276) — тоже без допущений |
 | `kruskal_chains` (265) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 173 | верно | исправлено 13.11 (Часть X, шаг 7, слово автора): было имя chain_wqo — лемма об одной фиксированной последовательности. kruskal_chains : is_wqo (fun m n => tree_embed (chain m) (chain n)) — любая последовательность цепей. Closed under the global context. |
