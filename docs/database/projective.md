@@ -2,7 +2,7 @@
 
 _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**8 files / 222 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=4 / s1=0 / s0=0
+**8 files / 223 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=4 / s1=0 / s0=0
 
 ---
 
@@ -112,7 +112,7 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Metric projective systems with non-expanding projections, a per-stage and Frechet (weighted-sum) distance proven to be a metric, Cauchy/convergence in the projective sense, the limit element converging downward, projective contractions with a Banach principle and unique fixed point, and Q/QVec towers as instances.
 - **Role.** Core construction of the projective branch; consumed by ConnectionTheorems, QuantumTower. Self-contained (QArith).
-- **Counts.** Qed 38 / Admitted 0 / axioms 0
+- **Counts.** Qed 39 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ метрические проективные системы; стадии с неэкспансивными проекциями. _Roles:_ проективный предел = роль-объект; Fréchet-метрика как роль-расстояние. _Rules:_ proj_dist_partial_triangle; frechet_controls_stage; proj_banach_principle; proj_fixed_unique. _P4:_ каждая стадия конечна (Element); предел — Cauchy-процесс совместимых элементов (role-limit); Банах на самой проективной системе.
 - **Classical counterpart.** The projective (inverse) limit of a metric/Frechet system and the Banach fixed-point principle on it are classical; NEW is the explicit Q construction where the Frechet partial distances are Cauchy, the limit element converges stagewise, and the Banach principle is proven on the projective system itself.

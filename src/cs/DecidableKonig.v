@@ -37,7 +37,8 @@
       (pigeonhole) локализовано в гипотезе konig_step. Без разрешимости — WKL/выбор (role-limit; BW платит classic за то же).
       Продолжение нити «выбор без AC»: first_witness (конечный выбор) ⟹ König-путь. Уровень: `новая теорема` (decidable König) + `синтез`.
 
-    STATUS: 7 Qed, 0 Admitted, 0 axioms  (builds on cs.DecidableSelection)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms  (builds on cs.DecidableSelection)
+    The step (an infinite node has an infinite child) is a hypothesis here; it is proved in cs/KonigLemma.v.
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

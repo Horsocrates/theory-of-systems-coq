@@ -11,8 +11,9 @@
       d that behaves like p_no when dec says "d has P" and like p_yes when dec says "d lacks P".
       By extensionality, P d <-> dec d = false — exactly the diagonal that defeats every decider.
 
-      Contrast (Rice's non-triviality is necessary): a TRIVIAL (always-true) property IS decidable
-      (Element-drawn, decider = const true) — `trivial_property_element_drawn`.
+      Contrast (Rice's non-triviality is necessary): a TRIVIAL property IS decidable: always true
+      (decider = const true, `trivial_property_element_drawn`) or always false
+      (decider = const false, `empty_property_element_drawn`).
 
     Reuses cs/BoundaryDecidability.v (ElementDrawn, RoleLimitDrawn, diagonal_defeats_decider).
     Honest level: classical (Rice 1951); the contribution is reusing the project's own diagonal
@@ -35,7 +36,7 @@
       (RiceDiagonal = рекурсия) — СНИМАЕМАЯ гипотеза, не аксиома.  Честно: классика (1951); вклад —
       переиспользование собственного движка + role-limit-обрамление.
 
-    STATUS: 4 Qed, 0 Admitted, 0 axioms
+    STATUS: 5 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -50,6 +51,16 @@ Proof.
   intros Q Triv Hall. exists (fun _ => true). intro x. split.
   - intro. apply Hall.
   - intro. reflexivity.
+Qed.
+
+(** The other trivial case: a property that no program has. *)
+Lemma empty_property_element_drawn :
+  forall (Q : Type) (Triv : Q -> Prop),
+    (forall x, ~ Triv x) -> ElementDrawn Triv.
+Proof.
+  intros Q Triv Hnone. exists (fun _ => false). intro x. split.
+  - discriminate.
+  - intro H. destruct (Hnone x H).
 Qed.
 
 Section Rice.

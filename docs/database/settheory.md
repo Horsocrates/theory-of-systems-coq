@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**20 files / 308 Qed.** Score distribution: s5=0 / s4=4 / s3=6 / s2=6 / s1=4 / s0=0
+**20 files / 339 Qed.** Score distribution: s5=0 / s4=4 / s3=6 / s2=6 / s1=4 / s0=0
 
 ---
 
@@ -56,7 +56,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Isolated/accumulation points, the CB derivative CB_deriv, its finite and omega iterations, perfect and scattered predicates, the empty set perfect, a concrete finite scattered set (its derivative empties), and an ordinal CB step.
 - **Role.** Descriptive set theory over Q-point-sets. Self-contained (QArith/Qabs).
-- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs
 - **E/R/R.** _Elements:_ точечные множества PointSet=Q→Prop; изолированные/предельные точки. _Roles:_ производная Кантора-Бендиксона как правило-сгущение; perfect/scattered как роли множества. _Rules:_ CB_deriv = предельные точки; CB_iter итерирует; CB_omega = пересечение всех итераций. _P4:_ ранг КБ = процесс итерирования производной (role-limit для трансфинитного), каждая конечная итерация актуальна (Element); конкретное scattered множество опустошается за конечный шаг.
 - **Classical counterpart.** The Cantor-Bendixson derivative, perfect/scattered sets, and CB rank are classical descriptive set theory; NEW is only formalizing the derivative as an iterable RULE over Q-point-sets (CB_iter, CB_omega) with a concrete scattered finite set worked out, axiom-free.
@@ -133,7 +133,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.
 - **Role.** Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ типы A,B; инъекции/сюръекции/биекции между ними. _Roles:_ кардинальное сравнение как предпорядок; антисимметрия = Шрёдер-Бернштейн. _Rules:_ injects both ways ⟹ bijects (без AC); surjection→injection (=AC) НЕ доказывается. _P4:_ Шрёдер-Бернштейн аксиомо-свободен (Element-сторона, цена PL3_L4 в ChoicePriceMap); surjection→injection = AC = role-limit, сознательно не пересечён.
 - **Classical counterpart.** Cardinal comparability and Schroeder-Bernstein are classical; NEW is proving cardinal antisymmetry (injects both ways => bijects) WITHOUT the Axiom of Choice, and deliberately NOT proving surjection->injection (which IS exactly AC) — vein B, the AC-localization made explicit.
@@ -241,7 +241,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Well-quasi-order definition, the list embedding order list_le, Dickson's lemma for pairs of nat-sequences, wqo on nat/unit/bool, and Higman's lemma for lists over unit (by length).
 - **Role.** wqo theory at the concrete/finite side. Re-declares classic. Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List PeanoNat
 - **E/R/R.** _Elements:_ wqo-структуры на nat/unit/bool; список-вложение list_le. _Roles:_ is_wqo как роль «нет бесконечной антицепи»; Хигман как подъём wqo на списки. _Rules:_ list_le; Диксон для пар; wqo по длине для unit. _P4:_ конкретные wqo (nat/unit/bool) разрешимы (Element); общий Хигман над произвольным wqo использует classic (role-limit-сторона).
 - **Classical counterpart.** Higman's lemma (the embedding order on words over a wqo is a wqo) and Dickson's lemma are classical; NEW: only the concrete special cases (over unit, bool) proven directly, axiom-free apart from a local classic. (Re-declares classic.)

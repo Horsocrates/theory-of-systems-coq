@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**97 files / 2138 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=55 / s1=11 / s0=3
+**98 files / 2217 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=3
 
 ---
 
@@ -96,7 +96,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** The Cauchy predicate and CauchySeq, equivalence (an equivalence relation), addition/negation/subtraction/constants preserving Cauchy and respecting equivalence, ordering, and rational approximation -- reals as processes, never importing Coq's Reals.
 - **Role.** THE definition of reals in ToS (vein C). RealProcess := nat->Q. Bottleneck for 333+ files via ProcessCore. Self-contained (QArith only).
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ последовательности nat→Q; их Cauchy-свойство. _Roles:_ реал = Cauchy-ПРОЦЕСС (не завершённый объект); эквивалентность = равенство реалов. _Rules:_ арифметика поточечная, сохраняет Cauchy и уважает эквивалентность. _P4:_ ★ RealProcess := nat→Q ЕСТЬ определение реала; ℝ — процесс потенциальной, не актуальной бесконечности; Coq Reals НИКОГДА не импортируется (вена C).
 - **Classical counterpart.** Constructive reals as Cauchy sequences of rationals (Bishop) are classical constructive analysis; NEW is only the ToS commitment: RealProcess := nat -> Q IS the definition of a real (no Coq Reals, ever), with arithmetic preserving the Cauchy property, 0-axiom.
@@ -324,7 +324,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** PiSystem with extensionality and application typing, SigmaElem with eta and pair injectivity, non-dependent Pi as a map, level preservation for Pi/Sigma projections, and respect for equivalence.
 - **Role.** Type-theory/systems (dependent types). Defines PiSystem/SigmaElem. Imports Core_ERR.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
 - **Imports.** ToS Core_ERR
 - **E/R/R.** _Elements:_ Pi-системы (зависимые функции); Sigma-элементы (зависимые пары). _Roles:_ Pi/Sigma как роли зависимых конструкций; уровень сохраняется. _Rules:_ pi_extensionality; sigma_eta/surjective pairing; level preservation. _P4:_ зависимые системы конечно-структурны; проекции сохраняют уровень — типовая дисциплина.
 - **Classical counterpart.** Pi (dependent function) and Sigma (dependent pair) types with eta/surjective-pairing and level preservation are standard dependent type theory; NEW is only the ToS framing: PiSystem/SigmaElem as systems with extensionality and level-preservation, P-graded.
@@ -383,7 +383,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** has_derivative and continuous_at, differentiation rules (const/id/scale/neg/sum/product/power), differentiability implies continuity, derivative uniqueness, the first-derivative test, and the gradient-step connection.
 - **Role.** Calculus chain (differentiation). Self-contained.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Counts.** Qed 25 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ функции Q→Q и производные has_derivative. _Roles:_ производная как роль локальной линеаризации; first-derivative test. _Rules:_ правила дифференцирования; diff ⟹ continuous; local_min ⟹ deriv=0. _P4:_ производная определена эпсилон-конструктивно над Q (Element); локальный минимум ⟹ нулевая производная (основа GradientDescent).
 - **Classical counterpart.** The derivative, differentiation rules (constant/identity/scale/sum/product/power), differentiability implies continuity, and the first-derivative test (local min => zero derivative) are classical; NEW is only the constructive Q form (has_derivative with explicit bounds).
@@ -557,7 +557,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Grid maximization by max-of-values (max_list/argmax_on_grid), the sup process, and EVT_complete -- the value-based approach later replaced by index-based argmax to avoid Qeq.
 - **Role.** EVT (value-based, deprecated path). Decision-log 2026-01-18: superseded by EVT_idx. Self-contained.
-- **Counts.** Qed 35 / Admitted 0 / axioms 0
+- **Counts.** Qed 36 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; CauchyReal
 - **E/R/R.** _Elements:_ сетка; максимум по ЗНАЧЕНИЮ (Q). _Roles:_ argmax по значению как роль (исторический путь). _Rules:_ max_list/argmax_on_grid; sup_process. _P4:_ EVT по значению; ЗАМЕНЁН argmax-by-index из-за Qeq-vs-Leibniz (== не рефлексивно для выбора).
 - **Classical counterpart.** The extreme value theorem approximated on a grid is classical; NEW: nothing -- a value-based argmax version SUPERSEDED by EVT_idx (the Qeq-vs-Leibniz obstruction is why argmax-by-index was adopted).
@@ -587,7 +587,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** A grid over [a,b], find_max_idx (argmax by nat index, not Q value), proven to maximize and within bound, the sup process Cauchy, x_between_grid_points (classic only here), and EVT_strong_process -- the grid maximizer as a process.
 - **Role.** Vein B FLAGSHIP (argmax-by-index, 0-axiom core). Defines grid_point/argmax_idx. The Qeq-vs-Leibniz avoidance. classic only in x_between_grid_points.
-- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; CauchyReal
 - **E/R/R.** _Elements:_ сетка grid_point над [a,b]; индексы (nat) максимума. _Roles:_ argmax-по-ИНДЕКСУ как роль селекции (позиция, не значение); sup как процесс. _Rules:_ find_max_idx ищет ПОЗИЦИЮ max (nat) ⟹ выбор по Leibniz-reflexivity, минуя Qeq. _P4:_ ★ выбор максимума ДЕТЕРМИНИРОВАН по индексу (nat), не по значению (Q): «ищи позицию, не значение» обходит Qeq-vs-Leibniz препятствие — селекция правилом без AC (вена B); classic нужен лишь в x_between_grid_points.
 - **Classical counterpart.** The extreme value theorem (a continuous function on a compact attains its max) is classical and over Q must be approximated; NEW is the argmax-BY-INDEX device: seek the POSITION of the grid-max (a nat) not its value (a Q), so the max is selected by Leibniz-equality reflexivity, dodging the Qeq-vs-Leibniz obstruction -- a deterministic no-AC selection (vein B).
@@ -760,7 +760,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Open covers and uniform covers over Q, a halving HBState, ball-covers-small-interval, coverability concatenation, and Heine-Borel by depth / uniform given a Lebesgue number -- with the genuine Q-non-compactness acknowledged.
 - **Role.** Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ открытые покрытия над Q; HBState; число Лебега. _Roles:_ компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега = честная гипотеза. _Rules:_ hb_step делит; ball_covers_small_interval; Heine_Borel_by_depth. _P4:_ [0,1]∩Q genuinely НЕ компактно (role-limit); конечное подпокрытие — Element только при числе Лебега; ранее 2 Admitted, закрыты гипотезой (не подделкой).
 - **Classical counterpart.** Heine-Borel (finite subcover) is classical and FAILS for [0,1] over Q; NEW is only the honest depth/Lebesgue-number form: a finite subcover extracted by depth given a Lebesgue number, with [0,1] cap Q genuinely non-compact acknowledged (previously 2 Admitted, now closed by the hypothesis).
@@ -847,7 +847,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Product telescoping/decomposition, the increment-product bound, IBP (ftc_product / integration_by_parts) with bounds, and antiderivative uniqueness.
 - **Role.** Calculus chain (IBP applications). Self-contained.
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ произведения функций; их приращения. _Roles:_ интегрирование по частям как роль (правило произведения для интегралов). _Rules:_ ftc_product; integration_by_parts с оценками; antiderivative_unique. _P4:_ IBP над Q в эпсилон-форме (Element); первообразная единственна с точностью до константы.
 - **Classical counterpart.** Integration by parts and the antiderivative-uniqueness corollary are classical; NEW: nothing -- a constructive Q IBP via the product rule with explicit error bounds.
@@ -1105,7 +1105,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** A walk over a grid with uniform-difference bounds, bounded-derivative-implies-bounded-increment, zero-derivative-near-constant, sign of derivative implies monotonicity, local Lipschitz, and a quadratic-midpoint MVT instance.
 - **Role.** Calculus chain (MVT, grid/constructive form). Self-contained.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Counts.** Qed 29 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ функции и производные; прогулка walk по сетке. _Roles:_ MVT как роль связи среднего наклона и производной (приближённо над Q). _Rules:_ bounded_deriv ⟹ bounded_increment; pos_deriv ⟹ increases. _P4:_ MVT в эпсилон-форме над Q: точное равенство (∃c, f'(c)=среднее) невозможно над Q — приближённые оценки наклона (Element), не точная точка c.
 - **Classical counterpart.** The mean value theorem and its corollaries (zero derivative => constant, sign of derivative => monotonicity) are classical; NEW is only a constructive Q grid-MVT via a 'walk' with explicit bounds (exact equality is impossible over Q).
@@ -1535,7 +1535,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Cauchy operations (abs/sub) preserving Cauchy, the rp_dist distance well-defined on equivalence classes, nonnegativity, symmetry, dist=0 iff equal, and the triangle inequality.
 - **Role.** Real-point (quotient) metric. Imports CauchyReal. Self-contained.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; CauchyReal
 - **E/R/R.** _Elements:_ реал-точки (классы Cauchy-эквивалентности); расстояние rp_dist. _Roles:_ метрика на реал-точках как роль. _Rules:_ rp_dist корректна на классах; nonneg/sym/triangle/eq_zero_iff. _P4:_ метрика определена на классах Cauchy-процессов (Element); расстояние = Cauchy-процесс модуля разности.
 - **Classical counterpart.** The metric on constructive reals (distance well-defined on equivalence classes, nonneg/sym/triangle) is classical constructive analysis; NEW: nothing -- the rp_dist metric on RealPoint (Cauchy-real quotient) with the metric axioms.
@@ -1590,7 +1590,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** The rp_in_ball predicate well-defined on equivalence classes and the centre lying in its own ball.
 - **Role.** Real-point topology (balls). Imports RealPointMetric. Self-contained.
-- **Counts.** Qed 4 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; RealPointMetric
 - **E/R/R.** _Elements:_ реал-точки; открытые шары rp_in_ball. _Roles:_ топология реал-точек (шары) как роль. _Rules:_ rp_in_ball корректен на классах; центр в своём шаре. _P4:_ топология на фактор-классах (Element); шар = Cauchy-условие на расстояние.
 - **Classical counterpart.** Open balls and membership well-defined on the real-point quotient is classical; NEW: nothing -- rp_in_ball well-defined on classes with the centre in its own ball.
@@ -1675,7 +1675,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Riemann sums (constant/add/scale/nonneg/monotone/abs-bound), the telescope collapse, a grid FTC (ftc_grid), affine/constant integrals, and linearity/comparison.
 - **Role.** Calculus chain (Riemann integration). Self-contained.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ Риман-суммы на сетке над Q. _Roles:_ интеграл как предел Риман-сумм; телескоп связывает с FTC. _Rules:_ линейность/монотонность сумм; telescope_collapse; ftc_grid. _P4:_ Риман-сумма конечна (Element-стадия); интеграл — предел процесса; FTC через телескоп с явной ошибкой.
 - **Classical counterpart.** Riemann sums, their linearity/monotonicity/telescoping, and a grid FTC are classical; NEW: nothing -- a constructive Q Riemann sum with telescope-collapse FTC and explicit error bounds.
@@ -1765,7 +1765,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Partial inverses of two injections, the B-rooted depth classification of chains, the explicit bijection h built by the back-and-forth chain separation, and its injectivity/surjectivity.
 - **Role.** Cardinality (Schroeder-Bernstein, constructive). Pairs with settheory/CardinalityWithoutChoice. Self-contained.
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ две инъекции f,g; цепи и их корневая глубина. _Roles:_ биекция h как роль, построенная back-and-forth; B-rooted глубина классифицирует цепи. _Rules:_ chain_separation по корню; h инъективна и сюръективна. _P4:_ Шрёдер-Бернштейн КОНСТРУКТИВНО (явная h через корневую глубину цепей), без выбора — Element-сторона кардинальности.
 - **Classical counterpart.** The Schroeder-Bernstein theorem (mutual injections => bijection) is classical; NEW is only the constructive back-and-forth (chain/rooted-depth) form over the ToS setting, with the bijection h built explicitly, no choice.
@@ -1822,7 +1822,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** The flagship uncountability file (167 Qed): bisection and trisection interval processes over Q, the Archimedean/pow2/pow3 machinery, a smart trisection that adaptively avoids each enumerated real E_n keeping a 2*delta < w/3 gap, the diagonal interval process Cauchy and in [0,1], and unit_interval_uncountable_trisect_v2.
 - **Role.** Uncountability FLAGSHIP (vein E). Exports unit_interval_uncountable_trisect_v2 (used by PCH). Only the classic axiom. Invariant-heavy (~3600 lines).
-- **Counts.** Qed 167 / Admitted 0 / axioms 0
+- **Counts.** Qed 166 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; ToS_Axioms (classic)
 - **E/R/R.** _Elements:_ вложенные интервалы над Q; трисекции; перечисление E реалов-процессов. _Roles:_ несчётность как ПРАВИЛО (диагональ-интервал избегает каждого E_n); трисекция как роль уклонения. _Rules:_ smart_trisect выбирает треть, держа зазор 2*delta < w/3 от E_n; диагональ-интервал — Cauchy в [0,1]. _P4:_ несчётность БЕЗ завершённой ℝ и БЕЗ Аксиомы Бесконечности: диагональ — конечно-стадийный процесс уклонения над Q; «избегает каждого перечисленного» — правило, не объект.
 - **Classical counterpart.** Cantor's uncountability of [0,1] (a diagonal avoiding every enumerated point) is classical and usually phrased via decimal digits and the Axiom of Infinity; NEW is the ternary nested-interval form: a TRISECTION that adaptively avoids each enumerated real, axiom-free over Q (no completed real line, no AoI), with a synced 2*delta < w/3 invariant.
@@ -2245,7 +2245,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **E/R/R.** _Elements:_ типизированные вычисления. _Roles:_ type-safety как роль (не застревает); безопасность ⟹ нет парадокса. _Rules:_ preservation + progress ⟹ safety; eval terminates; safety_implies_no_paradox. _P4:_ type-safe вычисление ФИНИТНО завершается без аварийного застревания (P4); безопасность ⟹ нет парадокса (стыковка с Soundness).
 - **Classical counterpart.** Type safety (well-typed terms don't get stuck; preservation + progress) is the standard syntactic-safety theorem; NEW is only the ToS capstone tos_lang_main_theorem and the tie safety => no paradox.
 - **Tags.** type-safety, main-theorem, no-paradox, type-theory, methods
-- **Notes.** PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0.
+- **Notes.** PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0. 15.12.2026 (аудит тома, Часть XV, 336-а): комментарий к P4_evaluation_terminates указывает, где доказано завершение типизированной программы, — TypedTermination.well_typed_terminates.
 
 **Lemmas (2):**
 
@@ -2768,7 +2768,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Builds an explicit open cover Uₖ = {x : |x²−2| > 1/(k+1)} of [1,2]∩ℚ (each open, union total since √2∉ℚ + Archimedes) and proves NO finite subfamily covers it: any largest index N is dodged by a Pell convergent xₙ with |xₙ²−2| ≤ 1/(k+1) for all k≤N. Compactness over ℚ genuinely fails.
 - **Role.** Honest 'ℚ не компактно' (V.2 §2.5 / FORMALIZATION-BACKLOG F-20) turned from stated limitation into a fact. Imports Sqrt2Approx (sqrt2_uncovered witness) and analysis.Sqrt2Irrational (no_rational_sqrt2). Companion to HeineBorel_ERR.v (Lebesgue-number replacement) and CantorHeineQ.v.
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa ZArith Lia PeanoNat List; ToS.Sqrt2Approx; ToS.analysis.Sqrt2Irrational
 - **E/R/R.** _Elements:_ рациональные точки [1,2]∩ℚ; конечный список индексов L; приближения Пелля xₙ — все актуальны (P4). _Roles:_ √2 = role-limit (отсутствующая предельная точка); покрытия Uₖ = роль-окрестности; «компактность» = role-limit-свойство. _Rules:_ Uₖ покрывают (x²≠2 из иррациональности √2 + Архимед); конечного подпокрытия нет — xₙ у √2-зазора не попадает ни в один выбранный Uₖ. _P4:_ некомпактность ℚ — ДОКАЗАННЫЙ факт (свидетель xₙ), не дефект формализации; ToS-замена = число Лебега (операциональное измельчение, HeineBorel_ERR). Классическое «завершённое покрытие завершённого множества точек» реифицирует Element-тотальность = ошибка P4.
 - **Classical counterpart.** The fact that [a,b]∩ℚ is closed and bounded but not compact (and the Heine–Borel theorem it fails) is standard real analysis / constructive analysis folklore; NEW here is only the explicit Coq witness — a √2-dodging open cover whose finite-subcover failure is driven by a Pell convergent crowding the absent √2 — framed as the P4 'completed cover of a completed point-set' category error vs the Lebesgue-number replacement.
@@ -2802,7 +2802,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Defines apart0 x = ∃q>0, eventually |xₙ|>q and proves: an apart real is eventually one-signed (apart0_sign), every apart real has a multiplicative inverse with x·y ~~ 1 (apart_has_inverse), and apartness is irreflexive at 0 (apart0_zero_absurd) — the witnessed replacement for '≠ 0'.
 - **Role.** Closes FORMALIZATION-BACKLOG F-25 (IV.3 §3.6.4 'деление частично'): upgrades the POSITIVE-only inverse of RealField.v to total invertibility on apart elements. Imports CauchyReal + RealField (cauchy_inv_pos, cauchy_mul_inv_r_pos, ring/ordered-field laws). Part of the calculus_chain.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Lia; ToS.CauchyReal; ToS.RealField
 - **E/R/R.** _Elements:_ Коши-процессы nat→ℚ; свидетель-зазор q>0 с \|xₙ\|>q в конце концов — актуально предъявлен (P4). _Roles:_ апартность x#0 = роль-условие обратимости; обратный элемент = роль, назначаемая правилом ТОЛЬКО при наличии зазора; знак = роль (в конце концов один). _Rules:_ обратимость требует свидетеля-апартности (P4 ex→sig); Коши + \|xₙ\|>q ⟹ знак в конце концов один (скачок >q невозможен за модулем); x#0 ⟺ (−x)#0. _P4:_ классическое поле реифицирует завершённое множество обратимых (все ненулевые по голому ¬(x=0)); ToS — поле апартности: обратный там и только там, где зазор ПРЕДЪЯВЛЕН. ¬(x~~0) над конструктивным числом обратного не даёт — нужен свидетель. «Частичность деления» = честное содержание, не дефект.
 - **Classical counterpart.** Apartness fields / Heyting fields (an element invertible iff apart from 0, a # b := ∃ separating gap) are standard in Bishop-style constructive analysis (Bishop, Bridges, Troelstra–van Dalen); NEW here is only the ToS framing — 'partiality of division' recast as the P4 ex→sig demand to EXHIBIT a gap, on the repo's own Cauchy-process reals built on RealField.v.
@@ -3334,4 +3334,37 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 **Uniqueness - score 3 (new-framing).** Трёхступенчатая декомпозиция аксиоматической цены теоремы Кантора для произвольных немодулированных процессов Коши на [0, 1]: сведение к трисекции через прореживание regularize отделяет 0-аксиомное ядро от выбора наименьшего порога (EM + единственный выбор) и произвольного порога (один лишь L4_witness).
 > _Caveat:_ Две финальные теоремы не замкнуты относительно глобального контекста: unit_interval_uncountable_general зависит от ToS_Axioms.L4_witness, а unit_interval_uncountable_general_L3_L4 зависит от Classical_Prop.classic и ToS_Axioms.L4_witness (так как L4_definite в ToS_Axioms построен через L4_witness); замкнутыми без аксиом являются unit_interval_uncountable_modulated и параметризованная unit_interval_uncountable_general_definite.
+
+---
+
+## #2203 - `src/TypedTermination.v` - score 2 (methods)
+
+**Every well-typed closed program of ToS-Lang ends**
+
+- **Topic.** A logical-relation proof that every well-typed closed term reaches a value or a permitted blocked form; the step function finds every step; self-application has no type in any context, and the untyped omega steps into itself forever.
+- **Role.** Adds termination to the type-safety capstone (TypeSafety.v).
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, List, Lia; ToS: Expressions, Reduction, Typing_Expr, SubjectReduction, Progress, TypeSafety
+- **E/R/R.** _Elements:_ термы языка, их шаги _Roles:_ тип — роль терма: что с ним можно делать дальше _Rules:_ терм годен для типа-функции, если на всяком годном аргументе завершается _P4:_ цепь шагов типизированной программы конечна сама, без внешнего бюджета
+- **Classical counterpart.** Normalization of simply typed calculi (Tait 1967) — classical.
+- **Tags.** types, termination, fuel, P4
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `RV/Ends/good` | Fixpoint/Definition | отношение «годен для типа» и «завершается» |
+| `typed_ends` | Theorem | ★ всякий типизированный терм завершается |
+| `try_step_complete` | Lemma | функция шага находит всякий шаг |
+| `well_typed_terminates` | Theorem | ★ есть запас горючего, после которого результат не меняется |
+| `self_apply_has_no_type` | Lemma | ★ самоприменение не имеет типа ни в каком контексте: тип содержал бы сам себя |
+| `omega_runs_forever/omega_has_no_type` | Theorem/Corollary | терм без типа шагает в самого себя |
+
+**Key lemmas (deep):**
+
+- **`well_typed_terminates`** - Посылка одна — тип замкнутого терма. Самоприменение, на котором стоит диагональ, типа не получает, поэтому теорема не противоречит неразрешимости остановки: язык с типами беднее языка с циклом. _(termination, types)_
+
+**Uniqueness - score 2 (methods).** Завершаемость стоит в самом типе: горючее делает конечным всякий бег, тип — саму программу.
+> _Caveat:_ Метод логических отношений классический.
 

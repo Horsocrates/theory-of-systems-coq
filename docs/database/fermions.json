@@ -39,7 +39,7 @@
     "title": "Gauge loops over Q: Higgs mass corrections (signs)",
     "topic": "A 4-mode gauge loop sum, gauge and self-energy contributions to the Higgs mass, the total correction and its sign, with gauge positive and top negative.",
     "role": "Leaf of the fermions/Higgs-correction branch (with TopLoop, HiggsDiagnostic). Self-contained.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "петлевые вклады в массу Хиггса (gauge/self/top).",

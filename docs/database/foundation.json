@@ -32225,5 +32225,72 @@
       "levels"
     ],
     "notes": "Создан 15.12.2026 (аудит foundation, шаг 55, 329-а). 12 Qed, 4 Defined; все объявления Closed under the global context. Две команды Fail показывают отказ Rocq принять System L2 областью критерия уровня L2 и уровня L3."
+  },
+  {
+    "num": 2204,
+    "path": "src/foundation/RationalSpectrumDecidable.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Rational root theorem applied to the characteristic polynomial — classical.",
+    "title": "Rational eigenvalues of an integer matrix of any size are decidable",
+    "topic": "A rational eigenvalue of an integer matrix is an integer, and an integer eigenvalue divides det(-A); so a finite list of candidates decides whether a rational eigenvalue exists, for every n.",
+    "role": "Extends the 2x2 discriminant test (cs/BoundaryDichotomy, foundation/DiscriminantCompleteEigenvalue) to every size. Used by ComputationBoundary.",
+    "qed": 6,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith, Znumtheory, List, Bool, Lia",
+      "ToS: foundation.DeterminantModB, cs.BoundaryDecidability"
+    ],
+    "err": {
+      "elements": "целочисленная матрица, целые числа-кандидаты",
+      "roles": "собственное значение — роль числа при матрице",
+      "rules": "кандидат делит det(-A); проверка каждого конечна",
+      "p4": "вопрос о всех дробях сведён к конечному списку"
+    },
+    "lemmas": [
+      {
+        "name": "rational_iff_integer",
+        "kind": "Lemma",
+        "role": "рациональное собственное значение целочисленной матрицы — целое"
+      },
+      {
+        "name": "eigenvalue_divides_det",
+        "kind": "Lemma",
+        "role": "★ целое собственное значение делит det(-A)"
+      },
+      {
+        "name": "rational_spectrum_element_drawn",
+        "kind": "Theorem",
+        "role": "★ есть ли рациональное собственное значение — разрешимо при любом n"
+      },
+      {
+        "name": "upper_yes/cube_root_of_two_no",
+        "kind": "Example",
+        "role": "верхнетреугольная матрица 3×3 — да; матрица корня третьей степени из двух — нет"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "rational_spectrum_element_drawn",
+        "analysis": "Вопрос о спектре стоит на разрешимой стороне при любой матрице; рациональное или нет — делится само собственное значение: есть число или роль-предел.",
+        "tags": [
+          "spectrum",
+          "decidability"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Один терминирующий критерий для рационального спектра любого размера.",
+      "caveat": "Теорема о рациональном корне классическая. Разложение характеристического многочлена на множители — за пределами файла."
+    },
+    "tags": [
+      "spectrum",
+      "determinant",
+      "decidability",
+      "role-limit"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
   }
 ]

@@ -5,23 +5,7 @@
  "auto": true,
  "records": [
   {
-   "line": 34,
-   "theorem": null,
-   "claim": "замкнуты относительно дополнения, пересечения и объединения (последние два — прямым произведением",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П7. 15.12.2026, первая вычитка: доказаны тождества для автоматов с любым множеством состояний; замкнутость класса с конечностью состояний не сформулирована."
-  },
-  {
-   "line": 45,
-   "theorem": null,
-   "claim": "либо принимаются, либо отвергаются.[^2]",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П7. 15.12.2026, первая вычитка: лемма о накачке для произвольного слова в файлах не сформулирована; голубятня доказана для приставок из одной буквы."
-  },
-  {
-   "line": 161,
+   "line": 166,
    "theorem": "membership_decidable",
    "file": "src/cs/RegularElementFloor.v",
    "claim": "tFloor.v` (9 Qed, **0 аксиом**): `run` (прогон автомата по слову), `accepts` (принятие), `membership_decidable` (разрешимость членства), `complement_spec`; замкнутость по пересечению и объединению — ч",
@@ -30,7 +14,7 @@
    "note": "Формулировка сверена с файлом (RegularElementFloor.v:59): Lemma membership_decidable {Q} (delta : Q -> Sigma -> Q) (acc : Q -> bool) (q0 : Q) : forall w, {accepts delta acc q0 w = true} + {accepts delta acc q0 w = false}. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 161,
+   "line": 166,
    "theorem": "complement_spec",
    "file": "src/cs/RegularElementFloor.v",
    "claim": "втомата по слову), `accepts` (принятие), `membership_decidable` (разрешимость членства), `complement_spec`; замкнутость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`",
@@ -39,34 +23,61 @@
    "note": "Формулировка сверена с файлом (RegularElementFloor.v:64): Lemma complement_spec {Q} (delta : Q -> Sigma -> Q) (acc : Q -> bool) (q0 : Q) : forall w, accepts delta (fun q => negb (acc q)) q0 w = negb (accepts delta acc q0 w). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 161,
+   "line": 166,
    "theorem": "run_prod",
    "file": "src/cs/RegularElementFloor.v",
-   "claim": "spec`; замкнутость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`).",
+   "claim": "spec`; замкнутость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`). Замкнутость самого класса, с конечностью числа состояний, — `sr",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (RegularElementFloor.v:77): Lemma run_prod : forall w q1 q2, run dprod (q1, q2) w = (run d1 q1 w, run d2 q2 w). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 161,
+   "line": 166,
    "theorem": "intersection_spec",
    "file": "src/cs/RegularElementFloor.v",
-   "claim": "утость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`).",
+   "claim": "утость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`). Замкнутость самого класса, с конечностью числа состояний, — `src/cs/Context",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (RegularElementFloor.v:87): Lemma intersection_spec : forall w, accepts dprod (fun q => let (x, y) := q in a1 x && a2 y) (s1, s2) w = true <-> accepts d1 a1 s1 w = true /\\ accepts d2 a2 s2 w = true. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 161,
+   "line": 166,
    "theorem": "union_spec",
    "file": "src/cs/RegularElementFloor.v",
-   "claim": "и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`).",
+   "claim": "и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`). Замкнутость самого класса, с конечностью числа состояний, — `src/cs/ContextFreeLanguages.v`: `re",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (RegularElementFloor.v:94): Lemma union_spec : forall w, accepts dprod (fun q => let (x, y) := q in a1 x || a2 y) (s1, s2) w = true <-> accepts d1 a1 s1 w = true \\/ accepts d2 a2 s2 w = true. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 162,
+   "line": 166,
+   "theorem": "regular_complement",
+   "file": "src/cs/ContextFreeLanguages.v",
+   "claim": "нутость самого класса, с конечностью числа состояний, — `src/cs/ContextFreeLanguages.v`: `regular_complement`, `regular_intersection`, `regular_union`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ContextFreeLanguages.v:158): Theorem regular_complement : forall P, regular_recognized P -> regular_recognized (fun w => ~ P w). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 166,
+   "theorem": "regular_intersection",
+   "file": "src/cs/ContextFreeLanguages.v",
+   "claim": "с конечностью числа состояний, — `src/cs/ContextFreeLanguages.v`: `regular_complement`, `regular_intersection`, `regular_union`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П7 закрыто 15.12.2026 (слово автора 334-а…337-а): замкнутость с конечным числом состояний. Формулировка сверена с файлом (ContextFreeLanguages.v:170): Theorem regular_intersection : forall P R, regular_recognized P -> regular_recognized R -> regular_recognized (fun w => P w /\\ R w)."
+  },
+  {
+   "line": 166,
+   "theorem": "regular_union",
+   "file": "src/cs/ContextFreeLanguages.v",
+   "claim": "тояний, — `src/cs/ContextFreeLanguages.v`: `regular_complement`, `regular_intersection`, `regular_union`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ContextFreeLanguages.v:180): Theorem regular_union : forall P R, regular_recognized P -> regular_recognized R -> regular_recognized (fun w => P w \\/ R w). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 167,
    "theorem": "loop_pump",
    "file": "src/cs/PumpingRoleLimit.v",
    "claim": "cs/PumpingRoleLimit.v` (11 Qed, **0 аксиом**): повторно посещённое состояние есть петля (`loop_pump`), накачка сохраняет конечное состояние (`pump_preserves`); язык $a^nb^n$ — `word_a`, `word_b`, `In_",
@@ -75,7 +86,7 @@
    "note": "Формулировка сверена с файлом (PumpingRoleLimit.v:57): Lemma loop_pump : forall y p k, run delta p y = p -> run delta p (repeat_word y k) = p. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 162,
+   "line": 167,
    "theorem": "pump_preserves",
    "file": "src/cs/PumpingRoleLimit.v",
    "claim": "рно посещённое состояние есть петля (`loop_pump`), накачка сохраняет конечное состояние (`pump_preserves`); язык $a^nb^n$ — `word_a`, `word_b`, `In_L`; счётчики букв `cF`/`cT` и баланс `anbn_balanced`",
@@ -84,16 +95,25 @@
    "note": "Формулировка сверена с файлом (PumpingRoleLimit.v:68): Lemma pump_preserves : forall q0 x y z p k, run delta q0 x = p -> run delta p y = p -> run delta q0 (x ++ repeat_word y k ++ z) = run delta q0 (x ++ z). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 162,
+   "line": 167,
    "theorem": "anbn_balanced",
    "file": "src/cs/PumpingRoleLimit.v",
-   "claim": "reserves`); язык $a^nb^n$ — `word_a`, `word_b`, `In_L`; счётчики букв `cF`/`cT` и баланс `anbn_balanced` (если $a^j b^i\\in L$, то $i=j$).",
+   "claim": "reserves`); язык $a^nb^n$ — `word_a`, `word_b`, `In_L`; счётчики букв `cF`/`cT` и баланс `anbn_balanced` (если $a^j b^i\\in L$, то $i=j$). Лемма о накачке для любого слова регулярного языка — `ContextF",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (PumpingRoleLimit.v:117): Lemma anbn_balanced : forall i j, In_L (word_a j ++ word_b i) -> i = j. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 163,
+   "line": 167,
+   "theorem": "pumping_lemma",
+   "file": "src/cs/ContextFreeLanguages.v",
+   "claim": "L$, то $i=j$). Лемма о накачке для любого слова регулярного языка — `ContextFreeLanguages.pumping_lemma`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П7 закрыто 15.12.2026 (слово автора 334-а…337-а): лемма о накачке для любого регулярного языка. Формулировка сверена с файлом (ContextFreeLanguages.v:216): Theorem pumping_lemma : forall P, regular_recognized P -> exists k, forall w, P w -> k <= length w -> exists x y z, w = x ++ y ++ z /\\ 1 <= length y /\\ length (x ++ y) <= k /\\ forall i, P (x ++ repeat_word y i ++ z)."
+  },
+  {
+   "line": 168,
    "theorem": "gpref_collision",
    "file": "src/cs/PumpingPigeonhole.v",
    "claim": "/PumpingPigeonhole.v` (4 Qed, **0 аксиом**): голубятня на состояниях-префиксах (`gpref`, `gpref_collision`) даёт `no_dfa_for_anbn_unconditional`.",
@@ -102,7 +122,7 @@
    "note": "Формулировка сверена с файлом (PumpingPigeonhole.v:76): Lemma gpref_collision : exists i j, i <> j /\\ gpref i = gpref j. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 163,
+   "line": 168,
    "theorem": "no_dfa_for_anbn_unconditional",
    "file": "src/cs/PumpingPigeonhole.v",
    "claim": "Qed, **0 аксиом**): голубятня на состояниях-префиксах (`gpref`, `gpref_collision`) даёт `no_dfa_for_anbn_unconditional`.",
@@ -111,7 +131,7 @@
    "note": "Формулировка сверена с файлом (PumpingPigeonhole.v:89): Theorem no_dfa_for_anbn_unconditional : (forall w, accepts delta acc q0 w = true <-> In_L w) -> False. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 164,
+   "line": 169,
    "theorem": "CFG_anbn_iff_In_L",
    "file": "src/cs/ChomskyHierarchy.v",
    "claim": "omskyHierarchy.v` (8 Qed, **0 аксиом**): `CFG_anbn` (правила $S\\to\\varepsilon\\mid aSb$), `CFG_anbn_iff_In_L` (грамматика порождает РОВНО $a^nb^n$), `regular_recognized` (формально: «некоторый DFA расп",
@@ -120,13 +140,31 @@
    "note": "Формулировка сверена с файлом (ChomskyHierarchy.v:81): Lemma CFG_anbn_iff_In_L : forall w, CFG_anbn w <-> In_L w. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 164,
+   "line": 169,
    "theorem": "regular_subsetneq_context_free",
    "file": "src/cs/ChomskyHierarchy.v",
-   "claim": "порождает РОВНО $a^nb^n$), `regular_recognized` (формально: «некоторый DFA распознаёт»), `regular_subsetneq_context_free` (строгое включение).",
+   "claim": "порождает РОВНО $a^nb^n$), `regular_recognized` (формально: «некоторый DFA распознаёт»), `regular_subsetneq_context_free` ($a^nb^n$ порождается грамматикой и нерегулярен). Класс и строгое включение —",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П6. 15.12.2026, первая вычитка: утверждение: два правила порождения a^n b^n и нерегулярность этого языка. Класс контекстно-свободных языков не определён, включение «регулярные внутри контекстно-свободных» не доказано."
+   "verdict": "ok",
+   "note": "Место П6 закрыто 15.12.2026 (слово автора 334-а…337-а): страница называет утверждение по формуле: язык порождается грамматикой и нерегулярен. Формулировка сверена с файлом (ChomskyHierarchy.v:101): Theorem regular_subsetneq_context_free : (CFG_anbn [] /\\ forall w, CFG_anbn w -> CFG_anbn (false :: w ++ [true])) /\\ ~ regular_recognized (fun w => CFG_anbn w)."
+  },
+  {
+   "line": 169,
+   "theorem": "regular_is_context_free",
+   "file": "src/cs/ContextFreeLanguages.v",
+   "claim": "ние — `src/cs/ContextFreeLanguages.v` (15 Qed, **0 аксиом**): `Grammar`, `context_free`, `regular_is_context_free`, `regular_strictly_inside_context_free`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ContextFreeLanguages.v:113): Theorem regular_is_context_free : forall P, regular_recognized P -> context_free P. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 169,
+   "theorem": "regular_strictly_inside_context_free",
+   "file": "src/cs/ContextFreeLanguages.v",
+   "claim": "nguages.v` (15 Qed, **0 аксиом**): `Grammar`, `context_free`, `regular_is_context_free`, `regular_strictly_inside_context_free`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П6 закрыто 15.12.2026 (слово автора 334-а…337-а): класс определён, включение строгое. Формулировка сверена с файлом (ContextFreeLanguages.v:147): Theorem regular_strictly_inside_context_free : (forall P, regular_recognized P -> context_free P) /\\ (exists P, context_free P /\\ ~ regular_recognized P)."
   }
  ]
 }

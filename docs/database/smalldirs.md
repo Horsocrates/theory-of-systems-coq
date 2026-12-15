@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**41 files / 429 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=24 / s1=16 / s0=0
+**41 files / 436 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=24 / s1=16 / s0=0
 
 ---
 
@@ -844,7 +844,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Closes two named gaps of Book Part XVI: §3.2 the maximum of binary entropy at the uniform distribution (as an equality-with-witness, strict off-uniform), and §3.3 the binary symmetric channel capacity C(p)=H_max−H(p), both via the closed form S2(p)=6p(1−p)/[(p+1)(2−p)] whose deficit from 2/3 is a perfect square in (2p−1)².
 - **Role.** Discrete-math/information file closing planned Part-XVI gaps; replicates S2/ln_pade from stdlib/ShannonSynthesis (self-contained quote), cites InformationTheory (I(X;Y)), MajorizationSchur, QuadraticDiscriminant. Leaf application file, not a hub.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lqa Lia
 - **E/R/R.** _Elements:_ вероятность ошибки p∈ℚ; Паде-log; квадрат (2p−1)²; крайние режимы p=0, p=1/2. _Roles:_ энтропия = роль-мера; равномерное = max-роль энтропии / min-роль ёмкости; (2p−1)² = Element-структура. _Rules:_ дефицит от равномерного 2/3−S2(p) = 4(2p−1)²/[3(p+1)(2−p)] (квадрат, знаменатель>0 на [0,1]) ⟹ S2(p)≤2/3 с равенством ⟺ p=1/2; ёмкость C(p)=H_max−H(p) = тот же квадрат-дефицит. _P4:_ ★ ёмкость = квадрат-дефицит энтропии от равномерного — равномерное максимизирует энтропию ИМЕННО потому, что дефицит есть КВАДРАТ (тот же Element-квадрат, что disc-критерий). Element-сторона (Паде-прокси) точна, 0-аксиом. ЧЕСТНО: log=Паде-прокси (истинный log2=role-limit); общий n-арный max + единственность M1 + n-арный канал = ГОРИЗОНТ.
 - **Classical counterpart.** Shannon's binary symmetric channel capacity C(p) = 1 − H(p) and the maximum-entropy-at-uniform principle are foundational information theory; the concavity of binary entropy is standard. NEW here is only: (a) using a rational Padé proxy for log so everything is exact 0-axiom over ℚ, and (b) the observation that the entropy DEFICIT from uniform is a PERFECT SQUARE 4(2p−1)²/[3(p+1)(2−p)] — tying the max-entropy fact to the same Element-square (2p−1)² that drives the discriminant rationality criterion (H38/H57).

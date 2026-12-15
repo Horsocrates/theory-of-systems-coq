@@ -15,6 +15,10 @@
       What is genuinely proven here (cost-free, honest): verification is an Element check; P ⊆ NP;
       a finite covering search space decides an NP problem (the question is its cost).
 
+      With the cost: cs/WhileComplexity.v defines in_P and in_NP by polynomial bounds on the number
+      of steps and on the size of the certificate.  in_P, in_NP and P_collapses_NP of THIS file carry
+      no cost, so P_collapses_NP here does not express the question P = NP.
+
       The barriers (relativization, natural proofs, algebraization) are, in E/R/R terms, level-mixing
       diagnostics — DESCRIBED below, NOT formalized as theorems.
 

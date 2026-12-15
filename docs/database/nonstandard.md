@@ -2,7 +2,7 @@
 
 _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**14 files / 139 Qed.** Score distribution: s5=0 / s4=3 / s3=10 / s2=1 / s1=0 / s0=0
+**14 files / 151 Qed.** Score distribution: s5=0 / s4=3 / s3=10 / s2=1 / s1=0 / s0=0
 
 ---
 
@@ -12,7 +12,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 
 - **Topic.** Closes the bridge between the reduction-atlas Element side (unimodular det±1, H73–H78) and the germ-ring units of A1 (UnitZeroDivisorBoundary): proves an integer 2×2 matrix is invertible ⟺ det=±1 (explicit adjugate inverse), and a constant germ gconst q (q≠0) is a germ-ring unit (inverse gconst(1/q)) — Element = units on both arenas.
 - **Role.** nonstandard-analysis 'generating structure of the boundary' file, direction A2. Self-contained (ZArith/QArith/Lqa); cites A1 (UnitZeroDivisorBoundary), the reduction atlas (H73–78), and the Part-XVIII zero-divisor synthesis. Consolidation/bridge file.
-- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith QArith Arith Lia Lqa
 - **E/R/R.** _Elements:_ Mat2/det2/mul2/invertible2 (над ℤ); germ gconst/g_unit (над ℚ); анкеры fib_gen (det1), scale2 (det2). _Roles:_ det±1 = роль-единица-матрицы; обратимость = Element-маркер на ОБЕИХ сторонах; не-единица = role-limit-маркер (делитель нуля). _Rules:_ invertible2 M ⟺ det2 M=±1 (явный обратный adj/−adj); gconst q единица ⟺ q≠0; обе стороны Element = единицы кольца. _P4:_ конструктивно: det мультипликативна (ring); обратный матрицы выписан явно (adj при det=1, −adj при det=−1); germ-обратный явен (gconst(1/q)) ⟹ 0 аксиом, никакого classic. Граница = обратимость, на обеих сторонах. ★ Элемент-как-система: целочисл. матрица = 4 числа (Elements) / линейное преобразование (Roles) / обратима над ℤ ⟺ det=±1 (Rules).
 - **Classical counterpart.** GL₂(ℤ) units ⟺ det=±1 (a matrix over a commutative ring is invertible iff its determinant is a unit), the adjugate formula M·adj(M)=det·I, and the units of a germ/Fréchet ring being the eventually-nonzero elements are all classical commutative-algebra facts. NEW is only the ToS re-packaging: identifying the Element side of the reduction atlas (det±1 unimodular core) and the germ-ring units (eventually-nonzero) as ONE notion — invertibility — so 'two atlases of the project' become two poles of one boundary.
@@ -230,7 +230,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 
 - **Topic.** Парный к производной (DerivativeViaInfinitesimal) файл: ∫₀¹f = st(Σₖ f(kδ)·δ) с δ=1/n. Доказывает ЗАКРЫТУЮ форму термwise римановой суммы (rsumlin = Qof(Σk)·h² через сумму Гаусса 2Σk=n(n−1)) и флагман ∫₀¹ x = 1/2 точно (риманова сумма (n−1)/(2n) → 1/2 по Архимеду).
 - **Role.** Половина «исчисление = одна операция st» Части XVIII (вторая — производная). Импортирует только Stdlib; δ/converges/Архимед заимствованы по образцу DerivativeViaInfinitesimal (цитата в шапке), общий ∫ — арена RiemannIntegration (цитата). Цитируется в NonstandardOverProcessesSynthesis.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith ZArith Arith Lia Lqa
 - **E/R/R.** _Elements:_ GProc; rsumlin (термwise рим. сумма); sumk (Гаусс Σk над ℕ); Qof (ℕ→ℚ); delta; integral_x; converges. _Roles:_ δ = роль-сетка (∞-малая); rsumlin = роль-аппроксимация площади; st (предел) = роль-тень/интеграл; sumk = Гаусс-счётчик. _Rules:_ δ≠0 на каждом шаге ⟹ сумма законна; rsumlin = Qof(Σk)·h² (точно, не подставленная формула); 2·Σk=n(n−1) (Гаусс индукцией над ℕ); st убирает остаток 1/(2n) ⟹ ∫x=1/2. _P4:_ всё конечно-глубинно (Element): частичная сумма R(n)=(n−1)/(2n) рациональна, сетка δ нигде не нуль; тень 1/2 НЕ член последовательности (R(n)<1/2 всегда), но РАЦИОНАЛЬНА ⟹ сходимость ВНУТРЬ Element-стороны — интегрирование полинома не выходит за границу финитизации (парно к дифференцированию). δ→0 = Архимед.
 - **Classical counterpart.** Интеграл как стандартная часть гиперконечной римановой суммы — стандартный приём нестандартного анализа (Robinson; Keisler «Elementary Calculus»). ∫₀¹ x = 1/2 и сумма Гаусса Σk=n(n−1)/2 элементарны. НОВО только: формализация над ПРОЦЕССАМИ nat→ℚ без ультрафильтра (st = обычный предел/Архимед), доказанная закрытая форма реальной термwise суммы (не подстановка), и наблюдение «обе половины анализа = одна операция st» + рациональность предела как Element-граница. ⚠ ∫x²=1/3 (Σk²) и общий ∫ — цитаты, не доказаны здесь.

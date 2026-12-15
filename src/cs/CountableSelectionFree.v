@@ -34,7 +34,7 @@
       (nat_least, dec_family_choice). Расширяет DecidableSelection с конечного (first_witness) на счётное. Неразрешимое
       семейство ⟹ AC = role-limit (завершённый choice-граф, P4-запрещён; ChoicePriceMap/P4ProhibitsAC). Уровень: `синтез`.
 
-    STATUS: 6 Qed, 0 Admitted, 0 axioms  (self-contained: ConstructiveEpsilon / PeanoNat / Bool / Arith)
+    STATUS: 7 Qed, 0 Admitted, 0 axioms  (self-contained: ConstructiveEpsilon / PeanoNat / Bool / Arith)
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

@@ -116,7 +116,7 @@
     "title": "Projective limit over Q: Frechet metric system, stagewise convergence, Banach on the limit",
     "topic": "Metric projective systems with non-expanding projections, a per-stage and Frechet (weighted-sum) distance proven to be a metric, Cauchy/convergence in the projective sense, the limit element converging downward, projective contractions with a Banach principle and unique fixed point, and Q/QVec towers as instances.",
     "role": "Core construction of the projective branch; consumed by ConnectionTheorems, QuantumTower. Self-contained (QArith).",
-    "qed": 38, "admitted": 0, "axioms": 0,
+    "qed": 39, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "метрические проективные системы; стадии с неэкспансивными проекциями.",

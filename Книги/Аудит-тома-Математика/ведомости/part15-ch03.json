@@ -7,29 +7,31 @@
   {
    "line": 10,
    "theorem": null,
-   "claim": "> одна теорема о неподвижной точке, надетая на разные костюмы.**",
+   "claim": "> на одной самоссылке: объект подставлен самому себе.**",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П4. 15.12.2026, первая вычитка: случаем теоремы Лавера в файлах выведен только Кантор."
+   "verdict": "ok",
+   "note": "Место П4 закрыто 15.12.2026 (слово автора 334-а…337-а): связь четырёх результатов названа точно."
   },
   {
-   "line": 43,
-   "theorem": null,
-   "claim": "«останавливается ли программа $p$ на входе $q$?». Построим *диагональную* программу $\\Delta$: на",
+   "line": 126,
+   "theorem": "cantor_from_the_table",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "| множество | сюръекция $A\\to(A\\to\\BB)$ (Кантор) | лемма о таблице | `cantor_from_the_table` |",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: в формализации решатель — функция, а язык, умеющий построить диагональную программу, стоит посылкой (SelfProgrammable); языка, для которого посылка доказана, нет."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDiagonal.v:38): Theorem cantor_from_the_table : forall (A : Type) (g : A -> (A -> bool)), exists d : A -> bool, forall a, ~ (forall x, g a x = d x). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 97,
-   "theorem": null,
-   "claim": "стороны. *Element-сторона* — несжимаемость *счётом*: при любом бюджете $n$ коротких",
+   "line": 127,
+   "theorem": "halting_from_the_table",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "| программа | решатель остановки | лемма о таблице | `halting_from_the_table` |",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П3. 15.12.2026, первая вычитка: incompressible_exists доказан взятием наибольшего описываемого и прибавлением единицы, а не голубятней."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDiagonal.v:81): Theorem halting_from_the_table : ~ exists r, decides_halting r. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 121,
+   "line": 134,
    "theorem": "discriminant_element_drawn",
    "file": "src/cs/BoundaryDecidability.v",
    "claim": "*Element-контраст (число):* дискриминант `rational_split` *разрешим* (`discriminant_element_drawn`) — мост к 15.4.",
@@ -38,16 +40,16 @@
    "note": "Формулировка сверена с файлом (BoundaryDecidability.v:120): Theorem discriminant_element_drawn : ElementDrawn rational_split. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 170,
-   "theorem": "diagonal_defeats_decider",
-   "file": "src/cs/BoundaryDecidability.v",
-   "claim": "и канторовскую грань; halting / Райс / Колмогоров используют тот же $\\negb$-движок через `diagonal_defeats_decider`. Семя — `HaltingRoleLimit.negb_no_fixpoint` ($b\\neq\\negb b$). Универсальный движок —",
+   "line": 184,
+   "theorem": "negated_diagonal_is_not_a_row",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "и её случаи (Лавер, Кантор, Рассел, halting, Тарский) — `src/cs/OneDiagonal.v` (10 Qed): `negated_diagonal_is_not_a_row`, `lawvere_from_the_table`. Семя — `HaltingRoleLimit.negb_no_fixpoint` ($b\\neq\\n",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (BoundaryDecidability.v:82): Theorem diagonal_defeats_decider : forall (Dom : Type) (Side : Dom -> Prop), (forall dec : Dom -> bool, exists d, Side d <-> dec d = false) -> RoleLimitDrawn Side. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Место П4 закрыто 15.12.2026 (слово автора 334-а…337-а): общая лемма; случаи выведены в том же файле. Формулировка сверена с файлом (OneDiagonal.v:25): Lemma negated_diagonal_is_not_a_row : forall (A : Type) (R : A -> A -> Prop), ~ exists a0, forall a, R a0 a <-> ~ R a a."
   },
   {
-   "line": 170,
+   "line": 184,
    "theorem": "lawvere_fixed_point",
    "file": "src/cs/LawvereFixedPoint.v",
    "claim": "[^1]: `src/cs/LawvereFixedPoint.v` (**0 аксиом**): `point_surjective`, `lawvere_fixed_point`; теорема `cs_diagonals_are_lawvere` формально собирает корень — `lawvere_fixed_point`, `n",
@@ -56,7 +58,7 @@
    "note": "Формулировка сверена с файлом (LawvereFixedPoint.v:48): Theorem lawvere_fixed_point : forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 170,
+   "line": 184,
    "theorem": "cs_diagonals_are_lawvere",
    "file": "src/cs/LawvereFixedPoint.v",
    "claim": "/LawvereFixedPoint.v` (**0 аксиом**): `point_surjective`, `lawvere_fixed_point`; теорема `cs_diagonals_are_lawvere` формально собирает корень — `lawvere_fixed_point`, `negb_no_fixpoint` и канторовскую",
@@ -65,7 +67,7 @@
    "note": "Формулировка сверена с файлом (LawvereFixedPoint.v:93): Theorem cs_diagonals_are_lawvere : (forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b) /\\ (forall b : bool, b <> negb b) /\\ (forall (A : Type) (g : A -> (A -> bool)), ~ (forall f, exists a, g a = f)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 170,
+   "line": 184,
    "theorem": "negb_no_fixpoint",
    "file": "src/cs/HaltingRoleLimit.v",
    "claim": "`; теорема `cs_diagonals_are_lawvere` формально собирает корень — `lawvere_fixed_point`, `negb_no_fixpoint` и канторовскую грань; halting / Райс / Колмогоров используют тот же $\\negb$-движок через `di",
@@ -74,7 +76,34 @@
    "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:150): Lemma negb_no_fixpoint : forall b : bool, b <> negb b. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 171,
+   "line": 184,
+   "theorem": "diagonal_defeats_decider",
+   "file": "src/cs/BoundaryDecidability.v",
+   "claim": "и канторовскую грань; halting / Райс / Колмогоров используют тот же $\\negb$-движок через `diagonal_defeats_decider`. Общая лемма и её случаи (Лавер, Кантор, Рассел, halting, Тарский) — `src/cs/OneDiag",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (BoundaryDecidability.v:82): Theorem diagonal_defeats_decider : forall (Dom : Type) (Side : Dom -> Prop), (forall dec : Dom -> bool, exists d, Side d <-> dec d = false) -> RoleLimitDrawn Side. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 184,
+   "theorem": "lawvere_from_the_table",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "л, halting, Тарский) — `src/cs/OneDiagonal.v` (10 Qed): `negated_diagonal_is_not_a_row`, `lawvere_from_the_table`. Семя — `HaltingRoleLimit.negb_no_fixpoint` ($b\\neq\\negb b$). Универсальный движок — `",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDiagonal.v:30): Theorem lawvere_from_the_table : forall (A B : Type) (phi : A -> (A -> B)) (f : B -> B), (forall b, f b <> b) -> ~ (forall g : A -> B, exists a, forall x, phi a x = g x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 185,
+   "theorem": "no_program_decides_halting",
+   "file": "src/cs/WhileLanguage.v",
+   "claim": "без посылок, — `src/cs/WhileLanguage.v` (33 Qed, **0 аксиом**): `prog`, `exec`, `code`, `no_program_decides_halting`. Element-двойник — `bounded_halting_decidable` из 15.1.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П2 закрыто 15.12.2026 (слово автора 334-а…337-а): язык определён, посылок о нём нет. Формулировка сверена с файлом (WhileLanguage.v:116): Theorem no_program_decides_halting : ~ exists r, decides_halting r."
+  },
+  {
+   "line": 185,
    "theorem": "no_halting_decider",
    "file": "src/cs/HaltingRoleLimit.v",
    "claim": "[^2]: `src/cs/HaltingRoleLimit.v` (**0 аксиом**): `no_halting_decider` (нет решателя самоприменения при самопрограммируемости `SelfProgrammable`), `no_total_halt",
@@ -83,25 +112,25 @@
    "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:192): Theorem no_halting_decider : forall D, Decides D -> SelfProgrammable D -> False. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 171,
+   "line": 185,
    "theorem": "no_total_halting_oracle",
    "file": "src/cs/HaltingRoleLimit.v",
-   "claim": "ing_decider` (нет решателя самоприменения при самопрограммируемости `SelfProgrammable`), `no_total_halting_oracle`. Element-двойник — `bounded_halting_decidable` из 15.1.",
+   "claim": "ing_decider` (нет решателя самоприменения при самопрограммируемости `SelfProgrammable`), `no_total_halting_oracle`. Для программ конкретного языка, без посылок, — `src/cs/WhileLanguage.v` (33 Qed, **0",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:209): Corollary no_total_halting_oracle : ~ exists D, Decides D /\\ SelfProgrammable D. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 171,
+   "line": 185,
    "theorem": "bounded_halting_decidable",
    "file": "src/cs/HaltingRoleLimit.v",
-   "claim": "самопрограммируемости `SelfProgrammable`), `no_total_halting_oracle`. Element-двойник — `bounded_halting_decidable` из 15.1.",
+   "claim": ", **0 аксиом**): `prog`, `exec`, `code`, `no_program_decides_halting`. Element-двойник — `bounded_halting_decidable` из 15.1.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:113): Lemma bounded_halting_decidable : forall n c, {halts_in n c} + {~ halts_in n c}. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 172,
+   "line": 186,
    "theorem": "cantor_no_surjection",
    "file": "src/cs/HaltingRoleLimit.v",
    "claim": "[^3]: `src/cs/HaltingRoleLimit.cantor_no_surjection` (**0 аксиом**); как частный случай Лавера — `LawvereFixedPoint.cantor_via_lawvere`, `nat",
@@ -110,7 +139,7 @@
    "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:156): Theorem cantor_no_surjection : forall (A : Type) (g : A -> (A -> bool)), ~ (forall f : A -> bool, exists a, g a = f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 172,
+   "line": 186,
    "theorem": "cantor_via_lawvere",
    "file": "src/cs/LawvereFixedPoint.v",
    "claim": "imit.cantor_no_surjection` (**0 аксиом**); как частный случай Лавера — `LawvereFixedPoint.cantor_via_lawvere`, `nat_fun_not_enumerable`.",
@@ -119,7 +148,7 @@
    "note": "Формулировка сверена с файлом (LawvereFixedPoint.v:73): Corollary cantor_via_lawvere : forall (A : Type) (g : A -> (A -> bool)), ~ (forall f : A -> bool, exists a, g a = f). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 172,
+   "line": 186,
    "theorem": "nat_fun_not_enumerable",
    "file": "src/cs/LawvereFixedPoint.v",
    "claim": "ion` (**0 аксиом**); как частный случай Лавера — `LawvereFixedPoint.cantor_via_lawvere`, `nat_fun_not_enumerable`.",
@@ -128,7 +157,7 @@
    "note": "Формулировка сверена с файлом (LawvereFixedPoint.v:82): Corollary nat_fun_not_enumerable : forall φ : nat -> (nat -> nat), ~ point_surjective φ. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 173,
+   "line": 187,
    "theorem": "binary_processes_not_enumerable",
    "file": "src/ProcessDiagonal.v",
    "claim": "[^4]: Несчётность — `ProcessDiagonal.binary_processes_not_enumerable` и `ShrinkingIntervals_ERR.unit_interval_uncountable_trisect_v2`: 0 аксиом (`P",
@@ -137,7 +166,7 @@
    "note": "Формулировка сверена с файлом (ProcessDiagonal.v:108): Theorem binary_processes_not_enumerable : ~ exists f : nat -> BinProcess, forall p, exists n, bp_eq (f n) p. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 173,
+   "line": 187,
    "theorem": "unit_interval_uncountable_trisect_v2",
    "file": "src/ShrinkingIntervals_ERR.v",
    "claim": "Несчётность — `ProcessDiagonal.binary_processes_not_enumerable` и `ShrinkingIntervals_ERR.unit_interval_uncountable_trisect_v2`: 0 аксиом (`Print Assumptions`: «Closed under the global context»). Дихо",
@@ -146,7 +175,7 @@
    "note": "Формулировка сверена с файлом (ShrinkingIntervals_ERR.v:3569): Theorem unit_interval_uncountable_trisect_v2 : forall E : Enumeration, valid_regular_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 173,
+   "line": 187,
    "theorem": "process_continuum_hypothesis",
    "file": "src/ProcessContinuumHypothesis.v",
    "claim": "d under the global context»). Дихотомия завершённой стороны — `ProcessContinuumHypothesis.process_continuum_hypothesis`: слой L3 (classic)${}+{}$L4, отдельный и более сильный (ср. Часть IV). Контраст",
@@ -155,80 +184,116 @@
    "note": "Формулировка сверена с файлом (ProcessContinuumHypothesis.v:620): Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \\/ has_perfect_subset C. По компилятору: classic и L4_witness, как сказано на странице."
   },
   {
-   "line": 174,
-   "theorem": "rice_role_limit",
-   "file": "src/cs/RiceRoleLimit.v",
-   "claim": "Element, разрешимо), `RiceDiagonal` и `rice_diagonal_exists` (самоотрицающий свидетель), `rice_role_limit`, `rice_no_semantic_decider`.",
+   "line": 188,
+   "theorem": "no_program_decides_semantics",
+   "file": "src/cs/WhileLanguage.v",
+   "claim": "ial_property_element_drawn`, `empty_property_element_drawn`. Без посылок — `WhileLanguage.no_program_decides_semantics`.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: решатель здесь — любая функция Prog -> bool, а самоотрицающий свидетель стоит посылкой. С аксиомами проекта (classic, L4_witness) такая функция есть для любого критерия (проверено: axioms_draw_every_boundary), поэтому закрытого примера у теоремы в этом виде быть не может."
+   "verdict": "ok",
+   "note": "Место П2 закрыто 15.12.2026 (слово автора 334-а…337-а): Райс для программ определённого языка, без посылки о свидетеле. Формулировка сверена с файлом (WhileLanguage.v:235): Theorem no_program_decides_semantics : forall P : prog -> Prop, (forall p q, same p q -> (P p <-> P q)) -> (exists p, P p) -> (exists p, ~ P p) -> ~ exists r, decides r P."
   },
   {
-   "line": 174,
+   "line": 188,
    "theorem": "trivial_property_element_drawn",
    "file": "src/cs/RiceRoleLimit.v",
    "claim": "[^5]: `src/cs/RiceRoleLimit.v` (**0 аксиом**): `trivial_property_element_drawn` (тривиальное — Element, разрешимо), `RiceDiagonal` и `rice_diagonal_exists` (с",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: доказан случай «всегда истинно»; случай «всегда ложно» в файле не сформулирован."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RiceRoleLimit.v:47): Lemma trivial_property_element_drawn : forall (Q : Type) (Triv : Q -> Prop), (forall x, Triv x) -> ElementDrawn Triv. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 174,
+   "line": 188,
    "theorem": "rice_diagonal_exists",
    "file": "src/cs/RiceRoleLimit.v",
-   "claim": "): `trivial_property_element_drawn` (тривиальное — Element, разрешимо), `RiceDiagonal` и `rice_diagonal_exists` (самоотрицающий свидетель), `rice_role_limit`, `rice_no_semantic_decider`.",
+   "claim": "): `trivial_property_element_drawn` (тривиальное — Element, разрешимо), `RiceDiagonal` и `rice_diagonal_exists` (самоотрицающий свидетель), `rice_role_limit`, `rice_no_semantic_decider` — общий вид, г",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (RiceRoleLimit.v:76): Lemma rice_diagonal_exists : forall dec, RiceDiagonal dec -> exists d, P d <-> dec d = false. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (RiceRoleLimit.v:87): Lemma rice_diagonal_exists : forall dec, RiceDiagonal dec -> exists d, P d <-> dec d = false. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 174,
+   "line": 188,
+   "theorem": "rice_role_limit",
+   "file": "src/cs/RiceRoleLimit.v",
+   "claim": "Element, разрешимо), `RiceDiagonal` и `rice_diagonal_exists` (самоотрицающий свидетель), `rice_role_limit`, `rice_no_semantic_decider` — общий вид, где свидетель стоит посылкой; тривиальные случаи — `",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П2 закрыто 15.12.2026 (слово автора 334-а…337-а): страница называет общий вид, где свидетель стоит посылкой. Формулировка сверена с файлом (RiceRoleLimit.v:99): Theorem rice_role_limit : (forall dec, RiceDiagonal dec) -> RoleLimitDrawn P."
+  },
+  {
+   "line": 188,
    "theorem": "rice_no_semantic_decider",
    "file": "src/cs/RiceRoleLimit.v",
-   "claim": ", `RiceDiagonal` и `rice_diagonal_exists` (самоотрицающий свидетель), `rice_role_limit`, `rice_no_semantic_decider`.",
+   "claim": ", `RiceDiagonal` и `rice_diagonal_exists` (самоотрицающий свидетель), `rice_role_limit`, `rice_no_semantic_decider` — общий вид, где свидетель стоит посылкой; тривиальные случаи — `trivial_property_el",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: то же, что rice_role_limit: посылка о свидетеле для всякой функции-решателя."
+   "verdict": "ok",
+   "note": "Место П2 закрыто 15.12.2026 (слово автора 334-а…337-а): то же: общий вид с посылкой. Формулировка сверена с файлом (RiceRoleLimit.v:107): Corollary rice_no_semantic_decider : (forall dec, RiceDiagonal dec) -> ~ exists dec : Prog -> bool, forall p, dec p = true <-> P p."
   },
   {
-   "line": 175,
-   "theorem": "kolmogorov_role_limit_drawn",
-   "file": "src/cs/KolmogorovRoleLimit.v",
-   "claim": "*): `incompressible_exists` (Element / счёт — при бюджете $n$ есть необъяснимый объект), `kolmogorov_role_limit_drawn` доказывает role-предельность критерия `Complex` при диагонали Берри / Чейтина (ча",
+   "line": 188,
+   "theorem": "empty_property_element_drawn",
+   "file": "src/cs/RiceRoleLimit.v",
+   "claim": "ид, где свидетель стоит посылкой; тривиальные случаи — `trivial_property_element_drawn`, `empty_property_element_drawn`. Без посылок — `WhileLanguage.no_program_decides_semantics`.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П3. 15.12.2026, первая вычитка: утверждение дословно повторяет diagonal_defeats_decider для произвольного предиката Complex; связи с desc_within и кратчайшим описанием нет, построение Берри/Чейтина отсутствует. Более того, критерий «не описывается в пределах n» из части A файла разрешим (проверено: desc_within_drawn)."
+   "verdict": "ok",
+   "note": "Место П5 закрыто 15.12.2026 (слово автора 334-а…337-а): случай «всегда ложно» доказан. Формулировка сверена с файлом (RiceRoleLimit.v:57): Lemma empty_property_element_drawn : forall (Q : Type) (Triv : Q -> Prop), (forall x, ~ Triv x) -> ElementDrawn Triv."
   },
   {
-   "line": 175,
+   "line": 189,
+   "theorem": "no_program_outputs_complex",
+   "file": "src/cs/WhileLanguage.v",
+   "claim": "жок при посылке о свидетеле. Само построение Берри / Чейтина — `src/cs/WhileLanguage.v`: `no_program_outputs_complex`, `no_program_decides_complexity`; это *не* теорема об инвариантности $K$.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П3 закрыто 15.12.2026 (слово автора 334-а…337-а): построение Берри проведено для программ языка. Формулировка сверена с файлом (WhileLanguage.v:275): Theorem no_program_outputs_complex : ~ exists r, forall d, exists x, exec r d x /\\ Complex x d."
+  },
+  {
+   "line": 189,
+   "theorem": "no_program_decides_complexity",
+   "file": "src/cs/WhileLanguage.v",
+   "claim": "амо построение Берри / Чейтина — `src/cs/WhileLanguage.v`: `no_program_outputs_complex`, `no_program_decides_complexity`; это *не* теорема об инвариантности $K$.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П3 закрыто 15.12.2026 (слово автора 334-а…337-а): решателя сложности среди программ языка нет. Формулировка сверена с файлом (WhileLanguage.v:447): Theorem no_program_decides_complexity : ~ exists r, decides_complex r."
+  },
+  {
+   "line": 189,
    "theorem": "incompressible_exists",
    "file": "src/cs/KolmogorovRoleLimit.v",
    "claim": "[^6]: `src/cs/KolmogorovRoleLimit.v` (**0 аксиом**): `incompressible_exists` (Element / счёт — при бюджете $n$ есть необъяснимый объект), `kolmogorov_role_limit_dra",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:93): Theorem incompressible_exists : forall n, exists x, ~ desc_within x n. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:96): Theorem incompressible_exists : forall n, exists x, ~ desc_within x n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 175,
+   "line": 189,
+   "theorem": "kolmogorov_role_limit_drawn",
+   "file": "src/cs/KolmogorovRoleLimit.v",
+   "claim": "*): `incompressible_exists` (Element / счёт — при бюджете $n$ есть необъяснимый объект), `kolmogorov_role_limit_drawn` — общий движок при посылке о свидетеле. Само построение Берри / Чейтина — `src/cs",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П3 закрыто 15.12.2026 (слово автора 334-а…337-а): страница называет утверждение общим движком при посылке о свидетеле. Формулировка сверена с файлом (KolmogorovRoleLimit.v:115): Theorem kolmogorov_role_limit_drawn : forall (Obj : Type) (Complex : Obj -> Prop), (forall dec : Obj -> bool, exists d, Complex d <-> dec d = false) -> RoleLimitDrawn Complex."
+  },
+  {
+   "line": 189,
    "theorem": "Complex",
    "external": true,
-   "claim": "[^6]: `src/cs/KolmogorovRoleLimit.v` (**0 аксиом**): `incompressible_exists` (Element / счёт — при бюджете $n$ есть необъяснимый объект), `kolmogorov_role_limit_drawn` доказывает role-предельность кри",
+   "claim": "[^6]: `src/cs/KolmogorovRoleLimit.v` (**0 аксиом**): `incompressible_exists` (Element / счёт — при бюджете $n$ есть необъяснимый объект), `kolmogorov_role_limit_drawn` — общий движок при посылке о сви",
    "page_price": "",
    "verdict": "ok",
    "assumptions": "не применимо (имя аргумента или поля)",
    "note": "Имя аргумента, поля или переменной: переменная теоремы kolmogorov_role_limit_drawn (src/cs/KolmogorovRoleLimit.v:113): произвольный предикат на Obj."
   },
   {
-   "line": 176,
+   "line": 190,
    "theorem": "one_boundary_four_faces",
    "file": "src/cs/KolmogorovRoleLimit.v",
    "claim": "[^7]: Формальный капстоун раздела — `src/cs/ KolmogorovRoleLimit. one_boundary_four_faces`, расширяет `BoundaryDecidability. one_boundary_three_faces`; **0 аксиом**.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:138): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\\ (foral По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:141): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\\ (foral По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 176,
+   "line": 190,
    "theorem": "one_boundary_three_faces",
    "file": "src/cs/BoundaryDecidability.v",
    "claim": "`src/cs/ KolmogorovRoleLimit. one_boundary_four_faces`, расширяет `BoundaryDecidability. one_boundary_three_faces`; **0 аксиом**.",
@@ -237,67 +302,103 @@
    "note": "Формулировка сверена с файлом (BoundaryDecidability.v:153): Theorem one_boundary_three_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn (no decider), given self-applicatio По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 177,
+   "line": 191,
    "theorem": "russell_no_universal_set",
    "file": "src/cs/RussellViaLawvere.v",
    "claim": "[^8]: `src/cs/RussellViaLawvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: утверждение: нет множества всех множеств, не содержащих себя. «Нет универсального множества» требует ещё выделения."
+   "verdict": "ok",
+   "note": "Место П5 закрыто 15.12.2026 (слово автора 334-а…337-а): страница говорит: нет множества всех множеств, не содержащих себя. Формулировка сверена с файлом (RussellViaLawvere.v:54): Theorem russell_no_universal_set : forall (A : Type) (mem : A -> A -> Prop), ~ exists R : A, forall x, mem R x <-> ~ mem x x."
   },
   {
-   "line": 177,
+   "line": 191,
    "theorem": "liar",
    "file": "src/cs/RussellViaLawvere.v",
-   "claim": "[^8]: `src/cs/RussellViaLawvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/TarskiUndefina",
+   "claim": "[^8]: `src/cs/RussellViaLawvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/OneDiagonal.v`",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (RussellViaLawvere.v:62): Corollary liar : ~ exists p : Prop, p <-> ~ p. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 177,
+   "line": 191,
    "theorem": "grelling",
    "file": "src/cs/RussellViaLawvere.v",
-   "claim": "[^8]: `src/cs/RussellViaLawvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/TarskiUndefinability.v",
+   "claim": "[^8]: `src/cs/RussellViaLawvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/OneDiagonal.v` (`russe",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (RussellViaLawvere.v:66): Corollary grelling : forall (W : Type) (app_self : W -> Prop), ~ exists h : W, app_self h <-> ~ app_self h. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 177,
+   "line": 191,
    "theorem": "paradoxes_one_diagonal",
    "file": "src/cs/RussellViaLawvere.v",
-   "claim": "[^8]: `src/cs/RussellViaLawvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/TarskiUndefinability.v` (`tarski_n",
+   "claim": "[^8]: `src/cs/RussellViaLawvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/OneDiagonal.v` (`russell_from_the_",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (RussellViaLawvere.v:72): Theorem paradoxes_one_diagonal : (forall P : Prop, (~ P) <> P) /\\ (forall (A : Type) (phi : A -> (A -> Prop)), ~ point_surjective phi) /\\ (forall (A : Type) (mem : A -> A -> Prop), ~ exists R, forall x, mem R x <-> ~ mem x x) /\\ (~ exists p : Prop, p <-> ~ p). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 177,
+   "line": 191,
    "theorem": "not_no_fixpoint",
    "file": "src/cs/RussellViaLawvere.v",
-   "claim": "wvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/TarskiUndefinability.v` (`tarski_no_truth_predicate`, `tarski_fro",
+   "claim": "wvere.v` (`russell_no_universal_set`, `liar`, `grelling`, `paradoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/OneDiagonal.v` (`russell_from_the_table`, `no_set_of_all_sets` —",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (RussellViaLawvere.v:38): Lemma not_no_fixpoint : forall P : Prop, (~ P) <> P. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 177,
-   "theorem": "tarski_no_truth_predicate",
-   "file": "src/cs/TarskiUndefinability.v",
-   "claim": "e_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/TarskiUndefinability.v` (`tarski_no_truth_predicate`, `tarski_from_lawvere`). **0 аксиом**.",
+   "line": 191,
+   "theorem": "russell_from_the_table",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "adoxes_one_diagonal`; семя `not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/OneDiagonal.v` (`russell_from_the_table`, `no_set_of_all_sets` — с посылкой выделения; `tarski_from_the_table`, посылка выполни",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: посылки теоремы несовместны: диагональная лемма взята для всех функций Sent -> Sent, в том числе для самого neg; вместе с neg_ok это противоречие без всякого предиката истины (проверено: tarski_premises_contradict, 0 аксиом). Теорема пуста."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDiagonal.v:49): Theorem russell_from_the_table : forall (A : Type) (mem : A -> A -> Prop), ~ exists R, forall x, mem x R <-> ~ mem x x. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 177,
+   "line": 191,
+   "theorem": "no_set_of_all_sets",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "`not_no_fixpoint`: $(\\neg P)\\neq P$); `src/cs/OneDiagonal.v` (`russell_from_the_table`, `no_set_of_all_sets` — с посылкой выделения; `tarski_from_the_table`, посылка выполнима — `tarski_hypothesis_is",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П5 закрыто 15.12.2026 (слово автора 334-а…337-а): нет множества всех множеств — при посылке выделения. Формулировка сверена с файлом (OneDiagonal.v:53): Corollary no_set_of_all_sets : forall (A : Type) (mem : A -> A -> Prop), (forall u, exists R, forall x, mem x R <-> mem x u /\\ ~ mem x x) -> ~ exists U, forall x, mem x U."
+  },
+  {
+   "line": 191,
+   "theorem": "tarski_from_the_table",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "s/OneDiagonal.v` (`russell_from_the_table`, `no_set_of_all_sets` — с посылкой выделения; `tarski_from_the_table`, посылка выполнима — `tarski_hypothesis_is_satisfiable`); `src/cs/TarskiUndefinability.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П1 закрыто 15.12.2026 (слово автора 334-а…337-а): Тарский — случай леммы о таблице, посылка выполнима. Формулировка сверена с файлом (OneDiagonal.v:94): Theorem tarski_from_the_table : ~ exists F, forall S, tv (app F (name S)) <-> tv S."
+  },
+  {
+   "line": 191,
+   "theorem": "tarski_hypothesis_is_satisfiable",
+   "file": "src/cs/OneDiagonal.v",
+   "claim": "no_set_of_all_sets` — с посылкой выделения; `tarski_from_the_table`, посылка выполнима — `tarski_hypothesis_is_satisfiable`); `src/cs/TarskiUndefinability.v` (`tarski_no_truth_predicate`, `tarski_from",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDiagonal.v:103): Example tarski_hypothesis_is_satisfiable : exists (Form Sent : Type) (app : Form -> Form -> Sent) (name : Sent -> Form) (tv : Sent -> Prop), forall F, exists D, forall a, tv (app D a) <-> ~ tv (app F (name (app a a))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 191,
+   "theorem": "tarski_no_truth_predicate",
+   "file": "src/cs/TarskiUndefinability.v",
+   "claim": "осылка выполнима — `tarski_hypothesis_is_satisfiable`); `src/cs/TarskiUndefinability.v` (`tarski_no_truth_predicate`, `tarski_from_lawvere` — для преобразований, которые язык выражает). **0 аксиом**.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П1 закрыто 15.12.2026 (слово автора 334-а…337-а): теорема исправлена: диагональная лемма и отрицание — для преобразований, которые язык выражает; посылки выполнимы (tarski_premises_are_satisfiable). Формулировка сверена с файлом (TarskiUndefinability.v:80): Theorem tarski_no_truth_predicate : (forall f, expressed f -> exists G, tv G <-> tv (f G)) -> (forall f, expressed f -> expressed (fun S => neg (f S))) -> ~ exists Tr : Sent -> Sent, expressed Tr /\\ forall S, tv (Tr S) <-> tv S."
+  },
+  {
+   "line": 191,
    "theorem": "tarski_from_lawvere",
    "file": "src/cs/TarskiUndefinability.v",
-   "claim": "point`: $(\\neg P)\\neq P$); `src/cs/TarskiUndefinability.v` (`tarski_no_truth_predicate`, `tarski_from_lawvere`). **0 аксиом**.",
+   "claim": "pothesis_is_satisfiable`); `src/cs/TarskiUndefinability.v` (`tarski_no_truth_predicate`, `tarski_from_lawvere` — для преобразований, которые язык выражает). **0 аксиом**.",
    "page_price": "0 аксиом",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: то же: point_surjective app вместе с neg_ok противоречивы (проверено: tarski_from_lawvere_premises_contradict, 0 аксиом)."
+   "verdict": "ok",
+   "note": "Место П1 закрыто 15.12.2026 (слово автора 334-а…337-а): теорема исправлена: выразимые преобразования заданы самоприменением app. Формулировка сверена с файлом (TarskiUndefinability.v:106): Theorem tarski_from_lawvere : forall (Sent : Type) (tv : Sent -> Prop) (neg : Sent -> Sent) (app : Sent -> (Sent -> Sent)), let expressed := fun f : Sent -> Sent => exists c, forall x, app c x = f x in (forall f, expressed f -> expressed (fun x => f (app x x))) -> (forall f, expressed f -> expressed"
   }
  ]
 }

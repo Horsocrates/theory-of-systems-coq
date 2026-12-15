@@ -2240,3 +2240,11 @@ src/category/EquivalenceAndGalois.v
 src/category/SetoidToposCalibration.v
 src/category/ProcessAndERRSynthesis.v
 src/foundation/CoreRecordsDerived.v
+src/cs/WhileLanguage.v
+src/cs/WhileComplexity.v
+src/cs/ContextFreeLanguages.v
+src/cs/OneDiagonal.v
+src/cs/KonigLemma.v
+src/TypedTermination.v
+src/foundation/RationalSpectrumDecidable.v
+src/cs/ComputationBoundary.v
