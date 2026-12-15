@@ -2188,3 +2188,11 @@ num	path
 2230	src/foundation/OpenGameStrategies.v
 2231	src/settheory/WqoOverDecidable.v
 2232	src/foundation/OneDoseOfOmniscience.v
+2233	src/nonstandard/GermRing.v
+2234	src/nonstandard/GermDichotomy.v
+2235	src/nonstandard/DerivativeEveryInfinitesimal.v
+2236	src/nonstandard/IntegralPowerShadow.v
+2237	src/nonstandard/UltrafilterMeasure.v
+2238	src/nonstandard/GermFieldByMeasure.v
+2239	src/nonstandard/OneSeedFourFaces.v
+2240	src/nonstandard/ParadoxicalDoubling.v

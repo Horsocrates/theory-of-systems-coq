@@ -364,7 +364,7 @@
                  "finitization-boundary",
                  "P4"
              ],
-    "notes":  "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».]"
+    "notes":  "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».] 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): производная вдоль всякого приращения и все многочлены — `DerivativeEveryInfinitesimal.v`."
 },
 {
     "num":  1897,
@@ -561,7 +561,7 @@
                  "vein-E",
                  "two-poles"
              ],
-    "notes":  "Qed drift: STATUS-шапка указывает 12 Qed, фактический счёт 'Qed.' = 11. 0 Admitted, 0 собственных Axiom/Parameter. germ-кольцо и Ловер реплицированы локально (изоляция от stale .vo); H1/H71/H78/Core_ERR — цитаты в прозе, не импорты."
+    "notes":  "Qed drift: STATUS-шапка указывает 12 Qed, фактический счёт 'Qed.' = 11. 0 Admitted, 0 собственных Axiom/Parameter. germ-кольцо и Ловер реплицированы локально (изоляция от stale .vo); H1/H71/H78/Core_ERR — цитаты в прозе, не импорты. 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): `pole_of` — таблица рукой; граница и обратимость сходятся на индикаторах (`GermDichotomy.v`)."
 },
 {
     "num":  1898,
@@ -796,7 +796,7 @@
                  "element-vs-role",
                  "schmieden-laugwitz"
              ],
-    "notes":  "Qed соответствует STATUS-шапке (19). 0 Admitted, 0 собственных Axiom/Parameter. Корневой пилот Части XVIII; все определения локальны (Stdlib only)."
+    "notes":  "Qed соответствует STATUS-шапке (19). 0 Admitted, 0 собственных Axiom/Parameter. Корневой пилот Части XVIII; все определения локальны (Stdlib only). 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): законы кольца и идеал — `GermRing.v`; δ обратим; цена вопроса о ростке — LPO_ω (`GermDichotomy.v`)."
 },
 {
     "num":  1899,
@@ -955,7 +955,7 @@
                  "element-side",
                  "finitization-boundary"
              ],
-    "notes":  "Qed соответствует STATUS-шапке (10). 0 Admitted, 0 собственных Axiom/Parameter. δ/converges/Архимед — по образцу DerivativeViaInfinitesimal (парный файл, цитата); общий ∫ — RiemannIntegration (цитата)."
+    "notes":  "Qed соответствует STATUS-шапке (10). 0 Admitted, 0 собственных Axiom/Parameter. δ/converges/Архимед — по образцу DerivativeViaInfinitesimal (парный файл, цитата); общий ∫ — RiemannIntegration (цитата). 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): интеграл всякого многочлена — `IntegralPowerShadow.v`."
 },
 {
     "num":  1900,
@@ -1096,7 +1096,7 @@
                  "conservativity",
                  "honesty"
              ],
-    "notes":  "Qed drift: STATUS-шапка указывает 8 Qed, фактический счёт 'Qed.' = 7. 0 Admitted, 0 собственных Axiom/Parameter. Никакая иллюзорная конструкция не ассертируется (существование БТ-разбиения не постулируется); якоря-файлы цитируются в прозе, не импортируются."
+    "notes":  "Qed drift: STATUS-шапка указывает 8 Qed, фактический счёт 'Qed.' = 7. 0 Admitted, 0 собственных Axiom/Parameter. Никакая иллюзорная конструкция не ассертируется (существование БТ-разбиения не постулируется); якоря-файлы цитируются в прозе, не импортируются. 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): вердикты — таблица рукой; удвоение без выбора — `ParadoxicalDoubling.v`."
 },
 {
     "num":  1901,
@@ -1279,7 +1279,7 @@
                  "one-root-three-forms",
                  "vein-E"
              ],
-    "notes":  "Qed drift: STATUS-шапка указывает 10 Qed, фактический счёт 'Qed.' = 11. 0 Admitted, 0 собственных Axiom/Parameter. germ-операции реплицированы локально (Stdlib only); Derivative/HyperfiniteSum/IllusoryConstructions — цитаты в шапке, не импорты."
+    "notes":  "Qed drift: STATUS-шапка указывает 10 Qed, фактический счёт 'Qed.' = 11. 0 Admitted, 0 собственных Axiom/Parameter. germ-операции реплицированы локально (Stdlib only); Derivative/HyperfiniteSum/IllusoryConstructions — цитаты в шапке, не импорты. 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): предел осциллятора и обратная дорога от делителей нуля — `GermDichotomy.v`."
 },
 {
     "num":  1902,
@@ -1503,7 +1503,7 @@
                  "vein-E",
                  "synthesis"
              ],
-    "notes":  "DRIFT: STATUS header says '7 Qed', actual Qed. count = 6 (одна из 5 веток капстоуна — это Definition, не Qed). Catalogued with actual 6."
+    "notes":  "DRIFT: STATUS header says '7 Qed', actual Qed. count = 6 (одна из 5 веток капстоуна — это Definition, не Qed). Catalogued with actual 6. 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): одно условие для всех граней, в обе стороны, — `OneSeedFourFaces.v`."
 },
 {
     "num":  1904,
@@ -1647,7 +1647,8 @@
                  "no-AC",
                  "role-limit",
                  "new-framing"
-             ]
+             ],
+    "notes": "15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): `is_uf_measure` меньше ультрафильтра; полное определение — `UltrafilterMeasure.v`."
 },
 {
     "num":  1905,
@@ -1837,7 +1838,8 @@
                  "role-limit",
                  "H1",
                  "new-framing"
-             ]
+             ],
+    "notes": "15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): речь о рациональной тени; три случая тени — `GermRing.v`."
 },
 {
     "num":  1906,
@@ -1996,7 +1998,8 @@
                  "no-AC",
                  "vein-C",
                  "synthesis"
-             ]
+             ],
+    "notes": "15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): цена свободного ультрафильтра снизу — WLPO (`UltrafilterMeasure.v`); «строго выше лестницы» не доказано."
 },
 {
     "num":  1907,
@@ -2131,7 +2134,8 @@
                  "finitization-boundary",
                  "P4",
                  "constructive"
-             ]
+             ],
+    "notes": "15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): LPO_ω — цена вопроса о всех множествах, не о чётных; величина и членство — разные оси."
 },
 {
     "num":  1908,
@@ -2318,6 +2322,822 @@
                  "infinitesimal",
                  "constructive",
                  "P4"
-             ]
+             ],
+    "notes": "15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): цена вопроса «единица или делитель нуля» для всех ростков — ровно LPO_ω (`GermDichotomy.v`), не задача об остановке."
+},
+{
+    "num": 2233,
+    "path": "src/nonstandard/GermRing.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "The ring of sequences modulo the Frechet filter — Schmieden and Laugwitz (1958); Cauchy reals as a quotient by null sequences.",
+    "title": "The ring of germs as a ring, its three roles, and the three cases of the shadow",
+    "topic": "Processes of rationals modulo 'equal from some stage on' satisfy all ring laws; the infinitely small germs are an ideal of the finite ones, and not of all germs. A process that grows on even stages and is zero on odd ones is neither finite nor infinitely large. 'Invertible' and 'equal to a rational number' are independent questions. The shadow is a rational number, or a Cauchy process without a rational value, or there is none.",
+    "role": "Core of Chapter 19.1 and of the question 'boundary and invertibility' in Chapter 19.5; ties the germs to the numbers of Part IV.",
+    "qed": 31,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, Setoid, Morphisms, Ring",
+        "ToS: CauchyReal RealField stdlib.RefinementSqrt Sqrt2Processes",
+        "ToS: analysis.Sqrt2Irrational analysis.ElementByEquality",
+        "ToS: nonstandard.GermInfinitesimal",
+        "From ToS Require nonstandard.StandardPart."
+    ],
+    "err": {
+        "elements": "ростки процессов ℕ→ℚ по модулю «равны с некоторой ступени»",
+        "roles": "конечное, бесконечно большое, бесконечно малое; обратимый росток; росток, равный рациональному числу",
+        "rules": "законы кольца проверяются почленно; бесконечно малые — идеал конечных ростков; тень забывает ровно бесконечно малую разность",
+        "p4": "три роли ростков не исчерпывают; тень-число без рационального значения — роль-предел"
+    },
+    "lemmas": [
+        {
+            "name": "germs_are_a_ring",
+            "kind": "Theorem",
+            "role": "★ все законы кольца"
+        },
+        {
+            "name": "rationals_stand_in_the_ring",
+            "kind": "Theorem",
+            "role": "рациональные числа — постоянные ростки"
+        },
+        {
+            "name": "infinitesimals_are_an_ideal_of_the_finite_germs",
+            "kind": "Theorem",
+            "role": "★ идеал"
+        },
+        {
+            "name": "infinitesimals_are_not_an_ideal_of_all_germs",
+            "kind": "Theorem",
+            "role": "без слова «конечных» неверно"
+        },
+        {
+            "name": "an_infinite_germ_has_an_infinitesimal_inverse",
+            "kind": "Theorem",
+            "role": "обратный к бесконечно большому"
+        },
+        {
+            "name": "the_three_roles_do_not_exhaust_the_germs",
+            "kind": "Theorem",
+            "role": "★ ω·E вне трёх ролей"
+        },
+        {
+            "name": "invertible_and_finitely_given_are_two_questions",
+            "kind": "Theorem",
+            "role": "★ четыре независимых случая"
+        },
+        {
+            "name": "invertibility_depends_on_the_ring",
+            "kind": "Theorem",
+            "role": "★ среди конечных ростков δ необратим"
+        },
+        {
+            "name": "equal_numbers_iff_infinitesimal_difference",
+            "kind": "Theorem",
+            "role": "★ связь с числами Части IV"
+        },
+        {
+            "name": "three_cases_of_the_shadow",
+            "kind": "Theorem",
+            "role": "★ три случая тени"
+        },
+        {
+            "name": "the_ring_of_germs",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "equal_numbers_iff_infinitesimal_difference",
+            "analysis": "Равенство чисел Части IV и бесконечная малость разности — одно условие на процессы.",
+            "tags": [
+                "Cauchy reals",
+                "infinitesimal"
+            ]
+        },
+        {
+            "name": "invertible_and_finitely_given_are_two_questions",
+            "analysis": "Свидетели: 1, 0, δ, индикатор чётных.",
+            "tags": [
+                "units",
+                "finitization boundary"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 3,
+        "level": "new-framing",
+        "claim": "Обратимость отделена от вопроса границы финитизации: четыре свидетеля дают все четыре сочетания.",
+        "caveat": "Кольцо последовательностей и идеал бесконечно малых известны."
+    },
+    "tags": [
+        "germ ring",
+        "infinitesimal",
+        "Cauchy reals",
+        "standard part",
+        "role-limit"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
+},
+{
+    "num": 2234,
+    "path": "src/nonstandard/GermDichotomy.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "LPO_omega as 'finitely often or infinitely often'; idempotents of a ring of sequences.",
+    "title": "The price of the question 'a unit or a zero divisor'",
+    "topic": "For every given process of the part the answer is proved. The question about all germs is equivalent to LPO_omega, and so is the question whether every decidable set of stages is cofinite, finite or undecided. For an indicator three things are one: the Frechet filter decides the set, the germ is rational, the germ is 0 or a unit.",
+    "role": "Core of Chapters 19.3 and 19.5: the price of the far side of the boundary in the ring of germs.",
+    "qed": 22,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: QArith, Lqa, Lia, Arith, Bool, Cantor",
+        "ToS: foundation.RoleLimitLadder foundation.QuantifierDepthLadder",
+        "ToS: nonstandard.GermInfinitesimal nonstandard.GermRing",
+        "From ToS Require nonstandard.UnitZeroDivisorBoundary nonstandard.StandardPart."
+    ],
+    "err": {
+        "elements": "разрешимое множество ступеней; росток; индикатор",
+        "roles": "коконечное, конечное, неразрешённое; обратимый росток, делитель нуля",
+        "rules": "росток обратим, когда его нули кончаются, и делитель нуля, когда не кончаются",
+        "p4": "о данном ростке ответ бесплатен; о всяком — вопрос глубины два, цена LPO_ω"
+    },
+    "lemmas": [
+        {
+            "name": "hits_stop_or_not_is_LPO_omega",
+            "kind": "Theorem",
+            "role": "★ кончаются ли попадания"
+        },
+        {
+            "name": "three_answers_are_LPO_omega",
+            "kind": "Theorem",
+            "role": "★ три ответа о множестве"
+        },
+        {
+            "name": "given_sets_have_free_answers",
+            "kind": "Theorem",
+            "role": "о данных множествах ответ бесплатен"
+        },
+        {
+            "name": "no_germ_is_both",
+            "kind": "Theorem",
+            "role": "обратимый росток не делитель нуля"
+        },
+        {
+            "name": "unit_or_zero_divisor_is_LPO_omega",
+            "kind": "Theorem",
+            "role": "★ обратим или делитель нуля"
+        },
+        {
+            "name": "zero_or_not_is_LPO_omega",
+            "kind": "Theorem",
+            "role": "★ нуль или отличен от нуля сколь угодно далеко"
+        },
+        {
+            "name": "germs_equal_to_their_square_are_indicators",
+            "kind": "Theorem",
+            "role": "идемпотенты — индикаторы"
+        },
+        {
+            "name": "three_readings_of_a_decided_set",
+            "kind": "Theorem",
+            "role": "★ три чтения решённого множества"
+        },
+        {
+            "name": "undecided_iff_two_zero_divisors",
+            "kind": "Theorem",
+            "role": "★ обратная дорога от делителя нуля"
+        },
+        {
+            "name": "the_oscillator_has_no_shadow",
+            "kind": "Theorem",
+            "role": "★ у осциллятора нет предела"
+        },
+        {
+            "name": "the_boundary_in_the_ring_of_germs",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "unit_or_zero_divisor_is_LPO_omega",
+            "analysis": "Нули ростка — произвольное разрешимое множество, поэтому вопрос о ростке есть вопрос о множестве.",
+            "tags": [
+                "LPO_omega",
+                "zero divisors"
+            ]
+        },
+        {
+            "name": "three_readings_of_a_decided_set",
+            "analysis": "Здесь граница финитизации и обратимость сходятся — и только здесь.",
+            "tags": [
+                "idempotents",
+                "Frechet filter"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 3,
+        "level": "new-framing",
+        "claim": "Цена алгебраического вопроса о кольце ростков измерена точно.",
+        "caveat": "Связь «конечно или бесконечно часто» с LPO_ω известна; прямого источника о кольце ростков поиск не нашёл."
+    },
+    "tags": [
+        "LPO_omega",
+        "zero divisors",
+        "Frechet filter",
+        "germ ring",
+        "price"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
+},
+{
+    "num": 2235,
+    "path": "src/nonstandard/DerivativeEveryInfinitesimal.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "Nonstandard definition of the derivative — Robinson (1961); sequential characterization of limits.",
+    "title": "The derivative as one shadow along every infinitely small step",
+    "topic": "Along one step the derivative is not defined: for the modulus at zero the steps 1/(n+1) and -1/(n+1) give the shadows 1 and -1. The epsilon-delta derivative gives one shadow along every nowhere-zero infinitely small step, without premises; the way back uses LPO_omega and a search over the rationals, not choice. Every polynomial has one shadow.",
+    "role": "Core of Chapter 19.2, the derivative.",
+    "qed": 20,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, Cantor, ConstructiveEpsilon",
+        "ToS: SeriesConvergence Differentiation",
+        "ToS: foundation.RoleLimitLadder",
+        "ToS: nonstandard.GermInfinitesimal",
+        "From ToS Require nonstandard.StandardPart."
+    ],
+    "err": {
+        "elements": "функция f : ℚ→ℚ; приращения — бесконечно малые ростки, ненулевые на каждой ступени",
+        "roles": "разностное отношение; производная — одна тень вдоль всех приращений",
+        "rules": "обычная производная даёт одну тень; плохие приращения собираются в одно перебором дробей",
+        "p4": "вопрос «есть ли сколь угодно малые плохие приращения» — посылка LPO_ω, выбора нет"
+    },
+    "lemmas": [
+        {
+            "name": "one_shadow",
+            "kind": "Definition",
+            "role": "одна тень вдоль всякого приращения"
+        },
+        {
+            "name": "derivative_is_the_shadow_along_every_step",
+            "kind": "Theorem",
+            "role": "★ от ε–δ к теням, без посылок"
+        },
+        {
+            "name": "the_one_shadow_is_unique",
+            "kind": "Theorem",
+            "role": "тень одна"
+        },
+        {
+            "name": "one_step_does_not_define_the_derivative",
+            "kind": "Theorem",
+            "role": "★ модуль в нуле"
+        },
+        {
+            "name": "polynomial_has_a_derivative",
+            "kind": "Theorem",
+            "role": "производная многочлена"
+        },
+        {
+            "name": "polynomial_has_one_shadow",
+            "kind": "Theorem",
+            "role": "★ одна тень у всякого многочлена"
+        },
+        {
+            "name": "power_has_one_shadow",
+            "kind": "Theorem",
+            "role": "★ степень: (n+1)x^n"
+        },
+        {
+            "name": "one_shadow_gives_the_derivative",
+            "kind": "Theorem",
+            "role": "★ обратно, с посылкой LPO_ω"
+        },
+        {
+            "name": "the_derivative_in_infinitesimals",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "one_shadow_gives_the_derivative",
+            "analysis": "Условие «плохое приращение» разрешимо, дроби занумерованы, поэтому плохой шаг находится перебором.",
+            "tags": [
+                "search",
+                "LPO_omega",
+                "no choice"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 2,
+        "level": "methods",
+        "claim": "Горизонт страницы (общий x^n и многочлены) закрыт; обратный ход получен без аксиомы выбора.",
+        "caveat": "Теоремы известны; цена LPO_ω — оценка сверху."
+    },
+    "tags": [
+        "derivative",
+        "infinitesimal",
+        "polynomial",
+        "LPO_omega"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
+},
+{
+    "num": 2236,
+    "path": "src/nonstandard/IntegralPowerShadow.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "The fundamental theorem of calculus for polynomials; Riemann integrability of uniformly continuous functions.",
+    "title": "The integral of every polynomial as the shadow of a sum of thin slices",
+    "topic": "The sum of n+1 slices of a polynomial over [a, b] tends to F(b) - F(a), where F is found coefficient by coefficient. The integral of x^k from 0 to b is b^(k+1)/(k+1). The derivative of the integral in its upper end is the polynomial. For a uniformly continuous function the sums form a Cauchy process.",
+    "role": "Core of Chapter 19.2, the integral.",
+    "qed": 18,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: QArith, Qabs, Qminmax, Lqa, ZArith, Lia, Arith, List",
+        "ToS: CauchyReal RealField EVT_idx SeriesConvergence Differentiation MeanValueTheorem RiemannIntegration",
+        "ToS: process.ProcessCore process.ProcessIntegral process.ProcessRiemannComplete",
+        "ToS: nonstandard.DerivativeEveryInfinitesimal",
+        "From ToS Require nonstandard.StandardPart."
+    ],
+    "err": {
+        "elements": "многочлен — список коэффициентов; сумма n+1 долей по отрезку",
+        "roles": "интеграл — тень процесса сумм; многочлен, производная которого дана",
+        "rules": "коэффициент при x^k делится на k+1; сумма отличается от F(b)−F(a) на бесконечно малое",
+        "p4": "тень многочлена — рациональное число; для равномерно непрерывной функции интеграл — число Части IV"
+    },
+    "lemmas": [
+        {
+            "name": "prim",
+            "kind": "Definition",
+            "role": "многочлен, производная которого дана"
+        },
+        {
+            "name": "derivative_of_prim",
+            "kind": "Theorem",
+            "role": "его производная — исходный многочлен"
+        },
+        {
+            "name": "polynomial_is_differentiable_uniformly",
+            "kind": "Theorem",
+            "role": "равномерная оценка на отрезке"
+        },
+        {
+            "name": "integral_of_a_polynomial",
+            "kind": "Theorem",
+            "role": "★ интеграл всякого многочлена"
+        },
+        {
+            "name": "integral_of_a_power",
+            "kind": "Theorem",
+            "role": "★ интеграл степени"
+        },
+        {
+            "name": "the_integral_and_the_derivative",
+            "kind": "Theorem",
+            "role": "★ две операции взаимно обратны"
+        },
+        {
+            "name": "the_integral_is_a_number",
+            "kind": "Theorem",
+            "role": "★ интеграл — процесс Коши"
+        },
+        {
+            "name": "the_integral_as_a_shadow",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "integral_of_a_polynomial",
+            "analysis": "Закрытая форма сумм степеней не нужна: сумма долей сравнивается с приращением F.",
+            "tags": [
+                "telescoping",
+                "Riemann sum"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 2,
+        "level": "methods",
+        "claim": "Горизонт страницы (∫x^n) закрыт одним рассуждением для всех многочленов.",
+        "caveat": "Классическое содержание; сходимость для равномерно непрерывных функций взята из process/ProcessRiemannComplete.v."
+    },
+    "tags": [
+        "integral",
+        "Riemann sum",
+        "polynomial",
+        "fundamental theorem"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
+},
+{
+    "num": 2237,
+    "path": "src/nonstandard/UltrafilterMeasure.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "Ultrafilters as two-valued measures; non-constructivity of free ultrafilters.",
+    "title": "What an ultrafilter is, which of them are given, and what a free one costs",
+    "topic": "An ultrafilter on decidable sets of stages is a two-valued finitely additive measure. 'Respects complement and is monotone' is less: the majority of three stages does both and is not closed under intersection. Principal ultrafilters are finite looks at one stage. A free one gives WLPO, with Markov's principle LPO, reads no finite beginning, and has a companion with the opposite answer about the even stages.",
+    "role": "Core of Chapter 19.4.",
+    "qed": 25,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: Arith, Lia, Bool",
+        "ToS: foundation.RoleLimitLadder foundation.TowerOfFloors",
+        "ToS: nonstandard.GermDichotomy",
+        "From ToS Require nonstandard.SeedMeasureBridge."
+    ],
+    "err": {
+        "elements": "разрешимые множества ступеней; правило, отвечающее «велико» или «не велико»",
+        "roles": "ультрафильтр — двузначная мера; главный — взгляд на одну ступень; свободный — всякое конечное мало",
+        "rules": "аддитивность необходима; перестановка соседних ступеней меняет ответ о чётных",
+        "p4": "главные меры даны; роль-предел — «двузначная и свободная» вместе; свободная стоит посылкой"
+    },
+    "lemmas": [
+        {
+            "name": "ultrafilter_iff_two_valued_measure",
+            "kind": "Theorem",
+            "role": "★ фильтр и мера — одни правила"
+        },
+        {
+            "name": "majority_respects_complement_and_is_not_an_ultrafilter",
+            "kind": "Theorem",
+            "role": "★ голосование трёх ступеней"
+        },
+        {
+            "name": "every_look_is_an_ultrafilter",
+            "kind": "Theorem",
+            "role": "★ главные ультрафильтры"
+        },
+        {
+            "name": "two_valued_measures_are_given",
+            "kind": "Theorem",
+            "role": "двузначные меры даны"
+        },
+        {
+            "name": "a_free_measure_gives_WLPO",
+            "kind": "Theorem",
+            "role": "★ цена снизу"
+        },
+        {
+            "name": "a_free_measure_and_markov_give_LPO",
+            "kind": "Corollary",
+            "role": "с принципом Маркова — LPO"
+        },
+        {
+            "name": "a_free_measure_reads_no_beginning",
+            "kind": "Theorem",
+            "role": "★ не читает конечного начала"
+        },
+        {
+            "name": "another_free_measure_disagrees",
+            "kind": "Theorem",
+            "role": "★ другая свободная мера с другим ответом"
+        },
+        {
+            "name": "no_free_measure_is_distinguished",
+            "kind": "Corollary",
+            "role": "канонической нет"
+        },
+        {
+            "name": "what_an_ultrafilter_is_and_what_a_free_one_costs",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "a_free_measure_gives_WLPO",
+            "analysis": "Мере даётся множество ступеней, к которым нить уже сработала: оно коконечно или пусто.",
+            "tags": [
+                "WLPO",
+                "free ultrafilter"
+            ]
+        },
+        {
+            "name": "another_free_measure_disagrees",
+            "analysis": "Перестановка соседних ступеней переводит чётные в нечётные и сохраняет свободу.",
+            "tags": [
+                "non-canonicity"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 3,
+        "level": "new-framing",
+        "claim": "Роль-предел локализован в соединении «двузначная и свободная»; цена измерена снизу.",
+        "caveat": "WLPO — оценка снизу, точная цена в лестнице не установлена; прямого источника с этой формулировкой поиск не нашёл."
+    },
+    "tags": [
+        "ultrafilter",
+        "two-valued measure",
+        "WLPO",
+        "role-limit",
+        "non-canonicity"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
+},
+{
+    "num": 2238,
+    "path": "src/nonstandard/GermFieldByMeasure.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "Los' theorem (1955), quantifier-free part; ultraproducts of ordered fields.",
+    "title": "What a free measure adds to the ring of germs, and what it does not",
+    "topic": "With a measure every process is zero or invertible, any two are comparable, and a formula of the ordered field without quantifiers holds of processes exactly when the stages where it holds are large. 'From some stage on' passes through 'and' and stops at 'or'. Every bounded process gets a shadow. Where the shadow is given by the process, every free measure gives the same one.",
+    "role": "Core of Chapter 19.4: separates what the ultrafilter adds from what it leaves unchanged.",
+    "qed": 29,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List",
+        "ToS: CauchyReal",
+        "ToS: nonstandard.GermInfinitesimal nonstandard.GermRing nonstandard.GermDichotomy",
+        "ToS: nonstandard.UltrafilterMeasure",
+        "From ToS Require nonstandard.StandardPart."
+    ],
+    "err": {
+        "elements": "процессы ℕ→ℚ; формулы без кванторов; мера m",
+        "roles": "равенство по мере; тень по мере; перенесённое утверждение",
+        "rules": "истина формулы читается ступень за ступенью; деление отрезка пополам ведёт мера",
+        "p4": "мера нужна для «или» и «не»; где тень дана процессом, мера ничего не меняет"
+    },
+    "lemmas": [
+        {
+            "name": "eventually_passes_and",
+            "kind": "Theorem",
+            "role": "★ «с некоторой ступени» проходит сквозь «и»"
+        },
+        {
+            "name": "eventually_stops_at_or",
+            "kind": "Theorem",
+            "role": "★ и останавливается на «или»"
+        },
+        {
+            "name": "with_a_measure_the_germs_are_a_field",
+            "kind": "Theorem",
+            "role": "★ поле"
+        },
+        {
+            "name": "with_a_measure_the_order_is_total",
+            "kind": "Theorem",
+            "role": "★ порядок"
+        },
+        {
+            "name": "truth_is_read_stage_by_stage",
+            "kind": "Theorem",
+            "role": "★ теорема Лося без кванторов"
+        },
+        {
+            "name": "transfer_without_quantifiers",
+            "kind": "Theorem",
+            "role": "★ перенос"
+        },
+        {
+            "name": "a_bounded_process_gets_a_shadow",
+            "kind": "Theorem",
+            "role": "★ тень ограниченному"
+        },
+        {
+            "name": "the_shadow_does_not_depend_on_the_measure",
+            "kind": "Theorem",
+            "role": "★ где тень есть, она та же"
+        },
+        {
+            "name": "a_cauchy_process_is_its_own_shadow",
+            "kind": "Theorem",
+            "role": "★ то же для процесса Коши"
+        },
+        {
+            "name": "a_look_gives_the_rationals",
+            "kind": "Theorem",
+            "role": "главная мера даёт ℚ"
+        },
+        {
+            "name": "the_shadow_of_the_oscillator_is_the_measure_s_own",
+            "kind": "Theorem",
+            "role": "★ осциллятору — своё"
+        },
+        {
+            "name": "what_the_measure_adds_and_what_it_does_not",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "eventually_stops_at_or",
+            "analysis": "Фильтр проходит сквозь «и» и следование; «или» и «не» требуют решения о стороне.",
+            "tags": [
+                "filter",
+                "disjunction"
+            ]
+        },
+        {
+            "name": "the_shadow_does_not_depend_on_the_measure",
+            "analysis": "Устранимость ультрафильтра для исчисления — теоремой, а не ссылкой на консервативность.",
+            "tags": [
+                "conservativity",
+                "standard part"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 3,
+        "level": "new-framing",
+        "claim": "Роль ультрафильтра разделена на «добавляет» и «не меняет», обе части доказаны.",
+        "caveat": "Теорема Лося известна; формулы с кванторами остаются горизонтом."
+    },
+    "tags": [
+        "Los theorem",
+        "transfer",
+        "ultrafilter",
+        "ordered field",
+        "standard part"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
+},
+{
+    "num": 2239,
+    "path": "src/nonstandard/OneSeedFourFaces.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "Cantor, Russell, Lawvere's fixed-point theorem (1969).",
+    "title": "Four prohibitions, each equivalent to 'no fixed point'",
+    "topic": "For a map f of the two answers: the turned diagonal is no row of a table; no list of sequences contains its turned diagonal; the indicators of a set and of the turned set are complementary; a two-valued measure separates them; the sequence of turned answers never settles. Each holds exactly when f leaves no answer in its place, and the only such map is the negation.",
+    "role": "Core of Chapter 19.5: 'one seed' as an equivalence.",
+    "qed": 8,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: QArith, Lqa, Lia, Arith, Bool",
+        "ToS: nonstandard.GermInfinitesimal nonstandard.GermRing nonstandard.GermDichotomy"
+    ],
+    "err": {
+        "elements": "отображение двух ответов; таблица ответов; разрешимое множество; мера",
+        "roles": "поворот ответа; повёрнутая диагональ; повёрнутое множество",
+        "rules": "каждый запрет верен для f тогда и только тогда, когда f ни одного ответа не оставляет на месте",
+        "p4": "одно условие на отображение двух ответов прочитано в четырёх местах"
+    },
+    "lemmas": [
+        {
+            "name": "the_only_such_map_is_negation",
+            "kind": "Theorem",
+            "role": "★ такое отображение одно"
+        },
+        {
+            "name": "face_of_membership",
+            "kind": "Theorem",
+            "role": "★ членство"
+        },
+        {
+            "name": "face_of_counting",
+            "kind": "Theorem",
+            "role": "★ счёт"
+        },
+        {
+            "name": "face_of_algebra",
+            "kind": "Theorem",
+            "role": "★ индикаторы"
+        },
+        {
+            "name": "face_of_measure",
+            "kind": "Theorem",
+            "role": "★ мера"
+        },
+        {
+            "name": "face_of_the_sequence",
+            "kind": "Theorem",
+            "role": "последовательность не останавливается"
+        },
+        {
+            "name": "one_seed",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "one_seed",
+            "analysis": "Обратная сторона: если f оставляет ответ на месте, для каждого запрета строится пример, где он неверен.",
+            "tags": [
+                "fixed point",
+                "diagonal"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 3,
+        "level": "new-framing",
+        "claim": "«Одно семя» доказано в обе стороны, а не перечислено.",
+        "caveat": "Прямая сторона каждого запрета классическая."
+    },
+    "tags": [
+        "negation",
+        "fixed point",
+        "Lawvere",
+        "Cantor",
+        "Russell"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
+},
+{
+    "num": 2240,
+    "path": "src/nonstandard/ParadoxicalDoubling.v",
+    "cluster": "nonstandard",
+    "classical_counterpart": "Hausdorff's paradox (1914), the Banach-Tarski theorem (1924); free groups of rational rotations.",
+    "title": "The doubling, where it is given and where the choice enters",
+    "topic": "Words in two letters and their inverses without cancellations are cut into four decidable pieces; two motions make two copies of the whole. The letters are two rational rotations of the sphere (cosine 3/5), and different words take the point (0, 1, 0) to different points, by an argument modulo 5. A finitely additive measure kept by the motions is zero on a doubled set.",
+    "role": "Core of Chapter 19.6: what is given, what is not formed, and where choice enters.",
+    "qed": 33,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+        "Stdlib: QArith, Lqa, ZArith, Lia, Arith, Bool, List"
+    ],
+    "err": {
+        "elements": "слова без сокращений; точки сферы с рациональными координатами; разрешимые множества слов",
+        "roles": "кусок; сдвинутый кусок; мера, которую движения не меняют",
+        "rules": "часть кусков после движений даёт целое, другая часть — ещё одно целое; мера на целом тогда равна нулю",
+        "p4": "удвоение дано конечными правилами; не формируется мера; выбор нужен для всей сферы сразу, этот шаг здесь не делается"
+    },
+    "lemmas": [
+        {
+            "name": "a_doubled_set_has_measure_zero",
+            "kind": "Theorem",
+            "role": "★ мера удвоенного множества — нуль"
+        },
+        {
+            "name": "the_words_are_doubled",
+            "kind": "Theorem",
+            "role": "★ удвоение слов"
+        },
+        {
+            "name": "no_measure_is_kept_by_the_letters",
+            "kind": "Theorem",
+            "role": "★ меры с весом 1 нет"
+        },
+        {
+            "name": "turns_are_motions_of_the_sphere",
+            "kind": "Theorem",
+            "role": "повороты сохраняют произведение"
+        },
+        {
+            "name": "the_word_moves_the_point",
+            "kind": "Theorem",
+            "role": "слово как движение"
+        },
+        {
+            "name": "places_lie_on_the_sphere",
+            "kind": "Theorem",
+            "role": "точки лежат на сфере"
+        },
+        {
+            "name": "different_words_give_different_points",
+            "kind": "Theorem",
+            "role": "★ разные слова — разные точки"
+        },
+        {
+            "name": "no_word_returns",
+            "kind": "Corollary",
+            "role": "непустое слово точку не возвращает"
+        },
+        {
+            "name": "the_doubling_without_choice",
+            "kind": "Theorem",
+            "role": "★ КАПСТОУН"
+        }
+    ],
+    "key_lemmas": [
+        {
+            "name": "different_words_give_different_points",
+            "analysis": "Остатки числителей по модулю 5 не обращаются в нуль при удлинении слова.",
+            "tags": [
+                "free group",
+                "rotations",
+                "mod 5"
+            ]
+        }
+    ],
+    "uniqueness": {
+        "score": 3,
+        "level": "new-framing",
+        "claim": "Удвоение орбиты без выбора и теорема о мере стоят рядом; выбор отделён от удвоения.",
+        "caveat": "Удвоение свободной группы и её вложение в повороты известны; необходимость выбора для всего шара цитируется."
+    },
+    "tags": [
+        "Banach-Tarski",
+        "free group",
+        "finitely additive measure",
+        "choice",
+        "rational rotations"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context."
 }
 ]

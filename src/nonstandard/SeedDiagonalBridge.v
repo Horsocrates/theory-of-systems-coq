@@ -37,7 +37,9 @@
                  «undecided=диагональ» (разные); negb=общая комплемент-структура (доказано порождает три);
                  H71/ProcessDiagonal — цитаты.
 
-   STATUS: 7 Qed, 0 Admitted, 0 axioms
+   ДОПОЛНЕНИЕ (декабрь 2026).  Одно условие для всех граней, в обе стороны, — one_seed (OneSeedFourFaces.v).
+
+   STATUS: 6 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

@@ -5,140 +5,187 @@
  "auto": true,
  "records": [
   {
-   "line": 15,
+   "line": 27,
    "theorem": null,
-   "claim": "Element-референта, не доставляющий ни свидетеля, ни устранимой опалубки. Якорь-флагман — Банах–Тарский: удвоение шара несовместимо с любой",
+   "claim": "Каждая «заграничная» конструкция получает ровно один из трёх статусов. Статус и признаки назначены в реестре рукой, их основание —",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П19. 15.12.2026, первая вычитка: доказано μ=2μ ⟹ μ=0; само удвоение при этом дано без выбора — на словах и на орбите рациональной точки сферы."
+   "verdict": "ok",
+   "note": "Место П20. закрыто 15.12.2026 (слово автора 356-а…360-а): предмет проверки назван: согласованность таблицы."
   },
   {
-   "line": 26,
+   "line": 31,
    "theorem": null,
-   "claim": "Каждая «заграничная» конструкция получает ровно один из трёх статусов[^1]:",
+   "claim": "- **role-limit-инструмент** (AC, но устранимые леса): свободный ультрафильтр, $^{*}ℝ$-как-поле — неконструктивны, но устранимы и что-то *доставляют*: где тень дана самим процессом, всякий свободный ультрафильтр даёт её же, а в общем виде бесконечно малые есть и в теории, консервативной над ZF без вы",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П20. 15.12.2026, первая вычитка: статусы и признаки — таблицы, записанные рукой; доказана их согласованность, а не сами вердикты."
-  },
-  {
-   "line": 29,
-   "theorem": null,
-   "claim": "- **role-limit-инструмент** (AC, но устранимые леса): свободный ультрафильтр, $^{*}ℝ$-как-поле — неконструктивны, но *консервативны* (в метатеоретическом смысле теоремы Нельсона — стандартное следствие, полученное через NSA-леса, имеет стандартное доказательство), значит устранимы и что-то *доставля",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П14. 15.12.2026, первая вычитка: консервативность над ZFC выбора не устраняет (см. Главу 4)."
+   "verdict": "ok",
+   "note": "Место П14. закрыто 15.12.2026 (слово автора 356-а…360-а): the_shadow_does_not_depend_on_the_measure; консервативность — над ZF, цитата."
   },
   {
    "line": 45,
    "theorem": null,
-   "claim": "движение-инвариантную конечно-аддитивную меру — у них нет Element-референта *как измеримых",
+   "claim": "*Удвоение дано.* Возьмём слова из букв $a$, $b$ и обратных к ним, без сокращений. Слова на $a$ вместе со словами на $a^{-1}$,",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П19. 15.12.2026, первая вычитка: то же: отсутствие меры не лишает куски описания. Выбор входит при переносе на всю сферу."
+   "verdict": "ok",
+   "note": "Место П19. закрыто 15.12.2026 (слово автора 356-а…360-а): ParadoxicalDoubling.the_words_are_doubled, different_words_give_different_points."
   },
   {
-   "line": 51,
+   "line": 52,
    "theorem": null,
-   "claim": "разбиения нет* — удвоение несовместимо с ненулевой Element-мерой. Растворение — на уровне референта, а",
+   "claim": "*Мера не формируется.* Если куски множества, не перекрываясь, после движений заполняют его дважды, то всякая",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П19. 15.12.2026, первая вычитка: «никакого описуемого разбиения нет» неверно для бесконечного множества точек сферы: там разбиение описано правилом. Не формируется мера."
+   "verdict": "ok",
+   "note": "Место П19. закрыто 15.12.2026 (слово автора 356-а…360-а): a_doubled_set_has_measure_zero, no_measure_is_kept_by_the_letters."
   },
   {
-   "line": 60,
+   "line": 56,
    "theorem": null,
-   "claim": "через отсутствие Element-порядка такого типа. ToS называет их фантомами и растворяет — но аккуратно.",
+   "claim": "*Выбор входит на следующем шаге.* Чтобы перейти от одной орбиты ко всей сфере, а от неё к шару, надо взять по точке в каждой",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П20. 15.12.2026, первая вычитка: слово «растворяет» расходится с каноном тома («не формируется»)."
+   "verdict": "ok",
+   "note": "Место П19. закрыто 15.12.2026 (слово автора 356-а…360-а): что перенос на шар требует выбора, цитируется; сказано на странице."
   },
   {
    "line": 72,
    "theorem": null,
-   "claim": "проводится машинно.*",
+   "claim": "Назвать фантомом — не значит «опровергнуть аксиому». Свободный выбор непротиворечив и независим. Назвать фантомом —",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П20. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Место П20. закрыто 15.12.2026 (слово автора 356-а…360-а): слово «растворить» снято."
   },
   {
-   "line": 95,
-   "theorem": null,
-   "claim": "делает это машинно, с одной якорной теоремой (Банах–Тарский). Иллюзорное названо честно: консистентно, но",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П20. 15.12.2026, первая вычитка: то же, что о таблице."
-  },
-  {
-   "line": 105,
+   "line": 115,
    "theorem": "verdict_total",
    "file": "src/nonstandard/IllusoryConstructions.v",
    "claim": "[^1]: `verdict` (в `IllusoryConstructions`) на перечислении `Construction`; тотальность `verdict_total`, взаимоисключаемость `element_not_illusory`. Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:129): Lemma verdict_total : forall c, verdict c = ElementCore \\/ verdict c = RoleLimitTool \\/ verdict c = Illusory. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:134): Lemma verdict_total : forall c, verdict c = ElementCore \\/ verdict c = RoleLimitTool \\/ verdict c = Illusory. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 105,
+   "line": 115,
    "theorem": "element_not_illusory",
    "file": "src/nonstandard/IllusoryConstructions.v",
    "claim": "tions`) на перечислении `Construction`; тотальность `verdict_total`, взаимоисключаемость `element_not_illusory`. Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:137): Lemma element_not_illusory : forall c, verdict c = ElementCore -> verdict c <> Illusory. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:142): Lemma element_not_illusory : forall c, verdict c = ElementCore -> verdict c <> Illusory. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 106,
+   "line": 116,
    "theorem": "element_core_props",
    "file": "src/nonstandard/IllusoryConstructions.v",
    "claim": "[^2]: `element_core_props`: ElementCore влечёт $\\neg$`needs_AC` и `has_element_witness`; свидетели — `GermInfinitesim",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:119): Lemma element_core_props : forall c, verdict c = ElementCore -> needs_AC c = false /\\ has_element_witness c = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:124): Lemma element_core_props : forall c, verdict c = ElementCore -> needs_AC c = false /\\ has_element_witness c = true. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 106,
+   "line": 116,
    "theorem": "deriv_sq",
    "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
    "claim": "neg$`needs_AC` и `has_element_witness`; свидетели — `GermInfinitesimal`, `StandardPart`, `deriv_sq`. Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:179): Lemma deriv_sq : forall x, converges (diffquot f_sq x) (2 * x). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:183): Lemma deriv_sq : forall x, converges (diffquot f_sq x) (2 * x). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 107,
+   "line": 117,
    "theorem": "role_limit_scaffold",
    "file": "src/nonstandard/IllusoryConstructions.v",
    "claim": "[^3]: `role_limit_scaffold`: RoleLimitTool влечёт `is_conservative_scaffold` и `needs_AC`; неканоничность ультрафильт",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:124): Lemma role_limit_scaffold : forall c, verdict c = RoleLimitTool -> is_conservative_scaffold c = true /\\ needs_AC c = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:129): Lemma role_limit_scaffold : forall c, verdict c = RoleLimitTool -> is_conservative_scaffold c = true /\\ needs_AC c = true. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 108,
+   "line": 118,
    "theorem": "illusory_hallmark",
    "file": "src/nonstandard/IllusoryConstructions.v",
    "claim": "[^4]: `illusory_hallmark`: Illusory влечёт `needs_AC`, $\\neg$`has_element_witness`, $\\neg$`is_conservative_scaffold`.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:114): Lemma illusory_hallmark : forall c, verdict c = Illusory -> needs_AC c = true /\\ has_element_witness c = false /\\ is_conservative_scaffold c = false. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:119): Lemma illusory_hallmark : forall c, verdict c = Illusory -> needs_AC c = true /\\ has_element_witness c = false /\\ is_conservative_scaffold c = false. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 109,
+   "line": 119,
+   "theorem": "a_doubled_set_has_measure_zero",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "[^5]: `a_doubled_set_has_measure_zero` (для любых кусков и движений) и `no_measure_is_kept_by_the_letters` (в `Parado",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:95): Theorem a_doubled_set_has_measure_zero : forall P L1 L2 R1 R2, inside (L1 ++ L2) P -> Forall2 moves L1 R1 -> Forall2 moves L2 R2 -> fill R1 P -> fill R2 P -> mu P == 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "no_measure_is_kept_by_the_letters",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "[^5]: `a_doubled_set_has_measure_zero` (для любых кусков и движений) и `no_measure_is_kept_by_the_letters` (в `ParadoxicalDoubling`). Арифметическое ядро — `banach_tarski_contradicts",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:181): Theorem no_measure_is_kept_by_the_letters : ~ exists mu : set word -> Q, measure_kept_by_motions word (fun w => reduced w = true) by_a_letter mu /\\ mu whole == 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
    "theorem": "banach_tarski_contradicts_measure",
    "file": "src/nonstandard/IllusoryConstructions.v",
-   "claim": "[^5]: `banach_tarski_contradicts_measure`: $\\mu=p_1+p_2$, $p_1=\\mu$, $p_2=\\mu$ влекут $\\mu=0$; свод `illusory_constru",
+   "claim": ") и `no_measure_is_kept_by_the_letters` (в `ParadoxicalDoubling`). Арифметическое ядро — `banach_tarski_contradicts_measure`: $\\mu=p_1+p_2$, $p_1=\\mu$, $p_2=\\mu$ влекут $\\mu=0$; свод `illusory_constru",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:147): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:152): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 109,
+   "line": 119,
    "theorem": "illusory_constructions_summary",
    "file": "src/nonstandard/IllusoryConstructions.v",
-   "claim": "ch_tarski_contradicts_measure`: $\\mu=p_1+p_2$, $p_1=\\mu$, $p_2=\\mu$ влекут $\\mu=0$; свод `illusory_constructions_summary` (8 Qed). Машинно проверено, 0 аксиом.",
+   "claim": "ch_tarski_contradicts_measure`: $\\mu=p_1+p_2$, $p_1=\\mu$, $p_2=\\mu$ влекут $\\mu=0$; свод `illusory_constructions_summary` (в `IllusoryConstructions`, 7 Qed). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:167): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\\ has_element_witness c = false /\\ is_conservative_scaffold c = false) /\\ (forall c, verdict c = ElementCore -> needs_AC c = false /\\ has_element_witness c = true) /\\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:172): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\\ has_element_witness c = false /\\ is_conservative_scaffold c = false) /\\ (forall c, verdict c = ElementCore -> needs_AC c = false /\\ has_element_witness c = true) /\\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "the_words_are_doubled",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "[^6]: `the_words_are_doubled`, `turns_are_motions_of_the_sphere`, `the_word_moves_the_point`, `different_words_give_d",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:166): Theorem the_words_are_doubled : let D := fun w => reduced w = true in inside word D ([piece a; piece a'] ++ [piece b; piece b']) whole /\\ fill word D [piece a; moved a (piece a')] whole /\\ fill word D [piece b; moved b (piece b')] whole. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "turns_are_motions_of_the_sphere",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "[^6]: `the_words_are_doubled`, `turns_are_motions_of_the_sphere`, `the_word_moves_the_point`, `different_words_give_different_points`; свод `t",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:213): Theorem turns_are_motions_of_the_sphere : forall s p q, dot (turn s p) (turn s q) == dot p q /\\ peq (turn (inv s) (turn s p)) p. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "the_word_moves_the_point",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "[^6]: `the_words_are_doubled`, `turns_are_motions_of_the_sphere`, `the_word_moves_the_point`, `different_words_give_different_points`; свод `the_doubling_without_choice` (в `Par",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:242): Theorem the_word_moves_the_point : forall s w, peq (place (mul s w)) (turn s (place w)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "different_words_give_different_points",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "`the_words_are_doubled`, `turns_are_motions_of_the_sphere`, `the_word_moves_the_point`, `different_words_give_different_points`; свод `the_doubling_without_choice` (в `ParadoxicalDoubling`). Что два",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:379): Theorem different_words_give_different_points : forall w u, reduced w = true -> reduced u = true -> peq (place w) (place u) -> w = u. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "the_doubling_without_choice",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "f_the_sphere`, `the_word_moves_the_point`, `different_words_give_different_points`; свод `the_doubling_without_choice` (в `ParadoxicalDoubling`). Что два таких поворота порождают свободную группу, изв",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:403): Theorem the_doubling_without_choice : (forall w, dot (place w) (place w) == 1) /\\ (forall w u, reduced w = true -> reduced u = true -> peq (place w) (place u) -> w = u) /\\ (forall s w, peq (place (mul s w)) (turn s (place w))) /\\ (let D := fun w => reduced w = true in inside word D ([piece a; piece  По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

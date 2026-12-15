@@ -40,6 +40,10 @@
    ДИАГНОСТИКА (P4): всё конечно-глубинно (Element); δ→0=Архимед; ∫ полинома=Element. ЧЕСТНО: ∫x доказан;
                  ∫x² (Σk²) — цитата; общий ∫ = RiemannIntegration (цитата).
 
+   ДОПОЛНЕНИЕ (декабрь 2026).  Интеграл всякого многочлена по всякому отрезку — IntegralPowerShadow.v
+   (integral_of_a_polynomial, integral_of_a_power); сходимость сумм для всякой равномерно непрерывной функции —
+   process/ProcessRiemannComplete.v (ucont_riemann_integrable).
+
    STATUS: 16 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)

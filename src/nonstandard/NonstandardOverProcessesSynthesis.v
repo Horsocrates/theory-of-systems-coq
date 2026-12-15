@@ -45,7 +45,11 @@
                  разрешение undecided (ультрафильтр), НЕ ассертим. ЧЕСТНО: синтез/унификация; исчисление=st и
                  вердикт — цитаты к файлам XVIII.
 
-   STATUS: 10 Qed, 0 Admitted, 0 axioms
+   ДОПОЛНЕНИЕ (декабрь 2026).  undecided_no_shadow говорит: осциллятор ни с какой ступени не постоянен; что у
+   него нет никакого предела — the_oscillator_has_no_shadow (GermDichotomy.v).  Обратная дорога, от делителей
+   нуля к неразрешённому множеству, — undecided_iff_two_zero_divisors (там же).
+
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

@@ -43,6 +43,11 @@
    ДИАГНОСТИКА (P4): конструктивно (явный /x, позитивный cofinal, Qmult_integral) => 0 акс; единственный
                  role-limit — undecided нуль-множество, НЕ ассертим. ЧЕСТНО: связь к атласу = цитата (A2).
 
+   ДОПОЛНЕНИЕ (декабрь 2026).  Цена вопроса «единица или делитель нуля» для всех ростков — ровно LPO_omega
+   (unit_or_zero_divisor_is_LPO_omega, GermDichotomy.v), то есть на рунг выше задачи об остановке; так надо
+   читать «LPO/halting» выше.  «Обратим» и «равен рациональному числу» — два разных вопроса
+   (invertible_and_finitely_given_are_two_questions, GermRing.v).
+
    STATUS: 11 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)

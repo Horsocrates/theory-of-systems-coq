@@ -2275,3 +2275,11 @@ src/foundation/QuantifierDepthLadder.v
 src/foundation/OpenGameStrategies.v
 src/settheory/WqoOverDecidable.v
 src/foundation/OneDoseOfOmniscience.v
+src/nonstandard/GermRing.v
+src/nonstandard/GermDichotomy.v
+src/nonstandard/DerivativeEveryInfinitesimal.v
+src/nonstandard/IntegralPowerShadow.v
+src/nonstandard/UltrafilterMeasure.v
+src/nonstandard/GermFieldByMeasure.v
+src/nonstandard/OneSeedFourFaces.v
+src/nonstandard/ParadoxicalDoubling.v
