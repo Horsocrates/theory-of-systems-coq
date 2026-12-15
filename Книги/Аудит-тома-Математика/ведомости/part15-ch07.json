@@ -1,0 +1,60 @@
+{
+ "batch": "audit-part-15",
+ "chapter": "15 Вычисления и граница финитизации/07 Синтез одна диагональ, один дискриминант.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 108,
+   "theorem": null,
+   "claim": "несчётности континуума.",
+   "page_price": "",
+   "verdict": "mismatch-price",
+   "note": "Место П14. 15.12.2026, первая вычитка: несчётность стоит на 0 аксиом, как сказано выше на той же странице; классическая цена — у дихотомии завершённого континуума."
+  },
+  {
+   "line": 112,
+   "theorem": null,
+   "claim": "> **неразрешимость — одна диагональ; разрешимость — один дискриминант; и это две стороны одной",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: см. место П8 главы 15.4."
+  },
+  {
+   "line": 120,
+   "theorem": "computation_is_finitization_boundary",
+   "file": "src/cs/ComputationModel.v",
+   "claim": "[^1]: Машинно проверено, **0 аксиом**: `src/cs/ComputationModel.computation_is_finitization_boundary` — конъюнкция (1) `cm_bounded_decidable` (ограниченная остановка разрешим",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ComputationModel.v:92): Theorem computation_is_finitization_boundary : (* (1) ELEMENT: bounded halting decidable on any machine (terminating, P4); Prop-level here, with the computational {_}+{_} version in cm_bounded_decidable *) (forall (M : CompModel) (n : nat) (c : cm_config M), cm_halts_in M n c \\/ ~ cm_halts_in M n c) По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "cm_bounded_decidable",
+   "file": "src/cs/ComputationModel.v",
+   "claim": "ксиом**: `src/cs/ComputationModel.computation_is_finitization_boundary` — конъюнкция (1) `cm_bounded_decidable` (ограниченная остановка разрешима на любой `CompModel`); (2) `one_boundary_four_faces`;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ComputationModel.v:71): Theorem cm_bounded_decidable : forall (M : CompModel) (n : nat) (c : cm_config M), {cm_halts_in M n c} + {~ cm_halts_in M n c}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "one_boundary_four_faces",
+   "file": "src/cs/KolmogorovRoleLimit.v",
+   "claim": "(1) `cm_bounded_decidable` (ограниченная остановка разрешима на любой `CompModel`); (2) `one_boundary_four_faces`; (3) `lawvere_fixed_point`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:138): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\\ (foral По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "lawvere_fixed_point",
+   "file": "src/cs/LawvereFixedPoint.v",
+   "claim": "раниченная остановка разрешима на любой `CompModel`); (2) `one_boundary_four_faces`; (3) `lawvere_fixed_point`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LawvereFixedPoint.v:48): Theorem lawvere_fixed_point : forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

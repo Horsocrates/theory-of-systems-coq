@@ -1,0 +1,105 @@
+{
+ "batch": "audit-part-15",
+ "chapter": "15 Вычисления и граница финитизации/01 Вычисление как финитизация.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 115,
+   "theorem": null,
+   "claim": "диагональ (теорема о неподвижной точке), порождающую halting, Райс, Кантора и Колмогорова (15.3).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П4. 15.12.2026, первая вычитка: из теоремы Лавера в файлах выведен только Кантор; halting и общий движок доказаны отдельно, Райс и Колмогоров — при посылке о свидетеле."
+  },
+  {
+   "line": 116,
+   "theorem": null,
+   "claim": "*Разрешимая* сторона имеет один критерий — дискриминант редукционного атласа (15.4). Между ними",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: ограниченная остановка, регулярные языки и проверка типов решаются каждая своей конечной процедурой; дискриминант — критерий для спектра 2x2."
+  },
+  {
+   "line": 127,
+   "theorem": "halted",
+   "external": true,
+   "claim": "**Роли (L4).**  *Остановка* (`halted`) — это *статус* (чем конфигурация",
+   "page_price": "",
+   "verdict": "ok",
+   "assumptions": "не применимо (имя аргумента или поля)",
+   "note": "Имя аргумента, поля или переменной: слово страницы для поля записи: src/cs/ComputationModel.v, cm_halted в CompModel (строка 59)."
+  },
+  {
+   "line": 162,
+   "theorem": "run_absorb",
+   "file": "src/cs/HaltingRoleLimit.v",
+   "claim": "[^1]: `src/cs/HaltingRoleLimit.v` (13 Qed, 0 Admitted, **0 аксиом**): `run`, `run_absorb` (поглощение), `halts_in_mono` (монотонность по бюджету), `halts_not_diverges` (взаимоисключение ос",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:95): Lemma run_absorb : forall n c, halted (run n c) = true -> run (S n) c = run n c. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 162,
+   "theorem": "halts_in_mono",
+   "file": "src/cs/HaltingRoleLimit.v",
+   "claim": "altingRoleLimit.v` (13 Qed, 0 Admitted, **0 аксиом**): `run`, `run_absorb` (поглощение), `halts_in_mono` (монотонность по бюджету), `halts_not_diverges` (взаимоисключение остановки и расходимости).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:103): Lemma halts_in_mono : forall c n m, (n <= m)%nat -> halts_in n c -> halts_in m c. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 162,
+   "theorem": "halts_not_diverges",
+   "file": "src/cs/HaltingRoleLimit.v",
+   "claim": "аксиом**): `run`, `run_absorb` (поглощение), `halts_in_mono` (монотонность по бюджету), `halts_not_diverges` (взаимоисключение остановки и расходимости).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:123): Lemma halts_not_diverges : forall c, halts c -> diverges c -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 164,
+   "theorem": "bounded_halting_decidable",
+   "file": "src/cs/HaltingRoleLimit.v",
+   "claim": "[^3]: `HaltingRoleLimit.v`: `bounded_halting_decidable` — разрешимость $\\{\\mathrm{halts\\_in} n c\\}+\\{\\neg \\mathrm{halts\\_in} n c\\}$; та же",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HaltingRoleLimit.v:113): Lemma bounded_halting_decidable : forall n c, {halts_in n c} + {~ halts_in n c}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 164,
+   "theorem": "cm_bounded_decidable",
+   "file": "src/cs/ComputationModel.v",
+   "claim": "} n c\\}+\\{\\neg \\mathrm{halts\\_in} n c\\}$; та же разрешимость на арене — `ComputationModel.cm_bounded_decidable`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ComputationModel.v:71): Theorem cm_bounded_decidable : forall (M : CompModel) (n : nat) (c : cm_config M), {cm_halts_in M n c} + {~ cm_halts_in M n c}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 165,
+   "theorem": "computation_is_finitization_boundary",
+   "file": "src/cs/ComputationModel.v",
+   "claim": "[^4]: `ComputationModel.computation_is_finitization_boundary`: конъюнкция (1) ограниченная остановка разрешима на любой машине; (2) од",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ComputationModel.v:92): Theorem computation_is_finitization_boundary : (* (1) ELEMENT: bounded halting decidable on any machine (terminating, P4); Prop-level here, with the computational {_}+{_} version in cm_bounded_decidable *) (forall (M : CompModel) (n : nat) (c : cm_config M), cm_halts_in M n c \\/ ~ cm_halts_in M n c) По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 165,
+   "theorem": "lawvere_fixed_point",
+   "file": "src/cs/LawvereFixedPoint.v",
+   "claim": "я остановка разрешима на любой машине; (2) одна диагональ в четырёх гранях; (3) корень — `lawvere_fixed_point`. **0 аксиом**. Здесь — как *ориентационный* синтез; подробное раскрытие в финале 15.7.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LawvereFixedPoint.v:48): Theorem lawvere_fixed_point : forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 165,
+   "theorem": null,
+   "claim": "[^4]: `ComputationModel.computation_is_finitization_boundary`: конъюнкция (1) ограниченная остановка разрешима на любой машине; (2) одна диагональ в четырёх гранях; (3) корень — `lawvere_fixed_point`. **0 аксиом**. Здесь — как *ориентационный* синтез; подробное раскрытие в финале 15.7.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: часть (1) капстоуна сказана как P \\/ ~ P; вычислимая форма стоит в cm_bounded_decidable."
+  }
+ ]
+}

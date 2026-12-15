@@ -1,0 +1,141 @@
+{
+ "batch": "audit-part-15",
+ "chapter": "15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 8,
+   "theorem": null,
+   "claim": "*типизированная оценка*. Цепь редукций программы потенциально бесконечна, и вопрос «оборвётся ли",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: для правильно типизированных замкнутых программ цепь всегда конечна (проверено: well_typed_terminates, 0 аксиом); бесконечна она у терма без типа."
+  },
+  {
+   "line": 50,
+   "theorem": "fuel",
+   "external": true,
+   "claim": "и здесь вступает **горючее** (`fuel`). `eval_fuel` $n$ применяет шаг *не более* $n$ раз:",
+   "page_price": "",
+   "verdict": "ok",
+   "assumptions": "не применимо (имя аргумента или поля)",
+   "note": "Имя аргумента, поля или переменной: имя аргумента eval_fuel (src/Reduction.v)."
+  },
+  {
+   "line": 57,
+   "theorem": null,
+   "claim": "e, & e \\text{ — значение},\\\\",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: в файле бег останавливается, когда шага нет: у значения и у благонамеренного тупика."
+  },
+  {
+   "line": 121,
+   "theorem": "step_deterministic",
+   "file": "src/Reduction.v",
+   "claim": "`Expr`, типовое суждение), `src/Reduction.v` (отношение `step`, его детерминированность `step_deterministic`, и `multi_step`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Reduction.v:565): Lemma step_deterministic : forall e ep1 ep2, step e ep1 -> step e ep2 -> ep1 = ep2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": null,
+   "claim": "[^1]: Машинно проверено, **0 аксиом**: `src/Expressions.v` (тип `Expr`, типовое суждение), `src/Reduction.v` (отношение `step`, его детерминированность `step_deterministic`, и `multi_step`).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: типовое суждение определено в src/Typing_Expr.v."
+  },
+  {
+   "line": 122,
+   "theorem": "subject_reduction",
+   "file": "src/SubjectReduction.v",
+   "claim": "[^2]: Машинно проверено, **0 аксиом**: `src/SubjectReduction.subject_reduction` (сохранение типа при шаге); `src/Progress.progress` (значение или шаг) с `is_benign_stuck`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SubjectReduction.v:126): Theorem subject_reduction : forall Gamma e ep T, expr_has_type Gamma e T -> step e ep -> expr_has_type Gamma ep T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "progress",
+   "file": "src/Progress.v",
+   "claim": "иом**: `src/SubjectReduction.subject_reduction` (сохранение типа при шаге); `src/Progress.progress` (значение или шаг) с `is_benign_stuck` (благонамеренные тупики) и `no_unexpected_stuck`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Progress.v:244): Theorem progress : forall e T, expr_has_type [] e T -> progress_result e. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "no_unexpected_stuck",
+   "file": "src/Progress.v",
+   "claim": "src/Progress.progress` (значение или шаг) с `is_benign_stuck` (благонамеренные тупики) и `no_unexpected_stuck`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Progress.v:252): Theorem no_unexpected_stuck : forall e T, expr_has_type [] e T -> ~ is_value e -> ~ (exists ep, step e ep) -> is_benign_stuck e. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "P4_evaluation_terminates",
+   "file": "src/TypeSafety.v",
+   "claim": "eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafety.v` — `type_safety` и `P4_evaluation_terminates` (бег с горючим завершается через `eval_fuel_terminates` — P4); `safety_implies_no_pa",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: утверждение: при каждом запасе горючего разрешимо, значение ли результат. О завершении бега оно не говорит."
+  },
+  {
+   "line": 123,
+   "theorem": "eval_fuel_terminates",
+   "file": "src/Reduction.v",
+   "claim": "[^3]: Машинно проверено, **0 аксиом**: `src/Reduction.v` — `eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafe",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: то же утверждение (is_value или нет)."
+  },
+  {
+   "line": 123,
+   "theorem": "eval_fuel_preservation",
+   "file": "src/SubjectReduction.v",
+   "claim": "аксиом**: `src/Reduction.v` — `eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafety.v` — `type_safety` и `P4_evaluation_termin",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SubjectReduction.v:210): Lemma eval_fuel_preservation : forall fuel Gamma e T, expr_has_type Gamma e T -> expr_has_type Gamma (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "type_safety",
+   "file": "src/TypeSafety.v",
+   "claim": "ubjectReduction.eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafety.v` — `type_safety` и `P4_evaluation_terminates` (бег с горючим завершается через `eval_fuel_terminates` — P4); `safe",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TypeSafety.v:27): Theorem type_safety : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "safety_implies_no_paradox",
+   "file": "src/TypeSafety.v",
+   "claim": "P4_evaluation_terminates` (бег с горючим завершается через `eval_fuel_terminates` — P4); `safety_implies_no_paradox` в текущем файле — *мостовая формулировка сохранения типа* при `eval_fuel` (отдельны",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TypeSafety.v:166): Theorem safety_implies_no_paradox : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "safe_eval_sound",
+   "file": "src/Evaluator.v",
+   "claim": "uel` (отдельный предикат «нет парадокса» не вводится); `src/Evaluator.v` — `safe_eval` / `safe_eval_sound` и сквозной `verified_pipeline` (типизация${}+{}$оценка).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Evaluator.v:71): Theorem safe_eval_sound : forall fuel e v, safe_eval fuel e = Some v -> exists T, expr_has_type [] e T /\\ expr_has_type [] v T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "verified_pipeline",
+   "file": "src/Evaluator.v",
+   "claim": "парадокса» не вводится); `src/Evaluator.v` — `safe_eval` / `safe_eval_sound` и сквозной `verified_pipeline` (типизация${}+{}$оценка).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Evaluator.v:223): Theorem verified_pipeline : forall e T fuel, typecheck [] e = Some T -> let result := eval_fuel fuel e in expr_has_type [] result T /\\ progress_result result. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

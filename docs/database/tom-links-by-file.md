@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 558; записей с файлом: 7392.**
+**Файлов формализации, названных в проверенных главах: 583; записей с файлом: 7550.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -85,13 +85,28 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2125 | `src/CoordinateIntegersLaws.v` | 12 | 1 | 0 |
 | 94 | `src/Countability_Q.v` | 94 | 7 | 0 |
 | — | `src/CountabilityQValues.v` | 12 | 3 | 0 |
-| 100 | `src/cs/CountableDependentChoiceFree.v` | 3 | 1 | 0 |
-| 101 | `src/cs/CountableSelectionFree.v` | 4 | 1 | 0 |
-| 115 | `src/cs/RussellViaLawvere.v` | 1 | 1 | 0 |
-| 117 | `src/cs/SelectionWithoutChoiceSynthesis.v` | 2 | 2 | 0 |
+| 97 | `src/cs/BoundaryDecidability.v` | 10 | 2 | 0 |
+| 98 | `src/cs/ChomskyHierarchy.v` | 5 | 1 | 1 |
+| 99 | `src/cs/ComputationModel.v` | 9 | 2 | 0 |
+| 100 | `src/cs/CountableDependentChoiceFree.v` | 6 | 2 | 0 |
+| 101 | `src/cs/CountableSelectionFree.v` | 7 | 2 | 0 |
+| 102 | `src/cs/DecidableKonig.v` | 2 | 1 | 1 |
+| 103 | `src/cs/DecidableSelection.v` | 4 | 1 | 0 |
+| 104 | `src/cs/HaltingRoleLimit.v` | 15 | 3 | 0 |
+| 105 | `src/cs/KolmogorovRoleLimit.v` | 6 | 3 | 1 |
+| 108 | `src/cs/LawvereFixedPoint.v` | 8 | 3 | 0 |
+| 109 | `src/cs/PumpingPigeonhole.v` | 4 | 1 | 0 |
+| 110 | `src/cs/PumpingRoleLimit.v` | 9 | 1 | 0 |
+| 111 | `src/cs/PvsNP_Framing.v` | 9 | 1 | 1 |
+| 1871 | `src/cs/RamseyBoundary.v` | 4 | 1 | 0 |
+| 113 | `src/cs/RegularElementFloor.v` | 9 | 1 | 0 |
+| 114 | `src/cs/RiceRoleLimit.v` | 6 | 1 | 3 |
+| 115 | `src/cs/RussellViaLawvere.v` | 7 | 2 | 1 |
+| 117 | `src/cs/SelectionWithoutChoiceSynthesis.v` | 6 | 3 | 2 |
+| 119 | `src/cs/TarskiUndefinability.v` | 3 | 1 | 2 |
 | 125 | `src/Differentiation.v` | 41 | 3 | 0 |
 | 131 | `src/ERR_Categorical.v` | 17 | 4 | 0 |
-| 134 | `src/Evaluator.v` | 1 | 1 | 0 |
+| 134 | `src/Evaluator.v` | 5 | 2 | 0 |
 | — | `src/EVT_ArgmaxNotCauchy.v` | 4 | 1 | 0 |
 | 135 | `src/EVT_ERR.v` | 17 | 1 | 0 |
 | 136 | `src/EVT_idx.v` | 17 | 5 | 0 |
@@ -99,6 +114,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 139 | `src/experimental/BernoulliNumbers.v` | 4 | 1 | 0 |
 | 140 | `src/experimental/CasimirProcess.v` | 1 | 1 | 0 |
 | 1833 | `src/ExpFunctionalEquation.v` | 1 | 1 | 0 |
+| 149 | `src/Expressions.v` | 2 | 1 | 0 |
 | 159 | `src/FixedPoint.v` | 15 | 3 | 0 |
 | 160 | `src/FormationRules.v` | 8 | 2 | 0 |
 | 167 | `src/foundation/AperyConstantERR.v` | 1 | 1 | 0 |
@@ -408,12 +424,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/process/ProcessWaveConservation.v` | 41 | 2 | 0 |
 | 1019 | `src/process/ProcessWaveEnergy.v` | 22 | 3 | 0 |
 | — | `src/process/ProcessWaveProcess.v` | 18 | 2 | 0 |
-| 1035 | `src/ProcessContinuumHypothesis.v` | 51 | 11 | 0 |
-| 1036 | `src/ProcessDiagonal.v` | 35 | 5 | 0 |
+| 1035 | `src/ProcessContinuumHypothesis.v` | 52 | 11 | 0 |
+| 1036 | `src/ProcessDiagonal.v` | 36 | 5 | 0 |
 | 1834 | `src/ProcessExp.v` | 1 | 1 | 0 |
 | 1037 | `src/ProcessGeneral.v` | 28 | 4 | 0 |
 | 1038 | `src/ProcessTypes.v` | 19 | 2 | 0 |
-| 1039 | `src/Progress.v` | 1 | 1 | 0 |
+| 1039 | `src/Progress.v` | 4 | 2 | 0 |
 | 1043 | `src/projective/ProjectiveLimit.v` | 4 | 2 | 0 |
 | — | `src/projective/ProjectiveLimitConstructive.v` | 8 | 2 | 0 |
 | 1045 | `src/projective/ProjectiveSystem.v` | 4 | 2 | 0 |
@@ -424,6 +440,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1048 | `src/RealPointMetric.v` | 16 | 2 | 0 |
 | 1049 | `src/RealPointSetoid.v` | 15 | 9 | 0 |
 | 1050 | `src/RealPointTopology.v` | 11 | 2 | 0 |
+| 1052 | `src/Reduction.v` | 6 | 1 | 1 |
 | 1053 | `src/RiemannIntegration.v` | 51 | 2 | 0 |
 | 1054 | `src/Roles.v` | 10 | 2 | 0 |
 | 1056 | `src/SchroederBernstein_ERR.v` | 26 | 5 | 0 |
@@ -448,11 +465,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/settheory/TreeEmbedOrder.v` | 1 | 1 | 0 |
 | — | `src/settheory/WordFixedOrder.v` | 1 | 1 | 0 |
 | 2146 | `src/settheory/ZermeloDeterminacy.v` | 6 | 1 | 0 |
-| 1068 | `src/ShrinkingIntervals_ERR.v` | 69 | 12 | 0 |
+| 1068 | `src/ShrinkingIntervals_ERR.v` | 70 | 12 | 0 |
 | 1869 | `src/Sqrt2Approx.v` | 1 | 1 | 0 |
 | 2130 | `src/Sqrt2Processes.v` | 42 | 5 | 7 |
 | 1078 | `src/stdlib/Adjunction.v` | 12 | 2 | 0 |
 | 1081 | `src/stdlib/AngleTrisection.v` | 9 | 2 | 0 |
+| 1085 | `src/stdlib/Automata.v` | 1 | 1 | 0 |
 | 1098 | `src/stdlib/Category.v` | 33 | 7 | 0 |
 | 1106 | `src/stdlib/ChebyshevConnection.v` | 1 | 1 | 0 |
 | 1109 | `src/stdlib/CircleRotation.v` | 4 | 1 | 0 |
@@ -508,9 +526,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1506 | `src/stdlib/PythagoreanTriples.v` | 3 | 2 | 0 |
 | 1545 | `src/stdlib/qphysics/CyclotomicQ.v` | 1 | 1 | 0 |
 | 1564 | `src/stdlib/qphysics/QPhysicsProcesses.v` | 2 | 1 | 0 |
+| 1566 | `src/stdlib/QuadraticDiscriminant.v` | 1 | 1 | 0 |
 | 1596 | `src/stdlib/RationalQuaternions.v` | 12 | 3 | 0 |
 | 1597 | `src/stdlib/RationalRotationGroup.v` | 15 | 3 | 0 |
 | 1598 | `src/stdlib/RationalSphere.v` | 4 | 2 | 0 |
+| 1599 | `src/stdlib/ReductionAtlasNiven.v` | 1 | 1 | 0 |
+| 1600 | `src/stdlib/ReductionAtlasParity.v` | 1 | 1 | 0 |
+| 1601 | `src/stdlib/ReductionAtlasPell.v` | 1 | 1 | 0 |
+| 1602 | `src/stdlib/ReductionAtlasSurd.v` | 1 | 1 | 0 |
+| 1603 | `src/stdlib/ReductionAtlasSynthesis.v` | 8 | 1 | 1 |
+| 1604 | `src/stdlib/ReductionAtlasUnimodular.v` | 1 | 1 | 0 |
 | 1610 | `src/stdlib/RefinementSqrt.v` | 15 | 2 | 0 |
 | 1618 | `src/stdlib/RingField.v` | 9 | 3 | 0 |
 | 1640 | `src/stdlib/SimplicialHomology.v` | 8 | 2 | 0 |
@@ -521,14 +546,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1767 | `src/stdlib/WalshHadamardN.v` | 3 | 1 | 1 |
 | 1768 | `src/stdlib/WalshOrthogonality.v` | 1 | 1 | 0 |
 | 1769 | `src/stdlib/WalshQuantum.v` | 2 | 1 | 1 |
-| 1780 | `src/SubjectReduction.v` | 1 | 1 | 0 |
+| 1780 | `src/SubjectReduction.v` | 3 | 2 | 0 |
 | 1784 | `src/SystemCategory.v` | 18 | 1 | 0 |
 | 1785 | `src/SystemMorphism.v` | 13 | 1 | 0 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
 | 1789 | `src/TheoryOfSystems_Core_ERR.v` | 125 | 31 | 0 |
 | 1793 | `src/ToS_Axioms.v` | 84 | 25 | 0 |
 | 1795 | `src/TypeChecker.v` | 1 | 1 | 0 |
-| 1796 | `src/TypeSafety.v` | 1 | 1 | 0 |
+| 1796 | `src/TypeSafety.v` | 5 | 2 | 1 |
 | 1798 | `src/UniformConvergence.v` | 11 | 1 | 0 |
 | 2131 | `src/UnitIntervalUncountableGeneral.v` | 16 | 4 | 3 |
 | 1799 | `src/UniversePolymorphism.v` | 9 | 3 | 0 |
@@ -2428,13 +2453,61 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #97 — `src/cs/BoundaryDecidability.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | упоминание файла; проверено существование |
+| `diagonal_defeats_decider` (82) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 112, 170, 175 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:82): Theorem diagonal_defeats_decider : forall (Dom : Type) (Side : Dom -> Prop), (forall dec : Dom -> bool, exists d, Side d <-> dec d = false) -> RoleLimitDrawn Side. По компилятору: замкнуто (Closed under the global context). |
+| `is_square` (108) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл назван в главе) |
+| `rational_split` (118) | Definition | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 121 | верно | упоминание имени (Definition); проверено существование |
+| `rational_split` (118) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | упоминание имени (Definition); проверено существование |
+| `discriminant_element_drawn` (120) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 121 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:120): Theorem discriminant_element_drawn : ElementDrawn rational_split. По компилятору: замкнуто (Closed under the global context). |
+| `discriminant_element_drawn` (120) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153, 157 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:120): Theorem discriminant_element_drawn : ElementDrawn rational_split. По компилятору: замкнуто (Closed under the global context). |
+| `halting_role_limit_drawn` (138) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 157 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:138): Theorem halting_role_limit_drawn : forall (Prog : Type) (Halts : Prog -> Prog -> Prop), (forall dec : Prog -> bool, exists diag, Halts diag diag <-> dec diag = false) -> RoleLimitDrawn (fun q : Prog => Halts q q). По компилятору: замкнуто (Closed under the global context). |
+| `one_boundary_three_faces` (153) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 176 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:153): Theorem one_boundary_three_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn (no decider), given self-applicatio По компилятору: замкнуто (Closed under the global context). |
+| `one_boundary_three_faces` (153) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 157 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:153): Theorem one_boundary_three_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn (no decider), given self-applicatio По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #98 — `src/cs/ChomskyHierarchy.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.2 Конечная память и лестница Хомского, стр. 164 | верно | упоминание файла; проверено существование |
+| `CFG_anbn` (49) | Inductive | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 126, 134, 164 | верно | упоминание имени (Inductive); проверено существование |
+| `CFG_anbn_iff_In_L` (81) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 164 | верно | Формулировка сверена с файлом (ChomskyHierarchy.v:81): Lemma CFG_anbn_iff_In_L : forall w, CFG_anbn w <-> In_L w. По компилятору: замкнуто (Closed under the global context). |
+| `regular_recognized` (95) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 164 | верно | упоминание имени (Definition); проверено существование |
+| `regular_subsetneq_context_free` (101) | Theorem | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 164 | расходится формулировка | Место П6. 15.12.2026, первая вычитка: утверждение: два правила порождения a^n b^n и нерегулярность этого языка. Класс контекстно-свободных языков не определён, включение «регулярные внутри контекстно-свободных» не доказано. |
+
+---
+
+## #99 — `src/cs/ComputationModel.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.1 Вычисление как финитизация, стр. 163 | верно | упоминание файла; проверено существование |
+| `CompModel` (56) | Record | Closed under the global context | XV.7 Синтез одна диагональ, один дискриминант, стр. 120 | верно | упоминание имени (Record); проверено существование |
+| `cm_halts_in` (63) | Definition | Closed under the global context | XV.1 Вычисление как финитизация, стр. 163 | верно | упоминание имени (Definition); проверено существование |
+| `cm_halts` (67) | Definition | Closed under the global context | XV.1 Вычисление как финитизация, стр. 163 | верно | упоминание имени (Definition); проверено существование |
+| `cm_bounded_decidable` (71) | Theorem | Closed under the global context | XV.1 Вычисление как финитизация, стр. 164 | верно | Формулировка сверена с файлом (ComputationModel.v:71): Theorem cm_bounded_decidable : forall (M : CompModel) (n : nat) (c : cm_config M), {cm_halts_in M n c} + {~ cm_halts_in M n c}. По компилятору: замкнуто (Closed under the global context). |
+| `cm_bounded_decidable` (71) | Theorem | Closed under the global context | XV.7 Синтез одна диагональ, один дискриминант, стр. 120 | верно | Формулировка сверена с файлом (ComputationModel.v:71): Theorem cm_bounded_decidable : forall (M : CompModel) (n : nat) (c : cm_config M), {cm_halts_in M n c} + {~ cm_halts_in M n c}. По компилятору: замкнуто (Closed under the global context). |
+| `countdown` (80) | Definition | Closed under the global context | XV.1 Вычисление как финитизация, стр. 140, 163 | верно | упоминание имени (Definition); проверено существование |
+| `computation_is_finitization_boundary` (92) | Theorem | Closed under the global context | XV.1 Вычисление как финитизация, стр. 165 | верно | Формулировка сверена с файлом (ComputationModel.v:92): Theorem computation_is_finitization_boundary : (* (1) ELEMENT: bounded halting decidable on any machine (terminating, P4); Prop-level here, with the computational {_}+{_} version in cm_bounded_decidable *) (forall (M : CompModel) (n : nat) (c : cm_config M), cm_halts_in M n c \/ ~ cm_halts_in M n c) По компилятору: замкнуто (Closed under the global context). |
+| `computation_is_finitization_boundary` (92) | Theorem | Closed under the global context | XV.7 Синтез одна диагональ, один дискриминант, стр. 120 | верно | Формулировка сверена с файлом (ComputationModel.v:92): Theorem computation_is_finitization_boundary : (* (1) ELEMENT: bounded halting decidable on any machine (terminating, P4); Prop-level here, with the computational {_}+{_} version in cm_bounded_decidable *) (forall (M : CompModel) (n : nat) (c : cm_config M), cm_halts_in M n c \/ ~ cm_halts_in M n c) По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #100 — `src/cs/CountableDependentChoiceFree.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | упоминание файла; проверено существование |
 | `dc_chain_step` (72) | Theorem | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableDependentChoiceFree.v:72: Theorem dc_chain_step : forall R Htot x0 n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true. |
+| `dc_chain_step` (72) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | Формулировка сверена с файлом (CountableDependentChoiceFree.v:72): Theorem dc_chain_step : forall R Htot x0 n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true. По компилятору: замкнуто (Closed under the global context). |
 | `dc_chain_unique` (77) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableDependentChoiceFree.v:77: Lemma dc_chain_unique : forall R Htot x0 (f : nat -> nat), f O = x0 -> (forall n, f (S n) = next R Htot (f n)) -> forall n, f n = dc_chain R Htot x0 n. |
+| `countable_dependent_choice_free` (113) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | Формулировка сверена с файлом (CountableDependentChoiceFree.v:113): Theorem countable_dependent_choice_free : (forall R (Htot : forall x, exists y, R x y = true) x0 n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true) /\ (forall R Htot x y, R x y = true -> next R Htot x <= y) /\ (forall R Htot x0 (f : nat -> nat), f O = x0 -> (forall n, f (S n) = next R Ht По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -2443,9 +2516,165 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | упоминание файла; проверено существование |
 | `nat_least` (49) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 143, 176 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableSelectionFree.v:49: Lemma nat_least : forall (P : nat -> bool), (exists n, P n = true) -> {n : nat \| P n = true /\ forall m, m < n -> P m = false}. |
 | `dec_family_choice` (66) | Definition | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | упоминание имени (Definition); проверено существование |
+| `dec_family_choice` (66) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | упоминание имени (Definition); проверено существование |
 | `dec_family_choice_canonical` (89) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 176 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. cs/CountableSelectionFree.v:89: Lemma dec_family_choice_canonical : forall Q Hne (g : nat -> nat) i, Q i (g i) = true -> dec_family_choice Q Hne i <= g i. |
+| `countable_selection_free` (126) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | Формулировка сверена с файлом (CountableSelectionFree.v:126): Theorem countable_selection_free : inhabited (forall (P : nat -> bool), (exists n, P n = true) -> {n : nat \| P n = true /\ forall m, m < n -> P m = false}) /\ (forall (Q : nat -> nat -> bool) (Hne : forall i, exists n, Q i n = true) i, Q i (dec_family_choice Q Hne i) = true) /\ (forall (Q : nat -> n По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #102 — `src/cs/DecidableKonig.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | упоминание файла; проверено существование |
+| `decidable_konig` (137) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | расходится формулировка | Место П10. 15.12.2026, первая вычитка: шаг Кёнига («у бесконечного узла есть бесконечный потомок») стоит посылкой, а inf_b — произвольный флаг, с бесконечностью не связанный. |
+
+---
+
+## #103 — `src/cs/DecidableSelection.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 155 | верно | упоминание файла; проверено существование |
+| `first_witness` (61) | Fixpoint | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 155 | верно | упоминание имени (Fixpoint); проверено существование |
+| `first_witness_sound` (68) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 155 | верно | Формулировка сверена с файлом (DecidableSelection.v:68): Lemma first_witness_sound : forall l x, first_witness l = Some x -> In x l /\ P x = true. По компилятору: замкнуто (Closed under the global context). |
+| `decidable_list_choice` (105) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 155 | верно | Формулировка сверена с файлом (DecidableSelection.v:105): Lemma decidable_list_choice : forall l, {x \| In x l /\ P x = true} + {forall x, In x l -> P x = false}. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #104 — `src/cs/HaltingRoleLimit.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.1 Вычисление как финитизация, стр. 162, 164 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 171 | верно | упоминание файла; проверено существование |
+| `halted` (70) | Variable | не применимо (имя аргумента или поля) | XV.1 Вычисление как финитизация, стр. 127 | верно | Имя аргумента, поля или переменной: слово страницы для поля записи: src/cs/ComputationModel.v, cm_halted в CompModel (строка 59). |
+| `run` (74) | Fixpoint | Closed under the global context | XV.1 Вычисление как финитизация, стр. 124, 129, 133, 138, 140, 150, 162 | верно | упоминание имени (Fixpoint); проверено существование; объявлений с таким именем 6 (файл назван в главе) |
+| `run` (74) | Fixpoint | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 62 | верно | упоминание имени (Fixpoint); проверено существование; объявлений с таким именем 6 (файл в главе не назван; объявлений 6) |
+| `run_absorb` (95) | Lemma | Closed under the global context | XV.1 Вычисление как финитизация, стр. 162 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:95): Lemma run_absorb : forall n c, halted (run n c) = true -> run (S n) c = run n c. По компилятору: замкнуто (Closed under the global context). |
+| `halts_in_mono` (103) | Lemma | Closed under the global context | XV.1 Вычисление как финитизация, стр. 162 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:103): Lemma halts_in_mono : forall c n m, (n <= m)%nat -> halts_in n c -> halts_in m c. По компилятору: замкнуто (Closed under the global context). |
+| `bounded_halting_decidable` (113) | Lemma | Closed under the global context | XV.1 Вычисление как финитизация, стр. 164 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:113): Lemma bounded_halting_decidable : forall n c, {halts_in n c} + {~ halts_in n c}. По компилятору: замкнуто (Closed under the global context). |
+| `bounded_halting_decidable` (113) | Lemma | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 171 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:113): Lemma bounded_halting_decidable : forall n c, {halts_in n c} + {~ halts_in n c}. По компилятору: замкнуто (Closed under the global context). |
+| `halts_not_diverges` (123) | Lemma | Closed under the global context | XV.1 Вычисление как финитизация, стр. 162 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:123): Lemma halts_not_diverges : forall c, halts c -> diverges c -> False. По компилятору: замкнуто (Closed under the global context). |
+| `negb_no_fixpoint` (150) | Lemma | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 170, 170 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:150): Lemma negb_no_fixpoint : forall b : bool, b <> negb b. По компилятору: замкнуто (Closed under the global context). |
+| `cantor_no_surjection` (156) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 117, 173 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:156): Theorem cantor_no_surjection : forall (A : Type) (g : A -> (A -> bool)), ~ (forall f : A -> bool, exists a, g a = f). По компилятору: замкнуто (Closed under the global context). |
+| `SelfProgrammable` (187) | Definition | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 171 | верно | упоминание имени (Definition); проверено существование |
+| `no_halting_decider` (192) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 116, 171 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:192): Theorem no_halting_decider : forall D, Decides D -> SelfProgrammable D -> False. По компилятору: замкнуто (Closed under the global context). |
+| `no_total_halting_oracle` (209) | Corollary | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 171 | верно | Формулировка сверена с файлом (HaltingRoleLimit.v:209): Corollary no_total_halting_oracle : ~ exists D, Decides D /\ SelfProgrammable D. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #105 — `src/cs/KolmogorovRoleLimit.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 175 | верно | упоминание файла; проверено существование |
+| `incompressible_exists` (93) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 175 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:93): Theorem incompressible_exists : forall n, exists x, ~ desc_within x n. По компилятору: замкнуто (Closed under the global context). |
+| `kolmogorov_role_limit_drawn` (112) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 119, 175 | расходится формулировка | Место П3. 15.12.2026, первая вычитка: утверждение дословно повторяет diagonal_defeats_decider для произвольного предиката Complex; связи с desc_within и кратчайшим описанием нет, построение Берри/Чейтина отсутствует. Более того, критерий «не описывается в пределах n» из части A файла разрешим (проверено: desc_within_drawn). |
+| `one_boundary_four_faces` (138) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 129 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:138): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\ (foral По компилятору: замкнуто (Closed under the global context). |
+| `one_boundary_four_faces` (138) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 157 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:138): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\ (foral По компилятору: замкнуто (Closed under the global context). |
+| `one_boundary_four_faces` (138) | Theorem | Closed under the global context | XV.7 Синтез одна диагональ, один дискриминант, стр. 120 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:138): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\ (foral По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #108 — `src/cs/LawvereFixedPoint.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 170 | верно | упоминание файла; проверено существование |
+| `point_surjective` (43) | Definition | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 170 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (файл назван в главе) |
+| `lawvere_fixed_point` (48) | Theorem | Closed under the global context | XV.1 Вычисление как финитизация, стр. 165 | верно | Формулировка сверена с файлом (LawvereFixedPoint.v:48): Theorem lawvere_fixed_point : forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context). |
+| `lawvere_fixed_point` (48) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 170, 170 | верно | Формулировка сверена с файлом (LawvereFixedPoint.v:48): Theorem lawvere_fixed_point : forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context). |
+| `lawvere_fixed_point` (48) | Theorem | Closed under the global context | XV.7 Синтез одна диагональ, один дискриминант, стр. 120 | верно | Формулировка сверена с файлом (LawvereFixedPoint.v:48): Theorem lawvere_fixed_point : forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context). |
+| `cantor_via_lawvere` (73) | Corollary | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 172 | верно | Формулировка сверена с файлом (LawvereFixedPoint.v:73): Corollary cantor_via_lawvere : forall (A : Type) (g : A -> (A -> bool)), ~ (forall f : A -> bool, exists a, g a = f). По компилятору: замкнуто (Closed under the global context). |
+| `nat_fun_not_enumerable` (82) | Corollary | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 172 | верно | Формулировка сверена с файлом (LawvereFixedPoint.v:82): Corollary nat_fun_not_enumerable : forall φ : nat -> (nat -> nat), ~ point_surjective φ. По компилятору: замкнуто (Closed under the global context). |
+| `cs_diagonals_are_lawvere` (93) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 170 | верно | Формулировка сверена с файлом (LawvereFixedPoint.v:93): Theorem cs_diagonals_are_lawvere : (forall (A B : Type) (φ : A -> (A -> B)), point_surjective φ -> forall f : B -> B, exists b, f b = b) /\ (forall b : bool, b <> negb b) /\ (forall (A : Type) (g : A -> (A -> bool)), ~ (forall f, exists a, g a = f)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #109 — `src/cs/PumpingPigeonhole.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.2 Конечная память и лестница Хомского, стр. 163 | верно | упоминание файла; проверено существование |
+| `gpref` (47) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 163 | верно | упоминание имени (Definition); проверено существование |
+| `gpref_collision` (76) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 163 | верно | Формулировка сверена с файлом (PumpingPigeonhole.v:76): Lemma gpref_collision : exists i j, i <> j /\ gpref i = gpref j. По компилятору: замкнуто (Closed under the global context). |
+| `no_dfa_for_anbn_unconditional` (89) | Theorem | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 163 | верно | Формулировка сверена с файлом (PumpingPigeonhole.v:89): Theorem no_dfa_for_anbn_unconditional : (forall w, accepts delta acc q0 w = true <-> In_L w) -> False. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #110 — `src/cs/PumpingRoleLimit.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | упоминание файла; проверено существование |
+| `loop_pump` (57) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | Формулировка сверена с файлом (PumpingRoleLimit.v:57): Lemma loop_pump : forall y p k, run delta p y = p -> run delta p (repeat_word y k) = p. По компилятору: замкнуто (Closed under the global context). |
+| `pump_preserves` (68) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | Формулировка сверена с файлом (PumpingRoleLimit.v:68): Lemma pump_preserves : forall q0 x y z p k, run delta q0 x = p -> run delta p y = p -> run delta q0 (x ++ repeat_word y k ++ z) = run delta q0 (x ++ z). По компилятору: замкнуто (Closed under the global context). |
+| `word_a` (90) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | упоминание имени (Definition); проверено существование |
+| `word_b` (91) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | упоминание имени (Definition); проверено существование |
+| `In_L` (92) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | упоминание имени (Definition); проверено существование |
+| `cF` (95) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | упоминание имени (Definition); проверено существование |
+| `cT` (96) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | упоминание имени (Definition); проверено существование |
+| `anbn_balanced` (117) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 162 | верно | Формулировка сверена с файлом (PumpingRoleLimit.v:117): Lemma anbn_balanced : forall i j, In_L (word_a j ++ word_b i) -> i = j. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #111 — `src/cs/PvsNP_Framing.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.6 Сложность как цена финитизации, стр. 86, 87 | верно | упоминание файла; проверено существование |
+| `verifies` (55) | Definition | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 86 | верно | упоминание имени (Definition); проверено существование |
+| `Decider` (59) | Definition | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 86 | верно | упоминание имени (Definition); проверено существование |
+| `in_NP` (62) | Definition | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 86 | верно | упоминание имени (Definition); проверено существование |
+| `in_P` (63) | Definition | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 86 | верно | упоминание имени (Definition); проверено существование |
+| `verification_is_element` (66) | Lemma | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 86 | верно | Формулировка сверена с файлом (PvsNP_Framing.v:66): Lemma verification_is_element : forall (v : Input -> Cert -> bool) x c, {v x c = true} + {v x c = false}. По компилятору: замкнуто (Closed under the global context). |
+| `P_subset_NP` (71) | Lemma | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 86 | верно | Формулировка сверена с файлом (PvsNP_Framing.v:71): Lemma P_subset_NP : Cert -> in_P -> in_NP. По компилятору: замкнуто (Closed under the global context). |
+| `NP_bounded_search_decidable` (95) | Lemma | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 86 | верно | Формулировка сверена с файлом (PvsNP_Framing.v:95): Lemma NP_bounded_search_decidable : forall (v : Input -> Cert -> bool), verifies v -> forall (certs : Input -> list Cert), (forall x c, v x c = true -> In c (certs x)) -> Decider (fun x => existsb (v x) (certs x)). По компилятору: замкнуто (Closed under the global context). |
+| `P_collapses_NP` (110) | Definition | Closed under the global context | XV.6 Сложность как цена финитизации, стр. 87 | расходится формулировка | Место П13. 15.12.2026, первая вычитка: определение не содержит цены: in_NP -> in_P есть «проверяемое разрешимо», а не P = NP. С аксиомами проекта оно доказуемо для любого языка (проверено: p_collapses_np_with_axioms). |
+
+---
+
+## #1871 — `src/cs/RamseyBoundary.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | упоминание файла; проверено существование |
+| `R33_upper` (103) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | Формулировка сверена с файлом (RamseyBoundary.v:103): Theorem R33_upper : forall c : nat -> nat -> bool, mono15 (edges6 c) = true. По компилятору: замкнуто (Closed under the global context). |
+| `R33_lower` (127) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | Формулировка сверена с файлом (RamseyBoundary.v:127): Theorem R33_lower : hasmono5 c5 = false. По компилятору: замкнуто (Closed under the global context). |
+| `ramsey_3_3` (131) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | Формулировка сверена с файлом (RamseyBoundary.v:131): Theorem ramsey_3_3 : (forall c, mono15 (edges6 c) = true) /\ (exists c, hasmono5 c = false). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #113 — `src/cs/RegularElementFloor.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | упоминание файла; проверено существование |
+| `run` (48) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 6 (файл назван в главе) |
+| `accepts` (55) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | упоминание имени (Definition); проверено существование |
+| `membership_decidable` (59) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 109, 161 | верно | Формулировка сверена с файлом (RegularElementFloor.v:59): Lemma membership_decidable {Q} (delta : Q -> Sigma -> Q) (acc : Q -> bool) (q0 : Q) : forall w, {accepts delta acc q0 w = true} + {accepts delta acc q0 w = false}. По компилятору: замкнуто (Closed under the global context). |
+| `complement_spec` (64) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | Формулировка сверена с файлом (RegularElementFloor.v:64): Lemma complement_spec {Q} (delta : Q -> Sigma -> Q) (acc : Q -> bool) (q0 : Q) : forall w, accepts delta (fun q => negb (acc q)) q0 w = negb (accepts delta acc q0 w). По компилятору: замкнуто (Closed under the global context). |
+| `dprod` (74) | Definition | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | упоминание имени (Definition); проверено существование |
+| `run_prod` (77) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | Формулировка сверена с файлом (RegularElementFloor.v:77): Lemma run_prod : forall w q1 q2, run dprod (q1, q2) w = (run d1 q1 w, run d2 q2 w). По компилятору: замкнуто (Closed under the global context). |
+| `intersection_spec` (87) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | Формулировка сверена с файлом (RegularElementFloor.v:87): Lemma intersection_spec : forall w, accepts dprod (fun q => let (x, y) := q in a1 x && a2 y) (s1, s2) w = true <-> accepts d1 a1 s1 w = true /\ accepts d2 a2 s2 w = true. По компилятору: замкнуто (Closed under the global context). |
+| `union_spec` (94) | Lemma | Closed under the global context | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | Формулировка сверена с файлом (RegularElementFloor.v:94): Lemma union_spec : forall w, accepts dprod (fun q => let (x, y) := q in a1 x \|\| a2 y) (s1, s2) w = true <-> accepts d1 a1 s1 w = true \/ accepts d2 a2 s2 w = true. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #114 — `src/cs/RiceRoleLimit.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 174 | верно | упоминание файла; проверено существование |
+| `trivial_property_element_drawn` (46) | Lemma | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 174 | расходится формулировка | Место П5. 15.12.2026, первая вычитка: доказан случай «всегда истинно»; случай «всегда ложно» в файле не сформулирован. |
+| `RiceDiagonal` (71) | Definition | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 174 | верно | упоминание имени (Definition); проверено существование |
+| `rice_diagonal_exists` (76) | Lemma | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 174 | верно | Формулировка сверена с файлом (RiceRoleLimit.v:76): Lemma rice_diagonal_exists : forall dec, RiceDiagonal dec -> exists d, P d <-> dec d = false. По компилятору: замкнуто (Closed under the global context). |
+| `rice_role_limit` (88) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 118, 174 | расходится формулировка | Место П2. 15.12.2026, первая вычитка: решатель здесь — любая функция Prog -> bool, а самоотрицающий свидетель стоит посылкой. С аксиомами проекта (classic, L4_witness) такая функция есть для любого критерия (проверено: axioms_draw_every_boundary), поэтому закрытого примера у теоремы в этом виде быть не может. |
+| `rice_no_semantic_decider` (96) | Corollary | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 174 | расходится формулировка | Место П2. 15.12.2026, первая вычитка: то же, что rice_role_limit: посылка о свидетеле для всякой функции-решателя. |
 
 ---
 
@@ -2454,6 +2683,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.1 Множество как Система, а не объект, стр. 188 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | верно | упоминание файла; проверено существование |
+| `not_no_fixpoint` (38) | Lemma | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | верно | Формулировка сверена с файлом (RussellViaLawvere.v:38): Lemma not_no_fixpoint : forall P : Prop, (~ P) <> P. По компилятору: замкнуто (Closed under the global context). |
+| `russell_no_universal_set` (54) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | расходится формулировка | Место П5. 15.12.2026, первая вычитка: утверждение: нет множества всех множеств, не содержащих себя. «Нет универсального множества» требует ещё выделения. |
+| `liar` (62) | Corollary | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | верно | Формулировка сверена с файлом (RussellViaLawvere.v:62): Corollary liar : ~ exists p : Prop, p <-> ~ p. По компилятору: замкнуто (Closed under the global context). |
+| `grelling` (66) | Corollary | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | верно | Формулировка сверена с файлом (RussellViaLawvere.v:66): Corollary grelling : forall (W : Type) (app_self : W -> Prop), ~ exists h : W, app_self h <-> ~ app_self h. По компилятору: замкнуто (Closed under the global context). |
+| `paradoxes_one_diagonal` (72) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | верно | Формулировка сверена с файлом (RussellViaLawvere.v:72): Theorem paradoxes_one_diagonal : (forall P : Prop, (~ P) <> P) /\ (forall (A : Type) (phi : A -> (A -> Prop)), ~ point_surjective phi) /\ (forall (A : Type) (mem : A -> A -> Prop), ~ exists R, forall x, mem R x <-> ~ mem x x) /\ (~ exists p : Prop, p <-> ~ p). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -2463,6 +2698,20 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | X.4 Аксиома выбора запрет и переинтерпретация, стр. 143, 176 | верно | упоминание файла; проверено существование |
 | `SelectionWithoutChoiceSynthesis` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | имя модуля; файл существует |
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | упоминание файла; проверено существование |
+| `count_free_4` (72) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | расходится формулировка | Место П11. 15.12.2026, первая вычитка: то же: счёт строк таблицы; свобода четырёх уровней доказана другими теоремами того же файла. |
+| `count_priced_1` (75) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | расходится формулировка | Место П11. 15.12.2026, первая вычитка: теорема считает строки таблицы, заполненной вручную (axiom_free); цена пятого уровня теоремой не является. |
+| `selection_without_choice_synthesis` (128) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 156 | верно | Формулировка сверена с файлом (SelectionWithoutChoiceSynthesis.v:128): Theorem selection_without_choice_synthesis : inhabited (forall (A : Type) (P : A -> bool) (l : list A), {x \| In x l /\ P x = true} + {forall x, In x l -> P x = false}) /\ inhabited (forall (P : nat -> bool), (exists n, P n = true) -> {n : nat \| P n = true /\ forall m, m < n -> P m = false}) /\ (fora По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #119 — `src/cs/TarskiUndefinability.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | верно | упоминание файла; проверено существование |
+| `tarski_no_truth_predicate` (72) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | расходится формулировка | Место П1. 15.12.2026, первая вычитка: посылки теоремы несовместны: диагональная лемма взята для всех функций Sent -> Sent, в том числе для самого neg; вместе с neg_ok это противоречие без всякого предиката истины (проверено: tarski_premises_contradict, 0 аксиом). Теорема пуста. |
+| `tarski_from_lawvere` (95) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 177 | расходится формулировка | Место П1. 15.12.2026, первая вычитка: то же: point_surjective app вместе с neg_ok противоречивы (проверено: tarski_from_lawvere_premises_contradict, 0 аксиом). |
 
 ---
 
@@ -2543,6 +2792,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 116 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | упоминание файла; проверено существование |
+| `safe_eval` (30) | Definition | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | упоминание имени (Definition); проверено существование |
+| `safe_eval_sound` (71) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | Формулировка сверена с файлом (Evaluator.v:71): Theorem safe_eval_sound : forall fuel e v, safe_eval fuel e = Some v -> exists T, expr_has_type [] e T /\ expr_has_type [] v T. По компилятору: замкнуто (Closed under the global context). |
+| `verified_pipeline` (223) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | Формулировка сверена с файлом (Evaluator.v:223): Theorem verified_pipeline : forall e T fuel, typecheck [] e = Some T -> let result := eval_fuel fuel e in expr_has_type [] result T /\ progress_result result. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -2637,6 +2890,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VIII.2 Метод Эйлера решение на сетке, стр. 285 | верно | упоминание файла; проверено существование |
+
+---
+
+## #149 — `src/Expressions.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.5 Типобезопасность как fuel-финитизация, стр. 121 | верно | упоминание файла; проверено существование |
+| `Expr` (18) | Inductive | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 121 | верно | упоминание имени (Inductive); проверено существование |
 
 ---
 
@@ -9134,6 +9396,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `process_continuum_hypothesis` (620) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 58 | верно | process_continuum_hypothesis — Axioms: Classical_Prop.classic, ToS_Axioms.L4_witness. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `process_continuum_hypothesis` (620) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.7 Гипотеза Римана три формы и карта границ, стр. 178 | верно | Формулировка сверена с файлом (ProcessContinuumHypothesis.v:620): Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \/ has_perfect_subset C. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness. |
 | `process_continuum_hypothesis` (620) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 173 | верно | сверена цена; формулировка — при аудите части |
+| `process_continuum_hypothesis` (620) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 173 | верно | Формулировка сверена с файлом (ProcessContinuumHypothesis.v:620): Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \/ has_perfect_subset C. По компилятору: classic и L4_witness, как сказано на странице. |
 | `process_continuum_hypothesis` (620) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XV.7 Синтез одна диагональ, один дискриминант, стр. 43 | верно | исправлено 12.11; сверена цена; формулировка — при аудите части |
 | `process_continuum_hypothesis` (620) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XX.1 Граница финитизации, стр. 163 | верно | исправлено 12.11; сверена цена; формулировка — при аудите части |
 | `process_continuum_hypothesis` (620) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | Формализация, стр. 102 | верно | сверена цена; формулировка — при аудите части |
@@ -9175,6 +9438,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `binary_processes_not_enumerable` (108) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 108, 182 | верно | сверена цена; формулировка — при аудите части |
 | `binary_processes_not_enumerable` (108) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 151 | верно | ProcessDiagonal.v:108: ~ exists f : nat -> BinProcess, forall p, exists n, bp_eq (f n) p — Closed; unit_interval_uncountable_trisect_v2 — Closed, при условии регулярности перечисления. |
 | `binary_processes_not_enumerable` (108) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 173 | верно | исправлено 12.11; сверена цена; формулировка — при аудите части |
+| `binary_processes_not_enumerable` (108) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 173 | верно | Формулировка сверена с файлом (ProcessDiagonal.v:108): Theorem binary_processes_not_enumerable : ~ exists f : nat -> BinProcess, forall p, exists n, bp_eq (f n) p. По компилятору: замкнуто (Closed under the global context). |
 | `binary_processes_not_enumerable` (108) | Theorem | Closed under the global context | Формализация, стр. 92 | верно | сверена цена; формулировка — при аудите части |
 | `cantor_for_processes` (118) | Theorem | Closed under the global context | IV.5 Процессный континуум, стр. 308 | верно | блок кода (стр. 303) совпадает с ProcessDiagonal.v:118; свидетель в доказательстве — exists (diagonal f) (стр. 121); без допущений |
 | `cantor_for_processes` (118) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 108, 182 | верно | Для двоичных процессов верно без условий: cantor_for_processes (ProcessDiagonal.v:118): forall f : nat -> BinProcess, exists g, forall n, ~ bp_eq g (f n). Для отрезка теорема требует регулярности перечисления — см. запись к стр. 95. |
@@ -9261,6 +9525,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 116 | верно | упоминание файла; проверено существование |
+| `is_benign_stuck` (9) | Inductive | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 122 | верно | упоминание имени (Inductive); проверено существование |
+| `progress` (244) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 122 | верно | Формулировка сверена с файлом (Progress.v:244): Theorem progress : forall e T, expr_has_type [] e T -> progress_result e. По компилятору: замкнуто (Closed under the global context). |
+| `no_unexpected_stuck` (252) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 122 | верно | Формулировка сверена с файлом (Progress.v:252): Theorem no_unexpected_stuck : forall e T, expr_has_type [] e T -> ~ is_value e -> ~ (exists ep, step e ep) -> is_benign_stuck e. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -9427,6 +9694,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `rp_in_ball_centre` (87) | Lemma | Closed under the global context | V.2 Топология и компактность, стр. 210 | верно | RealPointTopology.v:87: 0 < r -> rp_in_ball c r c. |
 | `rp_in_open_ball` (109) | Definition | Closed under the global context | V.2 Топология и компактность, стр. 211, 1064, 1106 | верно | упоминание имени (Definition); проверено существование |
 | `rp_open_ball_is_open` (139) | Lemma | Closed under the global context | V.2 Топология и компактность, стр. 214 | верно | Новая лемма шага 9: rp_in_open_ball c r x -> exists e, 0 < e /\ forall y, rp_in_ball x e y -> rp_in_open_ball c r y; корректность на классах — rp_in_open_ball_well_defined. Closed under the global context. |
+
+---
+
+## #1052 — `src/Reduction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.5 Типобезопасность как fuel-финитизация, стр. 121, 123 | верно | упоминание файла; проверено существование |
+| `step` (11) | Inductive | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 121 | верно | упоминание имени (Inductive); проверено существование; объявлений с таким именем 5 (файл назван в главе) |
+| `multi_step` (58) | Inductive | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 121 | верно | упоминание имени (Inductive); проверено существование |
+| `eval_fuel` (175) | Fixpoint | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 50, 63, 92, 98, 104, 106, 123, 123 | верно | упоминание имени (Fixpoint); проверено существование |
+| `eval_fuel_terminates` (287) | Lemma | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 123, 123 | расходится формулировка | Место П12. 15.12.2026, первая вычитка: то же утверждение (is_value или нет). |
+| `step_deterministic` (565) | Lemma | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 121 | верно | Формулировка сверена с файлом (Reduction.v:565): Lemma step_deterministic : forall e ep1 ep2, step e ep1 -> step e ep2 -> ep1 = ep2. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -9975,6 +10255,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `unit_interval_uncountable_trisect_v2` (3569) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | исправлено 12.11 (перенесено из яруса classic); сверена цена; формулировка — при аудите части |
 | `unit_interval_uncountable_trisect_v2` (3569) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | ShrinkingIntervals_ERR.v:3569 — Closed; строка реестра RShrinkingIntervals = PZero согласована. Теорема дана при условии valid_regular_enumeration E (перечисление регулярных процессов Коши); в ячейке таблицы условие не названо. |
 | `unit_interval_uncountable_trisect_v2` (3569) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 173 | верно | исправлено 12.11; сверена цена; формулировка — при аудите части |
+| `unit_interval_uncountable_trisect_v2` (3569) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 173 | верно | Формулировка сверена с файлом (ShrinkingIntervals_ERR.v:3569): Theorem unit_interval_uncountable_trisect_v2 : forall E : Enumeration, valid_regular_enumeration E -> exists D : RealProcess, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)). По компилятору: замкнуто (Closed under the global context). |
 | `unit_interval_uncountable_trisect_v2` (3569) | Theorem | Closed under the global context | XV.7 Синтез одна диагональ, один дискриминант, стр. 46 | верно | исправлено 12.11; сверена цена; формулировка — при аудите части |
 | `unit_interval_uncountable_trisect_v2` (3569) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 164 | верно | исправлено 12.11; сверена цена; формулировка — при аудите части |
 | `unit_interval_uncountable_trisect_v2` (3569) | Theorem | Closed under the global context | XX.6 Что доказано, что наблюдение, что горизонт, стр. 40 | верно | исправлено 12.11; сверена цена; формулировка — при аудите части |
@@ -10072,6 +10353,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `heptagon_no_rational` (139) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 168 | верно | Формула страницы совпадает с утверждением: Theorem heptagon_no_rational : ~ (exists q : Q, q * q * q == - (q * q) + 2 * q + 1) (:139). Closed under the global context. |
 | `greek_impossibilities` (161) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 169 | верно | За сноской 6 — две теоремы: greek_impossibilities (:161) — у трёх кубиков нет рационального корня; greek_cubics_no_root_in_tower (QuadraticTower.v:334) — нет корня ни на одном этаже никакой квадратичной башни над ℚ (отдельная запись). Доказана алгебраическая половина. Геометрическая половина (построимое циркулем и линейкой лежит в квадратичной башне; 2cos 20° и 2cos(2π/7) суть корни названных уравнений) в формализации отсутствует — страница говорит это в «Честных границах» главы XI.3 и в её сноске 1, карта границ главы XI.6 называет связь алгебры с геометрией построений в строке «Труд-бэклог». |
 | `greek_impossibilities` (161) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 169 | верно | Theorem greek_impossibilities (:161): ~ (exists r : Q, r * r * r == 2) /\ ~ (exists q : Q, q * q * q == 3 * q + 1) /\ ~ (exists q : Q, q * q * q == - (q * q) + 2 * q + 1); доказательство — три готовые теоремы (cbrt2_irrational из CubicRoleLimit.v, trisection_no_rational, heptagon_no_rational). Описание страницы точное. Closed under the global context. |
+
+---
+
+## #1085 — `src/stdlib/Automata.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.2 Конечная память и лестница Хомского, стр. 161 | верно | упоминание файла; проверено существование |
 
 ---
 
@@ -10786,6 +11075,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1566 — `src/stdlib/QuadraticDiscriminant.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 154 | верно | упоминание файла; проверено существование |
+
+---
+
 ## #1596 — `src/stdlib/RationalQuaternions.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -10835,6 +11132,61 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `stereographic_on_sphere` (56) | Lemma | Closed under the global context | XII.1 Геометрия как рациональная и решёточная структура, стр. 229 | верно | исправлено 01.12 (Часть XII, шаг 1, слово автора): уточнено «для целых p, q». stereographic_on_sphere (RationalSphere.v:56): forall p q : Z, (2*p)*(2*p) + (2*q)*(2*q) + (p*p + q*q - 1)*(p*p + q*q - 1) = (p*p + q*q + 1)*(p*p + q*q + 1). Closed under the global context. |
 | `stereographic_on_sphere` (56) | Lemma | Closed under the global context | XII.6 Синтез и карта границ, стр. 10 | верно | stereographic_on_sphere (:56): forall p q : Z, (2p)² + (2q)² + (p² + q² − 1)² = (p² + q² + 1)² — тождество для целых p, q (прямое направление). Что так получаются все рациональные точки сферы, не доказано; страница относит общую параметризацию сферы к несделанному (стр. 35–38). |
 | `no_integer_diagonal_sphere` (85) | Theorem | Closed under the global context | XII.1 Геометрия как рациональная и решёточная структура, стр. 229 | верно | исправлено 01.12 (Часть XII, шаг 1, слово автора): уточнено «целой». no_integer_diagonal_sphere (RationalSphere.v:85): forall a d : Z, a <> 0 -> a*a + a*a + a*a <> d*d. Closed under the global context. |
+
+---
+
+## #1599 — `src/stdlib/ReductionAtlasNiven.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 154 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1600 — `src/stdlib/ReductionAtlasParity.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 154 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1601 — `src/stdlib/ReductionAtlasPell.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 154 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1602 — `src/stdlib/ReductionAtlasSurd.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 154 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1603 — `src/stdlib/ReductionAtlasSynthesis.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | упоминание файла; проверено существование |
+| `det2` (63) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 7 (файл назван в главе) |
+| `tr2` (66) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | упоминание имени (Definition); проверено существование |
+| `disc` (69) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153, 154 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `disc_eq` (72) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:72): Lemma disc_eq : forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c). По компилятору: замкнуто (Closed under the global context). |
+| `char_poly_complete_square` (82) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:82): Lemma char_poly_complete_square : forall x t e : Z, 4 * (x * x - t * x + e) = (2 * x - t) * (2 * x - t) - (t * t - 4 * e). По компилятору: замкнуто (Closed under the global context). |
+| `eigenvalue_forces_square_disc` (91) | Lemma | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 153 | верно | Формулировка сверена с файлом (ReductionAtlasSynthesis.v:91): Lemma eigenvalue_forces_square_disc : forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d. По компилятору: замкнуто (Closed under the global context). |
+| `reduction_atlas_synthesis` (152) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 154 | расходится формулировка | Место П8. 15.12.2026, первая вычитка: доказан мост «целый корень => квадратный дискриминант» и значения пяти матриц. Что все движки сводятся к вопросу «дискриминант — полный квадрат?», не доказано и для Нивена и унимодулярности неверно: поворот порядка 6 имеет дискриминант -3 и замыкается (проверено: order6_closes_nonsquare). |
+
+---
+
+## #1604 — `src/stdlib/ReductionAtlasUnimodular.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 154 | верно | упоминание файла; проверено существование |
 
 ---
 
@@ -11008,6 +11360,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 115 | верно | упоминание файла; проверено существование |
+| `subject_reduction` (126) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 122 | верно | Формулировка сверена с файлом (SubjectReduction.v:126): Theorem subject_reduction : forall Gamma e ep T, expr_has_type Gamma e T -> step e ep -> expr_has_type Gamma ep T. По компилятору: замкнуто (Closed under the global context). |
+| `eval_fuel_preservation` (210) | Lemma | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | Формулировка сверена с файлом (SubjectReduction.v:210): Lemma eval_fuel_preservation : forall fuel Gamma e T, expr_has_type Gamma e T -> expr_has_type Gamma (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -11303,6 +11657,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 116 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | упоминание файла; проверено существование |
+| `type_safety` (27) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | Формулировка сверена с файлом (TypeSafety.v:27): Theorem type_safety : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context). |
+| `P4_evaluation_terminates` (43) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 69, 123 | расходится формулировка | Место П12. 15.12.2026, первая вычитка: утверждение: при каждом запасе горючего разрешимо, значение ли результат. О завершении бега оно не говорит. |
+| `safety_implies_no_paradox` (166) | Theorem | Closed under the global context | XV.5 Типобезопасность как fuel-финитизация, стр. 123 | верно | Формулировка сверена с файлом (TypeSafety.v:166): Theorem safety_implies_no_paradox : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
