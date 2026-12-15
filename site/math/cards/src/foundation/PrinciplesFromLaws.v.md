@@ -24,7 +24,7 @@ key:
     P3_from_L1_L4,
     P4_from_L5
   ]
-uniqueness: { score: 2, kind: methods }
+uniqueness: { score: 1, kind: exposition }
 audit:
   date: "2026-12-15"
   models: [ "Claude Fable 5.2" ]
@@ -55,7 +55,7 @@ audit:
 
 ## Уникальность
 
-Оценка 2 из 5, вид — методы: непривычная формализация стандартного содержания.
+Оценка 1 из 5, вид — изложение: стандартное содержание в ясном изложении.
 
 Новое в корпусе: четыре принципа Теории Систем получают формулы над типами ядра, и по каждому названо, чем он держится: P1 — доказанной иррефлексивностью порядка уровней, P2 — полем записи критерия, P3 — определением равенства систем по трём полям, P4 — выбором типа процесса. Формулы отделены от чтения статьи: вывод принципов из законов L1–L5 остаётся рассуждением текста, а вывод P1 с законами в посылках стоит в `PrinciplesFromLawsDerived.v`.
 
@@ -82,7 +82,7 @@ In the usual construction the self-membership of a set is excluded by the axiom 
 
 ## Uniqueness
 
-Score 2 of 5, kind — methods: an unusual formalization of standard content.
+Score 1 of 5, kind — exposition: standard content in a clear exposition.
 
 New in the corpus: the four principles of the Theory of Systems receive formulas over the kernel types, and for each it is named what it rests on: P1 — the proved irreflexivity of the order of levels, P2 — a field of the record of a criterion, P3 — the definition of the equality of systems by three fields, P4 — the choice of the type of a process. The formulas are separated from the reading of the article: the derivation of the principles from the laws L1–L5 remains the argument of the text, and the derivation of P1 with the laws as premises stands in `PrinciplesFromLawsDerived.v`.
 

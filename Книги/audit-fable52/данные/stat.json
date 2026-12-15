@@ -7,7 +7,7 @@
    322,
    1599
   ],
-  "linkChecked": 5865,
+  "linkChecked": 5866,
   "missing": 0
  },
  "TN": {
@@ -3497,7 +3497,7 @@
    "finds": 7,
    "commits": 3,
    "vs": "как в main",
-   "tome": 158
+   "tome": 159
   },
   {
    "file": "src/foundation/ERRFromDistinction.v",
@@ -3511,8 +3511,8 @@
    "file": "src/foundation/LawsFromDistinction.v",
    "read": "блок сайта, группа A2",
    "finds": 10,
-   "commits": 3,
-   "vs": "как в main",
+   "commits": 4,
+   "vs": "изменён",
    "tome": 81
   },
   {
@@ -3535,8 +3535,8 @@
    "file": "src/foundation/AsymmetricDistinction.v",
    "read": "блок сайта, группа A1",
    "finds": 9,
-   "commits": 3,
-   "vs": "как в main",
+   "commits": 4,
+   "vs": "изменён",
    "tome": 23
   },
   {
@@ -3607,8 +3607,8 @@
    "file": "src/foundation/IndivisibleDistinction.v",
    "read": "второе чтение, группа H",
    "finds": 8,
-   "commits": 2,
-   "vs": "как в main",
+   "commits": 3,
+   "vs": "изменён",
    "tome": 2
   },
   {
@@ -4175,8 +4175,8 @@
    "file": "src/foundation/KnowledgeIdentityRoles.v",
    "read": "блок сайта, группа D",
    "finds": 6,
-   "commits": 1,
-   "vs": "как в main",
+   "commits": 2,
+   "vs": "изменён",
    "tome": 0
   },
   {
@@ -5409,8 +5409,8 @@
  "vs": [
   {
    "tier": 1,
-   "same": 99,
-   "changed": 0,
+   "same": 95,
+   "changed": 4,
    "fresh": 0
   },
   {

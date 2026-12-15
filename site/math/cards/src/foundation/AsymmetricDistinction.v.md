@@ -27,7 +27,7 @@ uniqueness: { score: 3, kind: new-framing }
 audit:
   date: "2026-12-15"
   models: [ "Claude Fable 5.2" ]
-  blob: "32f9315e689c6249b0cbc208e37ee8118bbcdbd8"
+  blob: "412a0e94874f11cea6e08fabcdf94cb350875df3"
 ---
 
 <!-- Строка заголовка в коде: Distinction is structurally asymmetric

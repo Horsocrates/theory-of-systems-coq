@@ -24,7 +24,7 @@ key:
     russell_violation,
     paradox_diagnosis_synthesis
   ]
-uniqueness: { score: 3, kind: new-framing }
+uniqueness: { score: 2, kind: new-framing }
 audit:
   date: "2026-12-15"
   models: [ "Claude Fable 5.2" ]
@@ -55,7 +55,7 @@ audit:
 
 ## Уникальность
 
-Оценка 3 из 5, вид — новая рамка: известный материал прочитан в строе E/R/R.
+Оценка 2 из 5, вид — новая рамка: непривычная формализация известного материала.
 
 Новое в корпусе: таблица пяти парадоксов из статей автора записана в формальной модели — каждому имени сопоставлена таблица компонентов, категорий и ссылок, и одна булева проверка отвечает «нет» на всех. Файл сам называет границы своих формул: три таблицы на пять имён; ссылка компонента на себя вписана при записи таблиц; таблицы соответствия с таблицами модели формулами не связаны; диагноз «смешение категорий» — слово текста.
 
@@ -82,7 +82,7 @@ In the usual exposition of foundations each of the five paradoxes is a derivatio
 
 ## Uniqueness
 
-Score 3 of 5, kind — new framing: known material read in the E/R/R order.
+Score 2 of 5, kind — new framing: an unusual formalization of known material.
 
 New in the corpus: the table of five paradoxes from the author's papers is written down in a formal model — each name is given a table of components, categories and references, and one boolean check answers "no" on all of them. The file itself names the bounds of its formulas: three tables for five names; the reference of a component to itself is written in when the tables are written; the lookup tables are not linked to the tables of the model by formulas; the diagnosis "confusion of categories" is the word of the text.
 

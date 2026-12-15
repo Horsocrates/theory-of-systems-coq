@@ -23,7 +23,7 @@ key:
     equipartition_value,
     equipartition_of_undistinguished
   ]
-uniqueness: { score: 3, kind: new-framing }
+uniqueness: { score: 2, kind: new-framing }
 audit:
   date: "2026-12-15"
   models: [ "Claude Fable 5.2" ]
@@ -54,7 +54,7 @@ audit:
 
 ## Уникальность
 
-Оценка 3 из 5, вид — новая рамка: известный результат прочитан в строе E/R/R.
+Оценка 2 из 5, вид — новая рамка: непривычная формализация известного принципа.
 
 Новое в корпусе: принцип безразличия записан как контрапозиция явной посылки о весах, которую текст файла читает как закон достаточного основания L4 для весов; вывод проведён без аксиом. Отношение посылки и безразличия отмерено формулами — равносильность при разрешимом отношении «различены», двойное отрицание в общем случае, пример весов, для которых посылка неверна. Качественная половина (равные веса) и количественная (значение $1/N$) соединены одной теоремой о конечном списке. То, что посылка есть закон L4 проекта, — чтение текста: в формулы файла этот закон не входит.
 
@@ -83,7 +83,7 @@ In the usual exposition the principle of indifference (Laplace, Jaynes), also kn
 
 ## Uniqueness
 
-Score 3 of 5, kind — new framing: a known result read in the E/R/R order.
+Score 2 of 5, kind — new framing: an unusual formalization of a known principle.
 
 New in the corpus: the principle of indifference is written as the contrapositive of an explicit premise about weights, which the text of the file reads as the law of sufficient reason L4 for weights; the derivation uses no axioms. The relation between the premise and indifference is measured by formulas — equivalence for a decidable relation "distinguished", a double negation in the general case, an example of weights for which the premise fails. The qualitative half (equal weights) and the quantitative one (the value $1/N$) are joined by one theorem about a finite list. That the premise is the law L4 of the project is the reading of the text: this law does not enter the formulas of the file.
 

@@ -24,9 +24,9 @@ key:
     full_determinacy_does_not_ask_for_an_element,
     each_of_the_three_conditions_can_fail_alone
   ]
-uniqueness: { score: 3, kind: new-framing }
+uniqueness: { score: 2, kind: new-framing }
 audit:
-  date: "2026-12-10"
+  date: "2026-12-15"
   models: [ "Claude Fable 5.2" ]
   blob: "0db6938de64f5d53f4c1336af9cc200b37b8a7a9"
 ---
@@ -55,7 +55,7 @@ audit:
 
 ## Уникальность
 
-Оценка — 3 из 5, вид — новая рамка.
+Оценка — 2 из 5, вид — новая рамка.
 
 Новое в корпусе: соответствие триады E/R/R трём законам (Элементы — L1, Роли — L4, Правила — L5) записано формальной таблицей; полная определённость системы получила определение в модели и равносильную запись для каждой системы; файл сам отмечает границы своих формул — другое соответствие тех же имён столь же взаимно однозначно, определение обходится без Элемента и ссылок между компонентами не читает, три его условия независимы. Какой закон основывает какую категорию — довод статьи автора; для формализации это горизонт.
 
@@ -82,7 +82,7 @@ In ZFC set theory a structure is a set with relations on it, and the laws of log
 
 ## Uniqueness
 
-Score — 3 out of 5, kind — new framing.
+Score — 2 out of 5, kind — new framing.
 
 New in the corpus: the correspondence of the E/R/R triad with three laws (Elements — L1, Roles — L4, Rules — L5) is written as a formal table; full determinacy of a system receives a definition in the model and an equivalent statement for every system; the file itself marks the bounds of its formulas — another pairing of the same names is just as one-to-one, the definition does without an Element and does not read the references between components, and its three conditions are independent. Which law grounds which category is the argument of the author's paper; for the formalization it is a horizon.
 

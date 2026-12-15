@@ -22,7 +22,7 @@ key:
     pow_strict_mono,
     pow_injective
   ]
-uniqueness: { score: 2, kind: new-framing }
+uniqueness: { score: 1, kind: exposition }
 audit:
   date: "2026-12-15"
   models: [ "Claude Fable 5.2" ]
@@ -53,7 +53,7 @@ audit:
 
 ## Уникальность
 
-Оценка 2 из 5, вид — новая рамка: непривычная формализация стандартного содержания.
+Оценка 1 из 5, вид — изложение: стандартное содержание в ясном изложении.
 
 Новое в корпусе: стороны различения записаны типом `Side` из двух значений — отмеченной и неотмеченной; два чтения его объявления названы по законам L2 и L3 — `L2_exclusive` (стороны различны) и `L3_exhaustive` (третьей нет); число $2^K$ получило имя `microstates`, и это имя задано определением. Тип `Side` и функция `two_pow` служат опорой файлам о стороне как роли (`DistinctionSideRole.v`) и о счёте двоичных записей (`BitStringCount.v`).
 
@@ -80,7 +80,7 @@ The content is standard: a type of two values and the arithmetic of powers of tw
 
 ## Uniqueness
 
-Score 2 of 5, kind — new framing: an unusual formalization of standard content.
+Score 1 of 5, kind — exposition: standard content in a clear exposition.
 
 New in the corpus: the sides of a distinction are written as the type `Side` of two values — marked and unmarked; two readings of its declaration are named after the laws L2 and L3 — `L2_exclusive` (the sides are distinct) and `L3_exhaustive` (there is no third); the number $2^K$ received the name `microstates`, and this name is given by definition. The type `Side` and the function `two_pow` serve as a support for the files on the side as a role (`DistinctionSideRole.v`) and on the count of binary records (`BitStringCount.v`).
 
