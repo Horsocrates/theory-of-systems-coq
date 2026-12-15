@@ -429,6 +429,10 @@
   ],
   "owners": [
     {
+      "path": "cabinet/",
+      "who": "Carbon (C1)"
+    },
+    {
       "path": "src/Roles.v",
       "who": "Codex (F2)"
     },
