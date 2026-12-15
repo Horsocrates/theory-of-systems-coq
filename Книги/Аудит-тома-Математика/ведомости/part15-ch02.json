@@ -1,0 +1,132 @@
+{
+ "batch": "audit-part-15",
+ "chapter": "15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 34,
+   "theorem": null,
+   "claim": "замкнуты относительно дополнения, пересечения и объединения (последние два — прямым произведением",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П7. 15.12.2026, первая вычитка: доказаны тождества для автоматов с любым множеством состояний; замкнутость класса с конечностью состояний не сформулирована."
+  },
+  {
+   "line": 45,
+   "theorem": null,
+   "claim": "либо принимаются, либо отвергаются.[^2]",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П7. 15.12.2026, первая вычитка: лемма о накачке для произвольного слова в файлах не сформулирована; голубятня доказана для приставок из одной буквы."
+  },
+  {
+   "line": 161,
+   "theorem": "membership_decidable",
+   "file": "src/cs/RegularElementFloor.v",
+   "claim": "tFloor.v` (9 Qed, **0 аксиом**): `run` (прогон автомата по слову), `accepts` (принятие), `membership_decidable` (разрешимость членства), `complement_spec`; замкнутость по пересечению и объединению — ч",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RegularElementFloor.v:59): Lemma membership_decidable {Q} (delta : Q -> Sigma -> Q) (acc : Q -> bool) (q0 : Q) : forall w, {accepts delta acc q0 w = true} + {accepts delta acc q0 w = false}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 161,
+   "theorem": "complement_spec",
+   "file": "src/cs/RegularElementFloor.v",
+   "claim": "втомата по слову), `accepts` (принятие), `membership_decidable` (разрешимость членства), `complement_spec`; замкнутость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RegularElementFloor.v:64): Lemma complement_spec {Q} (delta : Q -> Sigma -> Q) (acc : Q -> bool) (q0 : Q) : forall w, accepts delta (fun q => negb (acc q)) q0 w = negb (accepts delta acc q0 w). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 161,
+   "theorem": "run_prod",
+   "file": "src/cs/RegularElementFloor.v",
+   "claim": "spec`; замкнутость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RegularElementFloor.v:77): Lemma run_prod : forall w q1 q2, run dprod (q1, q2) w = (run d1 q1 w, run d2 q2 w). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 161,
+   "theorem": "intersection_spec",
+   "file": "src/cs/RegularElementFloor.v",
+   "claim": "утость по пересечению и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RegularElementFloor.v:87): Lemma intersection_spec : forall w, accepts dprod (fun q => let (x, y) := q in a1 x && a2 y) (s1, s2) w = true <-> accepts d1 a1 s1 w = true /\\ accepts d2 a2 s2 w = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 161,
+   "theorem": "union_spec",
+   "file": "src/cs/RegularElementFloor.v",
+   "claim": "и объединению — через произведение автоматов (`dprod`, `run_prod`, `intersection_spec`, `union_spec`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RegularElementFloor.v:94): Lemma union_spec : forall w, accepts dprod (fun q => let (x, y) := q in a1 x || a2 y) (s1, s2) w = true <-> accepts d1 a1 s1 w = true \\/ accepts d2 a2 s2 w = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 162,
+   "theorem": "loop_pump",
+   "file": "src/cs/PumpingRoleLimit.v",
+   "claim": "cs/PumpingRoleLimit.v` (11 Qed, **0 аксиом**): повторно посещённое состояние есть петля (`loop_pump`), накачка сохраняет конечное состояние (`pump_preserves`); язык $a^nb^n$ — `word_a`, `word_b`, `In_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (PumpingRoleLimit.v:57): Lemma loop_pump : forall y p k, run delta p y = p -> run delta p (repeat_word y k) = p. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 162,
+   "theorem": "pump_preserves",
+   "file": "src/cs/PumpingRoleLimit.v",
+   "claim": "рно посещённое состояние есть петля (`loop_pump`), накачка сохраняет конечное состояние (`pump_preserves`); язык $a^nb^n$ — `word_a`, `word_b`, `In_L`; счётчики букв `cF`/`cT` и баланс `anbn_balanced`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (PumpingRoleLimit.v:68): Lemma pump_preserves : forall q0 x y z p k, run delta q0 x = p -> run delta p y = p -> run delta q0 (x ++ repeat_word y k ++ z) = run delta q0 (x ++ z). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 162,
+   "theorem": "anbn_balanced",
+   "file": "src/cs/PumpingRoleLimit.v",
+   "claim": "reserves`); язык $a^nb^n$ — `word_a`, `word_b`, `In_L`; счётчики букв `cF`/`cT` и баланс `anbn_balanced` (если $a^j b^i\\in L$, то $i=j$).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (PumpingRoleLimit.v:117): Lemma anbn_balanced : forall i j, In_L (word_a j ++ word_b i) -> i = j. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 163,
+   "theorem": "gpref_collision",
+   "file": "src/cs/PumpingPigeonhole.v",
+   "claim": "/PumpingPigeonhole.v` (4 Qed, **0 аксиом**): голубятня на состояниях-префиксах (`gpref`, `gpref_collision`) даёт `no_dfa_for_anbn_unconditional`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (PumpingPigeonhole.v:76): Lemma gpref_collision : exists i j, i <> j /\\ gpref i = gpref j. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 163,
+   "theorem": "no_dfa_for_anbn_unconditional",
+   "file": "src/cs/PumpingPigeonhole.v",
+   "claim": "Qed, **0 аксиом**): голубятня на состояниях-префиксах (`gpref`, `gpref_collision`) даёт `no_dfa_for_anbn_unconditional`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (PumpingPigeonhole.v:89): Theorem no_dfa_for_anbn_unconditional : (forall w, accepts delta acc q0 w = true <-> In_L w) -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 164,
+   "theorem": "CFG_anbn_iff_In_L",
+   "file": "src/cs/ChomskyHierarchy.v",
+   "claim": "omskyHierarchy.v` (8 Qed, **0 аксиом**): `CFG_anbn` (правила $S\\to\\varepsilon\\mid aSb$), `CFG_anbn_iff_In_L` (грамматика порождает РОВНО $a^nb^n$), `regular_recognized` (формально: «некоторый DFA расп",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ChomskyHierarchy.v:81): Lemma CFG_anbn_iff_In_L : forall w, CFG_anbn w <-> In_L w. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 164,
+   "theorem": "regular_subsetneq_context_free",
+   "file": "src/cs/ChomskyHierarchy.v",
+   "claim": "порождает РОВНО $a^nb^n$), `regular_recognized` (формально: «некоторый DFA распознаёт»), `regular_subsetneq_context_free` (строгое включение).",
+   "page_price": "0 аксиом",
+   "verdict": "mismatch-statement",
+   "note": "Место П6. 15.12.2026, первая вычитка: утверждение: два правила порождения a^n b^n и нерегулярность этого языка. Класс контекстно-свободных языков не определён, включение «регулярные внутри контекстно-свободных» не доказано."
+  }
+ ]
+}
