@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет автора — Теория Систем</title>
+  <style>
+/*__CABINET_CSS__*/
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand-block">
+          <h1 class="site-title">Кабинет автора</h1>
+          <p class="site-subtitle">Теория Систем · состояние общего аудита и текущих линий</p>
+        </div>
+        <div class="meta-block">
+          <div id="generated-info" class="meta-line">Данные собраны: нет данных</div>
+          <div id="live-info" class="meta-line meta-muted" hidden>Открыто через локальный сервер · обновление раз в минуту</div>
+          <div id="copy-notice" class="copy-notice" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+
+      <nav class="tabs-nav" aria-label="Экраны кабинета">
+        <button type="button" class="tab-btn is-active" data-tab="today">Сегодня <span id="badge-today" class="tab-count" hidden></span></button>
+        <button type="button" class="tab-btn" data-tab="directions">Направления <span id="badge-directions" class="tab-count" hidden></span></button>
+        <button type="button" class="tab-btn" data-tab="questions">Вопросы <span id="badge-questions" class="tab-count" hidden></span></button>
+        <button type="button" class="tab-btn" data-tab="packages">Сдачи <span id="badge-packages" class="tab-count" hidden></span></button>
+        <button type="button" class="tab-btn" data-tab="decisions">Решения автора <span id="badge-decisions" class="tab-count" hidden></span></button>
+        <button type="button" class="tab-btn" data-tab="repo">Общая папка</button>
+        <button type="button" class="tab-btn" data-tab="lines">Другие линии</button>
+      </nav>
+    </header>
+
+    <noscript>
+      <div class="error-panel">
+        <h2>Для просмотра кабинета нужен JavaScript</h2>
+        <p>Включите выполнение сценариев в браузере и откройте страницу заново.</p>
+      </div>
+    </noscript>
+
+    <main id="cabinet-main">
+      <div id="error-panel" class="error-panel" hidden></div>
+
+      <section id="screen-today" class="screen" data-screen="today" aria-label="Сегодня"></section>
+      <section id="screen-directions" class="screen" data-screen="directions" aria-label="Направления" hidden></section>
+      <section id="screen-questions" class="screen" data-screen="questions" aria-label="Вопросы" hidden></section>
+      <section id="screen-packages" class="screen" data-screen="packages" aria-label="Сдачи" hidden></section>
+      <section id="screen-decisions" class="screen" data-screen="decisions" aria-label="Решения автора" hidden></section>
+      <section id="screen-repo" class="screen" data-screen="repo" aria-label="Общая папка" hidden></section>
+      <section id="screen-lines" class="screen" data-screen="lines" aria-label="Другие линии" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Только для просмотра · данные из файла состояния общего аудита</span>
+    </footer>
+  </div>
+
+  <script id="cabinet-data" type="application/json">/*__CABINET_JSON__*/</script>
+  <script>
+/*__CABINET_JS__*/
+  </script>
+</body>
+</html>

@@ -15,7 +15,9 @@ const lines = (s) => s.split(/\r?\n/).filter((l) => l.trim());
 const warn = [];
 // запись, устойчивая к занятому файлу (OneDrive, открытый просмотр, другой чат): десять попыток, затем предупреждение вместо падения
 const notSaved = [];
-const save = (p, text) => { try { if (ex(p) && fs.readFileSync(p, 'utf8') === text) return; } catch (e) { /* прочитать не дали — пишем */ }
+// файл, где изменилось только время сборки, не переписывается: кабинет собирает статус раз в минуту
+const noTime = (s) => s.replace(/"generated": "[^"]*"/, '').replace(/Собрано скриптом \d{4}-\d\d-\d\d \d\d:\d\d UTC/, '').split('\r\n').join('\n');
+const save = (p, text) => { try { if (ex(p) && noTime(fs.readFileSync(p, 'utf8')) === noTime(text)) return; } catch (e) { /* прочитать не дали — пишем */ }
   for (let i = 0; i < 10; i++) { try { fs.writeFileSync(p, text); return; } catch (e) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300); } }
   notSaved.push(p.split('/').pop()); };
 
