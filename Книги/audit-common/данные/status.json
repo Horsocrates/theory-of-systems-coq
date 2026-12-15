@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-15T09:37:18.798Z",
+ "generated": "2026-12-15T09:49:11.873Z",
  "directions": [
   {
    "id": "F1",
@@ -59,10 +59,10 @@
    "primary": "Codex",
    "acceptor": "Fable",
    "order": 1,
-   "state": "ждёт автора",
-   "now": "F2-01 ждёт решения автора у Fable. Продолжается разбор того, что можно установить о цели по содержанию одного правила.",
-   "next": "Разобрать связь действия с целью через другие правила и уровни системы. По F2-01 дождаться решений 322–326 через Fable.",
-   "waiting": "Fable вынес автору 322 по страницам и 323–326 по F2-1–F2-4. Пять файлов остаются без изменений.",
+   "state": "идёт",
+   "now": "F2-01 принята. В примере с интервью одно правило имеет два независимых достаточных основания. Проверены альтернативные и совместно необходимые основания.",
+   "next": "Различить утрату последнего достаточного основания, изменение статуса правила в регламенте и факт исполнения.",
+   "waiting": "",
    "updated": "2026-12-15",
    "by": "Codex",
    "metrics": {
@@ -368,15 +368,29 @@
      "date": "2026-12-15",
      "quote": "Лишь частично, по выполненому действию - дать интервью. Но какая именно цель этого интервью лишь из правила мы определить не можем.",
      "about": "Пересказ контекста. Уточнение к предыдущему ответу о проекции цели. По содержанию требования дать интервью можно установить предписанное действие и проверить его исполнение по факту. Какой цели служит само интервью, по одному этому правилу установить нельзя."
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "Все А - делай",
+     "about": "Слово автора в чате принимающего о F2-01 по записи Fable в сдачи/F2-01-роли-и-основания/приёмка-правки.md. Пересказ области действия — 322-а, 323-а, 324-а, 325-а, 326-а."
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "Да",
+     "about": "Дословный вопрос Codex к этому ответу — «Может ли одно правило одновременно служить нескольким различным целям, принадлежащим разным системам?» Пересказ контекста. Требование об интервью и его связь с финансированием турнира и задачами спонсора. Какая именно цель у спонсора, из текста требования не установлено."
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "Одно на двух уровнях",
+     "about": "Пересказ контекста. В договоре со спонсором организатор обязан обеспечить интервью победителя, в регламенте турнира победитель обязан дать это интервью. Автор относит оба предписания к одному правилу на двух уровнях. Критерий для независимых оснований отдельно не установлен."
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "одно правило с двумя достаточными основаниями",
+     "about": "Пересказ контекста. Требование интервью тому же изданию уже существовало в регламенте турнира до появления договора со спонсором. Рассмотрены два независимо достаточных основания одного и того же требования. В цитате переданы слова без оформления жирным."
     }
    ],
-   "claims": [
-    "src/Roles.v",
-    "site/quartz/content/theory-of-systems/index.md",
-    "site/quartz/content-en/theory-of-systems/index.md",
-    "site/quartz/content/math/Том Математика/02 Натуральные числа/05 Структурный путь число как позиция в системе.md",
-    "site/quartz/content-en/math/Volume/02 Natural Numbers/05 Structural Path Number as Position in a System.md"
-   ],
+   "claims": [],
    "undelivered": [],
    "packages": [
     "F2-01-роли-и-основания"
@@ -1026,9 +1040,9 @@
    "title": "Приёмка и main (Fable)",
    "journal": "`Книги/Аудит-foundation/02 Журнал шагов.md`",
    "state": "идёт",
-   "now": "Проверка на GitHub: причина падения сборки; затем отправка принятого в main",
+   "now": "Проверка на GitHub с увеличенным стеком; затем отправка принятого в main",
    "next": "карточки F1 от Codex; чтение TheoryOfSystems_Core_ERR.v (302-а)",
-   "waiting": "",
+   "waiting": "ответ автора на вопрос 328",
    "updated": "2026-12-15",
    "percent": null
   },
@@ -1037,9 +1051,9 @@
    "title": "Сайт: «Математика» и база /db/",
    "journal": "`site/math/README.md`",
    "state": "ждёт автора",
-   "now": "15.12: страницы /math/ и база /db/ пересобраны по main f7717ee (шаг 54, Часть XIV); проверка ссылок без ошибок; копия хранилища совпадает с DEV, кроме главы II.5 (правка линии Codex)",
+   "now": "15.12: страницы тем собраны по новым главам 14.4–14.7 (5516b7ed) и II.5 (4f912eda, numbers/natural-numbers RU и EN; заголовок § 5.2 «Закон L4: основание назначения»); проверка ссылок с якорями без ошибок; оценки карточек 811 и 813 на /db/ обновлены; исходники и Qed на /db/ — по main f7717ee",
    "next": "после каждой правки аудита или Codex в главах тома и в базе — пересборка тем /math/ и базы /db/, перенос в копию хранилища",
-   "waiting": "слово автора о коммите 143 файлов (страницы /math/, taxonomy.yaml, инструменты, витрина; вопрос 40 — «Не сейчас»); перенос главы II.5 в DEV (автор и Codex)",
+   "waiting": "слово автора о коммите моих файлов (страницы /math/, taxonomy.yaml, инструменты, витрина; вопрос 40 — «Не сейчас»); обновление main — тогда на /db/ придут Roles.v (40 Qed) и новые имена теорем ProcessGGAdjSynthesis.v",
    "updated": "2026-12-15",
    "percent": null
   },
@@ -1122,8 +1136,8 @@
    "advice": "А",
    "place": "src/Roles.v, 63–142 и 363–370",
    "file": "сдачи/F2-01-роли-и-основания/вопросы.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "323-а. Усиленное условие сохранило имя L4_grounded, прежнее покрытие называется positions_grounded. Комментарий и STATUS внесены."
   },
   {
    "direction": "F2",
@@ -1136,8 +1150,8 @@
    "advice": "А",
    "place": "II.5, RU 97–101, 128–129, 137–140, EN 46, 48, 62, 66",
    "file": "сдачи/F2-01-роли-и-основания/вопросы.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "324-а. Основание назначения по L4, различимость позиций ряда по L5."
   },
   {
    "direction": "F2",
@@ -1150,8 +1164,8 @@
    "advice": "А",
    "place": "II.5, RU 409 и EN 162, начало абзаца перед сноской 4",
    "file": "сдачи/F2-01-роли-и-основания/вопросы.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "325-а. У носителя не более одной позиции в реестре."
   },
   {
    "direction": "F2",
@@ -1164,8 +1178,8 @@
    "advice": "А",
    "place": "II.5, RU 479–482 и EN 188, StructuralPath.v и ERRProcess.v",
    "file": "сдачи/F2-01-роли-и-основания/вопросы.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "326-а по редакции Fable. Допуск решают ворота согласования. Условия оставлены в сноске 5, в основной текст внесена короткая фраза."
   },
   {
    "direction": "A0",
@@ -1355,6 +1369,20 @@
    "file": "Книги/Аудит-тома-Математика/правки-часть-XIV/шаг-10-вопрос-327.md",
    "status": "отвечен",
    "answer": "а"
+  },
+  {
+   "direction": "A0",
+   "id": "328",
+   "text": "Заменить четыре доказательства, из-за которых три файла не собираются на Linux с обычным стеком?",
+   "options": [
+    "А. Внести: формулы прежние",
+    "Б. Не менять"
+   ],
+   "advice": "А",
+   "place": "src/stdlib/complexity/LandscapeZones.v, SolutionClustering.v, ClusteringSynthesis.v",
+   "file": "Книги/Аудит-foundation/правки/вопрос-328-стек.md",
+   "status": "открыт",
+   "answer": ""
   }
  ],
  "packages": [
@@ -1426,17 +1454,27 @@
   "cards_accepted": 23,
   "cards_draft": 0,
   "chapters": 120,
-  "questions_open": 4,
+  "questions_open": 1,
   "packages_waiting": 0,
   "mail_waiting": 0
  },
  "git": {
   "branch": "log2-process-and-catalog",
-  "head": "2358fd8b",
+  "head": "f7394cc1",
   "main": "f7717eea",
-  "ahead_of_main": 7,
+  "ahead_of_main": 9,
   "not_pushed": 0,
   "last_commits": [
+   {
+    "hash": "f7394cc1",
+    "date": "2026-12-15",
+    "subject": "CI: a larger stack for the build -- 2162 of 2164 files compiled on the clean machine, two overflowed the stack"
+   },
+   {
+    "hash": "4f912eda",
+    "date": "2026-12-15",
+    "subject": "audit: the first handover of Codex (F2-01) is accepted, and the geometry-gauge pair is no longer called a Galois connection -- author's word \"all A\" (322-a ... 327-a)"
+   },
    {
     "hash": "2358fd8b",
     "date": "2026-12-15",
@@ -1486,21 +1524,11 @@
     "hash": "0fd3e279",
     "date": "2026-12-15",
     "subject": "audit of the tome, Part XIV: Carbon's second pass is checked -- questions 311-313 (four new files of src/category, one strengthening, footnotes) are written down; nothing is applied"
-   },
-   {
-    "hash": "3cba7057",
-    "date": "2026-12-15",
-    "subject": "audit-fable52: ten cards are stamped after step 54 -- five with the new scores, two whose files changed, three written by Codex and checked by Fable (306-a, 307-a)"
-   },
-   {
-    "hash": "236e0127",
-    "date": "2026-12-15",
-    "subject": "audit of src/foundation, step 54 -- author's word \"all A - do\" (304-a ... 310-a): the price of a statement, two theorem names, five scores, counters of the page \"Formalization\""
    }
   ],
   "uncommitted": {
    "не определено": {
-    "modified": 17,
+    "modified": 6,
     "untracked": 3
    },
    "чат /math/": {
@@ -1516,16 +1544,16 @@
     "untracked": 0
    },
    "Codex (F2)": {
-    "modified": 6,
+    "modified": 1,
     "untracked": 0
    },
    "Fable": {
-    "modified": 12,
-    "untracked": 2
+    "modified": 8,
+    "untracked": 0
    },
    "прочие черновики в Книги/": {
-    "modified": 6,
-    "untracked": 74
+    "modified": 3,
+    "untracked": 75
    },
    "чат «Корпус»": {
     "modified": 2,

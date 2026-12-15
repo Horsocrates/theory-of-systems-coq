@@ -3,9 +3,9 @@
   "state": "идёт",
   "updated": "2026-12-15",
   "by": "Fable",
-  "now": "Проверка на GitHub: причина падения сборки; затем отправка принятого в main",
+  "now": "Проверка на GitHub с увеличенным стеком; затем отправка принятого в main",
   "next": "карточки F1 от Codex; чтение TheoryOfSystems_Core_ERR.v (302-а)",
-  "waiting": "",
+  "waiting": "ответ автора на вопрос 328",
   "percent": null,
   "questions": [
     {
@@ -183,6 +183,19 @@
       "file": "Книги/Аудит-тома-Математика/правки-часть-XIV/шаг-10-вопрос-327.md",
       "status": "отвечен",
       "answer": "а"
+    },
+    {
+      "id": "328",
+      "text": "Заменить четыре доказательства, из-за которых три файла не собираются на Linux с обычным стеком?",
+      "options": [
+        "А. Внести: формулы прежние",
+        "Б. Не менять"
+      ],
+      "advice": "А",
+      "place": "src/stdlib/complexity/LandscapeZones.v, SolutionClustering.v, ClusteringSynthesis.v",
+      "file": "Книги/Аудит-foundation/правки/вопрос-328-стек.md",
+      "status": "открыт",
+      "answer": ""
     }
   ]
 }
