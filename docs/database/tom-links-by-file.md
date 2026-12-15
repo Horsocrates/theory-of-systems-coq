@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 607; записей с файлом: 7755.**
+**Файлов формализации, названных в проверенных главах: 631; записей с файлом: 7843.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -91,7 +91,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2125 | `src/CoordinateIntegersLaws.v` | 12 | 1 | 0 |
 | 94 | `src/Countability_Q.v` | 94 | 7 | 0 |
 | — | `src/CountabilityQValues.v` | 12 | 3 | 0 |
-| 97 | `src/cs/BoundaryDecidability.v` | 10 | 2 | 0 |
+| 96 | `src/crown/CompressionIsPhysics.v` | 1 | 1 | 0 |
+| 97 | `src/cs/BoundaryDecidability.v` | 12 | 3 | 0 |
 | 1858 | `src/cs/BoundaryDichotomy.v` | 4 | 1 | 0 |
 | 98 | `src/cs/ChomskyHierarchy.v` | 5 | 1 | 0 |
 | 2205 | `src/cs/ComputationBoundary.v` | 4 | 3 | 0 |
@@ -102,14 +103,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 102 | `src/cs/DecidableKonig.v` | 2 | 1 | 0 |
 | 103 | `src/cs/DecidableSelection.v` | 4 | 1 | 0 |
 | 104 | `src/cs/HaltingRoleLimit.v` | 15 | 3 | 0 |
-| 105 | `src/cs/KolmogorovRoleLimit.v` | 5 | 2 | 0 |
+| 105 | `src/cs/KolmogorovRoleLimit.v` | 9 | 3 | 0 |
 | 2202 | `src/cs/KonigLemma.v` | 3 | 1 | 0 |
 | 108 | `src/cs/LawvereFixedPoint.v` | 7 | 2 | 0 |
 | 2201 | `src/cs/OneDiagonal.v` | 10 | 2 | 0 |
 | 109 | `src/cs/PumpingPigeonhole.v` | 4 | 1 | 0 |
 | 110 | `src/cs/PumpingRoleLimit.v` | 9 | 1 | 0 |
 | 111 | `src/cs/PvsNP_Framing.v` | 9 | 1 | 0 |
-| 1871 | `src/cs/RamseyBoundary.v` | 4 | 1 | 0 |
+| 1871 | `src/cs/RamseyBoundary.v` | 10 | 2 | 0 |
 | 113 | `src/cs/RegularElementFloor.v` | 9 | 1 | 0 |
 | 114 | `src/cs/RiceRoleLimit.v` | 7 | 1 | 0 |
 | 115 | `src/cs/RussellViaLawvere.v` | 7 | 2 | 0 |
@@ -118,7 +119,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2199 | `src/cs/WhileComplexity.v` | 5 | 2 | 0 |
 | 2198 | `src/cs/WhileLanguage.v` | 12 | 2 | 0 |
 | 125 | `src/Differentiation.v` | 41 | 3 | 0 |
+| 127 | `src/DomainValidation.v` | 1 | 1 | 0 |
 | 131 | `src/ERR_Categorical.v` | 17 | 4 | 0 |
+| 2107 | `src/ethics/EthicsStatus.v` | 1 | 1 | 0 |
 | 134 | `src/Evaluator.v` | 5 | 2 | 0 |
 | — | `src/EVT_ArgmaxNotCauchy.v` | 4 | 1 | 0 |
 | 135 | `src/EVT_ERR.v` | 17 | 1 | 0 |
@@ -153,6 +156,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1965 | `src/foundation/DistinctionCoDefinition.v` | 48 | 9 | 0 |
 | 229 | `src/foundation/DistinctionProcess.v` | 1 | 1 | 0 |
 | 1966 | `src/foundation/DistinctionSideRole.v` | 11 | 2 | 0 |
+| 1876 | `src/foundation/EntropyCountDefinitional.v` | 6 | 1 | 0 |
 | 1967 | `src/foundation/ERR2Category.v` | 1 | 1 | 0 |
 | 1968 | `src/foundation/ERR2CategoryHom.v` | 1 | 1 | 0 |
 | 1969 | `src/foundation/ERRActualization.v` | 2 | 1 | 0 |
@@ -183,6 +187,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 278 | `src/foundation/H1AlgebraicElement.v` | 3 | 2 | 1 |
 | 290 | `src/foundation/IndivisibleDistinction.v` | 2 | 1 | 0 |
 | 2023 | `src/foundation/KnowledgeDeterminacy.v` | 1 | 1 | 0 |
+| 2045 | `src/foundation/KnowledgeQuestion.v` | 1 | 1 | 0 |
 | 298 | `src/foundation/L5_as_Theorem.v` | 1 | 1 | 0 |
 | 302 | `src/foundation/L5_NatFromHierarchy.v` | 14 | 2 | 0 |
 | 1885 | `src/foundation/LandauerFromP4.v` | 1 | 1 | 0 |
@@ -198,6 +203,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 331 | `src/foundation/NestedDistinction.v` | 1 | 1 | 0 |
 | 1847 | `src/foundation/NormFormTowerBridge.v` | 4 | 1 | 0 |
 | 335 | `src/foundation/NumberIsVolume.v` | 1 | 1 | 0 |
+| 337 | `src/foundation/ObserverCompressor.v` | 2 | 1 | 0 |
 | 341 | `src/foundation/Ordinal.v` | 12 | 4 | 0 |
 | 2061 | `src/foundation/OrdinalOrders.v` | 22 | 3 | 0 |
 | 342 | `src/foundation/P4_Eliminates_AC.v` | 36 | 3 | 0 |
@@ -258,6 +264,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 547 | `src/GradientDescent.v` | 5 | 1 | 0 |
 | 549 | `src/gravity/GeodesicDeviation.v` | 7 | 2 | 0 |
 | 550 | `src/HeineBorel_ERR.v` | 21 | 2 | 0 |
+| 554 | `src/information/LandauerConnection.v` | 3 | 2 | 0 |
+| 2123 | `src/information/ShannonUniqueness.v` | 5 | 1 | 0 |
 | 555 | `src/IntegralApplications.v` | 23 | 2 | 0 |
 | 556 | `src/IntensionalIdentity.v` | 2 | 1 | 0 |
 | 559 | `src/IVT_CauchyReal.v` | 9 | 2 | 0 |
@@ -315,6 +323,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
 | 674 | `src/physics/Orthogonality.v` | 1 | 1 | 0 |
 | 689 | `src/PowerSeries.v` | 3 | 2 | 0 |
+| 690 | `src/Probability.v` | 7 | 1 | 0 |
 | — | `src/process/PriceDynamicsODE.v` | 12 | 1 | 0 |
 | — | `src/process/PriceDynamicsStability.v` | 22 | 1 | 0 |
 | 699 | `src/process/ProcessAdjunction.v` | 18 | 2 | 0 |
@@ -493,14 +502,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1081 | `src/stdlib/AngleTrisection.v` | 9 | 2 | 0 |
 | 1085 | `src/stdlib/Automata.v` | 1 | 1 | 0 |
 | 1098 | `src/stdlib/Category.v` | 33 | 7 | 0 |
+| 1104 | `src/stdlib/ChapmanKolmogorov.v` | 3 | 1 | 0 |
 | 1106 | `src/stdlib/ChebyshevConnection.v` | 1 | 1 | 0 |
+| 1909 | `src/stdlib/ChebyshevLLN.v` | 4 | 1 | 0 |
 | 1109 | `src/stdlib/CircleRotation.v` | 4 | 1 | 0 |
 | 1113 | `src/stdlib/CliffordCeiling.v` | 4 | 1 | 0 |
 | 1114 | `src/stdlib/CliffordField.v` | 7 | 3 | 0 |
+| 1910 | `src/stdlib/CombinatoricsExt.v` | 5 | 1 | 0 |
 | 1137 | `src/stdlib/ComplexOscillator.v` | 1 | 1 | 0 |
 | 1140 | `src/stdlib/compression/CompressionPipeline.v` | 3 | 1 | 1 |
 | 1145 | `src/stdlib/compression/SpectralCompression.v` | 1 | 1 | 0 |
+| 1146 | `src/stdlib/compression/VerifiedHuffman.v` | 3 | 1 | 0 |
 | 1147 | `src/stdlib/compression/VerifiedQuantization.v` | 1 | 1 | 0 |
+| 1148 | `src/stdlib/ConditionalProbability.v` | 1 | 1 | 0 |
 | 1153 | `src/stdlib/ConicDuality.v` | 4 | 2 | 0 |
 | 1156 | `src/stdlib/ConstructiblePolygons.v` | 6 | 1 | 0 |
 | 1157 | `src/stdlib/ContinuedFractions.v` | 5 | 2 | 0 |
@@ -508,18 +522,24 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1166 | `src/stdlib/CrystallographicRestriction.v` | 22 | 6 | 0 |
 | 1170 | `src/stdlib/CubicRoleLimit.v` | 7 | 2 | 0 |
 | 1173 | `src/stdlib/D1_DerivedFunctor.v` | 7 | 1 | 0 |
+| 1189 | `src/stdlib/DyadicBits.v` | 2 | 1 | 0 |
 | 1190 | `src/stdlib/DynamicalZeta.v` | 4 | 1 | 0 |
 | 1194 | `src/stdlib/EisensteinMUB.v` | 8 | 2 | 0 |
 | 1195 | `src/stdlib/EisensteinTriples.v` | 4 | 1 | 0 |
 | 1204 | `src/stdlib/EulerProductQ.v` | 2 | 1 | 0 |
 | 1209 | `src/stdlib/FiniteGroup.v` | 1 | 1 | 0 |
+| 1239 | `src/stdlib/foundations/MajorizationSchur.v` | 1 | 1 | 0 |
 | 1245 | `src/stdlib/Functor.v` | 11 | 2 | 0 |
 | 1252 | `src/stdlib/GaussianMUB.v` | 1 | 1 | 0 |
 | 1262 | `src/stdlib/GeneralSqrt.v` | 1 | 1 | 0 |
 | 1265 | `src/stdlib/GoldenFibonacci.v` | 4 | 1 | 0 |
+| 1269 | `src/stdlib/Graph.v` | 6 | 1 | 0 |
+| 1281 | `src/stdlib/GraphLaplacian.v` | 4 | 1 | 0 |
 | 1293 | `src/stdlib/GroupTheory.v` | 3 | 3 | 0 |
 | 1309 | `src/stdlib/HeatKernelLattice.v` | 1 | 1 | 0 |
+| 1321 | `src/stdlib/heisenberg/InformationUncertainty.v` | 3 | 1 | 0 |
 | 1338 | `src/stdlib/HurwitzTower.v` | 10 | 2 | 0 |
+| 1365 | `src/stdlib/InformationTheory.v` | 11 | 1 | 0 |
 | 1366 | `src/stdlib/InvariantMeasureProcess.v` | 1 | 1 | 0 |
 | 1379 | `src/stdlib/LagrangeTheorem.v` | 1 | 1 | 0 |
 | 1386 | `src/stdlib/LatticeEquilateral.v` | 7 | 2 | 0 |
@@ -535,6 +555,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1434 | `src/stdlib/OscillatorRational.v` | 1 | 1 | 0 |
 | 1442 | `src/stdlib/PellDichotomy.v` | 3 | 1 | 0 |
 | 1453 | `src/stdlib/PickTheorem.v` | 8 | 2 | 0 |
+| 1466 | `src/stdlib/PiRandomWalk.v` | 1 | 1 | 0 |
 | 1467 | `src/stdlib/PiSynthesis.v` | 1 | 1 | 0 |
 | 1471 | `src/stdlib/Primes.v` | 7 | 1 | 0 |
 | 1475 | `src/stdlib/ProcessCompactness.v` | 2 | 1 | 0 |
@@ -548,6 +569,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1545 | `src/stdlib/qphysics/CyclotomicQ.v` | 1 | 1 | 0 |
 | 1564 | `src/stdlib/qphysics/QPhysicsProcesses.v` | 2 | 1 | 0 |
 | 1566 | `src/stdlib/QuadraticDiscriminant.v` | 1 | 1 | 0 |
+| 1592 | `src/stdlib/RandomWalkCycle.v` | 1 | 1 | 0 |
+| 1593 | `src/stdlib/RandomWalkLine.v` | 1 | 1 | 0 |
 | 1596 | `src/stdlib/RationalQuaternions.v` | 12 | 3 | 0 |
 | 1597 | `src/stdlib/RationalRotationGroup.v` | 15 | 3 | 0 |
 | 1598 | `src/stdlib/RationalSphere.v` | 4 | 2 | 0 |
@@ -559,6 +582,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1604 | `src/stdlib/ReductionAtlasUnimodular.v` | 1 | 1 | 0 |
 | 1610 | `src/stdlib/RefinementSqrt.v` | 15 | 2 | 0 |
 | 1618 | `src/stdlib/RingField.v` | 9 | 3 | 0 |
+| 1912 | `src/stdlib/ShannonSynthesis.v` | 3 | 1 | 0 |
 | 1640 | `src/stdlib/SimplicialHomology.v` | 8 | 2 | 0 |
 | 1673 | `src/stdlib/SternBrocot.v` | 6 | 2 | 0 |
 | 1686 | `src/stdlib/TComplex.v` | 4 | 3 | 0 |
@@ -2568,12 +2592,21 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #96 — `src/crown/CompressionIsPhysics.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `compression_is_physics_synthesis` (164) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 121 | верно | Формулировка сверена с файлом (CompressionIsPhysics.v:164): Theorem compression_is_physics_synthesis : (* Dictionary complete *) cpd_signal_is_field the_dictionary /\ (* Compression = PhysicalProcess *) pp_N compression_process = 4%nat /\ (* Same energy function *) (forall f N, physics_energy f N = compression_energy f N) /\ (* Same graph sizes *) pp_N sound По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #97 — `src/cs/BoundaryDecidability.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | упоминание файла; проверено существование |
 | `diagonal_defeats_decider` (89) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 184 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:82): Theorem diagonal_defeats_decider : forall (Dom : Type) (Side : Dom -> Prop), (forall dec : Dom -> bool, exists d, Side d <-> dec d = false) -> RoleLimitDrawn Side. По компилятору: замкнуто (Closed under the global context). |
+| `diagonal_defeats_decider` (89) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 122 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:89): Theorem diagonal_defeats_decider : forall (Dom : Type) (Side : Dom -> Prop), (forall dec : Dom -> bool, exists d, Side d <-> dec d = false) -> RoleLimitDrawn Side. По компилятору: замкнуто (Closed under the global context). |
 | `is_square` (115) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 4 (файл назван в главе) |
 | `rational_split` (125) | Definition | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 134 | верно | упоминание имени (Definition); проверено существование |
 | `rational_split` (125) | Definition | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 168 | верно | упоминание имени (Definition); проверено существование |
@@ -2582,6 +2615,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `halting_role_limit_drawn` (145) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 172 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:138): Theorem halting_role_limit_drawn : forall (Prog : Type) (Halts : Prog -> Prog -> Prop), (forall dec : Prog -> bool, exists diag, Halts diag diag <-> dec diag = false) -> RoleLimitDrawn (fun q : Prog => Halts q q). По компилятору: замкнуто (Closed under the global context). |
 | `one_boundary_three_faces` (160) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 190 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:153): Theorem one_boundary_three_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn (no decider), given self-applicatio По компилятору: замкнуто (Closed under the global context). |
 | `one_boundary_three_faces` (160) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 172 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:153): Theorem one_boundary_three_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn (no decider), given self-applicatio По компилятору: замкнуто (Closed under the global context). |
+| `one_boundary_three_faces` (160) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 123 | верно | Формулировка сверена с файлом (BoundaryDecidability.v:160): Theorem one_boundary_three_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn (no decider), given self-applicatio По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -2724,9 +2758,13 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 189 | верно | упоминание файла; проверено существование |
 | `incompressible_exists` (96) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 189 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:96): Theorem incompressible_exists : forall n, exists x, ~ desc_within x n. По компилятору: замкнуто (Closed under the global context). |
+| `incompressible_exists` (96) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 119 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:96): Theorem incompressible_exists : forall n, exists x, ~ desc_within x n. По компилятору: замкнуто (Closed under the global context). |
 | `kolmogorov_role_limit_drawn` (115) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 189 | верно | Место П3 закрыто 15.12.2026 (слово автора 334-а…337-а): страница называет утверждение общим движком при посылке о свидетеле. Формулировка сверена с файлом (KolmogorovRoleLimit.v:115): Theorem kolmogorov_role_limit_drawn : forall (Obj : Type) (Complex : Obj -> Prop), (forall dec : Obj -> bool, exists d, Complex d <-> dec d = false) -> RoleLimitDrawn Complex. |
+| `kolmogorov_role_limit_drawn` (115) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 122 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:115): Theorem kolmogorov_role_limit_drawn : forall (Obj : Type) (Complex : Obj -> Prop), (forall dec : Obj -> bool, exists d, Complex d <-> dec d = false) -> RoleLimitDrawn Complex. По компилятору: замкнуто (Closed under the global context). |
+| `complexity_decidable_no_diagonal` (125) | Corollary | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 122 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:125): Corollary complexity_decidable_no_diagonal : forall (Obj : Type) (Complex : Obj -> Prop), ElementDrawn Complex -> ~ (forall dec : Obj -> bool, exists d, Complex d <-> dec d = false). По компилятору: замкнуто (Closed under the global context). |
 | `one_boundary_four_faces` (141) | Theorem | Closed under the global context | XV.3 Одна диагональ halting, Райс, Кантор, Колмогоров, стр. 143 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:141): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\ (foral По компилятору: замкнуто (Closed under the global context). |
 | `one_boundary_four_faces` (141) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 172 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:141): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\ (foral По компилятору: замкнуто (Closed under the global context). |
+| `one_boundary_four_faces` (141) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 123 | верно | Формулировка сверена с файлом (KolmogorovRoleLimit.v:141): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\ (foral По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -2819,9 +2857,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 171 | верно | упоминание файла; проверено существование |
+| `enum_forces_triangle` (98) | Lemma | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 169 | верно | Формулировка сверена с файлом (RamseyBoundary.v:98): Lemma enum_forces_triangle : forallb mono15 (all_vectors 15) = true. По компилятору: замкнуто (Closed under the global context). |
 | `R33_upper` (103) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 171 | верно | Формулировка сверена с файлом (RamseyBoundary.v:103): Theorem R33_upper : forall c : nat -> nat -> bool, mono15 (edges6 c) = true. По компилятору: замкнуто (Closed under the global context). |
+| `R33_upper` (103) | Theorem | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 169 | верно | Формулировка сверена с файлом (RamseyBoundary.v:103): Theorem R33_upper : forall c : nat -> nat -> bool, mono15 (edges6 c) = true. По компилятору: замкнуто (Closed under the global context). |
 | `R33_lower` (127) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 171 | верно | Формулировка сверена с файлом (RamseyBoundary.v:127): Theorem R33_lower : hasmono5 c5 = false. По компилятору: замкнуто (Closed under the global context). |
+| `R33_lower` (127) | Theorem | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 170 | верно | Формулировка сверена с файлом (RamseyBoundary.v:127): Theorem R33_lower : hasmono5 c5 = false. По компилятору: замкнуто (Closed under the global context). |
 | `ramsey_3_3` (131) | Theorem | Closed under the global context | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 171 | верно | Формулировка сверена с файлом (RamseyBoundary.v:131): Theorem ramsey_3_3 : (forall c, mono15 (edges6 c) = true) /\ (exists c, hasmono5 c = false). По компилятору: замкнуто (Closed under the global context). |
+| `ramsey_3_3` (131) | Theorem | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 170 | верно | Формулировка сверена с файлом (RamseyBoundary.v:131): Theorem ramsey_3_3 : (forall c, mono15 (edges6 c) = true) /\ (exists c, hasmono5 c = false). По компилятору: замкнуто (Closed under the global context). |
+| `ramsey_decidable` (136) | Corollary | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 170 | верно | Формулировка сверена с файлом (RamseyBoundary.v:136): Corollary ramsey_decidable : forall c, { mono15 (edges6 c) = true } + { mono15 (edges6 c) = false }. По компилятору: замкнуто (Closed under the global context). |
+| `ramsey_boundary` (248) | Theorem | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 171 | верно | Формулировка сверена с файлом (RamseyBoundary.v:248): Theorem ramsey_boundary : (* finite: a decided number, 0 axioms *) ((forall c, mono15 (edges6 c) = true) /\ (exists c, hasmono5 c = false)) /\ (* infinite, decidable side: a deterministic monochromatic set via vein B, 0 axioms *) (forall (c : nat -> nat -> bool) (pivot : nat -> nat) (actcolor : nat  По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -2969,6 +3013,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #127 — `src/DomainValidation.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `is_acyclic_bool` (35) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 113 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
+
+---
+
 ## #131 — `src/ERR_Categorical.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -2990,6 +3042,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `position_bound_not_iso_invariant` (317) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 91, 148 | верно | Формулировка сверена с файлом (ERR_Categorical.v:317): Theorem position_bound_not_iso_invariant : exists (S1 S2 : System L3), (exists f, is_iso (SystemCat L3) S1 S2 f) /\ sys_pos_bound L3 S1 <> sys_pos_bound L3 S2. По компилятору: замкнуто (Closed under the global context). |
 | `iso_gives_element_bijection` (344) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 76, 147 | верно | Формулировка сверена с файлом (ERR_Categorical.v:344): Theorem iso_gives_element_bijection : forall (L : Level) (S1 S2 : System L), (exists f, is_iso (SystemCat L) S1 S2 f) -> exists (h : ElemOf L S1 -> ElemOf L S2), is_iso TypeCat (ElemOf L S1) (ElemOf L S2) h. По компилятору: замкнуто (Closed under the global context). |
 | `err_decomposition` (359) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 148 | верно | Первая часть утверждения (у каждого элемента есть образ) верна по определению отображения; содержательна вторая — сохранение критерия. Страница приводит имя в перечне сноски, отдельного тезиса на нём не строит. Формулировка сверена с файлом (ERR_Categorical.v:359): Theorem err_decomposition : forall (L : Level) (S1 S2 : System L) (f : SystemMorphism L S1 S2), (forall e : ElemOf L S1, exists e' : ElemOf L S2, sm_map L S1 S2 f e = e') /\ (forall e : ElemOf L S1, crit_predicate L (sys_criterion L S1) e -> crit_predicate L (sys_criterion L S2) (sm_map L S1 S2 f e)). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2107 — `src/ethics/EthicsStatus.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `dist` (143) | Definition | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 131 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
 
 ---
 
@@ -3732,6 +3792,19 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1876 — `src/foundation/EntropyCountDefinitional.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `EntropyCountDefinitional` | модуль |  | XVII.5 Энтропия Шеннона, стр. 123 | верно | имя модуля; файл существует |
+| `config_count` (62) | Definition | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 123 | верно | упоминание имени (Definition); проверено существование |
+| `entropy_bits` (65) | Definition | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 123 | верно | упоминание имени (Definition); проверено существование |
+| `entropy_additive` (79) | Theorem | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 124 | верно | Формулировка сверена с файлом (EntropyCountDefinitional.v:79): Theorem entropy_additive : forall n m, entropy_bits (n + m) = entropy_bits n + entropy_bits m. По компилятору: замкнуто (Closed under the global context). |
+| `W_multiplicative` (84) | Theorem | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 124 | верно | Формулировка сверена с файлом (EntropyCountDefinitional.v:84): Theorem W_multiplicative : forall n m, config_count (n + m) = config_count n * config_count m. По компилятору: замкнуто (Closed under the global context). |
+| `entropy_count_is_definitional` (100) | Theorem | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 123 | верно | Формулировка сверена с файлом (EntropyCountDefinitional.v:100): Theorem entropy_count_is_definitional : (forall n, 2 ^ (entropy_bits n) = config_count n) /\ (forall n, config_count n = 2 ^ n) /\ (forall n m, entropy_bits (n + m) = entropy_bits n + entropy_bits m) /\ (forall n m, config_count (n + m) = config_count n * config_count m). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1967 — `src/foundation/ERR2Category.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4106,6 +4179,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #2045 — `src/foundation/KnowledgeQuestion.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `well_formed` (130) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 112 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл в главе не назван; объявлений 2) |
+
+---
+
 ## #298 — `src/foundation/L5_as_Theorem.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -4376,6 +4457,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | II.1 Первичность единицы, стр. 1936 | верно | упоминание файла; проверено существование |
+
+---
+
+## #337 — `src/foundation/ObserverCompressor.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ObserverCompressor` | модуль |  | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 121 | верно | имя модуля; файл существует |
+| `observer_compressor_synthesis` (188) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 121 | верно | Формулировка сверена с файлом (ObserverCompressor.v:188): Theorem observer_compressor_synthesis : (* 1. Born = energy conservation *) born_prob (1#4) 1 + born_prob (1#4) 1 + born_prob (1#4) 1 + born_prob (1#4) 1 == 1 /\ (* 2. Measurement = truncation to one mode *) truncate_to_one impulse_pp 0 0%nat == 1 /\ truncate_to_one impulse_pp 0 1%nat == 0 /\ (* 3.  По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -5794,6 +5884,28 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #554 — `src/information/LandauerConnection.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `LandauerConnection` | модуль |  | XVII.5 Энтропия Шеннона, стр. 129 | верно | имя модуля; файл существует |
+| `landauer_connection_synthesis` (90) | Theorem | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 129 | верно | Формулировка сверена с файлом (LandauerConnection.v:90): Theorem landauer_connection_synthesis : (* Erasure costs energy *) 0 < landauer_cost (1#2) 1 /\ (* Cost proportional to T *) landauer_cost 2 1 == 2 * landauer_cost 1 1 /\ (* Zero T → zero cost *) landauer_cost 0 1 == 0 /\ (* More entropy reduction → more cost *) erasure_energy 1 (1#2) 0 < erasure_en По компилятору: замкнуто (Closed under the global context). |
+| `landauer_connection_synthesis` (90) | Theorem | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 129 | верно | Формулировка сверена с файлом (LandauerConnection.v:90): Theorem landauer_connection_synthesis : (* Erasure costs energy *) 0 < landauer_cost (1#2) 1 /\ (* Cost proportional to T *) landauer_cost 2 1 == 2 * landauer_cost 1 1 /\ (* Zero T → zero cost *) landauer_cost 0 1 == 0 /\ (* More entropy reduction → more cost *) erasure_energy 1 (1#2) 0 < erasure_en По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #2123 — `src/information/ShannonUniqueness.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ShannonUniqueness` | модуль |  | XVII.5 Энтропия Шеннона, стр. 127 | верно | имя модуля; файл существует |
+| `f_pow_self` (77) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 127 | верно | Формулировка сверена с файлом (ShannonUniqueness.v:77): Lemma f_pow_self : forall f, additive f -> forall b k, (0 < b)%nat -> f (b ^ k)%nat == inject_Z (Z.of_nat k) * f b. По компилятору: замкнуто (Closed under the global context). |
+| `f_two_pow` (89) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 127 | верно | Формулировка сверена с файлом (ShannonUniqueness.v:89): Lemma f_two_pow : forall f, additive f -> normalized f -> forall k, f (2 ^ k)%nat == inject_Z (Z.of_nat k). По компилятору: замкнуто (Closed under the global context). |
+| `uniqueness_dyadic` (98) | Theorem | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 127 | верно | Формулировка сверена с файлом (ShannonUniqueness.v:98): Theorem uniqueness_dyadic : forall f g, additive f -> normalized f -> additive g -> normalized g -> forall k, f (2 ^ k)%nat == g (2 ^ k)%nat. По компилятору: замкнуто (Closed under the global context). |
+| `shannon_measure_M1` (158) | Theorem | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 127 | верно | Формулировка сверена с файлом (ShannonUniqueness.v:158): Theorem shannon_measure_M1 : forall f, additive f -> normalized f -> (forall k, f (2 ^ k)%nat == inject_Z (Z.of_nat k)) /\ (forall g, additive g -> normalized g -> forall k, f (2 ^ k)%nat == g (2 ^ k)%nat) /\ (monotone f -> (3 # 2) < f 3%nat /\ f 3%nat < 2). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #555 — `src/IntegralApplications.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -6647,6 +6759,20 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | VIII.2 Метод Эйлера решение на сетке, стр. 285 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 211 | верно | упоминание файла; проверено существование |
 | `exp_limit` (368) | Definition | Closed under the global context | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 211 | верно | упоминание имени (Definition); проверено существование |
+
+---
+
+## #690 — `src/Probability.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `bayes_rule` (140) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 127 | верно | Формулировка сверена с файлом (Probability.v:140): Theorem bayes_rule : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), cond_prob H E HE_pos == (cond_prob E H HH_pos) * P H / P E. По компилятору: замкнуто (Closed under the global context). |
+| `base_rate_fallacy_detected` (207) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 129 | верно | Формулировка сверена с файлом (Probability.v:207): Theorem base_rate_fallacy_detected : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), ~ (P (conj_event H E) == 0) -> cond_prob H E HE_pos == cond_prob E H HH_pos -> P H == P E. По компилятору: замкнуто (Closed under the global context). |
+| `conjunction_fallacy_detected` (256) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 128 | верно | Формулировка сверена с файлом (Probability.v:256): Theorem conjunction_fallacy_detected : forall A B, P (conj_event A B) <= P A. По компилятору: замкнуто (Closed under the global context). |
+| `conjunction_fallacy_absurd` (267) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 128 | верно | Формулировка сверена с файлом (Probability.v:267): Theorem conjunction_fallacy_absurd : forall A B, P (conj_event A B) > P A -> False. По компилятору: замкнуто (Closed under the global context). |
+| `gamblers_fallacy_detected` (289) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 130 | верно | Формулировка сверена с файлом (Probability.v:289): Theorem gamblers_fallacy_detected : forall A B (HB : ~ (P B == 0)), independent A B -> cond_prob A B HB == P A. По компилятору: замкнуто (Closed under the global context). |
+| `gamblers_fallacy_absurd` (303) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 130 | верно | Формулировка сверена с файлом (Probability.v:303): Theorem gamblers_fallacy_absurd : forall A B (HB : ~ (P B == 0)), independent A B -> ~ (cond_prob A B HB == P A) -> False. По компилятору: замкнуто (Closed under the global context). |
+| `bayes_asymmetry` (320) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 129 | верно | Формулировка сверена с файлом (Probability.v:320): Theorem bayes_asymmetry : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), ~ (P (conj_event H E) == 0) -> ~ (P H == P E) -> ~ (cond_prob H E HE_pos == cond_prob E H HH_pos). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -10769,11 +10895,32 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1104 — `src/stdlib/ChapmanKolmogorov.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ChapmanKolmogorov` | модуль |  | XVII.4 Случайные процессы и марковские цепи, стр. 105 | верно | имя модуля; файл существует |
+| `ck_sum` (21) | Definition | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 105 | верно | упоминание имени (Definition); проверено существование |
+| `chapman_kolmogorov_synthesis` (118) | Theorem | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 105 | верно | Формулировка сверена с файлом (ChapmanKolmogorov.v:118): Theorem chapman_kolmogorov_synthesis : (* CK holds for golden at K1=2,K2=3 *) green golden 0%nat 0%nat 5 == ck_sum golden 0%nat 0%nat 2 3 /\ (* CK holds for golden at K1=3,K2=3 *) green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3 /\ (* CK holds for full at K1=2,K2=2 *) green full_mat2 0%na По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1106 — `src/stdlib/ChebyshevConnection.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VII.3 Тригонометрия и комплексный DFT где граница, стр. 264 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1909 — `src/stdlib/ChebyshevLLN.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `markov` (103) | Lemma | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 131 | верно | Формулировка сверена с файлом (ChebyshevLLN.v:103): Lemma markov : forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l. По компилятору: замкнуто (Closed under the global context). |
+| `chebyshev` (127) | Lemma | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 131 | верно | Формулировка сверена с файлом (ChebyshevLLN.v:127): Lemma chebyshev : forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqdev mu l). По компилятору: замкнуто (Closed under the global context). |
+| `cheb_bound` (154) | Definition | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 132 | верно | упоминание имени (Definition); проверено существование |
+| `chebyshev_lln_boundary` (172) | Theorem | Closed under the global context | XVII.3 Вероятность как операциональная теория, стр. 132 | верно | Формулировка сверена с файлом (ChebyshevLLN.v:172): Theorem chebyshev_lln_boundary : (forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l) /\ (forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqde По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -10813,6 +10960,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1910 — `src/stdlib/CombinatoricsExt.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `CombinatoricsExt` | модуль |  | XVII.1 Комбинаторика — процессный счёт, стр. 165, 166 | верно | имя модуля; файл существует |
+| `binomial_sym` (36) | Theorem | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 164 | верно | Формулировка сверена с файлом (CombinatoricsExt.v:36): Theorem binomial_sym : forall n k, k <= n -> binomial n k = binomial n (n - k). По компилятору: замкнуто (Closed under the global context). |
+| `row_sum_pow2` (81) | Theorem | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 164 | верно | Формулировка сверена с файлом (CombinatoricsExt.v:81): Theorem row_sum_pow2 : forall n, row_sum n = 2 ^ n. По компилятору: замкнуто (Closed under the global context). |
+| `catalan` (99) | Definition | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 166 | верно | упоминание имени (Definition); проверено существование |
+| `finite_pigeonhole_engine` (120) | Theorem | Closed under the global context | XVII.1 Комбинаторика — процессный счёт, стр. 165 | верно | Формулировка сверена с файлом (CombinatoricsExt.v:120): Theorem finite_pigeonhole_engine : forall (l : list nat) (n : nat), length l > n -> (forall x, In x l -> x < n) -> NoDup l -> False. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1137 — `src/stdlib/ComplexOscillator.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -10839,11 +10998,29 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1146 — `src/stdlib/compression/VerifiedHuffman.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `VerifiedHuffman` | модуль |  | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 120 | верно | имя модуля; файл существует |
+| `tree_4_optimal` (78) | Definition | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 120 | верно | упоминание имени (Definition); проверено существование |
+| `huffman_synthesis` (130) | Theorem | Closed under the global context | XVII.6 Колмогоровская сложность и алгоритмическая информация, стр. 120 | верно | Формулировка сверена с файлом (VerifiedHuffman.v:130): Theorem huffman_synthesis : (* Kraft inequality: sum ≤ 1 *) kraft_sum tree_2 == 1 /\ kraft_sum tree_4_optimal == 1 /\ (* Code lengths for optimal tree *) find_depth tree_4_optimal 0 = Some 1%nat /\ find_depth tree_4_optimal 3 = Some 3%nat /\ (* Average code length *) avg_length_4 == 7 # 4. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1147 — `src/stdlib/compression/VerifiedQuantization.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 225 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1148 — `src/stdlib/ConditionalProbability.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ConditionalProbability` | модуль |  | XVII.3 Вероятность как операциональная теория, стр. 127 | верно | имя модуля; файл существует |
 
 ---
 
@@ -10977,6 +11154,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1189 — `src/stdlib/DyadicBits.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `DyadicBits` | модуль |  | XVII.5 Энтропия Шеннона, стр. 128 | верно | имя модуля; файл существует |
+| `log2_3_irrational` (79) | Corollary | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 128 | верно | Формулировка сверена с файлом (DyadicBits.v:79): Corollary log2_3_irrational : ~ (exists a b : nat, 1 <= b /\ 2 ^ a = 3 ^ b). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1190 — `src/stdlib/DynamicalZeta.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -11031,6 +11217,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1239 — `src/stdlib/foundations/MajorizationSchur.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `apply_T` (13) | Definition | Closed under the global context | XVII.4 Случайные процессы и марковские цепи, стр. 107, 108 | верно | упоминание имени (Definition); проверено существование |
+
+---
+
 ## #1245 — `src/stdlib/Functor.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -11076,6 +11270,30 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1269 — `src/stdlib/Graph.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `Graph` (27) | Record | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 112 | верно | упоминание имени (Record); проверено существование |
+| `has_node` (40) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 112 | верно | упоминание имени (Definition); проверено существование |
+| `has_edge` (43) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 112 | верно | упоминание имени (Definition); проверено существование |
+| `neighbors` (46) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 112 | верно | упоминание имени (Definition); проверено существование |
+| `out_degree` (49) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 112 | верно | упоминание имени (Definition); проверено существование |
+| `is_reachable` (83) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 113 | верно | упоминание имени (Definition); проверено существование |
+
+---
+
+## #1281 — `src/stdlib/GraphLaplacian.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `path_adj` (21) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 114 | верно | упоминание имени (Definition); проверено существование |
+| `path_degree` (25) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 114 | верно | упоминание имени (Definition); проверено существование |
+| `graph_laplacian` (31) | Definition | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 114 | верно | упоминание имени (Definition); проверено существование |
+| `laplacian_mass_gap_connection` (111) | Theorem | Closed under the global context | XVII.2 Теория графов — связность, циклы, кривизна, стр. 116 | верно | Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\ graph_laplacian 3 1 1 == 2 /\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1293 — `src/stdlib/GroupTheory.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -11094,6 +11312,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1321 — `src/stdlib/heisenberg/InformationUncertainty.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `cost_per_bit_16` (43) | Definition | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 128 | верно | упоминание имени (Definition); проверено существование |
+| `first_bit_most_expensive` (82) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 128 | верно | Формулировка сверена с файлом (InformationUncertainty.v:82): Lemma first_bit_most_expensive : block_uncertainty_16 8 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 8. По компилятору: замкнуто (Closed under the global context). |
+| `full_resolution_highest_total` (113) | Lemma | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 128 | верно | Формулировка сверена с файлом (InformationUncertainty.v:113): Lemma full_resolution_highest_total : block_uncertainty_16 1 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 1. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #1338 — `src/stdlib/HurwitzTower.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -11108,6 +11336,24 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `eight_square` (77) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 30 | верно | Тождества мультипликативности суммы n квадратов над ℚ: one_square (:58), two_square (:62), four_square (:68), eight_square (:77); замкнутость единичных — unit_octonion_closed (:98). Что других размерностей нет (теорема Гурвица), в файле не доказывается. Корни из единицы отдельными объявлениями не представлены (в CliffordField.v — gi_sq: i² = −1). Closed under the global context. |
 | `unit_octonion_closed` (98) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 181 | верно | Theorem unit_octonion_closed (:98): суммы восьми квадратов a и b равны 1 -> сумма квадратов восьми форм равна 1; выведено из eight_square. Closed under the global context. |
 | `unit_octonion_closed` (98) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 181 | верно | Точно (:98). Closed under the global context. |
+
+---
+
+## #1365 — `src/stdlib/InformationTheory.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `InformationTheory` | модуль |  | XVII.5 Энтропия Шеннона, стр. 126 | верно | имя модуля; файл существует |
+| `info_content` (53) | Definition | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 125 | верно | упоминание имени (Definition); проверено существование |
+| `mutual_info` (70) | Definition | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | упоминание имени (Definition); проверено существование |
+| `kl_divergence` (73) | Fixpoint | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | упоминание имени (Fixpoint); проверено существование |
+| `cross_entropy` (80) | Fixpoint | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | упоминание имени (Fixpoint); проверено существование |
+| `mutual_info_symmetric` (131) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | Формулировка сверена с файлом (InformationTheory.v:131): Lemma mutual_info_symmetric : forall h_x h_y h_joint, mutual_info h_x h_y h_joint == mutual_info h_y h_x h_joint. По компилятору: замкнуто (Closed under the global context). |
+| `info_content_certain` (146) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 125 | верно | Формулировка сверена с файлом (InformationTheory.v:146): Lemma info_content_certain : info_content 1 == 0. По компилятору: замкнуто (Closed under the global context). |
+| `kl_divergence_self_zero` (163) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | Формулировка сверена с файлом (InformationTheory.v:163): Lemma kl_divergence_self_zero : forall l, kl_divergence l l == 0. По компилятору: замкнуто (Closed under the global context). |
+| `cross_entropy_self_eq_entropy` (172) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | Формулировка сверена с файлом (InformationTheory.v:172): Lemma cross_entropy_self_eq_entropy : forall l, cross_entropy l l == entropy_sum l. По компилятору: замкнуто (Closed under the global context). |
+| `chain_rule_entropy` (226) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | Формулировка сверена с файлом (InformationTheory.v:226): Lemma chain_rule_entropy : forall h_x h_y_given_x h_joint, h_joint == h_x + h_y_given_x -> cond_entropy h_joint h_x == h_y_given_x. По компилятору: замкнуто (Closed under the global context). |
+| `mutual_info_via_cond` (236) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 126 | верно | Формулировка сверена с файлом (InformationTheory.v:236): Lemma mutual_info_via_cond : forall h_x h_y h_joint, mutual_info h_x h_y h_joint == h_y - cond_entropy h_joint h_x. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -11307,6 +11553,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1466 — `src/stdlib/PiRandomWalk.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `PiRandomWalk` | модуль |  | XVII.4 Случайные процессы и марковские цепи, стр. 109 | верно | имя модуля; файл существует |
+
+---
+
 ## #1467 — `src/stdlib/PiSynthesis.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -11446,6 +11700,22 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XV.4 Один дискриминант редукционный атлас и разрешимая сторона, стр. 169 | верно | упоминание файла; проверено существование |
+
+---
+
+## #1592 — `src/stdlib/RandomWalkCycle.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `RandomWalkCycle` | модуль |  | XVII.4 Случайные процессы и марковские цепи, стр. 109 | верно | имя модуля; файл существует |
+
+---
+
+## #1593 — `src/stdlib/RandomWalkLine.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `RandomWalkLine` | модуль |  | XVII.4 Случайные процессы и марковские цепи, стр. 109 | верно | имя модуля; файл существует |
 
 ---
 
@@ -11591,6 +11861,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `Q_field` (314) | Definition | Closed under the global context | III.2 Рациональные числа, стр. 595 | верно | Глава теорему не называет. Q_field : Field (RingField.v:314) — экземпляр записи Field проекта для Q с равенством Qeq: обратный — Qinv, закон x * / x == 1 при ~ x == 0 (Q_field_inv_r, из библиотечной Qmult_inv_r). Closed under the global context. |
 | `Q_field` (314) | Definition | Closed under the global context | III.2 Рациональные числа, стр. 845 | верно | В проекте законы поля для Q собраны записью Q_field : Field (stdlib/RingField.v:314); Closed under the global context. |
 | `Q_field` (314) | Definition | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 236 | верно | Q_field (RingField.v:314) := mkField Q_ring Qinv Q_field_inv_compat Q_field_inv_r. Closed under the global context. |
+
+---
+
+## #1912 — `src/stdlib/ShannonSynthesis.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| `ShannonSynthesis` | модуль |  | XVII.5 Энтропия Шеннона, стр. 128 | верно | имя модуля; файл существует |
+| `S2_peaks_34` (55) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 128 | верно | Формулировка сверена с файлом (ShannonSynthesis.v:55): Lemma S2_peaks_34 : S2 (3#4) < S2 (1#2). По компилятору: замкнуто (Closed under the global context). |
+| `S2_peaks_13` (58) | Lemma | Closed under the global context | XVII.5 Энтропия Шеннона, стр. 128 | верно | Формулировка сверена с файлом (ShannonSynthesis.v:58): Lemma S2_peaks_13 : S2 (1#3) < S2 (1#2). По компилятору: замкнуто (Closed under the global context). |
 
 ---
 

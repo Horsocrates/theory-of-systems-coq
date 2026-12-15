@@ -1,0 +1,75 @@
+{
+ "batch": "audit-part-17",
+ "chapter": "17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 35,
+   "theorem": null,
+   "claim": "*завершается*, потому что граф конечен, и глубину поиска ограничивает само",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П6. 15.12.2026, первая вычитка: остановка поиска доказана, а верность ответа — нет: что «да» равносильно существованию пути, в хранилище не стояло."
+  },
+  {
+   "line": 43,
+   "theorem": null,
+   "claim": "сторона предела-роли: поиск может не завершиться, и «достижимо ли» становится",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П6. 15.12.2026, первая вычитка: цена достижимости в бесконечном графе не измерена."
+  },
+  {
+   "line": 54,
+   "theorem": null,
+   "claim": "Спектр лапласиана — мост от структуры к числу: его собственные значения (в общем",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П7. 15.12.2026, первая вычитка: graph_laplacian есть лапласиан одного графа — пути из трёх вершин; о связности по нулю, неотрицательности и λ₂ в хранилище ничего не было."
+  },
+  {
+   "line": 112,
+   "theorem": "mkGraph",
+   "external": true,
+   "claim": "[^1]: `Graph` как пара списков `mkGraph`; `has_node`, `has_edge` (булевы, разрешимы), `neighbors`, `out_degree`, `well_formed`. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "assumptions": "не применимо",
+   "note": "Конструктор записи Graph из src/stdlib/Graph.v."
+  },
+  {
+   "line": 115,
+   "theorem": null,
+   "claim": "[^4]: Спектральная энтропия графа и графовый пропагатор формализованы отдельными кластерами (`graph/SpectralEntropy`, `graph/GraphPropagator`); машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: spectral_ratio и chain_paths — таблицы заданных чисел для нескольких графов, а не вычисление по графу."
+  },
+  {
+   "line": 116,
+   "theorem": "laplacian_mass_gap_connection",
+   "file": "src/stdlib/GraphLaplacian.v",
+   "claim": "[^5]: `laplacian_mass_gap_connection`: спектральная щель лапласиана как дискретный аналог массовой щели. Машинно пров",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\\ graph_laplacian 3 1 1 == 2 /\\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 116,
+   "theorem": null,
+   "claim": "[^5]: `laplacian_mass_gap_connection`: спектральная щель лапласиана как дискретный аналог массовой щели. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: теорема говорит об элементах матрицы 3×3; собственных значений и щели в ней нет."
+  },
+  {
+   "line": 117,
+   "theorem": null,
+   "claim": "[^6]: Граф-зоопарк и графово-физический синтез (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, модель Андерсона) собирают эти мосты; машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: кривизна из заглавия главы на странице не подкреплена файлом (он есть: physics/GraphCurvature)."
+  }
+ ]
+}

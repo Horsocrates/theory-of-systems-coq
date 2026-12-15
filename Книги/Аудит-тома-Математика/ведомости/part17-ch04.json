@@ -1,0 +1,57 @@
+{
+ "batch": "audit-part-17",
+ "chapter": "17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 25,
+   "theorem": null,
+   "claim": "матрица за $m+n$ шагов есть произведение матриц за $m$ и за $n$ шагов[^1]. Это правило —",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: доказано на нескольких матрицах 2×2, а сказано обо всех."
+  },
+  {
+   "line": 38,
+   "theorem": null,
+   "claim": "мажоризации (его мажорируют все)[^3]. Мажоризация — это *структурный порядок* на",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: мажоризация проверена на выбранных распределениях двух состояний."
+  },
+  {
+   "line": 47,
+   "theorem": null,
+   "claim": "(квадратичная, Падэ-форма; собственно энтропия Шеннона — в Главе 5) *не убывает*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: S₂ не квадратична: это −Σ p·L(p), где L — дробь Падэ вместо логарифма."
+  },
+  {
+   "line": 61,
+   "theorem": null,
+   "claim": "отдельный вопрос), а **модельный** второй закон для класса перемешивающих /",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: рост меры перемешанности подтверждён в выбранных точках; общий случай двух состояний уже доказан в DoublyStochasticForkBridge и страницей не назван, любое число состояний не доказано."
+  },
+  {
+   "line": 71,
+   "theorem": null,
+   "claim": "форме — сторона предела-роли, к которой процесс лишь приближается.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: равновесное распределение цепи с рациональными переходами рационально, то есть Element; предел-роль — только приближение к нему."
+  },
+  {
+   "line": 105,
+   "theorem": "chapman_kolmogorov_synthesis",
+   "file": "src/stdlib/ChapmanKolmogorov.v",
+   "claim": "[^1]: `chapman_kolmogorov_synthesis` (в `ChapmanKolmogorov`) с `ck_sum` — композиция переходов; проверено на конкретн",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ChapmanKolmogorov.v:118): Theorem chapman_kolmogorov_synthesis : (* CK holds for golden at K1=2,K2=3 *) green golden 0%nat 0%nat 5 == ck_sum golden 0%nat 0%nat 2 3 /\\ (* CK holds for golden at K1=3,K2=3 *) green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3 /\\ (* CK holds for full at K1=2,K2=2 *) green full_mat2 0%na По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

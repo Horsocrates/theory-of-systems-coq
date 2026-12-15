@@ -1,0 +1,146 @@
+{
+ "batch": "audit-part-17",
+ "chapter": "17 Дискретная математика, вероятность, информация/03 Вероятность как операциональная теория.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 33,
+   "theorem": null,
+   "claim": "а нормировка — условие на конечную сумму. Всё разрешимо перечислением списка — Element-сторона.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: правила вероятности в Probability.v приняты условиями раздела; вывода из весов списка нет."
+  },
+  {
+   "line": 68,
+   "theorem": null,
+   "claim": "не маловероятный, а P1-несовместный результат — несовместимый с первичным правилом события.*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: P1 — запрет самовключения; событие с неверным числом ему не противоречит. Верно: таких чисел не даёт никакое распределение."
+  },
+  {
+   "line": 84,
+   "theorem": null,
+   "claim": "Слабый закон больших чисел — иное: он утверждает *сходимость по вероятности*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: сам закон не доказан, а отнесён к пределу-роли; он говорит о конечных рядах и доказывается с вычислимой ступенью. Предел-роль — завершённая последовательность (усиленный закон)."
+  },
+  {
+   "line": 127,
+   "theorem": "bayes_rule",
+   "file": "src/Probability.v",
+   "claim": "[^1]: `bayes_rule`: $P(H\\mid E) P(E) = P(E\\mid H) P(H)$ над ℚ, конструктивно; условная вероятность — отдельный класте",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Probability.v:140): Theorem bayes_rule : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), cond_prob H E HE_pos == (cond_prob E H HH_pos) * P H / P E. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "conjunction_fallacy_detected",
+   "file": "src/Probability.v",
+   "claim": "[^2]: `conjunction_fallacy_detected`: $P(A\\wedge B)\\le P(A)$; `conjunction_fallacy_absurd`: предположение $P(A\\wedge",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Probability.v:256): Theorem conjunction_fallacy_detected : forall A B, P (conj_event A B) <= P A. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "conjunction_fallacy_absurd",
+   "file": "src/Probability.v",
+   "claim": "[^2]: `conjunction_fallacy_detected`: $P(A\\wedge B)\\le P(A)$; `conjunction_fallacy_absurd`: предположение $P(A\\wedge B)>P(A)$ ведёт к противоречию. Машинно проверено, 0 акси",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Probability.v:267): Theorem conjunction_fallacy_absurd : forall A B, P (conj_event A B) > P A -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": null,
+   "claim": "[^2]: `conjunction_fallacy_detected`: $P(A\\wedge B)\\le P(A)$; `conjunction_fallacy_absurd`: предположение $P(A\\wedge B)>P(A)$ ведёт к противоречию. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: conjunction_fallacy_detected повторяет условие раздела P(A∧B)≤P(A); теоремы за словом «теорема» не стояло."
+  },
+  {
+   "line": 129,
+   "theorem": "base_rate_fallacy_detected",
+   "file": "src/Probability.v",
+   "claim": "[^3]: `base_rate_fallacy_detected` и `bayes_asymmetry`: при $P(H),P(E),P(H\\wedge E)\\neq 0$ из $P(H\\mid E)=P(E\\mid H)$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Probability.v:207): Theorem base_rate_fallacy_detected : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), ~ (P (conj_event H E) == 0) -> cond_prob H E HE_pos == cond_prob E H HH_pos -> P H == P E. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "bayes_asymmetry",
+   "file": "src/Probability.v",
+   "claim": "[^3]: `base_rate_fallacy_detected` и `bayes_asymmetry`: при $P(H),P(E),P(H\\wedge E)\\neq 0$ из $P(H\\mid E)=P(E\\mid H)$ следует $P(H)=P(E)$; асимметри",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Probability.v:320): Theorem bayes_asymmetry : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), ~ (P (conj_event H E) == 0) -> ~ (P H == P E) -> ~ (cond_prob H E HE_pos == cond_prob E H HH_pos). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "gamblers_fallacy_detected",
+   "file": "src/Probability.v",
+   "claim": "[^4]: `gamblers_fallacy_detected`/`gamblers_fallacy_absurd`: если испытания заданы независимыми, прошлые исходы не ме",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Probability.v:289): Theorem gamblers_fallacy_detected : forall A B (HB : ~ (P B == 0)), independent A B -> cond_prob A B HB == P A. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "gamblers_fallacy_absurd",
+   "file": "src/Probability.v",
+   "claim": "[^4]: `gamblers_fallacy_detected`/`gamblers_fallacy_absurd`: если испытания заданы независимыми, прошлые исходы не меняют вероятность следующего;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Probability.v:303): Theorem gamblers_fallacy_absurd : forall A B (HB : ~ (P B == 0)), independent A B -> ~ (cond_prob A B HB == P A) -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": null,
+   "claim": "[^4]: `gamblers_fallacy_detected`/`gamblers_fallacy_absurd`: если испытания заданы независимыми, прошлые исходы не меняют вероятность следующего; противное — абсурд. 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: независимость испытаний — предпосылка; ряд испытаний не построен."
+  },
+  {
+   "line": 131,
+   "theorem": "markov",
+   "file": "src/stdlib/ChebyshevLLN.v",
+   "claim": "[^5]: `markov` ($P(X\\ge a)\\le \\mathbb{E}[X]/a$ для $X\\ge 0$) и `chebyshev` (через дисперсию), над ℚ на конечном распр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:103): Lemma markov : forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "chebyshev",
+   "file": "src/stdlib/ChebyshevLLN.v",
+   "claim": "[^5]: `markov` ($P(X\\ge a)\\le \\mathbb{E}[X]/a$ для $X\\ge 0$) и `chebyshev` (через дисперсию), над ℚ на конечном распределении (`dist` $=$ список пар значение-вес). Машинно пр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:127): Lemma chebyshev : forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqdev mu l). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "chebyshev_lln_boundary",
+   "file": "src/stdlib/ChebyshevLLN.v",
+   "claim": "[^6]: `chebyshev_lln_boundary` формализует *разрез*: чебышёвская граница при фиксированном $n$ — Element (разрешимо),",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:172): Theorem chebyshev_lln_boundary : (forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l) /\\ (forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqde По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": null,
+   "claim": "[^6]: `chebyshev_lln_boundary` формализует *разрез*: чебышёвская граница при фиксированном $n$ — Element (разрешимо), а утверждение о пределе $n\\to\\infty$ — предел-роль; `cheb_bound` — явная убывающая оценка по $n$. Это не полная формализация ЗБЧ как аналитической теоремы. Машинно проверено, 0 аксио",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: в теореме три неравенства (Марков, Чебышёв, неотрицательность остатка); о пределе и о разрезе в ней ничего нет."
+  }
+ ]
+}

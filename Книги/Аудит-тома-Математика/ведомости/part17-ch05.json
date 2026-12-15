@@ -1,0 +1,201 @@
+{
+ "batch": "audit-part-17",
+ "chapter": "17 Дискретная математика, вероятность, информация/05 Энтропия Шеннона.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 13,
+   "theorem": null,
+   "claim": "объединения и нормировкой $H(2)=1$, *на диадическом/мультипликативном",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: единственность доказана на степенях двойки; на всех рациональных распределениях она доказуема без непрерывности."
+  },
+  {
+   "line": 47,
+   "theorem": null,
+   "claim": "энтропии) и предельные свойства потребовали бы дополнительных свойств логарифма",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: неравенство Гиббса и следствия доказываются в целых числах, без свойств логарифма."
+  },
+  {
+   "line": 53,
+   "theorem": null,
+   "claim": "мультипликативной решётке эта мера *единственна* среди удовлетворяющих",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: то же: вне степеней двойки двух правил мало, f(3) остаётся свободным."
+  },
+  {
+   "line": 69,
+   "theorem": null,
+   "claim": "*зажимает* недиадические значения в сужающийся интервал, пиннящий их к",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: посылки зажима (аддитивность, нормировка и рост у f : nat → Q) не выполняет ни одна функция: mono_traps_three и mono_narrows_three говорят ни о чём. Верно о процессе."
+  },
+  {
+   "line": 123,
+   "theorem": "entropy_count_is_definitional",
+   "file": "src/foundation/EntropyCountDefinitional.v",
+   "claim": "[^1]: `entropy_count_is_definitional` (в `EntropyCountDefinitional`): `config_count` $n = 2^n$, `entropy_bits` $n = n",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (EntropyCountDefinitional.v:100): Theorem entropy_count_is_definitional : (forall n, 2 ^ (entropy_bits n) = config_count n) /\\ (forall n, config_count n = 2 ^ n) /\\ (forall n m, entropy_bits (n + m) = entropy_bits n + entropy_bits m) /\\ (forall n m, config_count (n + m) = config_count n * config_count m). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "W_multiplicative",
+   "file": "src/foundation/EntropyCountDefinitional.v",
+   "claim": "[^2]: `W_multiplicative` и `entropy_additive`: число конфигураций мультипликативно, энтропия аддитивна по независимом",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (EntropyCountDefinitional.v:84): Theorem W_multiplicative : forall n m, config_count (n + m) = config_count n * config_count m. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "entropy_additive",
+   "file": "src/foundation/EntropyCountDefinitional.v",
+   "claim": "[^2]: `W_multiplicative` и `entropy_additive`: число конфигураций мультипликативно, энтропия аддитивна по независимому объединению. Машинн",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (EntropyCountDefinitional.v:79): Theorem entropy_additive : forall n m, entropy_bits (n + m) = entropy_bits n + entropy_bits m. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "info_content_certain",
+   "file": "src/stdlib/InformationTheory.v",
+   "claim": "[^3]: `info_content` $p=-\\log p$ (определено при $p>0$); `info_content_certain`: $-\\log 1 = 0$. Нулевая вероятность — граничный, исключаемый случай (содержание неограни",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InformationTheory.v:146): Lemma info_content_certain : info_content 1 == 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "mutual_info_symmetric",
+   "file": "src/stdlib/InformationTheory.v",
+   "claim": "[^4]: `mutual_info` ($=H_x+H_y-H_{xy}$, `mutual_info_symmetric`), `kl_divergence` (`kl_divergence_self_zero` — именно *само*-нуль $D_{KL}(p\\|p)=0$), `c",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InformationTheory.v:131): Lemma mutual_info_symmetric : forall h_x h_y h_joint, mutual_info h_x h_y h_joint == mutual_info h_y h_x h_joint. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "kl_divergence_self_zero",
+   "file": "src/stdlib/InformationTheory.v",
+   "claim": "[^4]: `mutual_info` ($=H_x+H_y-H_{xy}$, `mutual_info_symmetric`), `kl_divergence` (`kl_divergence_self_zero` — именно *само*-нуль $D_{KL}(p\\|p)=0$), `cross_entropy` (`cross_entropy_self_eq_entro",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InformationTheory.v:163): Lemma kl_divergence_self_zero : forall l, kl_divergence l l == 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "cross_entropy_self_eq_entropy",
+   "file": "src/stdlib/InformationTheory.v",
+   "claim": "nce` (`kl_divergence_self_zero` — именно *само*-нуль $D_{KL}(p\\|p)=0$), `cross_entropy` (`cross_entropy_self_eq_entropy`), `chain_rule_entropy`, `mutual_info_via_cond` (в `InformationTheory`). Машинно",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InformationTheory.v:172): Lemma cross_entropy_self_eq_entropy : forall l, cross_entropy l l == entropy_sum l. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "chain_rule_entropy",
+   "file": "src/stdlib/InformationTheory.v",
+   "claim": "именно *само*-нуль $D_{KL}(p\\|p)=0$), `cross_entropy` (`cross_entropy_self_eq_entropy`), `chain_rule_entropy`, `mutual_info_via_cond` (в `InformationTheory`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InformationTheory.v:226): Lemma chain_rule_entropy : forall h_x h_y_given_x h_joint, h_joint == h_x + h_y_given_x -> cond_entropy h_joint h_x == h_y_given_x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "mutual_info_via_cond",
+   "file": "src/stdlib/InformationTheory.v",
+   "claim": "{KL}(p\\|p)=0$), `cross_entropy` (`cross_entropy_self_eq_entropy`), `chain_rule_entropy`, `mutual_info_via_cond` (в `InformationTheory`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InformationTheory.v:236): Lemma mutual_info_via_cond : forall h_x h_y h_joint, mutual_info h_x h_y h_joint == h_y - cond_entropy h_joint h_x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "f_two_pow",
+   "file": "src/information/ShannonUniqueness.v",
+   "claim": "[^5]: `f_two_pow` ($f(2^k)=k$), `f_pow_self` ($f(b^k)=k f(b)$), `uniqueness_dyadic` (любые две аддитивно-нормированны",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ShannonUniqueness.v:89): Lemma f_two_pow : forall f, additive f -> normalized f -> forall k, f (2 ^ k)%nat == inject_Z (Z.of_nat k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "f_pow_self",
+   "file": "src/information/ShannonUniqueness.v",
+   "claim": "[^5]: `f_two_pow` ($f(2^k)=k$), `f_pow_self` ($f(b^k)=k f(b)$), `uniqueness_dyadic` (любые две аддитивно-нормированные меры совпадают на $2^k$)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ShannonUniqueness.v:77): Lemma f_pow_self : forall f, additive f -> forall b k, (0 < b)%nat -> f (b ^ k)%nat == inject_Z (Z.of_nat k) * f b. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "uniqueness_dyadic",
+   "file": "src/information/ShannonUniqueness.v",
+   "claim": "[^5]: `f_two_pow` ($f(2^k)=k$), `f_pow_self` ($f(b^k)=k f(b)$), `uniqueness_dyadic` (любые две аддитивно-нормированные меры совпадают на $2^k$), свод `shannon_measure_M1` (в `",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ShannonUniqueness.v:98): Theorem uniqueness_dyadic : forall f g, additive f -> normalized f -> additive g -> normalized g -> forall k, f (2 ^ k)%nat == g (2 ^ k)%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "shannon_measure_M1",
+   "file": "src/information/ShannonUniqueness.v",
+   "claim": "), `uniqueness_dyadic` (любые две аддитивно-нормированные меры совпадают на $2^k$), свод `shannon_measure_M1` (в `ShannonUniqueness`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ShannonUniqueness.v:158): Theorem shannon_measure_M1 : forall f, additive f -> normalized f -> (forall k, f (2 ^ k)%nat == inject_Z (Z.of_nat k)) /\\ (forall g, additive g -> normalized g -> forall k, f (2 ^ k)%nat == g (2 ^ k)%nat) /\\ (monotone f -> (3 # 2) < f 3%nat /\\ f 3%nat < 2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "log2_3_irrational",
+   "file": "src/stdlib/DyadicBits.v",
+   "claim": "$k$ бит), тритовое ($\\log_2 3$) есть role-limit (иррационально); опора на `DyadicBits` (`log2_3_irrational`). Что до пика бинарной энтропии на $\\tfrac12$: машинно закрыта *рациональная Падэ-суррогатн",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DyadicBits.v:79): Corollary log2_3_irrational : ~ (exists a b : nat, 1 <= b /\\ 2 ^ a = 3 ^ b). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "S2_peaks_34",
+   "file": "src/stdlib/ShannonSynthesis.v",
+   "claim": "рной энтропии на $\\tfrac12$: машинно закрыта *рациональная Падэ-суррогатная* мера $S_2$ (`S2_peaks_34`, `S2_peaks_13`: в точках $\\tfrac34$ и $\\tfrac13$ строго ниже, чем $S_2(\\tfrac12)=\\tfrac23$) — про",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ShannonSynthesis.v:55): Lemma S2_peaks_34 : S2 (3#4) < S2 (1#2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "S2_peaks_13",
+   "file": "src/stdlib/ShannonSynthesis.v",
+   "claim": "а $\\tfrac12$: машинно закрыта *рациональная Падэ-суррогатная* мера $S_2$ (`S2_peaks_34`, `S2_peaks_13`: в точках $\\tfrac34$ и $\\tfrac13$ строго ниже, чем $S_2(\\tfrac12)=\\tfrac23$) — проверка в выбороч",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ShannonSynthesis.v:58): Lemma S2_peaks_13 : S2 (1#3) < S2 (1#2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": null,
+   "claim": "[^6]: `ShannonSynthesis`: диадическое ($2^k$) есть Element (точная длина $k$ бит), тритовое ($\\log_2 3$) есть role-limit (иррационально); опора на `DyadicBits` (`log2_3_irrational`). Что до пика бинарной энтропии на $\\tfrac12$: машинно закрыта *рациональная Падэ-суррогатная* мера $S_2$ (`S2_peaks_34",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: максимум S₂ на всём отрезке доказан (ChannelCapacity.binary_entropy_max), а страница говорит «в выборочных точках»."
+  },
+  {
+   "line": 129,
+   "theorem": "landauer_connection_synthesis",
+   "file": "src/information/LandauerConnection.v",
+   "claim": "{landauer\\_cost} T b=T\\cdot b$ (цена $\\propto T$, $\\propto$ числу битов, ноль при $T=0$; `landauer_connection_synthesis`); множитель $k\\ln 2$ поглощён в натуральные единицы. Это структурный/символичес",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LandauerConnection.v:90): Theorem landauer_connection_synthesis : (* Erasure costs energy *) 0 < landauer_cost (1#2) 1 /\\ (* Cost proportional to T *) landauer_cost 2 1 == 2 * landauer_cost 1 1 /\\ (* Zero T → zero cost *) landauer_cost 0 1 == 0 /\\ (* More entropy reduction → more cost *) erasure_energy 1 (1#2) 0 < erasure_en По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

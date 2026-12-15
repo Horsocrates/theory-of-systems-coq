@@ -1,0 +1,155 @@
+{
+ "batch": "audit-part-17",
+ "chapter": "17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 12,
+   "theorem": null,
+   "claim": "P4-онтологию почти без зазора. Это самая 0-аксиомная часть тома.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: превосходная степень не проверена: без аксиом стоят и другие Части; сказать можно, что доказанное здесь доказано без аксиом."
+  },
+  {
+   "line": 61,
+   "theorem": null,
+   "claim": "китайской теореме об остатках: один конечный комбинаторный принцип, проявляющийся",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: теорема finite_pigeonhole_engine опровергает разложение без повторений, а совпадения не находит; накачка автоматов и китайская теорема доказаны каждая своим рассуждением, а не ею."
+  },
+  {
+   "line": 87,
+   "theorem": null,
+   "claim": "которое отвечает *формальному* производящему уравнению $C(x) = 1 + x C(x)^2$",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П3. 15.12.2026, первая вычитка: производящее уравнение в рядах в хранилище не стояло."
+  },
+  {
+   "line": 116,
+   "theorem": null,
+   "claim": "доказывается через лемму Кёнига / компактность — сторона предела-роли[^9]. Формально здесь *не* доказывается сама бесконечная",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П4. 15.12.2026, первая вычитка: цена бесконечной теоремы Рамсея не измерена; ramsey_boundary строит одноцветное множество из данного свидетеля и о лемме Кёнига не говорит. Конечная теорема доказана только для R(3,3)."
+  },
+  {
+   "line": 163,
+   "theorem": null,
+   "claim": "[^1]: Факториал, биномиальные коэффициенты и тождество Паскаля формализованы как вычислимые функции с доказанными рекуррентными свойствами; машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: сноска говорит «машинно проверено», а имени и файла не называет."
+  },
+  {
+   "line": 164,
+   "theorem": "row_sum_pow2",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^2]: `row_sum_pow2`: сумма $n$-й строки треугольника Паскаля равна $2^n$; `binomial_sym`: $\\binom{n}{k}=\\binom{n}{n-",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:81): Theorem row_sum_pow2 : forall n, row_sum n = 2 ^ n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 164,
+   "theorem": "binomial_sym",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^2]: `row_sum_pow2`: сумма $n$-й строки треугольника Паскаля равна $2^n$; `binomial_sym`: $\\binom{n}{k}=\\binom{n}{n-k}$. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:36): Theorem binomial_sym : forall n k, k <= n -> binomial n k = binomial n (n - k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 165,
+   "theorem": "finite_pigeonhole_engine",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^3]: `finite_pigeonhole_engine` (в `CombinatoricsExt`); тот же конечный двигатель, что лемма о накачке регулярных яз",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:120): Theorem finite_pigeonhole_engine : forall (l : list nat) (n : nat), length l > n -> (forall x, In x l -> x < n) -> NoDup l -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 167,
+   "theorem": null,
+   "claim": "[^5]: Рекуррентность $C_{n+1}=\\sum C_i C_{n-i}$ доказана через биекцию «первого возврата» на решётчатых путях; отражение Андре даёт независимую кросс-верификацию замкнутой формы. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: то же: имени и файла нет."
+  },
+  {
+   "line": 168,
+   "theorem": null,
+   "claim": "[^6]: $M_n=\\sum_k \\binom{n}{2k}C_k$ получено F-экстракцией с биномиальным преобразованием и коллапсом нечётных членов; машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: то же: имени и файла нет."
+  },
+  {
+   "line": 169,
+   "theorem": "enum_forces_triangle",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "[^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_compute",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:98): Lemma enum_forces_triangle : forallb mono15 (all_vectors 15) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 169,
+   "theorem": "R33_upper",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник. Чистая Element-операция: разрешимо конечным перебором, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:103): Theorem R33_upper : forall c : nat -> nat -> bool, mono15 (edges6 c) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 169,
+   "theorem": "vm_compute",
+   "external": true,
+   "claim": "[^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник. Чистая Element-операция: р",
+   "page_price": "",
+   "verdict": "ok",
+   "assumptions": "не применимо",
+   "note": "Слово языка Rocq (способ вычисления), а не имя теоремы."
+  },
+  {
+   "line": 170,
+   "theorem": "R33_lower",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "[^8]: `R33_lower`: `hasmono5 c5 = false` — явная раскраска $c_5$ пятиугольника без одноцветного треугольника. Вместе",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:127): Theorem R33_lower : hasmono5 c5 = false. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 170,
+   "theorem": "ramsey_3_3",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "раскраска $c_5$ пятиугольника без одноцветного треугольника. Вместе с верхней границей: `ramsey_3_3` ($R(3,3)=6$) и `ramsey_decidable`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:131): Theorem ramsey_3_3 : (forall c, mono15 (edges6 c) = true) /\\ (exists c, hasmono5 c = false). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 170,
+   "theorem": "ramsey_decidable",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "ка без одноцветного треугольника. Вместе с верхней границей: `ramsey_3_3` ($R(3,3)=6$) и `ramsey_decidable`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:136): Corollary ramsey_decidable : forall c, { mono15 (edges6 c) = true } + { mono15 (edges6 c) = false }. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 171,
+   "theorem": "ramsey_boundary",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "[^9]: `ramsey_boundary` фиксирует разрез: конечный Рамсей разрешим перечислением (Element), бесконечный — предел-роль",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:248): Theorem ramsey_boundary : (* finite: a decided number, 0 axioms *) ((forall c, mono15 (edges6 c) = true) /\\ (exists c, hasmono5 c = false)) /\\ (* infinite, decidable side: a deterministic monochromatic set via vein B, 0 axioms *) (forall (c : nat -> nat -> bool) (pivot : nat -> nat) (actcolor : nat  По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

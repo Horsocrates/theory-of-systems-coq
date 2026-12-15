@@ -1,0 +1,106 @@
+@@FILE src/information/ShannonUniqueness.v
+@@OLD
+   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   Author: Horsocrates | Date: June 2026
+@@NEW
+   УТОЧНЕНИЕ (декабрь 2026).  Трём правилам сразу — аддитивности, нормировке и росту — не удовлетворяет ни
+   одна f : nat -> Q (no_rational_measure в LogarithmProcess.v: f(3) = a/b дало бы 2^a = 3^b).  Поэтому
+   mono_traps_three и mono_narrows_three читаются о ПРОЦЕССЕ, а не о рациональной мере.  Мера на всех n как
+   процесс и её единственность — LogarithmProcess.v; правило группировки и форма -Σ pᵢ log pᵢ на всех
+   рациональных распределениях — EntropyUniqueness.v; непрерывность над ℝ там не нужна.
+
+   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   Author: Horsocrates | Date: June 2026
+@@END
+@@FILE src/cs/KolmogorovRoleLimit.v
+@@OLD
+(** * KolmogorovRoleLimit.v — Kolmogorov complexity as the FOURTH face of the boundary
+@@NEW
+(** * KolmogorovRoleLimit.v — Kolmogorov complexity on the undecidable side of the boundary
+@@END
+@@OLD
+          `diagonal_defeats_decider` (BoundaryDecidability.v), i.e. the SAME negb-diagonal
+          that drives halting (PROGRAM) and Cantor (SET).  Kolmogorov is the FOURTH face.
+@@NEW
+          `diagonal_defeats_decider` (BoundaryDecidability.v), i.e. the SAME negb-diagonal
+          that drives halting (PROGRAM) and Cantor (SET).  The discriminant (NUMBER) stands on
+          the other side: there one terminating criterion draws the boundary.
+@@END
+@@OLD
+      (diagonal_defeats_decider), что halting и Кантор.  Колмогоров — ЧЕТВЁРТАЯ грань одной
+      границы (число/программа/множество/сложность), один диагональный движок (корень — Ловер).
+@@NEW
+      (diagonal_defeats_decider), что halting и Кантор.  Неразрешимость — одна диагональ
+      (программа / множество / сложность; корень — Ловер); разрешимость — один терминирующий
+      критерий, его образец — дискриминант (число).  Это две стороны одной границы финитизации.
+      K как процесс приближения сверху — cs/DescriptionLength.v.
+@@END
+@@OLD
+(*  SYNTHESIS — ONE boundary, now FOUR faces, ONE diagonal               *)
+@@NEW
+(*  SYNTHESIS — ONE boundary: a terminating criterion on one side,       *)
+(*  ONE diagonal on the other                                            *)
+@@END
+@@OLD
+    Kolmogorov face: number (Element) / program / set / complexity (all role-limit), all
+    driven by the single negb-diagonal (root: Lawvere). *)
+@@NEW
+    Kolmogorov face.  Number is the decidable side (a terminating criterion); program, set and
+    complexity are the undecidable side, driven by the single negb-diagonal (root: Lawvere). *)
+@@END
+@@FILE src/stdlib/ChebyshevLLN.v
+@@OLD
+      Element) whose limit is 0.  The ROLE-LIMIT is the infinite product probability space itself: to even
+      STATE "P(…)→0 for all outcomes" / almost-sure convergence one needs the completed totality of
+      infinite trial-sequences (the σ-algebra on Πℕ) — choice / classic.  Finite concentration = Element;
+      the infinite product / a.s. convergence = the price.  (settheory/ChoicePriceMap.v;
+      analysis/BolzanoWeierstrass.v pays classic for an analogous undecidable infinitary criterion.)
+@@NEW
+      Element) whose limit is 0.  The weak law itself needs no infinite product: for every n it speaks of
+      the finite list of series of length n, and it is proved, with the stage computed from eps and delta,
+      in stdlib/IndependentTrials.v (weak_law_of_large_numbers).  The ROLE-LIMIT is one completed infinite
+      series of trials: almost-sure convergence (the strong law) speaks of it.  It is not derived here.
+@@END
+@@FILE src/stdlib/heisenberg/InformationUncertainty.v
+@@OLD
+    Rules:    cost_per_bit increases with block size; first bit most expensive
+    Status:   complete
+@@NEW
+    Rules:    cost_per_bit increases with block size over the blocks 2, 4, 8 (1/6, 1/4, 1/2); at full
+              resolution (block 1) it is 49/200, above the value 1/6 of block 2; first bit most expensive
+    Status:   position_bits_16 and block_uncertainty_16 are a table of values for the chain of 16 points;
+              the general theorem is process/ProcessWalshUncertainty.v, in bits information/BitsUncertainty.v
+@@END
+@@FILE src/stdlib/compression/VerifiedHuffman.v
+@@OLD
+    avg_length ≥ H(p) (Shannon lower bound).
+    avg_length < H(p) + 1 (Shannon upper bound).
+@@NEW
+    avg_length ≥ H(p) (Shannon lower bound): for every tree in information/CodeTreeLimit.v
+    (tree_is_not_shorter_than_entropy); Kraft's equality for every tree is there too.
+    avg_length < H(p) + 1 (Shannon upper bound): not formalised.
+@@END
+@@FILE src/stdlib/ChapmanKolmogorov.v
+@@OLD
+    Status:   Stdlib
+    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+@@NEW
+    Status:   Stdlib; instances on 2 x 2 matrices.  The rule for every size and all K1, K2 is
+              stdlib/foundations/MixingGeneral.v (chapman_kolmogorov)
+    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+@@END
+@@FILE src/stdlib/foundations/SecondLaw.v
+@@OLD
+(* Rules: concrete proofs for multiple initial states, iterated application *)
+@@NEW
+(* Rules: concrete proofs for multiple initial states, iterated application *)
+(* Every start, every number of states, every stage: MixingGeneral.v (entropy_along_the_run) *)
+@@END
+@@FILE src/cs/RamseyBoundary.v
+@@OLD
+      pivot colours), the role-limit; settheory/ChoicePriceMap.v, foundation/P4ProhibitsAC.v price it.
+@@NEW
+      pivot colours), the role-limit; settheory/ChoicePriceMap.v, foundation/P4ProhibitsAC.v price it.
+      Measured: combinatorics/InfinitePigeonholePrice.v — the infinite pigeonhole and the infinite Ramsey
+      theorem each give LPO, and Ramsey is proved there from the excluded middle and the choice of a witness.
+@@END
