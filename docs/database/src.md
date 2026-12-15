@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**97 files / 2126 Qed.** Score distribution: s5=1 / s4=6 / s3=21 / s2=55 / s1=11 / s0=3
+**97 files / 2136 Qed.** Score distribution: s5=1 / s4=6 / s3=21 / s2=55 / s1=11 / s0=3
 
 ---
 
@@ -1703,17 +1703,18 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Role assignment grounded in L4 (no orphans), the E/R/R category separation, deterministic role resolution, status functions, acyclic dependencies, and the unification: circular_dep_is_paradox with Russell/Liar exhibited as circular status dependencies; negb_no_fixpoint the seed.
 - **Role.** Core E/R/R well-formedness + paradox unification (vein E). Defines RoleAssignment/ERR_WellFormed. Imports Core_ERR.
-- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Counts.** Qed 40 / Admitted 0 / axioms 0
 - **Imports.** ToS Core_ERR
 - **E/R/R.** _Elements:_ роли, их кандидаты, назначения; статусы; зависимости. _Roles:_ RoleAssignment grounded в L4; ERR_WellFormed; статус как роль. _Rules:_ resolve_role детерминирован; зависимости ацикличны; circular status ⟹ парадокс. _P4:_ роль обоснована L4 (нет сирот); парадокс = циркулярная Status-зависимость s=f(s); negb_no_fixpoint — семя; реификация самоотрицающей роли запрещена.
 - **Classical counterpart.** That self-referential paradoxes (Russell, Liar) are fixed points of a negation/self-application is the Tarski-Lawvere insight; NEW is only the in-repo unification: every paradox = a circular STATUS dependency (s = f(s)), blocked by L4-grounded acyclic role assignment, with negb_no_fixpoint the seed.
 - **Tags.** roles, ERR, paradox, circular-status, L4, vein-E, well-formedness
 
-**Lemmas (6):**
+**Lemmas (7):**
 
 | name | kind | role |
 |---|---|---|
-| `RoleAssignment/L4_grounded/L4_grounded_implies_no_orphans/ERR_Category/CategorizedComponent/categories_exclusive` | Definition/Lemma | L4-обоснованное назначение ролей; E/R/R-категории исключительны |
+| `ConcreteRoles/Plan/State/slot_zero_or_one/fill/fill_at/fill_other/release/release_at/release_other/essential_has_one/operational` | Module | ★ построение от роли: объявленная роль даёт одно место, 0 или 1 носитель; назначение и освобождение |
+| `RoleAssignment/positions_grounded/L4_grounded/grounded_unique_bearer/check_role_positions/unique_role_bearers_iff/concrete_assignments_grounded/L4_grounded_implies_no_orphans/ERR_Category/CategorizedComponent/categories_exclusive` | Definition/Lemma | проверка прежних записей: покрытие мест (positions_grounded) и единственность носителя роли при UniquePerRole; E/R/R-категории исключительны |
 | `resolve_role/resolve_role_deterministic/resolve_role_le_all_candidates` | Definition/Lemma | ★ детерминированный резолв роли (минимум кандидатов) |
 | `StatusFunction/status_deterministic/status_context_independent/ERR_WellFormed/wf_has_L5` | Definition/Lemma | статус детерминирован; well-formedness |
 | `zero_role/successor_role/nat_role_coverage/nat_roles_disjoint/err_category_exhaustive` | Definition/Lemma | конкретные роли nat; покрытие/дизъюнктность |

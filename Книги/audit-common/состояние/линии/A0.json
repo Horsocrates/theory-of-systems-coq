@@ -3,9 +3,9 @@
   "state": "идёт",
   "updated": "2026-12-15",
   "by": "Fable",
-  "now": "Приёмка первой сдачи Codex F2-01 «Назначения, места и основания роли»",
-  "next": "карточки F1; чтение TheoryOfSystems_Core_ERR.v",
-  "waiting": "ответы автора на вопросы 322–327",
+  "now": "Проверка на GitHub: причина падения сборки; затем отправка принятого в main",
+  "next": "карточки F1 от Codex; чтение TheoryOfSystems_Core_ERR.v (302-а)",
+  "waiting": "",
   "percent": null,
   "questions": [
     {
@@ -114,8 +114,8 @@
       "advice": "А",
       "place": "theory-of-systems/index.md; глава II.5",
       "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "323",
@@ -127,8 +127,8 @@
       "advice": "А",
       "place": "src/Roles.v",
       "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "324",
@@ -140,8 +140,8 @@
       "advice": "А",
       "place": "глава II.5, § 5.2",
       "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "325",
@@ -153,8 +153,8 @@
       "advice": "А",
       "place": "глава II.5, § 5.4",
       "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "326",
@@ -167,8 +167,8 @@
       "advice": "А",
       "place": "глава II.5, § 5.5",
       "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "327",
@@ -181,8 +181,8 @@
       "advice": "А",
       "place": "src/process/ProcessGGGalois.v, ProcessGGAdjSynthesis.v",
       "file": "Книги/Аудит-тома-Математика/правки-часть-XIV/шаг-10-вопрос-327.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     }
   ]
 }

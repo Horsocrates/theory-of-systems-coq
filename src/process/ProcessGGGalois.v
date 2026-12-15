@@ -1,13 +1,19 @@
-(** * ProcessGGGalois.v — Galois Connection on Ordered Configurations
+(** * ProcessGGGalois.v — Two Orders and the Round Trips of F and G
 
     Theory of Systems — Process Physics (Phase 14A, File 2)
 
-    Elements: geom_coarser, gauge_more_trivial, monotone functors
-    Roles:    Galois connection (poset adjunction)
-    Rules:    F monotone, G monotone, F∘G ≤ id, id ≤ G∘F (ordered)
+    Elements: geom_coarser, gauge_more_trivial, the round trips of F and G
+    Roles:    two preorders; F∘G and G∘F as collapses to a constant
+    Rules:    F∘G: all links are 1; G∘F: all lengths are 1/2
     Status:   complete
 
-    Weaken from strict adjunction to Galois connection on partial orders.
+    The pair F, G is NOT a Galois connection for these two orders: F does not
+    preserve the order when the graph changes, and id ≤ G∘F fails for a loop
+    of length 1 (F_obj_not_monotone_on_geom_coarser,
+    geom_coarser_GF_fails_for_length_one, category/EquivalenceAndGalois.v).
+    The exact adjunction holds between two quantities, link defect and
+    effective length (defect_length_galois_adjunction, same file).
+    The word "galois" in the names below is kept as a label.
     Geometries ordered by "coarser ≤ finer" (fewer edges).
     Gauge configs ordered by "more trivial ≤ more excited" (links near 1).
 
@@ -120,7 +126,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Galois Connection Properties  (~7 Qed)                   *)
+(*  Part III: The Round Trips F∘G and G∘F  (~7 Qed)                    *)
 (* ================================================================== *)
 
 (** F(G(gc)) has all links = 1, deviation from 1 = 0 *)
@@ -136,7 +142,7 @@ Proof.
   rewrite Heq. rewrite Qabs_pos; lra.
 Qed.
 
-(** ★ Galois lower: F∘G ≤ id — trivial config is "more trivial" than original.
+(** F∘G: the trivial config is "more trivial" than the original, link by link.
     F(G(gc)) has all links = 1, so Qabs(link - 1) = 0 ≤ anything.
     Note: F∘G changes the edge representation, so we state this
     for the case where gc has matching edge structure. *)
@@ -149,7 +155,7 @@ Proof.
   apply Qabs_nonneg.
 Qed.
 
-(** ★ Galois upper: id ≤ G∘F — geometry becomes more "uniform"
+(** G∘F: the geometry becomes uniform; id ≤ G∘F is not claimed.
     G(F(G)) has all lengths 1/2. For geometries with varying lengths,
     this is a "coarsening" to uniform geometry. *)
 Theorem galois_upper : forall G,
@@ -174,7 +180,7 @@ Lemma FG_same_vertices : forall gc,
   gc_nvertices (F_obj (G_obj gc)) = gc_nvertices gc.
 Proof. intros. reflexivity. Qed.
 
-(** ★ Galois connection: F and G respect the order structure *)
+(** The components together: vertices are kept, links become 1, lengths 1/2 *)
 Theorem geom_gauge_galois :
   (* 1. F preserves vertex counts *)
   (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\

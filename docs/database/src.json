@@ -69,7 +69,7 @@
     "title": "Roles: L4-grounded role assignment, ERR well-formedness, paradox = circular status dependency",
     "topic": "Role assignment grounded in L4 (no orphans), the E/R/R category separation, deterministic role resolution, status functions, acyclic dependencies, and the unification: circular_dep_is_paradox with Russell/Liar exhibited as circular status dependencies; negb_no_fixpoint the seed.",
     "role": "Core E/R/R well-formedness + paradox unification (vein E). Defines RoleAssignment/ERR_WellFormed. Imports Core_ERR.",
-    "qed": 30, "admitted": 0, "axioms": 0,
+    "qed": 40, "admitted": 0, "axioms": 0,
     "imports": ["ToS Core_ERR"],
     "err": {
       "elements": "роли, их кандидаты, назначения; статусы; зависимости.",
@@ -78,7 +78,8 @@
       "p4": "роль обоснована L4 (нет сирот); парадокс = циркулярная Status-зависимость s=f(s); negb_no_fixpoint — семя; реификация самоотрицающей роли запрещена."
     },
     "lemmas": [
-      {"name": "RoleAssignment/L4_grounded/L4_grounded_implies_no_orphans/ERR_Category/CategorizedComponent/categories_exclusive", "kind": "Definition/Lemma", "role": "L4-обоснованное назначение ролей; E/R/R-категории исключительны"},
+      {"name": "ConcreteRoles/Plan/State/slot_zero_or_one/fill/fill_at/fill_other/release/release_at/release_other/essential_has_one/operational", "kind": "Module", "role": "★ построение от роли: объявленная роль даёт одно место, 0 или 1 носитель; назначение и освобождение"},
+      {"name": "RoleAssignment/positions_grounded/L4_grounded/grounded_unique_bearer/check_role_positions/unique_role_bearers_iff/concrete_assignments_grounded/L4_grounded_implies_no_orphans/ERR_Category/CategorizedComponent/categories_exclusive", "kind": "Definition/Lemma", "role": "проверка прежних записей: покрытие мест (positions_grounded) и единственность носителя роли при UniquePerRole; E/R/R-категории исключительны"},
       {"name": "resolve_role/resolve_role_deterministic/resolve_role_le_all_candidates", "kind": "Definition/Lemma", "role": "★ детерминированный резолв роли (минимум кандидатов)"},
       {"name": "StatusFunction/status_deterministic/status_context_independent/ERR_WellFormed/wf_has_L5", "kind": "Definition/Lemma", "role": "статус детерминирован; well-formedness"},
       {"name": "zero_role/successor_role/nat_role_coverage/nat_roles_disjoint/err_category_exhaustive", "kind": "Definition/Lemma", "role": "конкретные роли nat; покрытие/дизъюнктность"},

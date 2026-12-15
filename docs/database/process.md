@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**382 files / 6166 Qed.** Score distribution: s5=0 / s4=19 / s3=177 / s2=137 / s1=36 / s0=13
+**382 files / 6166 Qed.** Score distribution: s5=0 / s4=19 / s3=175 / s2=137 / s1=38 / s0=13
 
 ---
 
@@ -5560,27 +5560,27 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #811 - `src/process/ProcessGGAdjSynthesis.v` - score 3 (new-framing)
+## #811 - `src/process/ProcessGGAdjSynthesis.v` - score 1 (exposition)
 
-**Phase 14A synthesis: geometry-gauge adjunction in three levels (strict fails / Galois / process)**
+**Phase 14A synthesis: geometry and gauge in three levels (strict fails / vertices kept / process)**
 
-- **Topic.** Grand conjunction of Phase 14A: gathers the geometry<->gauge functor pair F/G into one three-level verdict — strict adjunction FAILS, a Galois (poset) connection HOLDS on topology, and the unit/counit defect VANISHES as a Cauchy process. Re-reads the failure of strict adjunction as the physics (quantum-gravity correction).
+- **Topic.** Grand conjunction of Phase 14A for the geometry<->gauge pair F/G: the strict adjunction fails; the round trips keep the vertices and make links 1 and lengths 1/2; the unit and counit defects are Cauchy processes. Read in the prose as a quantum-gravity correction.
 - **Role.** Capstone of the Phase-14A geometry-gauge adjunction sub-thread; pure consolidation (0 new lemmas of its own — every step is `exact`/`apply` of a result from ProcessGGAdjStrict/Galois/Weak/AdjProcess). Imports the whole F/G stack: ProcessGeomGaugeFunctor + the three Phase-14A files. Terminal node — nothing in the catalogued slice imports it.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa Classical List; process.ProcessCore; process.ProcessArithmetic; stdlib.Category; process.ProcessGeomCategory; process.ProcessGaugeCategory; process.ProcessGeomGaugeFunctor; process.ProcessGGAdjStrict; process.ProcessGGGalois; process.ProcessGGAdjProcess; process.ProcessGGAdjWeak
-- **E/R/R.** _Elements:_ QGeometry (граф+длины рёбер) и GaugeConfig (граф+линки); функторы F (геометрия->калибровка) и G (калибровка->геометрия); дефекты unit/counit как процессы nat->Q. _Roles:_ три УРОВНЯ аппроксимации сопряжённости = роли строгости: строгий (точное равенство), слабый/Galois (сохранение топологии), процессный (исчезающий дефект); P1/P2/P4 переозначены как физические роли. _Rules:_ строгий уровень: exists контрпример (unit не требует 1/2) => FAIL; уровень Galois: counts вершин/рёбер сохраняются, F∘G -> все линки=1, G∘F -> все длины=1/2; процессный уровень: is_Cauchy дефекта. _P4:_ P4-перечитывание: «провал» строгой сопряжённости — НЕ баг, а сама физика; сопряжённость существует лишь В ПРЕДЕЛЕ процесса (потенциальный nat->Q), не как завершённый объект; дефект на каждой ступени = квантовая поправка (конечная актуальность каждой ступени, предел — role-limit).
-- **Classical counterpart.** Классические adjoint functors и Galois connections между poset'ами (Mac Lane) — стандарт. F⊣G строгая сопряжённость и треугольные тождества классичны. Здесь НОВО только обрамление: конкретная пара граф-функторов геометрия<->калибровка строгой сопряжённости НЕ образует, но образует Galois-связь на топологии и «процессную» сопряжённость с Cauchy-исчезающим дефектом; «дефект=квантовая гравитационная поправка» — физическая интерпретация ToS, не теорема. Никакой новой категорной теоремы.
-- **Tags.** process, adjunction, galois, three-level, P4, P1, P2, synthesis, category, geometry-gauge
-- **Notes.** Header STATUS says '20 Qed', actual Qed count = 15 (15 Theorem declarations, all Qed). 0 Admitted, 0 own axioms/parameters. File is pure re-export/consolidation of the Phase-14A trio + functor stack.
+- **E/R/R.** _Elements:_ QGeometry (граф+длины рёбер) и GaugeConfig (граф+линки); функторы F (геометрия->калибровка) и G (калибровка->геометрия); дефекты unit/counit как процессы nat->Q. _Roles:_ три УРОВНЯ аппроксимации сопряжённости = роли строгости: строгий (точное равенство), слабый (сохранение вершин), процессный (исчезающий дефект); P1/P2/P4 переозначены как физические роли. _Rules:_ строгий уровень: exists контрпример (unit не требует 1/2) => FAIL; средний уровень: счёт вершин сохраняется, F∘G -> все линки=1, G∘F -> все длины=1/2; процессный уровень: is_Cauchy дефекта. _P4:_ P4-перечитывание: «провал» строгой сопряжённости — НЕ баг, а сама физика; сопряжённость существует лишь В ПРЕДЕЛЕ процесса (потенциальный nat->Q), не как завершённый объект; дефект на каждой ступени = квантовая поправка (конечная актуальность каждой ступени, предел — role-limit).
+- **Classical counterpart.** Классические adjoint functors и Galois connections между poset'ами (Mac Lane) — стандарт. F⊣G строгая сопряжённость и треугольные тождества классичны. Здесь НОВО только обрамление: конкретная пара граф-функторов геометрия<->калибровка строгой сопряжённости НЕ образует; связью Галуа на геометриях она тоже не служит; круговые обходы сохраняют вершины, а поправка обхода — процесс Коши; «дефект=квантовая гравитационная поправка» — физическая интерпретация ToS, не теорема. Никакой новой категорной теоремы.
+- **Tags.** process, adjunction, round-trips, three-level, P4, P1, P2, synthesis, category, geometry-gauge
+- **Notes.** 15 Qed; the header count was corrected from 20 to 15 on 15.12.2026. 0 Admitted, 0 own axioms/parameters. File is pure re-export/consolidation of the Phase-14A trio + functor stack. [15.12.2026: заголовок, описание, имя второй ступени и оценка 3 -> 1 — слово автора 327-а.]
 
 **Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
 | `level1_strict_fails` | Theorem | ★ Уровень 1: строгая сопряжённость ПРОВАЛИВАЕТСЯ (есть геометрия без length-preserving unit и калибровка без link-preserving counit) |
-| `level2_galois_exists` | Theorem | ★ Уровень 2: Galois-связь СУЩЕСТВУЕТ (счёт вершин сохранён обе стороны; F∘G->линки=1; G∘F->длины=1/2) |
+| `level2_round_trips_collapse` | Theorem | ★ Уровень 2: круговые обходы сохраняют вершины и стягивают остальное (F∘G -> связи = 1; G∘F -> длины = 1/2); до 15.12.2026 — level2_galois_exists |
 | `level3_process_adjunction` | Theorem | ★ Уровень 3: процессная сопряжённость СУЩЕСТВУЕТ — дефекты unit/counit суть Cauchy-процессы |
-| `three_level_result` | Theorem | ★ иерархия аппроксимаций сопряжённости в одной теореме (strict-fail ∧ Galois ∧ process-vanish) |
+| `three_level_result` | Theorem | ★ три уровня в одной теореме (строгое сопряжение не проходит ∧ вершины сохранены ∧ поправка — процесс Коши) |
 | `P2_for_physics` | Theorem | P2 (дополнительность): F теряет метрику (линки->1), G теряет поля (длины->effective); ни один round-trip не тождество |
 | `P1_for_physics` | Theorem | P1 (целостность): оба дефекта-процесса Cauchy — геометрия и калибровка суть аспекты целого в пределе |
 | `P4_for_physics` | Theorem | P4: процессная сопряжённость существует (тривиальная экзистенциальная обёртка, тело = True) |
@@ -5588,18 +5588,18 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `round_trip_fixed_points` | Theorem | неподвижные точки F∘G и G∘F: дефекты round-trip = 0 |
 | `round_trip_idempotent` | Theorem | идемпотентность round-trip на счёте вершин (топология) |
 | `round_trip_metric_idempotent` | Theorem | двойной round-trip: метрики тоже идемпотентны (длины 1/2, линки 1) |
-| `phase_14a_complete` | Theorem | ★ всё Phase 14A в одной теореме (5 пунктов: strict-fail, Galois, process, vacuum, idempotent) |
+| `phase_14a_complete` | Theorem | ★ всё Phase 14A в одной теореме (strict-fail, длины 1/2, процесс, пустой граф, повторный обход) |
 | `phase_14a_physical_summary` | Theorem | физитог: дефекты round-trip = 0 (препятствие к квантовой гравитации формализовано как 3 уровня) |
 | `defect_monotone` | Theorem | дефект-процессы убывают (S n <= n) |
 | `phase_13a_14a_connection` | Theorem | мост к Phase 13A: функторы 13A удовлетворяют свойствам сопряжённости 14A |
 
 **Key lemmas (deep):**
 
-- **`three_level_result`** - Архитектурное ядро файла: формализует «иерархию аппроксимаций сопряжённости» как одну конъюнкцию — строгий уровень провален (exists контрпример), уровень Galois держит топологию (счёт вершин обе стороны), процессный уровень даёт исчезающий Cauchy-дефект. Это структурное наблюдение (одна и та же пара функторов проваливает строгую сопряжённость, но удовлетворяет ослабленным), а не новая теорема — все три части суть `exact` ранее доказанного. Ценность — рамка трёх уровней. _(adjunction, three-level, galois, process, synthesis)_
-- **`phase_14a_complete`** - Капстоун-конъюнкция всего Phase 14A в пяти пунктах. Чистая консолидация (strict-fail + Galois-uniform + process-Cauchy + flat-vacuum + idempotent), каждый — делегация. Демонстрирует, что вся подтема геометрия-калибровка сводится к одному перечитыванию: под P4 провал строгой сопряжённости И ЕСТЬ физика, дефект = квантовая поправка. Это философское наблюдение поверх категорной заготовки, не математический результат. _(capstone, P4, quantum-gravity, consolidation)_
+- **`three_level_result`** - Одна конъюнкция из трёх прежних результатов: строгий уровень не проходит (есть контрпример), вершины сохраняются в обе стороны, поправка обхода — процесс Коши. Каждая часть — `exact` ранее доказанного. Средний уровень связью Галуа на геометриях не служит (контрпримеры — category/EquivalenceAndGalois.v). _(adjunction, three-level, round-trips, process, synthesis)_
+- **`phase_14a_complete`** - Капстоун-конъюнкция всего Phase 14A в пяти пунктах. Чистая консолидация (strict-fail + длины 1/2 + process-Cauchy + flat-vacuum + idempotent), каждый — делегация. Демонстрирует, что вся подтема геометрия-калибровка сводится к одному перечитыванию: под P4 провал строгой сопряжённости И ЕСТЬ физика, дефект = квантовая поправка. Это философское наблюдение поверх категорной заготовки, не математический результат. _(capstone, P4, quantum-gravity, consolidation)_
 
-**Uniqueness - score 3 (new-framing).** Трёхуровневое перечитывание неудачи сопряжённости (строгий провал / Galois-топология / процессный исчезающий дефект) для конкретной пары функторов геометрия-калибровка, с P4-тезисом «провал и есть физика».
-> _Caveat:_ Чистая консолидация: 0 собственных лемм, каждый шаг = exact/apply из ProcessGGAdjStrict/Galois/Weak/AdjProcess. Adjoint/Galois классичны; «квантово-гравитационная поправка» — интерпретация, не доказанный физический результат. ВНИМАНИЕ: заголовок заявляет 20 Qed, фактически 15.
+**Uniqueness - score 1 (exposition).** Сводка трёх уровней для пары геометрия — калибровка: строгое сопряжение не проходит / вершины сохраняются / поправка — процесс Коши.
+> _Caveat:_ Изложение: собственных лемм нет, каждый шаг — exact/apply из файлов Phase 14A. «Квантово-гравитационная поправка» — интерпретация, не доказанный физический результат.
 
 ---
 
@@ -5646,18 +5646,18 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #813 - `src/process/ProcessGGGalois.v` - score 3 (new-framing)
+## #813 - `src/process/ProcessGGGalois.v` - score 1 (exposition)
 
-**Galois connection on ordered geometries/gauge configs (coarser <-> more-trivial)**
+**Two orders on geometries and gauge configurations; the round trips of F and G**
 
-- **Topic.** Phase 14A File 2. Weakens the failed strict geometry-gauge adjunction to a Galois connection on partial orders: geometries ordered by 'coarser <= finer' (subgraph + fewer/equal vertices), gauge configs by 'more-trivial <= more-excited' (links closer to 1). Proves the two poset axioms (refl/trans) for each order and the Galois directionality F∘G <= id (trivial links), id <= G∘F (uniform 1/2 geometry).
-- **Role.** The order-theoretic core of the Phase-14A adjunction thread; defines the two partial orders (geom_coarser, gauge_more_trivial) and proves they are preorders, then shows the round trips respect the order. Re-exported into ProcessGGAdjSynthesis 'Level 2' (geom_gauge_galois). Imports only the functor pair + category files; the order/Galois facts are this file's own contribution.
+- **Topic.** Phase 14A File 2. Two preorders: geometries by "coarser <= finer" (subgraph, no more vertices) and gauge configurations by "more trivial" (same graph, links closer to 1). The round trips: F∘G keeps the vertices and makes every link 1, G∘F keeps the vertices and makes every length 1/2. The pair is not a Galois connection for these orders.
+- **Role.** The second file of the Phase-14A thread; defines the two orders (geom_coarser, gauge_more_trivial), proves they are preorders and records what the round trips do. Re-exported into ProcessGGAdjSynthesis as Level 2.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa List; process.ProcessCore; process.ProcessArithmetic; stdlib.Category; process.ProcessGeomCategory; process.ProcessGaugeCategory; process.ProcessGeomGaugeFunctor
-- **E/R/R.** _Elements:_ частичные порядки geom_coarser (подграф+<=вершин) и gauge_more_trivial (тот же граф, \|link-1\| меньше); пустая геометрия = наименьший элемент; trivial_gauge (все линки=1) = наиболее тривиальный. _Roles:_ Galois-связь = poset-сопряжённость: F (геометрия->калибровка) и G монотонны; роли порядка — «грубее» (геометрия) и «тривиальнее» (калибровка); F∘G как нижнее замыкание, G∘F как верхнее. _Rules:_ рефлексивность/транзитивность обоих порядков (lia+lra); F∘G => \|link-1\|=0 <= что угодно (galois_lower); G∘F => длины=1/2 (galois_upper); пустая геометрия наименьшая. _P4:_ порядок «грубее» = по убыванию структуры к финитному дну (пустой граф, 0 вершин — наименьший актуальный объект); F∘G тянет к максимально тривиальной конфигурации (линки=1 — фиксированное конечное дно), а не к бесконечно уточняемому; Galois-замыкание стабилизируется на конечном представителе.
-- **Classical counterpart.** Классическая Galois connection между частично упорядоченными множествами (монотонные f,g с f(x)<=y <-> x<=g(y)) и сопряжённость как пара монотонных замыканий (Ore/Mac Lane). Здесь определены два конкретных порядка (подграф; близость линков к 1) и показано, что F/G их уважают, НО полное Galois-биусловие не устанавливается — лишь направленность через коллапс round-trip к константным representative'ам (линки=1, длины=1/2). Отличие: это не доказанная Galois-связь в строгом смысле, а poset-обрамление поведения граф-функторов.
-- **Tags.** process, galois-connection, poset, order, adjunction, geometry-gauge, new-framing
-- **Notes.** Header STATUS '15 Qed' matches actual 15 (17 named decls: 2 Definition + 11 Lemma + 4 Theorem; the 2 Definitions are not Qed). 0 Admitted, 0 own axioms. Own contribution = the two partial orders; functor facts delegated. [15.12.2026: связью Галуа на этих двух порядках пара F, G не служит — F не сохраняет порядок при меняющемся графе, id <= G∘F нарушает петля длины 1 (F_obj_not_monotone_on_geom_coarser, geom_coarser_GF_fails_for_length_one, category/EquivalenceAndGalois.v); точное сопряжение держится между величинами — дефектом связи и эффективной длиной (defect_length_galois_adjunction, там же). Импорт Classical убран (320-а).]
+- **E/R/R.** _Elements:_ частичные порядки geom_coarser (подграф+<=вершин) и gauge_more_trivial (тот же граф, \|link-1\| меньше); пустая геометрия = наименьший элемент; trivial_gauge (все линки=1) = наиболее тривиальный. _Roles:_ роли порядка: «грубее» (геометрия) и «тривиальнее» (калибровка); F∘G и G∘F — круговые обходы, стягивающие к постоянному значению. _Rules:_ рефлексивность и транзитивность обоих порядков (lia+lra); F∘G: связи = 1 (galois_lower_trivial); G∘F: длины = 1/2 (galois_upper); пустая геометрия наименьшая. _P4:_ порядок «грубее» идёт по убыванию структуры к пустому графу с 0 вершин; круговой обход стягивает к конечному представителю: связи = 1, длины = 1/2.
+- **Classical counterpart.** Связь Галуа между частично упорядоченными множествами — пара монотонных отображений с f(x)<=y <-> x<=g(y) (Ore). Здесь два порядка и круговые обходы пары F, G; самой связи Галуа на этих порядках нет. Точное сопряжение держится между величинами — дефектом связи и эффективной длиной (defect_length_galois_adjunction, category/EquivalenceAndGalois.v).
+- **Tags.** process, round-trips, poset, order, adjunction, geometry-gauge, exposition
+- **Notes.** Header STATUS '15 Qed' matches actual 15 (17 named decls: 2 Definition + 11 Lemma + 4 Theorem; the 2 Definitions are not Qed). 0 Admitted, 0 own axioms. Own contribution = the two partial orders; functor facts delegated. [15.12.2026: связью Галуа на этих двух порядках пара F, G не служит — F не сохраняет порядок при меняющемся графе, id <= G∘F нарушает петля длины 1 (F_obj_not_monotone_on_geom_coarser, geom_coarser_GF_fails_for_length_one, category/EquivalenceAndGalois.v); точное сопряжение держится между величинами — дефектом связи и эффективной длиной (defect_length_galois_adjunction, там же). Импорт Classical убран (320-а).] [15.12.2026: заголовок, описание и оценка 3 -> 1 — слово автора 327-а.]
 
 **Lemmas (17):**
 
@@ -5674,21 +5674,21 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `empty_gauge_is_trivial` | Lemma | пустая калибровка тривиально упорядочена с собой |
 | `trivial_gauge_most_trivial` | Lemma | trivial_gauge (все линки=1) — минимум порядка для своего графа |
 | `FG_links_deviation_zero` | Lemma | F(G(gc)) имеет \|link-1\|=0 (все линки ровно 1) |
-| `galois_lower_trivial` | Lemma | ★ Galois нижняя: F∘G <= id (\|link-1\|=0 <= \|gc link-1\|) |
-| `galois_upper` | Theorem | ★ Galois верхняя: id <= G∘F (G(F(G)) имеет все длины=1/2, «грубее»/равномернее) |
+| `galois_lower_trivial` | Lemma | F∘G: \|link-1\| = 0 не больше исходного, связь за связью |
+| `galois_upper` | Theorem | G∘F: все длины = 1/2 (id <= G∘F здесь не утверждается) |
 | `GF_same_vertices` | Lemma | G(F(G)) имеет тот же счёт вершин (reflexivity) |
 | `FG_same_vertices` | Lemma | F(G(gc)) имеет тот же счёт вершин (reflexivity) |
-| `geom_gauge_galois` | Theorem | ★ Galois-связь: F/G сохраняют вершины + F∘G->линки=1 + G∘F->длины=1/2 |
-| `galois_physical_meaning` | Theorem | физсмысл: грубее геометрия <-> тривиальнее калибровка (систематическая связь) |
+| `geom_gauge_galois` | Theorem | ★ сводка обходов: вершины сохранены, F∘G -> связи = 1, G∘F -> длины = 1/2 |
+| `galois_physical_meaning` | Theorem | та же сводка, прочитанная физически (имя — ярлык) |
 
 **Key lemmas (deep):**
 
-- **`geom_gauge_galois`** - Главная теорема файла: четыре пункта, утверждающие, что пара F/G уважает структуру порядка — сохранение счёта вершин обе стороны, F∘G выдаёт максимально тривиальные линки (=1), G∘F выдаёт равномерную геометрию (длины=1/2). Это переозначивание провалившейся строгой сопряжённости как Galois-связи на poset'ах. Честно: настоящее Galois-неравенство (F(x)<=y <-> x<=G(y)) НЕ доказывается в полной общности — пункты 3/4 фиксируют лишь, что round-trip коллапсирует к константному representative, что и даёт направленность <=. _(galois-connection, poset, adjunction, framing)_
-- **`galois_upper`** - id <= G∘F: G(F(G)) имеет все длины ровно 1/2 (через GF_all_lengths_half + effective_length_one). Содержательная половина Galois-направленности на стороне геометрии — round-trip «огрубляет» к равномерной (flat) геометрии. Доказательство опирается на функторную лемму, что effective_length при единичном line-value = 1/2; ценность в интерпретации равномерной геометрии как верхнего элемента порядка «грубее». _(galois-upper, uniform-geometry, coarsening)_
+- **`geom_gauge_galois`** - Сводка файла: счёт вершин сохраняется в обе стороны, F∘G делает все связи равными 1, G∘F — все длины равными 1/2. Связью Галуа пара F, G на этих порядках не служит: F не сохраняет порядок при меняющемся графе, id <= G∘F нарушает петля длины 1 (F_obj_not_monotone_on_geom_coarser, geom_coarser_GF_fails_for_length_one, category/EquivalenceAndGalois.v). Слово galois в имени — ярлык. _(round-trips, poset, adjunction, framing)_
+- **`galois_upper`** - G(F(G)) имеет все длины ровно 1/2 (через GF_all_lengths_half и effective_length_one). О порядке id <= G∘F теорема не говорит; для петли длины 1 он нарушен. _(round-trip, uniform-geometry, coarsening)_
 - **`trivial_gauge_most_trivial`** - Самое содержательное собственное доказательство: trivial_gauge (все линки=1) есть минимум порядка gauge_more_trivial для любого gc с тем же графом. Показывает, что \|link-1\|=0 <= \|любой link-1\| через trivial_gauge_nth_link и Qabs_nonneg. Это якорь нижнего конца порядка калибровок — даёт смысл «наиболее тривиальной» точке, к которой стягивает F∘G. _(minimum, trivial-gauge, order-anchor)_
 
-**Uniqueness - score 3 (new-framing).** Два конкретных частичных порядка на геометриях/калибровках (грубее / тривиальнее) с доказанными preorder-аксиомами и направленностью round-trip, переозначивающие провал строгой сопряжённости как Galois-связь.
-> _Caveat:_ Galois connections классичны; полное биусловие f(x)<=y<->x<=g(y) здесь НЕ доказано — только направленность через коллапс к константам. Порядки — собственный вклад файла, но preorder-доказательства рутинны (lia/lra). Заголовок 15 Qed совпадает с фактическими 15 (2 Definition не дают Qed).
+**Uniqueness - score 1 (exposition).** Два предпорядка (грубее / тривиальнее) и запись того, что делают круговые обходы F∘G и G∘F.
+> _Caveat:_ Изложение: доказательства рутинны (lia/lra). Прежняя подача «неудача сопряжения есть связь Галуа» снята: есть контрпримеры (category/EquivalenceAndGalois.v).
 
 ---
 

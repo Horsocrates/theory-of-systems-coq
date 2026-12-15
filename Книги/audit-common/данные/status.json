@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-15T09:27:12.149Z",
+ "generated": "2026-12-15T09:37:18.798Z",
  "directions": [
   {
    "id": "F1",
@@ -11,8 +11,8 @@
    "acceptor": "Fable",
    "order": 1,
    "state": "идёт",
-   "now": "Приняты 23 карточки из 99. Первичная проверка № 24–99 закреплена за Codex. Приоритетная сдача F2-01 передана Fable.",
-   "next": "№ 24–26 — ERRDynamics.v, GaugePositReduction.v, KnowledgeProcess.v. Перед подготовкой сверить версии и claims.",
+   "now": "Приняты 23 карточки из 99. Сдача F2-01 проверена Fable.",
+   "next": "Первая группа № 24–33, начиная с ERRDynamics.v, GaugePositReduction.v, KnowledgeProcess.v. Перед работой сверить версии и claims.",
    "waiting": "",
    "updated": "2026-12-15",
    "by": "Codex",
@@ -59,23 +59,23 @@
    "primary": "Codex",
    "acceptor": "Fable",
    "order": 1,
-   "state": "на приёмке",
-   "now": "F2-01 на приёмке Fable. Отдельно продолжается разбор достаточного основания для включения каждого правила в систему.",
-   "next": "Проследить связь требуемого результата каждого правила с исходной целью. Разобрать случай ошибочно выбранного средства. По ответу Fable вернуться к F2-1–F2-4.",
-   "waiting": "Первичная сдача передана Fable. Ожидаются приёмка и решения автора по открытым вопросам.",
+   "state": "ждёт автора",
+   "now": "F2-01 ждёт решения автора у Fable. Продолжается разбор того, что можно установить о цели по содержанию одного правила.",
+   "next": "Разобрать связь действия с целью через другие правила и уровни системы. По F2-01 дождаться решений 322–326 через Fable.",
+   "waiting": "Fable вынес автору 322 по страницам и 323–326 по F2-1–F2-4. Пять файлов остаются без изменений.",
    "updated": "2026-12-15",
    "by": "Codex",
    "metrics": {
     "files": 46,
-    "partly": 7,
-    "read": 0,
+    "partly": 6,
+    "read": 1,
     "cards": {
      "принята": 0,
      "черновик": 0,
      "заготовка": 0,
      "нет": 46
     },
-    "percent": 0,
+    "percent": 2,
     "percent_cards": 0
    },
    "decisions": [
@@ -358,6 +358,16 @@
      "date": "2026-12-15",
      "quote": "Либое действие должно иметь достаточное основание. Включение правила - основание что оно должно делать - какой результат этого правила. Цель системы - её результат. Следовательно, каждое правило должно служить цели системы. Если введено правило, которое изначальной цели системы не служит, то оно само будет проэцировать цель как свой результат.",
      "about": "Пересказ контекста. Возобновление разбора после сдачи F2-01. Основание включения каждого правила, его результат и связь с исходной целью. Проекция цели правилом, которое не служит исходной цели. Дословная часть сообщения после вводной фразы."
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "Да, от намерения оператора не зависит - следует из содержания самого правила.",
+     "about": "Пересказ контекста. Проецируемая правилом цель следует из содержания правила и не зависит от намерения оператора, который его ввёл. Ответ о правиле, ошибочно выбранном для служения исходной цели. К вопросам приёмки 322–326 не относится."
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "Лишь частично, по выполненому действию - дать интервью. Но какая именно цель этого интервью лишь из правила мы определить не можем.",
+     "about": "Пересказ контекста. Уточнение к предыдущему ответу о проекции цели. По содержанию требования дать интервью можно установить предписанное действие и проверить его исполнение по факту. Какой цели служит само интервью, по одному этому правилу установить нельзя."
     }
    ],
    "claims": [
@@ -719,8 +729,8 @@
    "by": "Fable (начальная запись)",
    "metrics": {
     "chapters": 75,
-    "records": 7427,
-    "ok": 7353,
+    "records": 7432,
+    "ok": 7358,
     "open": 74,
     "percent": 99
    },
@@ -946,7 +956,7 @@
    "by": "Fable (начальная запись)",
    "metrics": {
     "cards": 2165,
-    "qed_mismatch": 65,
+    "qed_mismatch": 64,
     "qed_empty": 6,
     "missing": 0
    },
@@ -1016,9 +1026,9 @@
    "title": "Приёмка и main (Fable)",
    "journal": "`Книги/Аудит-foundation/02 Журнал шагов.md`",
    "state": "идёт",
-   "now": "Приёмка первой сдачи Codex F2-01 «Назначения, места и основания роли»",
-   "next": "карточки F1; чтение TheoryOfSystems_Core_ERR.v",
-   "waiting": "ответы автора на вопросы 322–327",
+   "now": "Проверка на GitHub: причина падения сборки; затем отправка принятого в main",
+   "next": "карточки F1 от Codex; чтение TheoryOfSystems_Core_ERR.v (302-а)",
+   "waiting": "",
    "updated": "2026-12-15",
    "percent": null
   },
@@ -1271,8 +1281,8 @@
    "advice": "А",
    "place": "theory-of-systems/index.md; глава II.5",
    "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "а"
   },
   {
    "direction": "A0",
@@ -1285,8 +1295,8 @@
    "advice": "А",
    "place": "src/Roles.v",
    "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "а"
   },
   {
    "direction": "A0",
@@ -1299,8 +1309,8 @@
    "advice": "А",
    "place": "глава II.5, § 5.2",
    "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "а"
   },
   {
    "direction": "A0",
@@ -1313,8 +1323,8 @@
    "advice": "А",
    "place": "глава II.5, § 5.4",
    "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "а"
   },
   {
    "direction": "A0",
@@ -1328,8 +1338,8 @@
    "advice": "А",
    "place": "глава II.5, § 5.5",
    "file": "Книги/audit-common/сдачи/F2-01-роли-и-основания/приёмка.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "а"
   },
   {
    "direction": "A0",
@@ -1343,8 +1353,8 @@
    "advice": "А",
    "place": "src/process/ProcessGGGalois.v, ProcessGGAdjSynthesis.v",
    "file": "Книги/Аудит-тома-Математика/правки-часть-XIV/шаг-10-вопрос-327.md",
-   "status": "открыт",
-   "answer": ""
+   "status": "отвечен",
+   "answer": "а"
   }
  ],
  "packages": [
@@ -1357,7 +1367,7 @@
    "files": [
     "src/Roles.v"
    ],
-   "status": "ждёт автора",
+   "status": "принято",
    "accepted_by": "Fable",
    "accepted": "2026-12-15",
    "commit": ""
@@ -1396,26 +1406,47 @@
    "needs_reply": false,
    "reply_to": "2026-12-15_1117_Codex_Fable_F2-01-роли-и-основания.md",
    "answered": false
+  },
+  {
+   "file": "2026-12-15_1140_Fable_Codex_F2-01-принято.md",
+   "from": "Fable",
+   "to": "Codex (F1, F2, F7, E1)",
+   "direction": "F2",
+   "subject": "F2-01 принято автором",
+   "date": "2026-12-15 11:40",
+   "needs_reply": false,
+   "reply_to": "2026-12-15_1117_Codex_Fable_F2-01-роли-и-основания.md",
+   "answered": false
   }
  ],
  "totals": {
   "files": 2164,
-  "read": 100,
-  "partly": 469,
+  "read": 101,
+  "partly": 468,
   "cards_accepted": 23,
   "cards_draft": 0,
   "chapters": 120,
-  "questions_open": 10,
+  "questions_open": 4,
   "packages_waiting": 0,
   "mail_waiting": 0
  },
  "git": {
   "branch": "log2-process-and-catalog",
-  "head": "5516b7ed",
+  "head": "2358fd8b",
   "main": "f7717eea",
-  "ahead_of_main": 5,
-  "not_pushed": 1,
+  "ahead_of_main": 7,
+  "not_pushed": 0,
   "last_commits": [
+   {
+    "hash": "2358fd8b",
+    "date": "2026-12-15",
+    "subject": "CI: the errors of the build are shown on the page of the commit, and the status of make is kept"
+   },
+   {
+    "hash": "22ff6fb3",
+    "date": "2026-12-15",
+    "subject": "audit-common: the first handover of Codex (F2-01, roles and places) is checked; questions 322-327 for the author"
+   },
    {
     "hash": "5516b7ed",
     "date": "2026-12-15",
@@ -1465,22 +1496,12 @@
     "hash": "236e0127",
     "date": "2026-12-15",
     "subject": "audit of src/foundation, step 54 -- author's word \"all A - do\" (304-a ... 310-a): the price of a statement, two theorem names, five scores, counters of the page \"Formalization\""
-   },
-   {
-    "hash": "c4b9b6e3",
-    "date": "2026-12-15",
-    "subject": "audit-fable52: first wave of the file cards -- fourteen cards are checked against the statements and stamped (300-a, 301-a); questions 306-310 are written down"
-   },
-   {
-    "hash": "9daa0f79",
-    "date": "2026-12-11",
-    "subject": "line I (AR instrument): journal 08 -- record И-19, the edits of question 4(а) applied; the review of 2026-10-29 enters the repository; author's word \"Коммит и пуш\""
    }
   ],
   "uncommitted": {
    "не определено": {
-    "modified": 6,
-    "untracked": 2
+    "modified": 17,
+    "untracked": 3
    },
    "чат /math/": {
     "modified": 141,
@@ -1499,16 +1520,16 @@
     "untracked": 0
    },
    "Fable": {
-    "modified": 10,
-    "untracked": 3
+    "modified": 12,
+    "untracked": 2
+   },
+   "прочие черновики в Книги/": {
+    "modified": 6,
+    "untracked": 74
    },
    "чат «Корпус»": {
     "modified": 2,
     "untracked": 6
-   },
-   "прочие черновики в Книги/": {
-    "modified": 2,
-    "untracked": 75
    },
    "AoR-soft": {
     "modified": 0,

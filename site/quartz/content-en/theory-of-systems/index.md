@@ -6,8 +6,8 @@ aliases:
   - Efficiency
 lang: en
 translationOf: "theory-of-systems/index.md"
-sourceBlob: 56ba8f78e0894550edfecc9f6eeaaa5dbb421f80
-translated: 2026-10-14
+sourceBlob: ac49e1f810a88a98217ff09f41499f27dc5f5e4d
+translated: 2026-12-13
 status: draft
 ---
 The structure of every system is Rules, Roles, and Elements. From this triad the arrangement of any whole is derived: from an atom to a piece of reasoning. The triad is the core of the whole theory.
@@ -23,22 +23,26 @@ The structure of every system is Rules, Roles, and Elements. From this triad the
 A system is an organized multiplicity. To exist as a determinate whole it needs three components—and each is derived from the laws of [[logic/index|logic]]:
 
 - **Rules**—*how* the assignment of roles is arranged: the operations, relations, and constraints that determine which elements carry which roles. This corresponds to the Law of [[Order]]: the rules give the structure that makes a system a system and not a collection.
-- **Roles**—*which function* the system needs: a place assigned by the rules, which are composed from the goal of the system; an element is selected for a role according to the rules. An element must have a role, and every element has one: to be in a system is to carry a role. This corresponds to the Law of [[Sufficient Reason]]: the ground of a role is the rules, the ground of the rules is the goal.
+- **Roles**. The goal of a system determines which functions it needs. A function specifies *what* must be done. The rules specify *how* to do it and thereby define a concrete role and the requirements for its bearer. An element is selected to fill the role. The role grounds the presence of the element in the system, the rules ground the role, and the goal grounds the rules. This is how the Law of [[Sufficient Reason]] applies.
 - **Elements**—*what* exists in the system: that which is selected for the roles according to the rules. A system without elements is empty: not a system but only its possibility. This corresponds to the Law of [[Identity]]: every element is identical to itself and distinct from the others.
 
 | Component | Question | Law | Function |
 |---|---|---|---|
 | Rules | How is it arranged? | Order | Operations and constraints |
-| Roles | Which function? | Sufficient Reason | Assignment by the rules |
+| Roles | How is the required function performed? | Sufficient Reason | One place for each concrete role |
 | Elements | What exists? | Identity | The substrate of the system |
 
-The asymmetry of ranks in the triad: **Rules** determine **Roles**, roles distinguish **Elements**, elements carry the system. An example is an optimization problem: the rules lay down how the status of maximum is assigned to a definite position—comparisons, order, convergence (*how*); the role “candidate” is carried by every point—a participant in the comparison (*which function*); the elements are the points of the domain (*what*). “Maximum” is a status: the rules assign it to one of the points.
+The ranks of the triad are asymmetric. **Rules** determine **roles**, roles distinguish **elements**, and elements carry the system. In an optimization problem, each point in the domain enters the comparison as a candidate. The term “candidate” describes what the points have in common. The rules determine the order of comparison and the conditions under which one position is assigned the status of maximum.
+
+**One function, one concrete role, one place.** The rules define the role. The role establishes a place before anyone is selected to fill it. Without a role there is no place to fill. Each place has a capacity of one. At any given time it is either vacant ($0$) or occupied ($1$). A filled concrete role has exactly one direct bearer.
+
+When a function requires several participants to act together, a system is selected to fill that role. For example, a performance may call for the combined sound of a violin ensemble. The ensemble as a whole occupies one place in the orchestra. Within the ensemble, its own rules define the musicians’ roles and thus give them their places.
 
 ## The Generating Order and the Representation Theorem
 
-Building a system is a road, and it runs in one order. First stands the **ground**: what the system is for—its goal; the Law of Sufficient Reason is always the foundation, and without a ground there is not a single assignment: the role is not assigned but merely *named*. From the goal the **rules** are born: they state concretely which roles with which status are needed—which are necessary, which permitted. The rules assign the **roles**—the places of the system; the roles are filled by **elements**: in them the system is manifest. So the structure arises: the triad read in the order of building—**Goal → Rules → Roles → Elements**. And the road does not end at the elements: every element that fills a role is itself a system with its own goal and rules, and the system once built is ready to stand as an element in a larger one: the building itself places the system in a **hierarchy**—to name a system is to name its tier as well.
+Building a system is a road, and it runs in one order. First stands the **ground**: what the system is for—its goal; the Law of Sufficient Reason is always the foundation, and without a ground there is not a single assignment: the role is not assigned but merely *named*. The goal tells us which functions the system needs. These functions ground the **rules** for performing them. The rules determine the **roles** and specify which are necessary and which are permitted. Each role establishes one place. An **element** is selected to fill it. So the structure arises: the triad read in the order of building—**Goal → Rules → Roles → Elements**. And the road does not end at the elements: every element that fills a role is itself a system with its own goal and rules, and the system once built is ready to stand as an element in a larger one: the building itself places the system in a **hierarchy**—to name a system is to name its tier as well.
 
-The conclusion is the **representation theorem: system = ground ⊕ structure ⊕ level**. The triple (Rules, Roles, Elements) does not by itself determine a system—this is proved ([[Formalization]]); the sufficient ground and the place in the hierarchy are components of the same standing, derived by the very course of the building. The asymmetry of ranks (above) is proved as well: the Rules are not determined by the pair (Roles, Elements)—and it is the Rules that decide which systems come together at all. Sufficient Reason enters a system twice: as the goal—the ground of the whole system—and as the role—the ground of each element; Order enters as the rules within and as the level without.
+The conclusion is the **representation theorem: system = ground ⊕ structure ⊕ level**. The triple (Rules, Roles, Elements) does not by itself determine a system—this is proved ([[Library/Formalization|Formalization]]); the sufficient ground and the place in the hierarchy are components of the same standing, derived by the very course of the building. The asymmetry of ranks (above) is proved as well: the Rules are not determined by the pair (Roles, Elements)—and it is the Rules that decide which systems come together at all. Sufficient Reason enters a system twice: as the goal—the ground of the whole system—and as the role—the ground of each element; Order enters as the rules within and as the level without.
 
 ### The Goal of a System: Task and Efficiency
 
@@ -48,13 +52,13 @@ The conclusion is the **representation theorem: system = ground ⊕ structure �
 > The goal is the game of chess itself: a contest of two wills under equal rules. From the goal come the rules: the board, the initial position, the moves, the outcomes. The rules specify the roles: the **operators of the system**—the player of White and the player of Black—and the **piece roles**, all of them necessary: without the full set a game cannot begin. The **field** is the “where” and the “how” of the roles: the squares of the board and the side field of captured pieces—every filled role has its place in the common field of the system. The roles are filled by elements, and the manifestation is free: at the board a human or a program, the board wooden or on a screen, the pieces of any material—the constitution is the same, and chess is the same. **A single game is an instance of chess** (one game—one playing of chess); by its outcome the rules assign statuses to the operators: a win to one—or a draw to both. A piece lives by the statuses “on the field” / “off the field”: a capture does not empty the role—a captured queen remains a queen, having changed its status and place; and the promotion of a pawn is not a change of its essence: the pawn goes “off the field,” and another piece stands on its square—**the pawn remains a pawn**. The frame here is two-layered: in the legality of moves the system is hard—an impossible move cannot be made; in the choice among legal moves the operators stand in a soft position: a right and a wrong move exist but are not marked in advance—here live both oversights and mastery.
 
 > [!example]- Case: the orchestra—a system built from its goal
-> The goal is to perform music. From the goal come the rules: tuning, the discipline of the ensemble, and the scores; **a part is not a role but a prescription of the rules** for a role. The rules specify the roles: the **operators**—the conductor and the musicians—and the **instrumental roles**: violins, oboe, timpani; the instruments are roles, not things. The **field** is the “where” and the “how”: the stage and the seating; every filled role has its place in the common field, from the conductor’s podium to the last desk. The roles are filled by elements: particular people and particular instruments—the membership changes, and the orchestra remains itself as long as the constitution stands. **A composition is an instance**: one work—one performance. The contrast with chess lies in the frame of the membership: in chess the set of piece roles is fixed by the game itself; in the orchestra the necessity of the instrumental roles is set by the score of the instance—for this composition the oboe is necessary, for that one it is not provided for: the constitution by roles is fixed in chess and varies with the composition in the orchestra.
+> The goal is to perform music. From the goal come the rules: tuning, the discipline of the ensemble, and the scores; **a part is not a role but a prescription of the rules** for a role. The rules specify the roles: the **operators**—the conductor and the musicians—and the **instrumental roles**: violins, oboe, timpani; the instruments are roles, not things. The **field** is the “where” and the “how”: the stage and the seating; every filled role has its place in the common field, from the conductor’s podium to the last desk. The roles are filled by elements: particular people and particular instruments—the membership changes, and the orchestra remains itself as long as the constitution stands. **A performance of a composition is an instance**: one performance of one work. The contrast with chess lies in the frame of the membership: in chess the set of piece roles is fixed by the game itself; in the orchestra the necessity of the instrumental roles is set by the score of the instance—for this composition the oboe is necessary, for that one it is not provided for: the constitution by roles is fixed in chess and varies with the composition in the orchestra.
 
 ## Levels and Hierarchy
 
 The elements of a system of level n+1 are themselves systems of level n: piece → game → tournament. The triad works *within* each level, and mixing its categories within a level amounts to violating the boundary of levels.
 
-The hierarchy of levels is strict: no level precedes itself—in the [[Formalization|formalization]] this is a theorem (the irreflexivity of the order of levels), not an axiom. Hence: a system is never an element of itself—this is the principle of **Hierarchy**. The criterion that defines a system is established before questions of membership—the principle of **Criterion Precedence**; it speaks of the level below the system—of what can occupy its roles—and this requirement is built into the very type of a criterion. The Theory of Systems has four principles; the other two are **Intensional Identity** (the section on the constitution, below) and **Finite Actuality** (the section on processes). All four are derived from the laws ([[logic/index#From Laws to Principles|from laws to principles]]).
+The hierarchy of levels is strict: no level precedes itself—in the [[Library/Formalization|formalization]] this is a theorem (the irreflexivity of the order of levels), not an axiom. Hence: a system is never an element of itself—this is the principle of **Hierarchy**. The criterion that defines a system is established before questions of membership—the principle of **Criterion Precedence**; it speaks of the level below the system—of what can occupy its roles—and this requirement is built into the very type of a criterion. The Theory of Systems has four principles; the other two are **Intensional Identity** (the section on the constitution, below) and **Finite Actuality** (the section on processes). All four are derived from the laws ([[logic/index#From Laws to Principles|from laws to principles]]).
 
 Russell’s paradox does not even need to be ruled out here—it **does not form**: “the set of all sets that do not contain themselves” would require a criterion of the same level as the system being defined, that is, a proof of “a level below itself”—and this is refuted. The difference from the classical approach is significant: Russell’s theory of types *imposes* the hierarchy; Zermelo–Fraenkel set theory restricts the formation of sets by axioms; here the hierarchy is *derived* from the structure of distinction, and the paradoxical construction turns out to be an error of construction ([[logic/index|Logic]]). The vertical, moreover, is a **tower of full embeddings** with no limiting level: the hierarchy has no completed “top storey”—Finite Actuality works on the levels themselves. Logic in this tower is not a storey but the foundation on which everything is raised: it is given before any building ([[metaphysics/index|Metaphysics]]).
 
@@ -74,7 +78,7 @@ What exactly in a system holds its identity while it lives and changes? A charac
 
 **Identity through time is also held by the constitution.** A game on another board or in mirrored notation is the same life in another manifestation (dynamics, below); a change in the status of a necessary role is not a change of *A* but not-*A* taken for *A*: a pawn that has reached the last rank remains a pawn—another piece stands on its square. The full analysis, with the table of the two ships, is in [[Identity]]; the impossible “change of essence” is an entry in the registry [[What Is Not and Cannot Be]].
 
-Characteristics as roles, the modal square of the constitution, and the constitution as a condition on the process of binding are proved ([[Formalization]]).
+Characteristics as roles, the modal square of the constitution, and the constitution as a condition on the process of binding are proved ([[Library/Formalization|Formalization]]).
 
 ## The Interaction of Systems
 
@@ -88,7 +92,11 @@ Systems do not add up like numbers—addition and subtraction live a storey belo
 
 **Systems intersect in elements.** One element can occupy roles in many systems at once: one person stands both in an orchestra and at the chessboard. The same holds for instances of one system: in a simultaneous exhibition one and the same master stands in the role of “player” in twenty games. The systems do not merge—they intersect in a common element.
 
-The canon of interaction is proved: a linked whole is not reducible to systems standing side by side; systems intersect in a common element without merging; a record-system reads statuses only ([[Formalization]]).
+**Combining roles.** Consider a football team whose player-coach plays in goal. At half-time, as head coach, he decides how the team will defend corners and assigns each player a task. In the second half, as goalkeeper, he comes off his line to intercept a corner kick. Both roles are filled throughout the match. Each has exactly one bearer, and the same person fills both.
+
+Can one musician conduct and play the piano in the same orchestra? The musician must qualify for each role individually. We must then ask whether the required actions can be performed on schedule. A nod can cue the ensemble while leaving both hands free to play. If a prescribed right-hand gesture coincides with a chord that requires the same hand, the demands conflict. If the requirements are compatible, the orchestra has two filled role slots with the same person in both. Where that person sits at the piano is a separate matter.
+
+The canon of interaction is proved: a linked whole is not reducible to systems standing side by side; systems intersect in a common element without merging; a record-system reads statuses only ([[Library/Formalization|Formalization]]).
 
 ## A System in Time: Dynamics
 
@@ -104,7 +112,7 @@ A system lives by **moves**: a move is a rule of transition between states. The 
 
 **The same life in another manifestation.** A game replayed on another board, or written in mirrored notation, is a conjugate dynamics: a translation of one manifestation into another that preserves the course of life—what was a transition remains a transition, what completed completes. The identity of the dynamics is held by the constitution, not by the manifestation—like the [[Identity|identity]] of the system itself.
 
-The dynamics of the core is proved: the arrow of steps is irreversible, the attractor is a role-limit, the count on the board does not grow; what returns is the slice, not the state ([[Formalization]]).
+The dynamics of the core is proved: the arrow of steps is irreversible, the attractor is a role-limit, the count on the board does not grow; what returns is the slice, not the state ([[Library/Formalization|Formalization]]).
 
 ## The Whole beyond the Parts: Emergence
 
@@ -119,11 +127,11 @@ A system has properties—and they are of full standing: a property exists, has 
 > The games of a tournament are not directly linked with one another—they have belonging to an organizing system. “The race of the leaders” is a property of the tournament: no single game has it, nor any listing of the games. And when the [[metaphysics/index|operator]], choosing a move, glances at the standings in the table, the pervasive property enters the game otherwise than by a link between games: the operator has read the table-record—and it has gone onto the operator’s list of grounds for the choice.
 
 > [!example]- Case: the simultaneous exhibition—where the whole is born
-> One master at twenty boards. With a living master the exhibition is one system: an element cannot be present at two boards at once, and the order of the round arises as a result of this impossibility—not as a rule; the constraint lives in the very properties of the role “master.” Against a program there is no such constraint—at each step it can stand at any board: no single system arises, and the games remain apart. Intersection in a common element does not by itself give a kind—the whole is born where presence is limited.
+> One master at twenty boards. The master walks from board to board. While the master is at one board, the players at the others wait. This limitation gives rise to a visiting order. For a chess program, the question is whether the computer has enough resources to handle the games independently within the time allowed. If it does, this constraint creates no shared queue. If computing a move in one game delays a reply in another, a limitation of the shared bearer links the games here as well. Intersection in a common element does not by itself give a kind—the whole is born where presence is limited.
 
 **Emergence is measurable—and the measure is derived, not postulated.** A number is a record of an act of observation; counting is the summing of steps of distinction (below—the place of mathematics). A measure is a rule for assigning a number: not a marking of a completed set but a process of assignment ([[01 Measure as a Process of Assignment|measure as a process]]). The measure of emergence is the same act on the whole: the observer compares the properties of the whole with what is carried over from the sides and **counts the discrepancies**. Nothing to count—the whole is separable; the count is positive—a place has been shown where the whole is greater than the sides.
 
-The subtheory of emergence is proved: the definition of a property not carried over from the sides, the kinds of the emergent, the measure as a count with a witness to the discrepancy ([[Formalization]]).
+The subtheory of emergence is proved: the definition of a property not carried over from the sides, the kinds of the emergent, the measure as a count with a witness to the discrepancy ([[Library/Formalization|Formalization]]).
 
 ## Processes and Mathematics
 
@@ -131,9 +139,9 @@ The subtheory of emergence is proved: the definition of a property not carried o
 
 **A process is a mode of existence.** By the principle of **Finite Actuality** every system is finite at every moment; infinity is a quality of a process, its *unboundedness*, and it is never a quantity or a completed object. A process is potentiality; a completed object is a slice of it.
 
-From this mathematics is built: the natural number series is a **process of generation** (there is an operation of succession, and “the set of all numbers” is a figure of speech for an unbounded process); a real number is a **process of approximations**: a sequence of rational approximations. On this ground the uncountability of the interval, the extreme value theorem, and the intermediate value theorem in approximate form are proved—without the axioms of infinity and choice ([[Formalization]]).
+From this mathematics is built: the natural number series is a **process of generation** (there is an operation of succession, and “the set of all numbers” is a figure of speech for an unbounded process); a real number is a **process of approximations**: a sequence of rational approximations. On this ground the uncountability of the interval, the extreme value theorem, and the intermediate value theorem in approximate form are proved—without the axioms of infinity and choice ([[Library/Formalization|Formalization]]).
 
-**Order gives the places: the Axiom of Choice is not needed.** Where classical mathematics turns to the Axiom of Choice, Order is enough here: “first,” “least,” “the point of maximum” have meaning only within an order. Assignment answers to a ground; when several positions fit one role, the ground is the place in the order—the status goes to the first that fits. This is the very definition of the status: “the point of maximum” means “the first of the points with the greatest value”; thus on a plateau the first of its points is assigned as the point of maximum. The Axiom of Choice asserts that a choice exists; Order gives the place, and there is nothing left to choose. Ambiguity therefore belongs to the system, not to the problem: it is a sign of the **non-completion of the system**—instability is the absence of constitutive order ([[Order]]).
+**Order gives the places: the Axiom of Choice is not needed.** Where classical mathematics turns to the Axiom of Choice, Order is enough here: “first,” “least,” “the point of maximum” have meaning only within an order. If several points attain the greatest value, the ordering rule assigns the status of maximum to the first of them. This is the very definition of the status: “the point of maximum” means “the first of the points with the greatest value”; thus on a plateau the first of its points is assigned as the point of maximum. The Axiom of Choice asserts that a choice exists; Order gives the place, and there is nothing left to choose. Ambiguity therefore belongs to the system, not to the problem: it is a sign of the **non-completion of the system**—instability is the absence of constitutive order ([[Order]]).
 
 ## The Boundary of the Theory: The Role-Limit
 
@@ -143,7 +151,7 @@ Every theory has a boundary—what it cannot do—and a theory is obliged to sho
 
 **Where it is seen.** On this page the boundary has shown itself twice: the attractor of dynamics is a role-limit; the tower of levels is a vertical with no limiting storey. Its third face is the corpus of what is known: a process with no completed “everything” ([[epistemology/index|Epistemology]]). Its mathematical faces—the square root of two for fractions, uncountability, the undecidability of the halting problem—live in the system of mathematics ([[math/index|Mathematics]]).
 
-**The boundary cannot be removed.** To remove it would be to remove Finite Actuality—to cease to be the Theory of Systems. And “a process declared to have arrived”—an occupied role-limit—is a construction of the impossible ([[What Is Not and Cannot Be]]). The boundary is proved: a process that terminates gives an element; one that does not terminate gives a role-limit; approach without arrival is a theorem ([[Formalization]]).
+**The boundary cannot be removed.** To remove it would be to remove Finite Actuality—to cease to be the Theory of Systems. And “a process declared to have arrived”—an occupied role-limit—is a construction of the impossible ([[What Is Not and Cannot Be]]). The boundary is proved: a process that terminates gives an element; one that does not terminate gives a role-limit; approach without arrival is a theorem ([[Library/Formalization|Formalization]]).
 
 ## Bridges to the Branches
 
@@ -159,7 +167,7 @@ Every theory has a boundary—what it cannot do—and a theory is obliged to sho
 
 Properties and observables are, moreover, of full standing in the theory itself: existence → essence → knowability—the branches take them from the trunk.
 
-The bridge to the Architecture of Reasoning is proved: the well-formedness of reasoning is checkable—the constructions of Russell, the Liar, and Grelling turn out to be errors of construction ([[Formalization]]).
+The bridge to the Architecture of Reasoning is proved: the well-formedness of reasoning is checkable—the constructions of Russell, the Liar, and Grelling turn out to be errors of construction ([[Library/Formalization|Formalization]]).
 
 ## Summary
 

@@ -11,7 +11,8 @@
 (*    Roles    (WHY/FOR)  ← L4 (Sufficient Reason)                         *)
 (*    Rules    (HOW)      ← L5 (Order)                                     *)
 (*                                                                          *)
-(*  STATUS: 30 Qed, 0 Admitted, 0 axioms                                   *)
+(*  Construct with ConcreteRoles. Parts I and VI check existing records.    *)
+(*  STATUS: 40 Qed, 3 Defined, 0 Admitted, 0 axioms                         *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -59,13 +60,78 @@ Record RoleAssignment (S : StructuredSystem L) : Type := mkRoleAssignment {
   ra_satisfies : rspec_filter _ ra_role ra_element;
 }.
 
-(** A system with role assignments is L4-grounded when every occupied
-    position has at least one role assignment *)
-Definition L4_grounded (S : StructuredSystem L)
+(** Coverage alone asks for a reason at each occupied position. *)
+Definition positions_grounded (S : StructuredSystem L)
     (assignments : list (RoleAssignment S)) : Prop :=
   forall p e,
     ss_assignment L S p = Some e ->
     exists ra, In ra assignments /\ ra_position S ra = p.
+
+(** Within a single system at a fixed instant the local role identifier
+    names a concrete slot. Two different slots may have the same filter.
+    Repeating the same appointment adds no new bearer. *)
+Definition assignment_role_id (S : StructuredSystem L) (a : RoleAssignment S) :=
+  rspec_id _ (ra_role S a).
+
+Definition unique_role_positions (S : StructuredSystem L)
+    (rows : list (RoleAssignment S)) : Prop :=
+  forall a b, In a rows -> In b rows ->
+    assignment_role_id S a = assignment_role_id S b ->
+    ra_position S a = ra_position S b.
+
+Definition check_role_positions (S : StructuredSystem L)
+    (rows : list (RoleAssignment S)) : bool :=
+  forallb (fun a => forallb (fun b =>
+    if Nat.eqb (assignment_role_id S a) (assignment_role_id S b)
+    then Nat.eqb (ra_position S a) (ra_position S b)
+    else true) rows) rows.
+
+Lemma check_role_positions_spec : forall S rows,
+  check_role_positions S rows = true <-> unique_role_positions S rows.
+Proof.
+  intros S rows. unfold check_role_positions. rewrite forallb_forall. split.
+  - intros H a b A B E. specialize (H a A).
+    rewrite forallb_forall in H. specialize (H b B).
+    rewrite E, Nat.eqb_refl in H. now apply Nat.eqb_eq.
+  - intros H a A. rewrite forallb_forall. intros b B.
+    destruct (Nat.eqb_spec (assignment_role_id S a) (assignment_role_id S b))
+      as [E|E]; [apply Nat.eqb_eq; exact (H a b A B E)|reflexivity].
+Qed.
+
+(** This is the direction role -> bearer. The converse would prohibit an
+    element from taking distinct compatible roles at its one position. *)
+Theorem unique_role_bearers_iff : forall S rows,
+  unique_role_positions S rows <->
+  forall a b, In a rows -> In b rows ->
+    assignment_role_id S a = assignment_role_id S b ->
+    ra_element S a = ra_element S b.
+Proof.
+  intros S rows. split; intros H a b A B R; specialize (H a b A B R).
+  - pose proof (ra_at_position S a) as P.
+    rewrite H, (ra_at_position S b) in P. congruence.
+  - apply (ss_L5_valid L S _ _ (ra_element S b)).
+    + rewrite <- H. apply ra_at_position.
+    + apply ra_at_position.
+Qed.
+
+(** The second conjunct enforces the system's declared policy, independently
+    of the L4 coverage premise. MultiplePerRole remains available for
+    legacy descriptions of role classes. See concrete_assignments below.
+    Until 2026-12-13 the name L4_grounded meant coverage alone,
+    which is now positions_grounded. *)
+Definition L4_grounded (S : StructuredSystem L)
+    (rows : list (RoleAssignment S)) : Prop :=
+  positions_grounded S rows /\
+  (sys_uniqueness L (ss_base L S) = UniquePerRole -> unique_role_positions S rows).
+
+Lemma grounded_unique_bearer : forall S rows,
+  L4_grounded S rows -> sys_uniqueness L (ss_base L S) = UniquePerRole ->
+  forall a b, In a rows -> In b rows ->
+    assignment_role_id S a = assignment_role_id S b ->
+    ra_element S a = ra_element S b.
+Proof.
+  intros S rows [_ U] policy. exact (proj1 (unique_role_bearers_iff S rows) (U policy)).
+Qed.
 
 (** L4 grounding is a necessary condition for well-formedness *)
 Lemma L4_grounded_implies_no_orphans :
@@ -74,7 +140,7 @@ Lemma L4_grounded_implies_no_orphans :
     forall p, position_occupied S p ->
     exists ra, In ra assignments /\ ra_position S ra = p.
 Proof.
-  intros S assignments HL4 p [e Hp].
+  intros S assignments [HL4 _] p [e Hp].
   exact (HL4 p e Hp).
 Qed.
 
@@ -278,15 +344,12 @@ Qed.
   E/R/R WELL-FORMEDNESS
   ======================
 
-  A system is well-formed when:
-  1. Categories are exclusive (E ≠ R ≠ R)
-  2. No self-rule (element can't be its own rule)
-  3. All elements have roles (L4)
-  4. Position uniqueness holds (L5)
-  5. No cross-level roles (P1)
+  This legacy record checks membership and placement. A Position here
+  indexes a carrier in a register. Its role slots are a separate matter.
+  Use concrete_assignments to audit an existing list of assignments.
 *)
 
-(** Well-formedness predicate for a structured system *)
+(** Membership and placement, independent of any list of appointments. *)
 Record ERR_WellFormed (S : StructuredSystem L) : Prop := mkWellFormed {
   wf_L5 : forall p1 p2 e,
     ss_assignment L S p1 = Some e ->
@@ -296,6 +359,17 @@ Record ERR_WellFormed (S : StructuredSystem L) : Prop := mkWellFormed {
     ss_assignment L S p = Some e ->
     crit_predicate L (sys_criterion L (ss_base L S)) e;
 }.
+
+(** Concrete roles always have one direct bearer when filled, including
+    when the underlying placement comes from a legacy system. Coverage
+    of mandatory vacancies and joint performance require further data. *)
+Definition concrete_assignments (S : StructuredSystem L)
+    (rows : list (RoleAssignment S)) : Prop :=
+  ERR_WellFormed S /\ positions_grounded S rows /\ unique_role_positions S rows.
+
+Lemma concrete_assignments_grounded : forall S rows,
+  concrete_assignments S rows -> L4_grounded S rows.
+Proof. intros S rows [_ [G U]]. split; [exact G|intros _; exact U]. Qed.
 
 (** L5 is always satisfied by construction *)
 Lemma wf_L5_from_structure :
@@ -379,6 +453,112 @@ Proof.
 Qed.
 
 End RoleTheory.
+
+(* Construction order: a system's rules specify the concrete roles.
+   Each declared role is itself the key of one slot. No Position or
+   untyped assignment list is accepted by this construction. *)
+Module ConcreteRoles.
+Section Construction.
+  Context {L : Level} {S : System L}.
+
+  Record Plan (base : System L) := make_plan {
+    Key : Type;
+    spec : Key -> RoleSpec (ElemOf L base);
+    ids_distinct : forall r t,
+      rspec_id _ (spec r) = rspec_id _ (spec t) -> r = t;
+    unit_slot : forall r,
+      rspec_necessity _ (spec r) = Essential 1 \/
+      rspec_necessity _ (spec r) = Optional
+  }.
+  Arguments Key {base}.
+  Arguments spec {base}.
+  Arguments ids_distinct {base}.
+  Arguments unit_slot {base}.
+
+  Variable plan : Plan S.
+  Definition eligible (r : Key plan) (e : ElemOf L S) :=
+    crit_predicate L (sys_criterion L S) e /\ rspec_filter _ (spec plan r) e.
+
+  Record State := make_state {
+    occupant : Key plan -> option (ElemOf L S);
+    qualified : forall r e, occupant r = Some e -> eligible r e
+  }.
+
+  Definition empty : State :=
+    make_state (fun _ => None) (fun _ _ E => ltac:(discriminate E)).
+
+  Definition count (s : State) (r : Key plan) : nat :=
+    match occupant s r with None => 0 | Some _ => 1 end.
+
+  Theorem slot_zero_or_one : forall s r,
+    (count s r = 0 /\ occupant s r = None) \/
+    (count s r = 1 /\ exists! e, occupant s r = Some e).
+  Proof.
+    intros s r. unfold count. destruct (occupant s r) as [e|].
+    - right. split; [reflexivity|]. exists e. split; [reflexivity|congruence].
+    - left. split; reflexivity.
+  Qed.
+
+  Definition key_eq (r t : Key plan) : {r = t} + {r <> t}.
+  Proof.
+    destruct (Nat.eq_dec (rspec_id _ (spec plan r)) (rspec_id _ (spec plan t))) as [E|N].
+    - left. exact (ids_distinct plan r t E).
+    - right. intro E. subst t. contradiction.
+  Defined.
+
+  (* The slot must already be declared and vacant. Any change to an
+     occupied slot requires an explicit release before a new assignment. *)
+  Definition fill (s : State) (r : Key plan) (e : ElemOf L S)
+      (free : occupant s r = None) (ok : eligible r e) : State.
+  Proof.
+    refine (make_state (fun k => if key_eq k r then Some e else occupant s k) _).
+    intros k x. destruct (key_eq k r) as [E|N].
+    - subst k. intro X. injection X as X. now subst x.
+    - apply qualified.
+  Defined.
+
+  Lemma fill_at : forall s r e free ok,
+    occupant (fill s r e free ok) r = Some e.
+  Proof. intros. simpl. destruct (key_eq r r); congruence. Qed.
+
+  Lemma fill_other : forall s r e free ok k, k <> r ->
+    occupant (fill s r e free ok) k = occupant s k.
+  Proof. intros. simpl. destruct (key_eq k r); congruence. Qed.
+
+  Definition release (s : State) (r : Key plan) : State.
+  Proof.
+    refine (make_state (fun k => if key_eq k r then None else occupant s k) _).
+    intros k x. destruct (key_eq k r); [discriminate|apply qualified].
+  Defined.
+
+  Lemma release_at : forall s r, occupant (release s r) r = None.
+  Proof. intros. simpl. destruct (key_eq r r); congruence. Qed.
+
+  Lemma release_other : forall s r k, k <> r ->
+    occupant (release s r) k = occupant s k.
+  Proof. intros. simpl. destruct (key_eq k r); congruence. Qed.
+
+  (* Even mandatory slots exist before staffing. The following condition
+     concerns a complete roster at a given time, not an intermediate one. *)
+  Definition staffed (s : State) :=
+    forall r, rspec_necessity _ (spec plan r) = Essential 1 -> count s r = 1.
+
+  Theorem essential_has_one : forall s r, staffed s ->
+    rspec_necessity _ (spec plan r) = Essential 1 ->
+    exists! e, occupant s r = Some e.
+  Proof.
+    intros s r ready required. specialize (ready r required).
+    destruct (slot_zero_or_one s r) as [[E _]|[_ E]]; [congruence|exact E].
+  Qed.
+
+  (* A shared carrier must be able to discharge its entire assigned set
+     of duties under the scheduling and resource rules of this system. *)
+  Definition operational (s : State)
+      (can_combine : ElemOf L S -> (Key plan -> Prop) -> Prop) :=
+    staffed s /\ forall e, (exists r, occupant s r = Some e) ->
+      can_combine e (fun r => occupant s r = Some e).
+End Construction.
+End ConcreteRoles.
 
 (* ========================================================================= *)
 (*                   PART VIII: CROSS-LEVEL THEOREMS                       *)
@@ -678,10 +858,11 @@ Qed.
 (* ========================================================================= *)
 
 (**
-  PROVEN (28 Qed):
+  PROVEN:
 
   Part I   — Role grounding:
-    L4_grounded_implies_no_orphans
+    check_role_positions_spec, unique_role_bearers_iff,
+    grounded_unique_bearer, L4_grounded_implies_no_orphans
 
   Part II  — E/R/R category separation:
     err_cat_eq_dec, err_element_not_rule, err_rule_not_element
