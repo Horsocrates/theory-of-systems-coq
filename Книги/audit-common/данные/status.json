@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-15T08:43:02.080Z",
+ "generated": "2026-12-15T08:43:43.495Z",
  "directions": [
   {
    "id": "F1",
@@ -713,6 +713,17 @@
  ],
  "lines": [
   {
+   "id": "A0",
+   "title": "Приёмка и main (Fable)",
+   "journal": "`Книги/Аудит-foundation/02 Журнал шагов.md`",
+   "state": "идёт",
+   "now": "Часть XIV, шаг 2: тексты глав 14.4–14.7",
+   "next": "первые сдачи Codex (F2-01, F1)",
+   "waiting": "ответ автора на вопрос 315",
+   "updated": "2026-12-15",
+   "percent": null
+  },
+  {
    "id": "O-math",
    "title": "Сайт: «Математика» и база /db/",
    "journal": "`site/math/README.md`",
@@ -790,7 +801,22 @@
    "percent": null
   }
  ],
- "questions": [],
+ "questions": [
+  {
+   "direction": "A0",
+   "id": "315",
+   "text": "Перевести автоматическую проверку на GitHub с Coq 8.19 на Rocq 9.0?",
+   "options": [
+    "А. Перевести: зелёный знак будет что-то значить",
+    "Б. Оставить: сборка и так проверяется перед каждой отправкой"
+   ],
+   "advice": "А",
+   "place": ".github/workflows/coq-ci.yml",
+   "file": "",
+   "status": "открыт",
+   "answer": ""
+  }
+ ],
  "packages": [],
  "mail": [
   {
@@ -812,17 +838,22 @@
   "cards_accepted": 23,
   "cards_draft": 0,
   "chapters": 120,
-  "questions_open": 0,
+  "questions_open": 1,
   "packages_waiting": 0,
   "mail_waiting": 1
  },
  "git": {
   "branch": "log2-process-and-catalog",
-  "head": "23d3fbce",
+  "head": "eb373853",
   "main": "f7717eea",
-  "ahead_of_main": 0,
+  "ahead_of_main": 1,
   "not_pushed": 0,
   "last_commits": [
+   {
+    "hash": "eb373853",
+    "date": "2026-12-15",
+    "subject": "audit-common: the status script survives a busy file (retries, then a warning instead of a crash); the site line /math/ has its own record"
+   },
    {
     "hash": "23d3fbce",
     "date": "2026-12-15",
@@ -877,11 +908,6 @@
     "hash": "98dd8df8",
     "date": "2026-12-10",
     "subject": "audit-fable52: register of formalization files that have passed the audit (author's word of 2026-12-09)"
-   },
-   {
-    "hash": "6f109649",
-    "date": "2026-12-10",
-    "subject": "audit of the tome, Part XIII: acceptance of Carbon's second pass, step 4 -- author's word \"all A - do\" (296-a ... 299-a): summary of results, task for the English chapters"
    }
   ],
   "uncommitted": {
@@ -906,7 +932,7 @@
     "untracked": 0
    },
    "Fable": {
-    "modified": 3,
+    "modified": 1,
     "untracked": 1
    },
    "чат «Корпус»": {
