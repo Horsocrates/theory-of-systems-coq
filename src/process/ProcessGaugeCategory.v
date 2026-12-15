@@ -14,7 +14,7 @@
     Connection to existing gauge/: CharacterTransfer.v provides the
     eigenvalues; this file provides the categorical structure.
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 3 Defined, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

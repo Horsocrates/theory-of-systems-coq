@@ -99,7 +99,7 @@ F1	97	src/foundation/TotalityNow.v	1	да	заготовка	19
 F1	98	src/foundation/VariationalEinsteinSourced.v	1	да	заготовка	14
 F1	99	src/foundation/ZFCAxiomLedger.v	1	да	заготовка	9
 F2	100	src/TheoryOfSystems_Core_ERR.v	3		нет	36
-F2	102	src/Roles.v	3		нет	40
+F2	102	src/Roles.v	3	да	нет	40
 F2	103	src/foundation/ERRSystemBridge.v	4		нет	6
 F2	104	src/foundation/ERRRepresentation.v	4		нет	8
 F2	111	src/foundation/ERRComposition.v	4		нет	11

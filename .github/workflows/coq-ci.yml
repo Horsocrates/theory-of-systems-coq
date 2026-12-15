@@ -1,48 +1,71 @@
-name: Coq CI
+name: Rocq CI
 
+# The whole library is built from scratch on the version the project uses
+# (Rocq 9.0.1). Runs only when sources, the registry or this check change.
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, log2-process-and-catalog ]
+    paths: [ 'src/**', 'Architecture_of_Reasoning/**', '_CoqProject', 'tools/ci_gates.cjs', 'tools/ci_report.cjs', '.github/workflows/coq-ci.yml' ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rocq-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    name: Rocq 9.0.1
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        coq_version: ['8.19']
+    timeout-minutes: 180
+    env:
+      IMAGE: rocq/rocq-prover:9.0.1
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
-    - name: Setup Coq ${{ matrix.coq_version }}
-      uses: coq-community/docker-coq-action@v1
-      with:
-        coq_version: ${{ matrix.coq_version }}
-        ocaml_version: default
-        custom_script: |
-          # Generate Makefile from _CoqProject
-          coq_makefile -f _CoqProject -o CoqMakefile
+    - name: Gates (registry, Admitted, axioms)
+      run: node tools/ci_gates.cjs
 
-          # Compile all files
-          make -f CoqMakefile -j2
+    - name: Pull the image
+      run: docker pull --quiet "$IMAGE"
 
-          # Report results
-          echo ""
-          echo "=== Compilation successful ==="
-          echo ""
+    # The sources are copied inside the container: its user may not write to
+    # the checkout folder of the runner. Only the log goes out, to ./ci-log.
+    # "set +e" before the exit: a login shell also runs ~/.bash_logout, and
+    # with "set -e" a failure there replaces the status of make.
+    # The stack is 1 GiB: with the usual 8 MiB two files overflow it, because
+    # they compute numbers such as 2^16 in unary (stdlib/complexity/
+    # LandscapeZones.v and SolutionClustering.v).
+    - name: Build every registered file
+      run: |
+        mkdir -p ci-log && chmod 777 ci-log
+        docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD":/checkout:ro -v "$PWD/ci-log":/ci-log "$IMAGE" bash -lc '
+          set -e
+          mkdir ~/build && cd ~/build
+          cp -r /checkout/src /checkout/Architecture_of_Reasoning /checkout/_CoqProject .
+          mkdir -p extracted
+          rocq --version
+          echo "stack, KiB: $(ulimit -s)"
+          rocq makefile -f _CoqProject -o build.mk
+          make -f build.mk -k -j"$(nproc)" > build.log 2>&1 || status=$?
+          cp build.log /ci-log/build.log
+          echo "compiled: $(find src Architecture_of_Reasoning -name "*.vo" | wc -l) of $(grep -c "\.v" _CoqProject)"
+          if [ -n "${status:-}" ]; then
+            echo "--- errors"
+            grep -n -A 8 "^Error\|Error:" build.log | head -120 || true
+            echo "--- last lines"
+            tail -n 20 build.log
+            set +e
+            exit "$status"
+          fi
+        '
 
-          # Count theorems and Admitted
-          echo "=== Theorem Count ==="
-          grep -c "Theorem\|Lemma\|Corollary\|Proposition" src/*.v Architecture_of_Reasoning/*.v || true
-          echo ""
-          echo "=== Admitted Count ==="
-          grep -c "Admitted" src/*.v Architecture_of_Reasoning/*.v || true
-          echo ""
-          echo -n "Total Theorems: "
-          grep -r "Theorem\|Lemma\|Corollary\|Proposition" src/*.v Architecture_of_Reasoning/*.v | wc -l
-          echo -n "Total Admitted: "
-          grep -r "Admitted" src/*.v Architecture_of_Reasoning/*.v | wc -l
+    - name: Show the errors on the page of the commit
+      if: failure()
+      run: if [ -f ci-log/build.log ]; then node tools/ci_report.cjs ci-log/build.log; fi

@@ -7,22 +7,40 @@
   {
    "line": 18,
    "theorem": null,
-   "claim": "**Ярусы главы (по компилятору).**  Общее $F\\dashv G$ и монада — `stdlib/` (0 аксиом);\nRAPL — слой `src/category/` (0 аксиом); геом-калибровочная связь Галуа — процессный слой\n(0 аксиом: файл импортирует `Classical`, утверждения его не используют);\nГалуа полей — Часть XI (0 аксиом). Каждый якорь помечаем явно.",
+   "claim": "**Ярусы главы (по компилятору).**  Общее $F\\dashv G$ и монада — `stdlib/` (0 аксиом);\nRAPL — слой `src/category/` (0 аксиом); геом-калибровочная пара — процессный слой\n(0 аксиом);\nГалуа полей — Часть XI (0 аксиом). Каждый якорь помечаем явно.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место 5.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
+   "note": "Место 5.1. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).] Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 36,
+   "line": 35,
    "theorem": "id_is_adjunction",
    "file": "src/stdlib/Adjunction.v",
-   "claim": "конкретным свидетелем (`id_adjunction`, `id_is_adjunction`).",
+   "claim": "Тождественное сопряжение $C\\dashv C$ (оба функтора — тождество) служит\nконкретным свидетелем (`id_adjunction`, `id_is_adjunction`); содержательные экземпляры записи —\nсопряжение уровней `LevelAdj` (14.4) и сопряжения на порядках (ниже). Сопряжённый функтор\nопределён с точностью до естественного изоморфизма: и правый\n(`right_adjoint_unique_up_to_nat_iso`), и левый (`left_adjoint_unique_up_to_nat_iso`); для правых\nизоморфизм, согласованный с единицами, один.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:75): Theorem id_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:75): Theorem id_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 58,
+   "line": 39,
+   "theorem": "right_adjoint_unique_up_to_nat_iso",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "(`right_adjoint_unique_up_to_nat_iso`), и левый (`left_adjoint_unique_up_to_nat_iso`); для правых",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:638) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem right_adjoint_unique_up_to_nat_iso : forall (C D : Category) (F : Functor C D) (G1 G2 : Functor D C) (eta1 : forall c, cat_mor C c (fobj G1 (fobj F c))) (eps1 : forall d, cat_mor D (fobj F (fobj G1 d)) d) (eta2 : forall c, cat_mor C c (fobj G2 (fobj F c))) (eps2 : forall d, cat_mor D (fobj F (fobj G2 d)) d) (H1 : is_natural_adjunction (mkAdj C D F G1 eta1 eps1)) (H2 : is_natural_adjunction (mkAdj C D F G2 eta2 eps2)), exists theta : NatTrans D C G1 G2, NaturalIso D C G1 G2 theta /\\ (forall c : cat_obj C, cat_mor_eq C c (fobj G2 (fobj F c)) (cat_comp C c (fobj G1 (fobj F c)) (fobj G2 (fobj F c)) (nt_comp theta (fobj F c)) (eta1 c)) (eta2 c)) /\\ (forall theta' : NatTrans D C G1 G2, (forall c : cat_obj C, cat_mor_eq C c (fobj G2 (fobj F c)) (cat_comp C c ("
+  },
+  {
+   "line": 39,
+   "theorem": "left_adjoint_unique_up_to_nat_iso",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "(`right_adjoint_unique_up_to_nat_iso`), и левый (`left_adjoint_unique_up_to_nat_iso`); для правых",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:796) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem left_adjoint_unique_up_to_nat_iso : forall (C D : Category) (F1 F2 : Functor C D) (G : Functor D C) (eta1 : forall c, cat_mor C c (fobj G (fobj F1 c))) (eps1 : forall d, cat_mor D (fobj F1 (fobj G d)) d) (eta2 : forall c, cat_mor C c (fobj G (fobj F2 c))) (eps2 : forall d, cat_mor D (fobj F2 (fobj G d)) d) (H1 : is_natural_adjunction (mkAdj C D F1 G eta1 eps1)) (H2 : is_natural_adjunction (mkAdj C D F2 G eta2 eps2)), exists sigma : NatTrans C D F1 F2, NaturalIso C D F1 F2 sigma."
+  },
+  {
+   "line": 62,
    "theorem": "right_adjoint_preserves_terminal",
    "file": "src/category/RightAdjointPreservesLimits.v",
    "claim": "(`right_adjoint_preserves_terminal`). В основе — лемма о *биекции транспонирования*:",
@@ -31,7 +49,7 @@
    "note": "Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:128): Theorem right_adjoint_preserves_terminal : forall (C D : Category) (A : Adjunction C D), unit_natural A -> triangle_right A -> forall t, is_terminal D t -> is_terminal C (fobj (adj_right A) t). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 64,
+   "line": 68,
    "theorem": "right_adjoint_transpose_roundtrip",
    "file": "src/category/RightAdjointPreservesLimits.v",
    "claim": "(`right_adjoint_transpose_roundtrip`) — восьмишаговый диаграммный обход",
@@ -40,7 +58,7 @@
    "note": "Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:63): Lemma right_adjoint_transpose_roundtrip : forall (C D : Category) (A : Adjunction C D), unit_natural A -> triangle_right A -> forall c d (h : cat_mor C c (fobj (adj_right A) d)), cat_mor_eq C c (fobj (adj_right A) d) (cat_comp C c (fobj (adj_right A) (fobj (adj_left A) c)) (fobj (adj_right A) d) (fmor (adj_right A) (cat_comp D (fobj (adj_left A) c) (fobj (adj_left A) (fobj (adj_right A) d)) d (adj_counit A d) (fmor ( По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 72,
+   "line": 76,
    "theorem": "id_adjunction_unit_natural",
    "file": "src/category/RightAdjointPreservesLimits.v",
    "claim": "(`id_adjunction_unit_natural`) и верна для любого сопряжения, чья единица есть настоящее",
@@ -49,7 +67,43 @@
    "note": "Формулировка сверена с файлом (category/RightAdjointPreservesLimits.v:48): Lemma id_adjunction_unit_natural : forall (C : Category), unit_natural (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 80,
+   "theorem": "right_adjoint_preserves_products",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "произведения (`right_adjoint_preserves_products`) и уравнители",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:997) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem right_adjoint_preserves_products : forall (C D : Category) (A : Adjunction C D), is_natural_adjunction A -> forall (d1 d2 p : cat_obj D) (pi1 : cat_mor D p d1) (pi2 : cat_mor D p d2), is_binary_product D d1 d2 p pi1 pi2 -> is_binary_product C (fobj (adj_right A) d1) (fobj (adj_right A) d2) (fobj (adj_right A) p) (fmor (adj_right A) pi1) (fmor (adj_right A) pi2)."
+  },
+  {
    "line": 81,
+   "theorem": "right_adjoint_preserves_equalizers",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "(`right_adjoint_preserves_equalizers`), а левый — начальный объект",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1059) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem right_adjoint_preserves_equalizers : forall (C D : Category) (A : Adjunction C D), is_natural_adjunction A -> forall (d1 d2 : cat_obj D) (f g : cat_mor D d1 d2) (e : cat_obj D) (inc : cat_mor D e d1), is_equalizer D d1 d2 f g e inc -> is_equalizer C (fobj (adj_right A) d1) (fobj (adj_right A) d2) (fmor (adj_right A) f) (fmor (adj_right A) g) (fobj (adj_right A) e) (fmor (adj_right A) inc)."
+  },
+  {
+   "line": 82,
+   "theorem": "left_adjoint_preserves_initial",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "(`left_adjoint_preserves_initial`) и бинарные копроизведения",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1126) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem left_adjoint_preserves_initial : forall (C D : Category) (A : Adjunction C D), counit_natural A -> triangle_left A -> forall i : cat_obj C, is_initial C i -> is_initial D (fobj (adj_left A) i)."
+  },
+  {
+   "line": 83,
+   "theorem": "left_adjoint_preserves_coproducts",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "(`left_adjoint_preserves_coproducts`). Одной теоремой для произвольной диаграммы RAPL не записан —",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1145) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem left_adjoint_preserves_coproducts : forall (C D : Category) (A : Adjunction C D), is_natural_adjunction A -> forall (c1 c2 s : cat_obj C) (in1 : cat_mor C c1 s) (in2 : cat_mor C c2 s), is_binary_coproduct C c1 c2 s in1 in2 -> is_binary_coproduct D (fobj (adj_left A) c1) (fobj (adj_left A) c2) (fobj (adj_left A) s) (fmor (adj_left A) in1) (fmor (adj_left A) in2)."
+  },
+  {
+   "line": 90,
    "theorem": "bind",
    "claim": "`bind`",
    "page_price": "",
@@ -58,7 +112,7 @@
    "external": true
   },
   {
-   "line": 82,
+   "line": 91,
    "theorem": "Option",
    "claim": "`Option`",
    "page_price": "",
@@ -67,7 +121,7 @@
    "external": true
   },
   {
-   "line": 83,
+   "line": 92,
    "theorem": "kleisli_assoc",
    "file": "src/stdlib/Monad.v",
    "claim": "(`kleisli_assoc`) и `m_map`.",
@@ -76,24 +130,33 @@
    "note": "Формулировка сверена с файлом (stdlib/Monad.v:186): Theorem kleisli_assoc : forall (M : Monad) (A B C D : Type) (f : A -> m_type M B) (g : B -> m_type M C) (h : C -> m_type M D) (x : A), m_eq M D (kleisli M A B D f (kleisli M B C D g h) x) (kleisli M A C D (kleisli M A B C f g) h x). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 89,
+   "line": 99,
    "theorem": null,
-   "claim": "(2) *конкретная* монада сопряжения уровней — в *процессном*\nслое, тоже 0 аксиом по компилятору,",
+   "claim": "Для сопряжения уровней монада $T=\\texttt{forget}\\circ\\texttt{embed}$,\nв силу тугости 14.4, *есть тождество* на объектах (`level_system_monad_on_objects`; в процессном\nслое — `monad_is_identity`), а двойственная комонада $\\texttt{embed}\\circ\\texttt{forget}$ изоморфна\nтождеству на забываемых. Всё это — без аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место 5.2. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты, в том числе monad_is_identity, monad_unit_is_iso, comonad_counit_is_iso. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+   "note": "Место 5.2. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты, в том числе monad_is_identity, monad_unit_is_iso, comonad_counit_is_iso. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 91,
+   "line": 99,
    "theorem": "monad_is_identity",
    "file": "src/process/ProcessAdjunction.v",
-   "claim": "(`monad_is_identity`), а двойственная комонада $\\texttt{embed}\\circ\\texttt{forget}$ изоморфна",
+   "claim": "Для сопряжения уровней монада $T=\\texttt{forget}\\circ\\texttt{embed}$,\nв силу тугости 14.4, *есть тождество* на объектах (`level_system_monad_on_objects`; в процессном\nслое — `monad_is_identity`), а двойственная комонада $\\texttt{embed}\\circ\\texttt{forget}$ изоморфна\nтождеству на забываемых. Всё это — без аксиом.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:254): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:254): Theorem monad_is_identity : forall L S, level_monad L S = S. По компилятору: замкнуто (Closed under the global context). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 101,
+   "line": 100,
+   "theorem": "level_system_monad_on_objects",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "в силу тугости 14.4, *есть тождество* на объектах (`level_system_monad_on_objects`; в процессном",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1397) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem level_system_monad_on_objects : forall (L : Level) (S : System L), fobj (cm_T (level_system_monad L)) S = S."
+  },
+  {
+   "line": 111,
    "theorem": "level_equiv_above_bottom",
    "file": "src/category/LevelEmbeddingEquivalence.v",
    "claim": "**(1) Уровни (Глава 14.4).**  $\\texttt{embed}\\dashv\\texttt{forget}$ — настоящее категорное\nсопряжение между $\\Sys(L)$ и $\\Sys(LS L)$, машинная форма дополнительности; единица-изоморфизм;\n`forget` частичен (P1), и эта обструкция стоит на уровне тождества свидетеля: с точностью до\nизоморфизма соседние уровни выше дна эквивалентны (`level_equiv_above_bottom`, 14.4). Ярус: **0 аксиом**.",
@@ -102,7 +165,7 @@
    "note": "Место 5.3. 05.12.2026, первая вычитка. Место П1 таблицы. Страница выводит из частичности forget, что embed не существенно сюръективен и что сопряжение не есть эквивалентность. В формализации доказано другое: complementarity_forget_partial (до 06.12.2026 — complementarity_not_equivalence) и P1_obstructs_total_forget говорят «существует система уровня LS L, свидетель которой не ниже L» (forall L, exists T, ~ is_forgettable L T). Морфизмы систем свидетеля не видят (критерий — носитель и предикат), поэтому над дном иерархии каждая система уровня LS (LS L) изоморфна вложенной: черновая проверка вне хранилища (_p14/scratch/EmbedEssSurjCheck.v, собрана, без допущений) доказала is_ess_surjective (SystemCat (LS L)) (SystemCat (LS (LS L))) (EmbedFunctor (LS L)) и полноту embed. На дне (L = L1) систем нет вовсе (SystemCat_L1_vacuous), и там эквивалентности нет. Обструкция P1 стоит на уровне тождества свидетеля (лейбницево равенство), изоморфизм её не различает — тот же P3 главы 14.3. Вилка — вопрос 79. [05.12.2026, шаг 1, решение автора 79-а: точная картина внесена в формализацию — category/LevelEmbeddingEquivalence.v (20 Qed, все утверждения замкнуты по компилятору): embed_full, embed_faithful_functor, RewitnessFunctor (спуск со сменой свидетеля), embed_ess_surjective_above_bottom, level_equiv_above_bottom (CatEquiv соседних уровней над дном), no_system_at_bottom, no_equivalence_at_bottom, embed_never_equals_unforgettable, embed_misses_witness_system, embed_forget_obj_eq, embed_image_is_forgettable_part (образ embed с точностью до тождества — ровно забываемая часть), forgettable_not_iso_invariant, P1_obstruction_is_identity_level. Слово автора 84-а (05.12.2026): страница приведена к доказанному — 7 правок внесены (правки-часть-XIV/шаг-01-уровни.txt). Место закрыто.]"
   },
   {
-   "line": 103,
+   "line": 113,
    "theorem": "forget",
    "claim": "`forget`",
    "page_price": "",
@@ -111,16 +174,16 @@
    "external": true
   },
   {
-   "line": 106,
+   "line": 116,
    "theorem": "galois_inclusion_reversing",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
-   "claim": "**(2) Галуа полей (Часть XI).**  Соответствие Галуа для $ℚ[\\sqrt2,\\sqrt3]$ — *антитонная\nсвязь Галуа*: решётка подгрупп $\\Gal$ и решётка промежуточных полей соответствуют друг другу\n*обращая включение*. В формальном слое XI это теоремы о всей решётке: у $V_4$ ровно $5$\nподгрупп (`v4_subgroups_exactly_five`); включение обращается для всякой пары подгрупп и в\nобе стороны (`galois_inclusion_reversing`); подгруппа возвращается по своему неподвижному\nполю (`Stab_Fix`); $[E:ℚ]=|\\Gal|=4$ (`degree_equals_galois_order`).\n[^5]\nАнтитонная связь Галуа *читается* как сопряжение между порядком и *обратным* порядком — тот\nже скелет «$\\dashv$», обращающий направление. Экземпляром записи `Adjunction` между двумя\nпорядками это соответствие не оформлено — это горизонт.",
+   "claim": "**(2) Галуа полей (Часть XI).**  Соответствие Галуа для $ℚ[\\sqrt2,\\sqrt3]$ — *антитонная\nсвязь Галуа*: решётка подгрупп $\\Gal$ и решётка промежуточных полей соответствуют друг другу\n*обращая включение*. В формальном слое XI это теоремы о всей решётке: у $V_4$ ровно $5$\nподгрупп (`v4_subgroups_exactly_five`); включение обращается для всякой пары подгрупп и в\nобе стороны (`galois_inclusion_reversing`); подгруппа возвращается по своему неподвижному\nполю (`Stab_Fix`); $[E:ℚ]=|\\Gal|=4$ (`degree_equals_galois_order`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 5.4. 05.12.2026, первая вычитка. Место П6 таблицы. Страница опирается на correspondence_inclusion_reversing (одно включение в координатах: forall u, (c1 u == 0 /\\ c2 u == 0 /\\ c3 u == 0) -> (c1 u == 0 /\\ c3 u == 0)) и говорит, что теоремы обо всей решётке в слое Части XI нет. С 01.12.2026 (Часть XI, шаг 6) она есть: algebra/GaloisCorrespondenceQ23.v — galois_inclusion_reversing (включение обращается для всех пар подгрупп и в обе стороны), Stab_Fix, Fix_is_subfield, v4_subgroups_exactly_five, galois_group_is_V4; страница 11.5 на них уже опирается. Здесь правится только текст страницы и сноска 5. [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+   "note": "Место 5.4. 05.12.2026, первая вычитка. Место П6 таблицы. Страница опирается на correspondence_inclusion_reversing (одно включение в координатах: forall u, (c1 u == 0 /\\ c2 u == 0 /\\ c3 u == 0) -> (c1 u == 0 /\\ c3 u == 0)) и говорит, что теоремы обо всей решётке в слое Части XI нет. С 01.12.2026 (Часть XI, шаг 6) она есть: algebra/GaloisCorrespondenceQ23.v — galois_inclusion_reversing (включение обращается для всех пар подгрупп и в обе стороны), Stab_Fix, Fix_is_subfield, v4_subgroups_exactly_five, galois_group_is_V4; страница 11.5 на них уже опирается. Здесь правится только текст страницы и сноска 5. [06.12.2026, шаг 5: Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 109,
+   "line": 119,
    "theorem": "v4_subgroups_exactly_five",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "подгрупп (`v4_subgroups_exactly_five`); включение обращается для всякой пары подгрупп и в",
@@ -129,7 +192,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisCorrespondenceQ23.v:182): Theorem v4_subgroups_exactly_five : forall S : V4 -> bool, is_subgroup S <-> (same S H_id \\/ same S H_sig \\/ same S H_tau \\/ same S H_st \\/ same S H_all). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 111,
+   "line": 121,
    "theorem": "Stab_Fix",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "полю (`Stab_Fix`); $[E:ℚ]=|\\Gal|=4$ (`degree_equals_galois_order`).",
@@ -138,7 +201,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisCorrespondenceQ23.v:302): Theorem Stab_Fix : forall S : V4 -> bool, is_subgroup S -> forall g : V4, Stab (Fix S) g <-> S g = true. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 111,
+   "line": 121,
    "theorem": "degree_equals_galois_order",
    "file": "src/algebra/GaloisDegreeQ23.v",
    "claim": "полю (`Stab_Fix`); $[E:ℚ]=|\\Gal|=4$ (`degree_equals_galois_order`).",
@@ -147,43 +210,106 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisDegreeQ23.v:67): Theorem degree_equals_galois_order : ext_degree = galois_order. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 120,
+   "line": 126,
+   "theorem": "preorder_adjunction_iff_galois",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "и то же (`preorder_adjunction_iff_galois`). Соответствие Галуа для $ℚ[\\sqrt2,\\sqrt3]$ оформлено",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:927) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem preorder_adjunction_iff_galois : forall (P Q : Preorder) (f : po_carrier P -> po_carrier Q) (g : po_carrier Q -> po_carrier P), (forall x y, po_le (f x) y <-> po_le x (g y)) <-> exists A : Adjunction (PreorderCat P) (PreorderCat Q), is_natural_adjunction A /\\ (forall x, fobj (adj_left A) x = f x) /\\ (forall y, fobj (adj_right A) y = g y)."
+  },
+  {
+   "line": 128,
+   "theorem": "q23_counit_iso_on_subgroups",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "подгруппе (`q23_counit_iso_on_subgroups`), а единица — на каждой промежуточной подалгебре, для",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:992) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem q23_counit_iso_on_subgroups : forall (S : V4 -> bool), is_subgroup S -> is_iso (PreorderCat GroupPredOpPreorder) (fobj (adj_left q23_galois_adjunction) (fobj (adj_right q23_galois_adjunction) (fun g => S g = true))) (fun g => S g = true) (adj_counit q23_galois_adjunction (fun g => S g = true))."
+  },
+  {
+   "line": 129,
+   "theorem": "q23_unit_iso_on_subfields",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "которой решено, входят ли в неё $\\sqrt2$, $\\sqrt3$ и $\\sqrt6$ (`q23_unit_iso_on_subfields`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1011) при внесении основного текста, 15.12.2026 (316-а … 319-а): Theorem q23_unit_iso_on_subfields : forall (K : E -> Prop), Q_subalgebra K -> (K r2 \\/ ~ K r2) -> (K r3 \\/ ~ K r3) -> (K r6 \\/ ~ K r6) -> is_iso (PreorderCat FieldPredPreorder) K (fobj (adj_right q23_galois_adjunction) (fobj (adj_left q23_galois_adjunction) K)) (adj_unit q23_galois_adjunction K)."
+  },
+  {
+   "line": 131,
    "theorem": "galois_lower_trivial",
    "file": "src/process/ProcessGGGalois.v",
-   "claim": "(`galois_lower_trivial`: $F(G(gc))$ тривиальнее $gc$), а $\\mathrm{id}\\le G\\circ F$",
+   "claim": "**(3) Геометрия${}\\leftrightarrow{}$калибровка (Часть XII, фаза 14A).**  Между геометриями\n(«грубее${}\\leq{}$тоньше») и калибровочными конфигурациями («тривиальнее${}\\leq{}$возбуждённее»)\nдоказаны *компоненты* двойственности: $F(G(gc))$ тривиальнее $gc$ на каждой связи\n(`galois_lower_trivial`), а все рёбра $G(F(\\mathcal G))$ получают одну длину $\\tfrac12$\n(`galois_upper`); их собирает `geom_gauge_galois`, чтение — в `galois_physical_meaning`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:144): Lemma galois_lower_trivial : forall gc, forall k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> Qabs (gc_nth_link (F_obj (G_obj gc)) k - 1) <= Qabs (gc_nth_link gc k - 1). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:144): Lemma galois_lower_trivial : forall gc, forall k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> Qabs (gc_nth_link (F_obj (G_obj gc)) k - 1) <= Qabs (gc_nth_link gc k - 1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 121,
+   "line": 131,
    "theorem": "galois_upper",
    "file": "src/process/ProcessGGGalois.v",
-   "claim": "прочитывается через униформизацию геометрии (`galois_upper`); теорема",
+   "claim": "**(3) Геометрия${}\\leftrightarrow{}$калибровка (Часть XII, фаза 14A).**  Между геометриями\n(«грубее${}\\leq{}$тоньше») и калибровочными конфигурациями («тривиальнее${}\\leq{}$возбуждённее»)\nдоказаны *компоненты* двойственности: $F(G(gc))$ тривиальнее $gc$ на каждой связи\n(`galois_lower_trivial`), а все рёбра $G(F(\\mathcal G))$ получают одну длину $\\tfrac12$\n(`galois_upper`); их собирает `geom_gauge_galois`, чтение — в `galois_physical_meaning`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Утверждение: у G(F(G)) все рёбра длины 1/2 — униформизация геометрии. Страница говорит «прочитывается через униформизацию» — по формуле. Формулировка сверена с файлом (process/ProcessGGGalois.v:156): Theorem galois_upper : forall G, forall e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Утверждение: у G(F(G)) все рёбра длины 1/2 — униформизация геометрии. Страница говорит «прочитывается через униформизацию» — по формуле. Формулировка сверена с файлом (process/ProcessGGGalois.v:156): Theorem galois_upper : forall G, forall e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2. По компилятору: замкнуто (Closed under the global context). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 122,
+   "line": 131,
    "theorem": "geom_gauge_galois",
    "file": "src/process/ProcessGGGalois.v",
-   "claim": "`geom_gauge_galois` пакует *компоненты* (сохранение вершин, тривиализация связей,",
+   "claim": "**(3) Геометрия${}\\leftrightarrow{}$калибровка (Часть XII, фаза 14A).**  Между геометриями\n(«грубее${}\\leq{}$тоньше») и калибровочными конфигурациями («тривиальнее${}\\leq{}$возбуждённее»)\nдоказаны *компоненты* двойственности: $F(G(gc))$ тривиальнее $gc$ на каждой связи\n(`galois_lower_trivial`), а все рёбра $G(F(\\mathcal G))$ получают одну длину $\\tfrac12$\n(`galois_upper`); их собирает `geom_gauge_galois`, чтение — в `galois_physical_meaning`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:179): Theorem geom_gauge_galois : (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\\ (forall gc, geom_nvertices (G_obj gc) = gc_nvertices gc) /\\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1) /\\ (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:179): Theorem geom_gauge_galois : (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\\ (forall gc, geom_nvertices (G_obj gc) = gc_nvertices gc) /\\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1) /\\ (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2). По компилятору: замкнуто (Closed under the global context). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 124,
+   "line": 131,
    "theorem": "galois_physical_meaning",
    "file": "src/process/ProcessGGGalois.v",
-   "claim": "(`galois_physical_meaning`).",
+   "claim": "**(3) Геометрия${}\\leftrightarrow{}$калибровка (Часть XII, фаза 14A).**  Между геометриями\n(«грубее${}\\leq{}$тоньше») и калибровочными конфигурациями («тривиальнее${}\\leq{}$возбуждённее»)\nдоказаны *компоненты* двойственности: $F(G(gc))$ тривиальнее $gc$ на каждой связи\n(`galois_lower_trivial`), а все рёбра $G(F(\\mathcal G))$ получают одну длину $\\tfrac12$\n(`galois_upper`); их собирает `geom_gauge_galois`, чтение — в `galois_physical_meaning`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:202): Theorem galois_physical_meaning : (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2) /\\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (process/ProcessGGGalois.v:202): Theorem galois_physical_meaning : (forall G e, In e (geom_edges (G_obj (F_obj G))) -> edge_length e == 1 # 2) /\\ (forall gc k, (k < length (gc_edges (F_obj (G_obj gc))))%nat -> gc_nth_link (F_obj (G_obj gc)) k == 1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
+  },
+  {
+   "line": 136,
+   "theorem": "F_obj_not_monotone_on_geom_coarser",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "*Важно:* связью Галуа на самих геометриях и конфигурациях эта пара не служит. Когда меняется\nграф, $F$ порядка не сохраняет (`F_obj_not_monotone_on_geom_coarser`,\n`F_obj_not_monotone_same_vertices`); неравенство $\\mathcal G\\le G(F(\\mathcal G))$ нарушает уже петля\nдлины $1$ (`geom_coarser_GF_fails_for_length_one`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1033) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem F_obj_not_monotone_on_geom_coarser : exists G1 G2 : QGeometry, geom_coarser G1 G2 /\\ ~ gauge_more_trivial (F_obj G1) (F_obj G2). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
+  },
+  {
+   "line": 136,
+   "theorem": "F_obj_not_monotone_same_vertices",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "*Важно:* связью Галуа на самих геометриях и конфигурациях эта пара не служит. Когда меняется\nграф, $F$ порядка не сохраняет (`F_obj_not_monotone_on_geom_coarser`,\n`F_obj_not_monotone_same_vertices`); неравенство $\\mathcal G\\le G(F(\\mathcal G))$ нарушает уже петля\nдлины $1$ (`geom_coarser_GF_fails_for_length_one`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1055) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem F_obj_not_monotone_same_vertices : exists G1 G2 : QGeometry, geom_nvertices G1 = geom_nvertices G2 /\\ geom_coarser G1 G2 /\\ ~ gauge_more_trivial (F_obj G1) (F_obj G2). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
+  },
+  {
+   "line": 136,
+   "theorem": "geom_coarser_GF_fails_for_length_one",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "*Важно:* связью Галуа на самих геометриях и конфигурациях эта пара не служит. Когда меняется\nграф, $F$ порядка не сохраняет (`F_obj_not_monotone_on_geom_coarser`,\n`F_obj_not_monotone_same_vertices`); неравенство $\\mathcal G\\le G(F(\\mathcal G))$ нарушает уже петля\nдлины $1$ (`geom_coarser_GF_fails_for_length_one`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1072) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem geom_coarser_GF_fails_for_length_one : ~ geom_coarser (one_self_loop_geom 1 one_pos_Q) (G_obj (F_obj (one_self_loop_geom 1 one_pos_Q))). Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
    "line": 139,
+   "theorem": "defect_length_galois_is_natural_adjunction",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "Точное сопряжение держится на величинах: между\nдефектом связи $d\\ge 0$ и эффективной длиной $w\\in(0,1]$ отображения $d\\mapsto 1/(1+d)$ и\n$w\\mapsto(1-w)/w$ образуют связь Галуа и экземпляр записи `Adjunction`\n(`defect_length_galois_adjunction`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1168) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem defect_length_galois_is_natural_adjunction : is_natural_adjunction defect_length_galois_adjunction. Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
+  },
+  {
+   "line": 153,
    "theorem": "automorphism_is_iso",
    "file": "src/category/ERRCategoryRecord.v",
    "claim": "Там калибровочная группа есть *группа автоморфизмов*\nкатегории E/R/R; число образующих $N^2-1$ задано определением (единица для $U(1)$ — отдельным),\nи по ним счёт складывается в $SU(3)\\times SU(2)\\times U(1)$: $8+3+1=12$. Это *сопоставление\nобъектов* плюс *группа автоморфизмов*, а *не* сопряжение.\n[^7] Вдобавок отождествление\n$\\Aut(\\mathrm{ERR}_N)\\cong SU(N)$ — *континуальный* мост (требует топологию, которую P4\nотдаёт процессным пределам), а не дискретная машинная теорема: доказана *конечная* структура —\nE/R/R есть категория, автоморфизмы каждого объекта образуют группу, — а вывод числа образующих\nиз группы и группа Ли — горизонт (14.7).",
@@ -192,15 +318,15 @@
    "note": "Место 5.5. 05.12.2026, первая вычитка. Место П7 таблицы. Число образующих N^2 - 1 в формализации задано определением: aut_generator_count n := n * n - 1 (foundation/ERRAutomorphism.v:132), u1_aut_generators := 1 (там же, строка 139); generators_match_sm — арифметика 8 + 3 + 1 = 12 над этими определениями. Доказаны законы группы автоморфизмов одного объекта (тождество, ассоциативность, левый обратный). Связи между группой автоморфизмов конечного объекта и числом N^2 - 1 в формализации нет: слова «счёт образующих доказан» говорят больше файла. [05.12.2026, шаг 3 (решение автора 82-а): в новом файле src/category/ERRCategoryRecord.v доказано, что автоморфизмы прежнего файла — в точности изоморфизмы A -> A категории ERRCat (двусторонний обратный на носителе). Там же доказано: объект, у которого роли элементов попарно различны, жёсток (distinct_roles_rigid); таковы три семени (seed_automorphisms_trivial) и всякий объект, построенный из вложенного различения (automorphisms_of_objects_from_distinction_trivial), — их группы автоморфизмов тривиальны, и число N^2 - 1 из них не считывается (generator_count_not_read_from_seed_automorphisms). Симметрия возникает у элементов одной роли (shared_role_gives_symmetry). Вывод числа образующих из группы — горизонт. Слово автора 86-а (05.12.2026): страницы приведены к доказанному — 8 правок внесены (правки-часть-XIV/шаг-03-категория-ERR.txt). Место закрыто.]"
   },
   {
-   "line": 191,
+   "line": 206,
    "theorem": null,
-   "claim": "**Ярусы (честно).**  Общее сопряжение и монада — `Adjunction.v` (5 Qed) +\n`Monad.v` (20 Qed), **0 аксиом**. RAPL —\n`RightAdjointPreservesLimits.v` (3 Qed), **0 аксиом**. Галуа полей — Часть XI\n(**0 аксиом**). Геом-калибровка — `ProcessGGGalois.v` (15 Qed), процессный слой:\nфайл импортирует `Classical`, а все его 17 объявлений замкнуты — **0 аксиом**.",
+   "claim": "**Ярусы (честно).**  Общее сопряжение и монада — `Adjunction.v` (5 `Qed`) +\n`Monad.v` (20 `Qed`), **0 аксиом**. Единственность, композиция, сохранение пределов и копределов,\nмонада сопряжения — `RightAdjointPreservesLimits.v` (3 `Qed`) + `AdjunctionCompleteness.v`\n(38 `Qed`), **0 аксиом**. Сопряжение уровней — `LevelForgetFunctor.v` (8 `Qed`), **0 аксиом**. Галуа\nполей — Часть XI и `EquivalenceAndGalois.v` (31 `Qed`), **0 аксиом**. Геом-калибровка —\n`ProcessGGGalois.v` (15 `Qed`), процессный слой: все его 17\nобъявлений замкнуты — **0 аксиом**.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место 5.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт Qed на странице верен (5, 20, 3, 15). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
+   "note": "Место 5.6. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт Qed на странице верен (5, 20, 3, 15). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).] Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "_right",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
    "page_price": "",
@@ -209,7 +335,7 @@
    "external": true
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "id_adjunction_triangle_left",
    "file": "src/stdlib/Adjunction.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -218,7 +344,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:61): Theorem id_adjunction_triangle_left : forall C, triangle_left (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "id_defect_zero",
    "file": "src/stdlib/Adjunction.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -227,7 +353,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:92): Theorem id_defect_zero : forall C, adj_defect_type (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "id_adjunction_is_adjunction",
    "file": "src/stdlib/Adjunction.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -236,7 +362,7 @@
    "note": "Утверждение: тождественное сопряжение есть сопряжение — то же, что id_is_adjunction. Слово автора 91-б (06.12.2026): лемма переименована (было adjunction_unique_up_to_iso); страница называет её повтором тождественного случая, общая единственность правого сопряжённого — горизонт. Место П13 закрыто. Формулировка сверена с файлом (stdlib/Adjunction.v:102): Theorem id_adjunction_is_adjunction : forall C, is_adjunction (id_adjunction C). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "adj_from_hom_bijection_valid",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -245,7 +371,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:448) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem adj_from_hom_bijection_valid : forall {C D : Category} {F : Functor C D} {G : Functor D C} (H : HomAdjBijection C D F G), is_natural_adjunction (adj_from_hom_bijection H)."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "compose_adjunction_valid",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -254,7 +380,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:890) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem compose_adjunction_valid : forall {C D E : Category} (A1 : Adjunction C D) (A2 : Adjunction D E) (HA1 : is_natural_adjunction A1) (HA2 : is_natural_adjunction A2), is_natural_adjunction (compose_adjunction A1 A2 HA1 HA2)."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "id_adjunction_triangle_right",
    "file": "src/stdlib/Adjunction.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -263,7 +389,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Adjunction.v:68) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem id_adjunction_triangle_right : forall C, triangle_right (id_adjunction C)."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "left_adjoint_unique_up_to_nat_iso",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -272,7 +398,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:796) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem left_adjoint_unique_up_to_nat_iso : forall (C D : Category) (F1 F2 : Functor C D) (G : Functor D C) (eta1 : forall c, cat_mor C c (fobj G (fobj F1 c))) (eps1 : forall d, cat_mor D (fobj F1 (fobj G d)) d) (eta2 : forall c, cat_mor C c (fobj G (fobj F2 c))) (eps2 : forall d, cat_mor D (fobj F2 (fobj G d)) d) (H1 : is_natural_adjunction (mkAdj C D F1 G eta1 eps1)) (H2 : is_natural_adjunction (mkAdj C D F2 G eta2"
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "level_adj_is_natural_adjunction",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -281,7 +407,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:902) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem level_adj_is_natural_adjunction : forall (L : Level), is_natural_adjunction (LevelAdj L)."
   },
   {
-   "line": 204,
+   "line": 221,
    "theorem": "right_adjoint_unique_up_to_nat_iso",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^1]: `src/stdlib/Adjunction.v` (5 `Qed`, 0 `Admitted`, 0 аксиом): `Record Adjunction` (`mkAdj`), `triangle_left`, `triangle_right`, `is_adjunction`, `id_adjunction`, `id_adjunction_triangle_left`, `id_adjunction_triangle_right`, `id_is_adjunction`, `id_defect_zero` (лемма `id_adjunction_is_adjunction` повторяет `id_is_adjunction`). Полная конструктивная теория сопряжений развёрнута в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `is_natural_adjunction`, эквивалентность с естественной биекцией Hom-множеств (`HomAdjBijection`, `hom_bijection_of_adj`, `adj_from_hom_bijection_valid`), единственность правого и левого сопряжённых с точностью до канонического естественного изоморфизма (`right_adjoint_unique_up_to_nat_iso`, `left_adjoint_unique_up_to_nat_iso`), композиция сопряжений (`compose_adjunction_valid`) и экземпляр корпуса `level_adj_is_natural_adjunction` (из `src/LevelForgetFunctor.v`, 8 `Qed`).",
@@ -290,7 +416,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:638) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem right_adjoint_unique_up_to_nat_iso : forall (C D : Category) (F : Functor C D) (G1 G2 : Functor D C) (eta1 : forall c, cat_mor C c (fobj G1 (fobj F c))) (eps1 : forall d, cat_mor D (fobj F (fobj G1 d)) d) (eta2 : forall c, cat_mor C c (fobj G2 (fobj F c))) (eps2 : forall d, cat_mor D (fobj F (fobj G2 d)) d) (H1 : is_natural_adjunction (mkAdj C D F G1 eta1 eps1)) (H2 : is_natural_adjunction (mkAdj C D F G2 eta"
   },
   {
-   "line": 205,
+   "line": 222,
    "theorem": null,
    "claim": "`src/category/RightAdjointPreservesLimits.v` (3 `Qed`, 0 `Admitted`, 0 аксиом)",
    "page_price": "0 аксиом",
@@ -298,7 +424,7 @@
    "note": "Место 5.7. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
   },
   {
-   "line": 205,
+   "line": 222,
    "theorem": "embed_to_forgettable_preserves_initial",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^2]: `src/category/RightAdjointPreservesLimits.v` (3 `Qed`, 0 `Admitted`, 0 аксиом): `unit_natural`, `id_adjunction_unit_natural`, `right_adjoint_transpose_roundtrip`, `right_adjoint_preserves_terminal`. Общий конечный случай RAPL и двойственный LAPL доказаны в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `right_adjoint_preserves_products`, `right_adjoint_preserves_equalizers`, `left_adjoint_preserves_initial`, `left_adjoint_preserves_coproducts`; для межуровневого сопряжения `LevelAdj` отсюда выведены `forget_functor_preserves_terminal` и `embed_to_forgettable_preserves_initial`.",
@@ -307,7 +433,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1200) при приёмке сдачи Carbon, 15.12.2026 (313-а): Corollary embed_to_forgettable_preserves_initial : forall (L : Level) (I : System L), is_initial (SystemCat L) I -> is_initial (ForgettableCat L) (fobj (EmbedToForgettable L) I)."
   },
   {
-   "line": 205,
+   "line": 222,
    "theorem": "forget_functor_preserves_terminal",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^2]: `src/category/RightAdjointPreservesLimits.v` (3 `Qed`, 0 `Admitted`, 0 аксиом): `unit_natural`, `id_adjunction_unit_natural`, `right_adjoint_transpose_roundtrip`, `right_adjoint_preserves_terminal`. Общий конечный случай RAPL и двойственный LAPL доказаны в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `right_adjoint_preserves_products`, `right_adjoint_preserves_equalizers`, `left_adjoint_preserves_initial`, `left_adjoint_preserves_coproducts`; для межуровневого сопряжения `LevelAdj` отсюда выведены `forget_functor_preserves_terminal` и `embed_to_forgettable_preserves_initial`.",
@@ -316,7 +442,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:910) при приёмке сдачи Carbon, 15.12.2026 (313-а): Corollary forget_functor_preserves_terminal : forall (L : Level) (T : cat_obj (ForgettableCat L)), is_terminal (ForgettableCat L) T -> is_terminal (SystemCat L) (fobj (ForgetFunctor L) T)."
   },
   {
-   "line": 205,
+   "line": 222,
    "theorem": "left_adjoint_preserves_coproducts",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^2]: `src/category/RightAdjointPreservesLimits.v` (3 `Qed`, 0 `Admitted`, 0 аксиом): `unit_natural`, `id_adjunction_unit_natural`, `right_adjoint_transpose_roundtrip`, `right_adjoint_preserves_terminal`. Общий конечный случай RAPL и двойственный LAPL доказаны в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `right_adjoint_preserves_products`, `right_adjoint_preserves_equalizers`, `left_adjoint_preserves_initial`, `left_adjoint_preserves_coproducts`; для межуровневого сопряжения `LevelAdj` отсюда выведены `forget_functor_preserves_terminal` и `embed_to_forgettable_preserves_initial`.",
@@ -325,7 +451,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1145) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem left_adjoint_preserves_coproducts : forall (C D : Category) (A : Adjunction C D), is_natural_adjunction A -> forall (c1 c2 s : cat_obj C) (in1 : cat_mor C c1 s) (in2 : cat_mor C c2 s), is_binary_coproduct C c1 c2 s in1 in2 -> is_binary_coproduct D (fobj (adj_left A) c1) (fobj (adj_left A) c2) (fobj (adj_left A) s) (fmor (adj_left A) in1) (fmor (adj_left A) in2)."
   },
   {
-   "line": 205,
+   "line": 222,
    "theorem": "left_adjoint_preserves_initial",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^2]: `src/category/RightAdjointPreservesLimits.v` (3 `Qed`, 0 `Admitted`, 0 аксиом): `unit_natural`, `id_adjunction_unit_natural`, `right_adjoint_transpose_roundtrip`, `right_adjoint_preserves_terminal`. Общий конечный случай RAPL и двойственный LAPL доказаны в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `right_adjoint_preserves_products`, `right_adjoint_preserves_equalizers`, `left_adjoint_preserves_initial`, `left_adjoint_preserves_coproducts`; для межуровневого сопряжения `LevelAdj` отсюда выведены `forget_functor_preserves_terminal` и `embed_to_forgettable_preserves_initial`.",
@@ -334,7 +460,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1126) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem left_adjoint_preserves_initial : forall (C D : Category) (A : Adjunction C D), counit_natural A -> triangle_left A -> forall i : cat_obj C, is_initial C i -> is_initial D (fobj (adj_left A) i)."
   },
   {
-   "line": 205,
+   "line": 222,
    "theorem": "right_adjoint_preserves_equalizers",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^2]: `src/category/RightAdjointPreservesLimits.v` (3 `Qed`, 0 `Admitted`, 0 аксиом): `unit_natural`, `id_adjunction_unit_natural`, `right_adjoint_transpose_roundtrip`, `right_adjoint_preserves_terminal`. Общий конечный случай RAPL и двойственный LAPL доказаны в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `right_adjoint_preserves_products`, `right_adjoint_preserves_equalizers`, `left_adjoint_preserves_initial`, `left_adjoint_preserves_coproducts`; для межуровневого сопряжения `LevelAdj` отсюда выведены `forget_functor_preserves_terminal` и `embed_to_forgettable_preserves_initial`.",
@@ -343,7 +469,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1059) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem right_adjoint_preserves_equalizers : forall (C D : Category) (A : Adjunction C D), is_natural_adjunction A -> forall (d1 d2 : cat_obj D) (f g : cat_mor D d1 d2) (e : cat_obj D) (inc : cat_mor D e d1), is_equalizer D d1 d2 f g e inc -> is_equalizer C (fobj (adj_right A) d1) (fobj (adj_right A) d2) (fmor (adj_right A) f) (fmor (adj_right A) g) (fobj (adj_right A) e) (fmor (adj_right A) inc)."
   },
   {
-   "line": 205,
+   "line": 222,
    "theorem": "right_adjoint_preserves_products",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^2]: `src/category/RightAdjointPreservesLimits.v` (3 `Qed`, 0 `Admitted`, 0 аксиом): `unit_natural`, `id_adjunction_unit_natural`, `right_adjoint_transpose_roundtrip`, `right_adjoint_preserves_terminal`. Общий конечный случай RAPL и двойственный LAPL доказаны в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `right_adjoint_preserves_products`, `right_adjoint_preserves_equalizers`, `left_adjoint_preserves_initial`, `left_adjoint_preserves_coproducts`; для межуровневого сопряжения `LevelAdj` отсюда выведены `forget_functor_preserves_terminal` и `embed_to_forgettable_preserves_initial`.",
@@ -352,7 +478,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:997) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem right_adjoint_preserves_products : forall (C D : Category) (A : Adjunction C D), is_natural_adjunction A -> forall (d1 d2 p : cat_obj D) (pi1 : cat_mor D p d1) (pi2 : cat_mor D p d2), is_binary_product D d1 d2 p pi1 pi2 -> is_binary_product C (fobj (adj_right A) d1) (fobj (adj_right A) d2) (fobj (adj_right A) p) (fmor (adj_right A) pi1) (fmor (adj_right A) pi2)."
   },
   {
-   "line": 206,
+   "line": 223,
    "theorem": "kleisli_id_left",
    "file": "src/stdlib/Monad.v",
    "claim": "[^3]: `src/stdlib/Monad.v` (20 `Qed`, 0 `Admitted`, 0 аксиом): `Record Monad`, `m_left_id`, `m_right_id`, `m_assoc`; `OptionMonad`, `ListMonad`, `ResultMonad`; `kleisli_assoc`, `kleisli_id_left`, `kleisli_id_right`, `m_map_id`. Общая теорема «всякое естественное сопряжение индуцирует категорную монаду» доказана в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `CatMonad`, `monad_of_adjunction`, экземпляр на категориях систем `level_system_monad` (на объектах она тождественна: `level_system_monad_on_objects`) и мост от `CatMonad` на `TypeCat` к вычислительной записи `Monad` (`stdlib_monad_of_typecat_monad`, `adjunction_on_typecat_yields_stdlib_monad`).",
@@ -361,7 +487,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Monad.v:197): Theorem kleisli_id_left : forall (M : Monad) (A B : Type) (f : A -> m_type M B) (x : A), m_eq M B (kleisli M A A B (m_return M A) f x) (f x). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 206,
+   "line": 223,
    "theorem": "m_map_id",
    "file": "src/stdlib/Monad.v",
    "claim": "[^3]: `src/stdlib/Monad.v` (20 `Qed`, 0 `Admitted`, 0 аксиом): `Record Monad`, `m_left_id`, `m_right_id`, `m_assoc`; `OptionMonad`, `ListMonad`, `ResultMonad`; `kleisli_assoc`, `kleisli_id_left`, `kleisli_id_right`, `m_map_id`. Общая теорема «всякое естественное сопряжение индуцирует категорную монаду» доказана в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `CatMonad`, `monad_of_adjunction`, экземпляр на категориях систем `level_system_monad` (на объектах она тождественна: `level_system_monad_on_objects`) и мост от `CatMonad` на `TypeCat` к вычислительной записи `Monad` (`stdlib_monad_of_typecat_monad`, `adjunction_on_typecat_yields_stdlib_monad`).",
@@ -370,7 +496,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Monad.v:219): Theorem m_map_id : forall (M : Monad) (A : Type) (m : m_type M A), m_eq M A (m_map M A A (fun x => x) m) m. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 206,
+   "line": 223,
    "theorem": "adjunction_on_typecat_yields_stdlib_monad",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^3]: `src/stdlib/Monad.v` (20 `Qed`, 0 `Admitted`, 0 аксиом): `Record Monad`, `m_left_id`, `m_right_id`, `m_assoc`; `OptionMonad`, `ListMonad`, `ResultMonad`; `kleisli_assoc`, `kleisli_id_left`, `kleisli_id_right`, `m_map_id`. Общая теорема «всякое естественное сопряжение индуцирует категорную монаду» доказана в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `CatMonad`, `monad_of_adjunction`, экземпляр на категориях систем `level_system_monad` (на объектах она тождественна: `level_system_monad_on_objects`) и мост от `CatMonad` на `TypeCat` к вычислительной записи `Monad` (`stdlib_monad_of_typecat_monad`, `adjunction_on_typecat_yields_stdlib_monad`).",
@@ -379,7 +505,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1445) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem adjunction_on_typecat_yields_stdlib_monad : forall (D : Category) (A : Adjunction TypeCat D), is_natural_adjunction A -> exists M : Monad.Monad, (forall X : Type, Monad.m_type M X = fobj (adj_right A) (fobj (adj_left A) X))."
   },
   {
-   "line": 206,
+   "line": 223,
    "theorem": "kleisli_id_right",
    "file": "src/stdlib/Monad.v",
    "claim": "[^3]: `src/stdlib/Monad.v` (20 `Qed`, 0 `Admitted`, 0 аксиом): `Record Monad`, `m_left_id`, `m_right_id`, `m_assoc`; `OptionMonad`, `ListMonad`, `ResultMonad`; `kleisli_assoc`, `kleisli_id_left`, `kleisli_id_right`, `m_map_id`. Общая теорема «всякое естественное сопряжение индуцирует категорную монаду» доказана в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `CatMonad`, `monad_of_adjunction`, экземпляр на категориях систем `level_system_monad` (на объектах она тождественна: `level_system_monad_on_objects`) и мост от `CatMonad` на `TypeCat` к вычислительной записи `Monad` (`stdlib_monad_of_typecat_monad`, `adjunction_on_typecat_yields_stdlib_monad`).",
@@ -388,7 +514,7 @@
    "note": "Формулировка сверена с файлом (stdlib/Monad.v:206) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem kleisli_id_right : forall (M : Monad) (A B : Type) (f : A -> m_type M B) (x : A), m_eq M B (kleisli M A B B f (m_return M B) x) (f x)."
   },
   {
-   "line": 206,
+   "line": 223,
    "theorem": "level_system_monad_on_objects",
    "file": "src/category/AdjunctionCompleteness.v",
    "claim": "[^3]: `src/stdlib/Monad.v` (20 `Qed`, 0 `Admitted`, 0 аксиом): `Record Monad`, `m_left_id`, `m_right_id`, `m_assoc`; `OptionMonad`, `ListMonad`, `ResultMonad`; `kleisli_assoc`, `kleisli_id_left`, `kleisli_id_right`, `m_map_id`. Общая теорема «всякое естественное сопряжение индуцирует категорную монаду» доказана в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом): `CatMonad`, `monad_of_adjunction`, экземпляр на категориях систем `level_system_monad` (на объектах она тождественна: `level_system_monad_on_objects`) и мост от `CatMonad` на `TypeCat` к вычислительной записи `Monad` (`stdlib_monad_of_typecat_monad`, `adjunction_on_typecat_yields_stdlib_monad`).",
@@ -397,7 +523,7 @@
    "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:1397) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem level_system_monad_on_objects : forall (L : Level) (S : System L), fobj (cm_T (level_system_monad L)) S = S."
   },
   {
-   "line": 207,
+   "line": 224,
    "theorem": null,
    "claim": "(процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
    "page_price": "0 аксиом",
@@ -405,7 +531,7 @@
    "note": "Место 5.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 37 объявлений process/ProcessAdjunction.v замкнуты. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 207,
+   "line": 224,
    "theorem": "monad_unit_is_iso",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
@@ -414,7 +540,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:274): Theorem monad_unit_is_iso : forall L S, is_isomorphism L (monad_unit L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 224,
    "theorem": "comonad_counit_is_iso",
    "file": "src/process/ProcessAdjunction.v",
    "claim": "[^4]: `src/process/ProcessAdjunction.v` (процессный слой; все 37 объявлений замкнуты по `Print Assumptions`): `level_monad`, `monad_is_identity`, `monad_unit_is_iso`; `level_comonad`, `comonad_counit_is_iso`.",
@@ -423,7 +549,7 @@
    "note": "Формулировка сверена с файлом (process/ProcessAdjunction.v:300): Theorem comonad_counit_is_iso : forall L T (Hf : is_forgettable L T), is_isomorphism (LS L) (comonad_counit L T Hf). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "galois_group_is_V4",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`.",
@@ -432,7 +558,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisCorrespondenceQ23.v:134): Theorem galois_group_is_V4 : forall f : E -> E, Q_alg_endo f -> exists g : V4, (forall u, Eeq (f u) (act g u)) /\\ forall g' : V4, (forall u, Eeq (f u) (act g' u)) -> g' = g. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "Fix_is_subfield",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`.",
@@ -441,7 +567,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisCorrespondenceQ23.v:425): Theorem Fix_is_subfield : forall S : V4 -> bool, Q_subalgebra (Fix S) /\\ (forall u : E, ~ Eeq u Ezero -> Fix S u -> Fix S (Einv u)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "intermediate_closed",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`.",
@@ -450,7 +576,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisCorrespondenceQ23.v:722): Theorem intermediate_closed : forall K : E -> Prop, Q_subalgebra K -> (K r2 \\/ ~ K r2) -> (K r3 \\/ ~ K r3) -> (K r6 \\/ ~ K r6) -> (forall u : E, ~ Eeq u Ezero -> K u -> K (Einv u)) /\\ (forall u : E, K u <-> FixP (Stab K) u). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "galois_correspondence_Q23",
    "file": "src/algebra/GaloisCorrespondenceQ23.v",
    "claim": "свод — `galois_correspondence_Q23`.",
@@ -459,7 +585,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisCorrespondenceQ23.v:746): Theorem galois_correspondence_Q23 : (forall f : E -> E, Q_alg_endo f -> exists g : V4, forall u, Eeq (f u) (act g u)) /\\ (forall S : V4 -> bool, is_subgroup S <-> (same S H_id \\/ same S H_sig \\/ same S H_tau \\/ same S H_st \\/ same S H_all)) /\\ (forall S : V4 -> bool, Q_subalgebra (Fix S) /\\ forall u : E, ~ Eeq u Ezero -> Fix S u -> Fix S (Einv u)) /\\ (forall S : V4 -> bool, is_subgroup S -> forall g : V4, Stab (Fix S По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "base_fixed_by_all",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "[^5]: `src/algebra/GaloisCorrespondenceQ23.v` (Часть XI; 51 `Qed`; все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`. Основа — `src/algebra/GaloisQ23.v` (`fixed_by`, `base_fixed_by_all`; `correspondence_inclusion_reversing` — одно включение в координатах) и `src/algebra/GaloisDegreeQ23.v` (`degree_equals_galois_order`). Категория предпорядка `PreorderCat`, эквивалентность связи Галуа и сопряжения (`preorder_adjunction_iff_galois`) и упаковка $\\mathrm{Stab}\\dashv\\mathrm{FixP}$ для $ℚ[\\sqrt2,\\sqrt3]/ℚ$ в экземпляр записи `Adjunction` оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `q23_galois_adjunction`, `q23_galois_is_natural_adjunction`, обратимость коединицы на пяти подгруппах $V_4$ (`q23_counit_iso_on_subgroups`) и единицы на промежуточных подалгебрах с решённой принадлежностью $\\sqrt2,\\sqrt3,\\sqrt6$ (`q23_unit_iso_on_subfields`).",
@@ -468,7 +594,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisQ23.v:179): Theorem base_fixed_by_all : forall a, fixed_by a_sig (Eofq a) /\\ fixed_by a_tau (Eofq a) /\\ fixed_by a_st (Eofq a). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "correspondence_inclusion_reversing",
    "file": "src/algebra/GaloisQ23.v",
    "claim": "[^5]: `src/algebra/GaloisCorrespondenceQ23.v` (Часть XI; 51 `Qed`; все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`. Основа — `src/algebra/GaloisQ23.v` (`fixed_by`, `base_fixed_by_all`; `correspondence_inclusion_reversing` — одно включение в координатах) и `src/algebra/GaloisDegreeQ23.v` (`degree_equals_galois_order`). Категория предпорядка `PreorderCat`, эквивалентность связи Галуа и сопряжения (`preorder_adjunction_iff_galois`) и упаковка $\\mathrm{Stab}\\dashv\\mathrm{FixP}$ для $ℚ[\\sqrt2,\\sqrt3]/ℚ$ в экземпляр записи `Adjunction` оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `q23_galois_adjunction`, `q23_galois_is_natural_adjunction`, обратимость коединицы на пяти подгруппах $V_4$ (`q23_counit_iso_on_subgroups`) и единицы на промежуточных подалгебрах с решённой принадлежностью $\\sqrt2,\\sqrt3,\\sqrt6$ (`q23_unit_iso_on_subfields`).",
@@ -477,7 +603,7 @@
    "note": "Формулировка сверена с файлом (algebra/GaloisQ23.v:187): Theorem correspondence_inclusion_reversing : forall u, (c1 u == 0 /\\ c2 u == 0 /\\ c3 u == 0) -> (c1 u == 0 /\\ c3 u == 0). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "preorder_adjunction_iff_galois",
    "file": "src/category/EquivalenceAndGalois.v",
    "claim": "[^5]: `src/algebra/GaloisCorrespondenceQ23.v` (Часть XI; 51 `Qed`; все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`. Основа — `src/algebra/GaloisQ23.v` (`fixed_by`, `base_fixed_by_all`; `correspondence_inclusion_reversing` — одно включение в координатах) и `src/algebra/GaloisDegreeQ23.v` (`degree_equals_galois_order`). Категория предпорядка `PreorderCat`, эквивалентность связи Галуа и сопряжения (`preorder_adjunction_iff_galois`) и упаковка $\\mathrm{Stab}\\dashv\\mathrm{FixP}$ для $ℚ[\\sqrt2,\\sqrt3]/ℚ$ в экземпляр записи `Adjunction` оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `q23_galois_adjunction`, `q23_galois_is_natural_adjunction`, обратимость коединицы на пяти подгруппах $V_4$ (`q23_counit_iso_on_subgroups`) и единицы на промежуточных подалгебрах с решённой принадлежностью $\\sqrt2,\\sqrt3,\\sqrt6$ (`q23_unit_iso_on_subfields`).",
@@ -486,7 +612,7 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:927) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem preorder_adjunction_iff_galois : forall (P Q : Preorder) (f : po_carrier P -> po_carrier Q) (g : po_carrier Q -> po_carrier P), (forall x y, po_le (f x) y <-> po_le x (g y)) <-> exists A : Adjunction (PreorderCat P) (PreorderCat Q), is_natural_adjunction A /\\ (forall x, fobj (adj_left A) x = f x) /\\ (forall y, fobj (adj_right A) y = g y)."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "q23_counit_iso_on_subgroups",
    "file": "src/category/EquivalenceAndGalois.v",
    "claim": "[^5]: `src/algebra/GaloisCorrespondenceQ23.v` (Часть XI; 51 `Qed`; все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`. Основа — `src/algebra/GaloisQ23.v` (`fixed_by`, `base_fixed_by_all`; `correspondence_inclusion_reversing` — одно включение в координатах) и `src/algebra/GaloisDegreeQ23.v` (`degree_equals_galois_order`). Категория предпорядка `PreorderCat`, эквивалентность связи Галуа и сопряжения (`preorder_adjunction_iff_galois`) и упаковка $\\mathrm{Stab}\\dashv\\mathrm{FixP}$ для $ℚ[\\sqrt2,\\sqrt3]/ℚ$ в экземпляр записи `Adjunction` оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `q23_galois_adjunction`, `q23_galois_is_natural_adjunction`, обратимость коединицы на пяти подгруппах $V_4$ (`q23_counit_iso_on_subgroups`) и единицы на промежуточных подалгебрах с решённой принадлежностью $\\sqrt2,\\sqrt3,\\sqrt6$ (`q23_unit_iso_on_subfields`).",
@@ -495,7 +621,7 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:992) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem q23_counit_iso_on_subgroups : forall (S : V4 -> bool), is_subgroup S -> is_iso (PreorderCat GroupPredOpPreorder) (fobj (adj_left q23_galois_adjunction) (fobj (adj_right q23_galois_adjunction) (fun g => S g = true))) (fun g => S g = true) (adj_counit q23_galois_adjunction (fun g => S g = true))."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "q23_galois_is_natural_adjunction",
    "file": "src/category/EquivalenceAndGalois.v",
    "claim": "[^5]: `src/algebra/GaloisCorrespondenceQ23.v` (Часть XI; 51 `Qed`; все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`. Основа — `src/algebra/GaloisQ23.v` (`fixed_by`, `base_fixed_by_all`; `correspondence_inclusion_reversing` — одно включение в координатах) и `src/algebra/GaloisDegreeQ23.v` (`degree_equals_galois_order`). Категория предпорядка `PreorderCat`, эквивалентность связи Галуа и сопряжения (`preorder_adjunction_iff_galois`) и упаковка $\\mathrm{Stab}\\dashv\\mathrm{FixP}$ для $ℚ[\\sqrt2,\\sqrt3]/ℚ$ в экземпляр записи `Adjunction` оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `q23_galois_adjunction`, `q23_galois_is_natural_adjunction`, обратимость коединицы на пяти подгруппах $V_4$ (`q23_counit_iso_on_subgroups`) и единицы на промежуточных подалгебрах с решённой принадлежностью $\\sqrt2,\\sqrt3,\\sqrt6$ (`q23_unit_iso_on_subfields`).",
@@ -504,7 +630,7 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:984) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem q23_galois_is_natural_adjunction : is_natural_adjunction q23_galois_adjunction."
   },
   {
-   "line": 208,
+   "line": 225,
    "theorem": "q23_unit_iso_on_subfields",
    "file": "src/category/EquivalenceAndGalois.v",
    "claim": "[^5]: `src/algebra/GaloisCorrespondenceQ23.v` (Часть XI; 51 `Qed`; все объявления замкнуты по `Print Assumptions`): `galois_group_is_V4`, `v4_subgroups_exactly_five`, `Fix_is_subfield`, `Stab_Fix`, `galois_inclusion_reversing`, `intermediate_closed`; свод — `galois_correspondence_Q23`. Основа — `src/algebra/GaloisQ23.v` (`fixed_by`, `base_fixed_by_all`; `correspondence_inclusion_reversing` — одно включение в координатах) и `src/algebra/GaloisDegreeQ23.v` (`degree_equals_galois_order`). Категория предпорядка `PreorderCat`, эквивалентность связи Галуа и сопряжения (`preorder_adjunction_iff_galois`) и упаковка $\\mathrm{Stab}\\dashv\\mathrm{FixP}$ для $ℚ[\\sqrt2,\\sqrt3]/ℚ$ в экземпляр записи `Adjunction` оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `q23_galois_adjunction`, `q23_galois_is_natural_adjunction`, обратимость коединицы на пяти подгруппах $V_4$ (`q23_counit_iso_on_subgroups`) и единицы на промежуточных подалгебрах с решённой принадлежностью $\\sqrt2,\\sqrt3,\\sqrt6$ (`q23_unit_iso_on_subfields`).",
@@ -513,51 +639,15 @@
    "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1011) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem q23_unit_iso_on_subfields : forall (K : E -> Prop), Q_subalgebra K -> (K r2 \\/ ~ K r2) -> (K r3 \\/ ~ K r3) -> (K r6 \\/ ~ K r6) -> is_iso (PreorderCat FieldPredPreorder) K (fobj (adj_right q23_galois_adjunction) (fobj (adj_left q23_galois_adjunction) K)) (adj_unit q23_galois_adjunction K)."
   },
   {
-   "line": 209,
+   "line": 226,
    "theorem": null,
-   "claim": "процессный слой, импортирует `Classical`; утверждения его не используют — все 17 объявлений замкнуты по `Print Assumptions`)",
+   "claim": "процессный слой; все 17 объявлений замкнуты по `Print Assumptions`)",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место 5.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты; импорт Classical в файле есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
+   "note": "Место 5.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 17 объявлений process/ProcessGGGalois.v замкнуты; импорт Classical в файле есть, утверждения его не используют. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] Текст места изменён 15.12.2026 (слово автора «Все А - делай»: 316-а … 320-а); запись сверена с новым текстом."
   },
   {
-   "line": 209,
-   "theorem": "defect_length_galois_is_natural_adjunction",
-   "file": "src/category/EquivalenceAndGalois.v",
-   "claim": "[^6]: `src/process/ProcessGGGalois.v` (15 `Qed`, 0 `Admitted`; процессный слой, импортирует `Classical`; утверждения его не используют — все 17 объявлений замкнуты по `Print Assumptions`): `geom_coarser`, `gauge_more_trivial`, поточечные свойства тривиализации связей и униформизации длин `galois_lower_trivial`, `galois_upper`, `geom_gauge_galois`, `galois_physical_meaning` (над категориями и функторами `src/process/ProcessGeomCategory.v`, 24 `Qed`; `src/process/ProcessGaugeCategory.v`, 20 `Qed`; `src/process/ProcessGeomGaugeFunctor.v`, 23 `Qed`; и классом эффективных длин `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты). В `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом) доказано, что при меняющемся графе `F_obj` не монотонен из `geom_coarser` в `gauge_more_trivial` (`F_obj_not_monotone_on_geom_coarser`, `F_obj_not_monotone_same_vertices`), а неравенство `geom_coarser` между геометрией и её образом под композицией `G_obj` после `F_obj` нарушается при длине ребра $1\\ne 1/2$ (`geom_coarser_GF_fails_for_length_one`); там же на рациональных дефектах $d\\ge 0$ и порогах эффективной длины $w\\in(0,1]$ для закона $1/(1+d)$ построено точное сопряжение Галуа `defect_length_galois_adjunction` (`defect_length_galois_is_natural_adjunction`).",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1168) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem defect_length_galois_is_natural_adjunction : is_natural_adjunction defect_length_galois_adjunction."
-  },
-  {
-   "line": 209,
-   "theorem": "F_obj_not_monotone_on_geom_coarser",
-   "file": "src/category/EquivalenceAndGalois.v",
-   "claim": "[^6]: `src/process/ProcessGGGalois.v` (15 `Qed`, 0 `Admitted`; процессный слой, импортирует `Classical`; утверждения его не используют — все 17 объявлений замкнуты по `Print Assumptions`): `geom_coarser`, `gauge_more_trivial`, поточечные свойства тривиализации связей и униформизации длин `galois_lower_trivial`, `galois_upper`, `geom_gauge_galois`, `galois_physical_meaning` (над категориями и функторами `src/process/ProcessGeomCategory.v`, 24 `Qed`; `src/process/ProcessGaugeCategory.v`, 20 `Qed`; `src/process/ProcessGeomGaugeFunctor.v`, 23 `Qed`; и классом эффективных длин `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты). В `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом) доказано, что при меняющемся графе `F_obj` не монотонен из `geom_coarser` в `gauge_more_trivial` (`F_obj_not_monotone_on_geom_coarser`, `F_obj_not_monotone_same_vertices`), а неравенство `geom_coarser` между геометрией и её образом под композицией `G_obj` после `F_obj` нарушается при длине ребра $1\\ne 1/2$ (`geom_coarser_GF_fails_for_length_one`); там же на рациональных дефектах $d\\ge 0$ и порогах эффективной длины $w\\in(0,1]$ для закона $1/(1+d)$ построено точное сопряжение Галуа `defect_length_galois_adjunction` (`defect_length_galois_is_natural_adjunction`).",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1033) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem F_obj_not_monotone_on_geom_coarser : exists G1 G2 : QGeometry, geom_coarser G1 G2 /\\ ~ gauge_more_trivial (F_obj G1) (F_obj G2)."
-  },
-  {
-   "line": 209,
-   "theorem": "F_obj_not_monotone_same_vertices",
-   "file": "src/category/EquivalenceAndGalois.v",
-   "claim": "[^6]: `src/process/ProcessGGGalois.v` (15 `Qed`, 0 `Admitted`; процессный слой, импортирует `Classical`; утверждения его не используют — все 17 объявлений замкнуты по `Print Assumptions`): `geom_coarser`, `gauge_more_trivial`, поточечные свойства тривиализации связей и униформизации длин `galois_lower_trivial`, `galois_upper`, `geom_gauge_galois`, `galois_physical_meaning` (над категориями и функторами `src/process/ProcessGeomCategory.v`, 24 `Qed`; `src/process/ProcessGaugeCategory.v`, 20 `Qed`; `src/process/ProcessGeomGaugeFunctor.v`, 23 `Qed`; и классом эффективных длин `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты). В `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом) доказано, что при меняющемся графе `F_obj` не монотонен из `geom_coarser` в `gauge_more_trivial` (`F_obj_not_monotone_on_geom_coarser`, `F_obj_not_monotone_same_vertices`), а неравенство `geom_coarser` между геометрией и её образом под композицией `G_obj` после `F_obj` нарушается при длине ребра $1\\ne 1/2$ (`geom_coarser_GF_fails_for_length_one`); там же на рациональных дефектах $d\\ge 0$ и порогах эффективной длины $w\\in(0,1]$ для закона $1/(1+d)$ построено точное сопряжение Галуа `defect_length_galois_adjunction` (`defect_length_galois_is_natural_adjunction`).",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1055) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem F_obj_not_monotone_same_vertices : exists G1 G2 : QGeometry, geom_nvertices G1 = geom_nvertices G2 /\\ geom_coarser G1 G2 /\\ ~ gauge_more_trivial (F_obj G1) (F_obj G2)."
-  },
-  {
-   "line": 209,
-   "theorem": "geom_coarser_GF_fails_for_length_one",
-   "file": "src/category/EquivalenceAndGalois.v",
-   "claim": "[^6]: `src/process/ProcessGGGalois.v` (15 `Qed`, 0 `Admitted`; процессный слой, импортирует `Classical`; утверждения его не используют — все 17 объявлений замкнуты по `Print Assumptions`): `geom_coarser`, `gauge_more_trivial`, поточечные свойства тривиализации связей и униформизации длин `galois_lower_trivial`, `galois_upper`, `geom_gauge_galois`, `galois_physical_meaning` (над категориями и функторами `src/process/ProcessGeomCategory.v`, 24 `Qed`; `src/process/ProcessGaugeCategory.v`, 20 `Qed`; `src/process/ProcessGeomGaugeFunctor.v`, 23 `Qed`; и классом эффективных длин `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты). В `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом) доказано, что при меняющемся графе `F_obj` не монотонен из `geom_coarser` в `gauge_more_trivial` (`F_obj_not_monotone_on_geom_coarser`, `F_obj_not_monotone_same_vertices`), а неравенство `geom_coarser` между геометрией и её образом под композицией `G_obj` после `F_obj` нарушается при длине ребра $1\\ne 1/2$ (`geom_coarser_GF_fails_for_length_one`); там же на рациональных дефектах $d\\ge 0$ и порогах эффективной длины $w\\in(0,1]$ для закона $1/(1+d)$ построено точное сопряжение Галуа `defect_length_galois_adjunction` (`defect_length_galois_is_natural_adjunction`).",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:1072) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem geom_coarser_GF_fails_for_length_one : ~ geom_coarser (one_self_loop_geom 1 one_pos_Q) (G_obj (F_obj (one_self_loop_geom 1 one_pos_Q)))."
-  },
-  {
-   "line": 210,
+   "line": 227,
    "theorem": null,
    "claim": "(9 Qed; 0 Admitted)",
    "page_price": "",
@@ -565,7 +655,7 @@
    "note": "Место 5.8. 05.12.2026, первая вычитка. Счёт страницы верен: в файле 9 Qed. Слово автора 90-а (06.12.2026): шапка и заключительный комментарий foundation/ERRGaugeFunctorSynthesis.v приведены к счёту (9 Qed) и к содержанию файла; слова «по грэпу» и «баннер „12“» со страницы сняты. Место П12 закрыто."
   },
   {
-   "line": 210,
+   "line": 227,
    "theorem": "distinction_is_category",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
    "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
@@ -574,7 +664,7 @@
    "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:76): Theorem distinction_is_category : (forall A i, ebm_map A (err_bid A) i = i) /\\ (forall A f g h i, ebm_map A (err_bcompose A h (err_bcompose A g f)) i = ebm_map A (err_bcompose A (err_bcompose A h g) f) i). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 210,
+   "line": 227,
    "theorem": "gauge_is_automorphism",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
    "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
@@ -583,7 +673,7 @@
    "note": "Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:88): Theorem gauge_is_automorphism : (forall A i, ebm_map A (ea_forward A (err_aut_id A)) i = i) /\\ (forall A f g h i, ebm_map A (ea_forward A (err_aut_compose A h (err_aut_compose A g f))) i = ebm_map A (ea_forward A (err_aut_compose A (err_aut_compose A h g) f)) i) /\\ (forall A f i, (i < eo_size A)%nat -> ebm_map A (ea_forward A (err_aut_compose A (err_aut_inv A f) f)) i = i). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 210,
+   "line": 227,
    "theorem": "generators_match_sm",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
    "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",
@@ -592,7 +682,7 @@
    "note": "Арифметика над определениями aut_generator_count n := n * n - 1 и u1_aut_generators := 1 (foundation/ERRAutomorphism.v) — см. место П7. Формулировка сверена с файлом (foundation/ERRGaugeFunctorSynthesis.v:105): Theorem generators_match_sm : aut_generator_count 3 = 8%nat /\\ aut_generator_count 2 = 3%nat /\\ u1_aut_generators = 1%nat /\\ (8 + 3 + 1 = 12)%nat. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 210,
+   "line": 227,
    "theorem": "err_gauge_synthesis",
    "file": "src/foundation/ERRGaugeFunctorSynthesis.v",
    "claim": "[^7]: `src/foundation/ERRGaugeFunctorSynthesis.v` (9 Qed; 0 Admitted): `distinction_is_category`, `gauge_is_automorphism`, `generators_match_sm`, `err_gauge_synthesis`.",

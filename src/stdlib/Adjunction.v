@@ -96,12 +96,15 @@ Proof. exact id_is_adjunction. Qed.
 (*  Part V: Properties                                                 *)
 (* ================================================================== *)
 
-(** Left adjoint preserves colimits (structural) *)
-(** Right adjoint preserves limits (structural) *)
+(** Preservation of limits and colimits is not proved in this file.
+    Terminal object: category/RightAdjointPreservesLimits.v; binary products,
+    equalizers, initial object, binary coproducts:
+    category/AdjunctionCompleteness.v. *)
 
 Theorem id_adjunction_is_adjunction :
   (* Proved here: the identity adjunction is an adjunction. *)
-  (* Uniqueness of the right adjoint up to isomorphism is a horizon. *)
+  (* Uniqueness of the right and of the left adjoint up to a natural
+     isomorphism: category/AdjunctionCompleteness.v. *)
   forall C, is_adjunction (id_adjunction C).
 Proof. exact id_is_adjunction. Qed.
 

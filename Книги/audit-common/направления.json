@@ -387,6 +387,11 @@
   ],
   "lines": [
     {
+      "id": "A0",
+      "title": "Приёмка и main (Fable)",
+      "journal": "`Книги/Аудит-foundation/02 Журнал шагов.md`"
+    },
+    {
       "id": "O-math",
       "title": "Сайт: «Математика» и база /db/",
       "journal": "`site/math/README.md`"

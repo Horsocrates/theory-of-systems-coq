@@ -7,7 +7,7 @@
     Elements: Systems as objects of Sys(L), elements as images under the Elements functor
     Roles:    Morphisms as structure-preserving maps, functors as level transitions
     Rules:    Categorical laws (functoriality, iso-invariance), P3 separation
-    Status:   25 Qed, 0 Admitted, 0 axioms
+    Status:   24 Qed, 1 Defined, 0 Admitted, 0 axioms
 
     KEY RESULTS:
     - ElementsFunctor: faithful functor Sys(L) -> Type mapping systems to their element types

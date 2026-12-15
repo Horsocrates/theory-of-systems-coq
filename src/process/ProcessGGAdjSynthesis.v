@@ -4,16 +4,16 @@
 
     Elements: three-level result, P1/P2 for physics, ground state, synthesis
     Roles:    grand conjunction of Phase 14A
-    Rules:    strict fails, Galois holds, process adjunction holds
+    Rules:    strict fails, round trips collapse, process adjunction holds
     Status:   complete
 
     Brings together all Phase 14A results into a single theorem.
     The three-level result:
       Level 1 (strict): adjunction FAILS
-      Level 2 (weak): topology preserved (Galois connection)
+      Level 2 (weak): vertices preserved, links and lengths become constant
       Level 3 (process): defect vanishes as Cauchy process
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -52,8 +52,10 @@ Proof.
   - apply exists_non_one_gauge.
 Qed.
 
-(** ★ Level 2: Galois connection EXISTS *)
-Theorem level2_galois_exists :
+(** ★ Level 2: the round trips keep the vertices and collapse the rest.
+    This is not a Galois connection on geometries: see ProcessGGGalois.v.
+    The theorem was named level2_galois_exists until 2026-12-15. *)
+Theorem level2_round_trips_collapse :
   (* Vertex counts preserved both ways *)
   (forall G, geom_nvertices (G_obj (F_obj G)) = geom_nvertices G) /\
   (forall gc, gc_nvertices (F_obj (G_obj gc)) = gc_nvertices gc) /\
@@ -88,7 +90,7 @@ Qed.
 Theorem three_level_result :
   (* Level 1: strict fails *)
   (exists G, ~ unit_requires_half G) /\
-  (* Level 2: Galois holds — topology preserved *)
+  (* Level 2: vertices preserved *)
   (forall G, geom_nvertices (G_obj (F_obj G)) = geom_nvertices G) /\
   (forall gc, gc_nvertices (F_obj (G_obj gc)) = gc_nvertices gc) /\
   (* Level 3: process adjunction — defect vanishes *)
@@ -207,7 +209,7 @@ Qed.
 Theorem phase_14a_complete :
   (* 1. Strict adjunction fails *)
   (exists G, ~ unit_requires_half G) /\
-  (* 2. Galois connection exists *)
+  (* 2. G∘F gives uniform geometry *)
   (forall G e, In e (geom_edges (G_obj (F_obj G))) ->
     edge_length e == 1 # 2) /\
   (* 3. Process adjunction exists *)

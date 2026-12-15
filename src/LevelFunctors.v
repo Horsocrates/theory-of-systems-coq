@@ -13,7 +13,7 @@
     - forget_obj: System (LS L) -> System L only when level witness << L
     - P1 obstruction: systems with witness = L cannot be forgotten
 
-    STATUS: 30 Qed, 0 Admitted, 0 axioms
+    STATUS: 27 Qed, 4 Defined, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -426,11 +426,11 @@ Proof.
     (EmbedFunctor L) S1 S2 f Hiso).
 Qed.
 
-(** NOTE: General initiality preservation (embed of initial = initial) requires
-    the initial object to have empty domain. For non-empty initial objects,
-    initiality at L does not imply initiality at LS L because the target
-    systems at LS L may have domains unreachable from level L.
-    We prove the concrete case for empty systems below. *)
+(** NOTE: The lemma below is the concrete case of the empty system.
+    When some w << L exists, an initial system at L has an arrow into
+    empty_system L w Hw, so its own domain is empty too.  For every initial
+    system at L, its image is initial among the forgettable systems of LS L:
+    embed_to_forgettable_preserves_initial (category/AdjunctionCompleteness.v). *)
 
 (** Specifically: embed of the empty system is initial *)
 Lemma embed_empty_is_initial : forall (L : Level) (w : Level) (Hw : w << L),

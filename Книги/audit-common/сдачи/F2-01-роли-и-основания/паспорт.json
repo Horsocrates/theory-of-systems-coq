@@ -1,0 +1,51 @@
+{
+  "direction": "F2",
+  "title": "E/R/R. Назначения, места и основания роли",
+  "from": "Codex",
+  "date": "2026-12-15",
+  "status": "сдано",
+  "base_commit": "4fffbe80945937d5796cf2b4a580993aa9d76f74",
+  "files": [
+    "src/Roles.v"
+  ],
+  "chapters": [
+    "site/quartz/content/theory-of-systems/index.md",
+    "site/quartz/content-en/theory-of-systems/index.md",
+    "site/quartz/content/math/Том Математика/02 Натуральные числа/05 Структурный путь число как позиция в системе.md",
+    "site/quartz/content-en/math/Volume/02 Natural Numbers/05 Structural Path Number as Position in a System.md"
+  ],
+  "in_tree": [
+    "src/Roles.v",
+    "site/quartz/content/theory-of-systems/index.md",
+    "site/quartz/content-en/theory-of-systems/index.md",
+    "site/quartz/content/math/Том Математика/02 Натуральные числа/05 Структурный путь число как позиция в системе.md",
+    "site/quartz/content-en/math/Volume/02 Natural Numbers/05 Structural Path Number as Position in a System.md"
+  ],
+  "checks": {
+    "read_in_full": true,
+    "scope": "src/Roles.v и исходники Теории Систем и главы II.5 на обоих языках. Справочные листы 04–06 имеют свой указанный охват.",
+    "assumptions": "Rocq 9.0.1. Print Assumptions для 40 Qed и 3 Defined в Roles.v, отдельно для их 43 формулировок. Все 86 закрыты. Список посылок в листе 01. В контрольной серии 475 проверок, в том числе 10 пересекающихся лемм ядра.",
+    "build": "Изолированная сборка C:/workspace/audit-p01-err-2164-20261215. Сверены 2164 исходника, .vo и .glob. Повторно собраны и проверены через coqchk -norec 21 контрольный модуль и три отдельных файла. Независимая проверка Fable по письму — 31/31, 639 объявлений.",
+    "replay": "35 блоков F2 по пяти файлам, отдельно 43 блока полного сравнения с Git. Обе последовательности проверены с однократными совпадениями и восстановлением результата с LF. Справка по Этике проверена отдельно.",
+    "snapshot": "9dec9992fd073139caa451a99e727ffa0c9049a839245ffa81133dbad26fdb80"
+  },
+  "questions": [
+    "F2-1",
+    "F2-2",
+    "F2-3",
+    "F2-4"
+  ],
+  "previous": "",
+  "read_only_references": [
+    "site/quartz/content/math/numbers/natural-numbers.md",
+    "site/quartz/content-en/math/numbers/natural-numbers.md",
+    "site/quartz/content/Библиотека/Формализация.md",
+    "site/quartz/content-en/Library/Formalization.md",
+    "site/quartz/content/ethics/index.md",
+    "site/quartz/content-en/ethics/index.md",
+    "presentations/VIDEO_CANON.md",
+    "presentations/episodes/23-etika/00-canon.md"
+  ],
+  "source_versions": "проверки/версии.tsv",
+  "manifest": "проверки/состав.tsv"
+}
