@@ -900,7 +900,7 @@
     "classical_counterpart": "Convergence of power series via the ratio test and the exponential series are classical; NEW: nothing -- a constructive Q ratio test with geometric domination, applied to the exp series, 0-axiom.",
     "title": "Power series over Q: ratio test, the exponential series",
     "topic": "Partial-sum manipulation, geometric domination, the ratio test, power-series convergence (Cauchy), and the exponential series exp_series converging via its ratio bound.",
-    "role": "Calculus chain (power series / exp). Self-contained.", "qed": 19, "admitted": 0, "axioms": 0,
+    "role": "Calculus chain (power series / exp). Self-contained.", "qed": 20, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "степенные ряды; частичные суммы; exp-ряд.", "roles": "сходимость как role-limit; ratio test как роль критерия.", "rules": "ratio_test_abs ⟹ Cauchy; геом. доминирование; exp_series сходится.", "p4": "степенной ряд = ПРОЦЕСС частичных сумм (Element-стадии); сходимость через геометрическую мажоранту, предел — role-limit."},
     "lemmas": [
@@ -911,7 +911,8 @@
       {"name": "exp_series_cauchy", "analysis": "Экспоненциальный ряд сходится (Cauchy) через геометрическую мажоранту своего ratio-bound над Q — конкретный нетривиальный степенной ряд как процесс частичных сумм. Element-сторона: каждая частичная сумма актуальна, exp = role-limit.", "tags": ["power-series", "exp", "ratio-test", "cauchy"]}
     ],
     "uniqueness": {"score": 2, "level": "methods", "claim": "Степенные ряды над Q (ratio test через геом. доминирование) + сходимость exp-ряда как процесса.", "caveat": "Ratio test и exp-ряд классичны; вклад — конструктивное Q-исполнение."},
-    "tags": ["power-series", "exp", "ratio-test", "convergence", "methods"]
+    "tags": ["power-series", "exp", "ratio-test", "convergence", "methods"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): утверждения прежние; доказательства идут по явной оценке хвоста, `classic` не нужен — все объявления Closed under the global context. Новая лемма `cauchy_from_tail`."
   },
   {
     "num": 1057, "path": "src/SeriesConvergence.v", "cluster": "src",
@@ -929,7 +930,8 @@
       {"name": "geometric_series_cauchy", "analysis": "Геометрический ряд сходится (Cauchy) с явной скоростью (Qpow_vanish) над Q — базовый сходящийся ряд, на котором стоят comparison/absolute тесты и PowerSeries. Element-сторона: частичные суммы — процесс, скорость вычислима.", "tags": ["geometric-series", "comparison-test", "cauchy"]}
     ],
     "uniqueness": {"score": 2, "level": "methods", "claim": "Сходимость рядов над Q (геометрический Cauchy, comparison, absolute, Бернулли) конструктивно.", "caveat": "Тесты сходимости классичны; вклад — конструктивное Q-исполнение."},
-    "tags": ["series", "geometric", "comparison-test", "convergence", "methods"]
+    "tags": ["series", "geometric", "comparison-test", "convergence", "methods"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства сравнения и абсолютной сходимости — прямо из критерия Коши, без теоремы о монотонной последовательности; на `classic` осталась `partial_sum_nonneg_bound`."
   },
   {
     "num": 611, "path": "src/MonotoneConvergence.v", "cluster": "src",

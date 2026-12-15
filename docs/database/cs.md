@@ -2,7 +2,7 @@
 
 _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**35 files / 346 Qed.** Score distribution: s5=3 / s4=13 / s3=10 / s2=7 / s1=2 / s0=0
+**36 files / 357 Qed.** Score distribution: s5=3 / s4=13 / s3=10 / s2=8 / s1=2 / s0=0
 
 ---
 
@@ -17,6 +17,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ конкретные критерии-разрезы (дискриминант Δ, halts, surjection-флаг); решатели dec: Dom->bool. _Roles:_ ElementDrawn / RoleLimitDrawn — роли ВТОРОГО порядка: классифицируют сами критерии; решатель = роль-оракул. _Rules:_ Side d <-> dec d = true (Element) против forall dec, exists d, Side d <-> dec d = false (диагональ). _P4:_ ОДНА граница, две стороны: разрешимое = Element (терминирует), самоотрицающая диагональ = role-limit; реифицировать role-limit в тотальный решатель = категориальная ошибка, запрещённая negb-диагональю.
 - **Classical counterpart.** Cantor's theorem / Lawvere's diagonal (the role-limit engine) and the decidability of perfect-square testing (the Element side) are both classical; NEW is bundling them as a SECOND-ORDER Element/role-limit classification of decision-criteria, with the discriminant as the Element coordinate.
 - **Tags.** diagonal, decidable, role-limit, vein-A, vein-E, P4, synthesis
+- **Notes.** 15.12.2026 (342-а): в шапке — граница применимости посылки о всякой функции (`PremiseCheck.every_boundary_drawn`).
 
 **Lemmas (13):**
 
@@ -277,6 +278,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ конфигурации Config; ограниченные прогоны run n c; конкретные машины (countdown, incr). _Roles:_ halts_in = роль-в-бюджете (P4); halts/diverges = role-limit-завершения; решатель D = роль-оракул. _Rules:_ run = «прогон k шагов, затем, может, ещё шаг»; halted-статус; negb b ≠ b — семя диагонали. _P4:_ ОГРАНИЧЕННАЯ остановка РАЗРЕШИМА (Element); безграничная — role-limit; тотальный halting-решатель = реификация role-limit в Element = категориальная ошибка (no_halting_decider).
 - **Classical counterpart.** Turing's halting theorem and Cantor's diagonal (negb has no fixpoint) are classical; NEW is the bounded(Element)/unbounded(role-limit) split and the negb-seed as the repo's single shared diagonal root.
 - **Tags.** halting, diagonal, decidable, role-limit, P4, foundation, vein-E
+- **Notes.** 15.12.2026 (342-а): в шапке — граница применимости: посылка о всякой функции-решателе не выполняется вместе с двумя аксиомами проекта (`PremiseCheck.self_negation_fails`); о программах — `WhileLanguage.no_program_decides_halting`.
 
 **Lemmas (19):**
 
@@ -359,6 +361,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ термы Term (Var/Lam/App де Брёйна); конкретные omega/Omega/id_term/halt_term. _Roles:_ step = L5-правило редукции; haltedT = статус-роль; Omega = role-limit-обитатель (расходится). _Rules:_ lift/subst/step (call-by-name); haltedT через отсутствие шага. _P4:_ настоящая машина несёт обе стороны: halt_term останавливается (Element), Omega расходится (role-limit) — абстрактный halting заземлён в реальном λ.
 - **Classical counterpart.** Church's untyped lambda-calculus and Omega=(\x.xx)(\x.xx) divergence are textbook; NEW is only grounding the abstract halting machine in a concrete de Bruijn reducer.
 - **Tags.** lambda-calculus, de-bruijn, divergence, grounding, halting
+- **Notes.** 15.12.2026 (342-а): пояснено: подстановка верна для замкнутых термов; все термы файла замкнуты.
 
 **Lemmas (17):**
 
@@ -727,6 +730,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ масштаб-поток ScaleFlow=nat→Q; счётчик не-остановленных шагов nh_count. _Roles:_ flow_element = ограниченный монотонный поток (Element); flow_role_limit = неограниченный (role-limit). _Rules:_ g(c) считает не-halted шаги; ограничен ⟺ останавливается, неограничен ⟺ расходится. _P4:_ та же граница Element/role-limit, что и halting, но в форме ограниченности масштаб-потока иерархии: bounded/unbounded НЕразрешимо, ибо эквивалентно halting.
 - **Classical counterpart.** Undecidability of boundedness of a computable monotone sequence (reducible to halting) is classical; NEW is the cross-branch bridge identifying it with the InterLevelCalculus scale-flow Element/role-limit boundary.
 - **Tags.** bridge, undecidable, scale-flow, hierarchy, halting, InterLevelCalculus, P4
+- **Notes.** 15.12.2026 (342-а): шапка говорит «при посылке»; без посылки — `PremiseCheck.no_program_decides_growth`.
 
 **Lemmas (19):**
 
@@ -812,6 +816,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ программы/термы; отношение редукции reduces; Rice-диагональ. _Roles:_ семантическая рекурсия = роль-самопорождение через поведение; Leibniz-рекурсия = роль через равенство. _Rules:_ leibniz_recursion_is_semantic мостит две формы; reduces — индуктивная редукция. _P4:_ рекурсия как процесс (reduction) против рекурсии как завершённого равенства (Leibniz): примирение показывает, что Element-сторона (operational) согласована с role-limit-выводом Rice.
 - **Classical counterpart.** Kleene's recursion theorem and the Leibniz-vs-reduction notions of recursion are classical; NEW is the explicit reconciliation and a second (operational) derivation of Rice.
 - **Tags.** recursion, reconciliation, rice, semantic, lambda, grounded
+- **Notes.** 15.12.2026 (342-а): шапка исправлена: полная семантическая рекурсия невозможна (`PremiseCheck.full_semantic_recursion_fails`).
 
 **Lemmas (5):**
 
@@ -878,6 +883,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ конкретные матрицы M2(Z): золотая [[1,1],[1,0]] Δ=5, буст-345 [[5,4],[4,5]] Δ=64, адамарова [[1,1],[1,-1]] Δ=8; программы (Prog); булевы предикаты A->bool. _Roles:_ ElementDrawn / RoleLimitDrawn — статусы границы (из #97); SelfReflective — НОВАЯ роль-форма критерия, живущего на СВОЁМ уровне (расселовская); решатель — роль-оракул; диагональный свидетель d — роль само-применения. _Rules:_ element_drawn_excludes_self_reflective — negb-семя несовместимости; is_squareZ∘m_disc — терминирующее правило-снизу (P2 в действии); чётностный шаг (s и t одной чётности ⟹ λ=(t+s)/2 ∈ Z). _P4:_ Асимметрия граней — теорема, не наблюдение: разрешимость = критерий-снизу (терминирует, не квантифицирует по решателям своего домена); неразрешимость = критерий-на-своём-уровне (само-отражение). Кантор = коллизия форм на диагональной границе. ∃-форма SelfReflective (не code-функция) вынуждена дисциплиной вены B (функция-кодировщик потребовала бы выбора).
 - **Classical counterpart.** Cantor 1891 / Lawvere 1969 (diagonal), Turing halting and the parity step of the quadratic formula are classical; NEW is naming the common SHAPE of the negative faces (SelfReflective), proving the two shapes incompatible from the one negb seed, re-deriving Cantor as the COLLISION of the shapes, and grounding the number face in real 2x2 integer matrices (integer eigenvalue <-> disc square, cs-local).
 - **Tags.** dichotomy, vein-A, vein-E, P2, cantor, halting, discriminant, capstone
+- **Notes.** 15.12.2026 (342-а): в шапке — граница применимости посылки о всякой функции (`PremiseCheck.self_negation_fails`).
 
 **Lemmas (17):**
 
@@ -923,6 +929,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ носители статусов B (bool с negb; nat с S); перечислители φ : A -> (A -> B); классификаторы c : A -> B. _Roles:_ hit — роль «названности изнутри» (point_surjective = «всё названо»); точка отражения d — роль само-применения; твист f — роль обструкции (его неподвижные точки = где отражение безвредно); B — обобщённый носитель статусов границы. _Rules:_ ступень 1: hit твиста ⟹ точка отражения; ступень 2: отражение на диагонали ⟹ фикспойнт f; ступень 3: бесфиксточечный f ⟹ именованный беглец (f-твист диагонали). _P4:_ Лестница локализует, ГДЕ живёт невозможность: не в мощности и не в бесконечности B, а в ОДНОЙ точке — f-твист диагонали, предъявленный классификатор вне образа (конструктивно: не ¬∀, а именованный беглец). Невынужденность: Leibniz-форма hit вынуждена совместимостью с point_surjective (#108), иначе funext; ослабление до одного hit вынуждено содержанием доказательства; твист через f, не f⁻¹ — f не обязан быть инъективным.
 - **Classical counterpart.** Lawvere 1969 (fixed-point theorem) and the explicit escapee of Cantor's proof are classical; NEW is the LADDER decomposition (one hit of the twist => reflection point => fixed point at the diagonal / named escapee), the machine inter-derivation with the Prop-level dichotomy (H77) via the pointwise bridge, and the bool/negb + nat/S instances in one frame.
 - **Tags.** lawvere, ladder, vein-E, H77, escape-witness, bridge, generalization
+- **Notes.** 15.12.2026 (342-а): пояснено, когда равносильность содержательна.
 
 **Lemmas (12):**
 
@@ -1377,4 +1384,37 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 
 **Uniqueness - score 3 (new-framing).** Разрешимая и неразрешимая стороны вычисления стоят в одном утверждении без посылок, и указано место границы — снятие бюджета.
 > _Caveat:_ Каждая часть классична; новое в корпусе — их сборка.
+
+---
+
+## #2211 - `src/cs/PremiseCheck.v` - score 2 (methods)
+
+**Which premises 'for every function' can hold**
+
+- **Topic.** The excluded middle and a witness from existence give every boundary a deciding function, so a premise 'for every function dec some d contradicts it' fails together with them. For programs of a defined language the limiting theorem holds without premises.
+- **Role.** Explains the notes in BoundaryDecidability, BoundaryDichotomy, HaltingRoleLimit, ScaleFlowUndecidable, SemanticRecursion, ReflectionLadder and LambdaGrounding.
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Lia; ToS: cs.BoundaryDecidability; ToS: cs.LambdaGrounding; ToS: cs.SemanticRecursion; ToS: cs.WhileLanguage; ToS: cs.WhileComplexity
+- **E/R/R.** _Elements:_ границы на области; термы; программы языка _Roles:_ решатель-функция и решатель-программа — разные роли _Rules:_ аксиомы проекта дают всякой границе решатель-функцию _P4:_ неразрешимость — о программах: решатель обязан быть дан конечным текстом
+- **Classical counterpart.** Classical logic with choice decides every predicate by a function; computability concerns programs, not functions — classical.
+- **Tags.** premises, decidability, P4
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `two_axioms_decide/every_boundary_drawn` | Theorem | ★ две аксиомы вместе дают решатель всякой границе |
+| `self_negation_fails` | Theorem | ★ посылка о самоотрицании всякой функции с ними не выполняется |
+| `full_semantic_recursion_fails` | Theorem | ★ полная семантическая рекурсия невозможна |
+| `no_program_decides_growth` | Theorem | ★ ни одна программа не решает, ждёт ли прогон без границы |
+| `premise_check_capstone` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`two_axioms_decide`** - Аксиомы входят посылками, поэтому сам файл их не использует. _(classic, L4_witness)_
+- **`no_program_decides_growth`** - Сведение к остановке программ языка WhileLanguage. _(undecidability)_
+
+**Uniqueness - score 2 (methods).** Проверка выполнимости посылок записана теоремой: отделены теоремы о программах от следований о функциях.
+> _Caveat:_ Факты классические; ценность — методическая.
 

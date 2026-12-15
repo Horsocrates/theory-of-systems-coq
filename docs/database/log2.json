@@ -37,7 +37,8 @@
       "claim": "log2(2ᵏ)=k как process-equality (Element-схлопывание (k·ln2)/ln2~~k) + H(½)=1 бит + алгебра функц. уравнения, 0-аксиомно; глубокая series-аддитивность честно выписана как Prop-горизонт.",
       "caveat": "Сами тождества (log аддитивность, log2(2ᵏ)=k, H(½)=1) элементарны; уникальность — в P4-формулировке как равенств ПРОЦЕССОВ над Q и в честном разрезе доказано/горизонт (Коши-произведение не фейкается Admitted), не новый матфакт."
     },
-    "tags": ["log2", "process", "functional-equation", "entropy", "vein-C", "new-framing"]
+    "tags": ["log2", "process", "functional-equation", "entropy", "vein-C", "new-framing"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context."
   },
   {
     "num": 1831,
@@ -75,7 +76,8 @@
       "claim": "log2 в битах как Cauchy-ПРОЦЕСС над Q (ln-серия), переобрамляющий DyadicBits: иррациональность log2(нечёт) = процесс (вена C) + диагностика, а не стена-несуществование; log2(2)~~1 базой креста. 0-аксиомно.",
       "caveat": "Иррациональность log2(нечёт) и сходимость ln-ряда классичны; уникальность — в P4-объекте (процесс вместо стены) и связке вена-A (точная граница диадического) ∩ вена-C (предел=процесс), не новый матфакт."
     },
-    "tags": ["log2", "process", "irrationality-as-process", "vein-C", "dyadicbits", "new-framing"]
+    "tags": ["log2", "process", "irrationality-as-process", "vein-C", "dyadicbits", "new-framing"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context."
   },
   {
     "num": 1832,
@@ -85,7 +87,7 @@
     "title": "Mertens' theorem: Cauchy product of series ~~ product of limits, constructively over Q (the ln_mul engine)",
     "topic": "conv a b n := Sum_{i<=n} a_i b_{n-i}; partial_sum_conv_swap (finite Fubini on the triangle, axiom-free); conv_cauchy (triangle-in-square => the Cauchy product of nonneg abs-bounded series converges); mertens_diff_eq (the difference identity A_n B_n - C_n == Sum a_i (B_n - B_{n-i}), axiom-free) turning the off-diagonal into a controllable block sum; partial_sum_split (the resurrected partial_sum_tail) splitting the off-diagonal at cutoff K; mertens_error_bound (block estimate: head i<=K bounded by small b-blocks at the end, tail i>K majorized by Mb*|a|-tail); and the capstone mertens_cauchy_product : series_limit (conv a b) ~~ cauchy_mul (series_limit a) (series_limit b) via the eps/2 argument.",
     "role": "The missing real-analysis engine the repo lacked (author Abort-ed partial_sum_tail). Grounds the ln_mul_functional_equation horizon documented in Log2FunctionalEq.v (ln of a product via the Cauchy product). Vein C support. Self-contained on CauchyReal/RealField/SeriesConvergence.",
-    "qed": 19, "admitted": 0, "axioms": 0,
+    "qed": 23, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "Qabs", "Lqa", "Lia", "ZArith", "ToS: CauchyReal", "RealField", "SeriesConvergence"],
     "err": {
       "elements": "частичные суммы над Q; член свёртки conv a b n — каждая стадия N конечна и точна.",
@@ -118,7 +120,8 @@
       "claim": "Теорема Мертенса (произведение Коши = произведение пределов) КОНСТРУКТИВНО над Q-Cauchy-процессами (без вещественных чисел Coq), 0-аксиомно (только classic), как равенство ПРОЦЕССОВ (~~); воскрешает Abort-нутый автором partial_sum_tail и закрывает горизонт ln_mul.",
       "caveat": "Сама теорема Мертенса классична (1875). Уникальность — в конструктивно-над-Q аксиомо-свободной формулировке как process-equality и в том, что движок заполняет реальный пробел репо (брошенный partial_sum_tail, документированный горизонт ln_mul), а НЕ новый матфакт."
     },
-    "tags": ["mertens", "cauchy-product", "process", "vein-C", "constructive-over-Q", "methods", "resurrected-abort"]
+    "tags": ["mertens", "cauchy-product", "process", "vein-C", "constructive-over-Q", "methods", "resurrected-abort"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): новые леммы `abs_sums_bounded`, `mertens_difference_small`, `mertens_cauchy_abs`, `conv_cauchy_abs`: теорема Мертенса при данном процессе Коши сумм модулей — без аксиом. На `classic` остались `conv_cauchy`, `partial_sum_abs_cauchy`, `mertens_cauchy_product`, чья посылка — лишь ограниченность сумм."
   },
   {
     "num": 1833,
@@ -128,7 +131,7 @@
     "title": "Exponential addition theorem E(u+v) ~~ E(u)·E(v) over Q via Mertens (central domino of ln_mul)",
     "topic": "exp_add_from_conv wires mertens_cauchy_product to exp: it closes ALL analysis (abs-bounds via cauchy_bounded+exp_term_abs, conv-Cauchy via is_cauchy_ext, limit via Mertens) and reduces the exp homomorphism to the pure-algebra identity conv(exp_term u)(exp_term v) n == exp_term(u+v) n. That identity (exp_conv_id) is proved by induction on n: base exp_conv_zero, step via exp_conv_rec — the convolution recurrence inject_Z(S n)*c_{S n} == (u+v)*c_n — from exp_term_ratio (u*A_i=(i+1)A_{i+1}, v*B_j=(j+1)B_{j+1}) plus a head/tail sum reindex (partial_sum_head) collecting the coefficient i+(n+1-i)=n+1. Cancel (n+1)>0 to finish. Capstone exp_add : exp_limit(u+v) ~~ cauchy_mul(exp_limit u)(exp_limit v).",
     "role": "Central domino of the ln_mul route (see E/R/R разбор): L(x)+L(y)~~L(x⊕y) is additive ⟹ routes through exp, and exp(u+v)=exp(u)exp(v) is exactly Mertens. First real consumer of CauchyProduct.mertens_cauchy_product. Also completes the RATIONAL exponential as a group homomorphism (Q,+,0,−)→(R,*,1,inv): exp_add (law) + exp_limit_zero (unit E(0)~~1) + exp_neg (inverses E(−u)*E(u)~~1) + exp_limit_wd (Qeq-respect). Vein C. Builds on PowerSeries (exp_term/exp_limit/exp_series_cauchy) + CauchyProduct (conv/mertens). Remaining ln_mul horizon needs REAL (process) exponential exp_R : CauchySeq→CauchySeq (ABSENT from repo — a major construction), its addition theorem, E∘L=1/(1−x), injectivity.",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 18, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "Qabs", "Lqa", "Lia", "ZArith", "ToS: CauchyReal", "RealField", "SeriesConvergence", "PowerSeries", "CauchyProduct"],
     "err": {
       "elements": "exp_term x n = xⁿ/n! — каждая стадия точна над Q; свёртка conv.",
@@ -161,7 +164,8 @@
       "claim": "Теорема сложения экспоненты E(u+v)~~E(u)·E(v) КОНСТРУКТИВНО над Q-Cauchy-процессами (без вещественных Coq), 0-аксиомно (только classic), как равенство ПРОЦЕССОВ — первое полное применение mertens_cauchy_product; conv-тождество доказано факториальной рекуррентностью (n+1)cₙ₊₁=(u+v)cₙ без биномиальных коэффициентов.",
       "caveat": "Сама теорема сложения экспоненты (и биномиальное тождество) классична. Уникальность — в конструктивно-над-Q аксиомо-свободной формулировке как process-equality и в роли центрального домино маршрута к ln_mul (демонстрация движка Мертенса end-to-end), а НЕ новый матфакт. Горизонт ln_mul (E∘L, инъективность E) ещё открыт."
     },
-    "tags": ["exp-addition", "mertens-application", "process", "vein-C", "constructive-over-Q", "methods", "central-domino"]
+    "tags": ["exp-addition", "mertens-application", "process", "vein-C", "constructive-over-Q", "methods", "central-domino"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): утверждения прежние; доказательства идут по явной оценке хвоста, `classic` не нужен — все объявления Closed under the global context. Новая лемма `exp_abs_series_cauchy`."
   },
   {
     "num": 1834,
@@ -211,7 +215,8 @@
       "claim": "Вещественная экспонента exp_R : CauchySeq→CauchySeq построена КОНСТРУКТИВНО над Q-Cauchy-процессами (exp вещественного=процесса) через diagonal_limit/completeness, 0-аксиомно (аналитическое ядро аксиомо-свободно, вся конструкция — только classic); снабжает маршрут ln_mul недостающим объектом E(L(x)).",
       "caveat": "Вещественная экспонента, её сходимость и теорема сложения классичны. Уникальность — в конструктивно-над-Q аксиомо-свободной формулировке (P4: вещественное=процесс, exp=role-limit процессов через completeness; теорема сложения — диагональный Мертенс) и в роли недостающего движка маршрута ln_mul, а НЕ новый матфакт. ГОТОВО: exp_R + теорема сложения + гомоморфизм групп + ИНЪЕКТИВНОСТЬ. Остаётся ТОЛЬКО E∘L=1/(1−x) для замыкания ln_mul."
     },
-    "tags": ["process-exp", "real-exponential", "process", "vein-C", "constructive-over-Q", "methods", "completeness", "diagonal-limit"]
+    "tags": ["process-exp", "real-exponential", "process", "vein-C", "constructive-over-Q", "methods", "completeness", "diagonal-limit"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context."
   },
   {
     "num": 1835,
@@ -284,7 +289,7 @@
     "title": "Analytic bridge: eval(formal series) -> number-process; the formal heart of E.L evaluated = 1/(1-x)",
     "topic": "eval a x := series_limit (fun n => a_n * x^n) — evaluation of a formal power series (object-in-theory) as a Cauchy number-process. Convergence for |a_n|<=1, 0<=x<1 by absolute majorization with the geometric series (absolute_convergence + geometric_series_cauchy). eval_congr (equal coefficients => ~~ equal eval, via series_limit_wd). Anchor eval_geom: eval geom_fps x ~~ geometric_limit x (Sum 1*x^n = Sum x^n = 1/(1-x)). Flagship eval_compose_exp_log1m_geom: the FORMAL composition exp.log1m — whose coefficients we proved 0-axiom to be all 1 (compose_exp_log1m_is_geom) — EVALUATED as a real number-process IS the geometric series 1/(1-x). First analytic consequence of the formal heart.",
     "role": "Anchor + ring-homomorphism core of the analytic eval-bridge (the second, hard half of the ln_mul program). Crosses from the purely formal 0-axiom world (FormalPowerSeries) into the L3 Cauchy-real analysis world (hence inherits classic, like the rest of the analysis library — the FIRST file in this FPS chain to do so). DONE: eval + convergence; eval_geom + the formal heart evaluated = 1/(1-x); eval MULTIPLICATIVE (eval_mul: eval(a*b)=eval a * eval b) via mertens_cauchy_product + the identity (a*b)_n x^n = conv(a_i x^i)(b_j x^j)_n (eval_terms_mul) — the reusable ring-hom brick, giving eval(g^k)=(eval g)^k. The exp/log ANCHORS are also done: eval_exp (eval exp_fps t ~~ exp_limit t) and eval_log1m (eval log1m_fps x ~~ ln_proc x via an index shift) tie the formal basis objects to the existing analytic processes exp_limit/ln_proc. The eval RING-HOMOMORPHISM is also complete now: eval_add/zero/one/neg/sub/scale (eval preserves +,0,1,-,scalar) on top of eval_mul -- the algebraic ones are 0-AXIOM (pure partial-sum algebra; eval_add audit = Closed). The OBSTRUCTION diagnosed earlier is now RESOLVED: eval_mul_abs (eval multiplicative under an ABSOLUTE-CONVERGENCE hypothesis abs_conv instead of a uniform bound; bounds Ma/Mb extracted from abs_conv_bounded) + abs_conv_pow (abs-convergence closed under multiplication) make the POWER LAW eval_pow: eval(g^k) ~~ (eval g)^k iterate cleanly. NEXT (the boss): the composition law eval(f.g) x ~~ Sum_k f_k (eval g x)^k (double-series Fubini: Sum_n Sum_{k<=n} f_k (g^k)_n x^n = Sum_k f_k Sum_n (g^k)_n x^n, finite inner sum by low-order vanishing) -- now eval_pow supplies the Sum_n (g^k)_n x^n = (eval g x)^k step; remaining is the outer infinite-sum interchange. With f=exp, g=log1m the composition law gives eval(exp.log1m) x ~~ exp_R(ln_proc x); combined with eval_compose_exp_log1m_geom -> exp_R(L(x)) ~~ 1/(1-x) -> ln_mul horizon L(x)+L(y)~~L(x+y-xy).",
-    "qed": 34, "admitted": 0, "axioms": 1,
+    "qed": 35, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "Qabs", "Lqa", "Lia", "ZArith", "ToS: CauchyReal", "RealField", "SeriesConvergence", "CauchyProduct", "ExpFunctionalEquation", "PowerSeries", "zeta.LogZeta", "Log2Process", "FormalPowerSeries"],
     "err": {
       "elements": "коэффициенты aₙ∈Q и значение x∈Q; на каждой стадии — конечная Q-сумма Σ_{k≤n} aₖxᵏ.",
@@ -331,7 +336,8 @@
       "claim": "eval как явный МОСТ между двумя процессными слоями ToS (формальный коэффициент-процесс ↔ аналитический число-процесс), переносящий 0-аксиомное формальное сердце E∘L в реальное равенство чисел-процессов: вычисленная формальная композиция exp∘(−ln(1−x)) = геометрический ряд 1/(1−x).",
       "caveat": "Вычисление степенного ряда и абсолютная сходимость классичны. Уникальность — в ToS-обрамлении (два процессных слоя и явный мост между ними) и в переносе именно нашего 0-аксиомного формального результата. Это первый анкер; полный мост (eval-гомоморфизм через Мертенса + закон композиции → exp_R(L(x))~~1/(1−x)) — впереди. Файл ВПЕРВЫЕ в цепи наследует classic (вход в L3-анализ)."
     },
-    "tags": ["eval-bridge", "formal-to-analytic", "E-circ-L", "function-as-process", "H59", "vein-C", "new-framing", "cauchy-real"]
+    "tags": ["eval-bridge", "formal-to-analytic", "E-circ-L", "function-as-process", "H59", "vein-C", "new-framing", "cauchy-real"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): утверждения прежние; доказательства идут по явной оценке хвоста, `classic` не нужен — все объявления Closed under the global context. Новая лемма `eval_abs_cauchy`."
   },
   {
     "num": 1837,
@@ -341,7 +347,7 @@
     "title": "Endgame: the ln_mul horizon reduced to one key fact (exp_R o ln_proc = 1/(1-z))",
     "topic": "Conditional theorem ln_mul_from_key: IF exp_R(ln_proc z) ~~ geometric_limit z (=1/(1-z)) for all z in [0,1), THEN the horizon ln_mul_functional_equation (Log2FunctionalEq) is proved. Built from: geom_inv ((1-z)*(1/(1-z)) ~~ 1, via geometric_sum_identity + Qpow_limit_zero), geom_mul (1/(1-x)*1/(1-y) ~~ 1/(1-(x+y-xy)), via (1-x)(1-y)=1-(x+y-xy) + cancellation cauchy_const_cancel + 4-factor swap cmul4_swap), and the assembly through exp_R_add (exp_R linearizes the log: exp_R(L(x)+L(y))=exp_R L(x)*exp_R L(y)) + exp_R_inj. NOT an Admit -- a genuine conditional theorem that honestly separates the finished endgame assembly from the one remaining boss (the composition theorem, built in FPSEval).",
     "role": "Endgame assembly of the ln_mul program. Independent of the FPS bridge file (uses only exp_R/ln_proc/geometric_limit), it proves everything EXCEPT the single key fact exp_R(ln_proc z)~~1/(1-z). That key fact is exactly the meeting point: FPSEval proves eval(exp.log1m) z ~~ geometric_limit z (done) and aims for eval(exp.log1m) z ~~ exp_R(ln_proc z) (the composition theorem, the boss); together they give the key fact, and ln_mul_from_key then closes the horizon. So the WHOLE ln_mul program now reduces to one lemma. Inherits classic (exp_R/analysis).",
-    "qed": 9, "admitted": 0, "axioms": 1,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "Qabs", "Lqa", "Lia", "ToS: CauchyReal", "RealField", "SeriesConvergence", "PowerSeries", "ProcessExp", "Log2Process", "Log2FunctionalEq"],
     "err": {
       "elements": "частичные суммы геометрического/лог-ряда и их произведения — конечные Q на стадии n.",
@@ -367,7 +373,8 @@
       "claim": "Машинно-проверяемая РЕДУКЦИЯ: процессный горизонт ln_mul (функц. уравнение логарифма над Коши-вещественными ln_proc) сведён к ЕДИНСТВЕННОМУ мостовому факту exp_R(ln_proc z)~~1/(1−z), с полной сборкой эндшпиля (geom_inv, geom_mul, exp_R_add/inj) — БЕЗ Admit. Изолирует оставшийся босс (закон композиции).",
       "caveat": "Функц. уравнение логарифма и геометрическая алгебра классичны. Уникальность — НЕ матфакт, а: (1) честная conditional-структура, изолирующая ровно один недостающий мост (диагностический приём в духе E/R/R); (2) процессная онтология (всё над ln_proc/exp_R/geometric_limit как процессами-числами). Ключевой факт exp_R∘ln_proc=1/(1−z) — впереди (FPSEval, внешний Fubini)."
     },
-    "tags": ["ln-mul", "endgame", "reduction", "exp-R", "process-ontology", "H59", "new-framing", "conditional-theorem"]
+    "tags": ["ln-mul", "endgame", "reduction", "exp-R", "process-ontology", "H59", "new-framing", "conditional-theorem"],
+    "notes": "15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context."
   },
   {
     "num": 1838,
@@ -600,6 +607,6 @@
       "Cauchy-reals",
       "classic"
     ],
-    "notes": "Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 13 объявлений 7 Closed under the global context; опираются на аксиомы (6): abs_conv_log1m, s_bound, lnmul_aT, boss, exp_R_ln_proc_is_geom, ln_mul_closed. У файла src/LnMulClosed.v ранее имелась коллизия с карточкой #1845 в log2.json; проверка компилятора фиксирует 6 не замкнутых деклараций (abs_conv_log1m, s_bound, lnmul_aT, boss, exp_R_ln_proc_is_geom, ln_mul_closed), наследующих Classical_Prop.classic. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1845 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 2, прежний счёт — 11 Qed."
+    "notes": "Фактический счёт: 11 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 13 объявлений 7 Closed under the global context; опираются на аксиомы (6): abs_conv_log1m, s_bound, lnmul_aT, boss, exp_R_ln_proc_is_geom, ln_mul_closed. У файла src/LnMulClosed.v ранее имелась коллизия с карточкой #1845 в log2.json; проверка компилятора фиксирует 6 не замкнутых деклараций (abs_conv_log1m, s_bound, lnmul_aT, boss, exp_R_ln_proc_is_geom, ln_mul_closed), наследующих Classical_Prop.classic. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1845 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 2, прежний счёт — 11 Qed. 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context."
   }
 ]

@@ -13901,7 +13901,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ частичные суммы partial_sum (степенные полиномы возрастающей степени) — конкретные обитатели типа RealProcess = nat->Q. _Roles:_ роль каждого полинома-обитателя = n-е приближение функции; процесс {T_n} играет роль Коши-сходящегося значения. _Rules:_ пошаговое правило (process_succ: T_{n+1}=T_n + a_{n+1} x^{n+1}); сходимость по отношению (ratio/Коши из PowerSeries.exp_series_cauchy). _P4:_ стержень P4: ряд Тейлора НЕ завершённая бесконечная сумма, а ПОТЕНЦИАЛЬНЫЙ процесс {T_n}_{n>=0}; на каждой стадии — определённый рациональный полином (Element), предел — роль-горизонт, не достигаемый объект.
 - **Classical counterpart.** Taylor's theorem and the convergence of power series (ratio test, exp = sum x^n/n!) are standard real analysis; the actual Cauchy-convergence proof for exp lives in PowerSeries.v (exp_series_cauchy). NEW here is ONLY the P4 reframing: a Taylor expansion is presented as a potential nat->Q process of partial polynomials over Q (no Coq 'Reals', no completed infinite series), with the limit as an unreached role-horizon.
 - **Tags.** process, analysis, taylor, power-series, cauchy, P4, no-reals, reframing
-- **Notes.** Header says 11 Qed, actual 13 (Grep count of 'Qed.').
+- **Notes.** Header says 11 Qed, actual 13 (Grep count of 'Qed.'). 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context.
 
 **Lemmas (16):**
 

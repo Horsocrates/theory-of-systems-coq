@@ -21,9 +21,9 @@
       Rules:    |exp_term u k| = exp_term |u| k (Qfact>0); абс-границы из cauchy_bounded;
                 is_cauchy переносится по поточечному Qeq; conv→exp_term(u+v) (горизонт, алгебра).
     ДИАГНОСТИКА (P4): E(u+v)~~E(u)E(v) — роль-предел (Мертенс), процесс, не объект; здесь
-      сведён к конечной покоэффициентной алгебре.  0-аксиомно (только classic).
+      сведён к конечной покоэффициентной алгебре.  0-аксиомно.
 
-    STATUS: 17 Qed, 0 Admitted, 0 axioms (только classic; exp_add, exp_neg — изолированно только classic).
+    STATUS: 18 Qed, 0 Admitted, 0 axioms.
             ГОТОВО: (1) БЕЗУСЛОВНАЯ теорема сложения exp_add : E(u+v) ~~ E(u)·E(v) над Q как равенство
             процессов — первое полное применение mertens_cauchy_product (проводка exp_add_from_conv +
             биномиальное тождество свёртки exp_conv_id, рекуррентность (n+1)cₙ₊₁=(u+v)cₙ Vandermonde);
@@ -102,26 +102,33 @@ Qed.
 (*  ★ ПРОВОДКА МЕРТЕНСА К EXP                                           *)
 (* ================================================================== *)
 
+(** Ряд модулей exp-ряда сходится: это exp-ряд от |u|. *)
+Lemma exp_abs_series_cauchy : forall u : Q,
+  is_cauchy (partial_sum (fun k => Qabs (exp_term u k))).
+Proof.
+  intro u. apply is_cauchy_ext with (f := partial_sum (exp_term (Qabs u))).
+  - intro n. apply partial_sum_ext_le. intros i _. symmetry. apply exp_term_abs.
+  - apply exp_series_cauchy.
+Qed.
+
 (** ★ Условная теорема сложения экспоненты: ЕСЛИ покоэффициентно
         conv (exp_term u)(exp_term v) n == exp_term (u+v) n  (биномиальное тождество),
     ТО E(u+v) ~~ E(u)·E(v).  Весь АНАЛИЗ (сходимость, абс-границы, предел) закрыт здесь
-    через mertens_cauchy_product; остаётся лишь алгебра свёртки.  0-аксиомно (только classic). *)
+    через mertens_cauchy_abs; остаётся лишь алгебра свёртки.  0-аксиомно. *)
 Lemma exp_add_from_conv : forall u v : Q,
   (forall n, conv (exp_term u) (exp_term v) n == exp_term (u + v) n) ->
   exp_limit (u + v) ~~ cauchy_mul (exp_limit u) (exp_limit v).
 Proof.
   intros u v Hid.
-  (* абс-границы для Мертенса *)
-  destruct (exp_abs_partial_bounded u) as [Ma HMa].
-  destruct (exp_abs_partial_bounded v) as [Mb HMb].
   (* свёртка — Cauchy (поточечно равна exp-ряду от u+v) *)
   assert (Hconv_c : is_cauchy (partial_sum (conv (exp_term u) (exp_term v)))).
   { apply is_cauchy_ext with (f := partial_sum (exp_term (u + v))).
     - intro n. apply partial_sum_ext_le. intros i _. symmetry. apply Hid.
     - apply exp_series_cauchy. }
   (* Мертенс *)
-  assert (Hmert := mertens_cauchy_product (exp_term u) (exp_term v) Ma Mb
-                     HMa HMb (exp_series_cauchy u) (exp_series_cauchy v) Hconv_c).
+  assert (Hmert := mertens_cauchy_abs (exp_term u) (exp_term v)
+                     (exp_abs_series_cauchy u) (exp_abs_series_cauchy v)
+                     (exp_series_cauchy u) (exp_series_cauchy v) Hconv_c).
   (* exp_limit (u+v) ~~ series_limit (conv ...) Hconv_c  (поточечно равные последовательности) *)
   eapply cauchy_equiv_trans; [ | exact Hmert ].
   unfold cauchy_equiv. intros eps Heps. exists 0%nat. intros n _.
@@ -267,8 +274,8 @@ Proof.
 Qed.
 
 (** ★★★ БЕЗУСЛОВНАЯ ТЕОРЕМА СЛОЖЕНИЯ ЭКСПОНЕНТЫ (E(u+v) ~~ E(u)·E(v)) над Q,
-    как равенство ПРОЦЕССОВ.  Первое полное применение mertens_cauchy_product;
-    центральное домино маршрута к ln_mul.  0-аксиомно (только classic). *)
+    как равенство ПРОЦЕССОВ.  Первое полное применение теоремы Мертенса (mertens_cauchy_abs);
+    центральное домино маршрута к ln_mul.  0-аксиомно. *)
 Theorem exp_add : forall u v : Q,
   exp_limit (u + v) ~~ cauchy_mul (exp_limit u) (exp_limit v).
 Proof.
@@ -341,7 +348,7 @@ Proof.
     + apply exp_limit_zero.
 Qed.
 
-(** Аудит аксиом: должно быть ТОЛЬКО classic. *)
+(** Аудит аксиом: везде «Closed under the global context». *)
 Print Assumptions exp_add_from_conv.
 Print Assumptions exp_add.
 Print Assumptions exp_neg.

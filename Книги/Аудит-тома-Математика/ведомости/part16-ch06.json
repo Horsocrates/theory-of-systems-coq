@@ -5,39 +5,31 @@
  "auto": true,
  "records": [
   {
-   "line": 34,
+   "line": 35,
    "theorem": null,
-   "claim": "(стабилизируется в конечном описании); иррациональное — процесс, по-настоящему *не* замыкающийся.",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: рациональное — процесс, равный дроби; запись его может не останавливаться."
-  },
-  {
-   "line": 42,
-   "theorem": null,
-   "claim": "$1/(1-x)$ уже неполиномиальна, но *рациональна*, не трансцендентна), и с ней не совпадают. Свидетели",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: не доказано в хранилище."
-  },
-  {
-   "line": 71,
-   "theorem": null,
-   "claim": "и точку, и возвращает число — Коши-процесс. Значит, $\\mathrm{eval}$ — *первый функционал*",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П13. 15.12.2026, первая вычитка: интеграл Части V раньше даёт число-процесс по функции; eval первый на функциях-процессах."
-  },
-  {
-   "line": 100,
-   "theorem": null,
-   "claim": "замыкание уравнения) — *только L3* (закон исключённого третьего), причём с",
+   "claim": "Это и есть рубеж между Element (равен конечному данному) и role-limit (конечному данному не равен).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П7. 15.12.2026, первая вычитка: цена верна по нынешним файлам и лишняя (см. 16.4)."
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 341-а…344-а): формула 343-а."
   },
   {
-   "line": 116,
+   "line": 72,
+   "theorem": null,
+   "claim": "возвращающее число. Таков уже определённый интеграл Части V: по функции с модулем непрерывности он даёт",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 341-а…344-а): eval — первый функционал на функциях-процессах."
+  },
+  {
+   "line": 103,
+   "theorem": null,
+   "claim": "аналитический слой Глав 16.4–16.5 (вещественная $\\exp_{ℝ}$, мост $\\mathrm{eval}$,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П7. закрыто 15.12.2026 (слово автора 341-а…344-а): вся Часть — 0 аксиом."
+  },
+  {
+   "line": 120,
    "theorem": "geom_not_polynomial",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хв",
@@ -46,31 +38,94 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 116,
+   "line": 120,
    "theorem": "exp_fps_not_polynomial",
    "file": "src/FormalPowerSeries.v",
-   "claim": "[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хвост $=$ Element) — все",
+   "claim": "[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хвост $=$ Element). `src/",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 117,
-   "theorem": "exp_R",
-   "file": "src/ProcessExp.v",
-   "claim": "16.1–16.5: 0-аксиомный формальный слой (`FormalPowerSeries.v`) и L3-аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт либо «Closed under the global context», либо ровно",
-   "page_price": "только L3",
+   "line": 120,
+   "theorem": "log1m_never_ends",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "), `is_polynomial` (обрывающийся хвост $=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEqua",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessExp.v:348): Definition exp_R (P : CauchySeq) : CauchySeq := diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:61): Lemma log1m_never_ends : never_ends log1m_fps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 117,
+   "line": 120,
+   "theorem": "geom_is_rational",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "обрывающийся хвост $=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:131): Theorem geom_is_rational : is_rational_series geom_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "exp_not_algebraic",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. Все — «C",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:421): Theorem exp_not_algebraic : ~ is_algebraic_series exp_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "log1m_not_algebraic",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "ebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. Все — «Closed under the globa",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:473): Theorem log1m_not_algebraic : ~ is_algebraic_series log1m_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "element_by_equality",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "tional`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. Все — «Closed under the global context», 0 аксиом. Машинно проверено.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:147): Theorem element_by_equality : (* numbers: the same number has a record that stops and a record that does not *) (forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P)) /\\ (forall P R, P ~~ R -> number_element P -> number_element R) /\\ (exists P, cauchy_ По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "exp_R",
+   "file": "src/ProcessExp.v",
+   "claim": "ormalPowerSeries.v`, `FormalSeriesRing.v`, `FormalSeriesLayers.v`) и аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт «Closed under the global context». На `Classical_P",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:348): Definition exp_R (P : CauchySeq) : CauchySeq := diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
    "theorem": "ln_mul_closed",
    "file": "src/LnMulClosed.v",
-   "claim": "иомный формальный слой (`FormalPowerSeries.v`) и L3-аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт либо «Closed under the global context», либо ровно `Classical_Prop.",
+   "claim": "v`, `FormalSeriesRing.v`, `FormalSeriesLayers.v`) и аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт «Closed under the global context». На `Classical_Prop.classic` стоя",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LnMulClosed.v:286): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "q_inc_bounded_cauchy",
+   "file": "src/MonotoneConvergence.v",
+   "claim": "t Assumptions` даёт «Closed under the global context». На `Classical_Prop.classic` стоят `q_inc_bounded_cauchy` и то, что из неё выводится.",
    "page_price": "только L3",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulClosed.v:285): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (MonotoneConvergence.v:134): Theorem q_inc_bounded_cauchy : forall (d : nat -> Q) (B : Q), (forall n, d n <= d (S n)) -> (forall n, d n <= B) -> is_cauchy d. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 122,
+   "theorem": "ucont_riemann_integrable",
+   "file": "src/process/ProcessRiemannComplete.v",
+   "claim": "[^3]: `ucont_riemann_integrable` в `src/process/ProcessRiemannComplete.v` (Глава 5.5): для равномерно непрерывной на",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessRiemannComplete.v:426): Theorem ucont_riemann_integrable : forall (f : Q -> Q) (a b : Q), a < b -> ucont_on f a b -> is_Cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

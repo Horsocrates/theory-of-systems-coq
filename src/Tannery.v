@@ -9,7 +9,7 @@
     Применение (далее): D_n = Σ_{k≤n}(1/k!)|bracket_{k,n}| → 0, доминанта (1/k!)·2Bᵏ, поточечно
     bracket→0 (eval_pow) ⟹ eval(exp∘log1m)~~exp_R(ln_proc).  Переиспользуемый результат анализа.
 
-    STATUS: 4 Qed, 0 Admitted, 0 axioms (наследует classic через SeriesConvergence/CauchyProduct).
+    STATUS: 4 Qed, 0 Admitted, 0 axioms.
     Author: Horsocrates | Date: June 2026
 *)
 

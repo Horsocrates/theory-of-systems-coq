@@ -9,7 +9,7 @@
 (*    - Power series convergence inside radius                              *)
 (*    - Exponential series converges for all x (crown jewel)                *)
 (*                                                                          *)
-(*  AXIOMS: classic (inherited from MonotoneConvergence)                    *)
+(*  AXIOMS: none (convergence by an explicit geometric tail)                *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -103,6 +103,29 @@ Proof.
     lra.
 Qed.
 
+(** From some index on, f is a shift and a multiple of a Cauchy sequence g *)
+Lemma cauchy_from_tail : forall (f g : nat -> Q) (N : nat) (c k : Q),
+  0 <= k -> (forall m, f (N + m)%nat == c + k * g m) -> is_cauchy g -> is_cauchy f.
+Proof.
+  intros f g N c k Hk Hf Hg eps Heps.
+  assert (Hk1 : 0 < k + 1) by lra.
+  assert (Heps' : 0 < eps * / (k + 1))
+    by (apply Qmult_lt_0_compat; [exact Heps | apply Qinv_lt_0_compat; exact Hk1]).
+  destruct (Hg (eps * / (k + 1)) Heps') as [M HM].
+  exists (N + M)%nat. intros m n Hm Hn.
+  assert (Em := Hf (m - N)%nat). assert (En := Hf (n - N)%nat).
+  replace (N + (m - N))%nat with m in Em by lia.
+  replace (N + (n - N))%nat with n in En by lia.
+  assert (Hd := HM (m - N)%nat (n - N)%nat ltac:(lia) ltac:(lia)).
+  assert (Ed : f m - f n == k * (g (m - N)%nat - g (n - N)%nat)) by (rewrite Em, En; ring).
+  rewrite (Qabs_wd _ _ Ed), Qabs_Qmult, (Qabs_pos k Hk).
+  set (d := Qabs (g (m - N)%nat - g (n - N)%nat)) in *.
+  assert (Hd0 : 0 <= d) by apply Qabs_nonneg.
+  assert (H1 : (k + 1) * d < (k + 1) * (eps * / (k + 1))) by (apply Qmult_lt_l; assumption).
+  assert (H2 : (k + 1) * (eps * / (k + 1)) == eps) by (field; lra).
+  lra.
+Qed.
+
 (** Ratio test: if |a(S n)| <= r * |a(n)| eventually, then Σa converges *)
 Theorem ratio_test_abs : forall (a : nat -> Q) (r : Q) (N : nat),
   0 <= r -> r < 1 ->
@@ -122,93 +145,19 @@ Proof.
       assert (Hdom := geometric_domination a r N Hr Hrat (n - N)).
       replace (N + (n - N))%nat with n in Hdom by lia.
       exact Hdom.
-  - (* is_cauchy (partial_sum b) *)
-    apply partial_sum_nonneg_bound with
-      (partial_sum (fun k => Qabs (a k)) N + Qabs (a N) * / (1 - r)).
-    + (* b(n) >= 0 *)
-      intros n. unfold b.
-      destruct (n <=? N)%nat eqn:E.
-      * apply Qabs_nonneg.
-      * apply Qmult_le_0_compat; [apply Qabs_nonneg | apply Qpow_nonneg; exact Hr].
-    + (* partial_sum b n <= B *)
-      intros n. unfold b.
-      destruct (Nat.le_gt_cases n N) as [HnN | HnN].
-      * (* n <= N: partial_sum b n = partial_sum |a| n <= partial_sum |a| N *)
-        assert (Hsame : partial_sum (fun n0 => if (n0 <=? N)%nat then Qabs (a n0)
-                         else Qabs (a N) * Qpow r (n0 - N)) n ==
-                         partial_sum (fun k => Qabs (a k)) n).
-        { apply partial_sum_Qeq. intros k Hk.
-          assert (Hle : (k <=? N)%nat = true) by (apply Nat.leb_le; lia).
-          rewrite Hle. reflexivity. }
-        assert (Hinc : partial_sum (fun k => Qabs (a k)) n <=
-                        partial_sum (fun k => Qabs (a k)) N).
-        { apply inc_le; [|exact HnN].
-          intros k0. cbn [partial_sum]. specialize (Qabs_nonneg (a (S k0))). lra. }
-        assert (Hinv_pos : 0 < / (1 - r)) by (apply Qinv_lt_0_compat; lra).
-        assert (Htail_nn : 0 <= Qabs (a N) * / (1 - r)).
-        { apply Qmult_le_0_compat; [apply Qabs_nonneg | lra]. }
-        lra.
-      * (* n > N: split partial_sum at N, bound tail by geometric *)
-        assert (Hsplit : exists m, n = (N + S m)%nat) by (exists (n - S N)%nat; lia).
-        destruct Hsplit as [m Hm]. subst n.
-        assert (Hps : partial_sum (fun n0 => if (n0 <=? N)%nat then Qabs (a n0)
-                       else Qabs (a N) * Qpow r (n0 - N)) (N + S m) ==
-                       partial_sum (fun n0 => if (n0 <=? N)%nat then Qabs (a n0)
-                       else Qabs (a N) * Qpow r (n0 - N)) N +
-                       partial_sum (fun j => (fun n0 => if (n0 <=? N)%nat then Qabs (a n0)
-                       else Qabs (a N) * Qpow r (n0 - N)) (S N + j)%nat) m).
-        { apply partial_sum_split. }
-        (* First part: partial_sum b N = partial_sum |a| N *)
-        assert (Hfirst : partial_sum (fun n0 => if (n0 <=? N)%nat then Qabs (a n0)
-                          else Qabs (a N) * Qpow r (n0 - N)) N ==
-                          partial_sum (fun k => Qabs (a k)) N).
-        { apply partial_sum_Qeq. intros k Hk.
-          assert (Hle : (k <=? N)%nat = true) by (apply Nat.leb_le; lia).
-          rewrite Hle. reflexivity. }
-        (* Tail terms: b(S N + j) = |a(N)| * r^{S j} *)
-        assert (Htail_eq : forall j, (j <= m)%nat ->
-                  (fun n0 => if (n0 <=? N)%nat then Qabs (a n0)
-                   else Qabs (a N) * Qpow r (n0 - N)) (S N + j)%nat ==
-                  Qabs (a N) * Qpow r (S j)).
-        { intros j Hj.
-          assert (Hgt : (S N + j <=? N)%nat = false) by (apply Nat.leb_gt; lia).
-          rewrite Hgt. replace (S N + j - N)%nat with (S j) by lia. reflexivity. }
-        assert (Htail : partial_sum (fun j => (fun n0 => if (n0 <=? N)%nat then Qabs (a n0)
-                         else Qabs (a N) * Qpow r (n0 - N)) (S N + j)%nat) m ==
-                         partial_sum (fun j => Qabs (a N) * Qpow r (S j)) m).
-        { apply partial_sum_Qeq. exact Htail_eq. }
-        (* Qpow r (S j) = r * Qpow r j *)
-        assert (Htail2 : partial_sum (fun j => Qabs (a N) * Qpow r (S j)) m ==
-                          partial_sum (fun j => Qabs (a N) * r * Qpow r j) m).
-        { apply partial_sum_Qeq. intros j Hj. cbn [Qpow]. ring. }
-        (* Factor out: C * partial_sum (Qpow r) m *)
-        assert (Htail3 : partial_sum (fun j => Qabs (a N) * r * Qpow r j) m ==
-                          (Qabs (a N) * r) * partial_sum (fun j => Qpow r j) m).
-        { apply partial_sum_scale. }
-        (* Geometric bound: partial_sum (Qpow r) m <= /(1-r) *)
-        assert (Hgeo : partial_sum (fun j => Qpow r j) m <= / (1 - r)).
-        { apply geometric_partial_sum_bound; lra. }
-        (* (|a(N)| * r) * partial_sum <= |a(N)| * r * /(1-r) <= |a(N)| * /(1-r) *)
-        assert (Hann : 0 <= Qabs (a N)) by (apply Qabs_nonneg).
-        assert (Hinv_pos : 0 < / (1 - r)) by (apply Qinv_lt_0_compat; lra).
-        assert (Htail_bound : (Qabs (a N) * r) * partial_sum (fun j => Qpow r j) m <=
-                               Qabs (a N) * / (1 - r)).
-        { (* Step 1: C * ps <= C * inv  where C = |a(N)| * r *)
-          assert (H1 : 0 <= (Qabs (a N) * r) * (/ (1 - r) - partial_sum (fun j => Qpow r j) m)).
-          { apply Qmult_le_0_compat.
-            - apply Qmult_le_0_compat; [exact Hann | exact Hr].
-            - lra. }
-          assert (H1' : (Qabs (a N) * r) * partial_sum (fun j => Qpow r j) m <=
-                         (Qabs (a N) * r) * / (1 - r)) by lra.
-          (* Step 2: |a(N)| * r * inv <= |a(N)| * 1 * inv *)
-          assert (H2 : 0 <= (Qabs (a N) * (1 - r)) * / (1 - r)).
-          { apply Qmult_le_0_compat.
-            - apply Qmult_le_0_compat; [exact Hann | lra].
-            - lra. }
-          assert (H3 : Qabs (a N) * r * / (1 - r) <= Qabs (a N) * 1 * / (1 - r)) by lra.
-          assert (H4 : Qabs (a N) * 1 * / (1 - r) == Qabs (a N) * / (1 - r)) by ring.
-          lra. }
-        lra.
+  - (* is_cauchy (partial_sum b): after N it is a multiple of the geometric series *)
+    apply (cauchy_from_tail (partial_sum b) (partial_sum (fun j => Qpow r j)) (S N)
+             (partial_sum b N) (Qabs (a N) * r)).
+    + apply Qmult_le_0_compat; [apply Qabs_nonneg | exact Hr].
+    + intro m. replace (S N + m)%nat with (N + S m)%nat by lia.
+      rewrite (partial_sum_split b N m).
+      apply Qplus_comp; [reflexivity |].
+      transitivity (partial_sum (fun j => Qabs (a N) * r * Qpow r j) m);
+        [| apply partial_sum_scale].
+      apply partial_sum_Qeq. intros j Hj. unfold b.
+      assert (Hgt : (S N + j <=? N)%nat = false) by (apply Nat.leb_gt; lia).
+      rewrite Hgt. replace (S N + j - N)%nat with (S j) by lia. cbn [Qpow]. ring.
+    + apply geometric_series_cauchy; [exact Hr | exact Hr1].
 Qed.
 
 (** Ratio bound transfers from coefficients to a_n * x^n *)

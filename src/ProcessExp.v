@@ -23,9 +23,9 @@
       Rules:    meta_cauchy = (равномерный хвост exp над |·|≤B) ∧ (Липшиц |aᵏ−bᵏ|≤k·Bᵏ⁻¹·|a−b|);
                 diagonal_converges связывает exp_limit(P n) → exp_R P.
       P4: exp_R(P) — role-limit ПОСЛЕДОВАТЕЛЬНОСТИ role-limit'ов (процесс процессов), но
-          diagonal_limit делает из него один Cauchy-процесс.  0-аксиомно (только classic).
+          diagonal_limit делает из него один Cauchy-процесс.  0-аксиомно.
 
-    STATUS: 21 Qed, 0 Admitted, 0 axioms (оценки аксиомо-СВОБОДНЫ; exp_R-семейство — только classic).
+    STATUS: 21 Qed, 0 Admitted, 0 axioms.
             ★★★ ВЕЩЕСТВЕННАЯ ЭКСПОНЕНТА: ПОСТРОЕНА + ГОМОМОРФИЗМ ГРУПП + ИНЪЕКТИВНА на Q-Cauchy:
             exp_R : CauchySeq → CauchySeq (exp от ПРОЦЕССА, diagonal_limit); exp_R_add (E(P+R)~~E(P)·E(R)),
             exp_R_zero/_neg/_wd (единица/обратимость/корректность); exp_R_inj (E(A)~~E(B)⟹A~~B, ★★★).

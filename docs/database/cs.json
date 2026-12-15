@@ -41,7 +41,8 @@
       "claim": "Второпорядковая классификация самих критериев-разрезов (ElementDrawn/RoleLimitDrawn) + разрешимый дискриминантный тест как Element-сторона + извлечённый универсальный диагональный движок, сводящий число/программу/множество к одной границе.",
       "caveat": "Каждый кирпич классичен (разрешимость perfect-square, диагональ Кантора, неразрешимость halting). Ново — сведение в одну ось и второпорядковая рамка; универсальность эмпирична (≈68 инстансов в репо), НЕ мета-теорема."
     },
-    "tags": ["diagonal", "decidable", "role-limit", "vein-A", "vein-E", "P4", "synthesis"]
+    "tags": ["diagonal", "decidable", "role-limit", "vein-A", "vein-E", "P4", "synthesis"],
+    "notes": "15.12.2026 (342-а): в шапке — граница применимости посылки о всякой функции (`PremiseCheck.every_boundary_drawn`)."
   },
   {
     "num": 98,
@@ -520,7 +521,8 @@
       "claim": "Halting расщеплён на Element (ограниченное, разрешимое, P4) и role-limit (безграничное); negb-семя как единый корень всех диагоналей репо; хаб переиспользования всей ветки.",
       "caveat": "Неразрешимость halting и диагональ Кантора классичны (Тьюринг/Кантор). Вклад — E/R/R/P4-обрамление + роль корня-хаба, а не сами факты."
     },
-    "tags": ["halting", "diagonal", "decidable", "role-limit", "P4", "foundation", "vein-E"]
+    "tags": ["halting", "diagonal", "decidable", "role-limit", "P4", "foundation", "vein-E"],
+    "notes": "15.12.2026 (342-а): в шапке — граница применимости: посылка о всякой функции-решателе не выполняется вместе с двумя аксиомами проекта (`PremiseCheck.self_negation_fails`); о программах — `WhileLanguage.no_program_decides_halting`."
   },
   {
     "num": 105,
@@ -663,7 +665,8 @@
       "claim": "Абстрактный halting заземлён в РЕАЛЬНОЙ de-Bruijn λ-машине: Ω вычислимо расходится, halt_term останавливается — обе стороны границы в настоящей редукции, не в Section-абстракции.",
       "caveat": "Бестиповое λ-исчисление и Ω/Y стандартны; ценность — онтологическое заземление cs-абстракций, а не новая теория."
     },
-    "tags": ["lambda-calculus", "de-bruijn", "divergence", "grounding", "halting"]
+    "tags": ["lambda-calculus", "de-bruijn", "divergence", "grounding", "halting"],
+    "notes": "15.12.2026 (342-а): пояснено: подстановка верна для замкнутых термов; все термы файла замкнуты."
   },
   {
     "num": 107,
@@ -1224,7 +1227,8 @@
       "claim": "Кросс-веточный мост: граница Element/role-limit ветки CS отождествлена с границей bounded/unbounded масштаб-потока ветки иерархий — одна неразрешимая линия, увиденная с двух сторон.",
       "caveat": "Неразрешимость ограниченности монотонного потока следует из halting; ценность — именно мост-обрамление между двумя ветками репо, а не новая неразрешимость."
     },
-    "tags": ["bridge", "undecidable", "scale-flow", "hierarchy", "halting", "InterLevelCalculus", "P4"]
+    "tags": ["bridge", "undecidable", "scale-flow", "hierarchy", "halting", "InterLevelCalculus", "P4"],
+    "notes": "15.12.2026 (342-а): шапка говорит «при посылке»; без посылки — `PremiseCheck.no_program_decides_growth`."
   },
   {
     "num": 117,
@@ -1301,7 +1305,8 @@
       "claim": "Примирение двух понятий рекурсии (Leibniz-равенство vs редукция) и вывод Rice из семантической, заземлённой в λ рекурсии — стыковка операционной и пропозициональной сторон.",
       "caveat": "Эквивалентность форм рекурсии концептуально известна; вклад — явное внутрирепозиторное примирение и второй (операционный) путь к Rice."
     },
-    "tags": ["recursion", "reconciliation", "rice", "semantic", "lambda", "grounded"]
+    "tags": ["recursion", "reconciliation", "rice", "semantic", "lambda", "grounded"],
+    "notes": "15.12.2026 (342-а): шапка исправлена: полная семантическая рекурсия невозможна (`PremiseCheck.full_semantic_recursion_fails`)."
   },
   {
     "num": 119,
@@ -1438,7 +1443,8 @@
       "claim": "Асимметрия трёх обличий границы (#97) превращена из наблюдения в ТЕОРЕМУ: водораздел «критерий-снизу (P2) vs само-отражение (расселовская форма)», несовместимость от одного negb-семени, Кантор как коллизия форм; числовая грань заземлена в M2(Z) целочисленной eigenvalue-эквивалентностью.",
       "caveat": "Кантор/Ловер/Тьюринг и чётность квадратичной формулы классичны; SelfReflective в ∃-форме — наименование гипотезы движка #97, не новая математика; НЕ мета-теорема о всех границах — универсальность остаётся поинстансной."
     },
-    "tags": ["dichotomy", "vein-A", "vein-E", "P2", "cantor", "halting", "discriminant", "capstone"]
+    "tags": ["dichotomy", "vein-A", "vein-E", "P2", "cantor", "halting", "discriminant", "capstone"],
+    "notes": "15.12.2026 (342-а): в шапке — граница применимости посылки о всякой функции (`PremiseCheck.self_negation_fails`)."
   },
   {
     "num": 1859,
@@ -1481,7 +1487,8 @@
       "claim": "Ловер (#108) и дихотомия границы (#1858/H77) машинно взаимовыведены как одна трёхступенчатая лестница на произвольном носителе статусов B: hit твиста ⟹ отражение ⟹ фикспойнт/именованный беглец; Кантор и nat/S — срезы; Prop-дихотомия — срез B=bool, f=negb, c:=dec.",
       "caveat": "Ловер 1969 классика; именованный беглец — стандартное содержание канторовского доказательства; вклад — лестничная декомпозиция, мост уровней и взаимовыведение, не новые матфакты."
     },
-    "tags": ["lawvere", "ladder", "vein-E", "H77", "escape-witness", "bridge", "generalization"]
+    "tags": ["lawvere", "ladder", "vein-E", "H77", "escape-witness", "bridge", "generalization"],
+    "notes": "15.12.2026 (342-а): пояснено, когда равносильность содержательна."
   },
 {
     "num":  1871,
@@ -2805,5 +2812,87 @@
       "P4"
     ],
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2211,
+    "path": "src/cs/PremiseCheck.v",
+    "cluster": "cs",
+    "classical_counterpart": "Classical logic with choice decides every predicate by a function; computability concerns programs, not functions — classical.",
+    "title": "Which premises 'for every function' can hold",
+    "topic": "The excluded middle and a witness from existence give every boundary a deciding function, so a premise 'for every function dec some d contradicts it' fails together with them. For programs of a defined language the limiting theorem holds without premises.",
+    "role": "Explains the notes in BoundaryDecidability, BoundaryDichotomy, HaltingRoleLimit, ScaleFlowUndecidable, SemanticRecursion, ReflectionLadder and LambdaGrounding.",
+    "qed": 11,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, Lia",
+      "ToS: cs.BoundaryDecidability",
+      "ToS: cs.LambdaGrounding",
+      "ToS: cs.SemanticRecursion",
+      "ToS: cs.WhileLanguage",
+      "ToS: cs.WhileComplexity"
+    ],
+    "err": {
+      "elements": "границы на области; термы; программы языка",
+      "roles": "решатель-функция и решатель-программа — разные роли",
+      "rules": "аксиомы проекта дают всякой границе решатель-функцию",
+      "p4": "неразрешимость — о программах: решатель обязан быть дан конечным текстом"
+    },
+    "lemmas": [
+      {
+        "name": "two_axioms_decide/every_boundary_drawn",
+        "kind": "Theorem",
+        "role": "★ две аксиомы вместе дают решатель всякой границе"
+      },
+      {
+        "name": "self_negation_fails",
+        "kind": "Theorem",
+        "role": "★ посылка о самоотрицании всякой функции с ними не выполняется"
+      },
+      {
+        "name": "full_semantic_recursion_fails",
+        "kind": "Theorem",
+        "role": "★ полная семантическая рекурсия невозможна"
+      },
+      {
+        "name": "no_program_decides_growth",
+        "kind": "Theorem",
+        "role": "★ ни одна программа не решает, ждёт ли прогон без границы"
+      },
+      {
+        "name": "premise_check_capstone",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "two_axioms_decide",
+        "analysis": "Аксиомы входят посылками, поэтому сам файл их не использует.",
+        "tags": [
+          "classic",
+          "L4_witness"
+        ]
+      },
+      {
+        "name": "no_program_decides_growth",
+        "analysis": "Сведение к остановке программ языка WhileLanguage.",
+        "tags": [
+          "undecidability"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Проверка выполнимости посылок записана теоремой: отделены теоремы о программах от следований о функциях.",
+      "caveat": "Факты классические; ценность — методическая."
+    },
+    "tags": [
+      "premises",
+      "decidability",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
   }
 ]

@@ -7,69 +7,61 @@
   {
    "line": 99,
    "theorem": null,
-   "claim": "тогда как экспонента и логарифм — классические *трансцендентные*. Все три неполиномиальны;",
+   "claim": "тогда как экспонента и логарифм *трансцендентны*: их ряды не удовлетворяют никакому уравнению с",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: в хранилище не доказаны ни трансцендентность экспоненты и логарифма, ни рациональность ряда 1/(1-x), ни то, что ряд логарифма не многочлен."
+   "verdict": "ok",
+   "note": "Место П2. закрыто 15.12.2026 (слово автора 341-а…344-а): трансцендентность доказана: FormalSeriesLayers.exp_not_algebraic, log1m_not_algebraic."
   },
   {
    "line": 106,
    "theorem": null,
-   "claim": "ровно там, где у чисел: по тому, *обрывается* ли процесс.",
+   "claim": "ровно там, где у чисел: по тому, *равен* ли процесс конечному данному. У рядов это видно прямо на",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: у рядов обрыв коэффициентов принадлежит самому ряду, у чисел остановка приближений принадлежит записи: у каждого рационального числа есть запись, идущая без конца. Общий разрез — равенство конечному данному."
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 341-а…344-а): разрез назван через равенство: ElementByEquality.element_by_equality (343-а)."
   },
   {
-   "line": 117,
+   "line": 132,
    "theorem": null,
-   "claim": "Многочлен *терминирует* в том же смысле, в каком терминирует рациональное число и завершающийся",
+   "claim": "и только тогда, когда его процесс приближений *равен* конечной дроби (рациональное); и",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: то же: процесс рационального числа может не останавливаться."
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 341-а…344-а): то же для чисел; запись с остановкой и запись без остановки — both_records."
   },
   {
-   "line": 133,
+   "line": 155,
    "theorem": null,
-   "claim": "только тогда, когда её процесс коэффициентов стабилизируется на нуле (многочлен); и role-limit, когда",
+   "claim": "и граница Element/role-limit проходит по каждой её ступени одинаково — по тому, равен ли процесс",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: для чисел «тогда и только тогда, когда стабилизировался» неверно; для рядов верно."
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 341-а…344-а): таблица ступеней говорит о равенстве конечному данному."
   },
   {
-   "line": 146,
+   "line": 167,
    "theorem": null,
-   "claim": "и граница Element/role-limit проходит по каждой её ступени одинаково — по тому, обрывается процесс",
+   "claim": "трансцендентные — экспонента и логарифм.[^8] Третья —",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: то же в таблице ступеней."
+   "verdict": "ok",
+   "note": "Место П2. закрыто 15.12.2026 (слово автора 341-а…344-а): слои вложены: FormalSeriesLayers.layers_capstone."
   },
   {
-   "line": 157,
+   "line": 169,
    "theorem": null,
-   "claim": "трансцендентные — более тонкая классификация, к которой часть ещё вернётся. Третья —",
+   "claim": "как функции ждали её до этой части. Отдельные функционалы в системе есть — интеграл Части V и",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: часть к этой классификации не возвращается; определений рационального и алгебраического ряда нет."
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 341-а…344-а): глава согласована с Главой 16.6 и с интегралом Части V."
   },
   {
-   "line": 159,
+   "line": 209,
    "theorem": null,
-   "claim": "как функции ждали её до этой части; в нашей системе эта ступень пока не построена, и мы честно держим",
+   "claim": "число-как-процесс приближений: Element $\\Leftrightarrow$ процесс равен конечному данному, role-limit",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П13. 15.12.2026, первая вычитка: глава 16.6 говорит, что один функционал построен."
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 341-а…344-а): диагностика P4 говорит о равенстве."
   },
   {
-   "line": 198,
-   "theorem": null,
-   "claim": "число-как-процесс приближений: Element $\\Leftrightarrow$ процесс терминирует, role-limit",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: то же в диагностике P4."
-  },
-  {
-   "line": 215,
+   "line": 226,
    "theorem": "fps_one_polynomial",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^3]: `src/FormalPowerSeries.v`: `fps_one_polynomial` (единица — многочлен), `fps_X_polynomial` (одночлен $x$ — многочлен). Машинно проверено, 0",
@@ -78,7 +70,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:96): Lemma fps_one_polynomial : is_polynomial fps_one. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 215,
+   "line": 226,
    "theorem": "fps_X_polynomial",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^3]: `src/FormalPowerSeries.v`: `fps_one_polynomial` (единица — многочлен), `fps_X_polynomial` (одночлен $x$ — многочлен). Машинно проверено, 0 аксиом.",
@@ -87,7 +79,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:102): Lemma fps_X_polynomial : is_polynomial fps_X. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 216,
+   "line": 227,
    "theorem": "geom_not_polynomial",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^4]: Там же: `geom_not_polynomial` ($1/(1-x)$ не многочлен — все $c_n = 1 \\neq 0$) и `exp_fps_not_polynomial` ($e^x$ не мног",
@@ -96,22 +88,166 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 216,
+   "line": 227,
    "theorem": "exp_fps_not_polynomial",
    "file": "src/FormalPowerSeries.v",
-   "claim": "[^4]: Там же: `geom_not_polynomial` ($1/(1-x)$ не многочлен — все $c_n = 1 \\neq 0$) и `exp_fps_not_polynomial` ($e^x$ не многочлен — $1/n! \\neq 0$ при любом $n$). Машинно проверено, 0 аксиом.",
+   "claim": "[^4]: Там же: `geom_not_polynomial` ($1/(1-x)$ не многочлен — все $c_n = 1 \\neq 0$) и `exp_fps_not_polynomial` ($e^x$ не многочлен — $1/n! \\neq 0$ при любом $n$). Сильная форма для всех трёх рядов",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 217,
+   "line": 227,
+   "theorem": "geom_never_ends",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "n$). Сильная форма для всех трёх рядов — после каждого места есть ненулевой коэффициент: `geom_never_ends`, `exp_never_ends`, `log1m_never_ends` в `src/algebra/FormalSeriesLayers.v`. Машинно проверено",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:52): Lemma geom_never_ends : never_ends geom_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 227,
+   "theorem": "exp_never_ends",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "для всех трёх рядов — после каждого места есть ненулевой коэффициент: `geom_never_ends`, `exp_never_ends`, `log1m_never_ends` в `src/algebra/FormalSeriesLayers.v`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:55): Lemma exp_never_ends : never_ends exp_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 227,
+   "theorem": "log1m_never_ends",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "в — после каждого места есть ненулевой коэффициент: `geom_never_ends`, `exp_never_ends`, `log1m_never_ends` в `src/algebra/FormalSeriesLayers.v`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:61): Lemma log1m_never_ends : never_ends log1m_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 228,
    "theorem": "geom_inverse_fps",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^5]: `src/FormalPowerSeries.v`: `geom_inverse_fps` — $(1-X)\\cdot\\texttt{geom} = \\texttt{1}$ на коэффициентах. Машинно проверено, 0 аксиом. Это",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:141): Lemma geom_inverse_fps : fps_eq (fps_mul (fps_sub fps_one fps_X) geom_fps) fps_one. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "both_records",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "[^7]: `src/analysis/ElementByEquality.v` (12 Qed, 0 Admitted, **0 аксиом**): `both_records` (у каждого рационального числа есть запись, которая останавливается, и запись $q+1/2^n$, которая",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:87): Theorem both_records : forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "number_element_by_equality",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "а есть запись, которая останавливается, и запись $q+1/2^n$, которая не останавливается), `number_element_by_equality` (равенство дроби переносится на всякую запись того же числа), `square_two_is_not_e",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:37): Lemma number_element_by_equality : forall P R, P ~~ R -> number_element P -> number_element R. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "square_two_is_not_element",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "umber_element_by_equality` (равенство дроби переносится на всякую запись того же числа), `square_two_is_not_element` (процесс с квадратом $2$ не равен никакой дроби), `square_root_of_two_exists`, `pol",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:96): Theorem square_two_is_not_element : forall P, cauchy_mul P P ~~ cauchy_const 2 -> ~ number_element P. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "square_root_of_two_exists",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "же числа), `square_two_is_not_element` (процесс с квадратом $2$ не равен никакой дроби), `square_root_of_two_exists`, `polynomial_is_finitely_given` (многочлен есть в точности ряд, равный конечному сп",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:112): Theorem square_root_of_two_exists : exists P, cauchy_mul P P ~~ cauchy_const 2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "polynomial_is_finitely_given",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "_element` (процесс с квадратом $2$ не равен никакой дроби), `square_root_of_two_exists`, `polynomial_is_finitely_given` (многочлен есть в точности ряд, равный конечному списку), `polynomial_by_equalit",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:126): Theorem polynomial_is_finitely_given : forall f, is_polynomial f <-> exists l, fps_eq f (series_of_list l). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "polynomial_by_equality",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "`polynomial_is_finitely_given` (многочлен есть в точности ряд, равный конечному списку), `polynomial_by_equality` (равные ряды обрываются вместе). Итог — `element_by_equality`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:140): Theorem polynomial_by_equality : forall f g, fps_eq f g -> is_polynomial f -> is_polynomial g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 230,
+   "theorem": "element_by_equality",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "запись, которая останавливается, и запись $q+1/2^n$, которая не останавливается), `number_element_by_equality` (равенство дроби переносится на всякую запись того же числа), `square_two_is_not_element`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:147): Theorem element_by_equality : (* numbers: the same number has a record that stops and a record that does not *) (forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P)) /\\ (forall P R, P ~~ R -> number_element P -> number_element R) /\\ (exists P, cauchy_ По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 231,
+   "theorem": "polynomial_is_rational",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "[^8]: `src/algebra/FormalSeriesLayers.v` (42 Qed, 0 Admitted, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebra",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:113): Theorem polynomial_is_rational : forall f, is_polynomial f -> is_rational_series f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 231,
+   "theorem": "rational_is_algebraic",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "ebra/FormalSeriesLayers.v` (42 Qed, 0 Admitted, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:121): Theorem rational_is_algebraic : forall f, is_rational_series f -> is_algebraic_series f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 231,
+   "theorem": "geom_is_rational",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "` (42 Qed, 0 Admitted, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетворя",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:131): Theorem geom_is_rational : is_rational_series geom_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 231,
+   "theorem": "exp_not_algebraic",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "d, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетворяют никакому уравнени",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:421): Theorem exp_not_algebraic : ~ is_algebraic_series exp_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 231,
+   "theorem": "log1m_not_algebraic",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "ynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетворяют никакому уравнению $P_0+P_1f+…+P_Kf^K=0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:473): Theorem log1m_not_algebraic : ~ is_algebraic_series log1m_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 231,
+   "theorem": "layers_capstone",
+   "file": "src/algebra/FormalSeriesLayers.v",
+   "claim": "авнению $P_0+P_1f+…+P_Kf^K=0$ с многочленами $P_k$, среди которых есть ненулевой. Итог — `layers_capstone`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:527): Theorem layers_capstone : (forall f, is_polynomial f -> is_rational_series f) /\\ (forall f, is_rational_series f -> is_algebraic_series f) /\\ (is_rational_series geom_fps /\\ never_ends geom_fps /\\ ~ is_polynomial geom_fps) /\\ (never_ends exp_fps /\\ ~ is_algebraic_series exp_fps) /\\ (never_ends log1m По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

@@ -209,7 +209,8 @@ Proof.
 Qed.
 
 (** ★ The Prop-level SelfReflective (BoundaryDichotomy, H77) is EXACTLY B-level
-    negb-reflection of the decider's own bool status. *)
+    negb-reflection of the decider's own bool status.  Since dec decides Side, neither side of this
+    equivalence holds (take c := dec): the statement says that the two refusals are one refusal. *)
 Theorem self_reflective_is_negb_reflection :
   forall (Dom : Type) (Side : Dom -> Prop) (dec : Dom -> bool),
     (forall x, dec x = true <-> Side x) ->

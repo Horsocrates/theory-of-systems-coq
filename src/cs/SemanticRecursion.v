@@ -10,7 +10,10 @@
     HONEST POINT.  cs/RecursionTheorem.rice_from_lawvere's hypothesis `point_surjective app :
     Prog → (Prog → Prog)` is UNSATISFIABLE for a real total model (Lawvere/Cantor itself forbid a
     total surjection onto the function space) — which is precisely WHY real computation is partial &
-    semantic.  The realisable route is `rice_from_sem_recursion` (this file), which the λ satisfies.
+    semantic.  `rice_from_sem_recursion` (this file) asks for less, yet still for a fixed point of EVERY
+    function Prog -> Prog; the λ gives one for every function that a TERM represents
+    (`recursion_grounded`), and with the two axioms of the project the full premise fails for the λ
+    (cs/PremiseCheck.v, full_semantic_recursion_fails).  Rice without a premise: cs/WhileLanguage.v.
 
     Reuses cs/LambdaRecursion.v (Term, step, fixpoint, Y_step2, closed), cs/RiceRoleLimit.v
     (RiceDiagonal, rice_role_limit), cs/BoundaryDecidability.v (RoleLimitDrawn).  0 axioms.
@@ -69,8 +72,8 @@ Proof.
   exists e. rewrite He. apply Hrefl.
 Qed.
 
-(** ★ THE HONEST RICE: a non-trivial semantic property is undecidable, from SEMANTIC recursion
-    (the realisable hypothesis — no point-surjectivity, no Leibniz). *)
+(** ★ RICE FROM SEMANTIC RECURSION: a non-trivial semantic property is undecidable, once every
+    function Prog -> Prog has a semantic fixed point (no point-surjectivity, no Leibniz). *)
 Theorem rice_from_sem_recursion :
   forall (Prog : Type) (sem_equiv : Prog -> Prog -> Prop),
     (forall f : Prog -> Prog, exists e, sem_equiv e (f e)) ->
@@ -105,9 +108,9 @@ Qed.
 (** Reconciled: the honest abstract recursion theorem is SEMANTIC (rice_from_sem_recursion); Leibniz
     is a special case; the concrete λ (LambdaRecursion) realises it via reduction (recursion_grounded)
     for representable transformers — Kleene's recursion theorem.  The Leibniz/Lawvere route
-    (rice_from_lawvere) is the IDEAL that exposes why computation must be partial & semantic; this is
-    the REALISABLE route.  Full abstract semantic recursion over ALL meta-functions Prog→Prog is not
-    realisable (more meta-functions than terms) — Kleene's theorem is exactly about representable ones. *)
+    (rice_from_lawvere) is the IDEAL that exposes why computation must be partial & semantic.  Full
+    abstract semantic recursion over ALL meta-functions Prog→Prog is not realisable either (more
+    meta-functions than terms) — Kleene's theorem is exactly about representable ones. *)
 
 Print Assumptions rice_from_sem_recursion.
 Print Assumptions recursion_grounded.

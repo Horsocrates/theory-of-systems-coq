@@ -7,7 +7,7 @@
     ЭТА ВЕХА (Tannery-кирпич #3 для ln_mul): домината + неотрицательности.  Вместе с теоремой
     Таннери (Tannery.v) и eval_pow (per-k bracket→0) даёт сборку eval(exp∘log1m)~~exp_R(ln_proc).
 
-    STATUS: 5 Qed, 0 Admitted, 0 axioms (наследует classic через FPSEval/анализ).
+    STATUS: 5 Qed, 0 Admitted, 0 axioms.
     Author: Horsocrates | Date: June 2026
 *)
 

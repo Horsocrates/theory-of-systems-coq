@@ -28,8 +28,12 @@
     ДИАГНОСТИКА (P4): заземление модели вычисления в РЕАЛЬНОЙ само-применимой λ-машине (зеркало repo
       Expressions/Reduction, реплицировано чтобы обойти .vo-цепь через Core_ERR).  Ω=(λx.xx)(λx.xx)
       ШАГАЕТ В СЕБЯ ⟹ diverges Ω доказано — role-limit реализован настоящей программой, машинно.
-      Identity-терм останавливается — Element.  Ограниченная остановка разрешима (вычислимо).  Полная
-      разрядка SelfProgrammable/рекурсии (Y) и инстанциация на typed Expr — следующий шаг.
+      Identity-терм останавливается — Element.  Ограниченная остановка разрешима (вычислимо).
+      Неразрешимость остановки для программ определённого языка доказана в cs/WhileLanguage.v.
+
+    SCOPE.  subst puts s in place of the index j and leaves the larger free indexes as they are, so
+      step is β-reduction for CLOSED terms.  Every term used here and in cs/LambdaRecursion.v is
+      closed.
 
     STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -125,8 +129,8 @@ Proof. exact (bounded_halting_decidable Term stepT haltedT). Qed.
 (** Grounded: Phase 0's computation-as-process is realised by a concrete self-applicable λ-machine.
     Ω (a real loop) is the role-limit side; the identity term is the Element side; bounded halting is
     decidable.  The language is self-applicable (ω applies its argument to itself — the precondition
-    for the halting diagonal); discharging SelfProgrammable/recursion via a Y-combinator, and
-    instantiating on the repo's typed Expr, are the next grounding steps. *)
+    for the halting diagonal).  Recursion via a Y-combinator is in cs/LambdaRecursion.v; the halting
+    theorem for programs of a defined language is in cs/WhileLanguage.v. *)
 
 Print Assumptions diverges_Omega.
 Print Assumptions halt_term_halts.

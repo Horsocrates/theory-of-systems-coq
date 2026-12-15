@@ -21,8 +21,7 @@
     ДИАГНОСТИКА (P4): eval переводит формальную функцию-процесс (коэффициенты) в число-процесс
       (частичные суммы) — оба «конечно-актуальны» на каждой стадии; мост двух процессных слоёв. 0-аксиомно.
 
-    STATUS: 34 Qed, 0 Admitted, 0 axioms (convergence-леммы наследуют classic; АЛГЕБРАИЧЕСКИЕ леммы 0-аксиомны,
-            вкл. eval_compose_swap — конечный Fubini композиции, Closed).
+    STATUS: 35 Qed, 0 Admitted, 0 axioms.
             ГОТОВО: eval + сходимость; eval_congr; ★ eval_geom; ★★ eval_compose_exp_log1m_geom (формальное сердце
             E∘L, вычисленное = 1/(1−x)); ★★ eval_mul; ★ АНКЕРЫ eval_exp (↔exp_limit), eval_log1m (↔ln_proc);
             ★ ℚ-АЛГЕБРА-ГОМОМОРФИЗМ eval_add/zero/one/neg/sub/scale (алгебра 0-аксиомна, eval_add=Closed);
@@ -216,6 +215,25 @@ Proof.
     apply Qmult_le_compat_r; [ apply geom_partial_bound; assumption | exact HB0 ].
 Qed.
 
+(** Ограниченные коэффициенты, 0≤x<1: сумма модулей сходится (сравнение с B·xᵏ). *)
+Lemma eval_abs_cauchy : forall (a : FPS) (x B : Q),
+  0 <= x -> x < 1 -> (forall n, Qabs (a n) <= B) ->
+  is_cauchy (partial_sum (fun k => Qabs (eval_terms a x k))).
+Proof.
+  intros a x B Hx Hx1 Hb.
+  assert (HB0 : 0 <= B)
+    by (apply Qle_trans with (Qabs (a 0%nat)); [ apply Qabs_nonneg | apply Hb ]).
+  apply (comparison_test (fun k => Qabs (eval_terms a x k)) (fun k => B * Qpow x k)).
+  - intro n. apply Qabs_nonneg.
+  - intro n. apply Qmult_le_0_compat; [ exact HB0 | apply Qpow_nonneg; exact Hx ].
+  - intro n. unfold eval_terms.
+    rewrite Qabs_Qmult, (Qabs_pos (Qpow x n) (Qpow_nonneg x n Hx)).
+    apply Qmult_le_compat_r; [ apply Hb | apply Qpow_nonneg; exact Hx ].
+  - apply (cauchy_from_tail _ (partial_sum (fun k => Qpow x k)) 0 0 B HB0).
+    + intro m. rewrite (partial_sum_scale B (fun k => Qpow x k) (0 + m)). simpl. ring.
+    + apply geometric_series_cauchy; assumption.
+Qed.
+
 (** Сходимость свёртки eval-рядов (для гипотезы Hconv Мертенса): |conv â b̂|≤conv|â||b̂|,
     а conv|â||b̂| неотрицателен и ограничен ⟹ Cauchy (conv_cauchy). *)
 Lemma conv_eval_cauchy : forall (a b : FPS) (x Ba Bb : Q),
@@ -223,19 +241,7 @@ Lemma conv_eval_cauchy : forall (a b : FPS) (x Ba Bb : Q),
   is_cauchy (partial_sum (conv (eval_terms a x) (eval_terms b x))).
 Proof.
   intros a b x Ba Bb Hx Hx1 Ha Hb.
-  apply (absolute_convergence
-           (conv (eval_terms a x) (eval_terms b x))
-           (conv (fun k => Qabs (eval_terms a x k)) (fun k => Qabs (eval_terms b x k)))).
-  - intro n. unfold conv.
-    eapply Qle_trans; [ apply partial_sum_abs_le | ].
-    apply partial_sum_monotone. intro i. rewrite Qabs_Qmult. apply Qle_refl.
-  - apply (conv_cauchy (fun k => Qabs (eval_terms a x k))
-                       (fun k => Qabs (eval_terms b x k))
-                       (Ba * / (1 - x)) (Bb * / (1 - x))).
-    + intro n. apply Qabs_nonneg.
-    + intro n. apply Qabs_nonneg.
-    + intro M. apply eval_abs_bound; assumption.
-    + intro M. apply eval_abs_bound; assumption.
+  apply conv_cauchy_abs; [ apply (eval_abs_cauchy a x Ba) | apply (eval_abs_cauchy b x Bb) ]; assumption.
 Qed.
 
 (** ★★ eval МУЛЬТИПЛИКАТИВЕН: eval(a·b) ~~ eval a · eval b  (через Мертенса).
@@ -256,10 +262,8 @@ Proof.
   - apply (series_limit_wd (eval_terms (fps_mul a b) x)
              (conv (eval_terms a x) (eval_terms b x)) H Hconv).
     intro n. apply eval_terms_mul.
-  - apply (mertens_cauchy_product (eval_terms a x) (eval_terms b x)
-             (Ba * / (1 - x)) (Bb * / (1 - x))
-             (fun N => eval_abs_bound a x Ba N Hx Hx1 HBa)
-             (fun N => eval_abs_bound b x Bb N Hx Hx1 HBb)
+  - apply (mertens_cauchy_abs (eval_terms a x) (eval_terms b x)
+             (eval_abs_cauchy a x Ba Hx Hx1 HBa) (eval_abs_cauchy b x Bb Hx Hx1 HBb)
              Ha Hb Hconv).
 Qed.
 
@@ -480,37 +484,20 @@ Theorem eval_mul_abs : forall (a b : FPS) (x : Q)
   eval (fps_mul a b) x H ~~ cauchy_mul (eval a x Ha) (eval b x Hb).
 Proof.
   intros a b x Hx Hx1 HAa HAb H Ha Hb.
-  destruct (abs_conv_bounded a x Hx HAa) as [Ma HMa].
-  destruct (abs_conv_bounded b x Hx HAb) as [Mb HMb].
-  assert (HMa' : forall N, partial_sum (fun k => Qabs (eval_terms a x k)) N <= Ma).
-  { intro N. rewrite (partial_sum_ext_le (fun k => Qabs (eval_terms a x k))
-                       (fun n => Qabs (a n) * Qpow x n) N).
-    - apply HMa.
-    - intros k Hk. apply abs_eval_terms; exact Hx. }
-  assert (HMb' : forall N, partial_sum (fun k => Qabs (eval_terms b x k)) N <= Mb).
-  { intro N. rewrite (partial_sum_ext_le (fun k => Qabs (eval_terms b x k))
-                       (fun n => Qabs (b n) * Qpow x n) N).
-    - apply HMb.
-    - intros k Hk. apply abs_eval_terms; exact Hx. }
-  assert (Hconv : is_cauchy (partial_sum (conv (eval_terms a x) (eval_terms b x)))).
-  { apply (absolute_convergence
-             (conv (eval_terms a x) (eval_terms b x))
-             (conv (fun k => Qabs (eval_terms a x k)) (fun k => Qabs (eval_terms b x k)))).
-    - intro n. unfold conv. eapply Qle_trans; [ apply partial_sum_abs_le | ].
-      apply partial_sum_monotone. intro i. rewrite Qabs_Qmult. apply Qle_refl.
-    - apply (conv_cauchy (fun k => Qabs (eval_terms a x k))
-                         (fun k => Qabs (eval_terms b x k)) Ma Mb).
-      + intro n. apply Qabs_nonneg.
-      + intro n. apply Qabs_nonneg.
-      + exact HMa'.
-      + exact HMb'. }
+  assert (Habs : forall c : FPS, abs_conv c x ->
+                   is_cauchy (partial_sum (fun k => Qabs (eval_terms c x k)))).
+  { intros c Hc. apply (is_cauchy_ext (partial_sum (fun k => Qabs (c k) * Qpow x k))).
+    - intro n. apply partial_sum_ext_le. intros k _. symmetry. apply abs_eval_terms; exact Hx.
+    - exact Hc. }
+  assert (Hconv : is_cauchy (partial_sum (conv (eval_terms a x) (eval_terms b x))))
+    by (apply conv_cauchy_abs; apply Habs; assumption).
   unfold eval.
   eapply cauchy_equiv_trans.
   - apply (series_limit_wd (eval_terms (fps_mul a b) x)
              (conv (eval_terms a x) (eval_terms b x)) H Hconv).
     intro n. apply eval_terms_mul.
-  - apply (mertens_cauchy_product (eval_terms a x) (eval_terms b x) Ma Mb
-             HMa' HMb' Ha Hb Hconv).
+  - apply (mertens_cauchy_abs (eval_terms a x) (eval_terms b x)
+             (Habs a HAa) (Habs b HAb) Ha Hb Hconv).
 Qed.
 
 (* ================================================================== *)
@@ -545,8 +532,6 @@ Lemma abs_conv_mul : forall (a b : FPS) (x : Q), 0 <= x -> x < 1 ->
   abs_conv a x -> abs_conv b x -> abs_conv (fps_mul a b) x.
 Proof.
   intros a b x Hx Hx1 HAa HAb.
-  destruct (abs_conv_bounded a x Hx HAa) as [Ma HMa].
-  destruct (abs_conv_bounded b x Hx HAb) as [Mb HMb].
   unfold abs_conv.
   apply (absolute_convergence
            (fun n => Qabs (fps_mul a b n) * Qpow x n)
@@ -562,11 +547,13 @@ Proof.
     unfold fps_mul, conv.
     eapply Qle_trans; [ apply partial_sum_abs_le | ].
     apply partial_sum_monotone. intro i. rewrite Qabs_Qmult. apply Qle_refl.
-  - apply (conv_cauchy (fun i => Qabs (a i) * Qpow x i) (fun j => Qabs (b j) * Qpow x j) Ma Mb).
-    + intro n. apply Qmult_le_0_compat; [ apply Qabs_nonneg | apply Qpow_nonneg; exact Hx ].
-    + intro n. apply Qmult_le_0_compat; [ apply Qabs_nonneg | apply Qpow_nonneg; exact Hx ].
-    + exact HMa.
-    + exact HMb.
+  - assert (Habs : forall c : FPS, abs_conv c x ->
+                     is_cauchy (partial_sum (fun k => Qabs (Qabs (c k) * Qpow x k)))).
+    { intros c Hc. apply (is_cauchy_ext (partial_sum (fun k => Qabs (c k) * Qpow x k))).
+      - intro n. apply partial_sum_ext_le. intros k _. symmetry. apply Qabs_pos.
+        apply Qmult_le_0_compat; [ apply Qabs_nonneg | apply Qpow_nonneg; exact Hx ].
+      - exact Hc. }
+    apply conv_cauchy_abs; apply Habs; assumption.
 Qed.
 
 (** ★ Абсолютная сходимость степени gᵏ (индукция: g⁰=1 база, g·gᵏ шаг). *)

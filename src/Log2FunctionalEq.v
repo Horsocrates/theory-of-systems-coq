@@ -26,9 +26,9 @@
                   функц. уравнение ln(ab)~~ln a+ln b (горизонт).
     ДИАГНОСТИКА (P4): log₂(2ᵏ)=k — Element-сторона границы финитизации: процесс-частное
       сходится к ЦЕЛОМУ, потому что ln2 точно сокращается.  Доказано здесь 0-аксиомно
-      (наследует только classic).  Глубокая аддитивность из ряда — честный горизонт.
+      (0 аксиом).  Глубокая аддитивность из ряда — горизонт этого файла; доказана в LnMulClosed.v.
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms (наследует только classic)
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -202,7 +202,7 @@ Proof.
   split; [ exact log2_pow2_three | exact H2_fair_one ].
 Qed.
 
-(** Аудит аксиом: должно быть ТОЛЬКО classic. *)
+(** Аудит аксиом: везде «Closed under the global context». *)
 Print Assumptions log2_pow2_eq.
 Print Assumptions log2_functional_synthesis.
 
@@ -211,5 +211,5 @@ Print Assumptions log2_functional_synthesis.
 (*  сокращение (k·ln2)/ln2 ~~ k (ассоц. + log2_two + единица).  Глубокая   *)
 (*  половина — функц. уравнение L(x)+L(y)~~L(x+y−xy) из ряда (Коши-Мертенс)*)
 (*  — выписана как ln_mul_functional_equation (горизонт, НЕ Admitted).     *)
-(*  0-аксиомно (только classic).  H(p)-процесс + максимум — далее.         *)
+(*  0-аксиомно.  H(p)-процесс + максимум — далее.                          *)
 (* ===================================================================== *)

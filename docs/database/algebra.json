@@ -8502,5 +8502,176 @@
       "0-axioms"
     ],
     "notes": "Счёт Qed совпадает со строкой STATUS в конце файла (23 Qed, 0 Admitted, 0 axioms; локальные Hypothesis Ht и Ht' выгружены в явные аргументы). По pa-all.tsv все 36 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2206,
+    "path": "src/algebra/FormalSeriesRing.v",
+    "cluster": "algebra",
+    "classical_counterpart": "The ring of formal power series, substitution, exp and log as mutually inverse series — classical.",
+    "title": "The ring of formal series: its laws, its only product, and the pair exp / log",
+    "topic": "Formal series over Q form a commutative ring (ring_theory); the convolution is the only product that is linear in each argument, reads only the coefficients up to n, and adds exponents of the powers of X. Composition with a series without a free term is a ring homomorphism, and -ln(1-x) and 1-exp(-x) undo each other in both orders.",
+    "role": "Completes FormalPowerSeries: uniqueness of the product and the second composition of the pair exp / log. Used by FormalSeriesLayers.",
+    "qed": 49,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid, Morphisms, Ring",
+      "ToS: CauchyReal",
+      "ToS: SeriesConvergence",
+      "ToS: PowerSeries",
+      "ToS: CauchyProduct",
+      "ToS: ExpFunctionalEquation",
+      "ToS: FormalPowerSeries"
+    ],
+    "err": {
+      "elements": "ряды рациональных коэффициентов; степени X",
+      "roles": "сумма, произведение, производная, подстановка",
+      "rules": "равенство покоэффициентно; законы кольца; X^i·X^j = X^(i+j); при подстановке g(0)=0",
+      "p4": "ряд дан процессом коэффициентов; каждый коэффициент произведения читает конечное начало"
+    },
+    "lemmas": [
+      {
+        "name": "fps_ring_theory",
+        "kind": "Definition",
+        "role": "★ ряды — коммутативное кольцо"
+      },
+      {
+        "name": "SeriesProduct/conv_is_series_product/series_product_unique",
+        "kind": "Record/Theorem",
+        "role": "★ свёртка — единственное умножение с тремя свойствами"
+      },
+      {
+        "name": "fps_deriv_determines",
+        "kind": "Lemma",
+        "role": "ряд определён производной и первым коэффициентом"
+      },
+      {
+        "name": "fps_compose_add/fps_compose_mul/fps_compose_one",
+        "kind": "Lemma/Theorem",
+        "role": "★ подстановка сохраняет сумму, произведение и единицу"
+      },
+      {
+        "name": "log_of_exp/exp_of_log",
+        "kind": "Theorem",
+        "role": "★ ряды −ln(1−x) и 1−e^(−x) взаимно обратны"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "series_product_unique",
+        "analysis": "Три условия: линейность по каждому аргументу, локальность (коэффициент n читает только коэффициенты до n), сложение показателей. Локальность необходима: без неё линейность говорит лишь о конечных суммах.",
+        "tags": [
+          "uniqueness",
+          "convolution"
+        ]
+      },
+      {
+        "name": "exp_of_log",
+        "analysis": "Обратный порядок подстановки. Оба доказательства — сравнение производных и первого коэффициента.",
+        "tags": [
+          "exp",
+          "log",
+          "inverse"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Единственность умножения рядов и обратность пары в обе стороны — без аксиом, в том же представлении, что и вся цепочка логарифма.",
+      "caveat": "Все факты классические; ценность — закрытие слов «единственный закон» и «взаимно обратны» Глав 16.2–16.3."
+    },
+    "tags": [
+      "formal series",
+      "ring",
+      "convolution",
+      "exp",
+      "log"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2207,
+    "path": "src/algebra/FormalSeriesLayers.v",
+    "cluster": "algebra",
+    "classical_counterpart": "Transcendence of exp(x) and log(1-x) over the rational functions — classical.",
+    "title": "Layers of formal series: polynomial, rational, algebraic; exp and the logarithm beyond them",
+    "topic": "Defines three layers of series by finite witnesses. 1/(1-x) is rational and its coefficients never end; exp and -ln(1-x) satisfy no algebraic equation with polynomial coefficients.",
+    "role": "Gives Chapter 16.1 its words 'rational' and 'transcendental'.",
+    "qed": 42,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid, Morphisms, Ring",
+      "ToS: CauchyReal",
+      "ToS: SeriesConvergence",
+      "ToS: PowerSeries",
+      "ToS: CauchyProduct",
+      "ToS: ExpFunctionalEquation",
+      "ToS: FormalPowerSeries",
+      "ToS: algebra.FormalSeriesRing"
+    ],
+    "err": {
+      "elements": "ряды рациональных коэффициентов",
+      "roles": "многочлен; рациональный ряд; алгебраический ряд; ряд вне слоёв",
+      "rules": "слой задаёт конечный свидетель: список коэффициентов, знаменатель, уравнение",
+      "p4": "ряд есть Element слоя по конечному свидетелю; у экспоненты и логарифма свидетеля нет ни в одном из трёх слоёв"
+    },
+    "lemmas": [
+      {
+        "name": "nonzero_series/never_ends/is_rational_series/is_algebraic_series",
+        "kind": "Definition",
+        "role": "слои и их свидетели"
+      },
+      {
+        "name": "polynomial_is_rational/rational_is_algebraic",
+        "kind": "Theorem",
+        "role": "слои вложены"
+      },
+      {
+        "name": "geom_is_rational",
+        "kind": "Theorem",
+        "role": "★ 1/(1−x) рационален, коэффициенты без конца"
+      },
+      {
+        "name": "exponential_relation_zero/exp_not_algebraic",
+        "kind": "Theorem",
+        "role": "★ экспонента не алгебраична"
+      },
+      {
+        "name": "one_minus_relation_zero/log1m_not_algebraic",
+        "kind": "Theorem",
+        "role": "★ логарифм не алгебраичен"
+      },
+      {
+        "name": "layers_capstone",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН: слои и место трёх рядов"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "layers_capstone",
+        "analysis": "Собирает: многочлен рационален, рациональный алгебраичен, 1/(1−x) рационален и не многочлен, экспонента и логарифм вне трёх слоёв.",
+        "tags": [
+          "transcendence",
+          "layers"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Трансцендентность двух рядов доказана без аксиом на коэффициентах, без комплексного анализа.",
+      "caveat": "Классический факт; речь о ряде над многочленами, а не о трансцендентности чисел e и ln 2."
+    },
+    "tags": [
+      "transcendence",
+      "formal series",
+      "exp",
+      "log",
+      "Element"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
   }
 ]

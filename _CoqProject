@@ -2248,3 +2248,9 @@ src/cs/KonigLemma.v
 src/TypedTermination.v
 src/foundation/RationalSpectrumDecidable.v
 src/cs/ComputationBoundary.v
+src/algebra/FormalSeriesRing.v
+src/algebra/FormalSeriesLayers.v
+src/analysis/SeriesEvaluation.v
+src/analysis/ExponentialPositive.v
+src/analysis/ElementByEquality.v
+src/cs/PremiseCheck.v

@@ -1249,5 +1249,255 @@
       "0-axioms"
     ],
     "notes": "Фактический счёт: 6 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 9 объявлений Closed under the global context. В оглавлении шапки (строка 30) указана лемма [bisect_iter_width] о геометрическом сжатии ширины, которой в коде файла нет (вместо неё доказана bisect_iter_preserves). Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2208,
+    "path": "src/analysis/SeriesEvaluation.v",
+    "cluster": "analysis",
+    "classical_counterpart": "Radius of convergence, identity theorem for power series, term-by-term differentiation — classical.",
+    "title": "From a series to its values: where a value exists, and what the values determine",
+    "topic": "A geometric bound on the coefficients gives a value for |x| R < 1; the series of n! x^n has no value at any x <> 0. Values near zero fix every coefficient; the product of values is the value of the convolution; the formal derivative is the derivative of the values.",
+    "role": "Places the bridge eval of FPSEval.v: which series it applies to, and that nothing is lost in passing to values.",
+    "qed": 36,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid, Morphisms, Ring",
+      "ToS: CauchyReal",
+      "ToS: RealField",
+      "ToS: MonotoneConvergence",
+      "ToS: SeriesConvergence",
+      "ToS: PowerSeries",
+      "ToS: CauchyProduct",
+      "ToS: ExpFunctionalEquation",
+      "ToS: FormalPowerSeries",
+      "ToS: FPSEval"
+    ],
+    "err": {
+      "elements": "частичные суммы ряда в рациональной точке",
+      "roles": "значение ряда; коэффициент; производная значений",
+      "rules": "|a_n| ≤ B·R^n даёт значение при |x|·R<1; остаток второго порядка для производной",
+      "p4": "ряд дан всегда; значение дано там, где частичные суммы — процесс Коши"
+    },
+    "lemmas": [
+      {
+        "name": "geom_bounded/geom_bounded_converges",
+        "kind": "Definition/Theorem",
+        "role": "★ оценка коэффициентов даёт значение"
+      },
+      {
+        "name": "factorial_series_diverges",
+        "kind": "Theorem",
+        "role": "★ у Σ n!x^n значения нет ни в одной точке, кроме нуля"
+      },
+      {
+        "name": "identity_theorem/function_fixes_coefficients",
+        "kind": "Theorem",
+        "role": "★ значения определяют коэффициенты"
+      },
+      {
+        "name": "product_of_values_is_convolution",
+        "kind": "Theorem",
+        "role": "★ закон умножения вынужден значениями"
+      },
+      {
+        "name": "formal_derivative_is_derivative",
+        "kind": "Theorem",
+        "role": "★ формальная производная есть производная значений"
+      },
+      {
+        "name": "evaluation_capstone",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "function_fixes_coefficients",
+        "analysis": "Два ряда с геометрической оценкой, у которых частичные суммы сходятся к одному на малых точках, равны покоэффициентно.",
+        "tags": [
+          "identity theorem"
+        ]
+      },
+      {
+        "name": "formal_derivative_is_derivative",
+        "analysis": "Разностное отношение частичных сумм отличается от значения производной не более чем на постоянную, умноженную на шаг.",
+        "tags": [
+          "derivative"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Связь двух производных и двух умножений ряда — формальных и значений — без аксиом.",
+      "caveat": "Классические теоремы; точки рациональные, сходимость берётся по геометрической оценке."
+    },
+    "tags": [
+      "power series",
+      "evaluation",
+      "derivative",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2209,
+    "path": "src/analysis/ExponentialPositive.v",
+    "cluster": "analysis",
+    "classical_counterpart": "exp maps the reals onto the positive reals — classical.",
+    "title": "Values of the process exponential are positive; every positive rational is a value",
+    "topic": "exp_R P is the square of exp_R (P/2) and is never zero, hence positive; every positive rational number is exp_R of some Cauchy process.",
+    "role": "States the image of exp_R for Chapter 16.4: positive processes, not all invertible ones.",
+    "qed": 8,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid",
+      "ToS: CauchyReal",
+      "ToS: RealField",
+      "ToS: SeriesConvergence",
+      "ToS: PowerSeries",
+      "ToS: Log2Process",
+      "ToS: ExpFunctionalEquation",
+      "ToS: ProcessExp",
+      "ToS: LnMulReduction",
+      "ToS: LnMulClosed"
+    ],
+    "err": {
+      "elements": "процессы Коши и их экспоненты",
+      "roles": "значение экспоненты; обратное к нему — экспонента противоположного",
+      "rules": "exp(P+R)=exp P·exp R; значение — квадрат значения на половине",
+      "p4": "значение отделено от нуля положительным рациональным запасом на поздних стадиях"
+    },
+    "lemmas": [
+      {
+        "name": "exp_R_square",
+        "kind": "Lemma",
+        "role": "значение есть квадрат"
+      },
+      {
+        "name": "exp_R_positive/exp_R_not_zero",
+        "kind": "Theorem",
+        "role": "★ всякое значение положительно"
+      },
+      {
+        "name": "exp_R_onto_positive_rationals",
+        "kind": "Theorem",
+        "role": "★ всякое положительное рациональное число есть значение"
+      },
+      {
+        "name": "exponential_values_capstone",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "exp_R_positive",
+        "analysis": "Квадрат неотрицателен, а произведение на экспоненту противоположного равно единице, поэтому нуль исключён.",
+        "tags": [
+          "exp",
+          "positivity"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "",
+      "caveat": "Классический факт. Горизонт: есть ли значением всякий положительный процесс — не доказано."
+    },
+    "tags": [
+      "exp",
+      "positivity"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2210,
+    "path": "src/analysis/ElementByEquality.v",
+    "cluster": "analysis",
+    "classical_counterpart": "A real number is rational or not independently of the Cauchy sequence that represents it — classical.",
+    "title": "Element and role-limit by equality to a finitely given object, not by stopping",
+    "topic": "A number-process is an Element when it equals a rational; a series when it equals a finite list. For series ending is a property of the series; for numbers stopping is a property of the record: every rational has a record that stops and one that never stops. The square root of two equals no rational.",
+    "role": "The exact form of the cut Element / role-limit used in Chapters 16.1 and 16.6.",
+    "qed": 12,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List",
+      "ToS: CauchyReal",
+      "ToS: RealField",
+      "ToS: SeriesConvergence",
+      "ToS: FormalPowerSeries",
+      "ToS: stdlib.RefinementSqrt",
+      "ToS: Sqrt2Processes",
+      "ToS: analysis.Sqrt2Irrational"
+    ],
+    "err": {
+      "elements": "рациональные числа; конечные списки коэффициентов",
+      "roles": "Element — объект равен конечному данному; role-limit — ни одному",
+      "rules": "равенство уровня: ряды покоэффициентно, числа — разность стремится к нулю",
+      "p4": "остановка процесса числа принадлежит записи; рациональность принадлежит числу"
+    },
+    "lemmas": [
+      {
+        "name": "number_element/stops",
+        "kind": "Definition",
+        "role": "равен рациональному; запись останавливается"
+      },
+      {
+        "name": "both_records",
+        "kind": "Theorem",
+        "role": "★ у всякого рационального есть запись с остановкой и запись без остановки"
+      },
+      {
+        "name": "square_two_is_not_element/square_root_of_two_exists",
+        "kind": "Theorem",
+        "role": "★ корень из двух дан процессом и не равен ни одному рациональному"
+      },
+      {
+        "name": "polynomial_is_finitely_given/polynomial_by_equality",
+        "kind": "Theorem",
+        "role": "★ многочлен = равен конечному списку; свойство ряда, а не записи"
+      },
+      {
+        "name": "element_by_equality",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "both_records",
+        "analysis": "Пара записей одного числа: q, q, q, … и q + 1/2^n. Вторая убывает и не повторяет ни одного значения.",
+        "tags": [
+          "representation",
+          "Element"
+        ]
+      },
+      {
+        "name": "element_by_equality",
+        "analysis": "Общий для уровней разрез — равенство конечному данному; само равенство у каждого уровня своё.",
+        "tags": [
+          "Element",
+          "role-limit"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Граница Element / role-limit сформулирована инвариантно: через равенство уровня, а не через поведение записи.",
+      "caveat": "Независимость от представителя — обычное требование; новое в корпусе — формула разреза."
+    },
+    "tags": [
+      "Element",
+      "role-limit",
+      "representation",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
   }
 ]

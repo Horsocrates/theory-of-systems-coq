@@ -5,196 +5,223 @@
  "auto": true,
  "records": [
   {
-   "line": 32,
+   "line": 38,
    "theorem": null,
-   "claim": "суммы $\\sum a_n x^n$ образуют Коши-процесс — *значение* ряда в точке:",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П11. 15.12.2026, первая вычитка: не у всякого ряда: при |x|<1 частичные суммы ряда n! x^n процесса Коши не образуют. Формальное определение eval берёт сходимость аргументом."
-  },
-  {
-   "line": 90,
-   "theorem": null,
-   "claim": "\\sum_{k<n} a(k,n) \\;\\xrightarrow[n\\to\\infty]{}\\; 0.",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П12. 15.12.2026, первая вычитка: в файле сумма включает k = n."
-  },
-  {
-   "line": 97,
-   "theorem": null,
-   "claim": "- Мажоранту здесь поставляет затухание $n z^n \\to 0$: $k$-й блок ограничен $\\sigma^k$ при суммируемом $\\sigma<1$ — ровно $M(k)$ Таннери.",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П12. 15.12.2026, первая вычитка: мажоранта в файле — lnmul_MT z k = 2 (1/(1-z))^k / k!, то есть ряд экспоненты; n_times_pow_limit в сборке не участвует."
-  },
-  {
-   "line": 177,
-   "theorem": null,
-   "claim": "$ℚ$-процессами; его *аналитическое* замыкание опирается на L3, как помечено начиная с",
+   "claim": "Формальный ряд дан всегда, значение — там, где коэффициенты растут не слишком быстро. При оценке",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П7. 15.12.2026, первая вычитка: цена верна по нынешним файлам и лишняя (см. 16.4)."
+   "note": "Место П11. закрыто 15.12.2026 (слово автора 341-а…344-а): SeriesEvaluation.geom_bounded_converges, factorial_series_diverges, function_fixes_coefficients."
   },
   {
-   "line": 204,
+   "line": 98,
+   "theorem": null,
+   "claim": "\\sum_{k\\le n} a(k,n) \\;\\xrightarrow[n\\to\\infty]{}\\; 0.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 341-а…344-а): индекс по файлу."
+  },
+  {
+   "line": 105,
+   "theorem": null,
+   "claim": "- Мажоранту здесь поставляет сам ряд экспоненты: $k$-й блок ограничен числом $M(k)=\\frac{2}{k!}\\bigl(\\frac{1}{1-z}\\bigr)^{k}$, а сумма таких чисел сходится — это удвоенный ряд экспоненты в точке $\\frac{1}{1-z}$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 341-а…344-а): lnmul_MT из src/LnMulClosed.v."
+  },
+  {
+   "line": 187,
+   "theorem": null,
+   "claim": "`eval_pow`, `eval_compose_exp_log1m_geom`, `geom_inv`, `geom_mul`, `ln_mul_from_key`, `boss`,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П7. закрыто 15.12.2026 (слово автора 341-а…344-а): аналитический слой — 0 аксиом по компилятору."
+  },
+  {
+   "line": 207,
    "theorem": "eval_add",
    "file": "src/FPSEval.v",
-   "claim": "[^1]: `src/FPSEval.v` (32 Qed, 0 Admitted): `eval_add` — *аксиомо-свободна*; `eval_mul`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\t",
+   "claim": "[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\textt",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FPSEval.v:333): Lemma eval_add : forall (a b : FPS) (x : Q) (H : is_cauchy (partial_sum (eval_terms (fps_add a b) x))) (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b x))), eval (fps_add a b) x H ~~ cauchy_add (eval a x Ha) (eval b x Hb). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FPSEval.v:337): Lemma eval_add : forall (a b : FPS) (x : Q) (H : is_cauchy (partial_sum (eval_terms (fps_add a b) x))) (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b x))), eval (fps_add a b) x H ~~ cauchy_add (eval a x Ha) (eval b x Hb). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 204,
+   "line": 207,
    "theorem": "eval_mul",
    "file": "src/FPSEval.v",
-   "claim": "[^1]: `src/FPSEval.v` (32 Qed, 0 Admitted): `eval_add` — *аксиомо-свободна*; `eval_mul`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1",
-   "page_price": "только L3",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FPSEval.v:244): Theorem eval_mul : forall (a b : FPS) (x Ba Bb : Q) (Hx : 0 <= x) (Hx1 : x < 1) (HBa : forall n, Qabs (a n) <= Ba) (HBb : forall n, Qabs (b n) <= Bb) (H : is_cauchy (partial_sum (eval_terms (fps_mul a b) x))) (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b  По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
-  },
-  {
-   "line": 204,
-   "theorem": "eval_exp",
-   "file": "src/FPSEval.v",
-   "claim": "PSEval.v` (32 Qed, 0 Admitted): `eval_add` — *аксиомо-свободна*; `eval_mul`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm{eval} \\text",
-   "page_price": "только L3",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FPSEval.v:273): Lemma eval_exp : forall (t : Q) (H : is_cauchy (partial_sum (eval_terms exp_fps t))), eval exp_fps t H ~~ exp_limit t. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
-  },
-  {
-   "line": 204,
-   "theorem": "eval_log1m",
-   "file": "src/FPSEval.v",
-   "claim": "`eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm{eval} \\texttt{log1m\\_fps} x \\sim \\texttt{ln\\_proc} x$) — без новых аксиом, только L3. Ма",
-   "page_price": "только L3",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FPSEval.v:284): Lemma eval_log1m : forall (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (H : is_cauchy (partial_sum (eval_terms log1m_fps x))), eval log1m_fps x H ~~ ln_proc x Hx Hx1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
-  },
-  {
-   "line": 204,
-   "theorem": "eval_pow",
-   "file": "src/FPSEval.v",
-   "claim": "[^1]: `src/FPSEval.v` (32 Qed, 0 Admitted): `eval_add` — *аксиомо-свободна*; `eval_mul`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm",
-   "page_price": "только L3",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FPSEval.v:585): Lemma eval_pow : forall (g : FPS) (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (HAg : abs_conv g x) (Hg : is_cauchy (partial_sum (eval_terms g x))) (k : nat) (Hk : is_cauchy (partial_sum (eval_terms (fps_pow g k) x))), eval (fps_pow g k) x Hk ~~ cauchy_pow (eval g x Hg) k. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
-  },
-  {
-   "line": 204,
-   "theorem": null,
-   "claim": "[^1]: `src/FPSEval.v` (32 Qed, 0 Admitted): `eval_add` — *аксиомо-свободна*; `eval_mul`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm{eval} \\texttt{log1m\\_fps} x \\sim \\texttt{ln\\_proc} x$) — без новых аксиом, только L3. Машинно прове",
-   "page_price": "",
-   "verdict": "wrong-number",
-   "note": "Место П14. 15.12.2026, первая вычитка: в файле 34 Qed."
-  },
-  {
-   "line": 205,
-   "theorem": "eval_compose_swap",
-   "file": "src/FPSEval.v",
-   "claim": "}(E\\circ L) x \\sim \\texttt{geometric\\_limit} x$) — без новых аксиом, только L3; её опора `eval_compose_swap` (конечный Фубини при $g(0)=0$) — *аксиомо-свободна*.",
+   "claim": "[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FPSEval.v:610): Lemma eval_compose_swap : forall (f g : FPS) (z : Q) (n : nat), g 0%nat == 0 -> partial_sum (eval_terms (fps_compose f g) z) n == partial_sum (fun k => f k * partial_sum (eval_terms (fps_pow g k) z) n) n. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FPSEval.v:250): Theorem eval_mul : forall (a b : FPS) (x Ba Bb : Q) (Hx : 0 <= x) (Hx1 : x < 1) (HBa : forall n, Qabs (a n) <= Ba) (HBb : forall n, Qabs (b n) <= Bb) (H : is_cauchy (partial_sum (eval_terms (fps_mul a b) x))) (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b  По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 205,
+   "line": 207,
+   "theorem": "eval_exp",
+   "file": "src/FPSEval.v",
+   "claim": "(35 Qed, 0 Admitted, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm{eval} \\text",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FPSEval.v:277): Lemma eval_exp : forall (t : Q) (H : is_cauchy (partial_sum (eval_terms exp_fps t))), eval exp_fps t H ~~ exp_limit t. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 207,
+   "theorem": "eval_log1m",
+   "file": "src/FPSEval.v",
+   "claim": "`eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm{eval} \\texttt{log1m\\_fps} x \\sim \\texttt{ln\\_proc} x$). Машинно проверено.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FPSEval.v:288): Lemma eval_log1m : forall (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (H : is_cauchy (partial_sum (eval_terms log1m_fps x))), eval log1m_fps x H ~~ ln_proc x Hx Hx1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 207,
+   "theorem": "eval_pow",
+   "file": "src/FPSEval.v",
+   "claim": "/FPSEval.v` (35 Qed, 0 Admitted, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FPSEval.v:572): Lemma eval_pow : forall (g : FPS) (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (HAg : abs_conv g x) (Hg : is_cauchy (partial_sum (eval_terms g x))) (k : nat) (Hk : is_cauchy (partial_sum (eval_terms (fps_pow g k) x))), eval (fps_pow g k) x Hk ~~ cauchy_pow (eval g x Hg) k. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 207,
+   "theorem": "eval_mul_abs",
+   "file": "src/FPSEval.v",
+   "claim": "[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FPSEval.v:478): Theorem eval_mul_abs : forall (a b : FPS) (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (HAa : abs_conv a x) (HAb : abs_conv b x) (H : is_cauchy (partial_sum (eval_terms (fps_mul a b) x))) (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b x))), eval (fps_mul a b) x H ~ По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 207,
+   "theorem": null,
+   "claim": "[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\\mathrm{eval} \\texttt{exp\\_fps} t \\sim \\texttt{exp\\_limit} t$), `eval_log1m` ($\\mathrm{eval} \\texttt{log1m\\_fps} x \\sim \\texttt{ln\\_proc} x$). Машинно проверено.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П14. закрыто 15.12.2026 (слово автора 341-а…344-а): число сверено с файлом."
+  },
+  {
+   "line": 208,
+   "theorem": "eval_compose_swap",
+   "file": "src/FPSEval.v",
+   "claim": "p_log1m_geom` ($\\mathrm{eval}(E\\circ L) x \\sim \\texttt{geometric\\_limit} x$); её опора — `eval_compose_swap` (конечный Фубини при $g(0)=0$). 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FPSEval.v:597): Lemma eval_compose_swap : forall (f g : FPS) (z : Q) (n : nat), g 0%nat == 0 -> partial_sum (eval_terms (fps_compose f g) z) n == partial_sum (fun k => f k * partial_sum (eval_terms (fps_pow g k) z) n) n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 208,
    "theorem": "eval_compose_exp_log1m_geom",
    "file": "src/FPSEval.v",
-   "claim": "[^2]: `src/FPSEval.v`: `eval_compose_exp_log1m_geom` ($\\mathrm{eval}(E\\circ L) x \\sim \\texttt{geometric\\_limit} x$) — без новых аксиом",
-   "page_price": "только L3",
+   "claim": "[^2]: `src/FPSEval.v`: `eval_compose_exp_log1m_geom` ($\\mathrm{eval}(E\\circ L) x \\sim \\texttt{geometric\\_limit} x$); её опора — `eval_",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FPSEval.v:153): Theorem eval_compose_exp_log1m_geom : forall (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (H : is_cauchy (partial_sum (eval_terms (fps_compose exp_fps log1m_fps) x))), eval (fps_compose exp_fps log1m_fps) x H ~~ geometric_limit x Hx Hx1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (FPSEval.v:152): Theorem eval_compose_exp_log1m_geom : forall (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (H : is_cauchy (partial_sum (eval_terms (fps_compose exp_fps log1m_fps) x))), eval (fps_compose exp_fps log1m_fps) x H ~~ geometric_limit x Hx Hx1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 206,
+   "line": 209,
    "theorem": "tannery",
    "file": "src/Tannery.v",
-   "claim": "[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery` — *аксиомо-свободна*. `src/PolyTimesGeom.v` (2 Qed): `n_times_pow_limit` ($n z^n\\to0$) — *аксиомо-сво",
+   "claim": "[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery`. Стык — `boss`, мажоранта — `lnmul_MT` (`src/LnMulClosed.v`). 0 аксиом. Машинно проверено.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Tannery.v:66): Theorem tannery : forall (a : nat -> nat -> Q) (M : nat -> Q), (forall k n, 0 <= a k n) -> (forall k n, a k n <= M k) -> is_cauchy (partial_sum M) -> (forall k eps, 0 < eps -> exists Nk, forall n, (Nk <= n)%nat -> a k n < eps) -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> partial_sum По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 206,
-   "theorem": "n_times_pow_limit",
-   "file": "src/PolyTimesGeom.v",
-   "claim": "y.v` (4 Qed, 0 Admitted): `tannery` — *аксиомо-свободна*. `src/PolyTimesGeom.v` (2 Qed): `n_times_pow_limit` ($n z^n\\to0$) — *аксиомо-свободна*. Стык `boss` (`src/LnMulClosed.v`) — без новых аксиом, т",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (PolyTimesGeom.v:38): Theorem n_times_pow_limit : forall z : Q, 0 <= z -> z < 1 -> forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> inject_Z (Z.of_nat n) * Qpow z n < eps. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 206,
+   "line": 209,
    "theorem": "boss",
    "file": "src/LnMulClosed.v",
-   "claim": "c/PolyTimesGeom.v` (2 Qed): `n_times_pow_limit` ($n z^n\\to0$) — *аксиомо-свободна*. Стык `boss` (`src/LnMulClosed.v`) — без новых аксиом, только L3. Машинно проверено.",
-   "page_price": "только L3",
+   "claim": "[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery`. Стык — `boss`, мажоранта — `lnmul_MT` (`src/LnMulClosed.v`). 0 аксиом. Машинно проверено.",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulClosed.v:166): Lemma boss : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1) (Hc : is_cauchy (partial_sum (eval_terms (fps_compose exp_fps log1m_fps) z))), exp_R (ln_proc z Hz Hz1) ~~ eval (fps_compose exp_fps log1m_fps) z Hc. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (LnMulClosed.v:167): Lemma boss : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1) (Hc : is_cauchy (partial_sum (eval_terms (fps_compose exp_fps log1m_fps) z))), exp_R (ln_proc z Hz Hz1) ~~ eval (fps_compose exp_fps log1m_fps) z Hc. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 210,
    "theorem": "ln_mul_closed",
    "file": "src/LnMulClosed.v",
-   "claim": "$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). Без новых аксиом, только L3. Сама формулировка-Prop `ln_mul_functional_equation` ж",
-   "page_price": "только L3",
+   "claim": "$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). 0 аксиом. Сама формулировка-Prop `ln_mul_functional_equation` живёт в `src/Log2Fun",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulClosed.v:285): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (LnMulClosed.v:286): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 210,
    "theorem": "geom_inv",
    "file": "src/LnMulReduction.v",
-   "claim": "[^4]: `src/LnMulReduction.v` (6 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v",
-   "page_price": "только L3",
+   "claim": "[^4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulReduction.v:70): Lemma geom_inv : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), cauchy_mul (cauchy_const (1 - z)) (geometric_limit z Hz Hz1) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (LnMulReduction.v:70): Lemma geom_inv : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), cauchy_mul (cauchy_const (1 - z)) (geometric_limit z Hz Hz1) ~~ cauchy_one. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 210,
    "theorem": "geom_mul",
    "file": "src/LnMulReduction.v",
-   "claim": "[^4]: `src/LnMulReduction.v` (6 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0",
-   "page_price": "только L3",
+   "claim": "[^4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulReduction.v:130): Lemma geom_mul : forall (x y : Q) (Hx : 0 <= x) (Hx1 : x < 1) (Hy : 0 <= y) (Hy1 : y < 1) (Hxy : 0 <= x + y - x * y) (Hxy1 : x + y - x * y < 1), cauchy_mul (geometric_limit x Hx Hx1) (geometric_limit y Hy Hy1) ~~ geometric_limit (x + y - x * y) Hxy Hxy1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (LnMulReduction.v:130): Lemma geom_mul : forall (x y : Q) (Hx : 0 <= x) (Hx1 : x < 1) (Hy : 0 <= y) (Hy1 : y < 1) (Hxy : 0 <= x + y - x * y) (Hxy1 : x + y - x * y < 1), cauchy_mul (geometric_limit x Hx Hx1) (geometric_limit y Hy Hy1) ~~ geometric_limit (x + y - x * y) Hxy Hxy1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 210,
    "theorem": "ln_mul_from_key",
    "file": "src/LnMulReduction.v",
-   "claim": "4]: `src/LnMulReduction.v` (6 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is",
-   "page_price": "только L3",
+   "claim": "4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulReduction.v:157): Theorem ln_mul_from_key : (forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), exp_R (ln_proc z Hz Hz1) ~~ geometric_limit z Hz Hz1) -> ln_mul_functional_equation. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (LnMulReduction.v:157): Theorem ln_mul_from_key : (forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), exp_R (ln_proc z Hz Hz1) ~~ geometric_limit z Hz Hz1) -> ln_mul_functional_equation. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 210,
    "theorem": "exp_R_ln_proc_is_geom",
    "file": "src/LnMulClosed.v",
-   "claim": "ul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). Без новых аксиом, только L3. Сама формулировка-Pro",
-   "page_price": "только L3",
+   "claim": "ul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). 0 аксиом. Сама формулировка-Prop `ln_mul_functiona",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulClosed.v:273): Theorem exp_R_ln_proc_is_geom : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), exp_R (ln_proc z Hz Hz1) ~~ geometric_limit z Hz Hz1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (LnMulClosed.v:274): Theorem exp_R_ln_proc_is_geom : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), exp_R (ln_proc z Hz Hz1) ~~ geometric_limit z Hz Hz1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 210,
    "theorem": "ln_mul_functional_equation",
    "file": "src/Log2FunctionalEq.v",
-   "claim": "(ключ), `ln_mul_closed` (замыкание). Без новых аксиом, только L3. Сама формулировка-Prop `ln_mul_functional_equation` живёт в `src/Log2FunctionalEq.v` (7 Qed, 0 Admitted) как горизонт — здесь он снят.",
-   "page_price": "только L3",
+   "claim": "R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). 0 аксиом. Сама формулировка-Prop `ln_mul_functional_equation` живёт в `src/Log2FunctionalEq.v` (13 Qed, 0 Admitted) как горизонт — здесь он снят",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Log2FunctionalEq.v:96): Definition ln_mul_functional_equation : Prop := forall (x y : Q) (Hx : 0 <= x) (Hx1 : x < 1) (Hy : 0 <= y) (Hy1 : y < 1) (Hxy : 0 <= x + y - x * y) (Hxy1 : x + y - x * y < 1), cauchy_add (ln_proc x Hx Hx1) (ln_proc y Hy Hy1) ~~ ln_proc (x + y - x * y) Hxy Hxy1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (Log2FunctionalEq.v:96): Definition ln_mul_functional_equation : Prop := forall (x y : Q) (Hx : 0 <= x) (Hx1 : x < 1) (Hy : 0 <= y) (Hy1 : y < 1) (Hxy : 0 <= x + y - x * y) (Hxy1 : x + y - x * y < 1), cauchy_add (ln_proc x Hx Hx1) (ln_proc y Hy Hy1) ~~ ln_proc (x + y - x * y) Hxy Hxy1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 207,
+   "line": 210,
    "theorem": null,
-   "claim": "[^4]: `src/LnMulReduction.v` (6 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). Без новых аксиом, только L3. Сама формулировка-Prop `l",
+   "claim": "[^4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\\oplus$), `ln_mul_from_key` («ключ $\\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). 0 аксиом. Сама формулировка-Prop `ln_mul_functional_eq",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "Место П14. 15.12.2026, первая вычитка: в LnMulReduction.v 9 Qed, в Log2FunctionalEq.v 13."
+   "verdict": "ok",
+   "note": "Место П14. закрыто 15.12.2026 (слово автора 341-а…344-а): числа сверены с файлами."
+  },
+  {
+   "line": 211,
+   "theorem": "geom_bounded_converges",
+   "file": "src/analysis/SeriesEvaluation.v",
+   "claim": "[^5]: `src/analysis/SeriesEvaluation.v` (36 Qed, 0 Admitted, **0 аксиом**): `geom_bounded_converges` (оценка роста даёт значение) и `factorial_series_diverges` (у $\\sum n! x^n$ частичные",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeriesEvaluation.v:75): Theorem geom_bounded_converges : forall a B R x, geom_bounded a B R -> R * Qabs x < 1 -> is_cauchy (partial_sum (eval_terms a x)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 211,
+   "theorem": "factorial_series_diverges",
+   "file": "src/analysis/SeriesEvaluation.v",
+   "claim": "Qed, 0 Admitted, **0 аксиом**): `geom_bounded_converges` (оценка роста даёт значение) и `factorial_series_diverges` (у $\\sum n! x^n$ частичные суммы не образуют процесса Коши ни при каком $x\\ne0$). З",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeriesEvaluation.v:106): Theorem factorial_series_diverges : forall x, ~ x == 0 -> ~ is_cauchy (partial_sum (eval_terms factorial_fps x)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 212,
+   "theorem": "function_fixes_coefficients",
+   "file": "src/analysis/SeriesEvaluation.v",
+   "claim": "[^6]: Там же: `function_fixes_coefficients`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeriesEvaluation.v:284): Theorem function_fixes_coefficients : forall a b A B Ra Rb r, geom_bounded a A Ra -> geom_bounded b B Rb -> 0 < r -> (forall x, 0 < x -> x < r -> forall (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b x))), eval a x Ha ~~ eval b x Hb) -> fps_eq a b. По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

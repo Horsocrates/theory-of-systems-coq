@@ -7,21 +7,21 @@
   {
    "line": 17,
    "theorem": null,
-   "claim": "Оно говорит, что экспонента и $-\\ln(1-x)$ *взаимно гасят* друг друга до геометрической. И именно",
+   "claim": "Оно говорит, что подстановка логарифма $-\\ln(1-x)$ в экспоненту даёт геометрическую функцию. И именно",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: доказана одна подстановка; взаимной обратности (в обе стороны) в хранилище нет."
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 341-а…344-а): сказано, что доказано; взаимная обратность — ниже."
   },
   {
-   "line": 56,
+   "line": 57,
    "theorem": null,
-   "claim": "$(f\\circ g)_n$ — *конечная* сумма. Условие $g(0)=0$ — не техническое ограничение, а ровно то,",
+   "claim": "коэффициент-процессами для любого ряда $f$: подстановка ряда без свободного",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П6. 15.12.2026, первая вычитка: для многочлена f сумма конечна при всяком g; условие нужно для произвольного ряда f."
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 341-а…344-а): условие g(0)=0 нужно для произвольного f; для многочлена сумма конечна."
   },
   {
-   "line": 82,
+   "line": 83,
    "theorem": "geom",
    "external": true,
    "claim": "Сам ряд `geom` удовлетворяет уравнению $\\texttt{geom}' = \\texttt{geom}\\cdot\\texttt{geom}$ — то",
@@ -31,23 +31,23 @@
    "note": "Имя — сокращение страницы: ряд geom_fps из src/FormalPowerSeries.v (строка 80)."
   },
   {
-   "line": 143,
+   "line": 141,
    "theorem": null,
-   "claim": "*растворилось*: оно было не стеной, а функцией, ещё не ставшей процессом. Реификация дала ей бытие",
+   "claim": "Отсюда следует и обратность в точном смысле слова, в обе стороны. Ряды $-\\ln(1-x)$ и $1-e^{-x}$",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: слово: препятствие снято построением объекта."
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 341-а…344-а): FormalSeriesRing.log_of_exp, exp_of_log."
   },
   {
-   "line": 169,
+   "line": 179,
    "theorem": null,
-   "claim": "Граница финитизации *функций* здесь пересечена *на формальном коэффициентном уровне*;",
+   "claim": "Сам ряд $e^{-\\ln(1-x)}$ остаётся role-limit: его коэффициенты идут без конца. Element-стороне",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: ряд e^(-ln(1-x)) остаётся role-limit; конечна проверка каждого коэффициента."
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 341-а…344-а): сам ряд — role-limit, проверка — на Element-стороне."
   },
   {
-   "line": 188,
+   "line": 199,
    "theorem": "fps_pow_low_order",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^1]: `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 аксиом**): `fps_pow_low_order` — если $g(0)=0$, то $(g^k)_i = 0$ при $i<k$. Машинно проверено, 0 аксиом.",
@@ -56,7 +56,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:512): Lemma fps_pow_low_order : forall (g : FPS), g 0%nat == 0 -> forall k i, (i < k)%nat -> fps_pow g k i == 0. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 189,
+   "line": 200,
    "theorem": "fps_compose_zero",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^2]: Там же: `fps_compose_zero`. Машинно проверено, 0 аксиом.",
@@ -65,7 +65,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:564): Lemma fps_compose_zero : forall f g, fps_compose f g 0%nat == f 0%nat. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 190,
+   "line": 201,
    "theorem": "fps_chain_rule",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^3]: `src/FormalPowerSeries.v`: `fps_chain_rule` (при $g(0)=0$). Машинно проверено, 0 аксиом.",
@@ -74,7 +74,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:641): Lemma fps_chain_rule : forall f g n, g 0%nat == 0 -> fps_deriv (fps_compose f g) n == conv (fps_compose (fps_deriv f) g) (fps_deriv g) n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 191,
+   "line": 202,
    "theorem": "conv_compose_swap",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^4]: Там же: `conv_compose_swap` — база цепного правила (`partial_sum_swap` ${+}$ `fps_pow_low_order`). Машинно проверено, 0",
@@ -83,7 +83,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:605): Lemma conv_compose_swap : forall (F g h : FPS) (n : nat), g 0%nat == 0 -> conv (fps_compose F g) h n == partial_sum (fun k => F k * conv (fps_pow g k) h n) n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 191,
+   "line": 202,
    "theorem": "partial_sum_swap",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^4]: Там же: `conv_compose_swap` — база цепного правила (`partial_sum_swap` ${+}$ `fps_pow_low_order`). Машинно проверено, 0 аксиом.",
@@ -92,7 +92,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:545): Lemma partial_sum_swap : forall (T : nat -> nat -> Q) (m n : nat), partial_sum (fun i => partial_sum (fun k => T i k) m) n == partial_sum (fun k => partial_sum (fun i => T i k) n) m. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 192,
+   "line": 203,
    "theorem": "geom_satisfies_ode",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^5]: `src/FormalPowerSeries.v`: `geom_satisfies_ode` — $\\texttt{fps\\_deriv} \\texttt{geom} = \\texttt{fps\\_mul} \\texttt{geom} \\texttt{geom}$. Маш",
@@ -101,7 +101,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:236): Lemma geom_satisfies_ode : forall n, fps_deriv geom_fps n == fps_mul geom_fps geom_fps n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 193,
+   "line": 204,
    "theorem": "ode_geom_unique",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^6]: Там же: `ode_geom_unique`. Машинно проверено, 0 аксиом.",
@@ -110,7 +110,7 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:206): Lemma ode_geom_unique : forall h : FPS, (forall n, fps_deriv h n == fps_mul h geom_fps n) -> h 0%nat == 1 -> fps_eq h geom_fps. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 194,
+   "line": 205,
    "theorem": "conv_ones",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^7]: Там же: `conv_ones` — $\\texttt{conv} a \\texttt{geom} n = \\texttt{partial\\_sum} a n$.",
@@ -119,13 +119,40 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:186): Lemma conv_ones : forall (a : FPS) (n : nat), conv a geom_fps n == partial_sum a n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 195,
+   "line": 206,
    "theorem": "compose_exp_log1m_is_geom",
    "file": "src/FormalPowerSeries.v",
    "claim": "[^8]: `src/FormalPowerSeries.v`: `compose_exp_log1m_is_geom` — $\\texttt{fps\\_compose}\\ \\texttt{exp\\_fps}\\ \\texttt{log1m\\_fps} = \\texttt{geom\\_fp",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:666): Lemma compose_exp_log1m_is_geom : fps_eq (fps_compose exp_fps log1m_fps) geom_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 208,
+   "theorem": "fps_compose_mul",
+   "file": "src/algebra/FormalSeriesRing.v",
+   "claim": "[^10]: `fps_compose_mul` в `src/algebra/FormalSeriesRing.v` (при $g(0)=0$). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesRing.v:356): Theorem fps_compose_mul : forall g, g 0%nat == 0 -> forall f h, fps_eq (fps_compose (fps_mul f h) g) (fps_mul (fps_compose f g) (fps_compose h g)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 209,
+   "theorem": "log_of_exp",
+   "file": "src/algebra/FormalSeriesRing.v",
+   "claim": "[^11]: `log_of_exp` и `exp_of_log` в `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 аксиом**).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesRing.v:421): Theorem log_of_exp : fps_eq (fps_compose log1m_fps one_minus_expneg) fps_X. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 209,
+   "theorem": "exp_of_log",
+   "file": "src/algebra/FormalSeriesRing.v",
+   "claim": "[^11]: `log_of_exp` и `exp_of_log` в `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 аксиом**).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalSeriesRing.v:436): Theorem exp_of_log : fps_eq (fps_compose one_minus_expneg log1m_fps) fps_X. По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

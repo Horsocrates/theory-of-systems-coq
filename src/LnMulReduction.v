@@ -19,9 +19,9 @@
                 (1/(1−x)·1/(1−y)=1/(1−x⊕y)); ln_mul_from_key = роль-редукция горизонта к ключу.
       Rules:    geometric_sum_identity ((1−r)Σ=1−rⁿ⁺¹); сокращение на cauchy_const≠0; exp_R_add/inj.
     ДИАГНОСТИКА (P4): exp_R линеаризует логарифм-процесс (L(x)+L(y) ↦ exp_R(L(x))·exp_R(L(y))),
-      сводя аддитивность к мультипликативности, замкнутой на геометрической стороне.  Унаследует classic.
+      сводя аддитивность к мультипликативности, замкнутой на геометрической стороне.
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms (наследует classic через ProcessExp/анализ).
+    STATUS: 9 Qed, 0 Admitted, 0 axioms.
             ГОТОВО: ВЕСЬ эндшпиль — geom_inv, geom_mul, ln_mul_from_key (горизонт ⟸ ключевой факт);
             + exp_R_stage (конкретная диагональная ручка: cs_seq(exp_R P) n = Σ_{k≤n}(cs_seq P n)ᵏ/k!).
             ОСТАЁТСЯ (единственный босс): exp_R(ln_proc z) ~~ geometric_limit z — закон композиции

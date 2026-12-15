@@ -2,7 +2,7 @@
 
 _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**41 files / 687 Qed.** Score distribution: s5=0 / s4=1 / s3=10 / s2=17 / s1=13 / s0=0
+**44 files / 743 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=18 / s1=14 / s0=0
 
 ---
 
@@ -1281,4 +1281,102 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 1 (exposition).** Компактная формализация дискретного скачка знака на конечной сетке через mu_le и сохранения знаковой вилки при целочисленном делении отрезка пополам.
 > _Caveat:_ Теорема discrete_IVT находит лишь соседнюю пару индексов смены знака f k < 0 <= f (S k) для произвольной последовательности nat -> Z (без обращения в нуль), а бисекция определена на целых числах Z через целочисленное деление (a + b) / 2 (останавливающееся при ширине b - a = 1); заявленная в шапке лемма bisect_iter_width о геометрическом сжатии ширины в файле отсутствует.
+
+---
+
+## #2208 - `src/analysis/SeriesEvaluation.v` - score 2 (methods)
+
+**From a series to its values: where a value exists, and what the values determine**
+
+- **Topic.** A geometric bound on the coefficients gives a value for |x| R < 1; the series of n! x^n has no value at any x <> 0. Values near zero fix every coefficient; the product of values is the value of the convolution; the formal derivative is the derivative of the values.
+- **Role.** Places the bridge eval of FPSEval.v: which series it applies to, and that nothing is lost in passing to values.
+- **Counts.** Qed 36 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid, Morphisms, Ring; ToS: CauchyReal; ToS: RealField; ToS: MonotoneConvergence; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: ExpFunctionalEquation; ToS: FormalPowerSeries; ToS: FPSEval
+- **E/R/R.** _Elements:_ частичные суммы ряда в рациональной точке _Roles:_ значение ряда; коэффициент; производная значений _Rules:_ \|a_n\| ≤ B·R^n даёт значение при \|x\|·R<1; остаток второго порядка для производной _P4:_ ряд дан всегда; значение дано там, где частичные суммы — процесс Коши
+- **Classical counterpart.** Radius of convergence, identity theorem for power series, term-by-term differentiation — classical.
+- **Tags.** power series, evaluation, derivative, P4
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `geom_bounded/geom_bounded_converges` | Definition/Theorem | ★ оценка коэффициентов даёт значение |
+| `factorial_series_diverges` | Theorem | ★ у Σ n!x^n значения нет ни в одной точке, кроме нуля |
+| `identity_theorem/function_fixes_coefficients` | Theorem | ★ значения определяют коэффициенты |
+| `product_of_values_is_convolution` | Theorem | ★ закон умножения вынужден значениями |
+| `formal_derivative_is_derivative` | Theorem | ★ формальная производная есть производная значений |
+| `evaluation_capstone` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`function_fixes_coefficients`** - Два ряда с геометрической оценкой, у которых частичные суммы сходятся к одному на малых точках, равны покоэффициентно. _(identity theorem)_
+- **`formal_derivative_is_derivative`** - Разностное отношение частичных сумм отличается от значения производной не более чем на постоянную, умноженную на шаг. _(derivative)_
+
+**Uniqueness - score 2 (methods).** Связь двух производных и двух умножений ряда — формальных и значений — без аксиом.
+> _Caveat:_ Классические теоремы; точки рациональные, сходимость берётся по геометрической оценке.
+
+---
+
+## #2209 - `src/analysis/ExponentialPositive.v` - score 1 (exposition)
+
+**Values of the process exponential are positive; every positive rational is a value**
+
+- **Topic.** exp_R P is the square of exp_R (P/2) and is never zero, hence positive; every positive rational number is exp_R of some Cauchy process.
+- **Role.** States the image of exp_R for Chapter 16.4: positive processes, not all invertible ones.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid; ToS: CauchyReal; ToS: RealField; ToS: SeriesConvergence; ToS: PowerSeries; ToS: Log2Process; ToS: ExpFunctionalEquation; ToS: ProcessExp; ToS: LnMulReduction; ToS: LnMulClosed
+- **E/R/R.** _Elements:_ процессы Коши и их экспоненты _Roles:_ значение экспоненты; обратное к нему — экспонента противоположного _Rules:_ exp(P+R)=exp P·exp R; значение — квадрат значения на половине _P4:_ значение отделено от нуля положительным рациональным запасом на поздних стадиях
+- **Classical counterpart.** exp maps the reals onto the positive reals — classical.
+- **Tags.** exp, positivity
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `exp_R_square` | Lemma | значение есть квадрат |
+| `exp_R_positive/exp_R_not_zero` | Theorem | ★ всякое значение положительно |
+| `exp_R_onto_positive_rationals` | Theorem | ★ всякое положительное рациональное число есть значение |
+| `exponential_values_capstone` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`exp_R_positive`** - Квадрат неотрицателен, а произведение на экспоненту противоположного равно единице, поэтому нуль исключён. _(exp, positivity)_
+
+**Uniqueness - score 1 (exposition).** 
+> _Caveat:_ Классический факт. Горизонт: есть ли значением всякий положительный процесс — не доказано.
+
+---
+
+## #2210 - `src/analysis/ElementByEquality.v` - score 3 (new-framing)
+
+**Element and role-limit by equality to a finitely given object, not by stopping**
+
+- **Topic.** A number-process is an Element when it equals a rational; a series when it equals a finite list. For series ending is a property of the series; for numbers stopping is a property of the record: every rational has a record that stops and one that never stops. The square root of two equals no rational.
+- **Role.** The exact form of the cut Element / role-limit used in Chapters 16.1 and 16.6.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List; ToS: CauchyReal; ToS: RealField; ToS: SeriesConvergence; ToS: FormalPowerSeries; ToS: stdlib.RefinementSqrt; ToS: Sqrt2Processes; ToS: analysis.Sqrt2Irrational
+- **E/R/R.** _Elements:_ рациональные числа; конечные списки коэффициентов _Roles:_ Element — объект равен конечному данному; role-limit — ни одному _Rules:_ равенство уровня: ряды покоэффициентно, числа — разность стремится к нулю _P4:_ остановка процесса числа принадлежит записи; рациональность принадлежит числу
+- **Classical counterpart.** A real number is rational or not independently of the Cauchy sequence that represents it — classical.
+- **Tags.** Element, role-limit, representation, P4
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `number_element/stops` | Definition | равен рациональному; запись останавливается |
+| `both_records` | Theorem | ★ у всякого рационального есть запись с остановкой и запись без остановки |
+| `square_two_is_not_element/square_root_of_two_exists` | Theorem | ★ корень из двух дан процессом и не равен ни одному рациональному |
+| `polynomial_is_finitely_given/polynomial_by_equality` | Theorem | ★ многочлен = равен конечному списку; свойство ряда, а не записи |
+| `element_by_equality` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`both_records`** - Пара записей одного числа: q, q, q, … и q + 1/2^n. Вторая убывает и не повторяет ни одного значения. _(representation, Element)_
+- **`element_by_equality`** - Общий для уровней разрез — равенство конечному данному; само равенство у каждого уровня своё. _(Element, role-limit)_
+
+**Uniqueness - score 3 (new-framing).** Граница Element / role-limit сформулирована инвариантно: через равенство уровня, а не через поведение записи.
+> _Caveat:_ Независимость от представителя — обычное требование; новое в корпусе — формула разреза.
 

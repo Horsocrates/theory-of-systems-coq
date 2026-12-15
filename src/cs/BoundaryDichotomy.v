@@ -73,6 +73,11 @@
       ново — наименование общей формы, теорема несовместимости как корень, Кантор-как-коллизия,
       числовая грань на настоящем объекте.  НЕ мета-теорема о всех границах.
 
+    SCOPE.  SelfReflective asks for a contradicting element for EVERY function Dom -> bool; with the
+      two axioms of the project no criterion has it (cs/PremiseCheck.v, self_negation_fails).  The
+      incompatibility of the two shapes and the Cantor face do not need it; the PROGRAM face is an
+      implication, and its form without the premise is about programs: cs/ComputationBoundary.v.
+
     STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
