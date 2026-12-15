@@ -5,83 +5,101 @@
  "auto": true,
  "records": [
   {
-   "line": 22,
+   "line": 20,
    "theorem": null,
-   "claim": "процесса[^1]. Это не совпадение обозначений: обе структуры порождаются *одним*",
+   "claim": "выбором на шаге (Глава 3) занумерованы *длиной*. Это один индекс, и связывает его теорема, а",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П15. 15.12.2026, первая вычитка: обе теоремы об индексе — равенства по определению одной константы ω; ни башни, ни игр они не читают."
+   "verdict": "ok",
+   "note": "Место П15. закрыто 15.12.2026 (слово автора 351-а…354-а): OneDoseOfOmniscience.one_index_for_depth_and_length."
   },
   {
    "line": 41,
    "theorem": null,
-   "claim": "И та же доза всеведения — LPO — есть $\\Sigma^0_1$-«край» метода вполне-квазиупорядоченности над разрешимым (Глава 4): там, где разрешимость продолжений",
+   "claim": "Та же доза стоит и в Главе 4: «есть у последовательности хорошая пара, или она плоха» — над",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П16. 15.12.2026, первая вычитка: формулы, связывающей LPO с методом вполне-упорядоченности, в хранилище не было."
+   "verdict": "ok",
+   "note": "Место П16. закрыто 15.12.2026 (слово автора 351-а…354-а): five_questions_one_price."
   },
   {
-   "line": 59,
+   "line": 61,
    "theorem": null,
-   "claim": "Неконструктивность же входит *не сплошь*, а в точно названных рунгах — и это всегда один",
+   "claim": "Неконструктивность же входит *не сплошь*, а в точно названных рунгах. В вопросах «когда-нибудь или",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П16. 15.12.2026, первая вычитка: «всегда один рунг LPO» неверно: полная теорема Крускала стоит classic, каскад — LPO_ω."
+   "verdict": "ok",
+   "note": "Место П16. закрыто 15.12.2026 (слово автора 351-а…354-а): сказано: в вопросах «когда-нибудь или никогда» — LPO; большей глубине — свой рунг."
   },
   {
-   "line": 69,
+   "line": 71,
    "theorem": null,
-   "claim": "построены как процессы. Борелевская башня стоит в статусе *«частично откачено»*; стена Крускала — в статусе *«достигнуто свободно»*: полная теорема доказана ценой L3 (`kruskal_full`, файл `settheory/KruskalTheorem.v`), вне этой части[^4].",
+   "claim": "построены как процессы. Борелевская башня стоит в статусе *«частично откачено»*; стена Крускала — в статусе *«достигнуто свободно»*, то есть без завершённой башни: полная теорема доказана ценой L3 (`kruskal_full`, файл `settheory/KruskalTheorem.v`), вне этой части[^4].",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П17. 15.12.2026, первая вычитка: «достигнуто свободно» рядом с «доказана ценой L3» читается как противоречие; статус значит «без завершённой башни»."
+   "verdict": "ok",
+   "note": "Место П17. закрыто 15.12.2026 (слово автора 351-а…354-а): статус «достигнуто свободно» пояснён: без завершённой башни."
   },
   {
-   "line": 127,
+   "line": 129,
    "theorem": null,
-   "claim": "иерархия не содержит саму себя как этаж. Именно это самонесодержание и отделяет",
+   "claim": "иерархия не содержит саму себя как этаж: ни один конечный этаж не накрывает всех конечных этажей,",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П17. 15.12.2026, первая вычитка: предложение формулой не подкреплено."
+   "verdict": "ok",
+   "note": "Место П17. закрыто 15.12.2026 (слово автора 351-а…354-а): the_hierarchy_is_not_one_of_its_floors."
   },
   {
-   "line": 142,
+   "line": 145,
+   "theorem": "one_index_for_depth_and_length",
+   "file": "src/foundation/OneDoseOfOmniscience.v",
+   "claim": "[^1]: `one_index_for_depth_and_length` (`OneDoseOfOmniscience`), `games_of_d_moves_are_determined_iff_rung` (`Quantif",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDoseOfOmniscience.v:51): Theorem one_index_for_depth_and_length : forall d, ((forall g, outcome d true g [] \\/ outcome d false g []) <-> rung d) /\\ (rung (S d) -> rung d). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "games_of_d_moves_are_determined_iff_rung",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^1]: `one_index_for_depth_and_length` (`OneDoseOfOmniscience`), `games_of_d_moves_are_determined_iff_rung` (`QuantifierDepthLadder`). Что $\\omega$ есть предел нумерующего проц",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:243): Theorem games_of_d_moves_are_determined_iff_rung : forall d, (forall g, outcome d true g [] \\/ outcome d false g []) <-> rung d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
    "theorem": "tower_height_is_limit_process",
    "file": "src/foundation/ProcessHierarchyCore.v",
-   "claim": "дъёма детерминированности — суть один $\\omega$ как $\\mathrm{OLim}$ нумерующего процесса (`tower_height_is_limit_process`, `determinacy_ascent_height_is_omega`). 0 аксиом.",
+   "claim": "ned_iff_rung` (`QuantifierDepthLadder`). Что $\\omega$ есть предел нумерующего процесса — `tower_height_is_limit_process`, равенство по определению. 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessHierarchyCore.v:83): Theorem tower_height_is_limit_process : omega = OLim level_index. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ProcessHierarchyCore.v:89): Theorem tower_height_is_limit_process : omega = OLim level_index. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 142,
-   "theorem": "determinacy_ascent_height_is_omega",
-   "file": "src/foundation/DeterminacyAscent.v",
-   "claim": "один $\\omega$ как $\\mathrm{OLim}$ нумерующего процесса (`tower_height_is_limit_process`, `determinacy_ascent_height_is_omega`). 0 аксиом.",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:89): Theorem determinacy_ascent_height_is_omega : omega = OLim determinacy_rank_index. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 143,
+   "line": 146,
    "theorem": "level1_equiv_open_determinacy",
    "file": "src/foundation/ProcessHierarchySynthesis.v",
-   "claim": "[^2]: `level1_equiv_open_determinacy`: разрешимость вопроса этажа 1 башни *равносильна* разрешимости открытой детерми",
+   "claim": "[^2]: `level1_equiv_open_determinacy`: вопрос этажа 1 башни *равносилен* дихотомии исхода; `determinacy_of_open_games",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:67): Corollary level1_equiv_open_determinacy : decide_level1 <-> (forall gp, eventual_decided gp). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:71): Corollary level1_equiv_open_determinacy : decide_level1 <-> (forall gp, eventual_decided gp). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 144,
+   "line": 146,
+   "theorem": "determinacy_of_open_games_is_LPO",
+   "file": "src/foundation/OpenGameStrategies.v",
+   "claim": "2]: `level1_equiv_open_determinacy`: вопрос этажа 1 башни *равносилен* дихотомии исхода; `determinacy_of_open_games_is_LPO`: стратегия у одного из игроков — та же цена (посылка `YesNoChoice`). Машинно",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OpenGameStrategies.v:252): Theorem determinacy_of_open_games_is_LPO : YesNoChoice -> ((forall W, open_condition W -> determined W) <-> LPO). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
    "theorem": "process_hierarchy_synthesis",
    "file": "src/foundation/ProcessHierarchySynthesis.v",
    "claim": "[^3]: Свод `process_hierarchy_synthesis` собирает обе нити (единый $\\omega$-индекс $\\wedge$ повторяющийся рунг LPO $\\wedge",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:99): Theorem process_hierarchy_synthesis : (omega = OLim level_index /\\ omega = OLim determinacy_rank_index) /\\ (forall n : nat, exists m : nat, (n < m)%nat) /\\ ((decide_level1 <-> LPO) /\\ ((forall gp, eventual_decided gp) <-> LPO)) /\\ ((LEM -> decide_level1) /\\ (LEM -> forall gp, eventual_decided gp)) / По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:103): Theorem process_hierarchy_synthesis : (omega = OLim level_index /\\ omega = OLim determinacy_rank_index) /\\ (forall n : nat, exists m : nat, (n < m)%nat) /\\ ((decide_level1 <-> LPO) /\\ ((forall gp, eventual_decided gp) <-> LPO)) /\\ ((LEM -> decide_level1) /\\ (LEM -> forall gp, eventual_decided gp)) / По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 144,
+   "line": 147,
    "theorem": "wqo_nat_le",
    "file": "src/settheory/KruskalTree.v",
    "claim": "e$ конструктивность градации) вместе с 0-ax базой (конечная детерминированность $\\wedge$ `wqo_nat_le`) и обновлённым реестром. Машинно проверено, 0 аксиом.",
@@ -90,7 +108,7 @@
    "note": "Формулировка сверена с файлом (KruskalTree.v:255): Lemma wqo_nat_le : is_wqo Nat.le. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 145,
+   "line": 148,
    "theorem": "kruskal_full",
    "file": "src/settheory/KruskalTheorem.v",
    "claim": "к процессы (Главы 3–4); полная теорема Крускала доказана в `settheory/KruskalTheorem.v` (`kruskal_full`, цена `classic`); полная борелевская детерминированность остаётся consistency-strength горизонто",
@@ -99,16 +117,16 @@
    "note": "Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P."
   },
   {
-   "line": 145,
+   "line": 148,
    "theorem": "walls_upgraded_by_direction",
    "file": "src/foundation/ProcessHierarchySynthesis.v",
    "claim": "[^4]: `walls_upgraded_by_direction`: в реестре «бывших стен» борелевская башня стоит в статусе «частично откачено» (`",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:82): Theorem walls_upgraded_by_direction : status WMinimalBadSequence = ReachedFreely /\\ status WBorelTower = PartiallyReached. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ProcessHierarchySynthesis.v:86): Theorem walls_upgraded_by_direction : status WMinimalBadSequence = ReachedFreely /\\ status WBorelTower = PartiallyReached. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 145,
+   "line": 148,
    "theorem": "PartiallyReached",
    "external": true,
    "claim": "[^4]: `walls_upgraded_by_direction`: в реестре «бывших стен» борелевская башня стоит в статусе «частично откачено» (`PartiallyReached`), минимально-плохая последовательность (Крускал) — в статусе «дос",
@@ -118,7 +136,7 @@
    "note": "Имя статуса в реестре src/foundation/FormerWallsLedger.v (конструктор типа Status), а не теорема."
   },
   {
-   "line": 145,
+   "line": 148,
    "theorem": "ReachedFreely",
    "external": true,
    "claim": "[^4]: `walls_upgraded_by_direction`: в реестре «бывших стен» борелевская башня стоит в статусе «частично откачено» (`PartiallyReached`), минимально-плохая последовательность (Крускал) — в статусе «дос",
@@ -126,6 +144,33 @@
    "verdict": "ok",
    "assumptions": "не применимо",
    "note": "Имя статуса в реестре src/foundation/FormerWallsLedger.v (конструктор типа Status), а не теорема."
+  },
+  {
+   "line": 149,
+   "theorem": "five_questions_one_price",
+   "file": "src/foundation/OneDoseOfOmniscience.v",
+   "claim": "[^5]: `five_questions_one_price`: вопрос этажа 1, игра из одного хода, открытая игра, хорошая пара над разрешимым пор",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDoseOfOmniscience.v:25): Theorem five_questions_one_price : YesNoChoice -> (decide_level1 <-> LPO) /\\ ((forall g, outcome 1 true g [] \\/ outcome 1 false g []) <-> LPO) /\\ ((forall W, open_condition W -> determined W) <-> LPO) /\\ ((forall r f, quasi_order r -> good r f \\/ bad r f) <-> LPO) /\\ (InfinitePigeonhole <-> LPO). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 149,
+   "theorem": "the_finite_part_is_free",
+   "file": "src/foundation/OneDoseOfOmniscience.v",
+   "claim": "н LPO (посылка `YesNoChoice` нужна третьему и пятому). Конечная часть вопросов свободна: `the_finite_part_is_free`. Файл `OneDoseOfOmniscience`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDoseOfOmniscience.v:39): Theorem the_finite_part_is_free : (forall (g : nat -> bool) N, (exists k, k < N /\\ g k = true) \\/ (forall k, k < N -> g k = false)) /\\ (forall W n, (exists s, forall t, exists k, k <= n /\\ W (play s t k) = true) \\/ (exists t, forall s k, k <= n -> W (play s t k) = false)) /\\ (forall r (f : nat -> na По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "the_hierarchy_is_not_one_of_its_floors",
+   "file": "src/foundation/OneDoseOfOmniscience.v",
+   "claim": "[^6]: `the_hierarchy_is_not_one_of_its_floors`. Файл `OneDoseOfOmniscience`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneDoseOfOmniscience.v:57): Theorem the_hierarchy_is_not_one_of_its_floors : (forall n (F : Floor (nat_to_ord n) -> Floor omega), exists p, forall x, F x <> p) /\\ (forall F : Floor omega -> Floor (OSucc omega), exists g : Floor (OSucc omega), forall x, g x <> F x x). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**20 files / 339 Qed.** Score distribution: s5=0 / s4=4 / s3=6 / s2=6 / s1=4 / s0=0
+**21 files / 363 Qed.** Score distribution: s5=0 / s4=4 / s3=7 / s2=6 / s1=4 / s0=0
 
 ---
 
@@ -809,4 +809,41 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 3 (methods).** Теорема Крускала для произвольных конечных деревьев доказана в корпусе; на месте выбора — один закреплённый порядок (L5), история держится правилом; цена по компилятору: classic для теоремы, classic + L4_witness для под-истории в виде функции.
 > _Caveat:_ Теорема и довод известны; известна и доказуемость без выбора; есть внешние механизации. Здесь — доказательство в строе ToS и его цена по Print Assumptions. О новизне не говорится.
+
+---
+
+## #2231 - `src/settheory/WqoOverDecidable.v` - score 3 (new-framing)
+
+**What is free and what has a price over a decidable order**
+
+- **Topic.** Over the numbers a good pair stands no farther than the step f(0)+1. A measure reflecting the order makes any two elements comparable, so the order of pairs has none. Over decidable quasi-orders 'a good pair exists or the sequence is bad' is LPO. The minimal bad sequence of Nash-Williams is built and is unique when a rule answers whether a beginning goes on as a bad sequence; that answer gives WLPO.
+- **Role.** Core of Chapter 18.4: separates the rule of the minimal bad sequence from the question it asks at each step.
+- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, Bool, List, Cantor; ToS: foundation.RoleLimitLadder foundation.DeterminacyAscent foundation.WqoProcessDecidable; ToS: combinatorics.ErdosSzekeres cs.CountableSelectionFree
+- **E/R/R.** _Elements:_ разрешимый квазипорядок на числах; последовательность; пары мест _Roles:_ хорошая пара — свидетель; «начало продолжается до плохой» — условие на шаге _Rules:_ хорошая пара над числами найдена к известной ступени; наименьшее допустимое продолжение — одно _P4:_ разрешимость порядка решает конечные участки; вопросы обо всей последовательности остаются вопросами обо всех ступенях
+- **Classical counterpart.** Well-quasi-orders and the minimal bad sequence — Nash-Williams (1963); constructive pricing by LPO and WLPO.
+- **Tags.** wqo, minimal bad sequence, LPO, WLPO, dependent choice
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `descent_ends_by_a_known_step` | Theorem | ★ над ℕ хорошая пара стоит не дальше известной ступени |
+| `no_measure_reflects_the_order_of_pairs` | Theorem | ★ порядок пар не измерить одной мерой |
+| `every_finite_stretch_is_settled` | Theorem | конечный участок решён |
+| `good_or_bad_is_LPO` | Theorem | ★ вопрос о всей последовательности — LPO |
+| `wqo_or_a_bad_sequence_gives_LPO` | Theorem | вопрос о порядке стоит не меньше |
+| `minimal_bad_sequence_from_a_rule` | Theorem | ★ минимально-плохая последовательность по правилу |
+| `the_minimal_bad_sequence_is_unique` | Theorem | ★ она одна |
+| `the_condition_on_a_step_gives_WLPO` | Theorem | ★ условие на шаге даёт WLPO |
+| `what_a_decidable_order_gives_and_what_it_costs` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`good_or_bad_is_LPO`** - По нити g строится разрешимый квазипорядок, у которого хорошая пара есть тогда и только тогда, когда нить срабатывает. _(LPO, wqo)_
+- **`minimal_bad_sequence_from_a_rule`** - Правило отвечает на вопрос о начале; дальше — наименьшее число, с которым начало продолжается. Зависимый Выбор не используется. _(Nash-Williams, least choice)_
+
+**Uniqueness - score 3 (new-framing).** В методе Нэша — Уильямса правило отделено от вопроса, который оно задаёт, и цена вопроса измерена снизу.
+> _Caveat:_ Сам метод и приём наименьшего элемента известны; верхняя цена вопроса на шаге здесь не установлена.
 

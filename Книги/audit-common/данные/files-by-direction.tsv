@@ -431,7 +431,11 @@ F6	417	src/foundation/TwoMechanisms.v	4		нет	18
 F6	418	src/foundation/VoidInexhaustible.v	4		нет	13
 F6	419	src/foundation/VoidLogicDuality.v	4		нет	20
 F6	420	src/foundation/VoidLogicSynthesis.v	4		нет	10
+F6		src/foundation/OneDoseOfOmniscience.v	2		нет	4
+F6		src/foundation/OpenGameStrategies.v	2		нет	18
+F6		src/foundation/QuantifierDepthLadder.v	2		нет	25
 F6		src/foundation/RationalSpectrumDecidable.v	2		нет	6
+F6		src/foundation/TowerOfFloors.v	2		нет	24
 F7	101	src/ToS_Axioms.v	3		нет	2
 F7	427	src/IntensionalIdentity.v	3		нет	11
 F7	428	src/L5Resolution.v	3		нет	18
@@ -771,6 +775,7 @@ F8		src/category/SetoidToposCalibration.v	2		нет	26
 F8		src/combinatorics/CatalanSeries.v	2		нет	7
 F8		src/combinatorics/FiniteRamsey.v	2		нет	16
 F8		src/combinatorics/InfinitePigeonholePrice.v	2		нет	19
+F8		src/settheory/WqoOverDecidable.v	2		нет	24
 F9	432	src/process/ProcessAxiomAudit.v	3		нет	10
 F9	437	src/process/ProcessCore.v	3		нет	19
 F9	438	src/process/ProcessArithmetic.v	3		нет	17

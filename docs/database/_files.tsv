@@ -2183,3 +2183,8 @@ num	path
 2225	src/information/CodeTreeLimit.v
 2226	src/information/BitsUncertainty.v
 2227	src/cs/DescriptionLength.v
+2228	src/foundation/TowerOfFloors.v
+2229	src/foundation/QuantifierDepthLadder.v
+2230	src/foundation/OpenGameStrategies.v
+2231	src/settheory/WqoOverDecidable.v
+2232	src/foundation/OneDoseOfOmniscience.v
