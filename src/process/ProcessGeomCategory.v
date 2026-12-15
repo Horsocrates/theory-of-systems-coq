@@ -14,7 +14,7 @@
     This is Regge calculus restricted to Q — the geometry side of
     the Geom-Gauge duality (Phase 14A: F ⊣ G).
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 24 Qed, 3 Defined, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -10,7 +10,7 @@
     W3 FIX: Instead of hardcoding effective_length = 1/(1+|x|),
     define EffLengthFn typeclass with axioms, prove results universally.
 
-    STATUS: 24 Qed, 0 Admitted
+    STATUS: 24 Qed, 1 Defined, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

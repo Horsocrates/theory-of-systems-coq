@@ -405,7 +405,7 @@
     "topic": "Переформулирует закон P2 (всякая система имеет несовместно-полностью-специфицируемые комплементарные аспекты) как категорное сопряжение Embed ⊣ Forget между уровнями; строит порождённые монаду (Forget∘Embed = Id) и комонаду, и иллюстрирует комплементарность чёт/нечёт- и сумма/разность-разложениями процессов.",
     "role": "Мост foundation-категории уровней (LevelAdjunction.v) к закону P2 + к процессам. Импортирует TheoryOfSystems_Core_ERR, SystemCategory, LevelFunctors, LevelAdjunction, ERR_Categorical, ProcessCore/Arithmetic/Category. Реэкспортирует ~20 лемм сопряжения под именами P2_*; конечная точка философской линии.",
     "qed": 28, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical", "TheoryOfSystems_Core_ERR", "UniversePolymorphism", "SystemMorphism", "stdlib.Category", "SystemCategory", "LevelFunctors", "LevelAdjunction", "ERR_Categorical", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessCategory"],
+    "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "TheoryOfSystems_Core_ERR", "UniversePolymorphism", "SystemMorphism", "stdlib.Category", "SystemCategory", "LevelFunctors", "LevelAdjunction", "ERR_Categorical", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessCategory"],
     "err": {
       "elements": "системы S на уровне L, забываемые T на LS L; морфизмы сопряжения; процессы R: nat->Q (чёт/нечёт-подпоследовательности, сумма/разность-компоненты).",
       "roles": "Embed = правый сопряжённый (добавляет уровень), Forget = левый (снимает); монада/комонада = роль-круговой обход; unit/counit = роли-компоненты; P2 = закон-дополнительность.",
@@ -465,7 +465,7 @@
       "caveat": "Категорная теория (сопряжения, монады, треугольники) классична — ~20 лемм P2_* реэкспортируют LevelAdjunction.v (25 Qed). Ново только переименование в язык закона P2 и наблюдения о Лейбниц-тождестве/неэквивалентности. Дрейф: заголовок 35 Qed, фактически 28 (9 Definition среди 37 деклараций). Импортирует classic."
     },
     "tags": ["P2", "complementarity", "adjunction", "monad", "comonad", "category", "new-framing", "process", "reframing"],
-    "notes": "Дрейф: заголовок STATUS заявляет 35 Qed, фактически 28 Qed (37 именованных деклараций, из них 9 Definition без Qed: P2_categorical, odd_subseq, even_subseq, sum_component, diff_component, level_monad, monad_unit, level_comonad, comonad_counit). 0 собственных Axiom/Parameter, но импортирует classic (через Classical + Core). 39 Check-команд в конце (не декларации). [06.12.2026: шапка приведена к счёту — 28 Qed; направление в шапке — embed левый сопряжённый; строка AXIOMS — none: по компилятору все 37 объявлений замкнуты.]"
+    "notes": "Дрейф: заголовок STATUS заявляет 35 Qed, фактически 28 Qed (37 именованных деклараций, из них 9 Definition без Qed: P2_categorical, odd_subseq, even_subseq, sum_component, diff_component, level_monad, monad_unit, level_comonad, comonad_counit). 0 собственных Axiom/Parameter, classic стоит ниже по импортам (Core), объявления файла его не используют. [15.12.2026: строка импорта Classical убрана — файл её не использовал (слово автора 320-а).] 39 Check-команд в конце (не декларации). [06.12.2026: шапка приведена к счёту — 28 Qed; направление в шапке — embed левый сопряжённый; строка AXIOMS — none: по компилятору все 37 объявлений замкнуты.]"
   },
   {
     "num": 700,
@@ -1587,7 +1587,7 @@
     "topic": "Recasts a category not as a completed object collection but as a process of finite (level-bounded) subcategories at each stage n; develops level_bounded / at_stage with monotonicity, a ProcessFunctor type with identity+composition forming a strict monoid, and process natural-transformation components with the category laws (id units, associativity, compatibility).",
     "role": "Process-side mirror of the SystemCategory/LevelFunctors/LevelAdjunction stack. Imports TheoryOfSystems_Core_ERR, UniversePolymorphism, SystemMorphism, SystemCategory, LevelFunctors, LevelAdjunction, process.ProcessCore, process.ProcessArithmetic. Inherits classic via that stack. A categorical building-block in the process cluster; reused conceptually, not a numeric hub.",
     "qed": 20, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith Classical List", "TheoryOfSystems_Core_ERR", "UniversePolymorphism", "SystemMorphism", "SystemCategory", "LevelFunctors", "LevelAdjunction", "process.ProcessCore", "process.ProcessArithmetic"],
+    "imports": ["Stdlib: QArith Qabs Lia ZArith List", "TheoryOfSystems_Core_ERR", "UniversePolymorphism", "SystemMorphism", "SystemCategory", "LevelFunctors", "LevelAdjunction", "process.ProcessCore", "process.ProcessArithmetic"],
     "err": {
       "elements": "конечно-ограниченные системы (sys_pos_bound = Finite n) на каждом уровне L; конкретные unit_system / embed_obj.",
       "roles": "SystemCat-как-процесс {C_n} конечных подкатегорий; ProcessFunctor = роль-отображение систем; ProcessNatTransComponent = семейство морфизмов, индексированное уровнем.",
@@ -5755,7 +5755,7 @@
     "topic": "Строит два функтора: F берёт симплициальную решётку и кладёт на тот же граф ТРИВИАЛЬНУЮ калибровочную конфигурацию (все линки = 1); G берёт калибровочную конфигурацию и даёт эффективную геометрию через d(i,j)=1/(1+|link|). Оба круговых обхода G∘F и F∘G теряют всю исходную информацию.",
     "role": "Файл 3 фазы 13A; несущий хаб гео-калибр функторов. Импортирует process.ProcessGeomCategory, process.ProcessGaugeCategory, stdlib.Functor. Реэкспортируется ProcessGeomGaugeBasic (807), ProcessGGAdjProcess (809), ProcessGGAdjStrict (810) — все три зависят от F_obj/G_obj/effective_length/effective_length_one/FG_loses_links/GF_all_lengths_half отсюда.",
     "qed": 23, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical List", "process.ProcessCore", "process.ProcessArithmetic", "stdlib.Category", "stdlib.Functor", "process.ProcessGeomCategory", "process.ProcessGaugeCategory"],
+    "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa List", "process.ProcessCore", "process.ProcessArithmetic", "stdlib.Category", "stdlib.Functor", "process.ProcessGeomCategory", "process.ProcessGaugeCategory"],
     "err": {
       "elements": "F_obj G (тривиальная калибр-конфигурация на графе G), G_obj gc (эффективная геометрия), effective_length lv = 1/(1+|lv|); конкретные значения eff(0)=1, eff(1)=1/2.",
       "roles": "F = «геометрия определяет топологию поля», G = «поля определяют эффективную геометрию»; effective_length = роль перевода линка в расстояние.",
@@ -6014,7 +6014,7 @@
     "topic": "Phase 14A File 2. Weakens the failed strict geometry-gauge adjunction to a Galois connection on partial orders: geometries ordered by 'coarser <= finer' (subgraph + fewer/equal vertices), gauge configs by 'more-trivial <= more-excited' (links closer to 1). Proves the two poset axioms (refl/trans) for each order and the Galois directionality F∘G <= id (trivial links), id <= G∘F (uniform 1/2 geometry).",
     "role": "The order-theoretic core of the Phase-14A adjunction thread; defines the two partial orders (geom_coarser, gauge_more_trivial) and proves they are preorders, then shows the round trips respect the order. Re-exported into ProcessGGAdjSynthesis 'Level 2' (geom_gauge_galois). Imports only the functor pair + category files; the order/Galois facts are this file's own contribution.",
     "qed": 15, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical List", "process.ProcessCore", "process.ProcessArithmetic", "stdlib.Category", "process.ProcessGeomCategory", "process.ProcessGaugeCategory", "process.ProcessGeomGaugeFunctor"],
+    "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa List", "process.ProcessCore", "process.ProcessArithmetic", "stdlib.Category", "process.ProcessGeomCategory", "process.ProcessGaugeCategory", "process.ProcessGeomGaugeFunctor"],
     "err": {
       "elements": "частичные порядки geom_coarser (подграф+<=вершин) и gauge_more_trivial (тот же граф, |link-1| меньше); пустая геометрия = наименьший элемент; trivial_gauge (все линки=1) = наиболее тривиальный.",
       "roles": "Galois-связь = poset-сопряжённость: F (геометрия->калибровка) и G монотонны; роли порядка — «грубее» (геометрия) и «тривиальнее» (калибровка); F∘G как нижнее замыкание, G∘F как верхнее.",
@@ -6053,7 +6053,7 @@
       "caveat": "Galois connections классичны; полное биусловие f(x)<=y<->x<=g(y) здесь НЕ доказано — только направленность через коллапс к константам. Порядки — собственный вклад файла, но preorder-доказательства рутинны (lia/lra). Заголовок 15 Qed совпадает с фактическими 15 (2 Definition не дают Qed)."
     },
     "tags": ["process", "galois-connection", "poset", "order", "adjunction", "geometry-gauge", "new-framing"],
-    "notes": "Header STATUS '15 Qed' matches actual 15 (17 named decls: 2 Definition + 11 Lemma + 4 Theorem; the 2 Definitions are not Qed). 0 Admitted, 0 own axioms. Own contribution = the two partial orders; functor facts delegated."
+    "notes": "Header STATUS '15 Qed' matches actual 15 (17 named decls: 2 Definition + 11 Lemma + 4 Theorem; the 2 Definitions are not Qed). 0 Admitted, 0 own axioms. Own contribution = the two partial orders; functor facts delegated. [15.12.2026: связью Галуа на этих двух порядках пара F, G не служит — F не сохраняет порядок при меняющемся графе, id <= G∘F нарушает петля длины 1 (F_obj_not_monotone_on_geom_coarser, geom_coarser_GF_fails_for_length_one, category/EquivalenceAndGalois.v); точное сопряжение держится между величинами — дефектом связи и эффективной длиной (defect_length_galois_adjunction, там же). Импорт Classical убран (320-а).]"
   },
   {
     "num": 814,

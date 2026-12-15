@@ -31,7 +31,9 @@ ToS понимает *универсальные конструкции*: пре
 (`product_fst`/`_snd`; одной леммой — `product_projections`), спаривание единственно
 (`pairing_unique`: процесс пар с данными проекциями постадийно совпадает с `process_product`;
 вместе с существованием это универсальное свойство произведения — `product_universal_property`),
-и если обе компоненты Коши, то и произведение (`product_cauchy`).[^7]
+и если обе компоненты Коши, то Коши и обе проекции произведения (`product_cauchy`). Для самого
+процесса пар условие Коши записано отдельно и равносильно условию Коши обеих компонент
+(`pair_process_cauchy_iff_components`).[^7]
 
 **Уравнитель — процесс разностей.**  $\mathrm{eq}(f,g)$ есть `equalizer_process` $f g
 = \lambda n. f n - g n$. Он сходится к нулю ровно тогда, когда $f$ и $g$ эквивалентны как процессы
@@ -68,7 +70,12 @@ $$
 (`diagonal_not_limit_without_coherence`). Согласованность — достаточное условие: ступенчатая цепь
 стремится к своей диагонали и без неё (`coherence_sufficient_not_necessary`). Доказанное — предел
 цепи по близости процессов: дальние члены сколь угодно близки к диагонали на дальних стадиях.
-Универсальное свойство копредела в категорном смысле, со стрелками между членами цепи, — горизонт.[^7]
+Категорное свойство доказано при двух посылках — согласованности цепи и монотонности на каждой
+стадии. В категории `CauchyProcessCat` стрелка есть асимптотическое «не больше», а изоморфизм —
+эквивалентность процессов (`cauchy_cat_iso_iff_process_equiv`); в ней диагональ такой цепи —
+копредел (`coherent_monotone_diagonal_is_categorical_colimit`), единственный с точностью до
+эквивалентности (`directed_colimit_unique_up_to_process_equiv`). Между двумя процессами здесь не
+больше одной стрелки, так что копредел — точная верхняя грань цепи.[^7]
 
 Тот же урок проходит через весь том: $ℝ$ — процесс (Часть IV), $\overline{ℚ}$ — башня без
 максимальной ступени (Часть XI), многообразие — процесс (Часть XII). Категорно он называется одним
@@ -77,10 +84,13 @@ $$
 
 ## Процессная категория
 
-Процессы упаковываются в *категорию* (объекты — процессы, морфизмы — согласованные
-отображения). Формализация процессной категории *импортирует* `Classical`, а её
-утверждения этот закон не используют.
-[^2] Так решает компилятор: по `Print Assumptions` замкнуты все объявления процессной категории
+Процессы упаковываются в *категорию* двумя способами, оба — в `ProcessAndERRSynthesis.v`.
+`ProcSpaceCat`: объект — пространство процессов с рациональным расстоянием на стадиях, стрелка —
+отображение процессов, сохраняющее условие Коши и эквивалентность; терминал — `unit_ps`, бинарные
+произведения — `prod_ps` (`proc_space_has_binary_products`). `CauchyProcessCat`: объект —
+отдельный процесс Коши. Ранний файл `ProcessCategory.v` говорит о другом — об отображениях систем
+по уровням.
+[^2] Так решает компилятор: по `Print Assumptions` замкнуты все объявления этих файлов
 и процессных пределов, в том числе уравнитель-Коши (`equalizer_cauchy`). Закон исключённого
 третьего стоит ниже — в двух леммах `ProcessArithmetic.v` о монотонных ограниченных процессах
 (`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`), и эти утверждения на них не
@@ -97,7 +107,9 @@ $$
 `setoid_prod_unique`); уравнители (`eq_equalizes`,
 `eq_univ`, `eq_unique`). Математически терминал${}+{}$бинарные произведения${}+{}$уравнители
 образуют стандартный базис *всех* конечных пределов; машинно проверены эти базовые компоненты и их
-универсальные свойства.
+универсальные свойства. Первый шаг от базиса тоже записан: в любой категории произведение и
+уравнитель дают декартов квадрат (`pullback_from_product_and_equalizer`), а в $\SetoidCat$ он есть у
+каждой пары стрелок с общим концом (`setoid_has_pullbacks`).
 [^3]
 
 **Конечные копределы.**  Инициальный объект — пустой сетоид (`setoid_initial`);
@@ -130,10 +142,21 @@ $$
 
 ## Честная граница: предикатный, не полный топос
 
-Классификатор классифицирует *уважающие предикаты* (конструктивные подсетоиды), а *не*
-произвольные мономорфизмы: для последних нужна факторизация образа, которой мы не строим. Поэтому честно
+Без аксиом классификатор классифицирует в точности *регулярные* мономорфизмы — подсетоиды,
+вырезанные правилом (`regular_mono_iff_classified_by_omega`). Образ у каждой стрелки есть, тоже без
+аксиом: она раскладывается на эпиморфизм и регулярный мономорфизм (`im_factorization_commutes`,
+`im_surj_is_epi`, `im_incl_is_regular_mono`). Граница проходит дальше — там, где взаимно однозначное
+отображение нужно обратить.
+
+Цена этого шага названа точно. Следующие три утверждения равносильны одной посылке — принципу
+единственного выбора `SetoidUniqueChoice` («если для каждого $a$ есть ровно одно $b$, то есть правило
+$a\mapsto b$»): всякая стрелка, которая и мономорфизм, и эпиморфизм, обратима
+(`setoid_balanced_iff_unique_choice`); всякий мономорфизм регулярен
+(`all_monos_regular_iff_unique_choice`); всякий мономорфизм классифицирован
+(`all_monos_classified_iff_unique_choice`). Сама посылка следует из извлечения свидетеля
+(`witness_extraction_gives_unique_choice`); в этом слое она не принята. Поэтому честно
 говорить о **предикатном** топос-слое, а не о полном элементарном топосе. Это не дефект конструкции,
-а её точная область: предикатный классификатор — ровно то, что даёт конструктивная сетоидная установка.
+а её точная область.
 
 **P4 в обоих прочтениях.**  Топосные конструкции — P4 в той же мере, что и
 процессные. Произведение *финитно актуально* (пара — конечный носитель); экспонента $B^A$ —
@@ -178,13 +201,14 @@ $\SetoidCat$ несёт конечные (ко)пределы, декартов�
 завершённого.
 
 **Ярусы (честно).**  Процессная сторона — `ProcessLimitColimit.v` +
-`ProcessCategory.v` — процессный слой: `ProcessCategory.v` импортирует `Classical`,
-а все объявления обоих файлов (28 и 30) замкнуты — **0 аксиом**.
-Топосная сторона — пять файлов `src/category/`
+`ProcessCategory.v` — процессный слой: все объявления обоих файлов
+(28 и 30) замкнуты — **0 аксиом**; категории процессов —
+`ProcessAndERRSynthesis.v` (26 `Qed`), **0 аксиом**.
+Топосная сторона — шесть файлов `src/category/`
 (`SetoidProducts` 4, `SetoidEqualizers` 3, `SetoidCoproducts` 4,
-`SetoidExponential` 2, `SetoidClassifier` 4 = **17 Qed**) — **0 аксиом**.
+`SetoidExponential` 2, `SetoidClassifier` 4, `SetoidToposCalibration` 26 = **43 `Qed`**) — **0 аксиом**.
 Честная граница: предикатный, не полный
-топос (нужна факторизация образа).
+топос (классификация всех мономорфизмов равносильна принципу единственного выбора).
 
 Дальше — Глава 14.7, финал: *вся ToS как категория* (E/R/R сам есть категория); мост к теории
 типов (Карри–Ховард); и **карта границ Части XIV** — стены вселенных («категория всех
@@ -193,7 +217,7 @@ $\SetoidCat$ несёт конечные (ко)пределы, декартов�
 ---
 
 [^1]: `src/process/ProcessLimitColimit.v` (20 Qed, 0 Admitted). Модуль зависит от процессного стека, где закон исключённого третьего стоит в двух леммах `ProcessArithmetic.v`; утверждения файла на них не опираются — по `Print Assumptions` все 28 объявлений замкнуты. Ключевые имена: `process_product`, `product_projections`, `equalizer_process`, `equalizer_converges`, `equalizer_zero_means_equiv`, `process_coproduct`, `coproduct_inj1`/`_inj2`, `chain_diagonal` и др.
-[^2]: `src/process/ProcessCategory.v` (20 `Qed`, 0 `Admitted`; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`): ограничение глубины свидетеля `level_bounded`, уровневое отображение систем `ProcessFunctor` и эндоморфизмы `ProcessNatTransComponent` (экземпляра `Record Category` на вещественных процессах этот файл не строит; а `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты, относится к геометро-калибровочному классу `EffLengthFn` Главы 14.5). Экземпляры записи `Category` для пространств процессов Коши и для индивидуальных процессов Коши построены в `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом): `ProcSpaceCat` (терминал `proc_space_unit_terminal`, бинарные произведения `proc_space_has_binary_products`, критерий Коши для процесса пар `pair_process_cauchy_iff_components`) и `CauchyProcessCat` (совпадение изоморфизма с эквивалентностью процессов `cauchy_cat_iso_iff_process_equiv` и категорный копредел диагонали `coherent_monotone_diagonal_is_categorical_colimit`).
+[^2]: `src/process/ProcessCategory.v` (20 `Qed`, 0 `Admitted`; все 30 объявлений замкнуты по `Print Assumptions`): ограничение глубины свидетеля `level_bounded`, уровневое отображение систем `ProcessFunctor` и эндоморфизмы `ProcessNatTransComponent` (экземпляра `Record Category` на вещественных процессах этот файл не строит; а `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты, относится к геометро-калибровочному классу `EffLengthFn` Главы 14.5). Экземпляры записи `Category` для пространств процессов Коши и для индивидуальных процессов Коши построены в `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом): `ProcSpaceCat` (терминал `proc_space_unit_terminal`, бинарные произведения `proc_space_has_binary_products`, критерий Коши для процесса пар `pair_process_cauchy_iff_components`) и `CauchyProcessCat` (совпадение изоморфизма с эквивалентностью процессов `cauchy_cat_iso_iff_process_equiv` и категорный копредел диагонали `coherent_monotone_diagonal_is_categorical_colimit`).
 [^3]: `src/category/SetoidProducts.v` (4 `Qed`) и `src/category/SetoidEqualizers.v` (3 `Qed`); 0 `Admitted`, 0 аксиом: `unit_setoid`, `setoid_terminal`, `prod_setoid`, `setoid_fst`, `setoid_snd`, `setoid_pair`, `setoid_prod_beta1`, `setoid_prod_beta2`, `setoid_prod_unique`; `eq_setoid`, `eq_incl`, `eq_mediator`, `eq_equalizes`, `eq_univ`, `eq_unique`. Сборка декартовых квадратов из бинарных произведений и уравнителей в произвольной категории и в `SetoidCat` проведена в `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом): `is_pullback`, `pullback_from_product_and_equalizer`, `setoid_has_pullbacks`.
 [^4]: `src/category/SetoidCoproducts.v` (4 Qed, 0 Admitted, 0 аксиом): `empty_setoid`/`setoid_initial`, `sum_setoid`/`inl_mor`/`inr_mor`/`sum_copair`, `coprod_beta1`/`_beta2`/`_unique`.
 [^5]: `src/category/SetoidExponential.v` (2 Qed, 0 Admitted, 0 аксиом): `exp_setoid`, `setoid_eval`, `curry_app`, `setoid_curry`, `exp_beta`, `exp_unique`.

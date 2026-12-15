@@ -17,7 +17,6 @@
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.
 From Stdlib Require Import Lqa.
-From Stdlib Require Import Classical.
 From Stdlib Require Import List.
 Import ListNotations.
 

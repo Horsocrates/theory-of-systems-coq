@@ -16,13 +16,12 @@
       F∘G: all link values become 1 (regardless of original)
     This is P2: two complementary views, neither complete.
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 23 Qed, 2 Defined, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.
 From Stdlib Require Import Lqa.
-From Stdlib Require Import Classical.
 From Stdlib Require Import List.
 Import ListNotations.
 
