@@ -1,0 +1,280 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/02 Тень, производная, интеграл исчисление как одна операция st.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 12,
+   "theorem": null,
+   "claim": "$f'(x)=\\st\\big((f(x+\\delta)-f(x))/\\delta\\big)$, $\\int_0^1 f=\\st\\big(\\sum_k f(k\\delta) \\delta\\big)$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П6. 15.12.2026, первая вычитка: вдоль одного приращения δ производная не определена: у модуля в нуле вдоль δ тень 1, вдоль −δ — тень −1."
+  },
+  {
+   "line": 16,
+   "theorem": null,
+   "claim": "Тень — *частичная* функция: тотальна и однозначна на сходящихся процессах (Element-сторона),",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: рациональная тень не тотальна на сходящихся в себе процессах: у процесса приближений к √2 её нет. Случаев три, а не два."
+  },
+  {
+   "line": 24,
+   "theorem": null,
+   "claim": "L5-детерминизм тени (математически — обычная единственность предела)[^1]. Это",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П5. 15.12.2026, первая вычитка: то же: converges и has_shadow говорят о рациональной тени."
+  },
+  {
+   "line": 41,
+   "theorem": null,
+   "claim": "Производная — тень разностного отношения. Возьмём $f(x)=x^2$. Приращение $\\delta$ ненулево на каждом",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П6. 15.12.2026, первая вычитка: то же; связи с обычной производной в файлах не было."
+  },
+  {
+   "line": 62,
+   "theorem": null,
+   "claim": "для неполиномиальных функций возникают дополнительные предельные оценки (общий $x^n$ и трансцендентные $f$ —",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П7. 15.12.2026, первая вычитка: общий x^n и всякий многочлен отнесены к горизонту, а доказываются без цены."
+  },
+  {
+   "line": 83,
+   "theorem": null,
+   "claim": "$\\tfrac13-\\tfrac1{2n}+\\tfrac1{6n^2}$, тень $=\\tfrac13$)[^10]. Общий $\\int_0^1 x^n=\\tfrac1{n+1}$ (суммы Фаульхабера/Бернулли) и интеграл",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: общий ∫x^n и интеграл гладкой функции отнесены к горизонту; сходимость сумм для равномерно непрерывной функции уже доказана (ucont_riemann_integrable), интеграл многочлена доказывается без закрытых формул."
+  },
+  {
+   "line": 84,
+   "theorem": null,
+   "claim": "произвольной гладкой функции остаются горизонтом — арена римановой теории интеграла.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 120,
+   "theorem": "shadow_unique",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^1]: `shadow_unique`: из `converges` $x L_1$ и `converges` $x L_2$ следует $L_1=L_2$; сходимость взята двусторонне (",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:113): Lemma shadow_unique : forall x L1 L2, converges x L1 -> converges x L2 -> L1 == L2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "const_has_shadow",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "-\\varepsilon<x_n-L<\\varepsilon$), чисто линейно. Константы сходятся к себе и имеют тень (`const_has_shadow`). В `StandardPart`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:128): Lemma const_has_shadow : forall q, has_shadow (gconst q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "alt_bounded",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\\mathrm{alt}$ ограничен ($|\\cdot|\\le 1$), но соседние чл",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:149): Lemma alt_bounded : bounded alt. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "alt_not_cauchy",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\\mathrm{alt}$ ограничен ($|\\cdot|\\le 1$), но соседние члены отличаются",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:157): Lemma alt_not_cauchy : ~ is_cauchy alt. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "no_shadow_for_alt",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\\mathrm{alt}$ ограничен ($|\\cdot|\\le 1$), но соседние члены отличаются на $2$, и предпола",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:171): Lemma no_shadow_for_alt : ~ has_shadow alt. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "alt_shadow_mod_evens",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^3]: `alt_shadow_mod_evens` (тень $=1$) и `alt_shadow_mod_odds` (тень $=-1$). В `StandardPart`. Машинно проверено, 0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:192): Lemma alt_shadow_mod_evens : geq_on_evens alt (gconst 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "alt_shadow_mod_odds",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^3]: `alt_shadow_mod_evens` (тень $=1$) и `alt_shadow_mod_odds` (тень $=-1$). В `StandardPart`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:198): Lemma alt_shadow_mod_odds : geq_on_odds alt (gconst (Qopp 1)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "alt_decomp",
+   "file": "src/nonstandard/StandardPart.v",
+   "claim": "[^4]: `alt_decomp`: $\\mathrm{alt}_n=E_n-O_n$. В `StandardPart`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (StandardPart.v:212): Lemma alt_decomp : forall n, alt n == even_ind n - odd_ind n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "dq_sq",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^5]: `dq_sq`: $\\mathrm{diffquot} f_{\\mathrm{sq}} x n = 2x+\\delta_n$, при $\\delta_n\\neq 0$ (`delta_nonzero`). В `Deri",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:158): Lemma dq_sq : forall x n, diffquot f_sq x n == 2 * x + delta n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "delta_nonzero",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "]: `dq_sq`: $\\mathrm{diffquot} f_{\\mathrm{sq}} x n = 2x+\\delta_n$, при $\\delta_n\\neq 0$ (`delta_nonzero`). В `DerivativeViaInfinitesimal`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:85): Lemma delta_nonzero : forall n, ~ delta n == 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "deriv_sq",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^6]: `deriv_sq` (флагман): `converges`$(\\mathrm{diffquot} f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:179): Lemma deriv_sq : forall x, converges (diffquot f_sq x) (2 * x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "deriv_id",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "_sq` (флагман): `converges`$(\\mathrm{diffquot} f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f'(c)=0$ (`deriv_const`). Свод `derivative_summary`. Машинно проверено, 15 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:187): Lemma deriv_id : forall x, converges (diffquot f_id x) 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "deriv_const",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "s`$(\\mathrm{diffquot} f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f'(c)=0$ (`deriv_const`). Свод `derivative_summary`. Машинно проверено, 15 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:193): Lemma deriv_const : forall c x, converges (diffquot (f_const c) x) 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "derivative_summary",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "f_{\\mathrm{sq}} x) (2x)$; плюс $f'(x)=1$ (`deriv_id`) и $f'(c)=0$ (`deriv_const`). Свод `derivative_summary`. Машинно проверено, 15 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:243): Theorem derivative_summary : (forall n, ~ delta n == 0) /\\ (forall x n, diffquot f_sq x n == 2 * x + delta n) /\\ (forall x, converges (diffquot f_sq x) (2 * x)) /\\ (forall x, converges (diffquot f_cube x) (3 * x * x)) /\\ (forall x, converges (diffquot f_id x) 1) /\\ (forall c x, converges (diffquot ( По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "dq_cube",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^7]: `dq_cube` (точное тождество) и `deriv_cube`: $f'(x^3)=3x^2$ через тень, остаток оценён через $Q_{\\mathrm{abs}}$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:162): Lemma dq_cube : forall x n, diffquot f_cube x n == 3 * x * x + 3 * x * delta n + delta n * delta n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "deriv_cube",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^7]: `dq_cube` (точное тождество) и `deriv_cube`: $f'(x^3)=3x^2$ через тень, остаток оценён через $Q_{\\mathrm{abs}}$. В `DerivativeViaInfinitesimal",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:200): Lemma deriv_cube : forall x, converges (diffquot f_cube x) (3 * x * x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "rsumlin_closed",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^8]: `rsumlin_closed` (почленная сумма в закрытой форме, не подставленная формула) и `sumk_closed_Q` ($2\\sum k=n(n-1",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:127): Lemma rsumlin_closed : forall n h, rsumlin n h == Qof (sumk n) * h * h. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "sumk_closed_Q",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^8]: `rsumlin_closed` (почленная сумма в закрытой форме, не подставленная формула) и `sumk_closed_Q` ($2\\sum k=n(n-1)$). В `HyperfiniteSum`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:83): Lemma sumk_closed_Q : forall n, 2 * Qof (sumk n) == Qof n * (Qof n - 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "integral_x_closed",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^9]: `integral_x_closed` ($=\\tfrac12-\\tfrac12\\cdot\\tfrac1n$) и `integral_x_converges` ($\\int_0^1 x=\\tfrac12$). Свод",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:152): Lemma integral_x_closed : forall m, integral_x (S m) == (1#2) - (1#2) * / Qof (S m). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "integral_x_converges",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^9]: `integral_x_closed` ($=\\tfrac12-\\tfrac12\\cdot\\tfrac1n$) и `integral_x_converges` ($\\int_0^1 x=\\tfrac12$). Свод `hyperfinite_sum_summary`. Машинно проверено, 16 Qed, 0 ак",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:236): Lemma integral_x_converges : converges integral_x (1#2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "hyperfinite_sum_summary",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "=\\tfrac12-\\tfrac12\\cdot\\tfrac1n$) и `integral_x_converges` ($\\int_0^1 x=\\tfrac12$). Свод `hyperfinite_sum_summary`. Машинно проверено, 16 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:284): Theorem hyperfinite_sum_summary : (forall n h, rsumlin n h == Qof (sumk n) * h * h) /\\ (forall m, integral_x (S m) == (1#2) - (1#2) * / Qof (S m)) /\\ converges integral_x (1#2) /\\ (forall n h, rsumquad n h == Qof (sumk2 n) * h * h * h) /\\ converges integral_xsq (1#3). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "rsumquad_closed",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (в `HyperfiniteSum`). Машинно проверено, 0 аксиом",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:140): Lemma rsumquad_closed : forall n h, rsumquad n h == Qof (sumk2 n) * h * h * h. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "sumk2_closed_Q",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (в `HyperfiniteSum`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:104): Lemma sumk2_closed_Q : forall n, 6 * Qof (sumk2 n) == Qof n * (Qof n - 1) * (2 * Qof n - 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "integral_xsq_converges",
+   "file": "src/nonstandard/HyperfiniteSum.v",
+   "claim": "[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (в `HyperfiniteSum`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HyperfiniteSum.v:253): Lemma integral_xsq_converges : converges integral_xsq (1#3). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

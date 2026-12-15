@@ -1,0 +1,160 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/04 Ультрафильтр как role-limit-движок.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 25,
+   "theorem": null,
+   "claim": "($m \\neg S=\\neg m S$), мера монотонна[^1]. Конструктивное",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: дополнение и монотонность вместе меньше ультрафильтра: голосование трёх ступеней им удовлетворяет, а по пересечению не замкнуто. Аддитивность в определении не стоит."
+  },
+  {
+   "line": 34,
+   "theorem": null,
+   "claim": "мера (ультрафильтр) и алгебра (делитель нуля Главы 3) оказываются одним объектом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: «одним объектом» не доказано: доказаны импликации между тремя утверждениями."
+  },
+  {
+   "line": 38,
+   "theorem": null,
+   "claim": "требовании **ровно 2-значной** меры (выбрать сторону для каждого множества): плотность-$1/2$ —",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: двузначная мера даётся и без выбора (главный ультрафильтр); role-limit — двузначная и свободная вместе."
+  },
+  {
+   "line": 39,
+   "theorem": null,
+   "claim": "Element-подобна, а 2-значная uf-мера — role-limit.*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 45,
+   "theorem": null,
+   "claim": "препятствие — ровно одно неразрешённое множество Evens. Объяви «Evens велико» (фактор по равенству на",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: неразрешённых множеств много; доказано, что препятствие видно на одном."
+  },
+  {
+   "line": 58,
+   "theorem": null,
+   "claim": "## Нужен только для поля; леса устранимы",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: ультрафильтр нужен также для порядка, переноса формул с «или» и «не» и тени всякого ограниченного процесса; что он ничего не меняет там, где тень есть, теоремой не стояло."
+  },
+  {
+   "line": 60,
+   "theorem": null,
+   "claim": "И вот ключевое: ультрафильтр нужен **только** чтобы сделать кольцо полем (тотальный порядок, полный",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 64,
+   "theorem": null,
+   "claim": "И этому есть формальный хребет — *консервативность*. Известная мета-теорема (Нельсон): нестандартный анализ консервативен над стандартной математикой (ZFC) — всякое *стандартное* утверждение, доказуемое",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: теорема Нельсона говорит о теории над ZFC, где аксиома выбора уже стоит; об устранении выбора из неё не следует. Над ZF — Хрбачек и Кац, 2021."
+  },
+  {
+   "line": 65,
+   "theorem": null,
+   "claim": "средствами $^{*}ℝ$, доказуемо и без них. Значит role-limit-леса (ультрафильтр) для реального содержания",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П14. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 70,
+   "theorem": null,
+   "claim": "именно этим сильнее одноразового $\\mathrm{LPO}$ (это фрагмент аксиомы выбора); даёт поле и полный",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: то же, что в Главе 3: снизу доказуемо WLPO, с принципом Маркова — LPO."
+  },
+  {
+   "line": 107,
+   "theorem": "undecided_premeasure_undetermined",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^2]: `undecided_premeasure_undetermined`: `undecided` $S$ влечёт ${\\sim}$`cofinite` $S$ и ${\\sim}$`finite` $S$; анке",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:115): Lemma undecided_premeasure_undetermined : forall S, undecided S -> ~ cofinite S /\\ ~ finite S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 107,
+   "theorem": "evens_premeasure_undetermined",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "determined`: `undecided` $S$ влечёт ${\\sim}$`cofinite` $S$ и ${\\sim}$`finite` $S$; анкер `evens_premeasure_undetermined`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:122): Lemma evens_premeasure_undetermined : ~ cofinite evens /\\ ~ finite evens. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 108,
+   "theorem": "uf_measure_prime",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:130): Lemma uf_measure_prime : forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 108,
+   "theorem": "uf_measure_resolves_undecided",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:139): Theorem uf_measure_resolves_undecided : forall m S, is_uf_measure m -> undecided S -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 108,
+   "theorem": "seed_measure_bridge",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:155): Theorem seed_measure_bridge : (forall S, undecided S -> ~ cofinite S /\\ ~ finite S) /\\ (~ cofinite evens /\\ ~ finite evens) /\\ (forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true) /\\ undecided evens. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 109,
+   "theorem": "germ_ring_not_field",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "[^4]: `germ_ring_not_field` (в `UltrafilterRoleLimit`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:144): Theorem germ_ring_not_field : exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 110,
+   "theorem": "ultrafilter_decision_required",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "[^5]: `ultrafilter_decision_required`: $E$ обратим mod Evens и нулевой mod Odds; свод `ultrafilter_role_limit_summary",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:180): Theorem ultrafilter_decision_required : (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 110,
+   "theorem": "ultrafilter_role_limit_summary",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "[^5]: `ultrafilter_decision_required`: $E$ обратим mod Evens и нулевой mod Odds; свод `ultrafilter_role_limit_summary`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:201): Theorem ultrafilter_role_limit_summary : (exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x) /\\ (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

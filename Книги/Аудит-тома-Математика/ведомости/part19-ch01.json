@@ -1,0 +1,120 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/01 Бесконечно малое как процесс.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 61,
+   "theorem": null,
+   "claim": "используется. Это и есть кольцо ростков $ℚ^{ℕ}/\\text{Фреше}$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: законы кольца в файлах не стояли: была только согласованность операций с отношением «равны с некоторой ступени»."
+  },
+  {
+   "line": 61,
+   "theorem": null,
+   "claim": "используется. Это и есть кольцо ростков $ℚ^{ℕ}/\\text{Фреше}$.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П4. 15.12.2026, первая вычитка: связь с числами Части IV (равенство процессов Коши — бесконечно малая разность) в файле GermInfinitesimal.v названа цитатой и теоремой не стояла; страница о ней не говорит."
+  },
+  {
+   "line": 83,
+   "theorem": null,
+   "claim": "отбросить бесконечно малую поправку — значит факторизовать по этому идеалу. Капстоун главы",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: теоремы об идеале не было; без слова «конечных» она неверна: ω·δ ∼ 1."
+  },
+  {
+   "line": 96,
+   "theorem": null,
+   "claim": "процесс, *бесконечно большое* — неограниченный, *бесконечно малое* — стремящийся к нулю",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: g_infinite — «с некоторой ступени выше всякой границы», а не «неограниченный»; процесс ω·E неограничен, не конечен и не бесконечно велик: три роли ростков не исчерпывают."
+  },
+  {
+   "line": 111,
+   "theorem": null,
+   "claim": "кольцо ростков — Element-ядро (разрешимо, 0 аксиом); поле $^{*}ℝ$ (тотальный порядок, полный",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П3. 15.12.2026, первая вычитка: «разрешимо» не доказано и неверно для всех ростков сразу: вопрос «нуль или отличен от нуля сколь угодно далеко» равносилен LPO_ω."
+  },
+  {
+   "line": 122,
+   "theorem": "delta_nonzero",
+   "file": "src/nonstandard/DerivativeViaInfinitesimal.v",
+   "claim": "[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\\delta\\not\\sim 0$ как росток), `delta_infinitesimal` (роль $\\infty$-малого: $\\forall\\varepsil",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DerivativeViaInfinitesimal.v:85): Lemma delta_nonzero : forall n, ~ delta n == 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "delta_infinitesimal",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\\delta\\not\\sim 0$ как росток), `delta_infinitesimal` (роль $\\infty$-малого: $\\forall\\varepsilon>0\\;\\exists N\\;\\forall n\\ge N\\;|\\delta_n|<\\vare",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:153): Lemma delta_infinitesimal : g_infinitesimal delta. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "omega_infinite",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^2]: `omega` $=n{+}1$, `omega_infinite` (роль $\\infty$-большого), `omega_delta_one` ($\\omega\\cdot\\delta\\sim 1$ как ростки). Машинно пр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:167): Lemma omega_infinite : g_infinite omega. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "omega_delta_one",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^2]: `omega` $=n{+}1$, `omega_infinite` (роль $\\infty$-большого), `omega_delta_one` ($\\omega\\cdot\\delta\\sim 1$ как ростки). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:178): Lemma omega_delta_one : geq (gmul omega delta) (gconst 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "zero_divisors_exist",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^3]: `even_ind`, `odd_ind`, `zero_divisors_exist`: $E\\not\\sim 0$, $O\\not\\sim 0$, но $E\\cdot O\\sim 0$. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:191): Lemma zero_divisors_exist : (~ geq even_ind (gconst 0)) /\\ (~ geq odd_ind (gconst 0)) /\\ geq (gmul even_ind odd_ind) (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "infinitesimal_add",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^4]: `infinitesimal_add` (замкнутость по сложению) и `finite_times_infinitesimal` (конечное $\\times \\infty$-малое $=",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:213): Lemma infinitesimal_add : forall x y, g_infinitesimal x -> g_infinitesimal y -> g_infinitesimal (gadd x y). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "finite_times_infinitesimal",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^4]: `infinitesimal_add` (замкнутость по сложению) и `finite_times_infinitesimal` (конечное $\\times \\infty$-малое $=\\infty$-малое), при определениях `g_finite`/`g_i",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:229): Lemma finite_times_infinitesimal : forall x y, g_finite x -> g_infinitesimal y -> g_infinitesimal (gmul x y). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "germ_ring_infinitesimal_summary",
+   "file": "src/nonstandard/GermInfinitesimal.v",
+   "claim": "[^5]: `germ_ring_infinitesimal_summary` (в `GermInfinitesimal`): свод Element-ядра. Машинно проверено, 19 Qed, 0 акси",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GermInfinitesimal.v:258): Theorem germ_ring_infinitesimal_summary : g_infinitesimal delta /\\ (~ geq delta (gconst 0)) /\\ g_infinite omega /\\ geq (gmul omega delta) (gconst 1) /\\ ((~ geq even_ind (gconst 0)) /\\ (~ geq odd_ind (gconst 0)) /\\ geq (gmul even_ind odd_ind) (gconst 0)). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

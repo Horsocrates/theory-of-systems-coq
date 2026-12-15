@@ -1,0 +1,215 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/03 Кольцо, а не поле один зазор — три формы.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 46,
+   "theorem": null,
+   "claim": "- **сложение** — осциллятор без тени: $\\osc S=\\ind S-\\ind\\neg S$ не имеет постоянной тени (это в точности $\\mathrm{alt}$ Главы 2);",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: undecided_no_shadow говорит, что осциллятор ни с какой ступени не постоянен; что у него нет предела, для общего S не стояло."
+  },
+  {
+   "line": 50,
+   "theorem": null,
+   "claim": "какое из $S,\\neg S$ «велико». Это подлинная унификация (один корень $\\to$ три формы), а не новая теорема",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: доказано в одну сторону; обратной — от делителей нуля к неразрешённому множеству — не было."
+  },
+  {
+   "line": 62,
+   "theorem": null,
+   "claim": "сторона границы потому *градуирована*: Element (решены обе оси) $\\sqsubset$ LPO-рунг (членство",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: для чётных ответ доказан и ничего не стоит: рунга LPO у самого множества нет. Цену LPO_ω имеет вопрос обо всех множествах сразу. Порядок «величина ⊏ членство» не доказан: это две разные оси."
+  },
+  {
+   "line": 63,
+   "theorem": null,
+   "claim": "разрешимо, величина — нет: $E$) $\\sqsubset$ Тьюринг-рунг (неразрешимо членство: halting).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 66,
+   "theorem": null,
+   "claim": "требует внешнего решения. И это решение сильнее одноразового: $\\mathrm{LPO}$ решает *одну* предельную",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: что ультрафильтр стоит выше одноразовых решений, не доказано; оценки его цены в хранилище не было."
+  },
+  {
+   "line": 68,
+   "theorem": null,
+   "claim": "выбора (фрагмент аксиомы выбора), стоящий выше одноразовых $\\mathrm{LPO}/\\mathrm{WLPO}/\\mathrm{LLPO}$-решений.*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 83,
+   "theorem": null,
+   "claim": "неразрешённого ($\\mathrm{LPO}$-ось), членство — роль разрешимого (Тьюринг-ось, ниже границы).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 98,
+   "theorem": null,
+   "claim": "угодно далеко, разрешаемые лишь глобальным фрагментом выбора (выше одноразовых $\\mathrm{LPO}$-решений).",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П11. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 106,
+   "theorem": "germ_ring_not_field",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "[^1]: `germ_ring_not_field` (в `UltrafilterRoleLimit`): $\\exists$ ненулевой необратимый ($E$); опоры `even_ind_not_ze",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:144): Theorem germ_ring_not_field : exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 106,
+   "theorem": "even_ind_not_zero",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "ring_not_field` (в `UltrafilterRoleLimit`): $\\exists$ ненулевой необратимый ($E$); опоры `even_ind_not_zero`, `even_ind_not_invertible`. Доказано для канонических индикаторов $E/O$ (что НИКАКОЙ выбор-",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:116): Lemma even_ind_not_zero : ~ geq even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 106,
+   "theorem": "even_ind_not_invertible",
+   "file": "src/nonstandard/UltrafilterRoleLimit.v",
+   "claim": "ltrafilterRoleLimit`): $\\exists$ ненулевой необратимый ($E$); опоры `even_ind_not_zero`, `even_ind_not_invertible`. Доказано для канонических индикаторов $E/O$ (что НИКАКОЙ выбор-свободный фактор не п",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:130): Lemma even_ind_not_invertible : ~ g_invertible even_ind. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 106,
+   "theorem": null,
+   "claim": "[^1]: `germ_ring_not_field` (в `UltrafilterRoleLimit`): $\\exists$ ненулевой необратимый ($E$); опоры `even_ind_not_zero`, `even_ind_not_invertible`. Доказано для канонических индикаторов $E/O$ (что НИКАКОЙ выбор-свободный фактор не поле — честная экстраполяция). Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П12. 15.12.2026, первая вычитка: «никакой выбор-свободный фактор не поле» неверно: равенство на одной данной ступени даёт само ℚ, выбора там нет."
+  },
+  {
+   "line": 107,
+   "theorem": "unit_iff_eventually_nonzero",
+   "file": "src/nonstandard/UnitZeroDivisorBoundary.v",
+   "claim": "[^2]: `unit_iff_eventually_nonzero` и `zero_divisor_iff_cofinal_z` (в `UnitZeroDivisorBoundary`); конструктивно (явны",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:100): Lemma unit_iff_eventually_nonzero : forall x, g_unit x <-> eventually_nonzero x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 107,
+   "theorem": "zero_divisor_iff_cofinal_z",
+   "file": "src/nonstandard/UnitZeroDivisorBoundary.v",
+   "claim": "[^2]: `unit_iff_eventually_nonzero` и `zero_divisor_iff_cofinal_z` (в `UnitZeroDivisorBoundary`); конструктивно (явный $1/x$, позитивный кофинал, `Qm",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:138): Lemma zero_divisor_iff_cofinal_z : forall x, g_zero_divisor x <-> cofinal_z x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 108,
+   "theorem": "delta_is_unit",
+   "file": "src/nonstandard/UnitZeroDivisorBoundary.v",
+   "claim": "[^3]: `delta_is_unit`, `even_ind_is_zero_divisor` (в `UnitZeroDivisorBoundary`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:155): Lemma delta_is_unit : g_unit delta. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 108,
+   "theorem": "even_ind_is_zero_divisor",
+   "file": "src/nonstandard/UnitZeroDivisorBoundary.v",
+   "claim": "[^3]: `delta_is_unit`, `even_ind_is_zero_divisor` (в `UnitZeroDivisorBoundary`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:174): Lemma even_ind_is_zero_divisor : g_zero_divisor even_ind. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 109,
+   "theorem": "undecided_zero_divisor",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "[^4]: `undecided` ($S$ и $\\neg S$ кофинальны, позитивно), и `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; свод `nonstandard_synthesis` (в `Nonstan",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:120): Theorem undecided_zero_divisor : forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0) /\\ ~ geq (ind (fun n => negb (S n))) (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 109,
+   "theorem": "undecided_no_shadow",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "[^4]: `undecided` ($S$ и $\\neg S$ кофинальны, позитивно), и `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; свод `nonstandard_synthesis` (в `NonstandardOverProcessesSynthesis",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:140): Theorem undecided_no_shadow : forall S, undecided S -> ~ exists L, geq (osc S) (gconst L). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 109,
+   "theorem": "undecided_non_unit",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "S$ и $\\neg S$ кофинальны, позитивно), и `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; свод `nonstandard_synthesis` (в `NonstandardOverProcessesSynthesis`). Машинно проверено,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:158): Theorem undecided_non_unit : forall S, undecided S -> ~ g_invertible (ind S). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 109,
+   "theorem": "nonstandard_synthesis",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "озитивно), и `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; свод `nonstandard_synthesis` (в `NonstandardOverProcessesSynthesis`). Машинно проверено, 10 Qed, 0 аксиом — и БЕЗ `c",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:182): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 110,
+   "theorem": "bool_pred_decidable",
+   "file": "src/nonstandard/UndecidedHierarchy.v",
+   "claim": "[^5]: `bool_pred_decidable` (в `UndecidedHierarchy`): всякое множество, заданное предикатом $ℕ\\to\\mathrm{bool}$, разр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UndecidedHierarchy.v:68): Lemma bool_pred_decidable : forall (S : nat -> bool), decidable_pred (fun n => S n = true). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 111,
+   "theorem": "undecided_evens",
+   "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
+   "claim": "[^6]: `undecided_evens`, `singleton_finite`, свод `undecided_hierarchy` (в `UndecidedHierarchy`). Машинно проверено,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:96): Lemma undecided_evens : undecided evens. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 111,
+   "theorem": "singleton_finite",
+   "file": "src/nonstandard/UndecidedHierarchy.v",
+   "claim": "[^6]: `undecided_evens`, `singleton_finite`, свод `undecided_hierarchy` (в `UndecidedHierarchy`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UndecidedHierarchy.v:98): Lemma singleton_finite : finite singleton. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 111,
+   "theorem": "undecided_hierarchy",
+   "file": "src/nonstandard/UndecidedHierarchy.v",
+   "claim": "[^6]: `undecided_evens`, `singleton_finite`, свод `undecided_hierarchy` (в `UndecidedHierarchy`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UndecidedHierarchy.v:115): Theorem undecided_hierarchy : undecided evens /\\ finite singleton. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

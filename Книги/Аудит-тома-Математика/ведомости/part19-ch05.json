@@ -1,0 +1,249 @@
+{
+ "batch": "audit-part-19",
+ "chapter": "19 Нестандартный анализ над процессами/05 Граница — это обратимость; одно семя negb.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 11,
+   "theorem": null,
+   "claim": "*Флагман: граница финитизации **есть обратимость**. Element-сторона — единицы кольца (в конце",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: «обратим» и «равен конечному данному» — независимые вопросы: 1, 0, δ и индикатор чётных дают все четыре случая. Сходятся они на индикаторах."
+  },
+  {
+   "line": 23,
+   "theorem": null,
+   "claim": "нули встречаются сколь угодно далеко. Значит граница финитизации — это вопрос *обратимости*:",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 24,
+   "theorem": null,
+   "claim": "Element-сторона — единицы, role-limit-сторона — их отсутствие.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 26,
+   "theorem": null,
+   "claim": "Сделаем полюса зримыми на ростках. Бесконечно малое $\\delta$ (ступень с номером $n$ есть $1/n$) ненулево на",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П17. 15.12.2026, первая вычитка: в файле δ_n = 1/(n+1) и обратный n+1; при n = 0 запись страницы 1/n не имеет смысла."
+  },
+  {
+   "line": 27,
+   "theorem": null,
+   "claim": "*каждой* ступени — значит *единица*: обратное есть процесс $n\\mapsto n$[^1]. Бесконечно малое — не «почти ноль», от которого нечего отнять: это полноправный обратимый",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П17. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 32,
+   "theorem": null,
+   "claim": "полюсе элемент, — значит решить, конечно ли его нуль-множество; а это в общем случае — задача об остановке.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П16. 15.12.2026, первая вычитка: цена вопроса для всех ростков — LPO_ω, на рунг выше задачи об остановке."
+  },
+  {
+   "line": 41,
+   "theorem": null,
+   "claim": "*В этом атласе граница финитизации не «между числами», а **между обратимым и необратимым** — и",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П15. 15.12.2026, первая вычитка: то же; обратимость относительна кольцу: среди конечных ростков δ необратима."
+  },
+  {
+   "line": 50,
+   "theorem": null,
+   "claim": "Через комплементный раскол $S/\\neg S$ это единственное семя машинно порождает четыре role-limit-явления:",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П18. 15.12.2026, первая вычитка: «порождает» доказано как «следует из»; что без анти-неподвижности запреты неверны, в файлах не стояло."
+  },
+  {
+   "line": 60,
+   "theorem": null,
+   "claim": "*разные* объекты. Доказано иное и точное: одна карта $\\negbb$ (комплемент-флип) *порождает* все",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П18. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 72,
+   "theorem": "russell_paradox_blocked",
+   "file": "src/TheoryOfSystems_Core_ERR.v",
+   "claim": "`russell_paradox_blocked` — цитата, ядро не правим). В этом смысле **семя",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TheoryOfSystems_Core_ERR.v:248): Theorem russell_paradox_blocked : ~ exists (C : Criterion L2), crit_domain L2 C = System L2 /\\ crit_level_witness L2 C = L2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 83,
+   "theorem": null,
+   "claim": "*Вердикт-карта замыкает картину: среди этих четырёх явлений на Element-полюсе обратимости — только",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П17. 15.12.2026, первая вычитка: таблица pole_of записана рукой; only_unit_is_element читает её ячейки."
+  },
+  {
+   "line": 118,
+   "theorem": "delta_is_unit",
+   "file": "src/nonstandard/UnitZeroDivisorBoundary.v",
+   "claim": "[^1]: `delta_is_unit` (в `UnitZeroDivisorBoundary`): $\\delta$ всюду ненулева, обратное — $n\\mapsto n$. Машинно провер",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:155): Lemma delta_is_unit : g_unit delta. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 118,
+   "theorem": null,
+   "claim": "[^1]: `delta_is_unit` (в `UnitZeroDivisorBoundary`): $\\delta$ всюду ненулева, обратное — $n\\mapsto n$. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П17. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 119,
+   "theorem": "even_ind_is_zero_divisor",
+   "file": "src/nonstandard/UnitZeroDivisorBoundary.v",
+   "claim": "[^2]: `even_ind_is_zero_divisor`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitZeroDivisorBoundary.v:174): Lemma even_ind_is_zero_divisor : g_zero_divisor even_ind. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "det_pm1_iff_invertible",
+   "file": "src/nonstandard/BoundaryIsInvertibility.v",
+   "claim": "[^3]: `det_pm1_iff_invertible` (в `BoundaryIsInvertibility`): $\\det$ мультипликативна, обратный — $\\mathrm{adj}$ при",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (BoundaryIsInvertibility.v:124): Lemma det_pm1_iff_invertible : forall M, invertible2 M <-> det2 M = 1 \\/ det2 M = -1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "two_atlases_one_invertibility",
+   "file": "src/nonstandard/BoundaryIsInvertibility.v",
+   "claim": "[^4]: `two_atlases_one_invertibility` (свод, 13 Qed): Element $=$ единицы на обеих аренах (матрицы $\\det\\pm1$ $\\oplus",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (BoundaryIsInvertibility.v:172): Theorem two_atlases_one_invertibility : (forall M, invertible2 M <-> (det2 M = 1 \\/ det2 M = -1)%Z) /\\ invertible2 fib_gen /\\ ~ invertible2 scale2 /\\ (forall q, ~ q == 0 -> g_unit (gconst q)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
+   "theorem": "negb_no_fixpoint",
+   "file": "src/nonstandard/FinitizationBoundaryGeneratingStructure.v",
+   "claim": "[^5]: `negb_no_fixpoint`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationBoundaryGeneratingStructure.v:57): Lemma negb_no_fixpoint : forall b : bool, negb b <> b. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 123,
+   "theorem": "undecided_premeasure_undetermined",
+   "file": "src/nonstandard/SeedMeasureBridge.v",
+   "claim": "неразрешённое — ровно то, чему двузначная пред-мера Фреше не присваивает ни $0$, ни $1$ (`undecided_premeasure_undetermined`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:115): Lemma undecided_premeasure_undetermined : forall S, undecided S -> ~ cofinite S /\\ ~ finite S. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "seed_diagonal_bridge",
+   "file": "src/nonstandard/SeedDiagonalBridge.v",
+   "claim": "[^7]: `seed_diagonal_bridge` (в `SeedDiagonalBridge`, 7 Qed): $\\negbb b\\neq b$ влечёт Кантор (`cantor_no_surjection`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedDiagonalBridge.v:126): Theorem seed_diagonal_bridge : (forall b, negb b <> b) /\\ (forall (e : nat -> (nat -> bool)), exists d, forall n, d <> e n) /\\ (forall m S, is_uf_measure m -> m S <> m (fun n => negb (S n))) /\\ (forall S, geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0)) /\\ (forall b, negb (negb b) = b). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "cantor_no_surjection",
+   "file": "src/nonstandard/SeedDiagonalBridge.v",
+   "claim": "`seed_diagonal_bridge` (в `SeedDiagonalBridge`, 7 Qed): $\\negbb b\\neq b$ влечёт Кантор (`cantor_no_surjection`), прайм (`uf_complement_distinct`) и делитель (`complement_product_zero`). Машинно прове",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedDiagonalBridge.v:67): Lemma cantor_no_surjection : forall (e : nat -> (nat -> bool)), exists d, forall n, d <> e n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "uf_complement_distinct",
+   "file": "src/nonstandard/SeedDiagonalBridge.v",
+   "claim": "DiagonalBridge`, 7 Qed): $\\negbb b\\neq b$ влечёт Кантор (`cantor_no_surjection`), прайм (`uf_complement_distinct`) и делитель (`complement_product_zero`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedDiagonalBridge.v:88): Lemma uf_complement_distinct : forall m S, is_uf_measure m -> m S <> m (fun n => negb (S n)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 124,
+   "theorem": "complement_product_zero",
+   "file": "src/nonstandard/SeedDiagonalBridge.v",
+   "claim": "b$ влечёт Кантор (`cantor_no_surjection`), прайм (`uf_complement_distinct`) и делитель (`complement_product_zero`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeedDiagonalBridge.v:108): Lemma complement_product_zero : forall S, geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 125,
+   "theorem": "lawvere",
+   "file": "src/nonstandard/FinitizationBoundaryGeneratingStructure.v",
+   "claim": "[^8]: `lawvere` (в `RoleLimitIsP1Shadow`): диагональ $h=\\lambda y. f(g y y)$ реализуется некоторым $x$. Машинно прове",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationBoundaryGeneratingStructure.v:119): Lemma lawvere : forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "cantor_uncountable",
+   "file": "src/nonstandard/RoleLimitIsP1Shadow.v",
+   "claim": "[^9]: `cantor_uncountable` и `russell_no_comprehension`; свод `rolelimit_is_p1_shadow` (6 Qed). Машинно проверено, 0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:90): Corollary cantor_uncountable : forall g : nat -> (nat -> bool), ~ point_surjective g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "russell_no_comprehension",
+   "file": "src/nonstandard/RoleLimitIsP1Shadow.v",
+   "claim": "[^9]: `cantor_uncountable` и `russell_no_comprehension`; свод `rolelimit_is_p1_shadow` (6 Qed). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:96): Corollary russell_no_comprehension : forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "rolelimit_is_p1_shadow",
+   "file": "src/nonstandard/RoleLimitIsP1Shadow.v",
+   "claim": "[^9]: `cantor_uncountable` и `russell_no_comprehension`; свод `rolelimit_is_p1_shadow` (6 Qed). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:112): Theorem rolelimit_is_p1_shadow : (forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b) /\\ (forall b : bool, negb b <> b) /\\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "only_unit_is_element",
+   "file": "src/nonstandard/FinitizationBoundaryGeneratingStructure.v",
+   "claim": "[^10]: `only_unit_is_element` и свод `finitization_boundary_generating_structure` (в `FinitizationBoundaryGeneratingSt",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationBoundaryGeneratingStructure.v:149): Lemma only_unit_is_element : forall p, pole_of p = ElementPole <-> p = UnitPhen. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 127,
+   "theorem": "finitization_boundary_generating_structure",
+   "file": "src/nonstandard/FinitizationBoundaryGeneratingStructure.v",
+   "claim": "[^10]: `only_unit_is_element` и свод `finitization_boundary_generating_structure` (в `FinitizationBoundaryGeneratingStructure`): единая картина A1/A",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationBoundaryGeneratingStructure.v:169): Theorem finitization_boundary_generating_structure : (forall b : bool, negb b <> b) /\\ g_unit (gconst 1) /\\ g_zero_divisor even_ind /\\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem) /\\ (forall p, pole_of p = ElementPole По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

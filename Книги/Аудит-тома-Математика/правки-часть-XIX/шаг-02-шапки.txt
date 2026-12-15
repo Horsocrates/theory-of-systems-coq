@@ -1,0 +1,133 @@
+@@FILE src/nonstandard/GermInfinitesimal.v
+@@OLD
+   Нестандартный анализ строит гипердействительные `*ℝ = ℚ^ℕ / U` через неглавный ультрафильтр U
+@@NEW
+   Нестандартный анализ строит гипердействительные `*ℝ = ℝ^ℕ / U` (здесь, над ℚ: `ℚ^ℕ / U`) через неглавный ультрафильтр U
+@@END
+@@OLD
+     Roles:   роль δ в кольце — ненулевой, но НЕобратимый; роль «< всякого стандартного ε».
+@@NEW
+     Roles:   роль δ в кольце — ненулевой и обратимый (omega_delta_one); роль «< всякого стандартного ε».
+@@END
+@@OLD
+   STATUS: 19 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  Законы кольца и идеал конечных ростков — GermRing.v (germs_are_a_ring,
+   infinitesimals_are_an_ideal_of_the_finite_germs).  Три роли всех ростков не исчерпывают
+   (the_three_roles_do_not_exhaust_the_germs): g_infinite — «с некоторой ступени выше всякой границы», а не
+   «неограниченный».  Цена вопроса «нуль или отличен от нуля сколь угодно далеко» для всех ростков — LPO_omega
+   (zero_or_not_is_LPO_omega, GermDichotomy.v); так надо читать слова «LPO-зазор» выше.
+
+   STATUS: 19 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/StandardPart.v
+@@OLD
+   STATUS: 12 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  converges и has_shadow говорят о РАЦИОНАЛЬНОЙ тени.  У процесса Коши без
+   рационального значения (корень из двух) has_shadow ложно, а тень — сам процесс как число Части IV:
+   three_cases_of_the_shadow, GermRing.v.
+
+   STATUS: 12 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/DerivativeViaInfinitesimal.v
+@@OLD
+   STATUS: 15 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  Одно приращение δ производной не определяет: у модуля в нуле вдоль δ тень 1,
+   вдоль −δ — тень −1.  Производная — одна тень вдоль всякого ненулевого бесконечно малого приращения; для всех
+   многочленов это доказано в DerivativeEveryInfinitesimal.v.
+
+   STATUS: 15 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/HyperfiniteSum.v
+@@OLD
+   STATUS: 16 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  Интеграл всякого многочлена по всякому отрезку — IntegralPowerShadow.v
+   (integral_of_a_polynomial, integral_of_a_power); сходимость сумм для всякой равномерно непрерывной функции —
+   process/ProcessRiemannComplete.v (ucont_riemann_integrable).
+
+   STATUS: 16 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/NonstandardOverProcessesSynthesis.v
+@@OLD
+   STATUS: 10 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  undecided_no_shadow говорит: осциллятор ни с какой ступени не постоянен; что у
+   него нет никакого предела — the_oscillator_has_no_shadow (GermDichotomy.v).  Обратная дорога, от делителей
+   нуля к неразрешённому множеству, — undecided_iff_two_zero_divisors (там же).
+
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/UnitZeroDivisorBoundary.v
+@@OLD
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  Цена вопроса «единица или делитель нуля» для всех ростков — ровно LPO_omega
+   (unit_or_zero_divisor_is_LPO_omega, GermDichotomy.v), то есть на рунг выше задачи об остановке; так надо
+   читать «LPO/halting» выше.  «Обратим» и «равен рациональному числу» — два разных вопроса
+   (invertible_and_finitely_given_are_two_questions, GermRing.v).
+
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/UltrafilterRoleLimit.v
+@@OLD
+   STATUS: 8 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  Цена свободного ультрафильтра снизу — WLPO, с принципом Маркова LPO
+   (a_free_measure_gives_WLPO, UltrafilterMeasure.v); «строго выше лестницы» здесь не доказано.  Поле, порядок и
+   перенос бескванторных формул по ультрафильтру — GermFieldByMeasure.v.
+
+   STATUS: 8 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/UndecidedHierarchy.v
+@@OLD
+   STATUS: 6 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  Для самих чётных ответ доказан и ничего не стоит; цену LPO_omega имеет вопрос о
+   всех множествах сразу (three_answers_are_LPO_omega, given_sets_have_free_answers; GermDichotomy.v).  Величина
+   и членство — две разные оси; порядок «⊏» между ними здесь не доказан.
+
+   STATUS: 6 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/SeedMeasureBridge.v
+@@OLD
+   STATUS: 10 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  is_uf_measure требует целого, дополнения и монотонности; это меньше ультрафильтра:
+   голосование трёх ступеней удовлетворяет ему и не замкнуто по пересечению (UltrafilterMeasure.v).  Полное
+   определение и равносильность «ультрафильтр — двузначная мера» — там же.  Role-limit не двузначная мера, а
+   двузначная и свободная: главные меры даны (two_valued_measures_are_given).
+
+   STATUS: 10 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/SeedDiagonalBridge.v
+@@OLD
+   STATUS: 7 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  Одно условие для всех граней, в обе стороны, — one_seed (OneSeedFourFaces.v).
+
+   STATUS: 6 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/FinitizationBoundaryGeneratingStructure.v
+@@OLD
+   STATUS: 12 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  pole_of — таблица, записанная рукой; only_unit_is_element читает её ячейки.
+   Граница финитизации и обратимость — разные вопросы, на индикаторах они сходятся
+   (three_readings_of_a_decided_set, GermDichotomy.v); «одно семя» как теорема — one_seed (OneSeedFourFaces.v).
+
+   STATUS: 11 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/nonstandard/IllusoryConstructions.v
+@@OLD
+   STATUS: 8 Qed, 0 Admitted, 0 axioms
+@@NEW
+   ДОПОЛНЕНИЕ (декабрь 2026).  verdict, needs_AC, has_element_witness, is_conservative_scaffold — таблицы,
+   записанные рукой; доказана их согласованность.  Удвоение без выбора (слова в двух буквах; орбита точки (0,1,0)
+   под двумя рациональными поворотами сферы) и мера, равная нулю на всяком удвоенном множестве, —
+   ParadoxicalDoubling.v.  Выбор нужен лишь для переноса на всю сферу и шар.
+
+   STATUS: 7 Qed, 0 Admitted, 0 axioms
+@@END
