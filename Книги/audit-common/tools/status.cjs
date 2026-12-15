@@ -13,6 +13,11 @@ const js = (p) => JSON.parse(rd(p)); const ls = (p) => (ex(p) ? fs.readdirSync(p
 const git = (...a) => { try { return cp.execFileSync('git', ['-c', 'core.quotepath=false', ...a], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return ''; } };
 const lines = (s) => s.split(/\r?\n/).filter((l) => l.trim());
 const warn = [];
+// запись, устойчивая к занятому файлу (OneDrive, открытый просмотр, другой чат): десять попыток, затем предупреждение вместо падения
+const notSaved = [];
+const save = (p, text) => { try { if (ex(p) && fs.readFileSync(p, 'utf8') === text) return; } catch (e) { /* прочитать не дали — пишем */ }
+  for (let i = 0; i < 10; i++) { try { fs.writeFileSync(p, text); return; } catch (e) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300); } }
+  notSaved.push(p.split('/').pop()); };
 
 // ---------- направления и файлы
 const def = js(HERE + '/направления.json'); const dirs = def.directions;
@@ -69,10 +74,10 @@ out.totals = { files: proj.length, read: F.reduce((a, d) => a + d.metrics.read, 
 if (CHECK) { console.log(warn.length ? warn.join(NL) : 'замечаний нет'); process.exit(warn.length ? 1 : 0); }
 // ---------- запись
 for (const d of ['данные', 'запуск']) fs.mkdirSync(HERE + '/' + d, { recursive: true });
-fs.writeFileSync(HERE + '/данные/status.json', JSON.stringify(out, null, 1) + NL);
+save(HERE + '/данные/status.json', JSON.stringify(out, null, 1) + NL);
 const qn = new Map(); { const T = lines(rd(REPO + '/Книги/audit-codex/queue.tsv')).map((l) => l.split(TAB)); for (const r of T.slice(1)) qn.set(r[2], +r[0]); }
 const ord = (f) => qn.get(f) || 99999; const sorted = [...dirOf].sort((a, b) => a[1].localeCompare(b[1], 'en', { numeric: true }) || ord(a[0]) - ord(b[0]) || a[0].localeCompare(b[0]));
-fs.writeFileSync(HERE + '/данные/files-by-direction.tsv', ['направление', '№ аудита', 'файл', 'уровень', 'прочитан целиком', 'карточка', 'Qed в исходнике'].join(TAB) + NL + sorted.map(([f, id]) => { const c = card(f); return [id, qn.get(f) || '', f, (reg.get(f) || { level: 2 }).level, readDone.has(f) ? 'да' : '', c.s + (c.by ? ': ' + c.by : ''), qedOf(f)].join(TAB); }).join(NL) + NL);
+save(HERE + '/данные/files-by-direction.tsv', ['направление', '№ аудита', 'файл', 'уровень', 'прочитан целиком', 'карточка', 'Qed в исходнике'].join(TAB) + NL + sorted.map(([f, id]) => { const c = card(f); return [id, qn.get(f) || '', f, (reg.get(f) || { level: 2 }).level, readDone.has(f) ? 'да' : '', c.s + (c.by ? ': ' + c.by : ''), qedOf(f)].join(TAB); }).join(NL) + NL);
 const M = []; const bar = (n) => '█'.repeat(Math.round(n / 10)) + '░'.repeat(10 - Math.round(n / 10));
 M.push('# Статус аудита', '', 'Собрано скриптом ' + out.generated.slice(0, 16).replace('T', ' ') + ' UTC. Руками не правится. План — [00 Общий план аудита](<00 Общий план аудита.md>), правила связи — [01 Протокол связи](<01 Протокол связи.md>).', '', '**Итог.** Файлов в сборке ' + out.totals.files + ', прочитано целиком ' + out.totals.read + ', сверено частично ' + out.totals.partly + '; карточек принято ' + out.totals.cards_accepted + '; вопросов к автору открыто ' + out.totals.questions_open + '; сдач ждёт приёмки ' + out.totals.packages_waiting + '; коммитов впереди `main` — ' + out.git.ahead_of_main + '.', '', '## Направления', '', '| | направление | состояние | первичный → приёмка | мера | сейчас | ждёт |', '|---|---|---|---|---|---|---|');
 for (const d of out.directions) { const m = d.metrics; const me = d.kind === 'код' ? bar(m.percent) + ' ' + m.read + ' из ' + m.files + ' прочитано целиком' + (m.partly ? ', ещё ' + m.partly + ' сверено частично' : '') + '; карточек ' + m.cards.принята : d.kind === 'том' ? 'глав ' + m.chapters + '; записей ' + m.records + ', не закрыто ' + m.open : d.id === 'B1' ? 'счёт расходится у ' + m.qed_mismatch + ', пуст у ' + m.qed_empty : (m.percent != null ? bar(m.percent) : '—'); M.push('| **' + d.id + '** | [' + d.title + '](запуск/' + d.id + '.md) | ' + d.state + ' | ' + d.primary + ' → ' + d.acceptor + ' | ' + me + ' | ' + (d.now || '—') + ' | ' + (d.waiting || '—') + ' |'); }
@@ -81,7 +86,7 @@ M.push('', '## Сдачи', ''); if (!packs.length) M.push('Пока нет.'); 
 M.push('', '## Другие линии', '', '| линия | состояние | где журнал |', '|---|---|---|'); for (const l of out.lines) M.push('| ' + l.title + ' | ' + l.state + (l.now ? ' — ' + l.now : '') + ' | ' + l.journal + ' |');
 M.push('', '## Незакоммиченное в общей папке', '', '| чьё | изменено | новых |', '|---|---:|---:|'); for (const w of Object.keys(byOwner).sort()) M.push('| ' + w + ' | ' + byOwner[w].modified + ' | ' + byOwner[w].untracked + ' |');
 if (warn.length) M.push('', '## Замечания скрипта', '', ...warn.map((w) => '- ' + w)); M.push('');
-fs.writeFileSync(HERE + '/Статус.md', M.join(NL));
+save(HERE + '/Статус.md', M.join(NL));
 // ---------- поручения для запуска чатов
 for (const d of out.directions) { const D = dirs.find((x) => x.id === d.id); const st = ex(HERE + '/состояние/' + d.id + '.json') ? js(HERE + '/состояние/' + d.id + '.json') : {}; const T = [];
   T.push('# ' + d.id + '. ' + d.title + ' — поручение для чата', '', 'Скопируйте текст ниже в новый чат. Собрано скриптом; руками не правится.', '', '---', '', 'Ты ведёшь направление **' + d.id + ' «' + d.title + '»** общего аудита проекта «Теория Систем». Первичный аудит — ' + d.primary + '; принимает и отправляет в `main` — ' + d.acceptor + '.', '', 'Репозиторий: `C:/Users/abary/OneDrive/Desktop/theory-of-systems-coq`. Сначала прочитай: `Книги/audit-common/00 Общий план аудита.md`, `Книги/audit-common/01 Протокол связи.md`, `Книги/audit-common/состояние/' + d.id + '.json` и письма в `Книги/audit-common/почта/`, где в поле «кому» стоит ' + d.id + ' или «все».', '', '**Предмет.** ' + D.about, '');
@@ -89,5 +94,6 @@ for (const d of out.directions) { const D = dirs.find((x) => x.id === d.id); con
   if (d.kind === 'том') T.push('**Объём.** Глав ' + d.metrics.chapters + '; записей ведомости ' + d.metrics.records + ', не закрыто ' + d.metrics.open + '.', '');
   T.push('**Что сдать.** ' + D.deliver, ''); if (st.next) T.push('**Начать с:** ' + st.next, ''); if ((st.notes || []).length) T.push('**Что знать:**', '', ...st.notes.map((x) => '- ' + x), '');
   T.push('**Правила коротко.** Пиши только в `состояние/' + d.id + '.json`, в свою папку `сдачи/' + d.id + '-…/`' + (d.kind === 'код' ? ' и в карточки своих файлов `site/math/cards/…` (статус draft)' : d.id === 'C1' ? ' и в папку программы `cabinet/`' : '') + '. Файлы `.v`, страницы, `docs/database`, `_CoqProject`, свод и журналы не меняй: правки сдавай текстом «было — стало», вносит принимающий. Не коммить. Вопросы автору нумеруй `' + d.id + '-1`, `' + d.id + '-2`… с вариантами, советом и готовым текстом. Слово автора записывай дословно с датой.', '');
-  fs.writeFileSync(HERE + '/запуск/' + d.id + '.md', T.join(NL)); }
+  save(HERE + '/запуск/' + d.id + '.md', T.join(NL)); }
 console.log('направлений ' + out.directions.length + ', файлов ' + proj.length + ' (' + code.map((d) => d.id + ' ' + [...dirOf.values()].filter((x) => x === d.id).length).join(', ') + '); вопросов ' + out.questions.length + '; замечаний ' + warn.length); for (const w of warn) console.log('  ! ' + w);
+if (notSaved.length) { console.log('  ! файл занят, не записано: ' + notSaved.join(', ') + ' — запустите ещё раз'); process.exitCode = 2; }

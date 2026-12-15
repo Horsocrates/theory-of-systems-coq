@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-15T08:37:16.525Z",
+ "generated": "2026-12-15T08:43:02.080Z",
  "directions": [
   {
    "id": "F1",
@@ -716,11 +716,11 @@
    "id": "O-math",
    "title": "Сайт: «Математика» и база /db/",
    "journal": "`site/math/README.md`",
-   "state": "нет данных",
-   "now": "",
-   "next": "",
-   "waiting": "",
-   "updated": "",
+   "state": "ждёт автора",
+   "now": "15.12: страницы /math/ и база /db/ пересобраны по main f7717ee (шаг 54, Часть XIV); проверка ссылок без ошибок; копия хранилища совпадает с DEV, кроме главы II.5 (правка линии Codex)",
+   "next": "после каждой правки аудита или Codex в главах тома и в базе — пересборка тем /math/ и базы /db/, перенос в копию хранилища",
+   "waiting": "слово автора о коммите 143 файлов (страницы /math/, taxonomy.yaml, инструменты, витрина; вопрос 40 — «Не сейчас»); перенос главы II.5 в DEV (автор и Codex)",
+   "updated": "2026-12-15",
    "percent": null
   },
   {
@@ -818,11 +818,16 @@
  },
  "git": {
   "branch": "log2-process-and-catalog",
-  "head": "20b78a7e",
-  "main": "e4c416f9",
-  "ahead_of_main": 5,
+  "head": "23d3fbce",
+  "main": "f7717eea",
+  "ahead_of_main": 0,
   "not_pushed": 0,
   "last_commits": [
+   {
+    "hash": "23d3fbce",
+    "date": "2026-12-15",
+    "subject": "audit-common: one plan of the audit for all chats -- directions with computed status, rules of exchange, the task for the author's cabinet (author's word of 2026-12-15)"
+   },
    {
     "hash": "20b78a7e",
     "date": "2026-12-15",
@@ -877,11 +882,6 @@
     "hash": "6f109649",
     "date": "2026-12-10",
     "subject": "audit of the tome, Part XIII: acceptance of Carbon's second pass, step 4 -- author's word \"all A - do\" (296-a ... 299-a): summary of results, task for the English chapters"
-   },
-   {
-    "hash": "731df642",
-    "date": "2026-12-10",
-    "subject": "audit of the tome, Part XIII: acceptance of Carbon's second pass, step 4 -- questions 296-299 (record in the summary of results, external pages) are written down; nothing is applied"
    }
   ],
   "uncommitted": {
@@ -906,7 +906,7 @@
     "untracked": 0
    },
    "Fable": {
-    "modified": 2,
+    "modified": 3,
     "untracked": 1
    },
    "чат «Корпус»": {
