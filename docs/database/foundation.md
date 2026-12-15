@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5628 Qed.** Score distribution: s5=0 / s4=26 / s3=122 / s2=226 / s1=48 / s0=0
+**423 files / 5699 Qed.** Score distribution: s5=0 / s4=26 / s3=119 / s2=228 / s1=50 / s0=0
 
 ---
 
@@ -521,7 +521,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #179 - `src/foundation/Binarity.v` - score 2 (new-framing)
+## #179 - `src/foundation/Binarity.v` - score 1 (exposition)
 
 **Binarity over Q: each distinction doubles the microstates (2^n)**
 
@@ -532,7 +532,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ две стороны различения; микросостояния. _Roles:_ бинарность = роль (L2 исключающая, L3 исчерпывающая); удвоение состояний. _Rules:_ exactly_two_sides; new_dist_doubles; microstates=2^n. _P4:_ конечное число различений (Element); каждое новое различение УДВАИВАЕТ микросостояния (2^n).
 - **Classical counterpart.** That a binary distinction yields 2^n microstates (information/entropy = bit count) is elementary; NEW only as the ToS statement that each new distinction doubles the state count (L2 exclusive, L3 exhaustive).
 - **Tags.** foundation, binarity, distinction, new-framing
-- **Notes.** 08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 165-а): слова файла приведены к формулам; 7 строк изменены на месте, прежние 82 строки на своих номерах, имена и формулы прежних лемм не менялись (на них ссылаются том и пять файлов-импортёров). Что держат формулы: тип Side объявлен с двумя конструкторами, L2_exclusive и L3_exhaustive читают это объявление — двоичность в файле вложена объявлением типа; exactly_two_sides повторяет L3_exhaustive. microstates n по определению есть two_pow n; new_dist_doubles и pow_double — определяющее равенство функции; состояния в файле не перечисляются. Настоящий счёт записей из K сторон (ровно two_pow K при любом перечислении; ещё одна сторона удваивает) стоит в BitStringCount.v; связь стороны с завершённым актом различения — exactly_one_side_holds в DistinctionSideRole.v. Новое (3 леммы без аксиом): соседние значения различаются строго (pow_strict_step), строгая монотонность (pow_strict_mono), значение определяет число сторон (pow_injective); прежняя pow_strict_monotone сравнивает K с K+2. В прозе, без формулы в файле: Ландауэр, энтропия, закон L5. Цена: все 20 утверждений замкнуты.
+- **Notes.** 08.12.2026 (аудит foundation, шаг 28, слово автора «Все А - делай»: 165-а): слова файла приведены к формулам; 7 строк изменены на месте, прежние 82 строки на своих номерах, имена и формулы прежних лемм не менялись (на них ссылаются том и пять файлов-импортёров). Что держат формулы: тип Side объявлен с двумя конструкторами, L2_exclusive и L3_exhaustive читают это объявление — двоичность в файле вложена объявлением типа; exactly_two_sides повторяет L3_exhaustive. microstates n по определению есть two_pow n; new_dist_doubles и pow_double — определяющее равенство функции; состояния в файле не перечисляются. Настоящий счёт записей из K сторон (ровно two_pow K при любом перечислении; ещё одна сторона удваивает) стоит в BitStringCount.v; связь стороны с завершённым актом различения — exactly_one_side_holds в DistinctionSideRole.v. Новое (3 леммы без аксиом): соседние значения различаются строго (pow_strict_step), строгая монотонность (pow_strict_mono), значение определяет число сторон (pow_injective); прежняя pow_strict_monotone сравнивает K с K+2. В прозе, без формулы в файле: Ландауэр, энтропия, закон L5. Цена: все 20 утверждений замкнуты. [15.12.2026, решение автора 307-а: оценка 2 (new-framing) → 1 (exposition). Основание: формулы держат тип из двух значений и арифметику степеней двойки; счёт двоичных записей — в BitStringCount.v, «ровно одна сторона держится» — в DistinctionSideRole.v.]
 
 **Lemmas (3):**
 
@@ -546,7 +546,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **`new_dist_doubles`** - Каждое новое бинарное различение удваивает число микросостояний (2^n) — формальный мост от L2/L3 (исключающее/исчерпывающее) к экспоненциальному росту пространства состояний над Q. Корень энтропии-как-счёта в ToS. _(binarity, doubling, microstates, L2-L3)_
 
-**Uniqueness - score 2 (new-framing).** Бинарность над Q: ровно две стороны (L2 исключающая, L3 исчерпывающая), каждое различение удваивает микросостояния (2^n).
+**Uniqueness - score 1 (exposition).** Бинарность над Q: ровно две стороны (L2 исключающая, L3 исчерпывающая), каждое различение удваивает микросостояния (2^n).
 > _Caveat:_ 2^n микросостояний — элементарная комбинаторика/информация; вклад — привязка к L2/L3-онтологии, не новый результат.
 
 ---
@@ -2507,7 +2507,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #249 - `src/foundation/ERRLawsCorrespondence.v` - score 3 (new-framing)
+## #249 - `src/foundation/ERRLawsCorrespondence.v` - score 2 (new-framing)
 
 **E/R/R categories and laws: a hand-written one-to-one pairing of three names with three names; full determinacy defined as a Role, a Rule and well-formedness (the reading: Elements <- L1, Roles <- L4, Rules <- L5)**
 
@@ -2518,7 +2518,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ ERR-компоненты; законы L1/L4/L5. _Roles:_ соответствие = роль-биекция ERR↔законы; L4/L5 комплементарны. _Rules:_ err_law_bijection; L4_L5_complementarity; roles_no_rules_indeterminate. _P4:_ конечная биекция (Element); ERR↔законы взаимно-однозначно; роли без правил неопределённы, правила без ролей бессмысленны.
 - **Classical counterpart.** No classical counterpart — a ToS bijection between ERR components/aspects and the laws (L1 identity, L4 justification, L5 structure), with roles-without-rules indeterminate and rules-without-roles pointless.
 - **Tags.** foundation, ERR, laws, new-framing
-- **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 93-a): the two definitions formerly written as True (L4_provides_justification, L5_provides_structure) now state that every fully determinate system of the model carries a Role / carries a Rule and is well-formed; added fully_determinate_iff (full determinacy = Role present, Rule present, well-formed), no_role_not_determinate, no_rule_not_determinate, existsb_seq_witness, err_cat_eqb_eq. Qed 16 (the card said 3, the file had 11); all closed under the global context. 09.12.2026 (аудит foundation, шаг 52, слово автора «Все А - делай»: 270-а): слова приведены к формулам на 11 строках. Что держат формулы: category_law и law_category — две таблицы, записанные рукой, err_law_bijection говорит, что они обращают друг друга; L1_provides_identity (лемма L1_reflexivity) — формула x = x для терма любого типа; is_fully_determinate определено в этом файле как «есть Роль, есть Правило, система правильно построена», fully_determinate_iff переводит определение из bool в Prop, а L4_provides_justification и L5_provides_structure (леммы L4_justification, L5_structure) — проекции его конъюнктов. Добавлено пять определений (other_pairing, other_pairing_back, has_cat, role_and_rule_only, self_ref_pair) и четыре утверждения без аксиом: another_pairing_is_also_one_to_one (другое соответствие тех же имён, Элемент <-> L4 и Роль <-> L1, тоже взаимно однозначно — обратимость соответствие не выделяет); full_determinacy_does_not_ask_for_an_element (система из одной Роли и одного Правила полностью определена; Элемента определение не требует); nat_system_is_fully_determinate_with_no_reference_at_all (пример файла полностью определён без единой ссылки между компонентами); each_of_the_three_conditions_can_fail_alone (три условия независимы). Какой закон основывает какую категорию — довод статьи автора; файл его не выводит и не опровергает. Определение полной определённости оставлено как есть: менять ли его — слово автора. Утверждений 16 -> 20. Имена прежних утверждений не менялись. Название карточки заменено по 273-а. Поля topic, role, classical_counterpart и uniqueness оставлены как есть до слова автора.
+- **Notes.** Audit of the foundation layer, 06.12.2026 (author's decision 93-a): the two definitions formerly written as True (L4_provides_justification, L5_provides_structure) now state that every fully determinate system of the model carries a Role / carries a Rule and is well-formed; added fully_determinate_iff (full determinacy = Role present, Rule present, well-formed), no_role_not_determinate, no_rule_not_determinate, existsb_seq_witness, err_cat_eqb_eq. Qed 16 (the card said 3, the file had 11); all closed under the global context. 09.12.2026 (аудит foundation, шаг 52, слово автора «Все А - делай»: 270-а): слова приведены к формулам на 11 строках. Что держат формулы: category_law и law_category — две таблицы, записанные рукой, err_law_bijection говорит, что они обращают друг друга; L1_provides_identity (лемма L1_reflexivity) — формула x = x для терма любого типа; is_fully_determinate определено в этом файле как «есть Роль, есть Правило, система правильно построена», fully_determinate_iff переводит определение из bool в Prop, а L4_provides_justification и L5_provides_structure (леммы L4_justification, L5_structure) — проекции его конъюнктов. Добавлено пять определений (other_pairing, other_pairing_back, has_cat, role_and_rule_only, self_ref_pair) и четыре утверждения без аксиом: another_pairing_is_also_one_to_one (другое соответствие тех же имён, Элемент <-> L4 и Роль <-> L1, тоже взаимно однозначно — обратимость соответствие не выделяет); full_determinacy_does_not_ask_for_an_element (система из одной Роли и одного Правила полностью определена; Элемента определение не требует); nat_system_is_fully_determinate_with_no_reference_at_all (пример файла полностью определён без единой ссылки между компонентами); each_of_the_three_conditions_can_fail_alone (три условия независимы). Какой закон основывает какую категорию — довод статьи автора; файл его не выводит и не опровергает. Определение полной определённости оставлено как есть: менять ли его — слово автора. Утверждений 16 -> 20. Имена прежних утверждений не менялись. Название карточки заменено по 273-а. Поля topic, role, classical_counterpart и uniqueness оставлены как есть до слова автора. [15.12.2026, решение автора 307-а: оценка 3 (new-framing) → 2 (new-framing). Основание: формулы держат таблицу трёх имён с обратной к ней и определение полной определённости; какой закон основывает какую категорию — довод статьи автора.]
 
 **Lemmas (2):**
 
@@ -2531,7 +2531,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **`err_law_bijection`** - Взаимно-однозначное соответствие между компонентами ERR и законами: L1→тождество, L4→обоснование, L5→структура над Q. Роли без правил НЕОПРЕДЕЛЁННЫ, правила без ролей БЕССМЫСЛЕННЫ (L4/L5 комплементарны) — содержательно связывает триаду ERR с законами как единую структуру. _(ERR, laws, bijection, L4-L5)_
 
-**Uniqueness - score 3 (new-framing).** Соответствие ERR↔законы над Q: биекция (L1→тождество, L4→обоснование, L5→структура), роли-без-правил неопределённы, правила-без-ролей бессмысленны (L4/L5 комплементарны).
+**Uniqueness - score 2 (new-framing).** Соответствие ERR↔законы над Q: биекция (L1→тождество, L4→обоснование, L5→структура), роли-без-правил неопределённы, правила-без-ролей бессмысленны (L4/L5 комплементарны).
 > _Caveat:_ Внутренняя ToS-онтология; систематизация связи ERR↔законы, не новый формальный результат.
 
 ---
@@ -5489,7 +5489,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #350 - `src/foundation/ParadoxDiagnosis.v` - score 3 (new-framing)
+## #350 - `src/foundation/ParadoxDiagnosis.v` - score 2 (new-framing)
 
 **Unified paradox diagnosis: all five classical paradoxes are E/R/R ill-formed (by a decidable check)**
 
@@ -5500,7 +5500,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ ParadoxType/ViolationType/SolutionType; paradox_system. _Roles:_ каждый парадокс = конкретное E/R/R-нарушение = конкретное нарушение уровня. _Rules:_ из Law of Order §9.2-9.3 / ERR Framework §6: единая таблица. _P4:_ парадокс = ill-formed E/R/R система (смешение Element/Rule/System); проверка is_well_formed разрешима (vm_compute).
 - **Classical counterpart.** The table mapping Russell/Liar/Grelling/Cantor/Burali-Forti to type-theory/Tarski/stratification/no-universal-set/proper-classes is standard foundations exposition; here it is encoded as a decidable is_well_formed check on a small ERRSystem record, so 'all paradoxes ill-formed' is by construction.
 - **Tags.** foundation, paradoxes, ERR, new-framing
-- **Notes.** 07.12.2026 (аудит foundation, шаг 16, слово автора «Все А - делай»: 135-а): слова файла приведены к формулам; ни одна формула не изменена, новых теорем нет (том ссылается на 12 имён файла). Заголовок: «Paradox tables of the E/R/R model fail the criterion (diagnosis: the text)». Что держат формулы: имён парадоксов пять, таблиц три (Кантору дана таблица Рассела, Бурали-Форти — таблица Греллинга); в каждую из трёх таблиц (ERRWellFormedness.v) ссылка строки 0 на себя вписана рукой, и проверка is_well_formed даёт «нет» уже на no_self_reference — категории строк в этой проверке не участвуют; «смешение категорий» есть диагноз текста, в записи ERRSystem оно невыразимо (every_ERRSystem_unmixed), а в записи, где строка может нести несколько категорий, выразимо (russell_mixed_is_mixed, ERRStratification.v). well_formed_paradox_free: таблица, на которой проверка даёт true, не равна таблице, на которой она даёт false, — верно для любой булевой функции; утверждение о свойстве стоит в ERRStratification.v (stratified_no_reference_cycle, paradox_tables_self_referential, paradox_tables_not_stratified) и, с уровнями ядра и P1 как леммой, в PrinciplesToERR.v. paradox_violation и paradox_solution — таблицы соответствия, записанные по тексту; russell_violation, liar_violation, grelling_violation верны по определению; ни одно утверждение не связывает их с таблицами paradox_system; столбца «нарушение уровня» в файле нет. Счётчик в шапке 12 → 11 (число Qed в файле и было 11). Итоговая заметка — в конце файла; прежние 179 строк на своих номерах (18 изменены на месте). Цена по Print Assumptions: все 11 утверждений закрыты.
+- **Notes.** 07.12.2026 (аудит foundation, шаг 16, слово автора «Все А - делай»: 135-а): слова файла приведены к формулам; ни одна формула не изменена, новых теорем нет (том ссылается на 12 имён файла). Заголовок: «Paradox tables of the E/R/R model fail the criterion (diagnosis: the text)». Что держат формулы: имён парадоксов пять, таблиц три (Кантору дана таблица Рассела, Бурали-Форти — таблица Греллинга); в каждую из трёх таблиц (ERRWellFormedness.v) ссылка строки 0 на себя вписана рукой, и проверка is_well_formed даёт «нет» уже на no_self_reference — категории строк в этой проверке не участвуют; «смешение категорий» есть диагноз текста, в записи ERRSystem оно невыразимо (every_ERRSystem_unmixed), а в записи, где строка может нести несколько категорий, выразимо (russell_mixed_is_mixed, ERRStratification.v). well_formed_paradox_free: таблица, на которой проверка даёт true, не равна таблице, на которой она даёт false, — верно для любой булевой функции; утверждение о свойстве стоит в ERRStratification.v (stratified_no_reference_cycle, paradox_tables_self_referential, paradox_tables_not_stratified) и, с уровнями ядра и P1 как леммой, в PrinciplesToERR.v. paradox_violation и paradox_solution — таблицы соответствия, записанные по тексту; russell_violation, liar_violation, grelling_violation верны по определению; ни одно утверждение не связывает их с таблицами paradox_system; столбца «нарушение уровня» в файле нет. Счётчик в шапке 12 → 11 (число Qed в файле и было 11). Итоговая заметка — в конце файла; прежние 179 строк на своих номерах (18 изменены на месте). Цена по Print Assumptions: все 11 утверждений закрыты. [15.12.2026, решение автора 307-а: оценка 3 (new-framing) → 2 (new-framing). Основание: три записанные рукой таблицы на пять имён; ответ «нет» даёт вписанная ссылка строки на себя, категории E/R/R в нём не участвуют.]
 
 **Lemmas (6):**
 
@@ -5517,7 +5517,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **`all_paradoxes_ill_formed`** - Универсальная теорема 'forall p, is_well_formed (paradox_system p) = false' доказывается destruct p; vm_compute -- т.е. ВСЁ закодировано в is_well_formed на маленьком ERRSystem-record так, что парадоксы заведомо ill-formed. Это формализованная ЭКСПОЗИЦИЯ известной таблицы парадоксов (Russell→типы, Liar→Тарский, и т.д.), а не новый результат: 'ill-formedness' -- решение по построению. well_formed_paradox_free -- контрапозитива (subst+discriminate). Cantor/Burali-Forti переиспользуют структуру Russell/Grelling. _(paradoxes, ERR, decidable-check, exposition, by-construction)_
 
-**Uniqueness - score 3 (new-framing).** Единая машинная диагностика: все 5 классических парадоксов = E/R/R ill-formed системы по разрешимой проверке.
+**Uniqueness - score 2 (new-framing).** Единая машинная диагностика: все 5 классических парадоксов = E/R/R ill-formed системы по разрешимой проверке.
 > _Caveat:_ Таблица парадоксов (Russell/Liar/Grelling/Cantor/Burali-Forti → типизация/Тарский/...) -- стандартная экспозиция оснований; 'ill-formed' здесь -- по построению (vm_compute на маленьком record). Не новый результат, а формализация известного. Header заявляет 12 Qed -- фактически 11 (drift).
 
 ---
@@ -5936,7 +5936,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #364 - `src/foundation/PrinciplesFromLaws.v` - score 2 (methods)
+## #364 - `src/foundation/PrinciplesFromLaws.v` - score 1 (exposition)
 
 **Principles from laws: P1-P4 derived from L1-L5 (irreflexivity, precedence, identity, finiteness)**
 
@@ -5947,7 +5947,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ Level; Criterion L; System L; RealProcess = nat->Q. _Roles:_ каждый принцип P = роль, следующая из конкретных законов L. _Rules:_ P1 от L1+L5 (иррефлексивность); P2 от L5 (предшествование); P3 от L1+L4 (тождество); P4 от L5 (конечность). _P4:_ RealProcess: на каждом n значение R n = единичное Q (конечно); процесс ЕСТЬ последовательность, никогда не завершён в бесконечный объект.
 - **Classical counterpart.** Mirrors set-theoretic well-foundedness / foundation axiom (no self-membership, Russell-blocking) and Leibniz identity of indiscernibles. NEW only as a ToS-internal derivation chain L1-L5 => P1-P4; the actual lemmas are mostly level-irreflexivity and reflexivity restatements.
 - **Tags.** foundation, principles, laws, irreflexivity, identity, methods, qed-drift
-- **Notes.** 07.12.2026 (аудит foundation, шаг 14, слово автора «Все А - делай»: 131-а): слова файла приведены к формулам; ни одна формула не изменена, новых теорем нет (том ссылается на 18 из 20 утверждений). Заголовок «P1-P4 as properties of the kernel types (their derivation from L1-L5: the text)»; тезис «P1–P4 ВЫВЕДЕНЫ из L1–L5» и «цепь вывода» оставлены как чтение статьи. Рядом сказано: ни один закон не входит ни в формулу, ни в доказательство утверждений этого файла (проверено: файл собирается и без импорта файлов с законами); каждое утверждение — свойство типа ядра: P1 — нерефлексивность порядка уровней (под тремя именами одна формула), P2 — поле crit_level_valid записи Criterion, P3 — три посылки дают свою конъюнкцию, P4 — свойства выбранного типа процесса. Вывод с законами-посылками стоит в PrinciplesFromLawsDerived.v: P1 выведен из L1 и L5 (P1_from_L1_and_L5) с контрмоделями на каждую посылку (P1_needs_L1, P1_needs_L5); P2, P3, P4 там не выведены. Счётчик principles_theorem_count 22 → 20, в STATUS вписано число. Итоговая заметка — в конце файла; прежние строки на своих номерах (34 изменены на месте). Цена по Print Assumptions: все 20 утверждений закрыты.
+- **Notes.** 07.12.2026 (аудит foundation, шаг 14, слово автора «Все А - делай»: 131-а): слова файла приведены к формулам; ни одна формула не изменена, новых теорем нет (том ссылается на 18 из 20 утверждений). Заголовок «P1-P4 as properties of the kernel types (their derivation from L1-L5: the text)»; тезис «P1–P4 ВЫВЕДЕНЫ из L1–L5» и «цепь вывода» оставлены как чтение статьи. Рядом сказано: ни один закон не входит ни в формулу, ни в доказательство утверждений этого файла (проверено: файл собирается и без импорта файлов с законами); каждое утверждение — свойство типа ядра: P1 — нерефлексивность порядка уровней (под тремя именами одна формула), P2 — поле crit_level_valid записи Criterion, P3 — три посылки дают свою конъюнкцию, P4 — свойства выбранного типа процесса. Вывод с законами-посылками стоит в PrinciplesFromLawsDerived.v: P1 выведен из L1 и L5 (P1_from_L1_and_L5) с контрмоделями на каждую посылку (P1_needs_L1, P1_needs_L5); P2, P3, P4 там не выведены. Счётчик principles_theorem_count 22 → 20, в STATUS вписано число. Итоговая заметка — в конце файла; прежние строки на своих номерах (34 изменены на месте). Цена по Print Assumptions: все 20 утверждений закрыты. [15.12.2026, решение автора 307-а: оценка 2 (methods) → 1 (exposition). Основание: формулы — свойства типов ядра (порядок уровней, поле записи критерия, равенство записей, дробь); вывода P1–P4 из законов L1–L5 в них нет, вывод P1 с законами в посылках стоит в PrinciplesFromLawsDerived.v.]
 
 **Lemmas (5):**
 
@@ -5963,7 +5963,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **`four_principles_from_five_laws`** - Связывает все четыре принципа: P1 (level_lt_irrefl), P2 (P2_always_holds), P3 (refl), P4 (exists q, R n = q). Это переупаковка уже-доказанного ядра; P1 = иррефлексивность (= аксиома фундирования / блок Рассела), P3-refl и P4 тривиальны. Содержательная нагрузка лежит в Core_ERR/LawsFromDistinction, не здесь. _(principles, laws, irreflexivity, russell, infrastructure)_
 
-**Uniqueness - score 2 (methods).** Цепь вывода P1-P4 из L1-L5: иерархия/предшествование/тождество/конечность как следствия конкретных законов.
+**Uniqueness - score 1 (exposition).** Цепь вывода P1-P4 из L1-L5: иерархия/предшествование/тождество/конечность как следствия конкретных законов.
 > _Caveat:_ P1 = иррефлексивность уровней (классическая аксиома фундирования, блок Рассела); P3 — рефлексивность/симметрия/транзитивность; P4 — тривиальный destruct Q. ДРЕЙФ: STATUS-заголовок пишет 'Qed' без числа (и principles_theorem_count:=22), фактически 20 Qed. Вклад методический — переупаковка ядра.
 
 ---
@@ -8825,7 +8825,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 ---
 
-## #1878 - `src/foundation/EquipartitionFromL4.v` - score 3 (new-framing)
+## #1878 - `src/foundation/EquipartitionFromL4.v` - score 2 (new-framing)
 
 **Equipartition reduced to L4 (Sufficient Reason): indifference = contrapositive of 'a weight-difference needs a distinguishing reason', value 1/N from normalization**
 
@@ -8836,7 +8836,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ конфиги Config; вес weight : Config -> Q (априорная плотность); отношение distinguishes : Config -> Config -> Prop. _Roles:_ L4 = различие веса требует различающей причины (distinguishes); индифферентность = его контрапозиция; нормировка = веса в сумме 1. _Rules:_ L4: ~(weight a == weight b) -> distinguishes a b; индифферентность (выведена): ~distinguishes a b -> weight a == weight b; нормировка: k равных весов в сумме 1 => каждый = 1/k. _P4:_ равнораспределение <= L4 (Достаточное основание) + нормировка — ЯДРОВОЙ закон, не мягкое дно. Качественная половина = L4 (взвесить a над b = провести различение A>B; без основания запрещено). ОСТАТКИ (честно): (1) различимые микросостояния равновероятны нужно равновесие = конец P4-стрелы; (2) энергия=темп — L5/Нётер, спекулятивнее, НЕ формализую; (3) глубоко в интерпретации, тугой ранней структуры тут нет.
 - **Classical counterpart.** The principle of indifference / a-priori equiprobability (Laplace, Jaynes) and statistical-mechanics equipartition are classical; NEW is recasting the QUALITATIVE half as the contrapositive of L4 (Sufficient Reason) — undistinguished alternatives carry equal weight because a weight-difference would require a distinguishing reason — with the 1/N value from normalization.
 - **Tags.** foundation, equipartition, L4, sufficient-reason, indifference, no-classic, reduction, arrow, P4
-- **Notes.** 08.12.2026 (аудит foundation, шаг 18, слово автора «Все А - вноси»: 137-а): слова файла приведены к формулам, в конец добавлен раздел из пяти утверждений и итоговая заметка; прежние формулы не изменены; прежние 93 строки на своих номерах (16 изменены на месте). Заголовок: «indifference as the contrapositive of a premise about weights (L4: the text)». Что держат формулы. «L4» в файле — посылка секции Indifference, записанная прямо о весах: разница весов требует различающего основания; Config, distinguishes и weight произвольны; закон L4 проекта (LawsFromDistinction.v) в формулах файла не стоит, и то, что посылка есть L4 для весов, — чтение текста. indifference_from_L4 — контрапозиция посылки (Qeq разрешимо, без аксиом). Новое: indifference_gives_reason_up_to_double_negation (из безразличия посылка следует с точностью до двойного отрицания); reason_premise_iff_indifference (при разрешимом отношении distinguishes посылка и безразличие равносильны); reason_premise_can_fail (посылка — условие: есть веса, для которых она неверна); total_of_equal_weights и equipartition_of_undistinguished (при посылке, если в конечном списке никакие две альтернативы не различены и веса списка в сумме дают 1, каждый вес равен 1/N; доказано из indifference_from_L4 и equipartition_value — две половины файла соединены настоящей суммой). equipartition_value — формула k * w = 1 -> w = 1/k. Вне формул, как и сказано в шапке: равновероятность различимых микросостояний, равновесие, «энергия = темп». Счётчик: было 3 Qed, стало 8. Цена по Print Assumptions: все 8 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Equipartition reduced to L4», «closes the qualitative->quantitative gap»): читать вместе с этой заметкой.
+- **Notes.** 08.12.2026 (аудит foundation, шаг 18, слово автора «Все А - вноси»: 137-а): слова файла приведены к формулам, в конец добавлен раздел из пяти утверждений и итоговая заметка; прежние формулы не изменены; прежние 93 строки на своих номерах (16 изменены на месте). Заголовок: «indifference as the contrapositive of a premise about weights (L4: the text)». Что держат формулы. «L4» в файле — посылка секции Indifference, записанная прямо о весах: разница весов требует различающего основания; Config, distinguishes и weight произвольны; закон L4 проекта (LawsFromDistinction.v) в формулах файла не стоит, и то, что посылка есть L4 для весов, — чтение текста. indifference_from_L4 — контрапозиция посылки (Qeq разрешимо, без аксиом). Новое: indifference_gives_reason_up_to_double_negation (из безразличия посылка следует с точностью до двойного отрицания); reason_premise_iff_indifference (при разрешимом отношении distinguishes посылка и безразличие равносильны); reason_premise_can_fail (посылка — условие: есть веса, для которых она неверна); total_of_equal_weights и equipartition_of_undistinguished (при посылке, если в конечном списке никакие две альтернативы не различены и веса списка в сумме дают 1, каждый вес равен 1/N; доказано из indifference_from_L4 и equipartition_value — две половины файла соединены настоящей суммой). equipartition_value — формула k * w = 1 -> w = 1/k. Вне формул, как и сказано в шапке: равновероятность различимых микросостояний, равновесие, «энергия = темп». Счётчик: было 3 Qed, стало 8. Цена по Print Assumptions: все 8 утверждений закрыты. Поля title, topic, role и classical_counterpart карточки написаны до шага («Equipartition reduced to L4», «closes the qualitative->quantitative gap»): читать вместе с этой заметкой. [15.12.2026, решение автора 307-а: оценка 3 (new-framing) → 2 (new-framing). Основание: закон L4 проекта в формулы не входит (это чтение посылки о весах); посылка и безразличие — одно утверждение в двух видах; соседние файлы той же линии имеют 2.]
 
 **Lemmas (3):**
 
@@ -8851,7 +8851,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **`indifference_from_L4`** - Ядро редукции: качественное равнораспределение получено как ЛОГИЧЕСКАЯ контрапозиция закона L4 (Достаточного основания). L4 постулирует «различие веса требует различающей причины»; индифферентность — это в точности «нет причины => нет различия». Ключ к 0-аксиомности: вывод конструктивен через decidability Qeq (Qeq_dec), а НЕ через classic — равенство весов разрешимо, поэтому контрапозиция законна без LEM. Это и есть заявленная редукция «равнораспределение = L4», а не отдельное мягкое дно. _(L4, sufficient-reason, indifference, constructive, no-classic)_
 - **`equipartition_value`** - Количественная половина: k равных весов, нормированных в сумму 1, каждый = 1/k. Тривиальная Q-арифметика (field; lra с положительностью inject_Z (Zpos k)), но именно она закрывает qual->quant зазор, который EquipartitionBedrock.v отметил: L4 даёт КАЧЕСТВЕННОЕ равенство, нормировка даёт ЗНАЧЕНИЕ 1/N. Честно: значение тривиально; вклад — сцепка с L4-половиной в один вывод. _(normalization, value, equipartition, Q-arith)_
 
-**Uniqueness - score 3 (new-framing).** Качественное равнораспределение (индифферентность) выведено КОНСТРУКТИВНО как контрапозиция ядрового закона L4 через разрешимость Qeq (0 аксиом, без classic); значение 1/N — из нормировки. Equipartition перестаёт быть отдельным мягким дном.
+**Uniqueness - score 2 (new-framing).** Качественное равнораспределение (индифферентность) выведено КОНСТРУКТИВНО как контрапозиция ядрового закона L4 через разрешимость Qeq (0 аксиом, без classic); значение 1/N — из нормировки. Equipartition перестаёт быть отдельным мягким дном.
 > _Caveat:_ Принцип индифферентности (Лаплас/Джейнс) и равнораспределение КЛАССИЧНЫ. Файл сам перечисляет 3 ЧЕСТНЫХ остатка: (1) полная СМ-equipartition различимых микросостояний дополнительно требует равновесия = конца P4-стрелы; (2) «энергия=темп преемственности» НЕ формализована (спекулятивнее); (3) глубоко интерпретативно. Доказательства тривиальны.
 
 ---
@@ -13097,7 +13097,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **E/R/R.** _Elements:_ Role fillings (nat -> option nat), concrete constitutions (human_c, other_c), and 4-field Ship records (original, maintained, rebuilt, ship_at t). _Roles:_ RoleStatus (RNecessary, RPermitted, RForbidden) defining the constitution; four Ship comparison functions (material, structural, functional, conceptual); modal Layer tags. _Rules:_ well_manifested requires necessary roles filled and forbidden roles empty; same_A equates constitutions pointwise; changing RNecessary breaks same_A; Ship sameness depends on the chosen criterion. _P4:_ Models process identity (ship_at t) by keeping structural/functional fields invariant while plank lists shift at each step t, rejecting essence-mutation of the same A.
 - **Classical counterpart.** Aristotelian essentialism vs accidental properties, modal square of opposition, and Hobbes/Plutarch Ship of Theseus; here encoded via total maps nat -> RoleStatus, partial fillings, and 4-field Ship records.
 - **Tags.** foundation, ontology, identity, ship-of-theseus, modal-square, roles, 0-axioms
-- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 38 объявлений Closed under the global context. Теорема essence_layer_stable (forall fill, layer_of RNecessary fill = LNecessary) выполняется даже при fill = None, поскольку в определении layer_of образец RNecessary сопоставляется с подчёркиванием без проверки well_manifested. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 19, слово автора «Все А - вноси»: 139-а, 140-а): слова файла приведены к формулам, в конец добавлен раздел из девяти утверждений и итоговая заметка; прежние формулы и имена не изменены; прежние 256 строк на своих номерах (29 изменены на месте). Прежняя формула слов «another A / other A» (запись нити «Тождество» 21.07.2026) приведена к слову автора 29.11.2026: «not-A taken for A» («не-А, принятое за А»); имена change_necessary_is_other_A и essence_change_is_other_A оставлены как метки (140-а: переименование — вместе с переносом ветки в main). Что держат формулы. Модель: конституция даёт каждой роли статус (необходимая / разрешённая / запрещённая); наполнение ставит в роль элемент или ничего; well_manifested — ОПРЕДЕЛЕНИЕ: необходимые роли заняты, запрещённые пусты; same_A сравнивает две конституции роль за ролью и наполнений не берёт. Прочитано обратно из определений: essence_always_manifest и forbidden_never_manifest — две половины well_manifested; square_covered и essence_layer_stable — строки таблицы layer_of. critical_mutable_impossible, change_necessary_is_other_A, essence_change_is_other_A утверждают ~ same_A: конституция с иным статусом необходимой роли — не то же А; формула верна для роли любого статуса (новое: status_change_is_not_same_A). Новое о том, чем выделена необходимая роль: emptying_permitted_keeps_manifestation (разрешённую роль можно опустошить, проявление остаётся), emptying_necessary_breaks_manifestation (с пустой необходимой ролью наполнение не есть проявление А), refilling_keeps_manifestation (другой элемент в занятой роли любого статуса сохраняет проявление); one_constitution_two_manifestations (одна конституция, два разных проявления); square_on_one_constitution (четыре слоя на одной конституции human_c); potential_only_for_permitted (потенциальный слой — только у разрешённой пустой роли); служебные set_fill_same, set_fill_other. Корабль: hobbes_table, verdict_depends_on_criterion, process_identity, elements_flow вычислены из полей записи Ship; continuous и recognized — флажки, выставленные рукой; запись Ship не связана с Constitution / same_A, и то, что четыре критерия суть четыре конституции над одним субстратом, — чтение текста. Счётчик: было 17 Qed, стало 26. Цена по Print Assumptions: все 26 утверждений закрыты. Поля title, topic, role, err и classical_counterpart карточки написаны до шага («proves altering a necessary role produ…», «rejecting essence-mutation of the same A»): читать вместе с этой заметкой.
+- **Notes.** Фактический счёт: 17 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 38 объявлений Closed under the global context. Теорема essence_layer_stable (forall fill, layer_of RNecessary fill = LNecessary) выполняется даже при fill = None, поскольку в определении layer_of образец RNecessary сопоставляется с подчёркиванием без проверки well_manifested. Карточка Carbon (этап 1, порция 04, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 08.12.2026 (аудит foundation, шаг 19, слово автора «Все А - вноси»: 139-а, 140-а): слова файла приведены к формулам, в конец добавлен раздел из девяти утверждений и итоговая заметка; прежние формулы и имена не изменены; прежние 256 строк на своих номерах (29 изменены на месте). Прежняя формула слов «another A / other A» (запись нити «Тождество» 21.07.2026) приведена к слову автора 29.11.2026: «not-A taken for A» («не-А, принятое за А»); имена change_necessary_is_other_A и essence_change_is_other_A оставлены как метки (140-а: переименование — вместе с переносом ветки в main). Что держат формулы. Модель: конституция даёт каждой роли статус (необходимая / разрешённая / запрещённая); наполнение ставит в роль элемент или ничего; well_manifested — ОПРЕДЕЛЕНИЕ: необходимые роли заняты, запрещённые пусты; same_A сравнивает две конституции роль за ролью и наполнений не берёт. Прочитано обратно из определений: essence_always_manifest и forbidden_never_manifest — две половины well_manifested; square_covered и essence_layer_stable — строки таблицы layer_of. critical_mutable_impossible, change_necessary_is_other_A, essence_change_is_other_A утверждают ~ same_A: конституция с иным статусом необходимой роли — не то же А; формула верна для роли любого статуса (новое: status_change_is_not_same_A). Новое о том, чем выделена необходимая роль: emptying_permitted_keeps_manifestation (разрешённую роль можно опустошить, проявление остаётся), emptying_necessary_breaks_manifestation (с пустой необходимой ролью наполнение не есть проявление А), refilling_keeps_manifestation (другой элемент в занятой роли любого статуса сохраняет проявление); one_constitution_two_manifestations (одна конституция, два разных проявления); square_on_one_constitution (четыре слоя на одной конституции human_c); potential_only_for_permitted (потенциальный слой — только у разрешённой пустой роли); служебные set_fill_same, set_fill_other. Корабль: hobbes_table, verdict_depends_on_criterion, process_identity, elements_flow вычислены из полей записи Ship; continuous и recognized — флажки, выставленные рукой; запись Ship не связана с Constitution / same_A, и то, что четыре критерия суть четыре конституции над одним субстратом, — чтение текста. Счётчик: было 17 Qed, стало 26. Цена по Print Assumptions: все 26 утверждений закрыты. Поля title, topic, role, err и classical_counterpart карточки написаны до шага («proves altering a necessary role produ…», «rejecting essence-mutation of the same A»): читать вместе с этой заметкой. [15.12.2026, решение автора 309-а: теоремы переименованы — change_necessary_is_other_A → change_necessary_is_not_A, essence_change_is_other_A → essence_change_is_not_A; формулировки и доказательства прежние.]
 
 **Lemmas (38):**
 
@@ -13119,7 +13119,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `permitted_may_be_filled` | Theorem | Конъюнктивный пример: та же допустимая роль 1 в human_c может быть заполнена в f_full |
 | `manifestation_varies_identity_stands` | Theorem | Пример смены элементов (10 -> 11) и опустошения допустимой роли при неизменной конституции human_c |
 | `other_c` | Definition | Изменённая конституция, где роль 0 переведена из статуса RNecessary в RPermitted |
-| `change_necessary_is_other_A` | Theorem | Различие конституций ~ same_A human_c other_c на роли 0 |
+| `change_necessary_is_not_A` | Theorem | Различие конституций ~ same_A human_c other_c на роли 0 |
 | `critical_mutable_impossible` | Theorem | Общее утверждение: если c1 r = RNecessary и c2 r <> RNecessary, то ~ same_A c1 c2 |
 | `Layer` | Inductive | Четырёхэлементный индуктивный тип модальных слоёв (LNecessary, LActual, LPotential, LImpossible) |
 | `layer_of` | Definition | Отображение пары статуса роли и её заполнения в один из четырёх модальных слоёв |
@@ -13140,7 +13140,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 | `ship_at` | Definition | Параметризованное по времени t семейство кораблей с текущими досками [t+1; t+2; t+3] и неизменной формой 0 |
 | `process_identity` | Theorem | Сохранение структурного и функционального тождества ship_at t с ship_at 0 при любом t |
 | `elements_flow` | Theorem | Вычисление материального различия material_same (ship_at 1) (ship_at 0) = false при смене досок |
-| `essence_change_is_other_A` | Theorem | Конъюнкция ~ same_A human_c other_c и существования роли, на которой конституции расходятся |
+| `essence_change_is_not_A` | Theorem | Конъюнкция ~ same_A human_c other_c и существования роли, на которой конституции расходятся |
 
 **Key lemmas (deep):**
 
@@ -15170,4 +15170,155 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Два варианта нового различения из слова автора (08.12.2026) записаны двумя шагами роста на деревьях различений; показано, что шаги разные, что оба сохраняют прежнее (отсюда посылка роста в L5_as_Theorem.v), что из одного листа они дают ровно деревья, где у узла не меньше двух частей, и что запись 2, 3, 1 такими шагами не получается.
 > _Caveat:_ Математика элементарна: операции роста на конечных деревьях и класс деревьев без узлов с одной частью известны в комбинаторике. Чтение двух вариантов как двух шагов и чтение «число ролей уровня = ширина уровня» — чтение аудита, не формула автора. Деревья без меток. О новизне не говорится.
+
+---
+
+## #2196 - `src/foundation/ReasoningConstitution.v` - score 2 (new-framing)
+
+**A reasoning pass with ordered inputs, bounded returns and a fixed frame**
+
+- **Topic.** A pass consists of a foundation step, six reasoning domains and an answer. For arbitrary verdict functions the transition system preserves an accepted prefix, restricts changes of frame and bounds the number of submissions needed for closure or a named stop without operator events.
+- **Role.** Formal model for the Architecture of Reasoning instrument (journal 08, section Р.8). Uses FunctionalSystem and fs_lift, relates step numbers to the domain cycle and reflection, and checks separate tables for comparisons, question defects and E/R/R references. No module in the current build imports it.
+- **Counts.** Qed 71 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool, Relations; TheoryOfSystems_Core_ERR; foundation.ERRActualization; foundation.KnowledgeDomainCycle; foundation.ReflectionRecursion; foundation.ComparisonLevels; foundation.KnowledgeQuestion; foundation.ERRWellFormedness
+- **E/R/R.** _Elements:_ В pass_system восемь шагов уровня L1 образуют систему L2. В модели переходов состояние хранит текущие записи, летопись принятых записей, указатель, счётчики и статус. Каждое событие подаёт запись или команду оператора. _Roles:_ Отношение feeds указывает, результат какого шага доступен другому шагу. Функция view выбирает записи по той же таблице takes. Шаг 3 задаёт рамку, шаг 4 получает запись шага 3, шаг 6 видит номера 0–5. _Rules:_ Правило pass_system требует ацикличности feeds. В переходах вердикт rule определяет принятие, блокировку или запрос возврата. Для возврата по записи нужны разрешённая цель, непустой список причин и запас возвратов. Оператор может возобновить остановленный проход даже на шаге остановки. _P4:_ Исполнение задано на конечном списке событий. При конечных бюджетах и без команд оператора мера work_left ограничивает число подач до выхода из открытого состояния. Тип записей Rec произволен. Команды оператора могут заново открыть проход и не расходуют лимит возвратов.
+- **Classical counterpart.** Topological numbering of a directed acyclic graph, inductive invariants of transition systems and the decreasing natural-number variant for total correctness (Floyd–Hoare method). Here the dependency order comes from a fixed eight-step table. A single natural number encodes the remaining returns, steps and rounds. Operator interventions are outside that termination argument.
+- **Tags.** foundation, architecture-of-reasoning, E/R/R, P4, invariant, termination, reflection, 0-axioms
+- **Notes.** Числа в шапке совпадают с исходником. В перечне 120 объявлений. Rec, B, rule и frame_of заданы как переменные секции Kernel. При сравнении статусов status_is_rule_of_record фиксирует общий флаг перерасхода и сравнивает только status_part. Свёртка run_is_fold получает весь список событий, а ps_ledger хранит только принятые записи. Запись подготовлена линией Codex 13.12.2026 (Книги/audit-codex/p01/ReasoningConstitution.md), принята аудитом 15.12.2026 (314-а): файл прочитан целиком, 120 объявлений, 71 Qed, все без допущений. Оценка Codex — 3, принята 2: непривычная формализация стандартных средств (инвариант, убывающая мера) на канон доменов рассуждения.
+
+**Lemmas (120):**
+
+| name | kind | role |
+|---|---|---|
+| `answer_step` | Definition | Номер шага ответа равен 7. |
+| `past_answer` | Definition | Указатель после принятия ответа равен 8. |
+| `takes` | Definition | Перечень номеров записей, доступных правилу данного шага. |
+| `returns_by_record` | Definition | Разрешённые адреса возврата по записи для шагов 2, 5 и 6. Для остальных список пуст. |
+| `Budgets` | Record | Два натуральных предела для кругов шага и возвратов по записям за проход. |
+| `table_budgets` | Definition | Табличные пределы в три круга и пять возвратов. |
+| `takes_earlier` | Lemma | Каждый вход шага имеет строго меньший номер. |
+| `returns_earlier` | Lemma | Каждая цель из таблицы возвратов имеет строго меньший номер. |
+| `PassStep` | Inductive | Основание, шесть доменов и ответ. |
+| `step_no` | Definition | Ставит восьми шагам в соответствие номера от 0 до 7. |
+| `all_steps` | Definition | Список восьми шагов в порядке номеров. |
+| `all_steps_numbered` | Lemma | Нумерация списка шагов даёт seq 0 8. |
+| `feeds` | Definition | Запись a входит в список входов b по таблице takes. |
+| `feeds_earlier` | Lemma | Вдоль ребра feeds номер шага возрастает. |
+| `OrderedDependence` | Definition | Запрещает непустую цепь зависимостей от элемента к нему же. |
+| `feeds_chain_earlier` | Lemma | Номер возрастает вдоль любой непустой цепи feeds. |
+| `feeds_acyclic` | Lemma | Из строгого роста номера выводит отсутствие циклов зависимости. |
+| `pass_system` | Definition | Система L2 со всеми шагами на L1 и отношением feeds. |
+| `pass_is_a_system` | Theorem | Раскрывает элементы и роли pass_system и подтверждает её правило ацикличности. |
+| `Verdict` | Inductive | Блокировка, принятие или требование возврата с адресом и списком причин. |
+| `StopWhy` | Inductive | Сбой шага, исчерпание возвратов или превышение бюджета. |
+| `stop_step` | Definition | Извлекает номер шага остановки, отдельно от адреса дефекта. |
+| `PassStatus` | Inductive | Проход открыт, закрыт ответом или остановлен с указанием причины. |
+| `nonempty` | Definition | Булева проверка непустоты списка. |
+| `nonempty_true` | Lemma | Успех проверки исключает пустой список. |
+| `allowed_return` | Definition | Проверяет адрес возврата по таблице и непустоту списка причин. |
+| `allowed_return_spec` | Lemma | Выводит обе выполненные проверки из разрешения возврата. |
+| `nth_error_firstn_lt` | Lemma | Чтение до границы префикса даёт тот же результат, что и в исходном списке. |
+| `nth_error_firstn_ge` | Lemma | Чтение на границе префикса или за ней даёт None. |
+| `PassEvent` | Inductive | Подача записи с флагом перерасхода или команда оператора с адресом и причинами. |
+| `PassState` | Record | Хранит указатель, текущие записи, счётчики, летопись принятых записей и статус. |
+| `start` | Definition | Открывает проход на шаге 0 с пустыми списками и нулевыми счётчиками. |
+| `view` | Definition | Сопоставляет каждому номеру из takes результат поиска текущей записи. |
+| `set_status` | Definition | Заменяет только статус прохода. |
+| `spend_round` | Definition | Увеличивает число потраченных кругов либо останавливает проход при достижении предела. |
+| `go_back` | Definition | Открывает проход на указанном шаге, оставляет предшествующий префикс и обнуляет круги. |
+| `accept` | Definition | Добавляет запись в текущий ход и летопись, продвигает указатель и закрывает проход на ответе. |
+| `judge` | Definition | Применяет правило и проверяет допустимость и остаток бюджета запрошенного возврата. |
+| `after_budget` | Definition | После вердикта останавливает ещё открытый проход при флаге перерасхода. |
+| `operator_may` | Definition | После остановки разрешает также текущий шаг, в остальных случаях только более ранние. |
+| `kstep` | Definition | Обрабатывает одно событие с учётом статуса прохода, адреса и причины возврата. |
+| `run` | Fixpoint | Последовательно применяет kstep к конечному списку событий. |
+| `run_is_fold` | Lemma | Отождествляет исполнение списка событий со свёрткой fold_left. |
+| `run_app` | Lemma | Исполнение конкатенации равносильно последовательному исполнению двух частей. |
+| `Inv` | Definition | Связывает длину хода с указателем, статус с шагом, записи с принятием и летописью, возвраты с пределом. |
+| `view_stable` | Lemma | Совпадение записей до шага гарантирует совпадение его входов. |
+| `Inv_set_stopped` | Lemma | Остановка на текущем шаге до 7 включительно сохраняет инвариант. |
+| `Inv_spend_round` | Lemma | Расход круга в открытом проходе сохраняет инвариант. |
+| `Inv_go_back` | Lemma | Возврат сохраняет инвариант при допустимых границах префикса и счётчика возвратов. |
+| `Inv_accept` | Lemma | Принятие в открытом проходе сохраняет инвариант при вердикте VAccept. |
+| `Inv_after_budget` | Lemma | Обработка флага перерасхода сохраняет инвариант. |
+| `Inv_judge` | Lemma | Любая ветвь проверки записи в открытом проходе сохраняет инвариант. |
+| `Inv_step` | Lemma | Переход по любому событию сохраняет инвариант. |
+| `Inv_start` | Lemma | Начальное состояние удовлетворяет инварианту. |
+| `Inv_run` | Lemma | Инвариант сохраняется на конечном списке событий. |
+| `every_pass_well_kept` | Theorem | Всякое состояние, полученное из start, удовлетворяет Inv. |
+| `after_budget_keeps` | Lemma | Флаг перерасхода сохраняет указатель, записи, летопись и число возвратов. |
+| `after_budget_open` | Lemma | Если после контроля бюджета проход открыт, этот контроль сохранил всё состояние. |
+| `kstep_cases` | Lemma | Разбирает эффекты перехода на четыре случая, включая принятие и два вида возврата. |
+| `no_skip` | Theorem | При Inv каждый шаг до указателя имеет принятую запись на текущих входах. |
+| `form_after_accepted` | Theorem | При Inv в открытом проходе на шаге k+1 уже принята запись шага k. |
+| `pointer_moves_by_one` | Theorem | За одно событие указатель идёт вперёд максимум на единицу. |
+| `ahead_only_by_acceptance` | Theorem | Продвижение на единицу требует события записи с вердиктом VAccept. |
+| `back_moves_are_returns` | Theorem | Каждое движение назад требует непустого списка причин и происходит по таблице либо по команде оператора. |
+| `return_without_reason_refused` | Theorem | Команда оператора без причин оставляет состояние прежним. |
+| `return_outside_table_blocked` | Theorem | Недопустимый запрос возврата по записи в открытом проходе оставляет указатель на месте. |
+| `work_left` | Definition | Кодирует остаток возвратов, шагов и кругов одной натуральной мерой. |
+| `spend_decreases` | Lemma | Расход круга, после которого проход остаётся открытым, строго уменьшает меру. |
+| `accept_decreases` | Lemma | Принятие на шагах от 0 до 7 строго уменьшает меру. |
+| `go_back_decreases` | Lemma | Возврат на шаг до 7 включительно с расходом доступной единицы бюджета строго уменьшает меру. |
+| `judge_decreases` | Lemma | При Inv переход judge из открытого состояния в открытое уменьшает меру. |
+| `record_decreases` | Lemma | При Inv подача записи из открытого состояния в открытое уменьшает меру. |
+| `is_record` | Definition | Отличает событие подачи записи от команды оператора. |
+| `records_on_ended` | Lemma | Последовательность одних записей сохраняет закрытое или остановленное состояние. |
+| `pass_ends` | Theorem | При Inv открытый проход после списка одних записей длиной больше work_left уже закрыт или остановлен. |
+| `pass_ends_named` | Theorem | При Inv конец означает закрытие на позиции 8 либо остановку с указанием шага от 0 до 7. |
+| `start_work_left` | Theorem | Вычисляет начальную меру через оба предела бюджета. |
+| `answer_rests_on_accepted_grounds` | Theorem | При Inv закрытие гарантирует принятые записи всех шагов от 0 до 7 на текущих входах. |
+| `answer_closed_by_reflection` | Corollary | В частности, закрытый проход с Inv содержит принятую запись шага 6. |
+| `status_part` | Definition | Выделяет указатель, оба счётчика и статус. |
+| `status_is_rule_of_record` | Theorem | При общем исходном состоянии и флаге бюджета равные вердикты дают одинаковую status_part. |
+| `accepted_kept_unless_return` | Theorem | При Inv запись j сохраняется, если до и после перехода указатель строго выше j. |
+| `taken_frame` | Definition | Выделяет значение frame_of записи шага 3, когда указатель уже прошёл этот шаг. |
+| `comparison_reads_the_frame` | Lemma | Входы шага 4 включают результат поиска записи шага 3. |
+| `frame_changes_only_by_return` | Theorem | При Inv изменение рамки возможно при переходе с 3 на 4 или возврате из позиции выше 3 на шаг не выше 3. |
+| `frame_released_only_by_a_return` | Corollary | При Inv изменение уже взятой рамки требует возврата с непустым списком причин. |
+| `ledger_only_appended` | Theorem | За один переход летопись принятых записей сохраняется как префикс. |
+| `course_drawn_from_ledger` | Theorem | При Inv каждая пара номера и текущей записи содержится в летописи. |
+| `reflection_reads_the_slice` | Theorem | Номера входов шага 6 составляют field 6, то есть 0–5. |
+| `reflection_checked_by_rule` | Theorem | При Inv текущая запись шага 6 принята правилом этого шага. |
+| `table_work_left` | Theorem | Для табличных пределов начальная мера равна 215. |
+| `in_course` | Definition | Проверяет, что номер шага меньше 6. |
+| `CourseStep` | Definition | Подтип шагов от 0 до 5. |
+| `course_feeds` | Definition | Ограничивает feeds шагами наблюдаемого хода. |
+| `course_chain_earlier` | Lemma | Номера растут вдоль непустых цепей зависимостей внутри хода. |
+| `course_acyclic` | Lemma | Исключает циклы зависимостей в ходе 0–5. |
+| `course_system` | Definition | Представляет ход 0–5 системой L2. |
+| `reflection_view` | Definition | Поднимает course_system с L2 на L3 с помощью fs_lift. |
+| `reflection_lifts_the_course` | Theorem | Показывает сохранение элементов, отношения и условия на него при подъёме. |
+| `reflection_outside_its_course` | Theorem | Шаги 6 и 7 вне хода, номер 6 вне field 6 и field 7 не включено в field 6. |
+| `stage_of_step` | Definition | Сопоставляет шагам 1–5 стадии ReflectionRecursion, остальным даёт None. |
+| `reflection_reruns_the_five` | Theorem | Сверяет список меток шагов 1–5 с reflection_stages. |
+| `domain_of` | Definition | Сопоставляет шесть внутренних шагов доменам KnowledgeDomainCycle. |
+| `domain_numbers_agree` | Theorem | Номер сопоставленного домена равен номеру шага. |
+| `stages_monotone_along_the_pass` | Theorem | Порядок номеров шагов с доменами влечёт неубывание рангов стадий. |
+| `verifier_is_reflection` | Theorem | Среди шагов с доменом только рефлексия соответствует стадии проверки. |
+| `decision_is_the_framework` | Theorem | Среди шагов с доменом только выбор рамки имеет ведущий вид CSelective. |
+| `measure_kept` | Definition | Использует uniform для сверки меток мерила во всех строках. |
+| `rows_under_the_taken_measure` | Theorem | Проставление одной метки всем строкам даёт успешную проверку. |
+| `switched_measure_blocked` | Theorem | Если первая строка имеет заданную метку, а вторая другую, проверка measure_kept даёт false. |
+| `all_defects` | Definition | Перечисляет пять видов дефекта вопроса из KnowledgeQuestion. |
+| `question_findings` | Definition | Оставляет в перечне дефекты, обнаруженные проверкой strikes. |
+| `findings_are_the_defects` | Theorem | Попадание в список находок равносильно положительному результату strikes. |
+| `well_formed_question_no_findings` | Theorem | Для вопроса с well_formed = true список находок пуст. |
+| `foundation_verdict` | Definition | Принимает основание по флагу записи вопроса. |
+| `caveat_due` | Definition | При наличии находок требует флаг оговорки, без находок всегда даёт true. |
+| `defects_do_not_block` | Theorem | При фиксированном флаге записи вердикт основания одинаков для любых вопросов. |
+| `defect_needs_caveat` | Theorem | При обнаруженном дефекте отсутствие оговорки даёт caveat_due = false. |
+| `pass_err` | Definition | Задаёт отдельную таблицу из восьми элементов, роли и правила со ссылками между категориями. |
+| `pass_err_well_formed` | Theorem | Вычислением проверяет отсутствие прямых самоссылок и ссылок правила на правило. |
+
+**Key lemmas (deep):**
+
+- **`pass_is_a_system`** - Система pass_system задаёт элементы, уровни и отношение явно. Содержательная часть доказательства проходит через takes_earlier и feeds_chain_earlier. Номер строго растёт вдоль всякой непустой цепи feeds, поэтому цикл невозможен. Это порядок входных зависимостей. Указатель выполнения может двигаться назад. _(E/R/R, acyclicity, FunctionalSystem)_
+- **`every_pass_well_kept`** - Индукция по событиям переносит Inv из start. При принятии и усечении хода лемма view_stable сохраняет входы уцелевших записей, так что их вердикты по-прежнему равны VAccept. В закрытом состоянии указатель равен 8. Из no_skip следует принятие каждой записи 0–7. Само правило может принимать всё, поэтому истинность ответа из принятия не следует. _(invariant, accepted-prefix, transition-system)_
+- **`pass_ends`** - Для открытого состояния с Inv требуется список только из ERecord длиной строго больше work_left. Если после подачи проход открыт, record_decreases даёт строгое убывание. Если проход завершён, records_on_ended сохраняет состояние. При трёх кругах и пяти возвратах начальная мера равна 215, значит 216 подач достаточно для ответа или остановки. Это верхняя оценка. Оператор исключён посылкой forallb is_record. _(termination, ranking-function, P4)_
+- **`frame_released_only_by_a_return`** - При Inv и указателе выше 3 смена taken_frame требует возврата с непустым списком причин. Лемма accepted_kept_unless_return сохраняет саму запись, пока оба положения указателя выше 3. Шаг 4 получает эту запись в view, но произвольное rule может её игнорировать. Проверка switched_measure_blocked отдельно вычисляет значение measure_kept при разных метках первых двух строк. _(frame, returns, comparison)_
+- **`pass_err_well_formed`** - В pass_err компонент 8 ссылается на элементы 0–7, компонент 9 на компоненты 0–8. Вычисление проверяет отсутствие прямых самоссылок и ссылок правила на правило. Таблица не использует takes и не хранит отдельные пары feeds. Соответствие этой кодировки графу pass_system отдельной теоремой не установлено. _(E/R/R, well-formedness, finite-check)_
+
+**Uniqueness - score 2 (new-framing).** Зависимости одного прохода рассуждения представлены как роли FunctionalSystem. Одна таблица входов служит и для доказательства ацикличности, и для сохранения ранее принятых записей при возвратах. Отсюда видно, почему выбранная рамка удерживается до пересмотра шага 3 или более раннего шага.
+> _Caveat:_ Топологическая нумерация, индуктивный инвариант и убывающая мера стандартны. Проверены свойства параметрической модели. Связь вердиктов с содержанием записей и соответствие программы модели требуют дополнительных доказательств. Правило шага — произвольный параметр: правило, принимающее всё, закрывает проход за восемь подач. Граница в 216 подач относится к подачам записей, команды оператора в неё не входят. Таблица pass_err — отдельная от зависимости feeds: её проверка не доказывает ацикличности.
 

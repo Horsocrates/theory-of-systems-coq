@@ -273,7 +273,7 @@
   {
    "line": 201,
    "theorem": null,
-   "claim": "*Цена слоя (как в 14.1):* `src/category/` (17 файлов, 143 Qed) проверен компилятором по каждому объявлению — `Print Assumptions`${}={}$«Closed under the global context».",
+   "claim": "[^3]: `src/category/FunctorCategory.v` (4 `Qed`, 0 аксиом): `nt_eq` (покомпонентное равенство), `FunctorCat` $\\mathcal{C} \\mathcal{D}$ как `Category`; мост `FunctorCat_iso_componentwise` (изоморфизм в $[\\mathcal{C},\\mathcal{D}]$ = поточечный изоморфизм). Вискеринг, горизонтальная композиция и двумерный закон обмена между вертикальной и горизонтальной композициями оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `whisker_left`, `whisker_right`, `horiz_comp_nat_trans`, `nat_trans_interchange`. *Цена слоя (как в 14.1):* `src/category/` (21 файл, 264 `Qed`, 489 объявлений) проверен компилятором по каждому объявлению — `Print Assumptions` даёт «Closed under the global context».",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Место 2.5. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
@@ -286,6 +286,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/FunctorCategory.v:108): Lemma FunctorCat_iso_componentwise : forall (C D : Category) (F G : Functor C D) (eta : NatTrans C D F G), is_iso (FunctorCat C D) F G eta -> forall a, is_iso D (fobj F a) (fobj G a) (nt_comp eta a). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 201,
+   "theorem": "nat_trans_interchange",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "[^3]: `src/category/FunctorCategory.v` (4 `Qed`, 0 аксиом): `nt_eq` (покомпонентное равенство), `FunctorCat` $\\mathcal{C} \\mathcal{D}$ как `Category`; мост `FunctorCat_iso_componentwise` (изоморфизм в $[\\mathcal{C},\\mathcal{D}]$ = поточечный изоморфизм). Вискеринг, горизонтальная композиция и двумерный закон обмена между вертикальной и горизонтальной композициями оформлены в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `whisker_left`, `whisker_right`, `horiz_comp_nat_trans`, `nat_trans_interchange`. *Цена слоя (как в 14.1):* `src/category/` (21 файл, 264 `Qed`, 489 объявлений) проверен компилятором по каждому объявлению — `Print Assumptions` даёт «Closed under the global context».",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:171) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem nat_trans_interchange : forall (C D E : Category) (F1 F2 F3 : Functor C D) (G1 G2 G3 : Functor D E) (alpha1 : NatTrans C D F1 F2) (alpha2 : NatTrans C D F2 F3) (beta1 : NatTrans D E G1 G2) (beta2 : NatTrans D E G2 G3), nt_eq C E (compose_functor C D E G1 F1) (compose_functor C D E G3 F3) (horiz_comp_nat_trans C D E F1 F3 G1 G3 (vert_comp_nat_trans C D F1 F2 F3 alpha1 alpha2) (vert_comp_nat_trans D E G1 G2 G3 "
   },
   {
    "line": 202,

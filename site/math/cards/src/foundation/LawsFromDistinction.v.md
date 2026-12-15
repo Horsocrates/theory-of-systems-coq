@@ -25,9 +25,9 @@ key:
   ]
 uniqueness: { score: 1, kind: exposition }
 audit:
-  date: "2026-12-10"
+  date: "2026-12-15"
   models: [ "Claude Fable 5.2" ]
-  blob: "e4adbc96e7f95431764182cbfe90fabdbfb40fe8"
+  blob: "7bb7e0ca95640bb7185eba4d4531b2c11008b862"
 ---
 
 <!-- Строка заголовка в коде: The five laws over Distinction: what is given and what is proved

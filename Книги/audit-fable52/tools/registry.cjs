@@ -13,7 +13,7 @@ const REPO = path.resolve(__dirname, '..', '..', '..').split(path.sep).join('/')
 const OUT = REPO + '/Книги/audit-fable52';
 const PA = process.env.TOS_PA || 'C:/Users/abary/tos-audit-build/pa-all.tsv';
 const FORMAL = process.env.TOS_FORMAL || 'C:/Users/abary/quartz-put-mudrosti/tools/formal-files.json';
-const MAIN = process.env.TOS_MAIN || 'ab5cae31e293b98e179e0f1885e53dc7a176e416';
+const MAIN = process.env.TOS_MAIN || 'origin/main';
 const WRITE = process.argv.includes('--write');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const lines = (s) => s.split(/\r?\n/);

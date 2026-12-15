@@ -24,7 +24,9 @@
     sides), the independence of the two fields, and "L3 = classic" as a
     two-way equivalence without axioms: foundation/DistinctionCoDefinition.v.
     Resting on Classical_Prop.classic here: Law_of_ExcludedMiddle and
-    L4_double_negation. The other 23 are closed.
+    L4_double_negation. The other 23 are closed; one of them,
+    L1_distinction_preserves, names distinction_of in its statement:
+    the proof is closed, distinction_of itself is built with classic.
 *)
 
 From ToS Require Import foundation.Distinction.

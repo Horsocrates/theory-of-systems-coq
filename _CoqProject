@@ -2235,3 +2235,7 @@ src/zeta/EulerProductConvergence.v
 src/zeta/DirichletEtaCriticalStrip.v
 src/zeta/MertensDirichletSynthesis.v
 src/zeta/ZeroStructureParametric.v
+src/category/AdjunctionCompleteness.v
+src/category/EquivalenceAndGalois.v
+src/category/SetoidToposCalibration.v
+src/category/ProcessAndERRSynthesis.v

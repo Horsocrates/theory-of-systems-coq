@@ -133,7 +133,7 @@ Definition other_c : Constitution :=
            | _ => RForbidden
            end.
 
-Theorem change_necessary_is_other_A : ~ same_A human_c other_c.
+Theorem change_necessary_is_not_A : ~ same_A human_c other_c.
 Proof. intros H. specialize (H 0). simpl in H. discriminate. Qed.
 
 (** The empty cell in general (TZh-V2): a critical characteristic mutable
@@ -248,10 +248,10 @@ Proof. reflexivity. Qed.
 (** "The same A, just changed in its essence" — the substitution: with a
     different criterion there stands not-A taken for A; there is a role
     where the constitutions disagree, and same_A fails. *)
-Theorem essence_change_is_other_A :
+Theorem essence_change_is_not_A :
   ~ same_A human_c other_c /\ (exists r, human_c r <> other_c r).
 Proof.
-  split; [exact change_necessary_is_other_A |].
+  split; [exact change_necessary_is_not_A |].
   exists 0. simpl. discriminate.
 Qed.
 
@@ -355,12 +355,13 @@ Qed.
        layer_of; same_A_refl is reflexivity of the role-by-role equality.
 
     3. NOT THE SAME A. critical_mutable_impossible,
-       change_necessary_is_other_A and essence_change_is_other_A (its
+       change_necessary_is_not_A and essence_change_is_not_A (its
        first conjunct repeats the previous one) state ~ same_A: a
        constitution with another status of a necessary role is not the
        same A. The words of the text: there stands not-A taken for A (the
        author's word of 29.11.2026; the formula of 21.07.2026 read
-       "another A", and two theorem names keep it as labels cited by pages).
+       "another A"; two theorem names kept it until 2026-12-15 and now end
+       in _is_not_A).
        The formula holds for a role of any status
        (status_change_is_not_same_A): same_A compares every role.
 

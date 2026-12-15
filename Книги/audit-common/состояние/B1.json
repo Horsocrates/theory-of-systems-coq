@@ -1,0 +1,17 @@
+{
+  "id": "B1",
+  "state": "готово к запуску",
+  "updated": "2026-12-15",
+  "by": "Fable (начальная запись)",
+  "now": "",
+  "next": "",
+  "waiting": "",
+  "percent": null,
+  "claims": [],
+  "undelivered": [],
+  "questions": [],
+  "decisions": [],
+  "notes": [
+    "Список расхождений — `Книги/audit-codex/p01/qed-review.tsv`; число 65 подтверждено принимающим 15.12."
+  ]
+}

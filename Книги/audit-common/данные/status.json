@@ -1,0 +1,951 @@
+{
+ "schema": 1,
+ "generated": "2026-12-15T08:37:16.525Z",
+ "directions": [
+  {
+   "id": "F1",
+   "title": "Законы Логики: карточки",
+   "kind": "код",
+   "about": "99 файлов `src/foundation`, уже прочитанных аудитом целиком. Осталось написать и принять карточки № 24–99 очереди `Книги/audit-codex/queue.tsv`.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 1,
+   "state": "идёт",
+   "now": "карточек принято 23 из 99; пишет Codex",
+   "next": "№ 24–26 очереди: `ERRDynamics.v`, `GaugePositReduction.v`, `KnowledgeProcess.v`",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 99,
+    "partly": 0,
+    "read": 99,
+    "cards": {
+     "принята": 23,
+     "черновик": 0,
+     "заготовка": 76,
+     "нет": 0
+    },
+    "percent": 100,
+    "percent_cards": 23
+   },
+   "decisions": [
+    {
+     "date": "2026-12-15",
+     "quote": "Давай синхронизируем твою работу и Codex, что бы вы видели кто чем занимается. Если у него качество аудита хорошее, то будет делать первичный, а ты принимать и отправлять на main.",
+     "about": "роли: Codex — первичный аудит, Fable — приёмка и main"
+    },
+    {
+     "date": "2026-12-15",
+     "quote": "Все А - делай",
+     "about": "306-а: карточки № 24–99 пишет Codex, Fable сверяет и ставит отметку"
+    }
+   ],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F1.md"
+  },
+  {
+   "id": "F2",
+   "title": "E/R/R и ядро триады",
+   "kind": "код",
+   "about": "Группа E/R/R слоя `src/foundation`, файл ядра `TheoryOfSystems_Core_ERR.v` и `Roles.v`. Идёт проработка модели вместе с автором.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 1,
+   "state": "идёт",
+   "now": "проработка модели E/R/R вместе с автором (решения 14.12)",
+   "next": "сдать пакетом то, что уже изменено в общей папке",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable по файлам `Книги/audit-codex/p01/err`",
+   "metrics": {
+    "files": 46,
+    "partly": 7,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 46
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [
+    "src/Roles.v",
+    "страница «Теория Систем» (RU, EN)",
+    "глава II.5 тома (RU, EN)",
+    "строки страницы «Формализация» в копии репозитория"
+   ],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F2.md"
+  },
+  {
+   "id": "F3",
+   "title": "Знание и рассуждение",
+   "kind": "код",
+   "about": "Модель знания, вопроса и рассуждения: группа «Знание и рассуждение» слоя `src/foundation` и `Architecture_of_Reasoning/`.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 1,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "первый пакет — 6–8 файлов из списка ниже",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 38,
+    "partly": 2,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 38
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F3.md"
+  },
+  {
+   "id": "F4",
+   "title": "Математика и P4 в основании",
+   "kind": "код",
+   "about": "Группа «Математика и P4» слоя `src/foundation` и новые файлы слоя: процессы, уровни, счёт, диагональ, парадоксы.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 77,
+    "partly": 35,
+    "read": 1,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 77
+    },
+    "percent": 1,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F4.md"
+  },
+  {
+   "id": "F5",
+   "title": "Физика в основании",
+   "kind": "код",
+   "about": "Группа «Физика» слоя `src/foundation`. Невыведенные значения называть горизонтом; отделять вывод модели, совпадение чисел и утверждение о мире.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 3,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 148,
+    "partly": 7,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 148
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F5.md"
+  },
+  {
+   "id": "F6",
+   "title": "Своды и метафизика основания",
+   "kind": "код",
+   "about": "Сводные файлы аудита и метафизика слоя `src/foundation`.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 3,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 23,
+    "partly": 1,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 23
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F6.md"
+  },
+  {
+   "id": "F7",
+   "title": "Корень и язык",
+   "kind": "код",
+   "about": "Файлы в корне `src/` (анализ над процессами, типы, компилятор) и `src/extraction/`.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 3,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 109,
+    "partly": 56,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 109
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F7.md"
+  },
+  {
+   "id": "F8",
+   "title": "Математические разделы",
+   "kind": "код",
+   "about": "Алгебра, анализ, геометрия, множества, категории, числа, дзета, нестандартный анализ, комбинаторика.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 221,
+    "partly": 147,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 221
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F8.md"
+  },
+  {
+   "id": "F9",
+   "title": "Процессы",
+   "kind": "код",
+   "about": "Слой `src/process/` и `src/process_qm/`.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 4,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 386,
+    "partly": 120,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 386
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F9.md"
+  },
+  {
+   "id": "F10",
+   "title": "Стандартная библиотека",
+   "kind": "код",
+   "about": "Слой `src/stdlib/`. Делить на пакеты по подпапкам.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 4,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 703,
+    "partly": 71,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 703
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F10.md"
+  },
+  {
+   "id": "F11",
+   "title": "Физика вне основания",
+   "kind": "код",
+   "about": "Калибровочные поля, решётка, Навье–Стокс, квантовая физика, свет, тепло и остальные физические папки.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 4,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 253,
+    "partly": 20,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 253
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F11.md"
+  },
+  {
+   "id": "F12",
+   "title": "Вычисления и приложения",
+   "kind": "код",
+   "about": "Информатика, информация, коррекция ошибок, этика, опыты.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 4,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "files": 61,
+    "partly": 3,
+    "read": 0,
+    "cards": {
+     "принята": 0,
+     "черновик": 0,
+     "заготовка": 0,
+     "нет": 61
+    },
+    "percent": 0,
+    "percent_cards": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/F12.md"
+  },
+  {
+   "id": "T0",
+   "title": "Незакрытые записи Частей I–XIII",
+   "kind": "том",
+   "about": "74 записи ведомостей без ручной сверки формулы и записи с устаревшей версией файла; список — `Книги/audit-codex/tom-review.tsv`.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 75,
+    "records": 7427,
+    "ok": 7353,
+    "open": 74,
+    "percent": 99
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T0.md"
+  },
+  {
+   "id": "T14",
+   "title": "Часть XIV: сдача Carbon",
+   "kind": "том",
+   "about": "Второй проход Carbon по «Категории систем»: тексты глав 14.4–14.7, правки существующих файлов, свод.",
+   "primary": "Carbon",
+   "acceptor": "Fable",
+   "order": 1,
+   "state": "идёт",
+   "now": "шаг 1 внесён (файлы, карточки, сноски)",
+   "next": "шаг 2 — тексты глав 14.4–14.7 (В-01 … В-04)",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 7,
+    "records": 721,
+    "ok": 721,
+    "open": 0,
+    "percent": 40
+   },
+   "decisions": [
+    {
+     "date": "2026-12-15",
+     "quote": "Все А.",
+     "about": "311-а … 314-а"
+    }
+   ],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T14.md"
+  },
+  {
+   "id": "T15",
+   "title": "Часть XV: Вычисления и граница финитизации",
+   "kind": "том",
+   "about": "Полный проход глав Части против формализации: каждое утверждение главы — к точному имени, посылкам и цене. До сих пор сверялась только цена отдельных имён.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 1,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "глава 15.1",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 7,
+    "records": 5,
+    "ok": 5,
+    "open": 0,
+    "percent": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T15.md"
+  },
+  {
+   "id": "T16",
+   "title": "Часть XVI: Функция как процесс",
+   "kind": "том",
+   "about": "Полный проход глав Части против формализации: каждое утверждение главы — к точному имени, посылкам и цене. До сих пор сверялась только цена отдельных имён.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 6,
+    "records": 0,
+    "ok": 0,
+    "open": 0,
+    "percent": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T16.md"
+  },
+  {
+   "id": "T17",
+   "title": "Часть XVII: Дискретная математика, вероятность, информация",
+   "kind": "том",
+   "about": "Полный проход глав Части против формализации: каждое утверждение главы — к точному имени, посылкам и цене. До сих пор сверялась только цена отдельных имён.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 7,
+    "records": 0,
+    "ok": 0,
+    "open": 0,
+    "percent": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T17.md"
+  },
+  {
+   "id": "T18",
+   "title": "Часть XVIII: Процессная иерархия",
+   "kind": "том",
+   "about": "Полный проход глав Части против формализации: каждое утверждение главы — к точному имени, посылкам и цене. До сих пор сверялась только цена отдельных имён.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 5,
+    "records": 0,
+    "ok": 0,
+    "open": 0,
+    "percent": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T18.md"
+  },
+  {
+   "id": "T19",
+   "title": "Часть XIX: Нестандартный анализ над процессами",
+   "kind": "том",
+   "about": "Полный проход глав Части против формализации: каждое утверждение главы — к точному имени, посылкам и цене. До сих пор сверялась только цена отдельных имён.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 7,
+    "records": 0,
+    "ok": 0,
+    "open": 0,
+    "percent": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T19.md"
+  },
+  {
+   "id": "T20",
+   "title": "Часть XX: Заключительный синтез",
+   "kind": "том",
+   "about": "Полный проход глав Части против формализации: каждое утверждение главы — к точному имени, посылкам и цене. До сих пор сверялась только цена отдельных имён.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 4,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "chapters": 6,
+    "records": 4,
+    "ok": 3,
+    "open": 1,
+    "percent": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/T20.md"
+  },
+  {
+   "id": "B1",
+   "title": "Аналитическая база",
+   "kind": "база",
+   "about": "`docs/database`: поле `qed` расходится с исходником у 65 файлов и пусто у 6; поля «что ново» с прежними чтениями (находки карточного прохода).",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 2,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {
+    "cards": 2165,
+    "qed_mismatch": 65,
+    "qed_empty": 6,
+    "missing": 0
+   },
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/B1.md"
+  },
+  {
+   "id": "E1",
+   "title": "Английские страницы и LaTeX",
+   "kind": "перевод",
+   "about": "Задачи 1–16 списка `Книги/Аудит-foundation/05 Задачи для английских страниц.md`: английские пары глав и страниц, правленных аудитом.",
+   "primary": "Codex",
+   "acceptor": "Fable",
+   "order": 4,
+   "state": "очередь",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {},
+   "decisions": [],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/E1.md"
+  },
+  {
+   "id": "C1",
+   "title": "Кабинет автора",
+   "kind": "инструмент",
+   "about": "Страница, где видно состояние всех направлений, вопросы и сдачи. Задание — `Книги/audit-common/02 Задание Carbon — кабинет автора.md`.",
+   "primary": "Carbon (Gemini)",
+   "acceptor": "Fable",
+   "order": 1,
+   "state": "готово к запуску",
+   "now": "",
+   "next": "передать задание Carbon",
+   "waiting": "",
+   "updated": "2026-12-15",
+   "by": "Fable (начальная запись)",
+   "metrics": {},
+   "decisions": [
+    {
+     "date": "2026-12-15",
+     "quote": "И можешь создать задачу для Gemini Carbon собрать нам \"кабинет\" для меня, где мы будем видеть весь статус работы по всем текущим задачам?",
+     "about": "задание на кабинет"
+    }
+   ],
+   "claims": [],
+   "undelivered": [],
+   "packages": [],
+   "brief": "Книги/audit-common/запуск/C1.md"
+  }
+ ],
+ "lines": [
+  {
+   "id": "O-math",
+   "title": "Сайт: «Математика» и база /db/",
+   "journal": "`site/math/README.md`",
+   "state": "нет данных",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "",
+   "percent": null
+  },
+  {
+   "id": "O-corpus",
+   "title": "Корпус философии и английский перевод",
+   "journal": "`Книги/Корпус философии/`",
+   "state": "нет данных",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "",
+   "percent": null
+  },
+  {
+   "id": "O-ja",
+   "title": "Японская версия сайта",
+   "journal": "`Книги/Японская версия сайта/00 План и журнал.md`",
+   "state": "нет данных",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "",
+   "percent": null
+  },
+  {
+   "id": "O-ar",
+   "title": "Инструмент рассуждения (линия И)",
+   "journal": "`Книги/Корпус философии/08 Инструмент для ИИ — журнал.md`",
+   "state": "нет данных",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "",
+   "percent": null
+  },
+  {
+   "id": "O-book",
+   "title": "Книга «Архитектура Рассуждения»",
+   "journal": "`Книги/Архитектура Рассуждения — книга/00 План выпуска.md`",
+   "state": "нет данных",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "",
+   "percent": null
+  },
+  {
+   "id": "O-video",
+   "title": "Видео-лекции и начитка",
+   "journal": "`C:/Users/abary/put-mudrosti-video`",
+   "state": "нет данных",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "",
+   "percent": null
+  },
+  {
+   "id": "O-class",
+   "title": "Класс моделей ИИ",
+   "journal": "`classroom-app/`",
+   "state": "нет данных",
+   "now": "",
+   "next": "",
+   "waiting": "",
+   "updated": "",
+   "percent": null
+  }
+ ],
+ "questions": [],
+ "packages": [],
+ "mail": [
+  {
+   "file": "2026-12-15_1050_Fable_Codex_общий-план-и-первая-сдача.md",
+   "from": "Fable",
+   "to": "Codex (F1, F2)",
+   "direction": "F2",
+   "subject": "Общий план, роли и просьба сдать сделанное по E/R/R",
+   "date": "2026-12-15 10:50",
+   "needs_reply": true,
+   "reply_to": "Автор 15.12 решил: первичный аудит — ты, приёмка и отправка в `main` — я. План — `Книги/audit-common/00 Общий план аудита.md`, правила — `01 Протокол связи.md`. Карточки № 24–99 твои (F1); я сверяю и ставлю отметку.",
+   "answered": false
+  }
+ ],
+ "totals": {
+  "files": 2164,
+  "read": 100,
+  "partly": 469,
+  "cards_accepted": 23,
+  "cards_draft": 0,
+  "chapters": 120,
+  "questions_open": 0,
+  "packages_waiting": 0,
+  "mail_waiting": 1
+ },
+ "git": {
+  "branch": "log2-process-and-catalog",
+  "head": "20b78a7e",
+  "main": "e4c416f9",
+  "ahead_of_main": 5,
+  "not_pushed": 0,
+  "last_commits": [
+   {
+    "hash": "20b78a7e",
+    "date": "2026-12-15",
+    "subject": "audit of the tome, Part XIV: Carbon's second pass, step 1 -- author's word \"all A\" (311-a ... 314-a): four new files of src/category, a strengthening, footnotes; a database card for ReasoningConstitution.v"
+   },
+   {
+    "hash": "0fd3e279",
+    "date": "2026-12-15",
+    "subject": "audit of the tome, Part XIV: Carbon's second pass is checked -- questions 311-313 (four new files of src/category, one strengthening, footnotes) are written down; nothing is applied"
+   },
+   {
+    "hash": "3cba7057",
+    "date": "2026-12-15",
+    "subject": "audit-fable52: ten cards are stamped after step 54 -- five with the new scores, two whose files changed, three written by Codex and checked by Fable (306-a, 307-a)"
+   },
+   {
+    "hash": "236e0127",
+    "date": "2026-12-15",
+    "subject": "audit of src/foundation, step 54 -- author's word \"all A - do\" (304-a ... 310-a): the price of a statement, two theorem names, five scores, counters of the page \"Formalization\""
+   },
+   {
+    "hash": "c4b9b6e3",
+    "date": "2026-12-15",
+    "subject": "audit-fable52: first wave of the file cards -- fourteen cards are checked against the statements and stamped (300-a, 301-a); questions 306-310 are written down"
+   },
+   {
+    "hash": "9daa0f79",
+    "date": "2026-12-11",
+    "subject": "line I (AR instrument): journal 08 -- record И-19, the edits of question 4(а) applied; the review of 2026-10-29 enters the repository; author's word \"Коммит и пуш\""
+   },
+   {
+    "hash": "48885e47",
+    "date": "2026-12-10",
+    "subject": "audit of src/foundation, step 54 -- questions 304-305 (the price of a statement, 14 declarations) are written down; nothing is applied"
+   },
+   {
+    "hash": "39834204",
+    "date": "2026-12-10",
+    "subject": "audit-fable52: author's word \"all A - do\" (300-a ... 303-a) -- the three pilot cards get the audit stamp; the card checker reads stamped cards and checks prices"
+   },
+   {
+    "hash": "058244fe",
+    "date": "2026-12-10",
+    "subject": "audit-fable52: pilot of the file cards for the site database /db/ -- three drafts, the helper brief, the dossier and the checker; a finding on the price of a statement"
+   },
+   {
+    "hash": "98dd8df8",
+    "date": "2026-12-10",
+    "subject": "audit-fable52: register of formalization files that have passed the audit (author's word of 2026-12-09)"
+   },
+   {
+    "hash": "6f109649",
+    "date": "2026-12-10",
+    "subject": "audit of the tome, Part XIII: acceptance of Carbon's second pass, step 4 -- author's word \"all A - do\" (296-a ... 299-a): summary of results, task for the English chapters"
+   },
+   {
+    "hash": "731df642",
+    "date": "2026-12-10",
+    "subject": "audit of the tome, Part XIII: acceptance of Carbon's second pass, step 4 -- questions 296-299 (record in the summary of results, external pages) are written down; nothing is applied"
+   }
+  ],
+  "uncommitted": {
+   "не определено": {
+    "modified": 4,
+    "untracked": 2
+   },
+   "чат /math/": {
+    "modified": 141,
+    "untracked": 2
+   },
+   "выясняется": {
+    "modified": 1,
+    "untracked": 0
+   },
+   "выясняется: Codex или «Корпус»": {
+    "modified": 4,
+    "untracked": 0
+   },
+   "Codex (F2)": {
+    "modified": 6,
+    "untracked": 0
+   },
+   "Fable": {
+    "modified": 2,
+    "untracked": 1
+   },
+   "чат «Корпус»": {
+    "modified": 2,
+    "untracked": 6
+   },
+   "прочие черновики в Книги/": {
+    "modified": 2,
+    "untracked": 74
+   },
+   "AoR-soft": {
+    "modified": 0,
+    "untracked": 1
+   },
+   "видео": {
+    "modified": 0,
+    "untracked": 2
+   },
+   "карточки (F1)": {
+    "modified": 0,
+    "untracked": 79
+   },
+   "вне реестра": {
+    "modified": 0,
+    "untracked": 1
+   },
+   "Codex": {
+    "modified": 0,
+    "untracked": 1
+   },
+   "книга АР": {
+    "modified": 0,
+    "untracked": 1
+   },
+   "японская версия": {
+    "modified": 0,
+    "untracked": 1
+   }
+  }
+ },
+ "warnings": []
+}

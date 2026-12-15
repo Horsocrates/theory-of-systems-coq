@@ -2,7 +2,7 @@
 
 _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**17 files / 143 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=8 / s1=9 / s0=0
+**21 files / 264 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=12 / s1=9 / s0=0
 
 ---
 
@@ -573,4 +573,342 @@ _Generated from `category.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Uniqueness - score 1 (exposition).** Вложение Йонеды собрано как один функтор с законами и уровнями рядом с мономорфной записью Category корпуса; ограничения уровней названы компилятором, отказы закреплены командой Fail; результат перенесён на каждую категорию корпуса и на категорию систем каждого уровня.
 > _Caveat:_ Математика классическая (вложение Йонеды полно и верно; категория предпучков велика); в библиотеках теории категорий для систем доказательств то же делается полиморфизмом по вселенным. Записи файла — собственные копии с уровнями; общий Record Category корпуса остался мономорфным, и для него стена стоит по-прежнему (category/UniverseWall.v). Совпадение на стрелках с yoneda_embed_mor корпуса (reflexivity) и загрузка файла рядом с каждой из двух сторон стены — записи опыта (06.12.2026), в файле их нет. Естественность вложения по C и бикатегория категорий с уровнями — горизонт. [06.12.2026, Часть XIV, шаг по решению автора 88-б; все объявления замкнуты по компилятору; оба отказа — несовместимость уровней, проверено снятием Fail.]
+
+---
+
+## #2192 - `src/category/AdjunctionCompleteness.v` - score 2 (methods)
+
+**Complete constructive adjunction theory: Hom-bijection equivalence, uniqueness of adjoints up to NaturalIso, composition, full finite RAPL/LAPL, and the monad induced by an adjunction**
+
+- **Topic.** is_natural_adjunction (triangles + unit_natural + counit_natural), equivalence with HomAdjBijection, uniqueness of right and left adjoints up to unique unit-compatible NaturalIso (right_adjoint_unique_up_to_nat_iso, left_adjoint_unique_up_to_nat_iso), composition of adjunctions, non-trivial corpus instance level_adj_is_natural_adjunction (from LevelForgetFunctor.v), RAPL for binary products and equalizers and LAPL for initial objects and binary coproducts, CatMonad and monad_of_adjunction with stdlib.Monad bridge on TypeCat.
+- **Role.** Closes four explicit horizons of Part XIV Chapters 14.4 and 14.5 (uniqueness of right adjoints up to NaturalIso; general finite RAPL beyond terminal objects; every adjunction induces a monad; non-trivial corpus Adjunction witness via LevelAdj L).
+- **Counts.** Qed 38 / Admitted 0 / axioms 0
+- **Imports.** TheoryOfSystems_Core_ERR, SystemCategory, LevelFunctors, LevelForgetFunctor; stdlib.Category, stdlib.Functor, stdlib.Adjunction, stdlib.Monad; category.FunctorCategory, category.NaturalIsomorphism, category.RightAdjointPreservesLimits; category.SetoidCategory, category.SetoidProducts, category.SetoidCoproducts, category.SetoidEqualizers
+- **E/R/R.** _Elements:_ категории C, D, E; функторы F, G; естественные преобразования единицы и коединицы; биекции транспонирования phi и psi; конусы произведений и уравнителей; категорные монады (T, eta, mu). _Roles:_ левый сопряжённый F — сохраняющий копределы; правый сопряжённый G — сохраняющий пределы; сопряжённый переход theta — канонический естественный изоморфизм единственности; T = G . F — эндофунктор индуцированной монады. _Rules:_ треугольные тождества + естественность единицы и коединицы равносильны естественной биекции Hom_D(F c, d) ~ Hom_C(c, G d); правый и левый сопряжённые единственны с точностью до NaturalIso; правые сопряжённые сохраняют произведения и уравнители, левые — инициальные объекты и копроизведения; всякое естественное сопряжение индуцирует CatMonad. _P4:_ все универсальные медиаторы и переходы между сопряжёнными выписаны конечными композициями над сетоидным равенством стрелок cat_mor_eq без аксиом выбора, исключённого третьего и функциональной экстенсиональности (все 58 объявлений замкнуты).
+- **Classical counterpart.** Equivalence of unit-counit adjunctions and natural Hom-set bijections, uniqueness of right and left adjoints up to canonical natural isomorphism, composition of adjunctions, general preservation of limits by right adjoints (RAPL: products, equalizers) and colimits by left adjoints (LAPL: initial objects, coproducts), and the monad (G . F, eta, G eps F) induced by an adjunction (Mac Lane, CWM Ch. IV, VI) are classical category theory. NEW: constructive setoid-category formalization over the corpus Record Category / Record Adjunction with 0 axioms, bridging LevelForgetFunctor.LevelAdj L and stdlib/Monad.v.
+- **Tags.** category-theory, adjunction, RAPL, monad, natural-isomorphism, methods
+
+**Lemmas (58):**
+
+| name | kind | role |
+|---|---|---|
+| `counit_natural` | Definition | естественность коединицы сопряжения eps : F . G => id_D |
+| `is_natural_adjunction` | Definition | полное категорное сопряжение: треугольные тождества и естественность единицы и коединицы |
+| `id_adjunction_counit_natural` | Lemma | коединица тождественного сопряжения естественна |
+| `id_is_natural_adjunction` | Theorem | тождественное сопряжение удовлетворяет is_natural_adjunction |
+| `adj_unit_nt` | Definition | упаковка естественной единицы сопряжения в запись NatTrans |
+| `adj_counit_nt` | Definition | упаковка естественной коединицы сопряжения в запись NatTrans |
+| `adj_phi` | Definition | правое транспонирование Hom_D(F c, d) -> Hom_C(c, G d) |
+| `adj_psi` | Definition | левое транспонирование Hom_C(c, G d) -> Hom_D(F c, d) |
+| `adj_phi_compat` | Lemma | правое транспонирование уважает равенство морфизмов cat_mor_eq |
+| `adj_psi_compat` | Lemma | левое транспонирование уважает равенство морфизмов cat_mor_eq |
+| `adj_phi_psi` | Lemma | круговой обход phi (psi g) == g из естественности единицы и правого треугольника |
+| `adj_psi_phi` | Lemma | двойственный круговой обход psi (phi f) == f из естественности коединицы и левого треугольника |
+| `adj_phi_natural_left` | Lemma | естественность правого транспонирования по левому аргументу c |
+| `adj_phi_natural_right` | Lemma | естественность правого транспонирования по правому аргументу d |
+| `adj_psi_natural_right` | Lemma | естественность левого транспонирования по правому аргументу d |
+| `adj_psi_natural_left` | Lemma | естественность левого транспонирования по левому аргументу c |
+| `HomAdjBijection` | Record | запись естественной биекции Hom-множеств Hom_D(F c, d) ~ Hom_C(c, G d) |
+| `hom_bijection_of_adj` | Definition | построение естественной биекции Hom-множеств по естественному сопряжению |
+| `adj_from_hom_bijection` | Definition | восстановление записи Adjunction по естественной биекции Hom-множеств |
+| `hab_phi_as_unit` | Lemma | представление правого транспонирования через единицу G f . eta_c |
+| `hab_psi_as_counit` | Lemma | представление левого транспонирования через коединицу eps_d . F g |
+| `adj_from_hom_bijection_valid` | Theorem | ★ эквивалентность двух определений сопряжения: биекция Hom-множеств даёт is_natural_adjunction |
+| `right_adj_mate_comp` | Definition | компонента канонического сопряжённого перехода G1 d -> G2 d между двумя правыми сопряжёнными |
+| `right_adj_mate_natural` | Lemma | естественность канонического перехода между двумя правыми сопряжёнными к F |
+| `right_adj_mate_left_inv` | Lemma | взаимная обратимость канонических переходов между двумя правыми сопряжёнными |
+| `right_adj_mate_compat_unit` | Lemma | согласованность канонического изоморфизма правых сопряжённых с единицами eta1 и eta2 |
+| `right_adjoint_unique_up_to_nat_iso` | Theorem | ★ единственность правого сопряжённого с точностью до единственного естественного изоморфизма, согласованного с единицами |
+| `left_adj_mate_comp` | Definition | компонента канонического перехода F1 c -> F2 c между двумя левыми сопряжёнными к G |
+| `left_adj_mate_natural` | Lemma | естественность канонического перехода между двумя левыми сопряжёнными |
+| `left_adj_mate_left_inv` | Lemma | взаимная обратимость канонических переходов между двумя левыми сопряжёнными |
+| `left_adjoint_unique_up_to_nat_iso` | Theorem | ★ единственность левого сопряжённого с точностью до естественного изоморфизма |
+| `compose_hom_bijection` | Definition | композиция естественных биекций Hom-множеств для последовательных пар функторов |
+| `compose_adjunction` | Definition | композиция двух естественных сопряжений (F2 . F1) -\| (G1 . G2) |
+| `compose_adjunction_valid` | Theorem | ★ композиция двух естественных сопряжений снова есть естественное сопряжение |
+| `level_adj_is_natural_adjunction` | Theorem | ★ нетривиальный экземпляр корпуса: межуровневое сопряжение LevelAdj L удовлетворяет is_natural_adjunction |
+| `forget_functor_preserves_terminal` | Corollary | функтор забывания уровня ForgetFunctor L сохраняет терминальные объекты |
+| `is_binary_product` | Definition | общекатегорное универсальное свойство бинарного произведения |
+| `is_equalizer` | Definition | общекатегорное универсальное свойство уравнителя параллельной пары стрелок |
+| `is_binary_coproduct` | Definition | общекатегорное универсальное свойство бинарного копроизведения |
+| `setoid_has_binary_products` | Lemma | бинарные произведения в SetoidCat удовлетворяют общему определению is_binary_product |
+| `setoid_has_equalizers` | Lemma | уравнители в SetoidCat удовлетворяют общему определению is_equalizer |
+| `setoid_has_binary_coproducts` | Lemma | бинарные копроизведения в SetoidCat удовлетворяют общему определению is_binary_coproduct |
+| `right_adjoint_preserves_products` | Theorem | ★ RAPL для произведений: всякий правый сопряжённый сохраняет бинарные произведения |
+| `right_adjoint_preserves_equalizers` | Theorem | ★ RAPL для уравнителей: всякий правый сопряжённый сохраняет уравнители |
+| `left_adjoint_preserves_initial` | Theorem | ★ LAPL для инициальных объектов: всякий левый сопряжённый сохраняет инициальные объекты |
+| `left_adjoint_preserves_coproducts` | Theorem | ★ LAPL для копроизведений: всякий левый сопряжённый сохраняет бинарные копроизведения |
+| `embed_to_forgettable_preserves_initial` | Corollary | функтор вложения в забываемую подкатегорию сохраняет инициальные системы |
+| `CatMonad` | Record | запись категорной монады (эндофунктор T, единица eta, умножение mu и три закона монады) на произвольной категории |
+| `adj_monad_mu_natural` | Lemma | естественность умножения mu_c = G(eps_{F c}) индуцированной монады |
+| `adj_monad_left_unit` | Lemma | закон левой единицы mu_c . eta_{T c} == id_{T c} из правого треугольника сопряжения |
+| `adj_monad_right_unit` | Lemma | закон правой единицы mu_c . T(eta_c) == id_{T c} из левого треугольника сопряжения |
+| `adj_monad_assoc` | Lemma | ассоциативность умножения mu_c . T(mu_c) == mu_c . mu_{T c} из естественности коединицы |
+| `monad_of_adjunction` | Definition | ★ всякое естественное сопряжение индуцирует категорную монаду (G . F, eta, G eps F) |
+| `level_system_monad` | Definition | конкретная категорная монада на SystemCat L, индуцированная сопряжением LevelAdj L |
+| `level_system_monad_on_objects` | Theorem | индуцированная уровневая монада тождественна на объектах SystemCat L |
+| `stdlib_monad_of_typecat_monad` | Definition | перевод всякой категорной монады на TypeCat в вычислительную запись Monad (return/bind) из stdlib/Monad.v |
+| `adjunction_on_typecat_yields_stdlib_monad` | Theorem | всякое естественное сопряжение с базой TypeCat порождает экземпляр stdlib.Monad |
+| `adjunction_completeness_synthesis` | Theorem | сводная теорема полноты теории сопряжений, RAPL и индуцированных монад |
+
+**Key lemmas (deep):**
+
+- **`right_adjoint_unique_up_to_nat_iso`** - Любые два правых сопряжённых G1, G2 к одному функтору F канонически естественно изоморфны в категории функторов [D, C], причём изоморфизм единствен при условии согласованности с единицами сопряжений. Закрывает горизонт сноски 1 Главы 14.5. _(adjunction, uniqueness, natural-isomorphism)_
+- **`right_adjoint_preserves_products`** - Всякий правый сопряжённый при естественных единице и коединице сохраняет бинарные произведения (а вместе с right_adjoint_preserves_equalizers и терминалом из RightAdjointPreservesLimits.v — весь базис конечных пределов). Закрывает горизонт общего RAPL Главы 14.5. _(RAPL, products, limits)_
+- **`monad_of_adjunction`** - Всякое естественное сопряжение F -\| G на произвольной категории C индуцирует категорную монаду (G . F, eta, G eps F) со всеми тремя законами; на TypeCat она переводится в запись stdlib.Monad без функциональной экстенсиональности. Закрывает горизонт раздела 14.5.3. _(monad, adjunction, kleisli)_
+- **`level_adj_is_natural_adjunction`** - Межуровневое сопряжение LevelAdj L : EmbedToForgettable L -\| ForgetFunctor L из LevelForgetFunctor.v удовлетворяет полному набору условий is_natural_adjunction, давая нетривиальный экземпляр для RAPL, LAPL и индуцированной монады уровней. _(levels, adjunction, instance)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: замкнута конструктивная теория сопряжений над сетоид-категориями — эквивалентность с биекцией Hom-множеств, единственность правого и левого сопряжённых с точностью до NaturalIso, композиция, общий конечный RAPL/LAPL и вывод категорной и вычислительной монады из произвольного сопряжения с инстанцированием на LevelAdj L.
+> _Caveat:_ Теоремы классической теории категорий (Маклейн, CWM IV и VI). Запись stdlib.Adjunction корпуса оставлена без изменений для обратной совместимости; естественность единицы и коединицы выражена явным предикатом is_natural_adjunction. Все 58 объявлений замкнуты по Print Assumptions (0 аксиом). Приёмка 15.12.2026 (311-а): монада сопряжения LevelAdj на объектах тождественна (level_system_monad_on_objects); заключение adjunction_on_typecat_yields_stdlib_monad называет только конструктор типов монады, связь операций с сопряжением в формулировку не входит.
+
+---
+
+## #2193 - `src/category/EquivalenceAndGalois.v` - score 2 (methods)
+
+**Interchange law, transitivity of CatEquiv (multi-step ToS level tower), and genuine Adjunction instances for Galois correspondences**
+
+- **Topic.** whisker_left/right, horiz_comp_nat_trans, nat_trans_interchange; equiv_F_faithful, equiv_F_full, equiv_trans; iter_LS, level_tower_equiv, any_two_nonbottom_levels_equivalent, bottom_isolated_from_entire_tower; PreorderCat, GaloisConnection, preorder_adjunction_iff_galois; q23_galois_adjunction with iso characterization on the 5 V4-subgroups and intermediate subfields; counterexamples F_obj_not_monotone_on_geom_coarser / geom_coarser_GF_fails_for_length_one and repaired defect_length_galois_adjunction.
+- **Role.** Closes three explicit horizons of Part XIV Chapters 14.4 and 14.5 (transitivity of CatEquiv; packaging the Q[sqrt 2, sqrt 3]/Q Galois correspondence as an Adjunction record; diagnosing and completing the Geometry-Gauge order adjunction).
+- **Counts.** Qed 31 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lqa, Lia, List, Bool; TheoryOfSystems_Core_ERR, SystemCategory, LevelFunctors; stdlib.Category, stdlib.Functor, stdlib.Adjunction; category.FunctorCategory, category.NaturalIsomorphism, category.RightAdjointPreservesLimits, category.EquivalenceOfCategories, category.IdentityEquivalence, category.LevelEmbeddingEquivalence, category.AdjunctionCompleteness; algebra.GaloisQ23, algebra.FieldQ23, algebra.GaloisCorrespondenceQ23; process.ProcessGeomCategory, process.ProcessGaugeCategory, process.ProcessGeomGaugeFunctor, process.ProcessGGGalois
+- **E/R/R.** _Elements:_ естественные преобразования; эквивалентности категорий CatEquiv; башня уровней iter_LS k (LS L); предпорядки подмножеств поля Q[sqrt 2, sqrt 3] и группы V4; рациональные дефекты калибровки d >= 0 и пороги эффективной длины 0 < w <= 1. _Roles:_ horiz_comp_nat_trans — двумерная склейка преобразований; equiv_trans — транзитивная склейка эквивалентностей; PreorderCat — тонкая категория порядка; q23_galois_adjunction и defect_length_galois_adjunction — связи Галуа как записи Adjunction. _Rules:_ закон обмена вертикальной и горизонтальной композиций; всякий функтор CatEquiv полон, верен и существенно сюръективен; CatEquiv транзитивно, поэтому все наддонные уровни Sys(LS^k(LS L)) попарно эквивалентны, а дно L1 изолировано; связь Галуа равносильна сопряжению между PreorderCat. _P4:_ эквивалентность уровней проводится индукцией на любое конечное число шагов k без образования завершённого предела по всем уровням; в PreorderCat равенство параллельных стрелок несёт само отношение порядка po_le (без литерала True), и все 59 объявлений замкнуты за 0 аксиом.
+- **Classical counterpart.** Whiskering, horizontal composition and the 2-categorical interchange law of natural transformations; fullness, faithfulness and transitivity of category equivalences; thin preorder categories and the correspondence between monotone Galois connections and categorical adjunctions (Mac Lane, CWM II.5, IV.4, IV.5) are classical. NEW: multi-step constructive equivalence across the entire non-bottom ToS level tower Sys(LS L) ~= Sys(LS^k(LS L)), explicit Adjunction packaging of the Q[sqrt 2, sqrt 3]/Q Galois correspondence from Part XI, and machine-checked counterexamples + scalar Galois repair for ProcessGGGalois.v.
+- **Tags.** category-theory, equivalence, Galois-connection, adjunction, levels, methods
+
+**Lemmas (59):**
+
+| name | kind | role |
+|---|---|---|
+| `whisker_left` | Definition | левый вискеринг естественного преобразования функтором H |
+| `whisker_right` | Definition | правый вискеринг естественного преобразования предкомпозицией с функтором F |
+| `horiz_comp_nat_trans` | Definition | горизонтальная композиция естественных преобразований beta * alpha |
+| `horiz_comp_alt` | Lemma | эквивалентная запись горизонтальной композиции в противоположном порядке обхода квадрата |
+| `horiz_comp_id` | Lemma | горизонтальная композиция тождественных преобразований равна тождественному |
+| `nat_trans_interchange` | Theorem | ★ двумерный закон обмена между вертикальной и горизонтальной композициями естественных преобразований |
+| `equiv_unit_retract_mor` | Lemma | восстановление стрелки f через единицу эквивалентности: eta_inv_b . G(F f) . eta_a == f |
+| `equiv_F_faithful` | Theorem | прямой функтор всякой эквивалентности категорий CatEquiv верен |
+| `equiv_G_faithful` | Lemma | обратный функтор всякой эквивалентности категорий CatEquiv верен |
+| `equiv_F_full` | Theorem | прямой функтор всякой эквивалентности категорий CatEquiv полон |
+| `equiv_F_full_faithful_ess_surj` | Theorem | ★ всякий функтор эквивалентности CatEquiv одновременно полон, верен и существенно сюръективен |
+| `equiv_trans_unit` | Definition | единица композиции двух эквивалентностей категорий |
+| `equiv_trans_unit_inv` | Definition | обратное естественное преобразование к единице композиции эквивалентностей |
+| `equiv_trans_unit_sect` | Lemma | первое круговое тождество единицы склеенной эквивалентности |
+| `equiv_trans_unit_retr` | Lemma | второе круговое тождество единицы склеенной эквивалентности |
+| `equiv_trans` | Definition | ★ транзитивность (склейка) эквивалентностей категорий CatEquiv C D -> CatEquiv D K -> CatEquiv C K |
+| `iter_LS` | Fixpoint | конечная итерация конструктора уровней LS^k L |
+| `level_tower_equiv` | Definition | ★ конструктивная эквивалентность категорий Sys(LS L) и Sys(LS^k(LS L)) для любого числа шагов k |
+| `any_two_nonbottom_levels_equivalent` | Theorem | любые два наддонных уровня иерархии систем ToS эквивалентны как категории |
+| `bottom_isolated_from_entire_tower` | Theorem | донный уровень Sys(L1) не эквивалентен ни одному наддонному уровню иерархии |
+| `Preorder` | Record | запись предпорядка (носитель, рефлексивность и транзитивность отношения po_le) |
+| `op_preorder` | Definition | двойственный предпорядок с обращённым направлением неравенства |
+| `PreorderCat` | Definition | тонкая категория предпорядка с равенством параллельных стрелок po_le |
+| `PreorderFunctor` | Definition | функтор между категориями предпорядков из монотонного отображения |
+| `preorder_iso_iff` | Lemma | изоморфизм в PreorderCat равносилен двустороннему неравенству x <= y и y <= x |
+| `GaloisConnection` | Record | запись монотонной связи Галуа f x <= y <-> x <= g y между предпорядками |
+| `galois_unit` | Lemma | неравенство единицы связи Галуа x <= g(f x) |
+| `galois_counit` | Lemma | неравенство коединицы связи Галуа f(g y) <= y |
+| `galois_left_monotone` | Lemma | вывод монотонности левого отображения из эквивалентности Галуа |
+| `galois_right_monotone` | Lemma | вывод монотонности правого отображения из эквивалентности Галуа |
+| `galois_to_adjunction` | Definition | упаковка произвольной связи Галуа в запись Adjunction между PreorderCat |
+| `galois_to_adjunction_valid` | Theorem | всякая связь Галуа даёт полное естественное сопряжение is_natural_adjunction |
+| `adjunction_to_galois` | Definition | извлечение связи Галуа из произвольного сопряжения между категориями предпорядков |
+| `preorder_adjunction_iff_galois` | Theorem | ★ двусторонняя эквивалентность: связь Галуа между предпорядками <-> запись Adjunction |
+| `FieldPredPreorder` | Definition | предпорядок подмножеств поля Q[sqrt 2, sqrt 3] по теоретико-множественному включению |
+| `GroupPredOpPreorder` | Definition | двойственный предпорядок подмножеств группы Клейна V4 по обратному включению |
+| `q23_galois_connection` | Definition | связь Галуа Stab -\| FixP для биквадратичного расширения Q[sqrt 2, sqrt 3]/Q |
+| `q23_galois_adjunction` | Definition | ★ соответствие Галуа Q[sqrt 2, sqrt 3]/Q, упакованное в экземпляр записи Adjunction |
+| `q23_galois_is_natural_adjunction` | Theorem | сопряжение Галуа q23_galois_adjunction удовлетворяет is_natural_adjunction |
+| `q23_counit_iso_on_subgroups` | Theorem | на всех пяти подгруппах V4 коединица сопряжения Галуа является категорным изоморфизмом |
+| `q23_unit_iso_on_subfields` | Theorem | на промежуточных подалгебрах с решённой принадлежностью sqrt 2, sqrt 3, sqrt 6 единица сопряжения Галуа — изоморфизм |
+| `F_obj_not_monotone_on_geom_coarser` | Theorem | ★ контрпример: F_obj из ProcessGGGalois.v не монотонен из geom_coarser в gauge_more_trivial при смене числа вершин |
+| `one_self_loop_geom` | Definition | одновершинная геометрия с одной петлей заданной положительной длины |
+| `one_pos_Q` | Lemma | положительность рациональной единицы 0 < 1 |
+| `F_obj_not_monotone_same_vertices` | Theorem | контрпример немонотонности F_obj при фиксированном числе вершин и добавлении ребра |
+| `geom_coarser_GF_fails_for_length_one` | Theorem | опровержение буквального неравенства geom_coarser G (G_obj (F_obj G)) при длине ребра 1 <> 1/2 |
+| `QDefect` | Definition | тип неотрицательных рациональных дефектов калибровочной связи d >= 0 |
+| `QEffScale` | Definition | тип рациональных порогов эффективной длины ребра 0 < w <= 1 |
+| `DefectPreorder` | Definition | предпорядок дефектов калибровки (меньший дефект = более тривиальная калибровка) |
+| `EffScaleOpPreorder` | Definition | обратный предпорядок порогов эффективной длины (большая длина = более плоский масштаб) |
+| `eff_length_of_defect_bounds` | Lemma | оценка эффективной длины 0 < 1/(1+d) <= 1 при d >= 0 |
+| `defect_of_scale_nonneg` | Lemma | неотрицательность обратного дефекта (1-w)/w >= 0 при 0 < w <= 1 |
+| `defect_to_scale` | Definition | отображение эффективной длины d \|-> 1/(1+d) на QDefect -> QEffScale |
+| `scale_to_defect` | Definition | обратное пороговое отображение w \|-> (1-w)/w на QEffScale -> QDefect |
+| `defect_scale_galois_iff` | Lemma | закон связи Галуа w <= 1/(1+d) <-> d <= (1-w)/w над Q |
+| `defect_length_galois_connection` | Definition | невырожденная связь Галуа между дефектом калибровки и порогом эффективной длины |
+| `defect_length_galois_adjunction` | Definition | ★ геометро-калибровочная пара «дефект — эффективная длина» как экземпляр записи Adjunction |
+| `defect_length_galois_is_natural_adjunction` | Theorem | сопряжение defect_length_galois_adjunction удовлетворяет is_natural_adjunction |
+| `equivalence_and_galois_synthesis` | Theorem | сводная теорема о склейке эквивалентностей, башне уровней и сопряжениях Галуа |
+
+**Key lemmas (deep):**
+
+- **`equiv_trans`** - Конструктивная склейка двух эквивалентностей CatEquiv C D и CatEquiv D K с явно выписанными обратными преобразованиями единицы и коединицы. Закрывает горизонт сноски 8 Главы 14.4. _(equivalence, transitivity, constructive)_
+- **`any_two_nonbottom_levels_equivalent`** - Следствие equiv_trans и level_equiv_above_bottom: любые два наддонных уровня иерархии систем Sys(LS^m(LS L)) и Sys(LS^n(LS L)) эквивалентны как категории, тогда как донный уровень Sys(L1) не эквивалентен ни одному из них (bottom_isolated_from_entire_tower). _(levels, tower, equivalence)_
+- **`q23_galois_adjunction`** - Соответствие Галуа Stab -\| FixP для биквадратичного поля Q[sqrt 2, sqrt 3]/Q из Части XI оформлено как экземпляр записи Adjunction (is_natural_adjunction), единица и коединица которого становятся изоморфизмами на 5 подгруппах V4 и 5 промежуточных подполях. Закрывает горизонт Главы 14.5. _(Galois, adjunction, V4, poset)_
+- **`F_obj_not_monotone_on_geom_coarser`** - Машинно проверенная диагностика ProcessGGGalois.v: функтор F_obj не монотонен из geom_coarser в gauge_more_trivial при изменении графа, а geom_coarser G (G_obj (F_obj G)) нарушается при длине ребра 1 <> 1/2; рядом построено точное монотонное сопряжение Галуа defect_length_galois_adjunction для закона эффективной длины 1/(1+d). _(geometry-gauge, Galois, counterexample, calibration)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: доказаны закон обмена естественных преобразований, полнота/верность и транзитивность CatEquiv со сквозной эквивалентностью всех наддонных уровней Sys(LS^k(LS L)), построены категории предпорядков и экземпляры Adjunction для соответствия Галуа Q[sqrt 2, sqrt 3]/Q и пары «калибровочный дефект — эффективная длина» (с контрпримерами немонотонности F_obj при меняющемся графе).
+> _Caveat:_ Общая теория склейки эквивалентностей и связей Галуа как сопряжений между предпорядками классическая. В теореме q23_unit_iso_on_subfields посылки разрешимости принадлежности корней r2, r3, r6 передаются явно (как и в GaloisCorrespondenceQ23.intermediate_closed), чтобы не привлекать закон исключённого третьего. Все 59 объявлений замкнуты по Print Assumptions (0 аксиом). Приёмка 15.12.2026 (311-а): geom_coarser_GF_fails_for_length_one — о петле длины 1; общий случай (длина ребра, отличная от 1/2) не сформулирован. Пара «дефект — эффективная длина» — сопряжение предпорядков рациональных чисел, а не категорий QGeometry и GaugeConfig.
+
+---
+
+## #2194 - `src/category/SetoidToposCalibration.v` - score 2 (methods)
+
+**Pullbacks, 0-axiom epi / regular-mono image factorization, classification of regular monomorphisms by Omega, and exact Unique-Choice balance calibration of SetoidCat**
+
+- **Topic.** is_pullback, pullback_from_product_and_equalizer, setoid_has_pullbacks, classifier_square_is_pullback; setoid_mono_iff_reflects_eq, setoid_epi_iff_surj (via omega_setoid, 0 axioms); im_setoid, im_factorization_commutes, im_surj_is_epi, im_incl_is_regular_mono; regular_mono_iff_classified_by_omega; is_balanced, SetoidUniqueChoice (local Prop premise), setoid_balanced_iff_unique_choice, unique_choice_classifies_all_monos.
+- **Role.** Closes the finite-limit pullback horizon of Chapter 14.6 and replaces the inaccurate "missing image factorization" explanation in Chapters 14.6 and 14.7 with a precise 0-axiom theorem calibration.
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Imports.** stdlib.Category; category.SetoidCategory, category.SetoidProducts, category.SetoidEqualizers, category.SetoidClassifier, category.AdjunctionCompleteness
+- **E/R/R.** _Elements:_ коспаны f : A -> D, g : B -> D и декартовы квадраты; мономорфизмы, эпиморфизмы, регулярные мономорфизмы и биморфизмы в SetoidCat; подсетоиды-образы im_setoid; функциональные отношения R. _Roles:_ setoid_pullback — расслоённое произведение; im_setoid — канонический безаксиомный образ стрелки; omega_setoid — классификатор регулярных подобъектов; SetoidUniqueChoice — локальная посылка извлечения морфизма-свидетеля. _Rules:_ бинарные произведения и уравнители дают все декартовы квадраты; в SetoidCat за 0 аксиом всякая стрелка факторизуется в эпиморфизм и регулярный мономорфизм, а omega_setoid классифицирует в точности регулярные мономорфизмы; сбалансированность SetoidCat равносильна посылке SetoidUniqueChoice. _P4:_ вырезание образа {a : A \| exists x, f x ~ a} происходит на уровне Prop и не требует аксиом; обращение биморфизма M ->> Im(m) требует перехода от единственного существования в Prop к функции носителей в Type — ровно граница извлечения свидетеля (все 40 объявлений замкнуты за 0 глобальных аксиом).
+- **Classical counterpart.** Construction of pullbacks from binary products and equalizers, image factorization, characterization of regular monomorphisms via the subobject classifier, and the equivalence between internal unique choice and balance / full subobject classification in setoid pretoposes/toposes (Hofmann 1995; Palmgren & Wilander 2014) are known in category theory and constructive type theory. NEW: explicit 0-axiom formalization in the corpus SetoidCat sharpening the boundary diagnosis of Chapters 14.6 and 14.7.
+- **Tags.** category-theory, topos, setoid, pullback, image-factorization, unique-choice, methods
+
+**Lemmas (44):**
+
+| name | kind | role |
+|---|---|---|
+| `is_pullback` | Definition | общекатегорное универсальное свойство декартова квадрата (pullback) |
+| `pullback_from_product_and_equalizer` | Theorem | ★ в произвольной категории бинарное произведение и уравнитель склеиваются в декартов квадрат |
+| `pullback_of_mono_is_mono` | Lemma | устойчивость мономорфизмов при взятии декартова квадрата в произвольной категории |
+| `setoid_pullback` | Definition | конструктивный декартов квадрат в SetoidCat через произведение и уравнитель |
+| `setoid_pullback_fst` | Definition | первая проекция декартова квадрата в SetoidCat |
+| `setoid_pullback_snd` | Definition | вторая проекция декартова квадрата в SetoidCat |
+| `setoid_has_pullbacks` | Theorem | ★ существование всех декартовых квадратов в категории сетоидов SetoidCat |
+| `to_unit` | Definition | канонический морфизм сетоида в терминальный единичный сетоид unit_setoid |
+| `to_unit_any_eq` | Lemma | единственность морфизма в unit_setoid с точностью до равенства морфизмов SetoidCat |
+| `setoid_true_holds` | Lemma | свидетель истинности стрелки setoid_true в точке tt без использования литерала True |
+| `classifier_square_is_pullback` | Theorem | ★ квадрат подсетоида sub_setoid A P из SetoidClassifier.v есть буквальный категорный pullback |
+| `reflects_eq` | Definition | отражение сетоидного равенства отображением (инъективность с точностью до st_eq) |
+| `is_setoid_surj` | Definition | сюръективность морфизма сетоидов с точностью до эквивалентности цели st_eq |
+| `point_mor` | Definition | точечный морфизм unit_setoid -> A, выбирающий заданный элемент носителя |
+| `setoid_mono_iff_reflects_eq` | Theorem | мономорфизмы в SetoidCat суть в точности отображения, отражающие сетоидное равенство |
+| `im_pred` | Definition | предикат теоретико-сетоидного образа морфизма exists x, f x ~ a |
+| `im_pred_respects` | Lemma | автоматическая инвариантность предиката образа относительно st_eq без аксиом |
+| `setoid_epi_iff_surj` | Theorem | ★ безаксиомная характеризация эпиморфизмов в SetoidCat: is_epi <-> сюръективность с точностью до st_eq (через omega_setoid, без classic) |
+| `is_regular_mono` | Definition | определение регулярного мономорфизма как уравнителя некоторой параллельной пары стрелок |
+| `regular_mono_is_mono` | Lemma | всякий регулярный мономорфизм в произвольной категории является мономорфизмом |
+| `sub_incl_is_regular_mono` | Theorem | всякое включение подсетоида по уважающему предикату есть регулярный мономорфизм в SetoidCat |
+| `im_setoid` | Definition | канонический сетоид-образ морфизма f : M -> A |
+| `im_incl` | Definition | регулярно-мономорфное включение образа im_setoid в цель A |
+| `im_surj` | Definition | эпиморфное коограничение морфизма f на свой сетоид-образ im_setoid |
+| `im_factorization_commutes` | Theorem | ★ безаксиомная каноническая факторизация всякой стрелки SetoidCat через её образ |
+| `im_surj_is_epi` | Theorem | коограничение на сетоид-образ является эпиморфизмом в SetoidCat за 0 аксиом |
+| `im_incl_is_regular_mono` | Theorem | включение сетоид-образа является регулярным мономорфизмом в SetoidCat за 0 аксиом |
+| `mono_corestriction_is_bimorphism` | Theorem | для мономорфизма m его коограничение M -> Im(m) есть биморфизм (одновременно моно и эпи) |
+| `classified_by_omega` | Definition | классифицируемость стрелки m : M -> A единственной характеристической картой в omega_setoid через pullback |
+| `equalizer_pred_respects` | Lemma | условие совпадения двух морфизмов st_eq (f a) (g a) уважает эквивалентность на источнике |
+| `omega_pullback_iff_in_image` | Lemma | всякий pullback стрелки setoid_true вдоль chi характеризует chi a как принадлежность образу m |
+| `regular_mono_iff_classified_by_omega` | Theorem | ★ точная область классификатора за 0 аксиом: omega_setoid классифицирует в точности регулярные мономорфизмы SetoidCat |
+| `is_balanced` | Definition | сбалансированность категории: всякий биморфизм (mono + epi) обратим (is_iso) |
+| `SetoidUniqueChoice` | Definition | локальная посылка единственного выбора на сетоидах (извлечение SetoidMor из функционального отношения в Prop; глобально не постулируется) |
+| `setoid_balanced_iff_unique_choice` | Theorem | ★ теорема обратной математики (0 аксиом): SetoidCat сбалансирована тогда и только тогда, когда выполнена посылка SetoidUniqueChoice |
+| `indiscrete_bool_setoid` | Definition | двухэлементный сетоид с неразличимыми точками (антидискретное отношение b1 = b1) |
+| `pick_true_mor` | Definition | морфизм выбора точки unit_setoid -> indiscrete_bool_setoid |
+| `pick_true_is_bimorphism` | Lemma | конкретный пример биморфизма над фактор-сетоидом с нетривиальными классами эквивалентности |
+| `unique_choice_classifies_all_monos` | Theorem | следствие при локальной посылке SetoidUniqueChoice: всякий мономорфизм в SetoidCat регулярен и классифицируется omega_setoid |
+| `all_monos_regular_gives_balanced` | Lemma | Если всякий мономорфизм регулярен, SetoidCat сбалансирована. |
+| `all_monos_regular_iff_unique_choice` | Theorem | Регулярность всех мономорфизмов равносильна SetoidUniqueChoice. |
+| `all_monos_classified_iff_unique_choice` | Theorem | Классификация всех мономорфизмов через omega_setoid равносильна SetoidUniqueChoice. |
+| `witness_extraction_gives_unique_choice` | Theorem | Извлечение свидетеля (формулировка L4_witness, взятая посылкой) даёт SetoidUniqueChoice. |
+| `setoid_topos_calibration_synthesis` | Theorem | сводная теорема о декартовых квадратах, факторизации образа, классификации регулярных моно и балансе SetoidCat |
+
+**Key lemmas (deep):**
+
+- **`pullback_from_product_and_equalizer`** - В произвольной категории C бинарное произведение и уравнитель собирают декартов квадрат любой пары стрелок с общей целью; подстановка SetoidCat даёт setoid_has_pullbacks, а classifier_square_is_pullback доказывает, что квадрат из SetoidClassifier.v — буквальный pullback. _(pullback, finite-limits, setoid)_
+- **`im_factorization_commutes`** - Всякий морфизм f : M -> A в SetoidCat за 0 аксиом разлагается в композицию эпиморфизма im_surj (im_surj_is_epi) и регулярного мономорфизма im_incl (im_incl_is_regular_mono), показывая, что конструктивное препятствие к полному топосу лежит не в отсутствии факторизации образа. _(image-factorization, epi-mono, constructive)_
+- **`regular_mono_iff_classified_by_omega`** - За 0 аксиом стрелка m : M -> A в SetoidCat классифицируется единственной характеристической картой в omega_setoid = (Prop, <->) тогда и только тогда, когда m — регулярный мономорфизм (уравнитель). _(subobject-classifier, regular-mono, topos)_
+- **`setoid_balanced_iff_unique_choice`** - Двусторонняя калибровка без глобальных аксиом: категория SetoidCat сбалансирована (всякий mono + epi есть iso) тогда и только тогда, когда выполнена посылка единственного выбора на сетоидах SetoidUniqueChoice; при этой посылке всякий мономорфизм регулярен и классифицируется omega_setoid. _(balanced-category, unique-choice, reverse-mathematics)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: в SetoidCat за 0 аксиом построены все декартовы квадраты и каноническая эпи–регулярно-моно факторизация образа, доказано, что omega_setoid классифицирует в точности регулярные мономорфизмы, и установлена точная двусторонняя эквивалентность сбалансированности SetoidCat локальной посылке единственного выбора SetoidUniqueChoice.
+> _Caveat:_ Связь предтопоса сетоидов, регулярных подобъектов и аксиомы единственного выбора известна в конструктивной теории типов. Предикат SetoidUniqueChoice в файле — локальная посылка (тип Prop) в теоремах setoid_balanced_iff_unique_choice и unique_choice_classifies_all_monos, глобально он нигде не постулируется; без посылки экземпляр его не построен. Все 44 объявления замкнуты по Print Assumptions (0 аксиом). Приёмка 15.12.2026 (311-а, 312-а): добавлены обратное направление и цена посылки — регулярность всех мономорфизмов и их классификация равносильны SetoidUniqueChoice, а сам SetoidUniqueChoice следует из извлечения свидетеля, взятого посылкой. Записи топоса в файле нет.
+
+---
+
+## #2195 - `src/category/ProcessAndERRSynthesis.v` - score 2 (methods)
+
+**Genuine Category instances for Cauchy processes, categorical colimit universal property of chain_diagonal, and non-abelian S3 symmetry of err_uniform 3 in ERRCat**
+
+- **Topic.** ProcSpace, ProcSpaceCat, pair_process_cauchy_iff_components, proc_space_unit_terminal, proc_space_has_binary_products; CauchyProcessCat, cauchy_cat_iso_iff_process_equiv, DirectedProcessDiagram, ProcessCocone, coherent_monotone_diagonal_is_categorical_colimit, directed_colimit_unique_up_to_process_equiv; uniform_iso_iff_bounded_bijection, s3_all_six_are_isos, err_uniform_3_aut_nonabelian, err_uniform_3_aut_exactly_six, s3_six_pairwise_distinct; FinOrdCat, UniformERRFunctor, uniform_err_functor_full_and_faithful.
+- **Role.** Closes the process-category gap and directed-colimit universal-property horizon of Chapter 14.6, and complements the rigidity theorems of Chapter 14.7 (ERRCategoryRecord.v) with a complete non-abelian automorphism group S3 on shared-role objects.
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, PeanoNat, Bool, List; stdlib.Category, stdlib.Functor, foundation.ERRCategory; category.EquivalenceOfCategories, category.ERRCategoryRecord, category.AdjunctionCompleteness; process.ProcessCore, process.ProcessLimitColimit, process.ProcessChainLimit
+- **E/R/R.** _Elements:_ метрические пространства стадий процессов (unit_ps, Q_ps, prod_ps); индивидуальные процессы Коши CauchyObj; направленные монотонные диаграммы процессов; однородно-ролевые объекты err_uniform n и 6 стрелок перестановок на err_uniform 3. _Roles:_ ProcSpaceCat — категория пространств процессов Коши; CauchyProcessCat — категория индивидуальных процессов Коши с асимптотическим порядком proc_le; chain_diagonal — вершина универсального коконуса (копредел); ролевая разметка — правило нарушения симметрии от S3 к тривиальной группе. _Rules:_ процесс пар Коши в prod_ps Q_ps Q_ps <-> обе его проекции Коши; изоморфизм в CauchyProcessCat совпадает с process_equiv, а диагональ согласованной монотонной цепи есть её категорный копредел; на 3 элементах 3 различные роли дают \|Aut(err_ternary)\| = 1, а 1 общая роль даёт неабелеву группу S3 из ровно 6 автоморфизмов. _P4:_ объекты и копределы CauchyProcessCat остаются постадийными рациональными процессами nat -> Q без введения завершённого вещественного предела; симметрии E/R/R полностью определяются конечной проверкой ролей на носителе {0,1,2} за 0 аксиом (все 61 объявление замкнуто).
+- **Classical counterpart.** Categories of metric/Cauchy spaces, directed suprema/colimits in poset-enriched categories, and the symmetric group S_3 of permutations of a 3-element unlabeled finite set are classical mathematics. NEW: genuine Record Category instances for the corpus Cauchy processes (closing the gap between Chapter 14.6 prose and ProcessCategory.v), categorical colimit universal property for chain_diagonal, and exhaustive 6-element non-abelian S_3 automorphism classification on err_uniform 3 contrasting rigid err_ternary in ERRCat.
+- **Tags.** category-theory, process, directed-colimit, E/R/R, S3, symmetry, methods
+
+**Lemmas (61):**
+
+| name | kind | role |
+|---|---|---|
+| `ProcSpace` | Record | запись метрического пространства стадий процессов со значением расстояния в Q |
+| `is_ps_cauchy` | Definition | обобщённое условие Коши для процесса nat -> ps_stage X |
+| `ps_equiv` | Definition | асимптотическая эквивалентность двух процессов в метрическом пространстве стадий X |
+| `ps_equiv_refl` | Lemma | рефлексивность асимптотической эквивалентности процессов ps_equiv |
+| `ps_equiv_sym` | Lemma | симметричность асимптотической эквивалентности процессов ps_equiv |
+| `ps_equiv_trans` | Lemma | транзитивность асимптотической эквивалентности процессов ps_equiv |
+| `ProcSpaceMor` | Record | морфизм пространств процессов: отображение, сохраняющее условие Коши и уважающее ps_equiv |
+| `psm_eq` | Definition | равенство морфизмов пространств процессов на всех входах Коши с точностью до ps_equiv |
+| `psm_id` | Definition | тождественный морфизм пространства процессов |
+| `psm_comp` | Definition | композиция морфизмов пространств процессов |
+| `ProcSpaceCat` | Definition | ★ категория пространств процессов Коши как экземпляр записи Category |
+| `unit_ps` | Definition | одноточечное терминальное пространство стадий процессов с нулевой метрикой |
+| `Q_ps` | Definition | пространство рациональных процессов RealProcess с метрикой \|a - b\| |
+| `prod_ps` | Definition | произведение двух пространств процессов с суммарной манхэттенской метрикой стадий |
+| `Q_ps_cauchy_iff` | Lemma | совпадение условия Коши в Q_ps с ProcessCore.is_Cauchy |
+| `pair_process_cauchy_iff_components` | Theorem | ★ собственное условие Коши на процессе пар nat -> Q * Q равносильно сходимости обеих проекций |
+| `proc_space_unit_terminal` | Lemma | пространство unit_ps терминально в категории ProcSpaceCat |
+| `psm_fst` | Definition | морфизм первой проекции произведения пространств процессов |
+| `psm_snd` | Definition | морфизм второй проекции произведения пространств процессов |
+| `psm_pair` | Definition | универсальный спаривающий морфизм в произведение пространств процессов |
+| `proc_space_has_binary_products` | Theorem | ★ категориальное универсальное свойство бинарных произведений в ProcSpaceCat |
+| `CauchyObj` | Definition | объект индивидуального вещественного процесса Коши {R : RealProcess \| is_Cauchy R} |
+| `proc_le` | Definition | асимптотическая стрелка порядка между процессами: вдали R1(n) <= R2(n) + eps для всякого eps > 0 |
+| `proc_le_refl` | Lemma | рефлексивность асимптотического порядка процессов proc_le |
+| `proc_le_trans` | Lemma | транзитивность асимптотического порядка процессов proc_le |
+| `CauchyProcessCat` | Definition | ★ категория индивидуальных процессов Коши со стрелками асимптотического порядка |
+| `cauchy_cat_iso_iff_process_equiv` | Theorem | ★ изоморфизм в категории CauchyProcessCat в точности совпадает с эквивалентностью процессов R1 ~~ R2 |
+| `DirectedProcessDiagram` | Record | запись направленной цепной диаграммы P_0 -> P_1 -> P_2 -> ... со стрелками переходов в CauchyProcessCat |
+| `ProcessCocone` | Record | запись коконуса над направленной цепной диаграммой процессов с вершиной Q |
+| `is_directed_colimit` | Definition | категорное универсальное свойство направленного копредела диаграммы процессов |
+| `raw_chain_of_diagram` | Definition | извлечение последовательности носителей nat -> RealProcess из диаграммы CauchyProcessCat |
+| `stagewise_monotone` | Definition | постадийная монотонность членов цепи P_k(n) <= P_{k+1}(n) |
+| `stagewise_monotone_le` | Lemma | монотонность постадийно возрастающей цепи для произвольных индексов j <= k |
+| `stagewise_monotone_gives_step` | Lemma | постадийная монотонность порождает стрелки переходов в CauchyProcessCat |
+| `diagonal_cauchy_obj` | Definition | диагональ согласованной диаграммы как объект категории CauchyProcessCat |
+| `diagonal_cocone_leg` | Lemma | канонические рёбра коконуса из членов монотонной согласованной цепи в её диагональ |
+| `diagonal_cocone` | Definition | коконус диагонали над монотонной согласованной направленной диаграммой |
+| `coherent_monotone_diagonal_is_categorical_colimit` | Theorem | ★ категорное универсальное свойство копредела для диагонали согласованной монотонной цепи в CauchyProcessCat |
+| `directed_colimit_unique_up_to_process_equiv` | Theorem | единственность категорного копредела направленной диаграммы с точностью до эквивалентности процессов |
+| `uniform_iso_iff_bounded_bijection` | Theorem | характеризация автоморфизмов однородно-ролевого объекта err_uniform n в ERRCat как биекций на {0,...,n-1} |
+| `uniform_iso_injective` | Lemma | инъективность всякого автоморфизма err_uniform n на конечном носителе {0,...,n-1} |
+| `mk_u3_arrow` | Definition | конструктор стрелок на трёхэлементном однородно-ролевом объекте err_uniform 3 |
+| `lt03` | Lemma | арифметическая оценка индекса 0 < 3 |
+| `lt13` | Lemma | арифметическая оценка индекса 1 < 3 |
+| `lt23` | Lemma | арифметическая оценка индекса 2 < 3 |
+| `s3_id` | Definition | тождественный автоморфизм (0,1,2) объекта err_uniform 3 |
+| `s3_swap01` | Definition | транспозиция (1,0,2) первых двух элементов одной роли в err_uniform 3 |
+| `s3_swap12` | Definition | транспозиция (0,2,1) второго и третьего элементов одной роли в err_uniform 3 |
+| `s3_swap02` | Definition | транспозиция (2,1,0) крайних элементов одной роли в err_uniform 3 |
+| `s3_cycle012` | Definition | трёхцикл (1,2,0) на объекте err_uniform 3 |
+| `s3_cycle021` | Definition | обратный трёхцикл (2,0,1) на объекте err_uniform 3 |
+| `s3_all_six_are_isos` | Theorem | все шесть перестановок S3 являются изоморфизмами объекта err_uniform 3 в категории ERRCat |
+| `err_uniform_3_aut_nonabelian` | Theorem | ★ неабелевость группы Aut(err_uniform 3): соседние транспозиции порождают 3-циклы и не коммутируют |
+| `err_uniform_3_aut_exactly_six` | Theorem | ★ исчерпывающая классификация: всякий автоморфизм err_uniform 3 в ERRCat равен одной из 6 перестановок S3 (в контраст с \|Aut(err_ternary)\| = 1) |
+| `s3_six_pairwise_distinct` | Theorem | попарная различность всех шести автоморфизмов err_uniform 3 по отношению arrow_eq |
+| `FinOrdMor` | Record | запись ограниченного отображения между конечными ординалами {0,...,m-1} -> {0,...,n-1} |
+| `fom_eq` | Definition | равенство морфизмов конечных ординалов на носителе источника |
+| `FinOrdCat` | Definition | категория конечных ординалов и ограниченных отображений |
+| `UniformERRFunctor` | Definition | функтор однородной ролевой разметки FinOrdCat -> ERRCat (n \|-> err_uniform n) |
+| `uniform_err_functor_full_and_faithful` | Theorem | ★ функтор однородно-ролевых объектов FinOrdCat -> ERRCat полон и верен |
+| `process_and_err_synthesis` | Theorem | сводная теорема о категориях процессов, копределе диагонали и группе симметрий S3 на err_uniform 3 |
+
+**Key lemmas (deep):**
+
+- **`ProcSpaceCat`** - Настоящий экземпляр записи Category для пространств процессов Коши и отображений, сохраняющих сходимость и уважающих эквивалентность, с терминальным объектом unit_ps и бинарными произведениями prod_ps (proc_space_has_binary_products) и собственным критерием Коши на парах pair_process_cauchy_iff_components. _(process-category, Cauchy, products)_
+- **`coherent_monotone_diagonal_is_categorical_colimit`** - В категории индивидуальных процессов Коши CauchyProcessCat (где is_iso совпадает с эквивалентностью процессов R1 ~~ R2) для всякой согласованной постадийно монотонной направленной диаграммы со стрелками переходов диагональный процесс chain_diagonal образует универсальный коконус (категорный копредел). Закрывает горизонт Главы 14.6. _(directed-colimit, diagonal, P4, universal-property)_
+- **`err_uniform_3_aut_exactly_six`** - Исчерпывающая классификация автоморфизмов трёхэлементного объекта одной роли err_uniform 3 в ERRCat: их ровно шесть, они попарно различны (s3_six_pairwise_distinct) и образуют неабелеву группу S3, порождённую соседними транспозициями (err_uniform_3_aut_nonabelian) — прямой контраст с тривиальностью автоморфизмов трёхэлементного семени err_ternary с различными ролями. _(E/R/R, automorphism, S3, symmetry-breaking)_
+- **`uniform_err_functor_full_and_faithful`** - Сопоставление n \|-> err_uniform n задаёт полный и верный функтор из категории конечных ординалов FinOrdCat в ERRCat, отождествляя категорию конечных неразмеченных множеств с однородно-ролевой полной подкатегорией E/R/R. _(functor, fully-faithful, E/R/R)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: построены экземпляры записи Category для пространств процессов Коши и индивидуальных процессов Коши, доказано категорное универсальное свойство копредела для диагонали согласованной монотонной цепи и дана исчерпывающая классификация неабелевой группы S3 из шести автоморфизмов err_uniform 3 в ERRCat.
+> _Caveat:_ Математика классическая (копределы как точные верхние грани в категориях порядка; группа перестановок S3 трёхэлементного множества). Категорный копредел цепи доказан в CauchyProcessCat для согласованных постадийно монотонных цепей со стрелками асимптотического порядка proc_le; вывод числа 3^2 - 1 = 8 образующих SU(3) из дискретных автоморфизмов по-прежнему остаётся континуальным горизонтом. Все 61 объявление замкнуто по Print Assumptions (0 аксиом). Приёмка 15.12.2026 (311-а): доказаны полный перечень шести автоморфизмов, их попарное различие и неперестановочность соседних перестановок; имя S3 — прочтение, изоморфизма с отвлечённой группой нет. Копредел — в тонкой категории: между двумя процессами не больше одной стрелки, так что это точная верхняя грань по асимптотическому порядку.
 

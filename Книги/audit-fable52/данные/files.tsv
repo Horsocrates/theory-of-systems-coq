@@ -1,108 +1,108 @@
 файл	уровень	папка	карточка базы	Qed	оценка	вид	объявлений	без допущений	группа чтения слоя	чтение	находок	записей тома (I–XIV)	сверено компилятором	не ok	части	записей тома (XV–XX, только цена)	коммитов аудита	добавлен	версия
-src/foundation/ArrowFromDistinction.v	1	src/foundation	169	20	2	new-framing	26	26	Законы Логики	второе чтение, группа E	8						2		изменён
-src/foundation/AsymmetricDistinction.v	1	src/foundation	171	18	3	new-framing	26	25	Законы Логики	блок сайта, группа A1	9	23	21		II		3		изменён
-src/foundation/AsymptoticFreedomBound.v	1	src/foundation	172	19	2	methods	23	23	Законы Логики	второе чтение, группа H	3						2		изменён
-src/foundation/BackgroundIndependence.v	1	src/foundation	173	10	2	new-framing	13	13	Законы Логики	второе чтение, группа F	3						2		изменён
-src/foundation/Binarity.v	1	src/foundation	179	20	2	new-framing	23	23	Законы Логики	блок сайта, группа B	5	20	15		II III		2		изменён
-src/foundation/BinarityVsTotality.v	1	src/foundation	1959	16	3	new-framing	23	20	Законы Логики	блок сайта, группа B	5	7	5		I		1		изменён
-src/foundation/BitString.v	1	src/foundation	181	7	1	infrastructure	15	15	Законы Логики	второе чтение, группа I	1	24	20		II		1		изменён
+src/foundation/ArrowFromDistinction.v	1	src/foundation	169	20	2	new-framing	26	26	Законы Логики	второе чтение, группа E	8						2		как в main
+src/foundation/AsymmetricDistinction.v	1	src/foundation	171	18	3	new-framing	26	25	Законы Логики	блок сайта, группа A1	9	23	21		II		4		изменён
+src/foundation/AsymptoticFreedomBound.v	1	src/foundation	172	19	2	methods	23	23	Законы Логики	второе чтение, группа H	3						2		как в main
+src/foundation/BackgroundIndependence.v	1	src/foundation	173	10	2	new-framing	13	13	Законы Логики	второе чтение, группа F	3						2		как в main
+src/foundation/Binarity.v	1	src/foundation	179	20	1	exposition	23	23	Законы Логики	блок сайта, группа B	5	20	15		II III		2		как в main
+src/foundation/BinarityVsTotality.v	1	src/foundation	1959	16	3	new-framing	23	20	Законы Логики	блок сайта, группа B	5	7	5		I		1		как в main
+src/foundation/BitString.v	1	src/foundation	181	7	1	infrastructure	15	15	Законы Логики	второе чтение, группа I	1	24	20		II		1		как в main
 src/foundation/BitStringCount.v	1	src/foundation	1960	30	2	methods	33	33	Законы Логики	второе чтение, группа I		17	16		II		1	2026-11-14	как в main
-src/foundation/CausalStructureSynthesis.v	1	src/foundation	192	11	2	new-framing	13	13	Законы Логики	второе чтение, группа E	6						2		изменён
-src/foundation/ChiralityFromL2.v	1	src/foundation	196	21	2	new-framing	24	24	Законы Логики	второе чтение, группа I	5						2		изменён
-src/foundation/ComparisonLevels.v	1	src/foundation	1961	15	1	exposition	24	24	Законы Логики	второе чтение, группа F	3						2		изменён
-src/foundation/ConnectionClosesGap.v	1	src/foundation	198	35	2	new-framing	41	41	Законы Логики	второе чтение, группа F	5	2	1		I		2		изменён
-src/foundation/DeterminacyAscent.v	1	src/foundation	1874	14	3	new-framing	22	22	Законы Логики	второе чтение, группа I	3						1		изменён
-src/foundation/DiffeoIsRelabeling.v	1	src/foundation	218	12	2	new-framing	17	17	Законы Логики	второе чтение, группа F	5						2		изменён
-src/foundation/Distinction.v	1	src/foundation	228	20	4	synthesis+observation	24	19	Законы Логики	блок сайта, группа A1	7	158	111		I II III V XIV		3		изменён
-src/foundation/DistinctionCoDefinition.v	1	src/foundation	1965	45	3	new-framing	51	46	Законы Логики	блок сайта, группа A1	4	48	42		I II		2	2026-11-13	изменён
-src/foundation/DistinctionRepetition.v	1	src/foundation	230	26	2	methods	31	31	Законы Логики	второе чтение, группа G	7						2		изменён
-src/foundation/DistinctionSideRole.v	1	src/foundation	1966	8	1	exposition	12	12	Законы Логики	блок сайта, группа A1	1	11	9		II		2	2026-11-14	изменён
-src/foundation/DOFCounting.v	1	src/foundation	231	18	2	methods	26	26	Законы Логики	второе чтение, группа G	3						1		изменён
-src/foundation/DoublyStochasticForkBridge.v	1	src/foundation	1846	18	4	synthesis+observation	18	18	Законы Логики	второе чтение, группа G	5						1		изменён
+src/foundation/CausalStructureSynthesis.v	1	src/foundation	192	11	2	new-framing	13	13	Законы Логики	второе чтение, группа E	6						2		как в main
+src/foundation/ChiralityFromL2.v	1	src/foundation	196	21	2	new-framing	24	24	Законы Логики	второе чтение, группа I	5						2		как в main
+src/foundation/ComparisonLevels.v	1	src/foundation	1961	15	1	exposition	24	24	Законы Логики	второе чтение, группа F	3						2		как в main
+src/foundation/ConnectionClosesGap.v	1	src/foundation	198	35	2	new-framing	41	41	Законы Логики	второе чтение, группа F	5	2	1		I		2		как в main
+src/foundation/DeterminacyAscent.v	1	src/foundation	1874	14	3	new-framing	22	22	Законы Логики	второе чтение, группа I	3						1		как в main
+src/foundation/DiffeoIsRelabeling.v	1	src/foundation	218	12	2	new-framing	17	17	Законы Логики	второе чтение, группа F	5						2		как в main
+src/foundation/Distinction.v	1	src/foundation	228	20	4	synthesis+observation	24	19	Законы Логики	блок сайта, группа A1	7	159	112		I II III V XIV		3		как в main
+src/foundation/DistinctionCoDefinition.v	1	src/foundation	1965	45	3	new-framing	51	46	Законы Логики	блок сайта, группа A1	4	48	42		I II		2	2026-11-13	как в main
+src/foundation/DistinctionRepetition.v	1	src/foundation	230	26	2	methods	31	31	Законы Логики	второе чтение, группа G	7						2		как в main
+src/foundation/DistinctionSideRole.v	1	src/foundation	1966	8	1	exposition	12	12	Законы Логики	блок сайта, группа A1	1	11	9		II		2	2026-11-14	как в main
+src/foundation/DOFCounting.v	1	src/foundation	231	18	2	methods	26	26	Законы Логики	второе чтение, группа G	3						1		как в main
+src/foundation/DoublyStochasticForkBridge.v	1	src/foundation	1846	18	4	synthesis+observation	18	18	Законы Логики	второе чтение, группа G	5						1		как в main
 src/foundation/DynamicBoundaryLPO.v	1	src/foundation	234	9	3	new-framing	17	17	Законы Логики	блок сайта, группа B									как в main
-src/foundation/EquipartitionFromL4.v	1	src/foundation	1878	8	3	new-framing	9	9	Законы Логики	блок сайта, группа B	2						1		изменён
-src/foundation/ERRBeingAndStatus.v	1	src/foundation	1970	14	1	exposition	20	20	Законы Логики	второе чтение, группа F	5	1			I		1		изменён
-src/foundation/ERRDynamics.v	1	src/foundation	1976	9	2	methods	17	17	Законы Логики	второе чтение, группа F	3						1		изменён
-src/foundation/ERRDynamicsArrow.v	1	src/foundation	1978	19	2	methods	26	26	Законы Логики	второе чтение, группа F	3						1		изменён
-src/foundation/ERRFromDistinction.v	1	src/foundation	246	21	3	new-framing	28	27	Законы Логики	блок сайта, группа A1	7	17	11		I		2		изменён
-src/foundation/ERRKnowledgeBase.v	1	src/foundation	248	46	3	new-framing	70	70	Законы Логики	второе чтение, группа H	9						2		изменён
-src/foundation/ERRLawsCorrespondence.v	1	src/foundation	249	20	3	new-framing	34	34	Законы Логики	второе чтение, группа H	4						2		изменён
-src/foundation/GaugeFromDistinctionSynthesis.v	1	src/foundation	261	14	2	methods	17	17	Законы Логики	второе чтение, группа G	5						1		изменён
-src/foundation/GaugeLevelSeparation.v	1	src/foundation	263	12	2	methods	17	17	Законы Логики	второе чтение, группа E	4						1		изменён
-src/foundation/GaugePositReduction.v	1	src/foundation	264	12	2	methods	28	28	Законы Логики	второе чтение, группа G	3						1		изменён
-src/foundation/GenerationsFromL4.v	1	src/foundation	267	14	2	methods	18	18	Законы Логики	второе чтение, группа H	4						2		изменён
-src/foundation/GenerationsPositReduction.v	1	src/foundation	268	12	2	methods	19	19	Законы Логики	второе чтение, группа H	1						1		изменён
-src/foundation/GenerationsSynthesis.v	1	src/foundation	269	8	2	methods	9	9	Законы Логики	второе чтение, группа H	5						2		изменён
-src/foundation/GroundedOrderedStructure.v	1	src/foundation	2017	13	2	methods	13	13	Законы Логики	блок сайта, группа A2	1	1			I		1		изменён
-src/foundation/H1ConstructivityDecidable.v	1	src/foundation	280	9	3	new-framing	11	11	Законы Логики	блок сайта, группа B	3						1		изменён
-src/foundation/H1CubicConstructivity.v	1	src/foundation	281	16	3	new-framing	19	19	Законы Логики	второе чтение, группа I	2						2		изменён
-src/foundation/H1GeneralDegreeConstructivity.v	1	src/foundation	282	22	3	new-framing	24	24	Законы Логики	второе чтение, группа I	1						2		изменён
-src/foundation/H1RationalDegreeUniform.v	1	src/foundation	283	19	3	new-framing	21	21	Законы Логики	второе чтение, группа I	1						2		изменён
-src/foundation/HierarchyDepthLadder.v	1	src/foundation	1884	7	3	new-framing	8	8	Законы Логики	второе чтение, группа I	3						1		изменён
-src/foundation/IndivisibleDistinction.v	1	src/foundation	290	22	3	new-framing	25	22	Законы Логики	второе чтение, группа H	8	2	1		II		2		изменён
-src/foundation/KnowledgeAnswerExists.v	1	src/foundation	2018	10	1	exposition	11	8	Законы Логики	блок сайта, группа D	3						1		изменён
-src/foundation/KnowledgeBelief.v	1	src/foundation	2019	20	2	methods	32	32	Законы Логики	второе чтение, группа H	2						1		изменён
-src/foundation/KnowledgeDistinctionGrounding.v	1	src/foundation	2025	19	3	new-framing	21	21	Законы Логики	второе чтение, группа I	5						1		изменён
-src/foundation/KnowledgeFinitization.v	1	src/foundation	2030	18	2	methods	23	23	Знание и рассуждение	блок сайта, группа D	3						1		изменён
-src/foundation/KnowledgeGap.v	1	src/foundation	2031	16	3	new-framing	17	17	Знание и рассуждение	блок сайта, группа D	4						1		изменён
-src/foundation/KnowledgeIdentityRoles.v	1	src/foundation	2032	26	2	methods	48	48	Законы Логики	блок сайта, группа D	6						1		изменён
-src/foundation/KnowledgeInteraction.v	1	src/foundation	2036	22	2	methods	26	26	Законы Логики	второе чтение, группа F	4						1		изменён
-src/foundation/KnowledgeMutability.v	1	src/foundation	2040	26	2	methods	33	33	Законы Логики	блок сайта, группа D	7						2		изменён
-src/foundation/KnowledgeProcess.v	1	src/foundation	2044	31	3	new-framing	39	39	Законы Логики	блок сайта, группа D	4						1		изменён
-src/foundation/KnowledgeQuestionPath.v	1	src/foundation	2046	37	2	methods	65	65	Законы Логики	блок сайта, группа D	5						1		изменён
-src/foundation/KnowledgeReasoningLaws.v	1	src/foundation	2048	26	2	methods	32	32	Законы Логики	второе чтение, группа H	3						1		изменён
-src/foundation/KnowledgeTruthLadder.v	1	src/foundation	2055	46	2	methods	69	69	Знание и рассуждение	блок сайта, группа D	7						1		изменён
-src/foundation/L1_DoublyStochastic.v	1	src/foundation	295	27	3	new-framing	40	40	Законы Логики	второе чтение, группа G	3						2		изменён
-src/foundation/L2DiracSynthesis.v	1	src/foundation	296	12	2	methods	12	12	Законы Логики	второе чтение, группа I	3						2		изменён
-src/foundation/L5_Arrow.v	1	src/foundation	297	14	3	new-framing	26	26	Законы Логики	блок сайта, группа C	5						2		изменён
-src/foundation/L5_as_Theorem.v	1	src/foundation	298	19	3	new-framing	22	20	Законы Логики	блок сайта, группа C	5	1			I		4		изменён
-src/foundation/L5_Conservation.v	1	src/foundation	299	30	3	new-framing	38	38	Законы Логики	второе чтение, группа E	5						2		изменён
-src/foundation/L5_CoreSynthesis.v	1	src/foundation	300	19	1	exposition	24	24	Законы Логики	второе чтение, группа E	2						2		изменён
-src/foundation/L5_Indivisible.v	1	src/foundation	301	24	3	new-framing	37	37	Законы Логики	второе чтение, группа E	4						2		изменён
-src/foundation/L5_NatFromHierarchy.v	1	src/foundation	302	16	2	new-framing	24	24	Законы Логики	второе чтение, группа E	2	14	9		II		1		изменён
-src/foundation/L5_PhasesSynthesis.v	1	src/foundation	303	10	1	exposition	13	13	Законы Логики	второе чтение, группа E	6						1		изменён
-src/foundation/L5_Preservation.v	1	src/foundation	304	29	3	new-framing	42	42	Законы Логики	блок сайта, группа C	3						3		изменён
-src/foundation/L5_ResolutionGeneral.v	1	src/foundation	305	15	2	new-framing	16	16	Законы Логики	блок сайта, группа C	5						1		изменён
-src/foundation/L5_StructurePreservation.v	1	src/foundation	307	19	2	methods	29	29	Законы Логики	второе чтение, группа E	1						1		изменён
-src/foundation/L5CausalOrder.v	1	src/foundation	308	20	2	new-framing	28	28	Законы Логики	второе чтение, группа E	3						2		изменён
-src/foundation/LandauerFromP4.v	1	src/foundation	1885	9	3	new-framing	14	14	Законы Логики	блок сайта, группа C	3	1			II		1		изменён
-src/foundation/LawsFromDistinction.v	1	src/foundation	313	25	1	exposition	26	24	Законы Логики	блок сайта, группа A2	10	81	70		I II		3		изменён
+src/foundation/EquipartitionFromL4.v	1	src/foundation	1878	8	2	new-framing	9	9	Законы Логики	блок сайта, группа B	2						1		как в main
+src/foundation/ERRBeingAndStatus.v	1	src/foundation	1970	14	1	exposition	20	20	Законы Логики	второе чтение, группа F	5	1			I		1		как в main
+src/foundation/ERRDynamics.v	1	src/foundation	1976	9	2	methods	17	17	Законы Логики	второе чтение, группа F	3						1		как в main
+src/foundation/ERRDynamicsArrow.v	1	src/foundation	1978	19	2	methods	26	26	Законы Логики	второе чтение, группа F	3						1		как в main
+src/foundation/ERRFromDistinction.v	1	src/foundation	246	21	3	new-framing	28	27	Законы Логики	блок сайта, группа A1	7	17	11		I		2		как в main
+src/foundation/ERRKnowledgeBase.v	1	src/foundation	248	46	3	new-framing	70	70	Законы Логики	второе чтение, группа H	9						2		как в main
+src/foundation/ERRLawsCorrespondence.v	1	src/foundation	249	20	2	new-framing	34	34	Законы Логики	второе чтение, группа H	4						2		как в main
+src/foundation/GaugeFromDistinctionSynthesis.v	1	src/foundation	261	14	2	methods	17	17	Законы Логики	второе чтение, группа G	5						1		как в main
+src/foundation/GaugeLevelSeparation.v	1	src/foundation	263	12	2	methods	17	17	Законы Логики	второе чтение, группа E	4						1		как в main
+src/foundation/GaugePositReduction.v	1	src/foundation	264	12	2	methods	28	28	Законы Логики	второе чтение, группа G	3						1		как в main
+src/foundation/GenerationsFromL4.v	1	src/foundation	267	14	2	methods	18	18	Законы Логики	второе чтение, группа H	4						2		как в main
+src/foundation/GenerationsPositReduction.v	1	src/foundation	268	12	2	methods	19	19	Законы Логики	второе чтение, группа H	1						1		как в main
+src/foundation/GenerationsSynthesis.v	1	src/foundation	269	8	2	methods	9	9	Законы Логики	второе чтение, группа H	5						2		как в main
+src/foundation/GroundedOrderedStructure.v	1	src/foundation	2017	13	2	methods	13	13	Законы Логики	блок сайта, группа A2	1	1			I		1		как в main
+src/foundation/H1ConstructivityDecidable.v	1	src/foundation	280	9	3	new-framing	11	11	Законы Логики	блок сайта, группа B	3						1		как в main
+src/foundation/H1CubicConstructivity.v	1	src/foundation	281	16	3	new-framing	19	19	Законы Логики	второе чтение, группа I	2						2		как в main
+src/foundation/H1GeneralDegreeConstructivity.v	1	src/foundation	282	22	3	new-framing	24	24	Законы Логики	второе чтение, группа I	1						2		как в main
+src/foundation/H1RationalDegreeUniform.v	1	src/foundation	283	19	3	new-framing	21	21	Законы Логики	второе чтение, группа I	1						2		как в main
+src/foundation/HierarchyDepthLadder.v	1	src/foundation	1884	7	3	new-framing	8	8	Законы Логики	второе чтение, группа I	3						1		как в main
+src/foundation/IndivisibleDistinction.v	1	src/foundation	290	22	3	new-framing	25	22	Законы Логики	второе чтение, группа H	8	2	1		II		3		изменён
+src/foundation/KnowledgeAnswerExists.v	1	src/foundation	2018	10	1	exposition	11	8	Законы Логики	блок сайта, группа D	3						1		как в main
+src/foundation/KnowledgeBelief.v	1	src/foundation	2019	20	2	methods	32	32	Законы Логики	второе чтение, группа H	2						1		как в main
+src/foundation/KnowledgeDistinctionGrounding.v	1	src/foundation	2025	19	3	new-framing	21	21	Законы Логики	второе чтение, группа I	5						1		как в main
+src/foundation/KnowledgeFinitization.v	1	src/foundation	2030	18	2	methods	23	23	Знание и рассуждение	блок сайта, группа D	3						1		как в main
+src/foundation/KnowledgeGap.v	1	src/foundation	2031	16	3	new-framing	17	17	Знание и рассуждение	блок сайта, группа D	4						1		как в main
+src/foundation/KnowledgeIdentityRoles.v	1	src/foundation	2032	26	2	methods	48	48	Законы Логики	блок сайта, группа D	6						2		изменён
+src/foundation/KnowledgeInteraction.v	1	src/foundation	2036	22	2	methods	26	26	Законы Логики	второе чтение, группа F	4						1		как в main
+src/foundation/KnowledgeMutability.v	1	src/foundation	2040	26	2	methods	33	33	Законы Логики	блок сайта, группа D	7						2		как в main
+src/foundation/KnowledgeProcess.v	1	src/foundation	2044	31	3	new-framing	39	39	Законы Логики	блок сайта, группа D	4						1		как в main
+src/foundation/KnowledgeQuestionPath.v	1	src/foundation	2046	37	2	methods	65	65	Законы Логики	блок сайта, группа D	5						1		как в main
+src/foundation/KnowledgeReasoningLaws.v	1	src/foundation	2048	26	2	methods	32	32	Законы Логики	второе чтение, группа H	3						1		как в main
+src/foundation/KnowledgeTruthLadder.v	1	src/foundation	2055	46	2	methods	69	69	Знание и рассуждение	блок сайта, группа D	7						1		как в main
+src/foundation/L1_DoublyStochastic.v	1	src/foundation	295	27	3	new-framing	40	40	Законы Логики	второе чтение, группа G	3						2		как в main
+src/foundation/L2DiracSynthesis.v	1	src/foundation	296	12	2	methods	12	12	Законы Логики	второе чтение, группа I	3						2		как в main
+src/foundation/L5_Arrow.v	1	src/foundation	297	14	3	new-framing	26	26	Законы Логики	блок сайта, группа C	5						2		как в main
+src/foundation/L5_as_Theorem.v	1	src/foundation	298	19	3	new-framing	22	20	Законы Логики	блок сайта, группа C	5	1			I		4		как в main
+src/foundation/L5_Conservation.v	1	src/foundation	299	30	3	new-framing	38	38	Законы Логики	второе чтение, группа E	5						2		как в main
+src/foundation/L5_CoreSynthesis.v	1	src/foundation	300	19	1	exposition	24	24	Законы Логики	второе чтение, группа E	2						2		как в main
+src/foundation/L5_Indivisible.v	1	src/foundation	301	24	3	new-framing	37	37	Законы Логики	второе чтение, группа E	4						2		как в main
+src/foundation/L5_NatFromHierarchy.v	1	src/foundation	302	16	2	new-framing	24	24	Законы Логики	второе чтение, группа E	2	14	9		II		1		как в main
+src/foundation/L5_PhasesSynthesis.v	1	src/foundation	303	10	1	exposition	13	13	Законы Логики	второе чтение, группа E	6						1		как в main
+src/foundation/L5_Preservation.v	1	src/foundation	304	29	3	new-framing	42	42	Законы Логики	блок сайта, группа C	3						3		как в main
+src/foundation/L5_ResolutionGeneral.v	1	src/foundation	305	15	2	new-framing	16	16	Законы Логики	блок сайта, группа C	5						1		как в main
+src/foundation/L5_StructurePreservation.v	1	src/foundation	307	19	2	methods	29	29	Законы Логики	второе чтение, группа E	1						1		как в main
+src/foundation/L5CausalOrder.v	1	src/foundation	308	20	2	new-framing	28	28	Законы Логики	второе чтение, группа E	3						2		как в main
+src/foundation/LandauerFromP4.v	1	src/foundation	1885	9	3	new-framing	14	14	Законы Логики	блок сайта, группа C	3	1			II		1		как в main
+src/foundation/LawsFromDistinction.v	1	src/foundation	313	25	1	exposition	26	24	Законы Логики	блок сайта, группа A2	10	81	70		I II		4		изменён
 src/foundation/LevelAscent.v	1	src/foundation	2058	26	2	methods	28	28	Законы Логики	второе чтение, группа E		15	14		II		1	2026-11-14	как в main
-src/foundation/LevelNatIso.v	1	src/foundation	2059	23	2	methods	27	27	Законы Логики	блок сайта, группа C	1	14	13		II		1		изменён
-src/foundation/LevelStructure.v	1	src/foundation	315	7	2	methods	11	11	Законы Логики	второе чтение, группа E	3	1			XIV		1		изменён
-src/foundation/MetaPairStrength.v	1	src/foundation	2060	22	3	new-framing	26	26	Законы Логики	блок сайта, группа B	5	11	9		I II X		1		изменён
-src/foundation/MetricDOFJustification.v	1	src/foundation	322	24	2	methods	33	33	Законы Логики	второе чтение, группа G	4						1		изменён
-src/foundation/NestedDimensionsOpenTower.v	1	src/foundation	330	21	3	new-framing	29	29	Законы Логики	второе чтение, группа E	3						1		изменён
-src/foundation/NestedDistinction.v	1	src/foundation	331	22	2	methods	35	35	Законы Логики	второе чтение, группа G	4	1	1		XIV		1		изменён
-src/foundation/NontrivialDepth.v	1	src/foundation	333	16	2	methods	22	22	Законы Логики	второе чтение, группа G	4						1		изменён
-src/foundation/ObserverFoundation.v	1	src/foundation	338	20	2	methods	27	27	Законы Логики	второе чтение, группа F	5						2		изменён
-src/foundation/ObserverSynthesis.v	1	src/foundation	339	11	1	exposition	16	16	Законы Логики	второе чтение, группа F	4						2		изменён
-src/foundation/ObserverSystemTime.v	1	src/foundation	1854	17	3	new-framing	24	24	Законы Логики	второе чтение, группа F	5						1		изменён
-src/foundation/P4_Eliminates_AC.v	1	src/foundation	342	21	2	methods	27	27	Законы Логики	блок сайта, группа C	5	36	31		I IV X		3		изменён
-src/foundation/ParadoxDiagnosis.v	1	src/foundation	350	11	3	new-framing	17	17	Законы Логики	блок сайта, группа A2	4	15	13		I		1		изменён
-src/foundation/PrinciplesFromLaws.v	1	src/foundation	364	20	2	methods	21	21	Законы Логики	блок сайта, группа A2	5	27	26		I II		1		изменён
-src/foundation/PrinciplesFromLawsDerived.v	1	src/foundation	2063	32	3	new-framing	37	36	Законы Логики	блок сайта, группа A2	3	22	21		I		2	2026-11-13	изменён
-src/foundation/PrinciplesToERR.v	1	src/foundation	365	12	3	new-framing	16	16	Законы Логики	блок сайта, группа A2	4	9	8		I		2		изменён
-src/foundation/QuantumGravityCategoryError.v	1	src/foundation	369	17	3	new-framing	29	29	Законы Логики	второе чтение, группа F	3						2		изменён
-src/foundation/RecordingFromP4.v	1	src/foundation	1889	12	3	new-framing	14	14	Законы Логики	блок сайта, группа C	2	2	1	1	II		1		изменён
-src/foundation/RoleLimitLadder.v	1	src/foundation	1856	14	3	new-framing	21	21	Законы Логики	блок сайта, группа B	3						1		изменён
-src/foundation/RoleLimitSpecies.v	1	src/foundation	1913	46	4	synthesis+observation	61	57	Законы Логики	второе чтение, группа I	4	1	1		VIII		1		изменён
-src/foundation/RoleToSUNGrounding.v	1	src/foundation	1892	31	4	synthesis+observation	54	54	Законы Логики	блок сайта, группа B	6						1		изменён
-src/foundation/StatusFromERR.v	1	src/foundation	396	17	2	methods	24	24	Законы Логики	второе чтение, группа F	5	4	3		II		2		изменён
-src/foundation/StatusMechanism.v	1	src/foundation	2065	27	2	methods	34	34	Законы Логики	блок сайта, группа C	2	10	9		I		2	2026-11-13	изменён
-src/foundation/StructuralPath.v	1	src/foundation	2066	44	2	methods	53	53	Законы Логики	блок сайта, группа C	1	25	24		II		2	2026-11-14	изменён
-src/foundation/TeleportationCarrierSwap.v	1	src/foundation	398	13	3	new-framing	25	25	Законы Логики	второе чтение, группа G	5						2		изменён
-src/foundation/ThetaFromL2L3.v	1	src/foundation	401	15	3	new-framing	19	19	Законы Логики	второе чтение, группа I	4						2		изменён
-src/foundation/TimeFromObservation.v	1	src/foundation	406	15	2	methods	28	28	Законы Логики	второе чтение, группа F	4						2		изменён
-src/foundation/TotalityNow.v	1	src/foundation	2067	19	1	exposition	30	30	Законы Логики	блок сайта, группа B	3	4	2		I		1		изменён
-src/foundation/TransfiniteInductionLevel.v	1	src/foundation	408	9	3	new-framing	9	9	Законы Логики	блок сайта, группа C	3	23	18		I II X		3		изменён
-src/foundation/VariationalEinsteinSourced.v	1	src/foundation	417	14	3	new-framing	16	16	Законы Логики	второе чтение, группа H	1						1		изменён
-src/foundation/ZFCAxiomLedger.v	1	src/foundation	1857	9	3	new-framing	14	14	Законы Логики	второе чтение, группа H	4	7	5		I X		2		изменён
+src/foundation/LevelNatIso.v	1	src/foundation	2059	23	2	methods	27	27	Законы Логики	блок сайта, группа C	1	14	13		II		1		как в main
+src/foundation/LevelStructure.v	1	src/foundation	315	7	2	methods	11	11	Законы Логики	второе чтение, группа E	3	1			XIV		1		как в main
+src/foundation/MetaPairStrength.v	1	src/foundation	2060	22	3	new-framing	26	26	Законы Логики	блок сайта, группа B	5	11	9		I II X		1		как в main
+src/foundation/MetricDOFJustification.v	1	src/foundation	322	24	2	methods	33	33	Законы Логики	второе чтение, группа G	4						1		как в main
+src/foundation/NestedDimensionsOpenTower.v	1	src/foundation	330	21	3	new-framing	29	29	Законы Логики	второе чтение, группа E	3						1		как в main
+src/foundation/NestedDistinction.v	1	src/foundation	331	22	2	methods	35	35	Законы Логики	второе чтение, группа G	4	1	1		XIV		1		как в main
+src/foundation/NontrivialDepth.v	1	src/foundation	333	16	2	methods	22	22	Законы Логики	второе чтение, группа G	4						1		как в main
+src/foundation/ObserverFoundation.v	1	src/foundation	338	20	2	methods	27	27	Законы Логики	второе чтение, группа F	5						2		как в main
+src/foundation/ObserverSynthesis.v	1	src/foundation	339	11	1	exposition	16	16	Законы Логики	второе чтение, группа F	4						2		как в main
+src/foundation/ObserverSystemTime.v	1	src/foundation	1854	17	3	new-framing	24	24	Законы Логики	второе чтение, группа F	5						1		как в main
+src/foundation/P4_Eliminates_AC.v	1	src/foundation	342	21	2	methods	27	27	Законы Логики	блок сайта, группа C	5	36	31		I IV X		3		как в main
+src/foundation/ParadoxDiagnosis.v	1	src/foundation	350	11	2	new-framing	17	17	Законы Логики	блок сайта, группа A2	4	15	13		I		1		как в main
+src/foundation/PrinciplesFromLaws.v	1	src/foundation	364	20	1	exposition	21	21	Законы Логики	блок сайта, группа A2	5	27	26		I II		1		как в main
+src/foundation/PrinciplesFromLawsDerived.v	1	src/foundation	2063	32	3	new-framing	37	36	Законы Логики	блок сайта, группа A2	3	22	21		I		2	2026-11-13	как в main
+src/foundation/PrinciplesToERR.v	1	src/foundation	365	12	3	new-framing	16	16	Законы Логики	блок сайта, группа A2	4	9	8		I		2		как в main
+src/foundation/QuantumGravityCategoryError.v	1	src/foundation	369	17	3	new-framing	29	29	Законы Логики	второе чтение, группа F	3						2		как в main
+src/foundation/RecordingFromP4.v	1	src/foundation	1889	12	3	new-framing	14	14	Законы Логики	блок сайта, группа C	2	2	1	1	II		1		как в main
+src/foundation/RoleLimitLadder.v	1	src/foundation	1856	14	3	new-framing	21	21	Законы Логики	блок сайта, группа B	3						1		как в main
+src/foundation/RoleLimitSpecies.v	1	src/foundation	1913	46	4	synthesis+observation	61	57	Законы Логики	второе чтение, группа I	4	1	1		VIII		1		как в main
+src/foundation/RoleToSUNGrounding.v	1	src/foundation	1892	31	4	synthesis+observation	54	54	Законы Логики	блок сайта, группа B	6						1		как в main
+src/foundation/StatusFromERR.v	1	src/foundation	396	17	2	methods	24	24	Законы Логики	второе чтение, группа F	5	4	3		II		2		как в main
+src/foundation/StatusMechanism.v	1	src/foundation	2065	27	2	methods	34	34	Законы Логики	блок сайта, группа C	2	10	9		I		2	2026-11-13	как в main
+src/foundation/StructuralPath.v	1	src/foundation	2066	44	2	methods	53	53	Законы Логики	блок сайта, группа C	1	25	24		II		2	2026-11-14	как в main
+src/foundation/TeleportationCarrierSwap.v	1	src/foundation	398	13	3	new-framing	25	25	Законы Логики	второе чтение, группа G	5						2		как в main
+src/foundation/ThetaFromL2L3.v	1	src/foundation	401	15	3	new-framing	19	19	Законы Логики	второе чтение, группа I	4						2		как в main
+src/foundation/TimeFromObservation.v	1	src/foundation	406	15	2	methods	28	28	Законы Логики	второе чтение, группа F	4						2		как в main
+src/foundation/TotalityNow.v	1	src/foundation	2067	19	1	exposition	30	30	Законы Логики	блок сайта, группа B	3	4	2		I		1		как в main
+src/foundation/TransfiniteInductionLevel.v	1	src/foundation	408	9	3	new-framing	9	9	Законы Логики	блок сайта, группа C	3	23	18		I II X		3		как в main
+src/foundation/VariationalEinsteinSourced.v	1	src/foundation	417	14	3	new-framing	16	16	Законы Логики	второе чтение, группа H	1						1		как в main
+src/foundation/ZFCAxiomLedger.v	1	src/foundation	1857	9	3	new-framing	14	14	Законы Логики	второе чтение, группа H	4	7	5		I X		2		как в main
 src/algebra/FieldCbrt2.v	2	src/algebra	1948	36	2	methods	53	53				7	4		XI		1	2026-12-01	как в main
 src/algebra/FieldQ23.v	2	src/algebra	1949	48	3	new-framing	65	65				28	25		XI		1	2026-12-01	как в main
 src/algebra/GaloisCorrespondenceQ23.v	2	src/algebra	1950	51	3	new-framing	70	70				38	33		XI XIV		1	2026-12-01	как в main
 src/algebra/IrreducibilityQ.v	2	src/algebra	1951	33	2	methods	39	39				24	21		XI		1	2026-12-01	как в main
-src/algebra/KroneckerTowerQuintic.v	2	src/algebra	1925	217	4	synthesis+observation	367	367				32	26		XI		1	2026-12-04 (сдача Carbon)	новый
+src/algebra/KroneckerTowerQuintic.v	2	src/algebra	1925	217	4	synthesis+observation	367	367				32	26		XI		1	2026-12-04 (сдача Carbon)	как в main
 src/algebra/NormTowerUnits.v	2	src/algebra	1952	62	4	synthesis+observation	88	88				34	32		XI XII		1	2026-12-01	как в main
 src/algebra/PermutationGroups.v	2	src/algebra	1953	49	2	methods	85	85				46	43		XI		1	2026-12-01	как в main
 src/algebra/PrimeField.v	2	src/algebra	1954	59	2	methods	67	67				40	38		XI		1	2026-12-01	как в main
@@ -110,61 +110,65 @@ src/algebra/QuadraticExtension.v	2	src/algebra	1955	43	2	methods	74	74				5	3		X
 src/algebra/QuadraticFieldsQ.v	2	src/algebra	1956	17	2	methods	27	27				9	6		XI		1	2026-12-01	как в main
 src/algebra/QuadraticTower.v	2	src/algebra	1957	23	3	new-framing	32	32				29	26		XI		1	2026-12-01	как в main
 src/algebra/RadicalTower.v	2	src/algebra	1958	23	3	new-framing	36	36				22	19		XI XII		1	2026-12-01	как в main
-src/algebra/SturmClosureAlgebraic.v	2	src/algebra	1930	429	5	synthesis+observation	844	844				35	32		III XI		1	2026-12-04 (сдача Carbon)	новый
+src/algebra/SturmClosureAlgebraic.v	2	src/algebra	1930	429	5	synthesis+observation	844	844				35	32		III XI		1	2026-12-04 (сдача Carbon)	как в main
 src/analysis/EulerTrajectoryGeneral.v	2	src/analysis	2133	18	2	methods	19	19				19	18		VIII		1	2026-11-23	как в main
-src/category/ERRCategoryRecord.v	2	src/category	2176	44	1	exposition	63	63				15	14		XIV		1	2026-12-05	новый
-src/category/LevelEmbeddingEquivalence.v	2	src/category	2174	20	2	methods	28	28				21	20		XIV		1	2026-12-05	новый
-src/category/UniverseWall.v	2	src/category	2177	7	1	exposition	29	29				9	7		XIV		2	2026-12-05	новый
-src/category/YonedaEmbeddingLevels.v	2	src/category	2178	23	1	exposition	49	49				34	32		XIV		1	2026-12-06	новый
+src/category/AdjunctionCompleteness.v	2	src/category	2192	38	2	methods	58	58				23	21		XIV		1	2026-12-15 (сдача Carbon)	новый
+src/category/EquivalenceAndGalois.v	2	src/category	2193	31	2	methods	59	59				25	22		XIV		1	2026-12-15 (сдача Carbon)	новый
+src/category/ERRCategoryRecord.v	2	src/category	2176	44	1	exposition	63	63				16	15		XIV		1	2026-12-05	как в main
+src/category/LevelEmbeddingEquivalence.v	2	src/category	2174	20	2	methods	28	28				21	20		XIV		1	2026-12-05	как в main
+src/category/ProcessAndERRSynthesis.v	2	src/category	2195	26	2	methods	61	61				17	15		XIV		1	2026-12-15 (сдача Carbon)	новый
+src/category/SetoidToposCalibration.v	2	src/category	2194	26	2	methods	44	44				17	16		XIV		1	2026-12-15 (сдача Carbon)	новый
+src/category/UniverseWall.v	2	src/category	2177	7	1	exposition	29	29				9	7		XIV		2	2026-12-05	как в main
+src/category/YonedaEmbeddingLevels.v	2	src/category	2178	23	1	exposition	49	49				34	32		XIV		1	2026-12-06	как в main
 src/CommensurationQ.v	2	src	2124	35	2	methods	45	45				11	10		III		1	2026-11-14	как в main
 src/CoordinateIntegersLaws.v	2	src	2125	35	2	methods	41	41				12	11		III		1	2026-11-14	как в main
 src/CountabilityQValues.v	2	src	2126	14	2	methods	14	14				12	9		III IV		1	2026-11-14	как в main
 src/EVT_ArgmaxNotCauchy.v	2	src	2127	22	3	new-framing	24	24				4	3		V		1	2026-11-12	как в main
-src/foundation/CantorNormalForm.v	2	src/foundation	1922	39	4	synthesis+observation	59	59	(вне таблицы)			13	12		X		3	2026-12-04 (сдача Carbon)	новый
-src/foundation/CausalHistoryP4.v	2	src/foundation	1919	10	3	new-framing	18	18	(вне таблицы)			4	2		IV		2	2026-12-04 (сдача Carbon)	новый
+src/foundation/CantorNormalForm.v	2	src/foundation	1922	39	4	synthesis+observation	59	59	(вне таблицы)			13	12		X		3	2026-12-04 (сдача Carbon)	как в main
+src/foundation/CausalHistoryP4.v	2	src/foundation	1919	10	3	new-framing	18	18	(вне таблицы)			4	2		IV		2	2026-12-04 (сдача Carbon)	как в main
 src/foundation/CountingPresence.v	2	src/foundation	1962	30	2	methods	38	38	Математика и P4			24	22		II		1	2026-11-14	как в main
 src/foundation/CountingStages.v	2	src/foundation	1963	22	2	methods	24	24	Математика и P4			8	7		II		1	2026-11-14	как в main
-src/foundation/DistinctionGrowth.v	2	src/foundation	2185	37	3	new-framing	53	53	(вне таблицы)								1	2026-12-08	новый
+src/foundation/DistinctionGrowth.v	2	src/foundation	2185	37	3	new-framing	53	53	(вне таблицы)								1	2026-12-08	как в main
 src/foundation/ERRStratification.v	2	src/foundation	2010	29	3	new-framing	44	44	Математика и P4			20	19		I		1	2026-11-13	как в main
 src/foundation/FourPathsOneSeries.v	2	src/foundation	2015	14	2	methods	16	16	Математика и P4			8	7		II		1	2026-11-14	как в main
 src/foundation/GraphTransitionN2.v	2	src/foundation	2016	11	3	new-framing	16	16	Физика			4	3		I		1	2026-11-13	как в main
-src/foundation/LiouvilleTranscendence.v	2	src/foundation	1915	51	4	synthesis+observation	67	67	(вне таблицы)			14	11	2	III XI		1	2026-12-04 (сдача Carbon)	новый
+src/foundation/LiouvilleTranscendence.v	2	src/foundation	1915	51	4	synthesis+observation	67	67	(вне таблицы)			14	11	2	III XI		1	2026-12-04 (сдача Carbon)	как в main
 src/foundation/OrdinalOrders.v	2	src/foundation	2061	40	3	new-framing	45	45	Математика и P4			22	20		II X		1	2026-11-13	как в main
-src/foundation/PlacesFromDistinction.v	2	src/foundation	1934	20	3	new-framing	32	32	(вне таблицы)			13	11		IV		1	2026-12-04	новый
-src/foundation/SequentialOrderP4.v	2	src/foundation	1933	15	4	synthesis+observation	23	23	(вне таблицы)			17	15		IV		2	2026-12-04	новый
-src/geometry/CirclePolygonProcess.v	2	src/geometry	2109	93	3	new-framing	108	108				32	29		XII		1	2026-12-04	новый
-src/geometry/CurvatureLinkAndRedshift.v	2	src/geometry	2110	23	3	new-framing	29	29				11	9		XII		1	2026-12-04	новый
-src/geometry/DescartesGaussBonnet.v	2	src/geometry	2111	28	2	methods	48	48				29	27		XII		1	2026-12-04	новый
-src/geometry/DiscreteGeodesicsGravity.v	2	src/geometry	2112	48	3	new-framing	71	71				47	44		XII		1	2026-12-04	новый
-src/geometry/FiniteRotationSubgroups.v	2	src/geometry	2113	21	3	new-framing	47	47				9	7		XII		1	2026-12-04	новый
-src/geometry/FormanCurvatureFamilies.v	2	src/geometry	2114	10	2	methods	12	12				8	6		XII		1	2026-12-04	новый
-src/geometry/LatticePick.v	2	src/geometry	2115	18	2	methods	24	24				16	14		XII		1	2026-12-04	новый
-src/geometry/LatticeRegularPolygons.v	2	src/geometry	2116	8	2	methods	10	10				13	11		XII		1	2026-12-04	новый
-src/geometry/LieAlgebraCayleyBridge.v	2	src/geometry	2117	93	3	new-framing	122	122				33	31		IX XII		1	2026-12-04	новый
-src/geometry/RationalLoci.v	2	src/geometry	2118	21	2	methods	26	26				23	21		XII		1	2026-12-04	новый
-src/geometry/ReggeDeficit.v	2	src/geometry	2119	13	2	methods	15	15				9	7		XII		1	2026-12-04	новый
-src/geometry/RotationGroupsOverQ.v	2	src/geometry	2120	114	3	new-framing	145	145				64	60		XII		1	2026-12-04	новый
-src/geometry/SimplicialBoundary.v	2	src/geometry	2121	2	1	exposition	7	7				4	2		XII		1	2026-12-04	новый
-src/geometry/TriangulationRefinement.v	2	src/geometry	2122	61	3	new-framing	74	74				23	21		XII		1	2026-12-04	новый
-src/LevelForgetFunctor.v	2	src	2128	8	3	new-framing	13	13				4	4		I		1	2026-11-13	как в main
+src/foundation/PlacesFromDistinction.v	2	src/foundation	1934	20	3	new-framing	32	32	(вне таблицы)			13	11		IV		1	2026-12-04	как в main
+src/foundation/SequentialOrderP4.v	2	src/foundation	1933	15	4	synthesis+observation	23	23	(вне таблицы)			17	15		IV		2	2026-12-04	как в main
+src/geometry/CirclePolygonProcess.v	2	src/geometry	2109	93	3	new-framing	108	108				32	29		XII		1	2026-12-04	как в main
+src/geometry/CurvatureLinkAndRedshift.v	2	src/geometry	2110	23	3	new-framing	29	29				11	9		XII		1	2026-12-04	как в main
+src/geometry/DescartesGaussBonnet.v	2	src/geometry	2111	28	2	methods	48	48				29	27		XII		1	2026-12-04	как в main
+src/geometry/DiscreteGeodesicsGravity.v	2	src/geometry	2112	48	3	new-framing	71	71				47	44		XII		1	2026-12-04	как в main
+src/geometry/FiniteRotationSubgroups.v	2	src/geometry	2113	21	3	new-framing	47	47				9	7		XII		1	2026-12-04	как в main
+src/geometry/FormanCurvatureFamilies.v	2	src/geometry	2114	10	2	methods	12	12				8	6		XII		1	2026-12-04	как в main
+src/geometry/LatticePick.v	2	src/geometry	2115	18	2	methods	24	24				16	14		XII		1	2026-12-04	как в main
+src/geometry/LatticeRegularPolygons.v	2	src/geometry	2116	8	2	methods	10	10				13	11		XII		1	2026-12-04	как в main
+src/geometry/LieAlgebraCayleyBridge.v	2	src/geometry	2117	93	3	new-framing	122	122				33	31		IX XII		1	2026-12-04	как в main
+src/geometry/RationalLoci.v	2	src/geometry	2118	21	2	methods	26	26				23	21		XII		1	2026-12-04	как в main
+src/geometry/ReggeDeficit.v	2	src/geometry	2119	13	2	methods	15	15				9	7		XII		1	2026-12-04	как в main
+src/geometry/RotationGroupsOverQ.v	2	src/geometry	2120	114	3	new-framing	145	145				64	60		XII		1	2026-12-04	как в main
+src/geometry/SimplicialBoundary.v	2	src/geometry	2121	2	1	exposition	7	7				4	2		XII		1	2026-12-04	как в main
+src/geometry/TriangulationRefinement.v	2	src/geometry	2122	61	3	new-framing	74	74				23	21		XII		1	2026-12-04	как в main
+src/LevelForgetFunctor.v	2	src	2128	8	3	new-framing	13	13				17	15		I XIV		1	2026-11-13	как в main
 src/navier_stokes/GalerkinAdvection.v	2	src/navier_stokes	2139	23	2	methods	31	31				22	21		IX		1	2026-11-24	как в main
 src/navier_stokes/GalerkinEnergyEstimate.v	2	src/navier_stokes	2140	30	3	new-framing	32	32				8	7		IX		1	2026-11-24	как в main
 src/navier_stokes/GalerkinEnstrophyRegion.v	2	src/navier_stokes	2141	22	3	new-framing	30	30				22	21		IX		1	2026-11-24	как в main
-src/navier_stokes/GeometricGalerkinCayleyNS.v	2	src/navier_stokes	1927	69	4	synthesis+observation	140	140				35	34		IX		2	2026-12-04 (сдача Carbon)	новый
-src/numbertheory/ChebyshevPsiBounds.v	2	src/numbertheory	2187	75	2	methods	81	81				15	13		XIII		1	2026-12-09 (сдача Carbon)	новый
-src/numbertheory/DirichletMobiusComplete.v	2	src/numbertheory	2186	51	1	exposition	56	56				8	7		XIII		1	2026-12-09 (сдача Carbon)	новый
-src/numbertheory/MangoldtIdentity.v	2	src/numbertheory	2171	34	1	exposition	36	36				10	8		XIII		1	2026-12-05	новый
-src/numbertheory/PrimesAsAlgorithm.v	2	src/numbertheory	2169	39	1	exposition	44	44				15	14		XIII		1	2026-12-05	новый
-src/numbertheory/PsiExpLcm.v	2	src/numbertheory	2172	19	1	exposition	20	20				6	4		XIII		1	2026-12-05	новый
-src/process/ProcessBurgersGodunov.v	2	src/process	1923	48	4	synthesis+observation	67	67				15	14		IX		1	2026-12-04 (сдача Carbon)	новый
+src/navier_stokes/GeometricGalerkinCayleyNS.v	2	src/navier_stokes	1927	69	4	synthesis+observation	140	140				35	34		IX		2	2026-12-04 (сдача Carbon)	как в main
+src/numbertheory/ChebyshevPsiBounds.v	2	src/numbertheory	2187	75	2	methods	81	81				15	13		XIII		1	2026-12-09 (сдача Carbon)	как в main
+src/numbertheory/DirichletMobiusComplete.v	2	src/numbertheory	2186	51	1	exposition	56	56				8	7		XIII		1	2026-12-09 (сдача Carbon)	как в main
+src/numbertheory/MangoldtIdentity.v	2	src/numbertheory	2171	34	1	exposition	36	36				10	8		XIII		1	2026-12-05	как в main
+src/numbertheory/PrimesAsAlgorithm.v	2	src/numbertheory	2169	39	1	exposition	44	44				15	14		XIII		1	2026-12-05	как в main
+src/numbertheory/PsiExpLcm.v	2	src/numbertheory	2172	19	1	exposition	20	20				6	4		XIII		1	2026-12-05	как в main
+src/process/ProcessBurgersGodunov.v	2	src/process	1923	48	4	synthesis+observation	67	67				15	14		IX		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessBurgersStep.v	2	src/process	2070	5	2	methods	7	7				7	6		IX		1	2026-11-23	как в main
-src/process/ProcessCauchyCylinderODE.v	2	src/process	1928	49	4	synthesis+observation	64	64				28	25		VIII		1	2026-12-04 (сдача Carbon)	новый
-src/process/ProcessChainLimit.v	2	src/process	2175	34	1	exposition	41	41				26	25		XIV		2	2026-12-05	новый
+src/process/ProcessCauchyCylinderODE.v	2	src/process	1928	49	4	synthesis+observation	64	64				28	25		VIII		1	2026-12-04 (сдача Carbon)	как в main
+src/process/ProcessChainLimit.v	2	src/process	2175	34	1	exposition	41	41				26	25		XIV		2	2026-12-05	как в main
 src/process/ProcessConvergenceTheorems.v	2	src/process	2071	37	3	new-framing	40	40				42	40		VI		1	2026-11-15	как в main
-src/process/ProcessCyclotomicFFTCompression.v	2	src/process	1929	201	4	synthesis+observation	289	289				51	48	8	VII		1	2026-12-04 (сдача Carbon)	новый
+src/process/ProcessCyclotomicFFTCompression.v	2	src/process	1929	201	4	synthesis+observation	289	289				51	48	8	VII		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessDiscreteCharacters.v	2	src/process	2072	30	3	new-framing	41	41				40	39	3	VII		1	2026-11-19	как в main
 src/process/ProcessEquivLimit.v	2	src/process	2073	9	1	exposition	10	10				5	3		II		1	2026-11-14	как в main
-src/process/ProcessEulerCayleyUnification.v	2	src/process	1924	62	4	synthesis+observation	94	94				19	17		VI VIII		1	2026-12-04 (сдача Carbon)	новый
+src/process/ProcessEulerCayleyUnification.v	2	src/process	1924	62	4	synthesis+observation	94	94				19	17		VI VIII		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessEulerRefinement.v	2	src/process	2074	31	2	methods	36	36				11	9		VIII		1	2026-11-23	как в main
 src/process/ProcessExpLadder.v	2	src/process	2075	44	2	methods	44	44				32	27		VIII		1	2026-11-23	как в main
 src/process/ProcessFastWalshCost.v	2	src/process	2076	10	2	methods	12	12				8	7		VII		1	2026-11-19	как в main
@@ -176,11 +180,11 @@ src/process/ProcessHeatProcess.v	2	src/process	2081	42	2	methods	47	47				26	25	
 src/process/ProcessL1Integrable.v	2	src/process	2082	83	3	new-framing	109	109				45	43		VI VII		1	2026-11-15	как в main
 src/process/ProcessL2Orthonormal.v	2	src/process	2083	36	2	methods	39	39				59	56		VI VII		1	2026-11-15	как в main
 src/process/ProcessLadderRational.v	2	src/process	2084	24	3	new-framing	32	32				28	27		VI		1	2026-11-15	как в main
-src/process/ProcessLebesgueHaarRadonNikodym.v	2	src/process	1926	139	4	synthesis+observation	186	186				52	48	20	VI VII		1	2026-12-04 (сдача Carbon)	новый
+src/process/ProcessLebesgueHaarRadonNikodym.v	2	src/process	1926	139	4	synthesis+observation	186	186				52	48	20	VI VII		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessMeasureIntervals.v	2	src/process	2085	48	3	new-framing	58	58				24	21		VI		1	2026-11-15	как в main
-src/process/ProcessMeasureWeakKonig.v	2	src/process	1931	100	4	synthesis+observation	160	160				38	34	2	VI X		1	2026-12-04 (сдача Carbon)	новый
+src/process/ProcessMeasureWeakKonig.v	2	src/process	1931	100	4	synthesis+observation	160	160				38	34	2	VI X		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessNullCovers.v	2	src/process	2086	55	2	methods	73	73				31	29		VI		1	2026-11-15	как в main
-src/process/ProcessODELinearLaws.v	2	src/process	2087	50	2	methods	51	51				41	37		VIII		2	2026-11-23	изменён
+src/process/ProcessODELinearLaws.v	2	src/process	2087	50	2	methods	51	51				41	37		VIII		2	2026-11-23	как в main
 src/process/ProcessOperatorSpectrumEvolution.v	2	src/process	2088	24	2	methods	29	29				38	36		VI VIII		1	2026-11-15	как в main
 src/process/ProcessOrthogonalWalsh.v	2	src/process	2089	32	2	methods	34	34				42	40		VII		1	2026-11-19	как в main
 src/process/ProcessOrthonormalFourier.v	2	src/process	2090	30	2	methods	31	31				56	53		VII		1	2026-11-19	как в main
@@ -188,76 +192,76 @@ src/process/ProcessPeriodicGrid.v	2	src/process	2091	27	2	methods	32	32				15	13
 src/process/ProcessPicardGridSolution.v	2	src/process	2092	44	3	new-framing	46	46				54	49		VIII		1	2026-11-23	как в main
 src/process/ProcessPicardLipschitz.v	2	src/process	2093	32	3	new-framing	35	35				20	16		VIII		1	2026-11-23	как в main
 src/process/ProcessPicardStepContraction.v	2	src/process	2094	11	2	methods	11	11				7	6		VIII		1	2026-11-23	как в main
-src/process/ProcessRiemannComplete.v	2	src/process	1917	40	4	synthesis+observation	50	50				12	9		V		1	2026-12-04 (сдача Carbon)	новый
-src/process/ProcessSignedBinary.v	2	src/process	1920	18	4	synthesis+observation	31	31				14	12	5	IV		1	2026-12-04 (сдача Carbon)	новый
+src/process/ProcessRiemannComplete.v	2	src/process	1917	40	4	synthesis+observation	50	50				12	9		V		1	2026-12-04 (сдача Carbon)	как в main
+src/process/ProcessSignedBinary.v	2	src/process	1920	18	4	synthesis+observation	31	31				14	12	5	IV		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessTransportProcess.v	2	src/process	2095	40	2	methods	45	45				27	26		IX		1	2026-11-23	как в main
-src/process/ProcessTunnelingConnectedness.v	2	src/process	1918	18	4	synthesis+observation	21	21				6	5		V		1	2026-12-04 (сдача Carbon)	новый
+src/process/ProcessTunnelingConnectedness.v	2	src/process	1918	18	4	synthesis+observation	21	21				6	5		V		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessWalshReconstruction.v	2	src/process	2096	16	2	methods	18	18				32	31		VII		1	2026-11-19	как в main
-src/process/ProcessWalshUncertainty.v	2	src/process	1916	30	3	new-framing	34	34				8	6	2	VII		1	2026-12-04 (сдача Carbon)	новый
+src/process/ProcessWalshUncertainty.v	2	src/process	1916	30	3	new-framing	34	34				8	6	2	VII		1	2026-12-04 (сдача Carbon)	как в main
 src/process/ProcessWaveConservation.v	2	src/process	2097	34	2	methods	41	41				41	38		IX		1	2026-11-24	как в main
 src/process/ProcessWaveProcess.v	2	src/process	2098	17	2	methods	19	19				18	17		IX		1	2026-11-24	как в main
-src/projective/ProjectiveLimitConstructive.v	2	src/projective	2144	12	2	methods	19	19				8	6		XII		1	2026-12-04	новый
+src/projective/ProjectiveLimitConstructive.v	2	src/projective	2144	12	2	methods	19	19				8	6		XII		1	2026-12-04	как в main
 src/RealPointComplete.v	2	src	2129	11	3	new-framing	15	14				15	9		IV V		1	2026-11-12	как в main
-src/settheory/DicksonGeneral.v	2	src/settheory	1921	17	3	new-framing	30	30				6	5		X		2	2026-12-04 (сдача Carbon)	новый
-src/settheory/HigmanGeneralAlphabet.v	2	src/settheory	1932	58	3	new-framing	73	73				22	20		X		3	2026-12-04	новый
-src/settheory/HigmanRule.v	2	src/settheory	2183	5	2	methods	7	5				3	1		X		1	2026-12-06	новый
-src/settheory/KruskalTheorem.v	2	src/settheory	2184	9	3	methods	10	5				14	11		I X		1	2026-12-06	новый
+src/settheory/DicksonGeneral.v	2	src/settheory	1921	17	3	new-framing	30	30				6	5		X		2	2026-12-04 (сдача Carbon)	как в main
+src/settheory/HigmanGeneralAlphabet.v	2	src/settheory	1932	58	3	new-framing	73	73				22	20		X		3	2026-12-04	как в main
+src/settheory/HigmanRule.v	2	src/settheory	2183	5	2	methods	7	5				3	1		X		1	2026-12-06	как в main
+src/settheory/KruskalTheorem.v	2	src/settheory	2184	9	3	methods	10	5				14	11		I X		1	2026-12-06	как в main
 src/settheory/ListModes.v	2	src/settheory	2145	10	1	exposition	14	14				11	9		I II X		1	2026-11-13	как в main
-src/settheory/MinimalBadRule.v	2	src/settheory	2179	24	2	methods	38	31				1			X		1	2026-12-06	новый
-src/settheory/RuleSubsequence.v	2	src/settheory	2182	13	2	methods	18	12				1			X		1	2026-12-06	новый
-src/settheory/TreeEmbedOrder.v	2	src/settheory	2181	13	1	infrastructure	14	14				1			X		1	2026-12-06	новый
-src/settheory/WordFixedOrder.v	2	src/settheory	2180	10	1	infrastructure	11	11				1			X		1	2026-12-06	новый
+src/settheory/MinimalBadRule.v	2	src/settheory	2179	24	2	methods	38	31				1			X		1	2026-12-06	как в main
+src/settheory/RuleSubsequence.v	2	src/settheory	2182	13	2	methods	18	12				1			X		1	2026-12-06	как в main
+src/settheory/TreeEmbedOrder.v	2	src/settheory	2181	13	1	infrastructure	14	14				1			X		1	2026-12-06	как в main
+src/settheory/WordFixedOrder.v	2	src/settheory	2180	10	1	infrastructure	11	11				1			X		1	2026-12-06	как в main
 src/settheory/ZermeloDeterminacy.v	2	src/settheory	2146	6	2	methods	10	2				6	5		X		2	2026-11-13	как в main
 src/Sqrt2Processes.v	2	src	2130	52	2	methods	58	58				42	38	7	III IV XI		1	2026-11-14	как в main
-src/stdlib/compression/AnswerPreservation.v	2	src/stdlib/compression	1941	39	3	new-framing	60	60									1	2026-12-04	новый
-src/stdlib/compression/BoundedErrorCodec.v	2	src/stdlib/compression	1940	32	3	new-framing	42	42									1	2026-12-04	новый
-src/stdlib/compression/CompressionLimit.v	2	src/stdlib/compression	2152	33	2	methods	37	37									1	2026-12-04	новый
-src/stdlib/compression/CompressionLimitExamples.v	2	src/stdlib/compression	2154	13	0	infrastructure	18	18									1	2026-12-04	новый
-src/stdlib/compression/FileContainer.v	2	src/stdlib/compression	1947	26	2	methods	47	47									1	2026-12-04	новый
-src/stdlib/compression/IntegerHaarLossless.v	2	src/stdlib/compression	1935	22	2	methods	29	29									1	2026-12-04	новый
-src/stdlib/compression/IrisTrialData.v	2	src/stdlib/compression	1945	0	0	infrastructure	3	3									1	2026-12-04	новый
-src/stdlib/compression/IrisTrialResults.v	2	src/stdlib/compression	1946	53	2	methods	61	61									1	2026-12-04	новый
-src/stdlib/compression/KraftInequality.v	2	src/stdlib/compression	2151	9	1	exposition	13	13									1	2026-12-04	новый
-src/stdlib/compression/LosslessCodec.v	2	src/stdlib/compression	1937	17	2	methods	21	21									1	2026-12-04	новый
-src/stdlib/compression/NoUniversalCompression.v	2	src/stdlib/compression	2153	15	1	exposition	18	18									1	2026-12-04	новый
-src/stdlib/compression/PrefixCodeRoundtrip.v	2	src/stdlib/compression	1936	27	2	methods	44	44									1	2026-12-04	новый
-src/stdlib/compression/QuantizationTrial.v	2	src/stdlib/compression	1942	17	2	methods	32	32									1	2026-12-04	новый
-src/stdlib/compression/QuantizationTrialData.v	2	src/stdlib/compression	1943	0	0	infrastructure	2	2									1	2026-12-04	новый
-src/stdlib/compression/QuantizationTrialResults.v	2	src/stdlib/compression	1944	48	2	methods	50	50									1	2026-12-04	новый
-src/stdlib/compression/WeightPerturbationBound.v	2	src/stdlib/compression	1938	38	2	methods	49	49									1	2026-12-04	новый
-src/stdlib/compression/WeightQuantizationBound.v	2	src/stdlib/compression	1939	11	2	methods	17	17									1	2026-12-04	новый
+src/stdlib/compression/AnswerPreservation.v	2	src/stdlib/compression	1941	39	3	new-framing	60	60									1	2026-12-04	как в main
+src/stdlib/compression/BoundedErrorCodec.v	2	src/stdlib/compression	1940	32	3	new-framing	42	42									1	2026-12-04	как в main
+src/stdlib/compression/CompressionLimit.v	2	src/stdlib/compression	2152	33	2	methods	37	37									1	2026-12-04	как в main
+src/stdlib/compression/CompressionLimitExamples.v	2	src/stdlib/compression	2154	13	0	infrastructure	18	18									1	2026-12-04	как в main
+src/stdlib/compression/FileContainer.v	2	src/stdlib/compression	1947	26	2	methods	47	47									1	2026-12-04	как в main
+src/stdlib/compression/IntegerHaarLossless.v	2	src/stdlib/compression	1935	22	2	methods	29	29									1	2026-12-04	как в main
+src/stdlib/compression/IrisTrialData.v	2	src/stdlib/compression	1945	0	0	infrastructure	3	3									1	2026-12-04	как в main
+src/stdlib/compression/IrisTrialResults.v	2	src/stdlib/compression	1946	53	2	methods	61	61									1	2026-12-04	как в main
+src/stdlib/compression/KraftInequality.v	2	src/stdlib/compression	2151	9	1	exposition	13	13									1	2026-12-04	как в main
+src/stdlib/compression/LosslessCodec.v	2	src/stdlib/compression	1937	17	2	methods	21	21									1	2026-12-04	как в main
+src/stdlib/compression/NoUniversalCompression.v	2	src/stdlib/compression	2153	15	1	exposition	18	18									1	2026-12-04	как в main
+src/stdlib/compression/PrefixCodeRoundtrip.v	2	src/stdlib/compression	1936	27	2	methods	44	44									1	2026-12-04	как в main
+src/stdlib/compression/QuantizationTrial.v	2	src/stdlib/compression	1942	17	2	methods	32	32									1	2026-12-04	как в main
+src/stdlib/compression/QuantizationTrialData.v	2	src/stdlib/compression	1943	0	0	infrastructure	2	2									1	2026-12-04	как в main
+src/stdlib/compression/QuantizationTrialResults.v	2	src/stdlib/compression	1944	48	2	methods	50	50									1	2026-12-04	как в main
+src/stdlib/compression/WeightPerturbationBound.v	2	src/stdlib/compression	1938	38	2	methods	49	49									1	2026-12-04	как в main
+src/stdlib/compression/WeightQuantizationBound.v	2	src/stdlib/compression	1939	11	2	methods	17	17									1	2026-12-04	как в main
 src/stdlib/CrystallographicOrders.v	2	src/stdlib	2148	49	3	new-framing	63	63				30	26		XI XII		1	2026-12-01	как в main
 src/UnitIntervalUncountableGeneral.v	2	src	2131	12	3	new-framing	16	14				16	13	3	IV X		1	2026-11-13	как в main
-src/zeta/DirichletEtaCriticalStrip.v	2	src/zeta	2189	62	2	methods	83	83				21	18		XIII		1	2026-12-09 (сдача Carbon)	новый
-src/zeta/EulerProductConvergence.v	2	src/zeta	2188	34	2	methods	38	38				7	6		XIII		1	2026-12-09 (сдача Carbon)	новый
-src/zeta/EulerSumProduct.v	2	src/zeta	2170	34	1	exposition	40	40				7	6		XIII		2	2026-12-05	новый
-src/zeta/LineReflection.v	2	src/zeta	2167	45	1	exposition	53	53				18	16		XIII		1	2026-12-05	новый
-src/zeta/LiSymmetricPair.v	2	src/zeta	2173	42	1	exposition	47	47				8	7		XIII		1	2026-12-05	новый
-src/zeta/MertensDirichletSynthesis.v	2	src/zeta	2190	41	2	methods	53	53				10	9		XIII		1	2026-12-09 (сдача Carbon)	новый
-src/zeta/RH_Forms.v	2	src/zeta	2165	26	1	exposition	32	32				25	18		XIII		2	2026-12-04	новый
-src/zeta/RH_ModelStatementsRefuted.v	2	src/zeta	2166	8	0	infrastructure	8	8				5	3		XIII		2	2026-12-04	новый
-src/zeta/ZeroStructureParametric.v	2	src/zeta	2191	25	1	exposition	36	36				4	3		XIII		1	2026-12-09 (сдача Carbon)	новый
-src/zeta/ZetaExplicitModulus.v	2	src/zeta	2168	9	1	exposition	11	11				4	3		XIII		2	2026-12-05	новый
+src/zeta/DirichletEtaCriticalStrip.v	2	src/zeta	2189	62	2	methods	83	83				21	18		XIII		1	2026-12-09 (сдача Carbon)	как в main
+src/zeta/EulerProductConvergence.v	2	src/zeta	2188	34	2	methods	38	38				7	6		XIII		1	2026-12-09 (сдача Carbon)	как в main
+src/zeta/EulerSumProduct.v	2	src/zeta	2170	34	1	exposition	40	40				7	6		XIII		2	2026-12-05	как в main
+src/zeta/LineReflection.v	2	src/zeta	2167	45	1	exposition	53	53				18	16		XIII		1	2026-12-05	как в main
+src/zeta/LiSymmetricPair.v	2	src/zeta	2173	42	1	exposition	47	47				8	7		XIII		1	2026-12-05	как в main
+src/zeta/MertensDirichletSynthesis.v	2	src/zeta	2190	41	2	methods	53	53				10	9		XIII		1	2026-12-09 (сдача Carbon)	как в main
+src/zeta/RH_Forms.v	2	src/zeta	2165	26	1	exposition	32	32				25	18		XIII		2	2026-12-04	как в main
+src/zeta/RH_ModelStatementsRefuted.v	2	src/zeta	2166	8	0	infrastructure	8	8				5	3		XIII		2	2026-12-04	как в main
+src/zeta/ZeroStructureParametric.v	2	src/zeta	2191	25	1	exposition	36	36				4	3		XIII		1	2026-12-09 (сдача Carbon)	как в main
+src/zeta/ZetaExplicitModulus.v	2	src/zeta	2168	9	1	exposition	11	11				4	3		XIII		2	2026-12-05	как в main
 src/algebra/AlgebraicClosureProcess.v	3	src/algebra	18	14	4	synthesis+observation	19	19				11	8		XI				как в main
 src/algebra/FieldExtension.v	3	src/algebra	19	20	2	methods	29	29				12	9		XI				как в main
-src/algebra/FiniteFieldFp.v	3	src/algebra	20	6	2	methods	11	11				13	11		XI		1		изменён
+src/algebra/FiniteFieldFp.v	3	src/algebra	20	6	2	methods	11	11				13	11		XI		1		как в main
 src/algebra/GaloisCorrespondence.v	3	src/algebra	21	21	3	new-framing	32	32				10	9		XI		1		как в main
-src/algebra/GaloisDegreeQ23.v	3	src/algebra	22	7	4	synthesis+observation	11	11				7	3		XI XIV		1		изменён
+src/algebra/GaloisDegreeQ23.v	3	src/algebra	22	7	4	synthesis+observation	11	11				7	3		XI XIV		1		как в main
 src/algebra/GaloisGroup.v	3	src/algebra	23	18	2	methods	31	31				9	8		XI		1		как в main
 src/algebra/GaloisQ23.v	3	src/algebra	24	26	5	synthesis+observation	38	38				38	29		XI XIV				как в main
 src/algebra/IndependenceQ23.v	3	src/algebra	25	3	4	synthesis+observation	3	3				6	4		XI				как в main
-src/algebra/QuinticUnsolvable.v	3	src/algebra	1870	6	4	synthesis+observation	25	25				6	3	1	XI		1		изменён
-src/algebra/RationalRootTest.v	3	src/algebra	26	6	3	synthesis+observation	7	7				14	12		XI		1		изменён
+src/algebra/QuinticUnsolvable.v	3	src/algebra	1870	6	4	synthesis+observation	25	25				6	3	1	XI		1		как в main
+src/algebra/RationalRootTest.v	3	src/algebra	26	6	3	synthesis+observation	7	7				14	12		XI		1		как в main
 src/algebra/SolvableGroup.v	3	src/algebra	27	18	4	synthesis+observation	32	32				22	19		XI				как в main
-src/analysis/BolzanoWeierstrass.v	3	src/analysis	29	26	4	synthesis+observation	42	14				17	14		V		2		изменён
+src/analysis/BolzanoWeierstrass.v	3	src/analysis	29	26	4	synthesis+observation	42	14				17	14		V		2		как в main
 src/analysis/Continuity.v	3	src/analysis	32	6	1	exposition	9	9				6	3		V				как в main
 src/analysis/DiscreteBolzanoWeierstrass.v	3	src/analysis	2132	12	2	methods	14	14				3	2		V				как в main
 src/analysis/DominatedConvergence.v	3	src/analysis	33	20	2	methods	43	43				6	3		V		1		как в main
 src/analysis/FTC.v	3	src/analysis	48	28	3	new-framing	37	37				32	29		V		1		как в main
 src/analysis/FubiniProcess.v	3	src/analysis	49	20	2	methods	48	48				36	27		V		1		как в main
 src/analysis/HeineBorelComplete.v	3	src/analysis	51	28	3	new-framing	33	32				25	20		V		1		как в main
-src/analysis/L1Space.v	3	src/analysis	53	16	2	methods	29	29				5	3		VI		1		изменён
-src/analysis/LebesgueMeasure.v	3	src/analysis	55	22	3	new-framing	28	28				25	17		VI		1		изменён
+src/analysis/L1Space.v	3	src/analysis	53	16	2	methods	29	29				5	3		VI		1		как в main
+src/analysis/LebesgueMeasure.v	3	src/analysis	55	22	3	new-framing	28	28				25	17		VI		1		как в main
 src/analysis/PicardLindelof.v	3	src/analysis	59	23	3	new-framing	33	33				35	24		VIII		1		как в main
 src/analysis/Sqrt2Irrational.v	3	src/analysis	61	14	3	new-framing	14	14				26	21		III IV XI				как в main
 src/analysis/Sqrt3Irrational.v	3	src/analysis	62	8	3	new-framing	8	8				3	2		XI XII				как в main
@@ -270,49 +274,49 @@ src/category/FunctorCategory.v	3	src/category	71	4	1	exposition	6	6				4	3		XIV	
 src/category/IdentityEquivalence.v	3	src/category	72	2	1	exposition	5	5				4	3		XIV				как в main
 src/category/NaturalIsomorphism.v	3	src/category	73	7	1	exposition	8	8				7	6		XIV				как в main
 src/category/RightAdjointPreservesLimits.v	3	src/category	74	3	2	methods	4	4				5	4		XIV				как в main
-src/category/SetoidCategory.v	3	src/category	75	3	2	methods	11	11				9	8		XIV				как в main
+src/category/SetoidCategory.v	3	src/category	75	3	2	methods	11	11				10	9		XIV				как в main
 src/category/SetoidClassifier.v	3	src/category	76	4	2	methods	10	10				10	8		XIV				как в main
 src/category/SetoidCoproducts.v	3	src/category	77	4	1	exposition	10	10				10	8		XIV				как в main
 src/category/SetoidEqualizers.v	3	src/category	78	3	1	exposition	6	6				8	6		XIV				как в main
 src/category/SetoidExponential.v	3	src/category	79	2	2	methods	6	6				8	6		XIV				как в main
-src/category/SetoidProducts.v	3	src/category	80	4	1	exposition	9	9				8	6		XIV				как в main
+src/category/SetoidProducts.v	3	src/category	80	4	1	exposition	9	9				11	9		XIV				как в main
 src/category/YonedaEmbedding.v	3	src/category	81	3	2	methods	4	4				4	3		XIV				как в main
 src/category/YonedaLemma.v	3	src/category	82	3	2	methods	7	7				8	7		XIV				как в main
 src/CauchyProcessBridge.v	3	src	83	7	1	exposition	9	9				12	10		IV				как в main
 src/CauchyReal.v	3	src	84	19	3	new-framing	30	30				53	39		I IV V VI VIII		1		как в main
 src/CoinductiveSystems.v	3	src	85	16	2	new-framing	23	23				3	2		I				как в main
 src/CoordinateIntegers.v	3	src	89	13	1	exposition	21	21				21	19		III				как в main
-src/Countability_Q.v	3	src	94	33	3	new-framing	46	46				94	71		III IV VI X		1		изменён
+src/Countability_Q.v	3	src	94	33	3	new-framing	46	46				94	71		III IV VI X		1		как в main
 src/cs/CountableDependentChoiceFree.v	3	src/cs	100	7	4	synthesis+observation	9	9				3	2		X				как в main
 src/cs/CountableSelectionFree.v	3	src/cs	101	7	4	synthesis+observation	8	8				4	3		X				как в main
 src/Differentiation.v	3	src	125	18	2	methods	29	29				41	32		V		1		как в main
-src/ERR_Categorical.v	3	src	131	24	3	new-framing	25	25				17	16		XIV		1		изменён
+src/ERR_Categorical.v	3	src	131	24	3	new-framing	25	25				17	16		XIV		1		как в main
 src/EVT_ERR.v	3	src	135	35	2	methods	54	53				17	14		V		1		как в main
 src/EVT_idx.v	3	src	136	26	4	synthesis+observation	43	43				15	12		V		1		как в main
-src/experimental/BernoulliNumbers.v	3	src/experimental	139	37	2	methods	44	44				4	3		XIII		2		изменён
-src/FixedPoint.v	3	src	159	20	3	synthesis+observation	23	23				15	12		VIII XIII		1		изменён
+src/experimental/BernoulliNumbers.v	3	src/experimental	139	37	2	methods	44	44				4	3		XIII		2		как в main
+src/FixedPoint.v	3	src	159	20	3	synthesis+observation	23	23				15	12		VIII XIII		1		как в main
 src/FormationRules.v	3	src	160	18	2	new-framing	18	18				8	6		I				как в main
 src/foundation/CayleyFourierMassBridge.v	3	src/foundation	1842	9	4	synthesis+observation	10	10	Физика			3	2		XII				как в main
 src/foundation/CayleyGeometrySpectralBridge.v	3	src/foundation	1845	6	4	synthesis+observation	7	7	Физика			3	2		XII				как в main
-src/foundation/DecidableBoundaryQ.v	3	src/foundation	209	9	3	new-framing	11	11	Математика и P4			3	2		III		1		изменён
+src/foundation/DecidableBoundaryQ.v	3	src/foundation	209	9	3	new-framing	11	11	Математика и P4			3	2		III		1		как в main
 src/foundation/ERRActualization.v	3	src/foundation	1969	6	1	exposition	7	7	Математика и P4			2	1		I				как в main
 src/foundation/ERRAutomorphism.v	3	src/foundation	242	12	2	methods	18	18	E/R/R			3	2		XIV				как в main
-src/foundation/ERRCategory.v	3	src/foundation	244	13	2	methods	24	22	E/R/R			11	10		XIV		1		изменён
+src/foundation/ERRCategory.v	3	src/foundation	244	13	2	methods	24	22	E/R/R			12	11		XIV		1		как в main
 src/foundation/ERRDynamicsLyapunov.v	3	src/foundation	1982	11	2	methods	14	14	E/R/R			3	2		VIII				как в main
-src/foundation/ERRGaugeFunctorSynthesis.v	3	src/foundation	247	9	2	methods	10	10	Физика			10	8		XIV		1		изменён
+src/foundation/ERRGaugeFunctorSynthesis.v	3	src/foundation	247	9	2	methods	10	10	Физика			10	8		XIV		1		как в main
 src/foundation/ERRLink.v	3	src/foundation	1999	18	2	methods	32	32	E/R/R			1	1		XIV				как в main
-src/foundation/ERRProcess.v	3	src/foundation	250	12	2	methods	30	30	Знание и рассуждение			16	9		II		1		изменён
-src/foundation/ERRSubobjectClassifier.v	3	src/foundation	2011	7	2	methods	10	10	E/R/R			3	2		I				как в main
-src/foundation/ERRWellFormedness.v	3	src/foundation	251	9	3	new-framing	20	20	Математика и P4			14	13		I		1		изменён
+src/foundation/ERRProcess.v	3	src/foundation	250	12	2	methods	30	30	Знание и рассуждение			16	9		II		1		как в main
+src/foundation/ERRSubobjectClassifier.v	3	src/foundation	2011	7	2	methods	10	10	E/R/R			4	2		I XIV				как в main
+src/foundation/ERRWellFormedness.v	3	src/foundation	251	9	3	new-framing	20	20	Математика и P4			14	13		I		1		как в main
 src/foundation/EulerCharProtectedInteger.v	3	src/foundation	1848	4	4	synthesis+observation	7	7	Математика и P4			6	4		XII				как в main
-src/foundation/EulerProcessRoleLimit.v	3	src/foundation	255	10	3	new-framing	14	14	Математика и P4			3	2		VIII		1		изменён
+src/foundation/EulerProcessRoleLimit.v	3	src/foundation	255	10	3	new-framing	14	14	Математика и P4			3	2		VIII		1		как в main
 src/foundation/FiniteGameDeterminacy.v	3	src/foundation	1879	9	3	new-framing	13	13	Математика и P4			8	7		X		1		как в main
 src/foundation/FixedPointTaxonomy.v	3	src/foundation	1849	8	4	synthesis+observation	10	10	Математика и P4			5	4		XIII				как в main
-src/foundation/FormerWallsLedger.v	3	src/foundation	1881	4	4	synthesis+observation	10	10	Математика и P4			5	4		X		1		изменён
+src/foundation/FormerWallsLedger.v	3	src/foundation	1881	4	4	synthesis+observation	10	10	Математика и P4			5	4		X		1		как в main
 src/foundation/GapPythagoreanBoundary.v	3	src/foundation	1841	11	4	synthesis+observation	15	15	Физика			6	4		III XI				как в main
-src/foundation/H1AlgebraicElement.v	3	src/foundation	278	10	3	new-framing	13	13	Математика и P4			3	1	1	XI		1		изменён
+src/foundation/H1AlgebraicElement.v	3	src/foundation	278	10	3	new-framing	13	13	Математика и P4			3	1	1	XI		1		как в main
 src/foundation/KnowledgeDeterminacy.v	3	src/foundation	2023	11	2	methods	18	18	Знание и рассуждение			1	1		VIII				как в main
-src/foundation/LiouvilleBeyondAlgebraic.v	3	src/foundation	316	11	3	new-framing	14	14	Математика и P4			4	3	2	XI		1		изменён
+src/foundation/LiouvilleBeyondAlgebraic.v	3	src/foundation	316	11	3	new-framing	14	14	Математика и P4			4	3	2	XI		1		как в main
 src/foundation/MonicRationalRoot.v	3	src/foundation	328	9	3	new-framing	11	11	Математика и P4			5	2	1	III XI				как в main
 src/foundation/NormFormTowerBridge.v	3	src/foundation	1847	5	4	synthesis+observation	5	5	Математика и P4			4	3		XI				как в main
 src/foundation/Ordinal.v	3	src/foundation	341	24	2	methods	34	34	Математика и P4			12	9		II X XIV		2		как в main
@@ -324,9 +328,9 @@ src/foundation/P4ProhibitionSynthesis.v	3	src/foundation	347	6	1	exposition	6	6	
 src/foundation/P4ProhibitsAC.v	3	src/foundation	348	15	2	methods	22	22	Математика и P4			40	34		I IV X		2		как в main
 src/foundation/P4ProhibitsImpredicative.v	3	src/foundation	349	11	2	methods	15	15	Математика и P4			17	13		I IV X		2		как в main
 src/foundation/PowersetRoleType.v	3	src/foundation	1886	3	3	new-framing	4	4	Математика и P4			3	2		X				как в main
-src/foundation/PrimalityOfOne.v	3	src/foundation	362	19	1	exposition	28	28	Математика и P4			66	61		II III		2		изменён
-src/foundation/ProcessP4Synthesis.v	3	src/foundation	367	9	3	new-framing	13	13	Математика и P4			2	1		I		1		изменён
-src/foundation/RecordingIsBedrock.v	3	src/foundation	1890	4	3	new-framing	8	8	Метафизика			1	1		IV		1		изменён
+src/foundation/PrimalityOfOne.v	3	src/foundation	362	19	1	exposition	28	28	Математика и P4			66	61		II III		2		как в main
+src/foundation/ProcessP4Synthesis.v	3	src/foundation	367	9	3	new-framing	13	13	Математика и P4			2	1		I		1		как в main
+src/foundation/RecordingIsBedrock.v	3	src/foundation	1890	4	3	new-framing	8	8	Метафизика			1	1		IV		1		как в main
 src/foundation/ThreeFifthsUnification.v	3	src/foundation	1843	5	2	methods	5	5	Физика			2	1		XII				как в main
 src/foundation/TransfiniteInduction.v	3	src/foundation	407	8	3	new-framing	8	8	Математика и P4			3	2		X		1		как в main
 src/foundation/UnistochasticFromGraph.v	3	src/foundation	411	19	2	methods	33	33	Физика			6	3		I				как в main
@@ -343,11 +347,11 @@ src/gravity/GeodesicDeviation.v	3	src/gravity	549	8	1	exposition	12	12				7	5		X
 src/HeineBorel_ERR.v	3	src	550	25	3	new-framing	49	48				20	18		V		1		как в main
 src/IntegralApplications.v	3	src	555	19	2	methods	22	22				23	20		V		1		как в main
 src/IntensionalIdentity.v	3	src	556	11	3	new-framing	17	17				2	1		I				как в main
-src/IVT_CauchyReal.v	3	src	559	8	3	new-framing	10	10				8	6		V		1		изменён
-src/IVT_ERR.v	3	src	560	23	2	methods	32	32				17	15		V		1		изменён
+src/IVT_CauchyReal.v	3	src	559	8	3	new-framing	10	10				8	6		V		1		как в main
+src/IVT_ERR.v	3	src	560	23	2	methods	32	32				17	15		V		1		как в main
 src/Judgments.v	3	src	561	23	2	methods	33	33				2	1		I				как в main
 src/L5Resolution.v	3	src	562	18	3	synthesis+observation	22	22				7	6		I X XIII				как в main
-src/LevelAdjunction.v	3	src	592	25	2	methods	29	29				18	16		XIV		1		изменён
+src/LevelAdjunction.v	3	src	592	25	2	methods	29	29				18	16		XIV		1		как в main
 src/LevelFunctors.v	3	src	593	27	2	methods	38	38				22	21		XIV				как в main
 src/LinearAlgebra.v	3	src	608	22	1	exposition	32	32				1	1		V				как в main
 src/MeanValueTheorem.v	3	src	609	18	2	methods	31	31				51	44		V		1		как в main
@@ -359,13 +363,13 @@ src/navier_stokes/ConcentrationBound.v	3	src/navier_stokes	616	20	1	exposition	2
 src/navier_stokes/Depletion.v	3	src/navier_stokes	617	15	1	exposition	21	21				2	1	1	IX		1		как в main
 src/navier_stokes/EnergyConstraint.v	3	src/navier_stokes	618	20	1	exposition	24	24				3	2	2	IX		1		как в main
 src/navier_stokes/EnergyEstimate.v	3	src/navier_stokes	619	25	1	exposition	37	37				11	10		IX		1		как в main
-src/navier_stokes/FatouRegularity.v	3	src/navier_stokes	622	23	2	methods	33	33				3	2	2	IX		2		изменён
+src/navier_stokes/FatouRegularity.v	3	src/navier_stokes	622	23	2	methods	33	33				3	2	2	IX		2		как в main
 src/navier_stokes/FiniteDifference.v	3	src/navier_stokes	623	41	1	exposition	47	47				9	8		IX				как в main
 src/navier_stokes/GalerkinFiniteRegularity.v	3	src/navier_stokes	1914	4	3	new-framing	4	3				1	1		IX		1		как в main
 src/navier_stokes/GalerkinSystem.v	3	src/navier_stokes	627	30	2	methods	47	47				10	8		IX		2		как в main
 src/navier_stokes/GridFunction.v	3	src/navier_stokes	628	43	1	exposition	53	53				4	1		IX				как в main
-src/navier_stokes/InvariantRegion.v	3	src/navier_stokes	631	28	1	exposition	34	34				4	3	2	IX		2		изменён
-src/navier_stokes/TriadicInteraction.v	3	src/navier_stokes	643	36	2	methods	46	46				8	3		I IX		2		изменён
+src/navier_stokes/InvariantRegion.v	3	src/navier_stokes	631	28	1	exposition	34	34				4	3	2	IX		2		как в main
+src/navier_stokes/TriadicInteraction.v	3	src/navier_stokes	643	36	2	methods	46	46				8	3		I IX		2		как в main
 src/numbertheory/ChineseRemainder.v	3	src/numbertheory	648	17	2	methods	18	18				2	1		XIII				как в main
 src/numbertheory/EuclidInfinitude.v	3	src/numbertheory	649	5	1	exposition	5	5				4	3		XIII				как в main
 src/numbertheory/EulerFermat.v	3	src/numbertheory	650	14	2	methods	16	16				4	2		XI XIII				как в main
@@ -375,44 +379,46 @@ src/numbertheory/PrimeCounting.v	3	src/numbertheory	653	9	1	exposition	10	10				
 src/numbertheory/PrimeFactorization.v	3	src/numbertheory	654	21	2	methods	22	22				13	11		XIII				как в main
 src/numbertheory/VonMangoldt.v	3	src/numbertheory	655	15	2	methods	20	20				6	4		XIII				как в main
 src/physics/GraphCurvature.v	3	src/physics	667	15	1	exposition	22	22				8	7		XII				как в main
-src/process/PriceDynamicsODE.v	3	src/process	2068	23	1	exposition	33	33				12	11		VIII		2		изменён
+src/process/PriceDynamicsODE.v	3	src/process	2068	23	1	exposition	33	33				12	11		VIII		2		как в main
 src/process/PriceDynamicsStability.v	3	src/process	2069	32	2	methods	33	33				22	21		VIII		1		как в main
-src/process/ProcessAdjunction.v	3	src/process	699	28	3	new-framing	37	37				18	16		XIV		1		изменён
+src/process/ProcessAdjunction.v	3	src/process	699	28	3	new-framing	37	37				18	16		XIV		1		как в main
 src/process/ProcessAnalysis.v	3	src/process	701	18	3	new-framing	26	26				8	7		V		1		как в main
-src/process/ProcessArithmetic.v	3	src/process	704	17	3	new-framing	24	22				45	32		IV V VI XIV		2		изменён
-src/process/ProcessAxiomAudit.v	3	src/process	706	13	2	methods	24	24				16	6		IV		2		изменён
+src/process/ProcessArithmetic.v	3	src/process	704	17	3	new-framing	24	22				45	32		IV V VI XIV		2		как в main
+src/process/ProcessAxiomAudit.v	3	src/process	706	13	2	methods	24	24				16	6		IV		2		как в main
 src/process/ProcessBinReal.v	3	src/process	712	15	3	new-framing	21	20				7	5		IV				как в main
-src/process/ProcessBounds.v	3	src/process	717	11	4	synthesis+observation	12	12				6	5		IV		1		изменён
+src/process/ProcessBounds.v	3	src/process	717	11	4	synthesis+observation	12	12				6	5		IV		1		как в main
 src/process/ProcessBridge.v	3	src/process	718	10	0	infrastructure	12	12				13	7		IV V				как в main
-src/process/ProcessBW.v	3	src/process	719	9	3	new-framing	13	3				8	6		IV V		2		изменён
+src/process/ProcessBW.v	3	src/process	719	9	3	new-framing	13	3				8	6		IV V		2		как в main
 src/process/ProcessCanonicalCommutator.v	3	src/process	720	8	4	synthesis+observation	13	13				9	8		VI				как в main
 src/process/ProcessCantorMeasure.v	3	src/process	721	7	3	new-framing	8	8				4	2		VI				как в main
+src/process/ProcessCategory.v	3	src/process	723	20	3	new-framing	30	30				4	3		XIV		1		как в main
 src/process/ProcessCompactSpectral.v	3	src/process	728	6	3	new-framing	9	9				6	4		VI VII				как в main
-src/process/ProcessCore.v	3	src/process	734	19	4	synthesis+observation	27	27				69	54		I II III IV V VI VII VIII XI XII		1		изменён
+src/process/ProcessCore.v	3	src/process	734	19	4	synthesis+observation	27	27				69	54		I II III IV V VI VII VIII XI XII		1		как в main
 src/process/ProcessDCT.v	3	src/process	745	7	3	new-framing	7	7				15	12		VI				как в main
 src/process/ProcessDerivative.v	3	src/process	748	17	3	new-framing	19	19				27	19		V		1		как в main
 src/process/ProcessDerivedVsConsistent.v	3	src/process	749	20	4	synthesis+observation	40	40				8	6		IV				как в main
 src/process/ProcessDiscreteTrig.v	3	src/process	755	2	3	new-framing	2	2				3	2		VII				как в main
 src/process/ProcessEnergyConservation.v	3	src/process	763	5	3	new-framing	9	9				4	2		VI				как в main
 src/process/ProcessEVT.v	3	src/process	773	9	3	new-framing	10	10				8	5		V		2		как в main
-src/process/ProcessExpProcess.v	3	src/process	776	12	3	new-framing	16	16				11	8		VIII		1		изменён
+src/process/ProcessExpProcess.v	3	src/process	776	12	3	new-framing	16	16				11	8		VIII		1		как в main
 src/process/ProcessFastWalsh.v	3	src/process	779	2	3	new-framing	3	3				9	8		VII				как в main
-src/process/ProcessFatou.v	3	src/process	780	16	3	new-framing	21	21				8	7		VI		1		изменён
+src/process/ProcessFatou.v	3	src/process	780	16	3	new-framing	21	21				8	7		VI		1		как в main
 src/process/ProcessFiniteDim.v	3	src/process	790	30	3	new-framing	36	36				3	2		VI XIV				как в main
 src/process/ProcessFourierCompression.v	3	src/process	792	6	3	new-framing	7	7				9	8		VII				как в main
-src/process/ProcessFourierON.v	3	src/process	793	5	3	new-framing	5	5				17	13		VII		1		изменён
+src/process/ProcessFourierON.v	3	src/process	793	5	3	new-framing	5	5				17	13		VII		1		как в main
 src/process/ProcessFourPrinciples.v	3	src/process	796	25	4	synthesis+observation	32	32				19	15		IV		1		как в main
 src/process/ProcessFTC.v	3	src/process	798	9	3	new-framing	16	16				27	23		V		1		как в main
 src/process/ProcessFubiniGeneral.v	3	src/process	799	8	3	new-framing	12	12				9	8		V VI VII				как в main
-src/process/ProcessGaussianQ.v	3	src/process	804	18	2	methods	31	31				2	1		VII		1		изменён
+src/process/ProcessGaussianQ.v	3	src/process	804	18	2	methods	31	31				2	1		VII		1		как в main
 src/process/ProcessGeodesic.v	3	src/process	805	11	2	methods	15	15				7	5		XII				как в main
+src/process/ProcessGeomGaugeFunctor.v	3	src/process	808	23	3	new-framing	29	29				3	2		XIV				как в main
 src/process/ProcessGGGalois.v	3	src/process	813	15	3	new-framing	17	17				7	6		XIV				как в main
-src/process/ProcessGronwall.v	3	src/process	828	18	3	new-framing	23	23				11	10		VIII		1		изменён
+src/process/ProcessGronwall.v	3	src/process	828	18	3	new-framing	23	23				11	10		VIII		1		как в main
 src/process/ProcessHadamardGate.v	3	src/process	833	5	3	new-framing	7	7				3	2		VII				как в main
 src/process/ProcessHarmonicLadder.v	3	src/process	834	11	3	new-framing	18	18				9	8		VI				как в main
 src/process/ProcessHeatEquation.v	3	src/process	836	8	3	new-framing	12	12				37	29		IX				как в main
 src/process/ProcessIntegral.v	3	src/process	850	12	3	new-framing	17	17				29	18		V VII		1		как в main
-src/process/ProcessIVT.v	3	src/process	852	13	3	new-framing	15	15				11	8		V		2		изменён
+src/process/ProcessIVT.v	3	src/process	852	13	3	new-framing	15	15				11	8		V		2		как в main
 src/process/ProcessL2Bessel.v	3	src/process	856	4	3	new-framing	4	4				4	3		VI				как в main
 src/process/ProcessL2BesselGeneral.v	3	src/process	857	10	3	new-framing	10	10				9	7		VI VII				как в main
 src/process/ProcessL2CauchySchwarz.v	3	src/process	858	11	3	new-framing	12	12				8	6		VI				как в main
@@ -420,18 +426,18 @@ src/process/ProcessL2HilbertSynthesis.v	3	src/process	859	3	4	synthesis+observat
 src/process/ProcessL2Parseval.v	3	src/process	860	7	3	new-framing	7	7				8	5		VI VII				как в main
 src/process/ProcessL2RieszFischer.v	3	src/process	861	6	3	new-framing	8	8				11	9		VI VII				как в main
 src/process/ProcessL2Triangle.v	3	src/process	862	5	2	methods	6	6				3	2		VI				как в main
-src/process/ProcessLebesgue.v	3	src/process	869	17	2	methods	19	19				8	7		VI		1		изменён
-src/process/ProcessLimitColimit.v	3	src/process	872	20	3	new-framing	28	28				13	12		XIV		1		изменён
+src/process/ProcessLebesgue.v	3	src/process	869	17	2	methods	19	19				8	7		VI		1		как в main
+src/process/ProcessLimitColimit.v	3	src/process	872	20	3	new-framing	28	28				13	12		XIV		1		как в main
 src/process/ProcessMCT.v	3	src/process	878	9	3	new-framing	11	9				13	11		V VI VII				как в main
-src/process/ProcessMeasureTheory.v	3	src/process	880	22	3	new-framing	31	31				6	5		VI		1		изменён
+src/process/ProcessMeasureTheory.v	3	src/process	880	22	3	new-framing	31	31				6	5		VI		1		как в main
 src/process/ProcessNinePoint.v	3	src/process	888	6	3	new-framing	13	13				25	22		II IV		1		как в main
-src/process/ProcessODE.v	3	src/process	893	20	3	new-framing	26	26				5	4		VIII		1		изменён
-src/process/ProcessODEExamples.v	3	src/process	894	20	2	methods	26	26				11	10		VIII		1		изменён
+src/process/ProcessODE.v	3	src/process	893	20	3	new-framing	26	26				5	4		VIII		1		как в main
+src/process/ProcessODEExamples.v	3	src/process	894	20	2	methods	26	26				11	10		VIII		1		как в main
 src/process/ProcessODEStability.v	3	src/process	895	5	3	new-framing	7	7				20	14		VIII				как в main
 src/process/ProcessODESystem.v	3	src/process	896	8	3	new-framing	12	12				9	8		VIII				как в main
 src/process/ProcessPDEGreen.v	3	src/process	909	8	3	new-framing	9	9				19	15		IX				как в main
-src/process/ProcessPicard.v	3	src/process	912	32	3	new-framing	45	45				13	11		VIII		1		изменён
-src/process/ProcessPicardOperator.v	3	src/process	913	11	4	synthesis+observation	19	19				50	33		VIII		1		изменён
+src/process/ProcessPicard.v	3	src/process	912	32	3	new-framing	45	45				13	11		VIII		1		как в main
+src/process/ProcessPicardOperator.v	3	src/process	913	11	4	synthesis+observation	19	19				50	33		VIII		1		как в main
 src/process/ProcessPositionMomentum.v	3	src/process	925	6	3	new-framing	8	8				7	6		VI				как в main
 src/process/ProcessRationalsNull.v	3	src/process	938	7	3	new-framing	8	8				4	2		VI				как в main
 src/process/ProcessRegge.v	3	src/process	939	18	2	methods	29	29				16	14		XII				как в main
@@ -440,14 +446,15 @@ src/process/ProcessSchrodingerEvolution.v	3	src/process	952	5	3	new-framing	8	8	
 src/process/ProcessSelfAdjointSpectral.v	3	src/process	954	8	3	new-framing	11	11				14	12		VI VII				как в main
 src/process/ProcessSigmaAdditive.v	3	src/process	956	5	3	new-framing	6	5				14	10		VI				как в main
 src/process/ProcessSimple.v	3	src/process	961	19	3	new-framing	24	24				1	1		VI				как в main
-src/process/ProcessTopCompact.v	3	src/process	998	16	3	new-framing	18	14				7	4		V		1		изменён
+src/process/ProcessTopCompact.v	3	src/process	998	16	3	new-framing	18	14				7	4		V		1		как в main
 src/process/ProcessTopConnected.v	3	src/process	999	16	3	new-framing	27	27				12	9		V		1		как в main
-src/process/ProcessTopMetric.v	3	src/process	1000	17	2	methods	22	22				8	6		V		1		изменён
+src/process/ProcessTopMetric.v	3	src/process	1000	17	2	methods	22	22				8	6		V		1		как в main
 src/process/ProcessTopOpen.v	3	src/process	1001	14	3	new-framing	23	23				16	13		V		1		как в main
 src/process/ProcessTransport.v	3	src/process	1003	8	2	methods	12	12				29	16		IX				как в main
-src/process/ProcessUncountable.v	3	src/process	1006	7	3	new-framing	8	8				19	13		IV		1		изменён
-src/process/ProcessWalshCharacter.v	3	src/process	1013	8	3	new-framing	8	8				9	6		VII		1		изменён
-src/process/ProcessWalshCompaction.v	3	src/process	1014	2	2	methods	2	2				4	3		VII		1		изменён
+src/process/ProcessUncountable.v	3	src/process	1006	7	3	new-framing	8	8				19	13		IV		1		как в main
+src/process/ProcessUniversalAdjunction.v	3	src/process	1009	24	2	methods	19	19				3	1		XIV				как в main
+src/process/ProcessWalshCharacter.v	3	src/process	1013	8	3	new-framing	8	8				9	6		VII		1		как в main
+src/process/ProcessWalshCompaction.v	3	src/process	1014	2	2	methods	2	2				4	3		VII		1		как в main
 src/process/ProcessWalshConvolution.v	3	src/process	1015	1	2	methods	2	2				2	1		VII				как в main
 src/process/ProcessWalshConvolutionGeneral.v	3	src/process	1016	7	3	new-framing	7	7				10	8		VII				как в main
 src/process/ProcessWalshHadamard.v	3	src/process	1017	12	3	new-framing	14	14				22	18		VII				как в main
@@ -456,7 +463,7 @@ src/ProcessContinuumHypothesis.v	3	src	1035	41	4	synthesis+observation	46	21				
 src/ProcessDiagonal.v	3	src	1036	20	4	synthesis+observation	22	21				33	31		IV X	1			как в main
 src/ProcessGeneral.v	3	src	1037	16	2	new-framing	25	25				28	23		IV V VIII				как в main
 src/ProcessTypes.v	3	src	1038	29	2	methods	47	46				19	17		IV				как в main
-src/projective/ProjectiveLimit.v	3	src/projective	1043	38	3	new-framing	48	48				4	2		XII		1		изменён
+src/projective/ProjectiveLimit.v	3	src/projective	1043	38	3	new-framing	48	48				4	2		XII		1		как в main
 src/projective/ProjectiveSystem.v	3	src/projective	1045	41	3	new-framing	71	71				4	3		XII				как в main
 src/QIntervalNotCompact.v	3	src	1867	5	3	new-framing	19	19				9	8		V		1		как в main
 src/RealField.v	3	src	1047	17	2	methods	20	20				6	4		IV				как в main
@@ -465,23 +472,23 @@ src/RealPointMetric.v	3	src	1048	18	2	methods	23	23				16	12		IV V		1		как в
 src/RealPointSetoid.v	3	src	1049	7	1	exposition	8	8				15	12		IV V				как в main
 src/RealPointTopology.v	3	src	1050	4	1	exposition	11	11				11	9		IV V		1		как в main
 src/RiemannIntegration.v	3	src	1053	18	2	methods	23	23				51	46		V		1		как в main
-src/Roles.v	3	src	1054	30	4	synthesis+observation	54	54				7	6		II XIV		1		изменён
-src/SchroederBernstein_ERR.v	3	src	1056	16	3	new-framing	36	35				25	22		X		2		изменён
+src/Roles.v	3	src	1054	30	4	synthesis+observation	54	54				7	6		II XIV		1		как в main
+src/SchroederBernstein_ERR.v	3	src	1056	16	3	new-framing	36	35				25	22		X		2		как в main
 src/SeriesConvergence.v	3	src	1057	22	2	methods	27	21				12	9		V VIII				как в main
-src/settheory/BorelDeterminacy.v	3	src/settheory	1058	19	3	new-framing	35	32				5	3		I X		2		изменён
+src/settheory/BorelDeterminacy.v	3	src/settheory	1058	19	3	new-framing	35	32				5	3		I X		2		как в main
 src/settheory/CantorBendixsonFull.v	3	src/settheory	1059	23	3	new-framing	50	50				16	14		X		1		как в main
 src/settheory/CantorTheoremGeneral.v	3	src/settheory	1060	6	4	synthesis+observation	8	8				12	10		X				как в main
 src/settheory/CardinalityWithoutChoice.v	3	src/settheory	1061	10	4	synthesis+observation	28	23				53	51		X		1		как в main
-src/settheory/ChoicePriceMap.v	3	src/settheory	1062	22	4	synthesis+observation	30	30				25	18	2	I IV X		3		изменён
+src/settheory/ChoicePriceMap.v	3	src/settheory	1062	22	4	synthesis+observation	30	30				25	18	2	I IV X		3		как в main
 src/settheory/FiniteTreeEmbedding.v	3	src/settheory	1063	18	1	exposition	30	30				3	2		X				как в main
 src/settheory/HigmanLemma.v	3	src/settheory	1064	8	2	methods	19	19				11	10		X		1		как в main
-src/settheory/KruskalFull.v	3	src/settheory	1065	12	3	new-framing	16	16				3	2		X		2		изменён
-src/settheory/KruskalTree.v	3	src/settheory	1066	19	2	methods	22	22				6	5		X		1		изменён
-src/ShrinkingIntervals_ERR.v	3	src	1068	167	4	synthesis+observation	215	215				63	55		III IV X	4	1		изменён
+src/settheory/KruskalFull.v	3	src/settheory	1065	12	3	new-framing	16	16				3	2		X		2		как в main
+src/settheory/KruskalTree.v	3	src/settheory	1066	19	2	methods	22	22				6	5		X		1		как в main
+src/ShrinkingIntervals_ERR.v	3	src	1068	167	4	synthesis+observation	215	215				63	55		III IV X	4	1		как в main
 src/Sqrt2Approx.v	3	src	1869	14	2	methods	18	18				1	1		III				как в main
-src/stdlib/Adjunction.v	3	src/stdlib	1078	5	1	exposition	12	12				10	9		XIV		1		изменён
+src/stdlib/Adjunction.v	3	src/stdlib	1078	5	1	exposition	12	12				11	10		XIV		1		как в main
 src/stdlib/AngleTrisection.v	3	src/stdlib	1081	6	3	new-framing	6	6				9	7		XI				как в main
-src/stdlib/Category.v	3	src/stdlib	1098	20	2	methods	28	28				31	29		I XIV				как в main
+src/stdlib/Category.v	3	src/stdlib	1098	20	2	methods	28	28				33	31		I XIV				как в main
 src/stdlib/CircleRotation.v	3	src/stdlib	1109	5	3	new-framing	5	5				4	3		XII				как в main
 src/stdlib/CliffordCeiling.v	3	src/stdlib	1113	12	3	new-framing	31	31				4	3		XI				как в main
 src/stdlib/CliffordField.v	3	src/stdlib	1114	7	3	new-framing	26	26				7	4		VII XI				как в main
@@ -491,8 +498,8 @@ src/stdlib/ConstructiblePolygons.v	3	src/stdlib	1156	5	3	new-framing	15	15				6	
 src/stdlib/ContinuedFractions.v	3	src/stdlib	1157	19	3	new-framing	28	28				5	3		III XI				как в main
 src/stdlib/CrystallographicRestriction.v	3	src/stdlib	1166	14	3	new-framing	15	15				21	17		XI XII				как в main
 src/stdlib/CubicRoleLimit.v	3	src/stdlib	1170	10	4	synthesis+observation	15	15				7	5		XI				как в main
-src/stdlib/D1_DerivedFunctor.v	3	src/stdlib	1173	20	1	exposition	25	25				7	6		XIV		1		изменён
-src/stdlib/DynamicalZeta.v	3	src/stdlib	1190	11	2	methods	14	14				4	3		XIII		1		изменён
+src/stdlib/D1_DerivedFunctor.v	3	src/stdlib	1173	20	1	exposition	25	25				7	6		XIV		1		как в main
+src/stdlib/DynamicalZeta.v	3	src/stdlib	1190	11	2	methods	14	14				4	3		XIII		1		как в main
 src/stdlib/EisensteinMUB.v	3	src/stdlib	1194	6	3	new-framing	31	31				8	6		VII XI				как в main
 src/stdlib/EisensteinTriples.v	3	src/stdlib	1195	5	3	new-framing	6	6				4	3		XII				как в main
 src/stdlib/EulerProductQ.v	3	src/stdlib	1204	18	1	exposition	22	22				2	1		XIII				как в main
@@ -505,7 +512,7 @@ src/stdlib/LatticeEquilateral.v	3	src/stdlib	1386	6	3	new-framing	7	7				7	6		XI
 src/stdlib/LatticePolygons.v	3	src/stdlib	1387	4	3	new-framing	5	5				4	3		XII				как в main
 src/stdlib/MetallicRatios.v	3	src/stdlib	1404	6	3	new-framing	6	6				2	1		XI				как в main
 src/stdlib/MetricSpace.v	3	src/stdlib	1405	18	2	methods	31	31				43	18		V		1		как в main
-src/stdlib/Monad.v	3	src/stdlib	1415	20	1	exposition	29	29				8	7		XIV				как в main
+src/stdlib/Monad.v	3	src/stdlib	1415	20	1	exposition	29	29				10	9		XIV				как в main
 src/stdlib/NivenGeneral.v	3	src/stdlib	1421	13	3	new-framing	17	17				2	1		XII				как в main
 src/stdlib/NivenRationalCosine.v	3	src/stdlib	1422	12	3	new-framing	16	16				5	3		VII XII				как в main
 src/stdlib/ODE.v	3	src/stdlib	1424	22	2	methods	31	31				2	1		VIII				как в main
@@ -515,7 +522,7 @@ src/stdlib/Primes.v	3	src/stdlib	1471	21	1	exposition	29	29				7	6		XIII				ка
 src/stdlib/ProcessCompactness.v	3	src/stdlib	1475	5	1	exposition	7	7				2	1		V				как в main
 src/stdlib/ProcessContinuity.v	3	src/stdlib	1477	4	2	methods	8	8				4	3		V				как в main
 src/stdlib/ProcessIntegration.v	3	src/stdlib	1484	6	1	exposition	9	9				4	2		V				как в main
-src/stdlib/ProcessManifold.v	3	src/stdlib	1488	6	2	methods	13	13				7	6		XII		1		изменён
+src/stdlib/ProcessManifold.v	3	src/stdlib	1488	6	2	methods	13	13				7	6		XII		1		как в main
 src/stdlib/ProcessRefinement.v	3	src/stdlib	1496	12	3	new-framing	21	21				2	1		III				как в main
 src/stdlib/ProcessSpace.v	3	src/stdlib	1499	6	2	methods	12	12				12	7		V		1		как в main
 src/stdlib/PythagoreanTree.v	3	src/stdlib	1505	8	3	new-framing	11	11				5	4		XII				как в main
@@ -526,7 +533,7 @@ src/stdlib/RationalRotationGroup.v	3	src/stdlib	1597	7	3	new-framing	8	8				15	1
 src/stdlib/RationalSphere.v	3	src/stdlib	1598	7	3	new-framing	7	7				4	3		XII				как в main
 src/stdlib/RefinementSqrt.v	3	src/stdlib	1610	13	3	new-framing	18	18				15	13		III IV				как в main
 src/stdlib/RingField.v	3	src/stdlib	1618	20	2	methods	25	25				9	8		III XI				как в main
-src/stdlib/SimplicialHomology.v	3	src/stdlib	1640	7	2	methods	13	13				8	6		XII		1		изменён
+src/stdlib/SimplicialHomology.v	3	src/stdlib	1640	7	2	methods	13	13				8	6		XII		1		как в main
 src/stdlib/SternBrocot.v	3	src/stdlib	1673	13	3	new-framing	15	15				6	5		III				как в main
 src/stdlib/TComplex.v	3	src/stdlib	1686	19	1	exposition	31	31				4	3		XIII				как в main
 src/stdlib/Topology.v	3	src/stdlib	1699	19	2	methods	29	29				46	32		I V		1		как в main
@@ -535,37 +542,37 @@ src/stdlib/WalshQuantum.v	3	src/stdlib	1769	6	3	new-framing	19	19				2	1	1	VII		
 src/SystemCategory.v	3	src	1784	29	2	methods	35	35				18	17		XIV				как в main
 src/SystemMorphism.v	3	src	1785	17	1	exposition	26	26				13	12		XIV				как в main
 src/TaylorSeries.v	3	src	1786	18	2	methods	18	18				4	3		V				как в main
-src/TheoryOfSystems_Core_ERR.v	3	src	1789	36	5	synthesis+observation	112	111				124	104		I II III IV V VI VII VIII IX X XIV				как в main
-src/ToS_Axioms.v	3	src	1793	2	4	synthesis+observation	4	0				84	55		I III IV V VI X XI XIII		1		изменён
+src/TheoryOfSystems_Core_ERR.v	3	src	1789	36	5	synthesis+observation	112	111				125	105		I II III IV V VI VII VIII IX X XIV				как в main
+src/ToS_Axioms.v	3	src	1793	2	4	synthesis+observation	4	0				84	55		I III IV V VI X XI XIII		1		как в main
 src/UniformConvergence.v	3	src	1798	20	2	methods	25	25				11	9		V		1		как в main
 src/UniversePolymorphism.v	3	src	1799	23	2	methods	26	26				9	8		I II XIV				как в main
-src/zeta/ComplexZeta.v	3	src/zeta	1803	29	2	new-framing	31	31				7	5		XIII		3		изменён
-src/zeta/ContractionZeros.v	3	src/zeta	1804	43	3	synthesis+observation	54	54				6	5		XIII		4		изменён
-src/zeta/EulerExtension.v	3	src/zeta	1806	46	2	methods	53	53				5	4		XIII		3		изменён
-src/zeta/EulerProduct.v	3	src/zeta	1807	26	1	exposition	31	31				9	8		XIII		1		изменён
-src/zeta/ExplicitFormula.v	3	src/zeta	1808	28	2	new-framing	36	36				7	5		XIII		3		изменён
-src/zeta/FunctionalEquation.v	3	src/zeta	1809	14	2	new-framing	17	17				17	15		XIII XIV		4		изменён
-src/zeta/LeeYangAnalogy.v	3	src/zeta	1810	12	2	new-framing	29	29				4	3		XIII		1		изменён
-src/zeta/LogZeta.v	3	src/zeta	1813	30	1	exposition	40	40				9	6		XIII		1		изменён
-src/zeta/PartialSumZeros.v	3	src/zeta	1815	23	1	exposition	29	29				11	9		XIII		1		изменён
-src/zeta/PrimeSumBounds.v	3	src/zeta	1817	27	1	exposition	33	33				3	1		XIII		1		изменён
-src/zeta/RH_FinalAssessment.v	3	src/zeta	1818	16	3	synthesis+observation	25	25				11	9		XIII		3		изменён
-src/zeta/RH_Phase1_Synthesis.v	3	src/zeta	1819	13	2	new-framing	15	15				14	11		XIII		3		изменён
-src/zeta/RH_Phase2_Synthesis.v	3	src/zeta	1820	21	2	new-framing	25	25				6	5		XIII		5		изменён
-src/zeta/RH_Statement.v	3	src/zeta	1821	8	1	exposition	11	11				6	5		XIII		3		изменён
-src/zeta/TrigInequality.v	3	src/zeta	1822	34	2	methods	39	39				8	7		XIII		1		изменён
-src/zeta/WeilPositivity.v	3	src/zeta	1823	22	2	new-framing	28	28				1	1		XIII		1		изменён
-src/zeta/ZeroCountingProcess.v	3	src/zeta	1824	33	2	new-framing	39	39				5	4		XIII		3		изменён
-src/zeta/ZeroFreeRegion.v	3	src/zeta	1825	21	1	exposition	25	25				8	7		XIII		1		изменён
-src/zeta/ZeroStructure.v	3	src/zeta	1827	12	2	new-framing	16	13				8	4		XIII		2		изменён
-src/zeta/ZetaProcess.v	3	src/zeta	1828	33	2	new-framing	41	41				13	12		XIII		2		изменён
-src/zeta/ZetaZeros.v	3	src/zeta	1829	14	1	exposition	25	25				10	8		XIII		2		изменён
-Architecture_of_Reasoning/AI_FallacyDetector.v	4	Architecture_of_Reasoning	1	13	2	methods	85	85											изменён
-Architecture_of_Reasoning/Architecture_of_Reasoning.v	4	Architecture_of_Reasoning	2	17	3	new-framing	72	72											изменён
-Architecture_of_Reasoning/CompleteFallacyTaxonomy.v	4	Architecture_of_Reasoning	3	19	2	methods	62	62											изменён
-Architecture_of_Reasoning/DomainViolations_Complete.v	4	Architecture_of_Reasoning	4	17	2	methods	52	52											изменён
-Architecture_of_Reasoning/ERR_Fallacies.v	4	Architecture_of_Reasoning	5	22	2	methods	106	105											изменён
-Architecture_of_Reasoning/ParadoxDissolution.v	4	Architecture_of_Reasoning	6	29	3	new-framing	126	126											изменён
+src/zeta/ComplexZeta.v	3	src/zeta	1803	29	2	new-framing	31	31				7	5		XIII		3		как в main
+src/zeta/ContractionZeros.v	3	src/zeta	1804	43	3	synthesis+observation	54	54				6	5		XIII		4		как в main
+src/zeta/EulerExtension.v	3	src/zeta	1806	46	2	methods	53	53				5	4		XIII		3		как в main
+src/zeta/EulerProduct.v	3	src/zeta	1807	26	1	exposition	31	31				9	8		XIII		1		как в main
+src/zeta/ExplicitFormula.v	3	src/zeta	1808	28	2	new-framing	36	36				7	5		XIII		3		как в main
+src/zeta/FunctionalEquation.v	3	src/zeta	1809	14	2	new-framing	17	17				17	15		XIII XIV		4		как в main
+src/zeta/LeeYangAnalogy.v	3	src/zeta	1810	12	2	new-framing	29	29				4	3		XIII		1		как в main
+src/zeta/LogZeta.v	3	src/zeta	1813	30	1	exposition	40	40				9	6		XIII		1		как в main
+src/zeta/PartialSumZeros.v	3	src/zeta	1815	23	1	exposition	29	29				11	9		XIII		1		как в main
+src/zeta/PrimeSumBounds.v	3	src/zeta	1817	27	1	exposition	33	33				3	1		XIII		1		как в main
+src/zeta/RH_FinalAssessment.v	3	src/zeta	1818	16	3	synthesis+observation	25	25				11	9		XIII		3		как в main
+src/zeta/RH_Phase1_Synthesis.v	3	src/zeta	1819	13	2	new-framing	15	15				14	11		XIII		3		как в main
+src/zeta/RH_Phase2_Synthesis.v	3	src/zeta	1820	21	2	new-framing	25	25				6	5		XIII		5		как в main
+src/zeta/RH_Statement.v	3	src/zeta	1821	8	1	exposition	11	11				6	5		XIII		3		как в main
+src/zeta/TrigInequality.v	3	src/zeta	1822	34	2	methods	39	39				8	7		XIII		1		как в main
+src/zeta/WeilPositivity.v	3	src/zeta	1823	22	2	new-framing	28	28				1	1		XIII		1		как в main
+src/zeta/ZeroCountingProcess.v	3	src/zeta	1824	33	2	new-framing	39	39				5	4		XIII		3		как в main
+src/zeta/ZeroFreeRegion.v	3	src/zeta	1825	21	1	exposition	25	25				8	7		XIII		1		как в main
+src/zeta/ZeroStructure.v	3	src/zeta	1827	12	2	new-framing	16	13				8	4		XIII		2		как в main
+src/zeta/ZetaProcess.v	3	src/zeta	1828	33	2	new-framing	41	41				13	12		XIII		2		как в main
+src/zeta/ZetaZeros.v	3	src/zeta	1829	14	1	exposition	25	25				10	8		XIII		2		как в main
+Architecture_of_Reasoning/AI_FallacyDetector.v	4	Architecture_of_Reasoning	1	13	2	methods	85	85											как в main
+Architecture_of_Reasoning/Architecture_of_Reasoning.v	4	Architecture_of_Reasoning	2	17	3	new-framing	72	72											как в main
+Architecture_of_Reasoning/CompleteFallacyTaxonomy.v	4	Architecture_of_Reasoning	3	19	2	methods	62	62											как в main
+Architecture_of_Reasoning/DomainViolations_Complete.v	4	Architecture_of_Reasoning	4	17	2	methods	52	52											как в main
+Architecture_of_Reasoning/ERR_Fallacies.v	4	Architecture_of_Reasoning	5	22	2	methods	106	105											как в main
+Architecture_of_Reasoning/ParadoxDissolution.v	4	Architecture_of_Reasoning	6	29	3	new-framing	126	126											как в main
 src/acoustics/AcousticsSynthesis.v	4	src/acoustics	7	8	1	exposition	14	14											как в main
 src/acoustics/DampingAndDissipation.v	4	src/acoustics	8	13	1	exposition	16	16											как в main
 src/acoustics/Harmony.v	4	src/acoustics	9	12	1	exposition	22	22											как в main
@@ -575,7 +582,7 @@ src/acoustics/Oscillation.v	4	src/acoustics	12	14	2	methods	16	16											ка
 src/acoustics/SoundSpectrum.v	4	src/acoustics	13	9	1	exposition	17	17											как в main
 src/acoustics/VibrationCore.v	4	src/acoustics	14	12	3	new-framing	22	22											как в main
 src/acoustics/VibrationSynthesis.v	4	src/acoustics	15	11	3	new-framing	13	13											как в main
-src/acoustics/WavePropagation.v	4	src/acoustics	16	13	2	methods	17	17				1			IX		1		изменён
+src/acoustics/WavePropagation.v	4	src/acoustics	16	13	2	methods	17	17				1			IX		1		как в main
 src/AIInterface.v	4	src	17	10	2	methods	15	15											как в main
 src/algebra/SplittingFieldQ23.v	4	src/algebra	28	11	3	synthesis+observation	18	18				1			XI				как в main
 src/analysis/CauchySchwarz.v	4	src/analysis	30	17	2	methods	22	22				1			VI				как в main
@@ -661,8 +668,8 @@ src/decoherence/DecoherenceSynthesis.v	4	src/decoherence	121	7	1	exposition	7	7	
 src/Demo.v	4	src	122	0	0	infrastructure													как в main
 src/DependentSystems.v	4	src	123	25	2	methods	37	37									1		как в main
 src/DiagonalArgument_ERR.v	4	src	124	41	2	methods	60	60											как в main
-src/DomainTypes.v	4	src	126	20	2	new-framing	67	67											изменён
-src/DomainValidation.v	4	src	127	32	2	new-framing	44	44											изменён
+src/DomainTypes.v	4	src	126	20	2	new-framing	67	67											как в main
+src/DomainValidation.v	4	src	127	32	2	new-framing	44	44											как в main
 src/entanglement/EntanglementFromModes.v	4	src/entanglement	128	10	2	methods	19	19											как в main
 src/entanglement/EntanglementSynthesis.v	4	src/entanglement	129	7	1	exposition	9	9											как в main
 src/ErasureTheory.v	4	src	130	16	2	new-framing	23	23											как в main
@@ -679,9 +686,9 @@ src/ethics/EthicsResponsibility.v	4	src/ethics	2106	11	2	methods	20	20										
 src/ethics/EthicsStatus.v	4	src/ethics	2107	15	2	methods	21	21											как в main
 src/ethics/EthicsTrueOrder.v	4	src/ethics	2108	9	2	methods	15	15											как в main
 src/Evaluator.v	4	src	134	20	2	methods	25	25				1			XIV				как в main
-src/experimental/AbelRegularization.v	4	src/experimental	137	23	2	methods	26	26				1			XIII		1		изменён
+src/experimental/AbelRegularization.v	4	src/experimental	137	23	2	methods	26	26				1			XIII		1		как в main
 src/experimental/AtomicSynthesis.v	4	src/experimental	138	5	1	exposition	5	5											как в main
-src/experimental/CasimirProcess.v	4	src/experimental	140	33	3	new-framing	40	40				1			XIII		1		изменён
+src/experimental/CasimirProcess.v	4	src/experimental	140	33	3	new-framing	40	40				1			XIII		1		как в main
 src/experimental/CoulombFull3D.v	4	src/experimental	141	50	2	methods	56	56											как в main
 src/experimental/CoulombTower.v	4	src/experimental	142	42	2	methods	51	51											как в main
 src/experimental/HeliumLattice.v	4	src/experimental	143	11	1	exposition	16	16											как в main
@@ -689,7 +696,7 @@ src/experimental/LambShiftTower.v	4	src/experimental	144	42	2	methods	47	47					
 src/experimental/LithiumLattice.v	4	src/experimental	145	7	1	exposition	16	16											как в main
 src/experimental/TwoParticleLattice.v	4	src/experimental	146	14	1	exposition	21	21											как в main
 src/experimental/VacuumEnergy.v	4	src/experimental	147	44	3	new-framing	50	50											как в main
-src/experimental/ZetaNegative.v	4	src/experimental	148	32	2	methods	32	32									1		изменён
+src/experimental/ZetaNegative.v	4	src/experimental	148	32	2	methods	32	32									1		как в main
 src/ExpFunctionalEquation.v	4	src	1833	17	2	methods	17	11				1			VIII				как в main
 src/Expressions.v	4	src	149	28	2	methods	35	35											как в main
 src/Extraction.v	4	src	150	0	0	infrastructure													как в main
@@ -702,14 +709,14 @@ src/fermions/HiggsDiagnostic.v	4	src/fermions	156	8	1	exposition	8	8											�
 src/fermions/TopLoop.v	4	src/fermions	157	12	1	exposition	16	16											как в main
 src/fermions/YukawaCoupling.v	4	src/fermions	158	10	1	exposition	14	14											как в main
 src/FormalPowerSeries.v	4	src	1835	37	3	new-framing	54	54											как в main
-src/foundation/AcousticChainThreeFormulas.v	4	src/foundation	161	17	2	methods	23	23	Физика								1		изменён
-src/foundation/AnharmonicSHO.v	4	src/foundation	162	12	2	methods	22	22	Физика								1		изменён
+src/foundation/AcousticChainThreeFormulas.v	4	src/foundation	161	17	2	methods	23	23	Физика								1		как в main
+src/foundation/AnharmonicSHO.v	4	src/foundation	162	12	2	methods	22	22	Физика								1		как в main
 src/foundation/AnomalyChargeQuantization.v	4	src/foundation	163	12	2	methods	22	22	Физика										как в main
 src/foundation/AnomalyExhaustive.v	4	src/foundation	164	10	2	methods	13	13	Физика										как в main
 src/foundation/AnomalyLatticeDial.v	4	src/foundation	1861	12	3	new-framing	27	27	Физика										как в main
 src/foundation/AnomalySystematic.v	4	src/foundation	165	17	1	exposition	18	18	Физика										как в main
-src/foundation/AntigravityCondition.v	4	src/foundation	166	12	1	exposition	15	15	Физика								1		изменён
-src/foundation/AperyConstantERR.v	4	src/foundation	167	19	2	methods	24	24	Математика и P4			1			XIII		1		изменён
+src/foundation/AntigravityCondition.v	4	src/foundation	166	12	1	exposition	15	15	Физика								1		как в main
+src/foundation/AperyConstantERR.v	4	src/foundation	167	19	2	methods	24	24	Математика и P4			1			XIII		1		как в main
 src/foundation/ApplicationsAudit.v	4	src/foundation	168	8	2	methods	15	15	Аудит и своды										как в main
 src/foundation/ArrowGroundingDescent.v	4	src/foundation	170	7	1	exposition	13	13	Физика										как в main
 src/foundation/ArrowSignFromOrigin.v	4	src/foundation	1872	7	3	new-framing	9	9	Физика										как в main
@@ -717,67 +724,67 @@ src/foundation/ArrowSignReservoir.v	4	src/foundation	1873	6	3	new-framing	10	10	
 src/foundation/BaryogenesisBoundary.v	4	src/foundation	174	8	2	new-framing	15	15	Физика										как в main
 src/foundation/BaryogenesisBoundaryConvergence.v	4	src/foundation	175	8	2	new-framing	12	12	Физика										как в main
 src/foundation/BaryogenesisTransport.v	4	src/foundation	176	11	2	methods	15	15	Физика										как в main
-src/foundation/BaryonFromFoundation.v	4	src/foundation	177	14	2	methods	18	17	Физика								1		изменён
-src/foundation/BianchiFromBoundary.v	4	src/foundation	178	4	2	methods	10	10	Физика								1		изменён
-src/foundation/BinarityRelativitySynthesis.v	4	src/foundation	180	9	1	exposition	10	10	Аудит и своды								1		изменён
+src/foundation/BaryonFromFoundation.v	4	src/foundation	177	14	2	methods	18	17	Физика								1		как в main
+src/foundation/BianchiFromBoundary.v	4	src/foundation	178	4	2	methods	10	10	Физика								1		как в main
+src/foundation/BinarityRelativitySynthesis.v	4	src/foundation	180	9	1	exposition	10	10	Аудит и своды								1		как в main
 src/foundation/BlockCayleyUnistochastic.v	4	src/foundation	182	22	3	new-framing	27	27	Физика										как в main
 src/foundation/BMinusLNeutrino.v	4	src/foundation	183	10	2	methods	17	17	Физика										как в main
 src/foundation/BornRuleDescent.v	4	src/foundation	184	7	2	methods	10	10	Физика										как в main
 src/foundation/BornRuleFromProcess.v	4	src/foundation	185	12	2	methods	18	18	Физика										как в main
-src/foundation/CarbonStructure.v	4	src/foundation	186	31	2	methods	58	58	Физика								1		изменён
-src/foundation/CascadeBoundary.v	4	src/foundation	187	9	2	new-framing	12	12	Физика								1		изменён
+src/foundation/CarbonStructure.v	4	src/foundation	186	31	2	methods	58	58	Физика								1		как в main
+src/foundation/CascadeBoundary.v	4	src/foundation	187	9	2	new-framing	12	12	Физика								1		как в main
 src/foundation/CasimirBernoulli.v	4	src/foundation	188	6	1	exposition	12	12	Физика										как в main
-src/foundation/CausalCone.v	4	src/foundation	189	9	1	exposition	11	11	Физика								1		изменён
+src/foundation/CausalCone.v	4	src/foundation	189	9	1	exposition	11	11	Физика								1		как в main
 src/foundation/CausalOrderGeometry.v	4	src/foundation	190	10	2	new-framing	14	14	Физика										как в main
-src/foundation/CausalSignature.v	4	src/foundation	191	10	2	new-framing	18	18	Физика								1		изменён
+src/foundation/CausalSignature.v	4	src/foundation	191	10	2	new-framing	18	18	Физика								1		как в main
 src/foundation/ChargeLatticeTheory.v	4	src/foundation	193	15	2	methods	22	22	Физика										как в main
-src/foundation/CharPolyEigenvalue3.v	4	src/foundation	194	5	2	methods	10	10	Математика и P4								1		изменён
-src/foundation/ChiralAnomalyUniqueness.v	4	src/foundation	195	16	2	methods	21	21	Физика								1		изменён
-src/foundation/CombinatorialGrowth.v	4	src/foundation	197	13	1	exposition	16	16	Знание и рассуждение								1		изменён
+src/foundation/CharPolyEigenvalue3.v	4	src/foundation	194	5	2	methods	10	10	Математика и P4								1		как в main
+src/foundation/ChiralAnomalyUniqueness.v	4	src/foundation	195	16	2	methods	21	21	Физика								1		как в main
+src/foundation/CombinatorialGrowth.v	4	src/foundation	197	13	1	exposition	16	16	Знание и рассуждение								1		как в main
 src/foundation/ContinuumLimitIsReal.v	4	src/foundation	199	9	2	new-framing	9	9	Математика и P4			1			IV				как в main
 src/foundation/ContinuumLimitProcess.v	4	src/foundation	200	9	2	new-framing	11	11	Математика и P4										как в main
 src/foundation/ContinuumLimitRoleLimit.v	4	src/foundation	201	17	3	new-framing	22	22	Математика и P4										как в main
-src/foundation/CountingSideSynthesis.v	4	src/foundation	202	6	1	exposition	16	16	Физика			1			II		1		изменён
+src/foundation/CountingSideSynthesis.v	4	src/foundation	202	6	1	exposition	16	16	Физика			1			II		1		как в main
 src/foundation/CouplingElementForcing.v	4	src/foundation	203	8	2	new-framing	8	8	Физика										как в main
 src/foundation/CouplingFromERR.v	4	src/foundation	204	12	2	methods	14	14	Физика										как в main
 src/foundation/CPMagnitudeDescent.v	4	src/foundation	205	6	1	exposition	10	10	Физика										как в main
-src/foundation/CreationSynthesis.v	4	src/foundation	206	9	1	exposition	9	9	Знание и рассуждение								1		изменён
+src/foundation/CreationSynthesis.v	4	src/foundation	206	9	1	exposition	9	9	Знание и рассуждение								1		как в main
 src/foundation/CubicCouplingSpectrum.v	4	src/foundation	207	9	3	new-framing	11	11	Физика										как в main
-src/foundation/DecidableBoundary.v	4	src/foundation	208	5	3	new-framing	10	10	Математика и P4								1		изменён
+src/foundation/DecidableBoundary.v	4	src/foundation	208	5	3	new-framing	10	10	Математика и P4								1		как в main
 src/foundation/DegreeTwoSpecial.v	4	src/foundation	210	7	2	methods	9	9	Физика										как в main
 src/foundation/DemarcationClosure.v	4	src/foundation	211	11	2	methods	17	17	Аудит и своды										как в main
 src/foundation/DepartureDescent.v	4	src/foundation	212	6	2	methods	10	10	Физика										как в main
 src/foundation/DepartureWallDescent.v	4	src/foundation	213	7	2	methods	14	14	Физика										как в main
-src/foundation/DepthFixpoint.v	4	src/foundation	214	16	2	methods	19	19	Физика								1		изменён
-src/foundation/DepthThreeNecessity.v	4	src/foundation	215	16	2	methods	19	19	Физика								1		изменён
-src/foundation/DerivedVsNumerological.v	4	src/foundation	216	7	2	methods	13	13	Аудит и своды								1		изменён
+src/foundation/DepthFixpoint.v	4	src/foundation	214	16	2	methods	19	19	Физика								1		как в main
+src/foundation/DepthThreeNecessity.v	4	src/foundation	215	16	2	methods	19	19	Физика								1		как в main
+src/foundation/DerivedVsNumerological.v	4	src/foundation	216	7	2	methods	13	13	Аудит и своды								1		как в main
 src/foundation/DeterminantModB.v	4	src/foundation	217	10	2	methods	15	15	Математика и P4										как в main
-src/foundation/DiagonalUnification.v	4	src/foundation	1964	6	1	exposition	7	7	Математика и P4								1		изменён
+src/foundation/DiagonalUnification.v	4	src/foundation	1964	6	1	exposition	7	7	Математика и P4								1		как в main
 src/foundation/DimensionFromSpin.v	4	src/foundation	219	18	2	methods	28	28	Физика										как в main
 src/foundation/DimensionPositReduction.v	4	src/foundation	220	10	2	methods	16	16	Физика										как в main
 src/foundation/DimensionRoleLimit.v	4	src/foundation	221	6	2	new-framing	7	7	Физика										как в main
 src/foundation/DimensionThreeAxes.v	4	src/foundation	222	10	2	methods	15	15	Физика										как в main
 src/foundation/DimensionTwoAxes.v	4	src/foundation	223	14	2	methods	24	24	Физика										как в main
-src/foundation/DiracFromSpin.v	4	src/foundation	224	10	2	methods	20	20	Физика								1		изменён
-src/foundation/DiracOnLattice.v	4	src/foundation	225	9	2	methods	14	14	Физика								1		изменён
+src/foundation/DiracFromSpin.v	4	src/foundation	224	10	2	methods	20	20	Физика								1		как в main
+src/foundation/DiracOnLattice.v	4	src/foundation	225	9	2	methods	14	14	Физика								1		как в main
 src/foundation/DiscreteGeometrySynthesis.v	4	src/foundation	226	7	2	methods	15	15	Физика										как в main
-src/foundation/DiscriminantCompleteEigenvalue.v	4	src/foundation	227	8	3	new-framing	12	12	Математика и P4								1		изменён
-src/foundation/DistinctionProcess.v	4	src/foundation	229	17	3	new-framing	23	22	Физика			1			I		1		изменён
-src/foundation/DynamicBoundaryDecidable.v	4	src/foundation	232	11	3	new-framing	21	21	Математика и P4								1		изменён
-src/foundation/DynamicBoundaryFrontier.v	4	src/foundation	233	11	3	new-framing	19	19	Математика и P4								1		изменён
+src/foundation/DiscriminantCompleteEigenvalue.v	4	src/foundation	227	8	3	new-framing	12	12	Математика и P4								1		как в main
+src/foundation/DistinctionProcess.v	4	src/foundation	229	17	3	new-framing	23	22	Физика			1			I		1		как в main
+src/foundation/DynamicBoundaryDecidable.v	4	src/foundation	232	11	3	new-framing	21	21	Математика и P4								1		как в main
+src/foundation/DynamicBoundaryFrontier.v	4	src/foundation	233	11	3	new-framing	19	19	Математика и P4								1		как в main
 src/foundation/DynamizedGaugeHierarchy.v	4	src/foundation	235	9	2	methods	13	13	Физика										как в main
-src/foundation/EinsteinRuleElementCoupling.v	4	src/foundation	236	4	2	methods	9	9	Физика								1		изменён
-src/foundation/EnergyAsActualizationRate.v	4	src/foundation	1875	5	3	new-framing	8	8	Физика								1		изменён
-src/foundation/EnergyFromContent.v	4	src/foundation	237	20	1	exposition	30	30	Физика								1		изменён
-src/foundation/EnergySynthesis.v	4	src/foundation	238	11	1	exposition	18	18	Физика								1		изменён
+src/foundation/EinsteinRuleElementCoupling.v	4	src/foundation	236	4	2	methods	9	9	Физика								1		как в main
+src/foundation/EnergyAsActualizationRate.v	4	src/foundation	1875	5	3	new-framing	8	8	Физика								1		как в main
+src/foundation/EnergyFromContent.v	4	src/foundation	237	20	1	exposition	30	30	Физика								1		как в main
+src/foundation/EnergySynthesis.v	4	src/foundation	238	11	1	exposition	18	18	Физика								1		как в main
 src/foundation/EntropyCountDefinitional.v	4	src/foundation	1876	5	3	new-framing	7	7	Физика										как в main
-src/foundation/EntropyExact.v	4	src/foundation	239	14	1	exposition	15	15	Физика								1		изменён
+src/foundation/EntropyExact.v	4	src/foundation	239	14	1	exposition	15	15	Физика								1		как в main
 src/foundation/EntropyMagnitudeLandauer.v	4	src/foundation	1877	7	3	new-framing	11	11	Физика										как в main
 src/foundation/EquipartitionBedrock.v	4	src/foundation	240	10	2	methods	19	19	Физика										как в main
 src/foundation/EquipartitionRule.v	4	src/foundation	241	9	2	methods	13	13	Физика										как в main
-src/foundation/ERR2Category.v	4	src/foundation	1967	11	3	new-framing	13	13	E/R/R										как в main
-src/foundation/ERR2CategoryHom.v	4	src/foundation	1968	10	2	methods	13	13	E/R/R										как в main
-src/foundation/ERRBijections.v	4	src/foundation	243	14	2	new-framing	20	20	E/R/R								1		изменён
+src/foundation/ERR2Category.v	4	src/foundation	1967	11	3	new-framing	13	13	E/R/R			1			XIV				как в main
+src/foundation/ERR2CategoryHom.v	4	src/foundation	1968	10	2	methods	13	13	E/R/R			1			XIV				как в main
+src/foundation/ERRBijections.v	4	src/foundation	243	14	2	new-framing	20	20	E/R/R								1		как в main
 src/foundation/ERRCoequalizer.v	4	src/foundation	1971	9	2	methods	17	17	E/R/R										как в main
 src/foundation/ERRCombinationCalculus.v	4	src/foundation	1972	13	2	methods	18	18	E/R/R										как в main
 src/foundation/ERRComposition.v	4	src/foundation	1973	11	3	new-framing	22	22	E/R/R										как в main
@@ -788,7 +795,7 @@ src/foundation/ERRDynamicsAction.v	4	src/foundation	1977	13	2	methods	14	14	E/R/
 src/foundation/ERRDynamicsConjugacy.v	4	src/foundation	1979	10	2	methods	12	12	E/R/R										как в main
 src/foundation/ERRDynamicsGroupBasin.v	4	src/foundation	1980	12	2	methods	16	16	E/R/R										как в main
 src/foundation/ERRDynamicsInvariant.v	4	src/foundation	1981	11	2	methods	14	14	E/R/R										как в main
-src/foundation/ERREmergenceMeasure.v	4	src/foundation	1983	8	2	methods	16	16	E/R/R								1		изменён
+src/foundation/ERREmergenceMeasure.v	4	src/foundation	1983	8	2	methods	16	16	E/R/R								1		как в main
 src/foundation/ERREmergenceSystem.v	4	src/foundation	1984	7	1	exposition	9	9	E/R/R										как в main
 src/foundation/ERREmergenceTaxonomy.v	4	src/foundation	1985	8	2	methods	12	12	E/R/R										как в main
 src/foundation/ERREnrichedComposition.v	4	src/foundation	1986	9	2	methods	13	13	E/R/R										как в main
@@ -814,38 +821,38 @@ src/foundation/ERRProperty.v	4	src/foundation	2006	5	1	exposition	11	11	E/R/R			
 src/foundation/ERRQuotient.v	4	src/foundation	2007	8	2	methods	15	15	E/R/R										как в main
 src/foundation/ERRRankAsymmetry.v	4	src/foundation	2008	10	2	methods	13	13	E/R/R										как в main
 src/foundation/ERRRepresentation.v	4	src/foundation	2009	8	2	methods	10	10	E/R/R										как в main
-src/foundation/ERRSystemBridge.v	4	src/foundation	2012	6	2	methods	7	7	E/R/R										как в main
+src/foundation/ERRSystemBridge.v	4	src/foundation	2012	6	2	methods	7	7	E/R/R			1			XIV				как в main
 src/foundation/ERRTerminalInitial.v	4	src/foundation	2013	8	2	methods	12	12	E/R/R										как в main
 src/foundation/ERRTierIIResidue.v	4	src/foundation	2014	9	2	methods	13	13	E/R/R										как в main
 src/foundation/ERRWilsonBridge.v	4	src/foundation	252	18	2	methods	25	25	Физика										как в main
 src/foundation/EtaFromLattice.v	4	src/foundation	253	13	2	methods	18	18	Физика										как в main
 src/foundation/EulerCharacteristic.v	4	src/foundation	254	7	2	methods	9	9	Математика и P4										как в main
-src/foundation/FeigenbaumERR.v	4	src/foundation	256	24	2	methods	32	32	Физика								1		изменён
+src/foundation/FeigenbaumERR.v	4	src/foundation	256	24	2	methods	32	32	Физика								1		как в main
 src/foundation/FiniteWqoPigeonhole.v	4	src/foundation	1880	1	2	methods	1	1	Математика и P4			1			X				как в main
 src/foundation/FoundationNamedFloor.v	4	src/foundation	257	7	2	methods	15	15	Аудит и своды										как в main
 src/foundation/FrameFreeFinitization.v	4	src/foundation	258	9	3	new-framing	14	14	Физика										как в main
 src/foundation/FrameworkConvergence.v	4	src/foundation	259	8	2	methods	12	12	Аудит и своды										как в main
-src/foundation/GammaUnification.v	4	src/foundation	260	10	2	new-framing	15	15	Физика								1		изменён
+src/foundation/GammaUnification.v	4	src/foundation	260	10	2	new-framing	15	15	Физика								1		как в main
 src/foundation/GaugeGroupMinimality.v	4	src/foundation	262	15	2	methods	19	19	Физика										как в main
-src/foundation/GeneralEigenvalueIntegral.v	4	src/foundation	265	6	2	methods	6	6	Математика и P4								1		изменён
+src/foundation/GeneralEigenvalueIntegral.v	4	src/foundation	265	6	2	methods	6	6	Математика и P4								1		как в main
 src/foundation/GeneralHermitianCayley.v	4	src/foundation	266	20	3	new-framing	24	24	Физика										как в main
 src/foundation/GraphUnitary.v	4	src/foundation	270	26	2	new-framing	31	31	Физика										как в main
 src/foundation/GravityArrowEntropy.v	4	src/foundation	1882	8	4	synthesis+observation	14	14	Физика										как в main
 src/foundation/GravityFinitization.v	4	src/foundation	271	8	3	new-framing	19	19	Физика										как в main
 src/foundation/GravityH1Decision.v	4	src/foundation	272	12	2	new-framing	23	23	Физика										как в main
 src/foundation/GravityIsTimeGradient.v	4	src/foundation	1883	8	3	new-framing	12	12	Физика										как в main
-src/foundation/GravityRuleUniversality.v	4	src/foundation	273	9	2	new-framing	17	17	Физика								1		изменён
-src/foundation/GravitySymSquareGauge.v	4	src/foundation	274	11	2	methods	18	18	Физика								1		изменён
+src/foundation/GravityRuleUniversality.v	4	src/foundation	273	9	2	new-framing	17	17	Физика								1		как в main
+src/foundation/GravitySymSquareGauge.v	4	src/foundation	274	11	2	methods	18	18	Физика								1		как в main
 src/foundation/GRQFTDiscriminantBridge.v	4	src/foundation	275	27	3	new-framing	42	42	Физика										как в main
 src/foundation/GRQFTSynthesis.v	4	src/foundation	276	12	2	new-framing	21	21	Физика										как в main
-src/foundation/H1AlgebraicDecider.v	4	src/foundation	277	11	3	new-framing	15	15	Математика и P4			3			XI		1		изменён
-src/foundation/H1ConstructivityComputable.v	4	src/foundation	279	10	3	new-framing	14	14	Математика и P4								1		изменён
-src/foundation/HeavyWallAudit.v	4	src/foundation	284	9	3	synthesis+observation	22	22	Аудит и своды								2		изменён
+src/foundation/H1AlgebraicDecider.v	4	src/foundation	277	11	3	new-framing	15	15	Математика и P4			3			XI		1		как в main
+src/foundation/H1ConstructivityComputable.v	4	src/foundation	279	10	3	new-framing	14	14	Математика и P4								1		как в main
+src/foundation/HeavyWallAudit.v	4	src/foundation	284	9	3	synthesis+observation	22	22	Аудит и своды								2		как в main
 src/foundation/HeliumBoundary.v	4	src/foundation	285	7	2	new-framing	9	9	Физика										как в main
-src/foundation/HeliumStructure.v	4	src/foundation	286	23	2	methods	33	33	Физика								1		изменён
+src/foundation/HeliumStructure.v	4	src/foundation	286	23	2	methods	33	33	Физика								1		как в main
 src/foundation/HierarchyLaplacian.v	4	src/foundation	287	6	2	new-framing	12	12	Математика и P4										как в main
-src/foundation/HydrogenStructure.v	4	src/foundation	288	24	2	methods	31	31	Физика								1		изменён
-src/foundation/HydrogenThreeFormulas.v	4	src/foundation	289	15	2	methods	18	18	Физика								1		изменён
+src/foundation/HydrogenStructure.v	4	src/foundation	288	24	2	methods	31	31	Физика								1		как в main
+src/foundation/HydrogenThreeFormulas.v	4	src/foundation	289	15	2	methods	18	18	Физика								1		как в main
 src/foundation/InterLevelCalculus.v	4	src/foundation	291	5	2	new-framing	17	17	Физика										как в main
 src/foundation/JFactorDescent.v	4	src/foundation	292	6	1	exposition	11	11	Физика										как в main
 src/foundation/KappaFrameworkChain.v	4	src/foundation	293	7	2	methods	11	11	Физика										как в main
@@ -857,7 +864,7 @@ src/foundation/KnowledgeDiagonalBridge.v	4	src/foundation	2024	9	3	new-framing	1
 src/foundation/KnowledgeDomainCycle.v	4	src/foundation	2026	16	2	methods	31	31	Знание и рассуждение										как в main
 src/foundation/KnowledgeEgoZone.v	4	src/foundation	2027	24	2	methods	65	65	Знание и рассуждение										как в main
 src/foundation/KnowledgeError.v	4	src/foundation	2028	9	2	methods	14	14	Знание и рассуждение										как в main
-src/foundation/KnowledgeFailure.v	4	src/foundation	2029	22	3	new-framing	23	23	Знание и рассуждение								1		изменён
+src/foundation/KnowledgeFailure.v	4	src/foundation	2029	22	3	new-framing	23	23	Знание и рассуждение								1		как в main
 src/foundation/KnowledgeInformation.v	4	src/foundation	2033	19	3	new-framing	32	32	Знание и рассуждение										как в main
 src/foundation/KnowledgeInquiry.v	4	src/foundation	2034	10	2	methods	18	18	Знание и рассуждение										как в main
 src/foundation/KnowledgeInsight.v	4	src/foundation	2035	21	2	methods	38	38	Знание и рассуждение										как в main
@@ -868,7 +875,7 @@ src/foundation/KnowledgeProbability.v	4	src/foundation	2041	10	2	methods	16	16	�
 src/foundation/KnowledgeProbabilityEpistemic.v	4	src/foundation	2042	8	2	methods	18	18	Знание и рассуждение										как в main
 src/foundation/KnowledgeProbabilityKolmogorov.v	4	src/foundation	2043	8	2	methods	9	9	Знание и рассуждение										как в main
 src/foundation/KnowledgeQuestion.v	4	src/foundation	2045	37	2	methods	68	68	Знание и рассуждение										как в main
-src/foundation/KnowledgeReasoning.v	4	src/foundation	2047	22	2	methods	37	37	Знание и рассуждение								1		изменён
+src/foundation/KnowledgeReasoning.v	4	src/foundation	2047	22	2	methods	37	37	Знание и рассуждение								1		как в main
 src/foundation/KnowledgeReflection.v	4	src/foundation	2049	10	1	exposition	12	12	Знание и рассуждение										как в main
 src/foundation/KnowledgeShannon.v	4	src/foundation	2050	6	2	methods	7	7	Знание и рассуждение										как в main
 src/foundation/KnowledgeSourceOrder.v	4	src/foundation	2051	13	2	methods	14	14	Знание и рассуждение										как в main
@@ -879,59 +886,59 @@ src/foundation/KnowledgeTruthLie.v	4	src/foundation	2056	21	2	methods	45	45	Зн
 src/foundation/KnowledgeWillStatus.v	4	src/foundation	2057	17	2	methods	33	33	Знание и рассуждение										как в main
 src/foundation/L5_RGConnection.v	4	src/foundation	306	15	2	methods	16	16	Физика										как в main
 src/foundation/LambdaAntigravityComputation.v	4	src/foundation	309	12	1	exposition	15	15	Физика										как в main
-src/foundation/LambdaLevelInversionError.v	4	src/foundation	1850	10	3	new-framing	15	15	Физика								1		изменён
-src/foundation/LambdaPrediction.v	4	src/foundation	310	11	2	methods	14	14	Физика								1		изменён
-src/foundation/LambdaRunningVacuumBound.v	4	src/foundation	1851	8	3	new-framing	18	18	Физика								1		изменён
+src/foundation/LambdaLevelInversionError.v	4	src/foundation	1850	10	3	new-framing	15	15	Физика								1		как в main
+src/foundation/LambdaPrediction.v	4	src/foundation	310	11	2	methods	14	14	Физика								1		как в main
+src/foundation/LambdaRunningVacuumBound.v	4	src/foundation	1851	8	3	new-framing	18	18	Физика								1		как в main
 src/foundation/LambdaSmallnessDescent.v	4	src/foundation	311	6	3	new-framing	11	11	Физика										как в main
 src/foundation/LambdaSmallnessExponent.v	4	src/foundation	1852	10	2	methods	22	22	Физика										как в main
-src/foundation/LambdaStageBridge.v	4	src/foundation	1853	8	2	methods	13	13	Физика								1		изменён
-src/foundation/LatticeDecimationRG.v	4	src/foundation	312	8	3	new-framing	10	10	Физика								1		изменён
+src/foundation/LambdaStageBridge.v	4	src/foundation	1853	8	2	methods	13	13	Физика								1		как в main
+src/foundation/LatticeDecimationRG.v	4	src/foundation	312	8	3	new-framing	10	10	Физика								1		как в main
 src/foundation/LevelComparison.v	4	src/foundation	314	18	2	methods	19	19	Математика и P4										как в main
-src/foundation/LithiumStructure.v	4	src/foundation	317	27	2	methods	42	42	Физика								1		изменён
-src/foundation/LogicalAtom.v	4	src/foundation	318	13	1	exposition	15	15	Математика и P4								1		изменён
-src/foundation/MandelbrotERR.v	4	src/foundation	319	35	3	new-framing	53	53	E/R/R								1		изменён
-src/foundation/MatterAsymmetry.v	4	src/foundation	320	10	2	methods	14	13	Физика								1		изменён
-src/foundation/MeasurementSynthesis.v	4	src/foundation	321	8	2	methods	12	12	Физика			1			I		1		изменён
+src/foundation/LithiumStructure.v	4	src/foundation	317	27	2	methods	42	42	Физика								1		как в main
+src/foundation/LogicalAtom.v	4	src/foundation	318	13	1	exposition	15	15	Математика и P4								1		как в main
+src/foundation/MandelbrotERR.v	4	src/foundation	319	35	3	new-framing	53	53	E/R/R								1		как в main
+src/foundation/MatterAsymmetry.v	4	src/foundation	320	10	2	methods	14	13	Физика								1		как в main
+src/foundation/MeasurementSynthesis.v	4	src/foundation	321	8	2	methods	12	12	Физика			1			I		1		как в main
 src/foundation/MillenniumHonesty.v	4	src/foundation	323	7	3	new-framing	14	14	Аудит и своды										как в main
 src/foundation/MinimalLengthDerivation.v	4	src/foundation	324	7	2	methods	13	13	Физика										как в main
 src/foundation/MinimalLengthDispersion.v	4	src/foundation	325	15	3	new-framing	17	17	Физика										как в main
 src/foundation/MinimalLengthIsUnit.v	4	src/foundation	326	6	2	methods	9	9	Физика										как в main
 src/foundation/MinimalLengthNoPosit.v	4	src/foundation	327	5	2	methods	9	9	Физика										как в main
 src/foundation/NatureBoundaryLedger.v	4	src/foundation	329	11	3	new-framing	24	24	Аудит и своды										как в main
-src/foundation/NestedHierarchyConservation.v	4	src/foundation	332	10	2	methods	16	16	Физика								1		изменён
-src/foundation/NSBoundDescent.v	4	src/foundation	334	7	3	new-framing	12	12	Физика								1		изменён
+src/foundation/NestedHierarchyConservation.v	4	src/foundation	332	10	2	methods	16	16	Физика								1		как в main
+src/foundation/NSBoundDescent.v	4	src/foundation	334	7	3	new-framing	12	12	Физика								1		как в main
 src/foundation/NumberIsVolume.v	4	src/foundation	335	9	3	new-framing	12	12	Математика и P4			1			II				как в main
-src/foundation/NumericalPredictions.v	4	src/foundation	336	25	2	methods	26	26	Физика								1		изменён
-src/foundation/ObserverCompressor.v	4	src/foundation	337	13	3	new-framing	26	26	Физика								1		изменён
+src/foundation/NumericalPredictions.v	4	src/foundation	336	25	2	methods	26	26	Физика								1		как в main
+src/foundation/ObserverCompressor.v	4	src/foundation	337	13	3	new-framing	26	26	Физика								1		как в main
 src/foundation/OpenFrontierLedger.v	4	src/foundation	340	7	3	new-framing	18	18	Аудит и своды										как в main
 src/foundation/PerceptionTriad.v	4	src/foundation	2062	15	2	methods	22	22	Метафизика										как в main
-src/foundation/PhotonThreeFormulas.v	4	src/foundation	351	15	2	methods	20	20	Физика								1		изменён
-src/foundation/PhysicalProcess.v	4	src/foundation	352	14	3	new-framing	29	29	Физика								1		изменён
+src/foundation/PhotonThreeFormulas.v	4	src/foundation	351	15	2	methods	20	20	Физика								1		как в main
+src/foundation/PhysicalProcess.v	4	src/foundation	352	14	3	new-framing	29	29	Физика								1		как в main
 src/foundation/PhysicsDemarcation.v	4	src/foundation	353	12	4	synthesis+observation	21	21	Аудит и своды										как в main
 src/foundation/PhysicsEigenvalueVeinA.v	4	src/foundation	1844	7	4	synthesis+observation	13	13	Физика										как в main
-src/foundation/PhysicsERR.v	4	src/foundation	354	9	2	methods	23	23	Физика								1		изменён
+src/foundation/PhysicsERR.v	4	src/foundation	354	9	2	methods	23	23	Физика								1		как в main
 src/foundation/PiAngleAllTriples.v	4	src/foundation	355	9	4	synthesis+observation	9	9	Математика и P4										как в main
-src/foundation/PiAngleRoleLimit.v	4	src/foundation	356	12	4	synthesis+observation	17	17	Математика и P4								1		изменён
-src/foundation/PiAngleScaleInvariant.v	4	src/foundation	357	8	4	synthesis+observation	8	8	Математика и P4								1		изменён
+src/foundation/PiAngleRoleLimit.v	4	src/foundation	356	12	4	synthesis+observation	17	17	Математика и P4								1		как в main
+src/foundation/PiAngleScaleInvariant.v	4	src/foundation	357	8	4	synthesis+observation	8	8	Математика и P4								1		как в main
 src/foundation/PiRational.v	4	src/foundation	358	10	1	exposition	16	16	Математика и P4										как в main
-src/foundation/PlanckBridge.v	4	src/foundation	359	10	2	methods	13	13	Физика								1		изменён
+src/foundation/PlanckBridge.v	4	src/foundation	359	10	2	methods	13	13	Физика								1		как в main
 src/foundation/PolarizableVacuumIndex.v	4	src/foundation	1855	11	3	new-framing	15	15	Физика										как в main
 src/foundation/PositFloor.v	4	src/foundation	360	9	1	exposition	16	16	Аудит и своды										как в main
 src/foundation/PredictionHonesty.v	4	src/foundation	361	8	2	methods	16	16	Аудит и своды										как в main
 src/foundation/PrimitiveTripleNT.v	4	src/foundation	363	8	3	new-framing	8	8	Математика и P4										как в main
 src/foundation/ProcessHierarchyCore.v	4	src/foundation	1887	5	3	new-framing	8	8	Математика и P4										как в main
-src/foundation/ProcessHierarchySynthesis.v	4	src/foundation	1888	3	4	synthesis+observation	3	3	Математика и P4								1		изменён
-src/foundation/ProcessMetricComplete.v	4	src/foundation	366	9	3	new-framing	13	13	Математика и P4								1		изменён
+src/foundation/ProcessHierarchySynthesis.v	4	src/foundation	1888	3	4	synthesis+observation	3	3	Математика и P4								1		как в main
+src/foundation/ProcessMetricComplete.v	4	src/foundation	366	9	3	new-framing	13	13	Математика и P4								1		как в main
 src/foundation/QuantizationSynthesis.v	4	src/foundation	368	6	2	methods	6	4	Физика										как в main
-src/foundation/QubitThreeFormulas.v	4	src/foundation	370	32	2	methods	47	47	Физика								1		изменён
-src/foundation/RationalRootEigenvalue.v	4	src/foundation	371	5	3	new-framing	5	5	Математика и P4								1		изменён
+src/foundation/QubitThreeFormulas.v	4	src/foundation	370	32	2	methods	47	47	Физика								1		как в main
+src/foundation/RationalRootEigenvalue.v	4	src/foundation	371	5	3	new-framing	5	5	Математика и P4								1		как в main
 src/foundation/RealCouplingSpectrum.v	4	src/foundation	372	10	4	synthesis+observation	22	22	Физика										как в main
-src/foundation/ReasoningConstitution.v	4	src/foundation							(вне таблицы)										новый
-src/foundation/RecordingVsDeterminacy.v	4	src/foundation	1891	6	3	new-framing	9	9	Физика			1			II		1		изменён
+src/foundation/ReasoningConstitution.v	4	src/foundation	2196	71	2	new-framing	120	120	(вне таблицы)										как в main
+src/foundation/RecordingVsDeterminacy.v	4	src/foundation	1891	6	3	new-framing	9	9	Физика			1			II		1		как в main
 src/foundation/ReflectionRecursion.v	4	src/foundation	2064	23	2	methods	39	39	Знание и рассуждение										как в main
-src/foundation/RelativityFoundation.v	4	src/foundation	373	14	1	exposition	26	26	Физика								1		изменён
+src/foundation/RelativityFoundation.v	4	src/foundation	373	14	1	exposition	26	26	Физика								1		как в main
 src/foundation/RGCascadeReal.v	4	src/foundation	374	11	3	new-framing	14	14	Физика										как в main
-src/foundation/RicciContraction.v	4	src/foundation	375	9	3	new-framing	16	16	Физика								1		изменён
+src/foundation/RicciContraction.v	4	src/foundation	375	9	3	new-framing	16	16	Физика								1		как в main
 src/foundation/RiemannFromConnection.v	4	src/foundation	376	5	3	new-framing	7	7	Физика										как в main
 src/foundation/RoleLimitTaxonomy.v	4	src/foundation	377	8	4	synthesis+observation	14	14	Математика и P4										как в main
 src/foundation/SakharovERR.v	4	src/foundation	378	12	3	new-framing	16	16	Физика										как в main
@@ -942,8 +949,8 @@ src/foundation/ShellCapacityCounting.v	4	src/foundation	1860	13	2	methods	21	21	
 src/foundation/ShellCascadeNS.v	4	src/foundation	382	8	2	methods	14	14	Физика										как в main
 src/foundation/SHOThreeFormulas.v	4	src/foundation	383	26	3	new-framing	33	33	Физика										как в main
 src/foundation/SingleSourcePrinciple.v	4	src/foundation	384	7	2	methods	9	9	Физика										как в main
-src/foundation/SinThetaWDerivationStatus.v	4	src/foundation	385	8	3	synthesis+observation	15	15	Аудит и своды								1		изменён
-src/foundation/SMConsistency.v	4	src/foundation	386	10	3	new-framing	14	14	Физика								1		изменён
+src/foundation/SinThetaWDerivationStatus.v	4	src/foundation	385	8	3	synthesis+observation	15	15	Аудит и своды								1		как в main
+src/foundation/SMConsistency.v	4	src/foundation	386	10	3	new-framing	14	14	Физика								1		как в main
 src/foundation/SortDecidable.v	4	src/foundation	387	9	3	new-framing	11	11	Математика и P4										как в main
 src/foundation/SpectralSectors.v	4	src/foundation	388	15	2	methods	23	23	Физика										как в main
 src/foundation/SpectralSolvability.v	4	src/foundation	389	11	3	synthesis+observation	17	17	Математика и P4										как в main
@@ -958,24 +965,24 @@ src/foundation/TeleportationResourceNoClone.v	4	src/foundation	399	9	3	new-frami
 src/foundation/ThermoArrowAudit.v	4	src/foundation	400	14	3	synthesis+observation	20	20	Физика										как в main
 src/foundation/ThreeFormulaBoundary.v	4	src/foundation	402	19	3	new-framing	22	22	Физика										как в main
 src/foundation/ThreeFormulaMethod.v	4	src/foundation	403	10	3	new-framing	26	26	E/R/R										как в main
-src/foundation/ThreeFormulasBridge.v	4	src/foundation	404	33	1	exposition	33	33	Физика								1		изменён
+src/foundation/ThreeFormulasBridge.v	4	src/foundation	404	33	1	exposition	33	33	Физика								1		как в main
 src/foundation/TierThreeUniversality.v	4	src/foundation	405	11	2	methods	16	16	Аудит и своды										как в main
-src/foundation/TwoMechanisms.v	4	src/foundation	409	18	1	exposition	22	22	Метафизика								1		изменён
+src/foundation/TwoMechanisms.v	4	src/foundation	409	18	1	exposition	22	22	Метафизика								1		как в main
 src/foundation/TwoSU2OneQuaternion.v	4	src/foundation	410	14	3	new-framing	25	25	Физика										как в main
-src/foundation/UniversalDiagonal.v	4	src/foundation	412	9	4	synthesis+observation	11	11	Математика и P4								1		изменён
-src/foundation/UniversalInterLevelCalculus.v	4	src/foundation	413	8	2	methods	22	22	Математика и P4								1		изменён
+src/foundation/UniversalDiagonal.v	4	src/foundation	412	9	4	synthesis+observation	11	11	Математика и P4								1		как в main
+src/foundation/UniversalInterLevelCalculus.v	4	src/foundation	413	8	2	methods	22	22	Математика и P4								1		как в main
 src/foundation/VacuumFromTransfer.v	4	src/foundation	414	8	2	methods	16	16	Физика										как в main
-src/foundation/VacuumIsAntigravity.v	4	src/foundation	415	10	2	methods	13	13	Физика								1		изменён
-src/foundation/VacuumNecessity.v	4	src/foundation	416	15	2	methods	18	18	Физика								1		изменён
-src/foundation/VoidInexhaustible.v	4	src/foundation	418	13	1	exposition	15	15	Метафизика								1		изменён
+src/foundation/VacuumIsAntigravity.v	4	src/foundation	415	10	2	methods	13	13	Физика								1		как в main
+src/foundation/VacuumNecessity.v	4	src/foundation	416	15	2	methods	18	18	Физика								1		как в main
+src/foundation/VoidInexhaustible.v	4	src/foundation	418	13	1	exposition	15	15	Метафизика								1		как в main
 src/foundation/VoidLogicDuality.v	4	src/foundation	419	20	1	exposition	29	29	Метафизика										как в main
 src/foundation/VoidLogicSynthesis.v	4	src/foundation	420	10	1	exposition	18	18	Метафизика										как в main
-src/foundation/VolumeDimension.v	4	src/foundation	421	10	2	methods	15	15	Физика								1		изменён
+src/foundation/VolumeDimension.v	4	src/foundation	421	10	2	methods	15	15	Физика								1		как в main
 src/foundation/WallTaxonomyReflexive.v	4	src/foundation	422	6	2	methods	15	15	Аудит и своды										как в main
 src/foundation/WallTaxonomySynthesis.v	4	src/foundation	423	7	2	methods	17	17	Аудит и своды										как в main
 src/foundation/WashoutNonTransfer.v	4	src/foundation	424	8	3	new-framing	9	9	Физика										как в main
 src/foundation/WeinbergAngleDerivation.v	4	src/foundation	425	23	2	methods	39	39	Физика										как в main
-src/foundation/WqoProcessDecidable.v	4	src/foundation	1893	5	4	synthesis+observation	6	6	Математика и P4								1		изменён
+src/foundation/WqoProcessDecidable.v	4	src/foundation	1893	5	4	synthesis+observation	6	6	Математика и P4								1		как в main
 src/FPSEval.v	4	src	1836	34	3	new-framing	38	26											как в main
 src/gauge/Block3D.v	4	src/gauge	426	14	1	exposition	20	20											как в main
 src/gauge/BlockDiagonal2D.v	4	src/gauge	427	25	2	methods	33	33											как в main
@@ -1154,9 +1161,9 @@ src/navier_stokes/EnstrophyConvergence.v	4	src/navier_stokes	620	26	1	exposition
 src/navier_stokes/EnstrophyProduction.v	4	src/navier_stokes	621	17	2	new-framing	24	24									1		как в main
 src/navier_stokes/FrequencySplit.v	4	src/navier_stokes	624	20	1	exposition	26	26									1		как в main
 src/navier_stokes/FullRegularity.v	4	src/navier_stokes	625	25	2	methods	26	26									1		как в main
-src/navier_stokes/GalerkinConvergence.v	4	src/navier_stokes	626	35	1	exposition	37	37				1			IX		2		изменён
+src/navier_stokes/GalerkinConvergence.v	4	src/navier_stokes	626	35	1	exposition	37	37				1			IX		2		как в main
 src/navier_stokes/GronwallAnalysis.v	4	src/navier_stokes	629	20	1	exposition	27	27									1		как в main
-src/navier_stokes/HonestAssessment.v	4	src/navier_stokes	630	26	3	synthesis+observation	26	26				1			IX		2		изменён
+src/navier_stokes/HonestAssessment.v	4	src/navier_stokes	630	26	3	synthesis+observation	26	26				1			IX		2		как в main
 src/navier_stokes/LowModeControl.v	4	src/navier_stokes	632	32	1	exposition	37	37									1		как в main
 src/navier_stokes/MillenniumComplete.v	4	src/navier_stokes	633	34	2	synthesis+observation	33	33									1		как в main
 src/navier_stokes/NSComplete.v	4	src/navier_stokes	634	22	3	synthesis+observation	22	22									1		как в main
@@ -1172,7 +1179,7 @@ src/navier_stokes/TwoMillennium.v	4	src/navier_stokes	644	20	2	synthesis+observa
 src/navier_stokes/UniformBounds.v	4	src/navier_stokes	645	37	1	exposition	44	44									1		как в main
 src/navier_stokes/Vorticity.v	4	src/navier_stokes	646	26	1	exposition	35	35											как в main
 src/nonstandard/BoundaryIsInvertibility.v	4	src/nonstandard	1895	7	3	new-framing	27	27											как в main
-src/nonstandard/DerivativeViaInfinitesimal.v	4	src/nonstandard	1896	6	3	new-framing	24	24											как в main
+src/nonstandard/DerivativeViaInfinitesimal.v	4	src/nonstandard	1896	15	3	new-framing	24	24											как в main
 src/nonstandard/FinitizationBoundaryGeneratingStructure.v	4	src/nonstandard	1897	11	4	synthesis+observation	24	24											как в main
 src/nonstandard/GermInfinitesimal.v	4	src/nonstandard	1898	19	3	new-framing	32	32											как в main
 src/nonstandard/HyperfiniteSum.v	4	src/nonstandard	1899	10	2	methods	26	26											как в main
@@ -1186,7 +1193,7 @@ src/nonstandard/UltrafilterRoleLimit.v	4	src/nonstandard	1906	8	4	synthesis+obse
 src/nonstandard/UndecidedHierarchy.v	4	src/nonstandard	1907	6	3	new-framing	13	13											как в main
 src/nonstandard/UnitZeroDivisorBoundary.v	4	src/nonstandard	1908	11	3	new-framing	23	23											как в main
 src/numbertheory/ArithmeticFunctions.v	4	src/numbertheory	647	23	1	exposition	27	27				1			XIII				как в main
-src/numbertheory/Bezout.v	4	src/numbertheory	2142	23	2	methods	25	25				1			XIII		1		изменён
+src/numbertheory/Bezout.v	4	src/numbertheory	2142	23	2	methods	25	25				1			XIII		1		как в main
 src/numbertheory/EulerTheorem.v	4	src/numbertheory	651	13	2	methods	14	14				1			XIII				как в main
 src/PhaseA_Examples.v	4	src	656	11	1	exposition	20	20											как в main
 src/physics/AlphaBareLattice.v	4	src/physics	657	26	1	exposition	36	36											как в main
@@ -1218,8 +1225,8 @@ src/physics/ThermodynamicArrow.v	4	src/physics	683	17	2	new-framing	20	20							
 src/physics/TimeDilation.v	4	src/physics	684	13	2	new-framing	17	17											как в main
 src/physics/WeinbergAngleRunning.v	4	src/physics	685	12	1	exposition	15	15											как в main
 src/PInterval_CROWN.v	4	src	686	25	3	methods	28	28											как в main
-src/PipelineExtraction.v	4	src	687	7	1	exposition	7	7											изменён
-src/PipelineSemantics.v	4	src	688	17	2	new-framing	29	29											изменён
+src/PipelineExtraction.v	4	src	687	7	1	exposition	7	7											как в main
+src/PipelineSemantics.v	4	src	688	17	2	new-framing	29	29											как в main
 src/PolyTimesGeom.v	4	src	1838	2	2	synthesis	2	2											как в main
 src/PowerSeries.v	4	src	689	19	2	methods	24	18				1			VIII				как в main
 src/Probability.v	4	src	690	12	2	new-framing	14	14											как в main
@@ -1249,7 +1256,6 @@ src/process/ProcessBlocking.v	4	src/process	714	15	2	methods	19	19											к�
 src/process/ProcessBornCrossValidation.v	4	src/process	715	5	1	exposition	6	6											как в main
 src/process/ProcessBornRule.v	4	src/process	716	21	3	new-framing	29	29											как в main
 src/process/ProcessCasimirCrossValidation.v	4	src/process	722	4	1	exposition	5	5											как в main
-src/process/ProcessCategory.v	4	src/process	723	20	3	new-framing	30	30				1			XIV		1		изменён
 src/process/ProcessCCExplicit.v	4	src/process	724	10	2	methods	13	13											как в main
 src/process/ProcessChainVerified.v	4	src/process	725	14	2	methods	14	14											как в main
 src/process/ProcessClusterConnection.v	4	src/process	726	15	1	exposition	16	16											как в main
@@ -1307,15 +1313,14 @@ src/process/ProcessFinalAssessment.v	4	src/process	788	46	4	synthesis+observatio
 src/process/ProcessFinalMap.v	4	src/process	789	1	1	exposition	2	2											как в main
 src/process/ProcessFiniteRG.v	4	src/process	791	13	3	new-framing	15	15											как в main
 src/process/ProcessFourierSeriesL2.v	4	src/process	794	6	3	new-framing	6	6				7			VII				как в main
-src/process/ProcessFourierSynthesis.v	4	src/process	795	3	2	methods	3	3				1			VII		1		изменён
+src/process/ProcessFourierSynthesis.v	4	src/process	795	3	2	methods	3	3				1			VII		1		как в main
 src/process/ProcessFriedmann.v	4	src/process	797	8	2	methods	13	13											как в main
 src/process/ProcessFuncUnified.v	4	src/process	800	12	3	new-framing	13	12											как в main
-src/process/ProcessGaugeCategory.v	4	src/process	801	20	3	new-framing	34	34											как в main
+src/process/ProcessGaugeCategory.v	4	src/process	801	20	3	new-framing	34	34				1			XIV				как в main
 src/process/ProcessGaugeFullSynthesis.v	4	src/process	802	2	0	infrastructure	11	11									1		как в main
 src/process/ProcessGaugeGravityUnification.v	4	src/process	803	9	2	methods	13	13											как в main
-src/process/ProcessGeomCategory.v	4	src/process	806	24	2	methods	38	38											как в main
+src/process/ProcessGeomCategory.v	4	src/process	806	24	2	methods	38	38				1			XIV				как в main
 src/process/ProcessGeomGaugeBasic.v	4	src/process	807	10	2	methods	10	10											как в main
-src/process/ProcessGeomGaugeFunctor.v	4	src/process	808	23	3	new-framing	29	29											как в main
 src/process/ProcessGGAdjProcess.v	4	src/process	809	17	3	new-framing	23	23											как в main
 src/process/ProcessGGAdjStrict.v	4	src/process	810	15	3	new-framing	19	19											как в main
 src/process/ProcessGGAdjSynthesis.v	4	src/process	811	15	3	new-framing	15	15											как в main
@@ -1355,7 +1360,7 @@ src/process/ProcessInflation.v	4	src/process	849	19	2	methods	25	25											к
 src/process/ProcessIntrinsicDefect.v	4	src/process	851	23	2	methods	27	27											как в main
 src/process/ProcessKappaAnalysis.v	4	src/process	853	5	2	methods	10	10											как в main
 src/process/ProcessKappaDerivation.v	4	src/process	854	15	3	new-framing	21	21											как в main
-src/process/ProcessL2.v	4	src/process	855	21	3	new-framing	31	29									1		изменён
+src/process/ProcessL2.v	4	src/process	855	21	3	new-framing	31	29									1		как в main
 src/process/ProcessL4Variational.v	4	src/process	863	12	3	new-framing	23	23											как в main
 src/process/ProcessLambdaQCD.v	4	src/process	864	4	1	exposition	8	8											как в main
 src/process/ProcessLambShiftConnection.v	4	src/process	865	3	1	exposition	4	4											как в main
@@ -1465,18 +1470,17 @@ src/process/ProcessSynthesisCleanup1.v	4	src/process	988	6	0	infrastructure	7	7	
 src/process/ProcessSynthesisCleanup2.v	4	src/process	989	6	0	infrastructure	7	7											как в main
 src/process/ProcessSynthesisCleanup3.v	4	src/process	990	6	0	infrastructure	7	7											как в main
 src/process/ProcessSynthesisStrengthened.v	4	src/process	991	18	2	methods	17	17											как в main
-src/process/ProcessTaylor.v	4	src/process	992	13	3	new-framing	16	14				1			V		1		изменён
+src/process/ProcessTaylor.v	4	src/process	992	13	3	new-framing	16	14				1			V		1		как в main
 src/process/ProcessThermodynamicConnection.v	4	src/process	993	10	2	methods	10	10											как в main
 src/process/ProcessThermodynamics.v	4	src/process	994	11	2	methods	13	13											как в main
 src/process/ProcessThetaExplicit.v	4	src/process	995	21	3	new-framing	27	27											как в main
 src/process/ProcessThreeCoupling.v	4	src/process	996	16	2	methods	20	20											как в main
 src/process/ProcessTime.v	4	src/process	997	14	3	new-framing	19	19											как в main
-src/process/ProcessTopUnified.v	4	src/process	1002	10	3	new-framing	12	11				1			V		1		изменён
+src/process/ProcessTopUnified.v	4	src/process	1002	10	3	new-framing	12	11				1			V		1		как в main
 src/process/ProcessTwoLoopWeinberg.v	4	src/process	1004	14	2	methods	22	22											как в main
 src/process/ProcessUncertaintyBound.v	4	src/process	1005	22	3	new-framing	24	24									1		как в main
 src/process/ProcessUnified.v	4	src/process	1007	12	3	new-framing	18	17									1		как в main
 src/process/ProcessUnifiedLattice.v	4	src/process	1008	17	2	methods	23	23											как в main
-src/process/ProcessUniversalAdjunction.v	4	src/process	1009	24	2	methods	19	19				1			XIV				как в main
 src/process/ProcessUniversality.v	4	src/process	1010	13	2	methods	14	14											как в main
 src/process/ProcessUniversalityExplicit.v	4	src/process	1011	5	2	methods	6	6											как в main
 src/process/ProcessVacuumEnergy.v	4	src/process	1012	18	3	new-framing	21	21											как в main
@@ -1599,7 +1603,7 @@ src/stdlib/CTheoremSynthesis.v	4	src/stdlib	1169	3	2	methods	3	3											ка�
 src/stdlib/CutDistinction.v	4	src/stdlib	1171	13	1	exposition	16	16											как в main
 src/stdlib/CutHolographySynthesis.v	4	src/stdlib	1172	8	1	exposition	8	8											как в main
 src/stdlib/D1_LoopConvergence.v	4	src/stdlib	1174	14	1	exposition	17	17											как в main
-src/stdlib/D1_LoopExpansion.v	4	src/stdlib	1175	13	1	exposition	17	17									1		изменён
+src/stdlib/D1_LoopExpansion.v	4	src/stdlib	1175	13	1	exposition	17	17									1		как в main
 src/stdlib/DefiniteIndefinite.v	4	src/stdlib	1176	5	3	new-framing	5	5											как в main
 src/stdlib/DensityMatrix.v	4	src/stdlib	1177	10	2	methods	16	16											как в main
 src/stdlib/DerivationAudit.v	4	src/stdlib	1178	12	4	synthesis+observation	30	30											как в main
@@ -1716,7 +1720,7 @@ src/stdlib/GRProcessComplete.v	4	src/stdlib	1295	11	2	methods	17	17											к
 src/stdlib/H1_IndexTheorem.v	4	src/stdlib	1296	12	1	exposition	17	17											как в main
 src/stdlib/H1_LatticeDirac.v	4	src/stdlib	1297	12	1	exposition	17	17											как в main
 src/stdlib/H2_ChernClass.v	4	src/stdlib	1298	11	2	methods	18	18											как в main
-src/stdlib/H2_StructureSynthesis.v	4	src/stdlib	1299	9	1	exposition	10	10									1		изменён
+src/stdlib/H2_StructureSynthesis.v	4	src/stdlib	1299	9	1	exposition	10	10									1		как в main
 src/stdlib/H2_TopologicalCharge.v	4	src/stdlib	1300	13	2	methods	18	18											как в main
 src/stdlib/H3_PersistentExamples.v	4	src/stdlib	1301	4	1	exposition	5	5											как в main
 src/stdlib/H3_PersistentHomology.v	4	src/stdlib	1302	5	1	exposition	12	12											как в main
@@ -1754,7 +1758,7 @@ src/stdlib/HolographicBound.v	4	src/stdlib	1333	11	2	methods	14	14											к�
 src/stdlib/HolographicEntropy.v	4	src/stdlib	1334	12	3	new-framing	16	16											как в main
 src/stdlib/HolographicKac.v	4	src/stdlib	1335	9	1	exposition	13	13											как в main
 src/stdlib/HolographicSynthesis.v	4	src/stdlib	1336	7	2	methods	7	7											как в main
-src/stdlib/HomologySynthesis.v	4	src/stdlib	1337	5	2	methods	6	6									1		изменён
+src/stdlib/HomologySynthesis.v	4	src/stdlib	1337	5	2	methods	6	6									1		как в main
 src/stdlib/HydrogenBalmer.v	4	src/stdlib	1339	10	1	exposition	12	12											как в main
 src/stdlib/HydrogenClassification.v	4	src/stdlib	1340	13	1	exposition	15	15											как в main
 src/stdlib/HydrogenCorrection.v	4	src/stdlib	1341	10	1	exposition	19	19											как в main
@@ -1796,7 +1800,7 @@ src/stdlib/IsingAsZeta.v	4	src/stdlib	1375	10	1	exposition	16	16											ка�
 src/stdlib/IsingZeta.v	4	src/stdlib	1376	8	1	exposition	14	14											как в main
 src/stdlib/JustificationRegress.v	4	src/stdlib	1377	9	3	new-framing	17	17											как в main
 src/stdlib/KacOnLattice.v	4	src/stdlib	1378	9	2	methods	11	11											как в main
-src/stdlib/LagrangeTheorem.v	4	src/stdlib	1379	12	2	methods	16	16				1			XI		1		изменён
+src/stdlib/LagrangeTheorem.v	4	src/stdlib	1379	12	2	methods	16	16				1			XI		1		как в main
 src/stdlib/LaplacianAllConstantsSynthesis.v	4	src/stdlib	1380	8	2	methods	8	8											как в main
 src/stdlib/LaplacianDistinction.v	4	src/stdlib	1381	12	3	new-framing	16	16											как в main
 src/stdlib/LaplacianPiDerivation.v	4	src/stdlib	1382	9	2	methods	10	10											как в main
@@ -2097,7 +2101,7 @@ src/stdlib/topology/SSHModelT.v	4	src/stdlib/topology	1704	18	2	methods	23	23			
 src/stdlib/topology/TopologySynthesisT.v	4	src/stdlib/topology	1705	10	1	exposition	10	10											как в main
 src/stdlib/TopologySynthesis.v	4	src/stdlib	1706	5	1	exposition	5	5											как в main
 src/stdlib/TopologySynthesis2.v	4	src/stdlib	1707	8	2	methods	8	8											как в main
-src/stdlib/TopologyUnification.v	4	src/stdlib	1708	5	1	exposition	6	6									1		изменён
+src/stdlib/TopologyUnification.v	4	src/stdlib	1708	5	1	exposition	6	6									1		как в main
 src/stdlib/TopoPhaseSynthesis.v	4	src/stdlib	1709	1	1	exposition	2	2											как в main
 src/stdlib/TOption.v	4	src/stdlib	1710	14	1	exposition	24	24											как в main
 src/stdlib/TQueue.v	4	src/stdlib	1711	14	2	methods	24	24											как в main
@@ -2150,12 +2154,12 @@ src/ToS_Lang_Extraction.v	4	src	1794	6	1	exposition	6	6											как в main
 src/TypeChecker.v	4	src	1795	26	2	methods	30	30				1			XIV				как в main
 src/TypeSafety.v	4	src	1796	13	3	methods	13	13				1			XIV				как в main
 src/Typing_Expr.v	4	src	1797	22	2	methods	26	26											как в main
-src/zeta/ApproximateZeros.v	4	src/zeta	1800	34	3	new-framing	41	41									6		изменён
+src/zeta/ApproximateZeros.v	4	src/zeta	1800	34	3	new-framing	41	41									6		как в main
 src/zeta/ArithmeticCommutator.v	4	src/zeta	1801	22	2	methods	26	26											как в main
 src/zeta/ArithmeticHeisenbergSynthesis.v	4	src/zeta	1802	11	1	exposition	11	11											как в main
 src/zeta/DivisibilityGraph.v	4	src/zeta	1805	19	1	exposition	22	22											как в main
-src/zeta/LiCoefficients.v	4	src/zeta	1811	35	2	new-framing	45	45									1		изменён
-src/zeta/LiProcess.v	4	src/zeta	1812	22	2	new-framing	26	26									2		изменён
-src/zeta/MobiusSpin.v	4	src/zeta	1814	20	1	exposition	25	25									1		изменён
+src/zeta/LiCoefficients.v	4	src/zeta	1811	35	2	new-framing	45	45									1		как в main
+src/zeta/LiProcess.v	4	src/zeta	1812	22	2	new-framing	26	26									2		как в main
+src/zeta/MobiusSpin.v	4	src/zeta	1814	20	1	exposition	25	25									1		как в main
 src/zeta/PrimeCountingCritical.v	4	src/zeta	1816	13	1	exposition	20	20											как в main
-src/zeta/ZeroMigration.v	4	src/zeta	1826	28	2	new-framing	36	36									1		изменён
+src/zeta/ZeroMigration.v	4	src/zeta	1826	28	2	new-framing	36	36									1		как в main
