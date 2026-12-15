@@ -2,6 +2,7 @@
 (* Elements: second law of thermodynamics from doubly stochastic mixing *)
 (* Roles: entropy non-decrease under application of T *)
 (* Rules: concrete proofs for multiple initial states, iterated application *)
+(* Every start, every number of states, every stage: MixingGeneral.v (entropy_along_the_run) *)
 
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.DoublyStochastic.

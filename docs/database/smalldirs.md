@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**41 files / 436 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=24 / s1=16 / s0=0
+**47 files / 538 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=27 / s1=16 / s0=0
 
 ---
 
@@ -1398,7 +1398,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 - **E/R/R.** _Elements:_ Equiprobable outcome counts m, n : nat, dyadic powers 2^k, and rational information values f : nat -> Q. _Roles:_ Function f acts as equiprobable information measure, the dyadic lattice 2^k provides the exact bit skeleton, and rational bounds approximate non-dyadic values. _Rules:_ Logarithmic additivity f(m*n) = f(m) + f(n) for m,n > 0, bit normalization f(2) = 1, and strict monotonicity m < n -> f(m) < f(n). _P4:_ Uniqueness holds as a finite Element theorem on 2^k, while non-dyadic values like f(3) -> log_2(3) appear only via narrowing rational intervals.
 - **Classical counterpart.** Hartley's equiprobable logarithmic measure f(mn) = f(m) + f(n) and the Shannon-Khinchin-Faddeev uniqueness theorem for entropy; here restricted to Q-valued functions on positive naturals where dyadic values f(2^k) = k are exact and monotonicity traps f(3) inside rational intervals (1, 2) and (3/2, 2).
 - **Tags.** information-theory, hartley-measure, shannon-entropy, dyadic-lattice, methods, 0-axioms
-- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+- **Notes.** Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): посылки аддитивности, нормировки и роста вместе не выполняет ни одна рациональная функция (`LogarithmProcess.no_rational_measure`); `mono_traps_three` и `mono_narrows_three` читаются о процессе.
 
 **Lemmas (12):**
 
@@ -1425,4 +1425,197 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 2 (methods).** Арифметическая декомпозиция мотива единственности информационной меры Хартли–Хинчина над Q: безусловная единственность f(2^k) = k на диадической решётке и явный показ двух шагов интервального зажима f(3) монотонностью.
 > _Caveat:_ Формализована только мера Хартли f : nat -> Q на равновероятных исходах, а не энтропия Шеннона −Σ p_i log p_i на произвольных распределениях с аксиомой группировки; для f(3) доказаны лишь две конкретные оценки (1,2) и (3/2,2), а не бесконечный сходящийся процесс для всех простых.
+
+---
+
+## #2221 - `src/information/LogarithmProcess.v` - score 3 (new-framing)
+
+**The measure of information on numbers of outcomes is a process; no rational measure exists**
+
+- **Topic.** No rational function is additive, normalized and growing: f(3)=a/b would give 2^a=3^b. The process lg n k = log2(n^(2^k))/2^k has an error of at most 1/2^k, is such a measure, and is the only one; comparing it with a fraction is one comparison of whole numbers.
+- **Role.** Base of EntropyUniqueness.v; explains the growth premise of ShannonUniqueness.v.
+- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: information.ShannonUniqueness; From ToS Require stdlib.DyadicBits.; From ToS Require numbertheory.PrimeFactorization.; From ToS Require numbertheory.ChebyshevPsiBounds.
+- **E/R/R.** _Elements:_ числа исходов; двоичные длины степеней _Roles:_ мера информации; её ступени _Rules:_ сложение при умножении чисел; единица на двух исходах; рост _P4:_ рациональной меры нет, процесс есть; погрешность каждой ступени известна
+- **Classical counterpart.** Characterization of the logarithm by additivity and monotony — classical (Erdos 1946; Shannon 1948).
+- **Tags.** logarithm, information, role-limit, uniqueness
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `no_rational_measure` | Theorem | ★ рациональной меры с тремя правилами нет |
+| `additivity_leaves_three_free` | Theorem | ★ двух правил мало: f(3) свободно |
+| `lg/lg_settles` | Definition/Theorem | ★ процесс и его погрешность |
+| `lg_compared_with_a_fraction` | Theorem | ★ сравнение с дробью за один шаг |
+| `Measure/lg_is_a_measure/measure_is_unique` | Record/Theorem | ★ мера есть, и она одна |
+| `no_rational_fills_log_three` | Theorem | ★ log₂3: роль есть, элемента нет |
+
+**Key lemmas (deep):**
+
+- **`no_rational_measure`** - Отсюда видно, что теоремы о рациональной f с посылкой роста (mono_traps_three) читаются только о процессе. _(vacuous premise, irrationality)_
+- **`measure_is_unique`** - Число двоичных цифр у n^b зажимает b·F(n) между двумя целыми соседями. _(uniqueness)_
+
+**Uniqueness - score 3 (new-framing).** Мера информации построена как процесс ℕ→ℚ с известной погрешностью, и доказано, что рациональной меры нет.
+> _Caveat:_ Характеризация логарифма классическая; запись в Lean над вещественными числами есть в отдельном проекте.
+
+---
+
+## #2222 - `src/information/EntropyUniqueness.v` - score 3 (new-framing)
+
+**Shannon's entropy is the only measure with four rules, on all rational distributions**
+
+- **Topic.** Distributions are given by counts. Additivity, the unit, growth on even outcomes and the rule of grouping force -sum p log2 p; the measure exists as a process with a known error and depends on the probabilities alone. No continuity is asked.
+- **Role.** Flagship theorem of Chapter 17.5.
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Lqa, Lia, List, Setoid, Morphisms; ToS: information.ShannonUniqueness; ToS: information.LogarithmProcess; ToS: stdlib.FiniteSums
+- **E/R/R.** _Elements:_ счёты исходов n₁…n_k _Roles:_ мера неопределённости распределения _Rules:_ сложение, единица, рост, группировка _P4:_ значения — процессы; равна ли энтропия дроби, решает EntropyExactness
+- **Classical counterpart.** Shannon's uniqueness theorem (1948), Faddeev, Khinchin.
+- **Tags.** entropy, Shannon, uniqueness, P4
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `Entropy` | Record | четыре правила |
+| `entropy_is_unique` | Theorem | ★ мера одна |
+| `shannon/shannon_is_an_entropy` | Definition/Theorem | ★ она существует |
+| `shannon_is_the_only_one` | Theorem | ★ H = −Σ p·log₂p вынуждена |
+| `shannon_settles/shannon_by_frequencies` | Theorem | погрешность; зависимость только от вероятностей |
+
+**Key lemmas (deep):**
+
+- **`shannon_is_the_only_one`** - Группировка выражает энтропию счётов через меру равновероятных исходов, а та единственна по LogarithmProcess. _(uniqueness, grouping)_
+
+**Uniqueness - score 3 (new-framing).** Единственность энтропии — над процессами ℕ→ℚ, без вещественных чисел, непрерывности и аксиом.
+> _Caveat:_ Теорема Шеннона классическая; запись в Lean над вещественными числами есть.
+
+---
+
+## #2223 - `src/information/EntropyInequalities.v` - score 2 (methods)
+
+**The inequalities of information theory as comparisons of whole numbers**
+
+- **Topic.** N times the entropy is the logarithm of N^N / prod n_i^n_i, so Gibbs' inequality with its equality case, the greatest entropy of the even distribution and the sign of the mutual information are comparisons of whole numbers; the entropy process inherits them.
+- **Role.** Second half of Chapter 17.5: the inequalities that the page had left beyond its layer.
+- **Counts.** Qed 33 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, List, Lia, Bool, ZArith, QArith, Qabs, Lqa, Setoid; ToS: stdlib.compression.CompressionLimit; ToS: information.ShannonUniqueness; ToS: information.LogarithmProcess; ToS: information.EntropyUniqueness; ToS: stdlib.FiniteSums
+- **E/R/R.** _Elements:_ целые счёты и их степени _Roles:_ расхождение; наибольшая неопределённость; общее двух систем _Rules:_ сравнение произведения степеней со степенью суммы _P4:_ логарифм не нужен: сравниваются два целых числа
+- **Classical counterpart.** Gibbs' inequality, maximum entropy, non-negativity of mutual information — classical.
+- **Tags.** entropy, Gibbs, mutual information
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `gibbs/gibbs_equality` | Theorem | ★ неравенство Гиббса и случай равенства |
+| `uniform_is_greatest/uniform_is_the_only_greatest` | Theorem | ★ наибольшая — у равномерного, и только у него |
+| `mutual_information_nonneg/mutual_information_zero_iff` | Theorem | ★ взаимная информация и независимость |
+| `joint_at_most_the_sum` | Theorem | пара не больше суммы |
+| `entropy_is_one_comparison/entropy_at_most_even` | Theorem | ★ перенос на процесс энтропии |
+
+**Key lemmas (deep):**
+
+- **`gibbs_equality`** - Равенство только при пропорциональных счётах; доказано индукцией без выпуклости логарифма. _(Gibbs, equality case)_
+
+**Uniqueness - score 2 (methods).** Неравенства энтропии доказаны в целых числах, без логарифма и без аксиом.
+> _Caveat:_ Классические факты; опора — CompressionLimit.gibbs_integer.
+
+---
+
+## #2224 - `src/information/EntropyExactness.v` - score 3 (new-framing)
+
+**When the entropy of a rational distribution is an Element: one terminating criterion**
+
+- **Topic.** The entropy of counts n_i with the sum N equals a rational number exactly when N^N is a power of two times prod n_i^n_i; one computation decides it. Dyadic counts pass, and so do 9, 8, 6, 1 of 24 with the entropy 7/4; three even outcomes do not.
+- **Role.** Corrects and sharpens the cut of Chapter 17.5: 'not dyadic' does not mean 'role-limit'.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, List, Lia, Bool, ZArith, QArith, Qabs, Lqa, Setoid; ToS: information.ShannonUniqueness; ToS: information.LogarithmProcess; ToS: information.EntropyUniqueness; ToS: information.EntropyInequalities; ToS: stdlib.FiniteSums
+- **E/R/R.** _Elements:_ счёты; степени двойки _Roles:_ значение энтропии — Element или предел-роль _Rules:_ сравнение N^N с произведением степеней с точностью до степени двойки _P4:_ процесс дан всегда; равен ли он дроби, решается за конечное число шагов
+- **Classical counterpart.** Rationality of log2 of a rational number — elementary number theory.
+- **Tags.** entropy, Element, role-limit, decidability
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. Добавлен при перечитывании страницы 17.5: прежние слова «на всяком другом распределении — предел-роль» неверны.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `is_exact/exactness_is_decided` | Definition/Theorem | ★ критерий вычисляется |
+| `entropy_value` | Theorem | значение H = t/N |
+| `entropy_is_an_element_iff` | Theorem | ★ равна дроби ровно тогда, когда отношение — степень двойки |
+| `dyadic_is_exact` | Theorem | степени двойки проходят |
+| `entropy_of_9_8_6_1` | Theorem | ★ 9, 8, 6, 1 из 24 — ровно 7/4 |
+| `entropy_of_three_is_no_element` | Theorem | ★ три равных исхода — предел-роль |
+| `entropy_exactness_capstone` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`entropy_is_an_element_iff`** - Если b·log₂ отношения — целое, то целым числом двоек является и само отношение: нечётные части обязаны совпасть. _(criterion, odd part)_
+
+**Uniqueness - score 3 (new-framing).** Граница Element / role-limit на энтропии рациональных распределений проведена одним терминирующим критерием.
+> _Caveat:_ Арифметика элементарна; новое в корпусе — сам критерий и пример вне степеней двойки.
+
+---
+
+## #2225 - `src/information/CodeTreeLimit.v` - score 2 (methods)
+
+**Every code tree: Kraft's equality and the entropy as the lower bound**
+
+- **Topic.** For every binary code tree the sum of 2^(-l_i) is one; with any counts of the symbols the record is not shorter than the entropy, and it reaches it when the frequencies are the powers of two given by the depths.
+- **Role.** General form of the one tree of VerifiedHuffman.v for Chapter 17.6.
+- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia, List; ToS: stdlib.compression.VerifiedHuffman; ToS: stdlib.compression.CompressionLimit; ToS: stdlib.FiniteSums
+- **E/R/R.** _Elements:_ кодовое дерево; глубины листьев; счёты символов _Roles:_ длина записи; её наименьшая граница _Rules:_ листья делят единицу пополам на каждом узле _P4:_ дерево конечно, обе стороны вычисляются
+- **Classical counterpart.** Kraft's equality for complete trees and Shannon's lower bound — classical.
+- **Tags.** Kraft, prefix code, entropy
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (3):**
+
+| name | kind | role |
+|---|---|---|
+| `kraft_equality_every_tree` | Theorem | ★ равенство Крафта для всякого дерева |
+| `tree_is_not_shorter_than_entropy` | Theorem | ★ запись не короче энтропии |
+| `tree_reaches_entropy` | Theorem | ★ когда граница достигается |
+
+**Key lemmas (deep):**
+
+- **`tree_is_not_shorter_than_entropy`** - Глубины листьев дают веса 2^(−l); дальше — неравенство Гиббса в целых числах. _(Kraft, lower bound)_
+
+**Uniqueness - score 2 (methods).** Граница Шеннона для всякого дерева — в целых числах, без аксиом.
+> _Caveat:_ Классические факты; верхняя граница «энтропия плюс один бит» и наилучшее дерево Хаффмана не доказаны.
+
+---
+
+## #2226 - `src/information/BitsUncertainty.v` - score 2 (methods)
+
+**Uncertainty of place and frequency in questions and bits**
+
+- **Topic.** For a nonzero rational signal on 2^k points with s nonzero places and t nonzero Walsh frequencies, naming a place and naming a frequency take together at least k questions, and the bound is reached by a point and by a constant signal.
+- **Role.** Puts a general theorem under the information principle of Chapter 17.7.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia; ToS: information.ShannonUniqueness; ToS: information.LogarithmProcess; ToS: process.ProcessCore; ToS: process.ProcessArithmetic; ToS: process.ProcessFubiniGeneral; ToS: process.ProcessL2CauchySchwarz; ToS: process.ProcessCompactSpectral; ToS: process.ProcessSelfAdjointSpectral; ToS: process.ProcessL2BesselGeneral; ToS: process.ProcessPositionMomentum; ToS: process.ProcessWalshHadamard; ToS: process.ProcessWalshUncertainty
+- **E/R/R.** _Elements:_ сигнал на 2^k точках; его частоты Уолша _Roles:_ цена места; цена частоты _Rules:_ 2^k ≤ s·t _P4:_ носители конечны, числа вопросов вычисляются
+- **Classical counterpart.** Donoho-Stark uncertainty principle (1989) — classical.
+- **Tags.** uncertainty, Walsh, information
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `places/frequencies` | Definition | сколько мест и частот не нуль |
+| `questions_for_place_and_frequency` | Theorem | ★ вместе не меньше k вопросов |
+| `uncertainty_of_the_measure` | Theorem | ★ то же для меры-процесса lg |
+| `the_bound_is_reached` | Theorem | ★ граница достигается с двух сторон |
+
+**Key lemmas (deep):**
+
+- **`questions_for_place_and_frequency`** - Перевод произведения 2^k ≤ s·t в сумму двоичных длин; опора — ProcessWalshUncertainty.walsh_donoho_stark_uncertainty. _(uncertainty, bits)_
+
+**Uniqueness - score 2 (methods).** Принцип Донохо — Старка записан ценой в вопросах и мерой-процессом, без аксиом.
+> _Caveat:_ Теорема известна; в корпусе общая форма уже была (Часть VII).
 

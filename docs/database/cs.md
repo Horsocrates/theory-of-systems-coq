@@ -2,7 +2,7 @@
 
 _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**36 files / 357 Qed.** Score distribution: s5=3 / s4=13 / s3=10 / s2=8 / s1=2 / s0=0
+**37 files / 389 Qed.** Score distribution: s5=3 / s4=13 / s3=11 / s2=8 / s1=2 / s0=0
 
 ---
 
@@ -326,7 +326,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ программы-коды (nat) и объекты (nat); декомпрессор decode. _Roles:_ desc_within = бюджет-роль (P4); Complex = роль-ПРЕДЕЛ (K = минимум по ВСЕМ программам, не Element-объект); решатель = роль-оракул. _Rules:_ desc_within x n — описуемость в бюджете n; диагональ Берри/Чейтина = та же b ≠ negb b. _P4:_ ограниченная описуемость — Element (коротких программ конечно, потому incompressible_exists); невычислимость сложности — role-limit (та же диагональ, что halting/Cantor); K модель-относительна.
 - **Classical counterpart.** Kolmogorov complexity, incompressibility-by-counting, and Berry/Chaitin uncomputability are classical; NEW is K as the fourth face = an instance of the shared diagonal, with honest model-relativity (no invariance theorem claimed).
 - **Tags.** kolmogorov, incompressibility, diagonal, role-limit, four-faces, information, P4
-- **Notes.** 15.12.2026 (аудит тома, Часть XV, 336-а): в шапке сказано, что диагональ — посылка о произвольном критерии; построение Берри / Чейтина — WhileLanguage.no_program_outputs_complex и no_program_decides_complexity.
+- **Notes.** 15.12.2026 (аудит тома, Часть XV, 336-а): в шапке сказано, что диагональ — посылка о произвольном критерии; построение Берри / Чейтина — WhileLanguage.no_program_outputs_complex и no_program_decides_complexity. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): «четвёртая грань» заменена словом автора 335-а: неразрешимость — одна диагональ, разрешимость — один терминирующий критерий; K как процесс — `DescriptionLength.v`.
 
 **Lemmas (7):**
 
@@ -970,6 +970,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ конкретная раскраска c (15 бит K6 / 10 бит K5); конечные вершины; каждая раскраска актуальна (P4); пентаграмма c5 — свидетель нижней границы. _Roles:_ монохромный треугольник = роль; бесконечное монохромное множество = role-limit (незавершённая ветвь); решатель mono15 = роль-оракул. _Rules:_ конечно: pigeonhole форсирует треугольник в K6 (булев разрешитель mono15, перебор 2^15, 0 акс); бесконечно: 'наименьший следующий индекс цвета b' (dc_chain нити B) детерминирует монохромную подпоследовательность. _P4:_ КОНЕЧНЫЙ Рамсей = Element (R(3,3)=6 вычислимо, булев разрешитель, замкнутое вычисление, 0 акс); БЕСКОНЕЧНЫЙ = role-limit (бесконечный pigeonhole = выбор; на разрешимой стороне = dc_chain, 0 акс при данном свидетеле). Та же граница finite=decidable / infinite=choice, что König.
 - **Classical counterpart.** Finite Ramsey R(3,3)=6 (party problem) and the infinite Ramsey theorem (every 2-colouring of pairs of N has an infinite monochromatic set) are classical combinatorics; the infinite version is known to need weak choice. NEW is casting them as the SAME Element/role-limit finitization boundary as DecidableKonig, with the infinite-side choice localized to vein B's least-successor selector dc_chain.
 - **Tags.** cs, ramsey, finitization-boundary, vein-A, vein-B, no-AC, konig, P4, synthesis
+- **Notes.** 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): цена бесконечной стороны измерена в `InfinitePigeonholePrice.v`.
 
 **Lemmas (24):**
 
@@ -1417,4 +1418,39 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 
 **Uniqueness - score 2 (methods).** Проверка выполнимости посылок записана теоремой: отделены теоремы о программах от следований о функциях.
 > _Caveat:_ Факты классические; ценность — методическая.
+
+---
+
+## #2227 - `src/cs/DescriptionLength.v` - score 3 (new-framing)
+
+**The length of the shortest description as a process from above**
+
+- **Topic.** Few strings save c bits under any way of reading descriptions. For the programs of WhileLanguage stage s runs the first programs s steps each and takes the shortest that printed x: every stage is the length of a real description, the stages do not grow, and every description is counted at some stage. 'The shortest is longer than d' is a statement about all stages, and no program decides it.
+- **Role.** Gives Chapter 17.6 the process behind 'K from above'.
+- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Compare_dec, List, Lia, Bool, FinFun; ToS: cs.WhileLanguage; From ToS Require foundation.RoleLimitLadder.
+- **E/R/R.** _Elements:_ строки; программы языка; стадии перебора _Roles:_ длина кратчайшего описания — предел-роль; описание — Element _Rules:_ описаний короче n меньше, чем строк длины n; ступень учитывает первые программы _P4:_ каждая ступень вычисляется; правило, называющее последнюю, решало бы сложность
+- **Classical counterpart.** Kolmogorov complexity: incompressibility by counting, upper semicomputability — classical.
+- **Tags.** Kolmogorov, description length, undecidability, role-limit
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `few_strings_save_c_bits/not_every_string_is_shortened` | Theorem | ★ счёт: почти все строки почти несжимаемы |
+| `some_string_is_not_shortened` | Theorem | ★ несжимаемая строка находится перебором |
+| `stage/stage_is_a_description/stage_does_not_grow/stage_reaches_every_description` | Fixpoint/Theorem | ★ процесс приближения сверху |
+| `complex_iff_every_stage` | Theorem | ★ сложность — утверждение обо всех ступенях |
+| `shortest_description_settles/shortest_description_not_not` | Theorem | цена последней ступени — LPO; без посылок — двойное отрицание |
+| `a_bound_for_settling_decides` | Theorem | ★ правило последней ступени решало бы сложность |
+| `description_length_is_a_role_limit` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`a_bound_for_settling_decides`** - Сравнение с мерой информации: у lg погрешность ступени известна наперёд, здесь правило погрешности решает неразрешимое. _(modulus, undecidability)_
+- **`description_length_is_a_role_limit`** - Три свойства процесса и WhileLanguage.no_program_decides_complexity. _(role-limit, Kolmogorov)_
+
+**Uniqueness - score 3 (new-framing).** Две меры информации различены по процессу: погрешность энтропии известна, погрешность длины описания назвать нельзя.
+> _Caveat:_ Факты классические; независимость от языка не заявлена.
 

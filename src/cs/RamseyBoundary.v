@@ -24,6 +24,8 @@
       monochromatic set is built DETERMINISTICALLY by the least-successor chain `dc_chain` of vein B,
       0 axioms.  The remaining choice-content is exactly those hypotheses (the infinite pigeonhole on
       pivot colours), the role-limit; settheory/ChoicePriceMap.v, foundation/P4ProhibitsAC.v price it.
+      Measured: combinatorics/InfinitePigeonholePrice.v — the infinite pigeonhole and the infinite Ramsey
+      theorem each give LPO, and Ramsey is proved there from the excluded middle and the choice of a witness.
 
     -- The thesis (the boundary, sharp) --
       Ramsey theory straddles the SAME line as Konig / selection-without-AC: the finite theorem is a

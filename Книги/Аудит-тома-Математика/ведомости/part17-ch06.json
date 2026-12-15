@@ -1,0 +1,254 @@
+{
+ "batch": "audit-part-17",
+ "chapter": "17 Дискретная математика, вероятность, информация/06 Колмогоровская сложность и алгоритмическая информация.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 15,
+   "theorem": null,
+   "claim": "это *неразрешимая* сторона границы финитизации (предел-роль).*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П16. закрыто 15.12.2026 (слово автора 346-а…349-а): слово автора 335-а."
+  },
+  {
+   "line": 17,
+   "theorem": null,
+   "claim": "Глава наводит мост между двумя мерами. Невычислимость $K$ доказана в вычислительной части",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П17. закрыто 15.12.2026 (слово автора 346-а…349-а): WhileLanguage.no_program_decides_complexity."
+  },
+  {
+   "line": 38,
+   "theorem": null,
+   "claim": "Хотя $K$ невычислим, его можно *приближать сверху*. Приближение есть процесс: на ступени $s$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П17. закрыто 15.12.2026 (слово автора 346-а…349-а): DescriptionLength.description_length_is_a_role_limit."
+  },
+  {
+   "line": 46,
+   "theorem": null,
+   "claim": "кодового дерева сумма Крафта $\\sum 2^{-l_i}$ равна единице, и при любых частотах символов запись",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П18. закрыто 15.12.2026 (слово автора 346-а…349-а): CodeTreeLimit.kraft_equality_every_tree, tree_is_not_shorter_than_entropy."
+  },
+  {
+   "line": 65,
+   "theorem": null,
+   "claim": "*Неразрешимость — одна диагональ: халтинг, Кантор, $K(x)$. Разрешимость — один терминирующий",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П16. закрыто 15.12.2026 (слово автора 346-а…349-а): слово автора 335-а."
+  },
+  {
+   "line": 120,
+   "theorem": null,
+   "claim": "несёт весь проект: $K(x)$ стоит на её неразрешимой стороне, рядом с халтингом и Кантором.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П16. закрыто 15.12.2026 (слово автора 346-а…349-а): слово автора 335-а."
+  },
+  {
+   "line": 128,
+   "theorem": "not_every_string_is_shortened",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "[^1]: `not_every_string_is_shortened` и `few_strings_save_c_bits` (в `cs/DescriptionLength`) — для всякого способа ч",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:129): Theorem not_every_string_is_shortened : forall D : list bool -> list bool -> Prop, (forall p x y, D p x -> D p y -> x = y) -> forall n, ~ (forall x, length x = n -> exists p, length p < n /\\ D p x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "few_strings_save_c_bits",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "[^1]: `not_every_string_is_shortened` и `few_strings_save_c_bits` (в `cs/DescriptionLength`) — для всякого способа читать описания; если чтение всегда",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:115): Theorem few_strings_save_c_bits : forall D : list bool -> list bool -> Prop, (forall p x y, D p x -> D p y -> x = y) -> forall n c (l : list (list bool)), NoDup l -> c <= n -> (forall x, In x l -> length x = n /\\ exists p, length p + c < n /\\ D p x) -> length l * 2 ^ c < length (strings n). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "some_string_is_not_shortened",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "ь описания; если чтение всегда останавливается, несжимаемая строка *находится* перебором (`some_string_is_not_shortened`). Общий случай бюджета — `incompressible_exists` (в `cs/KolmogorovRoleLimit`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:143): Theorem some_string_is_not_shortened : forall (D : list bool -> option (list bool)) n, { x | length x = n /\\ forall p, length p < n -> D p <> Some x }. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 128,
+   "theorem": "incompressible_exists",
+   "file": "src/cs/KolmogorovRoleLimit.v",
+   "claim": "мая строка *находится* перебором (`some_string_is_not_shortened`). Общий случай бюджета — `incompressible_exists` (в `cs/KolmogorovRoleLimit`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:99): Theorem incompressible_exists : forall n, exists x, ~ desc_within x n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "kraft_equality_every_tree",
+   "file": "src/information/CodeTreeLimit.v",
+   "claim": "[^2]: `CodeTreeLimit`: `kraft_equality_every_tree`, `tree_is_not_shorter_than_entropy`, `tree_reaches_entropy`; пример из четырёх сим",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CodeTreeLimit.v:38): Theorem kraft_equality_every_tree : forall t, kraft_sum t == 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "tree_is_not_shorter_than_entropy",
+   "file": "src/information/CodeTreeLimit.v",
+   "claim": "[^2]: `CodeTreeLimit`: `kraft_equality_every_tree`, `tree_is_not_shorter_than_entropy`, `tree_reaches_entropy`; пример из четырёх символов — `VerifiedHuffman` (`t",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CodeTreeLimit.v:71): Theorem tree_is_not_shorter_than_entropy : forall t cs, length cs = length (leaf_depths t 0) -> (list_sum cs ^ list_sum cs <= 2 ^ record_length t cs * prod_list (map (fun c => c ^ c) cs))%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "tree_reaches_entropy",
+   "file": "src/information/CodeTreeLimit.v",
+   "claim": "[^2]: `CodeTreeLimit`: `kraft_equality_every_tree`, `tree_is_not_shorter_than_entropy`, `tree_reaches_entropy`; пример из четырёх символов — `VerifiedHuffman` (`tree_4_optimal`, `huffman_synthesis`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CodeTreeLimit.v:88): Theorem tree_reaches_entropy : forall t cs, length cs = length (leaf_depths t 0) -> (forall c l, In (c, l) (leaves t cs) -> (c * 2 ^ l)%nat = list_sum cs) -> (list_sum cs ^ list_sum cs = 2 ^ record_length t cs * prod_list (map (fun c => c ^ c) cs))%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 129,
+   "theorem": "huffman_synthesis",
+   "file": "src/stdlib/compression/VerifiedHuffman.v",
+   "claim": "`tree_reaches_entropy`; пример из четырёх символов — `VerifiedHuffman` (`tree_4_optimal`, `huffman_synthesis`). Что дерево Хаффмана лучше всех остальных, здесь не утверждается. Информативность как мер",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (VerifiedHuffman.v:131): Theorem huffman_synthesis : (* Kraft inequality: sum ≤ 1 *) kraft_sum tree_2 == 1 /\\ kraft_sum tree_4_optimal == 1 /\\ (* Code lengths for optimal tree *) find_depth tree_4_optimal 0 = Some 1%nat /\\ find_depth tree_4_optimal 3 = Some 3%nat /\\ (* Average code length *) avg_length_4 == 7 # 4. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "observer_compressor_synthesis",
+   "file": "src/foundation/ObserverCompressor.v",
+   "claim": "[^3]: `ObserverCompressor` (`observer_compressor_synthesis`: измерение/коллапс как максимальное сжатие) и `crown/CompressionIsPhysics` (`c",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ObserverCompressor.v:188): Theorem observer_compressor_synthesis : (* 1. Born = energy conservation *) born_prob (1#4) 1 + born_prob (1#4) 1 + born_prob (1#4) 1 + born_prob (1#4) 1 == 1 /\\ (* 2. Measurement = truncation to one mode *) truncate_to_one impulse_pp 0 0%nat == 1 /\\ truncate_to_one impulse_pp 0 1%nat == 0 /\\ (* 3.  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 130,
+   "theorem": "compression_is_physics_synthesis",
+   "file": "src/crown/CompressionIsPhysics.v",
+   "claim": "or_synthesis`: измерение/коллапс как максимальное сжатие) и `crown/CompressionIsPhysics` (`compression_is_physics_synthesis`: сжатие как процесс того же типа — $N$ мод, спектр, энергия — что звук/свет",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CompressionIsPhysics.v:164): Theorem compression_is_physics_synthesis : (* Dictionary complete *) cpd_signal_is_field the_dictionary /\\ (* Compression = PhysicalProcess *) pp_N compression_process = 4%nat /\\ (* Same energy function *) (forall f N, physics_energy f N = compression_energy f N) /\\ (* Same graph sizes *) pp_N sound По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "no_program_decides_complexity",
+   "file": "src/cs/WhileLanguage.v",
+   "claim": "[^4]: `no_program_decides_complexity` и `no_program_outputs_complex` (в `cs/WhileLanguage`): утверждения о программа",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WhileLanguage.v:447): Theorem no_program_decides_complexity : ~ exists r, decides_complex r. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "no_program_outputs_complex",
+   "file": "src/cs/WhileLanguage.v",
+   "claim": "[^4]: `no_program_decides_complexity` и `no_program_outputs_complex` (в `cs/WhileLanguage`): утверждения о программах определённого там языка, без пре",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WhileLanguage.v:275): Theorem no_program_outputs_complex : ~ exists r, forall d, exists x, exec r d x /\\ Complex x d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 131,
+   "theorem": "kolmogorov_role_limit_drawn",
+   "file": "src/cs/KolmogorovRoleLimit.v",
+   "claim": "и без заявки на инвариантность $K$ между языками. Общая форма с диагональю-предпосылкой — `kolmogorov_role_limit_drawn` (в `cs/KolmogorovRoleLimit`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:118): Theorem kolmogorov_role_limit_drawn : forall (Obj : Type) (Complex : Obj -> Prop), (forall dec : Obj -> bool, exists d, Complex d <-> dec d = false) -> RoleLimitDrawn Complex. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 132,
+   "theorem": "one_boundary_four_faces",
+   "file": "src/cs/KolmogorovRoleLimit.v",
+   "claim": "[^5]: `one_boundary_four_faces` (в `cs/KolmogorovRoleLimit`) собирает обе стороны: дискриминант — разрешимую, халтин",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KolmogorovRoleLimit.v:145): Theorem one_boundary_four_faces : (* shared engine: negation has no fixed point *) (forall b : bool, b <> negb b) (* NUMBER: discriminant boundary is Element-drawn (decidable) *) /\\ ElementDrawn rational_split (* PROGRAM: self-halting boundary is role-limit-drawn, given self-application *) /\\ (foral По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "stage_is_a_description",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "[^6]: `stage_is_a_description`, `stage_does_not_grow`, `stage_reaches_every_description`, `complex_iff_every_stage`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:314): Theorem stage_is_a_description : forall x s, exists p, exec p L x /\\ sz (code p) = stage x s. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "stage_does_not_grow",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "[^6]: `stage_is_a_description`, `stage_does_not_grow`, `stage_reaches_every_description`, `complex_iff_every_stage`, свод `description_length_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:324): Theorem stage_does_not_grow : forall x s t, s <= t -> stage x t <= stage x s. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "stage_reaches_every_description",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "[^6]: `stage_is_a_description`, `stage_does_not_grow`, `stage_reaches_every_description`, `complex_iff_every_stage`, свод `description_length_is_a_role_limit`; прави",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:330): Theorem stage_reaches_every_description : forall p x, exec p L x -> exists s, forall t, s <= t -> stage x t <= sz (code p). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "complex_iff_every_stage",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "[^6]: `stage_is_a_description`, `stage_does_not_grow`, `stage_reaches_every_description`, `complex_iff_every_stage`, свод `description_length_is_a_role_limit`; правило, называющее последнюю ступень, —",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:340): Theorem complex_iff_every_stage : forall x d, Complex x d <-> forall s, sz d < stage x s. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "description_length_is_a_role_limit",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "`stage_does_not_grow`, `stage_reaches_every_description`, `complex_iff_every_stage`, свод `description_length_is_a_role_limit`; правило, называющее последнюю ступень, — `a_bound_for_settling_decides`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:412): Theorem description_length_is_a_role_limit : (forall x s, exists p, exec p L x /\\ sz (code p) = stage x s) /\\ (forall x s t, s <= t -> stage x t <= stage x s) /\\ (forall x d, Complex x d <-> forall s, sz d < stage x s) /\\ ~ exists r, decides_complex r. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "a_bound_for_settling_decides",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "age`, свод `description_length_is_a_role_limit`; правило, называющее последнюю ступень, — `a_bound_for_settling_decides` (в `cs/DescriptionLength`). Чтобы сказать «последняя ступень есть», нужен LPO (",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:400): Theorem a_bound_for_settling_decides : forall bound : data -> nat, (forall x t, bound x <= t -> stage x t = stage x (bound x)) -> forall x d, { Complex x d } + { ~ Complex x d }. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "shortest_description_settles",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "g_decides` (в `cs/DescriptionLength`). Чтобы сказать «последняя ступень есть», нужен LPO (`shortest_description_settles`); без предпосылок доказано лишь, что её не может не быть (`shortest_description",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:377): Theorem shortest_description_settles : RoleLimitLadder.LPO -> forall x, exists s, (forall t, s <= t -> stage x t = stage x s) /\\ shortest x (stage x s). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 133,
+   "theorem": "shortest_description_not_not",
+   "file": "src/cs/DescriptionLength.v",
+   "claim": "(`shortest_description_settles`); без предпосылок доказано лишь, что её не может не быть (`shortest_description_not_not`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DescriptionLength.v:385): Theorem shortest_description_not_not : forall x, ~ ~ exists k, shortest x k. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

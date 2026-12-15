@@ -2,7 +2,7 @@
 
 _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**9 files / 104 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=2 / s0=0
+**12 files / 146 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=8 / s1=2 / s0=0
 
 ---
 
@@ -391,4 +391,101 @@ _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; ed
 
 **Uniqueness - score 2 (methods).** Безаксиомная реализация канонических представителей классов эквивалентности орбит конечной перестановки через минимум mu_le без фактор-типов.
 > _Caveat:_ Выбор минимального элемента в каждом конечном классе эквивалентности на {0..n-1} — стандартный конструктивный приём (используемый, например, в finType / MathComp). Лемма Бёрнсайда и равенство суммы длин различных орбит числу n в этом файле не доказываются.
+
+---
+
+## #2213 - `src/combinatorics/FiniteRamsey.v` - score 2 (methods)
+
+**Finite Ramsey theorem as a search with a bound**
+
+- **Topic.** For every s and t and every two-colouring of pairs, a list longer than ramsey_bound s t yields s vertices joined by the first colour or t by the second; the proof returns the vertices.
+- **Role.** General finite side of Chapter 17.1; the case R(3,3)=6 is RamseyBoundary.v.
+- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool
+- **E/R/R.** _Elements:_ список вершин без повторений; раскраска пар _Roles:_ одноцветный набор; граница поиска _Rules:_ граница складывается из двух меньших; вершина делит остаток по цвету _P4:_ поиск кончается: длина списка известна наперёд
+- **Classical counterpart.** Ramsey's theorem for pairs and two colours with the bound R(s,t) <= R(s-1,t)+R(s,t-1) — classical (Ramsey 1930, Erdos-Szekeres 1935).
+- **Tags.** Ramsey, finite, search, Element
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `one_colour/ramsey_bound/found` | Definition/Fixpoint | набор одного цвета; граница; выдача |
+| `ramsey_search` | Theorem | ★ поиск возвращает набор вершин |
+| `finite_ramsey` | Theorem | ★ конечная теорема Рамсея |
+| `ramsey_on_numbers` | Corollary | то же на первых числах |
+
+**Key lemmas (deep):**
+
+- **`ramsey_search`** - Вершина выбирается, остаток делится на соседей первого и второго цвета; одна из частей достаточно длинна. Итог — сам набор, а не только его существование. _(Ramsey, search)_
+
+**Uniqueness - score 2 (methods).** Конечная теорема Рамсея записана как поиск, возвращающий набор, без аксиом.
+> _Caveat:_ Классический факт; граница при больших s, t выше точного числа Рамсея.
+
+---
+
+## #2214 - `src/combinatorics/InfinitePigeonholePrice.v` - score 3 (new-framing)
+
+**The price of the infinite pigeonhole principle and of the infinite Ramsey theorem**
+
+- **Topic.** In every finite stage the leading colour is read off by counting. 'One of the colours returns without end' for every sequence gives LPO and, with the rule that writes yes/no answers into one sequence, equals it. Infinite Ramsey gives the infinite pigeonhole principle and is proved from the excluded middle with a choice of a witness.
+- **Role.** Measures the infinite side of Chapter 17.1.
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool; ToS: foundation.RoleLimitLadder; ToS: cs.RamseyBoundary
+- **E/R/R.** _Elements:_ двуцветная последовательность; счёт цветов на стадиях _Roles:_ цвет, который возвращается без конца, — предел-роль _Rules:_ на стадии 2k+1 один цвет встретился больше k раз _P4:_ конечная стадия решается счётом; приговор о всём процессе стоит LPO
+- **Classical counterpart.** Constructive reverse mathematics: the infinite pigeonhole principle and LPO; Ramsey's theorem for pairs — classical.
+- **Tags.** pigeonhole, Ramsey, LPO, price, P4
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `finite_pigeonhole_two_colours` | Theorem | ★ на каждой стадии перевес вычисляется |
+| `infinite_pigeonhole_gives_LPO` | Theorem | ★ бесконечный Дирихле даёт LPO |
+| `infinite_pigeonhole_is_LPO` | Theorem | ★ при правиле записи ответов — равносильность |
+| `LPO_omega_gives_infinite_pigeonhole` | Theorem | без этого правила хватает следующей ступени |
+| `infinite_ramsey_gives_LPO` | Corollary | ★ бесконечный Рамсей даёт LPO |
+| `infinite_ramsey_from_premises` | Theorem | ★ бесконечный Рамсей из двух названных посылок |
+| `pigeonhole_and_ramsey_across_the_boundary` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`infinite_pigeonhole_is_LPO`** - Посылка YesNoChoice: если на каждый номер есть ответ «да» или «нет», ответы можно записать одной последовательностью. _(LPO, pigeonhole)_
+- **`infinite_ramsey_from_premises`** - Исключённое третье и выбор свидетеля стоят посылками в утверждении; аксиомы проекта файл не использует. _(Ramsey, premises)_
+
+**Uniqueness - score 3 (new-framing).** Обе стороны одной теоремы измерены в одном файле: конечная — счётом, бесконечная — ценой LPO.
+> _Caveat:_ Равносильность известна в конструктивной обратной математике; точная цена Рамсея для пар выше LPO и здесь не установлена.
+
+---
+
+## #2215 - `src/combinatorics/CatalanSeries.v` - score 2 (methods)
+
+**The generating equation of the Catalan numbers and the uniqueness of its solution**
+
+- **Topic.** The series of the Catalan numbers satisfies C = 1 + x C^2 in the ring of formal series, is the only series that does, and (1-2xC)^2 = 1-4x.
+- **Role.** Gives Chapter 17.1 its generating equation; built on Catalan_recurrence and FormalSeriesRing.
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Lqa, Lia, ZArith, List, Setoid, Morphisms, Ring; ToS: SeriesConvergence; ToS: CauchyProduct; ToS: FormalPowerSeries; ToS: algebra.FormalSeriesRing; ToS: Catalan; ToS: Catalan_recurrence
+- **E/R/R.** _Elements:_ числа Каталана; ряд их коэффициентов _Roles:_ производящая функция — процесс коэффициентов _Rules:_ рекуррентность есть уравнение в рядах; коэффициент n+1 определён предыдущими _P4:_ равенство рядов покоэффициентно; вопроса о сходимости нет
+- **Classical counterpart.** Generating function of the Catalan numbers — classical (Segner, Euler).
+- **Tags.** Catalan, generating function, formal series
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `catalan_series` | Definition | ряд чисел Каталана |
+| `catalan_generating_equation` | Theorem | ★ C = 1 + x·C² |
+| `catalan_series_is_the_only_solution` | Theorem | ★ решение одно |
+| `catalan_discriminant` | Theorem | ★ (1−2xC)² = 1−4x |
+
+**Key lemmas (deep):**
+
+- **`catalan_series_is_the_only_solution`** - Полная индукция по номеру коэффициента: произведение читает только предыдущие. _(uniqueness, generating function)_
+
+**Uniqueness - score 2 (methods).** Производящее уравнение и единственность решения — в кольце рядов корпуса, без аксиом.
+> _Caveat:_ Классический факт.
 

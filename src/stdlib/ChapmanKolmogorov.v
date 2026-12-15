@@ -2,7 +2,8 @@
     Elements: ck_sum, chapman_kolmogorov concrete instances
     Roles:    M^{K1+K2} = M^{K1} * M^{K2} gives propagator composition
     Rules:    G_{ij}(K1+K2) = Σ_m G_{im}(K1) * G_{mj}(K2)
-    Status:   Stdlib
+    Status:   Stdlib; instances on 2 x 2 matrices.  The rule for every size and all K1, K2 is
+              stdlib/foundations/MixingGeneral.v (chapman_kolmogorov)
     STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)

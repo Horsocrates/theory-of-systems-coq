@@ -1,0 +1,290 @@
+{
+ "batch": "audit-part-17",
+ "chapter": "17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 12,
+   "theorem": null,
+   "claim": "P4-онтологию почти без зазора. Всё, что здесь доказано, доказано без единой аксиомы; там, где",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 346-а…349-а): превосходная степень снята."
+  },
+  {
+   "line": 61,
+   "theorem": null,
+   "claim": "Тот же принцип работает в накачке автоматов и в китайской теореме об остатках: один конечный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П2. закрыто 15.12.2026 (слово автора 346-а…349-а): сказано, что доказательства свои; совпадение находят ErdosSzekeres.first_collision_j_some, pigeonhole_via_L5."
+  },
+  {
+   "line": 95,
+   "theorem": null,
+   "claim": "в кольце формальных рядов — равенство процессов коэффициентов, без вопроса о сходимости. И это",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П3. закрыто 15.12.2026 (слово автора 346-а…349-а): CatalanSeries.catalan_generating_equation, catalan_series_is_the_only_solution."
+  },
+  {
+   "line": 127,
+   "theorem": null,
+   "claim": "измерена[^9]. Из неё следует бесконечный принцип Дирихле, а он стоит ровно LPO — ответа на",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П4. закрыто 15.12.2026 (слово автора 346-а…349-а): InfinitePigeonholePrice; общий конечный случай — FiniteRamsey.ramsey_search."
+  },
+  {
+   "line": 175,
+   "theorem": "pascal_identity",
+   "file": "src/stdlib/Combinatorics.v",
+   "claim": "[^1]: `fact`, `binomial` и `pascal_identity` (в `stdlib/Combinatorics`): вычислимые функции с доказанными рекуррентными свойствами. Машин",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Combinatorics.v:106): Lemma pascal_identity : forall n k, binomial (S n) (S k) = binomial n k + binomial n (S k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 175,
+   "theorem": null,
+   "claim": "[^1]: `fact`, `binomial` и `pascal_identity` (в `stdlib/Combinatorics`): вычислимые функции с доказанными рекуррентными свойствами. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имена и файл названы."
+  },
+  {
+   "line": 176,
+   "theorem": "row_sum_pow2",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^2]: `row_sum_pow2`: сумма $n$-й строки треугольника Паскаля равна $2^n$; `binomial_sym`: $\\binom{n}{k}=\\binom{n}{n",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:81): Theorem row_sum_pow2 : forall n, row_sum n = 2 ^ n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 176,
+   "theorem": "binomial_sym",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^2]: `row_sum_pow2`: сумма $n$-й строки треугольника Паскаля равна $2^n$; `binomial_sym`: $\\binom{n}{k}=\\binom{n}{n-k}$. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:36): Theorem binomial_sym : forall n k, k <= n -> binomial n k = binomial n (n - k). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 177,
+   "theorem": "finite_pigeonhole_engine",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^3]: `finite_pigeonhole_engine` (в `CombinatoricsExt`): $n+1$ предмет нельзя разложить по $n$ ящикам без повторения",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:120): Theorem finite_pigeonhole_engine : forall (l : list nat) (n : nat), length l > n -> (forall x, In x l -> x < n) -> NoDup l -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 177,
+   "theorem": "first_collision_j_some",
+   "file": "src/combinatorics/ErdosSzekeres.v",
+   "claim": "t`): $n+1$ предмет нельзя разложить по $n$ ящикам без повторения. Само совпадение находят `first_collision_j_some` и `pigeonhole_via_L5` (в `combinatorics/ErdosSzekeres`): первую пару с одинаковым ящи",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ErdosSzekeres.v:143): Theorem first_collision_j_some : forall n m (f : nat -> nat), (forall i, i < n -> f i < m) -> m < n -> exists j, first_collision_j f n = Some j /\\ j < n /\\ exists i, i < j /\\ f i = f j. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 177,
+   "theorem": "pigeonhole_via_L5",
+   "file": "src/combinatorics/ErdosSzekeres.v",
+   "claim": "азложить по $n$ ящикам без повторения. Само совпадение находят `first_collision_j_some` и `pigeonhole_via_L5` (в `combinatorics/ErdosSzekeres`): первую пару с одинаковым ящиком. Накачка автоматов (Час",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ErdosSzekeres.v:182): Theorem pigeonhole_via_L5 : forall (n m : nat) (f : nat -> nat), (forall i, i < n -> f i < m) -> m < n -> exists i j, i < j /\\ j < n /\\ f i = f j. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "catalan_recurrence",
+   "file": "src/Catalan_recurrence.v",
+   "claim": "[^5]: `catalan_recurrence` (в `Catalan_recurrence`): рекуррентность $C_{n+1}=\\sum C_i C_{n-i}$ через биекцию «первог",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Catalan_recurrence.v:1213): Theorem catalan_recurrence : forall n, num_dyck (S n) = catalan_conv n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": "catalan_andre_formula",
+   "file": "src/Andre_reflection.v",
+   "claim": "\\sum C_i C_{n-i}$ через биекцию «первого возврата» на решётчатых путях; отражение Андре — `catalan_andre_formula` (в `Andre_reflection`) — даёт независимую проверку замкнутой формы. Машинно проверено,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Andre_reflection.v:128): Theorem catalan_andre_formula : forall n, num_dyck n = binomial (2 * n) n - binomial (2 * n) (n + 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 179,
+   "theorem": null,
+   "claim": "[^5]: `catalan_recurrence` (в `Catalan_recurrence`): рекуррентность $C_{n+1}=\\sum C_i C_{n-i}$ через биекцию «первого возврата» на решётчатых путях; отражение Андре — `catalan_andre_formula` (в `Andre_reflection`) — даёт независимую проверку замкнутой формы. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имена и файл названы."
+  },
+  {
+   "line": 180,
+   "theorem": "num_motzkin_closed",
+   "file": "src/Motzkin.v",
+   "claim": "[^6]: `num_motzkin_closed` (в `Motzkin`): $M_n=\\sum_k \\binom{n}{2k}C_k$ — извлечением коэффициента, биномиальным пре",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Motzkin.v:510): Theorem num_motzkin_closed : forall n, num_motzkin n = motzkin_closed n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 180,
+   "theorem": null,
+   "claim": "[^6]: `num_motzkin_closed` (в `Motzkin`): $M_n=\\sum_k \\binom{n}{2k}C_k$ — извлечением коэффициента, биномиальным преобразованием и обращением нечётных членов в нуль. Машинно проверено, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имя и файл названы."
+  },
+  {
+   "line": 181,
+   "theorem": "enum_forces_triangle",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "[^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_comput",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:100): Lemma enum_forces_triangle : forallb mono15 (all_vectors 15) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 181,
+   "theorem": "R33_upper",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "b mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник. Чистая Element-операция: разрешимо конечным перебором, 0 аксиом",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:105): Theorem R33_upper : forall c : nat -> nat -> bool, mono15 (edges6 c) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 181,
+   "theorem": "vm_compute",
+   "external": true,
+   "claim": "[^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник. Чистая Element-операция: р",
+   "page_price": "",
+   "verdict": "ok",
+   "assumptions": "не применимо",
+   "note": "Слово языка Rocq (способ вычисления), а не имя теоремы."
+  },
+  {
+   "line": 182,
+   "theorem": "R33_lower",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "[^8]: `R33_lower`: `hasmono5 c5 = false` — явная раскраска $c_5$ пятиугольника без одноцветного треугольника; для ме",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:129): Theorem R33_lower : hasmono5 c5 = false. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 182,
+   "theorem": "ramsey_3_3",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "ного треугольника; для меньшего числа вершин берётся её часть. Вместе с верхней границей: `ramsey_3_3` ($R(3,3)=6$) и `ramsey_decidable`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:133): Theorem ramsey_3_3 : (forall c, mono15 (edges6 c) = true) /\\ (exists c, hasmono5 c = false). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 182,
+   "theorem": "ramsey_decidable",
+   "file": "src/cs/RamseyBoundary.v",
+   "claim": "его числа вершин берётся её часть. Вместе с верхней границей: `ramsey_3_3` ($R(3,3)=6$) и `ramsey_decidable`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:138): Corollary ramsey_decidable : forall c, { mono15 (edges6 c) = true } + { mono15 (edges6 c) = false }. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 183,
+   "theorem": "pigeonhole_and_ramsey_across_the_boundary",
+   "file": "src/combinatorics/InfinitePigeonholePrice.v",
+   "claim": "[^9]: `pigeonhole_and_ramsey_across_the_boundary` (в `combinatorics/InfinitePigeonholePrice`) собирает цены: на кажд",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:261): Theorem pigeonhole_and_ramsey_across_the_boundary : (forall c k, k < times c (leader c k) (2 * k + 1)) /\\ (InfinitePigeonhole -> LPO) /\\ (YesNoChoice -> LPO -> InfinitePigeonhole) /\\ (LPO_omega -> InfinitePigeonhole) /\\ (InfiniteRamsey -> InfinitePigeonhole) /\\ (LEM -> Witness -> InfiniteRamsey). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 183,
+   "theorem": "finite_pigeonhole_two_colours",
+   "file": "src/combinatorics/InfinitePigeonholePrice.v",
+   "claim": "ePigeonholePrice`) собирает цены: на каждой конечной стадии ящик с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дири",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:51): Theorem finite_pigeonhole_two_colours : forall c k, k < times c (leader c k) (2 * k + 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 183,
+   "theorem": "infinite_ramsey_gives_LPO",
+   "file": "src/combinatorics/InfinitePigeonholePrice.v",
+   "claim": "на каждой конечной стадии ящик с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дирихле равносилен LPO при правиле, ко",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:167): Corollary infinite_ramsey_gives_LPO : InfiniteRamsey -> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 183,
+   "theorem": "infinite_pigeonhole_is_LPO",
+   "file": "src/combinatorics/InfinitePigeonholePrice.v",
+   "claim": "к с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дирихле равносилен LPO при правиле, которое записывает ответы «да —",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:111): Theorem infinite_pigeonhole_is_LPO : YesNoChoice -> (InfinitePigeonhole <-> LPO). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 183,
+   "theorem": "infinite_ramsey_from_premises",
+   "file": "src/combinatorics/InfinitePigeonholePrice.v",
+   "claim": "бесконечный Рамсей следует из исключённого третьего вместе с правилом, указывающим номер (`infinite_ramsey_from_premises`). Предпосылки стоят в самих утверждениях. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:256): Theorem infinite_ramsey_from_premises : LEM -> Witness -> InfiniteRamsey. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 184,
+   "theorem": "catalan_generating_equation",
+   "file": "src/combinatorics/CatalanSeries.v",
+   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `combinatoric",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CatalanSeries.v:58): Theorem catalan_generating_equation : fps_eq catalan_series (fps_add fps_one (fps_mul fps_X (fps_mul catalan_series catalan_series))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 184,
+   "theorem": "catalan_series_is_the_only_solution",
+   "file": "src/combinatorics/CatalanSeries.v",
+   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `combinatorics/CatalanSeries`): уравнение в",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CatalanSeries.v:77): Theorem catalan_series_is_the_only_solution : forall F, fps_eq F (fps_add fps_one (fps_mul fps_X (fps_mul F F))) -> fps_eq F catalan_series. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 184,
+   "theorem": "catalan_discriminant",
+   "file": "src/combinatorics/CatalanSeries.v",
+   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `combinatorics/CatalanSeries`): уравнение в кольце формальных рядов, единственность",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CatalanSeries.v:94): Theorem catalan_discriminant : let D := fps_sub fps_one (fps_mul fps_two (fps_mul fps_X catalan_series)) in fps_eq (fps_mul D D) (fps_sub fps_one (fps_mul (fps_mul fps_two fps_two) fps_X)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 185,
+   "theorem": "finite_ramsey",
+   "file": "src/combinatorics/FiniteRamsey.v",
+   "claim": "[^11]: `finite_ramsey` и `ramsey_search` (в `combinatorics/FiniteRamsey`) с вычислимой границей `ramsey_bound` (`rams",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteRamsey.v:169): Theorem finite_ramsey : forall s t (l : list V), NoDup l -> ramsey_bound s t <= length l -> exists h, NoDup h /\\ (forall x, In x h -> In x l) /\\ ((length h = s /\\ one_colour V c true h) \\/ (length h = t /\\ one_colour V c false h)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 185,
+   "theorem": "ramsey_search",
+   "file": "src/combinatorics/FiniteRamsey.v",
+   "claim": "[^11]: `finite_ramsey` и `ramsey_search` (в `combinatorics/FiniteRamsey`) с вычислимой границей `ramsey_bound` (`ramsey_bound 3 3 = 6`;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteRamsey.v:132): Theorem ramsey_search : forall n s t, s + t <= n -> forall l : list V, ramsey_bound s t <= length l -> found s t l. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

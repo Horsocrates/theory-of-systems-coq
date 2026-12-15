@@ -618,7 +618,7 @@
       "information",
       "P4"
     ],
-    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): в шапке сказано, что диагональ — посылка о произвольном критерии; построение Берри / Чейтина — WhileLanguage.no_program_outputs_complex и no_program_decides_complexity."
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): в шапке сказано, что диагональ — посылка о произвольном критерии; построение Берри / Чейтина — WhileLanguage.no_program_outputs_complex и no_program_decides_complexity. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): «четвёртая грань» заменена словом автора 335-а: неразрешимость — одна диагональ, разрешимость — один терминирующий критерий; K как процесс — `DescriptionLength.v`."
   },
   {
     "num": 106,
@@ -1684,7 +1684,8 @@
                  "konig",
                  "P4",
                  "synthesis"
-             ]
+             ],
+    "notes": "15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): цена бесконечной стороны измерена в `InfinitePigeonholePrice.v`."
 },
   {
     "num": 2136,
@@ -2894,5 +2895,96 @@
       "P4"
     ],
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2227,
+    "path": "src/cs/DescriptionLength.v",
+    "cluster": "cs",
+    "classical_counterpart": "Kolmogorov complexity: incompressibility by counting, upper semicomputability — classical.",
+    "title": "The length of the shortest description as a process from above",
+    "topic": "Few strings save c bits under any way of reading descriptions. For the programs of WhileLanguage stage s runs the first programs s steps each and takes the shortest that printed x: every stage is the length of a real description, the stages do not grow, and every description is counted at some stage. 'The shortest is longer than d' is a statement about all stages, and no program decides it.",
+    "role": "Gives Chapter 17.6 the process behind 'K from above'.",
+    "qed": 32,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, Compare_dec, List, Lia, Bool, FinFun",
+      "ToS: cs.WhileLanguage",
+      "From ToS Require foundation.RoleLimitLadder."
+    ],
+    "err": {
+      "elements": "строки; программы языка; стадии перебора",
+      "roles": "длина кратчайшего описания — предел-роль; описание — Element",
+      "rules": "описаний короче n меньше, чем строк длины n; ступень учитывает первые программы",
+      "p4": "каждая ступень вычисляется; правило, называющее последнюю, решало бы сложность"
+    },
+    "lemmas": [
+      {
+        "name": "few_strings_save_c_bits/not_every_string_is_shortened",
+        "kind": "Theorem",
+        "role": "★ счёт: почти все строки почти несжимаемы"
+      },
+      {
+        "name": "some_string_is_not_shortened",
+        "kind": "Theorem",
+        "role": "★ несжимаемая строка находится перебором"
+      },
+      {
+        "name": "stage/stage_is_a_description/stage_does_not_grow/stage_reaches_every_description",
+        "kind": "Fixpoint/Theorem",
+        "role": "★ процесс приближения сверху"
+      },
+      {
+        "name": "complex_iff_every_stage",
+        "kind": "Theorem",
+        "role": "★ сложность — утверждение обо всех ступенях"
+      },
+      {
+        "name": "shortest_description_settles/shortest_description_not_not",
+        "kind": "Theorem",
+        "role": "цена последней ступени — LPO; без посылок — двойное отрицание"
+      },
+      {
+        "name": "a_bound_for_settling_decides",
+        "kind": "Theorem",
+        "role": "★ правило последней ступени решало бы сложность"
+      },
+      {
+        "name": "description_length_is_a_role_limit",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "a_bound_for_settling_decides",
+        "analysis": "Сравнение с мерой информации: у lg погрешность ступени известна наперёд, здесь правило погрешности решает неразрешимое.",
+        "tags": [
+          "modulus",
+          "undecidability"
+        ]
+      },
+      {
+        "name": "description_length_is_a_role_limit",
+        "analysis": "Три свойства процесса и WhileLanguage.no_program_decides_complexity.",
+        "tags": [
+          "role-limit",
+          "Kolmogorov"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Две меры информации различены по процессу: погрешность энтропии известна, погрешность длины описания назвать нельзя.",
+      "caveat": "Факты классические; независимость от языка не заявлена."
+    },
+    "tags": [
+      "Kolmogorov",
+      "description length",
+      "undecidability",
+      "role-limit"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
   }
 ]

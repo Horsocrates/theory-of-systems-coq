@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**703 files / 8184 Qed.** Score distribution: s5=1 / s4=28 / s3=102 / s2=250 / s1=299 / s0=23
+**709 files / 8313 Qed.** Score distribution: s5=1 / s4=28 / s3=104 / s2=253 / s1=300 / s0=23
 
 ---
 
@@ -1418,7 +1418,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные 2x2 пропагаторы green M i j K для golden и full_mat2 над Q; сумма ck_sum по среднему индексу m; конкретные K1+K2 in {2..6} (L1+P4). _Roles:_ G(K)_{ij} = роль «пропагатор из i в j за K шагов»; ck_sum = роль «композиция через промежуточное состояние m»; правило C-K = роль «полугруппа степеней матрицы». _Rules:_ G(K1+K2) = sum_m G(K1)_{im} G(K2)_{mj} (проверено поэкземплярно); формула сложения Фибоначчи F(m+n)=F(m)F(n+1)+F(m-1)F(n); коммутативность ck(K1,K2)=ck(K2,K1). _P4:_ конечно-актуально: уравнение C-K проверено ЛИШЬ на конечном наборе экземпляров (golden/full, K1+K2<=6) через vm_compute. Общий закон полугруппы M^{K1+K2}=M^{K1}M^{K2} НЕ сформулирован и НЕ доказан — Element-сторона исчерпывается конкретными счётами; 'процесс' — единственная ToS-глосса.
 - **Classical counterpart.** The Chapman-Kolmogorov equation for Markov chains / transfer operators: the K-step propagator satisfies G(K1+K2)_{ij} = sum_m G(K1)_{im} G(K2)_{mj}, i.e. the matrix-power semigroup M^{K1+K2} = M^{K1} M^{K2}; for the golden (Fibonacci) transfer matrix this specializes to the Fibonacci addition formula F(m+n)=F(m)F(n+1)+F(m-1)F(n). NEW here is nothing mathematical: the file VERIFIES the equation only on finitely many concrete instances (golden and full-shift 2x2 matrices, specific small K1,K2 with K1+K2<=6) by vm_compute; the general semigroup law is not stated or proved, and the 'process' framing is the only ToS gloss.
 - **Tags.** chapman-kolmogorov, green-function, propagator, fibonacci, transfer-matrix, methods
-- **Notes.** STATUS header '15 Qed, 0 Admitted, 0 new axioms' matches actual (15 Qed, 0 Admitted, 0 own axioms). No Qed drift. Scope honesty: only finite concrete instances are verified (no general semigroup theorem); the Fibonacci-addition tie is a genuine but classical identity surfaced via the golden propagator.
+- **Notes.** STATUS header '15 Qed, 0 Admitted, 0 new axioms' matches actual (15 Qed, 0 Admitted, 0 own axioms). No Qed drift. Scope honesty: only finite concrete instances are verified (no general semigroup theorem); the Fibonacci-addition tie is a genuine but classical identity surfaced via the golden propagator. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): общий случай — `MixingGeneral.chapman_kolmogorov`.
 
 **Lemmas (16):**
 
@@ -3185,7 +3185,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ code-tree (CTLeaf sym / CTNode l r); глубины листьев leaf_depths; веса two_pow_neg d = 2^{-d}; конкретные деревья tree_2, tree_4_optimal. _Roles:_ дерево = префиксный кодировщик (лист ↦ символ); глубина листа = длина кода; kraft_sum = роль-бюджет суммы весов; avg_length = средняя длина. _Rules:_ Крафт: Σ 2^{-depth(leaf)} ≤ 1 (здесь = 1 для полных деревьев); префиксность гарантирована структурой дерева; точная Q-арифметика, без округления. _P4:_ конечные деревья = Element (vm_compute терминирует, Σ=1 проверяется точно); неравенство Шеннона avg ≥ H(p) и оптимальность Хаффмана НЕ доказаны — лишь конкретные числа; общий бесконечный алфавит был бы role-limit, но здесь его нет.
 - **Classical counterpart.** Kraft–McMillan inequality (Σ2^{-l_i}≤1 ⟺ existence of a prefix-free code) and Huffman optimality / Shannon's source-coding bounds H(p)≤avg<H(p)+1. Here only finite concrete instances are machine-checked over Q; the general Kraft theorem, the entropy lower bound, and Huffman's optimality are NOT formalized (entropy match is a comment).
 - **Tags.** information-theory, huffman, kraft, prefix-code, exact-Q, exposition
-- **Notes.** Header STATUS says 10 Qed; actual Qed. count = 10 (match). 0 own Axiom/Parameter.
+- **Notes.** Header STATUS says 10 Qed; actual Qed. count = 10 (match). 0 own Axiom/Parameter. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): общая нижняя граница — `CodeTreeLimit.v`; верхняя не формализована.
 
 **Lemmas (18):**
 
@@ -7364,6 +7364,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные вероятности a (3/4, 9/10, 2/3, 7/10, 7/12); смешивающий оператор apply_T t a = (1-t)a + t(1-a); бинарная энтропия S2 на ln_pade. _Roles:_ apply_T = правило перемешивания к равновесию (L5-движение к 1/2); S2 = монотон-функционал (Роль-мера беспорядка); 1/2 = точка-аттрактор (максимум). _Rules:_ для a>1/2 один шаг apply_T увеличивает S2; итерация увеличивает дальше (транзитивно); S2(1/2) строго максимальна; всё проверяется vm_compute на конкретных дробях. _P4:_ 'второй закон' здесь — НЕ универсальная теорема, а конечный набор vm_compute-проверок на отдельных рациональных точках (Element-инстансы); общий ∀a>1/2-факт не доказан — типичная финитная актуализация вместо предельного утверждения.
 - **Classical counterpart.** The Second Law of Thermodynamics for a doubly-stochastic (bistochastic) map: such maps majorize toward the uniform distribution, hence Shannon/Gibbs entropy is non-decreasing (a standard majorization-Schur-concavity result). DIFFERS here: (1) entropy S2 uses ln_pade, a rational Pade approximation of ln, not the true logarithm; (2) only finitely many concrete rationals are checked by vm_compute, not the general theorem for all a; (3) the '<=' results are strict rational inequalities weakened to <=.
 - **Tags.** thermodynamics, second-law, entropy, doubly-stochastic, majorization, pade-approx, instance, honesty-flag
+- **Notes.** 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): всякое начало и любое число состояний — `MixingGeneral.entropy_along_the_run`.
 
 **Lemmas (12):**
 
@@ -10750,6 +10751,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные рациональные константы по размеру блока B: число бит позиции (4,3,2,1), неопределённость блока (98/100, 50/100), стоимость-на-бит — все вшиты вручную для K=16. _Roles:_ B (размер блока) = роль-шкала огрубления; cost_per_bit = роль «цена различения одного бита»; первый бит = самый дорогой по роли. _Rules:_ cost_per_bit B = block_uncertainty_16 B / position_bits_16 B; порядки переформулированы без деления как перекрёстные произведения (uncertainty(8)·bits(2) > uncertainty(2)·bits(8)), чтобы угодить lra. _P4:_ огрубление = конечная лестница из ЧЕТЫРЁХ Element-ступеней (B∈{1,2,4,8}); вне этих четырёх таблицы дают 0 (match _ => 0). Не процесс к пределу, а конечный перечень предвычисленных значений — чистая P4-Element-сторона.
 - **Classical counterpart.** Mirrors the qualitative information-theoretic intuition of the Heisenberg/entropic position-momentum tradeoff (finer position resolution costs more) and the diminishing-returns 'first bit is dearest' picture. NEW here is NOTHING mathematical — there is no general theorem; the file fixes four hand-chosen rational constants for a K=16 chain and verifies their ratios by field/lra. The classical uncertainty principle, entropic uncertainty relations, and rate-distortion theory are neither stated nor derived.
 - **Tags.** heisenberg, information, coarse-graining, block-measurement, rational-arithmetic, exposition, K16, Element
+- **Notes.** 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): неопределённости блоков — таблица чисел; на полном разрешении цена бита 49/200; общая теорема — `BitsUncertainty.v`.
 
 **Lemmas (12):**
 
@@ -29034,7 +29036,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конечное вероятностное пространство (список (значение,вес), рациональные веса); частичные суммы по событию — актуальны (P4). _Roles:_ хвост P(X>=a) = роль-событие; среднее (expect/mean) = роль-центр, дисперсия (expect sqdev) = роль-разброс; сходимость п.н. = role-limit. _Rules:_ Марков (a*Sigma_событие <= E[X]) и Чебышёв (Марков на (X-mu)^2) — разрешимые конечные Q-неравенства; ЗБЧ-граница sigma^2/(n*eps^2) = процесс (каждое n — конкретное Q). _P4:_ конечное пространство + Чебышёв = Element (замкнутое Q-неравенство, 0 акс); бесконечное произведение / сходимость п.н. = role-limit (завершённая тотальность бесконечных испытаний, sigma-алгебра на Pi-N = выбор/classic), лишь цитируется. Та же граница finite=Element / infinite=role-limit.
 - **Classical counterpart.** Markov's inequality and Chebyshev's inequality (Chebyshev = Markov on the squared deviation) and the weak law of large numbers (Bernoulli/Khinchin) are textbook probability theory; NEW here is only the 0-axiom finite-Q formalization (events as Qle_bool tails over list (Q*Q)) plus the explicit finite-concentration = Element / infinite-product a.s.-convergence = role-limit boundary framing — the inequalities themselves are not new mathematics.
 - **Tags.** probability, markov, chebyshev, concentration, weak-LLN, finite-Q, boundary, role-limit, P4, methods
-- **Notes.** DRIFT: none for Qed (header says 7, actual 7). Markov & Chebyshev framed as 'new theorem' in header — flagged as over-branding (both are textbook). Infinite product / a.s. convergence only cited, not formalized.
+- **Notes.** DRIFT: none for Qed (header says 7, actual 7). Markov & Chebyshev framed as 'new theorem' in header — flagged as over-branding (both are textbook). Infinite product / a.s. convergence only cited, not formalized. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): слабый закон больших чисел доказан в `IndependentTrials.v`; предел-роль — завершённая последовательность испытаний.
 
 **Lemmas (15):**
 
@@ -30260,4 +30262,200 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 0 (infrastructure).** Числа пробы, посчитанные ядром; общих утверждений нет.
 > _Caveat:_ То, что выбранный параметр кода Райса наименьший по длине среди 0..24, проверено сценарием, а не ядром. Остальная таблица «запись против предела» (29 файлов) посчитана сценарием tools/tosz/limit.cjs — кодом без доказательства; его числа на этих рядах совпали с числами ядра и с независимым расчётом аудитора. Данные ирисов: UCI Machine Learning Repository, Iris, CC BY 4.0. Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context.
+
+---
+
+## #2212 - `src/stdlib/FiniteSums.v` - score 1 (exposition)
+
+**Finite sums over a list of rationals**
+
+- **Topic.** The sum of a rational function over a list, with extensionality, scaling, addition, monotonicity, exchange of two sums and selection by a boolean test.
+- **Role.** Shared tool of the modules of Part XVII: probability, graphs, mixing, entropy.
+- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List, Setoid, Morphisms
+- **E/R/R.** _Elements:_ конечный список; рациональные слагаемые _Roles:_ сумма по списку _Rules:_ линейность, монотонность, перестановка сумм _P4:_ список конечен, сумма вычисляется
+- **Classical counterpart.** Finite sums — elementary.
+- **Tags.** finite sum, tools
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `lsum` | Fixpoint | ★ сумма функции по списку |
+| `lsum_ext` | Lemma | равные слагаемые дают равные суммы |
+| `lsum_scale` | Lemma | постоянный множитель выносится |
+| `lsum_le` | Lemma | монотонность |
+
+**Key lemmas (deep):**
+
+- **`lsum`** - Одна функция суммирования вместо местных копий: ею пользуются семь файлов Части. _(finite sum)_
+
+**Uniqueness - score 1 (exposition).** 
+> _Caveat:_ Вспомогательный файл.
+
+---
+
+## #2216 - `src/stdlib/graph/GraphReachability.v` - score 2 (methods)
+
+**The bounded search of Graph.v answers correctly; on infinite paths the question is LPO**
+
+- **Topic.** is_reachable and is_acyclic_bool answer yes exactly when there is a path and no cycle: a path without repetitions is not longer than the list of vertices. For infinite paths 'does it arrive' for every path is equivalent to LPO.
+- **Role.** Completes Graph.v for Chapter 17.2.
+- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool; ToS: foundation.RoleLimitLadder; ToS: stdlib.Graph
+- **E/R/R.** _Elements:_ списки вершин и рёбер _Roles:_ путь; достижимость; цикл _Rules:_ из пути убираются повторения _P4:_ топливо конечно и ничего не теряет; на бесконечном пути ответ стоит LPO
+- **Classical counterpart.** Correctness of depth-first search on finite graphs — classical.
+- **Tags.** graph, reachability, LPO, Element
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `walk/path` | Inductive/Definition | путь данной длины и путь |
+| `path_without_repetition` | Lemma | ★ путь укорачивается до пути без повторений |
+| `is_reachable_correct` | Theorem | ★ ответ поиска верен в обе стороны |
+| `is_acyclic_correct` | Theorem | ★ то же для циклов |
+| `reachability_on_infinite_paths_is_LPO` | Theorem | ★ бесконечный путь: вопрос равносилен LPO |
+
+**Key lemmas (deep):**
+
+- **`is_reachable_correct`** - Для правильно записанного графа; топливо равно числу вершин. _(DFS, correctness)_
+- **`reachability_on_infinite_paths_is_LPO`** - Простейший бесконечный граф — один путь; утверждается равносильность, сам LPO не принимается. _(LPO, price)_
+
+**Uniqueness - score 2 (methods).** Верность поиска и цена того же вопроса на бесконечном пути — в одном файле, без аксиом.
+> _Caveat:_ Классические факты.
+
+---
+
+## #2217 - `src/stdlib/graph/GraphLaplacianGeneral.v` - score 2 (methods)
+
+**The Laplacian of every finite graph and connectedness**
+
+- **Topic.** For every well-formed finite graph the Laplacian is the degree minus the adjacency, symmetric, with zero row sums; its quadratic form is the sum of the squares of the differences along the edges, so rational eigenvalues are not negative, and the graph is connected exactly when only constants give zero.
+- **Role.** General form of GraphLaplacian.v (one path of three vertices) for Chapter 17.2.
+- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: stdlib.Graph; ToS: stdlib.FiniteSums; ToS: stdlib.graph.GraphReachability
+- **E/R/R.** _Elements:_ списки вершин и рёбер; рациональные функции на вершинах _Roles:_ лапласиан — граф как оператор; энергия функции _Rules:_ энергия есть сумма квадратов разностей по рёбрам _P4:_ матрица конечна, счёт точен; связность решается поиском
+- **Classical counterpart.** Spectral graph theory: positive semidefiniteness and the kernel of the Laplacian — classical.
+- **Tags.** graph, Laplacian, connectedness
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `laplacian` | Definition | лапласиан списка рёбер |
+| `laplacian_is_degree_minus_adjacency/laplacian_symmetric/laplacian_row_sum_zero` | Theorem | строение матрицы |
+| `laplacian_energy` | Theorem | ★ энергия — сумма квадратов разностей |
+| `eigenvalues_are_nonnegative` | Theorem | ★ рациональные собственные значения неотрицательны |
+| `zero_energy_is_constant_on_parts` | Theorem | нуль — у функций, постоянных на связных частях |
+| `connected_iff_only_constants` | Theorem | ★ связность узнаётся по нулю |
+
+**Key lemmas (deep):**
+
+- **`connected_iff_only_constants`** - Связность двух вершин решается поиском GraphReachability, поэтому в обратную сторону строится явная функция-отметка. _(connectedness, kernel)_
+
+**Uniqueness - score 2 (methods).** Связность по нулю лапласиана доказана без матричной алгебры и без аксиом.
+> _Caveat:_ Классический факт; второе собственное значение и щель не рассмотрены.
+
+---
+
+## #2218 - `src/stdlib/FiniteProbabilityModel.v` - score 2 (methods)
+
+**The rules of probability derived from finite weights**
+
+- **Topic.** A list of outcomes with non-negative rational weights of sum one. The rules of probability are theorems about it: monotony, addition, complement, total probability, Bayes; the conjunction is strictly less probable exactly when some weighted outcome lies in one event and not in the other; conditioning gives a model again.
+- **Role.** Derives for Chapter 17.3 what Probability.v takes as the premises of a section.
+- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: stdlib.FiniteSums; ToS: Probability; From ToS Require stdlib.ConditionalProbability.; From ToS Require stdlib.ChebyshevLLN.
+- **E/R/R.** _Elements:_ список исходов; рациональные веса _Roles:_ событие — разрешимый предикат; вероятность — вес события _Rules:_ веса неотрицательны, их сумма — единица _P4:_ исходов конечное число, всякая вероятность вычисляется
+- **Classical counterpart.** Finite probability spaces — classical.
+- **Tags.** probability, finite model, Bayes
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `prob` | Definition | вероятность события |
+| `conjunction_rule/inclusion_exclusion/complement_in_the_model/total_probability_in_the_model` | Theorem | ★ правила вероятности — следствия двух условий |
+| `conjunction_is_strict_iff` | Theorem | ★ когда неравенство строгое |
+| `bayes_in_the_model/base_rate_in_the_model` | Theorem | ★ Байес и базовая ставка |
+| `conditioning_is_a_model` | Theorem | ★ условное распределение — снова модель |
+| `uniform_model` | Theorem | равновероятные исходы |
+
+**Key lemmas (deep):**
+
+- **`conjunction_is_strict_iff`** - Точное условие строгости в «задаче про Линду»: исход с ненулевым весом, который входит в A и не входит в B. _(conjunction fallacy)_
+
+**Uniqueness - score 2 (methods).** Правила вероятности выведены из весов, а не приняты; без меры и без аксиом.
+> _Caveat:_ Классические факты.
+
+---
+
+## #2219 - `src/stdlib/IndependentTrials.v` - score 3 (new-framing)
+
+**Independent trials and the weak law of large numbers with a computed stage**
+
+- **Topic.** A row of n equal trials is a finite list of series with the product of the weights. Independence is proved, the past does not change the next outcome, the variance of the sum is n times the variance, and the weak law holds from a number of trials computed from eps and delta.
+- **Role.** Turns the boundary note of ChebyshevLLN.v into a theorem for Chapter 17.3.
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: stdlib.FiniteSums; ToS: stdlib.FiniteProbabilityModel; ToS: stdlib.ChebyshevLLN
+- **E/R/R.** _Elements:_ исходы одного испытания; конечный список рядов длины n _Roles:_ независимость; среднее ряда; отклонение _Rules:_ вес ряда — произведение весов; дисперсия суммы — сумма дисперсий _P4:_ для каждого n список конечен; завершённая бесконечная последовательность испытаний — предел-роль
+- **Classical counterpart.** Weak law of large numbers (Chebyshev) — classical.
+- **Tags.** law of large numbers, independence, P4
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. Теоремы раздела берут данными список исходов и веса.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `trials/weight/prob_n` | Fixpoint/Definition | ряды, их веса, вероятность |
+| `trials_are_independent/past_does_not_matter` | Theorem | ★ независимость доказана; прошлое не меняет следующего исхода |
+| `sum_variance` | Theorem | ★ дисперсия суммы равна nσ² |
+| `enough` | Definition | ступень, вычисленная по ε и δ |
+| `weak_law_of_large_numbers` | Theorem | ★ слабый закон больших чисел |
+
+**Key lemmas (deep):**
+
+- **`weak_law_of_large_numbers`** - При n ≥ enough ε δ вероятность отклонения не больше δ. Бесконечное произведение пространств не нужно. _(law of large numbers, modulus)_
+
+**Uniqueness - score 3 (new-framing).** Закон больших чисел как процесс: всякая ступень — Element, граница проходит по завершённой последовательности испытаний.
+> _Caveat:_ Теорема классическая; усиленный закон не выводится.
+
+---
+
+## #2220 - `src/stdlib/foundations/MixingGeneral.v` - score 3 (new-framing)
+
+**Mixing on any number of states: majorization and the growth of entropy from every start**
+
+- **Topic.** For a doubly stochastic step on N states the sum of every convex function does not grow, the start majorizes the result, every distribution majorizes the uniform one, and the Pade entropy does not fall from any start and at any stage. For a stochastic matrix, purity not growing from the uniform start already forces double stochasticity. The equilibrium of a two-state chain is rational and is approached geometrically.
+- **Role.** General form of SecondLaw.v, MajorizationSchur.v and ChapmanKolmogorov.v for Chapter 17.4.
+- **Counts.** Qed 31 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; From ToS Require foundation.L1_DoublyStochastic.; From ToS Require stdlib.foundations.MajorizationSchur.
+- **E/R/R.** _Elements:_ рациональные распределения на N состояниях; матрицы шага _Roles:_ перемешивающий шаг; порядок мажоризации; мера перемешанности _Rules:_ строки и столбцы суммируются в единицу; выпуклость _P4:_ каждая ступень конечна; весь ход к равновесию — предел-роль
+- **Classical counterpart.** Hardy-Littlewood-Polya majorization, Schur-concavity, Chapman-Kolmogorov — classical.
+- **Tags.** majorization, entropy, Markov chain, second law
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `chapman_kolmogorov` | Theorem | ★ T^(m+n) = T^m·T^n для любого размера |
+| `mixing_lowers_convex_sums` | Theorem | ★ сумма выпуклой функции не растёт |
+| `start_majorizes_the_step/uniform_is_majorized_by_all` | Theorem | ★ порядок мажоризации |
+| `pade_entropy_does_not_fall/entropy_along_the_run` | Theorem | ★ рост меры от любого начала и на каждой ступени |
+| `growth_from_the_uniform_iff` | Theorem | ★ условие на шаг нельзя снять |
+| `two_state_equilibrium/two_state_distance/two_state_approach` | Theorem | равновесие рационально; приближение — процесс |
+
+**Key lemmas (deep):**
+
+- **`mixing_lowers_convex_sums`** - Одно рассуждение для всех выпуклых функций; сумма квадратов, превышение над порогом и мера S₂ — три применения. _(convexity, Schur)_
+- **`growth_from_the_uniform_iff`** - Если сумма квадратов не растёт от равномерного начала, шаг дважды-стохастический. _(necessity)_
+
+**Uniqueness - score 3 (new-framing).** Рост меры перемешанности получен из структуры шага для любого начала и любого числа состояний; постулат об особом начале в модели не нужен.
+> _Caveat:_ Теоремы классические; S₂ — мера с дробью Падэ вместо логарифма; рост энтропии Шеннона при перемешивании не выписан.
 
