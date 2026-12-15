@@ -212,7 +212,7 @@
                 "rules":  "δ≠0 на каждом шаге ⟹ деление законно (нет 0/0); diffquot = производная + остаток·δ (точное тождество); st отбрасывает остаток (δ→0) ⟹ f' точна; f' полинома = Element.",
                 "p4":  "★ всё конечно-глубинно (Element); δ→0 = Архимед (процесс, не завершённая малость); предел 2x рационален ⟹ дифференцирование полинома НЕ выходит за границу финитизации (контраст с √2-процессами → role-limit). Призрак Беркли = δₙ: ненулев на шаге (делим), исчезает лишь в тени. ЧЕСТНО: для куба тождество доказано, st-шаг (тень 3xδ+δ²) опущен; x²/x/const доказаны полностью."
             },
-    "qed":  6,
+    "qed":  15,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -364,7 +364,7 @@
                  "finitization-boundary",
                  "P4"
              ],
-    "notes":  "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean."
+    "notes":  "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».]"
 },
 {
     "num":  1897,

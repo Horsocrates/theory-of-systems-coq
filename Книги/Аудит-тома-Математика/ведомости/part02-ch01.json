@@ -85,7 +85,7 @@
    "claim": "Когда из пропозиции $P$ строится различие, его положительная сторона есть сама $P$, а отрицательная сторона есть $\\neg P$:",
    "page_price": "",
    "verdict": "ok",
-   "note": "positive_is_given : forall P, positive (distinction_of P) = P (AsymmetricDistinction.v:51) — рефлексивность по определению distinction_of; Closed under the global context (само distinction_of стоит на Classical_Prop.classic). Блок совпадает."
+   "note": "positive_is_given : forall P, positive (distinction_of P) = P (AsymmetricDistinction.v:51) — рефлексивность по определению distinction_of; Closed under the global context (само distinction_of стоит на Classical_Prop.classic). Блок совпадает. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive)."
   },
   {
    "line": 230,
@@ -94,7 +94,7 @@
    "claim": "Положительная сторона *дана*: она есть $P$, и определение к ней *прямое*. Отрицательная сторона *определена через* положительную: она есть $\\neg P$ — результат логической операции, применённой к $P$.",
    "page_price": "",
    "verdict": "ok",
-   "note": "negative_depends_on_positive : forall P, negative (distinction_of P) = (~P) (AsymmetricDistinction.v:47), рефлексивность; Closed. Утверждение о каноническом построении distinction_of; для произвольной записи стороны определяют друг друга взаимно: sides_codetermined (DistinctionCoDefinition.v:85, Closed)."
+   "note": "negative_depends_on_positive : forall P, negative (distinction_of P) = (~P) (AsymmetricDistinction.v:47), рефлексивность; Closed. Утверждение о каноническом построении distinction_of; для произвольной записи стороны определяют друг друга взаимно: sides_codetermined (DistinctionCoDefinition.v:85, Closed). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive)."
   },
   {
    "line": 249,
@@ -201,7 +201,7 @@
    "claim": "и доказано, что перестановка даёт *другое* различие, не то же самое:",
    "page_price": "",
    "verdict": "ok",
-   "note": "Theorem distinction_asymmetric : forall P : Prop, positive (distinction_of P) <> positive (swap_distinction (distinction_of P)) (AsymmetricDistinction.v:92) — о положительной стороне канонического различения, то есть P <> ~P. Для всякого D то же есть в формализации: sides_distinct : forall D, positive D <> negative D (DistinctionCoDefinition.v:125, Closed); swap_distinction D <> D проверено (Check.v, Closed)."
+   "note": "Theorem distinction_asymmetric : forall P : Prop, positive (distinction_of P) <> positive (swap_distinction (distinction_of P)) (AsymmetricDistinction.v:92) — о положительной стороне канонического различения, то есть P <> ~P. Для всякого D то же есть в формализации: sides_distinct : forall D, positive D <> negative D (DistinctionCoDefinition.v:125, Closed); swap_distinction D <> D проверено (Check.v, Closed). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive)."
   },
   {
    "line": 349,
@@ -210,7 +210,7 @@
    "claim": "Proof. (* ... *) Qed.",
    "page_price": "uses classic",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): пометка «uses classic» снята. Доказательство заменено при той же формулировке (13.11); Print Assumptions distinction_asymmetric — Closed under the global context."
+   "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): пометка «uses classic» снята. Доказательство заменено при той же формулировке (13.11); Print Assumptions distinction_asymmetric — Closed under the global context. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive)."
   },
   {
    "line": 352,
@@ -219,7 +219,7 @@
    "claim": "Перестановка сторон есть переход к различию $\\neg P$ вместо $P$ — к *другому* акту.",
    "page_price": "",
    "verdict": "ok",
-   "note": "swap_changes_positive : forall P, positive (swap_distinction (distinction_of P)) = (~P) (AsymmetricDistinction.v:77, Closed). Положительные стороны переставленного различения и distinction_of (~P) совпадают; отрицательные — P и ~~P — равносильны ценой classic, равенства пропозиций нет (Check.v, swap_vs_distinction_of_neg)."
+   "note": "swap_changes_positive : forall P, positive (swap_distinction (distinction_of P)) = (~P) (AsymmetricDistinction.v:77, Closed). Положительные стороны переставленного различения и distinction_of (~P) совпадают; отрицательные — P и ~~P — равносильны ценой classic, равенства пропозиций нет (Check.v, swap_vs_distinction_of_neg). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive)."
   },
   {
    "line": 367,
@@ -877,7 +877,7 @@
    "claim": "Утверждение `distinction_asymmetric` — «$P$ и $\\neg P$ не совпадают» — доказано без допущений",
    "page_price": "без допущений",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): сноска 4. Было: цена classic названа «формальным следом закона». Теперь утверждение доказано без аксиомы; Closed under the global context."
+   "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): сноска 4. Было: цена classic названа «формальным следом закона». Теперь утверждение доказано без аксиомы; Closed under the global context. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive)."
   },
   {
    "line": 1954,

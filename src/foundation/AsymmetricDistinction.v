@@ -288,4 +288,10 @@ Qed.
     PRICE (by Print Assumptions).  The compiler names the axiom classic
     under asymmetric_distinction_summary only (through distinction_of);
     every other statement of the file is closed under the global
-    context. *)
+    context.  Print Assumptions walks the proof, not the statement: five
+    closed theorems (negative_depends_on_positive, positive_is_given,
+    swap_changes_positive, distinction_asymmetric,
+    direction_reversed_by_swap) name distinction_of in their statements,
+    and distinction_of itself is built with classic (its field
+    exhaustive).  swap_changes_positive_of_any states the asymmetry for
+    an arbitrary Distinction and does not name it. *)

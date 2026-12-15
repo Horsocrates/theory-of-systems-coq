@@ -243,4 +243,6 @@ Qed.
        QuantizationSynthesis.spacing_underdetermined_by_discreteness.
     PRICE: all_four_necessary, without_exhaustive_gap and indivisible_distinction_summary rest
        on classic (through distinction_of); the other 19 statements are closed under the global
-       context. *)
+       context.  One of them, positive_determines_negative, names distinction_of in its
+       statement: the proof is closed, the canonical distinction it speaks of is built with
+       classic. *)

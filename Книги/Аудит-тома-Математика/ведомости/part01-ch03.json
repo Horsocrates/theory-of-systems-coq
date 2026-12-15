@@ -160,7 +160,7 @@
    "claim": "Здесь утверждается: положительная сторона канонического различения, построенного из $P$, есть сама $P$.",
    "page_price": "",
    "verdict": "ok",
-   "note": "`forall P : Prop, positive (distinction_of P) = P` (:37), `reflexivity`: проекция от конструктора вычисляется (`distinction_of` закрыто `Defined`). Print Assumptions: Closed under the global context; сама `distinction_of` построена на `classic`."
+   "note": "`forall P : Prop, positive (distinction_of P) = P` (:37), `reflexivity`: проекция от конструктора вычисляется (`distinction_of` закрыто `Defined`). Print Assumptions: Closed under the global context; сама `distinction_of` построена на `classic`. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive)."
   },
   {
    "line": 221,

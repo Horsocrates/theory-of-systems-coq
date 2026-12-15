@@ -16049,7 +16049,7 @@
   "claim": "Основание этого отрицания даётся самим фактом положительной стороны вместе с исключительностью — полем `exclusive`. Глава 3 выведет $L4$ именно в этом виде, как теорему о записи.",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 102,
+  "file_line": 104,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -16059,7 +16059,7 @@
   "checked": "2026-11-13",
   "note": "`Law_of_SufficientReason : forall D, positive D -> ~ negative D` (LawsFromDistinction.v:79) — повторяет `L4_self_grounding`. Closed. Статус «теорема о записи» честный: источник (поле `exclusive`) назван.",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -19186,7 +19186,7 @@
   "claim": "Совокупность теорем файла `LawsFromDistinction.v`, разобранная в Главе 3, показала: одна структура — запись `Distinction` вместе с типом `Level` — уже несёт в себе все пять законов логики $L1, L2, L3, L4, L5$ как свои структурные свойства.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -19196,7 +19196,7 @@
   "checked": "2026-11-13",
   "note": "five_laws_from_distinction (LawsFromDistinction.v:139): для всякой D — L1 (сторона равна себе, reflexivity), L2 и L3 (поля exclusive и exhaustive записи), L4 (positive D -> ~ negative D, из exclusive), L5 (forall l, ~ (l << l); от D не зависит). Closed under the global context. Слова «несёт в себе как структурные свойства» этому соответствуют: L2 и L3 даны полями записи. Для произвольной пропозиции запись строится на аксиоме classic (distinction_of, Distinction.v:75).",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -19219,7 +19219,7 @@
    41
   ],
   "auto": true,
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -19245,7 +19245,7 @@
   "claim": "Звенья $\\text{Distinction} \\to L1$–$L5$ и $L1$–$L5 \\to P1$–$P4$ записаны теоремами Rocq (файлы `LawsFromDistinction.v` и `PrinciplesFromLaws.v`), и записаны по-разному.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -19255,7 +19255,7 @@
   "checked": "2026-11-13",
   "note": "Первое звено: теорема вида «для всякой D : Distinction — пять законов» есть (LawsFromDistinction.v:139), Closed under the global context. Заключение она получает из полей записи (L2, L3), из reflexivity (L1) и из порядка на Level (L5). О втором звене — следующая запись.",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -19346,7 +19346,7 @@
   "claim": "Законы $L1$–$L5$, прослеженные в Главе 3 в записи `Distinction`, суть условия определённости в их самом общем виде.",
   "theorem": "Law_of_ExcludedMiddle",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 84,
+  "file_line": 86,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_ExcludedMiddle : forall (A : Prop), A \\/ ~A.",
@@ -19356,7 +19356,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 5, слово автора): было «выведенные в Главе 3». L3 для произвольной пропозиции — аксиома classic.",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -21025,7 +21025,7 @@
   "claim": "Каждый конкретный уровень имеет конечную глубину относительно основания: глубина задана функцией `level_depth` со значениями в натуральных числах. Теорема `L5_no_infinite_descent` из Главы 3 фиксирует большее — при спуске по $\\ll$ глубина строго убывает.",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 155,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -21039,7 +21039,7 @@
    1193,
    2046
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -21141,7 +21141,7 @@
   "claim": "глубина уровня строго убывает при спуске, так что спуск от любого уровня конечен; потому иерархия имеет *нижнюю границу* — базовый уровень $L_1$.",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 155,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -21155,7 +21155,7 @@
    1193,
    2046
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -21284,7 +21284,7 @@
   "claim": "Их запись в Rocq (Глава 3: $L2$ в общем виде — теорема без допущений; $L3$ для произвольной пропозиции — аксиома `classic`; в записи `Distinction` $L2$ и $L3$ даны полями `exclusive` и `exhaustive`) — методологическое прослеживание, не онтологическое основание.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -21294,7 +21294,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «Их вывод в Rocq как теорем (Глава 3)».",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -21789,7 +21789,7 @@
   "claim": "формальный разбор законов на этой записи — в Главе 3.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -21799,7 +21799,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «формальный вывод законов из этой записи».",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -21913,7 +21913,7 @@
   "claim": "*Универсальный слой* — законы $L1$–$L5$. В `Distinction` они записаны теоремами Главы 3; для $L2$ и $L3$ эти теоремы читают поля `exclusive` и `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 88,
+  "file_line": 90,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -21923,7 +21923,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 6, слово автора): было «как теоремы, выведенные в Главе 3». L3_from_distinction читает поле exhaustive; Closed under the global context.",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -22485,7 +22485,7 @@
   "claim": "Правило конструктивного доказательства `exclusive`: для произвольной $P$ доказательство $\\neg(P \\wedge \\neg P)$ строится конструктивно (это — $L2$ для $P$, не требующее аксиом).",
   "theorem": "L2_canonical",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 76,
+  "file_line": 78,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_canonical : forall P : Prop, ~ (P /\\ ~P).",
@@ -22495,7 +22495,7 @@
   "checked": "2026-11-13",
   "note": "В `distinction_of` поле заполнено термом `fun H => match H with conj p np => np p end`. То же утверждение — `L2_canonical : forall P : Prop, ~ (P /\\ ~P)` (:55) и `Law_of_NonContradiction` (:45): Closed under the global context.",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -22727,7 +22727,7 @@
   "claim": "каждый *конкретный* уровень имеет конечную глубину относительно основания, и при спуске она строго убывает (это и есть содержание $L5$ и теоремы `L5_no_infinite_descent`)",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 155,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -22741,7 +22741,7 @@
    1193,
    2046
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -24493,7 +24493,7 @@
   "claim": "по структуре записи были прослежены законы $L1$–$L5$ (Глава 3): $L2$ и $L3$ входят в запись двумя её правилами, $L4$ выводится из них теоремой, $L1$ принадлежит равенству, $L5$ — иерархии уровней;",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -24505,7 +24505,7 @@
   "lines": [
    678
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -24514,7 +24514,7 @@
   "claim": "законы $L1$–$L5$ и принципы $P1$–$P4$ записаны формальными теоремами (что в них выведено, а что дано самой записью — предмет Глав 3 и 4)",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -24526,7 +24526,7 @@
   "lines": [
    678
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -25134,7 +25134,7 @@
   "claim": "В Главе 3 законы $L1$–$L4$ были получены как *теоремы* о произвольной `Distinction` — утверждения, которые *держатся* на каждом экземпляре: $L2$ и $L3$ — как сами правила записи, $L4$ — как вывод из них; $L5$ — как теорема об уровнях.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -25146,7 +25146,7 @@
   "lines": [
    678
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -25215,7 +25215,7 @@
   "claim": "По теореме `L2_from_distinction`[^1] поле `exclusive` в записи `Distinction` *тождественно* есть закон $L2$ для данного экземпляра",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 71,
+  "file_line": 73,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -25228,7 +25228,7 @@
    558,
    1572
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -25254,7 +25254,7 @@
   "claim": "По теореме `L3_from_distinction`[^2] это поле тождественно реализует $L3$ на экземпляре.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 88,
+  "file_line": 90,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -25267,7 +25267,7 @@
    583,
    1573
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -25478,7 +25478,7 @@
   "claim": "Он добавляется в файле `LawsFromDistinction.v` — объединяющая теорема `five_laws_from_distinction` там подключает иерархический слой, причём $L5$ в ней представлен иррефлексивностью порядка уровней — для всякого уровня, $\\forall l,\\ \\neg(l \\ll l)$, — и от конкретного $D$ не зависит",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -25490,7 +25490,7 @@
   "lines": [
    678
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -25514,7 +25514,7 @@
    1573
   ],
   "auto": true,
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -26094,7 +26094,7 @@
   "claim": "в `LawsFromDistinction.v` теорема `L3_from_distinction` утверждает $\\texttt{positive} D \\vee \\texttt{negative} D$ для всякой $D$ и доказывается прямым обращением к полю `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 88,
+  "file_line": 90,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -26107,7 +26107,7 @@
    583,
    1573
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -26892,7 +26892,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "закрыто 13.11 (Часть I, шаг 8): фраза не менялась; следом сказано, что закон L3 для произвольной пропозиции принадлежит слою B, а теоремами слоя C о нём являются поле exhaustive построенной записи и L3_binarity.",
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -57516,7 +57516,7 @@
   "claim": "леммы об отношении порядка уровней — там же; в файле `LawsFromDistinction.v` они повторены как теоремы о законе $L5$.",
   "theorem": "L5_hierarchy",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 134,
+  "file_line": 136,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_hierarchy : forall l : Level, ~ (l << l).",
@@ -57526,7 +57526,7 @@
   "checked": "2026-11-13",
   "note": "исправлено 14.11 (Часть II, шаг 4, слово автора): сноска 3. Леммы о порядке (level_lt_irrefl, level_lt_trans, level_lt_depth) доказаны в основном файле; L5_hierarchy, L5_transitivity, L5_no_infinite_descent (LawsFromDistinction.v) закрыты `exact` этими леммами.",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-02",
@@ -57548,7 +57548,7 @@
    1192
   ],
   "auto": true,
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-02",
@@ -99894,7 +99894,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл есть (17 Qed; в шапке — 25). В нём: две леммы о сторонах канонического различения (рефлексивность), distinction_asymmetric (P <> ~P), константы mark/unmark, пара distinction_order. Сама запись Distinction относительно перестановки сторон симметрична (заметки, сомнительное место 2).",
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -99911,9 +99911,9 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "positive_is_given : forall P, positive (distinction_of P) = P (AsymmetricDistinction.v:51) — рефлексивность по определению distinction_of; Closed under the global context (само distinction_of стоит на Classical_Prop.classic). Блок совпадает.",
+  "note": "positive_is_given : forall P, positive (distinction_of P) = P (AsymmetricDistinction.v:51) — рефлексивность по определению distinction_of; Closed under the global context (само distinction_of стоит на Classical_Prop.classic). Блок совпадает. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -99930,9 +99930,9 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "negative_depends_on_positive : forall P, negative (distinction_of P) = (~P) (AsymmetricDistinction.v:47), рефлексивность; Closed. Утверждение о каноническом построении distinction_of; для произвольной записи стороны определяют друг друга взаимно: sides_codetermined (DistinctionCoDefinition.v:85, Closed).",
+  "note": "negative_depends_on_positive : forall P, negative (distinction_of P) = (~P) (AsymmetricDistinction.v:47), рефлексивность; Closed. Утверждение о каноническом построении distinction_of; для произвольной записи стороны определяют друг друга взаимно: sides_codetermined (DistinctionCoDefinition.v:85, Closed). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -99957,7 +99957,7 @@
    308,
    1952
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -99982,7 +99982,7 @@
    308,
    1952
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100045,7 +100045,7 @@
   "lines": [
    277
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100198,7 +100198,7 @@
    308,
    1952
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100219,7 +100219,7 @@
   "lines": [
    341
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100236,11 +100236,11 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "Theorem distinction_asymmetric : forall P : Prop, positive (distinction_of P) <> positive (swap_distinction (distinction_of P)) (AsymmetricDistinction.v:92) — о положительной стороне канонического различения, то есть P <> ~P. Для всякого D то же есть в формализации: sides_distinct : forall D, positive D <> negative D (DistinctionCoDefinition.v:125, Closed); swap_distinction D <> D проверено (Check.v, Closed).",
+  "note": "Theorem distinction_asymmetric : forall P : Prop, positive (distinction_of P) <> positive (swap_distinction (distinction_of P)) (AsymmetricDistinction.v:92) — о положительной стороне канонического различения, то есть P <> ~P. Для всякого D то же есть в формализации: sides_distinct : forall D, positive D <> negative D (DistinctionCoDefinition.v:125, Closed); swap_distinction D <> D проверено (Check.v, Closed). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [
    1953
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100257,11 +100257,11 @@
   "page_price": "uses classic",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): пометка «uses classic» снята. Доказательство заменено при той же формулировке (13.11); Print Assumptions distinction_asymmetric — Closed under the global context.",
+  "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): пометка «uses classic» снята. Доказательство заменено при той же формулировке (13.11); Print Assumptions distinction_asymmetric — Closed under the global context. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [
    1953
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100278,9 +100278,9 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "swap_changes_positive : forall P, positive (swap_distinction (distinction_of P)) = (~P) (AsymmetricDistinction.v:77, Closed). Положительные стороны переставленного различения и distinction_of (~P) совпадают; отрицательные — P и ~~P — равносильны ценой classic, равенства пропозиций нет (Check.v, swap_vs_distinction_of_neg).",
+  "note": "swap_changes_positive : forall P, positive (swap_distinction (distinction_of P)) = (~P) (AsymmetricDistinction.v:77, Closed). Положительные стороны переставленного различения и distinction_of (~P) совпадают; отрицательные — P и ~~P — равносильны ценой classic, равенства пропозиций нет (Check.v, swap_vs_distinction_of_neg). Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100301,7 +100301,7 @@
   "lines": [
    369
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100322,7 +100322,7 @@
   "lines": [
    369
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100341,7 +100341,7 @@
   "checked": "2026-11-13",
   "note": "AsymmetricDistinction.v:173; доказательство — exact (exhaustive D), проекция поля записи. Closed under the global context.",
   "lines": [],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100360,7 +100360,7 @@
   "checked": "2026-11-13",
   "note": "before_after_exclusive : forall D, ~ (before D /\\ after D) (AsymmetricDistinction.v:169) — exact (exclusive D). Обе теоремы — проекции полей записи под новыми именами, Closed under the global context; страница говорит это («которыми они и являются»).",
   "lines": [],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100378,7 +100378,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий в начале файла (стр. 34–35): «structural asymmetry propagates to matter/antimatter (η > 0), time (arrow), counting (1 before 0)». Это комментарий, не теорема; страница говорит «отмечает» и оставляет связи физике.",
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -100863,7 +100863,7 @@
   "lines": [
    585
   ],
-  "file_sha": "00ee57dbe9a7ea05a22ff46cc0158cefa10b7fd1"
+  "file_sha": "624e7e6f9561283d2dfe7694ba49fb0fad2b2b7c"
  },
  {
   "batch": "audit-part-02",
@@ -100885,7 +100885,7 @@
    586
   ],
   "auto": true,
-  "file_sha": "00ee57dbe9a7ea05a22ff46cc0158cefa10b7fd1"
+  "file_sha": "624e7e6f9561283d2dfe7694ba49fb0fad2b2b7c"
  },
  {
   "batch": "audit-part-02",
@@ -101170,7 +101170,7 @@
   "checked": "2026-11-13",
   "note": "Theorem one_precedes_zero_in_distinction : fst distinction_order = 1%nat /\\ snd distinction_order = 0%nat. Proof. split; reflexivity. Qed. (AsymmetricDistinction.v:128), Closed. Теорема читает компоненты пары-константы; страница называет объект парой. Блок отличается пометками %nat; дословный текст блока в окружении файла не собирается (CheckBlock.v).",
   "lines": [],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -102126,7 +102126,7 @@
    1853,
    1952
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -102241,7 +102241,7 @@
    1853,
    1952
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -102543,7 +102543,7 @@
    308,
    1952
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -102647,6 +102647,7 @@
   "note": "исправлено 13.11 (Часть II, шаг 2, слово автора): сноска 4. Верно: прежнее доказательство содержало destruct (classic P); нынешнее аксиому не применяет.",
   "lines": [
    1953,
+   1953,
    1953
   ]
  },
@@ -102665,17 +102666,39 @@
   "page_price": "без допущений",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): сноска 4. Было: цена classic названа «формальным следом закона». Теперь утверждение доказано без аксиомы; Closed under the global context.",
+  "note": "исправлено 13.11 (Часть II, шаг 2, слово автора) (формализацией): сноска 4. Было: цена classic названа «формальным следом закона». Теперь утверждение доказано без аксиомы; Closed under the global context. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [
    1953
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
   "chapter": "02 Натуральные числа/01 Первичность единицы.md",
   "line": 1953,
-  "claim": "[^4]: Утверждение `distinction_asymmetric` — «$P$ и $\\neg P$ не совпадают» — доказано без допущений (до 13.11.2026 доказательство шло через аксиому `classic`, но утверждению она не нужна). В общей форме — для всякого различения, а не только канонического — то ",
+  "claim": "[^4]: Утверждение `distinction_asymmetric` — «$P$ и $\\neg P$ не совпадают» — доказано без допущений (до 13.11.2026 доказательство шло через аксиому `classic`, но утверждению она не нужна). Его формулировка говорит о каноническом различении `distinction_of` $(P",
+  "theorem": "distinction_of",
+  "file": "src/foundation/Distinction.v",
+  "file_line": 79,
+  "file_num": 228,
+  "kind": "Definition",
+  "statement": "Definition distinction_of (P : Prop) : Distinction.",
+  "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-13",
+  "note": "упоминание имени (Definition); проверено существование",
+  "lines": [
+   1953
+  ],
+  "auto": true,
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
+ },
+ {
+  "batch": "audit-part-02",
+  "chapter": "02 Натуральные числа/01 Первичность единицы.md",
+  "line": 1953,
+  "claim": "[^4]: Утверждение `distinction_asymmetric` — «$P$ и $\\neg P$ не совпадают» — доказано без допущений (до 13.11.2026 доказательство шло через аксиому `classic`, но утверждению она не нужна). Его формулировка говорит о каноническом различении `distinction_of` $(P",
   "theorem": null,
   "file": "src/foundation/DistinctionCoDefinition.v",
   "file_line": null,
@@ -102754,7 +102777,7 @@
   "lines": [
    1953
   ],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-02",
@@ -102926,7 +102949,7 @@
   "checked": "2026-11-13",
   "note": "Сноска 15. AsymmetricDistinction.v:128: fst distinction_order = 1 /\\ snd distinction_order = 0, Closed under the global context — в названном файле; по содержанию это запись пары (1, 0), см. запись стр. 1812.",
   "lines": [],
-  "file_sha": "5e97a5bce22da7c1c75959fc1489d0c6de9f7858"
+  "file_sha": "6ebafd5120cc3fd5bc5ccdf2c63420ec7a8dc00b"
  },
  {
   "batch": "audit-part-06",
@@ -131926,7 +131949,7 @@
   "claim": "Закон Тождества $L1$ относится к полям `positive` и `negative` (тождественность сторон).",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 52,
+  "file_line": 54,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -131940,7 +131963,7 @@
    187,
    259
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132037,7 +132060,7 @@
   "claim": "Закон Непротиворечия $L2$ опирается на поле `exclusive`.",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 71,
+  "file_line": 73,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -132050,7 +132073,7 @@
    318,
    377
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132097,7 +132120,7 @@
   "claim": "Закон Исключённого Третьего $L3$ опирается на поле `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 88,
+  "file_line": 90,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -132113,7 +132136,7 @@
    627,
    636
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132122,7 +132145,7 @@
   "claim": "Закон Достаточного Основания $L4$ опирается на саму структуру записи как целого — через требование обоснований для всех полей; теоремами в файле представлены две его стороны: самообоснование сторон одного различения, выводимое из поля `exclusive`, и обоснованность — всякая цепь оснований на иерархии уровней конечна.",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 102,
+  "file_line": 104,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -132135,7 +132158,7 @@
    788,
    813
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132272,7 +132295,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Файл существует; строки подключения (:10–:11) совпадают с блоком кода страницы.",
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132281,7 +132304,7 @@
   "claim": "Файл содержит *двадцать две теоремы*, реализующие формальное представление всех пяти законов и их объединений; это число зафиксировано в самом файле определением `laws_theorem_count`.",
   "theorem": "laws_theorem_count",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 283,
+  "file_line": 285,
   "file_num": 313,
   "kind": "Definition",
   "statement": "Definition laws_theorem_count := 25%nat.",
@@ -132293,7 +132316,7 @@
   "lines": [
    124
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132319,7 +132342,7 @@
   "claim": "$L3$ имеет три формы — общую через аксиому `classic`, структурную через поле `exhaustive` и теорему независимости `L3_independence`.",
   "theorem": "L3_independence",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 248,
+  "file_line": 250,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_independence : exists p n : Prop, (p = p /\\ n = n) /\\ ~ (p /\\ n) /\\ (p -> ~ n) /\\ (forall l : Level, ~ (l << l)) /\\ ~ (p \\/ n).",
@@ -132333,7 +132356,7 @@
    589,
    605
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132415,7 +132438,7 @@
   "claim": "Доказательство состоит из единственной тактики `reflexivity` — встроенной в Rocq тактики, которая закрывает цели вида $x = x$ прямой ссылкой на правило типового равенства (рефлексивность).",
   "theorem": "Law_of_Identity",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 48,
+  "file_line": 50,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_Identity : forall (A : Prop), A = A.",
@@ -132427,7 +132450,7 @@
   "lines": [
    172
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132458,7 +132481,7 @@
   "claim": "Здесь утверждается, что обе стороны произвольного акта различения — положительная и отрицательная — тождественны самим себе.",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 52,
+  "file_line": 54,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -132472,7 +132495,7 @@
    187,
    259
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132481,7 +132504,7 @@
   "claim": "Здесь утверждается: положительная сторона канонического различения, построенного из $P$, есть сама $P$.",
   "theorem": "L1_distinction_preserves",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 58,
+  "file_line": 60,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_distinction_preserves : forall P : Prop, positive (distinction_of P) = P.",
@@ -132489,12 +132512,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-13",
-  "note": "`forall P : Prop, positive (distinction_of P) = P` (:37), `reflexivity`: проекция от конструктора вычисляется (`distinction_of` закрыто `Defined`). Print Assumptions: Closed under the global context; сама `distinction_of` построена на `classic`.",
+  "note": "`forall P : Prop, positive (distinction_of P) = P` (:37), `reflexivity`: проекция от конструктора вычисляется (`distinction_of` закрыто `Defined`). Print Assumptions: Closed under the global context; сама `distinction_of` построена на `classic`. Цена формулировки (15.12.2026, 304-а): доказательство без допущений, но формулировка называет distinction_of — определение, построенное на classic (поле exhaustive).",
   "lines": [
    202,
    261
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132520,7 +132543,7 @@
   "claim": "Тривиальность доказательств — признак того, что для $L1$ достаточно самой типизации: равенство в CIC рефлексивно для любого терма, и сторонам записи `Distinction` достаточно быть термами типа `Prop`.",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 52,
+  "file_line": 54,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -132534,7 +132557,7 @@
    187,
    259
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132600,7 +132623,7 @@
   "lines": [
    309
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132621,7 +132644,7 @@
   "lines": [
    309
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132651,7 +132674,7 @@
   "claim": "Но эта работа — *конструктивная*: не требует обращения к каким-либо аксиомам. $L2$ доказуем средствами самой CIC, без расширений.",
   "theorem": "Law_of_NonContradiction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 66,
+  "file_line": 68,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_NonContradiction : forall (A : Prop), ~ (A /\\ ~A).",
@@ -132664,7 +132687,7 @@
    298,
    352
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132696,7 +132719,7 @@
   "claim": "Теорема $L2$ через структуру различения — лишь формальная регистрация того, что доказательство уже есть, встроенное в саму запись.",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 71,
+  "file_line": 73,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -132709,7 +132732,7 @@
    318,
    377
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132718,7 +132741,7 @@
   "claim": "Доказательство дословно повторяет общую форму — `L2_canonical` и `Law_of_NonContradiction` тождественны по содержанию. Различие — лишь в позиции в файле и в имени.",
   "theorem": "L2_canonical",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 76,
+  "file_line": 78,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_canonical : forall P : Prop, ~ (P /\\ ~P).",
@@ -132732,7 +132755,7 @@
    352,
    829
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -132758,7 +132781,7 @@
   "claim": "Глава 3 даёт формальный коррелят этому наблюдению: без поля `exclusive` теорема `L2_from_distinction` *не могла бы быть доказана*.",
   "theorem": "L2_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 71,
+  "file_line": 73,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L2_from_distinction : forall D : Distinction, ~ (positive D /\\ negative D).",
@@ -132771,7 +132794,7 @@
    318,
    377
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133013,7 +133036,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Комментарий есть: LawsFromDistinction.v:71–72, дословно (кавычки в исходнике прямые). Стоит он после `L3_from_distinction`; сама аксиома объявлена в `Distinction.v:36`, где рядом сходный комментарий (:34–35).",
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133096,7 +133119,7 @@
   "claim": "Доказательство — одна строка: `exact classic`. Теорема есть прямое применение аксиомы `classic` к произвольной пропозиции.",
   "theorem": "Law_of_ExcludedMiddle",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 84,
+  "file_line": 86,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_ExcludedMiddle : forall (A : Prop), A \\/ ~A.",
@@ -133110,7 +133133,7 @@
    575,
    1286
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133142,7 +133165,7 @@
   "claim": "В отличие от `Law_of_ExcludedMiddle`, `L3_from_distinction` *не требует* прямого обращения к аксиоме `classic` в своём доказательстве — ему достаточно поля `exhaustive`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 88,
+  "file_line": 90,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -133158,7 +133181,7 @@
    627,
    636
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133198,7 +133221,7 @@
   "claim": "Она утверждает: есть пара сторон, для которой выполнены $L1$, $L2$, $L4$ и $L5$, а $L3$ не выполнен, — обе стороны ложны, и между ними остаётся «третий путь». Доказана она без аксиом.",
   "theorem": "L3_independence",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 248,
+  "file_line": 250,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_independence : exists p n : Prop, (p = p /\\ n = n) /\\ ~ (p /\\ n) /\\ (p -> ~ n) /\\ (forall l : Level, ~ (l << l)) /\\ ~ (p \\/ n).",
@@ -133212,7 +133235,7 @@
    589,
    605
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133242,7 +133265,7 @@
   "claim": "Теорема фиксирует внутренне доступную часть: независимость $L3$ от остальных законов на паре сторон.",
   "theorem": "L3_independence",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 248,
+  "file_line": 250,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_independence : exists p n : Prop, (p = p /\\ n = n) /\\ ~ (p /\\ n) /\\ (p -> ~ n) /\\ (forall l : Level, ~ (l << l)) /\\ ~ (p \\/ n).",
@@ -133256,7 +133279,7 @@
    589,
    605
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133265,7 +133288,7 @@
   "claim": "Положение, параллельное случаю $L2$: для $L3$ доказательство `L3_from_distinction` опирается на конкретное *поле* записи — `exhaustive`. Без этого поля закон $L3$ *не следовал бы* из записи `Distinction`.",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 88,
+  "file_line": 90,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -133281,7 +133304,7 @@
    627,
    636
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133311,7 +133334,7 @@
   "claim": "Глава 3 даёт формальный коррелят: без поля `exhaustive` теорема `L3_from_distinction` не была бы доказуемой — пара сторон, обе из которых ложны, удовлетворяет исключительности, и ни одна из сторон не имеет места (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`).",
   "theorem": "L3_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 88,
+  "file_line": 90,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_from_distinction : forall D : Distinction, positive D \\/ negative D.",
@@ -133327,7 +133350,7 @@
    627,
    636
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133374,7 +133397,7 @@
   "claim": "В `LawsFromDistinction.v` закон Достаточного Основания формализуется через утверждение о *самообосновании* (*self-grounding*) акта различения.",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 102,
+  "file_line": 104,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -133387,7 +133410,7 @@
    788,
    813
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133419,7 +133442,7 @@
   "claim": "Для сторон одного различения самообоснование и исключительность — одна формула; файл доказывает это отдельной теоремой `L4_for_sides_is_exclusivity`.",
   "theorem": "L4_for_sides_is_exclusivity",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 163,
+  "file_line": 165,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_for_sides_is_exclusivity : forall D : Distinction, (positive D -> ~ negative D) <-> ~ (positive D /\\ negative D).",
@@ -133431,7 +133454,7 @@
   "lines": [
    765
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133440,7 +133463,7 @@
   "claim": "На иерархии уровней это теорема без посылок:",
   "theorem": "L4_grounds_are_founded",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 174,
+  "file_line": 176,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_grounds_are_founded : forall f : nat -> Level, ~ (forall n : nat, f (S n) << f n).",
@@ -133450,7 +133473,7 @@
   "checked": "2026-11-13",
   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Блок кода совпадает с исходником; доказательство — exact no_infinite_level_regress (MetaPairStrength.v). Closed under the global context.",
   "lines": [],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133520,7 +133543,7 @@
   "claim": "Доказательство — одна строка: `exact L4_self_grounding`, где `L4_self_grounding` — вспомогательная лемма,[^3] выражающая самообоснование как утверждение о произвольной `Distinction`. Лемма опирается на поле `exclusive` (через эквивалентное преобразование).",
   "theorem": "Law_of_SufficientReason",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 102,
+  "file_line": 104,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
@@ -133533,7 +133556,7 @@
    788,
    813
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133542,7 +133565,7 @@
   "claim": "Если имеет место отрицательная сторона, то положительная не имеет места. Это — симметричное к `Law_of_SufficientReason` утверждение, опирающееся на ту же структурную связь полей записи.",
   "theorem": "L4_contra",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 107,
+  "file_line": 109,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_contra : forall D : Distinction, negative D -> ~ positive D.",
@@ -133554,7 +133577,7 @@
   "lines": [
    803
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133563,7 +133586,7 @@
   "claim": "Это — стандартное правило интуиционистской логики, доказуемое *конструктивно*, без обращения к `classic`.",
   "theorem": "L4_canonical",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 112,
+  "file_line": 114,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_canonical : forall P : Prop, P -> ~~P.",
@@ -133576,7 +133599,7 @@
    816,
    852
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133585,7 +133608,7 @@
   "claim": "Это — *классический* результат, не выводимый конструктивно: доказательство опирается на аксиому `classic` (применённую к произвольной $P$ для получения случаев $P$ или $\\neg P$, после чего рассуждение завершается обработкой каждого случая).",
   "theorem": "L4_double_negation",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 117,
+  "file_line": 119,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_double_negation : forall P : Prop, ~~P -> P.",
@@ -133601,7 +133624,7 @@
    867,
    1287
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133610,7 +133633,7 @@
   "claim": "Несмотря на имя `L4_double_negation` и расположение в блоке $L4$, формальная зависимость этой теоремы — $L3$: устранение двойного отрицания доказывается через `destruct (classic P)` и потому опирается на классическую аксиому.",
   "theorem": "L4_double_negation",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 117,
+  "file_line": 119,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L4_double_negation : forall P : Prop, ~~P -> P.",
@@ -133626,7 +133649,7 @@
    867,
    1287
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133818,7 +133841,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "`L5_hierarchy` (:111), `L5_transitivity` (:114), `L5_concrete` (:119), `L5_chain` (:123), `L5_no_infinite_descent` (:130); каждая — ссылка на лемму `TheoryOfSystems_Core_ERR.v`. Все Closed under the global context.",
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133827,7 +133850,7 @@
   "claim": "Никакой уровень не предшествует самому себе:",
   "theorem": "L5_hierarchy",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 134,
+  "file_line": 136,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_hierarchy : forall l : Level, ~ (l << l).",
@@ -133839,7 +133862,7 @@
   "lines": [
    1003
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133848,7 +133871,7 @@
   "claim": "Если $l_1$ предшествует $l_2$, а $l_2$ предшествует $l_3$, то $l_1$ предшествует $l_3$.",
   "theorem": "L5_transitivity",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 137,
+  "file_line": 139,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_transitivity : forall l1 l2 l3 : Level, l1 << l2 -> l2 << l3 -> l1 << l3.",
@@ -133860,7 +133883,7 @@
   "lines": [
    1017
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133869,7 +133892,7 @@
   "claim": "Атомарный уровень $L_1$ предшествует уровню $L_2$. Это — не общее утверждение о произвольных уровнях, а конкретное — фиксирующее конкретное отношение в иерархии.",
   "theorem": "L5_concrete",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 142,
+  "file_line": 144,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_concrete : L1 << L2.",
@@ -133881,7 +133904,7 @@
   "lines": [
    1031
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133907,7 +133930,7 @@
   "claim": "Атомарный уровень предшествует второму, второй предшествует третьему.",
   "theorem": "L5_chain",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 146,
+  "file_line": 148,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_chain : L1 << L2 /\\ L2 << L3.",
@@ -133919,7 +133942,7 @@
   "lines": [
    1044
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133928,7 +133951,7 @@
   "claim": "Глубина строго убывает вдоль порядка:",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 155,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -133941,7 +133964,7 @@
    1058,
    1068
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -133950,7 +133973,7 @@
   "claim": "Формально теорема доказывает утверждение о мере: каждый шаг вниз по порядку уменьшает натуральное число — глубину уровня.",
   "theorem": "L5_no_infinite_descent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 153,
+  "file_line": 155,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L5_no_infinite_descent : forall l1 l2 : Level, l1 << l2 -> (level_depth l1 < level_depth l2)%nat.",
@@ -133963,7 +133986,7 @@
    1058,
    1068
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134114,7 +134137,7 @@
   "claim": "Эти объединяющие теоремы собирают уже доказанное в одно утверждение и тем показывают, что законы работают *совместно* в одной и той же записи `Distinction`, в одной и той же иерархии `Level`, согласованно друг с другом.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134126,7 +134149,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134157,7 +134180,7 @@
   "claim": "Центральная объединяющая теорема в `LawsFromDistinction.v` формулирует все пять законов как совместное свойство произвольной `Distinction` в контексте уровней `Level`:",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134169,7 +134192,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134178,7 +134201,7 @@
   "claim": "Объединяющая теорема даёт каждый из пяти законов в его *структурной* форме, не урезая её.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134190,7 +134213,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134199,7 +134222,7 @@
   "claim": "Общая форма $L3$ для произвольной пропозиции (на аксиоме `classic`), контрапозиция и двойное отрицание из блока $L4$, транзитивность и убывание глубины из блока $L5$ в конъюнкцию не входят — поэтому теорема доказана без аксиом.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134211,7 +134234,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134220,7 +134243,7 @@
   "claim": "Доказательство теоремы — конъюнкция доказательств каждого из законов по отдельности",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134232,7 +134255,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134241,7 +134264,7 @@
   "claim": "В этой конъюнкции конъюнкт $L4$ по форме совпадает с конъюнктом $L2$, а конъюнкт $L1$ — рефлексивность равенства.",
   "theorem": "five_laws_from_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 208,
+  "file_line": 210,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem five_laws_from_distinction : forall D : Distinction, (positive D = positive D /\\ negative D = negative D) /\\ (~ (positive D /\\ negative D)) /\\ (positive D \\/ negative D) /\\ (positive D -> ~ negative D) /\\ (forall l : Level, ~ (l << l)).",
@@ -134253,7 +134276,7 @@
   "lines": [
    1168
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134262,7 +134285,7 @@
   "claim": "Законы, каждый своим содержанием, собраны в теореме `laws_by_own_content`: $L2$ и $L3$ — два поля записи; $L4$ — обоснованность, конечность всякой цепи оснований по уровням; $L5$ — строгий порядок уровней; последний конъюнкт — свидетельство того, что обоснованность есть содержание сверх порядка. Теорема доказана без аксиом.",
   "theorem": "laws_by_own_content",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 181,
+  "file_line": 183,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_by_own_content : (forall D : Distinction, ~ (positive D /\\ negative D) /\\ (positive D \\/ negative D)) /\\ (forall f : nat -> Level, ~ (forall n : nat, f (S n) << f n)) /\\ strict_order level_lt /\\ (exists (V : Type) (R : V -> V -> Prop), strict_order R /\\ has_infinite_descent R).",
@@ -134274,7 +134297,7 @@
   "lines": [
    1209
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134283,7 +134306,7 @@
   "claim": "Утверждение: существует акт различения $D$, в котором положительная сторона имеет место, а отрицательная — не имеет.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 226,
+  "file_line": 228,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134298,7 +134321,7 @@
    1330,
    1331
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134307,7 +134330,7 @@
   "claim": "`laws_consistent` показывает, что построение возможно, — и показывает без аксиом: экземпляр предъявлен прямо, со сторонами `True` и `False`.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 226,
+  "file_line": 228,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134322,7 +134345,7 @@
    1330,
    1331
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134352,7 +134375,7 @@
   "claim": "Первая теорема (`L1_L2_combined`) объединяет тождество положительной стороны и невозможность одновременного наличия положительной и отрицательной.",
   "theorem": "L1_L2_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 266,
+  "file_line": 268,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_L2_combined : forall D : Distinction, positive D = positive D /\\ ~ (positive D /\\ negative D).",
@@ -134365,7 +134388,7 @@
    1249,
    1263
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134374,7 +134397,7 @@
   "claim": "Вторая теорема (`L3_L4_combined`) объединяет совместную исчерпанность и самообоснование.",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 275,
+  "file_line": 277,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_L4_combined : forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D).",
@@ -134387,7 +134410,7 @@
    1249,
    1269
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134396,7 +134419,7 @@
   "claim": "Это — структурное минимальное условие *любой определённости вообще*, доказуемое *полностью конструктивно*, без обращения к `classic`.",
   "theorem": "L1_L2_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 266,
+  "file_line": 268,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_L2_combined : forall D : Distinction, positive D = positive D /\\ ~ (positive D /\\ negative D).",
@@ -134409,7 +134432,7 @@
    1249,
    1263
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134418,7 +134441,7 @@
   "claim": "Это — структурное условие *полноты разделения*; сама парная теорема доказана без аксиом — исчерпанность берётся из поля `exhaustive`, — а зависимость от аксиомы `classic` появляется там, где различение строится для произвольной пропозиции (`distinction_of`).",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 275,
+  "file_line": 277,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_L4_combined : forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D).",
@@ -134431,7 +134454,7 @@
    1249,
    1269
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134440,7 +134463,7 @@
   "claim": "Парные объединения, таким образом, не дублируют общую пятёрку, а *структурируют* её на два блока: определённость и несовместность ($L1, L2$) и полноту с обоснованностью ($L3, L4$). Обе парные теоремы доказаны без аксиом; классической аксиомы требуют общие формы для произвольной пропозиции — `Law_of_ExcludedMiddle` и `L4_double_negation`.",
   "theorem": "L3_L4_combined",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 275,
+  "file_line": 277,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L3_L4_combined : forall D : Distinction, (positive D \\/ negative D) /\\ (positive D -> ~ negative D).",
@@ -134453,7 +134476,7 @@
    1249,
    1269
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134471,7 +134494,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "3 + 3 + 3 + 4 + 5 + 4 = 22; в файле 22 `Theorem` и 22 `Qed.` (`L3_independence` сосчитана среди форм $L3$).",
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134497,7 +134520,7 @@
   "claim": "$L1$ — на поля `positive` и `negative` (через рефлексивность равенства на типе `Prop`; иных свойств записи доказательство не требует);",
   "theorem": "L1_through_distinction",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 52,
+  "file_line": 54,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem L1_through_distinction : forall D : Distinction, positive D = positive D /\\ negative D = negative D.",
@@ -134511,7 +134534,7 @@
    187,
    259
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134577,7 +134600,7 @@
   "claim": "Теорема `laws_consistent` *не* является метатеоретическим доказательством непротиворечивости всей формальной системы Rocq или всей формализации ToS — внутренняя теорема Rocq такого доказательства дать не может.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 226,
+  "file_line": 228,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134592,7 +134615,7 @@
    1330,
    1331
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134601,7 +134624,7 @@
   "claim": "Она показывает более скромный, но важный факт: запись `Distinction` *населена* конкретным экземпляром, в котором положительная сторона имеет место, а отрицательная — нет.",
   "theorem": "laws_consistent",
   "file": "src/foundation/LawsFromDistinction.v",
-  "file_line": 226,
+  "file_line": 228,
   "file_num": 313,
   "kind": "Theorem",
   "statement": "Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D.",
@@ -134616,7 +134639,7 @@
    1330,
    1331
   ],
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
@@ -134634,7 +134657,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «уже несёт в себе все пять законов». Теоремы L5 запись не упоминают — они о типе Level.",
-  "file_sha": "9567571f3232519dd3cddc9fd6eb0e243c2f058a"
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
  },
  {
   "batch": "audit-part-01",
