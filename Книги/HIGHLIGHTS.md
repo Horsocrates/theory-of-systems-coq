@@ -236,8 +236,9 @@ Element (рациональное собств. значение, термини
 число=дискриминант [Element] + halting/множество/сложность [role-limit]; (3) корень — неподвижная точка Лавера
 (`LawvereFixedPoint.lawvere_fixed_point`). ★ ОТРИЦАТЕЛЬНАЯ master-структура = ОДНА диагональ (Лавер→`negb_no_fixpoint`;
 halting `no_halting_decider`, Райс `rice_role_limit`, Кантор-над-bool `cantor_no_surjection`, Колмогоров `kolmogorov_role_limit_drawn`,
-+Рассел/Тарский `paradoxes_one_diagonal` — все через `diagonal_defeats_decider`) — ЗЕРКАЛО положительной (один дискриминант =
-редукционный атлас выше). На положительной стороне также: типобезопасность через fuel (`TypeSafety.P4_evaluation_terminates`,
++Рассел/Тарский `paradoxes_one_diagonal` — все через `diagonal_defeats_decider`) — ЗЕРКАЛО положительной (один терминирующий критерий;
+его образец — дискриминант и редукционный атлас выше). Для программ определённого языка остановка, Райс и Колмогоров доказаны
+без посылок: `cs/WhileLanguage.v`, `cs/ComputationBoundary.v`. На положительной стороне также: типобезопасность через fuel (`TypeSafety.P4_evaluation_terminates`,
 `eval_fuel`=P4-развёртка, `subject_reduction`+`progress`), выбор без AC (`cs/DecidableSelection`), сложность=цена (P vs NP только
 framed, `PvsNP_Framing`, `P_collapses_NP`=Definition=открытый вопрос). Все cs-якоря 0-аксиомны (`Print Assumptions` подтверждены этой
 сессией). ★ Жёсткое различение (как в самом H1): Кантор-над-bool конструктивен (0 акс) VS несчётность ЗАВЕРШЁННОГО континуума —
