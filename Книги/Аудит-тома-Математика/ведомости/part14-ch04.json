@@ -513,6 +513,60 @@
    "note": "Формулировка сверена с файлом (LevelFunctors.v:383): Lemma embed_2_forgettable_to_LS : forall (L : Level) (S : System L), is_forgettable (LS L) (embed_obj_2 L S). По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 242,
+   "theorem": "embed_forget_hom_bijection",
+   "file": "src/LevelForgetFunctor.v",
+   "claim": "[^3]: Ремарка `src/LevelAdjunction.v` (строки 11–14) относится к полной категории $\\Sys(LS L)$: «Since forget is partial (requires `is_forgettable`), we cannot form a proper `Functor` instance for it. Instead, we prove all adjunction properties as standalone lemmas with explicit forgettability hypotheses.» На полной подкатегории забываемых систем упаковка проведена в `src/LevelForgetFunctor.v` (8 `Qed`, 2 `Defined`, 0 аксиом): `full_subcat`, `ForgettableCat`, тотальные функторы `ForgetFunctor` и `EmbedToForgettable`, запись сопряжения `LevelAdj` (`level_adj_is_adjunction`, `level_adj_unit_natural`, `level_adj_counit_natural`, `embed_forget_hom_bijection`) и отсутствие функтора вниз на дне `no_functor_to_base`; полный набор условий естественного сопряжения для `LevelAdj` собран в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом: `level_adj_is_natural_adjunction`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelForgetFunctor.v:171) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem embed_forget_hom_bijection : forall (L : Level) (S : System L) (T : cat_obj (ForgettableCat L)), (forall f : cat_mor (ForgettableCat L) (fobj (EmbedToForgettable L) S) T, cat_mor_eq (ForgettableCat L) (fobj (EmbedToForgettable L) S) T (adj_backward L S (proj1_sig T) (proj2_sig T) (adj_forward L S (proj1_sig T) (proj2_sig T) f)) f) /\\ (forall g : cat_mor (SystemCat L) S (fobj (ForgetFunctor L) T), cat_mor_eq ("
+  },
+  {
+   "line": 242,
+   "theorem": "level_adj_counit_natural",
+   "file": "src/LevelForgetFunctor.v",
+   "claim": "[^3]: Ремарка `src/LevelAdjunction.v` (строки 11–14) относится к полной категории $\\Sys(LS L)$: «Since forget is partial (requires `is_forgettable`), we cannot form a proper `Functor` instance for it. Instead, we prove all adjunction properties as standalone lemmas with explicit forgettability hypotheses.» На полной подкатегории забываемых систем упаковка проведена в `src/LevelForgetFunctor.v` (8 `Qed`, 2 `Defined`, 0 аксиом): `full_subcat`, `ForgettableCat`, тотальные функторы `ForgetFunctor` и `EmbedToForgettable`, запись сопряжения `LevelAdj` (`level_adj_is_adjunction`, `level_adj_unit_natural`, `level_adj_counit_natural`, `embed_forget_hom_bijection`) и отсутствие функтора вниз на дне `no_functor_to_base`; полный набор условий естественного сопряжения для `LevelAdj` собран в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом: `level_adj_is_natural_adjunction`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelForgetFunctor.v:154) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem level_adj_counit_natural : forall (L : Level) (T1 T2 : cat_obj (ForgettableCat L)) (k : cat_mor (ForgettableCat L) T1 T2), cat_mor_eq (ForgettableCat L) (fobj (EmbedToForgettable L) (fobj (ForgetFunctor L) T1)) T2 (cat_comp (ForgettableCat L) (fobj (EmbedToForgettable L) (fobj (ForgetFunctor L) T1)) T1 T2 k (adj_counit (LevelAdj L) T1)) (cat_comp (ForgettableCat L) (fobj (EmbedToForgettable L) (fobj (ForgetFu"
+  },
+  {
+   "line": 242,
+   "theorem": "level_adj_is_adjunction",
+   "file": "src/LevelForgetFunctor.v",
+   "claim": "[^3]: Ремарка `src/LevelAdjunction.v` (строки 11–14) относится к полной категории $\\Sys(LS L)$: «Since forget is partial (requires `is_forgettable`), we cannot form a proper `Functor` instance for it. Instead, we prove all adjunction properties as standalone lemmas with explicit forgettability hypotheses.» На полной подкатегории забываемых систем упаковка проведена в `src/LevelForgetFunctor.v` (8 `Qed`, 2 `Defined`, 0 аксиом): `full_subcat`, `ForgettableCat`, тотальные функторы `ForgetFunctor` и `EmbedToForgettable`, запись сопряжения `LevelAdj` (`level_adj_is_adjunction`, `level_adj_unit_natural`, `level_adj_counit_natural`, `embed_forget_hom_bijection`) и отсутствие функтора вниз на дне `no_functor_to_base`; полный набор условий естественного сопряжения для `LevelAdj` собран в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом: `level_adj_is_natural_adjunction`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelForgetFunctor.v:132) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem level_adj_is_adjunction : forall L : Level, is_adjunction (LevelAdj L)."
+  },
+  {
+   "line": 242,
+   "theorem": "level_adj_is_natural_adjunction",
+   "file": "src/category/AdjunctionCompleteness.v",
+   "claim": "[^3]: Ремарка `src/LevelAdjunction.v` (строки 11–14) относится к полной категории $\\Sys(LS L)$: «Since forget is partial (requires `is_forgettable`), we cannot form a proper `Functor` instance for it. Instead, we prove all adjunction properties as standalone lemmas with explicit forgettability hypotheses.» На полной подкатегории забываемых систем упаковка проведена в `src/LevelForgetFunctor.v` (8 `Qed`, 2 `Defined`, 0 аксиом): `full_subcat`, `ForgettableCat`, тотальные функторы `ForgetFunctor` и `EmbedToForgettable`, запись сопряжения `LevelAdj` (`level_adj_is_adjunction`, `level_adj_unit_natural`, `level_adj_counit_natural`, `embed_forget_hom_bijection`) и отсутствие функтора вниз на дне `no_functor_to_base`; полный набор условий естественного сопряжения для `LevelAdj` собран в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом: `level_adj_is_natural_adjunction`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/AdjunctionCompleteness.v:902) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem level_adj_is_natural_adjunction : forall (L : Level), is_natural_adjunction (LevelAdj L)."
+  },
+  {
+   "line": 242,
+   "theorem": "level_adj_unit_natural",
+   "file": "src/LevelForgetFunctor.v",
+   "claim": "[^3]: Ремарка `src/LevelAdjunction.v` (строки 11–14) относится к полной категории $\\Sys(LS L)$: «Since forget is partial (requires `is_forgettable`), we cannot form a proper `Functor` instance for it. Instead, we prove all adjunction properties as standalone lemmas with explicit forgettability hypotheses.» На полной подкатегории забываемых систем упаковка проведена в `src/LevelForgetFunctor.v` (8 `Qed`, 2 `Defined`, 0 аксиом): `full_subcat`, `ForgettableCat`, тотальные функторы `ForgetFunctor` и `EmbedToForgettable`, запись сопряжения `LevelAdj` (`level_adj_is_adjunction`, `level_adj_unit_natural`, `level_adj_counit_natural`, `embed_forget_hom_bijection`) и отсутствие функтора вниз на дне `no_functor_to_base`; полный набор условий естественного сопряжения для `LevelAdj` собран в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом: `level_adj_is_natural_adjunction`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelForgetFunctor.v:142) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem level_adj_unit_natural : forall (L : Level) (S1 S2 : System L) (f : cat_mor (SystemCat L) S1 S2), cat_mor_eq (SystemCat L) S1 (fobj (ForgetFunctor L) (fobj (EmbedToForgettable L) S2)) (cat_comp (SystemCat L) _ _ _ (fmor (ForgetFunctor L) (fmor (EmbedToForgettable L) f)) (adj_unit (LevelAdj L) S1)) (cat_comp (SystemCat L) _ _ _ (adj_unit (LevelAdj L) S2) f)."
+  },
+  {
+   "line": 242,
+   "theorem": "no_functor_to_base",
+   "file": "src/LevelForgetFunctor.v",
+   "claim": "[^3]: Ремарка `src/LevelAdjunction.v` (строки 11–14) относится к полной категории $\\Sys(LS L)$: «Since forget is partial (requires `is_forgettable`), we cannot form a proper `Functor` instance for it. Instead, we prove all adjunction properties as standalone lemmas with explicit forgettability hypotheses.» На полной подкатегории забываемых систем упаковка проведена в `src/LevelForgetFunctor.v` (8 `Qed`, 2 `Defined`, 0 аксиом): `full_subcat`, `ForgettableCat`, тотальные функторы `ForgetFunctor` и `EmbedToForgettable`, запись сопряжения `LevelAdj` (`level_adj_is_adjunction`, `level_adj_unit_natural`, `level_adj_counit_natural`, `embed_forget_hom_bijection`) и отсутствие функтора вниз на дне `no_functor_to_base`; полный набор условий естественного сопряжения для `LevelAdj` собран в `src/category/AdjunctionCompleteness.v` (38 `Qed`, 0 аксиом: `level_adj_is_natural_adjunction`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LevelForgetFunctor.v:192) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem no_functor_to_base : forall F : Functor (SystemCat (LS L1)) (SystemCat L1), False."
+  },
+  {
    "line": 243,
    "theorem": null,
    "claim": "Направление фиксируется самой хом-биекцией:",
@@ -646,7 +700,7 @@
   {
    "line": 247,
    "theorem": null,
-   "claim": "`src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом)",
+   "claim": "`src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом)",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Место 4.4. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 2 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
@@ -655,7 +709,7 @@
    "line": 247,
    "theorem": "id_equiv_unit_components",
    "file": "src/category/IdentityEquivalence.v",
-   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Полнота и верность функторов эквивалентности и транзитивность (склейка эквивалентностей) доказаны в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `equiv_F_faithful`, `equiv_F_full`, `equiv_F_full_faithful_ess_surj`, `equiv_trans`; отсюда по индукции следует эквивалентность любых двух наддонных уровней башни систем (`level_tower_equiv`, `any_two_nonbottom_levels_equivalent`) при полной изолированности пустого дна (`bottom_isolated_from_entire_tower`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:77): Lemma id_equiv_unit_components : forall (C : Category) (a : cat_obj C), cat_mor_eq C a a (nt_comp (ce_unit (id_equiv C)) a) (cat_id C a). По компилятору: замкнуто (Closed under the global context)."
@@ -664,10 +718,55 @@
    "line": 247,
    "theorem": "id_equiv_ess_surjective",
    "file": "src/category/IdentityEquivalence.v",
-   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 Qed, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Вместе с `equiv_sym` это рефлексивность и симметрия $\\simeq$; транзитивность (склейка эквивалентностей) оставлена на потом.",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Полнота и верность функторов эквивалентности и транзитивность (склейка эквивалентностей) доказаны в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `equiv_F_faithful`, `equiv_F_full`, `equiv_F_full_faithful_ess_surj`, `equiv_trans`; отсюда по индукции следует эквивалентность любых двух наддонных уровней башни систем (`level_tower_equiv`, `any_two_nonbottom_levels_equivalent`) при полной изолированности пустого дна (`bottom_isolated_from_entire_tower`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/IdentityEquivalence.v:85): Lemma id_equiv_ess_surjective : forall (C : Category), is_ess_surjective C C (ce_F (id_equiv C)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 247,
+   "theorem": "any_two_nonbottom_levels_equivalent",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Полнота и верность функторов эквивалентности и транзитивность (склейка эквивалентностей) доказаны в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `equiv_F_faithful`, `equiv_F_full`, `equiv_F_full_faithful_ess_surj`, `equiv_trans`; отсюда по индукции следует эквивалентность любых двух наддонных уровней башни систем (`level_tower_equiv`, `any_two_nonbottom_levels_equivalent`) при полной изолированности пустого дна (`bottom_isolated_from_entire_tower`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:757) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem any_two_nonbottom_levels_equivalent : forall (L : Level) (m n : nat), inhabited (CatEquiv (SystemCat (iter_LS m (LS L))) (SystemCat (iter_LS n (LS L))))."
+  },
+  {
+   "line": 247,
+   "theorem": "bottom_isolated_from_entire_tower",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Полнота и верность функторов эквивалентности и транзитивность (склейка эквивалентностей) доказаны в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `equiv_F_faithful`, `equiv_F_full`, `equiv_F_full_faithful_ess_surj`, `equiv_trans`; отсюда по индукции следует эквивалентность любых двух наддонных уровней башни систем (`level_tower_equiv`, `any_two_nonbottom_levels_equivalent`) при полной изолированности пустого дна (`bottom_isolated_from_entire_tower`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:772) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem bottom_isolated_from_entire_tower : forall (L : Level) (k : nat), CatEquiv (SystemCat L1) (SystemCat (iter_LS k (LS L))) -> False."
+  },
+  {
+   "line": 247,
+   "theorem": "equiv_F_faithful",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Полнота и верность функторов эквивалентности и транзитивность (склейка эквивалентностей) доказаны в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `equiv_F_faithful`, `equiv_F_full`, `equiv_F_full_faithful_ess_surj`, `equiv_trans`; отсюда по индукции следует эквивалентность любых двух наддонных уровней башни систем (`level_tower_equiv`, `any_two_nonbottom_levels_equivalent`) при полной изолированности пустого дна (`bottom_isolated_from_entire_tower`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:291) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem equiv_F_faithful : forall (C D : Category) (Eqv : CatEquiv C D), is_faithful C D (ce_F Eqv)."
+  },
+  {
+   "line": 247,
+   "theorem": "equiv_F_full",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Полнота и верность функторов эквивалентности и транзитивность (склейка эквивалентностей) доказаны в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `equiv_F_faithful`, `equiv_F_full`, `equiv_F_full_faithful_ess_surj`, `equiv_trans`; отсюда по индукции следует эквивалентность любых двух наддонных уровней башни систем (`level_tower_equiv`, `any_two_nonbottom_levels_equivalent`) при полной изолированности пустого дна (`bottom_isolated_from_entire_tower`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:328) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem equiv_F_full : forall (C D : Category) (Eqv : CatEquiv C D), is_full C D (ce_F Eqv)."
+  },
+  {
+   "line": 247,
+   "theorem": "equiv_F_full_faithful_ess_surj",
+   "file": "src/category/EquivalenceAndGalois.v",
+   "claim": "[^8]: `src/category/IdentityEquivalence.v` (2 `Qed`, 0 аксиом): `id_equiv`, `id_equiv_unit_components`, `id_equiv_ess_surjective`. Полнота и верность функторов эквивалентности и транзитивность (склейка эквивалентностей) доказаны в `src/category/EquivalenceAndGalois.v` (31 `Qed`, 0 аксиом): `equiv_F_faithful`, `equiv_F_full`, `equiv_F_full_faithful_ess_surj`, `equiv_trans`; отсюда по индукции следует эквивалентность любых двух наддонных уровней башни систем (`level_tower_equiv`, `any_two_nonbottom_levels_equivalent`) при полной изолированности пустого дна (`bottom_isolated_from_entire_tower`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/EquivalenceAndGalois.v:405) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem equiv_F_full_faithful_ess_surj : forall (C D : Category) (Eqv : CatEquiv C D), is_full C D (ce_F Eqv) /\\ is_faithful C D (ce_F Eqv) /\\ is_ess_surjective C D (ce_F Eqv)."
   },
   {
    "line": 248,

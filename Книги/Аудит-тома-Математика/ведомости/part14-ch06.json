@@ -386,17 +386,62 @@
    "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 28 объявлений process/ProcessLimitColimit.v замкнуты; шапка файла («AXIOMS: none») права. В шапке же стоит счёт «25 Qed» при 20 в файле — место П12. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
-   "line": 196,
+   "line": 195,
    "theorem": null,
-   "claim": "(20 Qed, 0 Admitted; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`). Рядом — `src/process/ProcessUniversalAdjunction.v` (24 Qed; процессный слой; все 19 объявлений замкнуты): универсальное сопряжение на процессной стороне.",
+   "claim": "[^1]: `src/process/ProcessLimitColimit.v` (20 Qed, 0 Admitted). Модуль зависит от процессного стека, где закон исключённого третьего стоит в двух леммах `ProcessArithmetic.v`; утверждения файла на них не опираются — по `Print Assumptions` все 28 объявлений замкнуты. Ключевые имена: `process_product`, `product_projections`, `equalizer_process`, `equalizer_converges`, `equalizer_zero_means_equiv`, `process_coproduct`, `coproduct_inj1`/`_inj2`, `chain_diagonal` и др.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Место 6.7. 05.12.2026, первая вычитка. Страница назначает ярус classic по положению файла и по строке импорта. По компилятору (общая таблица допущений, Print Assumptions по каждому объявлению) все 30 объявлений process/ProcessCategory.v замкнуты; строка шапки «AXIOMS: classic (inherited from ProcessNoetherian)» расходится с компилятором — место П12. Счёт 20 и 24 Qed верен. Место П10 таблицы: ярус назначает компилятор по утверждению. [06.12.2026, шаг 5: сверено по общей таблице допущений — закон исключённого третьего стоит в двух леммах process/ProcessArithmetic.v (monotone_bounded_Cauchy, decreasing_bounded_Cauchy) и в шести объявлениях foundation/Distinction.v; названные Частью утверждения на них не опираются. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.]"
   },
   {
+   "line": 196,
+   "theorem": "cauchy_cat_iso_iff_process_equiv",
+   "file": "src/category/ProcessAndERRSynthesis.v",
+   "claim": "[^2]: `src/process/ProcessCategory.v` (20 `Qed`, 0 `Admitted`; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`): ограничение глубины свидетеля `level_bounded`, уровневое отображение систем `ProcessFunctor` и эндоморфизмы `ProcessNatTransComponent` (экземпляра `Record Category` на вещественных процессах этот файл не строит; а `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты, относится к геометро-калибровочному классу `EffLengthFn` Главы 14.5). Экземпляры записи `Category` для пространств процессов Коши и для индивидуальных процессов Коши построены в `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом): `ProcSpaceCat` (терминал `proc_space_unit_terminal`, бинарные произведения `proc_space_has_binary_products`, критерий Коши для процесса пар `pair_process_cauchy_iff_components`) и `CauchyProcessCat` (совпадение изоморфизма с эквивалентностью процессов `cauchy_cat_iso_iff_process_equiv` и категорный копредел диагонали `coherent_monotone_diagonal_is_categorical_colimit`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ProcessAndERRSynthesis.v:370) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem cauchy_cat_iso_iff_process_equiv : forall (A B : CauchyObj) (f : cat_mor CauchyProcessCat A B), is_iso CauchyProcessCat A B f <-> (proj1_sig A ~~ proj1_sig B)."
+  },
+  {
+   "line": 196,
+   "theorem": "coherent_monotone_diagonal_is_categorical_colimit",
+   "file": "src/category/ProcessAndERRSynthesis.v",
+   "claim": "[^2]: `src/process/ProcessCategory.v` (20 `Qed`, 0 `Admitted`; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`): ограничение глубины свидетеля `level_bounded`, уровневое отображение систем `ProcessFunctor` и эндоморфизмы `ProcessNatTransComponent` (экземпляра `Record Category` на вещественных процессах этот файл не строит; а `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты, относится к геометро-калибровочному классу `EffLengthFn` Главы 14.5). Экземпляры записи `Category` для пространств процессов Коши и для индивидуальных процессов Коши построены в `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом): `ProcSpaceCat` (терминал `proc_space_unit_terminal`, бинарные произведения `proc_space_has_binary_products`, критерий Коши для процесса пар `pair_process_cauchy_iff_components`) и `CauchyProcessCat` (совпадение изоморфизма с эквивалентностью процессов `cauchy_cat_iso_iff_process_equiv` и категорный копредел диагонали `coherent_monotone_diagonal_is_categorical_colimit`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ProcessAndERRSynthesis.v:479) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem coherent_monotone_diagonal_is_categorical_colimit : forall (D : DirectedProcessDiagram) (Hcoh : coherent_chain (raw_chain_of_diagram D)) (Hmono : stagewise_monotone (raw_chain_of_diagram D)), is_directed_colimit D (diagonal_cauchy_obj D Hcoh) (diagonal_cocone D Hcoh Hmono)."
+  },
+  {
+   "line": 196,
+   "theorem": "pair_process_cauchy_iff_components",
+   "file": "src/category/ProcessAndERRSynthesis.v",
+   "claim": "[^2]: `src/process/ProcessCategory.v` (20 `Qed`, 0 `Admitted`; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`): ограничение глубины свидетеля `level_bounded`, уровневое отображение систем `ProcessFunctor` и эндоморфизмы `ProcessNatTransComponent` (экземпляра `Record Category` на вещественных процессах этот файл не строит; а `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты, относится к геометро-калибровочному классу `EffLengthFn` Главы 14.5). Экземпляры записи `Category` для пространств процессов Коши и для индивидуальных процессов Коши построены в `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом): `ProcSpaceCat` (терминал `proc_space_unit_terminal`, бинарные произведения `proc_space_has_binary_products`, критерий Коши для процесса пар `pair_process_cauchy_iff_components`) и `CauchyProcessCat` (совпадение изоморфизма с эквивалентностью процессов `cauchy_cat_iso_iff_process_equiv` и категорный копредел диагонали `coherent_monotone_diagonal_is_categorical_colimit`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ProcessAndERRSynthesis.v:216) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem pair_process_cauchy_iff_components : forall P : nat -> Q * Q, is_ps_cauchy (prod_ps Q_ps Q_ps) P <-> (is_Cauchy (process_fst P) /\\ is_Cauchy (process_snd P))."
+  },
+  {
+   "line": 196,
+   "theorem": "proc_space_has_binary_products",
+   "file": "src/category/ProcessAndERRSynthesis.v",
+   "claim": "[^2]: `src/process/ProcessCategory.v` (20 `Qed`, 0 `Admitted`; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`): ограничение глубины свидетеля `level_bounded`, уровневое отображение систем `ProcessFunctor` и эндоморфизмы `ProcessNatTransComponent` (экземпляра `Record Category` на вещественных процессах этот файл не строит; а `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты, относится к геометро-калибровочному классу `EffLengthFn` Главы 14.5). Экземпляры записи `Category` для пространств процессов Коши и для индивидуальных процессов Коши построены в `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом): `ProcSpaceCat` (терминал `proc_space_unit_terminal`, бинарные произведения `proc_space_has_binary_products`, критерий Коши для процесса пар `pair_process_cauchy_iff_components`) и `CauchyProcessCat` (совпадение изоморфизма с эквивалентностью процессов `cauchy_cat_iso_iff_process_equiv` и категорный копредел диагонали `coherent_monotone_diagonal_is_categorical_colimit`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ProcessAndERRSynthesis.v:301) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem proc_space_has_binary_products : forall (X Y : ProcSpace), is_binary_product ProcSpaceCat X Y (prod_ps X Y) (psm_fst X Y) (psm_snd X Y)."
+  },
+  {
+   "line": 196,
+   "theorem": "proc_space_unit_terminal",
+   "file": "src/category/ProcessAndERRSynthesis.v",
+   "claim": "[^2]: `src/process/ProcessCategory.v` (20 `Qed`, 0 `Admitted`; импортирует `Classical`; все 30 объявлений замкнуты по `Print Assumptions`): ограничение глубины свидетеля `level_bounded`, уровневое отображение систем `ProcessFunctor` и эндоморфизмы `ProcessNatTransComponent` (экземпляра `Record Category` на вещественных процессах этот файл не строит; а `src/process/ProcessUniversalAdjunction.v`, 24 `Qed` — 19 явных объявлений и 10 обязательств `Next Obligation`, все 29 замкнуты, относится к геометро-калибровочному классу `EffLengthFn` Главы 14.5). Экземпляры записи `Category` для пространств процессов Коши и для индивидуальных процессов Коши построены в `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом): `ProcSpaceCat` (терминал `proc_space_unit_terminal`, бинарные произведения `proc_space_has_binary_products`, критерий Коши для процесса пар `pair_process_cauchy_iff_components`) и `CauchyProcessCat` (совпадение изоморфизма с эквивалентностью процессов `cauchy_cat_iso_iff_process_equiv` и категорный копредел диагонали `coherent_monotone_diagonal_is_categorical_colimit`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ProcessAndERRSynthesis.v:240) при приёмке сдачи Carbon, 15.12.2026 (313-а): Lemma proc_space_unit_terminal : is_terminal ProcSpaceCat unit_ps."
+  },
+  {
    "line": 197,
    "theorem": null,
-   "claim": "`src/category/SetoidProducts.v` (4 Qed) и `SetoidEqualizers.v` (3 Qed); 0 Admitted, 0 аксиом: `unit_setoid`/`setoid_terminal`, `prod_setoid`/`setoid_fst`/`_snd`/`_pair`, `setoid_prod_beta1`/`_beta2`/`_unique`; `eq_setoid`/`eq_incl`/`eq_mediator`, `eq_equalizes`/`eq_univ`/`eq_unique`.",
+   "claim": "`src/category/SetoidProducts.v` (4 `Qed`) и `src/category/SetoidEqualizers.v` (3 `Qed`)",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт 4 и 3 Qed верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
@@ -404,7 +449,7 @@
   {
    "line": 197,
    "theorem": "_pair",
-   "claim": "`_pair`",
+   "claim": "[^3]: `src/category/SetoidProducts.v` (4 `Qed`) и `src/category/SetoidEqualizers.v` (3 `Qed`); 0 `Admitted`, 0 аксиом: `unit_setoid`, `setoid_terminal`, `prod_setoid`, `setoid_fst`, `setoid_snd`, `setoid_pair`, `setoid_prod_beta1`, `setoid_prod_beta2`, `setoid_prod_unique`; `eq_setoid`, `eq_incl`, `eq_mediator`, `eq_equalizes`, `eq_univ`, `eq_unique`. Сборка декартовых квадратов из бинарных произведений и уравнителей в произвольной категории и в `SetoidCat` проведена в `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом): `is_pullback`, `pullback_from_product_and_equalizer`, `setoid_has_pullbacks`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Сокращённая запись имени setoid_pair (category/SetoidProducts.v); полное имя в формализации есть.",
@@ -418,6 +463,33 @@
    "verdict": "ok",
    "note": "Сокращённая запись имени setoid_prod_unique (category/SetoidProducts.v); полное имя в формализации есть.",
    "external": true
+  },
+  {
+   "line": 197,
+   "theorem": "pullback_from_product_and_equalizer",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^3]: `src/category/SetoidProducts.v` (4 `Qed`) и `src/category/SetoidEqualizers.v` (3 `Qed`); 0 `Admitted`, 0 аксиом: `unit_setoid`, `setoid_terminal`, `prod_setoid`, `setoid_fst`, `setoid_snd`, `setoid_pair`, `setoid_prod_beta1`, `setoid_prod_beta2`, `setoid_prod_unique`; `eq_setoid`, `eq_incl`, `eq_mediator`, `eq_equalizes`, `eq_univ`, `eq_unique`. Сборка декартовых квадратов из бинарных произведений и уравнителей в произвольной категории и в `SetoidCat` проведена в `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом): `is_pullback`, `pullback_from_product_and_equalizer`, `setoid_has_pullbacks`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:86) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem pullback_from_product_and_equalizer : forall (C : Category) (A B D prod P : cat_obj C) (f : cat_mor C A D) (g : cat_mor C B D) (pi1 : cat_mor C prod A) (pi2 : cat_mor C prod B) (inc : cat_mor C P prod), is_binary_product C A B prod pi1 pi2 -> is_equalizer C prod D (cat_comp C prod A D f pi1) (cat_comp C prod B D g pi2) P inc -> is_pullback C A B D P f g (cat_comp C P prod A pi1 inc) (cat_comp C P prod B pi2 i"
+  },
+  {
+   "line": 197,
+   "theorem": "setoid_has_pullbacks",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^3]: `src/category/SetoidProducts.v` (4 `Qed`) и `src/category/SetoidEqualizers.v` (3 `Qed`); 0 `Admitted`, 0 аксиом: `unit_setoid`, `setoid_terminal`, `prod_setoid`, `setoid_fst`, `setoid_snd`, `setoid_pair`, `setoid_prod_beta1`, `setoid_prod_beta2`, `setoid_prod_unique`; `eq_setoid`, `eq_incl`, `eq_mediator`, `eq_equalizes`, `eq_univ`, `eq_unique`. Сборка декартовых квадратов из бинарных произведений и уравнителей в произвольной категории и в `SetoidCat` проведена в `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом): `is_pullback`, `pullback_from_product_and_equalizer`, `setoid_has_pullbacks`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:249) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem setoid_has_pullbacks : forall (A B D : Setoid) (f : SetoidMor A D) (g : SetoidMor B D), is_pullback SetoidCat A B D (setoid_pullback A B D f g) f g (setoid_pullback_fst A B D f g) (setoid_pullback_snd A B D f g)."
+  },
+  {
+   "line": 197,
+   "theorem": "setoid_prod_beta2",
+   "file": "src/category/SetoidProducts.v",
+   "claim": "[^3]: `src/category/SetoidProducts.v` (4 `Qed`) и `src/category/SetoidEqualizers.v` (3 `Qed`); 0 `Admitted`, 0 аксиом: `unit_setoid`, `setoid_terminal`, `prod_setoid`, `setoid_fst`, `setoid_snd`, `setoid_pair`, `setoid_prod_beta1`, `setoid_prod_beta2`, `setoid_prod_unique`; `eq_setoid`, `eq_incl`, `eq_mediator`, `eq_equalizes`, `eq_univ`, `eq_unique`. Сборка декартовых квадратов из бинарных произведений и уравнителей в произвольной категории и в `SetoidCat` проведена в `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом): `is_pullback`, `pullback_from_product_and_equalizer`, `setoid_has_pullbacks`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidProducts.v:80) при приёмке сдачи Carbon, 15.12.2026 (313-а): Lemma setoid_prod_beta2 : forall (C A B : Setoid) (f : SetoidMor C A) (g : SetoidMor C B), cat_mor_eq SetoidCat C B (cat_comp SetoidCat C (prod_setoid A B) B (setoid_snd A B) (setoid_pair C A B f g)) g."
   },
   {
    "line": 198,
@@ -438,7 +510,7 @@
   {
    "line": 200,
    "theorem": null,
-   "claim": "`src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
+   "claim": "`src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом)",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Место 6.8. 05.12.2026, первая вычитка. Слова о состоянии хранилища устарели: слой src/category (13 файлов, 49 Qed) входит в origin/main (коммит 90ebd74 — предок origin/main), а цена сверена компилятором по каждому объявлению слоя — все замкнуты (Closed under the global context). Счёт верен. Место П11 таблицы. [06.12.2026, шаг 5: слой src/category теперь 16 файлов, 120 Qed (добавлены LevelEmbeddingEquivalence.v, ERRCategoryRecord.v, UniverseWall.v), все объявления замкнуты. Решение автора 83-а: слова о ветках, коммитах и push снять, цену по компилятору оставить. Слово автора 89-а (06.12.2026): страницы приведены к проверенному — 59 правок внесены (правки-часть-XIV/шаг-05-цена-и-хранилище.txt). Место закрыто.] [06.12.2026, шаг по решению 88-б: слой src/category — 17 файлов, 143 Qed (добавлен YonedaEmbeddingLevels.v, 23 Qed), все объявления замкнуты. Слово автора 92-а (06.12.2026): счёт на страницах 14.1, 14.2, 14.7 обновлён (правки-часть-XIV/шаг-07-вложение-Йонеды.txt).]"
@@ -446,7 +518,7 @@
   {
    "line": 200,
    "theorem": "_univ",
-   "claim": "`_univ`",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Сокращённая запись имени subobject_univ (category/SetoidClassifier.v); полное имя в формализации есть.",
@@ -456,16 +528,115 @@
    "line": 200,
    "theorem": "char_self",
    "file": "src/category/SetoidClassifier.v",
-   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 Qed, 0 Admitted, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`/`_univ`/`_unique`.",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (category/SetoidClassifier.v:58): Lemma char_self : forall (A : Setoid) (chi : SetoidMor A omega_setoid), cat_mor_eq SetoidCat A omega_setoid (char A (fun a => sm_map chi a) (fun a a' H => sm_resp chi H)) chi. По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 200,
+   "theorem": "all_monos_classified_iff_unique_choice",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:769) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem all_monos_classified_iff_unique_choice : (forall (M A : Setoid) (m : SetoidMor M A), is_mono SetoidCat M A m -> classified_by_omega M A m) <-> SetoidUniqueChoice."
+  },
+  {
+   "line": 200,
+   "theorem": "all_monos_regular_iff_unique_choice",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:757) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem all_monos_regular_iff_unique_choice : (forall (M A : Setoid) (m : SetoidMor M A), is_mono SetoidCat M A m -> is_regular_mono SetoidCat M A m) <-> SetoidUniqueChoice."
+  },
+  {
+   "line": 200,
+   "theorem": "classifier_square_is_pullback",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:281) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem classifier_square_is_pullback : forall (A : Setoid) (P : st_carrier A -> Prop) (HP : forall a a', st_eq a a' -> (P a <-> P a')), is_pullback SetoidCat A unit_setoid omega_setoid (sub_setoid A P) (char A P HP) setoid_true (sub_incl A P) (to_unit (sub_setoid A P))."
+  },
+  {
+   "line": 200,
+   "theorem": "im_factorization_commutes",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:436) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem im_factorization_commutes : forall (M A : Setoid) (f : SetoidMor M A), cat_mor_eq SetoidCat M A (cat_comp SetoidCat M (im_setoid M A f) A (im_incl M A f) (im_surj M A f)) f."
+  },
+  {
+   "line": 200,
+   "theorem": "im_incl_is_regular_mono",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:452) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem im_incl_is_regular_mono : forall (M A : Setoid) (f : SetoidMor M A), is_regular_mono SetoidCat (im_setoid M A f) A (im_incl M A f)."
+  },
+  {
+   "line": 200,
+   "theorem": "im_surj_is_epi",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:444) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem im_surj_is_epi : forall (M A : Setoid) (f : SetoidMor M A), is_epi SetoidCat M (im_setoid M A f) (im_surj M A f)."
+  },
+  {
+   "line": 200,
+   "theorem": "regular_mono_iff_classified_by_omega",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:533) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem regular_mono_iff_classified_by_omega : forall (M A : Setoid) (m : SetoidMor M A), is_regular_mono SetoidCat M A m <-> classified_by_omega M A m."
+  },
+  {
+   "line": 200,
+   "theorem": "setoid_balanced_iff_unique_choice",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:603) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem setoid_balanced_iff_unique_choice : is_balanced SetoidCat <-> SetoidUniqueChoice."
+  },
+  {
+   "line": 200,
+   "theorem": "setoid_epi_iff_surj",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:347) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem setoid_epi_iff_surj : forall (A B : Setoid) (e : SetoidMor A B), is_epi SetoidCat A B e <-> is_setoid_surj A B e."
+  },
+  {
+   "line": 200,
+   "theorem": "setoid_mono_iff_reflects_eq",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:318) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem setoid_mono_iff_reflects_eq : forall (M A : Setoid) (m : SetoidMor M A), is_mono SetoidCat M A m <-> reflects_eq M A m."
+  },
+  {
+   "line": 200,
+   "theorem": "witness_extraction_gives_unique_choice",
+   "file": "src/category/SetoidToposCalibration.v",
+   "claim": "[^6]: `src/category/SetoidClassifier.v` (4 `Qed`, 0 `Admitted`, 0 аксиом): `omega_setoid` $=(Prop,\\leftrightarrow)$, `setoid_true`, `char`, `char_self`, `sub_setoid`, `subobject_commute`, `subobject_univ`, `subobject_unique`. В `src/category/SetoidToposCalibration.v` (26 `Qed`, 0 аксиом) доказано, что квадрат подсетоида есть декартов квадрат (`classifier_square_is_pullback`), всякий морфизм в `SetoidCat` допускает каноническую факторизацию образа на эпиморфизм и регулярный мономорфизм (`setoid_mono_iff_reflects_eq`, `setoid_epi_iff_surj`, `im_factorization_commutes`, `im_surj_is_epi`, `im_incl_is_regular_mono`), `omega_setoid` классифицирует в точности регулярные мономорфизмы (`regular_mono_iff_classified_by_omega`) — всё это без аксиом. Сбалансированность `SetoidCat`, регулярность всех мономорфизмов и их классификация равносильны — каждая — посылке единственного выбора `SetoidUniqueChoice` (`setoid_balanced_iff_unique_choice`, `all_monos_regular_iff_unique_choice`, `all_monos_classified_iff_unique_choice`); посылка в файле не принята, а из извлечения свидетеля она следует (`witness_extraction_gives_unique_choice`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/SetoidToposCalibration.v:784) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem witness_extraction_gives_unique_choice : (forall (T : Type) (P : T -> Prop), (exists x, P x) -> {x : T | P x}) -> SetoidUniqueChoice."
+  },
+  {
    "line": 201,
    "theorem": "pairing_unique_leibniz",
    "file": "src/process/ProcessChainLimit.v",
-   "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`,",
+   "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 `Qed`, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) введено собственное условие Коши на процессе пар `nat -> Q * Q` (`pair_process_cauchy_iff_components`) и доказано категорное универсальное свойство копредела со стрелками переходов для диагонали согласованной постадийно монотонной цепи в `CauchyProcessCat` (`coherent_monotone_diagonal_is_categorical_colimit`, `directed_colimit_unique_up_to_process_equiv`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:112): Theorem pairing_unique_leibniz : forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n = R1 n) -> (forall n, process_snd p n = R2 n) -> forall n, p n = process_product R1 R2 n. По компилятору: замкнуто (Closed under the global context)."
@@ -474,7 +645,7 @@
    "line": 201,
    "theorem": "two_pairings_agree",
    "file": "src/process/ProcessChainLimit.v",
-   "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`,",
+   "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 `Qed`, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) введено собственное условие Коши на процессе пар `nat -> Q * Q` (`pair_process_cauchy_iff_components`) и доказано категорное универсальное свойство копредела со стрелками переходов для диагонали согласованной постадийно монотонной цепи в `CauchyProcessCat` (`coherent_monotone_diagonal_is_categorical_colimit`, `directed_colimit_unique_up_to_process_equiv`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:122): Theorem two_pairings_agree : forall (R1 R2 : RealProcess) (p q : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> (forall n, process_fst q n == R1 n) -> (forall n, process_snd q n == R2 n) -> pair_process_eq p q. По компилятору: замкнуто (Closed under the global context)."
@@ -483,7 +654,7 @@
    "line": 201,
    "theorem": "pairing_respects_equiv",
    "file": "src/process/ProcessChainLimit.v",
-   "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 Qed, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`,",
+   "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 `Qed`, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) введено собственное условие Коши на процессе пар `nat -> Q * Q` (`pair_process_cauchy_iff_components`) и доказано категорное универсальное свойство копредела со стрелками переходов для диагонали согласованной постадийно монотонной цепи в `CauchyProcessCat` (`coherent_monotone_diagonal_is_categorical_colimit`, `directed_colimit_unique_up_to_process_equiv`).",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:152): Theorem pairing_respects_equiv : forall R1 R2 S1 S2 : RealProcess, R1 ~~ S1 -> R2 ~~ S2 -> process_fst (process_product R1 R2) ~~ process_fst (process_product S1 S2) /\\ process_snd (process_product R1 R2) ~~ process_snd (process_product S1 S2). По компилятору: замкнуто (Closed under the global context)."
@@ -541,6 +712,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (process/ProcessChainLimit.v:469): Theorem process_chain_limit_synthesis : (forall (R1 R2 : RealProcess) (p : nat -> Q * Q), (forall n, process_fst p n == R1 n) -> (forall n, process_snd p n == R2 n) -> pair_process_eq p (process_product R1 R2)) /\\ (forall chain : nat -> RealProcess, coherent_chain chain -> is_Cauchy (chain_diagonal chain) /\\ (forall L : RealProcess, chain_tends_to chain L <-> L ~~ chain_diagonal chain)) /\\ (forall R : RealProcess, ch По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 201,
+   "theorem": "directed_colimit_unique_up_to_process_equiv",
+   "file": "src/category/ProcessAndERRSynthesis.v",
+   "claim": "[^7]: `src/process/ProcessChainLimit.v` (34 `Qed`, 0 аксиом): спаривание — `pair_process_eq`, `pairing_unique`, `pairing_unique_leibniz`, `two_pairings_agree`, `product_universal_property`, `pairing_respects_equiv`; цепи — `coherent_chain`, `chain_tends_to`, `coherent_diagonal_cauchy`, `coherent_members_near_diagonal`, `coherent_chain_tends_to_diagonal`, `chain_limit_unique`, `chain_limit_respects_equiv`, `diagonal_is_the_limit`, `coherent_limit_is_cauchy`; стадии — `stage_chain`, `stage_chain_coherent_iff_cauchy`, `stages_tend_to_process_iff_cauchy`; граница — `spike_chain`, `spike_chain_tends_to_zero`, `spike_diagonal_not_zero`, `diagonal_not_limit_without_coherence`, `step_chain`, `coherence_sufficient_not_necessary`; свод — `process_chain_limit_synthesis`. В `src/category/ProcessAndERRSynthesis.v` (26 `Qed`, 0 аксиом) введено собственное условие Коши на процессе пар `nat -> Q * Q` (`pair_process_cauchy_iff_components`) и доказано категорное универсальное свойство копредела со стрелками переходов для диагонали согласованной постадийно монотонной цепи в `CauchyProcessCat` (`coherent_monotone_diagonal_is_categorical_colimit`, `directed_colimit_unique_up_to_process_equiv`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (category/ProcessAndERRSynthesis.v:512) при приёмке сдачи Carbon, 15.12.2026 (313-а): Theorem directed_colimit_unique_up_to_process_equiv : forall (D : DirectedProcessDiagram) (L1 L2 : CauchyObj) (cc1 : ProcessCocone D L1) (cc2 : ProcessCocone D L2), is_directed_colimit D L1 cc1 -> is_directed_colimit D L2 cc2 -> proj1_sig L1 ~~ proj1_sig L2."
   }
  ]
 }

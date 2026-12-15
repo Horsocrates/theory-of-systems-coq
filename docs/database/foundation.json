@@ -31432,5 +31432,699 @@
       "0-axioms"
     ],
     "notes": "Создан 08.12.2026 (аудит слоя foundation, направление 7; решения автора 205-а и 211-а). 37 Qed, 0 Admitted, 0 аксиом; по Print Assumptions все 37 утверждений Closed under the global context. Слово автора приведено в шапке файла дословно; чтение аудита названо чтением в шапке и в итоговой заметке. Связки с уже доказанным (tree_levels_is_tree_depth, tree_size_is_parts_plus_insides, fork_grows_in_width, history_of_distinctions_has_monotone_subsequence, chain_is_not_grown) названы связками."
+  },
+  {
+    "num": 2196,
+    "path": "src/foundation/ReasoningConstitution.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Topological numbering of a directed acyclic graph, inductive invariants of transition systems and the decreasing natural-number variant for total correctness (Floyd–Hoare method). Here the dependency order comes from a fixed eight-step table. A single natural number encodes the remaining returns, steps and rounds. Operator interventions are outside that termination argument.",
+    "title": "A reasoning pass with ordered inputs, bounded returns and a fixed frame",
+    "topic": "A pass consists of a foundation step, six reasoning domains and an answer. For arbitrary verdict functions the transition system preserves an accepted prefix, restricts changes of frame and bounds the number of submissions needed for closure or a named stop without operator events.",
+    "role": "Formal model for the Architecture of Reasoning instrument (journal 08, section Р.8). Uses FunctionalSystem and fs_lift, relates step numbers to the domain cycle and reflection, and checks separate tables for comparisons, question defects and E/R/R references. No module in the current build imports it.",
+    "qed": 71,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List, Arith, Lia, Bool, Relations",
+      "TheoryOfSystems_Core_ERR",
+      "foundation.ERRActualization",
+      "foundation.KnowledgeDomainCycle",
+      "foundation.ReflectionRecursion",
+      "foundation.ComparisonLevels",
+      "foundation.KnowledgeQuestion",
+      "foundation.ERRWellFormedness"
+    ],
+    "err": {
+      "elements": "В pass_system восемь шагов уровня L1 образуют систему L2. В модели переходов состояние хранит текущие записи, летопись принятых записей, указатель, счётчики и статус. Каждое событие подаёт запись или команду оператора.",
+      "roles": "Отношение feeds указывает, результат какого шага доступен другому шагу. Функция view выбирает записи по той же таблице takes. Шаг 3 задаёт рамку, шаг 4 получает запись шага 3, шаг 6 видит номера 0–5.",
+      "rules": "Правило pass_system требует ацикличности feeds. В переходах вердикт rule определяет принятие, блокировку или запрос возврата. Для возврата по записи нужны разрешённая цель, непустой список причин и запас возвратов. Оператор может возобновить остановленный проход даже на шаге остановки.",
+      "p4": "Исполнение задано на конечном списке событий. При конечных бюджетах и без команд оператора мера work_left ограничивает число подач до выхода из открытого состояния. Тип записей Rec произволен. Команды оператора могут заново открыть проход и не расходуют лимит возвратов."
+    },
+    "lemmas": [
+      {
+        "name": "answer_step",
+        "kind": "Definition",
+        "role": "Номер шага ответа равен 7."
+      },
+      {
+        "name": "past_answer",
+        "kind": "Definition",
+        "role": "Указатель после принятия ответа равен 8."
+      },
+      {
+        "name": "takes",
+        "kind": "Definition",
+        "role": "Перечень номеров записей, доступных правилу данного шага."
+      },
+      {
+        "name": "returns_by_record",
+        "kind": "Definition",
+        "role": "Разрешённые адреса возврата по записи для шагов 2, 5 и 6. Для остальных список пуст."
+      },
+      {
+        "name": "Budgets",
+        "kind": "Record",
+        "role": "Два натуральных предела для кругов шага и возвратов по записям за проход."
+      },
+      {
+        "name": "table_budgets",
+        "kind": "Definition",
+        "role": "Табличные пределы в три круга и пять возвратов."
+      },
+      {
+        "name": "takes_earlier",
+        "kind": "Lemma",
+        "role": "Каждый вход шага имеет строго меньший номер."
+      },
+      {
+        "name": "returns_earlier",
+        "kind": "Lemma",
+        "role": "Каждая цель из таблицы возвратов имеет строго меньший номер."
+      },
+      {
+        "name": "PassStep",
+        "kind": "Inductive",
+        "role": "Основание, шесть доменов и ответ."
+      },
+      {
+        "name": "step_no",
+        "kind": "Definition",
+        "role": "Ставит восьми шагам в соответствие номера от 0 до 7."
+      },
+      {
+        "name": "all_steps",
+        "kind": "Definition",
+        "role": "Список восьми шагов в порядке номеров."
+      },
+      {
+        "name": "all_steps_numbered",
+        "kind": "Lemma",
+        "role": "Нумерация списка шагов даёт seq 0 8."
+      },
+      {
+        "name": "feeds",
+        "kind": "Definition",
+        "role": "Запись a входит в список входов b по таблице takes."
+      },
+      {
+        "name": "feeds_earlier",
+        "kind": "Lemma",
+        "role": "Вдоль ребра feeds номер шага возрастает."
+      },
+      {
+        "name": "OrderedDependence",
+        "kind": "Definition",
+        "role": "Запрещает непустую цепь зависимостей от элемента к нему же."
+      },
+      {
+        "name": "feeds_chain_earlier",
+        "kind": "Lemma",
+        "role": "Номер возрастает вдоль любой непустой цепи feeds."
+      },
+      {
+        "name": "feeds_acyclic",
+        "kind": "Lemma",
+        "role": "Из строгого роста номера выводит отсутствие циклов зависимости."
+      },
+      {
+        "name": "pass_system",
+        "kind": "Definition",
+        "role": "Система L2 со всеми шагами на L1 и отношением feeds."
+      },
+      {
+        "name": "pass_is_a_system",
+        "kind": "Theorem",
+        "role": "Раскрывает элементы и роли pass_system и подтверждает её правило ацикличности."
+      },
+      {
+        "name": "Verdict",
+        "kind": "Inductive",
+        "role": "Блокировка, принятие или требование возврата с адресом и списком причин."
+      },
+      {
+        "name": "StopWhy",
+        "kind": "Inductive",
+        "role": "Сбой шага, исчерпание возвратов или превышение бюджета."
+      },
+      {
+        "name": "stop_step",
+        "kind": "Definition",
+        "role": "Извлекает номер шага остановки, отдельно от адреса дефекта."
+      },
+      {
+        "name": "PassStatus",
+        "kind": "Inductive",
+        "role": "Проход открыт, закрыт ответом или остановлен с указанием причины."
+      },
+      {
+        "name": "nonempty",
+        "kind": "Definition",
+        "role": "Булева проверка непустоты списка."
+      },
+      {
+        "name": "nonempty_true",
+        "kind": "Lemma",
+        "role": "Успех проверки исключает пустой список."
+      },
+      {
+        "name": "allowed_return",
+        "kind": "Definition",
+        "role": "Проверяет адрес возврата по таблице и непустоту списка причин."
+      },
+      {
+        "name": "allowed_return_spec",
+        "kind": "Lemma",
+        "role": "Выводит обе выполненные проверки из разрешения возврата."
+      },
+      {
+        "name": "nth_error_firstn_lt",
+        "kind": "Lemma",
+        "role": "Чтение до границы префикса даёт тот же результат, что и в исходном списке."
+      },
+      {
+        "name": "nth_error_firstn_ge",
+        "kind": "Lemma",
+        "role": "Чтение на границе префикса или за ней даёт None."
+      },
+      {
+        "name": "PassEvent",
+        "kind": "Inductive",
+        "role": "Подача записи с флагом перерасхода или команда оператора с адресом и причинами."
+      },
+      {
+        "name": "PassState",
+        "kind": "Record",
+        "role": "Хранит указатель, текущие записи, счётчики, летопись принятых записей и статус."
+      },
+      {
+        "name": "start",
+        "kind": "Definition",
+        "role": "Открывает проход на шаге 0 с пустыми списками и нулевыми счётчиками."
+      },
+      {
+        "name": "view",
+        "kind": "Definition",
+        "role": "Сопоставляет каждому номеру из takes результат поиска текущей записи."
+      },
+      {
+        "name": "set_status",
+        "kind": "Definition",
+        "role": "Заменяет только статус прохода."
+      },
+      {
+        "name": "spend_round",
+        "kind": "Definition",
+        "role": "Увеличивает число потраченных кругов либо останавливает проход при достижении предела."
+      },
+      {
+        "name": "go_back",
+        "kind": "Definition",
+        "role": "Открывает проход на указанном шаге, оставляет предшествующий префикс и обнуляет круги."
+      },
+      {
+        "name": "accept",
+        "kind": "Definition",
+        "role": "Добавляет запись в текущий ход и летопись, продвигает указатель и закрывает проход на ответе."
+      },
+      {
+        "name": "judge",
+        "kind": "Definition",
+        "role": "Применяет правило и проверяет допустимость и остаток бюджета запрошенного возврата."
+      },
+      {
+        "name": "after_budget",
+        "kind": "Definition",
+        "role": "После вердикта останавливает ещё открытый проход при флаге перерасхода."
+      },
+      {
+        "name": "operator_may",
+        "kind": "Definition",
+        "role": "После остановки разрешает также текущий шаг, в остальных случаях только более ранние."
+      },
+      {
+        "name": "kstep",
+        "kind": "Definition",
+        "role": "Обрабатывает одно событие с учётом статуса прохода, адреса и причины возврата."
+      },
+      {
+        "name": "run",
+        "kind": "Fixpoint",
+        "role": "Последовательно применяет kstep к конечному списку событий."
+      },
+      {
+        "name": "run_is_fold",
+        "kind": "Lemma",
+        "role": "Отождествляет исполнение списка событий со свёрткой fold_left."
+      },
+      {
+        "name": "run_app",
+        "kind": "Lemma",
+        "role": "Исполнение конкатенации равносильно последовательному исполнению двух частей."
+      },
+      {
+        "name": "Inv",
+        "kind": "Definition",
+        "role": "Связывает длину хода с указателем, статус с шагом, записи с принятием и летописью, возвраты с пределом."
+      },
+      {
+        "name": "view_stable",
+        "kind": "Lemma",
+        "role": "Совпадение записей до шага гарантирует совпадение его входов."
+      },
+      {
+        "name": "Inv_set_stopped",
+        "kind": "Lemma",
+        "role": "Остановка на текущем шаге до 7 включительно сохраняет инвариант."
+      },
+      {
+        "name": "Inv_spend_round",
+        "kind": "Lemma",
+        "role": "Расход круга в открытом проходе сохраняет инвариант."
+      },
+      {
+        "name": "Inv_go_back",
+        "kind": "Lemma",
+        "role": "Возврат сохраняет инвариант при допустимых границах префикса и счётчика возвратов."
+      },
+      {
+        "name": "Inv_accept",
+        "kind": "Lemma",
+        "role": "Принятие в открытом проходе сохраняет инвариант при вердикте VAccept."
+      },
+      {
+        "name": "Inv_after_budget",
+        "kind": "Lemma",
+        "role": "Обработка флага перерасхода сохраняет инвариант."
+      },
+      {
+        "name": "Inv_judge",
+        "kind": "Lemma",
+        "role": "Любая ветвь проверки записи в открытом проходе сохраняет инвариант."
+      },
+      {
+        "name": "Inv_step",
+        "kind": "Lemma",
+        "role": "Переход по любому событию сохраняет инвариант."
+      },
+      {
+        "name": "Inv_start",
+        "kind": "Lemma",
+        "role": "Начальное состояние удовлетворяет инварианту."
+      },
+      {
+        "name": "Inv_run",
+        "kind": "Lemma",
+        "role": "Инвариант сохраняется на конечном списке событий."
+      },
+      {
+        "name": "every_pass_well_kept",
+        "kind": "Theorem",
+        "role": "Всякое состояние, полученное из start, удовлетворяет Inv."
+      },
+      {
+        "name": "after_budget_keeps",
+        "kind": "Lemma",
+        "role": "Флаг перерасхода сохраняет указатель, записи, летопись и число возвратов."
+      },
+      {
+        "name": "after_budget_open",
+        "kind": "Lemma",
+        "role": "Если после контроля бюджета проход открыт, этот контроль сохранил всё состояние."
+      },
+      {
+        "name": "kstep_cases",
+        "kind": "Lemma",
+        "role": "Разбирает эффекты перехода на четыре случая, включая принятие и два вида возврата."
+      },
+      {
+        "name": "no_skip",
+        "kind": "Theorem",
+        "role": "При Inv каждый шаг до указателя имеет принятую запись на текущих входах."
+      },
+      {
+        "name": "form_after_accepted",
+        "kind": "Theorem",
+        "role": "При Inv в открытом проходе на шаге k+1 уже принята запись шага k."
+      },
+      {
+        "name": "pointer_moves_by_one",
+        "kind": "Theorem",
+        "role": "За одно событие указатель идёт вперёд максимум на единицу."
+      },
+      {
+        "name": "ahead_only_by_acceptance",
+        "kind": "Theorem",
+        "role": "Продвижение на единицу требует события записи с вердиктом VAccept."
+      },
+      {
+        "name": "back_moves_are_returns",
+        "kind": "Theorem",
+        "role": "Каждое движение назад требует непустого списка причин и происходит по таблице либо по команде оператора."
+      },
+      {
+        "name": "return_without_reason_refused",
+        "kind": "Theorem",
+        "role": "Команда оператора без причин оставляет состояние прежним."
+      },
+      {
+        "name": "return_outside_table_blocked",
+        "kind": "Theorem",
+        "role": "Недопустимый запрос возврата по записи в открытом проходе оставляет указатель на месте."
+      },
+      {
+        "name": "work_left",
+        "kind": "Definition",
+        "role": "Кодирует остаток возвратов, шагов и кругов одной натуральной мерой."
+      },
+      {
+        "name": "spend_decreases",
+        "kind": "Lemma",
+        "role": "Расход круга, после которого проход остаётся открытым, строго уменьшает меру."
+      },
+      {
+        "name": "accept_decreases",
+        "kind": "Lemma",
+        "role": "Принятие на шагах от 0 до 7 строго уменьшает меру."
+      },
+      {
+        "name": "go_back_decreases",
+        "kind": "Lemma",
+        "role": "Возврат на шаг до 7 включительно с расходом доступной единицы бюджета строго уменьшает меру."
+      },
+      {
+        "name": "judge_decreases",
+        "kind": "Lemma",
+        "role": "При Inv переход judge из открытого состояния в открытое уменьшает меру."
+      },
+      {
+        "name": "record_decreases",
+        "kind": "Lemma",
+        "role": "При Inv подача записи из открытого состояния в открытое уменьшает меру."
+      },
+      {
+        "name": "is_record",
+        "kind": "Definition",
+        "role": "Отличает событие подачи записи от команды оператора."
+      },
+      {
+        "name": "records_on_ended",
+        "kind": "Lemma",
+        "role": "Последовательность одних записей сохраняет закрытое или остановленное состояние."
+      },
+      {
+        "name": "pass_ends",
+        "kind": "Theorem",
+        "role": "При Inv открытый проход после списка одних записей длиной больше work_left уже закрыт или остановлен."
+      },
+      {
+        "name": "pass_ends_named",
+        "kind": "Theorem",
+        "role": "При Inv конец означает закрытие на позиции 8 либо остановку с указанием шага от 0 до 7."
+      },
+      {
+        "name": "start_work_left",
+        "kind": "Theorem",
+        "role": "Вычисляет начальную меру через оба предела бюджета."
+      },
+      {
+        "name": "answer_rests_on_accepted_grounds",
+        "kind": "Theorem",
+        "role": "При Inv закрытие гарантирует принятые записи всех шагов от 0 до 7 на текущих входах."
+      },
+      {
+        "name": "answer_closed_by_reflection",
+        "kind": "Corollary",
+        "role": "В частности, закрытый проход с Inv содержит принятую запись шага 6."
+      },
+      {
+        "name": "status_part",
+        "kind": "Definition",
+        "role": "Выделяет указатель, оба счётчика и статус."
+      },
+      {
+        "name": "status_is_rule_of_record",
+        "kind": "Theorem",
+        "role": "При общем исходном состоянии и флаге бюджета равные вердикты дают одинаковую status_part."
+      },
+      {
+        "name": "accepted_kept_unless_return",
+        "kind": "Theorem",
+        "role": "При Inv запись j сохраняется, если до и после перехода указатель строго выше j."
+      },
+      {
+        "name": "taken_frame",
+        "kind": "Definition",
+        "role": "Выделяет значение frame_of записи шага 3, когда указатель уже прошёл этот шаг."
+      },
+      {
+        "name": "comparison_reads_the_frame",
+        "kind": "Lemma",
+        "role": "Входы шага 4 включают результат поиска записи шага 3."
+      },
+      {
+        "name": "frame_changes_only_by_return",
+        "kind": "Theorem",
+        "role": "При Inv изменение рамки возможно при переходе с 3 на 4 или возврате из позиции выше 3 на шаг не выше 3."
+      },
+      {
+        "name": "frame_released_only_by_a_return",
+        "kind": "Corollary",
+        "role": "При Inv изменение уже взятой рамки требует возврата с непустым списком причин."
+      },
+      {
+        "name": "ledger_only_appended",
+        "kind": "Theorem",
+        "role": "За один переход летопись принятых записей сохраняется как префикс."
+      },
+      {
+        "name": "course_drawn_from_ledger",
+        "kind": "Theorem",
+        "role": "При Inv каждая пара номера и текущей записи содержится в летописи."
+      },
+      {
+        "name": "reflection_reads_the_slice",
+        "kind": "Theorem",
+        "role": "Номера входов шага 6 составляют field 6, то есть 0–5."
+      },
+      {
+        "name": "reflection_checked_by_rule",
+        "kind": "Theorem",
+        "role": "При Inv текущая запись шага 6 принята правилом этого шага."
+      },
+      {
+        "name": "table_work_left",
+        "kind": "Theorem",
+        "role": "Для табличных пределов начальная мера равна 215."
+      },
+      {
+        "name": "in_course",
+        "kind": "Definition",
+        "role": "Проверяет, что номер шага меньше 6."
+      },
+      {
+        "name": "CourseStep",
+        "kind": "Definition",
+        "role": "Подтип шагов от 0 до 5."
+      },
+      {
+        "name": "course_feeds",
+        "kind": "Definition",
+        "role": "Ограничивает feeds шагами наблюдаемого хода."
+      },
+      {
+        "name": "course_chain_earlier",
+        "kind": "Lemma",
+        "role": "Номера растут вдоль непустых цепей зависимостей внутри хода."
+      },
+      {
+        "name": "course_acyclic",
+        "kind": "Lemma",
+        "role": "Исключает циклы зависимостей в ходе 0–5."
+      },
+      {
+        "name": "course_system",
+        "kind": "Definition",
+        "role": "Представляет ход 0–5 системой L2."
+      },
+      {
+        "name": "reflection_view",
+        "kind": "Definition",
+        "role": "Поднимает course_system с L2 на L3 с помощью fs_lift."
+      },
+      {
+        "name": "reflection_lifts_the_course",
+        "kind": "Theorem",
+        "role": "Показывает сохранение элементов, отношения и условия на него при подъёме."
+      },
+      {
+        "name": "reflection_outside_its_course",
+        "kind": "Theorem",
+        "role": "Шаги 6 и 7 вне хода, номер 6 вне field 6 и field 7 не включено в field 6."
+      },
+      {
+        "name": "stage_of_step",
+        "kind": "Definition",
+        "role": "Сопоставляет шагам 1–5 стадии ReflectionRecursion, остальным даёт None."
+      },
+      {
+        "name": "reflection_reruns_the_five",
+        "kind": "Theorem",
+        "role": "Сверяет список меток шагов 1–5 с reflection_stages."
+      },
+      {
+        "name": "domain_of",
+        "kind": "Definition",
+        "role": "Сопоставляет шесть внутренних шагов доменам KnowledgeDomainCycle."
+      },
+      {
+        "name": "domain_numbers_agree",
+        "kind": "Theorem",
+        "role": "Номер сопоставленного домена равен номеру шага."
+      },
+      {
+        "name": "stages_monotone_along_the_pass",
+        "kind": "Theorem",
+        "role": "Порядок номеров шагов с доменами влечёт неубывание рангов стадий."
+      },
+      {
+        "name": "verifier_is_reflection",
+        "kind": "Theorem",
+        "role": "Среди шагов с доменом только рефлексия соответствует стадии проверки."
+      },
+      {
+        "name": "decision_is_the_framework",
+        "kind": "Theorem",
+        "role": "Среди шагов с доменом только выбор рамки имеет ведущий вид CSelective."
+      },
+      {
+        "name": "measure_kept",
+        "kind": "Definition",
+        "role": "Использует uniform для сверки меток мерила во всех строках."
+      },
+      {
+        "name": "rows_under_the_taken_measure",
+        "kind": "Theorem",
+        "role": "Проставление одной метки всем строкам даёт успешную проверку."
+      },
+      {
+        "name": "switched_measure_blocked",
+        "kind": "Theorem",
+        "role": "Если первая строка имеет заданную метку, а вторая другую, проверка measure_kept даёт false."
+      },
+      {
+        "name": "all_defects",
+        "kind": "Definition",
+        "role": "Перечисляет пять видов дефекта вопроса из KnowledgeQuestion."
+      },
+      {
+        "name": "question_findings",
+        "kind": "Definition",
+        "role": "Оставляет в перечне дефекты, обнаруженные проверкой strikes."
+      },
+      {
+        "name": "findings_are_the_defects",
+        "kind": "Theorem",
+        "role": "Попадание в список находок равносильно положительному результату strikes."
+      },
+      {
+        "name": "well_formed_question_no_findings",
+        "kind": "Theorem",
+        "role": "Для вопроса с well_formed = true список находок пуст."
+      },
+      {
+        "name": "foundation_verdict",
+        "kind": "Definition",
+        "role": "Принимает основание по флагу записи вопроса."
+      },
+      {
+        "name": "caveat_due",
+        "kind": "Definition",
+        "role": "При наличии находок требует флаг оговорки, без находок всегда даёт true."
+      },
+      {
+        "name": "defects_do_not_block",
+        "kind": "Theorem",
+        "role": "При фиксированном флаге записи вердикт основания одинаков для любых вопросов."
+      },
+      {
+        "name": "defect_needs_caveat",
+        "kind": "Theorem",
+        "role": "При обнаруженном дефекте отсутствие оговорки даёт caveat_due = false."
+      },
+      {
+        "name": "pass_err",
+        "kind": "Definition",
+        "role": "Задаёт отдельную таблицу из восьми элементов, роли и правила со ссылками между категориями."
+      },
+      {
+        "name": "pass_err_well_formed",
+        "kind": "Theorem",
+        "role": "Вычислением проверяет отсутствие прямых самоссылок и ссылок правила на правило."
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "pass_is_a_system",
+        "analysis": "Система pass_system задаёт элементы, уровни и отношение явно. Содержательная часть доказательства проходит через takes_earlier и feeds_chain_earlier. Номер строго растёт вдоль всякой непустой цепи feeds, поэтому цикл невозможен. Это порядок входных зависимостей. Указатель выполнения может двигаться назад.",
+        "tags": [
+          "E/R/R",
+          "acyclicity",
+          "FunctionalSystem"
+        ]
+      },
+      {
+        "name": "every_pass_well_kept",
+        "analysis": "Индукция по событиям переносит Inv из start. При принятии и усечении хода лемма view_stable сохраняет входы уцелевших записей, так что их вердикты по-прежнему равны VAccept. В закрытом состоянии указатель равен 8. Из no_skip следует принятие каждой записи 0–7. Само правило может принимать всё, поэтому истинность ответа из принятия не следует.",
+        "tags": [
+          "invariant",
+          "accepted-prefix",
+          "transition-system"
+        ]
+      },
+      {
+        "name": "pass_ends",
+        "analysis": "Для открытого состояния с Inv требуется список только из ERecord длиной строго больше work_left. Если после подачи проход открыт, record_decreases даёт строгое убывание. Если проход завершён, records_on_ended сохраняет состояние. При трёх кругах и пяти возвратах начальная мера равна 215, значит 216 подач достаточно для ответа или остановки. Это верхняя оценка. Оператор исключён посылкой forallb is_record.",
+        "tags": [
+          "termination",
+          "ranking-function",
+          "P4"
+        ]
+      },
+      {
+        "name": "frame_released_only_by_a_return",
+        "analysis": "При Inv и указателе выше 3 смена taken_frame требует возврата с непустым списком причин. Лемма accepted_kept_unless_return сохраняет саму запись, пока оба положения указателя выше 3. Шаг 4 получает эту запись в view, но произвольное rule может её игнорировать. Проверка switched_measure_blocked отдельно вычисляет значение measure_kept при разных метках первых двух строк.",
+        "tags": [
+          "frame",
+          "returns",
+          "comparison"
+        ]
+      },
+      {
+        "name": "pass_err_well_formed",
+        "analysis": "В pass_err компонент 8 ссылается на элементы 0–7, компонент 9 на компоненты 0–8. Вычисление проверяет отсутствие прямых самоссылок и ссылок правила на правило. Таблица не использует takes и не хранит отдельные пары feeds. Соответствие этой кодировки графу pass_system отдельной теоремой не установлено.",
+        "tags": [
+          "E/R/R",
+          "well-formedness",
+          "finite-check"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "new-framing",
+      "claim": "Зависимости одного прохода рассуждения представлены как роли FunctionalSystem. Одна таблица входов служит и для доказательства ацикличности, и для сохранения ранее принятых записей при возвратах. Отсюда видно, почему выбранная рамка удерживается до пересмотра шага 3 или более раннего шага.",
+      "caveat": "Топологическая нумерация, индуктивный инвариант и убывающая мера стандартны. Проверены свойства параметрической модели. Связь вердиктов с содержанием записей и соответствие программы модели требуют дополнительных доказательств. Правило шага — произвольный параметр: правило, принимающее всё, закрывает проход за восемь подач. Граница в 216 подач относится к подачам записей, команды оператора в неё не входят. Таблица pass_err — отдельная от зависимости feeds: её проверка не доказывает ацикличности."
+    },
+    "tags": [
+      "foundation",
+      "architecture-of-reasoning",
+      "E/R/R",
+      "P4",
+      "invariant",
+      "termination",
+      "reflection",
+      "0-axioms"
+    ],
+    "notes": "Числа в шапке совпадают с исходником. В перечне 120 объявлений. Rec, B, rule и frame_of заданы как переменные секции Kernel. При сравнении статусов status_is_rule_of_record фиксирует общий флаг перерасхода и сравнивает только status_part. Свёртка run_is_fold получает весь список событий, а ps_ledger хранит только принятые записи. Запись подготовлена линией Codex 13.12.2026 (Книги/audit-codex/p01/ReasoningConstitution.md), принята аудитом 15.12.2026 (314-а): файл прочитан целиком, 120 объявлений, 71 Qed, все без допущений. Оценка Codex — 3, принята 2: непривычная формализация стандартных средств (инвариант, убывающая мера) на канон доменов рассуждения."
   }
 ]

@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**422 files / 5628 Qed.** Score distribution: s5=0 / s4=26 / s3=119 / s2=227 / s1=50 / s0=0
+**423 files / 5699 Qed.** Score distribution: s5=0 / s4=26 / s3=119 / s2=228 / s1=50 / s0=0
 
 ---
 
@@ -15170,4 +15170,155 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Два варианта нового различения из слова автора (08.12.2026) записаны двумя шагами роста на деревьях различений; показано, что шаги разные, что оба сохраняют прежнее (отсюда посылка роста в L5_as_Theorem.v), что из одного листа они дают ровно деревья, где у узла не меньше двух частей, и что запись 2, 3, 1 такими шагами не получается.
 > _Caveat:_ Математика элементарна: операции роста на конечных деревьях и класс деревьев без узлов с одной частью известны в комбинаторике. Чтение двух вариантов как двух шагов и чтение «число ролей уровня = ширина уровня» — чтение аудита, не формула автора. Деревья без меток. О новизне не говорится.
+
+---
+
+## #2196 - `src/foundation/ReasoningConstitution.v` - score 2 (new-framing)
+
+**A reasoning pass with ordered inputs, bounded returns and a fixed frame**
+
+- **Topic.** A pass consists of a foundation step, six reasoning domains and an answer. For arbitrary verdict functions the transition system preserves an accepted prefix, restricts changes of frame and bounds the number of submissions needed for closure or a named stop without operator events.
+- **Role.** Formal model for the Architecture of Reasoning instrument (journal 08, section Р.8). Uses FunctionalSystem and fs_lift, relates step numbers to the domain cycle and reflection, and checks separate tables for comparisons, question defects and E/R/R references. No module in the current build imports it.
+- **Counts.** Qed 71 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool, Relations; TheoryOfSystems_Core_ERR; foundation.ERRActualization; foundation.KnowledgeDomainCycle; foundation.ReflectionRecursion; foundation.ComparisonLevels; foundation.KnowledgeQuestion; foundation.ERRWellFormedness
+- **E/R/R.** _Elements:_ В pass_system восемь шагов уровня L1 образуют систему L2. В модели переходов состояние хранит текущие записи, летопись принятых записей, указатель, счётчики и статус. Каждое событие подаёт запись или команду оператора. _Roles:_ Отношение feeds указывает, результат какого шага доступен другому шагу. Функция view выбирает записи по той же таблице takes. Шаг 3 задаёт рамку, шаг 4 получает запись шага 3, шаг 6 видит номера 0–5. _Rules:_ Правило pass_system требует ацикличности feeds. В переходах вердикт rule определяет принятие, блокировку или запрос возврата. Для возврата по записи нужны разрешённая цель, непустой список причин и запас возвратов. Оператор может возобновить остановленный проход даже на шаге остановки. _P4:_ Исполнение задано на конечном списке событий. При конечных бюджетах и без команд оператора мера work_left ограничивает число подач до выхода из открытого состояния. Тип записей Rec произволен. Команды оператора могут заново открыть проход и не расходуют лимит возвратов.
+- **Classical counterpart.** Topological numbering of a directed acyclic graph, inductive invariants of transition systems and the decreasing natural-number variant for total correctness (Floyd–Hoare method). Here the dependency order comes from a fixed eight-step table. A single natural number encodes the remaining returns, steps and rounds. Operator interventions are outside that termination argument.
+- **Tags.** foundation, architecture-of-reasoning, E/R/R, P4, invariant, termination, reflection, 0-axioms
+- **Notes.** Числа в шапке совпадают с исходником. В перечне 120 объявлений. Rec, B, rule и frame_of заданы как переменные секции Kernel. При сравнении статусов status_is_rule_of_record фиксирует общий флаг перерасхода и сравнивает только status_part. Свёртка run_is_fold получает весь список событий, а ps_ledger хранит только принятые записи. Запись подготовлена линией Codex 13.12.2026 (Книги/audit-codex/p01/ReasoningConstitution.md), принята аудитом 15.12.2026 (314-а): файл прочитан целиком, 120 объявлений, 71 Qed, все без допущений. Оценка Codex — 3, принята 2: непривычная формализация стандартных средств (инвариант, убывающая мера) на канон доменов рассуждения.
+
+**Lemmas (120):**
+
+| name | kind | role |
+|---|---|---|
+| `answer_step` | Definition | Номер шага ответа равен 7. |
+| `past_answer` | Definition | Указатель после принятия ответа равен 8. |
+| `takes` | Definition | Перечень номеров записей, доступных правилу данного шага. |
+| `returns_by_record` | Definition | Разрешённые адреса возврата по записи для шагов 2, 5 и 6. Для остальных список пуст. |
+| `Budgets` | Record | Два натуральных предела для кругов шага и возвратов по записям за проход. |
+| `table_budgets` | Definition | Табличные пределы в три круга и пять возвратов. |
+| `takes_earlier` | Lemma | Каждый вход шага имеет строго меньший номер. |
+| `returns_earlier` | Lemma | Каждая цель из таблицы возвратов имеет строго меньший номер. |
+| `PassStep` | Inductive | Основание, шесть доменов и ответ. |
+| `step_no` | Definition | Ставит восьми шагам в соответствие номера от 0 до 7. |
+| `all_steps` | Definition | Список восьми шагов в порядке номеров. |
+| `all_steps_numbered` | Lemma | Нумерация списка шагов даёт seq 0 8. |
+| `feeds` | Definition | Запись a входит в список входов b по таблице takes. |
+| `feeds_earlier` | Lemma | Вдоль ребра feeds номер шага возрастает. |
+| `OrderedDependence` | Definition | Запрещает непустую цепь зависимостей от элемента к нему же. |
+| `feeds_chain_earlier` | Lemma | Номер возрастает вдоль любой непустой цепи feeds. |
+| `feeds_acyclic` | Lemma | Из строгого роста номера выводит отсутствие циклов зависимости. |
+| `pass_system` | Definition | Система L2 со всеми шагами на L1 и отношением feeds. |
+| `pass_is_a_system` | Theorem | Раскрывает элементы и роли pass_system и подтверждает её правило ацикличности. |
+| `Verdict` | Inductive | Блокировка, принятие или требование возврата с адресом и списком причин. |
+| `StopWhy` | Inductive | Сбой шага, исчерпание возвратов или превышение бюджета. |
+| `stop_step` | Definition | Извлекает номер шага остановки, отдельно от адреса дефекта. |
+| `PassStatus` | Inductive | Проход открыт, закрыт ответом или остановлен с указанием причины. |
+| `nonempty` | Definition | Булева проверка непустоты списка. |
+| `nonempty_true` | Lemma | Успех проверки исключает пустой список. |
+| `allowed_return` | Definition | Проверяет адрес возврата по таблице и непустоту списка причин. |
+| `allowed_return_spec` | Lemma | Выводит обе выполненные проверки из разрешения возврата. |
+| `nth_error_firstn_lt` | Lemma | Чтение до границы префикса даёт тот же результат, что и в исходном списке. |
+| `nth_error_firstn_ge` | Lemma | Чтение на границе префикса или за ней даёт None. |
+| `PassEvent` | Inductive | Подача записи с флагом перерасхода или команда оператора с адресом и причинами. |
+| `PassState` | Record | Хранит указатель, текущие записи, счётчики, летопись принятых записей и статус. |
+| `start` | Definition | Открывает проход на шаге 0 с пустыми списками и нулевыми счётчиками. |
+| `view` | Definition | Сопоставляет каждому номеру из takes результат поиска текущей записи. |
+| `set_status` | Definition | Заменяет только статус прохода. |
+| `spend_round` | Definition | Увеличивает число потраченных кругов либо останавливает проход при достижении предела. |
+| `go_back` | Definition | Открывает проход на указанном шаге, оставляет предшествующий префикс и обнуляет круги. |
+| `accept` | Definition | Добавляет запись в текущий ход и летопись, продвигает указатель и закрывает проход на ответе. |
+| `judge` | Definition | Применяет правило и проверяет допустимость и остаток бюджета запрошенного возврата. |
+| `after_budget` | Definition | После вердикта останавливает ещё открытый проход при флаге перерасхода. |
+| `operator_may` | Definition | После остановки разрешает также текущий шаг, в остальных случаях только более ранние. |
+| `kstep` | Definition | Обрабатывает одно событие с учётом статуса прохода, адреса и причины возврата. |
+| `run` | Fixpoint | Последовательно применяет kstep к конечному списку событий. |
+| `run_is_fold` | Lemma | Отождествляет исполнение списка событий со свёрткой fold_left. |
+| `run_app` | Lemma | Исполнение конкатенации равносильно последовательному исполнению двух частей. |
+| `Inv` | Definition | Связывает длину хода с указателем, статус с шагом, записи с принятием и летописью, возвраты с пределом. |
+| `view_stable` | Lemma | Совпадение записей до шага гарантирует совпадение его входов. |
+| `Inv_set_stopped` | Lemma | Остановка на текущем шаге до 7 включительно сохраняет инвариант. |
+| `Inv_spend_round` | Lemma | Расход круга в открытом проходе сохраняет инвариант. |
+| `Inv_go_back` | Lemma | Возврат сохраняет инвариант при допустимых границах префикса и счётчика возвратов. |
+| `Inv_accept` | Lemma | Принятие в открытом проходе сохраняет инвариант при вердикте VAccept. |
+| `Inv_after_budget` | Lemma | Обработка флага перерасхода сохраняет инвариант. |
+| `Inv_judge` | Lemma | Любая ветвь проверки записи в открытом проходе сохраняет инвариант. |
+| `Inv_step` | Lemma | Переход по любому событию сохраняет инвариант. |
+| `Inv_start` | Lemma | Начальное состояние удовлетворяет инварианту. |
+| `Inv_run` | Lemma | Инвариант сохраняется на конечном списке событий. |
+| `every_pass_well_kept` | Theorem | Всякое состояние, полученное из start, удовлетворяет Inv. |
+| `after_budget_keeps` | Lemma | Флаг перерасхода сохраняет указатель, записи, летопись и число возвратов. |
+| `after_budget_open` | Lemma | Если после контроля бюджета проход открыт, этот контроль сохранил всё состояние. |
+| `kstep_cases` | Lemma | Разбирает эффекты перехода на четыре случая, включая принятие и два вида возврата. |
+| `no_skip` | Theorem | При Inv каждый шаг до указателя имеет принятую запись на текущих входах. |
+| `form_after_accepted` | Theorem | При Inv в открытом проходе на шаге k+1 уже принята запись шага k. |
+| `pointer_moves_by_one` | Theorem | За одно событие указатель идёт вперёд максимум на единицу. |
+| `ahead_only_by_acceptance` | Theorem | Продвижение на единицу требует события записи с вердиктом VAccept. |
+| `back_moves_are_returns` | Theorem | Каждое движение назад требует непустого списка причин и происходит по таблице либо по команде оператора. |
+| `return_without_reason_refused` | Theorem | Команда оператора без причин оставляет состояние прежним. |
+| `return_outside_table_blocked` | Theorem | Недопустимый запрос возврата по записи в открытом проходе оставляет указатель на месте. |
+| `work_left` | Definition | Кодирует остаток возвратов, шагов и кругов одной натуральной мерой. |
+| `spend_decreases` | Lemma | Расход круга, после которого проход остаётся открытым, строго уменьшает меру. |
+| `accept_decreases` | Lemma | Принятие на шагах от 0 до 7 строго уменьшает меру. |
+| `go_back_decreases` | Lemma | Возврат на шаг до 7 включительно с расходом доступной единицы бюджета строго уменьшает меру. |
+| `judge_decreases` | Lemma | При Inv переход judge из открытого состояния в открытое уменьшает меру. |
+| `record_decreases` | Lemma | При Inv подача записи из открытого состояния в открытое уменьшает меру. |
+| `is_record` | Definition | Отличает событие подачи записи от команды оператора. |
+| `records_on_ended` | Lemma | Последовательность одних записей сохраняет закрытое или остановленное состояние. |
+| `pass_ends` | Theorem | При Inv открытый проход после списка одних записей длиной больше work_left уже закрыт или остановлен. |
+| `pass_ends_named` | Theorem | При Inv конец означает закрытие на позиции 8 либо остановку с указанием шага от 0 до 7. |
+| `start_work_left` | Theorem | Вычисляет начальную меру через оба предела бюджета. |
+| `answer_rests_on_accepted_grounds` | Theorem | При Inv закрытие гарантирует принятые записи всех шагов от 0 до 7 на текущих входах. |
+| `answer_closed_by_reflection` | Corollary | В частности, закрытый проход с Inv содержит принятую запись шага 6. |
+| `status_part` | Definition | Выделяет указатель, оба счётчика и статус. |
+| `status_is_rule_of_record` | Theorem | При общем исходном состоянии и флаге бюджета равные вердикты дают одинаковую status_part. |
+| `accepted_kept_unless_return` | Theorem | При Inv запись j сохраняется, если до и после перехода указатель строго выше j. |
+| `taken_frame` | Definition | Выделяет значение frame_of записи шага 3, когда указатель уже прошёл этот шаг. |
+| `comparison_reads_the_frame` | Lemma | Входы шага 4 включают результат поиска записи шага 3. |
+| `frame_changes_only_by_return` | Theorem | При Inv изменение рамки возможно при переходе с 3 на 4 или возврате из позиции выше 3 на шаг не выше 3. |
+| `frame_released_only_by_a_return` | Corollary | При Inv изменение уже взятой рамки требует возврата с непустым списком причин. |
+| `ledger_only_appended` | Theorem | За один переход летопись принятых записей сохраняется как префикс. |
+| `course_drawn_from_ledger` | Theorem | При Inv каждая пара номера и текущей записи содержится в летописи. |
+| `reflection_reads_the_slice` | Theorem | Номера входов шага 6 составляют field 6, то есть 0–5. |
+| `reflection_checked_by_rule` | Theorem | При Inv текущая запись шага 6 принята правилом этого шага. |
+| `table_work_left` | Theorem | Для табличных пределов начальная мера равна 215. |
+| `in_course` | Definition | Проверяет, что номер шага меньше 6. |
+| `CourseStep` | Definition | Подтип шагов от 0 до 5. |
+| `course_feeds` | Definition | Ограничивает feeds шагами наблюдаемого хода. |
+| `course_chain_earlier` | Lemma | Номера растут вдоль непустых цепей зависимостей внутри хода. |
+| `course_acyclic` | Lemma | Исключает циклы зависимостей в ходе 0–5. |
+| `course_system` | Definition | Представляет ход 0–5 системой L2. |
+| `reflection_view` | Definition | Поднимает course_system с L2 на L3 с помощью fs_lift. |
+| `reflection_lifts_the_course` | Theorem | Показывает сохранение элементов, отношения и условия на него при подъёме. |
+| `reflection_outside_its_course` | Theorem | Шаги 6 и 7 вне хода, номер 6 вне field 6 и field 7 не включено в field 6. |
+| `stage_of_step` | Definition | Сопоставляет шагам 1–5 стадии ReflectionRecursion, остальным даёт None. |
+| `reflection_reruns_the_five` | Theorem | Сверяет список меток шагов 1–5 с reflection_stages. |
+| `domain_of` | Definition | Сопоставляет шесть внутренних шагов доменам KnowledgeDomainCycle. |
+| `domain_numbers_agree` | Theorem | Номер сопоставленного домена равен номеру шага. |
+| `stages_monotone_along_the_pass` | Theorem | Порядок номеров шагов с доменами влечёт неубывание рангов стадий. |
+| `verifier_is_reflection` | Theorem | Среди шагов с доменом только рефлексия соответствует стадии проверки. |
+| `decision_is_the_framework` | Theorem | Среди шагов с доменом только выбор рамки имеет ведущий вид CSelective. |
+| `measure_kept` | Definition | Использует uniform для сверки меток мерила во всех строках. |
+| `rows_under_the_taken_measure` | Theorem | Проставление одной метки всем строкам даёт успешную проверку. |
+| `switched_measure_blocked` | Theorem | Если первая строка имеет заданную метку, а вторая другую, проверка measure_kept даёт false. |
+| `all_defects` | Definition | Перечисляет пять видов дефекта вопроса из KnowledgeQuestion. |
+| `question_findings` | Definition | Оставляет в перечне дефекты, обнаруженные проверкой strikes. |
+| `findings_are_the_defects` | Theorem | Попадание в список находок равносильно положительному результату strikes. |
+| `well_formed_question_no_findings` | Theorem | Для вопроса с well_formed = true список находок пуст. |
+| `foundation_verdict` | Definition | Принимает основание по флагу записи вопроса. |
+| `caveat_due` | Definition | При наличии находок требует флаг оговорки, без находок всегда даёт true. |
+| `defects_do_not_block` | Theorem | При фиксированном флаге записи вердикт основания одинаков для любых вопросов. |
+| `defect_needs_caveat` | Theorem | При обнаруженном дефекте отсутствие оговорки даёт caveat_due = false. |
+| `pass_err` | Definition | Задаёт отдельную таблицу из восьми элементов, роли и правила со ссылками между категориями. |
+| `pass_err_well_formed` | Theorem | Вычислением проверяет отсутствие прямых самоссылок и ссылок правила на правило. |
+
+**Key lemmas (deep):**
+
+- **`pass_is_a_system`** - Система pass_system задаёт элементы, уровни и отношение явно. Содержательная часть доказательства проходит через takes_earlier и feeds_chain_earlier. Номер строго растёт вдоль всякой непустой цепи feeds, поэтому цикл невозможен. Это порядок входных зависимостей. Указатель выполнения может двигаться назад. _(E/R/R, acyclicity, FunctionalSystem)_
+- **`every_pass_well_kept`** - Индукция по событиям переносит Inv из start. При принятии и усечении хода лемма view_stable сохраняет входы уцелевших записей, так что их вердикты по-прежнему равны VAccept. В закрытом состоянии указатель равен 8. Из no_skip следует принятие каждой записи 0–7. Само правило может принимать всё, поэтому истинность ответа из принятия не следует. _(invariant, accepted-prefix, transition-system)_
+- **`pass_ends`** - Для открытого состояния с Inv требуется список только из ERecord длиной строго больше work_left. Если после подачи проход открыт, record_decreases даёт строгое убывание. Если проход завершён, records_on_ended сохраняет состояние. При трёх кругах и пяти возвратах начальная мера равна 215, значит 216 подач достаточно для ответа или остановки. Это верхняя оценка. Оператор исключён посылкой forallb is_record. _(termination, ranking-function, P4)_
+- **`frame_released_only_by_a_return`** - При Inv и указателе выше 3 смена taken_frame требует возврата с непустым списком причин. Лемма accepted_kept_unless_return сохраняет саму запись, пока оба положения указателя выше 3. Шаг 4 получает эту запись в view, но произвольное rule может её игнорировать. Проверка switched_measure_blocked отдельно вычисляет значение measure_kept при разных метках первых двух строк. _(frame, returns, comparison)_
+- **`pass_err_well_formed`** - В pass_err компонент 8 ссылается на элементы 0–7, компонент 9 на компоненты 0–8. Вычисление проверяет отсутствие прямых самоссылок и ссылок правила на правило. Таблица не использует takes и не хранит отдельные пары feeds. Соответствие этой кодировки графу pass_system отдельной теоремой не установлено. _(E/R/R, well-formedness, finite-check)_
+
+**Uniqueness - score 2 (new-framing).** Зависимости одного прохода рассуждения представлены как роли FunctionalSystem. Одна таблица входов служит и для доказательства ацикличности, и для сохранения ранее принятых записей при возвратах. Отсюда видно, почему выбранная рамка удерживается до пересмотра шага 3 или более раннего шага.
+> _Caveat:_ Топологическая нумерация, индуктивный инвариант и убывающая мера стандартны. Проверены свойства параметрической модели. Связь вердиктов с содержанием записей и соответствие программы модели требуют дополнительных доказательств. Правило шага — произвольный параметр: правило, принимающее всё, закрывает проход за восемь подач. Граница в 216 подач относится к подачам записей, команды оператора в неё не входят. Таблица pass_err — отдельная от зависимости feeds: её проверка не доказывает ацикличности.
 
