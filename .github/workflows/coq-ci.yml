@@ -39,13 +39,12 @@ jobs:
     # the checkout folder of the runner. Only the log goes out, to ./ci-log.
     # "set +e" before the exit: a login shell also runs ~/.bash_logout, and
     # with "set -e" a failure there replaces the status of make.
-    # The stack is 1 GiB: with the usual 8 MiB two files overflow it, because
-    # they compute numbers such as 2^16 in unary (stdlib/complexity/
-    # LandscapeZones.v and SolutionClustering.v).
+    # The stack is the usual 8 MiB, as on a reader's machine: a proof that
+    # computes a number such as 2^16 in unary overflows it and fails here.
     - name: Build every registered file
       run: |
         mkdir -p ci-log && chmod 777 ci-log
-        docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD":/checkout:ro -v "$PWD/ci-log":/ci-log "$IMAGE" bash -lc '
+        docker run --rm --ulimit stack=8388608:8388608 -v "$PWD":/checkout:ro -v "$PWD/ci-log":/ci-log "$IMAGE" bash -lc '
           set -e
           mkdir ~/build && cd ~/build
           cp -r /checkout/src /checkout/Architecture_of_Reasoning /checkout/_CoqProject .

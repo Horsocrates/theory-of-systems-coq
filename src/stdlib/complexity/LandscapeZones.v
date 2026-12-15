@@ -51,7 +51,7 @@ Proof. vm_compute. lia. Qed.
 (** Plateau is better than Trap *)
 Lemma plateau_beats_trap :
   zone_search_cost Plateau 16 < zone_search_cost Trap 16.
-Proof. vm_compute. lia. Qed.
+Proof. unfold zone_search_cost. apply Nat.pow_gt_lin_r. lia. Qed.
 
 (** Gradient << Trap *)
 Lemma gradient_much_less_trap :
@@ -95,4 +95,4 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem zone_determines_complexity :
   zone_search_cost Gradient 256 < zone_search_cost Plateau 256 /\
   zone_search_cost Plateau 16 < zone_search_cost Trap 16.
-Proof. vm_compute. lia. Qed.
+Proof. exact (conj gradient_best plateau_beats_trap). Qed.

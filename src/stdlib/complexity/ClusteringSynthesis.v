@@ -64,7 +64,7 @@ Proof. unfold near_success_rate, far_success_rate. lra. Qed.
 (** Hamming ball at R=2 covers small fraction *)
 Lemma small_fraction_covered :
   (ball_volume 16 < Nat.pow 2 16)%nat.
-Proof. vm_compute. lia. Qed.
+Proof. exact volume_fraction_small. Qed.
 
 (** Combined concrete: n=8, m=37 *)
 Lemma combined_n8 :
