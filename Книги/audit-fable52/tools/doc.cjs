@@ -7,6 +7,10 @@ const OUT = path.resolve(__dirname, '..').split(path.sep).join('/');
 const s = JSON.parse(fs.readFileSync(OUT + '/данные/stat.json', 'utf8'));
 const DATE = process.env.AUDIT_DATE || '10.12.2026';
 const base = (f) => f.split('/').pop();
+const cardState = () => { const root = path.resolve(__dirname, '..', '..', '..', 'site', 'math', 'cards'); const r = { total: 0, filled: 0, by: new Map() };
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p2 = path.join(d, e.name); if (e.isDirectory()) walk(p2); else if (e.name.endsWith('.md')) { r.total++; const t = fs.readFileSync(p2, 'utf8'); const m = t.match(/^  models: \[(.*)\]/m); if (/^status: audited/m.test(t) && m) { const k = m[1].replace(/"/g, '').trim(); r.by.set(k, (r.by.get(k) || 0) + 1); } else if (!/^title: ""/m.test(t)) r.filled++; } } };
+  try { walk(root); } catch (e) { /* карточек нет */ } return r; };
+const cs = cardState();
 const bq = (x) => '`' + x + '`';
 const L = [];
 const p = (...a) => L.push(...a);
@@ -80,10 +84,10 @@ p('');
 
 const v = s.vs;
 p('## 7. Карточки раздела /math/ (база формализации /db/)', '',
-  'Стандарт карточки — `site/math/README.md`. Карточка файла лежит в `site/math/cards/<путь файла>.md`; заготовку делает команда `new`, отметку аудита — команда `stamp` (дата, модель, версия файла). Сегодня карточек в папке нет.', '',
+  'Стандарт карточки — `site/math/README.md`. Карточка файла лежит в `site/math/cards/<путь файла>.md`; заготовку делает команда `new`, отметку аудита — команда `stamp` (дата, модель, версия файла). ' + 'На ' + DATE + ' в папке: с отметкой аудита — ' + ([...cs.by.entries()].map(([k, n]) => k + ' ' + n).join(', ') || 'нет') + '; написанных черновиков — ' + cs.filled + '; пустых заготовок — ' + (cs.total - cs.filled - [...cs.by.values()].reduce((a, b) => a + b, 0)) + '.', '',
   '**Что пишет аудит в карточке:** одна фраза о файле; «о чём» до 300 знаков; ключевые утверждения; оценка уникальности; четыре раздела по-русски («О чём файл», «Главное», «Разница с ZFC», «Уникальность») и те же четыре по-английски. Счёт `Qed`, импорты и код карточка берёт из файла сама.', '',
   '**Что получает помощник на файл:** сам файл; строку этого реестра (уровень, находки, записи тома); карточку аналитической базы (`docs/database`); записи ведомости тома по файлу; для уровня 1 — строки таблицы расхождений и журнал шагов; цену по компилятору из таблицы допущений.', '',
-  '**Версии.** Сборка сайта смотрит в ветку `main`; аудит шёл в ветке `log2-process-and-catalog`.', '',
+  '**Версии.** Сборка сайта смотрит в ветку `main`; аудит идёт в ветке `log2-process-and-catalog`. 12.12.2026 ветка слита в `main`.', '',
   '| уровень | как в main | изменён после main | нового в main нет |', '|---|---|---|---|');
 for (const x of v) p('| ' + x.tier + ' | ' + x.same + ' | ' + x.changed + ' | ' + x.fresh + ' |');
 p('', 'Карточка файла, который в ветке новее, отмечается по версии ветки (`stamp … --at log2-process-and-catalog`) и выходит на сайт, когда ветка дойдёт до `main`; до того она видна в предпросмотре.', '',
