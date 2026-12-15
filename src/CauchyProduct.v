@@ -20,11 +20,12 @@
       Rules:    partial_sum-рекуррентность; линейность; Nat.sub_succ_l (S N−i = S(N−i) при i≤N);
                 расщепление Σ по K; Cauchy-хвосты Σ|a|, Σ|b| → 0.
     ДИАГНОСТИКА (P4): всё конечно на каждой стадии N (Element); предел произведения — role-limit
-      (теорема Мертенса), строится КАК ПРОЦЕСС, не как завершённый объект.  0-аксиомно
-      (только classic через SeriesConvergence; swap и mertens_diff_eq аксиомо-СВОБОДНЫ).
+      (теорема Мертенса), строится КАК ПРОЦЕСС, не как завершённый объект.  Когда суммы модулей —
+      процессы Коши (mertens_cauchy_abs), порог явный и аксиом нет; когда они лишь ограничены
+      (mertens_cauchy_product), порог даёт classic.
 
-    STATUS: 19 Qed, 0 Admitted, 0 axioms (только classic; partial_sum_conv_swap и mertens_diff_eq
-            аксиомо-СВОБОДНЫ; mertens_cauchy_product — только classic).
+    STATUS: 23 Qed, 0 Admitted, 0 axioms, кроме conv_cauchy, partial_sum_abs_cauchy и
+            mertens_cauchy_product (classic).
             ВСЕ ТРИ ВЕХИ ГОТОВЫ.  Движок ln_mul (Log2FunctionalEq.v) теперь имеет реальный
             фундамент: горизонт ln_mul_functional_equation сводится к этой теореме Мертенса.
     Author: Horsocrates | Date: June 2026
@@ -390,38 +391,38 @@ Proof.
       apply Qle_refl.
 Qed.
 
-(** ★★★ ТЕОРЕМА МЕРТЕНСА (произведение Коши над Q как процесс).
-    Для абсолютно ограниченных рядов Σaᵢ, Σbⱼ (Σ|a| ≤ Ma, Σ|b| ≤ Mb) предел произведения
-    Коши Σcₙ (cₙ = conv a b n) совпадает с произведением пределов:
-        series_limit (conv a b)  ~~  (series_limit a)·(series_limit b).
-    Капстоун ε/2: K — порог Коши для Σ|a| (хвост за K), Nb — для Σ|b| (блок у конца);
-    при n ≥ SK+Nb+K блочная оценка mertens_error_bound даёт обе части < ε/2. *)
-Theorem mertens_cauchy_product :
-  forall (a b : nat -> Q) (Ma Mb : Q)
-    (HMa : forall N, partial_sum (fun k => Qabs (a k)) N <= Ma)
-    (HMb : forall N, partial_sum (fun k => Qabs (b k)) N <= Mb)
-    (HSa : is_cauchy (partial_sum a))
-    (HSb : is_cauchy (partial_sum b))
-    (Hconv : is_cauchy (partial_sum (conv a b))),
-  series_limit (conv a b) Hconv
-  ~~ cauchy_mul (series_limit a HSa) (series_limit b HSb).
+(** Сходящиеся суммы модулей ограничены. *)
+Lemma abs_sums_bounded : forall (b : nat -> Q),
+  is_cauchy (partial_sum (fun k => Qabs (b k))) ->
+  exists M, forall N, partial_sum (fun k => Qabs (b k)) N <= M.
 Proof.
-  intros a b Ma Mb HMa HMb HSa HSb Hconv.
-  (* Ma, Mb ≥ 0 *)
+  intros b H. destruct (H 1 ltac:(lra)) as [N HN].
+  exists (partial_sum (fun k => Qabs (b k)) N + 1). intro m.
+  destruct (Nat.le_ge_cases N m) as [Hle | Hle].
+  - assert (Hc := HN m N Hle (le_n N)). apply Qabs_Qlt_condition in Hc. lra.
+  - assert (Hm : partial_sum (fun k => Qabs (b k)) m <= partial_sum (fun k => Qabs (b k)) N)
+      by (apply partial_sum_le_upper; [ intro; apply Qabs_nonneg | exact Hle ]). lra.
+Qed.
+
+(** Разность AₙBₙ − Cₙ мала, когда сходятся обе суммы модулей (капстоун ε/2: K — порог Коши
+    для Σ|a|, Nb — для Σ|b|; при n ≥ SK+Nb+K блочная оценка mertens_error_bound даёт обе
+    части < ε/2).  Закон исключённого третьего не используется. *)
+Lemma mertens_difference_small : forall (a b : nat -> Q),
+  is_cauchy (partial_sum (fun k => Qabs (a k))) ->
+  is_cauchy (partial_sum (fun k => Qabs (b k))) ->
+  forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat ->
+    Qabs (partial_sum a n * partial_sum b n - partial_sum (conv a b) n) < eps.
+Proof.
+  intros a b HCa HCb.
+  destruct (abs_sums_bounded a HCa) as [Ma HMa].
+  destruct (abs_sums_bounded b HCb) as [Mb HMb].
   assert (HMa0 : 0 <= Ma).
   { assert (H := HMa 0%nat). simpl in H.
     eapply Qle_trans; [ apply Qabs_nonneg | exact H ]. }
   assert (HMb0 : 0 <= Mb).
   { assert (H := HMb 0%nat). simpl in H.
     eapply Qle_trans; [ apply Qabs_nonneg | exact H ]. }
-  (* Σ|a|, Σ|b| — Cauchy (ограничены + монотонны) *)
-  assert (HCa : is_cauchy (partial_sum (fun k => Qabs (a k))))
-    by (apply partial_sum_nonneg_bound with (B := Ma);
-        [ intro; apply Qabs_nonneg | exact HMa ]).
-  assert (HCb : is_cauchy (partial_sum (fun k => Qabs (b k))))
-    by (apply partial_sum_nonneg_bound with (B := Mb);
-        [ intro; apply Qabs_nonneg | exact HMb ]).
-  unfold cauchy_equiv. intros eps Heps.
+  intros eps Heps.
   (* δ_a (хвост), δ_b (голова) *)
   assert (Hda : 0 < eps * (1#2) * / (Mb + 1))
     by (apply Qmult_lt_0_compat;
@@ -433,12 +434,6 @@ Proof.
   destruct (HCb (eps * (1#2) * / (Ma + 1)) Hdb) as [Nb HNb].
   exists (S K + Nb + K)%nat. intros n Hn.
   assert (HKn : (S K <= n)%nat) by lia.
-  (* привести cs_seq пределов к partial_sum (дефинизионно) *)
-  change (cs_seq (series_limit (conv a b) Hconv) n)
-    with (partial_sum (conv a b) n).
-  change (cs_seq (cauchy_mul (series_limit a HSa) (series_limit b HSb)) n)
-    with (partial_sum a n * partial_sum b n).
-  rewrite Qabs_Qminus.  (* |Cₙ − AₙBₙ| = |AₙBₙ − Cₙ| *)
   (* ===== ГОЛОВА < ε/2 ===== *)
   assert (HDb_nn : 0 <= partial_sum (fun k => Qabs (b k)) n
                         - partial_sum (fun k => Qabs (b k)) (n - K)%nat).
@@ -515,17 +510,83 @@ Proof.
   - lra.
 Qed.
 
-(** Аудит аксиом: должно быть ТОЛЬКО classic. *)
+(** Теорема Мертенса для рядов, у которых сходятся суммы модулей.  Без аксиом. *)
+Theorem mertens_cauchy_abs : forall (a b : nat -> Q)
+    (HCa : is_cauchy (partial_sum (fun k => Qabs (a k))))
+    (HCb : is_cauchy (partial_sum (fun k => Qabs (b k))))
+    (HSa : is_cauchy (partial_sum a)) (HSb : is_cauchy (partial_sum b))
+    (Hconv : is_cauchy (partial_sum (conv a b))),
+  series_limit (conv a b) Hconv
+  ~~ cauchy_mul (series_limit a HSa) (series_limit b HSb).
+Proof.
+  intros a b HCa HCb HSa HSb Hconv eps Heps.
+  destruct (mertens_difference_small a b HCa HCb eps Heps) as [N HN].
+  exists N. intros n Hn.
+  change (cs_seq (series_limit (conv a b) Hconv) n) with (partial_sum (conv a b) n).
+  change (cs_seq (cauchy_mul (series_limit a HSa) (series_limit b HSb)) n)
+    with (partial_sum a n * partial_sum b n).
+  rewrite Qabs_Qminus. exact (HN n Hn).
+Qed.
+
+(** Свёртка таких рядов сама сходится.  Без аксиом. *)
+Lemma conv_cauchy_abs : forall (a b : nat -> Q),
+  is_cauchy (partial_sum (fun k => Qabs (a k))) ->
+  is_cauchy (partial_sum (fun k => Qabs (b k))) ->
+  is_cauchy (partial_sum (conv a b)).
+Proof.
+  intros a b HCa HCb.
+  assert (HSa : is_cauchy (partial_sum a))
+    by (apply (absolute_convergence a (fun k => Qabs (a k))); [ intro; apply Qle_refl | exact HCa ]).
+  assert (HSb : is_cauchy (partial_sum b))
+    by (apply (absolute_convergence b (fun k => Qabs (b k))); [ intro; apply Qle_refl | exact HCb ]).
+  assert (HP := cs_cauchy (cauchy_mul (series_limit a HSa) (series_limit b HSb))).
+  intros eps Heps.
+  destruct (mertens_difference_small a b HCa HCb (eps * (1#3)) ltac:(lra)) as [N1 HN1].
+  destruct (HP (eps * (1#3)) ltac:(lra)) as [N2 HN2].
+  exists (N1 + N2)%nat. intros m n Hm Hn.
+  assert (H1 := HN1 m ltac:(lia)). assert (H2 := HN1 n ltac:(lia)).
+  assert (H3 := HN2 m n ltac:(lia) ltac:(lia)).
+  change (cs_seq (cauchy_mul (series_limit a HSa) (series_limit b HSb)) m)
+    with (partial_sum a m * partial_sum b m) in H3.
+  change (cs_seq (cauchy_mul (series_limit a HSa) (series_limit b HSb)) n)
+    with (partial_sum a n * partial_sum b n) in H3.
+  apply Qabs_Qlt_condition in H1. apply Qabs_Qlt_condition in H2. apply Qabs_Qlt_condition in H3.
+  apply Qabs_Qlt_condition. split; lra.
+Qed.
+
+(** ★★★ ТЕОРЕМА МЕРТЕНСА (произведение Коши над Q как процесс).
+    Для абсолютно ограниченных рядов Σaᵢ, Σbⱼ (Σ|a| ≤ Ma, Σ|b| ≤ Mb) предел произведения
+    Коши Σcₙ (cₙ = conv a b n) совпадает с произведением пределов:
+        series_limit (conv a b)  ~~  (series_limit a)·(series_limit b).
+    Капстоун ε/2: K — порог Коши для Σ|a| (хвост за K), Nb — для Σ|b| (блок у конца);
+    при n ≥ SK+Nb+K блочная оценка mertens_error_bound даёт обе части < ε/2. *)
+Theorem mertens_cauchy_product :
+  forall (a b : nat -> Q) (Ma Mb : Q)
+    (HMa : forall N, partial_sum (fun k => Qabs (a k)) N <= Ma)
+    (HMb : forall N, partial_sum (fun k => Qabs (b k)) N <= Mb)
+    (HSa : is_cauchy (partial_sum a))
+    (HSb : is_cauchy (partial_sum b))
+    (Hconv : is_cauchy (partial_sum (conv a b))),
+  series_limit (conv a b) Hconv
+  ~~ cauchy_mul (series_limit a HSa) (series_limit b HSb).
+Proof.
+  intros a b Ma Mb HMa HMb HSa HSb Hconv.
+  apply mertens_cauchy_abs;
+    [ apply (partial_sum_abs_cauchy a Ma HMa) | apply (partial_sum_abs_cauchy b Mb HMb) ].
+Qed.
+
+(** Аудит аксиом: classic — только у mertens_cauchy_product и conv_cauchy. *)
+Print Assumptions mertens_cauchy_abs.
 Print Assumptions partial_sum_conv_swap.
 Print Assumptions mertens_cauchy_product.
 Print Assumptions mertens_diff_eq.
 Print Assumptions conv_cauchy.
 
 (* ================================================================== *)
-(*  СВОДКА (теорема Мертенса, ПОЛНАЯ, 19 Qed, 0 Admitted):              *)
+(*  СВОДКА (теорема Мертенса, ПОЛНАЯ, 23 Qed, 0 Admitted):              *)
 (*   1. conv + Fubini-перестановка (partial_sum_conv_swap, аксиомо-своб.)*)
 (*   2. сходимость произведения Коши (conv_cauchy)                       *)
-(*   3. mertens_cauchy_product (только classic):                         *)
+(*   3. mertens_cauchy_abs (0 аксиом), mertens_cauchy_product (classic): *)
 (*      series_limit(conv a b) ~~ cauchy_mul(series_limit a)(s_l b)      *)
 (*      via mertens_diff_eq (аксиомо-своб.) + partial_sum_split + ε/2.   *)
 (*  Применение: фундамент горизонта ln_mul_functional_equation          *)

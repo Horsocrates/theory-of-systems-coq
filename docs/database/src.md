@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**98 files / 2217 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=3
+**98 files / 2218 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=3
 
 ---
 
@@ -1302,11 +1302,12 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Partial-sum manipulation, geometric domination, the ratio test, power-series convergence (Cauchy), and the exponential series exp_series converging via its ratio bound.
 - **Role.** Calculus chain (power series / exp). Self-contained.
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 20 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ степенные ряды; частичные суммы; exp-ряд. _Roles:_ сходимость как role-limit; ratio test как роль критерия. _Rules:_ ratio_test_abs ⟹ Cauchy; геом. доминирование; exp_series сходится. _P4:_ степенной ряд = ПРОЦЕСС частичных сумм (Element-стадии); сходимость через геометрическую мажоранту, предел — role-limit.
 - **Classical counterpart.** Convergence of power series via the ratio test and the exponential series are classical; NEW: nothing -- a constructive Q ratio test with geometric domination, applied to the exp series, 0-axiom.
 - **Tags.** power-series, exp, ratio-test, convergence, methods
+- **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): утверждения прежние; доказательства идут по явной оценке хвоста, `classic` не нужен — все объявления Closed under the global context. Новая лемма `cauchy_from_tail`.
 
 **Lemmas (2):**
 
@@ -1799,6 +1800,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **E/R/R.** _Elements:_ ряды; Qpow степени; частичные суммы. _Roles:_ сходимость как role-limit; comparison/absolute как критерии. _Rules:_ Qpow_vanish; geometric_series_cauchy; comparison_test. _P4:_ ряд = процесс частичных сумм (Element); геометрический ряд сходится с явной скоростью (Qpow_vanish).
 - **Classical counterpart.** Geometric series, the comparison test, absolute convergence and Bernoulli's inequality are classical; NEW: nothing -- a constructive Q treatment (Qpow machinery, geometric Cauchy, comparison/absolute convergence).
 - **Tags.** series, geometric, comparison-test, convergence, methods
+- **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства сравнения и абсолютной сходимости — прямо из критерия Коши, без теоремы о монотонной последовательности; на `classic` осталась `partial_sum_nonneg_bound`.
 
 **Lemmas (2):**
 

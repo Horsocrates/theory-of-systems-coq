@@ -27,7 +27,7 @@
     ДИАГНОСТИКА (P4): бит-мера ТОЧНА ⟺ диадическая (граница финитизации вены A), но
       не-диадическая сторона теперь — именованный ПРОЦЕСС (вена C), не дыра.  Один файл
       соединяет вену A (точная граница) и вену C (предел=процесс).  0-аксиомно по
-      построению (наследует classic из MonotoneConvergence через SeriesConvergence, как
+      построению (сходимость — по явной оценке хвоста из SeriesConvergence, без аксиом, как
       exp_series_cauchy).
 
     КРЕСТ ЗАДАЧИ: флагман log₂(2ᵏ)=k — НЕ численный факт (2ᵏ вне радиуса сходимости), а
@@ -36,7 +36,7 @@
       самосокращение ln2/ln2 (cauchy_mul_inv_r_pos).  Общий k (аддитивность ln) и H(p)-
       максимум — следующий файл (честный горизонт).
 
-    STATUS: 8 Qed, 0 Admitted, 0 axioms (наследует только classic через SeriesConvergence)
+    STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -176,7 +176,7 @@ Proof.
   split; [ exact log2_two | exact log2_3_process_not_wall ].
 Qed.
 
-(** Аудит аксиом: должно быть ТОЛЬКО classic (0 новых аксиом). *)
+(** Аудит аксиом: везде «Closed under the global context». *)
 Print Assumptions ln_series_cauchy.
 Print Assumptions log2_two.
 Print Assumptions log2_process_synthesis.

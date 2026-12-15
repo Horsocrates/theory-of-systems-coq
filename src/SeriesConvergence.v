@@ -9,7 +9,9 @@
 (*    - Comparison test and absolute convergence                            *)
 (*    - CauchySeq constructions from convergent series                      *)
 (*                                                                          *)
-(*  AXIOMS: classic (inherited from MonotoneConvergence)                    *)
+(*  AXIOMS: none, except partial_sum_nonneg_bound, which rests on classic   *)
+(*          (bounded monotone => Cauchy, MonotoneConvergence); the          *)
+(*          geometric series and the comparison test use an explicit tail   *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
@@ -235,9 +237,13 @@ Proof.
   intros r Hr Hr1.
   destruct (Qlt_le_dec 0 r) as [Hrpos | Hrzero].
   - (* 0 < r < 1: decreasing + bounded below by 0 *)
-    apply q_dec_bounded_cauchy with 0.
-    + intros n. apply Qpow_monotone_dec; lra.
-    + intros n. apply Qpow_nonneg; lra.
+    intros eps Heps. destruct (Qpow_vanish r eps Hrpos Hr1 Heps) as [N HN].
+    exists N. intros m n Hm Hn.
+    assert (Hdec : forall k, (N <= k)%nat -> 0 <= Qpow r k /\ Qpow r k <= Qpow r N).
+    { intros k Hk. split; [apply Qpow_nonneg; lra |].
+      apply dec_le; [| exact Hk]. intros j. apply Qpow_monotone_dec; lra. }
+    destruct (Hdec m Hm) as [Hm0 Hm1]. destruct (Hdec n Hn) as [Hn0 Hn1].
+    apply Qabs_Qlt_condition. split; lra.
   - (* r = 0: constant 0 after index 0 *)
     assert (Hr0 : r == 0) by lra.
     intros eps Heps. exists 1%nat. intros m n Hm Hn.
@@ -390,10 +396,21 @@ Theorem geometric_series_cauchy : forall (r : Q),
   0 <= r -> r < 1 ->
   is_cauchy (partial_sum (fun k => Qpow r k)).
 Proof.
-  intros r Hr Hr1.
-  apply partial_sum_nonneg_bound with (/ (1 - r)).
-  - intros n. apply Qpow_nonneg; exact Hr.
-  - intros n. apply geometric_partial_sum_bound; [exact Hr | exact Hr1].
+  (* (1 - r) * S_n = 1 - r^{n+1}: the sums follow the powers *)
+  intros r Hr Hr1 eps Heps.
+  assert (H1r : 0 < 1 - r) by lra.
+  assert (Heps' : 0 < (1 - r) * eps) by (apply Qmult_lt_0_compat; assumption).
+  destruct (Qpow_cauchy r Hr Hr1 ((1 - r) * eps) Heps') as [N HN].
+  exists N. intros m n Hm Hn.
+  assert (Hd := HN (S n) (S m) ltac:(lia) ltac:(lia)).
+  apply Qabs_Qlt_condition in Hd. destruct Hd as [Hd1 Hd2].
+  assert (Em := geometric_sum_identity r m). assert (En := geometric_sum_identity r n).
+  set (sm := partial_sum (fun k => Qpow r k) m) in *.
+  set (sn := partial_sum (fun k => Qpow r k) n) in *.
+  assert (Ed : (1 - r) * (sm - sn) == Qpow r (S n) - Qpow r (S m)) by lra.
+  apply Qabs_Qlt_condition. split.
+  - apply (Qmult_lt_l _ _ (1 - r) H1r). rewrite Ed. lra.
+  - apply (Qmult_lt_l _ _ (1 - r) H1r). rewrite Ed. lra.
 Qed.
 
 (* ========================================================================= *)
@@ -409,29 +426,19 @@ Theorem comparison_test : forall (a b : nat -> Q),
   is_cauchy (partial_sum a).
 Proof.
   intros a b Ha Hb Hab Hcauchy_b.
-  (* partial_sum a is increasing (terms nonneg) and bounded by sup of partial_sum b *)
-  (* Get a bound B for partial_sum b *)
-  assert (Hcb : exists B, forall n, partial_sum b n <= B).
-  { (* From is_cauchy, the sequence is bounded *)
-    destruct (Hcauchy_b 1 ltac:(lra)) as [N HN].
-    exists (partial_sum b N + 1).
-    intros n.
-    destruct (Nat.le_gt_cases N n) as [Hle | Hgt].
-    - (* n >= N: |S_b(n) - S_b(N)| < 1, so S_b(n) < S_b(N) + 1 *)
-      specialize (HN n N Hle (Nat.le_refl N)).
-      apply Qabs_Qlt_condition in HN. lra.
-    - (* n < N: S_b(n) <= S_b(N) since terms nonneg *)
-      assert (Hle : partial_sum b n <= partial_sum b N).
-      { apply inc_le; [|lia].
-        intros k. apply partial_sum_nonneg_inc. exact Hb. }
-      lra. }
-  destruct Hcb as [B HB].
-  apply partial_sum_nonneg_bound with B.
-  - exact Ha.
-  - intros n.
-    assert (H : partial_sum a n <= partial_sum b n)
-      by (apply partial_sum_monotone; exact Hab).
-    specialize (HB n). lra.
+  (* a block of sum a lies between 0 and the same block of sum b *)
+  assert (Hblk : forall n k, 0 <= partial_sum a (k + n) - partial_sum a n /\
+                             partial_sum a (k + n) - partial_sum a n
+                             <= partial_sum b (k + n) - partial_sum b n).
+  { intros n k. induction k as [| k IH]; [simpl; split; lra |].
+    change (S k + n)%nat with (S (k + n)). cbn [partial_sum].
+    specialize (Ha (S (k + n))). specialize (Hab (S (k + n))). lra. }
+  intros eps Heps. destruct (Hcauchy_b eps Heps) as [N HN].
+  exists N. intros m n Hm Hn. assert (Hc := HN m n Hm Hn).
+  apply Qabs_Qlt_condition in Hc. apply Qabs_Qlt_condition.
+  destruct (Nat.le_ge_cases n m) as [Hle | Hle].
+  - assert (H := Hblk n (m - n)%nat). replace (m - n + n)%nat with m in H by lia. lra.
+  - assert (H := Hblk m (n - m)%nat). replace (n - m + m)%nat with n in H by lia. lra.
 Qed.
 
 (** Absolute convergence: if Σ|a(n)| converges, then Σa(n) is Cauchy *)

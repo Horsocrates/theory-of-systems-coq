@@ -431,6 +431,7 @@ F6	417	src/foundation/TwoMechanisms.v	4		нет	18
 F6	418	src/foundation/VoidInexhaustible.v	4		нет	13
 F6	419	src/foundation/VoidLogicDuality.v	4		нет	20
 F6	420	src/foundation/VoidLogicSynthesis.v	4		нет	10
+F6		src/foundation/RationalSpectrumDecidable.v	2		нет	6
 F7	101	src/ToS_Axioms.v	3		нет	2
 F7	427	src/IntensionalIdentity.v	3		нет	11
 F7	428	src/L5Resolution.v	3		нет	18
@@ -444,8 +445,8 @@ F7	439	src/FixedPoint.v	3		нет	20
 F7	440	src/UniversePolymorphism.v	3		нет	23
 F7	447	src/Judgments.v	3		нет	23
 F7	450	src/FormationRules.v	3		нет	18
-F7	478	src/PowerSeries.v	4		нет	19
-F7	494	src/CauchyProduct.v	4		нет	19
+F7	478	src/PowerSeries.v	4		нет	20
+F7	494	src/CauchyProduct.v	4		нет	23
 F7	500	src/DependentSystems.v	4		нет	26
 F7	531	src/InfoLayer.v	4		нет	17
 F7	538	src/MonotoneConvergence.v	3		нет	15
@@ -472,7 +473,7 @@ F7	558	src/ProcessContinuumHypothesis.v	3		нет	41
 F7	559	src/ConstitutionChecking.v	4		нет	16
 F7	560	src/InductiveSystems.v	4		нет	26
 F7	561	src/LevelAdjunction.v	3		нет	25
-F7	562	src/ExpFunctionalEquation.v	4		нет	17
+F7	562	src/ExpFunctionalEquation.v	4		нет	18
 F7	563	src/HeineBorel_ERR.v	3		нет	28
 F7	564	src/IntegralApplications.v	3		нет	21
 F7	565	src/Log2Process.v	4		нет	8
@@ -488,7 +489,7 @@ F7	574	src/Sqrt2Approx.v	3		нет	14
 F7	575	src/CauchyProcessBridge.v	3		нет	7
 F7	576	src/DomainValidation.v	4		нет	32
 F7	577	src/ERR_Categorical.v	3		нет	24
-F7	578	src/FPSEval.v	4		нет	34
+F7	578	src/FPSEval.v	4		нет	35
 F7	579	src/Log2FunctionalEq.v	4		нет	13
 F7	580	src/ProcessDiagonal.v	3		нет	20
 F7	581	src/ProcessExp.v	4		нет	21
@@ -540,6 +541,7 @@ F7	626	src/UniformConvergence.v	3		нет	20
 F7	2114	src/extraction/GapCompute.v	4		нет	25
 F7	2128	src/extraction/GapCertificate.v	4		нет	13
 F7	2156	src/extraction/GapExtraction.v	4		нет	9
+F7		src/TypedTermination.v	2		нет	22
 F8	431	src/settheory/ChoicePriceMap.v	3		нет	22
 F8	444	src/settheory/FiniteTreeEmbedding.v	3		нет	18
 F8	445	src/settheory/KruskalTree.v	3		нет	19
@@ -757,6 +759,11 @@ F8	857	src/zeta/LiSymmetricPair.v	2		нет	42
 F8	858	src/zeta/MertensDirichletSynthesis.v	2		нет	41
 F8	859	src/zeta/RH_ModelStatementsRefuted.v	2		нет	8
 F8	860	src/zeta/ZeroStructureParametric.v	2		нет	25
+F8		src/algebra/FormalSeriesLayers.v	2		нет	42
+F8		src/algebra/FormalSeriesRing.v	2		нет	49
+F8		src/analysis/ElementByEquality.v	2		нет	12
+F8		src/analysis/ExponentialPositive.v	2		нет	8
+F8		src/analysis/SeriesEvaluation.v	2		нет	36
 F8		src/category/AdjunctionCompleteness.v	2		нет	38
 F8		src/category/EquivalenceAndGalois.v	2		нет	31
 F8		src/category/ProcessAndERRSynthesis.v	2		нет	26
@@ -2122,7 +2129,7 @@ F12	2106	src/cs/CountableSelectionFree.v	3		нет	7
 F12	2107	src/cs/DecidableSelection.v	4		нет	7
 F12	2108	src/cs/LambdaGrounding.v	4		нет	7
 F12	2109	src/cs/PumpingRoleLimit.v	4		нет	11
-F12	2110	src/cs/RiceRoleLimit.v	4		нет	4
+F12	2110	src/cs/RiceRoleLimit.v	4		нет	5
 F12	2111	src/ethics/EthicsPathWisdom.v	4		нет	12
 F12	2112	src/experimental/LambShiftTower.v	4		нет	42
 F12	2113	src/experimental/TwoParticleLattice.v	4		нет	14
@@ -2132,8 +2139,8 @@ F12	2117	src/cs/DecidableKonig.v	4		нет	8
 F12	2118	src/cs/KolmogorovRoleLimit.v	4		нет	5
 F12	2119	src/cs/LambdaRecursion.v	4		нет	7
 F12	2120	src/cs/PumpingPigeonhole.v	4		нет	4
-F12	2121	src/cs/RecursionTheorem.v	4		нет	3
-F12	2122	src/cs/TarskiUndefinability.v	4		нет	4
+F12	2121	src/cs/RecursionTheorem.v	4		нет	4
+F12	2122	src/cs/TarskiUndefinability.v	4		нет	6
 F12	2123	src/ethics/EthicsEvil.v	4		нет	11
 F12	2124	src/ethics/EthicsResponsibility.v	4		нет	11
 F12	2125	src/experimental/HeliumLattice.v	4		нет	11
@@ -2164,3 +2171,10 @@ F12	2157	src/information/ChannelCapacity.v	4		нет	13
 F12	2158	src/information/LandauerConnection.v	4		нет	8
 F12	2159	src/synthesis/DeeperPhysicsSynthesis.v	4		нет	8
 F12	2160	src/synthesis/PhysicsInformationSynthesis.v	4		нет	7
+F12		src/cs/ComputationBoundary.v	2		нет	2
+F12		src/cs/ContextFreeLanguages.v	2		нет	15
+F12		src/cs/KonigLemma.v	2		нет	4
+F12		src/cs/OneDiagonal.v	2		нет	10
+F12		src/cs/PremiseCheck.v	2		нет	11
+F12		src/cs/WhileComplexity.v	2		нет	11
+F12		src/cs/WhileLanguage.v	2		нет	33

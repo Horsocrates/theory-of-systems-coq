@@ -3,8 +3,10 @@
       Computer-Science branch: InterLevelCalculus gives the SEMANTIC dichotomy (a monotone scale-flow
       is Element=bounded XOR role-limit=unbounded); here we prove that DECIDING which side a flow is
       on is undecidable — flow-unboundedness is a RoleLimitDrawn boundary — by REDUCING halting to it.
-      So InterLevelCalculus's honest "край: located, not crossed" becomes a THEOREM about WHY it
-      cannot be crossed computationally.
+      So InterLevelCalculus's honest "край: located, not crossed" is explained: a decider of the side
+      of a flow would decide halting.  The undecidability here is CONDITIONAL on
+      RoleLimitDrawn (diverges ...); without a premise it is proved for programs of a defined
+      language — cs/PremiseCheck.v, no_program_decides_growth.
 
       The reduction flow: g c n = (number of steps k < n at which machine c has NOT yet halted),
       a nondecreasing counter that STABILISES iff c halts.  Hence:
@@ -34,8 +36,8 @@
       доказываем, что РЕШИТЬ её = halting (RoleLimitDrawn), движком CS-ветки.  Element-направление
       (halts->bounded) конструктивно 0 ax; role-limit-направление (bounded->halts) нужен classic =
       честный «край» InterLevel — поэтому работаем со стороны divergence (flow_role_limit <-> diverges
-      конструктивно), сохраняя 0 ax.  «Локализуем, не пересекаем» становится теоремой о вычислительной
-      непересекаемости.
+      конструктивно), сохраняя 0 ax.  «Локализуем, не пересекаем»: сведение доказано здесь, сама
+      неразрешимость для программ — в cs/PremiseCheck.v (no_program_decides_growth).
 
     STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

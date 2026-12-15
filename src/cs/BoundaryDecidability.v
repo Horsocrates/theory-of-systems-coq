@@ -46,6 +46,13 @@
       дискриминант — Element-сторона.  Честно: синтез+наблюдение (три классических результата
       переиспользуются), универсальность поинстансна, не мета-теорема.
 
+    SCOPE.  RoleLimitDrawn says "no FUNCTION Dom -> bool decides".  diagonal_defeats_decider derives
+      it from a contradicting element for EVERY function; with the two axioms of the project that
+      premise fails for every criterion (cs/PremiseCheck.v, self_negation_fails).  So the PROGRAM
+      face is an implication here; it is proved without the premise for PROGRAMS of a defined
+      language in cs/WhileLanguage.v and cs/ComputationBoundary.v.  The SET face (Cantor) has no
+      such premise.
+
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)

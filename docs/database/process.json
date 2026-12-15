@@ -14851,7 +14851,7 @@
       "caveat": "Вся аналитика (сходимость e^x = exp_series_cauchy, ratio-test) классична и заимствована из PowerSeries.v/SeriesConvergence.v; taylor_is_process_construction содержательно тавтологичен (свидетель=сам объект). Ново только онтологическое обрамление, не теорема. ДРЕЙФ: заголовок 'STATUS: 11 Qed', фактически 13."
     },
     "tags": ["process", "analysis", "taylor", "power-series", "cauchy", "P4", "no-reals", "reframing"],
-    "notes": "Header says 11 Qed, actual 13 (Grep count of 'Qed.')."
+    "notes": "Header says 11 Qed, actual 13 (Grep count of 'Qed.'). 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства файла прежние; после правки файлов ниже по цепочке `classic` снят — все объявления Closed under the global context."
   },
   {
     "num": 993,

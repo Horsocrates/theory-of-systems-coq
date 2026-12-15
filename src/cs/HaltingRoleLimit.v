@@ -50,6 +50,12 @@
       разрешима — противоречия нет.  ТА ЖЕ диагональ (b != negb b), что доказывает
       несчётность (ProcessDiagonal.v) и все парадоксы (Roles.v §XII).
 
+    SCOPE.  Here D is ANY function Prog -> Prog -> bool.  The two axioms of the project (classic,
+      L4_witness) give a deciding function for every criterion (cs/PremiseCheck.v,
+      every_boundary_drawn), and for that D the premise SelfProgrammable D fails.  The statement
+      without the premise speaks about deciding PROGRAMS: cs/WhileLanguage.v,
+      cs/ComputationBoundary.v.
+
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)

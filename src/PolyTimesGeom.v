@@ -7,7 +7,7 @@
     Финальный шаг оценки разности D_n ≤ z^{n+1}·exp(Hₙ) ≤ e·n·z^{n+1} → 0.  Самостоятельный
     переиспользуемый результат анализа, которого в репозитории не было.
 
-    STATUS: 2 Qed, 0 Admitted, 0 axioms (наследует classic через SeriesConvergence).
+    STATUS: 2 Qed, 0 Admitted, 0 axioms.
     Author: Horsocrates | Date: June 2026
 *)
 

@@ -1,0 +1,304 @@
+@@FILE src/SeriesConvergence.v
+@@OLD
+(*  AXIOMS: classic (inherited from MonotoneConvergence)                    *)
+@@NEW
+(*  AXIOMS: none, except partial_sum_nonneg_bound, which rests on classic   *)
+(*          (bounded monotone => Cauchy, MonotoneConvergence); the          *)
+(*          geometric series and the comparison test use an explicit tail   *)
+@@END
+@@FILE src/PowerSeries.v
+@@OLD
+(*  AXIOMS: classic (inherited from MonotoneConvergence)                    *)
+@@NEW
+(*  AXIOMS: none (convergence by an explicit geometric tail)                *)
+@@END
+@@FILE src/CauchyProduct.v
+@@OLD
+      (теорема Мертенса), строится КАК ПРОЦЕСС, не как завершённый объект.  0-аксиомно
+      (только classic через SeriesConvergence; swap и mertens_diff_eq аксиомо-СВОБОДНЫ).
+
+    STATUS: 19 Qed, 0 Admitted, 0 axioms (только classic; partial_sum_conv_swap и mertens_diff_eq
+            аксиомо-СВОБОДНЫ; mertens_cauchy_product — только classic).
+@@NEW
+      (теорема Мертенса), строится КАК ПРОЦЕСС, не как завершённый объект.  Когда суммы модулей —
+      процессы Коши (mertens_cauchy_abs), порог явный и аксиом нет; когда они лишь ограничены
+      (mertens_cauchy_product), порог даёт classic.
+
+    STATUS: 23 Qed, 0 Admitted, 0 axioms, кроме conv_cauchy, partial_sum_abs_cauchy и
+            mertens_cauchy_product (classic).
+@@END
+@@OLD
+(** Аудит аксиом: должно быть ТОЛЬКО classic. *)
+Print Assumptions partial_sum_conv_swap.
+@@NEW
+(** Аудит аксиом: classic — только у mertens_cauchy_product и conv_cauchy. *)
+Print Assumptions mertens_cauchy_abs.
+Print Assumptions partial_sum_conv_swap.
+@@END
+@@OLD
+(*  СВОДКА (теорема Мертенса, ПОЛНАЯ, 19 Qed, 0 Admitted):              *)
+@@NEW
+(*  СВОДКА (теорема Мертенса, ПОЛНАЯ, 23 Qed, 0 Admitted):              *)
+@@END
+@@OLD
+(*   3. mertens_cauchy_product (только classic):                         *)
+@@NEW
+(*   3. mertens_cauchy_abs (0 аксиом), mertens_cauchy_product (classic): *)
+@@END
+@@FILE src/ExpFunctionalEquation.v
+@@OLD
+      сведён к конечной покоэффициентной алгебре.  0-аксиомно (только classic).
+@@NEW
+      сведён к конечной покоэффициентной алгебре.  0-аксиомно.
+@@END
+@@OLD
+    STATUS: 17 Qed, 0 Admitted, 0 axioms (только classic; exp_add, exp_neg — изолированно только classic).
+@@NEW
+    STATUS: 18 Qed, 0 Admitted, 0 axioms.
+@@END
+@@OLD
+    через mertens_cauchy_product; остаётся лишь алгебра свёртки.  0-аксиомно (только classic). *)
+@@NEW
+    через mertens_cauchy_abs; остаётся лишь алгебра свёртки.  0-аксиомно. *)
+@@END
+@@OLD
+    как равенство ПРОЦЕССОВ.  Первое полное применение mertens_cauchy_product;
+    центральное домино маршрута к ln_mul.  0-аксиомно (только classic). *)
+@@NEW
+    как равенство ПРОЦЕССОВ.  Первое полное применение теоремы Мертенса (mertens_cauchy_abs);
+    центральное домино маршрута к ln_mul.  0-аксиомно. *)
+@@END
+@@OLD
+(** Аудит аксиом: должно быть ТОЛЬКО classic. *)
+@@NEW
+(** Аудит аксиом: везде «Closed under the global context». *)
+@@END
+@@FILE src/ProcessExp.v
+@@OLD
+          diagonal_limit делает из него один Cauchy-процесс.  0-аксиомно (только classic).
+@@NEW
+          diagonal_limit делает из него один Cauchy-процесс.  0-аксиомно.
+@@END
+@@OLD
+    STATUS: 21 Qed, 0 Admitted, 0 axioms (оценки аксиомо-СВОБОДНЫ; exp_R-семейство — только classic).
+@@NEW
+    STATUS: 21 Qed, 0 Admitted, 0 axioms.
+@@END
+@@FILE src/FPSEval.v
+@@OLD
+    STATUS: 34 Qed, 0 Admitted, 0 axioms (convergence-леммы наследуют classic; АЛГЕБРАИЧЕСКИЕ леммы 0-аксиомны,
+            вкл. eval_compose_swap — конечный Fubini композиции, Closed).
+@@NEW
+    STATUS: 35 Qed, 0 Admitted, 0 axioms.
+@@END
+@@FILE src/LnMulReduction.v
+@@OLD
+      сводя аддитивность к мультипликативности, замкнутой на геометрической стороне.  Унаследует classic.
+@@NEW
+      сводя аддитивность к мультипликативности, замкнутой на геометрической стороне.
+@@END
+@@OLD
+    STATUS: 9 Qed, 0 Admitted, 0 axioms (наследует classic через ProcessExp/анализ).
+@@NEW
+    STATUS: 9 Qed, 0 Admitted, 0 axioms.
+@@END
+@@FILE src/LnMulComposition.v
+@@OLD
+    STATUS: 5 Qed, 0 Admitted, 0 axioms (наследует classic через FPSEval/анализ).
+@@NEW
+    STATUS: 5 Qed, 0 Admitted, 0 axioms.
+@@END
+@@FILE src/LnMulClosed.v
+@@OLD
+      завершённая бесконечность.  Унаследует classic (L3) — это честный анализ, НЕ 0-аксиомная алгебра.
+@@NEW
+      завершённая бесконечность.  Это анализ, а не алгебра коэффициентов, но аксиом нет и здесь: у
+      каждого ряда есть явная оценка хвоста.
+@@END
+@@OLD
+    STATUS: 11 Qed, 0 Admitted, 0 НОВЫХ аксиом (наследует classic через анализ — exp_R/диагональ,
+            absolute_convergence).  ★★★ ГОРИЗОНТ ЗАМКНУТ: ln_mul_closed : ln_mul_functional_equation,
+@@NEW
+    STATUS: 11 Qed, 0 Admitted, 0 axioms.
+            ★★★ ГОРИЗОНТ ЗАМКНУТ: ln_mul_closed : ln_mul_functional_equation,
+@@END
+@@FILE src/Tannery.v
+@@OLD
+    STATUS: 4 Qed, 0 Admitted, 0 axioms (наследует classic через SeriesConvergence/CauchyProduct).
+@@NEW
+    STATUS: 4 Qed, 0 Admitted, 0 axioms.
+@@END
+@@FILE src/PolyTimesGeom.v
+@@OLD
+    STATUS: 2 Qed, 0 Admitted, 0 axioms (наследует classic через SeriesConvergence).
+@@NEW
+    STATUS: 2 Qed, 0 Admitted, 0 axioms.
+@@END
+@@FILE src/Log2Process.v
+@@OLD
+      построению (наследует classic из MonotoneConvergence через SeriesConvergence, как
+@@NEW
+      построению (сходимость — по явной оценке хвоста из SeriesConvergence, без аксиом, как
+@@END
+@@OLD
+    STATUS: 8 Qed, 0 Admitted, 0 axioms (наследует только classic через SeriesConvergence)
+@@NEW
+    STATUS: 8 Qed, 0 Admitted, 0 axioms
+@@END
+@@OLD
+(** Аудит аксиом: должно быть ТОЛЬКО classic (0 новых аксиом). *)
+@@NEW
+(** Аудит аксиом: везде «Closed under the global context». *)
+@@END
+@@FILE src/Log2FunctionalEq.v
+@@OLD
+      (наследует только classic).  Глубокая аддитивность из ряда — честный горизонт.
+@@NEW
+      (0 аксиом).  Глубокая аддитивность из ряда — горизонт этого файла; доказана в LnMulClosed.v.
+@@END
+@@OLD
+    STATUS: 13 Qed, 0 Admitted, 0 axioms (наследует только classic)
+@@NEW
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
+@@END
+@@OLD
+(** Аудит аксиом: должно быть ТОЛЬКО classic. *)
+@@NEW
+(** Аудит аксиом: везде «Closed under the global context». *)
+@@END
+@@OLD
+(*  0-аксиомно (только classic).  H(p)-процесс + максимум — далее.         *)
+@@NEW
+(*  0-аксиомно.  H(p)-процесс + максимум — далее.                          *)
+@@END
+@@FILE src/process/ProcessTaylor.v
+@@OLD
+    STATUS: 13 Qed, 0 Admitted; no axiom declared here; two theorems
+            (exp_process_cauchy, exp_is_taylor_construction) rest on classic
+@@NEW
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
+@@END
+@@OLD
+(*  AXIOMS: none declared; exp_process_cauchy, exp_is_taylor_construction    *)
+(*          rest on classic (Print Assumptions); the rest are closed          *)
+@@NEW
+(*  AXIOMS: none                                                              *)
+@@END
+@@FILE src/cs/HaltingRoleLimit.v
+@@OLD
+      РОВНО в этой гипотезе: без само-применимости (примитивная рекурсия) остановка
+      разрешима — противоречия нет.  ТА ЖЕ диагональ (b != negb b), что доказывает
+      несчётность (ProcessDiagonal.v) и все парадоксы (Roles.v §XII).
+@@NEW
+      РОВНО в этой гипотезе: без само-применимости (примитивная рекурсия) остановка
+      разрешима — противоречия нет.  ТА ЖЕ диагональ (b != negb b), что доказывает
+      несчётность (ProcessDiagonal.v) и все парадоксы (Roles.v §XII).
+
+    SCOPE.  Here D is ANY function Prog -> Prog -> bool.  The two axioms of the project (classic,
+      L4_witness) give a deciding function for every criterion (cs/PremiseCheck.v,
+      every_boundary_drawn), and for that D the premise SelfProgrammable D fails.  The statement
+      without the premise speaks about deciding PROGRAMS: cs/WhileLanguage.v,
+      cs/ComputationBoundary.v.
+@@END
+@@FILE src/cs/BoundaryDecidability.v
+@@OLD
+      ошибка.  ОДНА negb-диагональ — обструкция в программе (halting) и во множестве (Кантор);
+      дискриминант — Element-сторона.  Честно: синтез+наблюдение (три классических результата
+      переиспользуются), универсальность поинстансна, не мета-теорема.
+@@NEW
+      ошибка.  ОДНА negb-диагональ — обструкция в программе (halting) и во множестве (Кантор);
+      дискриминант — Element-сторона.  Честно: синтез+наблюдение (три классических результата
+      переиспользуются), универсальность поинстансна, не мета-теорема.
+
+    SCOPE.  RoleLimitDrawn says "no FUNCTION Dom -> bool decides".  diagonal_defeats_decider derives
+      it from a contradicting element for EVERY function; with the two axioms of the project that
+      premise fails for every criterion (cs/PremiseCheck.v, self_negation_fails).  So the PROGRAM
+      face is an implication here; it is proved without the premise for PROGRAMS of a defined
+      language in cs/WhileLanguage.v and cs/ComputationBoundary.v.  The SET face (Cantor) has no
+      such premise.
+@@END
+@@FILE src/cs/BoundaryDichotomy.v
+@@OLD
+      ново — наименование общей формы, теорема несовместимости как корень, Кантор-как-коллизия,
+      числовая грань на настоящем объекте.  НЕ мета-теорема о всех границах.
+@@NEW
+      ново — наименование общей формы, теорема несовместимости как корень, Кантор-как-коллизия,
+      числовая грань на настоящем объекте.  НЕ мета-теорема о всех границах.
+
+    SCOPE.  SelfReflective asks for a contradicting element for EVERY function Dom -> bool; with the
+      two axioms of the project no criterion has it (cs/PremiseCheck.v, self_negation_fails).  The
+      incompatibility of the two shapes and the Cantor face do not need it; the PROGRAM face is an
+      implication, and its form without the premise is about programs: cs/ComputationBoundary.v.
+@@END
+@@FILE src/cs/ScaleFlowUndecidable.v
+@@OLD
+      So InterLevelCalculus's honest "край: located, not crossed" becomes a THEOREM about WHY it
+      cannot be crossed computationally.
+@@NEW
+      So InterLevelCalculus's honest "край: located, not crossed" is explained: a decider of the side
+      of a flow would decide halting.  The undecidability here is CONDITIONAL on
+      RoleLimitDrawn (diverges ...); without a premise it is proved for programs of a defined
+      language — cs/PremiseCheck.v, no_program_decides_growth.
+@@END
+@@OLD
+      конструктивно), сохраняя 0 ax.  «Локализуем, не пересекаем» становится теоремой о вычислительной
+      непересекаемости.
+@@NEW
+      конструктивно), сохраняя 0 ax.  «Локализуем, не пересекаем»: сведение доказано здесь, сама
+      неразрешимость для программ — в cs/PremiseCheck.v (no_program_decides_growth).
+@@END
+@@FILE src/cs/SemanticRecursion.v
+@@OLD
+    total surjection onto the function space) — which is precisely WHY real computation is partial &
+    semantic.  The realisable route is `rice_from_sem_recursion` (this file), which the λ satisfies.
+@@NEW
+    total surjection onto the function space) — which is precisely WHY real computation is partial &
+    semantic.  `rice_from_sem_recursion` (this file) asks for less, yet still for a fixed point of EVERY
+    function Prog -> Prog; the λ gives one for every function that a TERM represents
+    (`recursion_grounded`), and with the two axioms of the project the full premise fails for the λ
+    (cs/PremiseCheck.v, full_semantic_recursion_fails).  Rice without a premise: cs/WhileLanguage.v.
+@@END
+@@OLD
+(** ★ THE HONEST RICE: a non-trivial semantic property is undecidable, from SEMANTIC recursion
+    (the realisable hypothesis — no point-surjectivity, no Leibniz). *)
+@@NEW
+(** ★ RICE FROM SEMANTIC RECURSION: a non-trivial semantic property is undecidable, once every
+    function Prog -> Prog has a semantic fixed point (no point-surjectivity, no Leibniz). *)
+@@END
+@@OLD
+    (rice_from_lawvere) is the IDEAL that exposes why computation must be partial & semantic; this is
+    the REALISABLE route.  Full abstract semantic recursion over ALL meta-functions Prog→Prog is not
+    realisable (more meta-functions than terms) — Kleene's theorem is exactly about representable ones. *)
+@@NEW
+    (rice_from_lawvere) is the IDEAL that exposes why computation must be partial & semantic.  Full
+    abstract semantic recursion over ALL meta-functions Prog→Prog is not realisable either (more
+    meta-functions than terms) — Kleene's theorem is exactly about representable ones. *)
+@@END
+@@FILE src/cs/ReflectionLadder.v
+@@OLD
+(** ★ The Prop-level SelfReflective (BoundaryDichotomy, H77) is EXACTLY B-level
+    negb-reflection of the decider's own bool status. *)
+@@NEW
+(** ★ The Prop-level SelfReflective (BoundaryDichotomy, H77) is EXACTLY B-level
+    negb-reflection of the decider's own bool status.  Since dec decides Side, neither side of this
+    equivalence holds (take c := dec): the statement says that the two refusals are one refusal. *)
+@@END
+@@FILE src/cs/LambdaGrounding.v
+@@OLD
+      Identity-терм останавливается — Element.  Ограниченная остановка разрешима (вычислимо).  Полная
+      разрядка SelfProgrammable/рекурсии (Y) и инстанциация на typed Expr — следующий шаг.
+@@NEW
+      Identity-терм останавливается — Element.  Ограниченная остановка разрешима (вычислимо).
+      Неразрешимость остановки для программ определённого языка доказана в cs/WhileLanguage.v.
+
+    SCOPE.  subst puts s in place of the index j and leaves the larger free indexes as they are, so
+      step is β-reduction for CLOSED terms.  Every term used here and in cs/LambdaRecursion.v is
+      closed.
+@@END
+@@OLD
+    for the halting diagonal); discharging SelfProgrammable/recursion via a Y-combinator, and
+    instantiating on the repo's typed Expr, are the next grounding steps. *)
+@@NEW
+    for the halting diagonal).  Recursion via a Y-combinator is in cs/LambdaRecursion.v; the halting
+    theorem for programs of a defined language is in cs/WhileLanguage.v. *)
+@@END

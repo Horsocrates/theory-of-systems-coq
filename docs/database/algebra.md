@@ -2,7 +2,7 @@
 
 _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**25 files / 1246 Qed.** Score distribution: s5=2 / s4=7 / s3=7 / s2=9 / s1=0 / s0=0
+**27 files / 1337 Qed.** Score distribution: s5=2 / s4=7 / s3=7 / s2=11 / s1=0 / s0=0
 
 ---
 
@@ -2254,4 +2254,70 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 3 (new-framing).** Самовоспроизводящийся парный инвариант неквадратности (±t), превращающий абстрактную схему AlgebraicClosureProcess.AlgTower в бесконечную открытую башню настоящих полей Q[2^(1/2^n)] с доказанной недостижимостью кубических корней.
 > _Caveat:_ Неприводимость x^(2^n) - 2 над Q и линейная независимость √2, √3, √5 — классическая теория полей (частный случай леммы Капелли и теории Куммера). Построенная здесь башня radical_tower исчерпывает только диадическую ветвь 2^(1/2^n), а не все алгебраические числа; башня полного расщепления Qbar_tower построена в SturmClosureAlgebraic.v.
+
+---
+
+## #2206 - `src/algebra/FormalSeriesRing.v` - score 2 (methods)
+
+**The ring of formal series: its laws, its only product, and the pair exp / log**
+
+- **Topic.** Formal series over Q form a commutative ring (ring_theory); the convolution is the only product that is linear in each argument, reads only the coefficients up to n, and adds exponents of the powers of X. Composition with a series without a free term is a ring homomorphism, and -ln(1-x) and 1-exp(-x) undo each other in both orders.
+- **Role.** Completes FormalPowerSeries: uniqueness of the product and the second composition of the pair exp / log. Used by FormalSeriesLayers.
+- **Counts.** Qed 49 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid, Morphisms, Ring; ToS: CauchyReal; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: ExpFunctionalEquation; ToS: FormalPowerSeries
+- **E/R/R.** _Elements:_ ряды рациональных коэффициентов; степени X _Roles:_ сумма, произведение, производная, подстановка _Rules:_ равенство покоэффициентно; законы кольца; X^i·X^j = X^(i+j); при подстановке g(0)=0 _P4:_ ряд дан процессом коэффициентов; каждый коэффициент произведения читает конечное начало
+- **Classical counterpart.** The ring of formal power series, substitution, exp and log as mutually inverse series — classical.
+- **Tags.** formal series, ring, convolution, exp, log
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
+
+**Lemmas (5):**
+
+| name | kind | role |
+|---|---|---|
+| `fps_ring_theory` | Definition | ★ ряды — коммутативное кольцо |
+| `SeriesProduct/conv_is_series_product/series_product_unique` | Record/Theorem | ★ свёртка — единственное умножение с тремя свойствами |
+| `fps_deriv_determines` | Lemma | ряд определён производной и первым коэффициентом |
+| `fps_compose_add/fps_compose_mul/fps_compose_one` | Lemma/Theorem | ★ подстановка сохраняет сумму, произведение и единицу |
+| `log_of_exp/exp_of_log` | Theorem | ★ ряды −ln(1−x) и 1−e^(−x) взаимно обратны |
+
+**Key lemmas (deep):**
+
+- **`series_product_unique`** - Три условия: линейность по каждому аргументу, локальность (коэффициент n читает только коэффициенты до n), сложение показателей. Локальность необходима: без неё линейность говорит лишь о конечных суммах. _(uniqueness, convolution)_
+- **`exp_of_log`** - Обратный порядок подстановки. Оба доказательства — сравнение производных и первого коэффициента. _(exp, log, inverse)_
+
+**Uniqueness - score 2 (methods).** Единственность умножения рядов и обратность пары в обе стороны — без аксиом, в том же представлении, что и вся цепочка логарифма.
+> _Caveat:_ Все факты классические; ценность — закрытие слов «единственный закон» и «взаимно обратны» Глав 16.2–16.3.
+
+---
+
+## #2207 - `src/algebra/FormalSeriesLayers.v` - score 2 (methods)
+
+**Layers of formal series: polynomial, rational, algebraic; exp and the logarithm beyond them**
+
+- **Topic.** Defines three layers of series by finite witnesses. 1/(1-x) is rational and its coefficients never end; exp and -ln(1-x) satisfy no algebraic equation with polynomial coefficients.
+- **Role.** Gives Chapter 16.1 its words 'rational' and 'transcendental'.
+- **Counts.** Qed 42 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Setoid, Morphisms, Ring; ToS: CauchyReal; ToS: SeriesConvergence; ToS: PowerSeries; ToS: CauchyProduct; ToS: ExpFunctionalEquation; ToS: FormalPowerSeries; ToS: algebra.FormalSeriesRing
+- **E/R/R.** _Elements:_ ряды рациональных коэффициентов _Roles:_ многочлен; рациональный ряд; алгебраический ряд; ряд вне слоёв _Rules:_ слой задаёт конечный свидетель: список коэффициентов, знаменатель, уравнение _P4:_ ряд есть Element слоя по конечному свидетелю; у экспоненты и логарифма свидетеля нет ни в одном из трёх слоёв
+- **Classical counterpart.** Transcendence of exp(x) and log(1-x) over the rational functions — classical.
+- **Tags.** transcendence, formal series, exp, log, Element
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `nonzero_series/never_ends/is_rational_series/is_algebraic_series` | Definition | слои и их свидетели |
+| `polynomial_is_rational/rational_is_algebraic` | Theorem | слои вложены |
+| `geom_is_rational` | Theorem | ★ 1/(1−x) рационален, коэффициенты без конца |
+| `exponential_relation_zero/exp_not_algebraic` | Theorem | ★ экспонента не алгебраична |
+| `one_minus_relation_zero/log1m_not_algebraic` | Theorem | ★ логарифм не алгебраичен |
+| `layers_capstone` | Theorem | ★ КАПСТОУН: слои и место трёх рядов |
+
+**Key lemmas (deep):**
+
+- **`layers_capstone`** - Собирает: многочлен рационален, рациональный алгебраичен, 1/(1−x) рационален и не многочлен, экспонента и логарифм вне трёх слоёв. _(transcendence, layers)_
+
+**Uniqueness - score 2 (methods).** Трансцендентность двух рядов доказана без аксиом на коэффициентах, без комплексного анализа.
+> _Caveat:_ Классический факт; речь о ряде над многочленами, а не о трансцендентности чисел e и ln 2.
 
