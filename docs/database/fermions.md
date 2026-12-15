@@ -2,7 +2,7 @@
 
 _Generated from `fermions.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**5 files / 52 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=1 / s1=4 / s0=0
+**5 files / 51 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=1 / s1=4 / s0=0
 
 ---
 
@@ -41,7 +41,7 @@ _Generated from `fermions.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** A 4-mode gauge loop sum, gauge and self-energy contributions to the Higgs mass, the total correction and its sign, with gauge positive and top negative.
 - **Role.** Leaf of the fermions/Higgs-correction branch (with TopLoop, HiggsDiagnostic). Self-contained.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ петлевые вклады в массу Хиггса (gauge/self/top). _Roles:_ петля = роль-поправка; знак вклада как роль. _Rules:_ gauge_positive; self_positive; top_negative; total_sign. _P4:_ конечные петлевые суммы над Q (Element); знаковая бухгалтерия поправок.
 - **Classical counterpart.** Gauge and self-energy loop corrections to the Higgs mass (positive gauge, sign structure) are standard radiative-correction bookkeeping; here only small Q sign computations.

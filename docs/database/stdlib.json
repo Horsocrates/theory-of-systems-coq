@@ -2540,7 +2540,7 @@
     "title": "Forward=multiplicative, backward=additive: bridging the cost pair to BranchingFactor's b^n / c·m",
     "topic": "Synthesis layer identifying forward_cost with m·multiplicative_cost 2 n and backward_cost with additive_cost 3 m (both definitional), restating the gap as 'multiplicative vs additive', and bringing in BranchingFactor.v's ivt_cost (which equals n, identity) as a claimed cost-reducing 'bridge'.",
     "role": "Consolidation node: imports ForwardBackward.v (num 1126) and BranchingFactor.v. Pure re-expression — no new cost notions. Sibling to InformativenessSynthesis.v.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat", "Stdlib: Lia", "ToS: stdlib.complexity.ForwardBackward", "ToS: stdlib.complexity.BranchingFactor"],
     "err": {
       "elements": "те же forward_cost/backward_cost; плюс multiplicative_cost b n = b^n и additive_cost c m = c·m из BranchingFactor; ivt_cost n = n (мост).",
@@ -2581,7 +2581,7 @@
     "title": "Search cost = space / informativeness: bisection (28 bits-ish) beats plateau (1) on concrete spaces",
     "topic": "Models search cost as space/info (brute force when info=0), defines ivt_informativeness space = space/(log2 space + 1) and plateau_informativeness = 1, then verifies concrete instances (e.g. cost 256/28 = 9 vs 256/1 = 256) and basic monotonicity. Brands high/low informativeness as P/NP.",
     "role": "Root of the informativeness micro-thread. No ToS imports (Stdlib PeanoNat/Lia only). Reused by InformativenessIVT.v's sibling and by InformativenessSynthesis.v (num 1130).",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat", "Stdlib: Lia"],
     "err": {
       "elements": "search_cost_from_info space info = space/info (или space при info=0); ivt_informativeness space = space/(log2 space + 1); plateau_informativeness = 1.",
@@ -2629,7 +2629,7 @@
     "title": "Bisection steps = log2(precision), brute force = n: IVT as the 'maximally informative' oracle (concrete)",
     "topic": "Standalone restatement of binary search efficiency: bisection_steps p = Nat.log2 p, brute_force n = n, ivt_efficiency n = n/(log2 n + 1). Proves concrete log2 values (256→8, 1024→10) and that bisection < brute force on fixed sizes.",
     "role": "Companion to Informativeness.v with a DIFFERENT (and more honest) cost: here the IVT cost is genuinely Nat.log2, unlike Informativeness/BranchingFactor where ivt_cost = n. Standalone (no ToS imports). Reused by InformativenessSynthesis.v (num 1130).",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: PeanoNat", "Stdlib: Lia"],
     "err": {
       "elements": "bisection_steps p = Nat.log2 p (шаги бисекции); brute_force n = n; ivt_efficiency n = n/(log2 n + 1).",
@@ -8221,7 +8221,7 @@
     "title": "Aggregator: re-exports OS1/OS2/OS3 'proved' props + the lattice mass-gap value 289/384",
     "topic": "Restates the three Osterwalder-Schrader closure propositions and a positive mass gap by exact-delegation to imported theorems; bundles them as gauge_os_strengthened (OS1/\\OS2/\\OS3) and gauge_nine_gaps (one gap, positive and == 289/384).",
     "role": "Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure/TheoremBundle and gauge.TransferMatrixProof/ProofClosure. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.",
-    "qed": 7, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Lia Lqa", "ToS: stdlib.OS1Closure OS2Closure OS3Closure TheoremBundle", "ToS: gauge.TransferMatrixProof gauge.ProofClosure"],
     "err": {
       "elements": "конкретные результаты OS (os*_proved Prop) и численное значение щели matrix_mass_gap 1 1 0 = 289/384 (Q).",
@@ -9367,7 +9367,7 @@
     "title": "Chain-graph propagator as a finite walk-count table; return counts 1,1,2,5 read off as Catalan",
     "topic": "Defines chain_paths(n,j) as a hardcoded lookup table of the number of length-n lattice walks from 0 to site j (n up to 7), then verifies path growth, return-to-origin counts (the Catalan-looking sequence 1,1,2,5), parity (odd n => no return), symmetry, and boundary/interior values.",
     "role": "Leaf data module of the graph foundation; reused by GraphFoundationSynthesis (propagator_verified pillar). Imports only QArith/Lia/ZArith — no ToS deps. Self-contained finite table.",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith"],
     "err": {
       "elements": "числа путей chain_paths(n,j) = количество n-шаговых блужданий из 0 в узел j на цепочке Z (конечная таблица n<=7).",
@@ -9478,14 +9478,47 @@
       "p4": "все факты — конечные точки таблицы (n<=7), полностью Element: vm_compute решает. Полный пропагатор как функция всех n был бы процессом (потенц. бесконечность), но здесь он лишь табулирован конечно — рекуррентность/предел не доказаны."
     },
     "lemmas": [
-      {"name": "catalan_return_sequence", "kind": "Lemma", "role": "возвраты chain_paths {0,2,4,6} 0 == 1,1,2,5 (числа Каталана)"},
-      {"name": "propagator_reaches_far", "kind": "Lemma", "role": "chain_paths {5,6,7} {5,6,7} == 1 (краевые пути)"},
-      {"name": "interior_growth", "kind": "Lemma", "role": "внутренние пути растут: chain_paths 4 2==3, 6 2==9, 7 3==14"},
-      {"name": "propagator_grand_synthesis", "kind": "Theorem", "role": "★ объединение: Каталан-возвраты + нет нечётного возврата + дальний охват + симметрия"}
+      {
+        "name": "catalan_return_sequence",
+        "kind": "Lemma",
+        "role": "возвраты chain_paths {0,2,4,6} 0 == 1,1,2,5 (числа Каталана)"
+      },
+      {
+        "name": "propagator_reaches_far",
+        "kind": "Lemma",
+        "role": "chain_paths {5,6,7} {5,6,7} == 1 (краевые пути)"
+      },
+      {
+        "name": "interior_growth",
+        "kind": "Lemma",
+        "role": "внутренние пути растут: chain_paths 4 2==3, 6 2==9, 7 3==14"
+      },
+      {
+        "name": "propagator_grand_synthesis",
+        "kind": "Theorem",
+        "role": "★ объединение: Каталан-возвраты + нет нечётного возврата + дальний охват + симметрия"
+      }
     ],
     "key_lemmas": [
-      {"name": "propagator_grand_synthesis", "analysis": "Капстоун файла: семь конъюнктов о chain_paths — Каталан-возвраты (1,2,5), нулевые нечётные возвраты, дальний охват chain_paths 7 5>0, и симметрия chain_paths 2 0==chain_paths 2 2. ЧЕСТНО: каждый конъюнкт доказывается vm_compute/lia по ФИКСИРОВАННОЙ таблице chain_paths из GraphPropagator.v — то есть это проверка табличных значений, а не вывод комбинаторного факта. Связь возвратных путей с числами Каталана классична и верна, но здесь она лишь ПРОИЛЛЮСТРИРОВАНА в точках, не доказана через рекуррентность пути или свёртку. Чистый wrapper-синтез (0 нового содержания сверх GraphPropagator).", "tags": ["propagator", "catalan", "finite-instance", "wrapper"]},
-      {"name": "catalan_return_sequence", "analysis": "Ядро 'синтеза': значения возвратных путей 1,1,2,5 совпадают с началом последовательности Каталана. Содержательно это известный факт (центральные возвраты симметричного блуждания = свёрточные Каталан-подобные числа), но проверен лишь до n=6 на таблице — не индукция. Ценность чисто иллюстративная.", "tags": ["catalan", "return-walks", "tabulated"]}
+      {
+        "name": "propagator_grand_synthesis",
+        "analysis": "Капстоун файла: семь конъюнктов о chain_paths — Каталан-возвраты (1,2,5), нулевые нечётные возвраты, дальний охват chain_paths 7 5>0, и симметрия chain_paths 2 0==chain_paths 2 2. ЧЕСТНО: каждый конъюнкт доказывается vm_compute/lia по ФИКСИРОВАННОЙ таблице chain_paths из GraphPropagator.v — то есть это проверка табличных значений, а не вывод комбинаторного факта. Связь возвратных путей с числами Каталана классична и верна, но здесь она лишь ПРОИЛЛЮСТРИРОВАНА в точках, не доказана через рекуррентность пути или свёртку. Чистый wrapper-синтез (0 нового содержания сверх GraphPropagator).",
+        "tags": [
+          "propagator",
+          "catalan",
+          "finite-instance",
+          "wrapper"
+        ]
+      },
+      {
+        "name": "catalan_return_sequence",
+        "analysis": "Ядро 'синтеза': значения возвратных путей 1,1,2,5 совпадают с началом последовательности Каталана. Содержательно это известный факт (центральные возвраты симметричного блуждания = свёрточные Каталан-подобные числа), но проверен лишь до n=6 на таблице — не индукция. Ценность чисто иллюстративная.",
+        "tags": [
+          "catalan",
+          "return-walks",
+          "tabulated"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 1,
@@ -9493,7 +9526,15 @@
       "claim": "Сводит табличные факты о пропагаторе цепи (Каталан-возвраты, симметрия, дальний охват) в одну теорему-капстоун.",
       "caveat": "Стандартная комбинаторика блужданий/числа Каталана. Тонкий wrapper над GraphPropagator.v без нового содержания; ВСЕ факты — конечные точки захардкоженной таблицы chain_paths, проверенные vm_compute, а не выведенные из рекуррентности/свёртки. Связь с Каталаном верна, но лишь проиллюстрирована, не доказана."
     },
-    "tags": ["graph", "propagator", "catalan", "random-walk", "wrapper", "exposition"]
+    "tags": [
+      "graph",
+      "propagator",
+      "catalan",
+      "random-walk",
+      "wrapper",
+      "exposition"
+    ],
+    "qed": 4
   },
   {
     "num": 1278,
@@ -9955,7 +9996,7 @@
     "title": "Gauge correlator as ratio of Green's functions: C(K)=(lambda1/lambda0)^K, Z=trace, gap=1-C(1)",
     "topic": "In a diagonal (eigenbasis) transfer matrix, recasts the gauge two-point correlator as a ratio of diagonal Green's functions C(K)=(lambda1/lambda0)^K, the partition function as a weighted trace Z=lambda0^K+3*lambda1^K, and a linearized mass gap = 1-C(1); proves multiplicativity C(K+1)=C(1)*C(K) and K=0 base values.",
     "role": "Bridges the stdlib Green's-function cluster to gauge theory. Imports stdlib.GreenFunction (Mat2) and gauge.CharacterTransfer (transfer_eigenvalue). Leaf file (not reused inside the cluster).",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "stdlib.GreenFunction", "gauge.CharacterTransfer"],
     "err": {
       "elements": "собственные значения transfer_eigenvalue j beta M_trunc; nat-степень qpow_nat; диагональная transfer_as_mat2.",
@@ -15301,7 +15342,7 @@
     "title": "Metric spaces as ToS systems over Q: abstract section-parametric metric, Q with |x-y|, and QVec L-infinity distance",
     "topic": "A standard metric-space development over Q in three sections: (1) an abstract section-parametric metric with Cauchy/limit/completeness/contraction definitions and their basic facts (uniqueness-of-limit, convergent=>Cauchy, contractions don't expand); (2) Q with distance |x-y| satisfying the four axioms and matching CauchyReal.is_cauchy; (3) the L-infinity (component-max) distance on QVec with full metric axioms incl. triangle inequality.",
     "role": "Tier-2b stdlib infrastructure: builds on CauchyReal.v (is_cauchy), ProcessGeneral.v (Qdist convention), LinearAlgebra.v (QVec). Provides the metric-space vocabulary; declared companion to CauchyReal/ProcessGeneral/FixedPoint.",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 24, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Qminmax Lqa Lia ZArith List", "ToS: CauchyReal", "ToS: ProcessGeneral", "ToS: LinearAlgebra"],
     "err": {
       "elements": "точки пространства X; рациональные расстояния d x y : Q; последовательности f : nat -> X; векторы QVec n.",
@@ -17259,7 +17300,7 @@
     "title": "Два процесса -> один предел phi: степенной метод vs Newton, + спектральная щель и энтропия",
     "topic": "Синтез поверх PerronFrobenius.v: показывает, что ДВА разных вычислительных процесса (степенной метод/Rayleigh и метод Ньютона на char poly) сходятся к одному phi с РАЗНЫМИ скоростями (Ньютон квадратично), что зазор между маршрутами убывает, и связывает PF с энтропийным процессом отношений Фибоначчи.",
     "role": "Лист-капстоун stdlib. Импортирует stdlib.PerronFrobenius (golden_pf_*), stdlib.CharacteristicPolynomial (eigenvalue_newton_process, golden_newton_*), stdlib.EntropyProcess (phi_process). Терминальный: ниже по графу не переиспользуется.",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: linalg.MatrixOps/EigenvalueTheory/PowerMethod", "ToS: physics.InnerProductSpace/QState/QObservable/Orthogonality/SpinChain/BornRule", "ToS: stdlib.PerronFrobenius", "ToS: stdlib.CharacteristicPolynomial", "ToS: stdlib.EntropyProcess"],
     "err": {
       "elements": "рациональные приближения phi из трёх источников: Rayleigh R_K, Ньютон x_K, Фибоначчи phi_K; spectral_gap_from_disc.",
@@ -17347,7 +17388,7 @@
     "title": "Зоопарк фазовых переходов: Ising/Potts/Clock — щели transfer-матрицы и критические индексы над Q",
     "topic": "Сравнивает в одном формализме три модели статфизики (Ising, Potts Q=3, Clock Z_3): спектральные щели transfer-матрицы при beta=1 (Potts постоянна =3, Clock меньше и beta-зависима) и критические индексы (nu, gamma, beta_mag) как рациональные числа, с проверкой скейлингового соотношения Рашбрука для обеих универсальных классов.",
     "role": "Лист-капстоун stdlib. Импортирует stdlib.MatN, stdlib.PottsTransfer, stdlib.ClockModel, stdlib.FiniteSizeScaling — собирает их результаты в сравнительную теорему. Ниже не переиспользуется.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.MatN", "ToS: stdlib.PottsTransfer", "ToS: stdlib.ClockModel", "ToS: stdlib.FiniteSizeScaling"],
     "err": {
       "elements": "конкретные значения щелей potts3 (=3) и clock3 при beta=1; рациональные критические индексы ising_nu=1, ising_gamma=7/4, potts3_nu=5/6, potts3_gamma=13/9.",
@@ -17384,7 +17425,7 @@
     "title": "pi методом Архимеда: периметры вписанных многоугольников, удвоение сторон через Newton-sqrt",
     "topic": "Метод Архимеда для pi: число сторон вписанного многоугольника archimedes_n(k)=4*2^k, рекуррентный квадрат стороны s(k+1)=2-2*sqrt(1-s(k)/4) (квадратный корень через метод Ньютона с заданным числом шагов), и периметр^2 = n^2*s; проверяет точные начальные значения и убывание стороны.",
     "role": "Самодостаточный лист stdlib. Импортирует только stdlib.PiBasel (откуда sqrt_newton). Локально определяет nat_pow. Ниже по графу не переиспользуется.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: stdlib.PiBasel"],
     "err": {
       "elements": "число сторон archimedes_n(k); квадрат стороны archimedes_s(k); периметр^2; рациональные приближения sqrt(1/2) по шагам Ньютона.",
@@ -24791,14 +24832,47 @@
       "p4": "содержательное вычисление — Element-сторона: при условии t_0>0 рациональные парциальные волны и сечения считаются точно за конечный акт. Линейность траектории / Венециано / струнная картина (α'=1/2πσ) — лишь комментарии; реальный предел j→∞ и континуум были бы role-limit, но НЕ берутся."
     },
     "lemmas": [
-      {"name": "cross_section_j", "kind": "Definition", "role": "сечение из одной парциальной волны = partial_wave j β M · partial_wave j β M"},
-      {"name": "cs_j0", "kind": "Lemma", "role": "при t_0>0: сечение j=0 = 1 (через pw_j0, ring)"},
-      {"name": "regge_synthesis", "kind": "Theorem", "role": "★ свод: (t_0>0 ⟹ regge_energy 0 = 0) ∧ (t_0>0 ⟹ cross_section_j 0 = 1)"},
-      {"name": "regge_synth_count", "kind": "Definition", "role": "ручной счётчик := 2 (совпадает с фактическими 2 Qed)"}
+      {
+        "name": "cross_section_j",
+        "kind": "Definition",
+        "role": "сечение из одной парциальной волны = partial_wave j β M · partial_wave j β M"
+      },
+      {
+        "name": "cs_j0",
+        "kind": "Lemma",
+        "role": "при t_0>0: сечение j=0 = 1 (через pw_j0, ring)"
+      },
+      {
+        "name": "regge_synthesis",
+        "kind": "Theorem",
+        "role": "★ свод: (t_0>0 ⟹ regge_energy 0 = 0) ∧ (t_0>0 ⟹ cross_section_j 0 = 1)"
+      },
+      {
+        "name": "regge_synth_count",
+        "kind": "Definition",
+        "role": "ручной счётчик := 2 (совпадает с фактическими 2 Qed)"
+      }
     ],
     "key_lemmas": [
-      {"name": "regge_synthesis", "analysis": "Капстоун-свод: соединяет два нормировочных факта основного состояния (Regge-энергия j=0 обнуляется по определению; сечение j=0 нормировано в 1). Оба конъюнкта условны на t_0>0 (положительность нулевого собственного значения трансфер-матрицы) и делегируют regge_ground / cs_j0. Содержательная нагрузка минимальна — это спинка нарратива «решётка → Regge-траектория → Венециано → струна», но сам нарратив (амплитуда Венециано, α'=1/2πσ) присутствует ТОЛЬКО как комментарии, не как леммы.", "tags": ["synthesis", "ground-state", "normalization", "conditional"]},
-      {"name": "cs_j0", "analysis": "Единственная собственная лемма-движок: сечение в основном канале = (нормированная парциальная волна)² = 1², закрыто rewrite pw_j0 + ring. Корректно, но тривиально по содержанию: нормировка к 1 не предсказывает физическое сечение, а фиксирует масштаб.", "tags": ["cross-section", "partial-wave", "ring"]}
+      {
+        "name": "regge_synthesis",
+        "analysis": "Капстоун-свод: соединяет два нормировочных факта основного состояния (Regge-энергия j=0 обнуляется по определению; сечение j=0 нормировано в 1). Оба конъюнкта условны на t_0>0 (положительность нулевого собственного значения трансфер-матрицы) и делегируют regge_ground / cs_j0. Содержательная нагрузка минимальна — это спинка нарратива «решётка → Regge-траектория → Венециано → струна», но сам нарратив (амплитуда Венециано, α'=1/2πσ) присутствует ТОЛЬКО как комментарии, не как леммы.",
+        "tags": [
+          "synthesis",
+          "ground-state",
+          "normalization",
+          "conditional"
+        ]
+      },
+      {
+        "name": "cs_j0",
+        "analysis": "Единственная собственная лемма-движок: сечение в основном канале = (нормированная парциальная волна)² = 1², закрыто rewrite pw_j0 + ring. Корректно, но тривиально по содержанию: нормировка к 1 не предсказывает физическое сечение, а фиксирует масштаб.",
+        "tags": [
+          "cross-section",
+          "partial-wave",
+          "ring"
+        ]
+      }
     ],
     "classical_counterpart": "Теория Редже (Regge poles): спин j как функция энергии E_j, парциально-волновое разложение амплитуды рассеяния, и гипотетическая линейная траектория ⟹ амплитуда Венециано / струнное натяжение α'=1/(2πσ). Здесь формализован ТОЛЬКО нормировочный пол (j=0: E=0, σ=1) над рациональными собственными значениями трансфер-матрицы SU(2)-Wilson; линейность траектории, амплитуда Венециано и струнная связь — лишь комментарии, не доказаны.",
     "uniqueness": {
@@ -24807,8 +24881,16 @@
       "claim": "Над-решёточная (CharacterTransfer) рациональная упаковка основного канала Редже: сечение = |парциальная волна|², с условной нормировкой j=0 к энергии 0 и сечению 1.",
       "caveat": "Над-брендинг: имя «Regge synthesis» и комментарии обещают Regge→Veneziano→string, но ДОКАЗАНЫ лишь два нормировочных факта основного состояния (оба условны на t_0>0). Линейность траектории, амплитуда Венециано, связь α'=1/2πσ — НЕ формализованы. Содержание сводится к нормировке. Заявка «σ computable at 0.01%» — комментарий, не лемма этого файла."
     },
-    "tags": ["regge", "lattice-gauge", "cross-section", "transfer-matrix", "synthesis", "over-branding-risk"],
-    "notes": "Нет STATUS-заголовка. regge_synth_count := 2 совпадает с фактическим счётом (2 Qed). Весь Veneziano/string-нарратив — комментарии (строки 27-35), без лемм."
+    "tags": [
+      "regge",
+      "lattice-gauge",
+      "cross-section",
+      "transfer-matrix",
+      "synthesis",
+      "over-branding-risk"
+    ],
+    "notes": "Нет STATUS-заголовка. regge_synth_count := 2 совпадает с фактическим счётом (2 Qed). Весь Veneziano/string-нарратив — комментарии (строки 27-35), без лемм.",
+    "qed": 2
   },
   {
     "num": 1613,
@@ -28806,7 +28888,7 @@
     "title": "Точечная топология над Q: открытые/замкнутые множества, ограниченность, непрерывность",
     "topic": "Чистая формализация метрической топологии прямой над Q: открытые шары, открытость (у каждой точки есть шар внутри), замкнутость (дополнение открыто), ограниченность, ε–δ-непрерывность. 19 содержательных лемм: шары открыты, объединение/пересечение открытых открыто, интервалы открыты/замкнуты, непрерывность тождества/константы/суммы/композиции/сдвига, прообраз открытого открыт.",
     "role": "Базовый топологический слой stdlib (Tier 2b), самодостаточный над Stdlib (QArith/Qabs/Qminmax). Поставляет стандартные определения и факты топологии прямой для остальной библиотеки. Над Q (не R) — наследует Q-онтологию проекта (никаких Reals).",
-    "qed": 19, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Qminmax Lqa Lia ZArith"],
     "err": {
       "elements": "точки x : Q; подмножества S : Q -> Prop; функции f : Q -> Q; открытые шары.",

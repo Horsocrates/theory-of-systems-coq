@@ -6,8 +6,13 @@
 
       This DISCHARGES the self-reference hypothesis of Rice (cs/RiceRoleLimit.RiceDiagonal): given a
       universal self-application and reflexive semantics, the diagonal Rice program EXISTS — so a
-      non-trivial semantic property is undecidable UNCONDITIONALLY (relative to universality), not
-      by assumption.  Full chain, 0 axioms:  LAWVERE  →  RECURSION  →  RICE.
+      non-trivial semantic property is undecidable.  Full chain, 0 axioms:  LAWVERE  →  RECURSION  →  RICE.
+
+      SCOPE (2026-12-15, audit, Part XV): universality here is over ALL functions Prog -> Prog.  Where
+      programs can be told apart (a decidable equality, as for any concrete code), such a
+      universality leaves only one program (`universality_over_all_functions_is_degenerate`), so the
+      chain shows the shape of the argument.  Rice for the programs of a defined language, with no
+      hypothesis about the language, is cs/WhileLanguage.no_program_decides_semantics.
 
       (Halting's cs/HaltingRoleLimit.SelfProgrammable is discharged similarly but more cheaply — its
       diagonal needs only an if-then-loop closure, not full self-reference; noted, not done here.)
@@ -35,7 +40,7 @@
       относительно «система универсальна + семантика рефлексивна + свойство нетривиально».  Полная
       цепь Ловер→рекурсия→Райс, 0 аксиом.  Дальнейший шаг — разрядить в реальном λ-языке репо.
 
-    STATUS: 3 Qed, 0 Admitted, 0 axioms
+    STATUS: 4 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -69,9 +74,22 @@ Proof.
   - intro HF. rewrite HF in Hd. simpl in Hd. rewrite <- Hd. apply Hrefl.
 Qed.
 
+(** Universality over ALL functions leaves at most one program, once programs can be told apart. *)
+Lemma universality_over_all_functions_is_degenerate :
+  forall (Prog : Type) (app : Prog -> (Prog -> Prog)),
+    (forall p q : Prog, {p = q} + {p <> q}) ->
+    point_surjective app -> forall p q : Prog, p = q.
+Proof.
+  intros Prog app Hdec Hsurj p q.
+  destruct (lawvere_fixed_point Prog Prog app Hsurj (fun x => if Hdec x p then q else p)) as [x Hx].
+  cbv beta in Hx. destruct (Hdec x p) as [E | N].
+  - rewrite <- E at 1. symmetry. exact Hx.
+  - destruct (N (eq_sym Hx)).
+Qed.
+
 (** ★ THE CHAIN: LAWVERE → RECURSION → RICE.  For any universal system with reflexive semantics,
-    every non-trivial semantic property is undecidable (RoleLimitDrawn) — UNCONDITIONALLY (the
-    self-reference is now proven, not assumed). *)
+    every non-trivial semantic property is undecidable (RoleLimitDrawn); the self-reference is
+    derived from universality. *)
 Theorem rice_from_lawvere :
   forall (Prog : Type) (app : Prog -> (Prog -> Prog)) (sem_equiv : Prog -> Prog -> Prop),
     point_surjective app ->                                  (* universality (Lawvere surjection) *)

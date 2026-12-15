@@ -2147,3 +2147,17 @@ num	path
 2189	src/zeta/DirichletEtaCriticalStrip.v
 2190	src/zeta/MertensDirichletSynthesis.v
 2191	src/zeta/ZeroStructureParametric.v
+2192	src/category/AdjunctionCompleteness.v
+2193	src/category/EquivalenceAndGalois.v
+2194	src/category/SetoidToposCalibration.v
+2195	src/category/ProcessAndERRSynthesis.v
+2196	src/foundation/ReasoningConstitution.v
+2197	src/foundation/CoreRecordsDerived.v
+2198	src/cs/WhileLanguage.v
+2199	src/cs/WhileComplexity.v
+2200	src/cs/ContextFreeLanguages.v
+2201	src/cs/OneDiagonal.v
+2202	src/cs/KonigLemma.v
+2203	src/TypedTermination.v
+2204	src/foundation/RationalSpectrumDecidable.v
+2205	src/cs/ComputationBoundary.v

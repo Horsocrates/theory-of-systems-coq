@@ -2,7 +2,7 @@
 
 _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**41 files / 658 Qed.** Score distribution: s5=0 / s4=1 / s3=10 / s2=17 / s1=13 / s0=0
+**41 files / 687 Qed.** Score distribution: s5=0 / s4=1 / s3=10 / s2=17 / s1=13 / s0=0
 
 ---
 
@@ -12,7 +12,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** A bounded sequence's cluster point is built by a deterministic bisection state machine (bw_step/bw_iter: always take the half with infinitely many terms), giving nested intervals whose endpoints are Cauchy; the limit is a cluster point. Monotone-bounded and decreasing-bounded Cauchy as corollaries.
 - **Role.** Vein B FLAGSHIP (no-DC selection). The strongest no-AC result in the repo (per uniqueness-map). Uses classic only for the pigeonhole (infinitely_many_in), NOT for the subsequence.
-- **Counts.** Qed 26 / Admitted 0 / axioms 0
+- **Counts.** Qed 32 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; CauchySeq (CauchyReal)
 - **E/R/R.** _Elements:_ ограниченная последовательность s; интервалы-состояния BWState (lo,hi). _Roles:_ точка сгущения как role-limit; выбор половины = роль ПРАВИЛА (а не DC-оракула). _Rules:_ bw_step: брать половину с бесконечно многими членами; bw_iter итерирует; ширина →0. _P4:_ подпоследовательность заменена ДЕТЕРМИНИРОВАННЫМ правилом (одна Fixpoint bw_iter), не выбором; честно: classic нужен для НЕРАЗРЕШИМОГО критерия «бесконечно много в [lo,hi]» (pigeonhole) — вена B локализует цену.
 - **Classical counterpart.** Bolzano-Weierstrass (every bounded sequence has a convergent subsequence) classically uses Dependent Choice to pick the subsequence; NEW is replacing DC by a DETERMINISTIC bisection rule ('go left if the left half holds infinitely many terms') -- one Fixpoint bw_iter, not a choice-extracted subsequence. Honest cost: classic for the undecidable 'infinitely-many-in' pigeonhole.
@@ -147,7 +147,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** Step functions over Q, their L1 integral/norm, boundedness and domination, L1 convergence/Cauchy, a dominated-convergence theorem for step functions, monotone-bounded L1-Cauchy, and a worked DCT example.
 - **Role.** Constructive integration over Q (DCT, step-function side). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 26 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith List
 - **E/R/R.** _Elements:_ ступенчатые функции StepFun (list Step); их L1-интеграл/норма. _Roles:_ доминирование как роль-мажоранта; L1-сходимость как роль предела. _Rules:_ dominated M; l1_converges/l1_cauchy; DCT для ступенчатых. _P4:_ DCT на ступенчатых функциях конструктивен (Element); полный DCT для измеримых — role-limit.
 - **Classical counterpart.** Lebesgue's dominated convergence theorem is classical and measure-theoretic; NEW: only a step-function (constructive) version over Q with L1 convergence and a worked DCT instance.
@@ -605,7 +605,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** Lipschitz calculus (const/identity/scale/add/sub/compose), FTC increment bound, monotonicity from a nonnegative derivative, u-substitution (affine), and Riemann-sum manipulation -- all with explicit epsilon control over Q.
 - **Role.** Calculus chain core (FTC over Q). Self-contained.
-- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ функции Q→Q и их производные f'; константы Липшица; Риман-суммы. _Roles:_ ФТА как роль связи производной и приращения; Липшиц как роль регулярности. _Rules:_ ftc_increment_bound; монотонность из f'≥0; u-подстановка; epsilon-контроль. _P4:_ ФТА в эпсилон-форме над Q (Element): приближённое приращение с явной ошибкой, не точный интеграл.
 - **Classical counterpart.** The Fundamental Theorem of Calculus and the differentiation rules (sum, scale, chain, u-substitution) are classical; NEW is only the constructive Q form: FTC via Lipschitz increment bounds and Riemann sums with explicit epsilon error control, no real analysis.
@@ -639,7 +639,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** 1D and 2D step-function integrals over rectangles, iterated xy/yx integrals, Fubini on a single rectangle and on lists (iterated xy = yx = double), with concrete examples, plus a trace-commute synthesis.
 - **Role.** Constructive integration over Q (Fubini, step-function side). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith List
 - **E/R/R.** _Elements:_ 2D ступенчатые функции (списки прямоугольников); итерированные интегралы. _Roles:_ Фубини как роль перестановки порядка интегрирования. _Rules:_ iterated_xy = iterated_yx = double для прямоугольников и списков. _P4:_ Фубини на ступенчатых функциях точен над Q (Element); полный Фубини для измеримых — role-limit.
 - **Classical counterpart.** Fubini's theorem (iterated = double integral) is classical and measure-theoretic; NEW: only a step-function (2D rectangle) version over Q where iterated xy = iterated yx = double, exactly.

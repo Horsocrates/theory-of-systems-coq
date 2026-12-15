@@ -39,7 +39,8 @@ Qed.
 (** P4 rendering (June 2026): the former `exists v, eval_fuel fuel e = v`
     was vacuous (any term equals itself). The contentful finite-stage
     statement: at every fuel stage the outcome is inspectable —
-    valuehood of the result is decidable. *)
+    valuehood of the result is decidable.  That the run of a well-typed closed term
+    ends by itself is TypedTermination.well_typed_terminates. *)
 Theorem P4_evaluation_terminates : forall e fuel,
   is_value (eval_fuel fuel e) \/ ~ is_value (eval_fuel fuel e).
 Proof.

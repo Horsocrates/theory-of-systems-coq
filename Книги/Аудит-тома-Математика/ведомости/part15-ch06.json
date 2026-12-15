@@ -5,48 +5,48 @@
  "auto": true,
  "records": [
   {
-   "line": 32,
+   "line": 33,
    "theorem": null,
-   "claim": "встаёт вопрос цены. Формально: задача *в NP*, если есть верификатор $v$, проверяющий пару",
+   "claim": "шагов*: задача *в P*, если её решает программа за число шагов, ограниченное многочленом от размера",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П13. 15.12.2026, первая вычитка: в определениях in_P и in_NP нет цены: in_P — «есть решатель», in_NP — «есть проверяющий»."
+   "verdict": "ok",
+   "note": "Место П13 закрыто 15.12.2026 (слово автора 334-а…337-а): определения несут цену."
   },
   {
-   "line": 86,
+   "line": 91,
+   "theorem": "NP_decidable",
+   "file": "src/cs/WhileComplexity.v",
+   "claim": "(11 Qed, **0 аксиом**): `runs` (прогон с числом шагов), `in_P`, `in_NP`, `P_subset_NP`, `NP_decidable`. Совпадение этого счёта шагов с временем машины Тьюринга не формализовано. В `src/stdlib/complex",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Место П13 закрыто 15.12.2026 (слово автора 334-а…337-а): классы с ценой определены; всякая задача из NP разрешима. Формулировка сверена с файлом (WhileComplexity.v:192): Theorem NP_decidable : forall Q, in_NP Q -> exists dec : data -> bool, forall x, dec x = true <-> Q x."
+  },
+  {
+   "line": 91,
    "theorem": "verification_is_element",
    "file": "src/cs/PvsNP_Framing.v",
    "claim": "*0 аксиом**: `src/cs/PvsNP_Framing.v` (4 Qed) — `verifies`, `Decider`, `in_P` / `in_NP`; `verification_is_element` (проверка — Element), `P_subset_NP` ($\\mathrm{P}\\subseteq\\mathrm{NP}$), `NP_bounded_s",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (PvsNP_Framing.v:66): Lemma verification_is_element : forall (v : Input -> Cert -> bool) x c, {v x c = true} + {v x c = false}. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (PvsNP_Framing.v:70): Lemma verification_is_element : forall (v : Input -> Cert -> bool) x c, {v x c = true} + {v x c = false}. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 86,
+   "line": 91,
    "theorem": "P_subset_NP",
    "file": "src/cs/PvsNP_Framing.v",
    "claim": "`verifies`, `Decider`, `in_P` / `in_NP`; `verification_is_element` (проверка — Element), `P_subset_NP` ($\\mathrm{P}\\subseteq\\mathrm{NP}$), `NP_bounded_search_decidable` (ограниченный перебор сертифика",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (PvsNP_Framing.v:71): Lemma P_subset_NP : Cert -> in_P -> in_NP. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (PvsNP_Framing.v:75): Lemma P_subset_NP : Cert -> in_P -> in_NP. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 86,
+   "line": 91,
    "theorem": "NP_bounded_search_decidable",
    "file": "src/cs/PvsNP_Framing.v",
-   "claim": "tion_is_element` (проверка — Element), `P_subset_NP` ($\\mathrm{P}\\subseteq\\mathrm{NP}$), `NP_bounded_search_decidable` (ограниченный перебор сертификатов разрешим). Есть и прикладной слой сложности в",
+   "claim": "tion_is_element` (проверка — Element), `P_subset_NP` ($\\mathrm{P}\\subseteq\\mathrm{NP}$), `NP_bounded_search_decidable` (ограниченный перебор сертификатов разрешим) — схема без цены. Классы с ценой — `",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (PvsNP_Framing.v:95): Lemma NP_bounded_search_decidable : forall (v : Input -> Cert -> bool), verifies v -> forall (certs : Input -> list Cert), (forall x c, v x c = true -> In c (certs x)) -> Decider (fun x => existsb (v x) (certs x)). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 87,
-   "theorem": "P_collapses_NP",
-   "file": "src/cs/PvsNP_Framing.v",
-   "claim": "[^2]: `P_collapses_NP` ($\\mathrm{in\\_NP}\\to\\mathrm{in\\_P}$) в `PvsNP_Framing.v` — это *определение* (именованный откр",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П13. 15.12.2026, первая вычитка: определение не содержит цены: in_NP -> in_P есть «проверяемое разрешимо», а не P = NP. С аксиомами проекта оно доказуемо для любого языка (проверено: p_collapses_np_with_axioms)."
+   "note": "Формулировка сверена с файлом (PvsNP_Framing.v:99): Lemma NP_bounded_search_decidable : forall (v : Input -> Cert -> bool), verifies v -> forall (certs : Input -> list Cert), (forall x c, v x c = true -> In c (certs x)) -> Decider (fun x => existsb (v x) (certs x)). По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

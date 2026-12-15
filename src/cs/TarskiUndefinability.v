@@ -5,8 +5,15 @@
       ("I am not true") is the diagonal witness; it forces tv G <-> ~ tv G.
 
       Chain (0 axioms):  LAWVERE → RECURSION → DIAGONAL LEMMA → TARSKI.
-      The diagonal lemma (every sentence-transformer has a truth-fixed-point) follows from the
-      (Leibniz) recursion theorem (cs/RecursionTheorem.v), which is Lawvere (cs/LawvereFixedPoint.v).
+      The diagonal lemma (every sentence-transformer THAT THE LANGUAGE EXPRESSES has a
+      truth-fixed-point) is Lawvere's argument: the code of "apply f to the self-application"
+      is applied to itself.
+
+      CORRECTED 2026-12-15 (audit, Part XV).  Until then the diagonal lemma was assumed for ALL
+      functions Sent -> Sent.  Negation is one of them, so the hypothesis contradicted negation by
+      itself, before any truth predicate (unrestricted_diagonal_contradicts_negation), and both
+      theorems were empty.  Now the lemma is about the expressible transformers, and a language
+      that satisfies all the hypotheses is exhibited (tarski_premises_are_satisfiable).
 
     ★★ HONEST SCOPE.  This is TARSKI's undefinability of TRUTH — the diagonal-lemma SIBLING of
     Gödel's first incompleteness, NOT a metamathematical incompleteness theorem about arithmetic
@@ -37,12 +44,11 @@
       НЕ неполнота арифметики — уважает анти-Гёделеву позицию проекта.  Вклад — унификация
       (Тарский = Ловер = рекурсия = Лжец из Roles §XII), 0 аксиом.
 
-    STATUS: 4 Qed, 0 Admitted, 0 axioms
+    STATUS: 6 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
-From ToS Require Import cs.LawvereFixedPoint.
-From ToS Require Import cs.RecursionTheorem.
+From Stdlib Require Import Setoid.
 
 (** A proposition equivalent to its own negation is absurd (constructive — the Liar core). *)
 Lemma iff_not_self_absurd : forall P : Prop, (P <-> ~ P) -> False.
@@ -58,51 +64,74 @@ Section Tarski.
   Variable neg : Sent -> Sent.        (* negation *)
   Hypothesis neg_ok : forall S, tv (neg S) <-> ~ tv S.
 
-  (** The DIAGONAL LEMMA follows from the (Leibniz) recursion theorem: every sentence-transformer
-      has a truth-fixed-point. *)
-  Lemma diag_from_recursion :
-    (forall f : Sent -> Sent, exists e, f e = e) ->
-    forall f : Sent -> Sent, exists G, tv G <-> tv (f G).
+  (** Why the diagonal lemma has to be restricted: for ALL functions it contradicts negation. *)
+  Lemma unrestricted_diagonal_contradicts_negation :
+    ~ (forall f : Sent -> Sent, exists G, tv G <-> tv (f G)).
   Proof.
-    intros Hrec f. destruct (Hrec f) as [G HG]. exists G. rewrite HG. tauto.
+    intro diag. destruct (diag neg) as [G HG].
+    apply (iff_not_self_absurd (tv G)). rewrite HG at 1. apply neg_ok.
   Qed.
 
-  (** ★ TARSKI: with negation and the diagonal lemma, no internal truth predicate exists.
+  Variable expressed : (Sent -> Sent) -> Prop.   (* the transformers that the language expresses *)
+
+  (** ★ TARSKI: a language that expresses the negation of what it expresses, and has the diagonal
+      lemma for what it expresses, does not express its own truth predicate.
       The Liar G := "neg (Tr G)" forces tv G <-> ~ tv G. *)
   Theorem tarski_no_truth_predicate :
-    (forall f : Sent -> Sent, exists G, tv G <-> tv (f G)) ->
-    ~ exists Tr : Sent -> Sent, forall S, tv (Tr S) <-> tv S.
+    (forall f, expressed f -> exists G, tv G <-> tv (f G)) ->
+    (forall f, expressed f -> expressed (fun S => neg (f S))) ->
+    ~ exists Tr : Sent -> Sent, expressed Tr /\ forall S, tv (Tr S) <-> tv S.
   Proof.
-    intros diag [Tr Hadq].
-    destruct (diag (fun S => neg (Tr S))) as [G HG]. cbv beta in HG.
-    (* HG : tv G <-> tv (neg (Tr G)) *)
-    apply (iff_not_self_absurd (tv G)). split.
-    - intro Hg. intro Hg'.
-      pose proof (proj1 HG Hg) as HnegTr.                 (* tv (neg (Tr G)) *)
-      pose proof (proj1 (neg_ok (Tr G)) HnegTr) as HnTr.  (* ~ tv (Tr G) *)
-      pose proof (proj2 (Hadq G) Hg') as HTr.             (* tv (Tr G) *)
-      exact (HnTr HTr).
-    - intro Hng.
-      apply (proj2 HG). apply (proj2 (neg_ok (Tr G))).
-      intro HTr. apply Hng. apply (proj1 (Hadq G)). exact HTr.
+    intros diag expressed_neg [Tr [HTr Hadq]].
+    destruct (diag _ (expressed_neg Tr HTr)) as [G HG]. cbv beta in HG.
+    apply (iff_not_self_absurd (tv G)).
+    rewrite HG at 1. rewrite (neg_ok (Tr G)), (Hadq G). reflexivity.
   Qed.
 
 End Tarski.
 
-(** ★ THE CHAIN: LAWVERE → RECURSION → DIAGONAL LEMMA → TARSKI.  For any universal sentence system
-    with negation, truth is undefinable internally — the foundations-of-logic face of the one
-    diagonal, derived from the same root. *)
+(** The diagonal lemma is Lawvere's argument for the expressible transformers: if the language can
+    apply a sentence to itself inside f, the code of x |-> f (app x x) applied to itself is a fixed
+    point of f. *)
+Lemma diagonal_lemma_from_self_application :
+  forall (Sent : Type) (app : Sent -> (Sent -> Sent)) (f : Sent -> Sent),
+    (exists c, forall x, app c x = f (app x x)) -> exists e, f e = e.
+Proof.
+  intros Sent app f [c Hc]. exists (app c c). symmetry. apply Hc.
+Qed.
+
+(** ★ THE CHAIN: LAWVERE'S ARGUMENT → DIAGONAL LEMMA → TARSKI.  A transformer is expressed when some
+    sentence names it through app.  A language that can apply a sentence to itself and can negate
+    what it expresses does not express its own truth. *)
 Theorem tarski_from_lawvere :
   forall (Sent : Type) (tv : Sent -> Prop) (neg : Sent -> Sent)
          (app : Sent -> (Sent -> Sent)),
-    point_surjective app ->
+    let expressed := fun f : Sent -> Sent => exists c, forall x, app c x = f x in
+    (forall f, expressed f -> expressed (fun x => f (app x x))) ->
+    (forall f, expressed f -> expressed (fun x => neg (f x))) ->
     (forall S, tv (neg S) <-> ~ tv S) ->
-    ~ exists Tr : Sent -> Sent, forall S, tv (Tr S) <-> tv S.
+    ~ exists Tr : Sent -> Sent, expressed Tr /\ forall S, tv (Tr S) <-> tv S.
 Proof.
-  intros Sent tv neg app Hsurj Hneg.
-  apply (tarski_no_truth_predicate Sent tv neg Hneg).
-  apply (diag_from_recursion Sent tv).
-  apply (kleene_recursion_from_lawvere Sent app Hsurj).
+  intros Sent tv neg app expressed Hself Hneg neg_ok.
+  apply (tarski_no_truth_predicate Sent tv neg neg_ok expressed); [| exact Hneg].
+  intros f Hf.
+  destruct (diagonal_lemma_from_self_application Sent app f (Hself f Hf)) as [e He].
+  exists e. rewrite He. reflexivity.
+Qed.
+
+(** The hypotheses of tarski_from_lawvere are met by a language: two sentences, "true" and "false",
+    where every sentence names a constant transformer. *)
+Example tarski_premises_are_satisfiable :
+  exists (Sent : Type) (tv : Sent -> Prop) (neg : Sent -> Sent) (app : Sent -> (Sent -> Sent)),
+    let expressed := fun f : Sent -> Sent => exists c, forall x, app c x = f x in
+    (forall f, expressed f -> expressed (fun x => f (app x x))) /\
+    (forall f, expressed f -> expressed (fun x => neg (f x))) /\
+    (forall S, tv (neg S) <-> ~ tv S) /\ (exists f, expressed f).
+Proof.
+  exists bool, (fun b => b = true), negb, (fun c _ => c). cbv zeta.
+  split; [intros f [c Hc]; exists c; intro x; apply Hc |].
+  split; [intros f [c Hc]; exists (negb c); intro x; rewrite <- (Hc x); reflexivity |].
+  split; [intros []; simpl; split; congruence | exists (fun _ => true), true; reflexivity].
 Qed.
 
 (** So Cantor (set), halting & Rice (computation), and Tarski (truth) are ONE Lawvere diagonal;

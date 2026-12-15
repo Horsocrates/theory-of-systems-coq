@@ -17,6 +17,9 @@
           obstruction) — this is RoleLimitDrawn, an INSTANCE of the universal
           `diagonal_defeats_decider` (BoundaryDecidability.v), i.e. the SAME negb-diagonal
           that drives halting (PROGRAM) and Cantor (SET).  Kolmogorov is the FOURTH face.
+          Here the diagonal is a HYPOTHESIS about an arbitrary criterion.  The Berry/Chaitin
+          construction itself, for the programs of a defined language, is
+          cs/WhileLanguage.no_program_outputs_complex and no_program_decides_complexity.
 
     Reuses (genuine unification, not restatement):
       - cs/HaltingRoleLimit.v     : negb_no_fixpoint, cantor_no_surjection.

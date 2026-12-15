@@ -2,7 +2,7 @@
 
 _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**40 files / 1020 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=21 / s0=0
+**40 files / 1025 Qed.** Score distribution: s5=0 / s4=1 / s3=5 / s2=13 / s1=21 / s0=0
 
 ---
 
@@ -282,7 +282,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Integrated enstrophy bound (uniform, all time), time-average enstrophy bounded, Markov fraction vanishing, blowup measure zero, a.e. regularity, stronger than Leray.
 - **Role.** NS (a.e./partial regularity). Self-contained.
-- **Counts.** Qed 23 / Admitted 0 / axioms 0
+- **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ интегрированная энстрофия; мера blowup. _Roles:_ п.в.-регулярность как роль (мера 0). _Rules:_ blowup_measure_zero; ae_regularity. _P4:_ blowup имеет меру 0 (Element); регулярность почти всюду.
 - **Classical counterpart.** Almost-everywhere (Fatou/Markov) partial regularity — blowup set of measure zero — is classical (Caffarelli-Kohn-Nirenberg flavour); NEW: nothing — exact Q a.e.-regularity via Markov.
@@ -418,7 +418,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Modal state/coefficient, modal energy/enstrophy, viscous decay, the nonlinear energy rate zero (via antisymmetry), energy rate = dissipation, Galerkin smooth/global — with B_antisym a Lemma (antisymmetrization, June 2026) and B_raw a parameter.
 - **Role.** NS (Galerkin ODE system). 0 axioms + 1 Parameter (B_raw) since June 2026: B_coeff := antisymmetrization of B_raw, B_antisym is a Lemma (ring). Self-contained otherwise.
-- **Counts.** Qed 30 / Admitted 0 / axioms 1
+- **Counts.** Qed 31 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ модальное состояние; коэффициент mode. _Roles:_ галёркинская ODE как роль; антисимметрия B. _Rules:_ nonlinear_energy_zero (через B_antisym); energy_rate_equals_dissipation. _P4:_ ★ нелинейный член сохраняет энергию через антисимметрию ПО ПОСТРОЕНИЮ (June 2026: B_coeff = антисимметризация Parameter B_raw, B_antisym = Lemma); 1 допущение (Parameter B_raw).
 - **Classical counterpart.** The Galerkin ODE system for the modal coefficients (energy rate = dissipation, the advection antisymmetry conserving energy) is standard NS; the antisymmetry B(k,l,m)=-B(k,m,l) WAS an axiom until June 2026; now B_coeff := B_raw k l m - B_raw k m l (antisymmetrization of an abstract raw Parameter), so antisymmetry is a Lemma by ring — the file carries 1 assumption (Parameter B_raw).
@@ -581,7 +581,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** The phase/layer chain, ns_galerkin_bound_chain, the key inequality / integer minimum, A=exists, regularity unconditional? (with an explicit axiom_list and file_count), the thirty-file chain.
 - **Role.** NS (Millennium assembly, conditional). Lists its own axioms. Self-contained.
-- **Counts.** Qed 34 / Admitted 0 / axioms 0
+- **Counts.** Qed 33 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; NS chain
 - **E/R/R.** _Elements:_ фазовая/слойная цепь NS+YM. _Roles:_ Millennium-сборка как роль (УСЛОВНАЯ). _Rules:_ ns_galerkin_bound_chain; axiom_list; key_inequality. _P4:_ ★ Millennium-цепь собрана над Q с ЯВНЫМ axiom_list — NS-регулярность УСЛОВНА (зависит от B_coeff_bounded).
 - **Classical counterpart.** A complete NS+YM Millennium proof chain (phases, layers, key inequality, A=exists) is the target; NEW: only the assembled chain + the explicit axiom_list/file_count — but NS regularity is CONDITIONAL (the axiom list includes the load-bearing bound).
@@ -851,7 +851,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** Triad count/bound, coupling for sum-triad, the nonlinear term bounded, mode forcing, clean forcing bound, damping rate, steady-state bound, damping exceeds forcing — resting on B_coeff_bounded (load-bearing), C_B_positive, C_B.
 - **Role.** NS (triadic coupling). CARRIES the LOAD-BEARING axiom B_coeff_bounded + C_B_positive axiom + C_B parameter (3). The conditional-regularity linchpin.
-- **Counts.** Qed 36 / Admitted 0 / axioms 3
+- **Counts.** Qed 37 / Admitted 0 / axioms 3
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ триады; коэффициент связи B; форсинг. _Roles:_ триадная связь как роль; коэффициентная оценка (НЕСУЩАЯ). _Rules:_ coupling_bound; damping_exceeds_forcing; steady_state_bound. _P4:_ ★ вся условная регулярность NS ПОКОИТСЯ на B_coeff_bounded (\|B\|≤C_B·max(k,l,m)) — ПОСТУЛИРОВАНО (load-bearing axiom) + C_B_positive + C_B param; 3 допущения.
 - **Classical counterpart.** Triad counting, the coupling bound and the damping-exceeds-forcing steady state are standard NS spectral analysis; CRITICALLY the coupling bound \|B(k,l,m)\| <= C_B*max(k,l,m) is the LOAD-BEARING AXIOM (B_coeff_bounded) on which the whole conditional regularity rests, plus C_B_positive (harmless) and C_B (parameter) — 3 assumptions.
@@ -879,7 +879,7 @@ _Generated from `navier_stokes.json` by `generate.ps1` - do not edit by hand; ed
 
 - **Topic.** The YM key (gap positive, integer minimum), the NS key (amplitude positive, induction step), both elementary, the unified framework, both number theory.
 - **Role.** NS+YM (two-Millennium unification). Self-contained.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ два ключевых неравенства (YM gap, NS amplitude). _Roles:_ объединение двух Millennium как роль. _Rules:_ yang_mills_key; navier_stokes_key; both_number_theory. _P4:_ YM и NS сведены к двум элементарным неравенствам над Q (Element); оба УСЛОВНЫ.
 - **Classical counterpart.** Unifying YM (gap) and NS (regularity) under two key inequalities (both 'number theory', both elementary) is the project's framing; NEW: only the unified two-inequality view.

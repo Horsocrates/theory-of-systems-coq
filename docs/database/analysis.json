@@ -5,7 +5,7 @@
     "title": "Bolzano-Weierstrass without Dependent Choice: deterministic bisection (vein B)",
     "topic": "A bounded sequence's cluster point is built by a deterministic bisection state machine (bw_step/bw_iter: always take the half with infinitely many terms), giving nested intervals whose endpoints are Cauchy; the limit is a cluster point. Monotone-bounded and decreasing-bounded Cauchy as corollaries.",
     "role": "Vein B FLAGSHIP (no-DC selection). The strongest no-AC result in the repo (per uniqueness-map). Uses classic only for the pigeonhole (infinitely_many_in), NOT for the subsequence.",
-    "qed": 26, "admitted": 0, "axioms": 0,
+    "qed": 32, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "CauchySeq (CauchyReal)"],
     "err": {
       "elements": "ограниченная последовательность s; интервалы-состояния BWState (lo,hi).",
@@ -105,7 +105,7 @@
     "num": 33, "path": "src/analysis/DominatedConvergence.v", "cluster": "analysis",
     "classical_counterpart": "Lebesgue's dominated convergence theorem is classical and measure-theoretic; NEW: only a step-function (constructive) version over Q with L1 convergence and a worked DCT instance.",
     "title": "Dominated convergence for step functions over Q", "topic": "Step functions over Q, their L1 integral/norm, boundedness and domination, L1 convergence/Cauchy, a dominated-convergence theorem for step functions, monotone-bounded L1-Cauchy, and a worked DCT example.",
-    "role": "Constructive integration over Q (DCT, step-function side). Self-contained.", "qed": 20, "admitted": 0, "axioms": 0,
+    "role": "Constructive integration over Q (DCT, step-function side). Self-contained.", "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith List"],
     "err": {"elements": "ступенчатые функции StepFun (list Step); их L1-интеграл/норма.", "roles": "доминирование как роль-мажоранта; L1-сходимость как роль предела.", "rules": "dominated M; l1_converges/l1_cauchy; DCT для ступенчатых.", "p4": "DCT на ступенчатых функциях конструктивен (Element); полный DCT для измеримых — role-limit."},
     "lemmas": [
@@ -398,7 +398,7 @@
     "num": 48, "path": "src/analysis/FTC.v", "cluster": "analysis",
     "classical_counterpart": "The Fundamental Theorem of Calculus and the differentiation rules (sum, scale, chain, u-substitution) are classical; NEW is only the constructive Q form: FTC via Lipschitz increment bounds and Riemann sums with explicit epsilon error control, no real analysis.",
     "title": "Fundamental theorem of calculus over Q via Lipschitz bounds", "topic": "Lipschitz calculus (const/identity/scale/add/sub/compose), FTC increment bound, monotonicity from a nonnegative derivative, u-substitution (affine), and Riemann-sum manipulation -- all with explicit epsilon control over Q.",
-    "role": "Calculus chain core (FTC over Q). Self-contained.", "qed": 28, "admitted": 0, "axioms": 0,
+    "role": "Calculus chain core (FTC over Q). Self-contained.", "qed": 35, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "функции Q→Q и их производные f'; константы Липшица; Риман-суммы.", "roles": "ФТА как роль связи производной и приращения; Липшиц как роль регулярности.", "rules": "ftc_increment_bound; монотонность из f'≥0; u-подстановка; epsilon-контроль.", "p4": "ФТА в эпсилон-форме над Q (Element): приближённое приращение с явной ошибкой, не точный интеграл."},
     "lemmas": [
@@ -421,7 +421,7 @@
     "num": 49, "path": "src/analysis/FubiniProcess.v", "cluster": "analysis",
     "classical_counterpart": "Fubini's theorem (iterated = double integral) is classical and measure-theoretic; NEW: only a step-function (2D rectangle) version over Q where iterated xy = iterated yx = double, exactly.",
     "title": "Fubini for 2D step functions over Q", "topic": "1D and 2D step-function integrals over rectangles, iterated xy/yx integrals, Fubini on a single rectangle and on lists (iterated xy = yx = double), with concrete examples, plus a trace-commute synthesis.",
-    "role": "Constructive integration over Q (Fubini, step-function side). Self-contained.", "qed": 20, "admitted": 0, "axioms": 0,
+    "role": "Constructive integration over Q (Fubini, step-function side). Self-contained.", "qed": 30, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith List"],
     "err": {"elements": "2D ступенчатые функции (списки прямоугольников); итерированные интегралы.", "roles": "Фубини как роль перестановки порядка интегрирования.", "rules": "iterated_xy = iterated_yx = double для прямоугольников и списков.", "p4": "Фубини на ступенчатых функциях точен над Q (Element); полный Фубини для измеримых — role-limit."},
     "lemmas": [

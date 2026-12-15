@@ -91,8 +91,16 @@
     "title": "The computation arena as one object; capstone: computation = the finitization boundary",
     "topic": "Bundles a computation model into one Record CompModel, restates bounded-halting decidability on that object, and gathers the whole picture into one capstone: Element side decidable + one diagonal four faces + Lawvere root.",
     "role": "Synthesis/capstone of the diagonal vertical. Pure consolidation (0 new content). Imports HaltingRoleLimit, BoundaryDecidability, KolmogorovRoleLimit, LawvereFixedPoint. Concurrent-workstream file.",
-    "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: PeanoNat Bool", "cs.HaltingRoleLimit", "cs.BoundaryDecidability", "cs.KolmogorovRoleLimit", "cs.LawvereFixedPoint"],
+    "qed": 3,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat Bool",
+      "cs.HaltingRoleLimit",
+      "cs.BoundaryDecidability",
+      "cs.KolmogorovRoleLimit",
+      "cs.LawvereFixedPoint"
+    ],
     "err": {
       "elements": "конкретные машины (countdown); ограниченные прогоны run n.",
       "roles": "CompModel — арена (объект); Element/role-limit — роли критерия-решения; решатель — роль-оракул; корень — неподвижная точка Ловера.",
@@ -100,17 +108,62 @@
       "p4": "ОДНА арена несёт ОБЕ стороны: ограниченная остановка разрешима (Element), безграничная/сложность/несчётность — role-limit (одна диагональ, four faces), корень — Ловер."
     },
     "lemmas": [
-      {"name": "CompModel", "kind": "Record", "role": "арена вычисления: {cm_config; cm_step; cm_halted}"},
-      {"name": "cm_halts_in", "kind": "Definition", "role": "остановка в бюджете n на арене"},
-      {"name": "cm_halts", "kind": "Definition", "role": "полная (безграничная) остановка — role-limit-завершение"},
-      {"name": "cm_bounded_decidable", "kind": "Theorem", "role": "★ Element-сторона на арене: ограниченная остановка разрешима для любой машины/бюджета"},
-      {"name": "countdown", "kind": "Definition", "role": "конкретный обитатель арены: счётчик-машина (pred, =0)"},
-      {"name": "countdown_halts_cm", "kind": "Example", "role": "countdown 3 останавливается (vm_compute)"},
-      {"name": "computation_is_finitization_boundary", "kind": "Theorem", "role": "★ КАПСТОУН: Element разрешим + four faces + корень Ловера в одной теореме"}
+      {
+        "name": "CompModel",
+        "kind": "Record",
+        "role": "арена вычисления: {cm_config; cm_step; cm_halted}"
+      },
+      {
+        "name": "cm_halts_in",
+        "kind": "Definition",
+        "role": "остановка в бюджете n на арене"
+      },
+      {
+        "name": "cm_halts",
+        "kind": "Definition",
+        "role": "полная (безграничная) остановка — role-limit-завершение"
+      },
+      {
+        "name": "cm_bounded_decidable",
+        "kind": "Theorem",
+        "role": "★ Element-сторона на арене: ограниченная остановка разрешима для любой машины/бюджета"
+      },
+      {
+        "name": "countdown",
+        "kind": "Definition",
+        "role": "конкретный обитатель арены: счётчик-машина (pred, =0)"
+      },
+      {
+        "name": "countdown_halts_cm",
+        "kind": "Example",
+        "role": "countdown 3 останавливается (vm_compute)"
+      },
+      {
+        "name": "computation_is_finitization_boundary",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН: ограниченная остановка нарисована терминирующим критерием (ElementDrawn) + four faces + теорема Ловера"
+      }
     ],
     "key_lemmas": [
-      {"name": "computation_is_finitization_boundary", "analysis": "Гранд-капстоун всей вертикали: (1) на ЛЮБОЙ машине ограниченная остановка разрешима (Element/P4); (2) role-limit-сторона = одна диагональ в ЧЕТЫРЁХ гранях (число/программа/множество/сложность); (3) корень — теорема Ловера о неподвижной точке, инстансом которой является каждая грань. Чистая консолидация HaltingRoleLimit+BoundaryDecidability+Kolmogorov+Lawvere — спина Части XV книги.", "tags": ["capstone", "four-faces", "lawvere", "synthesis"]},
-      {"name": "cm_bounded_decidable", "analysis": "Element-сторона, поднятая с Section-машин на бандл-объект CompModel: для любой записи-арены и любого бюджета ограниченная остановка разрешима. Делегирует bounded_halting_decidable — показывает, что объектная упаковка не теряет разрешимости.", "tags": ["element", "decidable", "bundling"]}
+      {
+        "name": "computation_is_finitization_boundary",
+        "analysis": "Гранд-капстоун всей вертикали: (1) на ЛЮБОЙ машине ограниченная остановка разрешима (Element/P4); (2) role-limit-сторона = одна диагональ в ЧЕТЫРЁХ гранях (число/программа/множество/сложность); (3) корень — теорема Ловера о неподвижной точке, инстансом которой является каждая грань. Чистая консолидация HaltingRoleLimit+BoundaryDecidability+Kolmogorov+Lawvere — спина Части XV книги.",
+        "tags": [
+          "capstone",
+          "four-faces",
+          "lawvere",
+          "synthesis"
+        ]
+      },
+      {
+        "name": "cm_bounded_decidable",
+        "analysis": "Element-сторона, поднятая с Section-машин на бандл-объект CompModel: для любой записи-арены и любого бюджета ограниченная остановка разрешима. Делегирует bounded_halting_decidable — показывает, что объектная упаковка не теряет разрешимости.",
+        "tags": [
+          "element",
+          "decidable",
+          "bundling"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 4,
@@ -118,7 +171,15 @@
       "claim": "Единый объект-арена CompModel несёт обе стороны границы финитизации; капстоун собирает Element-разрешимость + четыре грани + корень Ловера в одну теорему — спина книжной Части XV.",
       "caveat": "Чистая консолидация, 0 нового содержания; ценность — унификация, не теорема. Параллельный поток (не мой)."
     },
-    "tags": ["capstone", "computation-model", "four-faces", "lawvere", "synthesis", "P4"]
+    "tags": [
+      "capstone",
+      "computation-model",
+      "four-faces",
+      "lawvere",
+      "synthesis",
+      "P4"
+    ],
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): часть (1) капстоуна усилена до ElementDrawn; инстансом Ловера назван Кантор, у граней программы и сложности свидетель стоит посылкой; без посылок — ComputationBoundary.computation_boundary."
   },
   {
     "num": 100,
@@ -167,8 +228,12 @@
     "title": "Countable choice without AC: ℕ's canonical least-witness selector for decidable families",
     "topic": "For a decidable P:ℕ→bool the LEAST witness is a canonical axiom-free selector (nat_least); hence countable choice for decidably-nonempty families is free, and the choice is the MINIMAL valid one (canonicity = determinism).",
     "role": "Vein B, countable level — bridges DecidableSelection.first_witness (finite) off finite carriers. Self-contained (ConstructiveEpsilon). Foundation for CountableDependentChoiceFree. Concurrent (H49).",
-    "qed": 7, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: ConstructiveEpsilon PeanoNat Bool Arith Lia"],
+    "qed": 7,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ConstructiveEpsilon PeanoNat Bool Arith Lia"
+    ],
     "err": {
       "elements": "ℕ — счётный носитель; разрешимый предикат P / семейство Q.",
       "roles": "наименьший свидетель / функция выбора — роль, назначаемая правилом; «наименьший» = канонично (одна селекция, не свобода).",
@@ -176,18 +241,66 @@
       "p4": "счётный РАЗРЕШИМЫЙ выбор — Element-сторона: детерминирован, канонический наименьший, 0 акс; неразрешимое семейство ⟹ AC = role-limit (завершённый choice-граф, P4-запрещён)."
     },
     "lemmas": [
-      {"name": "nat_least", "kind": "Lemma", "role": "★ разрешимый P над ℕ с свидетелем имеет НАИМЕНЬШИЙ свидетель (канонич. ε для ℕ, 0 акс)"},
-      {"name": "dec_family_choice", "kind": "Definition", "role": "функция выбора: i ↦ наименьший n с Q i n"},
-      {"name": "dec_family_choice_correct", "kind": "Lemma", "role": "★★ функция выбора попадает в каждое множество — счётный выбор без аксиомы"},
-      {"name": "dec_family_choice_least", "kind": "Lemma", "role": "каждое значение — наименьший свидетель своего множества"},
-      {"name": "dec_family_choice_canonical", "kind": "Lemma", "role": "★★ выбор правила = МИНИМАЛЬНЫЙ валидный: для любого g, choice i ≤ g i"},
-      {"name": "geq_family_nonempty", "kind": "Lemma", "role": "семейство {n: i≤n} разрешимо непусто"},
-      {"name": "geq_family_choice_correct", "kind": "Example", "role": "его выбор попадает в каждое множество (наименьший n≥i)"},
-      {"name": "countable_selection_free", "kind": "Theorem", "role": "капстоун: селектор + счётный выбор + каноничность"}
+      {
+        "name": "nat_least",
+        "kind": "Lemma",
+        "role": "★ разрешимый P над ℕ с свидетелем имеет НАИМЕНЬШИЙ свидетель (канонич. ε для ℕ, 0 акс)"
+      },
+      {
+        "name": "dec_family_choice",
+        "kind": "Definition",
+        "role": "функция выбора: i ↦ наименьший n с Q i n"
+      },
+      {
+        "name": "dec_family_choice_correct",
+        "kind": "Lemma",
+        "role": "★★ функция выбора попадает в каждое множество — счётный выбор без аксиомы"
+      },
+      {
+        "name": "dec_family_choice_least",
+        "kind": "Lemma",
+        "role": "каждое значение — наименьший свидетель своего множества"
+      },
+      {
+        "name": "dec_family_choice_canonical",
+        "kind": "Lemma",
+        "role": "★★ выбор правила = МИНИМАЛЬНЫЙ валидный: для любого g, choice i ≤ g i"
+      },
+      {
+        "name": "geq_family_nonempty",
+        "kind": "Lemma",
+        "role": "семейство {n: i≤n} разрешимо непусто"
+      },
+      {
+        "name": "geq_family_choice_correct",
+        "kind": "Example",
+        "role": "его выбор попадает в каждое множество (наименьший n≥i)"
+      },
+      {
+        "name": "countable_selection_free",
+        "kind": "Theorem",
+        "role": "капстоун: селектор + счётный выбор + каноничность"
+      }
     ],
     "key_lemmas": [
-      {"name": "nat_least", "analysis": "Канонический селектор ℕ: разрешимый предикат с хоть одним свидетелем имеет НАИМЕНЬШИЙ (через epsilon_smallest). Порядок + разрешимый тест разрешают выбор без оракула — это конструктивный ε и ядро всей вены B на счётном уровне (first_witness расширен с конечных списков на ℕ).", "tags": ["least-witness", "constructive-epsilon", "vein-B"]},
-      {"name": "dec_family_choice_canonical", "analysis": "Удар «без свободного выбора»: выбор правила — МИНИМАЛЬНЫЙ валидный (choice i ≤ g i для любой валидной g). Значит селекция ОПРЕДЕЛЕНА правилом (наименьший), а не выбрана свободно — ровно одна правило-селекция. Превращает «счётный выбор» из аксиомы в теорему о детерминированной функции.", "tags": ["canonicity", "determinism", "no-AC"]}
+      {
+        "name": "nat_least",
+        "analysis": "Канонический селектор ℕ: разрешимый предикат с хоть одним свидетелем имеет НАИМЕНЬШИЙ (через epsilon_smallest). Порядок + разрешимый тест разрешают выбор без оракула — это конструктивный ε и ядро всей вены B на счётном уровне (first_witness расширен с конечных списков на ℕ).",
+        "tags": [
+          "least-witness",
+          "constructive-epsilon",
+          "vein-B"
+        ]
+      },
+      {
+        "name": "dec_family_choice_canonical",
+        "analysis": "Удар «без свободного выбора»: выбор правила — МИНИМАЛЬНЫЙ валидный (choice i ≤ g i для любой валидной g). Значит селекция ОПРЕДЕЛЕНА правилом (наименьший), а не выбрана свободно — ровно одна правило-селекция. Превращает «счётный выбор» из аксиомы в теорему о детерминированной функции.",
+        "tags": [
+          "canonicity",
+          "determinism",
+          "no-AC"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 4,
@@ -195,8 +308,15 @@
       "claim": "Счётный выбор для разрешимых семейств СВОБОДЕН (0 акс) через канонический наименьший свидетель; каноничность = детерминизм (минимальный валидный выбор). Мост finite→countable вены B.",
       "caveat": "Конструктивный ε стандартен; вклад — упаковка decidable-countable-choice, её каноничность и мост. Параллельный поток (не мой). Заголовок указывает 6 Qed, фактически 7."
     },
-    "tags": ["no-AC", "countable-choice", "vein-B", "least-witness", "deterministic", "P4"],
-    "notes": "Header STATUS says 6 Qed; actual Qed count = 7 (geq_family_nonempty added). Drift flagged."
+    "tags": [
+      "no-AC",
+      "countable-choice",
+      "vein-B",
+      "least-witness",
+      "deterministic",
+      "P4"
+    ],
+    "notes": "Header STATUS says 6 Qed; actual Qed count = 7 (geq_family_nonempty added). Drift flagged. 15.12.2026 (аудит тома, Часть XV, 336-а): число в шапке исправлено: 7 Qed."
   },
   {
     "num": 102,
@@ -206,8 +326,13 @@
     "title": "König's lemma without choice on the decidable side: deterministic infinite path",
     "topic": "Localizes the choice-content of König's lemma: given a DECIDABLE infiniteness test + the finitely-branching pigeonhole step, the infinite path is built deterministically (always the first infinite child, via first_witness) — 0 axioms, no AC/DC/WKL.",
     "role": "Vein B, König/WKL level. Builds on cs.DecidableSelection (first_witness). Bundled by SelectionWithoutChoiceSynthesis. Concurrent (H51). Self-claims a decidable König as new-in-repo.",
-    "qed": 8, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: List PeanoNat", "cs.DecidableSelection"],
+    "qed": 8,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List PeanoNat",
+      "cs.DecidableSelection"
+    ],
     "err": {
       "elements": "конечно-ветвящееся дерево children; разрешимый флаг inf_b; узлы-ℕ; каждая конечная стадия пути актуальна.",
       "roles": "путь = role-limit (незавершённая ветвь); next = наименьший бесконечный ребёнок (роль по правилу «первый»).",
@@ -215,21 +340,81 @@
       "p4": "König Element-сторона при РАЗРЕШИМОМ inf (детерминир. путь, 0 акс); классическое содержание (pigeonhole) локализовано в гипотезе konig_step; без разрешимости — WKL/выбор (role-limit)."
     },
     "lemmas": [
-      {"name": "next", "kind": "Definition", "role": "детерминированный преемник: первый бесконечный ребёнок (first_witness)"},
-      {"name": "next_spec", "kind": "Lemma", "role": "под konig_step next берёт настоящего бесконечного ребёнка"},
-      {"name": "path", "kind": "Fixpoint", "role": "траектория next от корня"},
-      {"name": "path_inf", "kind": "Lemma", "role": "каждый узел пути бесконечен (индукция через konig_step)"},
-      {"name": "path_edge", "kind": "Theorem", "role": "★★ König: из бесконечного корня — бесконечный путь из настоящих рёбер, без AC/DC/WKL"},
-      {"name": "path_unique", "kind": "Lemma", "role": "★ путь единствен/детерминирован: правило пришпиливает ТУ ветвь"},
-      {"name": "bin_children", "kind": "Definition", "role": "полное бинарное дерево (2x+1, 2x+2)"},
-      {"name": "bin_konig_step", "kind": "Lemma", "role": "каждый узел бесконечен, шаг König = первый ребёнок"},
-      {"name": "bin_path_values", "kind": "Example", "role": "путь от корня по левым детям: 1, 3, 7 (vm_compute)"},
-      {"name": "bin_path_edge", "kind": "Example", "role": "каждый шаг — настоящее ребро (König инстанцирован, 0 акс)"},
-      {"name": "decidable_konig", "kind": "Theorem", "role": "капстоун: путь-рёбра + единственность"}
+      {
+        "name": "next",
+        "kind": "Definition",
+        "role": "детерминированный преемник: первый бесконечный ребёнок (first_witness)"
+      },
+      {
+        "name": "next_spec",
+        "kind": "Lemma",
+        "role": "под konig_step next берёт настоящего бесконечного ребёнка"
+      },
+      {
+        "name": "path",
+        "kind": "Fixpoint",
+        "role": "траектория next от корня"
+      },
+      {
+        "name": "path_inf",
+        "kind": "Lemma",
+        "role": "каждый узел пути бесконечен (индукция через konig_step)"
+      },
+      {
+        "name": "path_edge",
+        "kind": "Theorem",
+        "role": "★★ König: из бесконечного корня — бесконечный путь из настоящих рёбер, без AC/DC/WKL"
+      },
+      {
+        "name": "path_unique",
+        "kind": "Lemma",
+        "role": "★ путь единствен/детерминирован: правило пришпиливает ТУ ветвь"
+      },
+      {
+        "name": "bin_children",
+        "kind": "Definition",
+        "role": "полное бинарное дерево (2x+1, 2x+2)"
+      },
+      {
+        "name": "bin_konig_step",
+        "kind": "Lemma",
+        "role": "каждый узел бесконечен, шаг König = первый ребёнок"
+      },
+      {
+        "name": "bin_path_values",
+        "kind": "Example",
+        "role": "путь от корня по левым детям: 1, 3, 7 (vm_compute)"
+      },
+      {
+        "name": "bin_path_edge",
+        "kind": "Example",
+        "role": "каждый шаг — настоящее ребро (König инстанцирован, 0 акс)"
+      },
+      {
+        "name": "decidable_konig",
+        "kind": "Theorem",
+        "role": "капстоун: путь-рёбра + единственность"
+      }
     ],
     "key_lemmas": [
-      {"name": "path_edge", "analysis": "König без выбора: из бесконечного корня строится бесконечный путь, каждый шаг — настоящее ребро дочернего списка, БЕЗ AC/DC/WKL. Локализация: всё choice-содержание König'а — в гипотезе konig_step (pigeonhole) и в РАЗРЕШИМОСТИ inf, а не в извлечении пути. Это вершина вены B (König = «слабый выбор» в обратной математике).", "tags": ["konig", "no-WKL", "vein-B", "AC-localization"]},
-      {"name": "path_unique", "analysis": "Та же подпись детерминизма, что у dc_chain_unique/path_unique: правило (first-infinite-child) задаёт ЕДИНСТВЕННУЮ ветвь — нет выбора среди детей. Делает «König-путь» теоремой о функции, а не результатом выбора.", "tags": ["uniqueness", "determinism"]}
+      {
+        "name": "path_edge",
+        "analysis": "König без выбора: из бесконечного корня строится бесконечный путь, каждый шаг — настоящее ребро дочернего списка, БЕЗ AC/DC/WKL. Локализация: всё choice-содержание König'а — в гипотезе konig_step (pigeonhole) и в РАЗРЕШИМОСТИ inf, а не в извлечении пути. Это вершина вены B (König = «слабый выбор» в обратной математике).",
+        "tags": [
+          "konig",
+          "no-WKL",
+          "vein-B",
+          "AC-localization"
+        ]
+      },
+      {
+        "name": "path_unique",
+        "analysis": "Та же подпись детерминизма, что у dc_chain_unique/path_unique: правило (first-infinite-child) задаёт ЕДИНСТВЕННУЮ ветвь — нет выбора среди детей. Делает «König-путь» теоремой о функции, а не результатом выбора.",
+        "tags": [
+          "uniqueness",
+          "determinism"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 4,
@@ -237,7 +422,16 @@
       "claim": "Извлечение пути канонической теоремы слабого выбора (König/WKL) — Element-сторона, как только бесконечность РАЗРЕШИМА; AC-содержание локализовано в pigeonhole-шаге. Вершина вены B.",
       "caveat": "WKL/обратная математика хорошо изучены; угол — явная формализация разрешимой стороны + локализация цены AC. Заголовок сам помечает «новая теорема (decidable König)» + синтез. Параллельный поток (не мой)."
     },
-    "tags": ["no-AC", "konig", "WKL", "vein-B", "deterministic", "tree", "P4"]
+    "tags": [
+      "no-AC",
+      "konig",
+      "WKL",
+      "vein-B",
+      "deterministic",
+      "tree",
+      "P4"
+    ],
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): число в шапке исправлено: 8 Qed; шаг Кёнига доказан в KonigLemma.v."
   },
   {
     "num": 103,
@@ -336,8 +530,14 @@
     "title": "Kolmogorov complexity as the FOURTH face: incompressibility (Element) + uncomputable complexity (role-limit)",
     "topic": "Two views of the same E/R/R act: budget-describability with incompressibility by pure counting (Element), and the complexity boundary as RoleLimitDrawn — an instance of diagonal_defeats_decider (Berry/Chaitin). The fourth face of the boundary.",
     "role": "Bridge toward information (Part XVI). Imports HaltingRoleLimit, BoundaryDecidability; extends one_boundary_three_faces → one_boundary_four_faces. Concurrent-workstream file.",
-    "qed": 5, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib: PeanoNat Bool Lia", "cs.HaltingRoleLimit", "cs.BoundaryDecidability"],
+    "qed": 5,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat Bool Lia",
+      "cs.HaltingRoleLimit",
+      "cs.BoundaryDecidability"
+    ],
     "err": {
       "elements": "программы-коды (nat) и объекты (nat); декомпрессор decode.",
       "roles": "desc_within = бюджет-роль (P4); Complex = роль-ПРЕДЕЛ (K = минимум по ВСЕМ программам, не Element-объект); решатель = роль-оракул.",
@@ -345,17 +545,61 @@
       "p4": "ограниченная описуемость — Element (коротких программ конечно, потому incompressible_exists); невычислимость сложности — role-limit (та же диагональ, что halting/Cantor); K модель-относительна."
     },
     "lemmas": [
-      {"name": "desc_within", "kind": "Definition", "role": "x описуем в бюджете n: ∃ программа ≤ n, decode = x"},
-      {"name": "maxd", "kind": "Fixpoint", "role": "наибольший объект от программ ≤ n (конечный скан)"},
-      {"name": "decode_le_maxd", "kind": "Lemma", "role": "образ [0..n] ограничен maxd n"},
-      {"name": "incompressible_exists", "kind": "Theorem", "role": "★ Element/счёт: при каждом бюджете НЕКОТОРЫЙ объект несжимаем"},
-      {"name": "kolmogorov_role_limit_drawn", "kind": "Theorem", "role": "★ Complex с диагональю ⟹ RoleLimitDrawn (инстанс diagonal_defeats_decider)"},
-      {"name": "complexity_decidable_no_diagonal", "kind": "Corollary", "role": "контрапозиция: ElementDrawn Complex ⟹ нет диагонали"},
-      {"name": "one_boundary_four_faces", "kind": "Theorem", "role": "★ число/программа/множество/СЛОЖНОСТЬ — четыре грани, один движок"}
+      {
+        "name": "desc_within",
+        "kind": "Definition",
+        "role": "x описуем в бюджете n: ∃ программа ≤ n, decode = x"
+      },
+      {
+        "name": "maxd",
+        "kind": "Fixpoint",
+        "role": "наибольший объект от программ ≤ n (конечный скан)"
+      },
+      {
+        "name": "decode_le_maxd",
+        "kind": "Lemma",
+        "role": "образ [0..n] ограничен maxd n"
+      },
+      {
+        "name": "incompressible_exists",
+        "kind": "Theorem",
+        "role": "★ Element/счёт: при каждом бюджете НЕКОТОРЫЙ объект несжимаем"
+      },
+      {
+        "name": "kolmogorov_role_limit_drawn",
+        "kind": "Theorem",
+        "role": "★ Complex с диагональю ⟹ RoleLimitDrawn (инстанс diagonal_defeats_decider)"
+      },
+      {
+        "name": "complexity_decidable_no_diagonal",
+        "kind": "Corollary",
+        "role": "контрапозиция: ElementDrawn Complex ⟹ нет диагонали"
+      },
+      {
+        "name": "one_boundary_four_faces",
+        "kind": "Theorem",
+        "role": "★ число/программа/множество/СЛОЖНОСТЬ — четыре грани, один движок"
+      }
     ],
     "key_lemmas": [
-      {"name": "incompressible_exists", "analysis": "Element-сторона чистым счётом: при бюджете n коротких программ КОНЕЧНО (образ [0..n]), поэтому объект S(maxd n) не описуем в n — несжимаем. 0 аксиом, pigeonhole. Честно: машинная инвариантность K НЕ заявляется — K модель-относительна, что и есть честный охват.", "tags": ["incompressibility", "counting", "element"]},
-      {"name": "one_boundary_four_faces", "analysis": "Расширяет one_boundary_three_faces четвёртой гранью: сложность (Колмогоров) присоединяется к числу/программе/множеству, все role-limit-грани движимы единственной negb-диагональю (корень — Ловер). Колмогоров опознан как ИНСТАНС diagonal_defeats_decider — то же ядро, что halting и Кантор, а не отдельный результат.", "tags": ["four-faces", "synthesis", "unification"]}
+      {
+        "name": "incompressible_exists",
+        "analysis": "Element-сторона чистым счётом: при бюджете n коротких программ КОНЕЧНО (образ [0..n]), поэтому объект S(maxd n) не описуем в n — несжимаем. 0 аксиом, pigeonhole. Честно: машинная инвариантность K НЕ заявляется — K модель-относительна, что и есть честный охват.",
+        "tags": [
+          "incompressibility",
+          "counting",
+          "element"
+        ]
+      },
+      {
+        "name": "one_boundary_four_faces",
+        "analysis": "Расширяет one_boundary_three_faces четвёртой гранью: сложность (Колмогоров) присоединяется к числу/программе/множеству, все role-limit-грани движимы единственной negb-диагональю (корень — Ловер). Колмогоров опознан как ИНСТАНС diagonal_defeats_decider — то же ядро, что halting и Кантор, а не отдельный результат.",
+        "tags": [
+          "four-faces",
+          "synthesis",
+          "unification"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 4,
@@ -363,7 +607,16 @@
       "claim": "Колмогоров — ЧЕТВЁРТАЯ грань одной границы: несжимаемость = Element (счёт), невычислимость сложности = role-limit как ИНСТАНС универсального движка diagonal_defeats_decider; мост к теории информации.",
       "caveat": "Несжимаемость (счёт) и Берри/Чейтин классичны; K здесь модель-относительна (инвариантность к машине НЕ заявлена) — честно помечено. Параллельный поток (не мой)."
     },
-    "tags": ["kolmogorov", "incompressibility", "diagonal", "role-limit", "four-faces", "information", "P4"]
+    "tags": [
+      "kolmogorov",
+      "incompressibility",
+      "diagonal",
+      "role-limit",
+      "four-faces",
+      "information",
+      "P4"
+    ],
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): в шапке сказано, что диагональ — посылка о произвольном критерии; построение Берри / Чейтина — WhileLanguage.no_program_outputs_complex и no_program_decides_complexity."
   },
   {
     "num": 106,
@@ -580,8 +833,12 @@
     "title": "P vs NP as an Element/role-limit framing (NOT a proof): bounded NP-search is decidable",
     "topic": "Frames verification as Element (a decidable check) and NP as bounded search: bounded NP-search is decidable, P⊆NP. Explicitly a framing exercise — the barriers (relativization etc.) are in comments, no resolution claimed.",
     "role": "Honest framing file. Self-contained. Marks the limit of the Element/role-limit angle: it organises P/NP, does not decide it.",
-    "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib"],
+    "qed": 4,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib"
+    ],
     "err": {
       "elements": "входы Input; сертификаты Cert; верификатор v; решатель dec.",
       "roles": "verifies = роль-проверка (Element); in_NP/in_P = роли-классы; поиск = роль-перебор.",
@@ -589,19 +846,70 @@
       "p4": "проверка сертификата — Element (разрешима); НЕОГРАНИЧЕННЫЙ поиск сертификата — role-limit; ограниченный — снова Element (NP_bounded_search_decidable). P vs NP = где именно проходит граница, НЕ решается здесь."
     },
     "lemmas": [
-      {"name": "verifies", "kind": "Definition", "role": "v корректно проверяет сертификаты"},
-      {"name": "Decider", "kind": "Definition", "role": "dec решает язык"},
-      {"name": "in_NP", "kind": "Definition", "role": "∃ верификатор (Element-проверка + перебор)"},
-      {"name": "in_P", "kind": "Definition", "role": "∃ прямой решатель"},
-      {"name": "verification_is_element", "kind": "Lemma", "role": "проверка сертификата — Element-сторона"},
-      {"name": "P_subset_NP", "kind": "Lemma", "role": "решатель даёт верификатор: P⊆NP"},
-      {"name": "NP_search_decides", "kind": "Lemma", "role": "перебор сертификатов решает NP-член при разрешимой области"},
-      {"name": "NP_bounded_search_decidable", "kind": "Lemma", "role": "★ ОГРАНИЧЕННЫЙ NP-поиск разрешим (Element)"},
-      {"name": "P_collapses_NP", "kind": "Definition", "role": "in_NP→in_P как формулируемое утверждение (не доказывается)"}
+      {
+        "name": "verifies",
+        "kind": "Definition",
+        "role": "v корректно проверяет сертификаты"
+      },
+      {
+        "name": "Decider",
+        "kind": "Definition",
+        "role": "dec решает язык"
+      },
+      {
+        "name": "in_NP",
+        "kind": "Definition",
+        "role": "∃ верификатор (Element-проверка + перебор)"
+      },
+      {
+        "name": "in_P",
+        "kind": "Definition",
+        "role": "∃ прямой решатель"
+      },
+      {
+        "name": "verification_is_element",
+        "kind": "Lemma",
+        "role": "проверка сертификата — Element-сторона"
+      },
+      {
+        "name": "P_subset_NP",
+        "kind": "Lemma",
+        "role": "решатель даёт верификатор: P⊆NP"
+      },
+      {
+        "name": "NP_search_decides",
+        "kind": "Lemma",
+        "role": "перебор сертификатов решает NP-член при разрешимой области"
+      },
+      {
+        "name": "NP_bounded_search_decidable",
+        "kind": "Lemma",
+        "role": "★ ОГРАНИЧЕННЫЙ NP-поиск разрешим (Element)"
+      },
+      {
+        "name": "P_collapses_NP",
+        "kind": "Definition",
+        "role": "in_NP→in_P как формулируемое утверждение (не доказывается)"
+      }
     ],
     "key_lemmas": [
-      {"name": "NP_bounded_search_decidable", "analysis": "Точная Element-локализация: ОГРАНИЧЕННЫЙ поиск сертификата (по конечной области) разрешим — verification всегда Element, role-limit входит лишь с НЕОГРАНИЧЕННЫМ перебором. Это весь честный вклад файла: показывает, ГДЕ граница, не сдвигая её.", "tags": ["bounded-search", "element", "decidable"]},
-      {"name": "P_subset_NP", "analysis": "Тривиальное P⊆NP (решатель = верификатор, игнорирующий сертификат) — включено как каркас рамки, а не результат. Честность файла: он организует P/NP в язык Element/role-limit, явно НЕ претендуя на разрешение.", "tags": ["P-subset-NP", "framing"]}
+      {
+        "name": "NP_bounded_search_decidable",
+        "analysis": "Точная Element-локализация: ОГРАНИЧЕННЫЙ поиск сертификата (по конечной области) разрешим — verification всегда Element, role-limit входит лишь с НЕОГРАНИЧЕННЫМ перебором. Это весь честный вклад файла: показывает, ГДЕ граница, не сдвигая её.",
+        "tags": [
+          "bounded-search",
+          "element",
+          "decidable"
+        ]
+      },
+      {
+        "name": "P_subset_NP",
+        "analysis": "Тривиальное P⊆NP (решатель = верификатор, игнорирующий сертификат) — включено как каркас рамки, а не результат. Честность файла: он организует P/NP в язык Element/role-limit, явно НЕ претендуя на разрешение.",
+        "tags": [
+          "P-subset-NP",
+          "framing"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 2,
@@ -609,7 +917,15 @@
       "claim": "P vs NP уложен в язык Element/role-limit (проверка=Element, неограниченный поиск=role-limit), с разрешимостью ограниченного поиска как точкой границы.",
       "caveat": "ЯВНО не доказательство и не сдвиг барьеров (релятивизация и пр. — в комментариях). Чистое обрамление; над-брендировать нельзя."
     },
-    "tags": ["P-vs-NP", "framing", "bounded-search", "element", "role-limit", "honest-scope"]
+    "tags": [
+      "P-vs-NP",
+      "framing",
+      "bounded-search",
+      "element",
+      "role-limit",
+      "honest-scope"
+    ],
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): в шапке сказано, что in_P, in_NP и P_collapses_NP этого файла цены не содержат; классы с ценой — WhileComplexity.v."
   },
   {
     "num": 112,
@@ -619,8 +935,14 @@
     "title": "Kleene's recursion theorem as a Lawvere instance; Rice from recursion",
     "topic": "Derives Kleene's recursion theorem as a direct instance of lawvere_fixed_point (A=B=Prog), then chains it to Rice — exhibiting recursion and Rice as faces of the same fixed-point root.",
     "role": "Vein-E linkage. Imports LawvereFixedPoint, BoundaryDecidability, RiceRoleLimit. Connects the operational Y (LambdaRecursion) to the categorical root.",
-    "qed": 3, "admitted": 0, "axioms": 0,
-    "imports": ["cs.LawvereFixedPoint", "cs.BoundaryDecidability", "cs.RiceRoleLimit"],
+    "qed": 4,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "cs.LawvereFixedPoint",
+      "cs.BoundaryDecidability",
+      "cs.RiceRoleLimit"
+    ],
     "err": {
       "elements": "программы Prog; самоприменение; неподвижные точки преобразований программ.",
       "roles": "теорема рекурсии = роль-самопорождение; Rice-диагональ = роль-предел семантики.",
@@ -628,13 +950,47 @@
       "p4": "рекурсия и Rice — грани ОДНОГО корня неподвижной точки; реификация семантики в тотальный решатель запрещена тем же Ловером."
     },
     "lemmas": [
-      {"name": "kleene_recursion_from_lawvere", "kind": "Theorem", "role": "★ теорема рекурсии Клини = инстанс Ловера (A=B=Prog)"},
-      {"name": "rice_diagonal_from_recursion", "kind": "Theorem", "role": "из рекурсии — самоотрицающая Rice-диагональ"},
-      {"name": "rice_from_lawvere", "kind": "Theorem", "role": "★ Rice выведен по цепочке от Ловера"}
+      {
+        "name": "kleene_recursion_from_lawvere",
+        "kind": "Theorem",
+        "role": "★ теорема рекурсии Клини = инстанс Ловера (A=B=Prog)"
+      },
+      {
+        "name": "rice_diagonal_from_recursion",
+        "kind": "Theorem",
+        "role": "из рекурсии — самоотрицающая Rice-диагональ"
+      },
+      {
+        "name": "rice_from_lawvere",
+        "kind": "Theorem",
+        "role": "★ Rice выведен по цепочке от Ловера"
+      },
+      {
+        "name": "universality_over_all_functions_is_degenerate",
+        "kind": "Lemma",
+        "role": "сюръекция на все функции Prog → Prog при различимых программах оставляет одну программу"
+      }
     ],
     "key_lemmas": [
-      {"name": "kleene_recursion_from_lawvere", "analysis": "Теорема рекурсии Клини получена НЕ отдельным трюком, а как прямой инстанс lawvere_fixed_point при A=B=Prog. Превращает «Kleene ≡ Lawvere» (известный факт) в машинно-проверенную внутрирепозиторную цепочку, стыкуя операционный Y (LambdaRecursion) с категориальным корнем (вена E).", "tags": ["kleene", "lawvere", "recursion", "instance"]},
-      {"name": "rice_from_lawvere", "analysis": "Замыкает грань: Rice выводится по цепочке рекурсия→диагональ от того же корня Ловера. Демонстрирует, что неразрешимость семантических свойств — не новый принцип, а следствие единой неподвижной точки.", "tags": ["rice", "lawvere", "chain"]}
+      {
+        "name": "kleene_recursion_from_lawvere",
+        "analysis": "Теорема рекурсии Клини получена НЕ отдельным трюком, а как прямой инстанс lawvere_fixed_point при A=B=Prog. Превращает «Kleene ≡ Lawvere» (известный факт) в машинно-проверенную внутрирепозиторную цепочку, стыкуя операционный Y (LambdaRecursion) с категориальным корнем (вена E).",
+        "tags": [
+          "kleene",
+          "lawvere",
+          "recursion",
+          "instance"
+        ]
+      },
+      {
+        "name": "rice_from_lawvere",
+        "analysis": "Замыкает грань: Rice выводится по цепочке рекурсия→диагональ от того же корня Ловера. Демонстрирует, что неразрешимость семантических свойств — не новый принцип, а следствие единой неподвижной точки.",
+        "tags": [
+          "rice",
+          "lawvere",
+          "chain"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 4,
@@ -642,7 +998,15 @@
       "claim": "Теорема рекурсии Клини и Rice выведены как инстансы ОДНОГО корня Ловера — машинная стыковка операционной (Y) и категориальной рекурсии.",
       "caveat": "Эквивалентность Kleene≡Lawvere известна; вклад — явная внутрирепозиторная цепочка от корня к Rice, а не новый результат."
     },
-    "tags": ["kleene", "recursion-theorem", "lawvere", "rice", "vein-E", "synthesis"]
+    "tags": [
+      "kleene",
+      "recursion-theorem",
+      "lawvere",
+      "rice",
+      "vein-E",
+      "synthesis"
+    ],
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): слово UNCONDITIONALLY из шапки убрано: универсальность по всем функциям вырождена, когда программы различимы; без посылок — WhileLanguage.no_program_decides_semantics."
   },
   {
     "num": 113,
@@ -695,8 +1059,13 @@
     "title": "Rice's theorem as Element/role-limit dichotomy: trivial properties decidable, semantic ones not",
     "topic": "Splits program properties: trivial ones are ElementDrawn (decidable), while a nontrivial SEMANTIC property admits the Rice diagonal against every decider — hence role-limit. No semantic decider.",
     "role": "Vein-E face. Used by RecursionTheorem, SemanticRecursion. Reuses the BoundaryDecidability machinery.",
-    "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib", "cs.BoundaryDecidability (Element/RoleLimit)"],
+    "qed": 5,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib",
+      "cs.BoundaryDecidability (Element/RoleLimit)"
+    ],
     "err": {
       "elements": "программы Prog; семантическое свойство P; решатели dec.",
       "roles": "тривиальное свойство = Element-роль (разрешимо); нетривиальное семантическое = роль-ПРЕДЕЛ.",
@@ -704,15 +1073,57 @@
       "p4": "семантика программы — role-limit (зависит от поведения, не текста); тотальный семантический решатель = реификация = категориальная ошибка."
     },
     "lemmas": [
-      {"name": "trivial_property_element_drawn", "kind": "Lemma", "role": "тривиальное (константное) свойство разрешимо (Element)"},
-      {"name": "RiceDiagonal", "kind": "Definition", "role": "самоотрицающий свидетель против решателя dec"},
-      {"name": "rice_diagonal_exists", "kind": "Lemma", "role": "для нетривиального семантического P диагональ существует"},
-      {"name": "rice_role_limit", "kind": "Theorem", "role": "★ нетривиальное семантическое свойство — RoleLimitDrawn"},
-      {"name": "rice_no_semantic_decider", "kind": "Corollary", "role": "нет тотального решателя семантического свойства"}
+      {
+        "name": "trivial_property_element_drawn",
+        "kind": "Lemma",
+        "role": "тривиальное (константное) свойство разрешимо (Element)"
+      },
+      {
+        "name": "RiceDiagonal",
+        "kind": "Definition",
+        "role": "самоотрицающий свидетель против решателя dec"
+      },
+      {
+        "name": "rice_diagonal_exists",
+        "kind": "Lemma",
+        "role": "для нетривиального семантического P диагональ существует"
+      },
+      {
+        "name": "rice_role_limit",
+        "kind": "Theorem",
+        "role": "★ нетривиальное семантическое свойство — RoleLimitDrawn"
+      },
+      {
+        "name": "rice_no_semantic_decider",
+        "kind": "Corollary",
+        "role": "нет тотального решателя семантического свойства"
+      },
+      {
+        "name": "empty_property_element_drawn",
+        "kind": "Lemma",
+        "role": "свойство, которого нет ни у одной программы, разрешимо (Element)"
+      }
     ],
     "key_lemmas": [
-      {"name": "rice_role_limit", "analysis": "Теорема Райса в дихотомии Element/role-limit: нетривиальное СЕМАНТИЧЕСКОЕ (экстенсиональное) свойство против каждого решателя имеет самоотрицающего свидетеля ⟹ RoleLimitDrawn (инстанс diagonal_defeats_decider). Семантика — про поведение, не про текст; её разрешение реифицирует role-limit в Element.", "tags": ["rice", "role-limit", "semantic", "diagonal"]},
-      {"name": "trivial_property_element_drawn", "analysis": "Другая сторона дихотомии Райса: ТРИВИАЛЬНОЕ (константное) свойство разрешимо — Element. Делает теорему точной границей: ровно нетривиальность+семантичность толкает свойство в role-limit.", "tags": ["trivial", "element", "decidable"]}
+      {
+        "name": "rice_role_limit",
+        "analysis": "Теорема Райса в дихотомии Element/role-limit: нетривиальное СЕМАНТИЧЕСКОЕ (экстенсиональное) свойство против каждого решателя имеет самоотрицающего свидетеля ⟹ RoleLimitDrawn (инстанс diagonal_defeats_decider). Семантика — про поведение, не про текст; её разрешение реифицирует role-limit в Element.",
+        "tags": [
+          "rice",
+          "role-limit",
+          "semantic",
+          "diagonal"
+        ]
+      },
+      {
+        "name": "trivial_property_element_drawn",
+        "analysis": "Другая сторона дихотомии Райса: ТРИВИАЛЬНОЕ (константное) свойство разрешимо — Element. Делает теорему точной границей: ровно нетривиальность+семантичность толкает свойство в role-limit.",
+        "tags": [
+          "trivial",
+          "element",
+          "decidable"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 3,
@@ -720,7 +1131,15 @@
       "claim": "Теорема Райса как точная дихотомия Element/role-limit: тривиальное свойство разрешимо, нетривиальное семантическое — role-limit (инстанс универсального движка).",
       "caveat": "Райс классичен; ново — постановка как Element/role-limit-граница и вывод диагонали как инстанса BoundaryDecidability, а не отдельно."
     },
-    "tags": ["rice", "semantic", "role-limit", "decidable", "diagonal", "vein-E"]
+    "tags": [
+      "rice",
+      "semantic",
+      "role-limit",
+      "decidable",
+      "diagonal",
+      "vein-E"
+    ],
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): добавлен второй тривиальный случай. Свидетель против всякого решателя здесь — посылка; для определённого языка без посылок — WhileLanguage.no_program_decides_semantics."
   },
   {
     "num": 115,
@@ -892,8 +1311,12 @@
     "title": "Tarski's undefinability of truth as a face of the one diagonal (via Lawvere)",
     "topic": "Proves no truth predicate can exist: the self-referential diagonal (from recursion) forces P<->~P, which is absurd (iff_not_self_absurd). Packaged both from recursion and directly from Lawvere.",
     "role": "Vein-E face (truth). Feeds RussellViaLawvere. Connects to RecursionTheorem's diagonal.",
-    "qed": 4, "admitted": 0, "axioms": 0,
-    "imports": ["Stdlib", "cs.LawvereFixedPoint / recursion diagonal"],
+    "qed": 6,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Setoid"
+    ],
     "err": {
       "elements": "пропозиции; предикат истинности True_pred; диагональное предложение.",
       "roles": "истинностный предикат = реифицированный role-limit (хочет решать всю семантику); диагональ = роль-самоотрицание.",
@@ -901,14 +1324,57 @@
       "p4": "тотальный предикат истины = реификация role-limit-семантики в Element = категориальная ошибка; запрещена одной диагональю (Ловер)."
     },
     "lemmas": [
-      {"name": "iff_not_self_absurd", "kind": "Lemma", "role": "(P<->~P)→False — самоотрицание абсурдно"},
-      {"name": "diag_from_recursion", "kind": "Lemma", "role": "диагональное предложение из рекурсии"},
-      {"name": "tarski_no_truth_predicate", "kind": "Theorem", "role": "★ нет тотального предиката истинности (Тарский)"},
-      {"name": "tarski_from_lawvere", "kind": "Theorem", "role": "★ Тарский напрямую из Ловера"}
+      {
+        "name": "iff_not_self_absurd",
+        "kind": "Lemma",
+        "role": "(P<->~P)→False — самоотрицание абсурдно"
+      },
+      {
+        "name": "tarski_no_truth_predicate",
+        "kind": "Theorem",
+        "role": "★ язык, выражающий отрицание того, что он выражает, не выражает предиката своей истины (Тарский)"
+      },
+      {
+        "name": "tarski_from_lawvere",
+        "kind": "Theorem",
+        "role": "★ Тарский для языка с самоприменением"
+      },
+      {
+        "name": "unrestricted_diagonal_contradicts_negation",
+        "kind": "Lemma",
+        "role": "диагональная лемма для всех функций противоречит отрицанию"
+      },
+      {
+        "name": "diagonal_lemma_from_self_application",
+        "kind": "Lemma",
+        "role": "диагональная лемма для выразимых преобразований — рассуждение Ловера"
+      },
+      {
+        "name": "tarski_premises_are_satisfiable",
+        "kind": "Example",
+        "role": "посылки выполнимы: предъявлен язык"
+      }
     ],
     "key_lemmas": [
-      {"name": "tarski_no_truth_predicate", "analysis": "Неопределимость истины как грань одной диагонали: предполагаемый тотальный предикат истинности порождает (через диагональ из рекурсии) самоотрицающее предложение P<->~P, абсурдное по iff_not_self_absurd. Семантика истины не реифицируется в Element-предикат — тот же запрет, что у halting/Rice.", "tags": ["tarski", "truth", "diagonal", "role-limit"]},
-      {"name": "tarski_from_lawvere", "analysis": "Двойная упаковка: Тарский выведен и от рекурсии, и НАПРЯМУЮ от Ловера — явно помещая неопределимость истины в тот же корень, что Кантор/halting/Рассел. Делает вену E замкнутой: все «невозможности» — инстансы одной неподвижной точки.", "tags": ["tarski", "lawvere", "unification"]}
+      {
+        "name": "tarski_no_truth_predicate",
+        "analysis": "Неопределимость истины как грань одной диагонали: предполагаемый тотальный предикат истинности порождает (через диагональ из рекурсии) самоотрицающее предложение P<->~P, абсурдное по iff_not_self_absurd. Семантика истины не реифицируется в Element-предикат — тот же запрет, что у halting/Rice.",
+        "tags": [
+          "tarski",
+          "truth",
+          "diagonal",
+          "role-limit"
+        ]
+      },
+      {
+        "name": "tarski_from_lawvere",
+        "analysis": "Двойная упаковка: Тарский выведен и от рекурсии, и НАПРЯМУЮ от Ловера — явно помещая неопределимость истины в тот же корень, что Кантор/halting/Рассел. Делает вену E замкнутой: все «невозможности» — инстансы одной неподвижной точки.",
+        "tags": [
+          "tarski",
+          "lawvere",
+          "unification"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 4,
@@ -916,7 +1382,15 @@
       "claim": "Неопределимость истины Тарского встроена как грань ОДНОЙ диагонали (Ловер), стыкуясь с Кантор/halting/Рассел — Prop-сторона унификации вены E.",
       "caveat": "Теорема Тарского классична; вклад — её опознание как инстанса Ловера и стыковка с остальными гранями репо, не новый результат."
     },
-    "tags": ["tarski", "truth", "diagonal", "lawvere", "vein-E", "unification"]
+    "tags": [
+      "tarski",
+      "truth",
+      "diagonal",
+      "lawvere",
+      "vein-E",
+      "unification"
+    ],
+    "notes": "15.12.2026 (аудит тома, Часть XV, 336-а): прежние посылки (диагональная лемма для всех функций Sent → Sent) противоречили отрицанию сами по себе, и обе теоремы были пусты; теперь они о преобразованиях, которые язык выражает. Лемма diag_from_recursion убрана."
   },
   {
     "num": 1858,
@@ -1888,5 +2362,448 @@
       "0-axioms"
     ],
     "notes": "Фактический счёт: 25 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 33 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2198,
+    "path": "src/cs/WhileLanguage.v",
+    "cluster": "cs",
+    "classical_counterpart": "Jones's WHILE language over trees; Turing's halting theorem, Rice's theorem, the Berry/Chaitin argument — all classical.",
+    "title": "A loop language whose programs are data: halting, Rice and Berry with no hypothesis",
+    "topic": "Binary trees, seven program constructions, big-step execution, programs coded as trees. No program of the language decides halting, a non-trivial property of behaviour, or the length of the shortest description.",
+    "role": "Discharges, for a defined language, the self-reference hypotheses of HaltingRoleLimit, RiceRoleLimit and KolmogorovRoleLimit. Used by WhileComplexity, OneDiagonal, ComputationBoundary.",
+    "qed": 33,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Lia"
+    ],
+    "err": {
+      "elements": "двоичные деревья; программы семи видов; код программы — тоже дерево",
+      "roles": "вход, программа, ответ; одно дерево может стоять и входом, и кодом программы",
+      "rules": "шаги исполнения в их порядке; решатель — программа языка и обязан останавливаться на всяком входе",
+      "p4": "вычисление — процесс; остановка на данном входе видна на конечной стадии, а решателя для всех входов среди программ нет"
+    },
+    "lemmas": [
+      {
+        "name": "data/prog/exec/Halts",
+        "kind": "Inductive/Definition",
+        "role": "язык: данные, программы, исполнение"
+      },
+      {
+        "name": "exec_det/code_injective",
+        "kind": "Lemma",
+        "role": "исполнение однозначно; разные программы имеют разные коды"
+      },
+      {
+        "name": "diag/no_program_decides_halting",
+        "kind": "Definition/Theorem",
+        "role": "★ ни одна программа не решает остановку: программа удваивает вход, спрашивает решателя и делает наперекор"
+      },
+      {
+        "name": "no_program_decides_semantics",
+        "kind": "Theorem",
+        "role": "★ Райс: нетривиальное свойство поведения ни одна программа не решает; сведение к остановке"
+      },
+      {
+        "name": "Complex/no_program_outputs_complex",
+        "kind": "Definition/Theorem",
+        "role": "★ Берри: нет программы, выдающей по всякой границе объект с описанием длиннее границы"
+      },
+      {
+        "name": "no_program_decides_complexity",
+        "kind": "Theorem",
+        "role": "★ ни одна программа не решает, длиннее ли границы кратчайшее описание"
+      },
+      {
+        "name": "pigeon/not_all_numerals_short",
+        "kind": "Lemma",
+        "role": "коротких программ конечное число, поэтому объекты с длинным описанием есть"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "no_program_decides_halting",
+        "analysis": "Посылок о языке нет: язык определён в файле, квантор стоит по его программам. Диагональная программа построена явно: Seq (Fork Id Id) (Seq r Loop).",
+        "tags": [
+          "halting",
+          "diagonal"
+        ]
+      },
+      {
+        "name": "no_program_decides_complexity",
+        "analysis": "Имея решателя, цикл перебирает объекты и выдаёт первый с длинным описанием; границу программа получает удвоением, поэтому сама короче неё. Сложность модель-относительна: инвариантность к машине не заявлена.",
+        "tags": [
+          "Kolmogorov",
+          "Berry"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Остановка, Райс и Колмогоров доказаны для одного определённого языка без единой посылки о нём.",
+      "caveat": "Все три теоремы и приём с языком над деревьями известны; ценность — закрытие посылок, стоявших в трёх файлах ветви."
+    },
+    "tags": [
+      "halting",
+      "Rice",
+      "Kolmogorov",
+      "diagonal",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2199,
+    "path": "src/cs/WhileComplexity.v",
+    "cluster": "cs",
+    "classical_counterpart": "The classes P and NP; NP problems are decidable by exhaustive search — classical.",
+    "title": "Steps of a run; P and NP with their cost; every problem in NP is decidable",
+    "topic": "Counts steps of a run, gives an interpreter with fuel, and defines in_P and in_NP by polynomial bounds on steps and certificate size. P is inside NP, and every problem in NP is decidable; P_equals_NP is a definition only.",
+    "role": "The costed counterpart of PvsNP_Framing. Used by ComputationBoundary.",
+    "qed": 11,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Lia",
+      "ToS: cs.WhileLanguage"
+    ],
+    "err": {
+      "elements": "программы языка, входы, сертификаты, число шагов",
+      "roles": "шаг — единица цены; сертификат — свидетель для проверяющей программы",
+      "rules": "runs p x y t считает каждый шаг; цена ограничена многочленом от размера входа",
+      "p4": "прогон с бюджетом разрешим; снятие бюджета — объединение всех бюджетов"
+    },
+    "lemmas": [
+      {
+        "name": "runs/runs_exec/exec_runs/halts_iff_runs",
+        "kind": "Inductive/Lemma/Theorem",
+        "role": "исполнение с числом шагов совпадает с исполнением"
+      },
+      {
+        "name": "run/run_complete/run_sound",
+        "kind": "Fixpoint/Lemma",
+        "role": "интерпретатор с горючим верен в обе стороны"
+      },
+      {
+        "name": "halts_by/halts_by_decided/halts_iff_by",
+        "kind": "Definition/Theorem",
+        "role": "★ остановка за n шагов разрешима; остановка = остановка за некоторое n"
+      },
+      {
+        "name": "in_P/in_NP/P_equals_NP",
+        "kind": "Definition",
+        "role": "классы с ценой; вопрос назван, ответа нет"
+      },
+      {
+        "name": "P_subset_NP",
+        "kind": "Theorem",
+        "role": "P внутри NP"
+      },
+      {
+        "name": "NP_decidable",
+        "kind": "Theorem",
+        "role": "★ всякая задача из NP разрешима перебором сертификатов"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "NP_decidable",
+        "analysis": "Без слова «многочленной» вопрос о P и NP решён: решатель у задачи из NP есть всегда. Содержание вопроса — в цене.",
+        "tags": [
+          "NP",
+          "decidability"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Вопрос P = NP выражен в корпусе точно: с числом шагов и размером сертификата.",
+      "caveat": "Определения и теоремы классические. Совпадение счёта шагов с временем машины Тьюринга не формализовано; P = NP не доказано и не опровергнуто."
+    },
+    "tags": [
+      "P",
+      "NP",
+      "complexity",
+      "fuel"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2200,
+    "path": "src/cs/ContextFreeLanguages.v",
+    "cluster": "cs",
+    "classical_counterpart": "Chomsky hierarchy, first step; pumping lemma — classical.",
+    "title": "The class of context-free languages; regular languages lie strictly inside; the pumping lemma",
+    "topic": "Defines grammars with finitely many rules, proves that every regular language is context-free and that the inclusion is strict (a^n b^n), closes regular languages under complement, intersection and union with finite state sets, and proves the general pumping lemma.",
+    "role": "Completes ChomskyHierarchy, RegularElementFloor and PumpingPigeonhole, which spoke of automata and of one language.",
+    "qed": 15,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List, Bool, Lia, PeanoNat, Wf_nat",
+      "ToS: cs.RegularElementFloor, cs.PumpingRoleLimit, cs.PumpingPigeonhole, cs.ChomskyHierarchy"
+    ],
+    "err": {
+      "elements": "слова, правила грамматики, состояния автомата",
+      "roles": "переменная грамматики — роль для строки; состояние автомата становится переменной",
+      "rules": "вывод слова по правилам; среднюю часть длинного слова можно повторять",
+      "p4": "язык бесконечен, правил и состояний конечное число"
+    },
+    "lemmas": [
+      {
+        "name": "Grammar/gen/context_free",
+        "kind": "Record/Inductive/Definition",
+        "role": "класс контекстно-свободных языков"
+      },
+      {
+        "name": "regular_is_context_free",
+        "kind": "Theorem",
+        "role": "★ всякий регулярный язык контекстно-свободен"
+      },
+      {
+        "name": "regular_strictly_inside_context_free",
+        "kind": "Theorem",
+        "role": "★ включение строгое"
+      },
+      {
+        "name": "regular_complement/regular_intersection/regular_union",
+        "kind": "Theorem",
+        "role": "регулярные языки замкнуты; число состояний остаётся конечным"
+      },
+      {
+        "name": "pumping_lemma",
+        "kind": "Theorem",
+        "role": "★ лемма о накачке для любого регулярного языка"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "regular_strictly_inside_context_free",
+        "analysis": "Первая ступень лестницы Хомского доказана как утверждение о классах: включение и язык, который лежит только в верхнем.",
+        "tags": [
+          "Chomsky",
+          "regular"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Первая ступень лестницы Хомского доказана как включение двух определённых классов.",
+      "caveat": "Классический учебный материал."
+    },
+    "tags": [
+      "Chomsky",
+      "regular",
+      "context-free",
+      "pumping"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2201,
+    "path": "src/cs/OneDiagonal.v",
+    "cluster": "cs",
+    "classical_counterpart": "Lawvere 1969; Yanofsky 2003 on diagonal arguments — classical.",
+    "title": "One lemma about a table; Lawvere, Cantor, Russell, halting and Tarski as its cases",
+    "topic": "In a table over A no row differs from the diagonal in every cell. Lawvere's theorem, Cantor, Russell, halting for a defined language and Tarski's theorem are derived from this lemma; the hypotheses of Tarski's theorem are shown to be satisfiable.",
+    "role": "States exactly which results of the branch share one lemma; Rice (by reduction) and Kolmogorov (by doubling the bound) stay outside the table.",
+    "qed": 10,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Bool",
+      "ToS: cs.HaltingRoleLimit, cs.LawvereFixedPoint, cs.WhileLanguage"
+    ],
+    "err": {
+      "elements": "клетки таблицы: ответ строки a на столбец b",
+      "roles": "строка — имя; столбец — то, о чём спрашивают; диагональ — строка, спрошенная о себе",
+      "rules": "строка a0 не может отвечать на a противоположно тому, что a отвечает о себе: подставим a = a0",
+      "p4": "таблица задаётся клетка за клеткой; строка с изменённой диагональю в ней не стоит"
+    },
+    "lemmas": [
+      {
+        "name": "twisted_diagonal_is_not_a_row/negated_diagonal_is_not_a_row",
+        "kind": "Lemma",
+        "role": "★ изменённая диагональ не есть строка"
+      },
+      {
+        "name": "lawvere_from_the_table",
+        "kind": "Theorem",
+        "role": "★ теорема Ловера — случай леммы"
+      },
+      {
+        "name": "cantor_from_the_table",
+        "kind": "Theorem",
+        "role": "Кантор, поточечно"
+      },
+      {
+        "name": "russell_from_the_table/no_set_of_all_sets",
+        "kind": "Theorem/Corollary",
+        "role": "Рассел; при выделении нет и множества всех множеств"
+      },
+      {
+        "name": "halting_row/halting_from_the_table",
+        "kind": "Lemma/Theorem",
+        "role": "остановка для языка с циклом"
+      },
+      {
+        "name": "tarski_from_the_table/tarski_hypothesis_is_satisfiable",
+        "kind": "Theorem/Example",
+        "role": "язык, умеющий отрицать свои формулы, не выражает своей истины; посылка выполнима"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "negated_diagonal_is_not_a_row",
+        "analysis": "Доказательство в одну подстановку, 0 аксиом. Чтение аудита: точная граница слов «одна диагональ» — пять случаев леммы; Райс сводится к остановке, Колмогоров берёт ту же самоссылку удвоением границы.",
+        "tags": [
+          "diagonal",
+          "self-reference"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Что именно обще у Ловера, Кантора, Рассела, остановки и Тарского, сказано одной леммой, и каждый случай из неё выведен.",
+      "caveat": "Единство диагональных рассуждений известно (Ловер, Яновский); новое в корпусе — точный список случаев и проверка выполнимости посылок."
+    },
+    "tags": [
+      "diagonal",
+      "Lawvere",
+      "Cantor",
+      "Russell",
+      "Tarski",
+      "halting"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2202,
+    "path": "src/cs/KonigLemma.v",
+    "cluster": "cs",
+    "classical_counterpart": "Konig's lemma — classical.",
+    "title": "Konig's lemma with its step proved",
+    "topic": "An infinite node of a finitely branching tree has an infinite child; with a decidable test of infiniteness this gives the infinite path, with no axiom of choice.",
+    "role": "Proves the hypothesis konig_step of DecidableKonig for the real notion of an infinite node.",
+    "qed": 4,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List, PeanoNat, Lia",
+      "ToS: cs.DecidableSelection, cs.DecidableKonig"
+    ],
+    "err": {
+      "elements": "узлы дерева и их конечные списки потомков",
+      "roles": "бесконечный узел — роль: под ним есть пути любой длины",
+      "rules": "первый бесконечный потомок в порядке списка",
+      "p4": "бесконечность узла — не завершённый объект, а пути всякой конечной длины"
+    },
+    "lemmas": [
+      {
+        "name": "reach/Infinite",
+        "kind": "Fixpoint/Definition",
+        "role": "путь длины n; узел с путями любой длины"
+      },
+      {
+        "name": "reach_mono/common_bound",
+        "kind": "Lemma",
+        "role": "общая граница для конечного списка потомков"
+      },
+      {
+        "name": "konig_step_proved",
+        "kind": "Theorem",
+        "role": "★ у бесконечного узла есть бесконечный потомок"
+      },
+      {
+        "name": "konig_lemma",
+        "kind": "Theorem",
+        "role": "★ из бесконечного корня идёт бесконечный путь"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "konig_step_proved",
+        "analysis": "Посылка — разрешимость бесконечности узла; она и даёт потомка без аксиомы выбора. Без неё шаг остаётся классическим.",
+        "tags": [
+          "Konig",
+          "choice"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "Шаг леммы Кёнига доказан, посылкой остаётся одна разрешимость.",
+      "caveat": "Классический результат; файл закрывает посылку DecidableKonig."
+    },
+    "tags": [
+      "Konig",
+      "choice",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2205,
+    "path": "src/cs/ComputationBoundary.v",
+    "cluster": "cs",
+    "classical_counterpart": "Turing, Rice, Chaitin, Cantor — classical; the conjunction is the project's reading.",
+    "title": "Computation as the boundary of finitization, with no hypothesis",
+    "topic": "One conjunction: bounded runs and the rational spectrum are drawn by terminating criteria; halting is halting within some budget; no program of the defined language decides halting, a non-trivial property of behaviour, or complexity; the negated diagonal of a table is not its row.",
+    "role": "Capstone of Part XV. The general form with a hypothesis about the witness is ComputationModel.computation_is_finitization_boundary.",
+    "qed": 2,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Bool",
+      "ToS: cs.BoundaryDecidability, cs.WhileLanguage, cs.WhileComplexity, cs.OneDiagonal, foundation.RationalSpectrumDecidable"
+    ],
+    "err": {
+      "elements": "прогоны с бюджетом, целочисленные матрицы, программы",
+      "roles": "терминирующий критерий — роль решателя; решатель остановки — роль, на которую среди программ нет элемента",
+      "rules": "прогон с бюджетом решается исполнением; снятие бюджета — объединение всех бюджетов",
+      "p4": "граница проходит там, где снимается бюджет"
+    },
+    "lemmas": [
+      {
+        "name": "bounded_run_element_drawn",
+        "kind": "Theorem",
+        "role": "прогон с бюджетом нарисован терминирующим критерием"
+      },
+      {
+        "name": "computation_boundary",
+        "kind": "Theorem",
+        "role": "★ обе стороны границы в одном утверждении, посылок о языке нет"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "computation_boundary",
+        "analysis": "Четыре части: разрешимая сторона; снятие бюджета; три неразрешимости для программ языка; корень — лемма о таблице. 0 аксиом.",
+        "tags": [
+          "capstone",
+          "halting",
+          "P4"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Разрешимая и неразрешимая стороны вычисления стоят в одном утверждении без посылок, и указано место границы — снятие бюджета.",
+      "caveat": "Каждая часть классична; новое в корпусе — их сборка."
+    },
+    "tags": [
+      "capstone",
+      "halting",
+      "diagonal",
+      "spectrum",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
   }
 ]

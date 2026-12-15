@@ -520,7 +520,7 @@
     "title": "Differentiation/integration/FTC as finite Q-processes (no epsilon-delta, no completed reals)",
     "topic": "Defines a process derivative f'_K(x) = (f(x+h)-f(x))(K+1) with h=1/(K+1) and a process integral as a K-indexed Riemann sum, then re-derives the constant/identity/linearity/scale/product rules and a constant-function FTC entirely as exact Q computations indexed by the refinement parameter K.",
     "role": "Phase-3 'Calculus as Process' entry file. Imports only process.ProcessCore (RealProcess := nat->Q). Standalone illustration layer: nothing else in the cluster reuses process_derivative/process_integral (the load-bearing calculus lives in src/analysis over CauchyReal); here the point is the P4 reframing.",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith_base Qabs Lqa Lia ZArith List", "process.ProcessCore"],
     "err": {
       "elements": "конкретные значения f(x+h), f(x) и сетка узлов i/(K+1); параметр уточнения K:nat.",
@@ -782,7 +782,7 @@
     "title": "Аудит силы вывода и аксиомных зависимостей: мета-слой честности (5 ступеней FullyDerived…ExternalInput)",
     "topic": "Вводит индуктивный тип DerivationStrength (5 ступеней) и классифицирует ключевые физические результаты репозитория (Паули, ρ=1, CP, Вайнберг, SM-группа, размерность) по силе вывода; декларирует, что вся математика зависит только от classic (L3), а L4_witness локализован в одном файле.",
     "role": "Мета/аудит-файл Phase 36. Импортирует только process.ProcessCore. Не реиспользуется как библиотека (нет содержательных def для downstream); это самодостаточная честная декларация, дублирующая результат `Print Assumptions` в виде Coq-лемм.",
-    "qed": 13, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "process.ProcessCore"],
     "err": {
       "elements": "ступени силы (FullyDerived, DerivedWithInput, Constrained, ConsistentWith, ExternalInput) и счётчики n_*: nat — конкретные метки/числа (L1).",
@@ -1423,7 +1423,7 @@
     "title": "Bolzano-Weierstrass as a process: nested-interval endpoints converge to a cluster point",
     "topic": "Recasts Bolzano-Weierstrass in the process ontology: from a bounded rational sequence builds left/right nested-interval endpoint processes (width halving), proves they are monotone, Cauchy and process-equivalent (share a limit), and packages BW's CauchySeq output as a RealProcess. Convergence rate is exactly 1/2.",
     "role": "Process-cluster wrapper over analysis.BolzanoWeierstrass. Imports CauchyReal, process.ProcessCore, process.ProcessArithmetic, process.ProcessBridge (#718, to convert CauchySeq->RealProcess) and analysis.BolzanoWeierstrass (bw_iter, bw_left/right, bolzano_weierstrass, monotonicity + width lemmas). Demonstrative/E-R-R file; not a hub.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "ToS: process.ProcessCore", "ToS: process.ProcessArithmetic", "ToS: process.ProcessBridge", "ToS: analysis.BolzanoWeierstrass"],
     "err": {
       "elements": "вложенные интервалы [a_n,b_n] ширины (b-a)/2^n (bw_iter); ограниченная последовательность s в [a,b].",
@@ -4067,7 +4067,7 @@
     "title": "Extreme Value Theorem as a Cauchy process; sup_process / argmax_process in ProcessCore",
     "topic": "Bridges EVT_ERR's grid-based sup_process and argmax_process into ProcessCore: proves the two is_Cauchy definitions (m>N vs N<=m) are equivalent, restates that the supremum process is Cauchy and the maximizer stays in [a,b], and gives the P4 reading (the sup IS the process, not a completed limit).",
     "role": "Compatibility/bridge layer between EVT_ERR.v and process.ProcessCore. Imports process.ProcessCore, process.ProcessArithmetic, EVT_ERR. Leaf re-expression; inherits classic from EVT_ERR (no own axioms).",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: process.ProcessCore, process.ProcessArithmetic, EVT_ERR"],
     "err": {
       "elements": "сеточные максимизаторы x*(n)=argmax на (n+1)-точечной сетке; значения f на сетке.",
@@ -5261,7 +5261,7 @@
     "title": "FTC as a process connection between derivative and integral processes (constant case exact; general case = error process only)",
     "topic": "Recasts the FTC under P4 as a family of finite Riemann-sum approximations to ∫f' linking derivative and integral processes; proves the integral of a constant derivative telescopes exactly to c·(b−a) (error process ≡0), and that the discrete integral is linear, scalar-homogeneous and interval-splittable. The general FTC error→0 is left as commentary.",
     "role": "Bridge node connecting differentiation and integration processes. Imports the process pair (ProcessDerivative, ProcessIntegral) plus the analysis layer (Differentiation, MeanValueTheorem, RiemannIntegration) and rests its real work on integral_process_const/add/scale and deriv_process_cauchy from those files. Leaf-ish: delegates rather than being reused widely.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: process.ProcessCore/ProcessArithmetic/ProcessDerivative/ProcessIntegral", "ToS: Differentiation, MeanValueTheorem, RiemannIntegration"],
     "err": {
       "elements": "сеточные суммы Римана integral_process f' a b n (конечные приближения к ∫f'), значения f(b)−f(a) над Q.",
@@ -7822,7 +7822,7 @@
     "title": "Riemann integration as a process: the integral IS the sequence of refining uniform Riemann sums",
     "topic": "Defines the Riemann integral over [a,b] as a RealProcess n |-> riemann_sum f a ((b-a)/(n+1)) (n+1), and proves the construction's basic laws: exact integral of a constant, additivity, scaling, full linearity, monotonicity, vanishing step size, and that it is a genuine process construction.",
     "role": "Bridges process-land to the analysis library: depends on process.ProcessCore + ProcessArithmetic + ProcessDerivative and reuses RiemannIntegration.v (riemann_sum, _const, _add, _scale, _monotone, _nonneg, walk_point) and MeanValueTheorem.v. A process-form wrapper over the existing Q-Riemann-sum theory.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessDerivative", "MeanValueTheorem", "RiemannIntegration"],
     "err": {
       "elements": "частичные суммы Римана RS(f,a,step,n+1) на равномерной сетке с n+1 подынтервалами; шаг integral_step=(b-a)/(n+1).",
@@ -7925,7 +7925,7 @@
     "title": "Intermediate Value Theorem as a bisection Cauchy process (ProcessCore restatement)",
     "topic": "Re-expresses the ε-IVT of IVT_ERR in ProcessCore's vocabulary: proves the two Cauchy / interval / equiv definitions equivalent (offset-by-N shims), then restates that bisection on [a,b] yields a RealProcess c, Cauchy and in [a,b], with f(c) process-equivalent to const 0; width halves each step.",
     "role": "Bridge file: glues IVT_ERR + Archimedean_ERR (which use m>N Cauchy) to process.ProcessCore (which uses N≤m). Imports process.ProcessCore, process.ProcessArithmetic, IVT_ERR (bisection_process, IVT_process, bisection_width), Archimedean_ERR. Leaf: exposes process_IVT / ivt_is_process_construction; not reused by other catalogued process files.",
-    "qed": 13, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith QArith.Qabs Lia ZArith Lqa", "process.ProcessCore", "process.ProcessArithmetic", "IVT_ERR", "Archimedean_ERR"],
     "err": {
       "elements": "середины c(n) вложенных интервалов (bisection_process); ширина интервала (b−a)/2^n ∈ Q; корень = сам процесс c : RealProcess (= nat→Q).",
@@ -9302,7 +9302,7 @@
     "title": "Re-export shim: 35 Yang-Mills gauge theorems aliased into the process namespace (1 trivial Qed)",
     "topic": "Pure plumbing file that imports 13 gauge/ Yang-Mills modules and re-binds 42 of their theorems under '_connected' aliases, ending with one trivial synthesis lemma (13>0). No new mathematics; it only wires the YM-completeness modules into the process framework's namespace.",
     "role": "Infrastructure / namespace bridge from gauge/ (YM mass gap, OS axioms, proof-closure, wall-breach) into process/. Depends on the whole YM-completeness stack; nothing of substance reuses it (only the trivial millennium_fully_connected and the count constant).",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 0, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "process.ProcessCore", "gauge.YMLevel4Complete", "gauge.YMLevel5Complete", "gauge.ProofClosure", "gauge.MillenniumSynthesis", "gauge.YangMillsProcess", "gauge.YangMillsCorrected/Complete/Final/Sealed", "gauge.YMWallBreach", "gauge.WallTheorem", "gauge.WallBreachSynthesis", "gauge.YM3DComplete"],
     "err": {
       "elements": "имена-алиасы '_connected' — каждый указывает на уже доказанную теорему gauge-модуля; собственного содержания нет.",
@@ -9608,7 +9608,7 @@
     "title": "0.999…=1 as point-equality of processes (~~), not object-identity; the paradox dissolved by E/R/R level",
     "topic": "Builds the decimal truncation process nine_raw n = 1 − 1/10^(n+1), proves every finite truncation is STRICTLY < 1 (Element level), yet the process names the SAME point as the constant 1 (role level: nine_raw ~~ const_process 1), and concludes 0.999… is a Cauchy real — dissolving 'the 0.999…<1 paradox' as a level confusion.",
     "role": "Foundation pair file F-11 in the process cluster. Imports process.ProcessCore (RealProcess, ~~, is_Cauchy, const_process, q_archimedean) and process.ProcessArithmetic. Leaf demonstration of the process-equivalence machinery; sibling of the log2-as-process / BaseExpansion 'returns ⟺ rational' family. Axiom-free (verified by Print Assumptions).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "process.ProcessCore", "process.ProcessArithmetic"],
     "err": {
       "elements": "процессы nine_raw (0,9; 0,99; …) и const_process 1 — РАЗНЫЕ носители; рациональные усечёнки 1−1/10^(n+1) на каждом шаге; ten_pow n = 10^n.",
@@ -10060,7 +10060,7 @@
     "title": "What remains after ~10000 Qed: honest catalogue of NOT-derived gaps + future directions + cross-checks",
     "topic": "A Phase-43 self-assessment file: ~10 'not_derived_*' theorems each pairing a derived fact with an honest gap (SM uniqueness, N_gen max, fermion-mass values, coupling absolutes, CKM angles, Higgs-mass discrepancy, CC value, dark matter, Lorentzian sign, inflation), ~10 'future_*' direction stubs, large prose commentary on the honest score, and ~15 numerical cross-checks (Weinberg sum, rho, mass gap, Hawking, beta0).",
     "role": "Closing/assessment file of the process-physics program; imports ProcessCore + ProcessFourPrinciples (the_chain reuses four_principles_complete). Documentation/honesty role rather than a reused dependency. Companion to ProcessFourPrinciples and the physics 'honesty ledger' files.",
-    "qed": 37, "admitted": 0, "axioms": 0,
+    "qed": 36, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Lia ZArith Lqa", "process.ProcessCore", "process.ProcessFourPrinciples"],
     "err": {
       "elements": "конкретные рациональные/нат тождества (3/13+10/13=1, 289/384>0, счёт CP-фаз (N−1)(N−2)/2) — Element-свидетели каждого пункта.",
@@ -13864,7 +13864,7 @@
     "title": "Шаг 12: агрегатор SU(3)+фермион-детерминант+эксп.значения; финал 'A=exists -> квантовая гравитация' (OVER-BRANDED)",
     "topic": "Консолидирующий файл Фазы 58: собирает результаты Фаз 55-57 — SU(3) над 3x3-матрицами Q (Tr(I)=3, det(I)=1, 8 генераторов, цикличность следа), Вильсон-Дирак детерминант (det_2=m(m+2), det_wilson_4(1)=15, киральный предел det=0), эксп.значения (σ=11/20, угол Вайнберга, ξ·σ=1) и 'True cleanup'. Кульминационные теоремы заявляют всю цепочку 'от A=exists до квантовой гравитации, ~10500 Qed'.",
     "role": "Синтез-узел Шага 12 (Фаза 58), самый широкий агрегатор группы. Импортирует ~21 модуль (ProcessSU3Matrix, ProcessFermionDet, gauge.ProcessMassGap, ProcessFourPrinciples, ...). Каждая лемма = exact/split импортированных фактов. Терминальный — наверх не переиспользуется.",
-    "qed": 14, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical List", "process.ProcessCore", "process.ProcessFourPrinciples", "process.ProcessSU3Matrix", "process.ProcessSU3Gauge", "process.ProcessWilsonDirac", "process.ProcessFermionDet", "process.ProcessPhysicalSigma", "process.ProcessRGTrajectory", "process.ProcessCorrelationLength", "gauge.ProcessMassGap", "process.ProcessGeomGaugeFunctor", "... (+10 process-модулей)"],
     "err": {
       "elements": "SU(3)-матрицы 3x3 над Q (mat_id_3); коэффициенты детерминанта Вильсона-Дирака; рациональные эксп.значения (11/20, 3/8, ξ·σ=1).",
@@ -14766,7 +14766,7 @@
     "title": "Strengthened synthesis: the whole ToS-physics chain as one Qed-referencing conjunction",
     "topic": "Phase-36 audit file that replaces former True-placeholders with real propositions: each headline theorem re-states an already-proven result (P1-P4, E/R/R derivation, Pauli, gauge trace, mass gap 289/384, Weinberg 3/13, D=3, vacuum-flat) and a grand conjunction theory_of_systems_verified bundles eight of them.",
     "role": "Pure consolidation/capstone of the process-physics layer. Imports the four-principles, E/R/R-derived, Pauli, non-abelian, Weinberg, dimension-select, Regge and spectral-gap modules; reused as the single 'everything verified' citation. No new content of its own.",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "process.ProcessCore", "process.ProcessFourPrinciples", "process.ProcessERRDerived", "process.ProcessERRSymmetry", "process.ProcessERRFermion", "process.ProcessERRGaugeSynthesis", "process.ProcessPauliExclusion", "process.ProcessNonAbelianERR", "process.ProcessWeinbergAngle", "process.ProcessDimensionSelect", "process.ProcessReggeVariation", "gauge.SpectralGapCorrect"],
     "err": {
       "elements": "ранее доказанные леммы-факты (P_i_formalized, spectral_gap 1 1 0, sin2_weinberg, viable_dimension d) как атомы-обитатели.",
@@ -15154,7 +15154,7 @@
     "title": "Path-connectedness over Q via rational linear interpolation; the process-path is Cauchy to b",
     "topic": "Builds the rational linear path gamma(t)=a+t(b-a), proves it stays in [a,b] and is Lipschitz, defines path-connectedness (PathIn / is_path_connected) and proves intervals and all of Q path-connected, with a discrete process_path n=a+(n/(n+1))(b-a) shown Cauchy (converging to b) via an Archimedean witness.",
     "role": "Process-topology connectedness module. Imports only ProcessCore (RealProcess, is_Cauchy, inject_Z) and ProcessArithmetic. Self-contained leaf; the Archimedean-witness and process-path-Cauchy proofs are its substantive content.",
-    "qed": 16, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Qround Lia ZArith Lqa", "process.ProcessCore", "process.ProcessArithmetic"],
     "err": {
       "elements": "параметр пути t ∈ [0,1]∩Q; концы a,b ∈ Q; точки траектории gamma(t); шаги процесса n:nat с t=n/(n+1).",
@@ -15257,7 +15257,7 @@
     "title": "Open sets as rational-ball-cover processes; Q is Hausdorff, finite covers as lists",
     "topic": "Builds point-set topology over Q with no reals: an open set is the predicate 'every point has a rational eps-ball inside it', proven closed under union/intersection, with rational balls and open intervals open, Q Hausdorff, and a ball-cover modelled as a finite list of (center,radius) pairs.",
     "role": "Bottom layer of the process-topology stack (11th process pattern). Imports only ProcessCore + ProcessArithmetic. Reused by ProcessTopUnified (which re-exports ball_is_open and hausdorff_Q) and the other ProcessTop* metric/compact/connected files.",
-    "qed": 14, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Qminmax Lia ZArith Lqa List", "process.ProcessCore", "process.ProcessArithmetic"],
     "err": {
       "elements": "рациональные шары B(c,r) с c,r in Q; конечные списки шаров (QBallCover); точки x in Q.",
@@ -15545,7 +15545,7 @@
     "title": "Пять классических теорем под одной крышей: каталог скоростей сходимости (1/2 vs 1/3)",
     "topic": "Импортирует пять process-обёрток (IVT, EVT, BW, HB, Uncountable) и доказывает сквозные свойства их скоростей сходимости: все три бесконечные ставки лежат в (0,1); IVT=EVT=BW делят бисекционную 1/2; диагональ использует трисекционную 1/3; HB — единственный конечный паттерн.",
     "role": "Капстоун-каталог процессного слоя анализа: ничего не строит, собирает константы скоростей из пяти обёрток в один индекс ProcessPattern и сравнивает. Чистая консолидация (импортирует ProcessIVT/EVT/BW/HB/Uncountable). Листовой файл — никто из database-кластера на него не опирается.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa List", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessIVT", "process.ProcessEVT", "process.ProcessBW", "process.ProcessHB", "process.ProcessUncountable"],
     "err": {
       "elements": "константы-ставки ivt/evt/bw/diagonal_convergence_rate; индуктивный тип ProcessPattern (5 конструкторов).",

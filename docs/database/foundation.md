@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**424 files / 5711 Qed.** Score distribution: s5=0 / s4=26 / s3=119 / s2=229 / s1=50 / s0=0
+**425 files / 5717 Qed.** Score distribution: s5=0 / s4=26 / s3=119 / s2=230 / s1=50 / s0=0
 
 ---
 
@@ -15357,4 +15357,35 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Точные границы записей ядра: что исключает условие продуктивности, что — растущая мера; пример полной системы.
 > _Caveat:_ Математика элементарна; ценность — в границах обещаний ядра.
+
+---
+
+## #2204 - `src/foundation/RationalSpectrumDecidable.v` - score 2 (methods)
+
+**Rational eigenvalues of an integer matrix of any size are decidable**
+
+- **Topic.** A rational eigenvalue of an integer matrix is an integer, and an integer eigenvalue divides det(-A); so a finite list of candidates decides whether a rational eigenvalue exists, for every n.
+- **Role.** Extends the 2x2 discriminant test (cs/BoundaryDichotomy, foundation/DiscriminantCompleteEigenvalue) to every size. Used by ComputationBoundary.
+- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Znumtheory, List, Bool, Lia; ToS: foundation.DeterminantModB, cs.BoundaryDecidability
+- **E/R/R.** _Elements:_ целочисленная матрица, целые числа-кандидаты _Roles:_ собственное значение — роль числа при матрице _Rules:_ кандидат делит det(-A); проверка каждого конечна _P4:_ вопрос о всех дробях сведён к конечному списку
+- **Classical counterpart.** Rational root theorem applied to the characteristic polynomial — classical.
+- **Tags.** spectrum, determinant, decidability, role-limit
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context.
+
+**Lemmas (4):**
+
+| name | kind | role |
+|---|---|---|
+| `rational_iff_integer` | Lemma | рациональное собственное значение целочисленной матрицы — целое |
+| `eigenvalue_divides_det` | Lemma | ★ целое собственное значение делит det(-A) |
+| `rational_spectrum_element_drawn` | Theorem | ★ есть ли рациональное собственное значение — разрешимо при любом n |
+| `upper_yes/cube_root_of_two_no` | Example | верхнетреугольная матрица 3×3 — да; матрица корня третьей степени из двух — нет |
+
+**Key lemmas (deep):**
+
+- **`rational_spectrum_element_drawn`** - Вопрос о спектре стоит на разрешимой стороне при любой матрице; рациональное или нет — делится само собственное значение: есть число или роль-предел. _(spectrum, decidability)_
+
+**Uniqueness - score 2 (methods).** Один терминирующий критерий для рационального спектра любого размера.
+> _Caveat:_ Теорема о рациональном корне классическая. Разложение характеристического многочлена на множители — за пределами файла.
 

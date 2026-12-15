@@ -3046,7 +3046,7 @@
     "title": "Explicit SU(2) gap lower bound 9/4 on beta in [2,4]; the linearized mass-gap chain assembled",
     "topic": "Proves that the closed-form SU(2) mass-gap polynomial su2_mass_gap(beta) is >= 9/4 for beta in [2,4] (minimum at beta=4) and bundles the linearized RG-contraction chain (contraction factor 1/4, Taylor corrections < 1/10, orbits stay in [2,4]) into a single 'step 7 synthesis'.",
     "role": "Assembly node of the Gaussian/linearized branch. Imports gauge.RGFlow, SU2TransferMatrix, StrongCoupling, SU2Group/Synthesis, CosineAction, HigherOrderRG, PerturbationRG, RGConvergence; consumed by gauge.MillenniumSynthesis. Inherits classic transitively via the PowerSeries chain.",
-    "qed": 11, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal FixedPoint", "gauge: RGFlow SU2TransferMatrix StrongCoupling SU2Group SU2Synthesis CosineAction HigherOrderRG PerturbationRG RGConvergence"],
     "err": {
       "elements": "конкретное рациональное beta in [2,4]; число-щель su2_mass_gap(beta) = (2-beta/8)^2*(2-beta/4); порог-Element 9/4.",
@@ -3099,28 +3099,118 @@
       "p4": "башня уровней присутствует лишь номинально — это const_sys, проекция = тождество, 'refinement' не порождает нового Element. spectral_ratio/correlation_length = ЯВНЫЕ заглушки (1#1), потому что 1/m и log — нетерминирующие процессы (role-limit), здесь честно обойдены, а не вычислены."
     },
     "lemmas": [
-      {"name": "transfer_const_seq", "kind": "Definition", "role": "постоянная последовательность матриц T(k)=transfer_2x2(beta)"},
-      {"name": "transfer_const_cauchy", "kind": "Lemma", "role": "записи постоянной последовательности Cauchy (тривиально, разность 0)"},
-      {"name": "transfer_observable", "kind": "Definition", "role": "QObservable из постоянной симметричной матрицы"},
-      {"name": "transfer_obs_at_k", "kind": "Lemma", "role": "obs_seq на k = transfer_2x2 beta (reflexivity)"},
-      {"name": "spectral_ratio", "kind": "Definition", "role": "ЗАГЛУШКА: lambda_1*(1#1), Qdiv обойдён"},
-      {"name": "spectral_gap_shrinks", "kind": "Lemma", "role": "щель убывает по beta (= gap_monotone_beta)"},
-      {"name": "mass_gap_implies_distinct", "kind": "Lemma", "role": "щель>0 => собственные значения 0 и 1 различны"},
-      {"name": "correlation_length", "kind": "Definition", "role": "ЗАГЛУШКА: 1*(1#1) (1/m требует real log)"},
-      {"name": "correlation_length_positive", "kind": "Lemma", "role": "длина > 0 (тривиально для заглушки)"},
-      {"name": "gauge_projsys", "kind": "Definition", "role": "const_sys над Q с Qeq — тривиальная башня огрублений"},
-      {"name": "gauge_proj_identity", "kind": "Lemma", "role": "проекция в const_sys = тождество"},
-      {"name": "gauge_projsys_compat", "kind": "Lemma", "role": "совместимость проекций const_sys"},
-      {"name": "mass_gap_lattice", "kind": "Definition", "role": "щель в решёточных единицах = mass_gap_2x2"},
-      {"name": "continuum_limit_gap", "kind": "Lemma", "role": "★ для любого eps>0 есть beta in (0,8) со щелью < eps (подбором beta -> 8)"},
-      {"name": "strong_coupling_large_gap", "kind": "Lemma", "role": "3/2 <= щель при beta <= 1 (конфайнмент)"},
-      {"name": "weak_coupling_small_gap", "kind": "Lemma", "role": "щель <= 1 при 4 <= beta < 8"},
-      {"name": "mass_gap_process_summary", "kind": "Theorem", "role": "★ сводка: наблюдаемая корректна + щель>0 + различимость + ProjSys + континуум-предел"},
-      {"name": "total_count", "kind": "(deleted)", "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"}
+      {
+        "name": "transfer_const_seq",
+        "kind": "Definition",
+        "role": "постоянная последовательность матриц T(k)=transfer_2x2(beta)"
+      },
+      {
+        "name": "transfer_const_cauchy",
+        "kind": "Lemma",
+        "role": "записи постоянной последовательности Cauchy (тривиально, разность 0)"
+      },
+      {
+        "name": "transfer_observable",
+        "kind": "Definition",
+        "role": "QObservable из постоянной симметричной матрицы"
+      },
+      {
+        "name": "transfer_obs_at_k",
+        "kind": "Lemma",
+        "role": "obs_seq на k = transfer_2x2 beta (reflexivity)"
+      },
+      {
+        "name": "spectral_ratio",
+        "kind": "Definition",
+        "role": "ЗАГЛУШКА: lambda_1*(1#1), Qdiv обойдён"
+      },
+      {
+        "name": "spectral_gap_shrinks",
+        "kind": "Lemma",
+        "role": "щель убывает по beta (= gap_monotone_beta)"
+      },
+      {
+        "name": "mass_gap_implies_distinct",
+        "kind": "Lemma",
+        "role": "щель>0 => собственные значения 0 и 1 различны"
+      },
+      {
+        "name": "correlation_length",
+        "kind": "Definition",
+        "role": "ЗАГЛУШКА: 1*(1#1) (1/m требует real log)"
+      },
+      {
+        "name": "correlation_length_positive",
+        "kind": "Lemma",
+        "role": "длина > 0 (тривиально для заглушки)"
+      },
+      {
+        "name": "gauge_projsys",
+        "kind": "Definition",
+        "role": "const_sys над Q с Qeq — тривиальная башня огрублений"
+      },
+      {
+        "name": "gauge_proj_identity",
+        "kind": "Lemma",
+        "role": "проекция в const_sys = тождество"
+      },
+      {
+        "name": "gauge_projsys_compat",
+        "kind": "Lemma",
+        "role": "совместимость проекций const_sys"
+      },
+      {
+        "name": "mass_gap_lattice",
+        "kind": "Definition",
+        "role": "щель в решёточных единицах = mass_gap_2x2"
+      },
+      {
+        "name": "continuum_limit_gap",
+        "kind": "Lemma",
+        "role": "★ для любого eps>0 есть beta in (0,8) со щелью < eps (подбором beta -> 8)"
+      },
+      {
+        "name": "strong_coupling_large_gap",
+        "kind": "Lemma",
+        "role": "3/2 <= щель при beta <= 1 (конфайнмент)"
+      },
+      {
+        "name": "weak_coupling_small_gap",
+        "kind": "Lemma",
+        "role": "щель <= 1 при 4 <= beta < 8"
+      },
+      {
+        "name": "mass_gap_process_summary",
+        "kind": "Theorem",
+        "role": "★ сводка: наблюдаемая корректна + щель>0 + различимость + ProjSys + континуум-предел"
+      },
+      {
+        "name": "total_count",
+        "kind": "(deleted)",
+        "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"
+      }
     ],
     "key_lemmas": [
-      {"name": "continuum_limit_gap", "analysis": "Самый 'физический' по виду результат, но по сути элементарная Q-алгебра: mass_gap_2x2(beta)=2-beta/4, и для произвольного eps подбирается beta=8-3eps (или beta=7), так что щель=(3/4)eps<eps. Это НЕ предел корреляционной длины и не критическая теория — линейная функция, загнанная руками к нулю у beta=8. Иллюстрирует 'щель -> 0 у критичности' на игрушечной аффинной модели.", "tags": ["continuum-limit", "affine-gap", "criticality", "elementary"]},
-      {"name": "transfer_observable", "analysis": "Концептуальное ядро файла: трансфер-матрица оформлена как QObservable через ПОСТОЯННУЮ последовательность (transfer_const_seq), т.е. 'процесс' тривиален — одна матрица на всех уровнях. Cauchy-условие выполняется потому, что разность тождественно 0. Демонстрирует мост решётка->спектральная дихотомия, но без настоящей башни уточнений.", "tags": ["observable", "constant-process", "spectral", "scaffold"]}
+      {
+        "name": "continuum_limit_gap",
+        "analysis": "Самый 'физический' по виду результат, но по сути элементарная Q-алгебра: mass_gap_2x2(beta)=2-beta/4, и для произвольного eps подбирается beta=8-3eps (или beta=7), так что щель=(3/4)eps<eps. Это НЕ предел корреляционной длины и не критическая теория — линейная функция, загнанная руками к нулю у beta=8. Иллюстрирует 'щель -> 0 у критичности' на игрушечной аффинной модели.",
+        "tags": [
+          "continuum-limit",
+          "affine-gap",
+          "criticality",
+          "elementary"
+        ]
+      },
+      {
+        "name": "transfer_observable",
+        "analysis": "Концептуальное ядро файла: трансфер-матрица оформлена как QObservable через ПОСТОЯННУЮ последовательность (transfer_const_seq), т.е. 'процесс' тривиален — одна матрица на всех уровнях. Cauchy-условие выполняется потому, что разность тождественно 0. Демонстрирует мост решётка->спектральная дихотомия, но без настоящей башни уточнений.",
+        "tags": [
+          "observable",
+          "constant-process",
+          "spectral",
+          "scaffold"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 2,
@@ -3128,8 +3218,18 @@
       "claim": "Переоформление 2x2 трансфер-матрицы как QObservable и gauge-конфигурации как ProjSys-башни, плюс элементарные факты монотонности/масштабирования аффинной щели mass_gap_2x2 над Q.",
       "caveat": "Каркас, не результат. Наблюдаемая ПОСТОЯННА (const_seq), ProjSys тривиален (const_sys, проекция=id), spectral_ratio и correlation_length — ЯВНЫЕ заглушки (1#1; Qdiv/log обойдены). 'continuum_limit_gap' = линейная mass_gap_2x2=2-beta/4, загнанная к 0 подбором beta. Только SU(2)/2x2, не континуум. Header '~20 Qed' и total_count 20=20 — фактический Qed=11 (drift)."
     },
-    "tags": ["mass-gap", "SU2", "transfer-matrix", "observable", "projective-system", "placeholder", "continuum-limit", "scaffold"],
-    "notes": "Qed drift: header '~20' и end-marker total_count (20=20) — фактически 11. ВНУТРЕННИЕ заглушки: spectral_ratio (lambda_1*(1#1)) и correlation_length (1*(1#1)) — Qdiv/real-log обойдены явно (помечены 'placeholder' в исходнике). 0 своих аксиом."
+    "tags": [
+      "mass-gap",
+      "SU2",
+      "transfer-matrix",
+      "observable",
+      "projective-system",
+      "placeholder",
+      "continuum-limit",
+      "scaffold"
+    ],
+    "notes": "Qed drift: header '~20' и end-marker total_count (20=20) — фактически 11. ВНУТРЕННИЕ заглушки: spectral_ratio (lambda_1*(1#1)) и correlation_length (1*(1#1)) — Qdiv/real-log обойдены явно (помечены 'placeholder' в исходнике). 0 своих аксиом.",
+    "qed": 11
   },
   {
     "num": 483,
@@ -3146,24 +3246,102 @@
       "p4": "ключевой P4-разрез всего файла: каждая КОНЕЧНАЯ стадия даёт вычислимую положительную щель (Element), но РАВНОМЕРНАЯ грань по всем стадиям (предел/континуум) — нетерминируемый переход (role-limit), не достигнутый. level5_open и distance_to_millennium кодируют этот зазор как теоремы, а не прячут его."
     },
     "lemmas": [
-      {"name": "level1_lattice_model", "kind": "Theorem", "role": "SU(2) неабелева + щель>0 на (0,8)"},
-      {"name": "level2_corrections_bounded", "kind": "Theorem", "role": "квартик-коррекция <= 1/32 + сумма < 1/10"},
-      {"name": "level3_nonlinear_rg", "kind": "Theorem", "role": "сжатие 16/25 + fp=3 + орбиты Cauchy + щель на каждом итерате"},
-      {"name": "level4_exact_rg", "kind": "Theorem", "role": "точный RG-процесс Cauchy + щель>0 на каждой стадии + в (0,8) + gap matching"},
-      {"name": "level5_open", "kind": "Theorem", "role": "★ ЧЕСТНОСТЬ: linear!=quadratic, exact!=Gaussian, щель убывает (нет равномерной грани)"},
-      {"name": "the_complete_chain_v2", "kind": "Theorem", "role": "★ конъюнкт A-H: неабелевость + щель>0 + 2 сжатия + Cauchy + щель>=9/4 + точный Cauchy + щель на стадии"},
-      {"name": "distance_to_millennium", "kind": "Theorem", "role": "★ зазор до Clay: пп.1-3 = открытые/убывающие факты, п.4 = равномерная грань ТОЛЬКО при millennium_criterion"},
-      {"name": "model_limitations_v2", "kind": "Theorem", "role": "rg_quad<4 всюду, нет деконфайнмента (<8), exact_rg<8 — ограниченность орбит"},
-      {"name": "what_tos_proves", "kind": "Theorem", "role": "exact_rg рационален (num#den) + Cauchy + щель>0 на стадии + SU(2)-щель на каждом выходе"},
-      {"name": "what_remains", "kind": "Theorem", "role": "★ единственный открытый вопрос: равномерная нижняя грань (условно на millennium_criterion)"},
-      {"name": "millennium_synthesis", "kind": "Theorem", "role": "★ ГЛАВНЫЙ конъюнкт всех уровней — но имя аспирационно (Clay НЕ доказан)"},
-      {"name": "global_summary_v2", "kind": "Theorem", "role": "ключевые числа: щель>=9/4 в beta=3, сжатие 16/25, fp=3, точный процесс Cauchy"},
-      {"name": "total_count", "kind": "(deleted)", "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"}
+      {
+        "name": "level1_lattice_model",
+        "kind": "Theorem",
+        "role": "SU(2) неабелева + щель>0 на (0,8)"
+      },
+      {
+        "name": "level2_corrections_bounded",
+        "kind": "Theorem",
+        "role": "квартик-коррекция <= 1/32 + сумма < 1/10"
+      },
+      {
+        "name": "level3_nonlinear_rg",
+        "kind": "Theorem",
+        "role": "сжатие 16/25 + fp=3 + орбиты Cauchy + щель на каждом итерате"
+      },
+      {
+        "name": "level4_exact_rg",
+        "kind": "Theorem",
+        "role": "точный RG-процесс Cauchy + щель>0 на каждой стадии + в (0,8) + gap matching"
+      },
+      {
+        "name": "level5_open",
+        "kind": "Theorem",
+        "role": "★ ЧЕСТНОСТЬ: linear!=quadratic, exact!=Gaussian, щель убывает (нет равномерной грани)"
+      },
+      {
+        "name": "the_complete_chain_v2",
+        "kind": "Theorem",
+        "role": "★ конъюнкт A-H: неабелевость + щель>0 + 2 сжатия + Cauchy + щель>=9/4 + точный Cauchy + щель на стадии"
+      },
+      {
+        "name": "distance_to_millennium",
+        "kind": "Theorem",
+        "role": "★ зазор до Clay: пп.1-3 = открытые/убывающие факты, п.4 = равномерная грань ТОЛЬКО при millennium_criterion"
+      },
+      {
+        "name": "model_limitations_v2",
+        "kind": "Theorem",
+        "role": "rg_quad<4 всюду, нет деконфайнмента (<8), exact_rg<8 — ограниченность орбит"
+      },
+      {
+        "name": "what_tos_proves",
+        "kind": "Theorem",
+        "role": "exact_rg рационален (num#den) + Cauchy + щель>0 на стадии + SU(2)-щель на каждом выходе"
+      },
+      {
+        "name": "what_remains",
+        "kind": "Theorem",
+        "role": "★ единственный открытый вопрос: равномерная нижняя грань (условно на millennium_criterion)"
+      },
+      {
+        "name": "millennium_synthesis",
+        "kind": "Theorem",
+        "role": "★ ГЛАВНЫЙ конъюнкт всех уровней — но имя аспирационно (Clay НЕ доказан)"
+      },
+      {
+        "name": "global_summary_v2",
+        "kind": "Theorem",
+        "role": "ключевые числа: щель>=9/4 в beta=3, сжатие 16/25, fp=3, точный процесс Cauchy"
+      },
+      {
+        "name": "total_count",
+        "kind": "(deleted)",
+        "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"
+      }
     ],
     "key_lemmas": [
-      {"name": "distance_to_millennium", "analysis": "Самый ценный (и самый честный) пункт файла: явно перечисляет ЧТО отделяет результат от Clay — (1) rg_map_linear != rg_map_quadratic, (2) exact_rg != Gaussian, (3) пессимистическая грань gap_lower(2^{k+1}) <= gap_lower(2^k) УБЫВАЕТ, и только (4) при дополнительном допущении millennium_criterion появляется delta>0. Это анти-оверклейм прямо в коде: 'synthesis'/'millennium' в именах не подкреплены безусловной теоремой.", "tags": ["honesty", "open-problem", "millennium-gap", "conditional"]},
-      {"name": "millennium_synthesis", "analysis": "Центральный конъюнкт-капстоун, собирающий уровни 1-4 (неабелевость, грань коррекций, сжатие 16/25 с fp=3, точный Cauchy-процесс с per-stage щелью и gap matching). Чистая агрегация exact-импортами, 0 нового. Имя — флагманский over-branding: НИ ОДИН конъюнкт не утверждает равномерную/континуум-щель; безусловная часть строго конечно-стадийна.", "tags": ["aspirational-name", "aggregation", "finite-stage", "over-branding"]},
-      {"name": "the_complete_chain_v2", "analysis": "Восьмичленная (A-H) сводная цепь, объединяющая линейное и квадратичное сжатия, сходимость орбит, грань 9/4 на [2,4] и точный RG-процесс. Демонстрирует охват ветки, но 'complete' относится к СБОРКЕ существующих лемм, не к решению задачи; H (щель на каждой конечной стадии) — максимум безусловного.", "tags": ["aggregation", "complete-name", "finite-stage"]}
+      {
+        "name": "distance_to_millennium",
+        "analysis": "Самый ценный (и самый честный) пункт файла: явно перечисляет ЧТО отделяет результат от Clay — (1) rg_map_linear != rg_map_quadratic, (2) exact_rg != Gaussian, (3) пессимистическая грань gap_lower(2^{k+1}) <= gap_lower(2^k) УБЫВАЕТ, и только (4) при дополнительном допущении millennium_criterion появляется delta>0. Это анти-оверклейм прямо в коде: 'synthesis'/'millennium' в именах не подкреплены безусловной теоремой.",
+        "tags": [
+          "honesty",
+          "open-problem",
+          "millennium-gap",
+          "conditional"
+        ]
+      },
+      {
+        "name": "millennium_synthesis",
+        "analysis": "Центральный конъюнкт-капстоун, собирающий уровни 1-4 (неабелевость, грань коррекций, сжатие 16/25 с fp=3, точный Cauchy-процесс с per-stage щелью и gap matching). Чистая агрегация exact-импортами, 0 нового. Имя — флагманский over-branding: НИ ОДИН конъюнкт не утверждает равномерную/континуум-щель; безусловная часть строго конечно-стадийна.",
+        "tags": [
+          "aspirational-name",
+          "aggregation",
+          "finite-stage",
+          "over-branding"
+        ]
+      },
+      {
+        "name": "the_complete_chain_v2",
+        "analysis": "Восьмичленная (A-H) сводная цепь, объединяющая линейное и квадратичное сжатия, сходимость орбит, грань 9/4 на [2,4] и точный RG-процесс. Демонстрирует охват ветки, но 'complete' относится к СБОРКЕ существующих лемм, не к решению задачи; H (щель на каждой конечной стадии) — максимум безусловного.",
+        "tags": [
+          "aggregation",
+          "complete-name",
+          "finite-stage"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 3,
@@ -3171,8 +3349,20 @@
       "claim": "Стратифицированная (5 уровней) сборка всей gauge-ветки щели масс с ВСТРОЕННОЙ, теоремно закодированной честной картой 'distance_to_millennium': что доказано безусловно (конечно-стадийно) vs что остаётся открытым (равномерная грань, условная на millennium_criterion).",
       "caveat": "Clay Yang-Mills НЕ доказан, несмотря на имена millennium_synthesis/the_complete_chain_v2 (over-branding — флаг). Всё безусловное — конечно-стадийно/приближённо (линейный и квадратичный RG, не QCD beta-функция; только SU(2)/2x2; нет континуума/бесконечного объёма). level5_open и distance_to_millennium сами фиксируют: пессимистическая щель УБЫВАЕТ к 0, равномерная грань лишь УСЛОВНА. Чистая агрегация, 0 нового содержания. Header '~20 Qed' и total_count 20=20 — фактически 12 (drift)."
     },
-    "tags": ["mass-gap", "millennium", "synthesis", "aspirational-name", "over-branding", "honesty", "conditional", "finite-stage", "RG", "SU2"],
-    "notes": "Qed drift: header '~20' и end-marker total_count (20=20) — фактически 12. OVER-BRANDING: имена millennium_synthesis / the_complete_chain_v2 / 'MILLENNIUM SYNTHESIS' аспирационны; безусловно доказаны только конечно-стадийные факты, Clay открыт (см. level5_open, distance_to_millennium, what_remains). Импортирует aspirational-имена GlobalMassGap, LargerLattice. 0 своих аксиом."
+    "tags": [
+      "mass-gap",
+      "millennium",
+      "synthesis",
+      "aspirational-name",
+      "over-branding",
+      "honesty",
+      "conditional",
+      "finite-stage",
+      "RG",
+      "SU2"
+    ],
+    "notes": "Qed drift: header '~20' и end-marker total_count (20=20) — фактически 12. OVER-BRANDING: имена millennium_synthesis / the_complete_chain_v2 / 'MILLENNIUM SYNTHESIS' аспирационны; безусловно доказаны только конечно-стадийные факты, Clay открыт (см. level5_open, distance_to_millennium, what_remains). Импортирует aspirational-имена GlobalMassGap, LargerLattice. 0 своих аксиом.",
+    "qed": 12
   },
   {
     "num": 484,
@@ -3189,47 +3379,217 @@
       "p4": "тут граница финитизации работает В ПОЛЬЗУ Element: точное рациональное f даёт ВЫЧИСЛИМЫЕ итераты и неподвижную точку 3 (в отличие от заглушек соседних файлов). Предел итерат — Cauchy-процесс (потенциальный, не достигнутый объект), но скорость (16/25)^n явная. rg_linear_neq_quadratic фиксирует: линеаризация — отдельный (приближённый) объект."
     },
     "lemmas": [
-      {"name": "one_plus_pos", "kind": "Lemma", "role": "0<beta => 0<1+beta"},
-      {"name": "one_plus_nonzero", "kind": "Lemma", "role": "0<beta => 1+beta != 0 (знаменатель)"},
-      {"name": "rg_quad_pos", "kind": "Lemma", "role": "f(beta)>0 при beta>0"},
-      {"name": "rg_quad_lt_4", "kind": "Lemma", "role": "f(beta)<4 для всех beta>0 (ограниченность образа)"},
-      {"name": "rg_quad_lt_8", "kind": "Lemma", "role": "f(beta)<8 (нет деконфайнмента)"},
-      {"name": "rg_quad_at_3_2", "kind": "Lemma", "role": "f(3/2)=12/5 (vm/lia)"},
-      {"name": "rg_quad_at_1", "kind": "Lemma", "role": "f(1)=2"},
-      {"name": "rg_quad_at_4", "kind": "Lemma", "role": "f(4)=16/5"},
-      {"name": "rg_quad_at_100", "kind": "Lemma", "role": "f(100)=400/101"},
-      {"name": "rg_quad_ge_3_2", "kind": "Lemma", "role": "beta>=3/2 => f(beta)>=3/2 (нижняя инвариантность)"},
-      {"name": "rg_quad_maps_interval", "kind": "Lemma", "role": "f: [3/2,B] -> [3/2,B] при B>=4 (самоотображение)"},
-      {"name": "rg_quad_diff", "kind": "Lemma", "role": "★ КЛЮЧЕВОЕ тождество f(x)-f(y)=4(x-y)/((1+x)(1+y)) (field)"},
-      {"name": "rg_quad_minus_beta", "kind": "Lemma", "role": "f(beta)-beta=beta(3-beta)/(1+beta) (локализует fp=3)"},
-      {"name": "product_denom_pos", "kind": "Lemma", "role": "(1+x)(1+y)>0 (nra)"},
-      {"name": "rg_quad_increasing", "kind": "Lemma", "role": "f монотонно неубывает"},
-      {"name": "rg_quad_strictly_increasing", "kind": "Lemma", "role": "f строго возрастает"},
-      {"name": "denom_lower_bound", "kind": "Lemma", "role": "(1+x)(1+y)>=25/4 на [3/2,inf)"},
-      {"name": "inv_denom_upper", "kind": "Lemma", "role": "1/((1+x)(1+y))<=4/25 (источник фактора 16/25)"},
-      {"name": "rg_quad_lipschitz", "kind": "Lemma", "role": "★ |f(x)-f(y)|<=(16/25)|x-y| на [3/2,B]"},
-      {"name": "rg_quad_factor_bounds", "kind": "Lemma", "role": "0<=16/25<1 (валидный фактор сжатия)"},
-      {"name": "rg_quad_is_contraction", "kind": "Theorem", "role": "★ f — сжатие на [3/2,B] для любого B>=4"},
-      {"name": "rg_quad_contraction_4", "kind": "Theorem", "role": "сжатие на стандартном [3/2,4]"},
-      {"name": "rg_quad_unique_fp", "kind": "Theorem", "role": "★ единственная fp в [3/2,4] — это beta*=3"},
-      {"name": "rg_quad_banach", "kind": "Theorem", "role": "Banach: итераты Cauchy из любой точки [3/2,B]"},
-      {"name": "iterate_at_fp", "kind": "Lemma", "role": "iterate f 3 n = 3 (3 неподвижна) по индукции"},
-      {"name": "rg_quad_convergence_rate", "kind": "Theorem", "role": "★ |f^n(x)-3|<=(16/25)^n|x-3| (геометрическая скорость)"},
-      {"name": "both_agree_at_fp", "kind": "Lemma", "role": "rg_linear(3)=3 и rg_quadratic(3)=3 (совпадают в fp)"},
-      {"name": "rg_difference", "kind": "Lemma", "role": "f_L-f_Q=(beta-3)^2/(4(1+beta)) (расхождение приближений)"},
-      {"name": "rg_linear_ge_quadratic", "kind": "Lemma", "role": "f_Q<=f_L (линейный завышает) — через знак квадрата"},
-      {"name": "rg_linear_neq_quadratic", "kind": "Lemma", "role": "★ ~(forall beta, f_L==f_Q): приближения различны"},
-      {"name": "iterate_from_2_1", "kind": "Lemma", "role": "iterate f 2 1 = 8/3 (конкретный шаг)"},
-      {"name": "iterate_from_2_2", "kind": "Lemma", "role": "iterate f 2 2 = 32/11"},
-      {"name": "nonlinear_rg_main", "kind": "Theorem", "role": "★ главный конъюнкт: сжатие + fp=3 + единственность + сходимость + f<4"},
-      {"name": "what_step8_proves", "kind": "Theorem", "role": "сводка: сжатие для любого B>=4, 16/25<1, совпадение в fp, линейный завышает"},
-      {"name": "what_step8_opens", "kind": "Theorem", "role": "честный остаток: f_L != f_Q"},
-      {"name": "total_count", "kind": "(deleted)", "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"}
+      {
+        "name": "one_plus_pos",
+        "kind": "Lemma",
+        "role": "0<beta => 0<1+beta"
+      },
+      {
+        "name": "one_plus_nonzero",
+        "kind": "Lemma",
+        "role": "0<beta => 1+beta != 0 (знаменатель)"
+      },
+      {
+        "name": "rg_quad_pos",
+        "kind": "Lemma",
+        "role": "f(beta)>0 при beta>0"
+      },
+      {
+        "name": "rg_quad_lt_4",
+        "kind": "Lemma",
+        "role": "f(beta)<4 для всех beta>0 (ограниченность образа)"
+      },
+      {
+        "name": "rg_quad_lt_8",
+        "kind": "Lemma",
+        "role": "f(beta)<8 (нет деконфайнмента)"
+      },
+      {
+        "name": "rg_quad_at_3_2",
+        "kind": "Lemma",
+        "role": "f(3/2)=12/5 (vm/lia)"
+      },
+      {
+        "name": "rg_quad_at_1",
+        "kind": "Lemma",
+        "role": "f(1)=2"
+      },
+      {
+        "name": "rg_quad_at_4",
+        "kind": "Lemma",
+        "role": "f(4)=16/5"
+      },
+      {
+        "name": "rg_quad_at_100",
+        "kind": "Lemma",
+        "role": "f(100)=400/101"
+      },
+      {
+        "name": "rg_quad_ge_3_2",
+        "kind": "Lemma",
+        "role": "beta>=3/2 => f(beta)>=3/2 (нижняя инвариантность)"
+      },
+      {
+        "name": "rg_quad_maps_interval",
+        "kind": "Lemma",
+        "role": "f: [3/2,B] -> [3/2,B] при B>=4 (самоотображение)"
+      },
+      {
+        "name": "rg_quad_diff",
+        "kind": "Lemma",
+        "role": "★ КЛЮЧЕВОЕ тождество f(x)-f(y)=4(x-y)/((1+x)(1+y)) (field)"
+      },
+      {
+        "name": "rg_quad_minus_beta",
+        "kind": "Lemma",
+        "role": "f(beta)-beta=beta(3-beta)/(1+beta) (локализует fp=3)"
+      },
+      {
+        "name": "product_denom_pos",
+        "kind": "Lemma",
+        "role": "(1+x)(1+y)>0 (nra)"
+      },
+      {
+        "name": "rg_quad_increasing",
+        "kind": "Lemma",
+        "role": "f монотонно неубывает"
+      },
+      {
+        "name": "rg_quad_strictly_increasing",
+        "kind": "Lemma",
+        "role": "f строго возрастает"
+      },
+      {
+        "name": "denom_lower_bound",
+        "kind": "Lemma",
+        "role": "(1+x)(1+y)>=25/4 на [3/2,inf)"
+      },
+      {
+        "name": "inv_denom_upper",
+        "kind": "Lemma",
+        "role": "1/((1+x)(1+y))<=4/25 (источник фактора 16/25)"
+      },
+      {
+        "name": "rg_quad_lipschitz",
+        "kind": "Lemma",
+        "role": "★ |f(x)-f(y)|<=(16/25)|x-y| на [3/2,B]"
+      },
+      {
+        "name": "rg_quad_factor_bounds",
+        "kind": "Lemma",
+        "role": "0<=16/25<1 (валидный фактор сжатия)"
+      },
+      {
+        "name": "rg_quad_is_contraction",
+        "kind": "Theorem",
+        "role": "★ f — сжатие на [3/2,B] для любого B>=4"
+      },
+      {
+        "name": "rg_quad_contraction_4",
+        "kind": "Theorem",
+        "role": "сжатие на стандартном [3/2,4]"
+      },
+      {
+        "name": "rg_quad_unique_fp",
+        "kind": "Theorem",
+        "role": "★ единственная fp в [3/2,4] — это beta*=3"
+      },
+      {
+        "name": "rg_quad_banach",
+        "kind": "Theorem",
+        "role": "Banach: итераты Cauchy из любой точки [3/2,B]"
+      },
+      {
+        "name": "iterate_at_fp",
+        "kind": "Lemma",
+        "role": "iterate f 3 n = 3 (3 неподвижна) по индукции"
+      },
+      {
+        "name": "rg_quad_convergence_rate",
+        "kind": "Theorem",
+        "role": "★ |f^n(x)-3|<=(16/25)^n|x-3| (геометрическая скорость)"
+      },
+      {
+        "name": "both_agree_at_fp",
+        "kind": "Lemma",
+        "role": "rg_linear(3)=3 и rg_quadratic(3)=3 (совпадают в fp)"
+      },
+      {
+        "name": "rg_difference",
+        "kind": "Lemma",
+        "role": "f_L-f_Q=(beta-3)^2/(4(1+beta)) (расхождение приближений)"
+      },
+      {
+        "name": "rg_linear_ge_quadratic",
+        "kind": "Lemma",
+        "role": "f_Q<=f_L (линейный завышает) — через знак квадрата"
+      },
+      {
+        "name": "rg_linear_neq_quadratic",
+        "kind": "Lemma",
+        "role": "★ ~(forall beta, f_L==f_Q): приближения различны"
+      },
+      {
+        "name": "iterate_from_2_1",
+        "kind": "Lemma",
+        "role": "iterate f 2 1 = 8/3 (конкретный шаг)"
+      },
+      {
+        "name": "iterate_from_2_2",
+        "kind": "Lemma",
+        "role": "iterate f 2 2 = 32/11"
+      },
+      {
+        "name": "nonlinear_rg_main",
+        "kind": "Theorem",
+        "role": "★ главный конъюнкт: сжатие + fp=3 + единственность + сходимость + f<4"
+      },
+      {
+        "name": "what_step8_proves",
+        "kind": "Theorem",
+        "role": "сводка: сжатие для любого B>=4, 16/25<1, совпадение в fp, линейный завышает"
+      },
+      {
+        "name": "what_step8_opens",
+        "kind": "Theorem",
+        "role": "честный остаток: f_L != f_Q"
+      },
+      {
+        "name": "total_count",
+        "kind": "(deleted)",
+        "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"
+      }
     ],
     "key_lemmas": [
-      {"name": "rg_quad_diff", "analysis": "Алгебраическое ядро всего файла: тождество f(x)-f(y)=4(x-y)/((1+x)(1+y)), доказанное чистым field над Q. Из него каскадом следуют монотонность, точная константа Lipschitz (через denom>=25/4 => 1/denom<=4/25 => фактор 4*4/25=16/25) и геометрическая скорость. Это настоящий, не-заглушечный контент — стандартная теорема о сжатии рационального отображения, аккуратно и ТОЧНО (без R) проведённая.", "tags": ["key-identity", "field", "lipschitz", "exact-rational"]},
-      {"name": "rg_quad_is_contraction", "analysis": "Главная теорема: f — формальное is_contraction (импорт FixedPoint) на [3/2,B] для ЛЮБОГО B>=4, т.е. самоотображение + Lipschitz 16/25<1. Отсюда через библиотечные iterate_is_cauchy / contraction_unique_fixed получаются Banach-сходимость и единственность fp=3. Честно: 16/25 > 1/4 линейного фактора — точность платится медленной скоростью, что файл прямо отмечает.", "tags": ["contraction", "banach", "fixed-point", "honest-tradeoff"]},
-      {"name": "rg_quad_unique_fp", "analysis": "beta*=3 — ЕДИНСТВЕННАЯ неподвижная точка в [3/2,4], выведена не вычислением, а из контрактности (contraction_unique_fixed) + проверки rg_quadratic_at_3. Структурно правильный аргумент единственности (а не просто 'подставили 3'), что отличает файл от чисто вычислительных соседей.", "tags": ["uniqueness", "fixed-point", "structural"]}
+      {
+        "name": "rg_quad_diff",
+        "analysis": "Алгебраическое ядро всего файла: тождество f(x)-f(y)=4(x-y)/((1+x)(1+y)), доказанное чистым field над Q. Из него каскадом следуют монотонность, точная константа Lipschitz (через denom>=25/4 => 1/denom<=4/25 => фактор 4*4/25=16/25) и геометрическая скорость. Это настоящий, не-заглушечный контент — стандартная теорема о сжатии рационального отображения, аккуратно и ТОЧНО (без R) проведённая.",
+        "tags": [
+          "key-identity",
+          "field",
+          "lipschitz",
+          "exact-rational"
+        ]
+      },
+      {
+        "name": "rg_quad_is_contraction",
+        "analysis": "Главная теорема: f — формальное is_contraction (импорт FixedPoint) на [3/2,B] для ЛЮБОГО B>=4, т.е. самоотображение + Lipschitz 16/25<1. Отсюда через библиотечные iterate_is_cauchy / contraction_unique_fixed получаются Banach-сходимость и единственность fp=3. Честно: 16/25 > 1/4 линейного фактора — точность платится медленной скоростью, что файл прямо отмечает.",
+        "tags": [
+          "contraction",
+          "banach",
+          "fixed-point",
+          "honest-tradeoff"
+        ]
+      },
+      {
+        "name": "rg_quad_unique_fp",
+        "analysis": "beta*=3 — ЕДИНСТВЕННАЯ неподвижная точка в [3/2,4], выведена не вычислением, а из контрактности (contraction_unique_fixed) + проверки rg_quadratic_at_3. Структурно правильный аргумент единственности (а не просто 'подставили 3'), что отличает файл от чисто вычислительных соседей.",
+        "tags": [
+          "uniqueness",
+          "fixed-point",
+          "structural"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 2,
@@ -3237,8 +3597,19 @@
       "claim": "Точная (над Q, без R) формализация того, что рациональное RG-отображение 4beta/(1+beta) есть банахово сжатие на [3/2,B] с константой 16/25, единственной неподвижной точкой 3 и геометрической скоростью — через явное тождество разности и library FixedPoint.",
       "caveat": "Стандартная теорема о сжимающем отображении / Mobius-аттракторе; ново лишь EXACT-Q проведение и явная константа 16/25. f(beta)=4beta/(1+beta) — игрушечная 1D рекурсия, НЕ Yang-Mills beta-функция; неподвижная точка 3 и связь со щелью масс — модельные. rg_linear_neq_quadratic сам фиксирует, что это лишь одно из приближений. Header '~35'/summary '~33'/total_count 33=33 — фактический Qed=23 (заметный drift). 0 своих аксиом."
     },
-    "tags": ["RG", "contraction", "banach", "fixed-point", "exact-rational", "mobius-map", "lipschitz", "honest-tradeoff", "field"],
-    "notes": "Qed drift: header '~35', summary-блок '~33' и end-marker total_count (33=33) — фактически 23. Самый содержательный (не-заглушечный) файл пятёрки: настоящее доказательство сжатия. rg_map_quadratic/rg_map_linear/rg_quadratic_at_3/rg_quadratic_at_2 определены в импортах (RGFlow), не здесь. 0 своих аксиом."
+    "tags": [
+      "RG",
+      "contraction",
+      "banach",
+      "fixed-point",
+      "exact-rational",
+      "mobius-map",
+      "lipschitz",
+      "honest-tradeoff",
+      "field"
+    ],
+    "notes": "Qed drift: header '~35', summary-блок '~33' и end-marker total_count (33=33) — фактически 23. Самый содержательный (не-заглушечный) файл пятёрки: настоящее доказательство сжатия. rg_map_quadratic/rg_map_linear/rg_quadratic_at_3/rg_quadratic_at_2 определены в импортах (RGFlow), не здесь. 0 своих аксиом.",
+    "qed": 35
   },
   {
     "num": 485,
@@ -3255,24 +3626,102 @@
       "p4": "ЧИСТЫЙ образец P4-разреза: для всякой КОНЕЧНОЙ стадии (Element) щель вычислима и положительна; переход к РАВНОМЕРНОЙ грани по всем k (континуум/предел) — нетерминируемый, role-limit, не достигнут. millennium_criterion реифицирует именно этот недостающий предел как явную гипотезу; pessimistic_gap_to_zero признаёт, что наличная (заниженная) оценка стремится к 0."
     },
     "lemmas": [
-      {"name": "gap_positive_all_stages", "kind": "Theorem", "role": "★ щель>0 на каждой конечной стадии 2^k (= gap_lower_N_pos_pow2)"},
-      {"name": "rg_in_range_all_stages", "kind": "Theorem", "role": "exact_rg K k beta in (0,8) на всех стадиях"},
-      {"name": "su2_gap_at_rg_output", "kind": "Theorem", "role": "SU(2)-щель>0 на каждом RG-выходе"},
-      {"name": "finite_dim_gap", "kind": "Theorem", "role": "конъюнкт: щель>0 на стадии И SU(2)-щель>0"},
-      {"name": "process_is_cauchy", "kind": "Theorem", "role": "exact_rg_orbit Cauchy (= unconditional_cauchy)"},
-      {"name": "pessimistic_gap_to_zero", "kind": "Theorem", "role": "★ ЧЕСТНОСТЬ: каждая щель>0, НО последовательность убывает к 0 (нет равномерной грани)"},
-      {"name": "millennium_criterion", "kind": "Definition", "role": "★ гипотеза: exists delta>0, forall k, delta<=gap_lower_N (реификация недостающего предела)"},
-      {"name": "millennium_implies_gap", "kind": "Theorem", "role": "при millennium_criterion: delta-грань + SU(2)-щель на каждой стадии"},
-      {"name": "conditional_gap_from_contraction", "kind": "Theorem", "role": "при gap_contracts: SU(2)-щель>0 на каждой стадии (условный)"},
-      {"name": "proved_results", "kind": "Theorem", "role": "★ сводка БЕЗУСЛОВНОГО: щель>0 + (0,8) + SU(2)-щель + Cauchy + gap matching"},
-      {"name": "reformulation", "kind": "Theorem", "role": "★ Clay (для модели) = существует ли delta>0 равномерно (условно на millennium_criterion)"},
-      {"name": "nonperturbative_main", "kind": "Theorem", "role": "★ главный: безусловная щель-на-стадии + Cauchy + условная равномерная грань"},
-      {"name": "total_count", "kind": "(deleted)", "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"}
+      {
+        "name": "gap_positive_all_stages",
+        "kind": "Theorem",
+        "role": "★ щель>0 на каждой конечной стадии 2^k (= gap_lower_N_pos_pow2)"
+      },
+      {
+        "name": "rg_in_range_all_stages",
+        "kind": "Theorem",
+        "role": "exact_rg K k beta in (0,8) на всех стадиях"
+      },
+      {
+        "name": "su2_gap_at_rg_output",
+        "kind": "Theorem",
+        "role": "SU(2)-щель>0 на каждом RG-выходе"
+      },
+      {
+        "name": "finite_dim_gap",
+        "kind": "Theorem",
+        "role": "конъюнкт: щель>0 на стадии И SU(2)-щель>0"
+      },
+      {
+        "name": "process_is_cauchy",
+        "kind": "Theorem",
+        "role": "exact_rg_orbit Cauchy (= unconditional_cauchy)"
+      },
+      {
+        "name": "pessimistic_gap_to_zero",
+        "kind": "Theorem",
+        "role": "★ ЧЕСТНОСТЬ: каждая щель>0, НО последовательность убывает к 0 (нет равномерной грани)"
+      },
+      {
+        "name": "millennium_criterion",
+        "kind": "Definition",
+        "role": "★ гипотеза: exists delta>0, forall k, delta<=gap_lower_N (реификация недостающего предела)"
+      },
+      {
+        "name": "millennium_implies_gap",
+        "kind": "Theorem",
+        "role": "при millennium_criterion: delta-грань + SU(2)-щель на каждой стадии"
+      },
+      {
+        "name": "conditional_gap_from_contraction",
+        "kind": "Theorem",
+        "role": "при gap_contracts: SU(2)-щель>0 на каждой стадии (условный)"
+      },
+      {
+        "name": "proved_results",
+        "kind": "Theorem",
+        "role": "★ сводка БЕЗУСЛОВНОГО: щель>0 + (0,8) + SU(2)-щель + Cauchy + gap matching"
+      },
+      {
+        "name": "reformulation",
+        "kind": "Theorem",
+        "role": "★ Clay (для модели) = существует ли delta>0 равномерно (условно на millennium_criterion)"
+      },
+      {
+        "name": "nonperturbative_main",
+        "kind": "Theorem",
+        "role": "★ главный: безусловная щель-на-стадии + Cauchy + условная равномерная грань"
+      },
+      {
+        "name": "total_count",
+        "kind": "(deleted)",
+        "role": "June 2026: tail-stamp sham DELETED from src (self-equality/numerology/duplicate-alias); qed updated"
+      }
     ],
     "key_lemmas": [
-      {"name": "pessimistic_gap_to_zero", "analysis": "Самый честный пункт ветки: явно доказывает, что заложенная нижняя оценка gap_lower_N (= mass_gap/N) на каждой стадии положительна, НО монотонно убывает (gap_lower(2^{k+1}) <= gap_lower(2^k)), т.е. безусловно НИКАКОЙ равномерной грани нет, оценка стремится к 0. Комментарий прямо называет это 'DESIGN' и отмечает, что строгое доказательство обнуления упёрлось бы в Архимедово свойство — поэтому утверждается структурное следствие (убывание), а не предел. Анти-оверклейм в чистом виде.", "tags": ["honesty", "pessimistic-bound", "monotone-decreasing", "no-uniform-bound"]},
-      {"name": "millennium_criterion", "analysis": "Определение-водораздел: реифицирует недостающий континуум-результат как ГИПОТЕЗУ exists delta>0, forall k, delta<=gap_lower_N. Все 'millennium'-теоремы файла (reformulation, nonperturbative_main, millennium_implies_gap) условны на ней. Это методологически правильная локализация зазора до Clay: не доказано, а названо и вынесено в посылку.", "tags": ["conditional", "hypothesis", "millennium-gap", "reformulation"]},
-      {"name": "proved_results", "analysis": "Сводка БЕЗУСЛОВНО доказанного: (1) щель>0 на каждой стадии 2^k, (2) exact_rg в (0,8), (3) SU(2)-щель>0 на каждом выходе, (4) процесс Cauchy, (5) gap matching mass_gap_2x2(exact_rg)==gap_lower_N. Всё — per-finite-stage; ни один пункт не утверждает равномерную/предельную щель. Аккуратно очерчивает верхнюю границу безусловного знания ветки.", "tags": ["finite-stage", "unconditional", "summary"]}
+      {
+        "name": "pessimistic_gap_to_zero",
+        "analysis": "Самый честный пункт ветки: явно доказывает, что заложенная нижняя оценка gap_lower_N (= mass_gap/N) на каждой стадии положительна, НО монотонно убывает (gap_lower(2^{k+1}) <= gap_lower(2^k)), т.е. безусловно НИКАКОЙ равномерной грани нет, оценка стремится к 0. Комментарий прямо называет это 'DESIGN' и отмечает, что строгое доказательство обнуления упёрлось бы в Архимедово свойство — поэтому утверждается структурное следствие (убывание), а не предел. Анти-оверклейм в чистом виде.",
+        "tags": [
+          "honesty",
+          "pessimistic-bound",
+          "monotone-decreasing",
+          "no-uniform-bound"
+        ]
+      },
+      {
+        "name": "millennium_criterion",
+        "analysis": "Определение-водораздел: реифицирует недостающий континуум-результат как ГИПОТЕЗУ exists delta>0, forall k, delta<=gap_lower_N. Все 'millennium'-теоремы файла (reformulation, nonperturbative_main, millennium_implies_gap) условны на ней. Это методологически правильная локализация зазора до Clay: не доказано, а названо и вынесено в посылку.",
+        "tags": [
+          "conditional",
+          "hypothesis",
+          "millennium-gap",
+          "reformulation"
+        ]
+      },
+      {
+        "name": "proved_results",
+        "analysis": "Сводка БЕЗУСЛОВНО доказанного: (1) щель>0 на каждой стадии 2^k, (2) exact_rg в (0,8), (3) SU(2)-щель>0 на каждом выходе, (4) процесс Cauchy, (5) gap matching mass_gap_2x2(exact_rg)==gap_lower_N. Всё — per-finite-stage; ни один пункт не утверждает равномерную/предельную щель. Аккуратно очерчивает верхнюю границу безусловного знания ветки.",
+        "tags": [
+          "finite-stage",
+          "unconditional",
+          "summary"
+        ]
+      }
     ],
     "uniqueness": {
       "score": 3,
@@ -3280,8 +3729,20 @@
       "claim": "Чистое разделение безусловного (per-finite-stage положительная щель, exact_rg in (0,8), Cauchy-процесс) и открытого (равномерная нижняя грань), с реификацией недостающего предела как явной гипотезы millennium_criterion и честной теоремой pessimistic_gap_to_zero об убывании наличной оценки к 0.",
       "caveat": "Yang-Mills mass-gap (Clay) НЕ доказан: всё безусловное — конечно-стадийно, равномерная грань лишь УСЛОВНА на millennium_criterion, а заложенная оценка gap_lower_N сама убывает к 0 (pessimistic_gap_to_zero). Модельно (только SU(2)/2x2, нет континуума/бесконечного объёма/N>2 анализа). Ценность — методологическая (честная локализация зазора), не новая теорема. Header '~18'/total_count 15=15 — фактический Qed=11 (drift)."
     },
-    "tags": ["mass-gap", "conditional", "millennium", "honesty", "finite-stage", "non-perturbative", "P4", "RG", "SU2", "reformulation"],
-    "notes": "Qed drift: header '~18' и end-marker total_count (15=15) — фактически 11. Это 'честный' файл ветки: millennium_criterion вынесено в гипотезу, pessimistic_gap_to_zero признаёт убывание оценки к 0. gap_lower_N/exact_rg/exact_rg_range/gap_lower_N_pos_pow2/gap_lower_pow2_chain/gap_contracts/gap_matching_preserves_gap определены в импортах (ExactRGProcess, GapMatching, LargerLattice). 0 своих аксиом."
+    "tags": [
+      "mass-gap",
+      "conditional",
+      "millennium",
+      "honesty",
+      "finite-stage",
+      "non-perturbative",
+      "P4",
+      "RG",
+      "SU2",
+      "reformulation"
+    ],
+    "notes": "Qed drift: header '~18' и end-marker total_count (15=15) — фактически 11. Это 'честный' файл ветки: millennium_criterion вынесено в гипотезу, pessimistic_gap_to_zero признаёт убывание оценки к 0. gap_lower_N/exact_rg/exact_rg_range/gap_lower_N_pos_pow2/gap_lower_pow2_chain/gap_contracts/gap_matching_preserves_gap определены в импортах (ExactRGProcess, GapMatching, LargerLattice). 0 своих аксиом.",
+    "qed": 11
   },
 {
     "num": 486,
@@ -3291,7 +3752,7 @@
     "title": "RG-поток возмущений: щель выживает на всей орбите [2,4] для любого порядка Тейлора",
     "topic": "Доказывает, что итерации самоотображающего [a,b]→[a,b] остаются в [a,b], даёт оценку сдвига неподвижной точки δ/(1−c), и заключает: щель масс SU(2) положительна в каждой точке орбиты квартического/секстического RG, потому что вся орбита лежит в [2,4]⊂(0,8), где щель заведомо >0.",
     "role": "Надстройка над gauge.RGFlow / gauge.HigherOrderRG / gauge.SU2TransferMatrix. Импортирует su2_mass_gap, rg_map_quartic/sextic, rg_*_maps_interval. Почти всё — обёртки exact над su2_mass_gap_positive и rg_*_maps_interval. Переиспользуется как сводка устойчивости щели к возмущениям.",
-    "qed": 13, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS.CauchyReal", "ToS.SeriesConvergence", "ToS.FixedPoint", "gauge.RGFlow", "gauge.SU2TransferMatrix", "gauge.HigherOrderRG"],
     "err": {
       "elements": "конкретные рациональные точки орбиты β∈[2,4]; отображения rg_map_quartic/sextic : Q→Q; сдвиги fp_shift = δ/(1−c) (квартика 1/24, полный 2/15).",
@@ -3589,7 +4050,7 @@
     "title": "Reflection positivity on a j<=1 character truncation: t_j>0 => <f,Theta f> >= 0",
     "topic": "Defines a weighted sum-of-squares <f,Theta f> = sum_j f_j^2 t_j, proves it nonneg when the transfer eigenvalues t_j are nonneg, and packages OS4 (RP) + OS5 (cluster = gap>0) on the truncated (j<=1) lattice at concrete beta, plus a first-order 'physical energy' E_j = 1 - t_j/t_0 with positive energy gap.",
     "role": "Bridge endpoint of the gauge mass-gap chain: imports SU2Characters, CharacterTransfer, ExactMassGap, ClebschGordan, CombinedTransfer3D, GapRatio. Consumes the transfer_eigenvalue/gap_ratio/t0_M0/t1_M0 facts and reframes them as OS-axiom satisfaction. Leaf file (CHECK/Print Assumptions at end); not imported by the RG files.",
-    "qed": 23, "admitted": 0, "axioms": 0,
+    "qed": 28, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "ToS: stdlib.Combinatorics", "gauge: SU2Characters CharacterTransfer ExactMassGap ClebschGordan CombinedTransfer3D GapRatio"],
     "err": {
       "elements": "конкретные собственные значения трансфер-матрицы t_j = transfer_eigenvalue j beta 0; коэффициенты f_j; усечение j<=1.",
@@ -3713,7 +4174,7 @@
     "title": "Truncated RG-correction series is eventually constant (Cauchy), corrections < 1/10, decay >= 24/order",
     "topic": "Models the RG correction at order k as a 3-stage step function (0 / quartic / quartic+sextic), proves it is bounded by a monotone delta-process < 1/10, eventually constant for k>=2 (hence Cauchy), and that rg_process = linear + correction is Cauchy and stays within 1/10 of the fixed point beta=3.",
     "role": "Sits atop RGFlow (imports rg_map_linear, rg_linear_fixed_point), CosineAction, HigherOrderRG, PerturbationRG (sources of rg_correction_quartic/sextic, delta_quartic/sextic, quartic/sextic_correction_bound), FixedPoint, SeriesConvergence (is_cauchy). Capstone of the perturbative-RG sub-thread; leaf file.",
-    "qed": 11, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence FixedPoint", "gauge: RGFlow CosineAction HigherOrderRG PerturbationRG"],
     "err": {
       "elements": "поправки порядка k: 0 (k=0), quartic (k=1), quartic+sextic (k>=2); пороги delta_quartic, delta_sextic.",
@@ -3761,7 +4222,7 @@
     "title": "Linearized RG map f(beta)=(9+beta)/4: contraction (1/4) to fixed point 3, gap>0; Millennium NOT closed",
     "topic": "Defines the linearized RG map, proves it is a 1/4-contraction on [2,4] with unique fixed point beta*=3 (Banach via the project's FixedPoint), iterates converge (Cauchy), the U(1) and SU(2) mass gaps at beta*=3 are positive, and explicitly that linearized RG differs from the quadratic RG (so no Clay proof).",
     "role": "Foundational RG file of the sub-thread: provides rg_map_linear, rg_fixed_point, rg_is_contraction, rg_linear_fixed_point that RGConvergence.v imports and builds on. Imports LinearAlgebra, FixedPoint (is_contraction, iterate, banach_fixed_point, contraction_unique_fixed), TransferMatrix, SU2Group, SU2TransferMatrix, StrongCoupling (mass_gap_2x2, su2_mass_gap).",
-    "qed": 19, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: LinearAlgebra CauchyReal SeriesConvergence MonotoneConvergence FixedPoint", "gauge: TransferMatrix SU2Group SU2TransferMatrix StrongCoupling"],
     "err": {
       "elements": "линейная карта f(beta)=(9+beta)/4; неподвижная точка beta*=3; множитель сжатия 1/4; конкретные итерации f(2)=11/4, f^2(2)=47/16.",
@@ -3823,7 +4284,7 @@
     "title": "Spatial Hamiltonian as an explicit Q tridiagonal symmetric matrix in the SU(2) character basis",
     "topic": "Defines H_spatial_entry d_sp j j' (diagonal = d_sp*Casimir, off-diagonal = d_sp*coupling, else 0 via j<->j+-1 selection), proves symmetry and tridiagonality, ground state H00=0, diagonal nonneg and increasing, explicit 3+1D values, and strong-coupling suppression factors s_0=1, s_1<1.",
     "role": "Construction utility in the gauge spatial-direction sub-thread: imports SU2Characters and ClebschGordan (sources of spatial_diagonal, spatial_offdiag, spatial_diag_0/1, diag_increasing_0_1, spatial_*_nonneg, inject_Z_nat_pos). Provides the H_spatial_entry matrix consumed by spatial transfer/Hamiltonian analyses. Leaf file (CHECK/Print Assumptions at end).",
-    "qed": 25, "admitted": 0, "axioms": 0,
+    "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal SeriesConvergence", "gauge: SU2Characters ClebschGordan"],
     "err": {
       "elements": "записи матрицы H_spatial_entry d_sp j j' in Q; пространственная размерность d_sp (3 в 3+1D); представления j (диагональ Казимира, недиагональ связи).",

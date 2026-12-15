@@ -9,7 +9,9 @@
 
         (1) ELEMENT side  — on ANY machine, BOUNDED halting is decidable (terminating, P4);
         (2) ROLE-LIMIT    — ONE diagonal, FOUR faces (number / program / set / complexity);
-        (3) ROOT          — Lawvere's fixed-point theorem, of which all four faces are instances.
+        (3) ROOT          — Lawvere's fixed-point theorem.  Cantor is its instance; the program and
+                            complexity faces carry their self-negating witness as a hypothesis.
+                            With no hypothesis: cs/ComputationBoundary.computation_boundary.
 
       Nothing new is assumed: this is pure consolidation of cs/HaltingRoleLimit,
       BoundaryDecidability, KolmogorovRoleLimit, LawvereFixedPoint — 0 axioms.
@@ -90,10 +92,8 @@ Proof. unfold cm_halts. exists 4%nat. vm_compute. reflexivity. Qed.
 (** ★ One theorem gathering the whole picture: the Element side is decidable on every
     machine; the role-limit side is one diagonal in four faces; the root is Lawvere. *)
 Theorem computation_is_finitization_boundary :
-  (* (1) ELEMENT: bounded halting decidable on any machine (terminating, P4);
-        Prop-level here, with the computational {_}+{_} version in cm_bounded_decidable *)
-  (forall (M : CompModel) (n : nat) (c : cm_config M),
-     cm_halts_in M n c \/ ~ cm_halts_in M n c)
+  (* (1) ELEMENT: bounded halting is drawn by a terminating test on any machine (P4) *)
+  (forall (M : CompModel) (n : nat), ElementDrawn (fun c : cm_config M => cm_halts_in M n c))
   /\
   (* (2) ROLE-LIMIT: one diagonal, four faces (number / program / set / complexity) *)
   ((forall b : bool, b <> negb b)
@@ -106,12 +106,13 @@ Theorem computation_is_finitization_boundary :
          (forall dec : Obj -> bool, exists d, Complex d <-> dec d = false) ->
          RoleLimitDrawn Complex))
   /\
-  (* (3) ROOT: Lawvere's fixed-point theorem (every face is its instance) *)
+  (* (3) ROOT: Lawvere's fixed-point theorem *)
   (forall (A B : Type) (phi : A -> (A -> B)),
      point_surjective phi -> forall f : B -> B, exists b, f b = b).
 Proof.
   split; [| split].
-  - intros M n c. destruct (cm_bounded_decidable M n c) as [H | H]; [left | right]; exact H.
+  - intros M n. exists (fun c => if cm_bounded_decidable M n c then true else false).
+    intro c. destruct (cm_bounded_decidable M n c) as [H | H]; split; intro K; congruence || assumption || contradiction.
   - exact one_boundary_four_faces.
   - exact lawvere_fixed_point.
 Qed.

@@ -54,7 +54,7 @@
     "title": "Cantor-Bendixson derivative as an iterable rule; perfect vs scattered over Q",
     "topic": "Isolated/accumulation points, the CB derivative CB_deriv, its finite and omega iterations, perfect and scattered predicates, the empty set perfect, a concrete finite scattered set (its derivative empties), and an ordinal CB step.",
     "role": "Descriptive set theory over Q-point-sets. Self-contained (QArith/Qabs).",
-    "qed": 23, "admitted": 0, "axioms": 0,
+    "qed": 35, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs"],
     "err": {
       "elements": "точечные множества PointSet=Q→Prop; изолированные/предельные точки.",
@@ -137,7 +137,7 @@
     "title": "Cardinality without choice: Schroeder-Bernstein yes, surjection->injection (=AC) refused",
     "topic": "injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.",
     "role": "Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib"],
     "err": {
       "elements": "типы A,B; инъекции/сюръекции/биекции между ними.",
@@ -254,7 +254,7 @@
     "title": "Higman's lemma: concrete wqo cases (unit, bool) + Dickson",
     "topic": "Well-quasi-order definition, the list embedding order list_le, Dickson's lemma for pairs of nat-sequences, wqo on nat/unit/bool, and Higman's lemma for lists over unit (by length).",
     "role": "wqo theory at the concrete/finite side. Re-declares classic. Self-contained.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List PeanoNat"],
     "err": {
       "elements": "wqo-структуры на nat/unit/bool; список-вложение list_le.",

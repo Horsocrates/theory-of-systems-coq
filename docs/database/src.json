@@ -445,7 +445,7 @@
     "title": "Uncountability of [0,1] cap Q via adaptive ternary trisection (axiom-free, no AoI)",
     "topic": "The flagship uncountability file (167 Qed): bisection and trisection interval processes over Q, the Archimedean/pow2/pow3 machinery, a smart trisection that adaptively avoids each enumerated real E_n keeping a 2*delta < w/3 gap, the diagonal interval process Cauchy and in [0,1], and unit_interval_uncountable_trisect_v2.",
     "role": "Uncountability FLAGSHIP (vein E). Exports unit_interval_uncountable_trisect_v2 (used by PCH). Only the classic axiom. Invariant-heavy (~3600 lines).",
-    "qed": 167, "admitted": 0, "axioms": 0,
+    "qed": 166, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "ToS_Axioms (classic)"],
     "err": {
       "elements": "вложенные интервалы над Q; трисекции; перечисление E реалов-процессов.",
@@ -617,7 +617,7 @@
     "title": "Schroeder-Bernstein constructively: back-and-forth via rooted depth",
     "topic": "Partial inverses of two injections, the B-rooted depth classification of chains, the explicit bijection h built by the back-and-forth chain separation, and its injectivity/surjectivity.",
     "role": "Cardinality (Schroeder-Bernstein, constructive). Pairs with settheory/CardinalityWithoutChoice. Self-contained.",
-    "qed": 16, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib"],
     "err": {
       "elements": "две инъекции f,g; цепи и их корневая глубина.", "roles": "биекция h как роль, построенная back-and-forth; B-rooted глубина классифицирует цепи.",
@@ -701,7 +701,7 @@
     "title": "Real numbers as Cauchy processes: RealProcess := nat -> Q",
     "topic": "The Cauchy predicate and CauchySeq, equivalence (an equivalence relation), addition/negation/subtraction/constants preserving Cauchy and respecting equivalence, ordering, and rational approximation -- reals as processes, never importing Coq's Reals.",
     "role": "THE definition of reals in ToS (vein C). RealProcess := nat->Q. Bottleneck for 333+ files via ProcessCore. Self-contained (QArith only).",
-    "qed": 19, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "последовательности nat→Q; их Cauchy-свойство.", "roles": "реал = Cauchy-ПРОЦЕСС (не завершённый объект); эквивалентность = равенство реалов.",
@@ -786,7 +786,7 @@
     "title": "Differentiation over Q: rules, diff=>continuous, first-derivative test",
     "topic": "has_derivative and continuous_at, differentiation rules (const/id/scale/neg/sum/product/power), differentiability implies continuity, derivative uniqueness, the first-derivative test, and the gradient-step connection.",
     "role": "Calculus chain (differentiation). Self-contained.",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 25, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "функции Q→Q и производные has_derivative.", "roles": "производная как роль локальной линеаризации; first-derivative test.", "rules": "правила дифференцирования; diff ⟹ continuous; local_min ⟹ deriv=0.", "p4": "производная определена эпсилон-конструктивно над Q (Element); локальный минимум ⟹ нулевая производная (основа GradientDescent)."},
     "lemmas": [
@@ -806,7 +806,7 @@
     "title": "Mean value theorem over Q via a bounded walk (grid form)",
     "topic": "A walk over a grid with uniform-difference bounds, bounded-derivative-implies-bounded-increment, zero-derivative-near-constant, sign of derivative implies monotonicity, local Lipschitz, and a quadratic-midpoint MVT instance.",
     "role": "Calculus chain (MVT, grid/constructive form). Self-contained.",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 29, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "функции и производные; прогулка walk по сетке.", "roles": "MVT как роль связи среднего наклона и производной (приближённо над Q).", "rules": "bounded_deriv ⟹ bounded_increment; pos_deriv ⟹ increases.", "p4": "MVT в эпсилон-форме над Q: точное равенство (∃c, f'(c)=среднее) невозможно над Q — приближённые оценки наклона (Element), не точная точка c."},
     "lemmas": [
@@ -846,7 +846,7 @@
     "classical_counterpart": "Riemann sums, their linearity/monotonicity/telescoping, and a grid FTC are classical; NEW: nothing -- a constructive Q Riemann sum with telescope-collapse FTC and explicit error bounds.",
     "title": "Riemann integration over Q: sums, telescoping, grid FTC",
     "topic": "Riemann sums (constant/add/scale/nonneg/monotone/abs-bound), the telescope collapse, a grid FTC (ftc_grid), affine/constant integrals, and linearity/comparison.",
-    "role": "Calculus chain (Riemann integration). Self-contained.", "qed": 18, "admitted": 0, "axioms": 0,
+    "role": "Calculus chain (Riemann integration). Self-contained.", "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "Риман-суммы на сетке над Q.", "roles": "интеграл как предел Риман-сумм; телескоп связывает с FTC.", "rules": "линейность/монотонность сумм; telescope_collapse; ftc_grid.", "p4": "Риман-сумма конечна (Element-стадия); интеграл — предел процесса; FTC через телескоп с явной ошибкой."},
     "lemmas": [
@@ -882,7 +882,7 @@
     "classical_counterpart": "Integration by parts and the antiderivative-uniqueness corollary are classical; NEW: nothing -- a constructive Q IBP via the product rule with explicit error bounds.",
     "title": "Integration by parts over Q with error bounds",
     "topic": "Product telescoping/decomposition, the increment-product bound, IBP (ftc_product / integration_by_parts) with bounds, and antiderivative uniqueness.",
-    "role": "Calculus chain (IBP applications). Self-contained.", "qed": 19, "admitted": 0, "axioms": 0,
+    "role": "Calculus chain (IBP applications). Self-contained.", "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "произведения функций; их приращения.", "roles": "интегрирование по частям как роль (правило произведения для интегралов).", "rules": "ftc_product; integration_by_parts с оценками; antiderivative_unique.", "p4": "IBP над Q в эпсилон-форме (Element); первообразная единственна с точностью до константы."},
     "lemmas": [
@@ -1026,7 +1026,7 @@
     "classical_counterpart": "Heine-Borel (finite subcover) is classical and FAILS for [0,1] over Q; NEW is only the honest depth/Lebesgue-number form: a finite subcover extracted by depth given a Lebesgue number, with [0,1] cap Q genuinely non-compact acknowledged (previously 2 Admitted, now closed by the hypothesis).",
     "title": "Heine-Borel over Q by depth + Lebesgue number (honest non-compactness)",
     "topic": "Open covers and uniform covers over Q, a halving HBState, ball-covers-small-interval, coverability concatenation, and Heine-Borel by depth / uniform given a Lebesgue number -- with the genuine Q-non-compactness acknowledged.",
-    "role": "Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.", "qed": 25, "admitted": 0, "axioms": 0,
+    "role": "Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.", "qed": 28, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "открытые покрытия над Q; HBState; число Лебега.", "roles": "компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега = честная гипотеза.", "rules": "hb_step делит; ball_covers_small_interval; Heine_Borel_by_depth.", "p4": "[0,1]∩Q genuinely НЕ компактно (role-limit); конечное подпокрытие — Element только при числе Лебега; ранее 2 Admitted, закрыты гипотезой (не подделкой)."},
     "lemmas": [
@@ -1046,7 +1046,7 @@
     "title": "EVT by argmax-by-INDEX: deterministic max selection dodging Qeq (vein B)",
     "topic": "A grid over [a,b], find_max_idx (argmax by nat index, not Q value), proven to maximize and within bound, the sup process Cauchy, x_between_grid_points (classic only here), and EVT_strong_process -- the grid maximizer as a process.",
     "role": "Vein B FLAGSHIP (argmax-by-index, 0-axiom core). Defines grid_point/argmax_idx. The Qeq-vs-Leibniz avoidance. classic only in x_between_grid_points.",
-    "qed": 26, "admitted": 0, "axioms": 0,
+    "qed": 28, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "CauchyReal"],
     "err": {
       "elements": "сетка grid_point над [a,b]; индексы (nat) максимума.", "roles": "argmax-по-ИНДЕКСУ как роль селекции (позиция, не значение); sup как процесс.",
@@ -1074,7 +1074,7 @@
     "classical_counterpart": "The extreme value theorem approximated on a grid is classical; NEW: nothing -- a value-based argmax version SUPERSEDED by EVT_idx (the Qeq-vs-Leibniz obstruction is why argmax-by-index was adopted).",
     "title": "EVT by grid argmax-by-VALUE (superseded by EVT_idx)",
     "topic": "Grid maximization by max-of-values (max_list/argmax_on_grid), the sup process, and EVT_complete -- the value-based approach later replaced by index-based argmax to avoid Qeq.",
-    "role": "EVT (value-based, deprecated path). Decision-log 2026-01-18: superseded by EVT_idx. Self-contained.", "qed": 35, "admitted": 0, "axioms": 0,
+    "role": "EVT (value-based, deprecated path). Decision-log 2026-01-18: superseded by EVT_idx. Self-contained.", "qed": 36, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "CauchyReal"],
     "err": {"elements": "сетка; максимум по ЗНАЧЕНИЮ (Q).", "roles": "argmax по значению как роль (исторический путь).", "rules": "max_list/argmax_on_grid; sup_process.", "p4": "EVT по значению; ЗАМЕНЁН argmax-by-index из-за Qeq-vs-Leibniz (== не рефлексивно для выбора)."},
     "lemmas": [
@@ -1094,7 +1094,7 @@
     "classical_counterpart": "The metric on constructive reals (distance well-defined on equivalence classes, nonneg/sym/triangle) is classical constructive analysis; NEW: nothing -- the rp_dist metric on RealPoint (Cauchy-real quotient) with the metric axioms.",
     "title": "The metric on real points: rp_dist (well-defined, triangle)",
     "topic": "Cauchy operations (abs/sub) preserving Cauchy, the rp_dist distance well-defined on equivalence classes, nonnegativity, symmetry, dist=0 iff equal, and the triangle inequality.",
-    "role": "Real-point (quotient) metric. Imports CauchyReal. Self-contained.", "qed": 18, "admitted": 0, "axioms": 0,
+    "role": "Real-point (quotient) metric. Imports CauchyReal. Self-contained.", "qed": 21, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "CauchyReal"],
     "err": {"elements": "реал-точки (классы Cauchy-эквивалентности); расстояние rp_dist.", "roles": "метрика на реал-точках как роль.", "rules": "rp_dist корректна на классах; nonneg/sym/triangle/eq_zero_iff.", "p4": "метрика определена на классах Cauchy-процессов (Element); расстояние = Cauchy-процесс модуля разности."},
     "lemmas": [
@@ -1129,7 +1129,7 @@
     "classical_counterpart": "Open balls and membership well-defined on the real-point quotient is classical; NEW: nothing -- rp_in_ball well-defined on classes with the centre in its own ball.",
     "title": "Topology of real points: open balls well-defined on classes",
     "topic": "The rp_in_ball predicate well-defined on equivalence classes and the centre lying in its own ball.",
-    "role": "Real-point topology (balls). Imports RealPointMetric. Self-contained.", "qed": 4, "admitted": 0, "axioms": 0,
+    "role": "Real-point topology (balls). Imports RealPointMetric. Self-contained.", "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith", "RealPointMetric"],
     "err": {"elements": "реал-точки; открытые шары rp_in_ball.", "roles": "топология реал-точек (шары) как роль.", "rules": "rp_in_ball корректен на классах; центр в своём шаре.", "p4": "топология на фактор-классах (Element); шар = Cauchy-условие на расстояние."},
     "lemmas": [
@@ -1164,7 +1164,7 @@
     "classical_counterpart": "Pi (dependent function) and Sigma (dependent pair) types with eta/surjective-pairing and level preservation are standard dependent type theory; NEW is only the ToS framing: PiSystem/SigmaElem as systems with extensionality and level-preservation, P-graded.",
     "title": "Dependent systems: Pi and Sigma as ToS systems",
     "topic": "PiSystem with extensionality and application typing, SigmaElem with eta and pair injectivity, non-dependent Pi as a map, level preservation for Pi/Sigma projections, and respect for equivalence.",
-    "role": "Type-theory/systems (dependent types). Defines PiSystem/SigmaElem. Imports Core_ERR.", "qed": 25, "admitted": 0, "axioms": 0,
+    "role": "Type-theory/systems (dependent types). Defines PiSystem/SigmaElem. Imports Core_ERR.", "qed": 26, "admitted": 0, "axioms": 0,
     "imports": ["ToS Core_ERR"],
     "err": {"elements": "Pi-системы (зависимые функции); Sigma-элементы (зависимые пары).", "roles": "Pi/Sigma как роли зависимых конструкций; уровень сохраняется.", "rules": "pi_extensionality; sigma_eta/surjective pairing; level preservation.", "p4": "зависимые системы конечно-структурны; проекции сохраняют уровень — типовая дисциплина."},
     "lemmas": [
@@ -1404,23 +1404,63 @@
     "tags": ["progress", "type-safety", "benign-stuck", "type-theory", "methods"]
   },
   {
-    "num": 1796, "path": "src/TypeSafety.v", "cluster": "src",
+    "num": 1796,
+    "path": "src/TypeSafety.v",
+    "cluster": "src",
     "classical_counterpart": "Type safety (well-typed terms don't get stuck; preservation + progress) is the standard syntactic-safety theorem; NEW is only the ToS capstone tos_lang_main_theorem and the tie safety => no paradox.",
     "title": "Type safety: tos_lang_main_theorem (well-typed never stuck) + no paradox",
     "topic": "The combined type safety (preservation + progress), P4 evaluation terminates, no stuck state, determinism/confluence, multi-step safety, the main theorem tos_lang_main_theorem, and safety_implies_no_paradox.",
-    "role": "Type-theory capstone. Combines SubjectReduction + Progress. Imports both. June 2026 wave-4 tail: P4_evaluation_terminates -> valuehood-decidability form, following the rewritten Reduction.eval_fuel_terminates.", "qed": 13, "admitted": 0, "axioms": 0,
-    "imports": ["ToS SubjectReduction, Progress"],
-    "err": {"elements": "типизированные вычисления.", "roles": "type-safety как роль (не застревает); безопасность ⟹ нет парадокса.", "rules": "preservation + progress ⟹ safety; eval terminates; safety_implies_no_paradox.", "p4": "type-safe вычисление ФИНИТНО завершается без аварийного застревания (P4); безопасность ⟹ нет парадокса (стыковка с Soundness)."},
+    "role": "Type-theory capstone. Combines SubjectReduction + Progress. Imports both. June 2026 wave-4 tail: P4_evaluation_terminates -> valuehood-decidability form, following the rewritten Reduction.eval_fuel_terminates.",
+    "qed": 13,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "ToS SubjectReduction, Progress"
+    ],
+    "err": {
+      "elements": "типизированные вычисления.",
+      "roles": "type-safety как роль (не застревает); безопасность ⟹ нет парадокса.",
+      "rules": "preservation + progress ⟹ safety; eval terminates; safety_implies_no_paradox.",
+      "p4": "type-safe вычисление ФИНИТНО завершается без аварийного застревания (P4); безопасность ⟹ нет парадокса (стыковка с Soundness)."
+    },
     "lemmas": [
-      {"name": "type_safety/P4_evaluation_terminates/no_stuck_state/eval_deterministic/step_confluence", "kind": "Theorem/Lemma", "role": "★ type-safety (preservation+progress), финитность"},
-      {"name": "tos_lang_main_theorem/safety_implies_no_paradox/value_is_normal_form/type_safety_strong", "kind": "Theorem", "role": "★ главная теорема языка; безопасность ⟹ нет парадокса"}
+      {
+        "name": "type_safety/P4_evaluation_terminates/no_stuck_state/eval_deterministic/step_confluence",
+        "kind": "Theorem/Lemma",
+        "role": "★ type-safety (preservation+progress), финитность"
+      },
+      {
+        "name": "tos_lang_main_theorem/safety_implies_no_paradox/value_is_normal_form/type_safety_strong",
+        "kind": "Theorem",
+        "role": "★ главная теорема языка; безопасность ⟹ нет парадокса"
+      }
     ],
     "key_lemmas": [
-      {"name": "tos_lang_main_theorem", "analysis": "Главная теорема ToS-языка: well-typed + топливо ⟹ well-typed результат без застревания (preservation+progress скомбинированы), вычисление финитно завершается (P4). safety_implies_no_paradox связывает с парадокс-блокировкой (Soundness). Капстоун верифицированного ядра языка.", "tags": ["type-safety", "main-theorem", "no-paradox", "P4"]}
+      {
+        "name": "tos_lang_main_theorem",
+        "analysis": "Главная теорема ToS-языка: well-typed + топливо ⟹ well-typed результат без застревания (preservation+progress скомбинированы), вычисление финитно завершается (P4). safety_implies_no_paradox связывает с парадокс-блокировкой (Soundness). Капстоун верифицированного ядра языка.",
+        "tags": [
+          "type-safety",
+          "main-theorem",
+          "no-paradox",
+          "P4"
+        ]
+      }
     ],
-    "uniqueness": {"score": 3, "level": "methods", "claim": "Type-safety ToS-языка (tos_lang_main_theorem: well-typed никогда не застревает, финитно завершается) + стыковка safety ⟹ нет парадокса.", "caveat": "Type-safety (preservation+progress) — стандартная метатеория; вклад — ToS-капстоун + связь с парадокс-блокировкой. Слово 'Admitted' в комментарии (0 реальных)."},
-    "tags": ["type-safety", "main-theorem", "no-paradox", "type-theory", "methods"],
-    "notes": "PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0."
+    "uniqueness": {
+      "score": 3,
+      "level": "methods",
+      "claim": "Type-safety ToS-языка (tos_lang_main_theorem: well-typed никогда не застревает, финитно завершается) + стыковка safety ⟹ нет парадокса.",
+      "caveat": "Type-safety (preservation+progress) — стандартная метатеория; вклад — ToS-капстоун + связь с парадокс-блокировкой. Слово 'Admitted' в комментарии (0 реальных)."
+    },
+    "tags": [
+      "type-safety",
+      "main-theorem",
+      "no-paradox",
+      "type-theory",
+      "methods"
+    ],
+    "notes": "PowerShell flagged Adm=1 but it is a comment mention; actual Admitted = 0. 15.12.2026 (аудит тома, Часть XV, 336-а): комментарий к P4_evaluation_terminates указывает, где доказано завершение типизированной программы, — TypedTermination.well_typed_terminates."
   },
   {
     "num": 1795, "path": "src/TypeChecker.v", "cluster": "src",
@@ -3552,7 +3592,7 @@
     "title":  "ℚ∩[1,2] closed & bounded but NOT compact, as a proved theorem (√2-gap cover, no finite subcover)",
     "topic":  "Builds an explicit open cover Uₖ = {x : |x²−2| > 1/(k+1)} of [1,2]∩ℚ (each open, union total since √2∉ℚ + Archimedes) and proves NO finite subfamily covers it: any largest index N is dodged by a Pell convergent xₙ with |xₙ²−2| ≤ 1/(k+1) for all k≤N. Compactness over ℚ genuinely fails.",
     "role":  "Honest 'ℚ не компактно' (V.2 §2.5 / FORMALIZATION-BACKLOG F-20) turned from stated limitation into a fact. Imports Sqrt2Approx (sqrt2_uncovered witness) and analysis.Sqrt2Irrational (no_rational_sqrt2). Companion to HeineBorel_ERR.v (Lebesgue-number replacement) and CantorHeineQ.v.",
-    "qed":  5,
+    "qed":  15,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -3649,7 +3689,7 @@
     "title":  "Cauchy reals as an APARTNESS (Heyting) FIELD: invertible exactly when a gap from 0 is exhibited",
     "topic":  "Defines apart0 x = ∃q>0, eventually |xₙ|>q and proves: an apart real is eventually one-signed (apart0_sign), every apart real has a multiplicative inverse with x·y ~~ 1 (apart_has_inverse), and apartness is irreflexive at 0 (apart0_zero_absurd) — the witnessed replacement for '≠ 0'.",
     "role":  "Closes FORMALIZATION-BACKLOG F-25 (IV.3 §3.6.4 'деление частично'): upgrades the POSITIVE-only inverse of RealField.v to total invertibility on apart elements. Imports CauchyReal + RealField (cauchy_inv_pos, cauchy_mul_inv_r_pos, ring/ordered-field laws). Part of the calculus_chain.",
-    "qed":  6,
+    "qed":  8,
     "admitted":  0,
     "axioms":  0,
     "imports":  [
@@ -5625,5 +5665,82 @@
       "reverse-constructive"
     ],
     "notes": "Фактический счёт: 12 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv из 16 объявлений 14 Closed under the global context; опираются на аксиомы (2): unit_interval_uncountable_general_L3_L4, unit_interval_uncountable_general. Шапка указывает «no axioms of its own» (собственные Axiom не объявляются), однако две инстанциированные теоремы в конце файла опираются на импортированные из ToS_Axioms аксиомы L4_witness и classic. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+  },
+  {
+    "num": 2203,
+    "path": "src/TypedTermination.v",
+    "cluster": "src",
+    "classical_counterpart": "Normalization of simply typed calculi (Tait 1967) — classical.",
+    "title": "Every well-typed closed program of ToS-Lang ends",
+    "topic": "A logical-relation proof that every well-typed closed term reaches a value or a permitted blocked form; the step function finds every step; self-application has no type in any context, and the untyped omega steps into itself forever.",
+    "role": "Adds termination to the type-safety capstone (TypeSafety.v).",
+    "qed": 22,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Lia",
+      "ToS: Expressions, Reduction, Typing_Expr, SubjectReduction, Progress, TypeSafety"
+    ],
+    "err": {
+      "elements": "термы языка, их шаги",
+      "roles": "тип — роль терма: что с ним можно делать дальше",
+      "rules": "терм годен для типа-функции, если на всяком годном аргументе завершается",
+      "p4": "цепь шагов типизированной программы конечна сама, без внешнего бюджета"
+    },
+    "lemmas": [
+      {
+        "name": "RV/Ends/good",
+        "kind": "Fixpoint/Definition",
+        "role": "отношение «годен для типа» и «завершается»"
+      },
+      {
+        "name": "typed_ends",
+        "kind": "Theorem",
+        "role": "★ всякий типизированный терм завершается"
+      },
+      {
+        "name": "try_step_complete",
+        "kind": "Lemma",
+        "role": "функция шага находит всякий шаг"
+      },
+      {
+        "name": "well_typed_terminates",
+        "kind": "Theorem",
+        "role": "★ есть запас горючего, после которого результат не меняется"
+      },
+      {
+        "name": "self_apply_has_no_type",
+        "kind": "Lemma",
+        "role": "★ самоприменение не имеет типа ни в каком контексте: тип содержал бы сам себя"
+      },
+      {
+        "name": "omega_runs_forever/omega_has_no_type",
+        "kind": "Theorem/Corollary",
+        "role": "терм без типа шагает в самого себя"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "well_typed_terminates",
+        "analysis": "Посылка одна — тип замкнутого терма. Самоприменение, на котором стоит диагональ, типа не получает, поэтому теорема не противоречит неразрешимости остановки: язык с типами беднее языка с циклом.",
+        "tags": [
+          "termination",
+          "types"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Завершаемость стоит в самом типе: горючее делает конечным всякий бег, тип — саму программу.",
+      "caveat": "Метод логических отношений классический."
+    },
+    "tags": [
+      "types",
+      "termination",
+      "fuel",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
   }
 ]
