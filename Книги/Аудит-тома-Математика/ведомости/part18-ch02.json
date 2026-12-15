@@ -1,0 +1,227 @@
+{
+ "batch": "audit-part-18",
+ "chapter": "18 Процессная иерархия/02 Глубина = рунг всеведения.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 11,
+   "theorem": null,
+   "claim": "«завершённой бесконечности» — и эта мера растёт с *глубиной* вопроса: с числом",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 351-а…354-а): мера привязана к глубине вопроса."
+  },
+  {
+   "line": 14,
+   "theorem": null,
+   "claim": "*Каждой глубине вопроса отвечает **рунг всеведения** — столько завершённой",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 351-а…354-а): QuantifierDepthLadder.games_of_d_moves_are_determined_iff_rung."
+  },
+  {
+   "line": 74,
+   "theorem": null,
+   "claim": "И это не аналогия: вопрос этажа 1 и LPO — *одна формула*[^4]. Содержание проступает, когда",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П8. закрыто 15.12.2026 (слово автора 351-а…354-а): содержание несут равенства на этажах 0 и 1: equality_on_level1_with_a_witness_is_LPO, equality_on_level1_without_a_witness_is_WLPO."
+  },
+  {
+   "line": 91,
+   "theorem": null,
+   "claim": "нити — точку этажа 2 — и спросим о нём то же самое: *есть ли нить, на которой решение говорит",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 351-а…354-а): TowerOfFloors.the_question_about_a_reading_is_decided, equality_of_readings_is_decided."
+  },
+  {
+   "line": 116,
+   "theorem": null,
+   "claim": "каскад не слабее одиночного вопроса: $\\text{LPO}_\\omega\\to\\text{LPO}$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П7. закрыто 15.12.2026 (слово автора 351-а…354-а): сказано «не слабее»; строгость не доказывается."
+  },
+  {
+   "line": 128,
+   "theorem": null,
+   "claim": "Равносильность доказана для каждого $d$[^10]. Рунг глубины 0 дан без всякой посылки; рунг глубины 1",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 351-а…354-а): games_of_d_moves_are_determined_iff_rung; две первые ступени — depth_1_is_LPO, depth_2_is_LPO_omega."
+  },
+  {
+   "line": 202,
+   "theorem": "level0_decidable",
+   "file": "src/foundation/HierarchyDepthLadder.v",
+   "claim": "[^3]: `level0_decidable`: равенство на нулевом этаже разрешимо. 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HierarchyDepthLadder.v:43): Lemma level0_decidable : forall x y : Level 0, {x = y} + {x <> y}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 203,
+   "theorem": "the_level1_question_is_the_LPO_formula",
+   "file": "src/foundation/HierarchyDepthLadder.v",
+   "claim": "[^4]: `the_level1_question_is_the_LPO_formula`: «срабатывает или никогда» на этаже предикатов и LPO — одна формула; в",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HierarchyDepthLadder.v:82): Theorem the_level1_question_is_the_LPO_formula : decide_level1 = LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 203,
+   "theorem": "level1_decision_is_LPO",
+   "file": "src/foundation/HierarchyDepthLadder.v",
+   "claim": "срабатывает или никогда» на этаже предикатов и LPO — одна формула; в своде она стоит как `level1_decision_is_LPO`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HierarchyDepthLadder.v:51): Lemma level1_decision_is_LPO : decide_level1 <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 204,
+   "theorem": "role_limit_ladder",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "[^5]: Свод `role_limit_ladder`: $\\text{LPO}_\\omega\\to\\text{LPO}\\to\\text{WLPO}\\to\\text{LLPO}$ (и $\\text{LPO}\\to$ принцип Ма",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitLadder.v:211): Theorem role_limit_ladder : (LPO_omega -> LPO) /\\ (LPO -> WLPO) /\\ (WLPO -> LLPO) /\\ (LPO -> MP) /\\ (LEM -> LPO) /\\ (LEM -> LPO_omega). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 205,
+   "theorem": "lpo_omega_lpo",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "[^6]: `lpo_omega_lpo`: умение решить «конечно или бесконечно много срабатываний» влечёт умение решить «срабатывает ли",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitLadder.v:165): Lemma lpo_omega_lpo : LPO_omega -> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 206,
+   "theorem": "lem_decides_level1",
+   "file": "src/foundation/HierarchyDepthLadder.v",
+   "claim": "[^7]: `lem_decides_level1`: Закон Исключённого Третьего влечёт разрешимость вопроса этажа 1 (то есть LPO); `lem_lpo_o",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HierarchyDepthLadder.v:55): Lemma lem_decides_level1 : LEM -> decide_level1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 206,
+   "theorem": "lem_lpo_omega",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "_level1`: Закон Исключённого Третьего влечёт разрешимость вопроса этажа 1 (то есть LPO); `lem_lpo_omega` — то же для $\\text{LPO}_\\omega$, `excluded_middle_gives_every_rung` — для всякой глубины. 0 акс",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitLadder.v:191): Lemma lem_lpo_omega : LEM -> LPO_omega. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 206,
+   "theorem": "excluded_middle_gives_every_rung",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "ешимость вопроса этажа 1 (то есть LPO); `lem_lpo_omega` — то же для $\\text{LPO}_\\omega$, `excluded_middle_gives_every_rung` — для всякой глубины. 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:79): Theorem excluded_middle_gives_every_rung : LEM -> forall d, rung d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 207,
+   "theorem": "equality_on_level1_with_a_witness_is_LPO",
+   "file": "src/foundation/HierarchyDepthLadder.v",
+   "claim": "[^8]: `equality_on_level1_with_a_witness_is_LPO`, `equality_on_level1_without_a_witness_is_WLPO`. Файл `HierarchyDept",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HierarchyDepthLadder.v:87): Theorem equality_on_level1_with_a_witness_is_LPO : (forall f g : Level 1, (exists n, f n <> g n) \\/ (forall n, f n = g n)) <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 207,
+   "theorem": "equality_on_level1_without_a_witness_is_WLPO",
+   "file": "src/foundation/HierarchyDepthLadder.v",
+   "claim": "[^8]: `equality_on_level1_with_a_witness_is_LPO`, `equality_on_level1_without_a_witness_is_WLPO`. Файл `HierarchyDepthLadder`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HierarchyDepthLadder.v:101): Theorem equality_on_level1_without_a_witness_is_WLPO : (forall f g : Level 1, (forall n, f n = g n) \\/ ~ (forall n, f n = g n)) <-> WLPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 208,
+   "theorem": "the_question_about_a_reading_is_decided",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^9]: `the_question_about_a_reading_is_decided`, `equality_of_readings_is_decided`: для решений, читающих конечное на",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:210): Theorem the_question_about_a_reading_is_decided : forall F : Level 2, reads_a_beginning F -> (exists g, F g = true) \\/ (forall g, F g = false). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 208,
+   "theorem": "equality_of_readings_is_decided",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^9]: `the_question_about_a_reading_is_decided`, `equality_of_readings_is_decided`: для решений, читающих конечное начало нити. Файл `TowerOfFloors`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:223): Theorem equality_of_readings_is_decided : forall F G : Level 2, reads_a_beginning F -> reads_a_beginning G -> (forall g, F g = G g) \\/ exists g, F g <> G g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 209,
+   "theorem": "games_of_d_moves_are_determined_iff_rung",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^10]: `games_of_d_moves_are_determined_iff_rung`: для каждого $d$. Победа и поражение заданы словами «есть ход» и «на",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:243): Theorem games_of_d_moves_are_determined_iff_rung : forall d, (forall g, outcome d true g [] \\/ outcome d false g []) <-> rung d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 210,
+   "theorem": "depth_0_is_free",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^11]: `depth_0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; свод — `depth_is_the_l",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:53): Theorem depth_0_is_free : rung 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 210,
+   "theorem": "depth_1_is_LPO",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^11]: `depth_0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; свод — `depth_is_the_length_of_the_game`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:86): Theorem depth_1_is_LPO : rung 1 <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 210,
+   "theorem": "depth_2_is_LPO_omega",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^11]: `depth_0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; свод — `depth_is_the_length_of_the_game`. Файл `QuantifierD",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:175): Theorem depth_2_is_LPO_omega : rung 2 <-> LPO_omega. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 210,
+   "theorem": "rung_gives_the_lower_one",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^11]: `depth_0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; свод — `depth_is_the_length_of_the_game`. Файл `QuantifierDepthLadder`, 0 аксиом. Ч",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:66): Theorem rung_gives_the_lower_one : forall d, rung (S d) -> rung d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 210,
+   "theorem": "depth_is_the_length_of_the_game",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; свод — `depth_is_the_length_of_the_game`. Файл `QuantifierDepthLadder`, 0 аксиом. Что рунги различны, не доказано: для",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:304): Theorem depth_is_the_length_of_the_game : rung 0 /\\ (forall d, rung (S d) -> rung d) /\\ (rung 1 <-> LPO) /\\ (rung 2 <-> LPO_omega) /\\ (forall d, (forall g, outcome d true g [] \\/ outcome d false g []) <-> rung d) /\\ (forall b d g, outcome_below b d true g [] \\/ outcome_below b d false g []) /\\ (LEM  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 211,
+   "theorem": "bounded_games_are_determined_freely",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^12]: `bounded_games_are_determined_freely`: победитель вычислен (`winner_below`). Файл `QuantifierDepthLadder`, 0 ак",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:293): Theorem bounded_games_are_determined_freely : forall b d g, outcome_below b d true g [] \\/ outcome_below b d false g []. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

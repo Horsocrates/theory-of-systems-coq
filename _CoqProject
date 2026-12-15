@@ -2270,3 +2270,8 @@ src/information/CodeTreeLimit.v
 src/information/BitsUncertainty.v
 src/cs/DescriptionLength.v
 src/information/EntropyExactness.v
+src/foundation/TowerOfFloors.v
+src/foundation/QuantifierDepthLadder.v
+src/foundation/OpenGameStrategies.v
+src/settheory/WqoOverDecidable.v
+src/foundation/OneDoseOfOmniscience.v

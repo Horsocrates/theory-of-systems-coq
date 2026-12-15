@@ -9256,7 +9256,7 @@
                  "new-framing",
                  "not-a-wall"
              ],
-    "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 249-а): слова приведены к формулам на 18 строках. Что держат формулы: finite_depth_decidable — значение mover_wins g есть true или false (разбор булева значения; обратная индукция стоит в определении mover_wins; стратегии — FiniteGameDeterminacy.finite_game_strategically_determined). eventual_decided_is_LPO: gp — любая последовательность конечных деревьев, связи между gp K и gp (S K) определение не требует, доказательство берёт листья. determinacy_ascent_height_is_omega — omega = OLim nat_to_ord, записанное через determinacy_rank_index (то же равенство — ProcessHierarchyCore.tower_height_is_limit_process); игр формула не читает. determinacy_ranks_unbounded — над всяким натуральным есть большее. Добавлены пять определений (seen_by_mover, truncated_game, open_truncation, open_condition, fired_by) и восемь утверждений без аксиом: every_finite_stretch_of_stages_is_decided_without_a_premise (связка с RoleLimitLadder.finite_search: вопрос о первых N этапах решён без посылки; LPO входит на шаге от первых N этапов ко всем); the_eventual_dichotomy_in_terms_of_winning (связка со стратегиями Win и Lose); seen_by_mover_negb, seen_by_mover_twice, truncation_of_a_length_condition, fired_by_spec (вспомогательные); a_length_condition_gives_any_boolean_process (всякий булев процесс есть процесс значений усечений одной игры на двоичном дереве ходов); the_eventual_dichotomy_over_truncations_of_open_games_is_LPO (дихотомия уже по усечениям игр с открытым условием равносильна LPO: сужение класса цену не снижает). В хвосте подключён List стандартной библиотеки. В формулах файла два рунга: конечный отрезок и «когда-нибудь» (LPO); семейства рунгов, занумерованного ординалами, нет. Чтение: детерминированность — ординал-индексированный подъём, а не стена. Выигрышная стратегия одного из игроков в открытой игре (Гейл — Стюарт) и борелевская детерминированность — горизонт. Утверждений 14 (было 6), все — Closed under the global context; LEM и LPO — посылки-высказывания. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
+    "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 249-а): слова приведены к формулам на 18 строках. Что держат формулы: finite_depth_decidable — значение mover_wins g есть true или false (разбор булева значения; обратная индукция стоит в определении mover_wins; стратегии — FiniteGameDeterminacy.finite_game_strategically_determined). eventual_decided_is_LPO: gp — любая последовательность конечных деревьев, связи между gp K и gp (S K) определение не требует, доказательство берёт листья. determinacy_ascent_height_is_omega — omega = OLim nat_to_ord, записанное через determinacy_rank_index (то же равенство — ProcessHierarchyCore.tower_height_is_limit_process); игр формула не читает. determinacy_ranks_unbounded — над всяким натуральным есть большее. Добавлены пять определений (seen_by_mover, truncated_game, open_truncation, open_condition, fired_by) и восемь утверждений без аксиом: every_finite_stretch_of_stages_is_decided_without_a_premise (связка с RoleLimitLadder.finite_search: вопрос о первых N этапах решён без посылки; LPO входит на шаге от первых N этапов ко всем); the_eventual_dichotomy_in_terms_of_winning (связка со стратегиями Win и Lose); seen_by_mover_negb, seen_by_mover_twice, truncation_of_a_length_condition, fired_by_spec (вспомогательные); a_length_condition_gives_any_boolean_process (всякий булев процесс есть процесс значений усечений одной игры на двоичном дереве ходов); the_eventual_dichotomy_over_truncations_of_open_games_is_LPO (дихотомия уже по усечениям игр с открытым условием равносильна LPO: сужение класса цену не снижает). В хвосте подключён List стандартной библиотеки. В формулах файла два рунга: конечный отрезок и «когда-нибудь» (LPO); семейства рунгов, занумерованного ординалами, нет. Чтение: детерминированность — ординал-индексированный подъём, а не стена. Выигрышная стратегия одного из игроков в открытой игре (Гейл — Стюарт) и борелевская детерминированность — горизонт. Утверждений 14 (было 6), все — Closed under the global context; LEM и LPO — посылки-высказывания. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были. 15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): стратегии в открытых играх с двумя ходами на шаге и их цена — `OpenGameStrategies.v`; горизонт — бесконечный выбор на шаге и борелевские игры."
 },
 {
     "num":  1875,
@@ -10262,7 +10262,7 @@
                  "new-framing",
                  "determinacy-ascent"
              ],
-    "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 250-а): слова приведены к формулам на 10 строках. Что держат формулы: level0_decidable — равенство натуральных чисел разрешимо (Nat.eq_dec); decide_level1 — формула LPO, записанная через Level 1 (Level 1 раскрывается в nat -> bool), level1_decision_is_LPO верна по определению; lem_decides_level1 — то же, что RoleLimitLadder.lem_lpo; что без LEM этаж 1 не решается, формулы не утверждают (LPO здесь посылка, её отрицание не доказывается); LPO_omega -> LPO — факт лестницы (lpo_omega_lpo), вопроса об этаже 2 в формулах нет, строгость рунгов не доказывается. Добавлены три утверждения без аксиом: the_level1_question_is_the_LPO_formula (decide_level1 = LPO: равенство двух высказываний); equality_on_level1_with_a_witness_is_LPO (вопрос этажа 0 — равенство — на этаже 1 со свидетелем равносилен LPO); equality_on_level1_without_a_witness_is_WLPO (тот же вопрос без свидетеля равносилен WLPO). Вместе: один вопрос этажом выше стоит рунг. В хвосте подключён Bool стандартной библиотеки. Сами равносильности известны в конструктивной обратной математике; здесь они записаны на башне Level. Чтение: глубина этажа = рунг всеведения; градация видна лишь через P4. Утверждений 7 (было 4), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были."
+    "notes": "09.12.2026 (аудит foundation, шаг 47, слово автора «Все А - делай»: 250-а): слова приведены к формулам на 10 строках. Что держат формулы: level0_decidable — равенство натуральных чисел разрешимо (Nat.eq_dec); decide_level1 — формула LPO, записанная через Level 1 (Level 1 раскрывается в nat -> bool), level1_decision_is_LPO верна по определению; lem_decides_level1 — то же, что RoleLimitLadder.lem_lpo; что без LEM этаж 1 не решается, формулы не утверждают (LPO здесь посылка, её отрицание не доказывается); LPO_omega -> LPO — факт лестницы (lpo_omega_lpo), вопроса об этаже 2 в формулах нет, строгость рунгов не доказывается. Добавлены три утверждения без аксиом: the_level1_question_is_the_LPO_formula (decide_level1 = LPO: равенство двух высказываний); equality_on_level1_with_a_witness_is_LPO (вопрос этажа 0 — равенство — на этаже 1 со свидетелем равносилен LPO); equality_on_level1_without_a_witness_is_WLPO (тот же вопрос без свидетеля равносилен WLPO). Вместе: один вопрос этажом выше стоит рунг. В хвосте подключён Bool стандартной библиотеки. Сами равносильности известны в конструктивной обратной математике; здесь они записаны на башне Level. Чтение: глубина этажа = рунг всеведения; градация видна лишь через P4. Утверждений 7 (было 4), все — Closed under the global context. Поля topic, role, classical_counterpart и uniqueness карточки оставлены как были. 15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): рунг отвечает глубине вопроса, а не высоте этажа; рунг для всякой глубины — `QuantifierDepthLadder.v`."
 },
 {
     "num":  1885,
@@ -10573,7 +10573,8 @@
                  "P4",
                  "new-framing",
                  "no-AC"
-             ]
+             ],
+    "notes": "15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): диагональ говорит, что следующий этаж не накрыт; о ширине этажа и о подъёме за предел — `TowerOfFloors.v`."
 },
 {
     "num":  1888,
@@ -10662,7 +10663,7 @@
                  "no-AC",
                  "P4"
              ],
-    "notes": "Поправка 06.12.2026 (аудит foundation, шаг 5, слово автора 111-а): вслед за FormerWallsLedger.v теоремы walls_upgraded_by_direction и process_hierarchy_synthesis утверждают status WMinimalBadSequence = ReachedFreely (борелевская башня — PartiallyReached). Полная теорема Крускала доказана вне направления (settheory/KruskalTheorem.v, kruskal_full, classic) и здесь не используется. 3 Qed, все без допущений."
+    "notes": "Поправка 06.12.2026 (аудит foundation, шаг 5, слово автора 111-а): вслед за FormerWallsLedger.v теоремы walls_upgraded_by_direction и process_hierarchy_synthesis утверждают status WMinimalBadSequence = ReachedFreely (борелевская башня — PartiallyReached). Полная теорема Крускала доказана вне направления (settheory/KruskalTheorem.v, kruskal_full, classic) и здесь не используется. 3 Qed, все без допущений. 15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): пять вопросов с одной ценой LPO собраны в `OneDoseOfOmniscience.v`."
 },
 {
     "num":  1889,
@@ -11308,7 +11309,7 @@
                  "P4",
                  "horizon-ascent"
              ],
-    "notes":  "STATUS header says '5 Qed' but actual Qed. count is 4 (drift; the 6th declaration wqo_pairs_by_fst is an Example closed by Qed too — recount confirms 4 Qed total: no_bad_seq_nat, wqo_pullback_nat, wqo_pairs_by_fst, minimal_selection_is_process and the capstone share... actual grep = 4). Re-uses cs.CountableDependentChoiceFree (the vein-B no-DC tower) as a bridge. 0 own axioms."
+    "notes":  "STATUS header says '5 Qed' but actual Qed. count is 4 (drift; the 6th declaration wqo_pairs_by_fst is an Example closed by Qed too — recount confirms 4 Qed total: no_bad_seq_nat, wqo_pullback_nat, wqo_pairs_by_fst, minimal_selection_is_process and the capstone share... actual grep = 4). Re-uses cs.CountableDependentChoiceFree (the vein-B no-DC tower) as a bridge. 0 own axioms. 15.12.2026 (аудит тома, Часть XVIII, 352-а; только шапка): правило метода Нэша — Уильямса и цена вопроса на шаге — `WqoOverDecidable.v`."
 },
 {
     "num":  1913,
@@ -32292,5 +32293,376 @@
       "role-limit"
     ],
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XV, шаг 1, 334-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2228,
+    "path": "src/foundation/TowerOfFloors.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Cantor's diagonal at every type; continuity of functionals on Cantor space and LPO — constructive mathematics.",
+    "title": "The tower of floors past omega, and how wide its floors are",
+    "topic": "A floor of predicates over the floor below for every ordinal-process. No finite floor covers the limit floor, and the ascent goes on above it. Decisions about a thread that read a finite beginning are exactly the rows of one list numbered by the numbers; a rule that finds the place where a thread fires makes floor 2 not listed by floor 0.",
+    "role": "Core of Chapter 18.1: separates the strict ascent (free) from the width of a floor (a premise about decisions).",
+    "qed": 24,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, Lia, Bool, List, Cantor, Eqdep_dec",
+      "ToS: foundation.Ordinal foundation.ProcessHierarchyCore foundation.RoleLimitLadder"
+    ],
+    "err": {
+      "elements": "этажи для всякого ординала-процесса; нити; решения о нитях; конечные начала",
+      "roles": "следующий этаж — предикаты над нижним; предельный этаж — точка вместе с номером её этажа; диагональ — свидетель, что следующий этаж не накрыт",
+      "rules": "правило подъёма проходит через пределы; решение, читающее конечное начало, — строка списка",
+      "p4": "диагональ говорит «не накрыть», а не «шире»: ширина этажа зависит от того, чем оплачено решение о нити"
+    },
+    "lemmas": [
+      {
+        "name": "Floor",
+        "kind": "Fixpoint",
+        "role": "этаж над ординалом-процессом"
+      },
+      {
+        "name": "diagonal_on_every_floor",
+        "kind": "Theorem",
+        "role": "★ ни один этаж не накрывает предикатов над собой"
+      },
+      {
+        "name": "the_ascent_passes_omega",
+        "kind": "Theorem",
+        "role": "★ подъём проходит через ω и идёт дальше"
+      },
+      {
+        "name": "readings_are_numbered_by_floor_0",
+        "kind": "Theorem",
+        "role": "★ решения, читающие начало, — строки одного списка"
+      },
+      {
+        "name": "the_question_about_a_reading_is_decided",
+        "kind": "Theorem",
+        "role": "★ о таком решении вопрос «есть ли нить с ответом да» решается перебором"
+      },
+      {
+        "name": "floor_2_is_listed_by_floor_0",
+        "kind": "Theorem",
+        "role": "если всякое решение читает начало, этаж 2 не шире нулевого"
+      },
+      {
+        "name": "floor_3_is_a_thread",
+        "kind": "Theorem",
+        "role": "при той же посылке этаж 3 сводится к нитям"
+      },
+      {
+        "name": "floor_2_is_not_listed_by_floor_0",
+        "kind": "Theorem",
+        "role": "★ правило места срабатывания делает этаж 2 неперечислимым числами"
+      },
+      {
+        "name": "the_two_readings_exclude_each_other",
+        "kind": "Theorem",
+        "role": "★ обе посылки вместе невозможны"
+      },
+      {
+        "name": "ascent_is_free_and_width_has_a_price",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "readings_are_numbered_by_floor_0",
+        "analysis": "Решение задано длиной начала и списком начал с ответом «да»; то и другое кодируется числом.",
+        "tags": [
+          "Cantor space",
+          "numbering"
+        ]
+      },
+      {
+        "name": "the_two_readings_exclude_each_other",
+        "analysis": "Решение «нить срабатывает» при наличии правила определено на всех нитях, но ни одно конечное начало нити без срабатываний его не определяет.",
+        "tags": [
+          "LPO",
+          "continuity"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Строгость подъёма отделена от ширины этажа: первая свободна, вторая имеет цену.",
+      "caveat": "Обе посылки о решениях известны в конструктивной математике; совместимость первой с системой без аксиом здесь не доказывается."
+    },
+    "tags": [
+      "tower of types",
+      "ordinal process",
+      "diagonal",
+      "LPO",
+      "role-limit"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2229,
+    "path": "src/foundation/QuantifierDepthLadder.v",
+    "cluster": "foundation",
+    "classical_counterpart": "The hierarchy of the excluded middle by quantifier depth — Akama, Berardi, Hayashi, Kohlenbach (2004).",
+    "title": "A rung of omniscience for every depth, and the games whose length is that depth",
+    "topic": "For every d: every game of d moves over the numbers has a winner if and only if the rung of depth d holds. Depth 0 is free, depth 1 is LPO, depth 2 is LPO_omega, each rung gives the lower one, the excluded middle gives them all. With finitely many moves at each step the winner is computed for any length.",
+    "role": "Core of Chapter 18.2: the measure of omniscience grows with the depth of the question and not with the floor.",
+    "qed": 25,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, Lia, Bool, List, Cantor",
+      "ToS: foundation.RoleLimitLadder"
+    ],
+    "err": {
+      "elements": "позиция — список сделанных ходов; таблица исходов; число оставшихся ходов",
+      "roles": "глубина вопроса — длина игры; рунг — мера всеведения",
+      "rules": "ходящий выигрывает, если есть ход, после которого у соперника выигрыша нет; рунг даёт нижние",
+      "p4": "каждый вопрос конечен по глубине, последнего рунга нет; под Законом Исключённого Третьего все рунги выполнены"
+    },
+    "lemmas": [
+      {
+        "name": "wins/rung",
+        "kind": "Fixpoint/Definition",
+        "role": "выигрыш ходящего; рунг глубины d"
+      },
+      {
+        "name": "depth_0_is_free",
+        "kind": "Theorem",
+        "role": "рунг 0 без посылок"
+      },
+      {
+        "name": "depth_1_is_LPO",
+        "kind": "Theorem",
+        "role": "★ рунг 1 — LPO"
+      },
+      {
+        "name": "depth_2_is_LPO_omega",
+        "kind": "Theorem",
+        "role": "★ рунг 2 — LPO_ω"
+      },
+      {
+        "name": "rung_gives_the_lower_one",
+        "kind": "Theorem",
+        "role": "рунг даёт предыдущий"
+      },
+      {
+        "name": "excluded_middle_gives_every_rung",
+        "kind": "Theorem",
+        "role": "Закон Исключённого Третьего даёт каждый рунг"
+      },
+      {
+        "name": "games_of_d_moves_are_determined_iff_rung",
+        "kind": "Theorem",
+        "role": "★ победитель у всякой игры из d ходов — ровно рунг d"
+      },
+      {
+        "name": "bounded_games_are_determined_freely",
+        "kind": "Theorem",
+        "role": "★ при конечном выборе победитель вычислен"
+      },
+      {
+        "name": "depth_is_the_length_of_the_game",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "depth_2_is_LPO_omega",
+        "analysis": "Прямой путь от LPO_ω: последовательный просмотр кандидатов; число смен конечно тогда и только тогда, когда один кандидат устоял.",
+        "tags": [
+          "LPO_omega",
+          "search"
+        ]
+      },
+      {
+        "name": "games_of_d_moves_are_determined_iff_rung",
+        "analysis": "Победа и поражение заданы положительно, словами «есть ход» и «на всякий ход» (outcome).",
+        "tags": [
+          "determinacy",
+          "quantifier depth"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "LPO и LPO_ω стоят первыми ступенями одной лестницы, где глубина вопроса есть длина игры.",
+      "caveat": "Лестница известна в литературе; строгость рунгов не доказана, для неё нужна модель."
+    },
+    "tags": [
+      "omniscience",
+      "LPO",
+      "quantifier depth",
+      "games",
+      "role-limit"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2230,
+    "path": "src/foundation/OpenGameStrategies.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Gale-Stewart theorem (1953); its equivalence with LPO for finitely many moves at a step — Sato (2021).",
+    "title": "Open games without a last move: a strategy for one of the two players, and its price",
+    "topic": "Two moves at each step, player I aims to reach a decidable condition, player II keeps out of it. Backward induction computes the strategy of I when the win is forced within k moves; the strategy of II keeps the positions that are never forced and costs WLPO. Determinacy of all such games is equivalent to LPO, given the rule that writes yes/no answers into one sequence.",
+    "role": "Gives Chapter 18.3 the strategies themselves instead of the dichotomy of outcomes.",
+    "qed": 18,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, Lia, Bool, List, PArith",
+      "ToS: foundation.RoleLimitLadder foundation.FiniteGameDeterminacy",
+      "ToS: foundation.DeterminacyAscent combinatorics.InfinitePigeonholePrice"
+    ],
+    "err": {
+      "elements": "позиция; разрешимое условие на позициях; стратегия — правило от позиций к ходам",
+      "roles": "игрок I добивается условия, игрок II удерживает игру вне его; «вынуждает за k ходов» — мера позиции",
+      "rules": "обратная индукция вычисляет меру; вынужденная позиция удерживается, никогда не вынужденная — тоже",
+      "p4": "последнего хода нет, и «II не проигрывает никогда» — утверждение обо всех ступенях"
+    },
+    "lemmas": [
+      {
+        "name": "determined",
+        "kind": "Definition",
+        "role": "у одного из игроков есть выигрышная стратегия"
+      },
+      {
+        "name": "not_both_win",
+        "kind": "Theorem",
+        "role": "оба выиграть не могут"
+      },
+      {
+        "name": "a_forced_game_is_won_in_n_moves",
+        "kind": "Theorem",
+        "role": "★ стратегия I, число ходов известно"
+      },
+      {
+        "name": "a_never_forced_game_is_held",
+        "kind": "Theorem",
+        "role": "★ стратегия II"
+      },
+      {
+        "name": "the_second_player_holds_under_WLPO",
+        "kind": "Theorem",
+        "role": "★ цена стратегии II — WLPO"
+      },
+      {
+        "name": "determinacy_of_open_games_gives_LPO",
+        "kind": "Theorem",
+        "role": "★ детерминированность даёт LPO без посылок"
+      },
+      {
+        "name": "determinacy_of_open_games_is_LPO",
+        "kind": "Theorem",
+        "role": "★ равносильность при правиле записи ответов"
+      },
+      {
+        "name": "every_finite_horizon_is_free",
+        "kind": "Theorem",
+        "role": "★ конечный горизонт свободен"
+      },
+      {
+        "name": "open_games_capstone",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "determinacy_of_open_games_is_LPO",
+        "analysis": "Посылка YesNoChoice нужна только в одну сторону: стратегия есть функция, а LPO отвечает на каждый вопрос отдельно.",
+        "tags": [
+          "Gale-Stewart",
+          "LPO"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Обе стратегии построены, и цена каждой названа отдельно: у первой — счёт, у второй — WLPO.",
+      "caveat": "Теорема и равносильность известны; бесконечный выбор на шаге и борелевские игры остаются горизонтом."
+    },
+    "tags": [
+      "open games",
+      "Gale-Stewart",
+      "determinacy",
+      "LPO",
+      "WLPO"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2232,
+    "path": "src/foundation/OneDoseOfOmniscience.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Constructive reverse mathematics around LPO.",
+    "title": "One price met in five places, and one index for depth and for length",
+    "topic": "The question of floor 1, a game of one move, the determinacy of open games, the good pair over a decidable quasi-order and the infinite pigeonhole principle are each equivalent to LPO (two of them with the rule that writes answers into one sequence). The finite part of each is free. No finite floor covers all finite floors taken together.",
+    "role": "Synthesis of Chapter 18.5.",
+    "qed": 4,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, Lia, Bool, List",
+      "ToS: foundation.Ordinal foundation.ProcessHierarchyCore foundation.HierarchyDepthLadder",
+      "ToS: foundation.RoleLimitLadder foundation.DeterminacyAscent",
+      "ToS: foundation.TowerOfFloors foundation.QuantifierDepthLadder foundation.OpenGameStrategies",
+      "ToS: combinatorics.InfinitePigeonholePrice settheory.WqoOverDecidable"
+    ],
+    "err": {
+      "elements": "нить; игра из одного хода; открытая игра; последовательность над разрешимым порядком; раскраска",
+      "roles": "каждый вопрос — «случится на какой-то ступени или ни на какой»; LPO — их общая цена",
+      "rules": "равносильности доказаны в своих файлах и собраны здесь",
+      "p4": "конечная часть каждого вопроса свободна; доза взимается за шаг от «к ступени n» к «когда-нибудь или никогда»"
+    },
+    "lemmas": [
+      {
+        "name": "five_questions_one_price",
+        "kind": "Theorem",
+        "role": "★ пять вопросов, одна цена"
+      },
+      {
+        "name": "the_finite_part_is_free",
+        "kind": "Theorem",
+        "role": "★ конечная часть свободна"
+      },
+      {
+        "name": "one_index_for_depth_and_length",
+        "kind": "Theorem",
+        "role": "глубина и длина — один индекс"
+      },
+      {
+        "name": "the_hierarchy_is_not_one_of_its_floors",
+        "kind": "Theorem",
+        "role": "★ иерархия не есть один из своих этажей"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "five_questions_one_price",
+        "analysis": "Вопросы из разных областей собраны в одном утверждении с одной посылкой YesNoChoice.",
+        "tags": [
+          "LPO",
+          "synthesis"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Одна доза всеведения в пяти местах корпуса — одним утверждением.",
+      "caveat": "Каждая равносильность доказана в своём файле; строгость относительно соседних рунгов не доказана."
+    },
+    "tags": [
+      "LPO",
+      "synthesis",
+      "role-limit",
+      "price"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context."
   }
 ]

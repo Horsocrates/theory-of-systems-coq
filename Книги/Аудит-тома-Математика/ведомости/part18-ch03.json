@@ -1,0 +1,173 @@
+{
+ "batch": "audit-part-18",
+ "chapter": "18 Процессная иерархия/03 Детерминированность вверх по иерархии.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 29,
+   "theorem": null,
+   "claim": "детерминирована — у одного из игроков есть выигрышная *стратегия* — ровно ценой LPO; и под",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П10. закрыто 15.12.2026 (слово автора 351-а…354-а): OpenGameStrategies.determinacy_of_open_games_is_LPO."
+  },
+  {
+   "line": 32,
+   "theorem": null,
+   "claim": "*Не доказано здесь (горизонт)*: открытые игры с *бесконечным выбором* на каждом шаге и тем более",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П10. закрыто 15.12.2026 (слово автора 351-а…354-а): горизонт назван точно."
+  },
+  {
+   "line": 80,
+   "theorem": null,
+   "claim": "И равенство здесь полное: детерминированность *всех* таких игр равносильна LPO[^3]. Из",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П10. закрыто 15.12.2026 (слово автора 351-а…354-а): то же; посылка YesNoChoice названа."
+  },
+  {
+   "line": 98,
+   "theorem": null,
+   "claim": "Соберём картину. Подъём детерминированности идёт двумя путями. При *бесконечном* выборе на шаге",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П11. закрыто 15.12.2026 (слово автора 351-а…354-а): QuantifierDepthLadder: длина игры и рунг; при конечном выборе — bounded_games_are_determined_freely."
+  },
+  {
+   "line": 107,
+   "theorem": null,
+   "claim": "подъём*, на котором мы точно знаем, докуда поднялись, а выше — открытый путь, а не запертая дверь.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П11. закрыто 15.12.2026 (слово автора 351-а…354-а): ступень названа по длине игры."
+  },
+  {
+   "line": 149,
+   "theorem": "finite_game_strategically_determined",
+   "file": "src/foundation/FiniteGameDeterminacy.v",
+   "claim": "[^2]: `finite_game_strategically_determined`: на конечном дереве выигрыш есть ровно у одной стороны, и обратная индук",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteGameDeterminacy.v:138): Theorem finite_game_strategically_determined : forall g, (Win g \\/ Lose g) /\\ ~ (Win g /\\ Lose g) /\\ (mover_wins g = true <-> Win g) /\\ (mover_wins g = false <-> Lose g). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 149,
+   "theorem": null,
+   "claim": "[^2]: `finite_game_strategically_determined`: на конечном дереве выигрыш есть ровно у одной стороны, и обратная индукция `mover_wins` называет её. 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П9. закрыто 15.12.2026 (слово автора 351-а…354-а): сноска указывает на утверждение о верности счёта."
+  },
+  {
+   "line": 150,
+   "theorem": "determinacy_of_open_games_is_LPO",
+   "file": "src/foundation/OpenGameStrategies.v",
+   "claim": "[^3]: `determinacy_of_open_games_is_LPO` (посылка `YesNoChoice` — правило, записывающее ответы «да — нет» в одну посл",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OpenGameStrategies.v:252): Theorem determinacy_of_open_games_is_LPO : YesNoChoice -> ((forall W, open_condition W -> determined W) <-> LPO). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "determinacy_of_open_games_gives_LPO",
+   "file": "src/foundation/OpenGameStrategies.v",
+   "claim": "ылка `YesNoChoice` — правило, записывающее ответы «да — нет» в одну последовательность); `determinacy_of_open_games_gives_LPO` — без посылки. Та же цена у самой дихотомии исхода по усечениям открытых",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OpenGameStrategies.v:235): Theorem determinacy_of_open_games_gives_LPO : (forall W, open_condition W -> determined W) -> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "the_eventual_dichotomy_over_truncations_of_open_games_is_LPO",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "gives_LPO` — без посылки. Та же цена у самой дихотомии исхода по усечениям открытых игр: `the_eventual_dichotomy_over_truncations_of_open_games_is_LPO`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:240): Theorem the_eventual_dichotomy_over_truncations_of_open_games_is_LPO : (forall W : list bool -> bool, open_condition W -> eventual_decided (open_truncation W)) <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 151,
+   "theorem": "eventual_decided_classical",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "[^4]: `eventual_decided_classical`: Закон Исключённого Третьего влечёт разрешимость дихотомии исхода (через $\\text{LE",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:84): Theorem eventual_decided_classical : LEM -> forall gp, eventual_decided gp. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 152,
+   "theorem": "games_of_d_moves_are_determined_iff_rung",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^5]: `games_of_d_moves_are_determined_iff_rung`, `rung_gives_the_lower_one`. Файл `QuantifierDepthLadder`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:243): Theorem games_of_d_moves_are_determined_iff_rung : forall d, (forall g, outcome d true g [] \\/ outcome d false g []) <-> rung d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 152,
+   "theorem": "rung_gives_the_lower_one",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^5]: `games_of_d_moves_are_determined_iff_rung`, `rung_gives_the_lower_one`. Файл `QuantifierDepthLadder`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:66): Theorem rung_gives_the_lower_one : forall d, rung (S d) -> rung d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "bounded_games_are_determined_freely",
+   "file": "src/foundation/QuantifierDepthLadder.v",
+   "claim": "[^6]: `bounded_games_are_determined_freely` (`QuantifierDepthLadder`); `open_games_capstone` (`OpenGameStrategies`);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuantifierDepthLadder.v:293): Theorem bounded_games_are_determined_freely : forall b d g, outcome_below b d true g [] \\/ outcome_below b d false g []. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "open_games_capstone",
+   "file": "src/foundation/OpenGameStrategies.v",
+   "claim": "[^6]: `bounded_games_are_determined_freely` (`QuantifierDepthLadder`); `open_games_capstone` (`OpenGameStrategies`); свод ядра главы — `determinacy_is_ordinal_process_ascent` (`Deter",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OpenGameStrategies.v:269): Theorem open_games_capstone : (forall W n, (exists s, forall t, exists k, k <= n /\\ W (play s t k) = true) \\/ (exists t, forall s k, k <= n -> W (play s t k) = false)) /\\ (forall W s t, first_wins W s -> second_wins W t -> False) /\\ ((forall W, open_condition W -> determined W) -> LPO) /\\ (YesNoChoi По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 153,
+   "theorem": "determinacy_is_ordinal_process_ascent",
+   "file": "src/foundation/DeterminacyAscent.v",
+   "claim": "QuantifierDepthLadder`); `open_games_capstone` (`OpenGameStrategies`); свод ядра главы — `determinacy_is_ordinal_process_ascent` (`DeterminacyAscent`). 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DeterminacyAscent.v:111): Theorem determinacy_is_ordinal_process_ascent : (forall g : GameTree, mover_wins g = true \\/ mover_wins g = false) (* конечный рунг: решён, без оракула *) /\\ ((forall gp, eventual_decided gp) <-> LPO) (* открытый Σ⁰₁-рунг = LPO *) /\\ (LEM -> forall gp, eventual_decided gp) (* классически схлопываетс По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 154,
+   "theorem": "every_finite_horizon_is_free",
+   "file": "src/foundation/OpenGameStrategies.v",
+   "claim": "[^7]: `every_finite_horizon_is_free`: либо у игрока I есть стратегия, приводящая к выигрышу за $K$ ходов, либо у игро",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OpenGameStrategies.v:260): Theorem every_finite_horizon_is_free : forall W n, (exists s, forall t, exists k, k <= n /\\ W (play s t k) = true) \\/ (exists t, forall s k, k <= n -> W (play s t k) = false). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "a_forced_game_is_won_in_n_moves",
+   "file": "src/foundation/OpenGameStrategies.v",
+   "claim": "[^8]: `a_forced_game_is_won_in_n_moves`; `the_second_player_holds_under_WLPO` (посылки `YesNoChoice` и WLPO). Файл `O",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OpenGameStrategies.v:104): Theorem a_forced_game_is_won_in_n_moves : forall n, force W n [] = true -> forall t, exists k, k <= n /\\ W (play (strategy_I n) t k) = true. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 155,
+   "theorem": "the_second_player_holds_under_WLPO",
+   "file": "src/foundation/OpenGameStrategies.v",
+   "claim": "[^8]: `a_forced_game_is_won_in_n_moves`; `the_second_player_holds_under_WLPO` (посылки `YesNoChoice` и WLPO). Файл `OpenGameStrategies`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OpenGameStrategies.v:218): Theorem the_second_player_holds_under_WLPO : YesNoChoice -> WLPO -> forall W, (forall k, force W k [] = false) -> exists t, second_wins W t. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

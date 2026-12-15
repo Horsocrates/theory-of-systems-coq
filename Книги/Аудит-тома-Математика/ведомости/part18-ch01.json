@@ -1,0 +1,264 @@
+{
+ "batch": "audit-part-18",
+ "chapter": "18 Процессная иерархия/01 Восходящая башня роль-типов.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 8,
+   "theorem": null,
+   "claim": "её сторону — *Элемент*: процесс, равный конечному данному, — конечно-актуальный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 351-а…354-а): слово автора 343-а: Элемент — процесс, равный конечному данному."
+  },
+  {
+   "line": 11,
+   "theorem": null,
+   "claim": "готовом объекте имеет цену — от LPO (Глава 2) до Закона Исключённого Третьего[^1]. В Части X эта",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П1. закрыто 15.12.2026 (слово автора 351-а…354-а): цена названа по Главе 2."
+  },
+  {
+   "line": 53,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "изонтом-подъёмом*, а не достроенным объектом; полная теорема Крускала доказана ценой L3 (`kruskal_full`, файл `settheory/KruskalTheorem.v`): наименьшая плохая история в её доказательстве держится прав",
+   "page_price": "L3 (classic)",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P."
+  },
+  {
+   "line": 82,
+   "theorem": null,
+   "claim": "Башня *процессна*: этаж задан правилом, а его точка (предикат) отвечает «да/нет» по",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П2. закрыто 15.12.2026 (слово автора 351-а…354-а): сказано, чем служит запрос к точке этажа 2; слово о вложении этажей снято."
+  },
+  {
+   "line": 89,
+   "theorem": null,
+   "claim": "Башня не просто тянется вверх — подъём *строг*: ни одно правило с данного этажа не",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П3. закрыто 15.12.2026 (слово автора 351-а…354-а): формулировка совпадает с cantor_level."
+  },
+  {
+   "line": 98,
+   "theorem": null,
+   "claim": "$f$ не накрывает этажа $n+1$[^5].",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П3. закрыто 15.12.2026 (слово автора 351-а…354-а): то же."
+  },
+  {
+   "line": 110,
+   "theorem": null,
+   "claim": "конечное начало. Решения, читающие конечное начало, перечисляются: *все они — строки одного",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П3. закрыто 15.12.2026 (слово автора 351-а…354-а): TowerOfFloors.readings_are_numbered_by_floor_0, floor_2_is_listed_by_floor_0."
+  },
+  {
+   "line": 116,
+   "theorem": null,
+   "claim": "показывает, что она не срабатывает никогда. Тогда ни один список, занумерованный числами,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П3. закрыто 15.12.2026 (слово автора 351-а…354-а): floor_2_is_not_listed_by_floor_0, the_two_readings_exclude_each_other."
+  },
+  {
+   "line": 126,
+   "theorem": null,
+   "claim": "этажа*: над любым этажом $n$ есть этаж, который с него не накрывается[^6].",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П3. закрыто 15.12.2026 (слово автора 351-а…354-а): то же, no_maximal_level."
+  },
+  {
+   "line": 134,
+   "theorem": null,
+   "claim": "*Башня роль-типов порождающа так же, как $\\overline{ℚ}$ и",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 351-а…354-а): слово «в точности» снято."
+  },
+  {
+   "line": 140,
+   "theorem": null,
+   "claim": "предел этого ряда — $\\omega$, который в нашем основании и задан как *предел процесса*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П4. закрыто 15.12.2026 (слово автора 351-а…354-а): сказано: равенство по определению."
+  },
+  {
+   "line": 144,
+   "theorem": null,
+   "claim": "На $\\omega$ подъём не кончается. Возьмём все конечные этажи вместе: точка *предельного* этажа",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П4. закрыто 15.12.2026 (слово автора 351-а…354-а): TowerOfFloors.the_ascent_passes_omega, diagonal_on_every_floor."
+  },
+  {
+   "line": 179,
+   "theorem": null,
+   "claim": "каждая из которых есть процесс — предикат, отвечающий «да/нет» по запросу.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П2. закрыто 15.12.2026 (слово автора 351-а…354-а): то же."
+  },
+  {
+   "line": 211,
+   "theorem": null,
+   "claim": "[^2]: Реестр «бывших стен» тома сводит вердикт: из классических «высоких» построений единственный подлинно запрещённый P4-объект есть сама завершённая актуальная бесконечность; остальное либо достигнуто как операция-роль, либо строится как процесс. Это свойство таблицы реестра; таблица машинно прове",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 351-а…354-а): назван предмет проверки: свойство таблицы."
+  },
+  {
+   "line": 212,
+   "theorem": null,
+   "claim": "[^3]: Ядро главы — файлы `ProcessHierarchyCore` и `TowerOfFloors`; все их утверждения проверены полностью, с пустым списком используемых аксиом (`Print Assumptions` — «закрыто под глобальным контекстом»). Конструкция и диагональ обходятся без L3.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 351-а…354-а): сказано, что список аксиом пуст."
+  },
+  {
+   "line": 214,
+   "theorem": "cantor_level",
+   "file": "src/foundation/ProcessHierarchyCore.v",
+   "claim": "[^5]: Утверждение «нет сюръекции с этажа $n$ на этаж $n+1$» — теорема `cantor_level`, машинно проверена, 0 аксиом. Это обобщение диагонали несчётности (`cantor_bool_seq`) с одного я",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessHierarchyCore.v:62): Theorem cantor_level : forall (n : nat) (f : Level n -> Level (S n)), exists g : Level (S n), forall x : Level n, g <> f x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 214,
+   "theorem": "cantor_bool_seq",
+   "file": "src/foundation/PowersetRoleType.v",
+   "claim": "еорема `cantor_level`, машинно проверена, 0 аксиом. Это обобщение диагонали несчётности (`cantor_bool_seq`) с одного яруса на *каждый*.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (PowersetRoleType.v:45): Theorem cantor_bool_seq : forall f : nat -> (nat -> bool), exists g : nat -> bool, forall n, g <> f n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 215,
+   "theorem": "no_maximal_level",
+   "file": "src/foundation/NestedDimensionsOpenTower.v",
+   "claim": "[^6]: Теорема `no_maximal_level`, машинно проверена, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NestedDimensionsOpenTower.v:120): Lemma no_maximal_level : ~ exists Lmax, forall l, l << Lmax \\/ l = Lmax. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 216,
+   "theorem": "tower_height_is_limit_process",
+   "file": "src/foundation/ProcessHierarchyCore.v",
+   "claim": "[^7]: `tower_height_is_limit_process`: $\\omega$ есть предел процесса номеров этажей — равенство по определению; ордин",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessHierarchyCore.v:89): Theorem tower_height_is_limit_process : omega = OLim level_index. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 217,
+   "theorem": "tower_height_unbounded",
+   "file": "src/foundation/ProcessHierarchyCore.v",
+   "claim": "[^8]: `tower_height_unbounded`: номер этажа превосходит любую наперёд заданную границу. 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessHierarchyCore.v:100): Theorem tower_height_unbounded : forall B : nat, exists n : nat, (tower_height_flow n > B)%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 218,
+   "theorem": "readings_are_numbered_by_floor_0",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^9]: `readings_are_numbered_by_floor_0`: решение читает конечное начало нити тогда и только тогда, когда оно — строк",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:196): Theorem readings_are_numbered_by_floor_0 : forall F : Level 2, reads_a_beginning F <-> exists n, forall g, table n g = F g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 218,
+   "theorem": "floor_2_is_listed_by_floor_0",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "ние читает конечное начало нити тогда и только тогда, когда оно — строка списка `table`; `floor_2_is_listed_by_floor_0`, `floor_3_is_a_thread` — о случае, когда таково всякое решение (посылка `Decisio",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:262): Theorem floor_2_is_listed_by_floor_0 : DecisionsReadBeginnings -> forall F : Level 2, exists n, forall g, table n g = F g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 218,
+   "theorem": "floor_3_is_a_thread",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "тогда и только тогда, когда оно — строка списка `table`; `floor_2_is_listed_by_floor_0`, `floor_3_is_a_thread` — о случае, когда таково всякое решение (посылка `DecisionsReadBeginnings` стоит в утверж",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:270): Theorem floor_3_is_a_thread : DecisionsReadBeginnings -> forall P Q : Level 3, respects_equality P -> respects_equality Q -> (forall n, P (table n) = Q (table n)) -> forall F, P F = Q F. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 219,
+   "theorem": "floor_2_is_not_listed_by_floor_0",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^10]: `floor_2_is_not_listed_by_floor_0` (посылка — правило `FindsOrRefutes`); `the_two_readings_exclude_each_other`;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:279): Theorem floor_2_is_not_listed_by_floor_0 : FindsOrRefutes -> forall e : nat -> Level 2, exists F : Level 2, forall n, exists g, F g <> e n g. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 219,
+   "theorem": "the_two_readings_exclude_each_other",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^10]: `floor_2_is_not_listed_by_floor_0` (посылка — правило `FindsOrRefutes`); `the_two_readings_exclude_each_other`; `excluded_middle_and_a_witness_give_the_rule`. Файл `TowerOfFloors`, 0 а",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:290): Theorem the_two_readings_exclude_each_other : DecisionsReadBeginnings -> FindsOrRefutes -> False. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 219,
+   "theorem": "excluded_middle_and_a_witness_give_the_rule",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "by_floor_0` (посылка — правило `FindsOrRefutes`); `the_two_readings_exclude_each_other`; `excluded_middle_and_a_witness_give_the_rule`. Файл `TowerOfFloors`, 0 аксиом. Оба условия — посылки: правило д",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:298): Theorem excluded_middle_and_a_witness_give_the_rule : LEM -> (forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x | P x}) -> FindsOrRefutes. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 220,
+   "theorem": "the_ascent_passes_omega",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^11]: `the_ascent_passes_omega`, `no_floor_covers_its_limit`, `diagonal_on_every_floor`: этаж `Floor` определён для в",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:80): Theorem the_ascent_passes_omega : (forall n (F : Floor (nat_to_ord n) -> Floor omega), exists p, forall x, F x <> p) /\\ (forall F : Floor omega -> Floor (OSucc omega), exists g : Floor (OSucc omega), forall x, g x <> F x x). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 220,
+   "theorem": "no_floor_covers_its_limit",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^11]: `the_ascent_passes_omega`, `no_floor_covers_its_limit`, `diagonal_on_every_floor`: этаж `Floor` определён для всякого ординала-процесса; э",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:56): Theorem no_floor_covers_its_limit : forall (f : nat -> Ord) (i j : nat), f j = OSucc (f i) -> forall F : Floor (f i) -> Floor (OLim f), exists p : Floor (OLim f), forall x, F x <> p. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 220,
+   "theorem": "diagonal_on_every_floor",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "[^11]: `the_ascent_passes_omega`, `no_floor_covers_its_limit`, `diagonal_on_every_floor`: этаж `Floor` определён для всякого ординала-процесса; этажи с конечными номерами — т",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:44): Theorem diagonal_on_every_floor : forall (a : Ord) (F : Floor a -> Floor (OSucc a)), exists g : Floor (OSucc a), forall x : Floor a, g x <> F x x. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 220,
+   "theorem": "finite_floors_are_levels",
+   "file": "src/foundation/TowerOfFloors.v",
+   "claim": "` определён для всякого ординала-процесса; этажи с конечными номерами — те же, что выше (`finite_floors_are_levels`). Файл `TowerOfFloors`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TowerOfFloors.v:40): Theorem finite_floors_are_levels : forall n, Floor (nat_to_ord n) = Level n. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

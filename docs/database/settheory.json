@@ -1790,5 +1790,107 @@
       "role-limit"
     ],
     "notes": "Создан 06.12.2026 (аудит слоя foundation, решение автора 100-а). По Print Assumptions из 9 утверждений 4 Closed under the global context (child_code, child_embed, lemb_list_embed, list_embed_lemb); на Classical_Prop.classic стоят kruskal_rule, kruskal_full, kruskal_ascending_rule, kruskal_ascending_functions; kruskal_monotone_subseq — на Classical_Prop.classic и ToS_Axioms.L4_witness. По слову автора (06.12.2026, вопросы 102–107) существующие файлы приведены к доказанному: строка RFullKruskal карты цен (ChoicePriceMap.v) стоит в ярусе classic, L5_as_Theorem.v получил общий случай, шапки KruskalFull.v и WqoProcessDecidable.v уточнены."
+  },
+  {
+    "num": 2231,
+    "path": "src/settheory/WqoOverDecidable.v",
+    "cluster": "settheory",
+    "classical_counterpart": "Well-quasi-orders and the minimal bad sequence — Nash-Williams (1963); constructive pricing by LPO and WLPO.",
+    "title": "What is free and what has a price over a decidable order",
+    "topic": "Over the numbers a good pair stands no farther than the step f(0)+1. A measure reflecting the order makes any two elements comparable, so the order of pairs has none. Over decidable quasi-orders 'a good pair exists or the sequence is bad' is LPO. The minimal bad sequence of Nash-Williams is built and is unique when a rule answers whether a beginning goes on as a bad sequence; that answer gives WLPO.",
+    "role": "Core of Chapter 18.4: separates the rule of the minimal bad sequence from the question it asks at each step.",
+    "qed": 24,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: Arith, Lia, Bool, List, Cantor",
+      "ToS: foundation.RoleLimitLadder foundation.DeterminacyAscent foundation.WqoProcessDecidable",
+      "ToS: combinatorics.ErdosSzekeres cs.CountableSelectionFree"
+    ],
+    "err": {
+      "elements": "разрешимый квазипорядок на числах; последовательность; пары мест",
+      "roles": "хорошая пара — свидетель; «начало продолжается до плохой» — условие на шаге",
+      "rules": "хорошая пара над числами найдена к известной ступени; наименьшее допустимое продолжение — одно",
+      "p4": "разрешимость порядка решает конечные участки; вопросы обо всей последовательности остаются вопросами обо всех ступенях"
+    },
+    "lemmas": [
+      {
+        "name": "descent_ends_by_a_known_step",
+        "kind": "Theorem",
+        "role": "★ над ℕ хорошая пара стоит не дальше известной ступени"
+      },
+      {
+        "name": "no_measure_reflects_the_order_of_pairs",
+        "kind": "Theorem",
+        "role": "★ порядок пар не измерить одной мерой"
+      },
+      {
+        "name": "every_finite_stretch_is_settled",
+        "kind": "Theorem",
+        "role": "конечный участок решён"
+      },
+      {
+        "name": "good_or_bad_is_LPO",
+        "kind": "Theorem",
+        "role": "★ вопрос о всей последовательности — LPO"
+      },
+      {
+        "name": "wqo_or_a_bad_sequence_gives_LPO",
+        "kind": "Theorem",
+        "role": "вопрос о порядке стоит не меньше"
+      },
+      {
+        "name": "minimal_bad_sequence_from_a_rule",
+        "kind": "Theorem",
+        "role": "★ минимально-плохая последовательность по правилу"
+      },
+      {
+        "name": "the_minimal_bad_sequence_is_unique",
+        "kind": "Theorem",
+        "role": "★ она одна"
+      },
+      {
+        "name": "the_condition_on_a_step_gives_WLPO",
+        "kind": "Theorem",
+        "role": "★ условие на шаге даёт WLPO"
+      },
+      {
+        "name": "what_a_decidable_order_gives_and_what_it_costs",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "good_or_bad_is_LPO",
+        "analysis": "По нити g строится разрешимый квазипорядок, у которого хорошая пара есть тогда и только тогда, когда нить срабатывает.",
+        "tags": [
+          "LPO",
+          "wqo"
+        ]
+      },
+      {
+        "name": "minimal_bad_sequence_from_a_rule",
+        "analysis": "Правило отвечает на вопрос о начале; дальше — наименьшее число, с которым начало продолжается. Зависимый Выбор не используется.",
+        "tags": [
+          "Nash-Williams",
+          "least choice"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "В методе Нэша — Уильямса правило отделено от вопроса, который оно задаёт, и цена вопроса измерена снизу.",
+      "caveat": "Сам метод и приём наименьшего элемента известны; верхняя цена вопроса на шаге здесь не установлена."
+    },
+    "tags": [
+      "wqo",
+      "minimal bad sequence",
+      "LPO",
+      "WLPO",
+      "dependent choice"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context."
   }
 ]

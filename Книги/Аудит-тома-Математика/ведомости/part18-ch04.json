@@ -1,0 +1,244 @@
+{
+ "batch": "audit-part-18",
+ "chapter": "18 Процессная иерархия/04 Вполне-упорядоченность как процесс над разрешимым.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 21,
+   "theorem": null,
+   "claim": "Нэша–Уильямса — *правило*; выбор в нём не нужен, цену имеет вопрос, который правило задаёт на",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 351-а…354-а): правило отделено от вопроса."
+  },
+  {
+   "line": 38,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "деревьев (`kruskal_full`, файл `settheory/KruskalTheorem.v`). Она опирается на лемму Хигмана над произвольными wqo-алфави",
+   "page_price": "L3 (classic)",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalTheorem.v:146): Theorem kruskal_full : kruskal_full_statement. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P."
+  },
+  {
+   "line": 38,
+   "theorem": "higman_rule",
+   "file": "src/settheory/HigmanRule.v",
+   "claim": "ory/KruskalTheorem.v`). Она опирается на лемму Хигмана над произвольными wqo-алфавитами (`higman_rule`) и на общую",
+   "page_price": "L3 (classic)",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HigmanRule.v:68): Lemma wsub_emb : forall x v w, lemb R x v -> wsub v w -> lemb R x w. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P."
+  },
+  {
+   "line": 68,
+   "theorem": null,
+   "claim": "в $ℕ$, *отражающая* порядок (из $h(a)\\le h(b)$ следует $a\\preceq b$), то она",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 351-а…354-а): условие wqo_pullback_nat названо точно."
+  },
+  {
+   "line": 79,
+   "theorem": null,
+   "claim": "Порядок с несравнимыми элементами — уже пары чисел, сравниваемые по обеим координатам, — ни",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 351-а…354-а): no_measure_reflects_the_order_of_pairs; Диксон и Хигман названы."
+  },
+  {
+   "line": 89,
+   "theorem": null,
+   "claim": "На каждом шаге метод задаёт один вопрос: *продолжается ли данное конечное начало до плохой",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 351-а…354-а): WqoOverDecidable.minimal_bad_sequence_from_a_rule."
+  },
+  {
+   "line": 94,
+   "theorem": null,
+   "claim": "допустимое» делает каждый шаг однозначным, а минимально-плохую последовательность — *единственной*[^9].",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П14. закрыто 15.12.2026 (слово автора 351-а…354-а): the_minimal_bad_sequence_is_unique."
+  },
+  {
+   "line": 99,
+   "theorem": null,
+   "claim": "Где же цена? В самом вопросе. Разрешимость *порядка* решает всякий конечный участок",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 351-а…354-а): good_or_bad_is_LPO, the_condition_on_a_step_gives_WLPO."
+  },
+  {
+   "line": 141,
+   "theorem": "wqo_nat_le",
+   "file": "src/settheory/KruskalTree.v",
+   "claim": "rocessDecidable` и `WqoOverDecidable`; машинно проверено, 0 аксиом. Опираются на базовую `wqo_nat_le` (вполне-квазиупорядоченность ℕ) и на наименьшего преемника из `CountableDependentChoiceFree`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalTree.v:255): Lemma wqo_nat_le : is_wqo Nat.le. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
+   "theorem": "no_bad_seq_nat",
+   "file": "src/foundation/WqoProcessDecidable.v",
+   "claim": "[^2]: `no_bad_seq_nat`: над ℕ плохой последовательности не существует. Прямое следствие `wqo_nat_le`, доказанной фунд",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoProcessDecidable.v:70): Lemma no_bad_seq_nat : forall f : nat -> nat, ~ bad_seq Nat.le f. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 143,
+   "theorem": "wqo_pullback_nat",
+   "file": "src/foundation/WqoProcessDecidable.v",
+   "claim": "[^3]: `wqo_pullback_nat`: ℕ-мера, отражающая порядок, влечёт wqo. Хорошая пара — образ пары, найденной спуском `wqo_n",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoProcessDecidable.v:83): Theorem wqo_pullback_nat {A : Type} (le : A -> A -> Prop) (h : A -> nat) : (forall a b : A, (h a <= h b)%nat -> le a b) -> is_wqo le. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "minimal_bad_sequence_from_a_rule",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^4]: `minimal_bad_sequence_from_a_rule`: правило, отвечающее на вопрос шага (`goes_on_bad`), и одна плохая последова",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:258): Theorem minimal_bad_sequence_from_a_rule : forall (r : nat -> nat -> bool) (ok : list nat -> bool), (forall u, ok u = true <-> goes_on_bad r u) -> (exists f, bad r f) -> exists m, bad r m /\\ forall n h, bad r h -> beginning h n = beginning m n -> m n <= h n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "descent_ends_by_a_known_step",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^5]: `descent_ends_by_a_known_step`; для структуры с мерой — `measured_good_pair_by_a_known_step`. Файл `WqoOverDeci",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:27): Theorem descent_ends_by_a_known_step : forall f : nat -> nat, exists i, i <= f 0 /\\ f i <= f (S i). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "measured_good_pair_by_a_known_step",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^5]: `descent_ends_by_a_known_step`; для структуры с мерой — `measured_good_pair_by_a_known_step`. Файл `WqoOverDecidable`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:38): Corollary measured_good_pair_by_a_known_step : forall (A : Type) (le : A -> A -> Prop) (h : A -> nat), (forall a b, h a <= h b -> le a b) -> forall f : nat -> A, exists i, i <= h (f 0) /\\ le (f i) (f (S i)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 146,
+   "theorem": "depth_le1_wqo",
+   "file": "src/settheory/KruskalFull.v",
+   "claim": "[^6]: `depth_le1_wqo`. Файл `settheory/KruskalFull.v`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (KruskalFull.v:209): Theorem depth_le1_wqo : forall f : nat -> FTree, (forall k, depth_le1 (f k)) -> exists i j, (i < j)%nat /\\ tree_embed (f i) (f j). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "a_reflecting_measure_makes_all_comparable",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^7]: `a_reflecting_measure_makes_all_comparable`, `no_measure_reflects_the_order_of_pairs`. Файл `WqoOverDecidable`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:50): Theorem a_reflecting_measure_makes_all_comparable : forall (A : Type) (le : A -> A -> Prop) (h : A -> nat), (forall a b, h a <= h b -> le a b) -> forall a b, le a b \\/ le b a. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 147,
+   "theorem": "no_measure_reflects_the_order_of_pairs",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^7]: `a_reflecting_measure_makes_all_comparable`, `no_measure_reflects_the_order_of_pairs`. Файл `WqoOverDecidable`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:60): Theorem no_measure_reflects_the_order_of_pairs : ~ exists h : nat * nat -> nat, forall p q, h p <= h q -> both_coordinates p q. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "dickson_general_d",
+   "file": "src/settheory/DicksonGeneral.v",
+   "claim": "[^8]: `dickson_general_d` (`settheory/DicksonGeneral.v`); `higman_fin_k` (`settheory/HigmanGeneralAlphabet.v`). 0 акс",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DicksonGeneral.v:335): Theorem dickson_general_d : forall (d : nat), is_wqo (ntuple_le d). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 148,
+   "theorem": "higman_fin_k",
+   "file": "src/settheory/HigmanGeneralAlphabet.v",
+   "claim": "[^8]: `dickson_general_d` (`settheory/DicksonGeneral.v`); `higman_fin_k` (`settheory/HigmanGeneralAlphabet.v`). 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (HigmanGeneralAlphabet.v:738): Theorem higman_fin_k : forall k : nat, is_wqo (list_le (@eq (Fin k))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 149,
+   "theorem": "the_minimal_bad_sequence_is_unique",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^9]: `the_minimal_bad_sequence_is_unique` (`WqoOverDecidable`). Само правило «наименьший допустимый» для разрешимого",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:269): Theorem the_minimal_bad_sequence_is_unique : forall (r : nat -> nat -> bool) m m', bad r m -> (forall n h, bad r h -> beginning h n = beginning m n -> m n <= h n) -> bad r m' -> (forall n h, bad r h -> beginning h n = beginning m' n -> m' n <= h n) -> forall n, m n = m' n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 149,
+   "theorem": "minimal_selection_is_process",
+   "file": "src/foundation/WqoProcessDecidable.v",
+   "claim": "вило «наименьший допустимый» для разрешимого отношения, у которого преемник всегда есть: `minimal_selection_is_process` (`WqoProcessDecidable`) и `dc_chain_unique` (`CountableDependentChoiceFree`). 0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoProcessDecidable.v:104): Theorem minimal_selection_is_process : forall (R : nat -> nat -> bool) (Htot : forall x, exists y, R x y = true) (x0 : nat), (forall n, R (dc_chain R Htot x0 n) (dc_chain R Htot x0 (S n)) = true) /\\ (forall x y, R x y = true -> next R Htot x <= y). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 149,
+   "theorem": "dc_chain_unique",
+   "file": "src/cs/CountableDependentChoiceFree.v",
+   "claim": "которого преемник всегда есть: `minimal_selection_is_process` (`WqoProcessDecidable`) и `dc_chain_unique` (`CountableDependentChoiceFree`). 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CountableDependentChoiceFree.v:77): Lemma dc_chain_unique : forall R Htot x0 (f : nat -> nat), f O = x0 -> (forall n, f (S n) = next R Htot (f n)) -> forall n, f n = dc_chain R Htot x0 n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "good_or_bad_is_LPO",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^10]: `good_or_bad_is_LPO`; конечные участки — `every_finite_stretch_is_settled`; вопрос «порядок — wqo или у него ес",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:136): Theorem good_or_bad_is_LPO : (forall r f, quasi_order r -> good r f \\/ bad r f) <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "every_finite_stretch_is_settled",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^10]: `good_or_bad_is_LPO`; конечные участки — `every_finite_stretch_is_settled`; вопрос «порядок — wqo или у него есть плохая последовательность» стоит не ме",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:122): Theorem every_finite_stretch_is_settled : forall r (f : nat -> nat) N, (exists i j, i < j /\\ j < N /\\ r (f i) (f j) = true) \\/ (forall i j, i < j -> j < N -> r (f i) (f j) = false). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 150,
+   "theorem": "wqo_or_a_bad_sequence_gives_LPO",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "tled`; вопрос «порядок — wqo или у него есть плохая последовательность» стоит не меньше: `wqo_or_a_bad_sequence_gives_LPO`. Файл `WqoOverDecidable`, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:159): Theorem wqo_or_a_bad_sequence_gives_LPO : (forall r, quasi_order r -> (forall f, good r f) \\/ exists f, bad r f) -> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 151,
+   "theorem": "the_condition_on_a_step_gives_WLPO",
+   "file": "src/settheory/WqoOverDecidable.v",
+   "claim": "[^11]: `the_condition_on_a_step_gives_WLPO`. Это оценка снизу: точная цена вопроса шага здесь не установлена. Файл `Wq",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WqoOverDecidable.v:284): Theorem the_condition_on_a_step_gives_WLPO : (forall r, quasi_order r -> forall u, goes_on_bad r u \\/ ~ goes_on_bad r u) -> WLPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 151,
+   "theorem": null,
+   "claim": "[^11]: `the_condition_on_a_step_gives_WLPO`. Это оценка снизу: точная цена вопроса шага здесь не установлена. Файл `WqoOverDecidable`, 0 аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 351-а…354-а): сказано: это оценка снизу."
+  }
+ ]
+}
