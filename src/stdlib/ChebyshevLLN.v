@@ -15,11 +15,10 @@
     -- The weak LLN as a process; the boundary --
       For n i.i.d. copies, Var(S_n/n) = σ²/n (the standard reduction), so Chebyshev gives
       P(|S_n/n − μ| ≥ ε) ≤ σ²/(n ε²) =: `cheb_bound σ² ε n` — a PROCESS (each finite n a concrete Q, an
-      Element) whose limit is 0.  The ROLE-LIMIT is the infinite product probability space itself: to even
-      STATE "P(…)→0 for all outcomes" / almost-sure convergence one needs the completed totality of
-      infinite trial-sequences (the σ-algebra on Πℕ) — choice / classic.  Finite concentration = Element;
-      the infinite product / a.s. convergence = the price.  (settheory/ChoicePriceMap.v;
-      analysis/BolzanoWeierstrass.v pays classic for an analogous undecidable infinitary criterion.)
+      Element) whose limit is 0.  The weak law itself needs no infinite product: for every n it speaks of
+      the finite list of series of length n, and it is proved, with the stage computed from eps and delta,
+      in stdlib/IndependentTrials.v (weak_law_of_large_numbers).  The ROLE-LIMIT is one completed infinite
+      series of trials: almost-sure convergence (the strong law) speaks of it.  It is not derived here.
 
     ============ E/R/R разбор ============
       Elements : конечное вероятностное пространство (список (значение,вес), рациональные веса); частичные суммы — актуальны (P4).

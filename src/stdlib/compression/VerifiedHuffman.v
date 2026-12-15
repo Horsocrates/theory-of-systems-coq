@@ -12,8 +12,9 @@
 
     HUFFMAN CODING:
     Optimal prefix-free code: minimizes average code length.
-    avg_length ≥ H(p) (Shannon lower bound).
-    avg_length < H(p) + 1 (Shannon upper bound).
+    avg_length ≥ H(p) (Shannon lower bound): for every tree in information/CodeTreeLimit.v
+    (tree_is_not_shorter_than_entropy); Kraft's equality for every tree is there too.
+    avg_length < H(p) + 1 (Shannon upper bound): not formalised.
 
     Over Q: exact arithmetic. No floating point errors.
 *)

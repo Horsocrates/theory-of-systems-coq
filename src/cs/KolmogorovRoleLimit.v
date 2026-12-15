@@ -1,4 +1,4 @@
-(** * KolmogorovRoleLimit.v — Kolmogorov complexity as the FOURTH face of the boundary
+(** * KolmogorovRoleLimit.v — Kolmogorov complexity on the undecidable side of the boundary
       Bridge file of the Computer-Science branch (Part XV) toward information (Part XVI).
 
       Two complementary views of the SAME E/R/R act, mirroring HaltingRoleLimit:
@@ -16,7 +16,8 @@
           decider WHEN the model admits the self-negating diagonal (the Berry/Chaitin
           obstruction) — this is RoleLimitDrawn, an INSTANCE of the universal
           `diagonal_defeats_decider` (BoundaryDecidability.v), i.e. the SAME negb-diagonal
-          that drives halting (PROGRAM) and Cantor (SET).  Kolmogorov is the FOURTH face.
+          that drives halting (PROGRAM) and Cantor (SET).  The discriminant (NUMBER) stands on
+          the other side: there one terminating criterion draws the boundary.
           Here the diagonal is a HYPOTHESIS about an arbitrary criterion.  The Berry/Chaitin
           construction itself, for the programs of a defined language, is
           cs/WhileLanguage.no_program_outputs_complex and no_program_decides_complexity.
@@ -45,8 +46,10 @@
       программ КОНЕЧНО, потому НЕ всё описуемо коротко (incompressible_exists, счёт, 0 акс).
       НЕВЫЧИСЛИМОСТЬ сложности — role-limit-сторона: взять тотальный K-оракул = реификация
       role-limit в Element = категориальная ошибка; запрещена ТОЙ ЖЕ диагональю
-      (diagonal_defeats_decider), что halting и Кантор.  Колмогоров — ЧЕТВЁРТАЯ грань одной
-      границы (число/программа/множество/сложность), один диагональный движок (корень — Ловер).
+      (diagonal_defeats_decider), что halting и Кантор.  Неразрешимость — одна диагональ
+      (программа / множество / сложность; корень — Ловер); разрешимость — один терминирующий
+      критерий, его образец — дискриминант (число).  Это две стороны одной границы финитизации.
+      K как процесс приближения сверху — cs/DescriptionLength.v.
       Честно: K модель-относительна (инвариантность к машине НЕ заявляется).
 
     STATUS: 5 Qed, 0 Admitted, 0 axioms
@@ -132,12 +135,13 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  SYNTHESIS — ONE boundary, now FOUR faces, ONE diagonal               *)
+(*  SYNTHESIS — ONE boundary: a terminating criterion on one side,       *)
+(*  ONE diagonal on the other                                            *)
 (* ===================================================================== *)
 
 (** ★ The capstone extends BoundaryDecidability.one_boundary_three_faces with the
-    Kolmogorov face: number (Element) / program / set / complexity (all role-limit), all
-    driven by the single negb-diagonal (root: Lawvere). *)
+    Kolmogorov face.  Number is the decidable side (a terminating criterion); program, set and
+    complexity are the undecidable side, driven by the single negb-diagonal (root: Lawvere). *)
 Theorem one_boundary_four_faces :
   (* shared engine: negation has no fixed point *)
   (forall b : bool, b <> negb b)

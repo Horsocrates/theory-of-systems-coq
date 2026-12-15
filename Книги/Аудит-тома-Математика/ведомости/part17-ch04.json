@@ -7,51 +7,159 @@
   {
    "line": 25,
    "theorem": null,
-   "claim": "матрица за $m+n$ шагов есть произведение матриц за $m$ и за $n$ шагов[^1]. Это правило —",
+   "claim": "матрица за $m+n$ шагов есть произведение матриц за $m$ и за $n$ шагов — для любого числа",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П12. 15.12.2026, первая вычитка: доказано на нескольких матрицах 2×2, а сказано обо всех."
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 346-а…349-а): MixingGeneral.chapman_kolmogorov."
   },
   {
-   "line": 38,
+   "line": 39,
    "theorem": null,
    "claim": "мажоризации (его мажорируют все)[^3]. Мажоризация — это *структурный порядок* на",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П12. 15.12.2026, первая вычитка: мажоризация проверена на выбранных распределениях двух состояний."
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 346-а…349-а): start_majorizes_the_step, uniform_is_majorized_by_all."
   },
   {
-   "line": 47,
+   "line": 48,
    "theorem": null,
-   "claim": "(квадратичная, Падэ-форма; собственно энтропия Шеннона — в Главе 5) *не убывает*",
+   "claim": "Рациональная мера перемешанности $S_2$ — энтропия, в которой логарифм заменён дробью Падэ",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П13. 15.12.2026, первая вычитка: S₂ не квадратична: это −Σ p·L(p), где L — дробь Падэ вместо логарифма."
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 346-а…349-а): строение S₂ названо верно."
   },
   {
-   "line": 61,
+   "line": 51,
    "theorem": null,
-   "claim": "отдельный вопрос), а **модельный** второй закон для класса перемешивающих /",
+   "claim": "распределения и для каждой ступени хода — *без всякого Past Hypothesis*, без постулата об особом",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П12. 15.12.2026, первая вычитка: рост меры перемешанности подтверждён в выбранных точках; общий случай двух состояний уже доказан в DoublyStochasticForkBridge и страницей не назван, любое число состояний не доказано."
+   "verdict": "ok",
+   "note": "Место П12. закрыто 15.12.2026 (слово автора 346-а…349-а): pade_entropy_does_not_fall, entropy_along_the_run."
   },
   {
-   "line": 71,
+   "line": 76,
    "theorem": null,
-   "claim": "форме — сторона предела-роли, к которой процесс лишь приближается.",
+   "claim": "перехода $a$ и $b$, лежащими строго между нулём и единицей, первое состояние весит в равновесии",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П13. 15.12.2026, первая вычитка: равновесное распределение цепи с рациональными переходами рационально, то есть Element; предел-роль — только приближение к нему."
+   "verdict": "ok",
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 346-а…349-а): two_state_equilibrium, two_state_approach; условие на a и b названо."
   },
   {
-   "line": 105,
-   "theorem": "chapman_kolmogorov_synthesis",
-   "file": "src/stdlib/ChapmanKolmogorov.v",
-   "claim": "[^1]: `chapman_kolmogorov_synthesis` (в `ChapmanKolmogorov`) с `ck_sum` — композиция переходов; проверено на конкретн",
+   "line": 114,
+   "theorem": "chapman_kolmogorov",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^1]: `chapman_kolmogorov` (в `foundations/MixingGeneral`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ChapmanKolmogorov.v:118): Theorem chapman_kolmogorov_synthesis : (* CK holds for golden at K1=2,K2=3 *) green golden 0%nat 0%nat 5 == ck_sum golden 0%nat 0%nat 2 3 /\\ (* CK holds for golden at K1=3,K2=3 *) green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3 /\\ (* CK holds for full at K1=2,K2=2 *) green full_mat2 0%na По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:89): Theorem chapman_kolmogorov : forall T m n i j, (i < N)%nat -> steps T (m + n) i j == ssum N (fun k => steps T m i k * steps T n k j). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 114,
+   "theorem": "chapman_kolmogorov_synthesis",
+   "file": "src/stdlib/ChapmanKolmogorov.v",
+   "claim": "ицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times2$ то же посчитано в `chapman_kolmogorov_synthesis` (`ChapmanKolmogorov`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ChapmanKolmogorov.v:119): Theorem chapman_kolmogorov_synthesis : (* CK holds for golden at K1=2,K2=3 *) green golden 0%nat 0%nat 5 == ck_sum golden 0%nat 0%nat 2 3 /\\ (* CK holds for golden at K1=3,K2=3 *) green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3 /\\ (* CK holds for full at K1=2,K2=2 *) green full_mat2 0%na По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 116,
+   "theorem": "start_majorizes_the_step",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `foundations/MixingGeneral`): для любого числа с",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:254): Theorem start_majorizes_the_step : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> majorizes N p (move N T p). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 116,
+   "theorem": "uniform_is_majorized_by_all",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `foundations/MixingGeneral`): для любого числа состояний исходное распределен",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:267): Theorem uniform_is_majorized_by_all : forall N p, (0 < N)%nat -> (forall i, (i < N)%nat -> 0 <= p i) -> ssum N p == 1 -> majorizes N p (fun _ => 1 / inject_Z (Z.of_nat N)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "mixing_lowers_convex_sums",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:198): Theorem mixing_lowers_convex_sums : forall f, convex f -> forall p, (forall i, (i < N)%nat -> 0 <= p i) -> ssum N (fun j => f (move N T p j)) <= ssum N (fun i => f (p i)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "pade_entropy_does_not_fall",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `foundations/MixingGe",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:332): Theorem pade_entropy_does_not_fall : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> pade_entropy N p <= pade_entropy N (move N T p). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "entropy_along_the_run",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `foundations/MixingGeneral`). На двух состояниях —",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:352): Theorem entropy_along_the_run : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> forall m n, (m <= n)%nat -> pade_entropy N (run N T p m) <= pade_entropy N (run N T p n). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "growth_from_the_uniform_iff",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `foundations/MixingGeneral`). На двух состояниях — `the_pade_entropy_does_not",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:363): Theorem growth_from_the_uniform_iff : forall N T, (0 < N)%nat -> rows_one N T -> let u := fun _ : nat => 1 / inject_Z (Z.of_nat N) in (ssum N (fun j => move N T u j * move N T u j) <= ssum N (fun i => u i * u i)) <-> columns_one N T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "the_pade_entropy_does_not_decrease_under_mixing",
+   "file": "src/foundation/DoublyStochasticForkBridge.v",
+   "claim": "un` и `growth_from_the_uniform_iff` (в `foundations/MixingGeneral`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `DoublyStochasticForkBridge`), максимум $S_2$ в равновеси",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DoublyStochasticForkBridge.v:251): Theorem the_pade_entropy_does_not_decrease_under_mixing : forall t a : Q, 0 <= t -> t <= 1 -> 0 <= a -> a <= 1 -> S2 a <= S2 (apply_T t a). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "binary_entropy_max",
+   "file": "src/information/ChannelCapacity.v",
+   "claim": "ot_decrease_under_mixing` (в `DoublyStochasticForkBridge`), максимум $S_2$ в равновесии — `binary_entropy_max` (в `ChannelCapacity`); выборочные точки — `no_past_hypothesis_1..3` (в `foundations/Secon",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ChannelCapacity.v:109): Lemma binary_entropy_max : forall p, 0 <= p -> p <= 1 -> S2 p <= 2#3. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "two_state_equilibrium",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `foundations/MixingGeneral`). Машинно п",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:404): Theorem two_state_equilibrium : forall a b x, ~ a + b == 0 -> (two_step a b x == x <-> x == b / (a + b)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "two_state_distance",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `foundations/MixingGeneral`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:411): Theorem two_state_distance : forall a b x n, ~ a + b == 0 -> two_run a b x n - b / (a + b) == Qpow (1 - a - b) n * (x - b / (a + b)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "two_state_approach",
+   "file": "src/stdlib/foundations/MixingGeneral.v",
+   "claim": "[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `foundations/MixingGeneral`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:425): Theorem two_state_approach : forall a b x, 0 < a -> a < 1 -> 0 < b -> b < 1 -> 0 <= x -> x <= 1 -> forall eps, 0 < eps -> exists n0, forall n, (n0 <= n)%nat -> Qabs (two_run a b x n - b / (a + b)) < eps. По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

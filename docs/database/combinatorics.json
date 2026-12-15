@@ -1231,5 +1231,234 @@
       "0-axioms"
     ],
     "notes": "В шапке файла число Qed не указано (CONTENT: 0 Admitted, 0 axioms); фактический счёт — 10 Qed. По pa-all.tsv все 13 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 01, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора. Заменила прежнюю черновую запись № 1870 (номер был занят дважды; решение автора 33-а, 04.12.2026); прежняя оценка — 3, прежний счёт — 10 Qed."
+  },
+  {
+    "num": 2213,
+    "path": "src/combinatorics/FiniteRamsey.v",
+    "cluster": "combinatorics",
+    "classical_counterpart": "Ramsey's theorem for pairs and two colours with the bound R(s,t) <= R(s-1,t)+R(s,t-1) — classical (Ramsey 1930, Erdos-Szekeres 1935).",
+    "title": "Finite Ramsey theorem as a search with a bound",
+    "topic": "For every s and t and every two-colouring of pairs, a list longer than ramsey_bound s t yields s vertices joined by the first colour or t by the second; the proof returns the vertices.",
+    "role": "General finite side of Chapter 17.1; the case R(3,3)=6 is RamseyBoundary.v.",
+    "qed": 16,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List, Arith, Lia, Bool"
+    ],
+    "err": {
+      "elements": "список вершин без повторений; раскраска пар",
+      "roles": "одноцветный набор; граница поиска",
+      "rules": "граница складывается из двух меньших; вершина делит остаток по цвету",
+      "p4": "поиск кончается: длина списка известна наперёд"
+    },
+    "lemmas": [
+      {
+        "name": "one_colour/ramsey_bound/found",
+        "kind": "Definition/Fixpoint",
+        "role": "набор одного цвета; граница; выдача"
+      },
+      {
+        "name": "ramsey_search",
+        "kind": "Theorem",
+        "role": "★ поиск возвращает набор вершин"
+      },
+      {
+        "name": "finite_ramsey",
+        "kind": "Theorem",
+        "role": "★ конечная теорема Рамсея"
+      },
+      {
+        "name": "ramsey_on_numbers",
+        "kind": "Corollary",
+        "role": "то же на первых числах"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "ramsey_search",
+        "analysis": "Вершина выбирается, остаток делится на соседей первого и второго цвета; одна из частей достаточно длинна. Итог — сам набор, а не только его существование.",
+        "tags": [
+          "Ramsey",
+          "search"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Конечная теорема Рамсея записана как поиск, возвращающий набор, без аксиом.",
+      "caveat": "Классический факт; граница при больших s, t выше точного числа Рамсея."
+    },
+    "tags": [
+      "Ramsey",
+      "finite",
+      "search",
+      "Element"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2214,
+    "path": "src/combinatorics/InfinitePigeonholePrice.v",
+    "cluster": "combinatorics",
+    "classical_counterpart": "Constructive reverse mathematics: the infinite pigeonhole principle and LPO; Ramsey's theorem for pairs — classical.",
+    "title": "The price of the infinite pigeonhole principle and of the infinite Ramsey theorem",
+    "topic": "In every finite stage the leading colour is read off by counting. 'One of the colours returns without end' for every sequence gives LPO and, with the rule that writes yes/no answers into one sequence, equals it. Infinite Ramsey gives the infinite pigeonhole principle and is proved from the excluded middle with a choice of a witness.",
+    "role": "Measures the infinite side of Chapter 17.1.",
+    "qed": 19,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List, Arith, Lia, Bool",
+      "ToS: foundation.RoleLimitLadder",
+      "ToS: cs.RamseyBoundary"
+    ],
+    "err": {
+      "elements": "двуцветная последовательность; счёт цветов на стадиях",
+      "roles": "цвет, который возвращается без конца, — предел-роль",
+      "rules": "на стадии 2k+1 один цвет встретился больше k раз",
+      "p4": "конечная стадия решается счётом; приговор о всём процессе стоит LPO"
+    },
+    "lemmas": [
+      {
+        "name": "finite_pigeonhole_two_colours",
+        "kind": "Theorem",
+        "role": "★ на каждой стадии перевес вычисляется"
+      },
+      {
+        "name": "infinite_pigeonhole_gives_LPO",
+        "kind": "Theorem",
+        "role": "★ бесконечный Дирихле даёт LPO"
+      },
+      {
+        "name": "infinite_pigeonhole_is_LPO",
+        "kind": "Theorem",
+        "role": "★ при правиле записи ответов — равносильность"
+      },
+      {
+        "name": "LPO_omega_gives_infinite_pigeonhole",
+        "kind": "Theorem",
+        "role": "без этого правила хватает следующей ступени"
+      },
+      {
+        "name": "infinite_ramsey_gives_LPO",
+        "kind": "Corollary",
+        "role": "★ бесконечный Рамсей даёт LPO"
+      },
+      {
+        "name": "infinite_ramsey_from_premises",
+        "kind": "Theorem",
+        "role": "★ бесконечный Рамсей из двух названных посылок"
+      },
+      {
+        "name": "pigeonhole_and_ramsey_across_the_boundary",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "infinite_pigeonhole_is_LPO",
+        "analysis": "Посылка YesNoChoice: если на каждый номер есть ответ «да» или «нет», ответы можно записать одной последовательностью.",
+        "tags": [
+          "LPO",
+          "pigeonhole"
+        ]
+      },
+      {
+        "name": "infinite_ramsey_from_premises",
+        "analysis": "Исключённое третье и выбор свидетеля стоят посылками в утверждении; аксиомы проекта файл не использует.",
+        "tags": [
+          "Ramsey",
+          "premises"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Обе стороны одной теоремы измерены в одном файле: конечная — счётом, бесконечная — ценой LPO.",
+      "caveat": "Равносильность известна в конструктивной обратной математике; точная цена Рамсея для пар выше LPO и здесь не установлена."
+    },
+    "tags": [
+      "pigeonhole",
+      "Ramsey",
+      "LPO",
+      "price",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2215,
+    "path": "src/combinatorics/CatalanSeries.v",
+    "cluster": "combinatorics",
+    "classical_counterpart": "Generating function of the Catalan numbers — classical (Segner, Euler).",
+    "title": "The generating equation of the Catalan numbers and the uniqueness of its solution",
+    "topic": "The series of the Catalan numbers satisfies C = 1 + x C^2 in the ring of formal series, is the only series that does, and (1-2xC)^2 = 1-4x.",
+    "role": "Gives Chapter 17.1 its generating equation; built on Catalan_recurrence and FormalSeriesRing.",
+    "qed": 7,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Lqa, Lia, ZArith, List, Setoid, Morphisms, Ring",
+      "ToS: SeriesConvergence",
+      "ToS: CauchyProduct",
+      "ToS: FormalPowerSeries",
+      "ToS: algebra.FormalSeriesRing",
+      "ToS: Catalan",
+      "ToS: Catalan_recurrence"
+    ],
+    "err": {
+      "elements": "числа Каталана; ряд их коэффициентов",
+      "roles": "производящая функция — процесс коэффициентов",
+      "rules": "рекуррентность есть уравнение в рядах; коэффициент n+1 определён предыдущими",
+      "p4": "равенство рядов покоэффициентно; вопроса о сходимости нет"
+    },
+    "lemmas": [
+      {
+        "name": "catalan_series",
+        "kind": "Definition",
+        "role": "ряд чисел Каталана"
+      },
+      {
+        "name": "catalan_generating_equation",
+        "kind": "Theorem",
+        "role": "★ C = 1 + x·C²"
+      },
+      {
+        "name": "catalan_series_is_the_only_solution",
+        "kind": "Theorem",
+        "role": "★ решение одно"
+      },
+      {
+        "name": "catalan_discriminant",
+        "kind": "Theorem",
+        "role": "★ (1−2xC)² = 1−4x"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "catalan_series_is_the_only_solution",
+        "analysis": "Полная индукция по номеру коэффициента: произведение читает только предыдущие.",
+        "tags": [
+          "uniqueness",
+          "generating function"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Производящее уравнение и единственность решения — в кольце рядов корпуса, без аксиом.",
+      "caveat": "Классический факт."
+    },
+    "tags": [
+      "Catalan",
+      "generating function",
+      "formal series"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
   }
 ]

@@ -5,31 +5,31 @@
  "auto": true,
  "records": [
   {
-   "line": 35,
+   "line": 37,
    "theorem": null,
-   "claim": "*завершается*, потому что граф конечен, и глубину поиска ограничивает само",
+   "claim": "повторений не длиннее списка вершин. Поэтому ответ поиска верен в обе стороны: «да» — когда путь",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П6. 15.12.2026, первая вычитка: остановка поиска доказана, а верность ответа — нет: что «да» равносильно существованию пути, в хранилище не стояло."
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 346-а…349-а): GraphReachability.is_reachable_correct, is_acyclic_correct."
   },
   {
-   "line": 43,
+   "line": 46,
    "theorem": null,
-   "claim": "сторона предела-роли: поиск может не завершиться, и «достижимо ли» становится",
+   "claim": "на одном бесконечном пути: ответ «придёт — не придёт» для всякого пути равносилен LPO[^7].",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П6. 15.12.2026, первая вычитка: цена достижимости в бесконечном графе не измерена."
+   "verdict": "ok",
+   "note": "Место П6. закрыто 15.12.2026 (слово автора 346-а…349-а): GraphReachability.reachability_on_infinite_paths_is_LPO."
   },
   {
-   "line": 54,
+   "line": 57,
    "theorem": null,
-   "claim": "Спектр лапласиана — мост от структуры к числу: его собственные значения (в общем",
+   "claim": "равна сумме квадратов разностей по рёбрам, поэтому она неотрицательна, и неотрицательно всякое",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П7. 15.12.2026, первая вычитка: graph_laplacian есть лапласиан одного графа — пути из трёх вершин; о связности по нулю, неотрицательности и λ₂ в хранилище ничего не было."
+   "verdict": "ok",
+   "note": "Место П7. закрыто 15.12.2026 (слово автора 346-а…349-а): GraphLaplacianGeneral.laplacian_energy, connected_iff_only_constants."
   },
   {
-   "line": 112,
+   "line": 118,
    "theorem": "mkGraph",
    "external": true,
    "claim": "[^1]: `Graph` как пара списков `mkGraph`; `has_node`, `has_edge` (булевы, разрешимы), `neighbors`, `out_degree`, `well_formed`. Машинно проверено, 0 аксиом.",
@@ -39,37 +39,128 @@
    "note": "Конструктор записи Graph из src/stdlib/Graph.v."
   },
   {
-   "line": 115,
-   "theorem": null,
-   "claim": "[^4]: Спектральная энтропия графа и графовый пропагатор формализованы отдельными кластерами (`graph/SpectralEntropy`, `graph/GraphPropagator`); машинно проверено, 0 аксиом.",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П8. 15.12.2026, первая вычитка: spectral_ratio и chain_paths — таблицы заданных чисел для нескольких графов, а не вычисление по графу."
+   "line": 119,
+   "theorem": "is_reachable_correct",
+   "file": "src/stdlib/graph/GraphReachability.v",
+   "claim": "пливо $=$ число вершин). Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `graph/GraphReachability`); укорочение пути — `path_without_r",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphReachability.v:129): Theorem is_reachable_correct : forall g u v, well_formed g -> (is_reachable g u v = true <-> path g u v). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 116,
+   "line": 119,
+   "theorem": "is_acyclic_correct",
+   "file": "src/stdlib/graph/GraphReachability.v",
+   "claim": "Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `graph/GraphReachability`); укорочение пути — `path_without_repetition`. Машинно прове",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphReachability.v:147): Theorem is_acyclic_correct : forall g, well_formed g -> (is_acyclic_bool g = true <-> forall v, ~ cycle_through g v). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "path_without_repetition",
+   "file": "src/stdlib/graph/GraphReachability.v",
+   "claim": "eachable_correct` и `is_acyclic_correct` (в `graph/GraphReachability`); укорочение пути — `path_without_repetition`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphReachability.v:84): Lemma path_without_repetition : forall g n p u v, length p <= n -> walk g u p v -> exists q, walk g u q v /\\ NoDup (u :: q) /\\ incl q p. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "laplacian_is_degree_minus_adjacency",
+   "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `graph/GraphLaplacia",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:52): Theorem laplacian_is_degree_minus_adjacency : forall g i j, laplacian g i j == (if Nat.eqb i j then degree g i else 0) - adjacency g i j. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "laplacian_symmetric",
+   "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `graph/GraphLaplacianGeneral`) — для всякого конечного граф",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:66): Theorem laplacian_symmetric : forall g i j, laplacian g i j == laplacian g j i. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 120,
+   "theorem": "laplacian_row_sum_zero",
+   "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `graph/GraphLaplacianGeneral`) — для всякого конечного графа; на пути из трёх верш",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:116): Theorem laplacian_row_sum_zero : forall i, lsum (fun j => laplacian g i j) (g_nodes g) == 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "laplacian_energy",
+   "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+   "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_const",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:135): Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "eigenvalues_are_nonnegative",
+   "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+   "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `graph/Gr",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:153): Theorem eigenvalues_are_nonnegative : forall lam x, (forall i, In i (g_nodes g) -> apply_laplacian g x i == lam * x i) -> (exists i, In i (g_nodes g) /\\ ~ x i == 0) -> 0 <= lam. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "zero_energy_is_constant_on_parts",
+   "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+   "claim": "`laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `graph/GraphLaplacianGeneral`). Машинно",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:179): Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 121,
+   "theorem": "connected_iff_only_constants",
+   "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
+   "claim": "разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `graph/GraphLaplacianGeneral`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:238): Theorem connected_iff_only_constants : connected <-> (forall x, energy x == 0 -> forall u v, In u (g_nodes g) -> In v (g_nodes g) -> x u == x v). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 122,
    "theorem": "laplacian_mass_gap_connection",
    "file": "src/stdlib/GraphLaplacian.v",
-   "claim": "[^5]: `laplacian_mass_gap_connection`: спектральная щель лапласиана как дискретный аналог массовой щели. Машинно пров",
+   "claim": "ntropy` и `graph/GraphPropagator`: таблицы значений для нескольких графов и их сравнение; `laplacian_mass_gap_connection`: элементы матрицы, из которых складывается щель на пути из трёх вершин. Чтение",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\\ graph_laplacian 3 1 1 == 2 /\\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 116,
+   "line": 122,
    "theorem": null,
-   "claim": "[^5]: `laplacian_mass_gap_connection`: спектральная щель лапласиана как дискретный аналог массовой щели. Машинно проверено, 0 аксиом.",
+   "claim": "[^5]: `graph/SpectralEntropy` и `graph/GraphPropagator`: таблицы значений для нескольких графов и их сравнение; `laplacian_mass_gap_connection`: элементы матрицы, из которых складывается щель на пути из трёх вершин. Чтение щели как массовой — мост к физике, а не теорема об общем графе. Машинно прове",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П8. 15.12.2026, первая вычитка: теорема говорит об элементах матрицы 3×3; собственных значений и щели в ней нет."
+   "verdict": "ok",
+   "note": "Место П8. закрыто 15.12.2026 (слово автора 346-а…349-а): таблицы названы таблицами."
   },
   {
-   "line": 117,
+   "line": 123,
    "theorem": null,
-   "claim": "[^6]: Граф-зоопарк и графово-физический синтез (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, модель Андерсона) собирают эти мосты; машинно проверено, 0 аксиом.",
+   "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `physics/GraphCurvature`); сумма дефектов углов у платоновых тел — `geometry/DiscreteGaussBonnet`. Граф-зоопарк и графово-физический синтез (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, модель Андерсона) собираю",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П8. 15.12.2026, первая вычитка: кривизна из заглавия главы на странице не подкреплена файлом (он есть: physics/GraphCurvature)."
+   "verdict": "ok",
+   "note": "Место П8. закрыто 15.12.2026 (слово автора 346-а…349-а): файл о кривизне назван."
+  },
+  {
+   "line": 124,
+   "theorem": "reachability_on_infinite_paths_is_LPO",
+   "file": "src/stdlib/graph/GraphReachability.v",
+   "claim": "[^7]: `reachability_on_infinite_paths_is_LPO` (в `graph/GraphReachability`). Машинно проверено, 0 аксиом: утверждает",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphReachability.v:199): Theorem reachability_on_infinite_paths_is_LPO : (forall g : nat -> bool, arrives g 0 \\/ ~ arrives g 0) <-> LPO. По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

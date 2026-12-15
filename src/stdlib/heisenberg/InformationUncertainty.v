@@ -1,8 +1,10 @@
 (** * InformationUncertainty.v — Per-bit information cost of position measurement
     Elements: position_bits_16, block_uncertainty_16, cost_per_bit_16
     Roles:    Finer blocks need more bits but have higher per-bit uncertainty
-    Rules:    cost_per_bit increases with block size; first bit most expensive
-    Status:   complete
+    Rules:    cost_per_bit increases with block size over the blocks 2, 4, 8 (1/6, 1/4, 1/2); at full
+              resolution (block 1) it is 49/200, above the value 1/6 of block 2; first bit most expensive
+    Status:   position_bits_16 and block_uncertainty_16 are a table of values for the chain of 16 points;
+              the general theorem is process/ProcessWalshUncertainty.v, in bits information/BitsUncertainty.v
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)

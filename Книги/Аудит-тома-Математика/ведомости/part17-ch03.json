@@ -5,142 +5,268 @@
  "auto": true,
  "records": [
   {
-   "line": 33,
+   "line": 34,
    "theorem": null,
-   "claim": "а нормировка — условие на конечную сумму. Всё разрешимо перечислением списка — Element-сторона.",
+   "claim": "*выводятся*: монотонность, сложение, дополнение, полная вероятность[^7]. Всё разрешимо",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П9. 15.12.2026, первая вычитка: правила вероятности в Probability.v приняты условиями раздела; вывода из весов списка нет."
+   "verdict": "ok",
+   "note": "Место П9. закрыто 15.12.2026 (слово автора 346-а…349-а): FiniteProbabilityModel: правила следуют из двух условий на веса."
   },
   {
-   "line": 68,
+   "line": 62,
    "theorem": null,
-   "claim": "не маловероятный, а P1-несовместный результат — несовместимый с первичным правилом события.*",
+   "claim": "доказано как абсурд. Известно и когда неравенство строгое: ровно тогда, когда есть исход с",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П10. 15.12.2026, первая вычитка: P1 — запрет самовключения; событие с неверным числом ему не противоречит. Верно: таких чисел не даёт никакое распределение."
+   "verdict": "ok",
+   "note": "Место П9. закрыто 15.12.2026 (слово автора 346-а…349-а): conjunction_rule, conjunction_is_strict_iff."
   },
   {
-   "line": 84,
+   "line": 69,
    "theorem": null,
-   "claim": "Слабый закон больших чисел — иное: он утверждает *сходимость по вероятности*",
+   "claim": "принята, а доказана для ряда одинаковых испытаний — вероятность следующего исхода при любом",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П11. 15.12.2026, первая вычитка: сам закон не доказан, а отнесён к пределу-роли; он говорит о конечных рядах и доказывается с вычислимой ступенью. Предел-роль — завершённая последовательность (усиленный закон)."
+   "verdict": "ok",
+   "note": "Место П9. закрыто 15.12.2026 (слово автора 346-а…349-а): IndependentTrials.trials_are_independent, past_does_not_matter."
   },
   {
-   "line": 127,
+   "line": 73,
+   "theorem": null,
+   "claim": "числа, которые оно приписывает событиям, не складываются ни в какое распределение. Ошибка",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П10. закрыто 15.12.2026 (слово автора 346-а…349-а): слово о P1 снято."
+  },
+  {
+   "line": 90,
+   "theorem": null,
+   "claim": "Слабый закон больших чисел говорит о *всяком* числе испытаний: вероятность того, что среднее",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П11. закрыто 15.12.2026 (слово автора 346-а…349-а): IndependentTrials.weak_law_of_large_numbers; усиленный закон назван невыведенным."
+  },
+  {
+   "line": 139,
    "theorem": "bayes_rule",
    "file": "src/Probability.v",
-   "claim": "[^1]: `bayes_rule`: $P(H\\mid E) P(E) = P(E\\mid H) P(H)$ над ℚ, конструктивно; условная вероятность — отдельный класте",
+   "claim": "[^1]: `bayes_rule` (в `ConditionalProbability`): $P(H\\mid E) P(E) = P(E\\mid H) P(H)$ над ℚ; на конечной модели — `ba",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Probability.v:140): Theorem bayes_rule : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), cond_prob H E HE_pos == (cond_prob E H HH_pos) * P H / P E. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 128,
+   "line": 139,
+   "theorem": "bayes_in_the_model",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "ConditionalProbability`): $P(H\\mid E) P(E) = P(E\\mid H) P(H)$ над ℚ; на конечной модели — `bayes_in_the_model` и `conditioning_is_a_model`: условное распределение снова распределение (в `FiniteProbabi",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:152): Theorem bayes_in_the_model : forall H E (HE : ~ prob E == 0) (HH : ~ prob H == 0), given H E HE == given E H HH * prob H / prob E. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 139,
+   "theorem": "conditioning_is_a_model",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "): $P(H\\mid E) P(E) = P(E\\mid H) P(H)$ над ℚ; на конечной модели — `bayes_in_the_model` и `conditioning_is_a_model`: условное распределение снова распределение (в `FiniteProbabilityModel`). Машинно пр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:162): Theorem conditioning_is_a_model : forall E (HE : ~ prob E == 0), lsum (fun o => w o / prob E) (filter E space) == 1 /\\ (forall o, In o (filter E space) -> 0 <= w o / prob E) /\\ (forall A, lsum (fun o => w o / prob E) (filter A (filter E space)) == given A E HE). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 140,
+   "theorem": "conjunction_rule",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "[^2]: `conjunction_rule` и `conjunction_is_strict_iff` (в `FiniteProbabilityModel`): $P(A\\wedge B)\\le P(A)$ и услови",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:77): Theorem conjunction_rule : forall A B, prob (e_and A B) <= prob A. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 140,
+   "theorem": "conjunction_is_strict_iff",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "[^2]: `conjunction_rule` и `conjunction_is_strict_iff` (в `FiniteProbabilityModel`): $P(A\\wedge B)\\le P(A)$ и условие строгости. В `Proba",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:114): Theorem conjunction_is_strict_iff : forall A B, prob (e_and A B) < prob A <-> exists o, In o space /\\ 0 < w o /\\ A o = true /\\ B o = false. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 140,
    "theorem": "conjunction_fallacy_detected",
    "file": "src/Probability.v",
-   "claim": "[^2]: `conjunction_fallacy_detected`: $P(A\\wedge B)\\le P(A)$; `conjunction_fallacy_absurd`: предположение $P(A\\wedge",
+   "claim": ")\\le P(A)$ и условие строгости. В `Probability` то же неравенство стоит правилом раздела (`conjunction_fallacy_detected`), а `conjunction_fallacy_absurd` выводит противоречие из обратного. Машинно про",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Probability.v:256): Theorem conjunction_fallacy_detected : forall A B, P (conj_event A B) <= P A. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 128,
+   "line": 140,
    "theorem": "conjunction_fallacy_absurd",
    "file": "src/Probability.v",
-   "claim": "[^2]: `conjunction_fallacy_detected`: $P(A\\wedge B)\\le P(A)$; `conjunction_fallacy_absurd`: предположение $P(A\\wedge B)>P(A)$ ведёт к противоречию. Машинно проверено, 0 акси",
+   "claim": "Probability` то же неравенство стоит правилом раздела (`conjunction_fallacy_detected`), а `conjunction_fallacy_absurd` выводит противоречие из обратного. Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Probability.v:267): Theorem conjunction_fallacy_absurd : forall A B, P (conj_event A B) > P A -> False. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 128,
-   "theorem": null,
-   "claim": "[^2]: `conjunction_fallacy_detected`: $P(A\\wedge B)\\le P(A)$; `conjunction_fallacy_absurd`: предположение $P(A\\wedge B)>P(A)$ ведёт к противоречию. Машинно проверено, 0 аксиом.",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П9. 15.12.2026, первая вычитка: conjunction_fallacy_detected повторяет условие раздела P(A∧B)≤P(A); теоремы за словом «теорема» не стояло."
-  },
-  {
-   "line": 129,
+   "line": 141,
    "theorem": "base_rate_fallacy_detected",
    "file": "src/Probability.v",
-   "claim": "[^3]: `base_rate_fallacy_detected` и `bayes_asymmetry`: при $P(H),P(E),P(H\\wedge E)\\neq 0$ из $P(H\\mid E)=P(E\\mid H)$",
+   "claim": "[^3]: `base_rate_fallacy_detected` и `bayes_asymmetry`: при $P(H),P(E),P(H\\wedge E)\\neq 0$ из $P(H\\mid E)=P(E\\mid H)",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Probability.v:207): Theorem base_rate_fallacy_detected : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), ~ (P (conj_event H E) == 0) -> cond_prob H E HE_pos == cond_prob E H HH_pos -> P H == P E. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 129,
+   "line": 141,
    "theorem": "bayes_asymmetry",
    "file": "src/Probability.v",
-   "claim": "[^3]: `base_rate_fallacy_detected` и `bayes_asymmetry`: при $P(H),P(E),P(H\\wedge E)\\neq 0$ из $P(H\\mid E)=P(E\\mid H)$ следует $P(H)=P(E)$; асимметри",
+   "claim": "[^3]: `base_rate_fallacy_detected` и `bayes_asymmetry`: при $P(H),P(E),P(H\\wedge E)\\neq 0$ из $P(H\\mid E)=P(E\\mid H)$ следует $P(H)=P(E)$; асимметр",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Probability.v:320): Theorem bayes_asymmetry : forall H E (HE_pos : ~ (P E == 0)) (HH_pos : ~ (P H == 0)), ~ (P (conj_event H E) == 0) -> ~ (P H == P E) -> ~ (cond_prob H E HE_pos == cond_prob E H HH_pos). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 130,
+   "line": 141,
+   "theorem": "base_rate_in_the_model",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "\\mid E)=P(E\\mid H)$ следует $P(H)=P(E)$; асимметрия Байеса как контрапозиция; на модели — `base_rate_in_the_model`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:156): Theorem base_rate_in_the_model : forall H E (HE : ~ prob E == 0) (HH : ~ prob H == 0), ~ prob (e_and H E) == 0 -> given H E HE == given E H HH -> prob H == prob E. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
+   "theorem": "trials_are_independent",
+   "file": "src/stdlib/IndependentTrials.v",
+   "claim": "[^4]: `trials_are_independent` и `past_does_not_matter` (в `IndependentTrials`): у ряда одинаковых испытаний вес ряд",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IndependentTrials.v:106): Theorem trials_are_independent : forall n A B, prob_n (S n) (fun s => first_is A s && rest_is B s) == prob Out space w A * prob_n n B. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
+   "theorem": "past_does_not_matter",
+   "file": "src/stdlib/IndependentTrials.v",
+   "claim": "[^4]: `trials_are_independent` и `past_does_not_matter` (в `IndependentTrials`): у ряда одинаковых испытаний вес ряда есть произведение весов,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IndependentTrials.v:123): Theorem past_does_not_matter : forall n A B, ~ prob_n n B == 0 -> prob_n (S n) (fun s => first_is A s && rest_is B s) / prob_n (S n) (rest_is B) == prob Out space w A. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 142,
    "theorem": "gamblers_fallacy_detected",
    "file": "src/Probability.v",
-   "claim": "[^4]: `gamblers_fallacy_detected`/`gamblers_fallacy_absurd`: если испытания заданы независимыми, прошлые исходы не ме",
+   "claim": "изведение весов, и вероятность следующего исхода при любом прошлом равна его вероятности. `gamblers_fallacy_detected`/`gamblers_fallacy_absurd` — то же, когда независимость задана предпосылкой. Машинн",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Probability.v:289): Theorem gamblers_fallacy_detected : forall A B (HB : ~ (P B == 0)), independent A B -> cond_prob A B HB == P A. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 130,
+   "line": 142,
    "theorem": "gamblers_fallacy_absurd",
    "file": "src/Probability.v",
-   "claim": "[^4]: `gamblers_fallacy_detected`/`gamblers_fallacy_absurd`: если испытания заданы независимыми, прошлые исходы не меняют вероятность следующего;",
+   "claim": "ть следующего исхода при любом прошлом равна его вероятности. `gamblers_fallacy_detected`/`gamblers_fallacy_absurd` — то же, когда независимость задана предпосылкой. Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Probability.v:303): Theorem gamblers_fallacy_absurd : forall A B (HB : ~ (P B == 0)), independent A B -> ~ (cond_prob A B HB == P A) -> False. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 130,
-   "theorem": null,
-   "claim": "[^4]: `gamblers_fallacy_detected`/`gamblers_fallacy_absurd`: если испытания заданы независимыми, прошлые исходы не меняют вероятность следующего; противное — абсурд. 0 аксиом.",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П9. 15.12.2026, первая вычитка: независимость испытаний — предпосылка; ряд испытаний не построен."
-  },
-  {
-   "line": 131,
+   "line": 143,
    "theorem": "markov",
    "file": "src/stdlib/ChebyshevLLN.v",
-   "claim": "[^5]: `markov` ($P(X\\ge a)\\le \\mathbb{E}[X]/a$ для $X\\ge 0$) и `chebyshev` (через дисперсию), над ℚ на конечном распр",
+   "claim": "[^5]: `markov` ($P(X\\ge a)\\le \\mathbb{E}[X]/a$ для $X\\ge 0$) и `chebyshev` (через дисперсию), над ℚ на конечном расп",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:103): Lemma markov : forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:102): Lemma markov : forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 131,
+   "line": 143,
    "theorem": "chebyshev",
    "file": "src/stdlib/ChebyshevLLN.v",
-   "claim": "[^5]: `markov` ($P(X\\ge a)\\le \\mathbb{E}[X]/a$ для $X\\ge 0$) и `chebyshev` (через дисперсию), над ℚ на конечном распределении (`dist` $=$ список пар значение-вес). Машинно пр",
+   "claim": "[^5]: `markov` ($P(X\\ge a)\\le \\mathbb{E}[X]/a$ для $X\\ge 0$) и `chebyshev` (через дисперсию), над ℚ на конечном распределении (`dist` $=$ список пар значение-вес). Машинно п",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:127): Lemma chebyshev : forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqdev mu l). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:126): Lemma chebyshev : forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqdev mu l). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 132,
+   "line": 144,
+   "theorem": "weak_law_of_large_numbers",
+   "file": "src/stdlib/IndependentTrials.v",
+   "claim": "[^6]: `weak_law_of_large_numbers` (в `IndependentTrials`): при $n \\ge$ `enough` $\\varepsilon\\,\\delta$ вероятность от",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IndependentTrials.v:239): Theorem weak_law_of_large_numbers : forall eps delta, 0 < eps -> 0 < delta -> forall n, (enough eps delta <= n)%nat -> prob_n n (deviates n eps) <= delta. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "sum_variance",
+   "file": "src/stdlib/IndependentTrials.v",
+   "claim": "$n \\ge$ `enough` $\\varepsilon\\,\\delta$ вероятность отклонения не больше $\\delta$; опора — `sum_variance` (дисперсия суммы равна $n\\sigma^2$) и `deviation_bound`. `chebyshev_lln_boundary` (в `Chebyshev",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IndependentTrials.v:155): Theorem sum_variance : forall n, lsum (fun s => ((total s - qn n * mu) * (total s - qn n * mu)) * weight s) (trials n) == qn n * sigma2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
+   "theorem": "deviation_bound",
+   "file": "src/stdlib/IndependentTrials.v",
+   "claim": "клонения не больше $\\delta$; опора — `sum_variance` (дисперсия суммы равна $n\\sigma^2$) и `deviation_bound`. `chebyshev_lln_boundary` (в `ChebyshevLLN`) собирает неравенства Маркова и Чебышёва и неотр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IndependentTrials.v:208): Theorem deviation_bound : forall n eps, (0 < n)%nat -> 0 < eps -> prob_n n (deviates n eps) <= cheb_bound sigma2 eps n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 144,
    "theorem": "chebyshev_lln_boundary",
    "file": "src/stdlib/ChebyshevLLN.v",
-   "claim": "[^6]: `chebyshev_lln_boundary` формализует *разрез*: чебышёвская граница при фиксированном $n$ — Element (разрешимо),",
+   "claim": "$\\delta$; опора — `sum_variance` (дисперсия суммы равна $n\\sigma^2$) и `deviation_bound`. `chebyshev_lln_boundary` (в `ChebyshevLLN`) собирает неравенства Маркова и Чебышёва и неотрицательность остатк",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:172): Theorem chebyshev_lln_boundary : (forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l) /\\ (forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqde По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ChebyshevLLN.v:171): Theorem chebyshev_lln_boundary : (forall (l : dist) (a : Q), Forall (fun p => 0 <= fst p) l -> Forall (fun p => 0 <= snd p) l -> 0 < a -> a * tail_w a l <= expect l) /\\ (forall (l : dist) (mu eps : Q), Forall (fun p => 0 <= snd p) l -> 0 < eps -> sq eps * tail_w (sq eps) (sqdev mu l) <= expect (sqde По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 132,
+   "line": 144,
    "theorem": null,
-   "claim": "[^6]: `chebyshev_lln_boundary` формализует *разрез*: чебышёвская граница при фиксированном $n$ — Element (разрешимо), а утверждение о пределе $n\\to\\infty$ — предел-роль; `cheb_bound` — явная убывающая оценка по $n$. Это не полная формализация ЗБЧ как аналитической теоремы. Машинно проверено, 0 аксио",
+   "claim": "[^6]: `weak_law_of_large_numbers` (в `IndependentTrials`): при $n \\ge$ `enough` $\\varepsilon\\,\\delta$ вероятность отклонения не больше $\\delta$; опора — `sum_variance` (дисперсия суммы равна $n\\sigma^2$) и `deviation_bound`. `chebyshev_lln_boundary` (в `ChebyshevLLN`) собирает неравенства Маркова и ",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П11. 15.12.2026, первая вычитка: в теореме три неравенства (Марков, Чебышёв, неотрицательность остатка); о пределе и о разрезе в ней ничего нет."
+   "verdict": "ok",
+   "note": "Место П11. закрыто 15.12.2026 (слово автора 346-а…349-а): содержание chebyshev_lln_boundary названо верно."
+  },
+  {
+   "line": 145,
+   "theorem": "inclusion_exclusion",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "[^7]: `FiniteProbabilityModel`: `conjunction_rule`, `inclusion_exclusion`, `complement_in_the_model`, `total_probability_in_the_model` — из неотрицательных весов",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:83): Theorem inclusion_exclusion : forall A B, prob (e_or A B) + prob (e_and A B) == prob A + prob B. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "complement_in_the_model",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "[^7]: `FiniteProbabilityModel`: `conjunction_rule`, `inclusion_exclusion`, `complement_in_the_model`, `total_probability_in_the_model` — из неотрицательных весов с суммой единица; равно",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:92): Theorem complement_in_the_model : forall A, prob A + prob (e_not A) == 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "total_probability_in_the_model",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "eProbabilityModel`: `conjunction_rule`, `inclusion_exclusion`, `complement_in_the_model`, `total_probability_in_the_model` — из неотрицательных весов с суммой единица; равновероятные исходы — `uniform",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:106): Theorem total_probability_in_the_model : forall A B, prob A == prob (e_and A B) + prob (e_and A (e_not B)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 145,
+   "theorem": "uniform_model",
+   "file": "src/stdlib/FiniteProbabilityModel.v",
+   "claim": "bility_in_the_model` — из неотрицательных весов с суммой единица; равновероятные исходы — `uniform_model`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FiniteProbabilityModel.v:209): Theorem uniform_model : forall (O : Type) (space : list O), space <> [] -> (forall o, In o space -> 0 <= uniform_weight space o) /\\ lsum (uniform_weight space) space == 1 /\\ forall A, prob O space (uniform_weight space) A == inject_Z (Z.of_nat (length (filter A space))) / inject_Z (Z.of_nat (length  По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

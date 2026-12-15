@@ -2952,6 +2952,468 @@
       "methods",
       "0-axioms"
     ],
-    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно."
+    "notes": "Фактический счёт: 9 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 12 объявлений Closed under the global context. Карточка Carbon (этап 1, порция 08, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): посылки аддитивности, нормировки и роста вместе не выполняет ни одна рациональная функция (`LogarithmProcess.no_rational_measure`); `mono_traps_three` и `mono_narrows_three` читаются о процессе."
+  },
+  {
+    "num": 2221,
+    "path": "src/information/LogarithmProcess.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Characterization of the logarithm by additivity and monotony — classical (Erdos 1946; Shannon 1948).",
+    "title": "The measure of information on numbers of outcomes is a process; no rational measure exists",
+    "topic": "No rational function is additive, normalized and growing: f(3)=a/b would give 2^a=3^b. The process lg n k = log2(n^(2^k))/2^k has an error of at most 1/2^k, is such a measure, and is the only one; comparing it with a fraction is one comparison of whole numbers.",
+    "role": "Base of EntropyUniqueness.v; explains the growth premise of ShannonUniqueness.v.",
+    "qed": 25,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms",
+      "ToS: information.ShannonUniqueness",
+      "From ToS Require stdlib.DyadicBits.",
+      "From ToS Require numbertheory.PrimeFactorization.",
+      "From ToS Require numbertheory.ChebyshevPsiBounds."
+    ],
+    "err": {
+      "elements": "числа исходов; двоичные длины степеней",
+      "roles": "мера информации; её ступени",
+      "rules": "сложение при умножении чисел; единица на двух исходах; рост",
+      "p4": "рациональной меры нет, процесс есть; погрешность каждой ступени известна"
+    },
+    "lemmas": [
+      {
+        "name": "no_rational_measure",
+        "kind": "Theorem",
+        "role": "★ рациональной меры с тремя правилами нет"
+      },
+      {
+        "name": "additivity_leaves_three_free",
+        "kind": "Theorem",
+        "role": "★ двух правил мало: f(3) свободно"
+      },
+      {
+        "name": "lg/lg_settles",
+        "kind": "Definition/Theorem",
+        "role": "★ процесс и его погрешность"
+      },
+      {
+        "name": "lg_compared_with_a_fraction",
+        "kind": "Theorem",
+        "role": "★ сравнение с дробью за один шаг"
+      },
+      {
+        "name": "Measure/lg_is_a_measure/measure_is_unique",
+        "kind": "Record/Theorem",
+        "role": "★ мера есть, и она одна"
+      },
+      {
+        "name": "no_rational_fills_log_three",
+        "kind": "Theorem",
+        "role": "★ log₂3: роль есть, элемента нет"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "no_rational_measure",
+        "analysis": "Отсюда видно, что теоремы о рациональной f с посылкой роста (mono_traps_three) читаются только о процессе.",
+        "tags": [
+          "vacuous premise",
+          "irrationality"
+        ]
+      },
+      {
+        "name": "measure_is_unique",
+        "analysis": "Число двоичных цифр у n^b зажимает b·F(n) между двумя целыми соседями.",
+        "tags": [
+          "uniqueness"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Мера информации построена как процесс ℕ→ℚ с известной погрешностью, и доказано, что рациональной меры нет.",
+      "caveat": "Характеризация логарифма классическая; запись в Lean над вещественными числами есть в отдельном проекте."
+    },
+    "tags": [
+      "logarithm",
+      "information",
+      "role-limit",
+      "uniqueness"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2222,
+    "path": "src/information/EntropyUniqueness.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Shannon's uniqueness theorem (1948), Faddeev, Khinchin.",
+    "title": "Shannon's entropy is the only measure with four rules, on all rational distributions",
+    "topic": "Distributions are given by counts. Additivity, the unit, growth on even outcomes and the rule of grouping force -sum p log2 p; the measure exists as a process with a known error and depends on the probabilities alone. No continuity is asked.",
+    "role": "Flagship theorem of Chapter 17.5.",
+    "qed": 19,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Qabs, Lqa, Lia, List, Setoid, Morphisms",
+      "ToS: information.ShannonUniqueness",
+      "ToS: information.LogarithmProcess",
+      "ToS: stdlib.FiniteSums"
+    ],
+    "err": {
+      "elements": "счёты исходов n₁…n_k",
+      "roles": "мера неопределённости распределения",
+      "rules": "сложение, единица, рост, группировка",
+      "p4": "значения — процессы; равна ли энтропия дроби, решает EntropyExactness"
+    },
+    "lemmas": [
+      {
+        "name": "Entropy",
+        "kind": "Record",
+        "role": "четыре правила"
+      },
+      {
+        "name": "entropy_is_unique",
+        "kind": "Theorem",
+        "role": "★ мера одна"
+      },
+      {
+        "name": "shannon/shannon_is_an_entropy",
+        "kind": "Definition/Theorem",
+        "role": "★ она существует"
+      },
+      {
+        "name": "shannon_is_the_only_one",
+        "kind": "Theorem",
+        "role": "★ H = −Σ p·log₂p вынуждена"
+      },
+      {
+        "name": "shannon_settles/shannon_by_frequencies",
+        "kind": "Theorem",
+        "role": "погрешность; зависимость только от вероятностей"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "shannon_is_the_only_one",
+        "analysis": "Группировка выражает энтропию счётов через меру равновероятных исходов, а та единственна по LogarithmProcess.",
+        "tags": [
+          "uniqueness",
+          "grouping"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Единственность энтропии — над процессами ℕ→ℚ, без вещественных чисел, непрерывности и аксиом.",
+      "caveat": "Теорема Шеннона классическая; запись в Lean над вещественными числами есть."
+    },
+    "tags": [
+      "entropy",
+      "Shannon",
+      "uniqueness",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2223,
+    "path": "src/information/EntropyInequalities.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Gibbs' inequality, maximum entropy, non-negativity of mutual information — classical.",
+    "title": "The inequalities of information theory as comparisons of whole numbers",
+    "topic": "N times the entropy is the logarithm of N^N / prod n_i^n_i, so Gibbs' inequality with its equality case, the greatest entropy of the even distribution and the sign of the mutual information are comparisons of whole numbers; the entropy process inherits them.",
+    "role": "Second half of Chapter 17.5: the inequalities that the page had left beyond its layer.",
+    "qed": 33,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Lia, Bool, ZArith, QArith, Qabs, Lqa, Setoid",
+      "ToS: stdlib.compression.CompressionLimit",
+      "ToS: information.ShannonUniqueness",
+      "ToS: information.LogarithmProcess",
+      "ToS: information.EntropyUniqueness",
+      "ToS: stdlib.FiniteSums"
+    ],
+    "err": {
+      "elements": "целые счёты и их степени",
+      "roles": "расхождение; наибольшая неопределённость; общее двух систем",
+      "rules": "сравнение произведения степеней со степенью суммы",
+      "p4": "логарифм не нужен: сравниваются два целых числа"
+    },
+    "lemmas": [
+      {
+        "name": "gibbs/gibbs_equality",
+        "kind": "Theorem",
+        "role": "★ неравенство Гиббса и случай равенства"
+      },
+      {
+        "name": "uniform_is_greatest/uniform_is_the_only_greatest",
+        "kind": "Theorem",
+        "role": "★ наибольшая — у равномерного, и только у него"
+      },
+      {
+        "name": "mutual_information_nonneg/mutual_information_zero_iff",
+        "kind": "Theorem",
+        "role": "★ взаимная информация и независимость"
+      },
+      {
+        "name": "joint_at_most_the_sum",
+        "kind": "Theorem",
+        "role": "пара не больше суммы"
+      },
+      {
+        "name": "entropy_is_one_comparison/entropy_at_most_even",
+        "kind": "Theorem",
+        "role": "★ перенос на процесс энтропии"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "gibbs_equality",
+        "analysis": "Равенство только при пропорциональных счётах; доказано индукцией без выпуклости логарифма.",
+        "tags": [
+          "Gibbs",
+          "equality case"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Неравенства энтропии доказаны в целых числах, без логарифма и без аксиом.",
+      "caveat": "Классические факты; опора — CompressionLimit.gibbs_integer."
+    },
+    "tags": [
+      "entropy",
+      "Gibbs",
+      "mutual information"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2224,
+    "path": "src/information/EntropyExactness.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Rationality of log2 of a rational number — elementary number theory.",
+    "title": "When the entropy of a rational distribution is an Element: one terminating criterion",
+    "topic": "The entropy of counts n_i with the sum N equals a rational number exactly when N^N is a power of two times prod n_i^n_i; one computation decides it. Dyadic counts pass, and so do 9, 8, 6, 1 of 24 with the entropy 7/4; three even outcomes do not.",
+    "role": "Corrects and sharpens the cut of Chapter 17.5: 'not dyadic' does not mean 'role-limit'.",
+    "qed": 12,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Lia, Bool, ZArith, QArith, Qabs, Lqa, Setoid",
+      "ToS: information.ShannonUniqueness",
+      "ToS: information.LogarithmProcess",
+      "ToS: information.EntropyUniqueness",
+      "ToS: information.EntropyInequalities",
+      "ToS: stdlib.FiniteSums"
+    ],
+    "err": {
+      "elements": "счёты; степени двойки",
+      "roles": "значение энтропии — Element или предел-роль",
+      "rules": "сравнение N^N с произведением степеней с точностью до степени двойки",
+      "p4": "процесс дан всегда; равен ли он дроби, решается за конечное число шагов"
+    },
+    "lemmas": [
+      {
+        "name": "is_exact/exactness_is_decided",
+        "kind": "Definition/Theorem",
+        "role": "★ критерий вычисляется"
+      },
+      {
+        "name": "entropy_value",
+        "kind": "Theorem",
+        "role": "значение H = t/N"
+      },
+      {
+        "name": "entropy_is_an_element_iff",
+        "kind": "Theorem",
+        "role": "★ равна дроби ровно тогда, когда отношение — степень двойки"
+      },
+      {
+        "name": "dyadic_is_exact",
+        "kind": "Theorem",
+        "role": "степени двойки проходят"
+      },
+      {
+        "name": "entropy_of_9_8_6_1",
+        "kind": "Theorem",
+        "role": "★ 9, 8, 6, 1 из 24 — ровно 7/4"
+      },
+      {
+        "name": "entropy_of_three_is_no_element",
+        "kind": "Theorem",
+        "role": "★ три равных исхода — предел-роль"
+      },
+      {
+        "name": "entropy_exactness_capstone",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "entropy_is_an_element_iff",
+        "analysis": "Если b·log₂ отношения — целое, то целым числом двоек является и само отношение: нечётные части обязаны совпасть.",
+        "tags": [
+          "criterion",
+          "odd part"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Граница Element / role-limit на энтропии рациональных распределений проведена одним терминирующим критерием.",
+      "caveat": "Арифметика элементарна; новое в корпусе — сам критерий и пример вне степеней двойки."
+    },
+    "tags": [
+      "entropy",
+      "Element",
+      "role-limit",
+      "decidability"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. Добавлен при перечитывании страницы 17.5: прежние слова «на всяком другом распределении — предел-роль» неверны."
+  },
+  {
+    "num": 2225,
+    "path": "src/information/CodeTreeLimit.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Kraft's equality for complete trees and Shannon's lower bound — classical.",
+    "title": "Every code tree: Kraft's equality and the entropy as the lower bound",
+    "topic": "For every binary code tree the sum of 2^(-l_i) is one; with any counts of the symbols the record is not shorter than the entropy, and it reaches it when the frequencies are the powers of two given by the depths.",
+    "role": "General form of the one tree of VerifiedHuffman.v for Chapter 17.6.",
+    "qed": 8,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia, List",
+      "ToS: stdlib.compression.VerifiedHuffman",
+      "ToS: stdlib.compression.CompressionLimit",
+      "ToS: stdlib.FiniteSums"
+    ],
+    "err": {
+      "elements": "кодовое дерево; глубины листьев; счёты символов",
+      "roles": "длина записи; её наименьшая граница",
+      "rules": "листья делят единицу пополам на каждом узле",
+      "p4": "дерево конечно, обе стороны вычисляются"
+    },
+    "lemmas": [
+      {
+        "name": "kraft_equality_every_tree",
+        "kind": "Theorem",
+        "role": "★ равенство Крафта для всякого дерева"
+      },
+      {
+        "name": "tree_is_not_shorter_than_entropy",
+        "kind": "Theorem",
+        "role": "★ запись не короче энтропии"
+      },
+      {
+        "name": "tree_reaches_entropy",
+        "kind": "Theorem",
+        "role": "★ когда граница достигается"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "tree_is_not_shorter_than_entropy",
+        "analysis": "Глубины листьев дают веса 2^(−l); дальше — неравенство Гиббса в целых числах.",
+        "tags": [
+          "Kraft",
+          "lower bound"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Граница Шеннона для всякого дерева — в целых числах, без аксиом.",
+      "caveat": "Классические факты; верхняя граница «энтропия плюс один бит» и наилучшее дерево Хаффмана не доказаны."
+    },
+    "tags": [
+      "Kraft",
+      "prefix code",
+      "entropy"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2226,
+    "path": "src/information/BitsUncertainty.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Donoho-Stark uncertainty principle (1989) — classical.",
+    "title": "Uncertainty of place and frequency in questions and bits",
+    "topic": "For a nonzero rational signal on 2^k points with s nonzero places and t nonzero Walsh frequencies, naming a place and naming a frequency take together at least k questions, and the bound is reached by a point and by a constant signal.",
+    "role": "Puts a general theorem under the information principle of Chapter 17.7.",
+    "qed": 5,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia",
+      "ToS: information.ShannonUniqueness",
+      "ToS: information.LogarithmProcess",
+      "ToS: process.ProcessCore",
+      "ToS: process.ProcessArithmetic",
+      "ToS: process.ProcessFubiniGeneral",
+      "ToS: process.ProcessL2CauchySchwarz",
+      "ToS: process.ProcessCompactSpectral",
+      "ToS: process.ProcessSelfAdjointSpectral",
+      "ToS: process.ProcessL2BesselGeneral",
+      "ToS: process.ProcessPositionMomentum",
+      "ToS: process.ProcessWalshHadamard",
+      "ToS: process.ProcessWalshUncertainty"
+    ],
+    "err": {
+      "elements": "сигнал на 2^k точках; его частоты Уолша",
+      "roles": "цена места; цена частоты",
+      "rules": "2^k ≤ s·t",
+      "p4": "носители конечны, числа вопросов вычисляются"
+    },
+    "lemmas": [
+      {
+        "name": "places/frequencies",
+        "kind": "Definition",
+        "role": "сколько мест и частот не нуль"
+      },
+      {
+        "name": "questions_for_place_and_frequency",
+        "kind": "Theorem",
+        "role": "★ вместе не меньше k вопросов"
+      },
+      {
+        "name": "uncertainty_of_the_measure",
+        "kind": "Theorem",
+        "role": "★ то же для меры-процесса lg"
+      },
+      {
+        "name": "the_bound_is_reached",
+        "kind": "Theorem",
+        "role": "★ граница достигается с двух сторон"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "questions_for_place_and_frequency",
+        "analysis": "Перевод произведения 2^k ≤ s·t в сумму двоичных длин; опора — ProcessWalshUncertainty.walsh_donoho_stark_uncertainty.",
+        "tags": [
+          "uncertainty",
+          "bits"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Принцип Донохо — Старка записан ценой в вопросах и мерой-процессом, без аксиом.",
+      "caveat": "Теорема известна; в корпусе общая форма уже была (Часть VII)."
+    },
+    "tags": [
+      "uncertainty",
+      "Walsh",
+      "information"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
   }
 ]

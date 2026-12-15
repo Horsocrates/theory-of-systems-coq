@@ -1544,7 +1544,7 @@
       "caveat": "Всё классично: уравнение Чепмена-Колмогорова (марковские цепи / полугруппа степеней матрицы) и формула сложения Фибоначчи. Доказаны ЛИШЬ конечные экземпляры (golden и full-shift, K1+K2<=6) через vm_compute; ОБЩИЙ закон M^{K1+K2}=M^{K1}M^{K2} не сформулирован и не доказан. Коммутативность ck(K1,K2)=ck(K2,K1) проверена на двух парах. 'Процесс' — единственная ToS-глосса. Header '15 Qed' совпадает с фактом."
     },
     "tags": ["chapman-kolmogorov", "green-function", "propagator", "fibonacci", "transfer-matrix", "methods"],
-    "notes": "STATUS header '15 Qed, 0 Admitted, 0 new axioms' matches actual (15 Qed, 0 Admitted, 0 own axioms). No Qed drift. Scope honesty: only finite concrete instances are verified (no general semigroup theorem); the Fibonacci-addition tie is a genuine but classical identity surfaced via the golden propagator."
+    "notes": "STATUS header '15 Qed, 0 Admitted, 0 new axioms' matches actual (15 Qed, 0 Admitted, 0 own axioms). No Qed drift. Scope honesty: only finite concrete instances are verified (no general semigroup theorem); the Fibonacci-addition tie is a genuine but classical identity surfaced via the golden propagator. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): общий случай — `MixingGeneral.chapman_kolmogorov`."
   },
   {
     "num": 1105,
@@ -3450,7 +3450,7 @@
       "caveat": "Стандартная теория кодирования (Крафт–Макмиллан, Хаффман, граница Шеннона) — классика; здесь только конечные инстансы, общие теоремы и неравенство avg≥H НЕ доказаны (совпадение с энтропией лишь в комментарии). Нет ToS-онтологии."
     },
     "tags": ["information-theory", "huffman", "kraft", "prefix-code", "exact-Q", "exposition"],
-    "notes": "Header STATUS says 10 Qed; actual Qed. count = 10 (match). 0 own Axiom/Parameter."
+    "notes": "Header STATUS says 10 Qed; actual Qed. count = 10 (match). 0 own Axiom/Parameter. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): общая нижняя граница — `CodeTreeLimit.v`; верхняя не формализована."
   },
   {
     "num": 1147,
@@ -7920,7 +7920,8 @@
       "claim": "Конкретно-рациональная проверка второго закона: на нескольких точках a>1/2 смешивание doubly-stochastic ядром не убывает (Паде-)энтропию S2, итерация строго растит её, максимум в 1/2 — и для этого не нужна гипотеза прошлого.",
       "caveat": "НЕ общая теорема: только ~6 точек через vm_compute, ∀a не доказан. S2 на ln_pade (приближение логарифма), значит это аппроксимированная, а не настоящая энтропия Шеннона. Классический факт (бистохастика ⇒ мажоризация ⇒ рост энтропии, Шур-вогнутость) известен; ново лишь оформление в Q. Заголовка с числом Qed нет."
     },
-    "tags": ["thermodynamics", "second-law", "entropy", "doubly-stochastic", "majorization", "pade-approx", "instance", "honesty-flag"]
+    "tags": ["thermodynamics", "second-law", "entropy", "doubly-stochastic", "majorization", "pade-approx", "instance", "honesty-flag"],
+    "notes": "15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): всякое начало и любое число состояний — `MixingGeneral.entropy_along_the_run`."
   },
   {
     "num": 1243,
@@ -11582,7 +11583,8 @@
       "claim": "Конечная иллюстрация «цена различения растёт к крупным блокам» на четырёх вручную заданных рациональных шкалах K=16-цепи, с порядками, выраженными без деления.",
       "caveat": "Над-брендинг: имя «InformationUncertainty» обещает информационное соотношение неопределённостей, но НИЧЕГО общего не доказано — это таблица из 4 предвычисленных рациональных констант (98/100 и 50/100 ВЫБРАНЫ, не выведены) плюс их перекрёстные сравнения. Классические энтропийные/Heisenberg-неравенства и теория rate-distortion не сформулированы. Чисто экспозиционно; ценность — наглядность, не результат."
     },
-    "tags": ["heisenberg", "information", "coarse-graining", "block-measurement", "rational-arithmetic", "exposition", "K16", "Element"]
+    "tags": ["heisenberg", "information", "coarse-graining", "block-measurement", "rational-arithmetic", "exposition", "K16", "Element"],
+    "notes": "15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): неопределённости блоков — таблица чисел; на полном разрешении цена бита 49/200; общая теорема — `BitsUncertainty.v`."
   },
   {
     "num": 1322,
@@ -31350,7 +31352,7 @@
                  "P4",
                  "methods"
              ],
-    "notes":  "DRIFT: none for Qed (header says 7, actual 7). Markov & Chebyshev framed as 'new theorem' in header — flagged as over-branding (both are textbook). Infinite product / a.s. convergence only cited, not formalized."
+    "notes":  "DRIFT: none for Qed (header says 7, actual 7). Markov & Chebyshev framed as 'new theorem' in header — flagged as over-branding (both are textbook). Infinite product / a.s. convergence only cited, not formalized. 15.12.2026 (аудит тома, Часть XVII, 347-а; только шапка): слабый закон больших чисел доказан в `IndependentTrials.v`; предел-роль — завершённая последовательность испытаний."
 },
 {
     "num":  1910,
@@ -35457,5 +35459,465 @@
       "plan-door3"
     ],
     "notes": "Формулировки закреплены аудитором (задание 34), доказательства исполнителя (Opus 5.5); принято 04.12.2026: 40 формулировок дословно, итоговые типы сверены ядром (34 проверочные леммы), собственная сборка, все объявления Closed under the global context."
+  },
+  {
+    "num": 2212,
+    "path": "src/stdlib/FiniteSums.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Finite sums — elementary.",
+    "title": "Finite sums over a list of rationals",
+    "topic": "The sum of a rational function over a list, with extensionality, scaling, addition, monotonicity, exchange of two sums and selection by a boolean test.",
+    "role": "Shared tool of the modules of Part XVII: probability, graphs, mixing, entropy.",
+    "qed": 22,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, List, Setoid, Morphisms"
+    ],
+    "err": {
+      "elements": "конечный список; рациональные слагаемые",
+      "roles": "сумма по списку",
+      "rules": "линейность, монотонность, перестановка сумм",
+      "p4": "список конечен, сумма вычисляется"
+    },
+    "lemmas": [
+      {
+        "name": "lsum",
+        "kind": "Fixpoint",
+        "role": "★ сумма функции по списку"
+      },
+      {
+        "name": "lsum_ext",
+        "kind": "Lemma",
+        "role": "равные слагаемые дают равные суммы"
+      },
+      {
+        "name": "lsum_scale",
+        "kind": "Lemma",
+        "role": "постоянный множитель выносится"
+      },
+      {
+        "name": "lsum_le",
+        "kind": "Lemma",
+        "role": "монотонность"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "lsum",
+        "analysis": "Одна функция суммирования вместо местных копий: ею пользуются семь файлов Части.",
+        "tags": [
+          "finite sum"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 1,
+      "level": "exposition",
+      "claim": "",
+      "caveat": "Вспомогательный файл."
+    },
+    "tags": [
+      "finite sum",
+      "tools"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2216,
+    "path": "src/stdlib/graph/GraphReachability.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Correctness of depth-first search on finite graphs — classical.",
+    "title": "The bounded search of Graph.v answers correctly; on infinite paths the question is LPO",
+    "topic": "is_reachable and is_acyclic_bool answer yes exactly when there is a path and no cycle: a path without repetitions is not longer than the list of vertices. For infinite paths 'does it arrive' for every path is equivalent to LPO.",
+    "role": "Completes Graph.v for Chapter 17.2.",
+    "qed": 13,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: List, Arith, Lia, Bool",
+      "ToS: foundation.RoleLimitLadder",
+      "ToS: stdlib.Graph"
+    ],
+    "err": {
+      "elements": "списки вершин и рёбер",
+      "roles": "путь; достижимость; цикл",
+      "rules": "из пути убираются повторения",
+      "p4": "топливо конечно и ничего не теряет; на бесконечном пути ответ стоит LPO"
+    },
+    "lemmas": [
+      {
+        "name": "walk/path",
+        "kind": "Inductive/Definition",
+        "role": "путь данной длины и путь"
+      },
+      {
+        "name": "path_without_repetition",
+        "kind": "Lemma",
+        "role": "★ путь укорачивается до пути без повторений"
+      },
+      {
+        "name": "is_reachable_correct",
+        "kind": "Theorem",
+        "role": "★ ответ поиска верен в обе стороны"
+      },
+      {
+        "name": "is_acyclic_correct",
+        "kind": "Theorem",
+        "role": "★ то же для циклов"
+      },
+      {
+        "name": "reachability_on_infinite_paths_is_LPO",
+        "kind": "Theorem",
+        "role": "★ бесконечный путь: вопрос равносилен LPO"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "is_reachable_correct",
+        "analysis": "Для правильно записанного графа; топливо равно числу вершин.",
+        "tags": [
+          "DFS",
+          "correctness"
+        ]
+      },
+      {
+        "name": "reachability_on_infinite_paths_is_LPO",
+        "analysis": "Простейший бесконечный граф — один путь; утверждается равносильность, сам LPO не принимается.",
+        "tags": [
+          "LPO",
+          "price"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Верность поиска и цена того же вопроса на бесконечном пути — в одном файле, без аксиом.",
+      "caveat": "Классические факты."
+    },
+    "tags": [
+      "graph",
+      "reachability",
+      "LPO",
+      "Element"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2217,
+    "path": "src/stdlib/graph/GraphLaplacianGeneral.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Spectral graph theory: positive semidefiniteness and the kernel of the Laplacian — classical.",
+    "title": "The Laplacian of every finite graph and connectedness",
+    "topic": "For every well-formed finite graph the Laplacian is the degree minus the adjacency, symmetric, with zero row sums; its quadratic form is the sum of the squares of the differences along the edges, so rational eigenvalues are not negative, and the graph is connected exactly when only constants give zero.",
+    "role": "General form of GraphLaplacian.v (one path of three vertices) for Chapter 17.2.",
+    "qed": 18,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms",
+      "ToS: stdlib.Graph",
+      "ToS: stdlib.FiniteSums",
+      "ToS: stdlib.graph.GraphReachability"
+    ],
+    "err": {
+      "elements": "списки вершин и рёбер; рациональные функции на вершинах",
+      "roles": "лапласиан — граф как оператор; энергия функции",
+      "rules": "энергия есть сумма квадратов разностей по рёбрам",
+      "p4": "матрица конечна, счёт точен; связность решается поиском"
+    },
+    "lemmas": [
+      {
+        "name": "laplacian",
+        "kind": "Definition",
+        "role": "лапласиан списка рёбер"
+      },
+      {
+        "name": "laplacian_is_degree_minus_adjacency/laplacian_symmetric/laplacian_row_sum_zero",
+        "kind": "Theorem",
+        "role": "строение матрицы"
+      },
+      {
+        "name": "laplacian_energy",
+        "kind": "Theorem",
+        "role": "★ энергия — сумма квадратов разностей"
+      },
+      {
+        "name": "eigenvalues_are_nonnegative",
+        "kind": "Theorem",
+        "role": "★ рациональные собственные значения неотрицательны"
+      },
+      {
+        "name": "zero_energy_is_constant_on_parts",
+        "kind": "Theorem",
+        "role": "нуль — у функций, постоянных на связных частях"
+      },
+      {
+        "name": "connected_iff_only_constants",
+        "kind": "Theorem",
+        "role": "★ связность узнаётся по нулю"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "connected_iff_only_constants",
+        "analysis": "Связность двух вершин решается поиском GraphReachability, поэтому в обратную сторону строится явная функция-отметка.",
+        "tags": [
+          "connectedness",
+          "kernel"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Связность по нулю лапласиана доказана без матричной алгебры и без аксиом.",
+      "caveat": "Классический факт; второе собственное значение и щель не рассмотрены."
+    },
+    "tags": [
+      "graph",
+      "Laplacian",
+      "connectedness"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2218,
+    "path": "src/stdlib/FiniteProbabilityModel.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Finite probability spaces — classical.",
+    "title": "The rules of probability derived from finite weights",
+    "topic": "A list of outcomes with non-negative rational weights of sum one. The rules of probability are theorems about it: monotony, addition, complement, total probability, Bayes; the conjunction is strictly less probable exactly when some weighted outcome lies in one event and not in the other; conditioning gives a model again.",
+    "role": "Derives for Chapter 17.3 what Probability.v takes as the premises of a section.",
+    "qed": 25,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Lqa, Lia, List, Bool, Setoid, Morphisms",
+      "ToS: stdlib.FiniteSums",
+      "ToS: Probability",
+      "From ToS Require stdlib.ConditionalProbability.",
+      "From ToS Require stdlib.ChebyshevLLN."
+    ],
+    "err": {
+      "elements": "список исходов; рациональные веса",
+      "roles": "событие — разрешимый предикат; вероятность — вес события",
+      "rules": "веса неотрицательны, их сумма — единица",
+      "p4": "исходов конечное число, всякая вероятность вычисляется"
+    },
+    "lemmas": [
+      {
+        "name": "prob",
+        "kind": "Definition",
+        "role": "вероятность события"
+      },
+      {
+        "name": "conjunction_rule/inclusion_exclusion/complement_in_the_model/total_probability_in_the_model",
+        "kind": "Theorem",
+        "role": "★ правила вероятности — следствия двух условий"
+      },
+      {
+        "name": "conjunction_is_strict_iff",
+        "kind": "Theorem",
+        "role": "★ когда неравенство строгое"
+      },
+      {
+        "name": "bayes_in_the_model/base_rate_in_the_model",
+        "kind": "Theorem",
+        "role": "★ Байес и базовая ставка"
+      },
+      {
+        "name": "conditioning_is_a_model",
+        "kind": "Theorem",
+        "role": "★ условное распределение — снова модель"
+      },
+      {
+        "name": "uniform_model",
+        "kind": "Theorem",
+        "role": "равновероятные исходы"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "conjunction_is_strict_iff",
+        "analysis": "Точное условие строгости в «задаче про Линду»: исход с ненулевым весом, который входит в A и не входит в B.",
+        "tags": [
+          "conjunction fallacy"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Правила вероятности выведены из весов, а не приняты; без меры и без аксиом.",
+      "caveat": "Классические факты."
+    },
+    "tags": [
+      "probability",
+      "finite model",
+      "Bayes"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2219,
+    "path": "src/stdlib/IndependentTrials.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Weak law of large numbers (Chebyshev) — classical.",
+    "title": "Independent trials and the weak law of large numbers with a computed stage",
+    "topic": "A row of n equal trials is a finite list of series with the product of the weights. Independence is proved, the past does not change the next outcome, the variance of the sum is n times the variance, and the weak law holds from a number of trials computed from eps and delta.",
+    "role": "Turns the boundary note of ChebyshevLLN.v into a theorem for Chapter 17.3.",
+    "qed": 20,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms",
+      "ToS: stdlib.FiniteSums",
+      "ToS: stdlib.FiniteProbabilityModel",
+      "ToS: stdlib.ChebyshevLLN"
+    ],
+    "err": {
+      "elements": "исходы одного испытания; конечный список рядов длины n",
+      "roles": "независимость; среднее ряда; отклонение",
+      "rules": "вес ряда — произведение весов; дисперсия суммы — сумма дисперсий",
+      "p4": "для каждого n список конечен; завершённая бесконечная последовательность испытаний — предел-роль"
+    },
+    "lemmas": [
+      {
+        "name": "trials/weight/prob_n",
+        "kind": "Fixpoint/Definition",
+        "role": "ряды, их веса, вероятность"
+      },
+      {
+        "name": "trials_are_independent/past_does_not_matter",
+        "kind": "Theorem",
+        "role": "★ независимость доказана; прошлое не меняет следующего исхода"
+      },
+      {
+        "name": "sum_variance",
+        "kind": "Theorem",
+        "role": "★ дисперсия суммы равна nσ²"
+      },
+      {
+        "name": "enough",
+        "kind": "Definition",
+        "role": "ступень, вычисленная по ε и δ"
+      },
+      {
+        "name": "weak_law_of_large_numbers",
+        "kind": "Theorem",
+        "role": "★ слабый закон больших чисел"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "weak_law_of_large_numbers",
+        "analysis": "При n ≥ enough ε δ вероятность отклонения не больше δ. Бесконечное произведение пространств не нужно.",
+        "tags": [
+          "law of large numbers",
+          "modulus"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Закон больших чисел как процесс: всякая ступень — Element, граница проходит по завершённой последовательности испытаний.",
+      "caveat": "Теорема классическая; усиленный закон не выводится."
+    },
+    "tags": [
+      "law of large numbers",
+      "independence",
+      "P4"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context. Теоремы раздела берут данными список исходов и веса."
+  },
+  {
+    "num": 2220,
+    "path": "src/stdlib/foundations/MixingGeneral.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Hardy-Littlewood-Polya majorization, Schur-concavity, Chapman-Kolmogorov — classical.",
+    "title": "Mixing on any number of states: majorization and the growth of entropy from every start",
+    "topic": "For a doubly stochastic step on N states the sum of every convex function does not grow, the start majorizes the result, every distribution majorizes the uniform one, and the Pade entropy does not fall from any start and at any stage. For a stochastic matrix, purity not growing from the uniform start already forces double stochasticity. The equilibrium of a two-state chain is rational and is approached geometrically.",
+    "role": "General form of SecondLaw.v, MajorizationSchur.v and ChapmanKolmogorov.v for Chapter 17.4.",
+    "qed": 31,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Qabs, Qminmax, Lqa, Lia, List, Bool, Setoid, Morphisms",
+      "ToS: SeriesConvergence",
+      "ToS: stdlib.FiniteSums",
+      "From ToS Require foundation.L1_DoublyStochastic.",
+      "From ToS Require stdlib.foundations.MajorizationSchur."
+    ],
+    "err": {
+      "elements": "рациональные распределения на N состояниях; матрицы шага",
+      "roles": "перемешивающий шаг; порядок мажоризации; мера перемешанности",
+      "rules": "строки и столбцы суммируются в единицу; выпуклость",
+      "p4": "каждая ступень конечна; весь ход к равновесию — предел-роль"
+    },
+    "lemmas": [
+      {
+        "name": "chapman_kolmogorov",
+        "kind": "Theorem",
+        "role": "★ T^(m+n) = T^m·T^n для любого размера"
+      },
+      {
+        "name": "mixing_lowers_convex_sums",
+        "kind": "Theorem",
+        "role": "★ сумма выпуклой функции не растёт"
+      },
+      {
+        "name": "start_majorizes_the_step/uniform_is_majorized_by_all",
+        "kind": "Theorem",
+        "role": "★ порядок мажоризации"
+      },
+      {
+        "name": "pade_entropy_does_not_fall/entropy_along_the_run",
+        "kind": "Theorem",
+        "role": "★ рост меры от любого начала и на каждой ступени"
+      },
+      {
+        "name": "growth_from_the_uniform_iff",
+        "kind": "Theorem",
+        "role": "★ условие на шаг нельзя снять"
+      },
+      {
+        "name": "two_state_equilibrium/two_state_distance/two_state_approach",
+        "kind": "Theorem",
+        "role": "равновесие рационально; приближение — процесс"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "mixing_lowers_convex_sums",
+        "analysis": "Одно рассуждение для всех выпуклых функций; сумма квадратов, превышение над порогом и мера S₂ — три применения.",
+        "tags": [
+          "convexity",
+          "Schur"
+        ]
+      },
+      {
+        "name": "growth_from_the_uniform_iff",
+        "analysis": "Если сумма квадратов не растёт от равномерного начала, шаг дважды-стохастический.",
+        "tags": [
+          "necessity"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Рост меры перемешанности получен из структуры шага для любого начала и любого числа состояний; постулат об особом начале в модели не нужен.",
+      "caveat": "Теоремы классические; S₂ — мера с дробью Падэ вместо логарифма; рост энтропии Шеннона при перемешивании не выписан."
+    },
+    "tags": [
+      "majorization",
+      "entropy",
+      "Markov chain",
+      "second law"
+    ],
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
   }
 ]
