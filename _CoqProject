@@ -2239,3 +2239,4 @@ src/category/AdjunctionCompleteness.v
 src/category/EquivalenceAndGalois.v
 src/category/SetoidToposCalibration.v
 src/category/ProcessAndERRSynthesis.v
+src/foundation/CoreRecordsDerived.v

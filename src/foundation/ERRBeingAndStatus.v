@@ -1,10 +1,10 @@
 (** * ERRBeingAndStatus.v — остаток §9.6 + §9.7: two prose markers of the ToS core given actual
       structure — the THREE LEVELS OF BEING (a presupposition ladder) and STATUS as a DERIVED concept.
 
-    Two claims the core states only as prose / a True-marker are here made theorems.  Both are MODEST
+    Two claims the core stated only as prose / a True-marker are here made theorems.  Both are MODEST
     (the value is precision, not depth): they replace empty markers with real predicate structure.
 
-    PART A — THREE LEVELS OF BEING (next to Core_ERR's marker `three_levels_of_being := True`, l. 485).
+    PART A — THREE LEVELS OF BEING (until 2026-12-15 Core_ERR had a marker `:= True` for them).
       Existence (absolute) < Belonging (relational) < Functioning (active) — a LADDER of presupposition:
       functioning presupposes belonging (a role is only fulfilled by a member, the L5 order),
       belonging presupposes existence; and the levels are STRICTLY nested (an element can exist without
@@ -96,8 +96,8 @@ Proof.
 Qed.
 
 (** ★★★ THE THREE LEVELS OF BEING: the ladder under the premise (functioning => belonging => existence),
-    strictly nested in the model (exists-not-belongs, belongs-not-functions), all three inhabited.  It
-    stands next to the marker `three_levels_of_being := True` of the core file. *)
+    strictly nested in the model (exists-not-belongs, belongs-not-functions), all three inhabited.
+    The core file refers to this theorem. *)
 Theorem err_three_levels_of_being :
   (forall (E : Type) (member role_filter : E -> Prop),
      (forall e, role_filter e -> member e) ->
@@ -167,8 +167,8 @@ Print Assumptions err_status_derived.
 (*  PART A (§9.6): the THREE LEVELS OF BEING as a presupposition ladder        *)
 (*  (functioning_presupposes_belonging / belonging_presupposes_existence /     *)
 (*  three_levels_chain), strictly nested (exists_not_belongs,                   *)
-(*  belongs_not_functions, all_three_inhabited).  Stands next to the marker     *)
-(*  `three_levels_of_being := True`.  PART B (§9.7): STATUS is DERIVED          *)
+(*  belongs_not_functions, all_three_inhabited).  The core file refers to it    *)
+(*  (a True-marker stood there).  PART B (§9.7): STATUS is DERIVED              *)
 (*  (status := rule e): determined by (rule,element) (status_determined), not   *)
 (*  a new primitive (status_realizable), relational (status_needs_rule).        *)
 (*  Sharpens Roles.v §V.  HONEST: both modest (the value is precision) — the    *)
@@ -226,8 +226,8 @@ Qed.
        the core the premise is a field of well-formedness, wf_L4 of Roles.v
        (in_a_well_formed_system_the_premise_is_the_field_wf_L4); the comment of this file names
        it the L5 order.
-    4. The marker three_levels_of_being := True stands in the core file (line 485); this file
-       stands next to it.
+    4. Until 2026-12-15 the core file had a marker three_levels_of_being := True; now it
+       refers to this file.
     5. Part B: status rule e := rule e is application.  status_determined: equal arguments give
        equal values; status_realizable: every function is the status of itself;
        status_needs_rule: two constant rules differ on one element.

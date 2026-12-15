@@ -3,9 +3,9 @@
   "state": "идёт",
   "updated": "2026-12-15",
   "by": "Fable",
-  "now": "Файл ядра прочитан; правки готовы и проверены сборкой",
-  "next": "после ответа — внести шаг 55; приёмка карточек F1 от Codex",
-  "waiting": "ответы автора на вопросы 329–332",
+  "now": "Шаг 55 внесён: файл ядра исправлен, дополняющий файл добавлен",
+  "next": "приёмка карточек F1 от Codex; затем группа E/R/R",
+  "waiting": "",
   "percent": null,
   "questions": [
     {
@@ -207,8 +207,8 @@
       "advice": "А",
       "place": "src/TheoryOfSystems_Core_ERR.v",
       "file": "Книги/Аудит-foundation/правки/шаг-55-ядро-вопросы-329-332.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "330",
@@ -220,8 +220,8 @@
       "advice": "А",
       "place": "src/TheoryOfSystems_Core_ERR.v, строки 38–40, 53–54, 129–155, 225–245, 343–363",
       "file": "Книги/Аудит-foundation/правки/шаг-55-ядро-вопросы-329-332.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "331",
@@ -233,8 +233,8 @@
       "advice": "А",
       "place": "src/TheoryOfSystems_Core_ERR.v, строки 412–450, 487–498",
       "file": "Книги/Аудит-foundation/правки/шаг-55-ядро-вопросы-329-332.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     },
     {
       "id": "332",
@@ -246,8 +246,8 @@
       "advice": "А",
       "place": "docs/database/src.json",
       "file": "Книги/Аудит-foundation/правки/шаг-55-ядро-вопросы-329-332.md",
-      "status": "открыт",
-      "answer": ""
+      "status": "отвечен",
+      "answer": "а"
     }
   ]
 }
