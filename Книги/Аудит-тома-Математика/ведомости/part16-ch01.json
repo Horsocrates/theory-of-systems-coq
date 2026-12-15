@@ -1,0 +1,117 @@
+{
+ "batch": "audit-part-16",
+ "chapter": "16 Функция как процесс/01 Граница финитизации на уровне функций.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 99,
+   "theorem": null,
+   "claim": "тогда как экспонента и логарифм — классические *трансцендентные*. Все три неполиномиальны;",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: в хранилище не доказаны ни трансцендентность экспоненты и логарифма, ни рациональность ряда 1/(1-x), ни то, что ряд логарифма не многочлен."
+  },
+  {
+   "line": 106,
+   "theorem": null,
+   "claim": "ровно там, где у чисел: по тому, *обрывается* ли процесс.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: у рядов обрыв коэффициентов принадлежит самому ряду, у чисел остановка приближений принадлежит записи: у каждого рационального числа есть запись, идущая без конца. Общий разрез — равенство конечному данному."
+  },
+  {
+   "line": 117,
+   "theorem": null,
+   "claim": "Многочлен *терминирует* в том же смысле, в каком терминирует рациональное число и завершающийся",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: то же: процесс рационального числа может не останавливаться."
+  },
+  {
+   "line": 133,
+   "theorem": null,
+   "claim": "только тогда, когда её процесс коэффициентов стабилизируется на нуле (многочлен); и role-limit, когда",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: для чисел «тогда и только тогда, когда стабилизировался» неверно; для рядов верно."
+  },
+  {
+   "line": 146,
+   "theorem": null,
+   "claim": "и граница Element/role-limit проходит по каждой её ступени одинаково — по тому, обрывается процесс",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: то же в таблице ступеней."
+  },
+  {
+   "line": 157,
+   "theorem": null,
+   "claim": "трансцендентные — более тонкая классификация, к которой часть ещё вернётся. Третья —",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: часть к этой классификации не возвращается; определений рационального и алгебраического ряда нет."
+  },
+  {
+   "line": 159,
+   "theorem": null,
+   "claim": "как функции ждали её до этой части; в нашей системе эта ступень пока не построена, и мы честно держим",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: глава 16.6 говорит, что один функционал построен."
+  },
+  {
+   "line": 198,
+   "theorem": null,
+   "claim": "число-как-процесс приближений: Element $\\Leftrightarrow$ процесс терминирует, role-limit",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: то же в диагностике P4."
+  },
+  {
+   "line": 215,
+   "theorem": "fps_one_polynomial",
+   "file": "src/FormalPowerSeries.v",
+   "claim": "[^3]: `src/FormalPowerSeries.v`: `fps_one_polynomial` (единица — многочлен), `fps_X_polynomial` (одночлен $x$ — многочлен). Машинно проверено, 0",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:96): Lemma fps_one_polynomial : is_polynomial fps_one. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 215,
+   "theorem": "fps_X_polynomial",
+   "file": "src/FormalPowerSeries.v",
+   "claim": "[^3]: `src/FormalPowerSeries.v`: `fps_one_polynomial` (единица — многочлен), `fps_X_polynomial` (одночлен $x$ — многочлен). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:102): Lemma fps_X_polynomial : is_polynomial fps_X. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 216,
+   "theorem": "geom_not_polynomial",
+   "file": "src/FormalPowerSeries.v",
+   "claim": "[^4]: Там же: `geom_not_polynomial` ($1/(1-x)$ не многочлен — все $c_n = 1 \\neq 0$) и `exp_fps_not_polynomial` ($e^x$ не мног",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 216,
+   "theorem": "exp_fps_not_polynomial",
+   "file": "src/FormalPowerSeries.v",
+   "claim": "[^4]: Там же: `geom_not_polynomial` ($1/(1-x)$ не многочлен — все $c_n = 1 \\neq 0$) и `exp_fps_not_polynomial` ($e^x$ не многочлен — $1/n! \\neq 0$ при любом $n$). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 217,
+   "theorem": "geom_inverse_fps",
+   "file": "src/FormalPowerSeries.v",
+   "claim": "[^5]: `src/FormalPowerSeries.v`: `geom_inverse_fps` — $(1-X)\\cdot\\texttt{geom} = \\texttt{1}$ на коэффициентах. Машинно проверено, 0 аксиом. Это",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:141): Lemma geom_inverse_fps : fps_eq (fps_mul (fps_sub fps_one fps_X) geom_fps) fps_one. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

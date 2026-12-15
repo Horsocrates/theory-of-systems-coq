@@ -431,6 +431,7 @@ F6	417	src/foundation/TwoMechanisms.v	4		нет	18
 F6	418	src/foundation/VoidInexhaustible.v	4		нет	13
 F6	419	src/foundation/VoidLogicDuality.v	4		нет	20
 F6	420	src/foundation/VoidLogicSynthesis.v	4		нет	10
+F6		src/foundation/RationalSpectrumDecidable.v	2		нет	6
 F7	101	src/ToS_Axioms.v	3		нет	2
 F7	427	src/IntensionalIdentity.v	3		нет	11
 F7	428	src/L5Resolution.v	3		нет	18
@@ -540,6 +541,7 @@ F7	626	src/UniformConvergence.v	3		нет	20
 F7	2114	src/extraction/GapCompute.v	4		нет	25
 F7	2128	src/extraction/GapCertificate.v	4		нет	13
 F7	2156	src/extraction/GapExtraction.v	4		нет	9
+F7		src/TypedTermination.v	2		нет	22
 F8	431	src/settheory/ChoicePriceMap.v	3		нет	22
 F8	444	src/settheory/FiniteTreeEmbedding.v	3		нет	18
 F8	445	src/settheory/KruskalTree.v	3		нет	19
@@ -2122,7 +2124,7 @@ F12	2106	src/cs/CountableSelectionFree.v	3		нет	7
 F12	2107	src/cs/DecidableSelection.v	4		нет	7
 F12	2108	src/cs/LambdaGrounding.v	4		нет	7
 F12	2109	src/cs/PumpingRoleLimit.v	4		нет	11
-F12	2110	src/cs/RiceRoleLimit.v	4		нет	4
+F12	2110	src/cs/RiceRoleLimit.v	4		нет	5
 F12	2111	src/ethics/EthicsPathWisdom.v	4		нет	12
 F12	2112	src/experimental/LambShiftTower.v	4		нет	42
 F12	2113	src/experimental/TwoParticleLattice.v	4		нет	14
@@ -2132,8 +2134,8 @@ F12	2117	src/cs/DecidableKonig.v	4		нет	8
 F12	2118	src/cs/KolmogorovRoleLimit.v	4		нет	5
 F12	2119	src/cs/LambdaRecursion.v	4		нет	7
 F12	2120	src/cs/PumpingPigeonhole.v	4		нет	4
-F12	2121	src/cs/RecursionTheorem.v	4		нет	3
-F12	2122	src/cs/TarskiUndefinability.v	4		нет	4
+F12	2121	src/cs/RecursionTheorem.v	4		нет	4
+F12	2122	src/cs/TarskiUndefinability.v	4		нет	6
 F12	2123	src/ethics/EthicsEvil.v	4		нет	11
 F12	2124	src/ethics/EthicsResponsibility.v	4		нет	11
 F12	2125	src/experimental/HeliumLattice.v	4		нет	11
@@ -2164,3 +2166,9 @@ F12	2157	src/information/ChannelCapacity.v	4		нет	13
 F12	2158	src/information/LandauerConnection.v	4		нет	8
 F12	2159	src/synthesis/DeeperPhysicsSynthesis.v	4		нет	8
 F12	2160	src/synthesis/PhysicsInformationSynthesis.v	4		нет	7
+F12		src/cs/ComputationBoundary.v	2		нет	2
+F12		src/cs/ContextFreeLanguages.v	2		нет	15
+F12		src/cs/KonigLemma.v	2		нет	4
+F12		src/cs/OneDiagonal.v	2		нет	10
+F12		src/cs/WhileComplexity.v	2		нет	11
+F12		src/cs/WhileLanguage.v	2		нет	33

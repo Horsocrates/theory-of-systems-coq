@@ -1,0 +1,76 @@
+{
+ "batch": "audit-part-16",
+ "chapter": "16 Функция как процесс/06 Лестница реификации число → функция → функционал.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 34,
+   "theorem": null,
+   "claim": "(стабилизируется в конечном описании); иррациональное — процесс, по-настоящему *не* замыкающийся.",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П1. 15.12.2026, первая вычитка: рациональное — процесс, равный дроби; запись его может не останавливаться."
+  },
+  {
+   "line": 42,
+   "theorem": null,
+   "claim": "$1/(1-x)$ уже неполиномиальна, но *рациональна*, не трансцендентна), и с ней не совпадают. Свидетели",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П2. 15.12.2026, первая вычитка: не доказано в хранилище."
+  },
+  {
+   "line": 71,
+   "theorem": null,
+   "claim": "и точку, и возвращает число — Коши-процесс. Значит, $\\mathrm{eval}$ — *первый функционал*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П13. 15.12.2026, первая вычитка: интеграл Части V раньше даёт число-процесс по функции; eval первый на функциях-процессах."
+  },
+  {
+   "line": 100,
+   "theorem": null,
+   "claim": "замыкание уравнения) — *только L3* (закон исключённого третьего), причём с",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П7. 15.12.2026, первая вычитка: цена верна по нынешним файлам и лишняя (см. 16.4)."
+  },
+  {
+   "line": 116,
+   "theorem": "geom_not_polynomial",
+   "file": "src/FormalPowerSeries.v",
+   "claim": "[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хв",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 116,
+   "theorem": "exp_fps_not_polynomial",
+   "file": "src/FormalPowerSeries.v",
+   "claim": "[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хвост $=$ Element) — все",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "exp_R",
+   "file": "src/ProcessExp.v",
+   "claim": "16.1–16.5: 0-аксиомный формальный слой (`FormalPowerSeries.v`) и L3-аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт либо «Closed under the global context», либо ровно",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:348): Definition exp_R (P : CauchySeq) : CauchySeq := diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 117,
+   "theorem": "ln_mul_closed",
+   "file": "src/LnMulClosed.v",
+   "claim": "иомный формальный слой (`FormalPowerSeries.v`) и L3-аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт либо «Closed under the global context», либо ровно `Classical_Prop.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (LnMulClosed.v:285): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  }
+ ]
+}

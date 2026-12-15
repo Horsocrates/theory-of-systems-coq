@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 595; записей с файлом: 7607.**
+**Файлов формализации, названных в проверенных главах: 603; записей с файлом: 7700.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 62 | `src/analysis/Sqrt3Irrational.v` | 3 | 2 | 0 |
 | 63 | `src/analysis/Sqrt5Irrational.v` | 2 | 1 | 0 |
 | 64 | `src/analysis/StepIntegral.v` | 29 | 3 | 0 |
-| 66 | `src/Archimedean_ERR.v` | 15 | 3 | 0 |
+| 66 | `src/Archimedean_ERR.v` | 16 | 4 | 0 |
 | 1863 | `src/CantorHeineQ.v` | 6 | 1 | 0 |
 | — | `src/category/AdjunctionCompleteness.v` | 31 | 2 | 0 |
 | — | `src/category/EquivalenceAndGalois.v` | 32 | 3 | 0 |
@@ -78,6 +78,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/category/YonedaEmbeddingLevels.v` | 34 | 2 | 0 |
 | 82 | `src/category/YonedaLemma.v` | 8 | 1 | 0 |
 | 83 | `src/CauchyProcessBridge.v` | 12 | 4 | 0 |
+| 1832 | `src/CauchyProduct.v` | 5 | 2 | 0 |
 | 84 | `src/CauchyReal.v` | 53 | 9 | 0 |
 | 85 | `src/CoinductiveSystems.v` | 3 | 1 | 0 |
 | — | `src/CommensurationQ.v` | 11 | 1 | 0 |
@@ -120,9 +121,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 137 | `src/experimental/AbelRegularization.v` | 1 | 1 | 0 |
 | 139 | `src/experimental/BernoulliNumbers.v` | 4 | 1 | 0 |
 | 140 | `src/experimental/CasimirProcess.v` | 1 | 1 | 0 |
-| 1833 | `src/ExpFunctionalEquation.v` | 1 | 1 | 0 |
+| 1833 | `src/ExpFunctionalEquation.v` | 6 | 2 | 0 |
 | 149 | `src/Expressions.v` | 2 | 1 | 0 |
 | 159 | `src/FixedPoint.v` | 15 | 3 | 0 |
+| 1835 | `src/FormalPowerSeries.v` | 43 | 5 | 0 |
 | 160 | `src/FormationRules.v` | 8 | 2 | 0 |
 | 167 | `src/foundation/AperyConstantERR.v` | 1 | 1 | 0 |
 | 171 | `src/foundation/AsymmetricDistinction.v` | 23 | 1 | 0 |
@@ -225,6 +227,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 408 | `src/foundation/TransfiniteInductionLevel.v` | 23 | 6 | 0 |
 | 411 | `src/foundation/UnistochasticFromGraph.v` | 6 | 2 | 0 |
 | 1857 | `src/foundation/ZFCAxiomLedger.v` | 7 | 2 | 0 |
+| 1836 | `src/FPSEval.v` | 9 | 2 | 0 |
 | 503 | `src/gauge/SU2Group.v` | 10 | 2 | 0 |
 | 540 | `src/geometry/CayleySO3.v` | 17 | 3 | 0 |
 | — | `src/geometry/CirclePolygonProcess.v` | 32 | 3 | 0 |
@@ -260,6 +263,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2128 | `src/LevelForgetFunctor.v` | 19 | 3 | 0 |
 | 593 | `src/LevelFunctors.v` | 22 | 1 | 0 |
 | 608 | `src/LinearAlgebra.v` | 1 | 1 | 0 |
+| 2164 | `src/LnMulClosed.v` | 5 | 2 | 0 |
+| 1837 | `src/LnMulReduction.v` | 4 | 1 | 0 |
+| 1830 | `src/Log2FunctionalEq.v` | 2 | 1 | 0 |
 | 609 | `src/MeanValueTheorem.v` | 51 | 3 | 0 |
 | 610 | `src/Measure.v` | 3 | 1 | 2 |
 | 611 | `src/MonotoneConvergence.v` | 5 | 2 | 2 |
@@ -303,6 +309,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 667 | `src/physics/GraphCurvature.v` | 8 | 2 | 0 |
 | 668 | `src/physics/HarmonicOscillator.v` | 1 | 1 | 0 |
 | 674 | `src/physics/Orthogonality.v` | 1 | 1 | 0 |
+| 1838 | `src/PolyTimesGeom.v` | 2 | 1 | 0 |
 | 689 | `src/PowerSeries.v` | 1 | 1 | 0 |
 | — | `src/process/PriceDynamicsODE.v` | 12 | 1 | 0 |
 | — | `src/process/PriceDynamicsStability.v` | 22 | 1 | 0 |
@@ -436,7 +443,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/process/ProcessWaveProcess.v` | 18 | 2 | 0 |
 | 1035 | `src/ProcessContinuumHypothesis.v` | 52 | 11 | 0 |
 | 1036 | `src/ProcessDiagonal.v` | 36 | 5 | 0 |
-| 1834 | `src/ProcessExp.v` | 1 | 1 | 0 |
+| 1834 | `src/ProcessExp.v` | 15 | 3 | 0 |
 | 1037 | `src/ProcessGeneral.v` | 28 | 4 | 0 |
 | 1038 | `src/ProcessTypes.v` | 19 | 2 | 0 |
 | 1039 | `src/Progress.v` | 4 | 2 | 0 |
@@ -454,7 +461,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1053 | `src/RiemannIntegration.v` | 51 | 2 | 0 |
 | 1054 | `src/Roles.v` | 10 | 2 | 0 |
 | 1056 | `src/SchroederBernstein_ERR.v` | 26 | 5 | 0 |
-| 1057 | `src/SeriesConvergence.v` | 12 | 3 | 0 |
+| 1057 | `src/SeriesConvergence.v` | 13 | 4 | 0 |
 | 1058 | `src/settheory/BorelDeterminacy.v` | 5 | 2 | 0 |
 | 1059 | `src/settheory/CantorBendixsonFull.v` | 16 | 2 | 0 |
 | 1060 | `src/settheory/CantorTheoremGeneral.v` | 12 | 3 | 0 |
@@ -559,6 +566,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1780 | `src/SubjectReduction.v` | 3 | 2 | 0 |
 | 1784 | `src/SystemCategory.v` | 18 | 1 | 0 |
 | 1785 | `src/SystemMorphism.v` | 13 | 1 | 0 |
+| 1839 | `src/Tannery.v` | 2 | 1 | 0 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
 | 1789 | `src/TheoryOfSystems_Core_ERR.v` | 125 | 31 | 0 |
 | 1793 | `src/ToS_Axioms.v` | 84 | 25 | 0 |
@@ -1733,6 +1741,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `Archimedean_width` (116) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 748 | верно | Theorem Archimedean_width : forall (width eps : Q), width > 0 -> eps > 0 -> exists N : nat, width / Qpow2 N < eps (:116). Closed. |
 | `Archimedean_width` (116) | Theorem | Closed under the global context | V.1 Метрика на процессах, стр. 942 | верно | Archimedean_ERR.v:116 — width > 0 -> eps > 0 -> exists N, width / Qpow2 N < eps (половинное деление интервала ширины width). Существование — в Prop; оговорка главы о разнице между теоремой существования и исполняемой процедурой честна. |
 | `Archimedean_width` (116) | Theorem | Closed under the global context | V.3 Непрерывность, стр. 654 | верно | В IVT_process применяется Archimedean_width (Archimedean_ERR.v:116) — Closed under the global context; в файле нет Axiom и Parameter, подключена только стандартная библиотека. |
+| `RealProcess` (150) | Definition | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 42, 83 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 10 (по Locate в окружении файлов главы) |
 | `shrinking_interval_Cauchy` (158) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 749, 845, 1079, 1080 | верно | исправлено 14.11 (Часть III, шаг 4, слово автора): было «процесс, удерживаемый в интервалах с убывающей шириной»; в посылке теоремы — оценка взаимных расстояний. shrinking_interval_Cauchy : forall (R : RealProcess) (a b : Q), a < b -> (forall m n, (m <= n)%nat -> Qabs (R m - R n) <= (b - a) / Qpow2 m) -> is_Cauchy R. Closed under the global context. (Archimedean_ERR.v:158). Форма с интервалами в посылке — interval_process_Cauchy (src/Sqrt2Processes.v:561). |
 
 ---
@@ -2207,6 +2216,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `process_mul` (69) | Definition | Closed under the global context | IV.3 Точка как класс эквивалентности процессов, стр. 574 | верно | CauchyProcessBridge.v:69: поточечное произведение процессов; сохранение свойства Коши — mul_preserves_Cauchy (:74). |
 | `mul_preserves_Cauchy` (74) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 157 | верно | исправлено 12.11 правкой формализации (шаг 1, слово автора «А»): второй пункт предиката теперь is_Cauchy (process_mul R1 R2) — замкнутость относительно умножения (ProcessFourPrinciples.v; лемма mul_preserves_Cauchy, CauchyProcessBridge.v:74); слова главы верны как есть. Было: пункт о паре процессов (process_product). |
 | `mul_preserves_Cauchy` (74) | Lemma | Closed under the global context | IV.2 RealProcess как тип, стр. 316, 371 | верно | CauchyProcessBridge.v:69 (process_mul), :74 (лемма); допущений нет. |
+
+---
+
+## #1832 — `src/CauchyProduct.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.4 Процессная экспонента exp_ℝ, стр. 172 | верно | упоминание файла; проверено существование |
+| `conv` (72) | Definition | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 183, 187 | верно | упоминание имени (Definition); проверено существование |
+| `partial_sum_conv_swap` (82) | Lemma | Closed under the global context | XVI.4 Процессная экспонента exp_ℝ, стр. 172 | верно | Формулировка сверена с файлом (CauchyProduct.v:82): Lemma partial_sum_conv_swap : forall (g h : nat -> Q) (N : nat), partial_sum (conv g h) N == partial_sum (fun i => g i * partial_sum h (N - i)%nat) N. По компилятору: замкнуто (Closed under the global context). |
+| `mertens_diff_eq` (214) | Lemma | Closed under the global context | XVI.4 Процессная экспонента exp_ℝ, стр. 172 | верно | Формулировка сверена с файлом (CauchyProduct.v:214): Lemma mertens_diff_eq : forall (a b : nat -> Q) (n : nat), partial_sum a n * partial_sum b n - partial_sum (conv a b) n == partial_sum (fun i => a i * (partial_sum b n - partial_sum b (n - i)%nat)) n. По компилятору: замкнуто (Closed under the global context). |
+| `mertens_cauchy_product` (399) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 172, 178 | верно | Формулировка сверена с файлом (CauchyProduct.v:399): Theorem mertens_cauchy_product : forall (a b : nat -> Q) (Ma Mb : Q) (HMa : forall N, partial_sum (fun k => Qabs (a k)) N <= Ma) (HMb : forall N, partial_sum (fun k => Qabs (b k)) N <= Mb) (HSa : is_cauchy (partial_sum a)) (HSb : is_cauchy (partial_sum b)) (Hconv : is_cauchy (partial_sum (conv a b)) По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
 
 ---
 
@@ -2993,6 +3014,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VIII.2 Метод Эйлера решение на сетке, стр. 285 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVI.4 Процессная экспонента exp_ℝ, стр. 173 | верно | упоминание файла; проверено существование |
+| `exp_conv_rec` (177) | Lemma | Closed under the global context | XVI.4 Процессная экспонента exp_ℝ, стр. 173 | верно | Формулировка сверена с файлом (ExpFunctionalEquation.v:177): Lemma exp_conv_rec : forall (u v : Q) (n : nat), inject_Z (Z.of_nat (S n)) * conv (exp_term u) (exp_term v) (S n) == (u + v) * conv (exp_term u) (exp_term v) n. По компилятору: замкнуто (Closed under the global context). |
+| `exp_add` (272) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 173, 178 | верно | Формулировка сверена с файлом (ExpFunctionalEquation.v:272): Theorem exp_add : forall u v : Q, exp_limit (u + v) ~~ cauchy_mul (exp_limit u) (exp_limit v). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_limit_zero` (322) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 174 | верно | Формулировка сверена с файлом (ExpFunctionalEquation.v:322): Lemma exp_limit_zero : exp_limit 0 ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_neg` (333) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 174 | верно | Формулировка сверена с файлом (ExpFunctionalEquation.v:333): Theorem exp_neg : forall u : Q, cauchy_mul (exp_limit u) (exp_limit (- u)) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
 
 ---
 
@@ -3024,6 +3050,56 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `banach_fixed_point` (387) | Definition | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 314, 319 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): «Банахова теорема о неподвижной точке» заменена на «запись итератов как процесса Коши». Definition banach_fixed_point (f : Q -> Q) (a b c x : Q) (Hc : is_contraction f a b c) (Hxa : a <= x) (Hxb : x <= b) : CauchySeq := mkCauchy (fun n => iterate f x n) (iterate_is_cauchy f a b c x Hc Hxa Hxb) (FixedPoint.v:386). Print Assumptions: Closed under the global context. |
 | `banach_fixed_point` (387) | Definition | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 314, 319 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): `banach_fixed_point` назван определением. Definition banach_fixed_point (f : Q -> Q) (a b c x : Q) (Hc : is_contraction f a b c) (Hxa : a <= x) (Hxb : x <= b) : CauchySeq := mkCauchy (fun n => iterate f x n) (iterate_is_cauchy f a b c x Hc Hxa Hxb) (FixedPoint.v:386). Print Assumptions: Closed under the global context. |
 | `approximate_fixed_point` (394) | Lemma | Closed under the global context | VIII.1 Задача Коши и решение как процесс, стр. 319 | верно | исправлено 19.11 (Часть VIII, шаг 3, слово автора): новая фраза. approximate_fixed_point : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (f (iterate f x n) - iterate f x n) < eps (FixedPoint.v:393). Closed under the global context. |
+
+---
+
+## #1835 — `src/FormalPowerSeries.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.1 Граница финитизации на уровне функций, стр. 213, 214, 215, 217, 218 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVI.2 Исчисление функций-процессов, стр. 182, 184, 188, 189, 191 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 188, 190, 192, 195, 196 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVI.6 Лестница реификации число → функция → функционал, стр. 116, 117 | верно | упоминание файла; проверено существование |
+| `FPS` (55) | Definition | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 84, 182, 189, 213 | верно | упоминание имени (Definition); проверено существование |
+| `fps_add` (66) | Definition | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `fps_neg` (67) | Definition | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `fps_sub` (68) | Definition | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `fps_scale` (69) | Definition | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 182 | верно | упоминание имени (Definition); проверено существование |
+| `log1m_fps` (84) | Definition | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 214 | верно | упоминание имени (Definition); проверено существование |
+| `log1m_fps` (84) | Definition | Closed under the global context | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 55 | верно | упоминание имени (Definition); проверено существование |
+| `is_polynomial` (92) | Definition | Closed under the global context | XVI.6 Лестница реификации число → функция → функционал, стр. 116 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
+| `fps_one_polynomial` (96) | Lemma | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 215 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:96): Lemma fps_one_polynomial : is_polynomial fps_one. По компилятору: замкнуто (Closed under the global context). |
+| `fps_X_polynomial` (102) | Lemma | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 215 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:102): Lemma fps_X_polynomial : is_polynomial fps_X. По компилятору: замкнуто (Closed under the global context). |
+| `geom_not_polynomial` (109) | Lemma | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 216 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context). |
+| `geom_not_polynomial` (109) | Lemma | Closed under the global context | XVI.6 Лестница реификации число → функция → функционал, стр. 116 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context). |
+| `exp_fps_not_polynomial` (115) | Lemma | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 216 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context). |
+| `exp_fps_not_polynomial` (115) | Lemma | Closed under the global context | XVI.6 Лестница реификации число → функция → функционал, стр. 116 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context). |
+| `geom_inverse_fps` (141) | Lemma | Closed under the global context | XVI.1 Граница финитизации на уровне функций, стр. 217 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:141): Lemma geom_inverse_fps : fps_eq (fps_mul (fps_sub fps_one fps_X) geom_fps) fps_one. По компилятору: замкнуто (Closed under the global context). |
+| `exp_fps_deriv` (159) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 188 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:159): Lemma exp_fps_deriv : fps_eq (fps_deriv exp_fps) exp_fps. По компилятору: замкнуто (Closed under the global context). |
+| `log1m_deriv` (171) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 188 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:171): Lemma log1m_deriv : fps_eq (fps_deriv log1m_fps) geom_fps. По компилятору: замкнуто (Closed under the global context). |
+| `conv_ones` (186) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 194 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:186): Lemma conv_ones : forall (a : FPS) (n : nat), conv a geom_fps n == partial_sum a n. По компилятору: замкнуто (Closed under the global context). |
+| `ode_geom_unique` (206) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 193 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:206): Lemma ode_geom_unique : forall h : FPS, (forall n, fps_deriv h n == fps_mul h geom_fps n) -> h 0%nat == 1 -> fps_eq h geom_fps. По компилятору: замкнуто (Closed under the global context). |
+| `geom_satisfies_ode` (236) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 192 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:236): Lemma geom_satisfies_ode : forall n, fps_deriv geom_fps n == fps_mul geom_fps geom_fps n. По компилятору: замкнуто (Closed under the global context). |
+| `fps_deriv_mul` (261) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 189 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:261): Lemma fps_deriv_mul : forall (a b : FPS) (n : nat), inject_Z (Z.of_nat (S n)) * conv a b (S n) == conv (fps_deriv a) b n + conv a (fps_deriv b) n. По компилятору: замкнуто (Closed under the global context). |
+| `conv_comm` (324) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 184 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:324): Lemma conv_comm : forall (a b : FPS) (n : nat), conv a b n == conv b a n. По компилятору: замкнуто (Closed under the global context). |
+| `conv_one_l` (344) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 185 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:344): Lemma conv_one_l : forall (f : FPS) (n : nat), conv fps_one f n == f n. По компилятору: замкнуто (Closed under the global context). |
+| `conv_one_r` (358) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 185 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:358): Lemma conv_one_r : forall (f : FPS) (n : nat), conv f fps_one n == f n. По компилятору: замкнуто (Closed under the global context). |
+| `partial_sum_triangle_swap` (364) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 186 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:364): Lemma partial_sum_triangle_swap : forall (F : nat -> nat -> Q) (n : nat), partial_sum (fun i => partial_sum (fun j => F i j) i) n == partial_sum (fun j => partial_sum (fun t => F (j + t)%nat j) (n - j)%nat) n. По компилятору: замкнуто (Closed under the global context). |
+| `conv_assoc` (400) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 186 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:400): Lemma conv_assoc : forall (a b c : FPS) (n : nat), conv (conv a b) c n == conv a (conv b c) n. По компилятору: замкнуто (Closed under the global context). |
+| `fps_mul_comm` (429) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 187 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:429): Lemma fps_mul_comm : forall a b, fps_eq (fps_mul a b) (fps_mul b a). По компилятору: замкнуто (Closed under the global context). |
+| `fps_mul_one_l` (432) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 187 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:432): Lemma fps_mul_one_l : forall f, fps_eq (fps_mul fps_one f) f. По компилятору: замкнуто (Closed under the global context). |
+| `fps_mul_one_r` (435) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 187 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:435): Lemma fps_mul_one_r : forall f, fps_eq (fps_mul f fps_one) f. По компилятору: замкнуто (Closed under the global context). |
+| `fps_mul_assoc` (438) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 187 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:438): Lemma fps_mul_assoc : forall a b c, fps_eq (fps_mul (fps_mul a b) c) (fps_mul a (fps_mul b c)). По компилятору: замкнуто (Closed under the global context). |
+| `fps_pow` (448) | Fixpoint | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 190 | верно | упоминание имени (Fixpoint); проверено существование |
+| `fps_pow_deriv` (458) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 190 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:458): Lemma fps_pow_deriv : forall (g : FPS) (k : nat) (n : nat), fps_deriv (fps_pow g (S k)) n == inject_Z (Z.of_nat (S k)) * conv (fps_pow g k) (fps_deriv g) n. По компилятору: замкнуто (Closed under the global context). |
+| `fps_pow_deriv_eq` (499) | Lemma | Closed under the global context | XVI.2 Исчисление функций-процессов, стр. 190 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:499): Lemma fps_pow_deriv_eq : forall g k, fps_eq (fps_deriv (fps_pow g (S k))) (fps_scale (inject_Z (Z.of_nat (S k))) (fps_mul (fps_pow g k) (fps_deriv g))). По компилятору: замкнуто (Closed under the global context). |
+| `fps_pow_low_order` (512) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 188, 191 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:512): Lemma fps_pow_low_order : forall (g : FPS), g 0%nat == 0 -> forall k i, (i < k)%nat -> fps_pow g k i == 0. По компилятору: замкнуто (Closed under the global context). |
+| `partial_sum_swap` (545) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 191 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:545): Lemma partial_sum_swap : forall (T : nat -> nat -> Q) (m n : nat), partial_sum (fun i => partial_sum (fun k => T i k) m) n == partial_sum (fun k => partial_sum (fun i => T i k) n) m. По компилятору: замкнуто (Closed under the global context). |
+| `fps_compose_zero` (564) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 189 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:564): Lemma fps_compose_zero : forall f g, fps_compose f g 0%nat == f 0%nat. По компилятору: замкнуто (Closed under the global context). |
+| `conv_compose_swap` (605) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 191 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:605): Lemma conv_compose_swap : forall (F g h : FPS) (n : nat), g 0%nat == 0 -> conv (fps_compose F g) h n == partial_sum (fun k => F k * conv (fps_pow g k) h n) n. По компилятору: замкнуто (Closed under the global context). |
+| `fps_chain_rule` (641) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 190 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:641): Lemma fps_chain_rule : forall f g n, g 0%nat == 0 -> fps_deriv (fps_compose f g) n == conv (fps_compose (fps_deriv f) g) (fps_deriv g) n. По компилятору: замкнуто (Closed under the global context). |
+| `compose_exp_log1m_is_geom` (666) | Lemma | Closed under the global context | XVI.3 Композиция, цепное правило и формальное сердце E∘ L, стр. 195, 196 | верно | Формулировка сверена с файлом (FormalPowerSeries.v:666): Lemma compose_exp_log1m_is_geom : fps_eq (fps_compose exp_fps log1m_fps) geom_fps. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -4957,6 +5033,22 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #1836 — `src/FPSEval.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 204, 205 | верно | упоминание файла; проверено существование |
+| `eval` (104) | Definition | Closed under the global context | XVI.6 Лестница реификации число → функция → функционал, стр. 117 | верно | упоминание имени (Definition); проверено существование |
+| `eval_compose_exp_log1m_geom` (153) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 205 | верно | Формулировка сверена с файлом (FPSEval.v:153): Theorem eval_compose_exp_log1m_geom : forall (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (H : is_cauchy (partial_sum (eval_terms (fps_compose exp_fps log1m_fps) x))), eval (fps_compose exp_fps log1m_fps) x H ~~ geometric_limit x Hx Hx1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `eval_mul` (244) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 204 | верно | Формулировка сверена с файлом (FPSEval.v:244): Theorem eval_mul : forall (a b : FPS) (x Ba Bb : Q) (Hx : 0 <= x) (Hx1 : x < 1) (HBa : forall n, Qabs (a n) <= Ba) (HBb : forall n, Qabs (b n) <= Bb) (H : is_cauchy (partial_sum (eval_terms (fps_mul a b) x))) (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b  По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `eval_exp` (273) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 204 | верно | Формулировка сверена с файлом (FPSEval.v:273): Lemma eval_exp : forall (t : Q) (H : is_cauchy (partial_sum (eval_terms exp_fps t))), eval exp_fps t H ~~ exp_limit t. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `eval_log1m` (284) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 204 | верно | Формулировка сверена с файлом (FPSEval.v:284): Lemma eval_log1m : forall (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (H : is_cauchy (partial_sum (eval_terms log1m_fps x))), eval log1m_fps x H ~~ ln_proc x Hx Hx1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `eval_add` (333) | Lemma | Closed under the global context | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 204 | верно | Формулировка сверена с файлом (FPSEval.v:333): Lemma eval_add : forall (a b : FPS) (x : Q) (H : is_cauchy (partial_sum (eval_terms (fps_add a b) x))) (Ha : is_cauchy (partial_sum (eval_terms a x))) (Hb : is_cauchy (partial_sum (eval_terms b x))), eval (fps_add a b) x H ~~ cauchy_add (eval a x Ha) (eval b x Hb). По компилятору: замкнуто (Closed under the global context). |
+| `eval_pow` (585) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 204 | верно | Формулировка сверена с файлом (FPSEval.v:585): Lemma eval_pow : forall (g : FPS) (x : Q) (Hx : 0 <= x) (Hx1 : x < 1) (HAg : abs_conv g x) (Hg : is_cauchy (partial_sum (eval_terms g x))) (k : nat) (Hk : is_cauchy (partial_sum (eval_terms (fps_pow g k) x))), eval (fps_pow g k) x Hk ~~ cauchy_pow (eval g x Hg) k. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `eval_compose_swap` (610) | Lemma | Closed under the global context | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 205 | верно | Формулировка сверена с файлом (FPSEval.v:610): Lemma eval_compose_swap : forall (f g : FPS) (z : Q) (n : nat), g 0%nat == 0 -> partial_sum (eval_terms (fps_compose f g) z) n == partial_sum (fun k => f k * partial_sum (eval_terms (fps_pow g k) z) n) n. По компилятору: замкнуто (Closed under the global context). |
+
+---
+
 ## #503 — `src/gauge/SU2Group.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -5807,6 +5899,38 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
+## #2164 — `src/LnMulClosed.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 206, 207 | верно | упоминание файла; проверено существование |
+| `boss` (166) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 206 | верно | Формулировка сверена с файлом (LnMulClosed.v:166): Lemma boss : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1) (Hc : is_cauchy (partial_sum (eval_terms (fps_compose exp_fps log1m_fps) z))), exp_R (ln_proc z Hz Hz1) ~~ eval (fps_compose exp_fps log1m_fps) z Hc. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R_ln_proc_is_geom` (273) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 207 | верно | Формулировка сверена с файлом (LnMulClosed.v:273): Theorem exp_R_ln_proc_is_geom : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), exp_R (ln_proc z Hz Hz1) ~~ geometric_limit z Hz Hz1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `ln_mul_closed` (285) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 151, 183, 207 | верно | Формулировка сверена с файлом (LnMulClosed.v:285): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `ln_mul_closed` (285) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.6 Лестница реификации число → функция → функционал, стр. 117 | верно | Формулировка сверена с файлом (LnMulClosed.v:285): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+
+---
+
+## #1837 — `src/LnMulReduction.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 207 | верно | упоминание файла; проверено существование |
+| `geom_inv` (70) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 207 | верно | Формулировка сверена с файлом (LnMulReduction.v:70): Lemma geom_inv : forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), cauchy_mul (cauchy_const (1 - z)) (geometric_limit z Hz Hz1) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `geom_mul` (130) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 207 | верно | Формулировка сверена с файлом (LnMulReduction.v:130): Lemma geom_mul : forall (x y : Q) (Hx : 0 <= x) (Hx1 : x < 1) (Hy : 0 <= y) (Hy1 : y < 1) (Hxy : 0 <= x + y - x * y) (Hxy1 : x + y - x * y < 1), cauchy_mul (geometric_limit x Hx Hx1) (geometric_limit y Hy Hy1) ~~ geometric_limit (x + y - x * y) Hxy Hxy1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `ln_mul_from_key` (157) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 207 | верно | Формулировка сверена с файлом (LnMulReduction.v:157): Theorem ln_mul_from_key : (forall (z : Q) (Hz : 0 <= z) (Hz1 : z < 1), exp_R (ln_proc z Hz Hz1) ~~ geometric_limit z Hz Hz1) -> ln_mul_functional_equation. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+
+---
+
+## #1830 — `src/Log2FunctionalEq.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 207 | верно | упоминание файла; проверено существование |
+| `ln_mul_functional_equation` (96) | Definition | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 207 | верно | Формулировка сверена с файлом (Log2FunctionalEq.v:96): Definition ln_mul_functional_equation : Prop := forall (x y : Q) (Hx : 0 <= x) (Hx1 : x < 1) (Hy : 0 <= y) (Hy1 : y < 1) (Hxy : 0 <= x + y - x * y) (Hxy1 : x + y - x * y < 1), cauchy_add (ln_proc x Hx Hx1) (ln_proc y Hy Hy1) ~~ ln_proc (x + y - x * y) Hxy Hxy1. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+
+---
+
 ## #609 — `src/MeanValueTheorem.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
@@ -6423,6 +6547,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ |  |  | I.2 Акт различия запись Distinction, стр. 1167 | верно | Пример: `orthogonal : QVec n -> QVec n -> Prop` (physics/Orthogonality.v:33). В тех же разделах есть и булевы предикаты (например, `angular_selection_rule … : bool`, stdlib/qphysics/AngularMomentum.v:55). |
+
+---
+
+## #1838 — `src/PolyTimesGeom.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 206 | верно | упоминание файла; проверено существование |
+| `n_times_pow_limit` (38) | Theorem | Closed under the global context | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 206 | верно | Формулировка сверена с файлом (PolyTimesGeom.v:38): Theorem n_times_pow_limit : forall z : Q, 0 <= z -> z < 1 -> forall eps : Q, 0 < eps -> exists N : nat, forall n : nat, (N <= n)%nat -> inject_Z (Z.of_nat n) * Qpow z n < eps. По компилятору: замкнуто (Closed under the global context). |
 
 ---
 
@@ -9586,6 +9719,20 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VIII.2 Метод Эйлера решение на сетке, стр. 285 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XVI.4 Процессная экспонента exp_ℝ, стр. 175, 176 | верно | упоминание файла; проверено существование |
+| `Qpow_diff_bound` (74) | Lemma | Closed under the global context | XVI.4 Процессная экспонента exp_ℝ, стр. 175 | верно | Формулировка сверена с файлом (ProcessExp.v:74): Lemma Qpow_diff_bound : forall (a b B : Q) (k : nat), Qabs a <= B -> Qabs b <= B -> Qabs (Qpow a (S k) - Qpow b (S k)) <= inject_Z (Z.of_nat (S k)) * Qpow B k * Qabs (a - b). По компилятору: замкнуто (Closed under the global context). |
+| `exp_partial_lipschitz` (170) | Lemma | Closed under the global context | XVI.4 Процессная экспонента exp_ℝ, стр. 175 | верно | Формулировка сверена с файлом (ProcessExp.v:170): Lemma exp_partial_lipschitz : forall (a b B : Q) (n : nat), Qabs a <= B -> Qabs b <= B -> Qabs (partial_sum (exp_term a) n - partial_sum (exp_term b) n) <= Qabs (a - b) * partial_sum (fun k => exp_term B (pred k)) n. По компилятору: замкнуто (Closed under the global context). |
+| `exp_partial_tail_bound` (254) | Lemma | Closed under the global context | XVI.4 Процессная экспонента exp_ℝ, стр. 175 | верно | Формулировка сверена с файлом (ProcessExp.v:254): Lemma exp_partial_tail_bound : forall (x B : Q) (m n : nat), Qabs x <= B -> (n <= m)%nat -> Qabs (partial_sum (exp_term x) m - partial_sum (exp_term x) n) <= partial_sum (exp_term B) m - partial_sum (exp_term B) n. По компилятору: замкнуто (Closed under the global context). |
+| `exp_meta_cauchy` (292) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 175 | верно | Формулировка сверена с файлом (ProcessExp.v:292): Lemma exp_meta_cauchy : forall (P : CauchySeq), meta_cauchy (fun n => exp_limit (P n)). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R` (348) | Definition | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 175, 178 | верно | Формулировка сверена с файлом (ProcessExp.v:348): Definition exp_R (P : CauchySeq) : CauchySeq := diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R` (348) | Definition | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.6 Лестница реификации число → функция → функционал, стр. 117 | верно | Формулировка сверена с файлом (ProcessExp.v:348): Definition exp_R (P : CauchySeq) : CauchySeq := diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R_add` (442) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 176, 178 | верно | Формулировка сверена с файлом (ProcessExp.v:442): Theorem exp_R_add : forall (P R : CauchySeq), exp_R (cauchy_add P R) ~~ cauchy_mul (exp_R P) (exp_R R). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R_wd` (542) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 176 | верно | Формулировка сверена с файлом (ProcessExp.v:542): Lemma exp_R_wd : forall P R : CauchySeq, P ~~ R -> exp_R P ~~ exp_R R. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R_zero` (593) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 176, 178 | верно | Формулировка сверена с файлом (ProcessExp.v:593): Lemma exp_R_zero : exp_R (cauchy_const 0) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R_neg` (605) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 176, 178 | верно | Формулировка сверена с файлом (ProcessExp.v:605): Theorem exp_R_neg : forall P : CauchySeq, cauchy_mul (exp_R P) (exp_R (cauchy_neg P)) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_lower_bound` (622) | Lemma | Closed under the global context | XVI.4 Процессная экспонента exp_ℝ, стр. 177 | верно | Формулировка сверена с файлом (ProcessExp.v:622): Lemma exp_lower_bound : forall (t : Q) (n : nat), 0 <= t -> (1 <= n)%nat -> 1 + t <= partial_sum (exp_term t) n. По компилятору: замкнуто (Closed under the global context). |
+| `exp_R_inj_kernel` (642) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 177 | верно | Формулировка сверена с файлом (ProcessExp.v:642): Theorem exp_R_inj_kernel : forall D : CauchySeq, exp_R D ~~ cauchy_one -> D ~~ cauchy_const 0. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
+| `exp_R_inj` (686) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 177, 178 | верно | Формулировка сверена с файлом (ProcessExp.v:686): Theorem exp_R_inj : forall A B : CauchySeq, exp_R A ~~ exp_R B -> A ~~ B. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
 
 ---
 
@@ -9964,6 +10111,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `Qpow_vanish` (164) | Lemma | Closed under the global context | VIII.3 Пикар–Линделёф оператор-сжатие на пространстве функций, стр. 315 | верно | исправлено 19.11 (Часть VIII, шаг 2, слово автора): слова «использует затухание, наследующее L3» сняты. Qpow_vanish (SeriesConvergence.v:164): forall r eps, 0 < r -> r < 1 -> 0 < eps -> exists N, Qpow r N < eps — через bernoulli_ineq и nat_archimedean; Closed under the global context. |
 | `Qpow_vanish` (164) | Lemma | Closed under the global context | VIII.3 Пикар–Линделёф оператор-сжатие на пространстве функций, стр. 315 | верно | исправлено 19.11 (Часть VIII, шаг 2, слово автора): файл назван верно (SeriesConvergence.v:164, а не FixedPoint.v), слова «наследующие classic» сняты. Qpow_vanish : forall r eps, 0 < r -> r < 1 -> 0 < eps -> exists N, Qpow r N < eps; Closed under the global context. В доказательстве сходимости — через geom_tail_small (ProcessPicardGridSolution.v:438, вызов :447). |
 | `partial_sum_tail` (313) | Lemma | не константа или не найдена: The reference ToS.SeriesConvergence.partial_sum_tail was not found in the current environment. | V.4 Производная, стр. 1014 | верно | SeriesConvergence.v:313–320: объявление начато и снято командой Abort; комментарий: «This is tricky to state cleanly. Instead, prove the Cauchy property directly.» В окружении имени нет (Print Assumptions: reference not found); на счёт Qed файла (22) не влияет. |
+| `series_limit` (584) | Definition | Closed under the global context | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 98 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (по Locate в окружении файлов главы) |
 
 ---
 
@@ -11538,6 +11686,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `is_isomorphism` (203) | Definition | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 30, 144 | верно | упоминание имени (Definition); проверено существование |
 | `iso_symmetric` (217) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | Формулировка сверена с файлом (SystemMorphism.v:217): Theorem iso_symmetric : forall {S1 S2 : System L} (f : SystemMorphism S1 S2), is_isomorphism f -> exists g : SystemMorphism S2 S1, is_isomorphism g. По компилятору: замкнуто (Closed under the global context). |
 | `iso_pair_predicate_equiv` (269) | Theorem | Closed under the global context | XIV.3 Категория систем Sys(L), стр. 144 | верно | Формулировка сверена с файлом (SystemMorphism.v:269): Theorem iso_pair_predicate_equiv : forall {S1 S2 : System L} (f : SystemMorphism S1 S2) (g : SystemMorphism S2 S1), is_iso_pair f g -> forall e : ElemOf S1, crit_predicate L (sys_criterion L S1) e <-> crit_predicate L (sys_criterion L S2) (sm_map S1 S2 f e). По компилятору: замкнуто (Closed under the global context). |
+
+---
+
+## #1839 — `src/Tannery.v`
+
+| имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
+|---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 206 | верно | упоминание файла; проверено существование |
+| `tannery` (66) | Theorem | Closed under the global context | XVI.5 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма, стр. 183, 206 | верно | Формулировка сверена с файлом (Tannery.v:66): Theorem tannery : forall (a : nat -> nat -> Q) (M : nat -> Q), (forall k n, 0 <= a k n) -> (forall k n, a k n <= M k) -> is_cauchy (partial_sum M) -> (forall k eps, 0 < eps -> exists Nk, forall n, (Nk <= n)%nat -> a k n < eps) -> forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> partial_sum По компилятору: замкнуто (Closed under the global context). |
 
 ---
 

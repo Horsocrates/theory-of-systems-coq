@@ -1,0 +1,235 @@
+{
+ "batch": "audit-part-16",
+ "chapter": "16 Функция как процесс/04 Процессная экспонента exp_ℝ.md",
+ "checked": "2026-12-15",
+ "auto": true,
+ "records": [
+  {
+   "line": 17,
+   "theorem": null,
+   "claim": "третьего L3. Это первый ярус Части XVI, где появляется L3, и мы помечаем его прямо: сноски",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П7. 15.12.2026, первая вычитка: цена названа верно по нынешним файлам, но лишняя: пять файлов берут сходимость из общей теоремы о монотонной последовательности, хотя у каждого ряда есть явная оценка хвоста."
+  },
+  {
+   "line": 37,
+   "theorem": null,
+   "claim": "абсолютные частичные суммы равномерно ограничены, — что ровно случай экспоненциальных рядов. Этой",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П7. 15.12.2026, первая вычитка: для экспоненты есть больше: суммы модулей — процессы Коши; при этой посылке теорема Мертенса доказывается без аксиомы."
+  },
+  {
+   "line": 47,
+   "theorem": null,
+   "claim": "вспомогательное расщепление частичной суммы автор когда-то оставил недоказанным; здесь оно",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: рассказ о ходе работы; в SeriesConvergence.v лемма partial_sum_tail по-прежнему оставлена (Abort), расщепление доказано в другом файле и в другой форме."
+  },
+  {
+   "line": 73,
+   "theorem": null,
+   "claim": "$(ℚ,+,0,-)$ в *мультипликативную группу обратимых Коши-процессов* (это и есть положительные",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: обратимы и отрицательные процессы; положительность значений экспоненты не доказана."
+  },
+  {
+   "line": 114,
+   "theorem": null,
+   "claim": "\\exp_{ℝ}(R)$. Доказать её «произведением диагоналей» нельзя — на пополнении нет непрерывности",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П9. 15.12.2026, первая вычитка: умножение процессов согласовано с равенством (cauchy_mul_compat); препятствия такого рода нет."
+  },
+  {
+   "line": 122,
+   "theorem": null,
+   "claim": "не проходит. Приём — *regime-free*: всё сводится к ядру $\\exp_{ℝ}(D)\\sim 1 \\Rightarrow D\\sim 0$,",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П10. 15.12.2026, первая вычитка: слово без перевода; нижняя оценка exp_lower_bound верна начиная с двух слагаемых (1 <= n)."
+  },
+  {
+   "line": 143,
+   "theorem": null,
+   "claim": "*гомоморфизма* аддитивной группы $(ℚ,+)$ в мультипликативную группу обратимых Коши-процессов;",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "Место П8. 15.12.2026, первая вычитка: то же."
+  },
+  {
+   "line": 172,
+   "theorem": "mertens_cauchy_product",
+   "file": "src/CauchyProduct.v",
+   "claim": "[^1]: `src/CauchyProduct.v` (19 Qed, 0 Admitted): `mertens_cauchy_product` — без новых аксиом, только L3 (разностное тождество `mertens_diff_eq` и конечный Fubin",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CauchyProduct.v:399): Theorem mertens_cauchy_product : forall (a b : nat -> Q) (Ma Mb : Q) (HMa : forall N, partial_sum (fun k => Qabs (a k)) N <= Ma) (HMb : forall N, partial_sum (fun k => Qabs (b k)) N <= Mb) (HSa : is_cauchy (partial_sum a)) (HSb : is_cauchy (partial_sum b)) (Hconv : is_cauchy (partial_sum (conv a b)) По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 172,
+   "theorem": "mertens_diff_eq",
+   "file": "src/CauchyProduct.v",
+   "claim": "Admitted): `mertens_cauchy_product` — без новых аксиом, только L3 (разностное тождество `mertens_diff_eq` и конечный Fubini `partial_sum_conv_swap` аксиомо-свободны). Машинно проверено.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CauchyProduct.v:214): Lemma mertens_diff_eq : forall (a b : nat -> Q) (n : nat), partial_sum a n * partial_sum b n - partial_sum (conv a b) n == partial_sum (fun i => a i * (partial_sum b n - partial_sum b (n - i)%nat)) n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 172,
+   "theorem": "partial_sum_conv_swap",
+   "file": "src/CauchyProduct.v",
+   "claim": "— без новых аксиом, только L3 (разностное тождество `mertens_diff_eq` и конечный Fubini `partial_sum_conv_swap` аксиомо-свободны). Машинно проверено.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CauchyProduct.v:82): Lemma partial_sum_conv_swap : forall (g h : nat -> Q) (N : nat), partial_sum (conv g h) N == partial_sum (fun i => g i * partial_sum h (N - i)%nat) N. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 173,
+   "theorem": "exp_add",
+   "file": "src/ExpFunctionalEquation.v",
+   "claim": "[^2]: `src/ExpFunctionalEquation.v` (17 Qed, 0 Admitted): `exp_add` (теорема сложения) через `exp_conv_rec` (рекуррентность $(n+1)c_{n+1} = (u+v)c_n$). Без новых аксиом,",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ExpFunctionalEquation.v:272): Theorem exp_add : forall u v : Q, exp_limit (u + v) ~~ cauchy_mul (exp_limit u) (exp_limit v). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 173,
+   "theorem": "exp_conv_rec",
+   "file": "src/ExpFunctionalEquation.v",
+   "claim": ": `src/ExpFunctionalEquation.v` (17 Qed, 0 Admitted): `exp_add` (теорема сложения) через `exp_conv_rec` (рекуррентность $(n+1)c_{n+1} = (u+v)c_n$). Без новых аксиом, только L3. Машинно проверено.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ExpFunctionalEquation.v:177): Lemma exp_conv_rec : forall (u v : Q) (n : nat), inject_Z (Z.of_nat (S n)) * conv (exp_term u) (exp_term v) (S n) == (u + v) * conv (exp_term u) (exp_term v) n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 174,
+   "theorem": "exp_limit_zero",
+   "file": "src/ExpFunctionalEquation.v",
+   "claim": "[^3]: Там же: `exp_limit_zero` ($\\exp 0 \\sim 1$), `exp_neg` ($\\exp(u)\\cdot \\exp(-u)\\sim 1$). Без новых аксиом, только L3.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ExpFunctionalEquation.v:322): Lemma exp_limit_zero : exp_limit 0 ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 174,
+   "theorem": "exp_neg",
+   "file": "src/ExpFunctionalEquation.v",
+   "claim": "[^3]: Там же: `exp_limit_zero` ($\\exp 0 \\sim 1$), `exp_neg` ($\\exp(u)\\cdot \\exp(-u)\\sim 1$). Без новых аксиом, только L3.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ExpFunctionalEquation.v:333): Theorem exp_neg : forall u : Q, cauchy_mul (exp_limit u) (exp_limit (- u)) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 175,
+   "theorem": "Qpow_diff_bound",
+   "file": "src/ProcessExp.v",
+   "claim": "[^4]: `src/ProcessExp.v` (21 Qed, 0 Admitted): ядро `Qpow_diff_bound` (липшиц степеней), `exp_partial_lipschitz`, `exp_partial_tail_bound` — *аксиомо-свободны*; сб",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:74): Lemma Qpow_diff_bound : forall (a b B : Q) (k : nat), Qabs a <= B -> Qabs b <= B -> Qabs (Qpow a (S k) - Qpow b (S k)) <= inject_Z (Z.of_nat (S k)) * Qpow B k * Qabs (a - b). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 175,
+   "theorem": "exp_partial_lipschitz",
+   "file": "src/ProcessExp.v",
+   "claim": "[^4]: `src/ProcessExp.v` (21 Qed, 0 Admitted): ядро `Qpow_diff_bound` (липшиц степеней), `exp_partial_lipschitz`, `exp_partial_tail_bound` — *аксиомо-свободны*; сборка `exp_meta_cauchy` и сама `exp_R`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:170): Lemma exp_partial_lipschitz : forall (a b B : Q) (n : nat), Qabs a <= B -> Qabs b <= B -> Qabs (partial_sum (exp_term a) n - partial_sum (exp_term b) n) <= Qabs (a - b) * partial_sum (fun k => exp_term B (pred k)) n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 175,
+   "theorem": "exp_partial_tail_bound",
+   "file": "src/ProcessExp.v",
+   "claim": "(21 Qed, 0 Admitted): ядро `Qpow_diff_bound` (липшиц степеней), `exp_partial_lipschitz`, `exp_partial_tail_bound` — *аксиомо-свободны*; сборка `exp_meta_cauchy` и сама `exp_R` — без новых аксиом, толь",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:254): Lemma exp_partial_tail_bound : forall (x B : Q) (m n : nat), Qabs x <= B -> (n <= m)%nat -> Qabs (partial_sum (exp_term x) m - partial_sum (exp_term x) n) <= partial_sum (exp_term B) m - partial_sum (exp_term B) n. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 175,
+   "theorem": "exp_meta_cauchy",
+   "file": "src/ProcessExp.v",
+   "claim": "тепеней), `exp_partial_lipschitz`, `exp_partial_tail_bound` — *аксиомо-свободны*; сборка `exp_meta_cauchy` и сама `exp_R` — без новых аксиом, только L3. Машинно проверено.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:292): Lemma exp_meta_cauchy : forall (P : CauchySeq), meta_cauchy (fun n => exp_limit (P n)). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 175,
+   "theorem": "exp_R",
+   "file": "src/ProcessExp.v",
+   "claim": "pschitz`, `exp_partial_tail_bound` — *аксиомо-свободны*; сборка `exp_meta_cauchy` и сама `exp_R` — без новых аксиом, только L3. Машинно проверено.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:348): Definition exp_R (P : CauchySeq) : CauchySeq := diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 176,
+   "theorem": "exp_R_add",
+   "file": "src/ProcessExp.v",
+   "claim": "[^5]: `src/ProcessExp.v`: `exp_R_add` (диагональный Мертенс), `exp_R_zero`, `exp_R_neg`, `exp_R_wd` (корректность на классах). Без новых",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:442): Theorem exp_R_add : forall (P R : CauchySeq), exp_R (cauchy_add P R) ~~ cauchy_mul (exp_R P) (exp_R R). По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 176,
+   "theorem": "exp_R_zero",
+   "file": "src/ProcessExp.v",
+   "claim": "[^5]: `src/ProcessExp.v`: `exp_R_add` (диагональный Мертенс), `exp_R_zero`, `exp_R_neg`, `exp_R_wd` (корректность на классах). Без новых аксиом, только L3.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:593): Lemma exp_R_zero : exp_R (cauchy_const 0) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 176,
+   "theorem": "exp_R_neg",
+   "file": "src/ProcessExp.v",
+   "claim": "[^5]: `src/ProcessExp.v`: `exp_R_add` (диагональный Мертенс), `exp_R_zero`, `exp_R_neg`, `exp_R_wd` (корректность на классах). Без новых аксиом, только L3.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:605): Theorem exp_R_neg : forall P : CauchySeq, cauchy_mul (exp_R P) (exp_R (cauchy_neg P)) ~~ cauchy_one. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 176,
+   "theorem": "exp_R_wd",
+   "file": "src/ProcessExp.v",
+   "claim": "[^5]: `src/ProcessExp.v`: `exp_R_add` (диагональный Мертенс), `exp_R_zero`, `exp_R_neg`, `exp_R_wd` (корректность на классах). Без новых аксиом, только L3.",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:542): Lemma exp_R_wd : forall P R : CauchySeq, P ~~ R -> exp_R P ~~ exp_R R. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 177,
+   "theorem": "exp_R_inj",
+   "file": "src/ProcessExp.v",
+   "claim": "[^6]: Там же: `exp_R_inj` через `exp_R_inj_kernel` ($\\exp_{ℝ}(D)\\sim 1\\Rightarrow D\\sim 0$) и монотонную оценку `exp_lower_bo",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:686): Theorem exp_R_inj : forall A B : CauchySeq, exp_R A ~~ exp_R B -> A ~~ B. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 177,
+   "theorem": "exp_R_inj_kernel",
+   "file": "src/ProcessExp.v",
+   "claim": "[^6]: Там же: `exp_R_inj` через `exp_R_inj_kernel` ($\\exp_{ℝ}(D)\\sim 1\\Rightarrow D\\sim 0$) и монотонную оценку `exp_lower_bound`. Без новых ак",
+   "page_price": "только L3",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:642): Theorem exp_R_inj_kernel : forall D : CauchySeq, exp_R D ~~ cauchy_one -> D ~~ cauchy_const 0. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+  },
+  {
+   "line": 177,
+   "theorem": "exp_lower_bound",
+   "file": "src/ProcessExp.v",
+   "claim": "j` через `exp_R_inj_kernel` ($\\exp_{ℝ}(D)\\sim 1\\Rightarrow D\\sim 0$) и монотонную оценку `exp_lower_bound`. Без новых аксиом, только L3.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessExp.v:622): Lemma exp_lower_bound : forall (t : Q) (n : nat), 0 <= t -> (1 <= n)%nat -> 1 + t <= partial_sum (exp_term t) n. По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}
