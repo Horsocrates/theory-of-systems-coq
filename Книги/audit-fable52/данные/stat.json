@@ -1,13 +1,13 @@
 {
  "sum": {
-  "files": 2160,
+  "files": 2164,
   "tiers": [
    99,
-   140,
-   322,
-   1599
+   144,
+   325,
+   1596
   ],
-  "linkChecked": 5866,
+  "linkChecked": 5969,
   "missing": 0
  },
  "TN": {
@@ -84,7 +84,7 @@
    "folder": "src/category",
    "t": [
     0,
-    4,
+    8,
     13,
     0
    ]
@@ -319,8 +319,8 @@
    "t": [
     0,
     40,
-    77,
-    265
+    80,
+    262
    ]
   },
   {
@@ -1171,8 +1171,8 @@
   },
   {
    "file": "src/category/SetoidCategory.v",
-   "n": 9,
-   "checked": 8,
+   "n": 10,
+   "checked": 9,
    "parts": "XIV",
    "commits": 0,
    "vs": "как в main"
@@ -1211,8 +1211,8 @@
   },
   {
    "file": "src/category/SetoidProducts.v",
-   "n": 8,
-   "checked": 6,
+   "n": 11,
+   "checked": 9,
    "parts": "XIV",
    "commits": 0,
    "vs": "как в main"
@@ -1387,8 +1387,8 @@
   },
   {
    "file": "src/foundation/ERRCategory.v",
-   "n": 11,
-   "checked": 10,
+   "n": 12,
+   "checked": 11,
    "parts": "XIV",
    "commits": 1,
    "vs": "как в main"
@@ -1427,9 +1427,9 @@
   },
   {
    "file": "src/foundation/ERRSubobjectClassifier.v",
-   "n": 3,
+   "n": 4,
    "checked": 2,
-   "parts": "I",
+   "parts": "I XIV",
    "commits": 0,
    "vs": "как в main"
   },
@@ -2106,6 +2106,14 @@
    "vs": "как в main"
   },
   {
+   "file": "src/process/ProcessCategory.v",
+   "n": 4,
+   "checked": 3,
+   "parts": "XIV",
+   "commits": 1,
+   "vs": "как в main"
+  },
+  {
    "file": "src/process/ProcessCompactSpectral.v",
    "n": 6,
    "checked": 4,
@@ -2254,6 +2262,14 @@
    "n": 7,
    "checked": 5,
    "parts": "XII",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
+   "file": "src/process/ProcessGeomGaugeFunctor.v",
+   "n": 3,
+   "checked": 2,
+   "parts": "XIV",
    "commits": 0,
    "vs": "как в main"
   },
@@ -2578,6 +2594,14 @@
    "vs": "как в main"
   },
   {
+   "file": "src/process/ProcessUniversalAdjunction.v",
+   "n": 3,
+   "checked": 1,
+   "parts": "XIV",
+   "commits": 0,
+   "vs": "как в main"
+  },
+  {
    "file": "src/process/ProcessWalshCharacter.v",
    "n": 9,
    "checked": 6,
@@ -2843,8 +2867,8 @@
   },
   {
    "file": "src/stdlib/Adjunction.v",
-   "n": 10,
-   "checked": 9,
+   "n": 11,
+   "checked": 10,
    "parts": "XIV",
    "commits": 1,
    "vs": "как в main"
@@ -2859,8 +2883,8 @@
   },
   {
    "file": "src/stdlib/Category.v",
-   "n": 31,
-   "checked": 29,
+   "n": 33,
+   "checked": 31,
    "parts": "I XIV",
    "commits": 0,
    "vs": "как в main"
@@ -3051,8 +3075,8 @@
   },
   {
    "file": "src/stdlib/Monad.v",
-   "n": 8,
-   "checked": 7,
+   "n": 10,
+   "checked": 9,
    "parts": "XIV",
    "commits": 0,
    "vs": "как в main"
@@ -3291,8 +3315,8 @@
   },
   {
    "file": "src/TheoryOfSystems_Core_ERR.v",
-   "n": 124,
-   "checked": 104,
+   "n": 125,
+   "checked": 105,
    "parts": "I II III IV V VI VII VIII IX X XIV",
    "commits": 0,
    "vs": "как в main"
@@ -4398,6 +4422,22 @@
    "vs": "как в main"
   },
   {
+   "file": "src/category/AdjunctionCompleteness.v",
+   "d": "2026-12-15",
+   "carbon": true,
+   "card": 2192,
+   "qed": 38,
+   "vs": "новый"
+  },
+  {
+   "file": "src/category/EquivalenceAndGalois.v",
+   "d": "2026-12-15",
+   "carbon": true,
+   "card": 2193,
+   "qed": 31,
+   "vs": "новый"
+  },
+  {
    "file": "src/category/ERRCategoryRecord.v",
    "d": "2026-12-05",
    "carbon": false,
@@ -4412,6 +4452,22 @@
    "card": 2174,
    "qed": 20,
    "vs": "как в main"
+  },
+  {
+   "file": "src/category/ProcessAndERRSynthesis.v",
+   "d": "2026-12-15",
+   "carbon": true,
+   "card": 2195,
+   "qed": 26,
+   "vs": "новый"
+  },
+  {
+   "file": "src/category/SetoidToposCalibration.v",
+   "d": "2026-12-15",
+   "carbon": true,
+   "card": 2194,
+   "qed": 26,
+   "vs": "новый"
   },
   {
    "file": "src/category/UniverseWall.v",
@@ -5417,11 +5473,11 @@
    "tier": 2,
    "same": 140,
    "changed": 0,
-   "fresh": 0
+   "fresh": 4
   },
   {
    "tier": 3,
-   "same": 322,
+   "same": 325,
    "changed": 0,
    "fresh": 0
   }
@@ -5481,7 +5537,7 @@
   },
   {
    "part": "XIV",
-   "files": 55
+   "files": 67
   }
  ]
 }

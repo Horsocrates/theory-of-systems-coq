@@ -112,8 +112,12 @@ src/algebra/QuadraticTower.v	2	src/algebra	1957	23	3	new-framing	32	32				29	26	
 src/algebra/RadicalTower.v	2	src/algebra	1958	23	3	new-framing	36	36				22	19		XI XII		1	2026-12-01	как в main
 src/algebra/SturmClosureAlgebraic.v	2	src/algebra	1930	429	5	synthesis+observation	844	844				35	32		III XI		1	2026-12-04 (сдача Carbon)	как в main
 src/analysis/EulerTrajectoryGeneral.v	2	src/analysis	2133	18	2	methods	19	19				19	18		VIII		1	2026-11-23	как в main
-src/category/ERRCategoryRecord.v	2	src/category	2176	44	1	exposition	63	63				15	14		XIV		1	2026-12-05	как в main
+src/category/AdjunctionCompleteness.v	2	src/category	2192	38	2	methods	58	58				23	21		XIV		1	2026-12-15 (сдача Carbon)	новый
+src/category/EquivalenceAndGalois.v	2	src/category	2193	31	2	methods	59	59				25	22		XIV		1	2026-12-15 (сдача Carbon)	новый
+src/category/ERRCategoryRecord.v	2	src/category	2176	44	1	exposition	63	63				16	15		XIV		1	2026-12-05	как в main
 src/category/LevelEmbeddingEquivalence.v	2	src/category	2174	20	2	methods	28	28				21	20		XIV		1	2026-12-05	как в main
+src/category/ProcessAndERRSynthesis.v	2	src/category	2195	26	2	methods	61	61				17	15		XIV		1	2026-12-15 (сдача Carbon)	новый
+src/category/SetoidToposCalibration.v	2	src/category	2194	26	2	methods	44	44				17	16		XIV		1	2026-12-15 (сдача Carbon)	новый
 src/category/UniverseWall.v	2	src/category	2177	7	1	exposition	29	29				9	7		XIV		2	2026-12-05	как в main
 src/category/YonedaEmbeddingLevels.v	2	src/category	2178	23	1	exposition	49	49				34	32		XIV		1	2026-12-06	как в main
 src/CommensurationQ.v	2	src	2124	35	2	methods	45	45				11	10		III		1	2026-11-14	как в main
@@ -146,7 +150,7 @@ src/geometry/ReggeDeficit.v	2	src/geometry	2119	13	2	methods	15	15				9	7		XII		
 src/geometry/RotationGroupsOverQ.v	2	src/geometry	2120	114	3	new-framing	145	145				64	60		XII		1	2026-12-04	как в main
 src/geometry/SimplicialBoundary.v	2	src/geometry	2121	2	1	exposition	7	7				4	2		XII		1	2026-12-04	как в main
 src/geometry/TriangulationRefinement.v	2	src/geometry	2122	61	3	new-framing	74	74				23	21		XII		1	2026-12-04	как в main
-src/LevelForgetFunctor.v	2	src	2128	8	3	new-framing	13	13				4	4		I		1	2026-11-13	как в main
+src/LevelForgetFunctor.v	2	src	2128	8	3	new-framing	13	13				17	15		I XIV		1	2026-11-13	как в main
 src/navier_stokes/GalerkinAdvection.v	2	src/navier_stokes	2139	23	2	methods	31	31				22	21		IX		1	2026-11-24	как в main
 src/navier_stokes/GalerkinEnergyEstimate.v	2	src/navier_stokes	2140	30	3	new-framing	32	32				8	7		IX		1	2026-11-24	как в main
 src/navier_stokes/GalerkinEnstrophyRegion.v	2	src/navier_stokes	2141	22	3	new-framing	30	30				22	21		IX		1	2026-11-24	как в main
@@ -270,12 +274,12 @@ src/category/FunctorCategory.v	3	src/category	71	4	1	exposition	6	6				4	3		XIV	
 src/category/IdentityEquivalence.v	3	src/category	72	2	1	exposition	5	5				4	3		XIV				как в main
 src/category/NaturalIsomorphism.v	3	src/category	73	7	1	exposition	8	8				7	6		XIV				как в main
 src/category/RightAdjointPreservesLimits.v	3	src/category	74	3	2	methods	4	4				5	4		XIV				как в main
-src/category/SetoidCategory.v	3	src/category	75	3	2	methods	11	11				9	8		XIV				как в main
+src/category/SetoidCategory.v	3	src/category	75	3	2	methods	11	11				10	9		XIV				как в main
 src/category/SetoidClassifier.v	3	src/category	76	4	2	methods	10	10				10	8		XIV				как в main
 src/category/SetoidCoproducts.v	3	src/category	77	4	1	exposition	10	10				10	8		XIV				как в main
 src/category/SetoidEqualizers.v	3	src/category	78	3	1	exposition	6	6				8	6		XIV				как в main
 src/category/SetoidExponential.v	3	src/category	79	2	2	methods	6	6				8	6		XIV				как в main
-src/category/SetoidProducts.v	3	src/category	80	4	1	exposition	9	9				8	6		XIV				как в main
+src/category/SetoidProducts.v	3	src/category	80	4	1	exposition	9	9				11	9		XIV				как в main
 src/category/YonedaEmbedding.v	3	src/category	81	3	2	methods	4	4				4	3		XIV				как в main
 src/category/YonedaLemma.v	3	src/category	82	3	2	methods	7	7				8	7		XIV				как в main
 src/CauchyProcessBridge.v	3	src	83	7	1	exposition	9	9				12	10		IV				как в main
@@ -297,12 +301,12 @@ src/foundation/CayleyGeometrySpectralBridge.v	3	src/foundation	1845	6	4	synthesi
 src/foundation/DecidableBoundaryQ.v	3	src/foundation	209	9	3	new-framing	11	11	Математика и P4			3	2		III		1		как в main
 src/foundation/ERRActualization.v	3	src/foundation	1969	6	1	exposition	7	7	Математика и P4			2	1		I				как в main
 src/foundation/ERRAutomorphism.v	3	src/foundation	242	12	2	methods	18	18	E/R/R			3	2		XIV				как в main
-src/foundation/ERRCategory.v	3	src/foundation	244	13	2	methods	24	22	E/R/R			11	10		XIV		1		как в main
+src/foundation/ERRCategory.v	3	src/foundation	244	13	2	methods	24	22	E/R/R			12	11		XIV		1		как в main
 src/foundation/ERRDynamicsLyapunov.v	3	src/foundation	1982	11	2	methods	14	14	E/R/R			3	2		VIII				как в main
 src/foundation/ERRGaugeFunctorSynthesis.v	3	src/foundation	247	9	2	methods	10	10	Физика			10	8		XIV		1		как в main
 src/foundation/ERRLink.v	3	src/foundation	1999	18	2	methods	32	32	E/R/R			1	1		XIV				как в main
 src/foundation/ERRProcess.v	3	src/foundation	250	12	2	methods	30	30	Знание и рассуждение			16	9		II		1		как в main
-src/foundation/ERRSubobjectClassifier.v	3	src/foundation	2011	7	2	methods	10	10	E/R/R			3	2		I				как в main
+src/foundation/ERRSubobjectClassifier.v	3	src/foundation	2011	7	2	methods	10	10	E/R/R			4	2		I XIV				как в main
 src/foundation/ERRWellFormedness.v	3	src/foundation	251	9	3	new-framing	20	20	Математика и P4			14	13		I		1		как в main
 src/foundation/EulerCharProtectedInteger.v	3	src/foundation	1848	4	4	synthesis+observation	7	7	Математика и P4			6	4		XII				как в main
 src/foundation/EulerProcessRoleLimit.v	3	src/foundation	255	10	3	new-framing	14	14	Математика и P4			3	2		VIII		1		как в main
@@ -387,6 +391,7 @@ src/process/ProcessBridge.v	3	src/process	718	10	0	infrastructure	12	12				13	7	
 src/process/ProcessBW.v	3	src/process	719	9	3	new-framing	13	3				8	6		IV V		2		как в main
 src/process/ProcessCanonicalCommutator.v	3	src/process	720	8	4	synthesis+observation	13	13				9	8		VI				как в main
 src/process/ProcessCantorMeasure.v	3	src/process	721	7	3	new-framing	8	8				4	2		VI				как в main
+src/process/ProcessCategory.v	3	src/process	723	20	3	new-framing	30	30				4	3		XIV		1		как в main
 src/process/ProcessCompactSpectral.v	3	src/process	728	6	3	new-framing	9	9				6	4		VI VII				как в main
 src/process/ProcessCore.v	3	src/process	734	19	4	synthesis+observation	27	27				69	54		I II III IV V VI VII VIII XI XII		1		как в main
 src/process/ProcessDCT.v	3	src/process	745	7	3	new-framing	7	7				15	12		VI				как в main
@@ -406,6 +411,7 @@ src/process/ProcessFTC.v	3	src/process	798	9	3	new-framing	16	16				27	23		V		1	
 src/process/ProcessFubiniGeneral.v	3	src/process	799	8	3	new-framing	12	12				9	8		V VI VII				как в main
 src/process/ProcessGaussianQ.v	3	src/process	804	18	2	methods	31	31				2	1		VII		1		как в main
 src/process/ProcessGeodesic.v	3	src/process	805	11	2	methods	15	15				7	5		XII				как в main
+src/process/ProcessGeomGaugeFunctor.v	3	src/process	808	23	3	new-framing	29	29				3	2		XIV				как в main
 src/process/ProcessGGGalois.v	3	src/process	813	15	3	new-framing	17	17				7	6		XIV				как в main
 src/process/ProcessGronwall.v	3	src/process	828	18	3	new-framing	23	23				11	10		VIII		1		как в main
 src/process/ProcessHadamardGate.v	3	src/process	833	5	3	new-framing	7	7				3	2		VII				как в main
@@ -446,6 +452,7 @@ src/process/ProcessTopMetric.v	3	src/process	1000	17	2	methods	22	22				8	6		V		
 src/process/ProcessTopOpen.v	3	src/process	1001	14	3	new-framing	23	23				16	13		V		1		как в main
 src/process/ProcessTransport.v	3	src/process	1003	8	2	methods	12	12				29	16		IX				как в main
 src/process/ProcessUncountable.v	3	src/process	1006	7	3	new-framing	8	8				19	13		IV		1		как в main
+src/process/ProcessUniversalAdjunction.v	3	src/process	1009	24	2	methods	19	19				3	1		XIV				как в main
 src/process/ProcessWalshCharacter.v	3	src/process	1013	8	3	new-framing	8	8				9	6		VII		1		как в main
 src/process/ProcessWalshCompaction.v	3	src/process	1014	2	2	methods	2	2				4	3		VII		1		как в main
 src/process/ProcessWalshConvolution.v	3	src/process	1015	1	2	methods	2	2				2	1		VII				как в main
@@ -479,9 +486,9 @@ src/settheory/KruskalFull.v	3	src/settheory	1065	12	3	new-framing	16	16				3	2		
 src/settheory/KruskalTree.v	3	src/settheory	1066	19	2	methods	22	22				6	5		X		1		как в main
 src/ShrinkingIntervals_ERR.v	3	src	1068	167	4	synthesis+observation	215	215				63	55		III IV X	4	1		как в main
 src/Sqrt2Approx.v	3	src	1869	14	2	methods	18	18				1	1		III				как в main
-src/stdlib/Adjunction.v	3	src/stdlib	1078	5	1	exposition	12	12				10	9		XIV		1		как в main
+src/stdlib/Adjunction.v	3	src/stdlib	1078	5	1	exposition	12	12				11	10		XIV		1		как в main
 src/stdlib/AngleTrisection.v	3	src/stdlib	1081	6	3	new-framing	6	6				9	7		XI				как в main
-src/stdlib/Category.v	3	src/stdlib	1098	20	2	methods	28	28				31	29		I XIV				как в main
+src/stdlib/Category.v	3	src/stdlib	1098	20	2	methods	28	28				33	31		I XIV				как в main
 src/stdlib/CircleRotation.v	3	src/stdlib	1109	5	3	new-framing	5	5				4	3		XII				как в main
 src/stdlib/CliffordCeiling.v	3	src/stdlib	1113	12	3	new-framing	31	31				4	3		XI				как в main
 src/stdlib/CliffordField.v	3	src/stdlib	1114	7	3	new-framing	26	26				7	4		VII XI				как в main
@@ -505,7 +512,7 @@ src/stdlib/LatticeEquilateral.v	3	src/stdlib	1386	6	3	new-framing	7	7				7	6		XI
 src/stdlib/LatticePolygons.v	3	src/stdlib	1387	4	3	new-framing	5	5				4	3		XII				как в main
 src/stdlib/MetallicRatios.v	3	src/stdlib	1404	6	3	new-framing	6	6				2	1		XI				как в main
 src/stdlib/MetricSpace.v	3	src/stdlib	1405	18	2	methods	31	31				43	18		V		1		как в main
-src/stdlib/Monad.v	3	src/stdlib	1415	20	1	exposition	29	29				8	7		XIV				как в main
+src/stdlib/Monad.v	3	src/stdlib	1415	20	1	exposition	29	29				10	9		XIV				как в main
 src/stdlib/NivenGeneral.v	3	src/stdlib	1421	13	3	new-framing	17	17				2	1		XII				как в main
 src/stdlib/NivenRationalCosine.v	3	src/stdlib	1422	12	3	new-framing	16	16				5	3		VII XII				как в main
 src/stdlib/ODE.v	3	src/stdlib	1424	22	2	methods	31	31				2	1		VIII				как в main
@@ -535,7 +542,7 @@ src/stdlib/WalshQuantum.v	3	src/stdlib	1769	6	3	new-framing	19	19				2	1	1	VII		
 src/SystemCategory.v	3	src	1784	29	2	methods	35	35				18	17		XIV				как в main
 src/SystemMorphism.v	3	src	1785	17	1	exposition	26	26				13	12		XIV				как в main
 src/TaylorSeries.v	3	src	1786	18	2	methods	18	18				4	3		V				как в main
-src/TheoryOfSystems_Core_ERR.v	3	src	1789	36	5	synthesis+observation	112	111				124	104		I II III IV V VI VII VIII IX X XIV				как в main
+src/TheoryOfSystems_Core_ERR.v	3	src	1789	36	5	synthesis+observation	112	111				125	105		I II III IV V VI VII VIII IX X XIV				как в main
 src/ToS_Axioms.v	3	src	1793	2	4	synthesis+observation	4	0				84	55		I III IV V VI X XI XIII		1		как в main
 src/UniformConvergence.v	3	src	1798	20	2	methods	25	25				11	9		V		1		как в main
 src/UniversePolymorphism.v	3	src	1799	23	2	methods	26	26				9	8		I II XIV				как в main
@@ -775,8 +782,8 @@ src/foundation/EntropyExact.v	4	src/foundation	239	14	1	exposition	15	15	Физ�
 src/foundation/EntropyMagnitudeLandauer.v	4	src/foundation	1877	7	3	new-framing	11	11	Физика										как в main
 src/foundation/EquipartitionBedrock.v	4	src/foundation	240	10	2	methods	19	19	Физика										как в main
 src/foundation/EquipartitionRule.v	4	src/foundation	241	9	2	methods	13	13	Физика										как в main
-src/foundation/ERR2Category.v	4	src/foundation	1967	11	3	new-framing	13	13	E/R/R										как в main
-src/foundation/ERR2CategoryHom.v	4	src/foundation	1968	10	2	methods	13	13	E/R/R										как в main
+src/foundation/ERR2Category.v	4	src/foundation	1967	11	3	new-framing	13	13	E/R/R			1			XIV				как в main
+src/foundation/ERR2CategoryHom.v	4	src/foundation	1968	10	2	methods	13	13	E/R/R			1			XIV				как в main
 src/foundation/ERRBijections.v	4	src/foundation	243	14	2	new-framing	20	20	E/R/R								1		как в main
 src/foundation/ERRCoequalizer.v	4	src/foundation	1971	9	2	methods	17	17	E/R/R										как в main
 src/foundation/ERRCombinationCalculus.v	4	src/foundation	1972	13	2	methods	18	18	E/R/R										как в main
@@ -814,7 +821,7 @@ src/foundation/ERRProperty.v	4	src/foundation	2006	5	1	exposition	11	11	E/R/R			
 src/foundation/ERRQuotient.v	4	src/foundation	2007	8	2	methods	15	15	E/R/R										как в main
 src/foundation/ERRRankAsymmetry.v	4	src/foundation	2008	10	2	methods	13	13	E/R/R										как в main
 src/foundation/ERRRepresentation.v	4	src/foundation	2009	8	2	methods	10	10	E/R/R										как в main
-src/foundation/ERRSystemBridge.v	4	src/foundation	2012	6	2	methods	7	7	E/R/R										как в main
+src/foundation/ERRSystemBridge.v	4	src/foundation	2012	6	2	methods	7	7	E/R/R			1			XIV				как в main
 src/foundation/ERRTerminalInitial.v	4	src/foundation	2013	8	2	methods	12	12	E/R/R										как в main
 src/foundation/ERRTierIIResidue.v	4	src/foundation	2014	9	2	methods	13	13	E/R/R										как в main
 src/foundation/ERRWilsonBridge.v	4	src/foundation	252	18	2	methods	25	25	Физика										как в main
@@ -926,7 +933,7 @@ src/foundation/QuantizationSynthesis.v	4	src/foundation	368	6	2	methods	6	4	Фи
 src/foundation/QubitThreeFormulas.v	4	src/foundation	370	32	2	methods	47	47	Физика								1		как в main
 src/foundation/RationalRootEigenvalue.v	4	src/foundation	371	5	3	new-framing	5	5	Математика и P4								1		как в main
 src/foundation/RealCouplingSpectrum.v	4	src/foundation	372	10	4	synthesis+observation	22	22	Физика										как в main
-src/foundation/ReasoningConstitution.v	4	src/foundation							(вне таблицы)										как в main
+src/foundation/ReasoningConstitution.v	4	src/foundation	2196	71	2	new-framing	120	120	(вне таблицы)										как в main
 src/foundation/RecordingVsDeterminacy.v	4	src/foundation	1891	6	3	new-framing	9	9	Физика			1			II		1		как в main
 src/foundation/ReflectionRecursion.v	4	src/foundation	2064	23	2	methods	39	39	Знание и рассуждение										как в main
 src/foundation/RelativityFoundation.v	4	src/foundation	373	14	1	exposition	26	26	Физика								1		как в main
@@ -1249,7 +1256,6 @@ src/process/ProcessBlocking.v	4	src/process	714	15	2	methods	19	19											к�
 src/process/ProcessBornCrossValidation.v	4	src/process	715	5	1	exposition	6	6											как в main
 src/process/ProcessBornRule.v	4	src/process	716	21	3	new-framing	29	29											как в main
 src/process/ProcessCasimirCrossValidation.v	4	src/process	722	4	1	exposition	5	5											как в main
-src/process/ProcessCategory.v	4	src/process	723	20	3	new-framing	30	30				1			XIV		1		как в main
 src/process/ProcessCCExplicit.v	4	src/process	724	10	2	methods	13	13											как в main
 src/process/ProcessChainVerified.v	4	src/process	725	14	2	methods	14	14											как в main
 src/process/ProcessClusterConnection.v	4	src/process	726	15	1	exposition	16	16											как в main
@@ -1310,12 +1316,11 @@ src/process/ProcessFourierSeriesL2.v	4	src/process	794	6	3	new-framing	6	6				7	
 src/process/ProcessFourierSynthesis.v	4	src/process	795	3	2	methods	3	3				1			VII		1		как в main
 src/process/ProcessFriedmann.v	4	src/process	797	8	2	methods	13	13											как в main
 src/process/ProcessFuncUnified.v	4	src/process	800	12	3	new-framing	13	12											как в main
-src/process/ProcessGaugeCategory.v	4	src/process	801	20	3	new-framing	34	34											как в main
+src/process/ProcessGaugeCategory.v	4	src/process	801	20	3	new-framing	34	34				1			XIV				как в main
 src/process/ProcessGaugeFullSynthesis.v	4	src/process	802	2	0	infrastructure	11	11									1		как в main
 src/process/ProcessGaugeGravityUnification.v	4	src/process	803	9	2	methods	13	13											как в main
-src/process/ProcessGeomCategory.v	4	src/process	806	24	2	methods	38	38											как в main
+src/process/ProcessGeomCategory.v	4	src/process	806	24	2	methods	38	38				1			XIV				как в main
 src/process/ProcessGeomGaugeBasic.v	4	src/process	807	10	2	methods	10	10											как в main
-src/process/ProcessGeomGaugeFunctor.v	4	src/process	808	23	3	new-framing	29	29											как в main
 src/process/ProcessGGAdjProcess.v	4	src/process	809	17	3	new-framing	23	23											как в main
 src/process/ProcessGGAdjStrict.v	4	src/process	810	15	3	new-framing	19	19											как в main
 src/process/ProcessGGAdjSynthesis.v	4	src/process	811	15	3	new-framing	15	15											как в main
@@ -1476,7 +1481,6 @@ src/process/ProcessTwoLoopWeinberg.v	4	src/process	1004	14	2	methods	22	22						
 src/process/ProcessUncertaintyBound.v	4	src/process	1005	22	3	new-framing	24	24									1		как в main
 src/process/ProcessUnified.v	4	src/process	1007	12	3	new-framing	18	17									1		как в main
 src/process/ProcessUnifiedLattice.v	4	src/process	1008	17	2	methods	23	23											как в main
-src/process/ProcessUniversalAdjunction.v	4	src/process	1009	24	2	methods	19	19				1			XIV				как в main
 src/process/ProcessUniversality.v	4	src/process	1010	13	2	methods	14	14											как в main
 src/process/ProcessUniversalityExplicit.v	4	src/process	1011	5	2	methods	6	6											как в main
 src/process/ProcessVacuumEnergy.v	4	src/process	1012	18	3	new-framing	21	21											как в main
