@@ -2,8 +2,8 @@
 title: "Chapter 1. Computation as Finitization"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/01 Вычисление как финитизация.md"
-sourceBlob: 4abffcd2ade6b3e7600d447fa743b7fe2a3ba443
-translated: 2026-10-20
+sourceBlob: 1ee56001dd4a62e94e61e147ffd548e814d1cb43
+translated: 2026-12-16
 status: draft
 ---
 
@@ -15,7 +15,7 @@ After the metatheoretical turn of Part XIV, where the category turned out to be 
 
 The very boundary that divided the rational from the irrational (Part IV), the constructive from the classical, the discrete spectrum from the continuous one, here takes a computational form: an algorithm over finite data either *terminates*—and then it is on the *Element* side, *decidable*—or it does not terminate—and then it is a *role-limit*, undecidable or uncomputable.
 
-This chapter lays the foundation: what computation is in our system and what its *central cut* is—*bounded* halting is *decidable*, while *unbounded* halting is a role-limit. Further on, the part will unfold the two sides of this cut: the undecidable one (one diagonal, 15.3) and the decidable one (one discriminant, 15.4), between which lies the graded ladder of languages (15.2).
+This chapter lays the foundation: what computation is in our system and what its *central cut* is—*bounded* halting is *decidable*, while *unbounded* halting is a role-limit. Further on, the part will unfold the two sides of this cut: the undecidable one (one diagonal, 15.3) and the decidable one (a terminating criterion, whose pattern is the discriminant, 15.4), between which lies the graded ladder of languages (15.2).
 
 ## Computation as a Process
 
@@ -76,7 +76,7 @@ $$
 
 Precision is essential here: the unbounded predicate $\mathrm{halts} c:=\exists n,\ \mathrm{halts\_in} n c$ *in a concrete case* may have a finite witness $n$ (if the machine has indeed halted)—and then it is an Element; the role-limit arises in the demand for a *total* decider of this predicate for *all* programs, and it is this decider that the diagonal will rule out (15.3). This is the same line that in Part IV divided the rational (a terminating process) from the irrational (a nonterminating one) and, as a general principle, the constructive from the classical. Computation only makes it *algorithmic*: decidability becomes a property of a concrete procedure at a finite stage.
 
-The boundary has two sides, and one arena carries both. The *undecidable* side has one engine—the diagonal (the fixed-point theorem), which yields halting, Rice, Cantor, and Kolmogorov (15.3). The *decidable* side has one criterion—the discriminant of the reduction atlas (15.4). Between them lies the graded ladder of languages (15.2). All of this is assembled into one machine result—“computation is the finitization boundary”: Element decidability on any machine, the role-limit as one diagonal, the root in Lawvere’s theorem.[^4]
+The boundary has two sides, and one arena carries both. The *undecidable* side has one engine—self-reference: the diagonal yields halting and Cantor, through halting it yields Rice, and in Berry’s form the same self-reference yields Kolmogorov (15.3). The *decidable* side is drawn by a *terminating criterion*: a finite run, an automaton, a discriminant (15.4). Between them lies the graded ladder of languages (15.2). All of this is assembled into one machine result—“computation is the finitization boundary”: a run with a budget is decidable, removing the budget is the union of all budgets, and beyond it there is no decider among the programs of the language.[^4]
 
 ## E/R/R Analysis: Computation as E/R/R
 
@@ -105,7 +105,7 @@ Next comes Chapter 15.2: *finite memory and the Chomsky ladder*, where the Eleme
 [^1]: `src/cs/HaltingRoleLimit.v` (13 Qed, 0 Admitted, **0 axioms**): `run`, `run_absorb` (absorption), `halts_in_mono` (monotonicity in the budget), `halts_not_diverges` (the mutual exclusion of halting and divergence).
 [^2]: `src/cs/ComputationModel.v` (3 Qed, **0 axioms**): `Record CompModel` (configurations ${}+{}$ step ${}+{}$ status), `cm_halts_in`, `cm_halts`; a concrete inhabitant of the arena is the countdown machine (`countdown`).
 [^3]: `HaltingRoleLimit.v`: `bounded_halting_decidable`, the decidability $\{\mathrm{halts\_in} n c\}+\{\neg \mathrm{halts\_in} n c\}$; the same decidability on the arena is `ComputationModel.cm_bounded_decidable`.
-[^4]: `ComputationModel.computation_is_finitization_boundary`: the conjunction of (1) bounded halting is decidable on any machine; (2) one diagonal in four faces; (3) the root is `lawvere_fixed_point`. **0 axioms**. Here it serves as an *orienting* synthesis; it is unfolded in detail in the finale, 15.7.
+[^4]: `ComputationModel.computation_is_finitization_boundary`: the conjunction of (1) bounded halting is decidable on any machine; (2) one diagonal in four faces; (3) the root is `lawvere_fixed_point`. The faces of the diagonal stand there under a premise about a self-negating witness. The same result without premises, for the programs of a language with a loop defined in the file, is `src/cs/ComputationBoundary.computation_boundary`. **0 axioms**. Here it serves as an *orienting* synthesis; it is unfolded in detail in the finale, 15.7.
 
 ---
 

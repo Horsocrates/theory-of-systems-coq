@@ -2,13 +2,13 @@
 title: "Part XV. Computation and the Finitization Boundary"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/index.md"
-sourceBlob: acec725b9ae11a0d6c4b23b89ce89b54400aa2c8
-translated: 2026-10-20
+sourceBlob: 374f5d74b5b724a4b1c26c22c42edb2179bd07bb
+translated: 2026-12-16
 status: draft
-description: "Computation as finitization. One diagonal unites the undecidabilities; one discriminant holds the decidable side—two sides of one boundary."
+description: "Computation as finitization. One diagonal unites the undecidabilities; a terminating criterion draws the decidable side—two sides of one boundary."
 ---
 
-Computation as finitization. One diagonal unites the undecidabilities; one discriminant holds the decidable side—two sides of one boundary.
+Computation as finitization. One diagonal unites the undecidabilities; a terminating criterion draws the decidable side, and its pattern is the discriminant. These are two sides of one boundary.
 
 **Chapters:**
 

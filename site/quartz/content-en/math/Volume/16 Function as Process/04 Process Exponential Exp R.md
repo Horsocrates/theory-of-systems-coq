@@ -2,8 +2,8 @@
 title: "Chapter 4. The Process Exponential exp_ℝ"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/04 Процессная экспонента exp_ℝ.md"
-sourceBlob: 3ffd7440db0cd6642b7041b2a80fb78e1c757a38
-translated: 2026-10-20
+sourceBlob: 84236b34f2c439c55d112c9cd60523fff8fac0b1
+translated: 2026-12-16
 status: draft
 ---
 
@@ -12,7 +12,7 @@ status: draft
 The formal heart of Chapter 16.3—the identity $e^{-\ln(1-x)} = 1/(1-x)$—was obtained *on coefficients*: as an equality of formal series. To transfer it into an equality of *number*-processes (at every point $|x|<1$), we need a tool that we do not yet have: an exponential able to take as its argument a *whole process* rather than a rational number—the real exponential $\exp_{ℝ}\colon
 \texttt{CauchySeq} \to \texttt{CauchySeq}$. This chapter builds it.
 
-And here let us honestly note the *change of tier*. Chapters 16.1–16.3 lived on the 0-axiom, purely formal side: everything was finite arithmetic of coefficients. Starting with this chapter we enter the *analytic* layer—the layer of Cauchy reals, where limits are at work. The analytic *estimates* are axiom-free in themselves, but the whole construction of the real exponential rests on the Law of Excluded Middle, L3. This is the first tier of Part XVI where L3 appears, and we mark it directly: the notes here say “no new axioms, only L3,” not “0 axioms.”
+And here let us honestly note the *change of tier*. Chapters 16.1–16.3 lived on the purely formal side: everything was finite arithmetic of coefficients. Starting with this chapter we enter the *analytic* layer—the layer of Cauchy reals, where limits are at work. It too requires no axioms: convergence is everywhere proved by an explicit estimate of the tail, and the compiler shows 0 axioms for the whole real exponential. On the Law of Excluded Middle, L3, stands only a general statement that has no tail estimate: “an increasing bounded sequence is a Cauchy process.”[^8] The exponential does not need it.
 
 The road is as follows. First, the engine: *Mertens’* theorem on the product of series, constructively over $ℚ$ (§ 16.4.2). On it, the *rational* exponential as a group homomorphism: the addition theorem, unit, invertibility (§ 16.4.3). Then the exponential *of a process*, $\exp_{ℝ}$, via a diagonal limit (§ 16.4.4). And finally its group homomorphism on the reals and *injectivity*, with two devices of our own (§ 16.4.5). The E/R/R analysis and the transition to the bridge of Chapter 16.5 complete the chapter (§ 16.4.6).
 
@@ -24,9 +24,9 @@ $$
 \Bigl(\sum_i a_i\Bigr)\Bigl(\sum_j b_j\Bigr) = \sum_n \Bigl(\sum_{i+j=n} a_i b_j\Bigr).
 $$
 
-In the formalization we prove a form *sufficient* for our purpose rather than its most general form: a specialized rational version in which *both* series converge absolutely—their absolute partial sums are uniformly bounded—which is exactly the case of exponential series. This version suffices for all the multiplicativity that follows.
+In the formalization we prove a form *sufficient* for our purpose rather than its most general form: a specialized rational version in which *both* series converge absolutely—the sums of their moduli form Cauchy processes—which is exactly the case of exponential series. This version suffices for all the multiplicativity that follows.
 
-In our system it is built *constructively over $ℚ$*—without recourse to the Rocq library type of real numbers, as an equality of processes. “Constructively over $ℚ$” here means that the estimates themselves and the finite algebraic identities are carried out over rational thresholds and partial sums; the passage from them to an equality of Cauchy processes already uses L3. The substantive step is a difference identity that turns the unmanageable off-diagonal part $A_n B_n - C_n$ into a block sum that can be estimated by Cauchy tails; the capstone is an $\varepsilon/2$ argument over two thresholds. The library *did not have* this engine—the auxiliary splitting of the partial sum had once been left unproved by the author; here it is revived and carried through to a full theorem.[^1]
+In our system it is built *constructively over $ℚ$*—without recourse to the Rocq library type of real numbers, as an equality of processes. “Constructively over $ℚ$” here means that the estimates and the finite algebraic identities are carried out over rational thresholds and partial sums, and the equality of Cauchy processes is obtained from them by an explicit threshold—without axioms. The substantive step is a difference identity that turns the unmanageable off-diagonal part $A_n B_n - C_n$ into a block sum that can be estimated by Cauchy tails; the capstone is an $\varepsilon/2$ argument over two thresholds. Before this chapter the library *did not have* such an engine.[^1]
 
 ## The Rational Exponential: Addition and the Group Homomorphism
 
@@ -45,7 +45,7 @@ $$
 \exp(u+v)\sim\exp(u)\cdot\exp(v),\quad \exp(0)\sim 1,\quad \exp(u)\cdot\exp(-u)\sim 1,
 $$
 
-say that the exponential behaves as a *homomorphism* from the additive group of the rationals $(ℚ,+,0,-)$ into the *multiplicative group of invertible Cauchy processes* (these are the positive reals $ℝ^{+}$ as a process structure)—addition passes into multiplication, zero into one, negation into inversion. This is the very canonical homomorphism that Part XI (algebra) knows abstractly; here it is built explicitly, over processes—as a set of proved group identities (we do not introduce a separate carrier $ℝ^{+}$ for this).
+say that the exponential behaves as a *homomorphism* from the additive group of the rationals $(ℚ,+,0,-)$ into the *multiplicative group of positive Cauchy processes* $ℝ^{+}$—addition passes into multiplication, zero into one, negation into inversion. This is the very canonical homomorphism that Part XI (algebra) knows abstractly; here it is built explicitly, over processes—as a set of proved group identities (we do not introduce a separate carrier $ℝ^{+}$ for this). Positivity is proved at once for the exponential of a process (§ 16.4.4): each of its values is positive, and each positive rational number is one of its values.[^9] That every positive process also serves as a value is a horizon.
 
 ## The Exponential of a Process: $\exp_{ℝ}$
 
@@ -64,18 +64,15 @@ Definition exp_R (P : CauchySeq) : CauchySeq :=
   diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P).
 ```
 
-Meta-Cauchy rests on two *uniform* pillars (the process $P$ is bounded by a number $B$). The first is the *uniform tail* of the exponential series: for all arguments of modulus $\le B$ the tail of the series is uniformly small. The second is *Lipschitz continuity in the argument*: close arguments give close partial sums, because $|a^{k} - b^{k}| \le k B^{k-1} |a-b|$ (telescoping of powers). The analytic core of these estimates is *axiom-free*.[^4] This is the real exponential that the system did not have: the earlier $\exp$ could take only a rational argument. *The image of P4*: each $\exp(P n)$ is already a number-process, and $\exp_{ℝ}(P)$ takes the diagonal limit over these processes—that is, a role-limit of a *sequence* of role-limits (a process of processes), reduced by completeness to a single Cauchy process.
+Meta-Cauchy rests on two *uniform* pillars (the process $P$ is bounded by a number $B$). The first is the *uniform tail* of the exponential series: for all arguments of modulus $\le B$ the tail of the series is uniformly small. The second is *Lipschitz continuity in the argument*: close arguments give close partial sums, because $|a^{k} - b^{k}| \le k B^{k-1} |a-b|$ (telescoping of powers). The whole construction is *axiom-free*.[^4] This is the real exponential that the system did not have: the earlier $\exp$ could take only a rational argument. *The image of P4*: each $\exp(P n)$ is already a number-process, and $\exp_{ℝ}(P)$ takes the diagonal limit over these processes—that is, a role-limit of a *sequence* of role-limits (a process of processes), reduced by completeness to a single Cauchy process.
 
 ## The Homomorphism and Injectivity
 
 The real exponential inherits the structure of the rational one—and adds injectivity to it.
 
-The *addition theorem* holds on processes as well: $\exp_{ℝ}(P+R) \sim \exp_{ℝ}(P)\cdot
-\exp_{ℝ}(R)$. It cannot be proved “by a product of diagonals”: on the completion there is no continuity of multiplication. The device is different—the *diagonal Mertens*: on the diagonal $n$ the difference $\Sigma\exp(P_n)\cdot
-\Sigma\exp(R_n) - \Sigma\exp(P_n{+}R_n)$ *is* a Mertens block, bounded by uniform dominating functions. Together with unit and invertibility, this gives the full group homomorphism already on the reals.[^5]
+The *addition theorem* holds on processes as well: $\exp_{ℝ}(P+R) \sim \exp_{ℝ}(P)\cdot \exp_{ℝ}(R)$. The proof goes directly on the diagonal—this is the *diagonal Mertens*: at stage $n$ the difference $\Sigma\exp(P_n)\cdot \Sigma\exp(R_n) - \Sigma\exp(P_n{+}R_n)$ *is* a Mertens block, bounded by uniform dominating functions. Together with unit and invertibility, this gives the full group homomorphism already on the reals.[^5]
 
-*Injectivity*: $\exp_{ℝ}(A) \sim \exp_{ℝ}(B) \Rightarrow A \sim B$. Here there is a constructive subtlety: the partial sums of the exponential of a *negative* argument are not monotone, and the naive estimate does not go through. The device is *regime-free*: everything reduces to the kernel $\exp_{ℝ}(D)\sim 1 \Rightarrow D\sim 0$, and the kernel is settled without a quadratic tail—from $\exp_{ℝ}(D)\sim 1$ one also derives $\exp_{ℝ}(-D)\sim 1$ (via invertibility), then a sign splitting of $D$ with the *monotone lower bound* $1+t \le
-\sum\exp\text{-term} t$ (for $t\ge 0$), applied to $D$ and to $-D$.[^6]
+*Injectivity*: $\exp_{ℝ}(A) \sim \exp_{ℝ}(B) \Rightarrow A \sim B$. Here there is a constructive subtlety: the partial sums of the exponential of a *negative* argument are not monotone, and the naive estimate does not go through. The device does *without a case analysis on the size of the argument*: everything reduces to the kernel $\exp_{ℝ}(D)\sim 1 \Rightarrow D\sim 0$, and the kernel is settled without a quadratic tail—from $\exp_{ℝ}(D)\sim 1$ one also derives $\exp_{ℝ}(-D)\sim 1$ (via invertibility), then a sign splitting of $D$ with the *monotone lower bound* $1+t \le \sum\exp\text{-term} t$ (for $t\ge 0$, starting from two terms), applied to $D$ and to $-D$.[^6]
 
 Injectivity is the last lever toward Chapter 16.5: it is precisely what will allow us to conclude the equality of the arguments from the equality of the exponentials, closing the functional equation of the logarithm.
 
@@ -86,30 +83,32 @@ Injectivity is the last lever toward Chapter 16.5: it is precisely what will all
 | terms of the $\exp$-series and their partial sums | bearers, finite at stage $n$ | Element (P4) |
 | $\exp_{ℝ}$—the exponential of a process | role-function (the real $\exp$) | Role |
 | addition theorem, group homomorphism | role-homomorphism $({+})\to({\cdot})$ | Role |
-| Mertens, diagonal Mertens, regime-free injectivity | process estimates | Rule (L3) |
+| Mertens, diagonal Mertens, injectivity | process estimates | Rule (0 ax.) |
 
 **Elements.** At every stage $n$ there are finite rational partial sums of the exponential series and finite convolutions. The Element side is intact.
 
-**Roles.** $\exp_{ℝ}$ plays the role of the *real exponential*; the addition theorem, the role of a *homomorphism* from the additive group $(ℚ,+)$ into the multiplicative group of invertible Cauchy processes; Mertens, the role of the *engine* that carries the coefficientwise convolution over into a limit equality.
+**Roles.** $\exp_{ℝ}$ plays the role of the *real exponential*; the addition theorem, the role of a *homomorphism* from the additive group $(ℚ,+)$ into the multiplicative group of positive Cauchy processes; Mertens, the role of the *engine* that carries the coefficientwise convolution over into a limit equality.
 
-**Rules.** The convolution recurrence, the diagonal Mertens, and regime-free injectivity are the rules by which process estimates are assembled into theorems.
+**Rules.** The convolution recurrence, the diagonal Mertens, and injectivity via the lower bound are the rules by which process estimates are assembled into theorems.
 
-**P4 diagnostics and the tier.** $\exp_{ℝ}(P)$ is a role-limit of a sequence of processes, reduced by completeness to a single Cauchy process: the real = a process, the exponential of the real = a role-limit of processes. And here is the honest mark of the tier: unlike the 0-axiom formal calculus of Chapters 16.1–16.3, this layer rests on L3 (the Law of Excluded Middle). The analytic *estimates* (the Lipschitz bound for powers, the uniform tail, Mertens’ difference identity) are *axiom-free*; but the whole construction of the real exponential and of the addition theorem is *only L3*, with no other axioms.[^7]
+**P4 diagnostics and the tier.** $\exp_{ℝ}(P)$ is a role-limit of a sequence of processes, reduced by completeness to a single Cauchy process: the real = a process, the exponential of the real = a role-limit of processes. And here is the honest mark of the tier: unlike the formal calculus of Chapters 16.1–16.3, this layer works with limits. Its price is the same—0 axioms: the Lipschitz bound for powers, the uniform tail, and Mertens’ difference identity give the thresholds explicitly, and with them the real exponential is built, together with the addition theorem and injectivity.[^7]
 
-**What is new.** Mertens’ theorem, the addition theorem of the exponential, and its injectivity are classical analysis. What is new is their *constructive-over-$ℚ$* reading as equalities of processes (without recourse to the Rocq library type of real numbers), two devices of our own (the diagonal Mertens and regime-free injectivity), and the filling of a real gap in the system: there was previously neither a real process exponential nor a Mertens engine. The level is *new framing and methods*.
+**What is new.** Mertens’ theorem, the addition theorem of the exponential, and its injectivity are classical analysis. What is new is their *constructive-over-$ℚ$* reading as equalities of processes (without recourse to the Rocq library type of real numbers), two devices of our own (the diagonal Mertens and injectivity without a case analysis on the size of the argument), and the filling of a real gap in the system: there was previously neither a real process exponential nor a Mertens engine. The level is *new framing and methods*.
 
 **What the chapter prepares.** We have the real exponential $\exp_{ℝ}$ with the addition theorem and injectivity—and the formal heart $e^{-\ln(1-x)}=1/(1-x)$ from Chapter 16.3. Chapter 16.5 connects them: the *evaluation* bridge transfers the coefficientwise identity into a number-process, *Tannery’s* theorem glues the diagonal of $\exp_{ℝ}$ to this evaluation, and the result is the key $\exp_{ℝ}(\text{ln-process})
 \sim 1/(1-x)$—from which injectivity and the homomorphism close the functional equation of the logarithm.
 
 ---
 
-[^1]: `src/CauchyProduct.v` (19 Qed, 0 Admitted): `mertens_cauchy_product`—no new axioms, only L3 (the difference identity `mertens_diff_eq` and the finite Fubini `partial_sum_conv_swap` are axiom-free). Machine-checked.
-[^2]: `src/ExpFunctionalEquation.v` (17 Qed, 0 Admitted): `exp_add` (the addition theorem) via `exp_conv_rec` (the recurrence $(n+1)c_{n+1} = (u+v)c_n$). No new axioms, only L3. Machine-checked.
-[^3]: Ibid.: `exp_limit_zero` ($\exp 0 \sim 1$), `exp_neg` ($\exp(u)\cdot \exp(-u)\sim 1$). No new axioms, only L3.
-[^4]: `src/ProcessExp.v` (21 Qed, 0 Admitted): the core lemmas `Qpow_diff_bound` (the Lipschitz bound for powers), `exp_partial_lipschitz`, and `exp_partial_tail_bound` are *axiom-free*; the assembly `exp_meta_cauchy` and `exp_R` itself use no new axioms, only L3. Machine-checked.
-[^5]: `src/ProcessExp.v`: `exp_R_add` (the diagonal Mertens), `exp_R_zero`, `exp_R_neg`, `exp_R_wd` (well-definedness on classes). No new axioms, only L3.
-[^6]: Ibid.: `exp_R_inj` via `exp_R_inj_kernel` ($\exp_{ℝ}(D)\sim 1\Rightarrow D\sim 0$) and the monotone bound `exp_lower_bound`. No new axioms, only L3.
-[^7]: Machine-checked: `Print Assumptions` for `mertens_cauchy_product`, `exp_add`, `exp_R`, `exp_R_add`, `exp_R_zero`, `exp_R_neg`, `exp_R_inj` gives exactly one axiom—`Classical_Prop.classic` (L3); neither choice nor functional extensionality.
+[^1]: `src/CauchyProduct.v` (23 Qed, 0 Admitted): `mertens_cauchy_abs`—the product of two series whose sums of moduli are Cauchy processes; **0 axioms**. The more general `mertens_cauchy_product` asks only for the boundedness of the sums of moduli and therefore stands on L3. Machine-checked.
+[^2]: `src/ExpFunctionalEquation.v` (18 Qed, 0 Admitted, **0 axioms**): `exp_add` (the addition theorem) via `exp_conv_rec` (the recurrence $(n+1)c_{n+1} = (u+v)c_n$). Machine-checked.
+[^3]: Ibid.: `exp_limit_zero` ($\exp 0 \sim 1$), `exp_neg` ($\exp(u)\cdot \exp(-u)\sim 1$). 0 axioms.
+[^4]: `src/ProcessExp.v` (21 Qed, 0 Admitted, **0 axioms**): `Qpow_diff_bound` (the Lipschitz bound for powers), `exp_partial_lipschitz`, `exp_partial_tail_bound`; the assembly `exp_meta_cauchy` and `exp_R` itself. Machine-checked.
+[^5]: `src/ProcessExp.v`: `exp_R_add` (the diagonal Mertens), `exp_R_zero`, `exp_R_neg`, `exp_R_wd` (well-definedness on classes). 0 axioms.
+[^6]: Ibid.: `exp_R_inj` via `exp_R_inj_kernel` ($\exp_{ℝ}(D)\sim 1\Rightarrow D\sim 0$) and the monotone bound `exp_lower_bound`. 0 axioms.
+[^7]: Machine-checked: `Print Assumptions` for `mertens_cauchy_abs`, `exp_add`, `exp_R`, `exp_R_add`, `exp_R_zero`, `exp_R_neg`, `exp_R_inj` gives “Closed under the global context.”
+[^8]: `q_inc_bounded_cauchy` in `src/MonotoneConvergence.v`; on it also stand `partial_sum_nonneg_bound` (`src/SeriesConvergence.v`) and `mertens_cauchy_product`. There is a single axiom: `Classical_Prop.classic` (L3).
+[^9]: `src/analysis/ExponentialPositive.v` (8 Qed, 0 Admitted, **0 axioms**): `exp_R_positive`—a value is the square of the value at half the argument, and inversion keeps it away from zero; `exp_R_onto_positive_rationals`—for every rational $q>0$ there is a process $P$ with $\exp_{ℝ}(P)\sim q$.
 
 ---
 

@@ -2,8 +2,8 @@
 title: "Chapter 3. Composition, the Chain Rule, and the Formal Heart E∘L"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/03 Композиция, цепное правило и формальное сердце E∘ L.md"
-sourceBlob: 5222108de69711841fb696f72415026d27021194
-translated: 2026-10-20
+sourceBlob: fbf61fbf9fb958e6e1d13a318ca65a279676658a
+translated: 2026-12-16
 status: draft
 ---
 
@@ -17,7 +17,7 @@ $$
 e^{-\ln(1-x)} = \frac{1}{1-x}.
 $$
 
-It says that the exponential and $-\ln(1-x)$ *mutually cancel* each other down to the geometric function. And it was precisely this identity that was the *obstacle* to the whole program “the function is a process.” As long as the function remained an external map, the inversion identity was stated about the function *as a whole*, across the entire domain—and the pointwise, process machinery “did not see” it. This was diagnosed as a *second-order finitization boundary*: not a wall but an *unfinished object*—a function that had not yet become a process.
+It says that the substitution of the logarithm $-\ln(1-x)$ into the exponential gives the geometric function. And it was precisely this identity that was the *obstacle* to the whole program “the function is a process.” As long as the function remained an external map, the inversion identity was stated about the function *as a whole*, across the entire domain—and the pointwise, process machinery “did not see” it. This was diagnosed as a *second-order finitization boundary*: not a wall but an *unfinished object*—a function that had not yet become a process.
 
 This chapter removes the obstacle. Having reified the function as a coefficient process (Chapter 16.1) and built a calculus on it (Chapter 16.2), we turn the inversion identity into a *coefficient process recurrence*: all the coefficients of the series $e^{-\ln(1-x)}$ turn out to equal one—that is, it is the geometric series—and this is checked by finite induction, with 0 axioms. The obstacle was an object awaiting reification, not a wall.
 
@@ -36,9 +36,7 @@ Definition fps_compose (f g : FPS) : FPS :=
   fun n => partial_sum (fun k => f k * fps_pow g k n) n.
 ```
 
-There is a subtlety here, and ToS resolves it by *finiteness*. An infinite substitution $\sum_k f_k g^k$ would threaten an infinite sum at every coefficient. But under the *condition* $g(0)=0$—$g$ has no constant term—the power $g^k$ has *order* at least $k$: its first $k$ coefficients are zero.[^1]
-Hence for $k>n$ the term $f_k(g^k)_n$ vanishes, and the sum over $k$ is *truncated* to $k\le n$: every $(f\circ g)_n$ is a *finite* sum. The condition $g(0)=0$ is exactly what makes composition a well-defined operation on coefficient processes, not a technical restriction: the substitution of a series without a constant term is computed in a finite number of steps. And at zero the composition behaves as it should: $(f\circ g)(0) =
-f(0)$.[^2]
+There is a subtlety here, and ToS resolves it by *finiteness*. An infinite substitution $\sum_k f_k g^k$ would threaten an infinite sum at every coefficient. But under the *condition* $g(0)=0$—$g$ has no constant term—the power $g^k$ has *order* at least $k$: its first $k$ coefficients are zero.[^1] Hence for $k>n$ the term $f_k(g^k)_n$ vanishes, and the sum over $k$ is *truncated* to $k\le n$: every $(f\circ g)_n$ is a *finite* sum. The condition $g(0)=0$ is what makes composition a well-defined operation on coefficient processes for any series $f$: the substitution of a series without a constant term is computed in a finite number of steps. (For a polynomial $f$ the sum is finite for every $g$.) And at zero the composition behaves as it should: $(f\circ g)(0) = f(0)$.[^2] It is also coordinated with multiplication: $(f\cdot h)\circ g = (f\circ g)\cdot(h\circ g)$.[^10]
 
 ## The Chain Rule
 
@@ -100,7 +98,15 @@ $$
 
 *at the level of coefficient processes*: all the coefficients of the formal series $e^{-\ln(1-x)}$ equal one, that is, it is the geometric series.[^8]
 
-This is the meaning of this result for our program. The inversion identity—the very one that *resisted* while the function was an external map—has become a *finite process recurrence* $c_n = 1$ and has been proved by machine induction without a single axiom. The obstacle *fell away*: it was not a wall but a function that had not yet become a process. Reification gave it the being of a process—and the identity, previously invisible, became checkable.
+Hence follows inversion in the exact sense of the word, in both directions. The series $-\ln(1-x)$ and $1-e^{-x}$ are *mutually inverse* with respect to composition:
+
+$$
+-\ln\bigl(1-(1-e^{-x})\bigr) = x, \quad 1-e^{-(-\ln(1-x))} = x .
+$$
+
+The first equality returns the argument after the exponential, the second after the logarithm.[^11]
+
+This is the meaning of this result for our program. The inversion identity—the very one that *resisted* while the function was an external map—has become a *finite process recurrence* $c_n = 1$ and has been proved by machine induction without a single axiom. The obstacle has been *removed*: it was a function that had not yet become a process. Reification gave it the being of a process—and the identity, previously invisible, became checkable.
 
 ## E/R/R Analysis and What the Chapter Prepares
 
@@ -117,7 +123,7 @@ This is the meaning of this result for our program. The inversion identity—the
 
 **Rules.** The chain rule, the uniqueness of the solution of the ODE, and the heart $e^{-\ln(1-x)}=1/(1-x)$ itself are *equalities of coefficient processes* checkable by finite induction.
 
-**P4 diagnostics.** Before reification the inversion identity was a *second-order* statement about the function *as a whole*—across the entire domain, and therefore invisible to the pointwise, process machinery. Having *reified* the function as a coefficient process, we turn it into a *family of first-order* equalities of coefficients—the recurrence $c_n=1$, finite at every step (Element). The finitization boundary of *functions* is crossed here *at the formal coefficient level*; the analytic transfer to number-processes remains the task of the following chapters.
+**P4 diagnostics.** Before reification the inversion identity was a *second-order* statement about the function *as a whole*—across the entire domain, and therefore invisible to the pointwise, process machinery. Having *reified* the function as a coefficient process, we turn it into a *family of first-order* equalities of coefficients—the recurrence $c_n=1$, finite at every step (Element). The series $e^{-\ln(1-x)}$ itself remains a role-limit: its coefficients go on without end. What belongs to the Element side is the *check*: the question about the function as a whole is reduced to finite questions about its coefficients, one per stage. The transfer to number-processes is the task of the following chapters.
 
 **What is new, and the honest boundary.** The composition of series, the chain rule, the uniqueness of the solution of the ODE, and the identity $e^{-\ln(1-x)}=1/(1-x)$ are classical mathematics of formal series. What is new is the *framing*: the obstacle that previously stood before the program “the function is a process” is read as an unfinished object and *removed* by reification, and the whole chain up to the concrete inverse-function identity is machine-checked, without axioms.[^9] The honest boundary: this heart is *formal*, at the level of coefficients. That the computed series $e^{-\ln(1-x)}$ equals the geometric function *as a number-process* at every point $|x|<1$ is a separate, analytic statement; Chapter 16.5 builds it through the evaluation bridge, and it requires the *process exponential* of a real argument.
 
@@ -133,7 +139,9 @@ This is the meaning of this result for our program. The inversion identity—the
 [^6]: Ibid.: `ode_geom_unique`. Machine-checked, 0 axioms.
 [^7]: Ibid.: `conv_ones`—$\texttt{conv} a \texttt{geom} n = \texttt{partial\_sum} a n$.
 [^8]: `src/FormalPowerSeries.v`: `compose_exp_log1m_is_geom`—$\texttt{fps\_compose}\ \texttt{exp\_fps}\ \texttt{log1m\_fps} = \texttt{geom\_fps}$. Machine-checked, **0 axioms**.
-[^9]: All the material of the chapter comes from `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 axioms**; `Print Assumptions` = “Closed under the global context” for the key lemmas, including `compose_exp_log1m_is_geom`).
+[^9]: The basis of the chapter is `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 axioms**; `Print Assumptions` = “Closed under the global context” for the key lemmas, including `compose_exp_log1m_is_geom`).
+[^10]: `fps_compose_mul` in `src/algebra/FormalSeriesRing.v` (for $g(0)=0$). Machine-checked, 0 axioms.
+[^11]: `log_of_exp` and `exp_of_log` in `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 axioms**).
 
 ---
 

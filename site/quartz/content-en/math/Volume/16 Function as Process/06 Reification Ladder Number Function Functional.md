@@ -2,8 +2,8 @@
 title: "Chapter 6. The Reification Ladder: Number → Function → Functional"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/06 Лестница реификации число → функция → функционал.md"
-sourceBlob: ecf5726c113447c4094936b3dc02e615b5a15004
-translated: 2026-10-20
+sourceBlob: 98aee7b8b555fdd8140ee5fe96b394b718112d43
+translated: 2026-12-16
 status: draft
 ---
 
@@ -24,15 +24,15 @@ Each rung rests on the previous one; together they form a single ascent from the
 | 16.1 | function $=$ coefficient process; boundary finite/infinite support | 0 axioms |
 | 16.2 | calculus of process functions (convolution ring, derivative) | 0 axioms |
 | 16.3 | composition $+$ formal heart $E\circ L$ | 0 axioms |
-| 16.4 | real $\exp_{ℝ}$ (Mertens, homomorphism, injectivity) | only L3 |
-| 16.5 | bridge $\mathrm{eval}$ $+$ Tannery $\to$ closure of the $\ln$-equation | only L3 |
+| 16.4 | real $\exp_{ℝ}$ (Mertens, homomorphism, injectivity) | 0 axioms |
+| 16.5 | bridge $\mathrm{eval}$ $+$ Tannery $\to$ closure of the $\ln$-equation | 0 axioms |
 | 16.6 | ladder number $\to$ function $\to$ functional (synthesis) | observation |
 
 ## One Boundary, Raised by a Rung
 
-The organizing boundary of the whole Volume is Element / role-limit, the boundary of *finitization*. At the level of *numbers* (Parts IV–V) it reads as follows: the rational is a process that reduces to finite data (it stabilizes in a finite description); the irrational is a process that genuinely does *not* close. This is the frontier between Element (reduces to finite actuality) and role-limit (a process that does not close).
+The organizing boundary of the whole Volume is Element / role-limit, the boundary of *finitization*. At the level of *numbers* (Parts IV–V) it reads as follows: the rational is a process *equal* to a finite datum, a fraction; the irrational is a process equal to no fraction. This is the frontier between Element (equal to a finite datum) and role-limit (not equal to a finite datum).
 
-Part XVI shows: *the same boundary*, one rung higher. Among functions the Element is the *polynomial*: finitely many nonzero coefficients, the coefficient process terminates (tail $\equiv 0$); the role-limit relative to the polynomial layer is the *nonpolynomial* series: a coefficient process without a zero tail. Transcendental functions are a finer sublayer of this infinite side (the geometric $1/(1-x)$ is already nonpolynomial but *rational*, not transcendental), and they do not coincide with it. The witnesses are explicit and *0-axiom*: neither the geometric function nor the exponential is a polynomial, and the predicate “to be a polynomial” catches exactly the breaking-off tail.[^1]
+Part XVI shows: *the same boundary*, one rung higher. Among functions the Element is the *polynomial*: the coefficient process is equal to a finite list, the tail $\equiv 0$; the role-limit relative to the polynomial layer is the *nonpolynomial* series: a coefficient process without a zero tail. The cut is single; each level has its own equality: series are compared coefficient by coefficient, numbers in the limit. Therefore for a series the breaking off is seen on the process itself, and for a number only through equality with a fraction (§ 16.1.4). Transcendental functions are a finer sublayer of the infinite side: the geometric $1/(1-x)$ is already nonpolynomial but *rational*; the exponential and the logarithm satisfy no equation with polynomial coefficients. The witnesses are explicit and *0-axiom*: neither the geometric function, nor the exponential, nor the logarithm is a polynomial, and the predicate “to be a polynomial” catches exactly the breaking-off tail.[^1]
 
 The level of this is—honestly—*synthesis and observation*, *not a new theorem*: the same status as thesis H1, raised by a rung. The value is ontological: the finitization boundary is a *structural feature* of mathematics-as-process, recurring at every level of the hierarchy of objects, not a fact about numbers.
 
@@ -48,7 +48,7 @@ The law here is P4 (Finite Actuality): a process is *potential*, it is never a c
 
 ## The Third Rung: The Functional
 
-The ladder has a visible next rung. A *functional* is a map that takes a function and returns a number. We have already built one: $\mathrm{eval}$ (16.5) takes a function—a coefficient process—and a point, and returns a number—a Cauchy process. Hence $\mathrm{eval}$ is the *first functional* of the ladder
+The ladder has a visible next rung. A *functional* is a map that takes a function and returns a number. Such is already the definite integral of Part V: from a function with a modulus of continuity it gives a number-process; the function in it is still an external map.[^3] And $\mathrm{eval}$ (16.5) takes the process function itself—a coefficient process that has a value at the point—and returns a number, a Cauchy process. Hence $\mathrm{eval}$ is the *first functional on process functions*, the third rung of the ladder
 
 $$
 \text{number} \;\to\; \text{function} \;\to\; \text{functional},
@@ -66,9 +66,9 @@ The general rung is a *horizon*, mathematically: the next step of the hierarchy,
 | function-as-process (FPS) | reified object | Role |
 | $\exp_{ℝ}$ (operator), $\mathrm{eval}$ (bridge functional) | carry the structure across | Role / Rule |
 | boundary finite/infinite support | witness diagnostics | Rule, 0 ax |
-| Mertens, Tannery | analytic rules of transfer | Rule, L3 |
+| Mertens, Tannery | analytic rules of transfer | Rule, 0 ax |
 
-**The tier of the whole Part, honestly.** Chapters 16.1–16.3 (function-as-process, the calculus, the formal heart) have *0 axioms*. Chapters 16.4–16.5 (the real $\exp_{ℝ}$, the bridge $\mathrm{eval}$, the closure of the equation) use *only L3* (the Law of Excluded Middle), and with axiom-free analytic cores. No other axioms—neither choice nor functional extensionality.[^2]
+**The tier of the whole Part, honestly.** The whole Part has *0 axioms*: both the formal layer of Chapters 16.1–16.3 and the analytic layer of Chapters 16.4–16.5 (the real $\exp_{ℝ}$, the bridge $\mathrm{eval}$, the closure of the equation). The analytic layer does without the Law of Excluded Middle, because every series in it has an explicit estimate of the tail. On L3 stands only the general statement about an increasing bounded sequence, and the Part does not use it.[^2]
 
 **Place in the Volume.** Part XV studied computation and the finitization boundary; Part XVI is this same boundary *one rung higher*, among functions. The thread to H1 and to the general thesis of the Volume: the Element / role-limit boundary is the *backbone* of process mathematics, not a local observation about one class of objects. Next, Part XVII turns to the discrete—as the next synthesis after the functional layer.
 
@@ -76,8 +76,9 @@ The general rung is a *horizon*, mathematically: the next step of the hierarchy,
 
 ---
 
-[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (direct witnesses of the role-limit), `is_polynomial` (breaking-off tail $=$ Element)—all “Closed under the global context,” 0 axioms. Machine-checked.
-[^2]: In summary, machine-checked across Chapters 16.1–16.5: the 0-axiom formal layer (`FormalPowerSeries.v`) and the L3 analytic layer (`exp_R`, `eval`, `ln_mul_closed`)—`Print Assumptions` gives either “Closed under the global context” or exactly `Classical_Prop.classic`.
+[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (direct witnesses of the role-limit), `is_polynomial` (breaking-off tail $=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. All are “Closed under the global context,” 0 axioms. Machine-checked.
+[^2]: In summary, machine-checked across Chapters 16.1–16.5: the formal layer (`FormalPowerSeries.v`, `FormalSeriesRing.v`, `FormalSeriesLayers.v`) and the analytic layer (`exp_R`, `eval`, `ln_mul_closed`)—`Print Assumptions` gives “Closed under the global context.” On `Classical_Prop.classic` stand `q_inc_bounded_cauchy` and what is derived from it.
+[^3]: `ucont_riemann_integrable` in `src/process/ProcessRiemannComplete.v` (Chapter 5.5): for a function uniformly continuous on $[a,b]$ the Riemann sums form a Cauchy process. 0 axioms.
 
 ---
 

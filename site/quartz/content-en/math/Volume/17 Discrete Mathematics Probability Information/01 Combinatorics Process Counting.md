@@ -2,14 +2,14 @@
 title: "Chapter 1. Combinatorics: Process Counting"
 lang: en
 translationOf: "math/Том Математика/17 Дискретная математика, вероятность, информация/01 Комбинаторика — процессный счёт.md"
-sourceBlob: a5fb0e72af386fcd517887db0f4d7f506064c840
-translated: 2026-10-20
+sourceBlob: 983275d4afdc6fc7715aa300f0e4b2cb4a1650dd
+translated: 2026-12-16
 status: draft
 ---
 
 ## Where the Part Stands
 
-After the metatheory (Part XIV) and the parts on computation and on function-as-process (XV–XVI), the volume comes to *applied* mathematics. The three disciplines of the present part—combinatorics, probability theory, and information theory—are united by one property: they are *ontologically concrete*. They work with finite lists and algorithmic processes, require neither the Axiom of Choice nor completed uncountable spaces, and therefore fit into the P4 ontology almost without a gap. This is the most thoroughly 0-axiom part of the volume.
+After the metatheory (Part XIV) and the parts on computation and on function-as-process (XV–XVI), the volume comes to *applied* mathematics. The three disciplines of the present part—combinatorics, probability theory, and information theory—are united by one property: they are *ontologically concrete*. They work with finite lists and algorithmic processes, require neither the Axiom of Choice nor completed uncountable spaces, and therefore fit into the P4 ontology almost without a gap. Everything proved here is proved without a single axiom; where a premise is needed, it is named.
 
 The through-line of the part is *information as the number of acts of distinction*: combinatorics *counts* distinctions, probability *distributes* them, entropy *measures* them. And beneath all three runs the already familiar finitization boundary, which here takes an especially sharp form.
 
@@ -33,9 +33,9 @@ and this is a *proved* equality, not an observation[^2]. The symmetry $\binom{n}
 
 ## The Pigeonhole Principle—the Common Finite Engine
 
-At the foundation of discrete mathematics lies one modest but universal engine—*the pigeonhole principle* (Dirichlet’s box principle): if $n+1$ objects are distributed among $n$ boxes, some box receives two. In our ontology it is *constructive*: on a finite carrier the coincidence is found *by enumeration*—a pure Element operation, without any recourse to infinity[^3].
+At the foundation of discrete mathematics lies one modest but universal engine—*the pigeonhole principle* (Dirichlet’s box principle): if $n+1$ objects are distributed among $n$ boxes, some box receives two. In our ontology it is *constructive*: on a finite carrier the coincidence not only exists but is *found* by enumeration—a pure Element operation, without any recourse to infinity[^3].
 
-What is essential is that this is *the same* engine that works in the pumping of automata and in the Chinese remainder theorem: one finite combinatorial principle manifesting itself in different domains. Its infinite relative (if infinitely many objects are distributed among finitely many boxes, some box holds infinitely many of them) lives already on the role-limit side—we will return to it in the flagship of the chapter.
+The same principle works in the pumping of automata and in the Chinese remainder theorem: one finite combinatorial principle manifesting itself in different domains. Its infinite relative (if infinitely many objects are distributed among two boxes, some box holds infinitely many of them) lives already on the role-limit side—we will return to it in the flagship of the chapter.
 
 ## Generating Functions as Processes
 
@@ -53,7 +53,13 @@ $$
 C_{n+1} = \sum_{i=0}^{n} C_i   C_{n-i},
 $$
 
-which corresponds to the *formal* generating equation $C(x) = 1 + x C(x)^2$ (at the level of coefficient processes, not of an analytic equality) and is proved by the *first-return bijection* on Dyck paths—a structural argument, not a formulaic one[^5]. The Motzkin numbers obtain their closed form by the same device[^6].
+proved by the *first-return bijection* on Dyck paths—a structural argument, not a formulaic one[^5]. The same recurrence is a *generating equation*
+
+$$
+C(x) = 1 + x C(x)^2
+$$
+
+in the ring of formal series—an equality of coefficient processes, without the question of convergence. And this equation determines the Catalan numbers entirely: the series that satisfies it is unique. From it also follows $(1-2xC)^2 = 1-4x$—the discriminant of a quadratic equation, now in series[^10]. The Motzkin numbers obtain their closed form by the same device[^6].
 
 The lesson is a process one: a generating function does not “exist” somewhere as a whole—it *generates* its coefficients by a rule, and a combinatorial identity is a proved property of this rule, not a coincidence of ready series.
 
@@ -63,9 +69,11 @@ The finitization boundary in combinatorics is seen most sharply in Ramsey theory
 
 **$R(3,3)=6$—and this is an Element.** The upper bound is proved *by enumeration*: checking *all* colorings of the $15$ edges of the complete graph on six vertices reveals that a monochromatic triangle *always* arises[^7]. The lower bound is a *witness*: a coloring of the pentagon (the five-vertex cycle) without a monochromatic triangle[^8]. Together they give $R(3,3)=6$—*decidably*, without any completed infinity.
 
-*Finite Ramsey theory is an Element: the number $R(3,3)$ is found by enumeration, on the side of the terminating process.*
+The general case is arranged in the same way. For any $s$ and $t$ there is a computable number of vertices at which in every two-coloring one *finds* either $s$ vertices pairwise joined by the first color or $t$ by the second. Finds in the direct sense: the proof is a search that returns the set of vertices itself[^11].
 
-**Infinite Ramsey theory is a role-limit.** The infinite Ramsey theorem (in every two-coloring of the infinite complete graph there is an infinite monochromatic subset) requires surveying a *completed* infinite object and is proved through Kőnig’s lemma / compactness—the role-limit side[^9]. Formally, the infinite Ramsey theorem itself is *not* proved here—the classification is fixed: the finite version is an Element (exhaustive search and a witness), the infinite one requires the limit / compactness tier. And here the pigeonhole principle is at work again—but its *infinite* version, which is what carries counting across the boundary.
+*Finite Ramsey theory is an Element: the number $R(3,3)$ is found by enumeration, and in the general case a monochromatic set is output by a search whose end is known in advance.*
+
+**Infinite Ramsey theory is a role-limit.** The infinite Ramsey theorem says: in every two-coloring of pairs of natural numbers there is an infinite monochromatic subset. Its price has been measured[^9]. From it follows the infinite pigeonhole principle, and that costs exactly LPO—an answer to the question whether an event will occur in an infinite sequence. Such an answer is not obtained by a finite search, so the infinite theorem lies on the other side of the boundary. The theorem itself is proved with two named premises—excluded middle and a rule that, from a proved “a number exists,” points to this number. And here the pigeonhole principle is at work again—but its *infinite* version, which is what carries counting across the boundary.
 
 *One and the same Ramsey theory is cut by the finitization boundary: the finite number $R(3,3)$ is enumerable (Element), the infinite analogue is a role-limit. One engine (the pigeonhole principle), two sides.*
 
@@ -81,21 +89,23 @@ Let us analyze combinatorics by E/R/R in the generating order Rules $\to$ Roles 
 
 **Well-formedness check.** The rules of counting are Rules; quantity-as-measure and the modes are Roles; finite lists are Elements; there are no overlaps. There is no self-application: the rule of counting stands above the lists and is not one of them.
 
-**What the analysis yields.** It shows why discrete mathematics fits so comfortably into P4: its bearers are *finite* and *enumerable* by construction, and quantity is the value of a process, not a property of a completed set. And it names its only boundary: the passage to the *completed* infinite (infinite Ramsey, the infinite pigeonhole principle) is the role-limit side—exactly the same finitization boundary that the whole volume carries, not an exclusion.
+**What the analysis yields.** It shows why discrete mathematics fits so comfortably into P4: its bearers are *finite* and *enumerable* by construction, and quantity is the value of a process, not a property of a completed set. And it names its only boundary: the passage to the *completed* infinite (infinite Ramsey, the infinite pigeonhole principle) is the role-limit side—exactly the same finitization boundary that the whole volume carries, not an exclusion, and the price of the passage is named here: LPO.
 
 Counting is in place; in the next chapter the same finite structures acquire edges—we pass to graph theory: connectivity, cycles, and discrete curvature, still on the 0-axiom Element side.
 
 ---
 
-[^1]: The factorial, the binomial coefficients, and Pascal’s identity are formalized as computable functions with proved recurrence properties; machine-checked, 0 axioms.
+[^1]: `fact`, `binomial`, and `pascal_identity` (in `stdlib/Combinatorics`): computable functions with proved recurrence properties. Machine-checked, 0 axioms.
 [^2]: `row_sum_pow2`: the sum of the $n$-th row of Pascal’s triangle equals $2^n$; `binomial_sym`: $\binom{n}{k}=\binom{n}{n-k}$. Machine-checked, 0 axioms.
-[^3]: `finite_pigeonhole_engine` (in `CombinatoricsExt`); the same finite engine as the pumping lemma for regular languages (Part XV) and the Chinese remainder theorem (Part XIII). Machine-checked, 0 axioms.
+[^3]: `finite_pigeonhole_engine` (in `CombinatoricsExt`): $n+1$ objects cannot be distributed among $n$ boxes without a repetition. The coincidence itself is found by `first_collision_j_some` and `pigeonhole_via_L5` (in `combinatorics/ErdosSzekeres`): the first pair with the same box. The pumping of automata (Part XV, `PumpingPigeonhole`) and the Chinese remainder theorem (Part XIII, `ChineseRemainder`) are each proved by their own reasoning of the same kind. Machine-checked, 0 axioms.
 [^4]: `catalan` (in `CombinatoricsExt`) with the concrete values `catalan_0..6` ($1,1,2,5,14,42,132$); zero-indexing is a technical convention of Rocq. Machine-checked, 0 axioms.
-[^5]: The recurrence $C_{n+1}=\sum C_i C_{n-i}$ is proved via the “first-return” bijection on lattice paths; André’s reflection gives an independent cross-verification of the closed form. Machine-checked, 0 axioms.
-[^6]: $M_n=\sum_k \binom{n}{2k}C_k$ is obtained by F-extraction with a binomial transform and the collapse of the odd terms; machine-checked, 0 axioms.
+[^5]: `catalan_recurrence` (in `Catalan_recurrence`): the recurrence $C_{n+1}=\sum C_i C_{n-i}$ via the “first-return” bijection on lattice paths; André’s reflection—`catalan_andre_formula` (in `Andre_reflection`)—gives an independent check of the closed form. Machine-checked, 0 axioms.
+[^6]: `num_motzkin_closed` (in `Motzkin`): $M_n=\sum_k \binom{n}{2k}C_k$—by extraction of a coefficient, a binomial transform, and the turning of the odd terms into zero. Machine-checked, 0 axioms.
 [^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true`—all $2^{15}$ colorings are checked by `vm_compute`; hence `R33_upper`: every coloring yields a triangle. A pure Element operation: decidable by finite exhaustive search, 0 axioms.
-[^8]: `R33_lower`: `hasmono5 c5 = false`—an explicit coloring $c_5$ of the pentagon without a monochromatic triangle. Together with the upper bound: `ramsey_3_3` ($R(3,3)=6$) and `ramsey_decidable`.
-[^9]: `ramsey_boundary` fixes the cut: finite Ramsey is decidable by enumeration (Element), infinite Ramsey is a role-limit (via König). Machine-checked, 0 axioms: what is asserted is the *cut*, not the infinite theorem.
+[^8]: `R33_lower`: `hasmono5 c5 = false`—an explicit coloring $c_5$ of the pentagon without a monochromatic triangle; for a smaller number of vertices a part of it is taken. Together with the upper bound: `ramsey_3_3` ($R(3,3)=6$) and `ramsey_decidable`.
+[^9]: `pigeonhole_and_ramsey_across_the_boundary` (in `combinatorics/InfinitePigeonholePrice`) assembles the prices: at every finite stage the box with the surplus is computed (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO`—the infinite pigeonhole principle is equivalent to LPO under a rule that writes the answers “yes—no” into one sequence; infinite Ramsey follows from excluded middle together with the rule that points to a number (`infinite_ramsey_from_premises`). The premises stand in the statements themselves. Machine-checked, 0 axioms.
+[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution`, and `catalan_discriminant` (in `combinatorics/CatalanSeries`): the equation in the ring of formal series, the uniqueness of its solution, and the equality $(1-2xC)^2=1-4x$. Machine-checked, 0 axioms.
+[^11]: `finite_ramsey` and `ramsey_search` (in `combinatorics/FiniteRamsey`) with the computable bound `ramsey_bound` (`ramsey_bound 3 3 = 6`; for larger $s$, $t$ it is above the exact Ramsey number). Machine-checked, 0 axioms.
 
 ---
 

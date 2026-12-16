@@ -2,8 +2,8 @@
 title: "Chapter 5. The Analytic Bridge eval and Tannery’s Theorem: Closing the Logarithm Equation"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/05 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма.md"
-sourceBlob: a1613d6998e74fc42126770326d1843545c8b52c
-translated: 2026-10-20
+sourceBlob: 533f7d684acfa8bf5b25ce78a8d15141dcdf8c4b
+translated: 2026-12-16
 status: draft
 ---
 
@@ -19,17 +19,19 @@ where $L(x) = -\ln(1-x)$ is the logarithm process and $\sim$ is the equality of 
 
 The bridge rests on two new tools. The first is the *evaluation homomorphism* $\mathrm{eval}$: a formal series evaluated at a point becomes a number-process, and this evaluation respects the whole algebra of Chapter 16.2. The second is *Tannery’s* theorem: an analytic license to interchange a limit with an infinite sum. Without it the diagonal of $\exp_{ℝ}$ and the one-step summation of the series cannot be glued together.
 
-The tier, as in Chapter 16.4, is *analytic*, on L3. But the core here is surprisingly clean: Tannery’s theorem itself, the decay $n z^n \to 0$, the finite Fubini interchange, and the additivity of $\mathrm{eval}$ are *axiom-free*; L3 enters only into the final assembly of the equalities.
+The tier, as in Chapter 16.4, is *analytic*: limits are at work here. Its price is 0 axioms: Tannery’s theorem, the finite Fubini interchange, the homomorphism $\mathrm{eval}$, and the final assembly of the equalities are checked by the compiler.
 
 ## The Evaluation Bridge: $\mathrm{eval}$ as a Homomorphism
 
-A formal series is a coefficient process (Chapter 16.1). Fix a point $x$, $0\le x<1$. The partial sums $\sum a_n x^n$ form a Cauchy process—the *value* of the series at the point:
+A formal series is a coefficient process (Chapter 16.1). Fix a point $x$. If the partial sums $\sum a_n x^n$ form a Cauchy process, this process is the *value* of the series at the point:
 
 $$
 \mathrm{eval} a x \;:=\; \operatorname{series\_limit}\Bigl(\textstyle\sum_n a_n x^n\Bigr).
 $$
 
-This evaluation is a *homomorphism* from the formal calculus of Chapter 16.2 into number-processes:
+A formal series is always given; a value exists where the coefficients grow not too fast. Under the bound $|a_n|\le B R^n$ the value exists at every point with $|x|R<1$: for the logarithm this is $|x|<1$, and the series of the exponential has a value everywhere. The series $\sum n! x^n$ has a value at no point except zero.[^5] Where the values exist, they determine the series: if two series with such a bound take equal values on a small interval around zero, their coefficients are equal.[^6] A function and its coefficient process carry the same thing. In this chapter we take $0\le x<1$.
+
+Evaluation is a *homomorphism* from the formal calculus of Chapter 16.2 into number-processes:
 
 $$
 \mathrm{eval}(a + b) x \sim \mathrm{eval} a x + \mathrm{eval} b x, \quad
@@ -37,7 +39,7 @@ $$
   \mathrm{eval}(a^{k}) x \sim (\mathrm{eval} a x)^{k},
 $$
 
-where on the left $\cdot$ is the convolution of series and on the right the product of processes. And it *identifies* the named series with their classical values:
+where on the left $\cdot$ is the convolution of series and on the right the product of processes, and the series $a$ and $b$ converge absolutely at the point $x$. And it *identifies* the named series with their classical values:
 
 $$
 \mathrm{eval} \texttt{exp\_fps} t \sim \exp(t), \quad
@@ -64,13 +66,13 @@ A gap remains. $\exp_{ℝ}(L(x))$—by the construction of Chapter 16.4—is a *
 Let us state it. Let a double sequence $a(k,n)\ge 0$ be dominated termwise by a summable dominating sequence $a(k,n)\le M(k)$ (with convergent $\sum_k M(k)$), and for each fixed $k$ let the column $a(k,n)\to 0$ as $n\to\infty$. Then the diagonal partial sum tends to zero:
 
 $$
-\sum_{k<n} a(k,n) \;\xrightarrow[n\to\infty]{}\; 0.
+\sum_{k\le n} a(k,n) \;\xrightarrow[n\to\infty]{}\; 0.
 $$
 
 We use precisely this *specialized tail* form of Tannery—the vanishing of the diagonal error—rather than the general passage $\lim_n\sum_k = \sum_k\lim_n$: it is sufficient for our interchange. Two details make it a *needed* and at the same time *honest* tool:
 
-- The dominating sequence here is supplied by the decay $n z^n \to 0$: the $k$-th block is bounded by $\sigma^k$ with summable $\sigma<1$—exactly Tannery’s $M(k)$.
-- Tannery’s theorem in our system is *axiom-free*—“Closed under the global context”—and so are the decay $n z^n\to0$ and the finite Fubini. The analytic glue that licenses the interchange is fully constructive; L3 is carried only by the framing constructions of the real equalities (`series_limit`, $\exp_{ℝ}$).
+- The dominating sequence here is supplied by the series of the exponential itself: the $k$-th block is bounded by the number $M(k)=\frac{2}{k!}\bigl(\frac{1}{1-z}\bigr)^{k}$, and the sum of such numbers converges—it is the doubled series of the exponential at the point $\frac{1}{1-z}$.
+- Tannery’s theorem in our system is *axiom-free*—“Closed under the global context”—and so is the finite Fubini. The analytic glue that licenses the interchange is fully constructive, as are the constructions it joins (`series_limit`, $\exp_{ℝ}$).
 
 The result is the key junction lemma:
 
@@ -125,33 +127,29 @@ This is exactly `ln_mul_closed`. A statement that the system previously carried 
 | partial sums of $\mathrm{eval}$, finite convolutions and blocks at stage $n$ | bearers, finite | Element (P4) |
 | $\mathrm{eval}$—the evaluation homomorphism | bridge formal $\to$ analyt. (functor. reading) | Role |
 | key and closure $L(x){+}L(y)\sim L(x\oplus y)$ | additivity of $L$ over $\oplus$ | Role |
-| Tannery, $n z^n\to0$, finite Fubini | axiom-free estimates | Rule (0 ax.) |
-| geom. group law, key, injectivity of $\exp_{ℝ}$ | process estimates | Rule (L3) |
+| Tannery, finite Fubini | estimates and interchange | Rule (0 ax.) |
+| geom. group law, key, injectivity of $\exp_{ℝ}$ | process estimates | Rule (0 ax.) |
 
 **Elements.** At every stage $n$ there are finite rational partial sums of $\mathrm{eval}$, finite Fubini interchanges, and finite Tannery blocks. The Element side is intact.
 
 **Roles.** $\mathrm{eval}$ has the role of the *evaluation homomorphism* (formal $\to$ analytic); Tannery, the role of the *license for the interchange*; $\exp_{ℝ}$ and $L$ are the real exponential and the logarithm process; the functional equation has the role of the *additivity* of $L$ over the multiplicative $\oplus$.
 
-**Rules.** The decay $n z^n\to0$, the geometric group law, the key, and injectivity are the rules by which process estimates are assembled into the closed equation.
+**Rules.** Tannery’s theorem, the geometric group law, the key, and injectivity are the rules by which process estimates are assembled into the closed equation.
 
-**P4 diagnostics and the tier.** The whole movement is genuine real analysis over $ℚ$-processes; its *analytic* closure rests on L3, as marked from Chapter 16.4 on. But the analytic *core* is unusually clean—the separation is machine-checked (`Print Assumptions`):
+**P4 diagnostics and the tier.** The whole movement is genuine real analysis over $ℚ$-processes, and all of it is machine-checked without axioms: `Print Assumptions` gives “Closed under the global context” for `tannery`, `eval_compose_swap`, `eval_add`, `eval_mul`, `eval_exp`, `eval_log1m`, `eval_pow`, `eval_compose_exp_log1m_geom`, `geom_inv`, `geom_mul`, `ln_mul_from_key`, `boss`, `exp_R_ln_proc_is_geom`, and `ln_mul_closed`. The ground is common: every series of the chapter has an explicit estimate of the tail, and the threshold of convergence is computed, not postulated.
 
-| axiom-free (0 ax., “Closed”) | only L3 (`Classical_Prop.classic`) |
-|---|---|
-| `tannery`, `n_times_pow_limit`, `eval_compose_swap`, `eval_add` | `eval_mul`, `eval_exp`, `eval_log1m`, `eval_pow`, `eval_compose_exp_log1m_geom`, `geom_inv`, `geom_mul`, `ln_mul_from_key`, `boss`, `exp_R_ln_proc_is_geom`, `ln_mul_closed` |
+**What is new.** The heroes—Mertens, Tannery, the functional equation of the logarithm—are classical analysis. What is new is (a) $\mathrm{eval}$ as an *explicit* homomorphism carrying formal identities over into equalities of number-processes; (b) a constructive, axiom-free reading of Tannery’s theorem and of the whole assembly; (c) the closure of the equation that the system carried as an open horizon (not Admitted)—now a theorem; (d) the structural reading of $x+y-xy$ as the law that multiplies complements. The level is *new framing and assembly* of classical analysis over processes.
 
-That is, Tannery’s theorem, the decay $n z^n\to0$, the finite Fubini, and the additivity of $\mathrm{eval}$ depend on no axiom at all; L3 enters only into the assembly of the real equalities.
-
-**What is new.** The heroes—Mertens, Tannery, the functional equation of the logarithm—are classical analysis. What is new is (a) $\mathrm{eval}$ as an *explicit* homomorphism carrying formal identities over into equalities of number-processes; (b) a constructive, axiom-free reading of Tannery and of the decay that feeds it; (c) the closure of the equation that the system carried as an open horizon (not Admitted)—now a theorem; (d) the structural reading of $x+y-xy$ as the law that multiplies complements. The level is *new framing and assembly* of classical analysis over processes.
-
-**What the chapter has achieved.** *Number $\to$ function*: the function is a process (16.1); the calculus of such processes (16.2); composition and the formal heart (16.3); the real exponential of a process (16.4); and now the analytic bridge that closes a genuine functional equation (16.5). The ladder is one rung from the top: Chapter 16.6 will read the whole reification ladder *number $\to$ function $\to$ functional*, where $\mathrm{eval}$ itself—a map that takes a function and returns a number—is the first *functional*.
+**What the chapter has achieved.** *Number $\to$ function*: the function is a process (16.1); the calculus of such processes (16.2); composition and the formal heart (16.3); the real exponential of a process (16.4); and now the analytic bridge that closes a genuine functional equation (16.5). The ladder is one rung from the top: Chapter 16.6 will read the whole reification ladder *number $\to$ function $\to$ functional*, where $\mathrm{eval}$ itself—a map that takes a function and returns a number—is the first *functional* on process functions.
 
 ---
 
-[^1]: `src/FPSEval.v` (32 Qed, 0 Admitted): `eval_add` is *axiom-free*; `eval_mul`, `eval_pow`, `eval_exp` ($\mathrm{eval} \texttt{exp\_fps} t \sim \texttt{exp\_limit} t$), `eval_log1m` ($\mathrm{eval} \texttt{log1m\_fps} x \sim \texttt{ln\_proc} x$) use no new axioms, only L3. Machine-checked.
-[^2]: `src/FPSEval.v`: `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L) x \sim \texttt{geometric\_limit} x$)—no new axioms, only L3; its support `eval_compose_swap` (the finite Fubini under $g(0)=0$) is *axiom-free*.
-[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery` is *axiom-free*. `src/PolyTimesGeom.v` (2 Qed): `n_times_pow_limit` ($n z^n\to0$) is *axiom-free*. The junction `boss` (`src/LnMulClosed.v`) uses no new axioms, only L3. Machine-checked.
-[^4]: `src/LnMulReduction.v` (6 Qed, 0 Admitted): `geom_inv`, `geom_mul` (the $\oplus$ law), `ln_mul_from_key` (“key $\Rightarrow$ equation”). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (the key), `ln_mul_closed` (the closure). No new axioms, only L3. The Prop formulation itself, `ln_mul_functional_equation`, lives in `src/Log2FunctionalEq.v` (7 Qed, 0 Admitted) as a horizon—here that horizon is removed. Machine-checked.
+[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 axioms**): `eval_add`, `eval_mul` and `eval_mul_abs`, `eval_pow`, `eval_exp` ($\mathrm{eval} \texttt{exp\_fps} t \sim \texttt{exp\_limit} t$), `eval_log1m` ($\mathrm{eval} \texttt{log1m\_fps} x \sim \texttt{ln\_proc} x$). Machine-checked.
+[^2]: `src/FPSEval.v`: `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L) x \sim \texttt{geometric\_limit} x$); its support is `eval_compose_swap` (the finite Fubini under $g(0)=0$). 0 axioms.
+[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery`. The junction is `boss`, the dominating sequence is `lnmul_MT` (`src/LnMulClosed.v`). 0 axioms. Machine-checked.
+[^4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (the $\oplus$ law), `ln_mul_from_key` (“key $\Rightarrow$ equation”). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (the key), `ln_mul_closed` (the closure). 0 axioms. The Prop formulation itself, `ln_mul_functional_equation`, lives in `src/Log2FunctionalEq.v` (13 Qed, 0 Admitted) as a horizon—here that horizon is removed. Machine-checked.
+[^5]: `src/analysis/SeriesEvaluation.v` (36 Qed, 0 Admitted, **0 axioms**): `geom_bounded_converges` (a growth bound gives a value) and `factorial_series_diverges` (for $\sum n! x^n$ the partial sums form no Cauchy process for any $x\ne0$). The value of the series of the exponential at any rational point is `exp_limit` in `src/PowerSeries.v`.
+[^6]: Ibid.: `function_fixes_coefficients`.
 
 ---
 

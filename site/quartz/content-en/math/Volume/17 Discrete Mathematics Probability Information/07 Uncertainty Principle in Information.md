@@ -2,8 +2,8 @@
 title: "Chapter 7. The Uncertainty Principle in Information"
 lang: en
 translationOf: "math/Том Математика/17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md"
-sourceBlob: 96c46c36b4ab3560d9a354ac91e414ca8cea2bfe
-translated: 2026-10-20
+sourceBlob: 70237fc36c41d73fba1154a72bd59bd5af055f9f
+translated: 2026-12-16
 status: draft
 ---
 
@@ -11,15 +11,23 @@ status: draft
 
 The last step of the part is the limit of information itself. Information has its own *uncertainty principle*: resolution cannot be increased for free; every bit has a price. This principle is parallel to Fourier uncertainty (Part VII: time $\leftrightarrow$ frequency) and to quantum uncertainty (position $\leftrightarrow$ momentum), and through Landauer’s principle information joins with physics. The chapter closes the part and builds a bridge to von Neumann and quantum information—to physics.
 
-*Information has a price: in the finite ladder of resolution the first (coarse) bit is the most expensive (the informational uncertainty principle), and the erasure of a bit has a physical price (Landauer). Distinction is not free.*
+*Information has a price: to name the place of a signal and to name its frequency together costs no fewer than $k$ questions if there are $2^k$ points (the informational uncertainty principle), and the erasure of a bit has a physical price (Landauer). Distinction is not free.*
 
 ## The Informational Uncertainty Principle
 
-In refining position, we pay with resolution: the more bits of position we demand, the smaller the residual uncertainty of the block, but the *price* of each next bit decreases—and in the basic finite ladder the first (coarse) bit is *the most expensive*[^1]. This is the informational form of the uncertainty relation: a *price curve* of resolution, finite and computable over ℚ, not an exclusion.
+Take a signal on $2^k$ points. It has two descriptions: by places and by frequencies (the Walsh transform, Part VII). Let the number of nonzero places be $s$, and the number of nonzero frequencies $t$. The Donoho–Stark theorem says: $2^k \le s\cdot t$ for every nonzero rational signal. In bits this reads as follows: to name the place, $\log_2 s$ questions are needed; to name the frequency, $\log_2 t$; and together
 
-*The same structure as in Fourier uncertainty (Part VII) and in quantum uncertainty: two conjugate quantities cannot be brought to zero simultaneously. Here it is resolution against price, and everything is on the Element side.*
+$$
+\log_2 s + \log_2 t \ge k .
+$$
 
-In this finite rational model the informational uncertainty principle is a classical 0-axiom statement: a computable ladder of prices of resolution—neither a quantum postulate nor a generally accepted theorem under this name. It *anticipates* the quantum one without needing it, and shows that conjugacy is a structural phenomenon rather than a specifically quantum one.
+The bound is attained from both sides: for a signal at one point the place is known for free, and the frequency costs all $k$ questions; for a constant signal it is the other way around[^3].
+
+*The same structure as in Fourier uncertainty (Part VII) and in quantum uncertainty: two conjugate quantities cannot be brought to zero simultaneously. And everything is on the Element side.*
+
+This is a finite statement over ℚ, without a quantum postulate. It *anticipates* the quantum one without needing it, and shows that conjugacy is a structural phenomenon rather than a specifically quantum one.
+
+A concrete example is the ladder of resolution on a chain of sixteen points: the position is refined by blocks of $8$, $4$, $2$, and $1$, and each stage has its own price per bit. At the first three stages it decreases: $\tfrac12$, $\tfrac14$, $\tfrac16$; at the last, at full resolution, it grows again—to $\tfrac{49}{200}$. The most expensive here is the first, coarse bit[^1].
 
 ## Landauer’s Principle
 
@@ -35,17 +43,17 @@ The Heisenberg uncertainty cluster (220 machine statements in 18 files) formaliz
 
 ## The Synthesis of the Part: Information as the Number of Distinctions
 
-The part gathers into one statement. *Information is the number of acts of distinction*, and each chapter measured it from its own side: combinatorics *counted* distinctions (Chapter 1), graphs gave them *structure* (Chapter 2), probability *distributed* them (Chapter 3), the Markov process *mixed* them (Chapter 4), Shannon entropy *measured* them and turned out to be the unique measure on the dyadic core (Chapter 5), Kolmogorov complexity *individualized* them (Chapter 6), and uncertainty named their *price* (Chapter 7).
+The part gathers into one statement. *Information is the number of acts of distinction*, and each chapter measured it from its own side: combinatorics *counted* distinctions (Chapter 1), graphs gave them *structure* (Chapter 2), probability *distributed* them (Chapter 3), the Markov process *mixed* them (Chapter 4), Shannon entropy *measured* them and turned out to be the unique measure on all rational distributions (Chapter 5), Kolmogorov complexity *individualized* them (Chapter 6), and uncertainty named their *price* (Chapter 7).
 
-*And everywhere one and the same cut—the finitization boundary: the finite / decidable / 0-axiom (Element) against the limit / uncomputable / continuum / quantum (role-limit). A distinction is finite and exact while it terminates; beyond the limit there is a process.*
+*And everywhere one and the same cut—the finitization boundary. A quantity either equals a finite datum (Element) or is a process that equals no finite datum (role-limit): the number of bits of a power of two—and $\log_2 3$. A question is either decided by a terminating criterion, or a diagonal rises against the decider: reachability in a finite graph—and $K(x)$.*
 
-Discrete mathematics, probability, and information form one of the best-supported and most thoroughly 0-axiom parts of the volume precisely because their bearers are finite by construction. And their only boundary is the same one the whole project carries: the passage to the completed infinite (limit laws, the uncomputable $K$, continuum measure, the quantum) is the role-limit side. Measurement—the execution of L3—is the very point where a distinction becomes determinate.
+Discrete mathematics, probability, and information are proved here without a single axiom precisely because their bearers are finite by construction. And their only boundary is the same one the whole project carries: the passage to the completed infinite (a completed sequence of trials, the uncomputable $K$, continuum measure) is the role-limit side. Measurement—the execution of L3—is the very point where a distinction becomes determinate.
 
 ## E/R/R Analysis: Information as a System
 
 Let us analyze information as the system of the part—in the generating order Rules $\to$ Roles $\to$ Elements.
 
-**Rules (L5).** The holding rule is the *measure of distinctions*: additive, nonnegative, normalized (Shannon, unique on the dyadic core); adjoining it are the rule of conjugacy (two conjugate quantities cannot be zeroed at once) and the rule of price (Landauer: distinction/erasure has a physical cost).
+**Rules (L5).** The holding rule is the *measure of distinctions*: additive, normalized, increasing (Shannon, unique on all rational distributions); adjoining it are the rule of conjugacy (two conjugate quantities cannot be zeroed at once) and the rule of price (Landauer: distinction/erasure has a physical cost).
 
 **Roles (L4).** Entropy, mutual information, and complexity are role-measures; resolution and uncertainty are conjugate roles; measurement is the role of executing L3 (turning the indeterminate into the determinate). Shannon and von Neumann are the classical and quantum roles of one measure (the quantum one in a bridging reading not yet formalized here).
 
@@ -59,8 +67,9 @@ The applied triad of the volume is complete. Information, as the number and as t
 
 ---
 
-[^1]: `cost_per_bit_16`, `first_bit_most_expensive`, `cost_monotone_*`, `full_resolution_highest_total` (in `heisenberg/InformationUncertainty`): on the concrete chain $K{=}16$ the price of a bit along the ladder of blocks $8\to4\to2$ strictly decreases ($\tfrac12\to\tfrac14\to\tfrac16$), the coarsest bit is the most expensive of all, and all prices are positive. This is a *concrete computable ladder over ℚ*, not a general monotonicity theorem. Machine-checked, 0 axioms.
+[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (in `heisenberg/InformationUncertainty`): the uncertainties of the blocks on the chain $K{=}16$ are given by a table, and the prices of a bit are computed from it. This is a *concrete computable ladder over ℚ*, not a general monotonicity theorem. Machine-checked, 0 axioms.
 [^2]: `information/LandauerConnection`: what is machine-closed is the *proportionality structure* of the erasure cost—$\mathtt{landauer\_cost} T b=T\cdot b$ (the cost is $\propto T$, $\propto$ the number of bits, zero at $T=0$; `landauer_connection_synthesis`); the factor $k\ln 2$ is absorbed into natural units. A structural/symbolic law linking information and energy, a bridge to the second law (Chapter 4) and to thermodynamics, not a full thermodynamic model. Machine-checked, 0 axioms.
+[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (in `process/ProcessWalshUncertainty`); in questions and bits—`questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (in `BitsUncertainty`). Machine-checked, 0 axioms.
 
 ---
 
