@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04 (по умолчанию 04)] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05 (по умолчанию 05)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -93,6 +93,16 @@ const PORTIONS = {
       '04 Uncountability of Processes.md', '05 Process Continuum.md', '06 P4 as a Filter.md'].map((p) => ({ en: V + '04 Process Real Numbers/' + p, mode: 'full' })),
     ...['index.md', '01 Metric on Processes.md', '02 Topology and Compactness.md', '03 Continuity.md', '04 Derivative.md',
       '05 Integral.md', '06 Fundamental Theorem of Calculus.md', '07 Fubini Theorem on Processes.md'].map((p) => ({ en: V + '05 Topology and Analysis of Processes/' + p, mode: 'full' })),
+  ],
+  // Порция 5 — Части VI и VII целиком
+  '05': [
+    ...['index.md', '01 Measure as a Process of Assignment.md', '02 Lebesgue Measure on the Process Continuum.md',
+      '03 Measurable Functions and the Lebesgue Integral.md', '04 Convergence Theorems Monotone and Dominated.md',
+      '05 L1 and L2 Spaces as Processes Completeness as Constructibility.md',
+      '06 Operators on L2 Self Adjointness Spectrum and Bridge to Quantum Dynamics.md'].map((p) => ({ en: V + '06 Measure and Integration/' + p, mode: 'full' })),
+    ...['index.md', '01 Orthonormal Systems and Fourier Coefficients.md', '02 Walsh Hadamard Transform without Transcendentals.md',
+      '03 Trigonometry and Complex Dft Where the Boundary Lies.md', '04 Convergence of Fourier Series in L2.md',
+      '05 Compression Fast Transform Convolution.md'].map((p) => ({ en: V + '07 Harmonic Analysis/' + p, mode: 'full' })),
   ],
 };
 
@@ -335,7 +345,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '04';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '05';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));
