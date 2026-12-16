@@ -2289,3 +2289,4 @@ src/foundation/DichotomyOfCollections.v
 src/physics/DirectionsAtAnEigenvalue.v
 src/stdlib/TwoGatesOfTheMatrix.v
 src/numbertheory/PellEveryNonSquare.v
+src/foundation/StageProcess.v

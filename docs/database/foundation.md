@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**432 files / 5840 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=230 / s1=50 / s0=0
+**433 files / 5891 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=231 / s1=50 / s0=0
 
 ---
 
@@ -15179,7 +15179,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **A reasoning pass with ordered inputs, bounded returns and a fixed frame**
 
 - **Topic.** A pass consists of a foundation step, six reasoning domains and an answer. For arbitrary verdict functions the transition system preserves an accepted prefix, restricts changes of frame and bounds the number of submissions needed for closure or a named stop without operator events.
-- **Role.** Formal model for the Architecture of Reasoning instrument (journal 08, section Р.8). Uses FunctionalSystem and fs_lift, relates step numbers to the domain cycle and reflection, and checks separate tables for comparisons, question defects and E/R/R references. No module in the current build imports it.
+- **Role.** Formal model for the Architecture of Reasoning instrument (journal 08, section Р.8). Uses FunctionalSystem and fs_lift, relates step numbers to the domain cycle and reflection, and checks separate tables for comparisons, question defects and E/R/R references. foundation.StageProcess imports it: the same machine over any finite table of stages.
 - **Counts.** Qed 71 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, Arith, Lia, Bool, Relations; TheoryOfSystems_Core_ERR; foundation.ERRActualization; foundation.KnowledgeDomainCycle; foundation.ReflectionRecursion; foundation.ComparisonLevels; foundation.KnowledgeQuestion; foundation.ERRWellFormedness
 - **E/R/R.** _Elements:_ В pass_system восемь шагов уровня L1 образуют систему L2. В модели переходов состояние хранит текущие записи, летопись принятых записей, указатель, счётчики и статус. Каждое событие подаёт запись или команду оператора. _Roles:_ Отношение feeds указывает, результат какого шага доступен другому шагу. Функция view выбирает записи по той же таблице takes. Шаг 3 задаёт рамку, шаг 4 получает запись шага 3, шаг 6 видит номера 0–5. _Rules:_ Правило pass_system требует ацикличности feeds. В переходах вердикт rule определяет принятие, блокировку или запрос возврата. Для возврата по записи нужны разрешённая цель, непустой список причин и запас возвратов. Оператор может возобновить остановленный проход даже на шаге остановки. _P4:_ Исполнение задано на конечном списке событий. При конечных бюджетах и без команд оператора мера work_left ограничивает число подач до выхода из открытого состояния. Тип записей Rec произволен. Команды оператора могут заново открыть проход и не расходуют лимит возвратов.
@@ -15634,4 +15634,100 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Нижняя оценка цены дихотомии совокупностей; раньше было показано только достаточное.
 > _Caveat:_ Полная цена выше: ATR_0, цитируется.
+
+---
+
+## #2247 - `src/foundation/StageProcess.v` - score 2 (methods)
+
+**Transition process, invariant and termination over any finite table of stages**
+
+- **Topic.** Generalises the transition kernel of ReasoningConstitution.v from a fixed eight-step table to any finite stage table 0..last with dependency map tk, return map ret and stage verdict rules. Proves invariant preservation, unskipped grounds, bounded pointer moves, reasoned returns, termination on record streams, definitional equality with the reasoning machine on its table, one-stage and four-stage audit examples, and counterexamples for all three table conditions.
+- **Role.** General stage-table foundation for mission-control workflows (TsUP, audit direction C2). Imports PassState, PassEvent, Verdict and Budgets from foundation.ReasoningConstitution so that on the eight-step reasoning table stage_step and stage_run coincide definitionally with kstep and run without state translation.
+- **Counts.** Qed 51 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool, Relations; TheoryOfSystems_Core_ERR; foundation.ReasoningConstitution
+- **E/R/R.** _Elements:_ Этапы 0..last уровня L1 образуют область stage_system уровня L2. В машине переходов элементами служат абстрактный тип записей Rec, события PassEvent Rec (подача записи с флагом перерасхода бюджета или команда оператора) и состояние PassState Rec с указателем, списком текущих записей, счётчиками раундов и возвратов, летописью и статусом. _Roles:_ Функция tk задаёт зависимость этапа от предшествующих записей, выбираемых через stage_view. Функция rule выносит вердикт по номеру этапа, его срезу и поданной записи. Функция ret задаёт допустимые цели возврата по записи, а события EOperator описывают возвраты, посылаемые человеком вне таблицы ret и вне лимита возвратов. _Rules:_ Условие grounds_earlier требует, чтобы каждый этап k <= last читал только этапы j < k, что даёт ацикличность OrderedDependence и устойчивость stage_view. Условие returns_go_earlier требует j < k для возвратов по записи и вместе с grounds_earlier сохраняет StageInv. Более слабое условие returns_stay_inside требует лишь j <= last и достаточно для завершения потоков записей по убывающей мере stage_work_left. _P4:_ Процесс задан свёрткой конечного списка событий от начального состояния. Одна таблица описывает одну линейную цепочку этапов 0..last. При конечных бюджетах раундов и возвратов мера stage_work_left ограничивает число подач записей ERecord до закрытия или именованной остановки; возвраты оператора EOperator этой мерой не считаются.
+- **Classical counterpart.** Topological numbering of a finite directed acyclic graph, inductive invariants of labelled transition systems and a lexicographic natural-number variant encoded as one linear combination (Floyd-Hoare termination). Here the stage count, dependency lists and allowed return targets are parameters rather than fixed constants, termination uses only the weaker range bound on return targets and pointer range, and three finite counterexamples witness that each table condition is required. Operator returns remain outside the termination bound.
+- **Tags.** foundation, stage-process, architecture-of-reasoning, E/R/R, P4, invariant, termination, counterexamples, 0-axioms
+- **Notes.** Направление C2 (сдача C2-01, 16.12.2026). В файле 66 объявлений (15 Definition, 19 Lemma, 32 Theorem), 51 Qed, 0 Defined, 0 Admitted, 0 аксиом; счётчик в шапке совпадает с файлом. Параметры last, tk, ret, Rec, B, rule заданы переменными секции StageTable, поэтому вне секции каждая теорема обобщает ровно те параметры, которые входят в её формулировку. Сверка с Priemka.v (14 определений и 31 утверждение) и Print Assumptions по всем 66 объявлениям пройдены на Rocq 9.0.1. Принято Fable 16.12.2026 (Claude Fable 5.2): файл прочитан целиком, пересобран; прежние теоремы every_pass_well_kept и pass_ends выведены из общих.
+
+**Lemmas (66):**
+
+| name | kind | role |
+|---|---|---|
+| `grounds_earlier` | Definition | Условие на таблицу: каждый этап k <= last читает в tk k только этапы j < k. |
+| `returns_go_earlier` | Definition | Условие на таблицу: возврат из этапа k <= last по списку ret k ведёт только на этапы j < k. |
+| `returns_stay_inside` | Definition | Ослабленное условие на таблицу: возврат из этапа k <= last по списку ret k остаётся в пределах j <= last. |
+| `stage_view` | Definition | Срез записей из списка recs по номерам этапов, перечисленным в tk k. |
+| `stage_return_allowed` | Definition | Булева проверка допустимости возврата по записи: цель входит в ret k и список причин непуст. |
+| `stage_accept` | Definition | Принятие записи текущего этапа со сдвигом указателя, записью в летопись и закрытием на этапе last. |
+| `stage_judge` | Definition | Применение вердикта rule на текущем этапе: блокировка раунда, принятие или возврат в рамках бюджета. |
+| `stage_step` | Definition | Один шаг машины по событию подачи записи или возврата оператора. |
+| `stage_run` | Definition | Исполнение конечного списка событий левой свёрткой stage_step. |
+| `stage_work_left` | Definition | Лексикографическая мера оставшихся возвратов, этапов до S last и раундов, свёрнутая в одно натуральное число. |
+| `StageInv` | Definition | Инвариант состояния: согласованность длины записей, границ указателя по статусу, принятых записей, летописи и бюджета возвратов. |
+| `stage_return_allowed_spec` | Lemma | Истинность stage_return_allowed даёт принадлежность цели списку ret k и непустоту списка причин. |
+| `stage_view_stable` | Lemma | При grounds_earlier срез этапа k <= last зависит только от записей с индексами строго меньше k. |
+| `StageInv_set_stopped` | Lemma | Перевод состояния с указателем не выше last в именованную остановку сохраняет StageInv. |
+| `StageInv_spend_round` | Lemma | Расходование раунда блокировки в открытом состоянии сохраняет StageInv. |
+| `StageInv_go_back` | Lemma | При grounds_earlier откат к этапу to <= ps_at и to <= last в пределах лимита возвратов сохраняет StageInv. |
+| `StageInv_accept` | Lemma | При grounds_earlier принятие записи, одобренной правилом открытого этапа, сохраняет StageInv. |
+| `StageInv_after_budget` | Lemma | Проверка флага перерасхода бюджета после вердикта сохраняет StageInv. |
+| `StageInv_judge` | Lemma | При grounds_earlier и returns_go_earlier вычисление stage_judge в открытом состоянии сохраняет StageInv. |
+| `stage_step_keeps` | Theorem | При grounds_earlier и returns_go_earlier любой шаг stage_step сохраняет StageInv. |
+| `StageInv_start` | Lemma | Начальное состояние start удовлетворяет StageInv для любой таблицы. |
+| `StageInv_run` | Lemma | При grounds_earlier и returns_go_earlier свёртка stage_run сохраняет StageInv. |
+| `stage_every_run_kept` | Theorem | При grounds_earlier и returns_go_earlier всякий прогон из start удовлетворяет StageInv. |
+| `stage_step_cases` | Lemma | Разбор одного шага stage_step на четыре случая: сохранение курса, принятие, возврат по записи и возврат оператора. |
+| `stage_no_skip` | Theorem | В состоянии с StageInv на каждом этапе строго раньше указателя лежит принятая правилом запись. |
+| `stage_pointer_moves_by_one` | Theorem | При returns_go_earlier и StageInv за одно событие указатель сдвигается вперёд не более чем на единицу. |
+| `stage_ahead_only_by_acceptance` | Theorem | При returns_go_earlier и StageInv переход указателя на S (ps_at s) возможен только по принятой записи ERecord. |
+| `stage_back_moves_are_returns` | Theorem | Уменьшение указателя за один шаг происходит только при возврате по таблице ret с причиной или по команде оператора с причиной. |
+| `stage_return_without_reason_refused` | Theorem | Команда оператора с пустым списком причин не меняет состояние. |
+| `stage_return_outside_table_blocked` | Theorem | Запрос возврата вне ret или без причины в открытом состоянии трактуется как блокировка и не сдвигает указатель. |
+| `earlier_returns_stay_inside` | Theorem | Из условия returns_go_earlier следует более слабое условие returns_stay_inside. |
+| `stage_spend_decreases` | Lemma | Если после spend_round процесс остаётся открытым, мера stage_work_left строго убывает. |
+| `stage_accept_decreases` | Lemma | При ps_at s <= last принятие записи строго уменьшает stage_work_left. |
+| `stage_go_back_decreases` | Lemma | Откат по записи на этап to <= last при неиспользованном запасе возвратов строго уменьшает stage_work_left. |
+| `stage_judge_open_step` | Lemma | При returns_stay_inside открытый шаг stage_judge из ps_at <= last сохраняет ps_at <= last и уменьшает stage_work_left. |
+| `stage_record_open_step` | Lemma | При returns_stay_inside подача записи, оставляющая процесс открытым, сохраняет ps_at <= last и уменьшает stage_work_left. |
+| `stage_records_on_ended` | Lemma | На закрытом или остановленном состоянии поток событий из одних подач записей не меняет состояние. |
+| `stage_run_ends` | Theorem | При returns_stay_inside и ps_at s <= last поток записей длиннее stage_work_left s выводит открытый процесс из PassOpen. |
+| `stage_run_ends_named` | Theorem | При StageInv неоткрытое состояние либо закрыто на S last, либо остановлено с указанием этапа не выше last. |
+| `stage_start_work_left` | Theorem | Явная формула начального запаса работы stage_work_left на состоянии start. |
+| `stage_result_rests_on_grounds` | Theorem | В закрытом состоянии с StageInv каждый этап 0..last содержит запись, принятую своим правилом на своём срезе. |
+| `stage_status_is_rule_of_record` | Theorem | Две записи с одинаковым вердиктом rule на текущем срезе дают одинаковую статусную часть status_part. |
+| `stage_accepted_kept_unless_return` | Theorem | При StageInv запись этапа j сохраняется, пока указатель до и после шага остаётся строго больше j. |
+| `stage_ledger_only_appended` | Theorem | За один шаг stage_step летопись ps_ledger может только дописываться в конец. |
+| `stage_chain_earlier` | Lemma | При grounds_earlier транзитивное замыкание зависимости на этапах 0..last строго упорядочено по номеру этапа. |
+| `stage_table_is_ordered` | Theorem | При grounds_earlier отношение зависимости на подтипе этапов k <= last удовлетворяет OrderedDependence. |
+| `stage_system` | Definition | Экземпляр FunctionalSystem уровня L2 для любой конечной таблицы этапов с доказанным grounds_earlier. |
+| `stage_table_is_a_system` | Theorem | Сводное удостоверение элементов, ролей зависимости и правила ацикличности для stage_system. |
+| `pass_table_grounds` | Theorem | Таблица takes восьмишагового прохода рассуждения удовлетворяет grounds_earlier на answer_step. |
+| `pass_table_returns` | Theorem | Таблица returns_by_record прохода рассуждения удовлетворяет returns_go_earlier на answer_step. |
+| `pass_step_is_stage_step` | Theorem | На таблице прохода рассуждения общий шаг stage_step совпадает с kstep по определению. |
+| `pass_run_is_stage_run` | Theorem | На таблице прохода рассуждения общий прогон stage_run равен run на любом списке событий. |
+| `pass_inv_is_stage_inv` | Theorem | На таблице прохода рассуждения общий инвариант StageInv равносилен Inv. |
+| `pass_work_is_stage_work` | Theorem | На таблице прохода рассуждения мера stage_work_left совпадает с work_left. |
+| `forward_return_loses_a_ground` | Theorem | Контрпример без returns_go_earlier: при возврате вперёд процесс закрывается с пустым слотом одного из этапов. |
+| `late_ground_breaks_acceptance` | Theorem | Контрпример без grounds_earlier: чтение более позднего этапа нарушает вердикт VAccept ранее принятой записи к концу прогона. |
+| `outside_return_open_from` | Lemma | Вспомогательная индукция: при указателе выше last = 0 повторные подачи записей оставляют процесс открытым. |
+| `outside_return_never_ends` | Theorem | Контрпример без returns_stay_inside: возврат за предел last оставляет процесс открытым при любом числе подач записей. |
+| `one_stage_closes` | Theorem | Процесс из одного этапа last = 0 закрывается одной принятой записью с единственной строкой в летописи. |
+| `audit_takes` | Definition | Таблица входов четырёхэтапного аудита: чтение (0), сверка (1), сдача (2), приёмка (3). |
+| `audit_returns` | Definition | Таблица возвратов аудита: возврат по записи разрешён только с приёмки (3) на этапы 0, 1 и 2. |
+| `audit_rule` | Definition | Примерное булево правило аудита: запись false на этапе 3 возвращает работу на этап сверки 1, остальные принимаются. |
+| `audit_table_fits` | Theorem | Таблица аудита на четырёх этапах удовлетворяет условиям grounds_earlier и returns_go_earlier. |
+| `audit_only_acceptance_returns` | Theorem | В таблице audit_returns возврат возможен только с этапа 3 и только на этапы строго раньше 3. |
+| `audit_start_work` | Theorem | На стандартных бюджетах table_budgets начальный запас работы четырёхэтапного аудита равен 119. |
+| `audit_return_and_close` | Theorem | Пример исполнения аудита с одним возвратом с приёмки на сверку закрывается с летописью этапов [0; 1; 2; 1; 2; 3]. |
+
+**Key lemmas (deep):**
+
+- **`stage_every_run_kept`** - Доказывает сохранение полного инварианта StageInv на любом конечном списке событий из начального состояния при двух посылках на таблицу: grounds_earlier и returns_go_earlier. Первая нужна для устойчивости stage_view при добавлении записи в конец и усечении firstn при откате, вторая удерживает цель возврата по записи в пределах уже пройденных этапов. _(invariant, stage-table, safety)_
+- **`stage_run_ends`** - Отделяет условие завершения от полного инварианта: требует только returns_stay_inside, начальную границу ps_at s <= last, открытый статус и поток событий без команд оператора (forallb is_record es = true) длиннее stage_work_left s. На каждом открытом шаге сохраняется ps_at <= last и строго убывает линейная комбинация оставшихся возвратов, этапов и раундов. _(termination, variant, P4)_
+- **`pass_step_is_stage_step`** - Устанавливает дефиниционное равенство общей машины stage_step при параметрах answer_step, takes и returns_by_record с функцией kstep из ReasoningConstitution.v. Поскольку типы PassState, PassEvent, Verdict и Budgets общие, мост обходится без отображения состояний и переносит равенство на stage_run, StageInv и stage_work_left. _(bridge, definitional-equality, architecture-of-reasoning)_
+- **`outside_return_never_ends`** - Строит конечную таблицу с last = 0 и возвратом из 0 в 1, нарушающую returns_stay_inside. После одного возврата указатель оказывается строго выше last, поэтому последующие принятия проходят мимо проверки ps_at =? last и процесс остаётся в статусе PassOpen после repeat (ERecord true false) n при любом n, несмотря на конечные бюджеты table_budgets. _(counterexample, termination-boundary, table-conditions)_
+
+**Uniqueness - score 2 (methods).** Переходная машина восьмишагового прохода рассуждения обобщена на произвольную конечную таблицу этапов 0..last с разделением посылок по теоремам: grounds_earlier для устойчивости срезов и ацикличности FunctionalSystem, returns_go_earlier для инварианта и запрета прыжков вперёд, ослабленное returns_stay_inside для завершения. Общие типы состояния позволяют получить восьмишаговую машину как дефиниционный частный случай, а необходимость каждого из трёх условий на таблицу подтверждена отдельным конечным контрпримером.
+> _Caveat:_ Топологический порядок конечного ациклического графа, индуктивный инвариант и лексикографическая натуральная мера завершения стандартны. Файл не доказывает соответствие исполняемого кода ЦУП этой модели (это проверяется тестами программы) и не проверяет истинность содержания записей, так как rule остаётся параметром. Граница stage_work_left ограничивает только подачи записей ERecord и не ограничивает число команд оператора EOperator. Одна таблица моделирует одну линейную цепочку этапов без параллельного ветвления. StageProcess импортирует ReasoningConstitution, хотя по содержанию общая форма стоит раньше: уже принятый файл не менялся. Все 66 объявлений закрыты в глобальном контексте без аксиом.
 
