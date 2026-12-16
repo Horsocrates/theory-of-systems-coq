@@ -2283,3 +2283,9 @@ src/nonstandard/UltrafilterMeasure.v
 src/nonstandard/GermFieldByMeasure.v
 src/nonstandard/OneSeedFourFaces.v
 src/nonstandard/ParadoxicalDoubling.v
+src/foundation/WhatDecidesAQuestion.v
+src/foundation/QuestionsAboutANumber.v
+src/foundation/DichotomyOfCollections.v
+src/physics/DirectionsAtAnEigenvalue.v
+src/stdlib/TwoGatesOfTheMatrix.v
+src/numbertheory/PellEveryNonSquare.v

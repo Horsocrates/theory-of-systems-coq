@@ -7284,7 +7284,8 @@
       "claim": "Мета-теорема: одна P4-граница финитизации в шести аренах, плюс наблюдение, что она СОВПАДАЕТ с границей конструктивности (0-аксиомное = Element-сторона; L3+L4-зависимое = континуум-сторона). Сам 0-аксиомный статус файла — свидетель принципа.",
       "caveat": "0 новых теорем — консолидация импортов + одно наблюдение об аксиомной бухгалтерии. Все клаузы классичны (Нивен, Борн, кристаллографическое ограничение). Спектральная и континуумная арены лишь ЦИТИРУЮТСЯ (SpectralDichotomy/ShrinkingIntervals не импортируются) — соответствие границ есть наблюдение об их Print Assumptions, не доказанная мета-теорема."
     },
-    "tags": ["finitization", "constructivity-boundary", "grand-principle", "multi-arena", "Niven", "Born", "crystallographic", "synthesis", "P4", "vein-H1"]
+    "tags": ["finitization", "constructivity-boundary", "grand-principle", "multi-arena", "Niven", "Born", "crystallographic", "synthesis", "P4", "vein-H1"],
+    "notes": "16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): граница финитизации и граница конструктивности — две линии; цена вопроса о всяком — `foundation/WhatDecidesAQuestion.v`."
   },
   {
     "num": 1229,
@@ -7318,7 +7319,8 @@
       "claim": "Капстоун-вердикт: общий no-go granular_deviation (любая гранулярная теория ⟹ равномерный зазор ≥1/Q² к √D) + tos_beats_granular (ToS бьёт любой предел) машинно отделяют ToS (=КМ) от гранулярных программ; разделитель — сурд-теорема. P4-актуальность ≠ конечный субстрат.",
       "caveat": "Сурд-пол |q²D−p²|≥1 и приближения Пелля классичны (Лиувилль/диофантовы приближения). НЕ новая физика — устанавливает, что ToS эмпирически совпадает с КМ; «гранулярная теория» формализована как ограничение q≤Q, конкретная цель — только √2/Цирельсон (общность по D — через granular_deviation, но иллюстрируется √2)."
     },
-    "tags": ["finitization", "verdict", "granular", "no-go", "pell", "surd", "role-limit", "Palmer", "physics-honesty", "capstone", "P4"]
+    "tags": ["finitization", "verdict", "granular", "no-go", "pell", "surd", "role-limit", "Palmer", "physics-honesty", "capstone", "P4"],
+    "notes": "16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): теоремы — о числах, опытное различие требует модели; уравнение Пелля для всякого неквадратного D — `numbertheory/PellEveryNonSquare.v`."
   },
   {
     "num": 1230,
@@ -24277,7 +24279,7 @@
       "caveat": "Содержание классично: теорема Нивена, кручение SL₂(ℤ), кристалл. ограничение, рекуррентность Чебышёва/следа. Ново — ВНУТРЕННИЙ синтез (атлас след↔определитель↔норм-форма↔сурд↔чётность как координаты одной 2×2) и аккуратная mod-5 техника для 3-4-5; это синтез+наблюдение, НЕ новая теорема. Эквивалентность «det=1∧след∈{−2..2} ⟺ конечный порядок» здесь иллюстрируется на пяти случаях, а не доказана как полная характеризация."
     },
     "tags": ["reduction-atlas", "trace", "niven", "crystallographic", "SL2", "cayley-hamilton", "3-4-5", "mod-arithmetic", "role-limit", "synthesis", "P4"],
-    "notes": "STATUS header says 10 Qed — actual count 10 (no drift). 0 Admitted, 0 own axioms/parameters. The full biconditional 'finite order ⟺ det=1 ∧ trace∈{−2..2}' is stated in prose and exhibited on the five elliptic cases + the hyperbolic m≥3 family; it is NOT proved as an exhaustive characterization theorem in this file."
+    "notes": "STATUS header says 10 Qed — actual count 10 (no drift). 0 Admitted, 0 own axioms/parameters. The full biconditional 'finite order ⟺ det=1 ∧ trace∈{−2..2}' is stated in prose and exhibited on the five elliptic cases + the hyperbolic m≥3 family; it is NOT proved as an exhaustive characterization theorem in this file. 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): при следе ±2 целочисленная матрица возвращается, только если она ±I; полный критерий — `TwoGatesOfTheMatrix.v`."
   },
   {
     "num": 1600,
@@ -24408,7 +24410,7 @@
       "caveat": "Каждый кирпич классичен (сурд-теорема, кристалл-ограничение, Цирельсон); движок делегирует GeneralSqrt/GranularFloor, инстансы — одна строка exact. Универсальность («≈68 инстансов в репо») эмпирична, НЕ мета-теорема. Ново только сведение в одну ось, не результат."
     },
     "tags": ["reduction-atlas", "surd", "obstruction", "lattice", "tsirelson", "crystallographic", "role-limit", "P4", "synthesis"],
-    "notes": "STATUS header (11 Qed) matches actual count exactly. 0 own Axiom/Parameter."
+    "notes": "STATUS header (11 Qed) matches actual count exactly. 0 own Axiom/Parameter. 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): число 68 — рабочая оценка, списка нет; общая форма для всякого D — `TwoGatesOfTheMatrix.v`."
   },
   {
     "num": 1603,
@@ -24451,7 +24453,7 @@
       "caveat": "Чистая консолидация, 0 нового математического содержания; каждый кирпич классичен (дискриминант, χ-многочлен, дополнение до квадрата). Ценность — унификация и спина книжной главы, не теорема. «≈68 инстансов» — эмпирическая оценка охвата, не доказанная мета-теорема."
     },
     "tags": ["reduction-atlas", "capstone", "discriminant", "eigenvalue", "matrix-2x2", "synthesis", "flagship", "role-limit", "P4"],
-    "notes": "STATUS header (9 Qed) matches actual count exactly. 0 own Axiom/Parameter; self-contained (no cluster imports — re-proves the skeleton)."
+    "notes": "STATUS header (9 Qed) matches actual count exactly. 0 own Axiom/Parameter; self-contained (no cluster imports — re-proves the skeleton). 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): вентилей два, и они независимы — `TwoGatesOfTheMatrix.v`."
   },
   {
     "num": 1604,
@@ -35919,5 +35921,100 @@
       "second law"
     ],
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2245,
+    "path": "src/stdlib/TwoGatesOfTheMatrix.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Rational root theorem; orders of elements of SL(2,Z) and GL(2,Z).",
+    "title": "Two independent gates of an integer 2x2 matrix: a rational eigenvalue and the return of powers",
+    "topic": "A rational eigenvalue exists exactly when the discriminant is a square, and then there is an integer one; no parity condition is needed. The powers return to the unit exactly when the determinant is 1 and the trace is -1, 0 or 1, or the matrix is plus or minus the unit, or the determinant is -1 and the trace is 0. All four combinations occur. Both questions are decided.",
+    "role": "Core of Chapter 20.3 (the reduction atlas): the discriminant answers only one of the two questions.",
+    "qed": 19,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith, Lia, QArith, Lqa, Bool",
+      "ToS: stdlib.GeneralSqrt",
+      "ToS: stdlib.CrystallographicOrders",
+      "ToS: cs.BoundaryDecidability"
+    ],
+    "err": {
+      "elements": "четыре целых числа матрицы",
+      "roles": "вентиль собственного значения и вентиль возврата — две роли одной матрицы",
+      "rules": "дискриминант — полный квадрат ⇔ есть рациональное собственное значение; определитель и след, а при следе ±2 сама матрица ⇔ степени возвращаются",
+      "p4": "оба процесса прочитаны из конечного данного"
+    },
+    "lemmas": [
+      {
+        "name": "the_eigenvalue_gate",
+        "kind": "Theorem",
+        "role": "★ квадрат ⇔ рациональное ⇔ целое собственное значение"
+      },
+      {
+        "name": "the_eigenvalue_gate_is_decided",
+        "kind": "Theorem",
+        "role": "вопрос решён"
+      },
+      {
+        "name": "the_return_gate",
+        "kind": "Theorem",
+        "role": "★ когда степени возвращаются"
+      },
+      {
+        "name": "the_return_gate_is_decided",
+        "kind": "Theorem",
+        "role": "вопрос решён"
+      },
+      {
+        "name": "the_two_gates_are_independent",
+        "kind": "Theorem",
+        "role": "★ четыре сочетания"
+      },
+      {
+        "name": "both_gates_open",
+        "kind": "Corollary",
+        "role": "когда открыты оба"
+      },
+      {
+        "name": "every_root_has_its_matrix",
+        "kind": "Theorem",
+        "role": "★ у всякого корня своя матрица"
+      },
+      {
+        "name": "the_four_indices_have_no_rational_eigenvalue",
+        "kind": "Corollary",
+        "role": "индексы 2, 3, 5, 8"
+      },
+      {
+        "name": "one_matrix_two_gates",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "the_two_gates_are_independent",
+        "analysis": "Свидетели: единичная матрица, сдвиг, матрица порядка шесть, матрица Фибоначчи.",
+        "tags": [
+          "SL(2,Z)",
+          "discriminant"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Два вопроса об одной матрице разведены, и каждый решён до конца.",
+      "caveat": "Оба критерия известны; новое — независимость и сведение атласа к двум вопросам."
+    },
+    "tags": [
+      "reduction atlas",
+      "discriminant",
+      "trace",
+      "finite order",
+      "decidability"
+    ],
+    "notes": "Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context."
   }
 ]

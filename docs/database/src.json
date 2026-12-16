@@ -502,7 +502,8 @@
       "claim": "Процессная Гипотеза Континуума: замкнутая коллекция бинарных процессов СЧЁТНА XOR содержит совершенное поддерево (структурная дихотомия, без промежуточного типа) — РАЗРЕШИМО, в отличие от независимой ZFC CH; континуум как дерево, не кардинал.",
       "caveat": "Кантор-Бендиксон/совершенные множества классичны; ЯВНО не ZFC CH (честно помечено). Уникальность — в процессной переформулировке как разрешимой дихотомии, не в решении CH."
     },
-    "tags": ["continuum-hypothesis", "process", "dichotomy", "perfect-subtree", "vein-C", "vein-E"]
+    "tags": ["continuum-hypothesis", "process", "dichotomy", "perfect-subtree", "vein-C", "vein-E"],
+    "notes": "16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): снизу: дихотомия о всяком дереве даёт LPO — `foundation/DichotomyOfCollections.v`."
   },
   {
     "num": 1036, "path": "src/ProcessDiagonal.v", "cluster": "src",
@@ -1765,19 +1766,6 @@
     "key_lemmas": [],
     "uniqueness": {"score": 0, "level": "infrastructure", "claim": "Демонстрационный файл (0 теорем).", "caveat": "Экспозиция/демо; не содержит результатов."},
     "tags": ["demo", "exposition", "infrastructure"]
-  },
-  {
-    "num": 1788, "path": "src/TestNode.v", "cluster": "src",
-    "classical_counterpart": "A test/scratch file is infrastructure; NEW: nothing (0 Qed).",
-    "title": "Test/scratch node (0 Qed)",
-    "topic": "A test or scratch file; no proved theorems.",
-    "role": "Test/scratch. 0 Qed.", "qed": 0, "admitted": 0, "axioms": 0,
-    "imports": [],
-    "err": {"elements": "тестовый узел.", "roles": "тест как роль инфраструктуры.", "rules": "scratch/тест.", "p4": "только тест; 0 теорем."},
-    "lemmas": [{"name": "(test/scratch only)", "kind": "Test", "role": "тест, без доказанных теорем"}],
-    "key_lemmas": [],
-    "uniqueness": {"score": 0, "level": "infrastructure", "claim": "Тестовый/scratch-файл (0 теорем).", "caveat": "Инфраструктура/тест; не содержит результатов."},
-    "tags": ["test", "scratch", "infrastructure"]
   },
   {
     "num": 608, "path": "src/LinearAlgebra.v", "cluster": "src",

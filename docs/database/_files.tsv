@@ -1755,7 +1755,6 @@ num	path
 1785	src/SystemMorphism.v
 1786	src/TaylorSeries.v
 1787	src/TernaryRepresentation_ERR.v
-1788	src/TestNode.v
 1789	src/TheoryOfSystems_Core_ERR.v
 1790	src/thermal/SecondLaw.v
 1791	src/thermal/ThermalFromModes.v
@@ -2196,3 +2195,9 @@ num	path
 2238	src/nonstandard/GermFieldByMeasure.v
 2239	src/nonstandard/OneSeedFourFaces.v
 2240	src/nonstandard/ParadoxicalDoubling.v
+2241	src/foundation/WhatDecidesAQuestion.v
+2242	src/foundation/QuestionsAboutANumber.v
+2243	src/foundation/DichotomyOfCollections.v
+2244	src/physics/DirectionsAtAnEigenvalue.v
+2245	src/stdlib/TwoGatesOfTheMatrix.v
+2246	src/numbertheory/PellEveryNonSquare.v

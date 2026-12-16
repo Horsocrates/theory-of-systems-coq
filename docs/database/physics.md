@@ -2,7 +2,7 @@
 
 _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**29 files / 556 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=6 / s1=23 / s0=0
+**30 files / 586 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=6 / s1=23 / s0=0
 
 ---
 
@@ -665,7 +665,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ собственные пространства; спектр. _Roles:_ спектр как дихотомия (дискретно/непрерывно). _Rules:_ spectral_dichotomy; no_intermediate_spectrum. _P4:_ спектр подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что PCH — дискретно XOR непрерывно (вена C/E).
 - **Classical counterpart.** A spectrum being either discrete (enumerable eigenspace) or continuous (perfect/non-enumerable), with no intermediate, mirrors descriptive set theory; NEW is only the process-dichotomy framing (same as PCH) — but an Explore agent OVER-CLAIMED this as a novelty; per the audit it is a new-FRAMING, not a new theorem.
 - **Tags.** physics, spectral-dichotomy, PCH, vein-C, new-framing
-- **Notes.** Audit (project-uniqueness-map): an Explore agent over-claimed spectral_dichotomy as novelty; it is new-framing (PCH dichotomy), not a new theorem.
+- **Notes.** Audit (project-uniqueness-map): an Explore agent over-claimed spectral_dichotomy as novelty; it is new-framing (PCH dichotomy), not a new theorem. 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): речь о состояниях при одном собственном значении; перечислимая сторона там пуста — `DirectionsAtAnEigenvalue.v`.
 
 **Lemmas (1):**
 
@@ -787,4 +787,43 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 1 (exposition).** Weinberg-угол над Q с честным сравнением (наше ближе GUT-стандарта, без бега).
 > _Caveat:_ Weinberg классичен/над-брендирован (3/13); ценность — честное Q-сравнение.
+
+---
+
+## #2244 - `src/physics/DirectionsAtAnEigenvalue.v` - score 3 (new-framing)
+
+**Eigenvalues are a list, states are not, and the dichotomy of the spectrum runs through directions**
+
+- **Topic.** The eigenvalues of a diagonal observable are exactly the entries of its list. The states at one eigenvalue are never exhausted by a list once there is a nonzero rational state, so the enumerable side of spectral_dichotomy is empty there. An eigenvalue that stands in the list once has one direction; an eigenvalue that stands twice has more directions than any list with a known rate. The list itself decides which holds.
+- **Role.** Core of Chapter 20.1, the section on the spectrum; corrects the reading of spectral_dichotomy.
+- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, List, Lia, Lqa, Arith, ZArith; ToS: CauchyReal; ToS: LinearAlgebra; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: ProcessTypes; ToS: physics.SpectralDichotomy; ToS: ShrinkingIntervals_ERR; ToS: UnitIntervalUncountableGeneral; ToS: foundation.RoleLimitLadder; ToS: foundation.QuestionsAboutANumber
+- **E/R/R.** _Elements:_ рациональные числа списка; координаты состояния на каждой ступени _Roles:_ собственное значение — место в списке; состояние — вектор; направление — состояние с точностью до множителя _Rules:_ список решает и собственное значение, и его кратность _P4:_ список конечен; состояние — процесс в каждой координате
+- **Classical counterpart.** Eigenvalues and multiplicity of a diagonal matrix; uncountability of a segment.
+- **Tags.** spectrum, eigenvalue, multiplicity, uncountability, QObservable
+- **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
+
+**Lemmas (11):**
+
+| name | kind | role |
+|---|---|---|
+| `the_line_stays_at_the_eigenvalue` | Lemma | кратные состояния остаются при том же значении |
+| `a_rated_list_misses_the_line` | Theorem | ★ список с известной скоростью пропускает кратное |
+| `every_list_misses_the_line` | Theorem | всякий список; классические посылки |
+| `the_states_at_an_eigenvalue_are_not_a_list` | Theorem | ★ состояния списком не даны |
+| `the_enumerable_side_is_empty` | Theorem | ★ перечислимая сторона дихотомии пуста |
+| `the_eigenvalues_are_the_list` | Theorem | ★ собственные значения — ровно список |
+| `once_or_again` | Theorem | один раз или повторно — решает список |
+| `one_direction` | Theorem | направление одно |
+| `more_directions_than_a_list` | Theorem | направлений больше, чем в списке |
+| `the_dichotomy_of_directions` | Theorem | ★ КАПСТОУН: дихотомия направлений |
+| `a_code_of_states_costs_WLPO` | Theorem | цена кода состояний |
+
+**Key lemmas (deep):**
+
+- **`the_enumerable_side_is_empty`** - Посылка — код, различающий состояния, и одно ненулевое рациональное состояние. _(spectral dichotomy, enumerability)_
+- **`the_dichotomy_of_directions`** - Вопрос о спектре решается конечным списком, без аксиом. _(multiplicity, directions)_
+
+**Uniqueness - score 3 (new-framing).** Разделены три предмета, которые слово «спектр» сливало: значение, состояние, направление.
+> _Caveat:_ Сами факты о диагональной матрице известны; две теоремы о всяком списке имеют классические посылки.
 

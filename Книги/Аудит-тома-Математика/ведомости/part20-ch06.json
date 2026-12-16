@@ -1,0 +1,160 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md",
+ "checked": "2026-12-16",
+ "auto": true,
+ "records": [
+  {
+   "line": 40,
+   "theorem": null,
+   "claim": "**Где появляется классический слой.** Ответ о данном процессе доказывается без аксиом на обеих сторонах границы:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 16.12.2026 (слово автора 362-а…366-а): WLPO — о всяком числе, LPO — о совокупности; L4_witness назван объявлением."
+  },
+  {
+   "line": 47,
+   "theorem": null,
+   "claim": "**Названные посылки.** Часть теорем стоит при посылке, и посылка видна в формулировке. Посылки двух родов.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 16.12.2026 (слово автора 362-а…366-а): посылки двух родов; оценка Навье–Стокса — главная содержательная."
+  },
+  {
+   "line": 58,
+   "theorem": null,
+   "claim": "- **Граница финитизации** (Глава 1). Повороты, корни, порядки, операторы спрашивают об одном: равен ли процесс конечному данному[^3]. Каждый ответ доказан; что вопрос у них один — наблюдение.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П4. закрыто 16.12.2026 (слово автора 362-а…366-а): ярлык H1 снят; сказано, что доказано и что наблюдение."
+  },
+  {
+   "line": 59,
+   "theorem": null,
+   "claim": "- **Редукционный атлас** (Глава 3). Десятки доменных фактов читаются с одной $2\\times2$ матрицы[^4]. Что матрица отвечает на два независимых вопроса и оба разрешимы — теорема; что атлас собран вокруг неё — наблюдение.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П23. закрыто 16.12.2026 (слово автора 362-а…366-а): ярлык H78 снят."
+  },
+  {
+   "line": 60,
+   "theorem": null,
+   "claim": "- **Одно семя** (Глава 19.5). Четыре запрета верны ровно тогда, когда отображение двух ответов ни одного не оставляет на месте, — это теорема[^5]; что в семени видна тень P1 — наблюдение.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П19. закрыто 16.12.2026 (слово автора 362-а…366-а): четыре запрета."
+  },
+  {
+   "line": 75,
+   "theorem": null,
+   "claim": "**Перенос формул с кванторами и мера Лёба.** Нестандартный анализ дал Element-ядро (ростки, тень, производная,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П22. закрыто 16.12.2026 (слово автора 362-а…366-а): перенос без кванторов доказан (19.7)."
+  },
+  {
+   "line": 82,
+   "theorem": null,
+   "claim": "**Выбор-требующий функциональный анализ.** Теоремы Хана–Банаха, Тихонова и Бэра в томе ещё не построены. Известно, что",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П22. закрыто 16.12.2026 (слово автора 362-а…366-а): сказано: в томе не построены."
+  },
+  {
+   "line": 102,
+   "theorem": null,
+   "claim": "И — финальное слово. Том прошёл от числа-как-процесса к заключительной границе и провёл через двадцать частей",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П24. закрыто 16.12.2026 (слово автора 362-а…366-а): «провёл через двадцать частей один принцип»."
+  },
+  {
+   "line": 114,
+   "theorem": null,
+   "claim": "[^1]: Аксиомная картина узкая и аудируемая. Element-фрагменты массово закрыты *без аксиом* («закрыты под глобальным контекстом»); классические слои явно показывают зависимость — прежде всего `classic` (L3, Закон Исключённого Третьего: $\\forall P,\\ P\\vee\\neg P$) и `L4_witness` (связано с $L4$ — Доста",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 16.12.2026 (слово автора 362-а…366-а): абстрактных параметров нет; доля замкнутых — по таблице компилятора."
+  },
+  {
+   "line": 115,
+   "theorem": "B_coeff_bounded",
+   "file": "src/navier_stokes/TriadicInteraction.v",
+   "claim": "ена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling`, она же лемма `B_coeff_bounded`): регулярность *conditional* на этой оценке. Это не аксиома проекта, а явно названная посылка",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TriadicInteraction.v:126): Lemma B_coeff_bounded : forall k l m, Qabs (B_coeff k l m) <= C_B * inject_Z (Z.of_nat (Nat.max k (Nat.max l m))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 115,
+   "theorem": null,
+   "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling`, она же лемма `B_coeff_bounded`): регулярность *conditional* на этой оценке. Это не аксиома проекта, а явно названная посылка теорем раздела.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П21. закрыто 16.12.2026 (слово автора 362-а…366-а): слова «ровно в одном месте тома» сняты."
+  },
+  {
+   "line": 115,
+   "theorem": "B_raw_antisym_bounded",
+   "file": "src/navier_stokes/GalerkinSystem.v",
+   "claim": "[^2]: Оценка связи нелинейного члена (Навье–Стокс; поле `B_raw_antisym_bounded` записи посылок `NSCoupling`, она же лемма `B_coeff_bounded`): регулярность *conditional* на этой оценке. Это не аксиома ",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле класса посылок NSCoupling (GalerkinSystem.v): посылка, а не теорема; страница так его и называет. Лемма B_coeff_bounded выводится из него."
+  },
+  {
+   "line": 116,
+   "theorem": "finitization_principle",
+   "file": "src/stdlib/FinitizationPrinciple.v",
+   "claim": "[^3]: `finitization_principle` (`stdlib/FinitizationPrinciple`): свод Element-арен; «закрыт под глобальным контекстом",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationPrinciple.v:97): itself witnesses that the Element side is the constructive side. *) Theorem finitization_principle : (* ① kinematic Element: the Z₄ rotations close *) (fst (cpow (1, 0) 1) == 1 /\\ fst (cpow (-1, 0) 2) == 1 /\\ fst (cpow (0, 1) 4) == 1 /\\ fst (cpow (0, -1) 4) == 1) /\\ (* ① kinematic role-limit: the 3- По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "reduction_atlas_synthesis",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^4]: `reduction_atlas_synthesis` (`stdlib/ReductionAtlasSynthesis`); два вентиля — `one_matrix_two_gates` (`stdlib/T",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:160): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\\ det2 1 1 1 0 = -1 /\\ (tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3) /\\ (de По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 117,
+   "theorem": "one_matrix_two_gates",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "[^4]: `reduction_atlas_synthesis` (`stdlib/ReductionAtlasSynthesis`); два вентиля — `one_matrix_two_gates` (`stdlib/TwoGatesOfTheMatrix`). Машинно проверено, 0 аксиом. Сжатие — структурный синтез",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:310): Theorem one_matrix_two_gates : (forall A, rational_eigenvalue A <-> square (Delta A)) /\\ (forall A, returns A <-> (M_det A = 1 /\\ (-1 <= M_tr A <= 1 \\/ A = M_id \\/ A = R2)) \\/ (M_det A = -1 /\\ M_tr A = 0)) /\\ (ElementDrawn rational_eigenvalue /\\ ElementDrawn returns) /\\ ((rational_eigenvalue shear / По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 118,
+   "theorem": "one_seed",
+   "file": "src/nonstandard/OneSeedFourFaces.v",
+   "claim": "[^5]: `one_seed` (`nonstandard/OneSeedFourFaces`); связь с P1 — `rolelimit_is_p1_shadow` (`nonstandard/RoleLimitIsP1S",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneSeedFourFaces.v:124): Theorem one_seed : forall f : bool -> bool, (turns_every_answer f <-> forall x, f x = negb x) /\\ (diagonal_is_no_row f <-> turns_every_answer f) /\\ (no_list_has_the_turned_diagonal f <-> turns_every_answer f) /\\ (indicators_split_the_unit f <-> turns_every_answer f) /\\ (measure_separates f <-> turns По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 118,
+   "theorem": "rolelimit_is_p1_shadow",
+   "file": "src/nonstandard/RoleLimitIsP1Shadow.v",
+   "claim": "[^5]: `one_seed` (`nonstandard/OneSeedFourFaces`); связь с P1 — `rolelimit_is_p1_shadow` (`nonstandard/RoleLimitIsP1Shadow`). Машинно проверено, 0 аксиом. Унификация классичес",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RoleLimitIsP1Shadow.v:112): Theorem rolelimit_is_p1_shadow : (forall (X B : Type) (g : X -> (X -> B)), point_surjective g -> forall f : B -> B, exists b, f b = b) /\\ (forall b : bool, negb b <> b) /\\ (forall g : nat -> (nat -> bool), ~ point_surjective g) /\\ (forall (X : Type) (mem : X -> (X -> bool)), ~ point_surjective mem). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 119,
+   "theorem": "what_decides_a_question",
+   "file": "src/foundation/WhatDecidesAQuestion.v",
+   "claim": "[^6]: `what_decides_a_question` (`foundation/WhatDecidesAQuestion`), см. Главу 1. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WhatDecidesAQuestion.v:63): Theorem what_decides_a_question : (ElementDrawn TwoGatesOfTheMatrix.rational_eigenvalue /\\ ElementDrawn returns) /\\ (forall P : CauchySeq -> Prop, belongs_to_the_thing cauchy_equiv P -> ElementDrawn P -> WLPO) /\\ (dichotomy_of_trees -> LPO) /\\ (forall P : prog -> Prop, belongs_to_the_thing same P -> По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**709 files / 8313 Qed.** Score distribution: s5=1 / s4=28 / s3=104 / s2=253 / s1=300 / s0=23
+**710 files / 8332 Qed.** Score distribution: s5=1 / s4=28 / s3=105 / s2=253 / s1=300 / s0=23
 
 ---
 
@@ -6780,6 +6780,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ 0-аксиомные демаркации каждой арены (конструктивная Element-сторона): Z₄-повороты, рац. вероятности, реализуемые порядки {1,2,3,4,6} (L1+P4). _Roles:_ «арена» = роль, которую играет одна граница; «принцип» = объединяющая роль; конструктивно/классически = логическая тень разреза Element/role-limit. _Rules:_ L5: в КАЖДОЙ арене свой критерий завершаемости, но ФОРМА одна — дихотомия без промежутка. «Нет промежутка» спектральной дихотомии = то же «нет промежутка» демаркации. _P4:_ ③ = P4-граница, поднятая в МЕТА-теорему поперёк арен. Логический след — граница КОНСТРУКТИВНОСТИ: 0-аксиомные результаты = Element-сторона; теоремы, требующие L3+L4 (PCH: спектр, несчётность [0,1]) = role-limit/континуум-сторона. Одна линия делит онтологию, логику и спектр. Файл 0-аксиом — сам свидетель принципа (его Print Assumptions замкнут).
 - **Classical counterpart.** Каждая арена мирроррит свой классический факт: теорема Нивена (рац. косинусы/конечный порядок), √2∉ℚ + правило Борна, кристаллографическое ограничение (порядки 1,2,3,4,6; запрет 5-кратной симметрии), след-аргумент для канонических соотношений. Главное НАБЛЮДЕНИЕ — соответствие «граница финитизации = граница конструктивности» (0-аксиомное = Element/конструктивно; classic+L4_witness = континуум/role-limit) — оригинальная для проекта рамка; параллель к конструктивному анализу Бишопа (LEM нужен ровно для завершённого континуума), но привязка к спектральной дихотомии и единой оси арен специфична.
 - **Tags.** finitization, constructivity-boundary, grand-principle, multi-arena, Niven, Born, crystallographic, synthesis, P4, vein-H1
+- **Notes.** 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): граница финитизации и граница конструктивности — две линии; цена вопроса о всяком — `foundation/WhatDecidesAQuestion.v`.
 
 **Lemmas (2):**
 
@@ -6809,6 +6810,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ равномерная Q-граница отклонения; ToS Пелль-конфигурация, бьющая любой Q; потолок кубитов pow2 (L1+P4). _Roles:_ Element = каждая конечно-актуальная конфигурация (рац., зазор≥пол); role-limit = √D (неограниченный процесс). Гранулярная = ограниченное разрешение (фальсифицируемое отклонение); ToS = неогр. процесс (нет отклонения, =КМ). _Rules:_ L5: гранулярная(Q) ⟹ КАЖДАЯ конфигурация имеет зазор ≥1/Q² (равномерно, ибо пол \|q²D−p²\|≥1 и q≤Q); ToS (q неогр.) ⟹ для любого Q есть конфигурация с зазором <1/Q²; разделитель = √D-иррациональность (пол≥1, GeneralSqrt). _P4:_ ВЕРДИКТ: ToS НЕ предсказывает отклонения (бьёт любой гранулярный предел), формально отделена от гранулярных теорий (≥1/Q², фальсифицируемо). Разделитель = сурд-теорема. P4 = конечная актуальность ≠ конечный субстрат. Вклад — точная демаркация, НЕ новая физика.
 - **Classical counterpart.** Иррациональность √D ⟺ D не полный квадрат и связанная нижняя оценка \|q²D−p²\|≥1 (элементарная теория диофантовых приближений — теорема Лиувилля для квадратичных иррациональностей даёт \|α−p/q\|≥c/q²) классичны; уравнение Пелля даёт конфигурации, достигающие пола. НОВО — постановка этого как ФИЗИЧЕСКОГО вердикта: гранулярная программа (Palmer/Carroll/'t Hooft) ⟺ фиксированное разрешение Q ⟹ фальсифицируемое отклонение ≥1/Q², против ToS (неогр. процесс, =КМ); машинно-проверенная отделимость двух онтологий, не предсказание новой физики.
 - **Tags.** finitization, verdict, granular, no-go, pell, surd, role-limit, Palmer, physics-honesty, capstone, P4
+- **Notes.** 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): теоремы — о числах, опытное различие требует модели; уравнение Пелля для всякого неквадратного D — `numbertheory/PellEveryNonSquare.v`.
 
 **Lemmas (3):**
 
@@ -22577,7 +22579,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ целочисленная последовательность следа tr m k; пять эллиптических замыкающих орбит (порядки 1,2,3,4,6); очищенная 3-4-5 dseq и её неделимость на 5 (L1+P4). _Roles:_ целый след m — единственное целое, решающее периодичность: \|m\|≤2 (эллиптич.) ⟺ поворот замыкается (конечный порядок, Element); \|m\|≥3 (гиперболич.) ⟺ никогда не возвращается (бесконечный порядок, role-limit); нецелый рациональный след s/t (t≥2) убит сравнением очищенного следа (3-4-5). _Rules:_ одно порождающее правило — рекуррентность следа Кэли–Гамильтона aₖ₊₂=m·aₖ₊₁−aₖ с det 1 (сопутствующая матрица [[m,−1],[1,0]] унимодулярна = инвариант стр.II). _P4:_ движок 4 = СЛЕД, родной брат движка 2 = ОПРЕДЕЛИТЕЛЬ. det и tr — два инварианта 2×2, коэффициенты x²−mx+1; вместе ОНИ ЕСТЬ классификация конечного порядка SL₂: det=1 (стр.II) ∧ tr∈{−2..2} (Нивен, стр.IV) ⟺ конечный порядок. Кристалл. ограничение = буквально «след∈{−2,−1,0,1,2}». «Имеет ли рациональный поворот период?» = ОДИН вопрос про ОДНО целое (след) через ОДНУ рекуррентность.
 - **Classical counterpart.** Niven's theorem (the only rational values of 2cosθ with θ a rational multiple of π giving finite order are integers in {−2..2}), the classification of torsion in SL₂(ℤ) (orders 1,2,3,4,6), the crystallographic restriction, and the Cayley-Hamilton / Chebyshev trace recurrence (Lucas-like sequences) are all classical. NEW is the INTERNAL synthesis: trace and determinant cast as two pages of one 'reduction atlas', and the 3-4-5 aperiodicity re-derived purely through a cleared-trace mod-5 congruence.
 - **Tags.** reduction-atlas, trace, niven, crystallographic, SL2, cayley-hamilton, 3-4-5, mod-arithmetic, role-limit, synthesis, P4
-- **Notes.** STATUS header says 10 Qed — actual count 10 (no drift). 0 Admitted, 0 own axioms/parameters. The full biconditional 'finite order ⟺ det=1 ∧ trace∈{−2..2}' is stated in prose and exhibited on the five elliptic cases + the hyperbolic m≥3 family; it is NOT proved as an exhaustive characterization theorem in this file.
+- **Notes.** STATUS header says 10 Qed — actual count 10 (no drift). 0 Admitted, 0 own axioms/parameters. The full biconditional 'finite order ⟺ det=1 ∧ trace∈{−2..2}' is stated in prose and exhibited on the five elliptic cases + the hyperbolic m≥3 family; it is NOT proved as an exhaustive characterization theorem in this file. 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): при следе ±2 целочисленная матрица возвращается, только если она ±I; полный критерий — `TwoGatesOfTheMatrix.v`.
 
 **Lemmas (12):**
 
@@ -22701,7 +22703,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ целые индексы n_X∈{2,3,5,8}; обструкционные уравнения m²=n_X·k²; доказательство движка. _Roles:_ сурд-индекс n_X домена — единственное целое, решающее дихотомию домена; обструкция = n_X, наряженный в доменную форму (45°→2, равносторонний/60°→3, порядок-5/икосаэдр/золотое→5, Цирельсон→8). _Rules:_ одно порождающее правило — m²=n·k² (k≠0) невозможно ⟺ n не полный квадрат; сортирует все домены одним вопросом «полный ли квадрат n_X?». _P4:_ атлас растворяет доменное разнообразие: «нет равностороннего на ℤ²? нет порядка 5? Цирельсон иррационален?» — суть ОДИН вопрос к разным n_X. Каталог role-limit'ов схлопывается в ОДИН движок (сурд-теорема) при доменных индексах; не-квадратность n_X = role-limit, квадратность = Element.
 - **Classical counterpart.** The surd theorem (√n irrational iff n non-square), the lattice crystallographic restriction (no equilateral triangle on ℤ²), Niven-type forbidden rational rotations of order 5, and Tsirelson's bound 2√2 are all classical, domain-separate results. NEW here is ONLY the observation/packaging that all four reduce to one equation m²=n·k² read at the domain index n_X — not a new theorem but an explicit unification ('these known facts are one theorem at four indices').
 - **Tags.** reduction-atlas, surd, obstruction, lattice, tsirelson, crystallographic, role-limit, P4, synthesis
-- **Notes.** STATUS header (11 Qed) matches actual count exactly. 0 own Axiom/Parameter.
+- **Notes.** STATUS header (11 Qed) matches actual count exactly. 0 own Axiom/Parameter. 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): число 68 — рабочая оценка, списка нет; общая форма для всякого D — `TwoGatesOfTheMatrix.v`.
 
 **Lemmas (11):**
 
@@ -22740,7 +22742,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ явные 2×2 матрицы — Фибоначчи [[1,1],[1,0]], порядок-6 [[1,−1],[1,0]], Пелля [[3,4],[2,3]], Адамара [[1,1],[1,−1]]; тождество дискриминанта; no_square_8. _Roles:_ дискриминант Δ=tr²−4det — единственное целое, чья квадратность решает: полный квадрат ⟺ рациональные собственные значения ⟺ Element (объект садится рационально, терминирует); не квадрат ⟺ иррациональные √Δ ⟺ role-limit (нетерминирующий). _Rules:_ одно правило — статус Element/role-limit объекта читается с его 2×2: 4(x²−tx+e)=(2x−t)²−(t²−4e) (дополнение до квадрата), так что рациональное собств. значение вынуждает Δ=t²−4e быть полным квадратом (движок I = дискриминант движков II,IV). _P4:_ вся граница финитизации кластера (≈70 инстансов) схлопывается к: возьми 2×2, посчитай Δ=tr²−4det, «полный квадрат?». Квадрат ⟺ рациональное собств. значение ⟺ Element (терминирует); не квадрат ⟺ ±√Δ ⟺ role-limit. «Конечно-актуален?» = «есть рациональное собств. значение?» = «Δ полный квадрат?».
 - **Classical counterpart.** Completing the square / the quadratic discriminant deciding rationality of eigenvalues, the characteristic polynomial of a 2×2 matrix, and the four sub-engines' classical roots (surd theorem, SL₂(ℤ) determinant, Pell norm form, Niven integer trace, Walsh parity) are all standard linear algebra and number theory. NEW is ONLY the unifying observation — that those five engines are five algebraic readings of one 2×2 integer matrix and the whole 'finitization boundary' is 'is its discriminant a perfect square?' — a consolidation, not a new theorem.
 - **Tags.** reduction-atlas, capstone, discriminant, eigenvalue, matrix-2x2, synthesis, flagship, role-limit, P4
-- **Notes.** STATUS header (9 Qed) matches actual count exactly. 0 own Axiom/Parameter; self-contained (no cluster imports — re-proves the skeleton).
+- **Notes.** STATUS header (9 Qed) matches actual count exactly. 0 own Axiom/Parameter; self-contained (no cluster imports — re-proves the skeleton). 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): вентилей два, и они независимы — `TwoGatesOfTheMatrix.v`.
 
 **Lemmas (12):**
 
@@ -30458,4 +30460,40 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 3 (new-framing).** Рост меры перемешанности получен из структуры шага для любого начала и любого числа состояний; постулат об особом начале в модели не нужен.
 > _Caveat:_ Теоремы классические; S₂ — мера с дробью Падэ вместо логарифма; рост энтропии Шеннона при перемешивании не выписан.
+
+---
+
+## #2245 - `src/stdlib/TwoGatesOfTheMatrix.v` - score 3 (new-framing)
+
+**Two independent gates of an integer 2x2 matrix: a rational eigenvalue and the return of powers**
+
+- **Topic.** A rational eigenvalue exists exactly when the discriminant is a square, and then there is an integer one; no parity condition is needed. The powers return to the unit exactly when the determinant is 1 and the trace is -1, 0 or 1, or the matrix is plus or minus the unit, or the determinant is -1 and the trace is 0. All four combinations occur. Both questions are decided.
+- **Role.** Core of Chapter 20.3 (the reduction atlas): the discriminant answers only one of the two questions.
+- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Lia, QArith, Lqa, Bool; ToS: stdlib.GeneralSqrt; ToS: stdlib.CrystallographicOrders; ToS: cs.BoundaryDecidability
+- **E/R/R.** _Elements:_ четыре целых числа матрицы _Roles:_ вентиль собственного значения и вентиль возврата — две роли одной матрицы _Rules:_ дискриминант — полный квадрат ⇔ есть рациональное собственное значение; определитель и след, а при следе ±2 сама матрица ⇔ степени возвращаются _P4:_ оба процесса прочитаны из конечного данного
+- **Classical counterpart.** Rational root theorem; orders of elements of SL(2,Z) and GL(2,Z).
+- **Tags.** reduction atlas, discriminant, trace, finite order, decidability
+- **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `the_eigenvalue_gate` | Theorem | ★ квадрат ⇔ рациональное ⇔ целое собственное значение |
+| `the_eigenvalue_gate_is_decided` | Theorem | вопрос решён |
+| `the_return_gate` | Theorem | ★ когда степени возвращаются |
+| `the_return_gate_is_decided` | Theorem | вопрос решён |
+| `the_two_gates_are_independent` | Theorem | ★ четыре сочетания |
+| `both_gates_open` | Corollary | когда открыты оба |
+| `every_root_has_its_matrix` | Theorem | ★ у всякого корня своя матрица |
+| `the_four_indices_have_no_rational_eigenvalue` | Corollary | индексы 2, 3, 5, 8 |
+| `one_matrix_two_gates` | Theorem | ★ КАПСТОУН |
+
+**Key lemmas (deep):**
+
+- **`the_two_gates_are_independent`** - Свидетели: единичная матрица, сдвиг, матрица порядка шесть, матрица Фибоначчи. _(SL(2,Z), discriminant)_
+
+**Uniqueness - score 3 (new-framing).** Два вопроса об одной матрице разведены, и каждый решён до конца.
+> _Caveat:_ Оба критерия известны; новое — независимость и сведение атласа к двум вопросам.
 

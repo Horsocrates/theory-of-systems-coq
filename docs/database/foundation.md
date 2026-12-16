@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**429 files / 5788 Qed.** Score distribution: s5=0 / s4=26 / s3=123 / s2=230 / s1=50 / s0=0
+**432 files / 5840 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=230 / s1=50 / s0=0
 
 ---
 
@@ -15531,4 +15531,107 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 3 (new-framing).** Одна доза всеведения в пяти местах корпуса — одним утверждением.
 > _Caveat:_ Каждая равносильность доказана в своём файле; строгость относительно соседних рунгов не доказана.
+
+---
+
+## #2241 - `src/foundation/WhatDecidesAQuestion.v` - score 3 (new-framing)
+
+**One question of the boundary asked of four givens: a matrix, a number, a collection, a program**
+
+- **Topic.** What an object is given by decides what its questions cost. Both questions about an integer matrix are decided. A question that has one answer on all records of a number and two answers on numbers costs WLPO. The dichotomy of all closed collections costs at least LPO. No program decides a question about what programs do.
+- **Role.** Core of Chapter 20.1: the table of prices; used in Chapters 20.4–20.6.
+- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Bool; ToS: CauchyReal; ToS: cs.BoundaryDecidability cs.WhileLanguage cs.OneDiagonal cs.ComputationBoundary; ToS: stdlib.CrystallographicOrders stdlib.TwoGatesOfTheMatrix; ToS: foundation.RoleLimitLadder; ToS: foundation.QuestionsAboutANumber; ToS: foundation.DichotomyOfCollections
+- **E/R/R.** _Elements:_ четыре целых числа матрицы; ступени процесса; узлы дерева; текст программы _Roles:_ данное, запись, сама вещь _Rules:_ чем дан предмет, тем определена цена вопроса о нём _P4:_ первое место — конечное данное; три остальных читаются через конечное
+- **Classical counterpart.** Rational root theorem; Ishihara's theorem; reverse mathematics of the perfect set theorem; Rice's theorem.
+- **Tags.** finitization boundary, WLPO, LPO, price, Rice
+- **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
+
+**Lemmas (6):**
+
+| name | kind | role |
+|---|---|---|
+| `belongs_to_the_thing` | Definition | вопрос принадлежит вещи, а не её записи |
+| `a_finite_datum_decides` | Theorem | вопросы о матрице решены |
+| `a_number_names_a_price` | Theorem | ★ вопрос о числе — не меньше WLPO |
+| `a_program_is_not_decided` | Theorem | о поведении программы не решает никакая программа |
+| `what_decides_a_question` | Theorem | ★ КАПСТОУН: четыре места вместе |
+| `the_prices_stand_in_order` | Theorem | цены стоят в одном порядке |
+
+**Key lemmas (deep):**
+
+- **`what_decides_a_question`** - Второе и четвёртое места имеют один вид — вопрос вещи с двумя ответами — и два исхода: цену и запрет. _(WLPO, LPO, Rice)_
+
+**Uniqueness - score 3 (new-framing).** Четыре известных утверждения стоят рядом над одним определением «решается критерием».
+> _Caveat:_ Каждое из четырёх известно в своей области.
+
+---
+
+## #2242 - `src/foundation/QuestionsAboutANumber.v` - score 3 (new-framing)
+
+**What a yes-no question costs when it is asked about a number and not about its record**
+
+- **Topic.** Every question that has one answer on all records of one number and different answers on two numbers gives WLPO. Equality with a rational number, on processes with a known rate, costs exactly WLPO. The integer part and a code of numbers by binary processes have a price too. A question with a margin is free, and two records of one number may answer it differently.
+- **Role.** Core of Chapter 20.1, the row of the number.
+- **Counts.** Qed 35 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Qround, Lia, Lqa, Arith, ZArith; ToS: CauchyReal; ToS: RealField; ToS: cs.BoundaryDecidability; ToS: foundation.RoleLimitLadder
+- **E/R/R.** _Elements:_ рациональные значения процесса на каждой ступени _Roles:_ число — одно на все записи; запись — одна из многих _Rules:_ деление пополам находит число, у которого ответы расходятся; там ставится поиск _P4:_ число целиком не предъявлено; вопрос с допуском решает конечная ступень
+- **Classical counterpart.** Ishihara: a discontinuous function on a complete space gives WLPO.
+- **Tags.** WLPO, Cauchy reals, Ishihara, equality, price
+- **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
+
+**Lemmas (8):**
+
+| name | kind | role |
+|---|---|---|
+| `the_question_reads_the_search` | Theorem | вопрос, поставленный у точки расхождения, читает поиск |
+| `every_real_question_costs_WLPO` | Theorem | ★ всякий вопрос с двумя ответами — WLPO |
+| `equality_with_a_rational_costs_WLPO` | Corollary | равенство данной дроби |
+| `the_integer_part_costs_WLPO` | Corollary | целая часть |
+| `a_code_of_numbers_costs_WLPO` | Corollary | код чисел процессами из нулей и единиц |
+| `equality_of_rated_numbers_is_WLPO` | Theorem | ★ ровно WLPO при известной скорости |
+| `the_margin_question_is_free` | Theorem | ★ вопрос с допуском бесплатен |
+| `the_number_and_its_record` | Theorem | ★ КАПСТОУН: число и его запись |
+
+**Key lemmas (deep):**
+
+- **`every_real_question_costs_WLPO`** - Выбор не нужен: деление пополам направляют ответы самой функции. _(Ishihara, bisection, no choice)_
+- **`the_margin_question_is_free`** - Ответ принадлежит записи: у одного числа есть две записи с разными ответами. _(comparison, records)_
+
+**Uniqueness - score 3 (new-framing).** Граница «даром — не даром» проведена между записью числа и самим числом.
+> _Caveat:_ Ядро — теорема Исихары; новое — перенос на процессы Коши, ответы любого типа и точная цена равенства.
+
+---
+
+## #2243 - `src/foundation/DichotomyOfCollections.v` - score 3 (new-framing)
+
+**The dichotomy of closed collections asked about all trees costs at least LPO**
+
+- **Topic.** The tree of a search allows 'yes' only after the search has fired. Its collection of paths is enumerable exactly when the search is silent, and it has a perfect part exactly when the search has fired. So the dichotomy for all trees gives LPO, and on the trees of searches it costs exactly LPO.
+- **Role.** Core of Chapter 20.1, the row of the collection; a lower bound for process_continuum_hypothesis and spectral_dichotomy.
+- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool; ToS: ProcessTypes; ToS: foundation.RoleLimitLadder
+- **E/R/R.** _Elements:_ конечные последовательности ответов «да» и «нет» _Roles:_ дерево — конечно данный закон роста; совокупность его путей — то, о чём вопрос _Rules:_ «да» на месте i разрешено, только если поиск сработал не позже i _P4:_ каждый узел решён сразу; вопрос — обо всех путях вместе
+- **Classical counterpart.** The perfect set theorem for trees; ATR_0 in reverse mathematics (Simpson, V.5.5).
+- **Tags.** LPO, perfect set, continuum hypothesis, lower bound, ATR_0
+- **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
+
+**Lemmas (7):**
+
+| name | kind | role |
+|---|---|---|
+| `search_tree` | Definition | дерево поиска |
+| `enumerable_exactly_when_silent` | Theorem | ★ перечислима ⇔ поиск молчит |
+| `enumerability_question_is_WLPO` | Corollary | вопрос о перечислимости на этих деревьях — WLPO |
+| `dichotomy_of_trees` | Definition | дихотомия, заданная о всяком дереве |
+| `the_dichotomy_costs_LPO` | Theorem | ★ не меньше LPO |
+| `the_dichotomy_on_search_trees_is_LPO` | Theorem | ★ на деревьях поиска — ровно LPO |
+| `the_sides_exclude_each_other` | Theorem | обе стороны сразу невозможны |
+
+**Key lemmas (deep):**
+
+- **`the_dichotomy_costs_LPO`** - Пути дерева поиска — один процесс, пока поиск молчит, и все процессы с некоторой ступени, когда он сработал. _(LPO, perfect tree, lower bound)_
+
+**Uniqueness - score 3 (new-framing).** Нижняя оценка цены дихотомии совокупностей; раньше было показано только достаточное.
+> _Caveat:_ Полная цена выше: ATR_0, цитируется.
 

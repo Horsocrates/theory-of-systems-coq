@@ -1,0 +1,312 @@
+{
+ "batch": "audit-part-20",
+ "chapter": "20 Заключительный синтез/03 Редукционный атлас.md",
+ "checked": "2026-12-16",
+ "auto": true,
+ "records": [
+  {
+   "line": 19,
+   "theorem": null,
+   "claim": "$\\pm1$. Каждый такой случай доказывался отдельно, своим приёмом; накопились десятки",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П10. закрыто 16.12.2026 (слово автора 362-а…366-а): числа 68 на странице нет."
+  },
+  {
+   "line": 25,
+   "theorem": null,
+   "claim": "одна матрица с двумя вентилями[^1]. Вентиль здесь — вопрос о матрице, ответ на который вычисляется по её четырём числам.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П9. закрыто 16.12.2026 (слово автора 362-а…366-а): one_matrix_two_gates."
+  },
+  {
+   "line": 32,
+   "theorem": null,
+   "claim": "связующая петля — «рациональное собственное значение есть тогда и только тогда, когда дискриминант — полный",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П11. закрыто 16.12.2026 (слово автора 362-а…366-а): the_eigenvalue_gate."
+  },
+  {
+   "line": 76,
+   "theorem": null,
+   "claim": "унимодулярного преобразования. Поворот *с рациональным следом* имеет конечный порядок тогда и только тогда,",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П12. закрыто 16.12.2026 (слово автора 362-а…366-а): closing_trace_values, trace_orders_exactly."
+  },
+  {
+   "line": 165,
+   "theorem": null,
+   "claim": "*Второй вентиль: возвращаются ли степени матрицы к единичной?* — Возвращаются ровно в двух случаях. При $\\det M=1$:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П9. закрыто 16.12.2026 (слово автора 362-а…366-а): the_return_gate."
+  },
+  {
+   "line": 169,
+   "theorem": null,
+   "claim": "Вентили независимы: встречаются все четыре сочетания[^12]. У единичной матрицы и у сдвига определитель и след одни и",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П9. закрыто 16.12.2026 (слово автора 362-а…366-а): the_two_gates_are_independent; при следе ±2 решает сама матрица — сказано."
+  },
+  {
+   "line": 182,
+   "theorem": null,
+   "claim": "в нормировке Адамара, — $\\sqrt2$[^10]. У каждого из этих корней своя матрица, и строится она одинаково:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П10. закрыто 16.12.2026 (слово автора 362-а…366-а): every_root_has_its_matrix; the_four_indices_have_no_rational_eigenvalue."
+  },
+  {
+   "line": 189,
+   "theorem": null,
+   "claim": "*Десятки доменных фактов — пять движков — одна матрица с двумя вентилями.*",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П10. закрыто 16.12.2026 (слово автора 362-а…366-а): то же."
+  },
+  {
+   "line": 229,
+   "theorem": null,
+   "claim": "**Что даёт разбор.** Во-первых, он показывает общее у геометрии, динамики, теории чисел и теории информации:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П9. закрыто 16.12.2026 (слово автора 362-а…366-а): вопросов два."
+  },
+  {
+   "line": 242,
+   "theorem": "reduction_atlas_synthesis",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "файлов составляют этот атлас: по одному на каждый движок и один синтезирующий. Синтез — `reduction_atlas_synthesis`; ниже мы ссылаемся на отдельные движки по их синтез-теоремам. Все утверждения прове",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:160): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\\ det2 1 1 1 0 = -1 /\\ (tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3) /\\ (de По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 243,
+   "theorem": "the_eigenvalue_gate",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "Закона Исключённого Третьего и без дополнительных свидетельных аксиом. Связующая петля — `the_eigenvalue_gate` (в `TwoGatesOfTheMatrix`); её прямая половина — `eigenvalue_forces_square_disc`, опирающа",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:85): Theorem the_eigenvalue_gate : forall A, (rational_eigenvalue A <-> square (Delta A)) /\\ (rational_eigenvalue A <-> integer_eigenvalue A). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 243,
+   "theorem": "eigenvalue_forces_square_disc",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "Связующая петля — `the_eigenvalue_gate` (в `TwoGatesOfTheMatrix`); её прямая половина — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:99): Lemma eigenvalue_forces_square_disc : forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 243,
+   "theorem": "char_poly_complete_square",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "Matrix`); её прямая половина — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:90): Lemma char_poly_complete_square : forall x t e : Z, 4 * (x * x - t * x + e) = (2 * x - t) * (2 * x - t) - (t * t - 4 * e). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 244,
+   "theorem": "surd_atlas",
+   "file": "src/stdlib/ReductionAtlasSurd.v",
+   "claim": "[^3]: Синтез движка — `surd_atlas`. Один и тот же вопрос «полон ли квадрат?» к разным $D$ объясняет, почему нет равностороннего треуг",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSurd.v:131): Theorem surd_atlas : (forall n m k : Z, (forall j : Z, j * j <> n) -> 0 < k -> m * m <> n * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 2 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 3 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 5 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 8 * (k * По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 245,
+   "theorem": "unimodular_atlas",
+   "file": "src/stdlib/ReductionAtlasUnimodular.v",
+   "claim": "[^4]: Синтез — `unimodular_atlas`. Медианта, касание Форда, низшие члены, площадь Пика — одно тождество о столбцах и один инва",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasUnimodular.v:122): Theorem unimodular_atlas : (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d) /\\ (forall x : Z, (x = 1 \\/ x = -1) <-> x * x = 1) /\\ (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d /\\ det2 (a + c) (b + d) c d = det2 a b c d) /\\ (forall a b u v : Z, u * a + v * b = det2 a b (-  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 246,
+   "theorem": "pell_atlas",
+   "file": "src/stdlib/ReductionAtlasPell.v",
+   "claim": "[^5]: Синтез — `pell_atlas`. Норма есть определитель регулярного представления числа $x+y\\sqrt D$ — что прямо связывает движок",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasPell.v:155): Theorem pell_atlas : (forall D x1 y1 x2 y2 : Z, norm2 D x1 y1 * norm2 D x2 y2 = norm2 D (x1 * x2 + D * y1 * y2) (x1 * y2 + y1 * x2)) /\\ (forall D u v x y : Z, norm2 D u v = 1 -> norm2 D (u * x + D * v * y) (u * y + v * x) = norm2 D x y) /\\ (forall D p q : Z, (forall m : Z, m * m <> D) -> 0 < q -> 1  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 247,
+   "theorem": "niven_trace_atlas",
+   "file": "src/stdlib/ReductionAtlasNiven.v",
+   "claim": "[^6]: Синтез — `niven_trace_atlas`; все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_o",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasNiven.v:194): Theorem niven_trace_atlas : (forall m : Z, m * 0 - (-1) * 1 = 1) /\\ (forall m : Z, 3 <= m -> forall k, (1 <= k)%nat -> tr m k <> 2) /\\ (tr 2 1 = 2 /\\ tr (-2) 2 = 2 /\\ tr (-1) 3 = 2 /\\ tr 0 4 = 2 /\\ tr 1 6 = 2) /\\ (forall k, ~ (5 | dseq k)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 247,
+   "theorem": "closing_trace_values",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "[^6]: Синтез — `niven_trace_atlas`; все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_orders_exactly` (в `CrystallographicOrders`). След есть второй инвариа",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:158): Theorem closing_trace_values : forall x : Q, (exists n, (1 <= n)%nat /\\ tau x n == 2) -> x == -2 \\/ x == -1 \\/ x == 0 \\/ x == 1 \\/ x == 2. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 247,
+   "theorem": "trace_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "tlas`; все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_orders_exactly` (в `CrystallographicOrders`). След есть второй инвариант матрицы $2\\times2$ — родной бра",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:239): Theorem trace_orders_exactly : forall n : nat, (exists x : Q, trace_order x n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6)%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 248,
+   "theorem": "parity_atlas",
+   "file": "src/stdlib/ReductionAtlasParity.v",
+   "claim": "[^7]: Синтез — `parity_atlas`; ортогональность построения при любом числе битов — `walsh_orthogonality` (в `WalshOrthogonality",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasParity.v:159): Theorem parity_atlas : (forall p q, chi (p + q)%nat = chi p * chi q) /\\ (forall p, chi p * chi p = 1) /\\ (w1 0 0 * w1 0 0 + w1 0 1 * w1 0 1 = 2 /\\ w1 1 0 * w1 1 0 + w1 1 1 * w1 1 1 = 2 /\\ w1 0 0 * w1 1 0 + w1 0 1 * w1 1 1 = 0) /\\ (w1 0 0 * w1 1 1 - w1 0 1 * w1 1 0 = -2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 248,
+   "theorem": "walsh_orthogonality",
+   "file": "src/stdlib/WalshOrthogonality.v",
+   "claim": "[^7]: Синтез — `parity_atlas`; ортогональность построения при любом числе битов — `walsh_orthogonality` (в `WalshOrthogonality`). На этом характере держится вся элементная сторона построений Уо",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WalshOrthogonality.v:151): Theorem walsh_orthogonality : forall n i k, (i < Nat.pow 2 n)%nat -> (k < Nat.pow 2 n)%nat -> idot n i k = if Nat.eqb i k then Z.of_nat (Nat.pow 2 n) else 0. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 248,
+   "theorem": null,
+   "claim": "[^7]: Синтез — `parity_atlas`; ортогональность построения при любом числе битов — `walsh_orthogonality` (в `WalshOrthogonality`). На этом характере держится вся элементная сторона построений Уолша; единственный её контакт с пределом-ролью — множитель нормировки $\\sqrt2$.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 16.12.2026 (слово автора 362-а…366-а): walsh_orthogonality названа."
+  },
+  {
+   "line": 249,
+   "theorem": "disc_eq",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "та совпадает, потому что $\\Delta=t^2-4e$. Тождество дискриминанта $\\Delta=(a-d)^2+4bc$ — `disc_eq`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:80): Lemma disc_eq : forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
+   "theorem": null,
+   "claim": "[^8]: `the_eigenvalue_gate` (в `TwoGatesOfTheMatrix`): рациональное собственное значение есть $\\Leftrightarrow$ $\\Delta$ — полный квадрат $\\Leftrightarrow$ есть целое собственное значение. Чётность следа и дискриминанта совпадает, потому что $\\Delta=t^2-4e$. Тождество дискриминанта $\\Delta=(a-d)^2+4",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П11. закрыто 16.12.2026 (слово автора 362-а…366-а): обе стороны; чётность выполнена сама."
+  },
+  {
+   "line": 250,
+   "theorem": "instance_unimodular",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:114): Lemma instance_unimodular : det2 1 1 1 0 = -1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 250,
+   "theorem": "instance_finite_order",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:119): Lemma instance_finite_order : tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 250,
+   "theorem": "instance_pell",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:125): Lemma instance_pell : det2 3 4 2 3 = 1 /\\ disc 3 4 2 3 = 32. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 250,
+   "theorem": "instance_hadamard",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:130): Lemma instance_hadamard : det2 1 1 1 (-1) = -2 /\\ disc 1 1 1 (-1) = 8. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 250,
+   "theorem": "no_square_8",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": ", `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:136): Lemma no_square_8 : forall m : Z, m * m <> 8. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 252,
+   "theorem": "the_return_gate",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "[^11]: `the_return_gate`; что вопрос решается для всякой матрицы, — `the_return_gate_is_decided` (в `TwoGatesOfTheMatr",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:142): Theorem the_return_gate : forall A, returns A <-> (M_det A = 1 /\\ (-1 <= M_tr A <= 1 \\/ A = M_id \\/ A = R2)) \\/ (M_det A = -1 /\\ M_tr A = 0). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 252,
+   "theorem": "the_return_gate_is_decided",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "[^11]: `the_return_gate`; что вопрос решается для всякой матрицы, — `the_return_gate_is_decided` (в `TwoGatesOfTheMatrix`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:182): Theorem the_return_gate_is_decided : ElementDrawn returns. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 253,
+   "theorem": "the_two_gates_are_independent",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "[^12]: `the_two_gates_are_independent`. Оба вентиля открыты сразу, при $\\det M=\\pm1$, только у $\\pm I$ и у матриц с оп",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:226): Theorem the_two_gates_are_independent : (rational_eigenvalue M_id /\\ returns M_id) /\\ (rational_eigenvalue shear /\\ ~ returns shear) /\\ (~ rational_eigenvalue sixth /\\ returns sixth) /\\ (~ rational_eigenvalue fibonacci /\\ ~ returns fibonacci). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 253,
+   "theorem": "both_gates_open",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "разу, при $\\det M=\\pm1$, только у $\\pm I$ и у матриц с определителем $-1$ и следом $0$ — `both_gates_open`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:252): Corollary both_gates_open : forall A, M_det A = 1 \\/ M_det A = -1 -> ((rational_eigenvalue A /\\ returns A) <-> (A = M_id \\/ A = R2 \\/ (M_det A = -1 /\\ M_tr A = 0))). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 254,
+   "theorem": "every_root_has_its_matrix",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "[^13]: `every_root_has_its_matrix`; для $D=2,3,5,8$ — `the_four_indices_have_no_rational_eigenvalue`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:276): Theorem every_root_has_its_matrix : forall D : Z, Delta (root_matrix D) = 4 * D /\\ (rational_eigenvalue (root_matrix D) <-> exists r : Q, (r * r == inject_Z D)%Q) /\\ (square (Delta (root_matrix D)) <-> square D). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 254,
+   "theorem": "the_four_indices_have_no_rational_eigenvalue",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": "[^13]: `every_root_has_its_matrix`; для $D=2,3,5,8$ — `the_four_indices_have_no_rational_eigenvalue`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:297): Corollary the_four_indices_have_no_rational_eigenvalue : ~ rational_eigenvalue (root_matrix 2) /\\ ~ rational_eigenvalue (root_matrix 3) /\\ ~ rational_eigenvalue (root_matrix 5) /\\ ~ rational_eigenvalue (root_matrix 8). По компилятору: замкнуто (Closed under the global context)."
+  }
+ ]
+}

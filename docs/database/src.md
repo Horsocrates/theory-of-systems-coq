@@ -2,7 +2,7 @@
 
 _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**98 files / 2218 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=3
+**97 files / 2218 Qed.** Score distribution: s5=0 / s4=7 / s3=21 / s2=56 / s1=11 / s0=2
 
 ---
 
@@ -1364,6 +1364,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **E/R/R.** _Elements:_ замкнутые коллекции бинарных процессов как pruned-деревья; совершенные поддеревья. _Roles:_ счётность против совершенного поддерева как дихотомия типов процесса. _Rules:_ замкнутая не-счётная коллекция содержит совершенное поддерево; промежуточного типа нет. _P4:_ ПРОЦЕССНАЯ дихотомия (счётно XOR совершенно), РАЗРЕШИМАЯ структурно — НЕ ZFC CH (та независима); континуум как процессное дерево, не кардинальный объект.
 - **Classical counterpart.** The (set-theoretic) Continuum Hypothesis is independent of ZFC (Goedel/Cohen); NEW is a DIFFERENT, decidable statement: a structural dichotomy for binary-process collections -- every closed collection is either enumerable OR contains a perfect (non-enumerable) subtree, with no intermediate process-type. NOT the ZFC CH.
 - **Tags.** continuum-hypothesis, process, dichotomy, perfect-subtree, vein-C, vein-E
+- **Notes.** 16.12.2026 (аудит тома, Часть XX, 365-а; только шапка): снизу: дихотомия о всяком дереве даёт LPO — `foundation/DichotomyOfCollections.v`.
 
 **Lemmas (5):**
 
@@ -2078,32 +2079,6 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 **Uniqueness - score 2 (methods).** Троичное представление над Q (частичные суммы в [0,1], извлечение цифр через Qfloor/Qfrac, структурное разделение) — субстрат цифровой диагонали.
 > _Caveat:_ Позиционное представление классично; вклад — конструктивный Q-субстрат, замещённый трисекцией для несчётности.
-
----
-
-## #1788 - `src/TestNode.v` - score 0 (infrastructure)
-
-**Test/scratch node (0 Qed)**
-
-- **Topic.** A test or scratch file; no proved theorems.
-- **Role.** Test/scratch. 0 Qed.
-- **Counts.** Qed 0 / Admitted 0 / axioms 0
-- **Imports.** 
-- **E/R/R.** _Elements:_ тестовый узел. _Roles:_ тест как роль инфраструктуры. _Rules:_ scratch/тест. _P4:_ только тест; 0 теорем.
-- **Classical counterpart.** A test/scratch file is infrastructure; NEW: nothing (0 Qed).
-- **Tags.** test, scratch, infrastructure
-
-**Lemmas (1):**
-
-| name | kind | role |
-|---|---|---|
-| `(test/scratch only)` | Test | тест, без доказанных теорем |
-
-**Key lemmas (deep):**
-
-
-**Uniqueness - score 0 (infrastructure).** Тестовый/scratch-файл (0 теорем).
-> _Caveat:_ Инфраструктура/тест; не содержит результатов.
 
 ---
 

@@ -1,0 +1,94 @@
+@@FILE src/stdlib/FinitizationPrinciple.v
+@@OLD
+    STATUS: 2 Qed, 0 Admitted, 0 axioms
+@@NEW
+    ДОПОЛНЕНИЕ (декабрь 2026).  «Граница финитизации = граница конструктивности» читать точнее: это две линии.
+    Обе стороны первой — «равен конечному данному» и «никакому не равен» — у данного процесса доказываются без
+    аксиом; несчётность [0,1] для перечислений с данной скоростью
+    сближения тоже доказана без аксиом (UnitIntervalUncountableGeneral.v), слова выше о classic к ней
+    больше не относятся.  Цена входит с вопросом о ВСЯКОМ объекте сразу: о всяком числе — не меньше WLPO (равенство
+    данной дроби — ровно WLPO), о всякой замкнутой совокупности — не меньше LPO, о поведении программы — не решает
+    никакая программа: what_decides_a_question, foundation/WhatDecidesAQuestion.v.
+
+    STATUS: 2 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/stdlib/ReductionAtlasSynthesis.v
+@@OLD
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
+@@NEW
+    ДОПОЛНЕНИЕ (декабрь 2026).  Вентилей у матрицы два, и они независимы (TwoGatesOfTheMatrix.v): «есть ли
+    рациональное собственное значение» — ровно когда Δ полный квадрат (the_eigenvalue_gate, обе стороны; чётность
+    держится сама), и «возвращаются ли степени» — по определителю и следу, а при следе ±2 по самой матрице (the_return_gate).
+    Сдвиг [[1,1],[0,1]]:
+    Δ = 0, степени не возвращаются; [[1,−1],[1,0]]: Δ = −3, порядок 6.  Поэтому «конечно-актуален?» одним
+    дискриминантом не решается.  Число 68 выше — рабочая оценка каталога 2026 года; списка шестидесяти восьми фактов
+    в хранилище нет.  У корней 2, 3, 5, 8 своя матрица [[0,D],[1,0]]: every_root_has_its_matrix.
+
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/stdlib/ReductionAtlasSurd.v
+@@OLD
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
+@@NEW
+    ДОПОЛНЕНИЕ (декабрь 2026).  Число 68 — рабочая оценка каталога, списка в хранилище нет; доказано для четырёх
+    индексов 2, 3, 5, 8.  Общая форма для всякого целого D: рациональное число с квадратом D есть тогда и только
+    тогда, когда у матрицы [[0,D],[1,0]] есть рациональное собственное значение (every_root_has_its_matrix,
+    TwoGatesOfTheMatrix.v), и тогда и только тогда, когда уравнение x² − D·y² = 1 решается лишь при y = 0
+    (the_process_ends_iff_the_equation_is_trivial, numbertheory/PellEveryNonSquare.v).
+
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/stdlib/ReductionAtlasNiven.v
+@@OLD
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
+@@NEW
+    ДОПОЛНЕНИЕ (декабрь 2026).  «det = 1 ∧ trace ∈ {−2..2} ⟺ finite order» верно для поворотов; для целочисленных
+    матриц при следе ±2 возвращаются только ±I (сдвиг [[1,1],[0,1]] имеет след 2 и не возвращается).  Точная форма —
+    the_return_gate, TwoGatesOfTheMatrix.v; рациональные следы, которые возвращаются, — closing_trace_values,
+    CrystallographicOrders.v.
+
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/stdlib/FinitizationVerdict.v
+@@OLD
+    STATUS: 3 Qed, 0 Admitted, 0 axioms
+@@NEW
+    ДОПОЛНЕНИЕ (декабрь 2026).  Теоремы файла говорят о числах: при q ≤ Q зазор не меньше 1/Q², без ограничения он
+    уходит ниже всякой границы.  Слова «empirically QM», «falsifiable», «predicts no deviation» — чтение; опытным
+    различием это станет вместе с моделью, которая назовёт наблюдаемую величину и число Q.  Вторая половина доказана
+    теперь для всякого неквадратного D > 0: every_floor_is_beaten, bounded_resolution_and_the_process,
+    numbertheory/PellEveryNonSquare.v.
+
+    STATUS: 3 Qed, 0 Admitted, 0 axioms
+@@END
+@@FILE src/stdlib/FinitizationVerdict.v
+@@OLD
+    Tsirelson; the same holds for every √D by GranularFloor). *)
+@@NEW
+    Tsirelson; for every non-square D > 0 see every_floor_is_beaten, numbertheory/PellEveryNonSquare.v). *)
+@@END
+@@FILE src/physics/SpectralDichotomy.v
+@@OLD
+(*  STATUS: 30 Qed, 0 Admitted                                             *)
+@@NEW
+(*  ADDENDUM (December 2026).  The collection here is the collection of     *)
+(*  STATES at one eigenvalue.  If the code tells the states apart and one of*)
+(*  them is a nonzero rational vector, the enumerable side is empty         *)
+(*  (the_enumerable_side_is_empty, DirectionsAtAnEigenvalue.v): so "finite  *)
+(*  dim: always discrete" above holds of the EIGENVALUES, not of the states.*)
+(*  The eigenvalues of a diagonal observable are its finite list            *)
+(*  (the_eigenvalues_are_the_list); the dichotomy runs through directions,  *)
+(*  and the list decides it without axioms (the_dichotomy_of_directions).   *)
+(*                                                                          *)
+(*  STATUS: 30 Qed, 0 Admitted                                             *)
+@@END
+@@FILE src/ProcessContinuumHypothesis.v
+@@OLD
+(*  STATUS: 41 Qed, 0 Admitted                                              *)
+@@NEW
+(*  ADDENDUM (December 2026).  L3 and L4_witness are sufficient here.  From *)
+(*  below: the dichotomy asked of every tree gives LPO, and on the trees of *)
+(*  searches its price is exactly LPO (DichotomyOfCollections.v).           *)
+(*                                                                           *)
+(*  STATUS: 41 Qed, 0 Admitted                                              *)
+@@END
