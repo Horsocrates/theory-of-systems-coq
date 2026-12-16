@@ -3,7 +3,7 @@
     Roles:    Distributions (sum=1), plans (marginals), cost (exact Q)
     Rules:    First formally verified OT computation in Rocq
     Status:   Stdlib
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

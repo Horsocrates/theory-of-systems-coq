@@ -5,7 +5,7 @@
     Rules:    loop_correction(n,g) = g^n / n!, decreasing for small g
     Status:   connected to D1_DerivedFunctor + Adjunction
 
-    STATUS: 16 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    Process-valued invariants classify SFTs strictly finer than h_top
     Rules:    Same process ↔ same M (up to spectral equivalence)
     Status:   Stdlib
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

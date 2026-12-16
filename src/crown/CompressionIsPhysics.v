@@ -2,7 +2,7 @@
     Elements: CompressionPhysicsDictionary, pipeline steps identified
     Roles:    every compression step = physics step (same function)
     Rules:    graph determines physics; M determines resolution
-    STATUS:   11 Qed, 0 Admitted, 0 new axioms
+    STATUS:   8 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE IDENTIFICATION (not analogy):

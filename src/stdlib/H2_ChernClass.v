@@ -5,7 +5,7 @@
     Rules:    c_1 = deficit/(2*pi), total c_1 = chi/2
     Status:   connected to H1_IndexTheorem + SimplicialHomology
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

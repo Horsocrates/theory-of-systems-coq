@@ -5,7 +5,7 @@
     Rules:    E_exact < E_HF < E_1slater (variational principle)
     Status:   verified | bounded
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -2,7 +2,7 @@
     Elements: periodic orbits of all periods, Sharkovskii ordering
     Roles:    period forcing, orbit verification
     Rules:    period 3 implies all periods (Sharkovskii's theorem)
-    STATUS: 16 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 From Stdlib Require Import QArith Qabs Lia ZArith.

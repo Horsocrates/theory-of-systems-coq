@@ -3,7 +3,7 @@
     Roles:    P(K) = G_{00}(K) = return probability after K steps
     Rules:    All verifiable against combinatorial formulas
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

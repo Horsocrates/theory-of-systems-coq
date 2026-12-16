@@ -3,7 +3,7 @@
     Roles:    Demonstrates how propagator behavior changes across phases
     Rules:    ε=0 gives 2^K (doubling), ε=1/2 gives Fibonacci, ε=1 oscillates
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

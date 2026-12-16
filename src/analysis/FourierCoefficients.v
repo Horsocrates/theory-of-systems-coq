@@ -2,7 +2,7 @@
     Elements: DFT₂ (Hadamard), DFT₄ via i-powers, Fourier coefficients
     Roles:    Signal decomposition into frequency components
     Rules:    Orthogonality, Parseval, exact Q arithmetic
-    STATUS:   18 Qed, 0 Admitted, 0 axioms
+    STATUS:   16 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: March 2026
 
     DFT₂ = [[1,1],[1,-1]] is pure real → exact over Q.

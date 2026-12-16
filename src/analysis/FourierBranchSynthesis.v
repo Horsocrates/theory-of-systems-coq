@@ -2,7 +2,7 @@
     Elements: all Fourier branch results unified
     Roles:    Graph → DFT → Laplacian → dispersion → vacuum → spectral → Green
     Rules:    everything over Q, finite at each stage, P4 compatible
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE COMPLETE CHAIN:

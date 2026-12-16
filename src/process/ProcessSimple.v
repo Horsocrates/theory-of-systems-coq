@@ -3,7 +3,7 @@
     Roles:    finite approximators of integrals at each resolution
     Rules:    refinement increases accuracy, bounded above/below
     Status:   complete
-    STATUS: 18 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -13,7 +13,7 @@
 (*  Under P4: simple functions are FINITE at each stage.                     *)
 (*  The process of refining step functions IS the integral.                  *)
 (*                                                                            *)
-(*  STATUS: 18 Qed, 0 Admitted                                               *)
+(*  STATUS: 19 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

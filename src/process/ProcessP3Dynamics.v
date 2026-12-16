@@ -10,7 +10,7 @@
     At each process step n: a different FiniteOrder → different QGeometry.
     The sequence {QGeometry_n} IS the gravitational dynamics.
 
-    STATUS: 15 Qed, 0 Admitted
+    STATUS: 9 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

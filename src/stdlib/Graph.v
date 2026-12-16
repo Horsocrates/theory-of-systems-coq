@@ -10,7 +10,7 @@
     Connection: L5Resolution.v (topological ordering = L5-compatible)
     Connection: ERR_WellFormed (acyclic deps = is_dag)
 
-    STATUS: 22 Qed, 0 Admitted, 0 axioms
+    STATUS: 30 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

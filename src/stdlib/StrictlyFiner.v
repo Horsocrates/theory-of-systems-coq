@@ -3,7 +3,7 @@
     Roles:    Two SFTs can have same h_top but different orbit processes
     Rules:    This is the fundamental theorem of process-based classification
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

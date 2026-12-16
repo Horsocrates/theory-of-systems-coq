@@ -17,7 +17,7 @@
     Below Planck: emergence small = perturbative quantum gravity
     At Planck: emergence O(1) = strong quantum gravity
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

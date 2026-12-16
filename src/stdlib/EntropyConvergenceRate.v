@@ -3,7 +3,7 @@
     Roles:    Convergence rate refines topological entropy classification
     Rules:    Full shift: rate 0 (instant), golden mean: rate > 0 (oscillating)
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

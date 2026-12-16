@@ -10,7 +10,7 @@
 (*   Status: positive | negative | zero                                      *)
 (*   Constitution: Z is an integral domain                                   *)
 (*                                                                           *)
-(* STATUS: 16 Qed, 0 Admitted, 0 axioms                                     *)
+(* STATUS: 18 Qed, 0 Admitted, 0 axioms                                     *)
 (* Author: Horsocrates | Date: 2026                                          *)
 (* ========================================================================= *)
 

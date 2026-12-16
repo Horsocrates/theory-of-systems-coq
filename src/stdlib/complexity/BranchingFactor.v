@@ -9,7 +9,7 @@
               IVT transforms multiplicative into additive via bisection
     Status:   multiplicative_dominant | additive_efficient | ivt_bridge
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -7,7 +7,7 @@
     Rules:    ε = gap²/V, N ≈ 1/ε, weak coupling → enough e-folds
     Status:   complete
 
-    STATUS: 30 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

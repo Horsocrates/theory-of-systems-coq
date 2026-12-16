@@ -3,7 +3,7 @@
     Roles:    Z(K) = tr(M^K) = Σ exp(-K·λ_n), heat ratio → λ_max
     Rules:    Heat equation on lattice ↔ matrix power ↔ Green's function trace
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

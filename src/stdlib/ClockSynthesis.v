@@ -3,7 +3,7 @@
     Roles:    Z₃ clock ≅ Potts Q=3 (same symmetry), different interactions
     Rules:    Same formalism G_{ij}(K), different matrix → different physics
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

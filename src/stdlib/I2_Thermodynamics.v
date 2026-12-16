@@ -3,7 +3,7 @@
     Roles:    U = <S>/beta, C = dU/dT, phase transitions = crossover on lattice
     Rules:    All observables computed from Z; connects to ProcessSpecificHeat
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

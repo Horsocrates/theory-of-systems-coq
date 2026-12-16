@@ -12,7 +12,7 @@
     (c) Exact chiral symmetry    (d) Locality
     Must give up ONE. Three standard choices formalized.
 
-    STATUS: 16 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

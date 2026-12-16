@@ -3,7 +3,7 @@
     Roles:    Gaussian integers unite ζ and L into one object
     Rules:    Product of two Euler products = Gaussian zeta
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

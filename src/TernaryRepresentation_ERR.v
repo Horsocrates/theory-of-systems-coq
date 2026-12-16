@@ -9,7 +9,7 @@
 (*  Version: 2.0 (E/R/R)                                                     *)
 (*  Date:    January 2026                                                    *)
 (*                                                                           *)
-(*  STATUS: 52 Qed, 0 Admitted (DEPRECATED — use ShrinkingIntervals_ERR.v)   *)
+(*  STATUS: 54 Qed, 0 Admitted (DEPRECATED — use ShrinkingIntervals_ERR.v)   *)
 (*                                                                           *)
 (* ========================================================================= *)
 (*                                                                           *)

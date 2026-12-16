@@ -2,7 +2,7 @@
     Elements: AcousticSystem, Timbre, complete derivation chain
     Roles:    L1-L5 + P4 → oscillation → propagation → spectrum → harmony → loudness
     Rules:    every aspect of sound derived from laws of logic
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   8 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE COMPLETE CHAIN:

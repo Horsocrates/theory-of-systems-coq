@@ -11,7 +11,7 @@
     These are the ONLY local gauge-invariant observables.
     Under E/R/R: Wilson loops = compositions of Rules along paths.
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

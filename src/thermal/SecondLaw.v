@@ -2,7 +2,7 @@
     Elements: coupled_step, entropy_increases, equilibrium
     Roles:    coupling between modes → energy flows high→low → entropy increases
     Rules:    second law = damping theorem applied to mode space
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     WHY ENTROPY INCREASES:

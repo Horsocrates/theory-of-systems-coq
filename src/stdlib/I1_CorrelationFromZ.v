@@ -3,7 +3,7 @@
     Roles:    Observables as functional derivatives of Z w.r.t. source J
     Rules:    <O> = (Z_J - Z_0) / Z_0 at linear order; connects to plaquette
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

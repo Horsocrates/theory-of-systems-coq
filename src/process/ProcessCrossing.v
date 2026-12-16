@@ -17,7 +17,7 @@
     For K > K*: gauge dominates (small-scale physics).
     K* = the "Planck scale" of this lattice system.
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

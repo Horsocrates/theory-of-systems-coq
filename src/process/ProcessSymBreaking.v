@@ -10,7 +10,7 @@
     Unbroken: R(i,j) depends only on Roles → is_relative_rule → gauge symmetry
     Broken: R(i,j) depends on WHICH specific Role → symmetry reduced
 
-    STATUS: 20 Qed, 0 Admitted
+    STATUS: 16 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

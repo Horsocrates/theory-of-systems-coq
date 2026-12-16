@@ -297,7 +297,7 @@
    "line": 265,
    "theorem": "cyclo_scalar_inj",
    "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения скаляров $\\mathbb{Q}\\hookrightarrow\\mathbb{Q}[x]/(\\Phi_N(x))$ (`cyclo_scalar_inj`). Параллельный вещественный спектральный маршрут на 4-цикле $C_4$ развёрнут в 14-файловой ветке `analysis/FourierBasis.v`–`FourierBranchSynthesis.v` (~190 утверждений, 0",
+   "claim": "инъективность вложения скаляров",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
@@ -306,10 +306,10 @@
    "line": 265,
    "theorem": null,
    "file": null,
-   "claim": "(~190 утверждений",
+   "claim": "`FourierBranchSynthesis.v` (173 утверждения, 0 аксиом)",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В четырнадцати файлах ветки 173 утверждения. Вопрос 368."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В четырнадцати файлах ветки 173 утверждения. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 266,

@@ -12,7 +12,7 @@
 (*  Rules:    linearity (L5: bilinear form), positivity (L3)                 *)
 (*  Status:   orthogonal | parallel | generic                                *)
 (*                                                                           *)
-(*  STATUS: 30 Qed, 0 Admitted                                              *)
+(*  STATUS: 36 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none (purely constructive over Q)                                *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)

@@ -3,7 +3,7 @@
     Roles:    M^{m+n} = M^m · M^n gives all Fibonacci identities
     Rules:    G_{00}(K) = F(K+1), derived mechanically from golden matrix
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

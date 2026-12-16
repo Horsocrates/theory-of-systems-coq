@@ -3,7 +3,7 @@
     Roles:    Unite all classification levels into one theorem
     Rules:    h_top < spectrum ≤ orbit_process (for 2×2, spectrum = orbit_process)
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

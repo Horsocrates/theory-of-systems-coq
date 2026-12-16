@@ -7,7 +7,7 @@
     Rules:    τ_p ∝ M_GUT⁴/(α_GUT²·m_p⁵), ≈ 10³⁴ years
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

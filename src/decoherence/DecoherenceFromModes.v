@@ -2,7 +2,7 @@
     Elements: decohere_step, coherence_after, qpow
     Roles:    coupling between system and environment modes → off-diagonal decay
     Rules:    gamma=0 preserves, gamma=1 kills instantly, partial monotone decrease
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     DECOHERENCE = MODE COUPLING TO ENVIRONMENT.

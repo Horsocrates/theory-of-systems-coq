@@ -3,7 +3,7 @@
     Roles:    IFS maps for Cantor set, contraction with factor 1/3
     Rules:    dim = 2/3 ∈ (0,1), IFS maps [0,1] → [0,1/3]∪[2/3,1]
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    Compare discriminants at different β to detect transition
     Rules:    disc → 0 at β_c; W=3 disc positive at β=1/2
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

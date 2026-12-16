@@ -3,7 +3,7 @@
     Roles:    Different formulas = distinguishable processes
     Rules:    Same limit, different convergence = different objects in ToS
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

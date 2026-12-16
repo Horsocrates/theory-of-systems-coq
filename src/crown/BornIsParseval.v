@@ -2,7 +2,7 @@
     Elements: normalized_state, born_probability, spectral_fraction
     Roles:    P(k) = |A_k|^2 = spectral energy fraction = Born probability
     Rules:    Parseval guarantees Sum P(k) = 1. THIS IS Born rule.
-    STATUS:   14 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE IDENTIFICATION:

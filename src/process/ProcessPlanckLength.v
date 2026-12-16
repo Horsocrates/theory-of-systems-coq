@@ -7,7 +7,7 @@
     Rules:    ℓ_P² = ℏ·G = κ, below Planck: no measurement
     Status:   complete
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

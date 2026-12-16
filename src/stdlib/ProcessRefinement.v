@@ -4,7 +4,7 @@
     Roles:    Define abstract process framework
     Rules:    Same process → same limit (but not converse)
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

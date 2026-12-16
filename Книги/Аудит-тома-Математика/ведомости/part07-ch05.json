@@ -454,19 +454,19 @@
    "line": 225,
    "theorem": "pipeline_lossless",
    "file": "src/stdlib/compression/CompressionPipeline.v",
-   "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (3 — определение самой диадической свёртки `dcon",
+   "claim": "на образцовом сигнале из четырёх отсчётов при шаге $\\tfrac12$ он возвращает сигнал точно — `pipeline_lossless`",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место С5. Теорема — об одном образцовом сигнале из четырёх отсчётов при шаге 1/2; страница этого не говорит. Вопрос 368."
+   "verdict": "ok",
+   "note": "Место С5. Теорема — об одном образцовом сигнале из четырёх отсчётов при шаге 1/2; страница этого не говорит. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 225,
    "theorem": null,
    "file": null,
-   "claim": "суммарно 30 утверждений",
+   "claim": "суммарно 27 утверждений)",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В трёх файлах 8 + 9 + 10 = 27; 30 — сумма чисел из шапок, шапки неверны. Вопросы 368 и 371."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В трёх файлах 8 + 9 + 10 = 27; 30 — сумма чисел из шапок, шапки неверны. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 226,

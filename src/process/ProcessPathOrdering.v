@@ -12,7 +12,7 @@
     Trace Tr(W) is gauge-invariant by trace cyclicity.
     Plaquette action: S_p = beta (1 - Tr(W_p)/n).
 
-    STATUS: 14 Qed, 0 Admitted
+    STATUS: 11 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

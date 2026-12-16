@@ -3,7 +3,7 @@
     Roles:    π-process upgrades all uses of π ≈ 22/7
     Rules:    Machin(2) gives 5 digits; replaces all pi_approx
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

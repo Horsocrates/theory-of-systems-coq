@@ -3,7 +3,7 @@
     Roles:    Entropy is a process {h_K}_K, not a single number h
     Rules:    Golden mean: h_K = ln(fib(K+1)/fib(K)), full shift: constant
     Status:   Stdlib
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 29 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

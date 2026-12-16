@@ -5,7 +5,7 @@
     Rules:    ind(D) = V - E + F for simplicial complex
     Status:   connected to H1_LatticeDirac + ChainComplex
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

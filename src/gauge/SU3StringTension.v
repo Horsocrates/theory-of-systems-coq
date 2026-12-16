@@ -3,7 +3,7 @@
     Roles:    String tension from Creutz ratio at strong coupling
     Rules:    σ = 1 - β/18, decreases with β (asymptotic freedom)
     Status:   Gauge
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

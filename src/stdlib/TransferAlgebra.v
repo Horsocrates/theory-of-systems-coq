@@ -3,7 +3,7 @@
     Roles:    Prove gap > 0 WITHOUT computing eigenvalues
     Rules:    Positivity + symmetry → gap. No Q-explosion.
     Status:   Stdlib
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 17 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

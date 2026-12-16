@@ -13,7 +13,7 @@
     In E/R/R: unification = all Roles equivalent (maximal symmetry).
     Running to IR: Roles differentiate → couplings split.
 
-    STATUS: 22 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

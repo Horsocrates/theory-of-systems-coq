@@ -3,7 +3,7 @@
     Roles:    C decreases along RG, coupling increases (AF)
     Rules:    UV (large K) has more C than IR (small K)
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

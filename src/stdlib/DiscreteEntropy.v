@@ -3,7 +3,7 @@
     Roles:    Entropy of Q-valued distributions on finite lattice
     Rules:    Entropy(delta)=0, Entropy(uniform)=max, entropy as process
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

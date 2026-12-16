@@ -2,7 +2,7 @@
     Elements: dft_matrix, parseval_general, convolution_general
     Roles:    DFT as orthogonal transform on Q^N with graph eigenvalues
     Rules:    Parseval = orthogonality, convolution = pointwise in freq domain
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     KEY INSIGHT:

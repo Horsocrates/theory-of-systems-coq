@@ -5,7 +5,7 @@
     Rules:    E has minimum at R_eq ≈ 1.7 Bohr; bound state below H + F threshold
     Status:   minimum | bound
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

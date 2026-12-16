@@ -3,7 +3,7 @@
     Roles:    Character expansion for SU(3) at strong coupling
     Rules:    t_{0,0} = 1, t_{1,0} = β/6, t_{1,1} = β²/72
     Status:   Gauge
-    STATUS: 16 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

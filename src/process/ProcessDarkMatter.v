@@ -7,7 +7,7 @@
     Rules:    nroles > 6 → hidden sector, no SM coupling, stable
     Status:   complete
 
-    STATUS: 35 Qed, 0 Admitted, 0 axioms
+    STATUS: 21 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

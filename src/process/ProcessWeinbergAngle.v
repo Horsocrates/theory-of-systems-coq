@@ -12,7 +12,7 @@
     Over Q: work with ratio r = g'^2/g^2 (rational parameter).
     sin^2(theta_W) = r/(1+r), cos^2(theta_W) = 1/(1+r).
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 14 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

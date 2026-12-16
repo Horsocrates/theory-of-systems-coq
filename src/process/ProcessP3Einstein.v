@@ -13,7 +13,7 @@
       C3. Change bounded by matter (back-reaction from Phase 15A)
     Together: the discrete analog of Einstein's field equations.
 
-    STATUS: 12 Qed, 0 Admitted
+    STATUS: 10 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

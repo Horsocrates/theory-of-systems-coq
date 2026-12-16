@@ -3,7 +3,7 @@
     Roles:    Irreducible representations of SU(3) labeled by (p,q) ∈ ℕ²
     Rules:    dim(p,q) = (p+1)(q+1)(p+q+2)/2, C₂ = (p²+q²+pq+3p+3q)/3
     Status:   Gauge
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

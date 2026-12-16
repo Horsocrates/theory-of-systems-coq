@@ -3,7 +3,7 @@
     Roles:    π is not a number but an equivalence class of processes
     Rules:    Convergence rate = invariant of formula, not of π
     Status:   Stdlib
-    STATUS: 5 Qed, 0 Admitted, 0 new axioms
+    STATUS: 4 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

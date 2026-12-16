@@ -2,7 +2,7 @@
     Elements: restoring_force, next_state, velocity, phase_state, energy
     Roles:    L1 (return to identity) + L5 (change takes time) → forced oscillation
     Rules:    L1 alone → no oscillation. L5 alone → no oscillation. Both → MUST oscillate.
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE CORE INSIGHT:

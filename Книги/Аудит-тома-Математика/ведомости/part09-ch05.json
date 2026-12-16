@@ -496,10 +496,10 @@
    "line": 170,
    "theorem": null,
    "file": null,
-   "claim": "`stdlib/HeatKernelLattice.v` (41 утверждение",
+   "claim": "`stdlib/HeatKernelLattice.v` (36 утверждений, 0 аксиом)",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В трёх названных файлах 11 + 12 + 13 = 36; 41 — сумма чисел из шапок. Вопросы 368 и 371."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В трёх названных файлах 11 + 12 + 13 = 36; 41 — сумма чисел из шапок. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 171,
@@ -1009,7 +1009,7 @@
    "theorem": "region_iter_mode_enstrophy",
    "file": "src/navier_stokes/GalerkinEnstrophyRegion.v",
    "assumptions": "Closed under the global context",
-   "claim": "$\\lvert N_k\\rvert\\le\\nu kA$ и $\\Delta t\\,\\nu K^2\\le1$, шаг схемы область сохраняет (`region_invariant_step`), и вклад каждой моды в энстрофию не превосходит $A^2$ на всей траектории (`region_iter_mode_enstrophy`). При дополнительном отборе триад $l+m=k$ гармоническая оценка свёртки $2H_{k-1}\\le k$ (`harmonic_linear_bound` в `PerModeBound.v`) даёт барьер Нагумо на"
+   "claim": "шаг схемы область сохраняет (`region_invariant_step`)"
   },
   {
    "line": 174,
@@ -1108,10 +1108,10 @@
    "line": 174,
    "theorem": "harmonic_linear_bound",
    "file": "src/navier_stokes/InvariantRegion.v",
-   "claim": "[^5]: `region_invariant_iter` (`GalerkinEnstrophyRegion.v`, для итерации `giter` на модах $k=1,\\dots,K$ с весами $k^2$, изоморфной сдвигу индекса в `gtraj`): область — покомпонентные оценки $\\lvert a_k\\rvert\\le A/k$, $A=\\nu/C_B$ (`in_region`, `InvariantRegion.",
+   "claim": "(`harmonic_linear_bound` в `InvariantRegion.v`)",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место С3. Формула верна (2H(n) ≤ n + 1, при n = k − 1 — как на странице), но лемма стоит в `InvariantRegion.v`, а не в `PerModeBound.v`. Вопрос 368."
+   "verdict": "ok",
+   "note": "Место С3. Формула верна (2H(n) ≤ n + 1, при n = k − 1 — как на странице), но лемма стоит в `InvariantRegion.v`, а не в `PerModeBound.v`. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 175,

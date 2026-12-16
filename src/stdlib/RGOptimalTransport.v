@@ -3,7 +3,7 @@
     Roles:    RG = coarse-graining = transport from fine to coarse
     Rules:    Cost > 0 (indivisibility), entropy decreases under RG
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

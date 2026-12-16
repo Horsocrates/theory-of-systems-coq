@@ -5,7 +5,7 @@
 (*  For composite system: Rules cannot be factored into independent parts.  *)
 (*  Non-factorization = entanglement.                                       *)
 (*                                                                          *)
-(*  STATUS: 25 Qed, 0 Admitted                                              *)
+(*  STATUS: 19 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic                                                         *)
 (* ========================================================================= *)
 

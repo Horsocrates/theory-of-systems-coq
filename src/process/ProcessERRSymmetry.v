@@ -7,7 +7,7 @@
     Rules:    same_role equivalence, relative rules, symmetry
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted
+    STATUS: 15 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

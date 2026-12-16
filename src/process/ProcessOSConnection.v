@@ -7,7 +7,7 @@
     Rules:    OS1-3 structural on finite lattice, OS4 = RP, OS5 = cluster
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

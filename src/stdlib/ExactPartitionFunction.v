@@ -3,7 +3,7 @@
     Roles:    Partition function, free energy, entropy -- all exact Q
     Rules:    Thermodynamic consistency: S = beta*E + ln(Z)
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

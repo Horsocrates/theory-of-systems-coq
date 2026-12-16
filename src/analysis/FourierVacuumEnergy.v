@@ -2,7 +2,7 @@
     Elements: vacuum_energy_4, vacuum_process, casimir_ratio
     Roles:    E_vac(N) = Σ_{k=1}^{N-1} ω_k/2 (zero-point energy of each mode)
     Rules:    finite at each N (P4), monotone, connects to ζ values
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE P4 APPROACH TO VACUUM ENERGY:

@@ -3,7 +3,7 @@
     Roles:    Exact Q observables vs MC/exact values
     Rules:    Sub-percent deviations at finite M
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

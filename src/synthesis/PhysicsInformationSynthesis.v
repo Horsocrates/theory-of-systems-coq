@@ -2,7 +2,7 @@
     Elements: decoherence, cosmological constant, arrow of time, entanglement, information
     Roles:    all five arise from L1-L5 vibration mode structure
     Rules:    one root (mode graph) → five phenomena
-    STATUS:   8 Qed, 0 Admitted, 0 new axioms
+    STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     GRAND SYNTHESIS: FIVE EXTENSIONS FROM ONE ROOT.

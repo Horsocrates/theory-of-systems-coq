@@ -3,7 +3,7 @@
     Roles:    Partition function and mass gap from character expansion
     Rules:    Z = 1 + 3β + 8β²/9, gap = 1 - β/6 > 0 for β < 6
     Status:   Gauge
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

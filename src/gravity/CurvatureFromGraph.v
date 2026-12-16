@@ -2,7 +2,7 @@
     Elements: vertex degree, average degree, scalar curvature
     Roles:    curvature = degree - average; mass = excess edges
     Rules:    regular graph flat, total curvature sums to zero
-    STATUS:   12 Qed, 0 Admitted, 0 axioms
+    STATUS:   15 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: April 2026
 *)
 

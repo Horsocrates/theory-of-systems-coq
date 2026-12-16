@@ -14,7 +14,7 @@
     At β=1, M=0: gap/t₀ = (289/384)/(7/8) = 289/336.
     M=0 overestimates; exact value −ln(I₁/I₀) ≈ 0.764.
 
-    STATUS: 43 Qed, 0 Admitted, 0 axioms
+    STATUS: 46 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

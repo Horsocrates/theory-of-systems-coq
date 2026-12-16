@@ -11,7 +11,7 @@
     Connection: LinearAlgebra.v --- matrix operations
     Connection: ProcessGeneral.v --- evolution as GenProcess (P4)
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 21 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -700,10 +700,10 @@
    "line": 315,
    "theorem": "walsh_flat_born",
    "file": "src/stdlib/WalshHadamardN.v",
-   "claim": "[^9]: `hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`). В `ProcessHa",
+   "claim": "на $k$-кубитном регистре (для всякого $k$ — `walsh_flat_born_all`; `walsh_flat_born` — счёт при $k=1,2,3$)",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место С1. Страница: вероятность 1/2^k на регистре из k кубитов, для всякого k. Теорема — три примера (k = 1, 2, 3). Общее утверждение доказуемо в одну строку из `idot_diag` и `wval_sq`; черновик `walsh_flat_born_all` собран, аксиом нет. Вопрос 368."
+   "verdict": "ok",
+   "note": "Место С1. Страница: вероятность 1/2^k на регистре из k кубитов, для всякого k. Теорема — три примера (k = 1, 2, 3). Общее утверждение доказуемо в одну строку из `idot_diag` и `wval_sq`; черновик `walsh_flat_born_all` собран, аксиом нет. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 316,
@@ -884,6 +884,15 @@
    "theorem": "walsh_normalized_complete",
    "file": "src/process/ProcessOrthogonalWalsh.v",
    "claim": "Нормировка: рациональное $s$ с $s^2=2^k$ существует тогда и только тогда, когда $k$ чётно (`walsh_rational_norm_iff_even`); при $N=4^j$ строки, делённые на $2^j$, ортонормированы (`walsh_4j_orthonormal`), и к ним применимы теоремы Главы 7.1 в исходной форме (`walsh_normalized_bessel`, `walsh_normalized_parseval`, `walsh_normalized_complete`)."
+  },
+  {
+   "line": 315,
+   "theorem": "walsh_flat_born_all",
+   "file": "src/stdlib/WalshHadamardN.v",
+   "claim": "(для всякого $k$ — `walsh_flat_born_all`;",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Доказано 16.12.2026 (368-а): born_w n i k == 1/2^n при всяких n, i, k."
   }
  ]
 }

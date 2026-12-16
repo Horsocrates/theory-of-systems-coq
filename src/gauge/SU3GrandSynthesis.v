@@ -3,7 +3,7 @@
     Roles:    First SU(3) lattice gauge theory in Rocq
     Rules:    Chain: A = exists → Distinction → [3,2,1] → SU(3) → gap > 0
     Status:   Gauge
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

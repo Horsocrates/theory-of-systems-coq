@@ -3,7 +3,7 @@
     Roles:    Verify Q arithmetic against known exact solutions
     Rules:    40+ numbers, one framework, all machine-checked
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

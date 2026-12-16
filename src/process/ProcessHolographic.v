@@ -7,7 +7,7 @@
     Rules:    S ≤ A/(4G), entropy ∝ area not volume
     Status:   complete
 
-    STATUS: 30 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

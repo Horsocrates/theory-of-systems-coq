@@ -698,10 +698,10 @@
    "line": 285,
    "theorem": null,
    "file": null,
-   "claim": "`foundation/EulerProcessRoleLimit.v` (9 утверждений",
+   "claim": "`foundation/EulerProcessRoleLimit.v` (10 утверждений)",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В файле 10. Вопрос 368."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В файле 10. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 286,

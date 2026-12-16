@@ -3,7 +3,7 @@
     Roles:    each component f(k) contributes f(k)² to the norm
     Rules:    inner product bilinear, norm monotone in dimension, Cauchy-Schwarz
     Status:   complete
-    STATUS: 35 Qed, 0 Admitted, 0 axioms
+    STATUS: 30 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -14,7 +14,7 @@
 (*  There are finite-dimensional Q^n spaces at each level n.                 *)
 (*  L² = the process {Q^n} with n increasing.                               *)
 (*                                                                            *)
-(*  STATUS: 35 Qed, 0 Admitted                                               *)
+(*  STATUS: 30 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

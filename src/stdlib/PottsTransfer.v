@@ -3,7 +3,7 @@
     Roles:    T_{σ,σ'} = exp(β·δ(σ,σ')), eigenvalues known analytically
     Rules:    Potts Q=3: first-order transition vs Ising second-order
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

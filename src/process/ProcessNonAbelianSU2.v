@@ -15,7 +15,7 @@
     The transfer_eigenvalue = eigenvalue of the character.
     The spectral_gap = gap of the Wilson loop trace spectrum.
 
-    STATUS: 15 Qed, 0 Admitted
+    STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

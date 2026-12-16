@@ -12,7 +12,7 @@
 
     Strategy: All computations concrete with vm_compute on Q.
 
-    STATUS: 15 Qed, 0 Admitted
+    STATUS: 16 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

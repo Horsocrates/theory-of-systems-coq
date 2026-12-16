@@ -1,7 +1,7 @@
 (* =========================================================================
    SOUNDNESS: WELL-TYPED ToS-LANG PROGRAMS ARE SAFE
    KEY THEOREM: typing_implies_safe
-   STATUS: 20 Qed, 0 Admitted
+   STATUS: 22 Qed, 0 Admitted
    Depends on: Core_ERR, Judgments, FormationRules, Conversion, Subtyping, Roles
    Author: Horsocrates | Date: March 2026
    ========================================================================= *)

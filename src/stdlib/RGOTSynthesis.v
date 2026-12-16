@@ -3,7 +3,7 @@
     Roles:    Heat = entropy gradient flow, RG = coarsening transport
     Rules:    Both irreversible from indivisibility of distinction
     Status:   Stdlib
-    STATUS: 5 Qed, 0 Admitted, 0 new axioms
+    STATUS: 4 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    W1 between successive refinements = cost of adding distinctions
     Rules:    Constant refinement cost = 1/2 for uniform distributions
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

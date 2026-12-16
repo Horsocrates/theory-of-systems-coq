@@ -3,7 +3,7 @@
     Roles:    effective charge, frozen-core approximation
     Rules:    Z_eff from Slater rules, outer electron energy
     Status:   Dir 1, File 3 of Atomic Physics
-    STATUS: 8 Qed, 0 Admitted, 0 axioms
+    STATUS: 7 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

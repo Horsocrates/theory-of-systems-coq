@@ -7,7 +7,7 @@
     Rules:    n_cp = (N-1)(N-2)/2, extra generation → more CP
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

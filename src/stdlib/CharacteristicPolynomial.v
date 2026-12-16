@@ -3,7 +3,7 @@
     Roles:    Newton's method on char poly = eigenvalue process
     Rules:    x_{n+1} = x_n - p(x_n)/p'(x_n), exact Q at each step
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

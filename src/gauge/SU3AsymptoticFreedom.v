@@ -3,7 +3,7 @@
     Roles:    β₀ = (11·N_c - 2·N_f)/(12π), positive for N_f ≤ 16
     Rules:    AF holds for 6 flavors, fails at 17
     Status:   Gauge
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

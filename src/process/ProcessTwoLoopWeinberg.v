@@ -7,7 +7,7 @@
     Rules:    Tree-level 3/13, alpha=1/137, 4pi~88/7, corrections over Q
     Status:   complete
 
-    STATUS: 15 Qed, 0 Admitted
+    STATUS: 14 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

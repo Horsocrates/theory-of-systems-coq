@@ -7,7 +7,7 @@
     Rules:    counting rules (factorial, binomial, pigeonhole)
     Status:   counted | overcounted
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

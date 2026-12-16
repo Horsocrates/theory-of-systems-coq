@@ -3,7 +3,7 @@
     Roles:    Unified matrix framework for arbitrary-size transfer matrices
     Rules:    All exact Q arithmetic, verified against 2×2 golden mean
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -2,7 +2,7 @@
     Elements: cycle_laplacian_4, laplacian_action_4, laplacian eigenvalues
     Roles:    L = D - A on C_4; DFT modes φ_k satisfy Lφ_k = μ_k·φ_k
     Rules:    μ_k = 2 - λ_k where λ_k = adjacency eigenvalue
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE KEY THEOREM:

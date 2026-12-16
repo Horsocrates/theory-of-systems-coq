@@ -3,7 +3,7 @@
     Roles:    Same trace process (spectrum), different Green's functions (shape)
     Rules:    Trace determines eigenvalues, full G determines matrix
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

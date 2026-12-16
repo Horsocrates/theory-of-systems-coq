@@ -3,7 +3,7 @@
     Roles:    h_μ ≤ h_top for all μ, equality at Parry measure
     Rules:    Padé approximation for ln, verified inequality over Q
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

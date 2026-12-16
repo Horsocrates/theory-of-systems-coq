@@ -3,7 +3,7 @@
     Roles:    each instance follows process + Cauchy + bounded = existence
     Rules:    under P4, all are the same construction
     Status:   complete
-    STATUS: 8 Qed, 0 Admitted, 0 axioms
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -16,7 +16,7 @@
 (*    Convergence = Cauchy property of integral processes                     *)
 (*    Fatou/DCT   = bounds on process sequences                              *)
 (*                                                                            *)
-(*  STATUS: 8 Qed, 0 Admitted                                               *)
+(*  STATUS: 9 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

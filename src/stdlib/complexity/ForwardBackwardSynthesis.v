@@ -7,7 +7,7 @@
     Rules:    forward = exponential, backward = linear, IVT = bridge
     Status:   synthesis_complete
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

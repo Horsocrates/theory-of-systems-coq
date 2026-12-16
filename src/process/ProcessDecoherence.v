@@ -7,7 +7,7 @@
     Rules:    more environment → faster decoherence, coherence → 0
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

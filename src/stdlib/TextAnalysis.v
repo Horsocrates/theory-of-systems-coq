@@ -7,7 +7,7 @@
     Rules:    bag-of-words model (constitution), frequency counting
     Status:   relevant | irrelevant | ambiguous
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

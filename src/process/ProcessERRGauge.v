@@ -13,7 +13,7 @@
     Local Role shift at each site = gauge transformation.
     Loop sums telescope → gauge invariant.
 
-    STATUS: 20 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    Interference causes asymmetry; L-component cancellation at pos -1
     Rules:    Classical P(+1)=P(-1)=3/8; quantum breaks this symmetry via interference
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

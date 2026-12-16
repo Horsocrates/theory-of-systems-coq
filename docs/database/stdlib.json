@@ -30627,7 +30627,7 @@
     "title": "n-qubit Sylvester-Walsh-Hadamard over Q: the constructive 'Element side' scales (diag general, orthogonality sampled)",
     "topic": "Builds the 2^n x 2^n real Hadamard entry wval n i j = (-1)^popcount(i AND j) by the Sylvester recurrence, proves every entry is +-1 and each row's squared self-inner-product is 2^n for EVERY n (idot_diag, general), then SAMPLES off-diagonal orthogonality at n<=3 and exhibits the flat rational Born probability 1/2^n for a few (n,i,k).",
     "role": "Middle of the Walsh-QM vein (after the single-qubit WalshQuantum #1769, before WalshOrthogonality #1768 which upgrades the sampled orthogonality to a general theorem). Self-contained over Stdlib QArith/ZArith; WalshOrthogonality.v imports wval/idot/idotaux from here. Carries the ToS reading: the Element/constructive side of the finitization boundary scales with n.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith ZArith Lia Lqa"],
     "err": {
       "elements": "+-1-рациональные входы 2^n x 2^n Адамара (wval); плоская борновская вероятность 1/2^n (L1+P4).",
@@ -30649,6 +30649,7 @@
       {"name": "walsh_orthogonal_3", "kind": "Theorem", "role": "n=3: диагональ 8, четыре внедиагональных = 0"},
       {"name": "born_w", "kind": "Definition", "role": "борновская вероятность исхода i из Уолш-состояния k: wval^2 / idot k k"},
       {"name": "walsh_flat_born", "kind": "Theorem", "role": "плоский Борн: born_w 1 0 0=1/2, 2 1 3=1/4, 3 2 5=1/8 (=1/2^n на образцах)"},
+      {"name": "walsh_flat_born_all", "kind": "Theorem", "role": "плоский Борн для всякого n: born_w n i k = 1/2^n при любых i, k"},
       {"name": "walsh_hadamard_n_synthesis", "kind": "Theorem", "role": "★ свод: ±1 (общо) /\\ диагональ 2^n (общо) /\\ две внедиагонали=0 (n=2) /\\ Борн 1/4"}
     ],
     "key_lemmas": [
@@ -30663,7 +30664,7 @@
       "claim": "n-кубитный Уолш-Адамар над Q как 'масштабирующаяся Element-сторона' границы финитизации: ±1-входы и квадрат нормы строки 2^n доказаны ОБЩО для всякого n (idot_diag), без аксиом.",
       "caveat": "Содержание классично (матрица Уолша-Адамара, её ортогональность, MUB вычислительный/Уолш). Общим здесь является ТОЛЬКО диагональ (idot_diag) и ±1; внедиагональная ортогональность лишь ВЫБОРОЧНА (n<=3, общая версия — в WalshOrthogonality.v), плоский Борн 1/2^n проверен на 3 образцах. Уникальна рамка Element/role-limit + точная Q-конструкция, не математика."
     },
-    "notes": "Pairs with WalshOrthogonality.v (#1768), which imports wval/idot and upgrades the n<=3 orthogonality samples to a general theorem for all n.",
+    "notes": "Pairs with WalshOrthogonality.v (#1768), which imports wval/idot and upgrades the n<=3 orthogonality samples to a general theorem for all n. 16.12.2026 (368-а): добавлена walsh_flat_born_all — born_w n i k = 1/2^n для всякого n; примеры n = 1, 2, 3 остались как счёт. Qed 10 → 11.",
     "tags": ["walsh", "hadamard", "n-qubit", "rational-Q", "born", "MUB", "finitization-boundary", "new-framing", "scaling"]
   },
   {

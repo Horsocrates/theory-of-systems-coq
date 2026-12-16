@@ -3,7 +3,7 @@
     Roles:    Transfer matrix T → eigenvalues → partition function → all physics
     Rules:    All over Q, verified against Onsager's exact solution
     Status:   Stdlib
-    STATUS: 18 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

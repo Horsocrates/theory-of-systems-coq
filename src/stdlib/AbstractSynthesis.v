@@ -3,7 +3,7 @@
     Roles:    Path A (concrete) + Path B (abstract) = complete picture
     Rules:    Any-size gap theorem + concrete eigenvalues together
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

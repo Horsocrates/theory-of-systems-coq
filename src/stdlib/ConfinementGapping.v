@@ -3,7 +3,7 @@
     Roles:    Pre-computed gap ratios show transition from Coulomb to confined
     Rules:    All Q arithmetic, no Admitted
     Status:   Stdlib
-    STATUS: 18 Qed, 0 Admitted, 0 new axioms
+    STATUS: 17 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

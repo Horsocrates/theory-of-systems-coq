@@ -278,10 +278,10 @@
    "line": 313,
    "theorem": null,
    "file": null,
-   "claim": "`stdlib/LyapunovProcess.v` (15 утверждений",
+   "claim": "`stdlib/LyapunovProcess.v` (13 утверждений, 0 аксиом",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В файле 13; 15 стоит в его шапке. Вопросы 368 и 371."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В файле 13; 15 стоит в его шапке. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 314,
@@ -901,7 +901,7 @@
    "line": 321,
    "theorem": "cauchy_cylinder_ode_synthesis",
    "file": "src/process/ProcessCauchyCylinderODE.v",
-   "claim": "b$) для неавтономных локально липшицевых $f(t,y)$ дано в `ProcessCauchyCylinderODE.v` (48 доказанных утверждений и 2 определения цилиндров, 0 аксиом, сводная теорема `cauchy_cylinder_ode_synthesis`): количественная аддитивность сумм Римана со скоростью $2KT^2/(N{+}1)$ (`lipschitz_riemann_additivity_rate`) и равномерный по всем $(n,N)$ временной",
+   "claim": "`ProcessCauchyCylinderODE.v` (49 доказанных утверждений и 2 определения цилиндров",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Сверка Carbon (package3-tier-P1.6, 2026-12-02): Модуль P1.6 ProcessCauchyCylinderODE.v (48 Qed + 2 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
@@ -910,10 +910,10 @@
    "line": 321,
    "theorem": null,
    "file": null,
-   "claim": "(48 доказанных утверждений и 2 определения цилиндров",
+   "claim": "`ProcessCauchyCylinderODE.v` (49 доказанных утверждений и 2 определения цилиндров",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В файле 49. Вопрос 368."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В файле 49. Исправлено 16.12.2026 (368-а)."
   }
  ]
 }

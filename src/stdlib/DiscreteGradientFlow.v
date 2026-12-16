@@ -3,7 +3,7 @@
     Roles:    Discrete diffusion = OT = entropy maximization
     Rules:    Heat increases entropy, reaches equilibrium in one step
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

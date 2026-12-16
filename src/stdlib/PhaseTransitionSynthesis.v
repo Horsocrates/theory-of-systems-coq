@@ -3,7 +3,7 @@
     Roles:    Same G_{ij}(K) formalism → different transition types
     Rules:    Ising (2nd order) vs Potts (1st order) vs Clock
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 7 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

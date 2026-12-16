@@ -2,7 +2,7 @@
     Elements: truncated_recon, spectral_error, compression_ratio
     Roles:    keep M of N DFT modes → approximate signal with bounded error
     Rules:    error = Parseval remainder (discarded energy)
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   8 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     SPECTRAL COMPRESSION:

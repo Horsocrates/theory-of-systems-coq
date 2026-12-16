@@ -7,7 +7,7 @@
     Rules:    interference ≠ 0 distinguishes superposition from mixture
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

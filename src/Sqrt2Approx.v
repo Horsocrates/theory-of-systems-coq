@@ -12,7 +12,7 @@
       Rules    : рекуррентность Пелля + инвариант pₖ²−2qₖ²=±1 (один ring-шаг) ⟹ точная ошибка 1/qₖ², qₖ↑.
       ДИАГНОСТИКА (P4): xₖ Element-сторона (рациональны, |xₖ²−2|>0 всегда — √2∉ℚ); √2 само = role-limit. Уровень: `инструмент`.
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates (experiment) | Date: June 2026
 *)
 

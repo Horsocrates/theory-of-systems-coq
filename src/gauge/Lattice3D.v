@@ -3,7 +3,7 @@
     Roles:    3D lattice geometry for gauge theory
     Rules:    N³ sites, 3N³ links, 3N³ plaquettes (xy, xz, yz)
     Status:   Gauge
-    STATUS: 16 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

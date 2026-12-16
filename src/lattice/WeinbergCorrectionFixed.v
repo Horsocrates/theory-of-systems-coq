@@ -2,7 +2,7 @@
     Elements: b_gauge, b_metric, δ_raw, δ_normalized
     Roles:    SU(2) is AF (β<0), U(1)/metric is not AF (β>0)
     Rules:    Both effects INCREASE sin²θ → contributions ADD, not subtract
-    STATUS:   18 Qed, 0 Admitted, 0 new axioms
+    STATUS:   15 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     ★★★★★ SIGN FIX via E/R/R analysis

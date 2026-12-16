@@ -2,7 +2,7 @@
     Elements: λ₃, λ₄, VEV, m_H², m_W², m_Z²
     Roles:    Cayley couplings → potential → breaking → masses
     Rules:    V(φ) minimized at φ ≠ 0 when m² < 0
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     SYMMETRY BREAKING ON GRAPH:

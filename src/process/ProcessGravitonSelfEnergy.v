@@ -7,7 +7,7 @@
     Rules:    ∂²S/∂ℓ² = 2·deficit·area_coeff → finite Q, no UV divergence
     Status:   complete
 
-    STATUS: 40 Qed, 0 Admitted, 0 axioms
+    STATUS: 25 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

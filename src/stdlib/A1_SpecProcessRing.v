@@ -3,7 +3,7 @@
     Roles:    Maximal ideals of ProcessRing = evaluation at K (Spec ~ N)
     Rules:    eval_ideal K = {f | f(K) == 0} is a proper ideal for each K
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -12,7 +12,7 @@
     IVT (bisection) extracts 1 bit per query → log(N) total.
     A plateau returns 0 bits → N queries needed.
 
-    STATUS: 18 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

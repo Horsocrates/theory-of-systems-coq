@@ -43,7 +43,7 @@
     рациональная функция, R_∞ СОКРАЩАЕТСЯ ⟹ сравнимое с данными предсказание живёт на стороне Element.
     Тема кластера: абсолют=role-limit, отношение=Element; изотопический сдвиг — «рациональная тень».
 
-    STATUS: 9 Qed, 0 Admitted, 0 axioms
+    STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 

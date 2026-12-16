@@ -6,7 +6,7 @@
 (*  superpositions. Attempting both gives contradiction.                    *)
 (*  Therefore: no perfect cloning.                                          *)
 (*                                                                          *)
-(*  STATUS: 20 Qed, 0 Admitted                                              *)
+(*  STATUS: 12 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic                                                         *)
 (* ========================================================================= *)
 

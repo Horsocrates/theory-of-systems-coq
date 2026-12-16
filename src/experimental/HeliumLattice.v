@@ -3,7 +3,7 @@
     Roles:    nuclear attraction (Z=2), electron-electron repulsion
     Rules:    ground state energy estimate, ionization energy
     Status:   Dir 1, File 2 of Atomic Physics — FIRST verified He in Coq
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

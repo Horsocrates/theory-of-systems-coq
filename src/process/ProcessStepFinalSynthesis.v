@@ -7,7 +7,7 @@
     Rules:    Import and combine verified results
     Status:   complete
 
-    STATUS: 10 Qed, 0 Admitted
+    STATUS: 9 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

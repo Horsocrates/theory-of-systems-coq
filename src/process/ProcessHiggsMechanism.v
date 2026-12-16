@@ -11,7 +11,7 @@
     h = 0: unbroken, h ≠ 0: broken, h = h₀: equilibrium (VEV).
     L4 (Sufficient Reason) selects the broken vacuum (lower energy).
 
-    STATUS: 16 Qed, 0 Admitted
+    STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

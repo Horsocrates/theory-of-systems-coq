@@ -15,7 +15,7 @@
     - W9: axiom audit → only classic needed (Phase 36)
     - W10: circularity → honest classification (Phase 36)
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

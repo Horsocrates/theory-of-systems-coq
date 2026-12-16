@@ -3,7 +3,7 @@
     Roles:    Abstract proof: positive + unequal → gap > 0
     Rules:    Works for ANY size matrix. No Q-explosion.
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

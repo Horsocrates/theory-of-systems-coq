@@ -3,7 +3,7 @@
     Roles:    Mean-field matrix (all 1 except diagonal 0) as non-local extreme
     Rules:    All Q arithmetic, no Admitted. Nat functions before Q_scope.
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -37,7 +37,7 @@
     ДИАГНОСТИКА (P4): тройки Маркова = Element-дерево (из корня прыжками Виета, как пифагорово/Stern-Brocot);
     константы Лагранжа = role-limits (√5=φ наихудше приближаемое, 2√2=Цирельсон). Кросс-связи √5↔φ, 2√2↔Bell.
 
-    STATUS: 7 Qed, 0 Admitted, 0 axioms
+    STATUS: 6 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 

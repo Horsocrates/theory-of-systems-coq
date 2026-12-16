@@ -796,7 +796,7 @@
    "theorem": "sho_energy_step",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "`stdlib/OscillatorRational.v`, `stdlib/ComplexOscillator.v`, 49 утверждений, 0 аксиом). Общий закон для явного Эйлера: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше"
+   "claim": "`stdlib/ComplexOscillator.v`, 66 утверждений, 0 аксиом)"
   },
   {
    "line": 213,
@@ -816,7 +816,7 @@
    "theorem": "sho_energy_step",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "`stdlib/OscillatorRational.v`, `stdlib/ComplexOscillator.v`, 49 утверждений, 0 аксиом). Общий закон для явного Эйлера: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше"
+   "claim": "`stdlib/ComplexOscillator.v`, 66 утверждений, 0 аксиом)"
   },
   {
    "line": 213,
@@ -826,7 +826,7 @@
    "theorem": "sho_energy_closed",
    "file": "src/process/ProcessODELinearLaws.v",
    "assumptions": "Closed under the global context",
-   "claim": "49 утверждений, 0 аксиом). Общий закон для явного Эйлера: каждый шаг умножает энергию на $1+h^2$ при любых $h$ и начале (`sho_energy_step`), $E_n = (1+h^2)^n E_0$ (`sho_energy_closed`), рост строгий при $h \\ne 0$ и ненулевом начале (`sho_energy_strict`). К моменту $t$ за $n \\ge 2t^2$ шагов дрейф не больше $2t^2/n$ от $E_0$ (`sho_energy_at_time_drift`)"
+   "claim": "`stdlib/ComplexOscillator.v`, 66 утверждений, 0 аксиом)"
   },
   {
    "line": 213,
@@ -944,10 +944,10 @@
    "line": 213,
    "theorem": null,
    "file": null,
-   "claim": "`stdlib/ComplexOscillator.v`, 49 утверждений",
+   "claim": "`stdlib/ComplexOscillator.v`, 66 утверждений, 0 аксиом)",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В трёх названных файлах 35 + 16 + 15 = 66. Вопрос 368."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В трёх названных файлах 35 + 16 + 15 = 66. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 214,

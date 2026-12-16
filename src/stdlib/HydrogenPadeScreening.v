@@ -3,7 +3,7 @@
     Roles:    Model electron screening in multi-electron atoms using Padé approximant
     Rules:    Z_eff(Z, r_s, M, i) = 1 + (Z-1)*pade22(i/(r_s*M)); H tridiagonal
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

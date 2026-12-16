@@ -2,7 +2,7 @@
     Elements: damped_next, energy_radiated, damping_from_coupling
     Roles:    coupling to environment → energy leaks → amplitude decays
     Rules:    damping = wave emission. Silence = fully distributed tension.
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     DAMPING = VIBRATION BECOMING WAVE:

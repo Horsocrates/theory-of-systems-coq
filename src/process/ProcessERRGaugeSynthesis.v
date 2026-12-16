@@ -14,7 +14,7 @@
 
     Gauge theory is not postulated — it follows from E/R/R.
 
-    STATUS: 14 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

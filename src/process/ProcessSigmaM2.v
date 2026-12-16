@@ -7,7 +7,7 @@
     Rules:    M=2 Bessel gives ratio = 217/486, sigma ~ 0.807
     Status:   complete
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -1,5 +1,5 @@
 (** * ProcessQMSynthesis.v — Three branches, one root: thermal + Casimir + QM
-    STATUS:   8 Qed, 0 Admitted, 0 new axioms
+    STATUS:   4 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     Vibration = L1-L5 tension (113 Qed in acoustics/).

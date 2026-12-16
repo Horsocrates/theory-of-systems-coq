@@ -3,7 +3,7 @@
     Roles:    8×8 → 2×2 block via symmetry; exact Q eigenvalues
     Rules:    exp(nβ) via Taylor; discriminant via trace²-4det
     Status:   Stdlib
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -7,7 +7,7 @@
     Rules:    at beta=1: |sigma_phys - exact| < |sigma_sc - exact|
     Status:   complete
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

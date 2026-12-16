@@ -9,7 +9,7 @@
 (*  The ONLY additive measure on Q[i] respecting normalization = |psi|^2.   *)
 (*  This IS the Born rule. Derived, not postulated.                         *)
 (*                                                                          *)
-(*  STATUS: 25 Qed, 0 Admitted                                              *)
+(*  STATUS: 21 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic                                                         *)
 (* ========================================================================= *)
 

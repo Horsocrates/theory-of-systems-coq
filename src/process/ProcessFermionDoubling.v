@@ -13,7 +13,7 @@
     Doublers get mass proportional to r (heavy, decouple).
     Physical mode gets correction O(p^2) (small, stays light).
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -763,7 +763,7 @@
    "theorem": "exp1_is_Cauchy",
    "file": "src/process/ProcessExpLadder.v",
    "assumptions": "Closed under the global context",
-   "claim": "в момент $t = 1$. В самом `ProcessEulerRefinement.v` стояли посылки автономности и глобальной ограниченности на всём ℚ ($\\lvert g\\rvert \\le M$, так что $y'=y$ требовало отдельной теоремы `exp1_is_Cauchy`, а выполнимость посылок показывалась на срезке `clamp1_dyadic_is_Cauchy`). В `ProcessCauchyCylinderODE.v` (48 утверждений и 2 определения цилиндров, 0 аксиом) оба"
+   "claim": "глобальной ограниченности"
   },
   {
    "line": 322,
@@ -773,7 +773,7 @@
    "theorem": "clamp1_dyadic_is_Cauchy",
    "file": "src/process/ProcessEulerRefinement.v",
    "assumptions": "Closed under the global context",
-   "claim": "автономности и глобальной ограниченности на всём ℚ ($\\lvert g\\rvert \\le M$, так что $y'=y$ требовало отдельной теоремы `exp1_is_Cauchy`, а выполнимость посылок показывалась на срезке `clamp1_dyadic_is_Cauchy`). В `ProcessCauchyCylinderODE.v` (48 утверждений и 2 определения цилиндров, 0 аксиом) оба ограничения сняты переходом к локальному цилиндру Коши `CauchyCylinder`"
+   "claim": "глобальной ограниченности"
   },
   {
    "line": 322,
@@ -834,10 +834,10 @@
    "line": 322,
    "theorem": null,
    "file": null,
-   "claim": "(48 утверждений и 2 определения цилиндров",
+   "claim": "`ProcessCauchyCylinderODE.v` (49 утверждений и 2 определения цилиндров",
    "page_price": "",
-   "verdict": "wrong-number",
-   "note": "16.12.2026. Место С6. В файле 49. Вопрос 368."
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В файле 49. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 323,

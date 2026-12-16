@@ -2,7 +2,7 @@
     Elements: DFT = diagonalization of transfer matrix
     Roles:    Spectral decomposition = Fourier = eigenvalue expansion
     Rules:    DFT is exact over Q (for DFT₂) or Q[i] (for DFT₄+)
-    STATUS:   10 Qed, 0 Admitted, 0 axioms
+    STATUS:   9 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: March 2026
 
     KEY INSIGHT: DFT diagonalizes circulant transfer matrices.

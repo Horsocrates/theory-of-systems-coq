@@ -3,7 +3,7 @@
     Roles:    {tr(M^K)}_K determines characteristic polynomial (Newton's identities)
     Rules:    For 2×2: tr(M) and tr(M²) determine det(M) → full spectrum
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

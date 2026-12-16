@@ -5,7 +5,7 @@
     Rules:    variational energy = 2h + J (constitution)
     Status:   synthesis | verified
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

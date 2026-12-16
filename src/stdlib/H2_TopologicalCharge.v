@@ -5,7 +5,7 @@
     Rules:    Q_top integer for closed surfaces, Q_top = sum(local charges)
     Status:   connected to H2_ChernClass + ProcessThetaExplicit
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

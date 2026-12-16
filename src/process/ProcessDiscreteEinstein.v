@@ -17,7 +17,7 @@
 
     This upgrades Phase 19's BOUNDS to EQUATIONS.
 
-    STATUS: 16 Qed, 0 Admitted
+    STATUS: 15 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

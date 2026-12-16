@@ -12,7 +12,7 @@
     P4 (Process)   → process of geometries → dynamics
     P1 (Wholeness)  → constraints on evolution → field equation analog
 
-    STATUS: 12 Qed, 0 Admitted
+    STATUS: 10 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 
