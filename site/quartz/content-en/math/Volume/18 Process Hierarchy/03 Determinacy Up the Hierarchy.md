@@ -2,8 +2,8 @@
 title: "Chapter 3. Determinacy Up the Hierarchy"
 lang: en
 translationOf: "math/Том Математика/18 Процессная иерархия/03 Детерминированность вверх по иерархии.md"
-sourceBlob: c243c7d305aee4548cc5b37b646b89566ffbf287
-translated: 2026-10-20
+sourceBlob: e469904772b541cf17e5da7ad352de86b0f13168
+translated: 2026-12-16
 status: draft
 ---
 
@@ -19,13 +19,13 @@ The thesis of the chapter is a P4 rollback: the wall turns out to be an *ascent*
 
 ## What the Chapter Establishes and What It Does Not
 
-*Proved exactly and without axioms*: on a finite game tree the winner is *computable* by backward induction; the step from the finite to the infinite—the question “will player I ever win”—is exactly LPO; and under the Law of Excluded Middle it collapses[^1].
+*Proved exactly and without axioms*: on a finite game tree the winner is *computable* by backward induction; an open game without a last move, with two moves at every step, is determined—one of the players has a winning *strategy*—exactly at the price of LPO; and under the Law of Excluded Middle this rung collapses[^1].
 
-*Not proved here (the horizon)*: the *full* strategic determinacy of Gale–Stewart open games (where one also needs a strategy of *evasion* for the second player), and still less Martin’s full Borel determinacy. They remain a *horizon-ascent*—honestly localized by rung, but not fully built. That the decidable “clopen/open” dichotomy of the outcome is equivalent to LPO is a known fact of constructive reverse mathematics; our contribution is to *place* this step on the ordinal-process ascent and to connect it by a bridge with backward induction.
+*Not proved here (the horizon)*: open games with an *infinite choice* at every step, and still less Martin’s full Borel determinacy. They remain a *horizon-ascent*—honestly localized, but not fully built. The theorem on open games itself belongs to Gale and Stewart (1953); the equivalence of open determinacy and LPO with finitely many moves at a step is known in constructive reverse mathematics (Sato, 2021). Our contribution is to *place* this step on the ascent, to build both strategies by machine, and to name the price of each.
 
 ## The Lowest Rung: Backward Induction without an Oracle
 
-Let us begin with a finite game—a finite tree of positions in which at every leaf it is known whether the one to move wins. The outcome for “the one to move” is computed by *backward induction*: a position is won if there is a move after which the opponent loses. This is a *total computable function* on a finite tree—the answer always exists and is obtained by finite computation[^2].
+Let us begin with a finite game—a finite tree of positions in which at every leaf it is known whether the one to move wins. The outcome for “the one to move” is computed by *backward induction*: a position is won if there is a move after which the opponent loses. This is a *total computable function* on a finite tree: the answer always exists, is obtained by finite computation, and is correct—the win belongs exactly to the side that the computation named[^2].
 
 *On a finite tree determinacy is rung 0: pure backward induction, without any completed tower and without an oracle.*
 
@@ -33,25 +33,32 @@ No hierarchy of power sets arises here: a finite game is the Element side of the
 
 ## The Step to the Infinite Is LPO Again
 
-Now let us raise the game to an infinite horizon. We present an open game as a *process of finite truncations*: at horizon $K$ the game is cut down to a finite tree, and its winner is decided by backward induction (rung 0, without an oracle). We obtain an *outcome thread*: at each stage, “does player I win the game truncated at $K$.”
+Now let us raise the game to an infinite horizon. Two players move in turn, with two moves at every step; player I strives for a position marked by a decidable condition, player II keeps the game outside it. Such a game is *open*: if player I wins, this happens at a finite stage. The game has no last move.
 
-Let us ask about the whole game: *will player I ever win*—that is, does the outcome thread fire at some stage, or does it never fire? But this is *exactly* the question of storey 1 from Chapter 2—“fires or never”—and it is LPO.
+We present it as a *process of finite truncations*. At horizon $K$ the game is cut down to a finite tree, and one of the players has a computed strategy for the first $K$ moves (rung 0, without an oracle)[^7]. We obtain an *outcome thread*: at each stage, “does player I force a win within $K$ moves.”
 
-And the equality here is complete: the outcome dichotomy *for all* such games is equivalent to LPO—for every Boolean thread is the outcome thread of a suitable game (a game consisting of leaves alone)[^3].
+Let us ask about the whole game: *will player I ever force a win*—that is, does the outcome thread fire at some stage, or does it never fire? But this is *exactly* the question of storey 1 from Chapter 2—“fires or never”—and it is LPO.
+
+The answer gives not only the name of the winner but also a *strategy*:
+
+- if player I forces a win within $K$ moves, the strategy of player I is computed by backward induction, and the number of moves is known in advance;
+- if player I forces no win within any number of moves, player II keeps to positions that are never forced. At every step player II asks: “is this position never forced?”—and this is the rung WLPO[^8].
+
+And the equality here is complete: the determinacy of *all* such games is equivalent to LPO[^3]. LPO follows from determinacy without any premise; the converse direction needs in addition a rule that records the “yes—no” answers in one sequence—for a strategy is a function.
 
 Here is the exact localization for the sake of which the chapter was written:
 
-*The finite rungs of determinacy are free (backward induction, without an oracle); all the “infinity” gathers in **one** step—stitching the truncations into an infinite game—and this step is exactly the LPO rung.*
+*The finite horizons are free (backward induction, without an oracle); all the “infinity” gathers in **one** step—from “within $K$ moves” to “sometime or never”—and this step is exactly the LPO rung.*
 
 Nonconstructivity, then, enters the ascent not as a solid wall but *at one point*, and the point is named—the LPO rung. Let us stress: we do *not postulate* it—the theorem is an equivalence (the step and LPO are one and the same), and we only name the rung where the Law of Excluded Middle would be needed. And, like every rung (Chapter 2), it collapses classically: the Law of Excluded Middle decides the outcome dichotomy for every game[^4]—the depth of this step is visible only under P4.
 
 ## An Ascent, Not a Wall
 
-Let us assemble the picture. The rungs of determinacy are indexed by an ordinal-process: their height is the same $\omega=\mathrm{OLim}$ as that of the tower of Chapter 1[^5], and the ascent is *generative*—there is no maximal rung. The chapter’s summary theorem gathers this into one statement: the finite rung is decidable without an oracle, the open rung is LPO and collapses classically, and the index is an ordinal-process[^6].
+Let us assemble the picture. The ascent of determinacy goes along two paths. With an *infinite* choice at a step, the length of the game grows: every game of $d$ number-moves has a winner exactly at the price of the rung of depth $d$ (Chapter 2); there is a rung for every length, and there is no last one[^5]. With a *finite* choice, every finite length is free, and the price appears when there is no last move: with two moves at a step it is LPO[^6].
 
-What lies above the open rung—the full strategic determinacy of open games and Martin’s Borel tower with its proof-theoretic strength—remains a *horizon*. But this horizon is *not a wall*: it is a *graded ascent* on which we know exactly how far we have climbed (rung 0 is free, rung 1 is LPO), and above lies an open path, not a locked door.
+What lies above—open games with an infinite choice and Martin’s Borel tower with its proof-theoretic strength—remains a *horizon*. But this horizon is *not a wall*: it is a *graded ascent* on which we know exactly how far we have climbed, and above lies an open path, not a locked door.
 
-*The “wall” of determinacy has turned out to be an ascent: the reachable bottom is reached as a process, nonconstructivity is localized in one rung, and the height is honestly declared a horizon.*
+*The “wall” of determinacy has turned out to be an ascent: the reachable bottom is reached as a process, the price of each step is named, and the height is honestly declared a horizon.*
 
 ## E/R/R Analysis: The Ascent of Determinacy as a System
 
@@ -67,16 +74,18 @@ Let us analyze the ascent by E/R/R in the generating order Rules $\to$ Roles $\t
 
 **What the analysis yields.** It shows that “is completed infinity needed for determinacy?” is formulated too coarsely: on the finite rung it is not (backward induction), on the open rung exactly one dose is needed, LPO, and above that lies an honest horizon. The completed tower was packaging, not necessity; what turned out to be necessary is one precisely named rung.
 
-The chapter has given the rollback of one “wall.” In the next chapter the same device is applied to the second—to the minimal bad sequence of Kruskal’s theorem: there too “choice along a completed tower” will turn into a *process over the decidable*, axiom-free.
+The chapter has given the rollback of one “wall.” In the next chapter the same device is applied to the second—to the minimal bad sequence of Kruskal’s theorem: there too “choice along a completed tower” will turn into a *rule*, and the price will gather in the question that this rule poses.
 
 ---
 
-[^1]: The file `DeterminacyAscent`; machine-checked, 0 axioms (LPO/L3 are hypothesis-propositions). It relies on the finite determinacy of `FiniteGameDeterminacy` and on the ladder of omniscience `RoleLimitLadder` from Chapter 2.
-[^2]: `finite_depth_decidable`: on a finite tree, being a win is *decidable* (a Rocq decision $\{ \cdot \}+\{ \cdot \}$), not merely “classically determined.” Backward induction `mover_wins` is total. 0 axioms.
-[^3]: `eventual_decided_is_LPO`: the dichotomy “player I wins at some stage $\vee$ wins at none,” taken over all game-processes, is *equivalent* to LPO. Machine-checked, 0 axioms.
+[^1]: The files `DeterminacyAscent` and `OpenGameStrategies`; machine-checked, 0 axioms (LPO/L3 are hypothesis-propositions). They rely on the finite determinacy of `FiniteGameDeterminacy` and on the ladder of omniscience `RoleLimitLadder` from Chapter 2.
+[^2]: `finite_game_strategically_determined`: on a finite tree the win belongs to exactly one side, and backward induction `mover_wins` names it. 0 axioms.
+[^3]: `determinacy_of_open_games_is_LPO` (the premise `YesNoChoice` is a rule that records the “yes—no” answers in one sequence); `determinacy_of_open_games_gives_LPO`—without the premise. The outcome dichotomy itself over the truncations of open games has the same price: `the_eventual_dichotomy_over_truncations_of_open_games_is_LPO`. Machine-checked, 0 axioms.
 [^4]: `eventual_decided_classical`: the Law of Excluded Middle implies the decidability of the outcome dichotomy (through $\text{LEM}\to\text{LPO}$). 0 axioms.
-[^5]: `determinacy_ascent_height_is_omega`: the index of the rung of determinacy is $\omega$ as the limit of a process. 0 axioms.
-[^6]: `determinacy_is_ordinal_process_ascent`: finite determinacy $\wedge$ (open rung $=$ LPO) $\wedge$ (L3 collapses) $\wedge$ (index $=\omega$-process) $\wedge$ (no maximal rung). 0 axioms.
+[^5]: `games_of_d_moves_are_determined_iff_rung`, `rung_gives_the_lower_one`. File `QuantifierDepthLadder`, 0 axioms.
+[^6]: `bounded_games_are_determined_freely` (`QuantifierDepthLadder`); `open_games_capstone` (`OpenGameStrategies`); the summary of the chapter’s core is `determinacy_is_ordinal_process_ascent` (`DeterminacyAscent`). 0 axioms.
+[^7]: `every_finite_horizon_is_free`: either player I has a strategy leading to a win within $K$ moves, or player II has a strategy holding the game for $K$ moves; both are computed. File `OpenGameStrategies`, 0 axioms.
+[^8]: `a_forced_game_is_won_in_n_moves`; `the_second_player_holds_under_WLPO` (the premises `YesNoChoice` and WLPO). File `OpenGameStrategies`, 0 axioms.
 
 ---
 

@@ -157,11 +157,15 @@ const PORTIONS = {
       '03 Probability as an Operational Theory.md', '04 Random Processes and Markov Chains.md', '05 Shannon Entropy.md',
       '06 Kolmogorov Complexity and Algorithmic Information.md', '07 Uncertainty Principle in Information.md'].map((p) => ({ en: V + '17 Discrete Mathematics Probability Information/' + p, mode: 'full' })),
   ],
-  // Порция 11 — Часть XVIII целиком
+  // Порция 11 — Части XVIII и XIX целиком (последняя порция)
   '11': [
     ...['index.md', '01 Ascending Tower of Role Types.md', '02 Depth Equals Rung of Omniscience.md',
       '03 Determinacy Up the Hierarchy.md', '04 Well Ordering as Process over the Decidable.md',
       '05 Synthesis the Hierarchy Is a Process.md'].map((p) => ({ en: V + '18 Process Hierarchy/' + p, mode: 'full' })),
+    ...['index.md', '01 Infinitesimal as Process.md', '02 Shadow Derivative Integral Calculus as One Operation St.md',
+      '03 A Ring Not a Field One Gap Three Forms.md', '04 Ultrafilter as Role Limit Engine.md',
+      '05 The Boundary Is Invertibility One Seed Negb.md', '06 Illusory Constructions of Zfc.md',
+      '07 Synthesis Map of Mathematics Beyond the Boundary.md'].map((p) => ({ en: V + '19 Nonstandard Analysis over Processes/' + p, mode: 'full' })),
   ],
 };
 

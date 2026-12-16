@@ -2,8 +2,8 @@
 title: "Chapter 4. Well-Quasi-Ordering as a Process over the Decidable"
 lang: en
 translationOf: "math/Том Математика/18 Процессная иерархия/04 Вполне-упорядоченность как процесс над разрешимым.md"
-sourceBlob: 1310b28b4e4898c85360e08425e85947f8f7d55c
-translated: 2026-10-20
+sourceBlob: dc16deb2883e458bdd193e8121f3533759f72cb1
+translated: 2026-12-16
 status: draft
 ---
 
@@ -13,21 +13,21 @@ Chapter 3 rolled back one “wall”—determinacy. The same technique applies t
 
 Recall the classical construction of Nash-Williams. To prove that a certain quasi-ordering is a *well-quasi-ordering* (wqo)—that is, that every infinite sequence contains a “good pair” $i<j$ with $f(i)\preceq f(j)$—one assumes the contrary (there is a “bad” sequence without good pairs) and builds a *minimal* bad sequence, choosing at each step the least bad continuation. This choice is *dependent*, and for it classical mathematics needs the axiom of Dependent Choice, stretching along a completed tower; the full Kruskal theorem has real proof-theoretic strength. Again a “wall.”
 
-The thesis of the chapter is the same rollback: over a *decidable* space both well-quasi-ordering itself and its method are *axiom-free processes*.
+The thesis of the chapter is the same rollback: the well-quasi-ordering of $ℕ$ is a *terminating process*, and the Nash-Williams method is a *rule*; choice is not needed in it, and what has a price is the question that the rule poses at each step.
 
-*Over the decidable, the choice of a minimal bad sequence is not an axiom but a deterministic least-successor process; and the wqo $ℕ$ itself is a well-founded descent, already a process.*
+*Where this question is decided, the minimal bad sequence is not an axiom but a deterministic least-continuation process; and the wqo $ℕ$ itself is a well-founded descent, already a process.*
 
 ## What the Chapter Establishes and What It Does Not
 
-*Proved exactly and without axioms*: over ℕ there is no bad sequence; every structure with a monotone ℕ-measure that reflects the order is a wqo; and the choice of a minimal bad sequence over a *decidable* order is a deterministic least-successor process, without Dependent Choice[^1].
+*Proved exactly and without axioms*: over ℕ there is no bad sequence, and a good pair stands no further than a known stage; every structure with an ℕ-measure that reflects the order is a wqo; the minimal bad sequence is built by the least continuation, without Dependent Choice, when a rule answers the question of the step[^1]. The price is measured as well: the question “does the sequence have a good pair” over decidable orders is exactly LPO, and an answer to the question of the step gives WLPO.
 
-*Not proved here (the horizon)*: the *full* Kruskal theorem for arbitrary trees—it requires Higman’s lemma over arbitrary wqo alphabets and a general minimal bad sequence along the structure of the tree, and it has real proof-theoretic strength. What is closed is the *decidable, ℕ-measurable subpart* (including trees of bounded depth via the number of descendants); the general case remains a *horizon-ascent*, graded by how decidable the space is. The least-successor device itself is standard; our contribution is to package “wqo and its method as a process over the decidable” and to localize the frontier exactly.
+*Proved outside this chapter, at the price of L3*: the *full* Kruskal theorem for arbitrary finite trees (`kruskal_full`, file `settheory/KruskalTheorem.v`). It relies on Higman’s lemma over arbitrary wqo alphabets (`higman_rule`) and on a general minimal bad sequence along the structure of the tree; in the proof such a sequence is a rule over finite beginnings, and in place of Dependent Choice stands a single fixed order on trees (L5). Closed without axioms are the *ℕ-measurable part* (including trees of depth at most one via the number of descendants), tuples of $d$ numbers (Dickson’s lemma), and words over a finite alphabet (Higman’s lemma); what remains a *horizon* is the form of the full theorem without axioms. The least-successor device itself is standard; our contribution is to separate, in the method, the rule from the question and to name the price of the question.
 
 ## The Base Rung: Over $ℕ$ There Is No Bad Sequence
 
 The purest case is $ℕ$ with the usual order. Here well-quasi-ordering needs no choice and no tower whatsoever: it *is* well-foundedness.
 
-Suppose a sequence $f:ℕ\toℕ$ is “bad”—not a single good pair, that is, for all $i<j$ we have $f(i)>f(j)$. Then $f$ strictly decreases: $f(0)>f(1)>\cdots$. But a strictly decreasing process on $ℕ$ must *terminate*—it cannot descend below zero. Hence there *is no* bad sequence[^2].
+Suppose a sequence $f:ℕ\toℕ$ is “bad”—not a single good pair, that is, for all $i<j$ we have $f(i)>f(j)$. Then $f$ strictly decreases: $f(0)>f(1)>\cdots$. But a strictly decreasing process on $ℕ$ must *terminate*—it cannot descend below zero. Hence there *is no* bad sequence[^2]. The stage is known as well: adjacent places $i$, $i+1$ with $f(i)\le f(i+1)$ are found already for $i\le f(0)$[^5].
 
 *“A minimal bad sequence is impossible over $ℕ$” is not an appeal to a completed tower but a **terminating descent**: that very P4 process.*
 
@@ -35,25 +35,27 @@ What classical mathematics sees as a subtle set-theoretic theorem is, on the bas
 
 ## Closure: An $ℕ$-Measure Gives wqo as a Process
 
-From the base rung we climb higher—but as a process, not as an object. *Measurability in $ℕ$* suffices: if a structure has a monotone measure $h$ with values in $ℕ$ that *reflects* the order ($h(a)\le h(b)$ implies $a\preceq b$), then the structure is automatically well-quasi-ordered. The good pair is found by the same descent in $ℕ$: we apply the well-quasi-ordering of $ℕ$ to the measured sequence $h\circ f$ and carry the pair back[^3].
+From the base rung we climb higher—but as a process, not as an object. *Measurability in $ℕ$* suffices: if a structure has a measure $h$ with values in $ℕ$ that *reflects* the order ($h(a)\le h(b)$ implies $a\preceq b$), then the structure is automatically well-quasi-ordered. The good pair is found by the same descent in $ℕ$: we apply the well-quasi-ordering of $ℕ$ to the measured sequence $h\circ f$ and carry the pair back[^3].
 
-This is exactly the device by which the foundations obtain wqo for trees of bounded depth: the number of descendants serves as their measure, and the descent in $ℕ$ does the rest. The decidable, $ℕ$-measurable part of the “high” theorem *is reached—and reached as a process*, not as a completed object.
+This is exactly the device by which the foundations obtain wqo for trees of depth at most one: the number of descendants serves as their measure, and the descent in $ℕ$ does the rest[^6]. The $ℕ$-measurable part of the “high” theorem *is reached—and reached as a process*, not as a completed object.
+
+The boundary of the device is seen at once: a measure that reflects the order makes *any* two elements comparable. An order with incomparable elements—already pairs of numbers compared in both coordinates—cannot be taken by any such measure[^7]. Its well-quasi-ordering is proved by another path, and also without axioms: for tuples of $d$ numbers this is Dickson’s lemma, for words over a finite alphabet, Higman’s lemma[^8].
 
 ## The Method: Minimal Bad Choice Is a Process over the Decidable
 
-What remains is the main thing—the Nash-Williams *method* itself, that very dependent choice for which classical mathematics needs an axiom. Let us show that over a *decidable* order it is a process.
+What remains is the main thing—the Nash-Williams *method* itself, that very dependent choice for which classical mathematics needs an axiom. Let us show that choice is not needed in it, and name what is needed.
 
-Let the admissible continuation at each step be determined by a *decidable* condition, and let at least one continuation always exist. Then a *deterministic step* is defined: take the *least* admissible continuation. Its trajectory is the required chain—and it is built *without* Dependent Choice: the rule “the least admissible” makes each step unambiguous, and the chain *canonical* and *unique*[^4].
+At each step the method poses a single question: *does the given finite beginning extend to a bad sequence?* Let a rule answer it. Then a *deterministic step* is defined: take the *least* number with which the beginning still extends. The trajectory of this step is a bad sequence, and it is minimal: no bad sequence with the same beginning takes a smaller number at the next place[^4]. There is no Dependent Choice here: the rule “the least admissible” makes each step unambiguous, and the minimal bad sequence *unique*[^9].
 
-*The choice for which classical mathematics needs an axiom is, over a decidable order, *not* a choice but a rule: “the least admissible successor.” The chain is one, and it is a process.*
+*The choice for which classical mathematics needs an axiom is not a choice but a rule: “the least admissible continuation.” There is a single chain, and it is a process.*
 
-The boundary is honest: *drop* the decidability or the witnessability of the continuations, and the step ceases to be unambiguous, and then genuine Dependent Choice (or the Law of Excluded Middle) is needed. Over the decidable lies the Element side; over the undecidable, the role-limit. It is the same finitization boundary, now running through the *method*.
+Where, then, is the price? In the question itself. The decidability of the *order* decides every finite stretch of the sequence. The question about the *whole* sequence—“does it have a good pair, or is it bad”—is equivalent over decidable orders to LPO: this is again the question of storey 1[^10]. And an answer to the question of the step for all decidable orders gives WLPO, already when the beginning is empty[^11]. The same finitization boundary now runs through the *method*: its rule is on the Element side, its condition on the role-limit side.
 
 ## E/R/R Analysis: The wqo Ascent as a System
 
 The analysis by E/R/R in the generating order Rules $\to$ Roles $\to$ Elements.
 
-**Rules (L5).** The holding rule is *well-founded descent*: on $ℕ$ a strictly decreasing process terminates, so there is no bad sequence. Adjoining it are the rule of transfer (a monotone $ℕ$-measure transfers wqo to a measurable structure) and the rule of choice-as-step (the *least admissible successor* over a decidable order—in place of Dependent Choice).
+**Rules (L5).** The holding rule is *well-founded descent*: on $ℕ$ a strictly decreasing process terminates, so there is no bad sequence. Adjoining it are the rule of transfer (an $ℕ$-measure that reflects the order transfers wqo to a measurable structure) and the rule of choice-as-step (the *least admissible continuation*—in place of Dependent Choice).
 
 **Roles (L4).** The good pair plays the role of the *witness of wqo*. The least successor is a role *assigned by a rule*, not by free choice. The $ℕ$-measure has the role of the spine of the rung, along which the descent runs.
 
@@ -61,16 +63,23 @@ The analysis by E/R/R in the generating order Rules $\to$ Roles $\to$ Elements.
 
 **Well-formedness check.** Descent, transfer, and choice-as-step are Rules; the witness-pair, the least successor, and the $ℕ$-measure are Roles; the terms and values are Elements; there are no overlaps. There is no self-application: the rule of choice stands above the chain and is not a term of it.
 
-**What the analysis yields.** It shows that “is the axiom of Choice needed for wqo?” is formulated too coarsely. Over the decidable it is not: both the theorem (wqo is transferred by an $ℕ$-measure) and the method (minimal bad choice) are processes. The completed tower and Dependent Choice were packaging; what remains necessary is only what lies over the *undecidable*—an honest horizon.
+**What the analysis yields.** It shows that “is the axiom of Choice needed for wqo?” is formulated too coarsely. Choice itself is not needed: the method is a rule. What is needed is an answer to the question that the rule poses, and it is this answer that has a price. The completed tower and Dependent Choice were packaging; for trees the price is named—L3: the full Kruskal theorem is proved at the price of the excluded middle (`kruskal_full`), and Dependent Choice in it is replaced by a single fixed order. What remains an honest horizon is its form without axioms.
 
 Two “walls”—determinacy and wqo—have been rolled back by one device: the bottom is reached as a process, nonconstructivity is localized, the height is declared a horizon. In the concluding chapter we will tie all the stages into one hierarchy and see what stitches them into a single process ascent.
 
 ---
 
-[^1]: The file `WqoProcessDecidable`; machine-checked, 0 axioms. It relies on the basic `wqo_nat_le` (the well-quasi-ordering of ℕ) and on the axiom-free dependent choice over the decidable, `CountableDependentChoiceFree`.
+[^1]: The files `WqoProcessDecidable` and `WqoOverDecidable`; machine-checked, 0 axioms. They rely on the basic `wqo_nat_le` (the well-quasi-ordering of ℕ) and on the least successor from `CountableDependentChoiceFree`.
 [^2]: `no_bad_seq_nat`: over ℕ there exists no bad sequence. A direct consequence of `wqo_nat_le`, proved by well-founded descent on $f(0)$. 0 axioms.
-[^3]: `wqo_pullback_nat`: a monotone ℕ-measure that reflects the order implies wqo. The good pair is the image of the pair found by the descent `wqo_nat_le`. 0 axioms.
-[^4]: `minimal_selection_is_process`: over a decidable total relation the least-successor trajectory is a chain, and each step is minimal—deterministically, without Dependent Choice. It relies on `CountableDependentChoiceFree`. 0 axioms.
+[^3]: `wqo_pullback_nat`: an ℕ-measure that reflects the order implies wqo. The good pair is the image of the pair found by the descent `wqo_nat_le`. 0 axioms.
+[^4]: `minimal_bad_sequence_from_a_rule`: a rule that answers the question of the step (`goes_on_bad`) and some bad sequence give a minimal bad one. File `WqoOverDecidable`, 0 axioms.
+[^5]: `descent_ends_by_a_known_step`; for a structure with a measure, `measured_good_pair_by_a_known_step`. File `WqoOverDecidable`, 0 axioms.
+[^6]: `depth_le1_wqo`. File `settheory/KruskalFull.v`, 0 axioms.
+[^7]: `a_reflecting_measure_makes_all_comparable`, `no_measure_reflects_the_order_of_pairs`. File `WqoOverDecidable`, 0 axioms.
+[^8]: `dickson_general_d` (`settheory/DicksonGeneral.v`); `higman_fin_k` (`settheory/HigmanGeneralAlphabet.v`). 0 axioms.
+[^9]: `the_minimal_bad_sequence_is_unique` (`WqoOverDecidable`). The rule “the least admissible” itself, for a decidable relation that always has a successor: `minimal_selection_is_process` (`WqoProcessDecidable`) and `dc_chain_unique` (`CountableDependentChoiceFree`). 0 axioms.
+[^10]: `good_or_bad_is_LPO`; the finite stretches are `every_finite_stretch_is_settled`; the question “the order is a wqo or it has a bad sequence” costs no less: `wqo_or_a_bad_sequence_gives_LPO`. File `WqoOverDecidable`, 0 axioms.
+[^11]: `the_condition_on_a_step_gives_WLPO`. This is a lower bound: the exact price of the question of the step is not established here. File `WqoOverDecidable`, 0 axioms.
 
 ---
 

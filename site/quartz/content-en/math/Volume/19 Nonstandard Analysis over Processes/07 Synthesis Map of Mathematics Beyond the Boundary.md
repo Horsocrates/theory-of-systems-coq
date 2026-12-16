@@ -2,8 +2,8 @@
 title: "Chapter 7. Synthesis: A Map of Mathematics beyond the Boundary"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/07 Синтез карта математики за границей.md"
-sourceBlob: 4e790ac5226eda65a723b6e53a367d1974012583
-translated: 2026-10-20
+sourceBlob: 6e9ded1b7eb6ab4cba3d9a3bc51ed84255c9a672
+translated: 2026-12-16
 status: draft
 ---
 
@@ -11,7 +11,7 @@ status: draft
 
 Chapters 1–6 went through the mathematics “beyond the boundary” piece by piece: the infinitesimal as a process, the calculus as one shadow operation, the ring-not-a-field, the ultrafilter as a role-limit engine, the boundary as invertibility with the single seed $\mathrm{negb}$, the registry of the illusory. It remains to bring everything into *one map* and to state the thesis of the part as a whole.
 
-*The flagship of the part: the **calculational content** of this block is processual: the Element core plus *removable* role-limit scaffolding (by conservativity); the boundary runs at exactly one point—**the maximization of the Fréchet filter to omniscience**; and the ZFC phantoms (in the ontology of ToS) stand *to the side* of Element mathematics, not *above* it. The machine heart of the map is the single root: one undecided distinction $\mathrm{undecided} S$ generates all three algebraic forms of the role-limit gap.*
+*The flagship of the part: the **calculational content** of this block is processual: the Element core plus *removable* role-limit scaffolding; the boundary runs at exactly one point—**the extension of the Fréchet filter to a free ultrafilter**; and the ZFC phantoms (in the ontology of ToS) stand *to the side* of Element mathematics, not *above* it. The machine heart of the map is the single root: one undecided distinction $\mathrm{undecided} S$ generates all three algebraic forms of the role-limit gap.*
 
 And an honest frame at once (it is also the content of § “What We Do Not Claim: The Horizon”): we do **not** claim that ToS “does all of nonstandard analysis.” We claim exactly three things—the Element core is formalized, the role-limit is honestly marked (and conservativity is cited), the illusory is named.
 
@@ -22,7 +22,7 @@ The whole role-limit side of the part grows from one place. The *undecided disti
 This one property gives, by machine, **three** forms of one gap[^1]:
 
 - **($\times$) zero divisor:** $\mathrm{ind} S\cdot\mathrm{ind} \neg S\sim 0$ (pointwise zero), but neither factor is $\sim 0$—both take the value $1$ infinitely often;
-- **($+$) oscillator without a shadow:** $\mathrm{osc} S$ (values $\pm1$) has no constant shadow—the limit does not exist;
+- **($+$) oscillator without a shadow:** $\mathrm{osc} S$ (values $\pm1$) has no shadow—the limit does not exist[^4];
 - **(ring) non-invertibility:** $\mathrm{ind} S$ has no inverse—it would vanish on the cofinal complement.
 
 The canonical $\mathrm{undecided}$ set is the evens, $\mathrm{evens}$. This is the structural reason why the germ ring of processes is *a ring, not a field* (Chapter 3): the gap is not an algebraic defect but *one* root in three garbs.
@@ -38,33 +38,30 @@ Now the whole part is in one table. The rows are the layers of nonstandard analy
 | **Layer** | **Element** (process, $0$ ax) | **role-limit** (formwork) | **Illusory** (phantom) |
 |---|---|---|---|
 | $\infty$-small | the germ ring $ℚ^{ℕ}/$ Fréchet, $\delta=1/(n+1)$, the derivative | the field $^{*}ℝ$ (ultrafilter) | — |
-| transfer | Fréchet: the cofinite filter / eventual equality | the full Łoś transfer | — |
-| measure, integral | hyperfinite $=$ Riemann; Loeb as the limit of finite ones | standardization | the non-measurable (Vitali) |
-| filters | cofinite (Fréchet) | ultrafilter-ROLE ($\mathrm{LPO}_\omega$) | ultrafilter-object without a witness; $\betaℕ\setminusℕ$ |
-| pathology | — | — | Hamel, Banach–Tarski, a well-ordering of $ℝ$ |
+| transfer | Fréchet: “from some stage on” passes through “and” | “or” and “not”: the Łoś transfer by an ultrafilter | — |
+| measure, integral | the sum of thin shares $=$ the Riemann integral; the integral of every polynomial | standardization | the non-measurable (Vitali) |
+| filters | cofinite (Fréchet); principal ultrafilters | the free ultrafilter-ROLE | ultrafilter-object without a witness; $\betaℕ\setminusℕ$ |
+| pathology | the doubling of a single orbit on the sphere | — | Hamel, Banach–Tarski for the ball, a well-ordering of $ℝ$ |
 
-The map reads as one sentence: the left and middle columns are one and the same process mathematics (Element plus *removable* formwork by conservativity), the right one holds artifacts of the chosen set theory.
+The map reads as one sentence: the left and middle columns are one and the same process mathematics (Element plus *removable* formwork), the right one holds artifacts of the chosen set theory.
 
-And the boundary between the left and the middle runs at *one* point—the maximization of the cofinite filter to a nonprincipal ultrafilter, that is, the omniscience $\mathrm{LPO}_\omega$ (a coherent decision of “is $S$ large” for *all* subsets at once). In the foundation of the project this place is marked by the ladder of principles of omniscience $\mathrm{LLPO}\sqsubset\mathrm{WLPO}\sqsubset\mathrm{LPO}$[^2], and in the registry of set-theoretic assumptions the power set is assigned to the role-limit side[^3] (choice is recorded there as replaced by the law L5; Chapter X.6). This is the same finitization boundary as in the whole volume; its general thesis is the subject of Part XX.
+And the boundary between the left and the middle runs at *one* point—the extension of the cofinite filter to a free ultrafilter. Two different questions stand here. To ask about every $S$ whether it is cofinite, finite, or undecided costs $\mathrm{LPO}_\omega$. To assign a side to every undecided set, coherently for *all* at once, is no longer an answer to a question but a fragment of choice; from below it costs $\mathrm{WLPO}$[^5]. In the foundation of the project this place is marked by the ladder of principles of omniscience $\mathrm{LLPO}\sqsubset\mathrm{WLPO}\sqsubset\mathrm{LPO}$[^2], and in the registry of set-theoretic assumptions the power set is assigned to the role-limit side[^3] (choice is recorded there as replaced by the law L5; Chapter X.6). This is the same finitization boundary as in the whole volume; its general thesis is the subject of Part XX.
 
 ## What We Do Not Claim: The Horizon
 
 The map would be dishonest without an explicit boundary of scope. ToS does **not** reformalize all of nonstandard analysis.
 
-**Claimed (and backed by machine).**
-(a) The Element core is built: the germ ring over processes, $\delta$, the shadow $\mathrm{st}$, the derivative and the integral—0 axioms (Chapters 1–3).
-(b) The role-limit is honestly marked (ultrafilter $=$ omniscience, Chapter 4), and *conservativity*—what makes the scaffolding removable—is *cited* (Nelson, in the corresponding metatheoretical sense and for standard statements of the language under consideration: a standard consequence obtained through NSA scaffolding has a standard proof), not reproved.
-(c) The illusory is named, with one anchor theorem (Banach–Tarski, Chapter 6).
+**Claimed (and backed by machine).** (a) The Element core is built: the germ ring over processes, $\delta$, the shadow $\mathrm{st}$, the derivative and the integral of every polynomial—0 axioms (Chapters 1–3). (b) The role-limit is honestly marked (the free ultrafilter, Chapter 4). It is proved that where the shadow is given by the process itself, it changes nothing, and that the transfer of quantifier-free formulas by it holds. *Conservativity*—the general form of removability—is *cited* (Nelson over ZFC; Hrbacek and Katz over ZF, without choice), not reproved. (c) The illusory is named, with one anchor theorem (Banach–Tarski, Chapter 6).
 
-**The horizon (mathematically, not as unfinished work).** The full Łoś transfer, Loeb measure in general form, saturation, choice-requiring functional analysis (Hahn–Banach, Tychonoff, Baire)—remain outside this part. This is an honest horizon: their Element cores (separable, countable, sequential cases) are real and processual, but are not built here.
+**The horizon (mathematically, not as unfinished work).** The Łoś transfer for formulas with quantifiers, Loeb measure, saturation, choice-requiring functional analysis (Hahn–Banach, Tychonoff, Baire)—remain outside this part. This is an honest horizon: their Element cores (separable, countable, sequential cases) are real and processual, but are not built here.
 
-*And about the unification—honestly. The single root (§ “The Single Root: One Distinction—Three Forms”), the boundary as invertibility, and $\mathrm{negb}=$ the shadow of P1 (Chapter 5) are a **synthesis**: the components are classical (Lawvere, Cantor, Russell, Stone’s two-valued measure, $\det\pm1$). What is genuine is their reduction to one root, by machine, not new theorems.*
+*And about the unification—honestly. The single root (§ “The Single Root: One Distinction—Three Forms”), the invertibility of the decided, and $\mathrm{negb}=$ the shadow of P1 (Chapter 5) are a **synthesis**: the components are classical (Lawvere, Cantor, Russell, Stone’s two-valued measure, $\det\pm1$). What is genuine is their reduction to one root, by machine, not new theorems.*
 
 ## E/R/R Analysis: The Part as One System
 
 Let us analyze *the whole part* by E/R/R in the generating order Rules $\to$ Roles $\to$ Elements.
 
-**Rules (L5).** The holding rule of the part is the three-valued verdict {Element / role-limit / illusory}, bound together by the single root: $\mathrm{undecided} S$ generates the zero divisor, the oscillator, and non-invertibility, and its *resolution* is exactly the ultrafilter (a role-limit). The recurring rule of the boundary is the invertibility of the germ ring.
+**Rules (L5).** The holding rule of the part is the three-valued verdict {Element / role-limit / illusory}, bound together by the single root: $\mathrm{undecided} S$ generates the zero divisor, the oscillator, and non-invertibility, and its *resolution* for all $S$ at once is a free ultrafilter (a role-limit). The recurring rule is the invertibility of the germ ring: the indicator of a decided set is zero or invertible.
 
 **Roles (L4).** Infinitesimal / finite / infinitely large are the roles of the dynamic boundary; the shadow is a role-limit; divisor / oscillator / unit are three roles of one gap; the verdict-status is the role of every construction “beyond the boundary”; needs-AC, the witness, and removability are role-diagnostics.
 
@@ -74,13 +71,15 @@ Let us analyze *the whole part* by E/R/R in the generating order Rules $\to$ Rol
 
 **What the analysis of the whole part has yielded.** It has separated the real (the Element core, expressible by processes) from removable scaffolding (role-limit, conservativity) and from phantoms (the illusory, honestly named)—and has reduced the role-limit side to *one* root. Nonstandard analysis has turned out to be not a separate universe of “ideal” numbers but process mathematics in role-limit garb.
 
-With this the part on nonstandard analysis is complete. Its thesis in one line: the calculational content of this block is processual, the boundary runs along the maximization of the filter to omniscience, and the ZFC phantoms (in the ontology of ToS, where “illusory” is a technical term—no Element referent, not a denial of existence in ZFC) stand to the side of Element mathematics—they are formal objects of the chosen set theory, but not senior to the process content. Bringing the *whole* process program into a single summary is a separate task.
+With this the part on nonstandard analysis is complete. Its thesis in one line: the calculational content of this block is processual, the boundary runs where the Fréchet filter is extended to a free ultrafilter, and the ZFC phantoms (in the ontology of ToS, where “illusory” is a technical term—no Element referent, not a denial of existence in ZFC) stand to the side of Element mathematics—they are formal objects of the chosen set theory, but not senior to the process content. Bringing the *whole* process program into a single summary is a separate task.
 
 ---
 
-[^1]: `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis`, 10 Qed): from $\mathrm{undecided} S$ follow `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the canonical case is `undecided_evens`. Machine-checked, 0 axioms.
-[^2]: The ladder is `RoleLimitLadder` (9 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Machine-checked, 0 axioms.
+[^1]: `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis`, 11 Qed): from $\mathrm{undecided} S$ follow `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the canonical case is `undecided_evens`. Machine-checked, 0 axioms.
+[^2]: The ladder is `RoleLimitLadder` (14 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Machine-checked, 0 axioms.
 [^3]: `zfc_axiom_ledger` (in `ZFCAxiomLedger`, 9 Qed): in the table of the registry the value role-limit stands at the power set and only at it (`only_powerset_is_role_limit`); choice is recorded as replaced by the law L5. The registry is a table written by hand: what is checked is the reading of its cells, 0 axioms.
+[^4]: `the_oscillator_has_no_shadow` (in `GermDichotomy`). Machine-checked, 0 axioms.
+[^5]: `three_answers_are_LPO_omega` (in `GermDichotomy`); `a_free_measure_gives_WLPO` (in `UltrafilterMeasure`) is a lower bound. Machine-checked, 0 axioms.
 
 ---
 
