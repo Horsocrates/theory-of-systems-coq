@@ -2,8 +2,8 @@
 title: "Chapter 6. Synthesis and the Map of Boundaries"
 lang: en
 translationOf: "math/Том Математика/12 Геометрия, многообразия, группы Ли/06 Синтез и карта границ.md"
-sourceBlob: abef530fe9b9e46e330c4432059aab45c5423445
-translated: 2026-10-20
+sourceBlob: 89b37eb955f93c6255f062abdbee35826089b492
+translated: 2026-12-16
 status: draft
 ---
 
@@ -30,7 +30,7 @@ An honest boundary describes *the system itself*: what it encompasses and where 
 | The system of ToS geometry *covers* (0 axioms) | rational/lattice geometry (incl. the shoelace formula and the basic cases of Pick); symmetry groups over $ℚ$—$\SO(2,ℚ)$, quaternions ${}+{}$ the double cover $\SU(2)\to\SO(3)$, the crystallographic restriction ($1,2,3,4,6$), finite subgroups; the Lie algebra $\so(3)\cong\su(2)$; curvature ${}={}$ angular defect (Descartes/Gauss–Bonnet, Forman, Regge); manifold ${}={}$ process (refinement / the circle as a limit / the projective limit); $\exp$ replaced by Cayley (2D and 3D); geodesics discretely (the shortest path; ISCO/Kepler orbits) | none |
 | The *boundary* of the system ${}={}$ the continuum (role-limit) | the smooth manifold as a completed continuum; the Lie algebra over $ℝ$ and the analytic exponential; the continuous curvature tensor, the connection, and the Einstein equation; the continuous Gauss–Bonnet; the smooth Riemannian metric | continuum |
 
-The upper tier is what the system *is*: finite rational geometry, 0 axioms. The lower is its *edge*: the smooth continuum. The main boundary of the lower tier is precisely the continuum; and the separate unfinished places of the upper layer (Pick’s theorem in full for arbitrary polygons, the full classification of regular lattice polygons, the general parametrization of the rational sphere) are a *work backlog* over $ℚ$, not a new kind of ontological exclusion.
+The upper tier is what the system *is*: finite rational geometry, 0 axioms. The lower is its *edge*: the smooth continuum. The main boundary of the lower tier is precisely the continuum; and the separate unfinished places of the upper layer (Pick’s theorem in full for arbitrary polygons, the full classification of regular lattice polygons, the completeness of Barning’s tree, the classification of finite rotation subgroups, the invariance of the Euler characteristic under every rearrangement of a triangulation) are a *work backlog* over $ℚ$, not a new kind of ontological exclusion.
 
 *The map of boundaries of Part XII: the system covers rational geometry, curvature-defect, symmetry groups, the Lie algebra, and the process-manifold (0 axioms); the main boundary is the continuum as a role-limit, and separate unfinished results are a work backlog, not an exclusion.*
 
@@ -66,7 +66,7 @@ Let us assemble the whole of Part XII in the generating order.
 
 | **Layer** | **Content** |
 |---|---|
-| *Rules* (L5) | the defining equations of figures and Pick’s formula; the defect $2\pi-\sum\alpha$ and Gauss–Bonnet $\sum\delta=2\pi\chi$; the multiplicative norm (two/four squares) and the group axioms; the bracket $[e_i,e_j]=\varepsilon_{ijk}e_k$ with Jacobi; Cayley $(I-K)(I+K)^{-1}$; the extremal of a path (the triangle inequality); the Regge action |
+| *Rules* (L5) | the defining equations of figures and Pick’s formula; the defect $2\pi-\sum\alpha$ and Gauss–Bonnet $\sum\delta=2\pi\chi$; the multiplicative norm (two/four squares) and the group axioms; the bracket $[e_i,e_j]=\varepsilon_{ijk}e_k$ with Jacobi; Cayley $(I+K)(I-K)^{-1}$; the extremal of a path (the triangle inequality); the Regge action |
 | *Roles* (L4) | figure ${}={}$ locus under a rule; curvature ${}={}$ role-measure (defect); manifold ${}={}$ the role-limit of a refining process; rotation group ${}={}$ role-symmetry; Lie algebra ${}={}$ role-infinitesimal; geodesic ${}={}$ role-extremal; gravity ${}={}$ the role of curvature-defect |
 | *Elements* (L1${}+{}$P4) | finite data over $ℚ$: coordinates, lattice points, defects in units of $\pi$, rational points/quaternions/rotation matrices, structure constants, Cayley numerators, discrete paths; the smooth manifold, the continuous curvature tensor, and the analytic $\exp$ over $ℝ$ are *not* Elements |
 
@@ -84,7 +84,7 @@ Thus geometry takes its place alongside set theory (Part X) and algebra (Part XI
 
 ---
 
-[^1]: The geometric layer of ToS: `LieAlgebraSO3.v` (`jacobi`), `QuaternionRotation.v` (`double_cover`), `CayleySO3.v` (`cay_orthogonal_scaled`), `RationalSO3.v`, `DiscreteGaussBonnet.v` (`total_defect_pi`), `ManifoldAsLimit.v` (`no_maximal_stage`, `manifold_is_a_process`), `DiscreteGeodesic.v` (`plen_ge`)—“Closed under the global context” (0 axioms) by `Print Assumptions`. They rest on the existing corpus: `RationalRotationGroup`, `RationalQuaternions`, `SU2Group`, `CrystallographicRestriction`, `PickTheorem`, `ProcessManifold`, `SimplicialHomology`, `ProcessRegge`, `ProcessGeodesic`, `GeodesicDeviation` (their status is given separately by their headers/`Print Assumptions`).
+[^1]: The geometric layer of ToS is `src/geometry/`, twenty-one files. Seven original ones: `LieAlgebraSO3.v` (`jacobi`), `QuaternionRotation.v` (`double_cover`), `CayleySO3.v` (`cay_orthogonal_scaled`), `RationalSO3.v`, `DiscreteGaussBonnet.v` (`total_defect_pi`), `ManifoldAsLimit.v` (`no_maximal_stage`, `manifold_is_a_process`), `DiscreteGeodesic.v` (`plen_ge`); they import only the standard library. Fourteen files complete Chapters 12.1–12.5: `RationalLoci.v`, `LatticePick.v`, `LatticeRegularPolygons.v` (12.1); `DescartesGaussBonnet.v`, `FormanCurvatureFamilies.v`, `SimplicialBoundary.v`, `CirclePolygonProcess.v`, `TriangulationRefinement.v` (12.2); `RotationGroupsOverQ.v`, `FiniteRotationSubgroups.v` (12.3); `LieAlgebraCayleyBridge.v` (12.4); `ReggeDeficit.v`, `DiscreteGeodesicsGravity.v`, `CurvatureLinkAndRedshift.v` (12.5). All the declarations of the twenty-one files are “Closed under the global context” (0 axioms) by `Print Assumptions`. The layer is linked to the earlier corpus by theorems of these fourteen files: `RationalRotationGroup`—`SO2Q_Group`; `RationalQuaternions` and `SU2Group`—`SU2_Group`, `quaternion_records_agree`; `CrystallographicRestriction`—`SO2Q_finite_order_points`; `PickTheorem`—`pick_unimodular_triangle`, `pick_formula_rectangle`; `ProcessManifold`—`sphere_manifold_is_icosahedron_refinement`, `flat_manifold_is_torus_refinement`; `SimplicialHomology`—`gb_predict_is_total_defect`; `ProcessRegge`—`regge_gauss_bonnet`, `regge_deficit_is_gauss_bonnet_defect`; `ProcessGeodesic`—`file_potential_is_Vnewt`, `kepler_constant_uses_22_7`; `GeodesicDeviation`—`zero_deviation_any_number`, `freq_ratio_is_linear`. The declarations of these ten modules are likewise free of axioms; so are the files of the projective limit (`projective/ProjectiveLimit.v`, `projective/ProjectiveLimitConstructive.v`).
 
 ---
 

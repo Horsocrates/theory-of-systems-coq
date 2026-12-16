@@ -2,8 +2,8 @@
 title: "Chapter 4. The Lie Algebra and Infinitesimal Structure"
 lang: en
 translationOf: "math/Том Математика/12 Геометрия, многообразия, группы Ли/04 Алгебра Ли и инфинитезимальная структура.md"
-sourceBlob: 9241d96043e49bc0d041b7299495a7321263fa13
-translated: 2026-10-20
+sourceBlob: 30d2832fe08c8897af53d202b1293d0f627b129e
+translated: 2026-12-16
 status: draft
 ---
 
@@ -67,7 +67,7 @@ The algebra is an infinitesimal rule; the group is its *integral*. The classical
 ToS holds the bridge by a *rational* map—*Cayley’s*. In two dimensions this is the already familiar map $t\mapsto\bigl(\tfrac{1-t^2}{1+t^2},\tfrac{2t}{1+t^2}\bigr)$ of §12.3.2, which lands exactly on the rational points of $\SO(2,ℚ)$. In three dimensions, for a skew-symmetric matrix $K=\hat v$ (the image of a vector $v\inℚ^3$, an element of $\so(3)$), the Cayley transform
 
 $$
-R \;=\; (I-K)(I+K)^{-1}
+R \;=\; (I+K)(I-K)^{-1}
 $$
 
 gives a *rational* rotation matrix. To stay within ring arithmetic (without inverting matrices), we work with the numerator $N=(1+\norm{v}^2) R$ and prove the *ring identity*
@@ -80,7 +80,7 @@ whence $R=N/(1+\norm{v}^2)\in\SO(3,ℚ)$: it is orthogonal with determinant $+1$
 
 *The honest boundary.* Cayley is not the whole exponential: it misses the rotations by $\pi$ (the antipodal points, where $\norm{v}^2\to\infty$), and the analytic $\exp$ over $ℝ$ remains a role-limit. The Lie correspondence “algebra ${}\leftrightarrow{}$ group” in full smooth generality is the continuum price, to which the part will return in 12.6.
 
-*The exponential $\exp\colon\g\to G$ needs $\cos/\sin$—a role-limit; the rational replacement is Cayley: in 2D the map of the circle, in 3D $R=(I-K)(I+K)^{-1}$ with the ring identity $N^{\mathsf T}N=(1+\norm{v}^2)^2 I$. The bridge algebra ${}\to{}$ group is rational; the full $\exp$ over $ℝ$ is a role-limit.*
+*The exponential $\exp\colon\g\to G$ needs $\cos/\sin$—a role-limit; the rational replacement is Cayley: in 2D the map of the circle, in 3D $R=(I+K)(I-K)^{-1}$ with the ring identity $N^{\mathsf T}N=(1+\norm{v}^2)^2 I$. The bridge algebra ${}\to{}$ group is rational; the full $\exp$ over $ℝ$ is a role-limit.*
 
 ## E/R/R Analysis
 
@@ -88,7 +88,7 @@ Let us assemble the structure of the chapter in the generating order.
 
 | **Layer** | **Content** |
 |---|---|
-| *Rules* (L5) | the bracket $[a,b]=a\times b$ and the structure constants $[e_i,e_j]=\varepsilon_{ijk}e_k$; the axioms of a Lie algebra (antisymmetry, bilinearity, Jacobi); the Cayley transform $R=(I-K)(I+K)^{-1}$ as the rule of transition algebra ${}\to{}$ group |
+| *Rules* (L5) | the bracket $[a,b]=a\times b$ and the structure constants $[e_i,e_j]=\varepsilon_{ijk}e_k$; the axioms of a Lie algebra (antisymmetry, bilinearity, Jacobi); the Cayley transform $R=(I+K)(I-K)^{-1}$ as the rule of transition algebra ${}\to{}$ group |
 | *Roles* (L4) | Lie algebra ${}={}$ role-infinitesimal (the tangent rule at the identity); bracket ${}={}$ the rule of infinitesimal symmetry; $\exp={}$ role-limit (the bridge to the group); Cayley ${}={}$ its rational replacement; $\so(3)\cong\su(2)={}$ the common role of the group and its cover |
 | *Elements* (L1${}+{}$P4) | finite data over $ℚ$: vectors $(x,y,z)\inℚ^3$, the integer structure constants $\varepsilon_{ijk}$, the rational Cayley numerator $N$; the analytic $\exp$ and the smooth Lie correspondence over $ℝ$ are *not* Elements |
 
@@ -104,7 +104,7 @@ Let us assemble the structure of the chapter in the generating order.
 
 ## Summary and Transition
 
-The chapter has given the *infinitesimal* side of symmetry. The Lie algebra $\so(3)\cong\su(2)$ is built over $ℚ$ *directly*, as a finite rule: $ℚ^3$ with the bracket-as-cross-product, the structure constants $[e_i,e_j]=\varepsilon_{ijk}e_k$, antisymmetry, bilinearity, and the Jacobi identity—a full Lie algebra without a limit and without axioms. The double cover $\SU(2)\to\SO(3)$ of 12.3 has turned out here to be *infinitesimally invisible*: the group and its cover have one algebra. And the bridge from the algebra to the group—classically the exponential, which requires $\cos/\sin$ (a role-limit)—ToS has built *rationally*, by the Cayley map: in 2D by the map of the circle, in 3D by $R=(I-K)(I+K)^{-1}$ with the ring identity $N^{\mathsf T}N=(1+\norm{v}^2)^2 I$.
+The chapter has given the *infinitesimal* side of symmetry. The Lie algebra $\so(3)\cong\su(2)$ is built over $ℚ$ *directly*, as a finite rule: $ℚ^3$ with the bracket-as-cross-product, the structure constants $[e_i,e_j]=\varepsilon_{ijk}e_k$, antisymmetry, bilinearity, and the Jacobi identity—a full Lie algebra without a limit and without axioms. The double cover $\SU(2)\to\SO(3)$ of 12.3 has turned out here to be *infinitesimally invisible*: the group and its cover have one algebra. And the bridge from the algebra to the group—classically the exponential, which requires $\cos/\sin$ (a role-limit)—ToS has built *rationally*, by the Cayley map: in 2D by the map of the circle, in 3D by $R=(I+K)(I-K)^{-1}$ with the ring identity $N^{\mathsf T}N=(1+\norm{v}^2)^2 I$.
 
 Next, Part XII passes from symmetry to *motion through geometry*. Chapter 12.5 builds *geodesics* discretely—as the shortest rational path and as a role-extremal—and shows discrete curvature as gravity (Regge), joining the geometry of the part with physics.
 
@@ -113,10 +113,10 @@ Next, Part XII passes from symmetry to *motion through geometry*. Chapter 12.5 b
 ---
 
 [^1]: `LieAlgebraSO3.v` (0 axioms): `Record V3` ($ℚ^3$), `bracket` (the cross product), the generators `e1`,`e2`,`e3`.
-[^2]: `LieAlgebraSO3.v`: `bracket_e1_e2`, `bracket_e2_e3`, `bracket_e3_e1`—the structure constants $\varepsilon_{ijk}$.
-[^3]: `LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (and the right-hand versions), `jacobi` (the Jacobi identity), and `so3_nonabelian`. In the geometric layer of ToS this is the basic Lie algebra with a bracket and Jacobi.
-[^4]: `LieAlgebraSO3.v`: the basis brackets `bracket_e1_e2` and so on are the structure constants common to $\so(3)$ and $\su(2)$ (the definition `structure_constant_123`). What is formalized is the rational $\so(3)$ model ($ℚ^3$ with the bracket); the coincidence with $\su(2)$ is a mathematical reading of the same structure constants, not a separate formalization of the Pauli matrices over $ℂ$.
-[^5]: `CayleySO3.v` (0 axioms): `cay_num` (the Cayley numerator), `cay_orthogonal_scaled` ($N^{\mathsf T}N=(1+\norm{v}^2)^2 I$—the ring identity), `cay_det_scaled`, `cay_identity` ($v=0\mapsto I$), and the concrete `rot90x`. The two-dimensional map is `cayley_on_circle` (`RationalRotationGroup.v`).
+[^2]: `LieAlgebraSO3.v`: `bracket_e1_e2`, `bracket_e2_e3`, `bracket_e3_e1`—the structure constants $\varepsilon_{ijk}$. The full table of the nine brackets of the basis with the symbol $\varepsilon_{ijk}$ is `structure_constants_full`; the bracket of any two vectors is recovered from the three brackets of the basis—`bracket_from_structure_constants` (`geometry/LieAlgebraCayleyBridge.v`).
+[^3]: `LieAlgebraSO3.v`: `bracket_antisym`, `bracket_self_zero`, `bracket_add_l`/`bracket_scale_l` (and the right-hand versions), `jacobi` (the Jacobi identity), and `so3_nonabelian`. In the geometric layer of ToS this is the basic Lie algebra with a bracket and Jacobi. The agreement of the bracket with the equality of vectors and the laws of the vector space $ℚ^3$ are `bracket_compat`, `V3_vector_space` (`geometry/LieAlgebraCayleyBridge.v`).
+[^4]: `LieAlgebraSO3.v`: the basis brackets `bracket_e1_e2` and so on are the structure constants common to $\so(3)$ and $\su(2)$ (`structure_constant_123` is a second name of the theorem `bracket_e1_e2`). The isomorphism is in `geometry/LieAlgebraCayleyBridge.v`: $\su(2)$ is taken as the pure quaternions with the commutator, and the commutator of quaternions is a Lie bracket (`Hcomm_lie`); $T(v)=v/2$ is a linear bijection of $ℚ^3$ onto the pure quaternions that takes the cross product to the commutator (`so3_iso_su2`); $\so(3)$ as the skew-symmetric matrices with the commutator is `hat_bracket`. The cover in first order: conjugation by the quaternion $1+t T(v)$ acts as $w\mapsto w+t [v,w]$ up to $t^2$ (`cover_first_order`). There are no Pauli matrices over $ℂ$ in the formalization.
+[^5]: `CayleySO3.v` (0 axioms): `cay_num` (the Cayley numerator), `cay_orthogonal_scaled` ($N^{\mathsf T}N=(1+\norm{v}^2)^2 I$—the ring identity), `cay_det_scaled`, `cay_identity` ($v=0\mapsto I$), and the concrete `rot90x`. The two-dimensional map for every rational $t$ is `cayley2_in_SO2Q` (`geometry/LieAlgebraCayleyBridge.v`) and `cayley_on_circle_Q`, `cayley_complete` (`geometry/RotationGroupsOverQ.v`); `cayley_on_circle` (`RationalRotationGroup.v`) is the identity for integer $t$. The bridge as a whole is `geometry/LieAlgebraCayleyBridge.v` (0 axioms): the table `cay_num` is the numerator of the matrix $(I+K)(I-K)^{-1}$ for $K=\hat v$ (`cay_num_is_numerator`, `cay_is_cayley_transform`); the normalized matrix lies in $\SO(3,ℚ)$ for every $v$ (`cay_in_SO3`); in first order in $t$ the action of the Cayley matrix of $tv$ on a vector $w$ is $w+2t [v,w]$ (`cay_first_order_is_bracket`); the composition law—the product of the Cayley matrices of $a$ and $b$ is the Cayley matrix of $(a+b+[a,b])/(1-a\cdot b)$ (`cayley_composition_law`); the image is exactly the rotations with trace different from $-1$ (`cayley_bijection_onto_SO3_without_half_turns`), it is not closed under multiplication (`cayley_image_not_closed`), but every matrix of $\SO(3,ℚ)$ is a product of two Cayley matrices (`SO3Q_generated_by_cayley`).
 [^6]: The same rational Cayley bridge on $\SO(2,ℚ)$ recurs in cross-links beyond geometry: `foundation/CayleyGeometrySpectralBridge.v` (6 Qed, 0 axioms)—the Cayley spectral point lies on $\SO(2,ℚ)$ and composes there (`spectral_composes_in_SO2Q`, `mass_4_is_rotation`); `CayleyFourierMassBridge.v` (9 Qed) links Cayley $\leftrightarrow$ Fourier $\leftrightarrow$ lattice mass (`cayley_fourier_is_mass`, `lattice_masses_pythagorean`); `ThreeFifthsUnification.v` (5 Qed) brings together the value $3/5$ in the Born/Schrödinger/Cayley readings (`three_fifths_unification`). All are 0 axioms, machine-checked; these are observational cross-bridges (some of them gravitate toward physics), not new theorems.
 
 ---
