@@ -2,17 +2,16 @@
 title: "Chapter 5. Type Safety as Fuel Finitization"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md"
-sourceBlob: 101a2b036f386626e6f1f5b7b23aed36df23300c
-translated: 2026-10-20
+sourceBlob: 24d33b16e0229589a229c7948dd70c97f266ecbe
+translated: 2026-12-16
 status: draft
 ---
 
 ## One More Face of Finitization
 
-After the discriminant (15.4) comes one more *positive*, decidable instrument of the same boundary: *typed evaluation*. The chain of reductions of a program is potentially infinite, and the question “will it break off?” is, in general form, a role-limit (15.3). Our system does not try to decide it—it **finitizes**: *fuel* cuts the run down to a finite depth (P4), and *type safety* guarantees that this finite run *will never get stuck unexpectedly* (only an explicitly singled-out benign stuck state is admitted). In short:
+After the discriminant (15.4) comes one more *positive*, decidable instrument of the same boundary: *typed evaluation*. Without types the chain of reductions may be infinite, and the question “will it break off?” is, in general form, a role-limit (15.3). Our system takes it from two sides. *Fuel* cuts the run of *every* program down to a finite depth (P4). A *type* gives more: for a well-typed program the chain *breaks off by itself*, and at its end stands a value or an explicitly singled-out benign stuck state. In short:
 
-> **type safety is the finitization of a chain of reductions by fuel: the infinite folds into
-> a finite run, and types keep it meaningful.**
+> **fuel makes every run finite; a type makes the program itself finite.**
 
 The type-safety result itself (preservation ${}+{}$ progress) is standard; our angle is to read fuel as P4 finitization, and the whole chapter as the *positive mirror* of the discriminant.
 
@@ -44,20 +43,20 @@ $$
   \quad
   \texttt{eval\_fuel}\;(n{+}1)\;e =
     \begin{cases}
-      e, & e \text{ is a value},\\
+      e, & e \text{ has no step},\\
       \texttt{eval\_fuel}\;n (\text{step }e), & \text{otherwise.}
     \end{cases}
 $$
 
 This is *the same* P4 unfolding as `run` $n$ for halting (15.1): the infinite chain is a role-limit, and `eval_fuel` $n$ is its finite approximation. And the two halves of §15.5.3 carry over to the run with fuel: the type is preserved along the whole run, and safe evaluation is *sound*—a well-typed program within the budget gives a value or an honest partial result with a progress status, but *never* steps outside the proved type discipline and never gets stuck *unexpectedly*.[^3]
 
-The name `P4_evaluation_terminates` speaks for itself: termination here is a property of the *process with fuel*, not of the program (it is precisely the latter that the diagonal does not allow to be decided totally). We do not solve halting—we *bypass it by finitization*.
+Termination stands here in two forms. A run with fuel is always finite, by construction: at every stage the result is at hand, and it is decided whether it is a value or not yet (`P4_evaluation_terminates`). And a well-typed closed program terminates *by itself*: there is a supply of fuel after which the result no longer changes (`well_typed_terminates`). Without types this is false: the term $(\lambda x.\,x\,x)(\lambda x.\,x\,x)$ steps into itself at every stage—and it has no type.[^4] Halting is not decided by this: the self-application $x\,x$, on which the diagonal (15.3) rests, receives no type, and therefore a language with types is poorer than a language with a loop.
 
 ## The Mirror of the Discriminant
 
-Type safety is the same positive move as the discriminant (15.4): *to reduce a role-limit question to a terminating procedure*. The discriminant reduces “is the spectrum rational?” to the perfect-square test; fuel together with type safety replaces the question “will the infinite reduction break off?” with a finite procedure: check the type, perform $n$ steps, obtain a type-preserving result with a progress status. Both draw the Element boundary by one terminating criterion; both are on the *positive* side of the pair diagonal $\oplus$ discriminant. The analogy is exact with a caveat: the discriminant *decides* a property on a given class; fuel ${}+{}$ type safety does not *decide* halting but *certifies* each finite run.
+Type safety is the same positive move as the discriminant (15.4): *to reduce a role-limit question to a terminating procedure*. The discriminant reduces “is the spectrum rational?” to the perfect-square test; type checking reduces “will the reduction break off?” to a finite analysis of the program text itself. Both criteria are on the *positive* side of the boundary. The analogy is exact with a caveat: the discriminant *decides* the question in both directions, and the type in one: a typed program terminates, while an untyped one may terminate or may not.
 
-It matters what the chapter does *not* claim. The diagonal (15.3) rules out a total decider of termination, and the type system does *not* get around it as a theorem—it *finitizes* around it: fuel makes every run finite (P4), and types make the finite run meaningful. This is the honest sense of “computation is the finitization boundary”: where there is no total answer, there is a *finite procedure with a guarantee*.
+It matters what the chapter does *not* claim. The diagonal (15.3) rules out a decider of termination for a language with self-application, and the type system does *not* get around this exclusion—it singles out a class of programs where termination is ensured by construction: fuel makes every run finite (P4), and the type makes every typed program finite. This is the honest sense of “computation is the finitization boundary”: where there is no total answer, there is a *finite procedure with a guarantee*.
 
 ## E/R/R Analysis and What the Chapter Has Prepared
 
@@ -75,13 +74,14 @@ It matters what the chapter does *not* claim. The diagonal (15.3) rules out a to
 
 **P4 diagnostics.**  Fuel is an *explicit* finitization: infinite chain $\to$ finite run; type safety is the guarantee that the finitization is *meaningful* (it will not get stuck; it is not paradoxical). This is the positive side of the boundary: decidable ${}={}$ finitizable.
 
-**What the chapter has prepared.**  Typed evaluation has been presented as one more face of the positive side: preservation ${}+{}$ progress ${}+{}$ fuel ${}={}$ a safe finite run; everything is by machine and 0-axiom (the result is standard; our angle is P4 finitization). Next comes Chapter 15.6: *complexity as a price*—when computation is possible and safe, its *cost* remains; and the finale, 15.7, will bring both master structures together: *diagonal $\oplus$ discriminant—one finitization boundary*.
+**What the chapter has prepared.** Typed evaluation has been presented as one more face of the positive side: preservation ${}+{}$ progress ${}+{}$ fuel ${}={}$ a safe finite run; everything is by machine and 0-axiom (the result is standard; our angle is P4 finitization). Next comes Chapter 15.6: *complexity as a price*—when computation is possible and safe, its *cost* remains; and the finale, 15.7, will bring both master structures together: *diagonal $\oplus$ terminating criterion—one finitization boundary*.
 
 ---
 
-[^1]: Machine-checked, **0 axioms**: `src/Expressions.v` (the type `Expr`, the typing judgment), `src/Reduction.v` (the relation `step`, its determinism `step_deterministic`, and `multi_step`).
+[^1]: Machine-checked, **0 axioms**: `src/Expressions.v` (the type `Expr`), `src/Typing_Expr.v` (the typing judgment `expr_has_type`), `src/Reduction.v` (the relation `step`, its determinism `step_deterministic`, and `multi_step`).
 [^2]: Machine-checked, **0 axioms**: `src/SubjectReduction.subject_reduction` (preservation of the type under a step); `src/Progress.progress` (a value or a step) with `is_benign_stuck` (benign stuck states) and `no_unexpected_stuck`.
-[^3]: Machine-checked, **0 axioms**: `src/Reduction.v`—`eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (preservation along a run); `src/TypeSafety.v`—`type_safety` and `P4_evaluation_terminates` (the run with fuel terminates via `eval_fuel_terminates`—P4); `safety_implies_no_paradox` in the current file is a *bridging formulation of type preservation* under `eval_fuel` (a separate “no paradox” predicate is not introduced); `src/Evaluator.v`—`safe_eval` / `safe_eval_sound` and the end-to-end `verified_pipeline` (typing ${}+{}$ evaluation).
+[^3]: Machine-checked, **0 axioms**: `src/Reduction.v`—`eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (preservation along a run); `src/TypeSafety.v`—`type_safety` and `P4_evaluation_terminates` (at every stage of fuel it is decidable whether the result is a value); `safety_implies_no_paradox` in the current file is a *bridging formulation of type preservation* under `eval_fuel` (a separate “no paradox” predicate is not introduced); `src/Evaluator.v`—`safe_eval` / `safe_eval_sound` and the end-to-end `verified_pipeline` (typing ${}+{}$ evaluation).
+[^4]: Machine-checked, **0 axioms**: `src/TypedTermination.v` (22 Qed)—`well_typed_terminates`, `try_step_complete` (the step function finds every step), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`.
 
 ---
 

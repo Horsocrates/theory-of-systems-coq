@@ -2,8 +2,8 @@
 title: "Chapter 4. One Discriminant: The Reduction Atlas and the Decidable Side"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md"
-sourceBlob: c8dc9081fbbf57e136377f824264f797716388ff
-translated: 2026-10-20
+sourceBlob: 57db24a9591562a614c4003cd2ddb31f0bbf883b
+translated: 2026-12-16
 status: draft
 ---
 
@@ -11,9 +11,9 @@ status: draft
 
 Chapter 15.3 gave the *negative* master structure: one diagonal *rules out* a decider where the boundary is a role-limit. The boundary has two sides, and the second has its own master structure, a *positive* one:
 
-> **where the boundary is decidable, it is drawn by one terminating criterion—the discriminant.**
+> **where the boundary is decidable, it is drawn by a terminating criterion; its pattern is the discriminant.**
 
-In short: *undecidability is one diagonal, decidability is one discriminant*. And these are one boundary, not two topics: the decidable (Element) face and the undecidable (role-limit) faces stand in *the same* extended capstone about the four faces of the boundary (15.3)—number is decidable; program / set / complexity are not. This chapter unfolds the Element face: what draws it, why by one criterion, and why choice on it is free of the Axiom of Choice.
+In short: *undecidability is one diagonal, decidability is one terminating criterion*. And these are one boundary, not two topics: the decidable (Element) face and the undecidable (role-limit) faces stand in *the same* extended capstone about the four faces of the boundary (15.3)—number is decidable; program / set / complexity are not. This chapter unfolds the Element face: what draws it, why by one criterion, and why choice on it is free of the Axiom of Choice.
 
 ## The Discriminant: A Rational Eigenvalue
 
@@ -35,15 +35,15 @@ $$
   \Delta = r^{2}\ \text{for some integer } r.
 $$
 
-The *key directing* side of this bridge is singled out by machine: an integer root of the characteristic polynomial *forces* a square discriminant ($\Delta=(2x-\trace)^2$); the contrapositive: $\Delta$ is not a square $\Rightarrow$ there is no rational root $\Rightarrow$ role-limit. And the question “is $\Delta$ a perfect square?” itself is **decidable** by a *terminating* computation (take the integer part of the root and check the square): the Element boundary is drawn—the presence of a rational characteristic root is decided in a finite number of steps.[^1]
+The bridge is machine-checked in both directions. An integer root of the characteristic polynomial *forces* a square discriminant ($\Delta=(2x-\trace)^2$), and a square discriminant gives a root. And the question “is $\Delta$ a perfect square?” itself is **decidable** by a *terminating* computation (take the integer part of the root and check the square), and the answer exists for *any* $\Delta$: the Element boundary is drawn—the presence of a rational characteristic root is decided in a finite number of steps. Let us distinguish two layers here. The *question* about the spectrum is always on the Element side; *square* or non-square divides the eigenvalue itself—whether it is rational or a role-limit.[^1]
 
 Examples from the atlas itself: $\Delta=9$ is a perfect square, there is a rational characteristic root (Element); $\Delta=8$ (Hadamard) and $\Delta=32$ (Pell) are not squares, there is no rational root ($\sqrt2$), and this is a role-limit. Here a role-limit means *not* the uncomputability of a process (as with the diagonal) but *going beyond the rational Element layer*: $\sqrt{\Delta}$ requires an extension of the carrier—exactly the rational / irrational barrier that divided Part IV, now as a decidable *test*.
 
-## The Reduction Atlas: Different Engines, One Question
+## The Reduction Atlas: Different Engines, One Matrix
 
-The strength of the positive side is that this *one* criterion covers a great deal. Several seemingly unrelated “engines”—Pell’s equation, Niven’s theorem (rational values of the cosine at rational angles), quadratic surds, parity, unimodular matrices—all *reduce to the same question*: “is the discriminant a perfect square?” This is the **reduction atlas**: different surfaces, one underlying criterion.[^2]
+The strength of the positive side is that one $2\times2$ matrix carries a great deal. Several seemingly unrelated “engines” are read off it through three integers—the trace, the determinant, and $\Delta=\trace^2-4\det$. Quadratic surds and Pell’s equation ask whether $\Delta$ is *a perfect square*. Unimodularity looks at the determinant: $|\det|=1$. Niven’s theorem (rational values of the cosine at rational angles) looks at the trace: a rotation closes up only for $\trace\in\{0,\pm1,\pm2\}$, and this is proved for all rational traces. Parity reads the values of the character in the cells themselves. This is the **reduction atlas**: different surfaces, one carrier, and a finite check on each.[^2]
 
-Structurally, this is the *mirror* of 15.3. There one diagonal ($b\neq\negb b$) turned out to be the root of many negative results; here one discriminant (is $\Delta$ a square?) turns out to be the root of many *positive*, decidable ones. The finitization boundary has two axes of symmetry, and each is unique.
+Structurally, this is the *mirror* of 15.3. There one diagonal ($b\neq\negb b$) turned out to be the root of many negative results; here many *positive*, decidable results have one form—a terminating criterion. The discriminant is its pattern: a question about the infinite (is there a root among all fractions?) reduces to checking one integer. The two sides are incompatible by a proved theorem: a boundary drawn by a terminating criterion admits no self-negating witness.
 
 ## Choice without the Axiom of Choice
 
@@ -51,33 +51,41 @@ On the decidable side one more thing is given for free—*choice*. If a predicat
 
 This is the same line as in our set theory without AC (deterministic choice: argmax-by-index, the first witness): where the role-limit side would require an *oracle* (an unreachable choice from all at once), the Element side *computes* the choice in a finite number of steps—on a finite ordered carrier with a decidable predicate. Choice as a process, not as an oracle—P4 in action.
 
-And this is not the ceiling of the finite. The same device—a decidable criterion plus a canonical order (the least element of $ℕ$)—rises as a *ladder*: from a countable carrier (countable choice) to a countable chain (dependent choice) and to an infinite tree with decidable branching (Kőnig’s lemma). At every rung, as long as the criterion is decidable and the carrier is ordered, choice remains *computable*, and the Axiom of Choice is not required. The synthesis is one: of the five levels of the ladder, four are free of the Axiom of Choice—the finite, the countable, the dependent, and Kőnig’s—and its price falls exactly on the fifth, where the predicate becomes undecidable. Ramsey’s theorem sits on the same boundary: finite Ramsey is *decidable* ($R(3,3)=6$ is computed by exhaustive search), while infinite Ramsey is a role-limit (one must choose a color that repeats infinitely). The same Element/role-limit face on which the whole chapter stands.[^4]
+And this is not the ceiling of the finite. The same device—a decidable criterion plus a canonical order (the least element of $ℕ$)—rises as a *ladder*: from a countable carrier (countable choice) to a countable chain (dependent choice) and to an infinite tree with finite branching, where it is decidable whether the branch under a given node is infinite (Kőnig’s lemma). At every rung, as long as the criterion is decidable and the carrier is ordered, choice remains *computable*, and the Axiom of Choice is not required. Kőnig’s step—“an infinite node has an infinite child”—is moreover also a theorem, not a premise. The synthesis is single: four levels of the ladder—the finite, the countable, the dependent, and Kőnig’s—are proved without the Axiom of Choice; the fifth, where the predicate is undecidable, is named as the boundary, and on it choice becomes an assumption. Ramsey’s theorem sits on the same boundary: finite Ramsey is *decidable* ($R(3,3)=6$ is computed by exhaustive search), while infinite Ramsey is a role-limit (one must choose a color that repeats infinitely). The same Element/role-limit face on which the whole chapter stands.[^4]
 
 ## The Discriminant as a Decision Procedure
 
-Let us gather the positive side into one. The diagonal (15.3) *rules out* a decider for role-limit boundaries; the discriminant *gives* a decider for the Element boundary. This is the exact mirror:
+Let us gather the positive side into one. The diagonal (15.3) *rules out* a decider for role-limit boundaries; the discriminant *gives* a decider for the Element boundary. This is the mirror:
 
 $$
 \underbrace{\text{diagonal}}_{\text{no decider}}\ (\text{15.3})
-  \quad\Longleftrightarrow\quad
+  \quad\bigm|\quad
   \underbrace{\text{discriminant}}_{\text{a decider exists}}\ (\text{here}).
 $$
 
-And both stand in one theorem about the faces of the boundary: number is *Element*-drawn (the discriminant), program / set / complexity are role-limit-drawn (the diagonal).[^5] One boundary, two master structures: the *diagonal* (negative) $\oplus$ the *discriminant* (positive). This is the spine of the part.
+And both stand in one theorem about the faces of the boundary: number is *Element*-drawn (the discriminant), program / set / complexity are role-limit-drawn (the diagonal).[^5] One boundary, two master structures: the *diagonal* (negative) $\oplus$ the *terminating criterion* (positive; its pattern is the discriminant). This is the spine of the part.
 
-## The Horizon: General Degree
+## Any Size: One Procedure
 
-Let us be exact about scale. The discriminant criterion is carried out in our system *concretely*—for the quadratic case ($2\times2$, $\Delta=\trace^2-4\det$) and for the five engines of the atlas, all by machine and 0-axiom. A *fully general* procedure—deciding the rationality of the spectrum *in any degree* ($n\times n$, the rational roots of an arbitrary characteristic polynomial)—is a natural *continuation* of the same criterion (the rational root test and the factorization of the characteristic polynomial; for higher degrees one discriminant no longer suffices). In our system it has so far been developed case by case (the quadratic atlas), not closed into *one* procedure of general degree; this is the nearest horizon of the positive side, not a claimed result.
+The discriminant answers the question of a rational spectrum for $2\times2$ matrices. For higher sizes one discriminant no longer suffices, but the *terminating criterion* itself remains, and it is the same for all sizes. Let $A$ be an integer $n\times n$ matrix. Its rational eigenvalue is necessarily an *integer*, and an integer eigenvalue *divides* $\det(-A)$: modulo this value the matrices $xI-A$ and $-A$ coincide. Therefore one must search among finitely many integers:
 
-The distinction is honest and of the same kind as in 15.2–15.3 (in 15.3 four faces are assembled by machine, in 15.2 the top of the ladder is a standard reading): here the quadratic discriminant and the atlas are assembled by machine, and the general degree is named as a direction.
+$$
+\lambda\inℚ\ \text{is an eigenvalue of } A
+  \quad\Longrightarrow\quad
+  \lambda\inℤ,\ \ \lambda \mid \det(-A),
+$$
+
+and when $\det(-A)=0$, zero itself is an eigenvalue. The search is finite, an answer always exists—the rationality of the spectrum is decidable *for any* $n$, 0 axioms.[^6]
+
+The horizon is another question of the same side—the full factorization of the characteristic polynomial. For $n\le3$ a polynomial without a rational root is irreducible; starting from $n=4$ this is no longer so, and a search for roots is not enough for the factorization.
 
 ## E/R/R Analysis and What the Chapter Has Prepared
 
-**Rules (L5).**  The discriminant $\Delta=\trace^2-4\det$ is a *rule* that draws the Element boundary: “$\Delta$ is a perfect square $\Rightarrow$ rational spectrum $\Rightarrow$ Element.” Its terminating realization is the perfect-square test; the reduction atlas is a rule that reduces many engines to this one.
+**Rules (L5).** The discriminant $\Delta=\trace^2-4\det$ is a *rule* that draws the Element boundary: “$\Delta$ is a perfect square $\Rightarrow$ rational spectrum $\Rightarrow$ Element.” Its terminating realization is the perfect-square test; the reduction atlas is a rule that reads many engines off one matrix.
 
 **Roles (L4).**  “Rational spectrum / Element” versus “irrational / role-limit” are two roles of the spectral datum; the decider (the square test) is a role-criterion; the first witness is the role of *choice-as-computation* (not an oracle).
 
-**Elements (L1${}+{}$P4).**  Concrete matrices, values of $\Delta$, finite lists of witnesses. *Not* an element *of the current confirmed layer*: a closed procedure of general degree—a boundary of coverage, not an ontological P4 exclusion (rational root procedures exist).
+**Elements (L1${}+{}$P4).** Concrete matrices, values of $\Delta$, finite lists of witnesses. *Not* an element: an irrational eigenvalue is a role-limit, which has a rule but no rational number.
 
 | **Component** | **What it determines** | **E/R/R category** |
 |---|---|---|
@@ -87,15 +95,16 @@ The distinction is honest and of the same kind as in 15.2–15.3 (in 15.3 four f
 
 **P4 diagnostics.**  The decidable side is exactly the *finitizable* side: the boundary folds into a terminating test, and this is what “Element” means. The discriminant is the *positive* face of the finitization boundary, the diagonal the *negative* one; together they are the very boundary that divides the computable from the uncomputable.
 
-**What the chapter has prepared.**  The second master structure of the part has been presented: decidability is one discriminant ($\Delta$ is a perfect square), the reduction atlas reduces many engines to it, and choice on this side is free of the Axiom of Choice. Everything proved here is 0-axiom and machine-checked; the general degree is honestly named as a horizon. Next comes Chapter 15.5: *type safety through fuel*, where an infinite chain of reductions is finitized into a finite run—one more face of the same boundary; and the finale, 15.7, will bring both master structures together: *diagonal $\oplus$ discriminant—one finitization boundary*.
+**What the chapter has prepared.** The second master structure of the part has been presented: decidability is one terminating criterion; its pattern is the discriminant, the reduction atlas reads many engines off one matrix, the rationality of the spectrum is decided for any size, and choice on this side is free of the Axiom of Choice. Everything proved here is 0-axiom and machine-checked. Next comes Chapter 15.5: *type safety through fuel*, where a chain of reductions is finitized into a finite run—one more face of the same boundary; and the finale, 15.7, will bring both master structures together: *diagonal $\oplus$ terminating criterion—one finitization boundary*.
 
 ---
 
-[^1]: Machine-checked, **0 axioms**: `src/cs/BoundaryDecidability.v`—`is_square` (the perfect-square test via the integer root), `rational_split` ($\Delta$ is a square), `discriminant_element_drawn` (the Element-drawnness of the criterion). The bridge and the discriminant: `src/stdlib/ReductionAtlasSynthesis.v`—`disc` / `tr2` / `det2`, `disc_eq` ($\Delta=\trace^2-4\det=(a{-}d)^2{+}4bc$), `char_poly_complete_square`, and the directing `eigenvalue_forces_square_disc` (a rational root $\Rightarrow$ a square $\Delta$). The full iff is a standard mathematical reading for an integer $2\times2$.
-[^2]: Machine-checked, **0 axioms**: the capstone `src/stdlib/ReductionAtlasSynthesis.reduction_atlas_synthesis` (all engines reduced to `disc`); the five engines are `ReductionAtlasPell.v`, `ReductionAtlasNiven.v`, `ReductionAtlasSurd.v`, `ReductionAtlasParity.v`, `ReductionAtlasUnimodular.v` (additional quadratic lemmas are in `QuadraticDiscriminant.v`).
+[^1]: Machine-checked, **0 axioms**: `src/cs/BoundaryDecidability.v`—`is_square` (the perfect-square test via the integer root), `rational_split` ($\Delta$ is a square), `discriminant_element_drawn` (the Element-drawnness of the criterion). The bridge and the discriminant: `src/stdlib/ReductionAtlasSynthesis.v`—`disc` / `tr2` / `det2`, `disc_eq` ($\Delta=\trace^2-4\det=(a{-}d)^2{+}4bc$), `char_poly_complete_square`, and the directing `eigenvalue_forces_square_disc` (an integer root $\Rightarrow$ a square $\Delta$). The full iff is in `src/cs/BoundaryDichotomy.v`: `integer_eigenvalue_iff_disc_square_Z`, `matrix_boundary_element_drawn`; the same for a rational trace and determinant is `src/foundation/DiscriminantCompleteEigenvalue.rational_eigenvalue_iff_disc_square`.
+[^2]: Machine-checked, **0 axioms**: the capstone `src/stdlib/ReductionAtlasSynthesis.reduction_atlas_synthesis` (the bridge “an integer root $\Rightarrow$ a square $\Delta$” and five sample matrices); Niven’s theorem for any rational trace is `src/stdlib/CrystallographicRestriction.crystallographic_restriction`; the incompatibility of the two sides is `src/cs/BoundaryDichotomy.element_drawn_excludes_self_reflective`; the five engines are `ReductionAtlasPell.v`, `ReductionAtlasNiven.v`, `ReductionAtlasSurd.v`, `ReductionAtlasParity.v`, `ReductionAtlasUnimodular.v` (additional quadratic lemmas are in `QuadraticDiscriminant.v`).
 [^3]: Machine-checked, **0 axioms**: `src/cs/DecidableSelection.v` (7 Qed)—`first_witness` (the first witness in a list) with `first_witness_sound / complete / first`, `decidable_list_choice` (choice under a decidable finite predicate).
-[^4]: Machine-checked, **0 axioms**: `src/cs/CountableSelectionFree.v` (6 Qed, `countable_selection_free`, `dec_family_choice`); `CountableDependentChoiceFree.v` (7 Qed, `countable_dependent_choice_free`, `dc_chain_step`); `DecidableKonig.v` (7 Qed, `decidable_konig`); the synthesis `SelectionWithoutChoiceSynthesis.v` (8 Qed, `selection_without_choice_synthesis`: `count_free_4` are free, `count_priced_1` comes with a price); the boundary is `RamseyBoundary.v` (15 Qed, `R33_upper` / `R33_lower` /  `ramsey_3_3`, $R(3,3)=6$).
-[^5]: The Element face and the role-limit faces together: `src/cs/BoundaryDecidability.one_boundary_three_faces` and `KolmogorovRoleLimit.one_boundary_four_faces` (**0 axioms**): `discriminant_element_drawn` stands in one conjunction with `halting_role_limit_drawn` and Cantor.
+[^4]: Machine-checked, **0 axioms**: `src/cs/CountableSelectionFree.v` (7 Qed, `countable_selection_free`, `dec_family_choice`); `CountableDependentChoiceFree.v` (7 Qed, `countable_dependent_choice_free`, `dc_chain_step`); `DecidableKonig.v` (8 Qed, `decidable_konig`—the path given the step); `KonigLemma.v` (4 Qed, `konig_step_proved`—the step itself, `konig_lemma`); the synthesis `SelectionWithoutChoiceSynthesis.v` (8 Qed, `selection_without_choice_synthesis`); the boundary is `RamseyBoundary.v` (15 Qed, `R33_upper` / `R33_lower` /  `ramsey_3_3`, $R(3,3)=6$).
+[^5]: The Element face and the role-limit faces together: `src/cs/BoundaryDecidability.one_boundary_three_faces` and `KolmogorovRoleLimit.one_boundary_four_faces` (**0 axioms**): `discriminant_element_drawn` stands in one conjunction with `halting_role_limit_drawn` and Cantor. The same pair without premises is `src/cs/ComputationBoundary.computation_boundary`.
+[^6]: Machine-checked, **0 axioms**: `src/foundation/RationalSpectrumDecidable.v` (6 Qed)—`eigenvalue_divides_det`, `rational_spectrum_element_drawn`; the integrality of a rational eigenvalue for any $n$ is `src/foundation/DeterminantModB.rational_eigenvalue_nxn_is_integer`.
 
 ---
 

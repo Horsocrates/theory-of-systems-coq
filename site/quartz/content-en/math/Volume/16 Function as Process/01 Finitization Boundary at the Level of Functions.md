@@ -2,8 +2,8 @@
 title: "Chapter 1. The Finitization Boundary at the Level of Functions"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/01 Граница финитизации на уровне функций.md"
-sourceBlob: 8850dd61f0cb9d976ca98c3f438d12489b9383ab
-translated: 2026-10-20
+sourceBlob: b69f1994373d32590ca4e5ada60dd96ae94a1aa3
+translated: 2026-12-16
 status: draft
 ---
 
@@ -19,7 +19,7 @@ This part raises the same line one rung higher—to the level of *functions*. Th
 
 Transcendental functions are a stronger sublayer of this role-limit side: not every infinite series is transcendental (the geometric $1/(1-x)$ is rational but nonpolynomial). And just as for numbers this boundary was an *arrangement* rather than a defect (the irrational is a number-process that does not reduce to a finite fraction, not a spoiled rational), so here a nonpolynomial series is a process function whose coefficient tail does not break off, not an object that “fell short of a polynomial.”
 
-The chapter lays the foundation of the whole part. It answers three questions. *The first*: why in our system numbers are already processes while functions are not yet, and what this asymmetry consists in (§ 16.1.2). *The second*: how to remove it—how to reify a function as a process (§ 16.1.3). *The third*: where the Element/role-limit boundary runs on functions, and how a polynomial differs from a nonpolynomial series exactly as the rational differs from the irrational (§ 16.1.4). Then come the ladder of objects number $\to$ function $\to$ functional (§ 16.1.5) and the E/R/R analysis with the transition to the calculus of series (§ 16.1.6).
+The chapter lays the foundation of the whole part. It answers three questions. *The first*: why in our system numbers are already processes while functions are not yet, and what this asymmetry consists in (§ 16.1.2). *The second*: how to remove it—how to reify a function as a process (§ 16.1.3). *The third*: where the Element/role-limit boundary runs on functions, and how one cut separates the rational from the irrational, and the polynomial from the nonpolynomial series (§ 16.1.4). Then come the ladder of objects number $\to$ function $\to$ functional (§ 16.1.5) and the E/R/R analysis with the transition to the calculus of series (§ 16.1.6).
 
 Further on, the part will unfold this foundation: the calculus of process functions (Chapter 16.2), their composition and the *formal heart* of the identity $e^{-\ln(1-x)} = 1/(1-x)$ (Chapter 16.3), the process exponential over a real process argument (Chapter 16.4), and the analytic bridge that closes the functional equation of the logarithm (Chapter 16.5). The part ends with a synthesis of the reification ladder (Chapter 16.6).
 
@@ -57,11 +57,11 @@ In this language the basic functions of analysis are concrete coefficient proces
 - the exponential $e^x = \sum_n \dfrac{x^n}{n!}$ is the process $c_n = 1/n!$;
 - the logarithm $-\ln(1-x) = \sum_{m\ge 1} \dfrac{x^m}{m}$ is the process $c_0 = 0$, $c_m = 1/m$.
 
-Each of them is a *rule* that yields the $n$-th coefficient in a finite number of steps, not a completed object. Already here it is worth noting a difference to which the chapter will return: the geometric $1/(1-x)$ is a *rational* function (its series is infinite, but the function itself is a ratio of polynomials), whereas the exponential and the logarithm are classical *transcendental* functions. All three are nonpolynomial; transcendence is a finer cut *within* the nonpolynomial layer. The function has become what the number became in Part IV: a process.
+Each of them is a *rule* that yields the $n$-th coefficient in a finite number of steps, not a completed object. Already here it is worth noting a difference to which the chapter will return: the geometric $1/(1-x)$ is a *rational* function (its series is infinite, but the function itself is a ratio of polynomials), whereas the exponential and the logarithm are *transcendental*: their series satisfy no equation with polynomial coefficients. All three are nonpolynomial; transcendence is a finer cut *within* the nonpolynomial layer.[^8] The function has become what the number became in Part IV: a process.
 
 ## The Element/Role-Limit Boundary on Functions
 
-Having reified the function, we obtain an object along which the finitization boundary can run. And it runs exactly where it does for numbers: along whether the process *breaks off*.
+Having reified the function, we obtain an object along which the finitization boundary can run. And it runs exactly where it does for numbers: along whether the process *is equal* to a finite datum. For series this is seen directly on the coefficients.
 
 A process function is an *Element* if its coefficient process *terminates*: from some index $N$ on, all coefficients are zero. This is exactly a *polynomial*—a finite sum of powers. In our system it is written as follows:
 
@@ -70,26 +70,28 @@ Definition is_polynomial (f : FPS) : Prop :=
   exists N, forall n, (N <= n)%nat -> f n == 0.
 ```
 
-A polynomial *terminates* in the same sense in which a rational number and a halting algorithm terminate: after a finite amount of data nothing new arises, and the tail of the process is identically zero. A constant function, the identity, any polynomial—all are on the Element side.[^3]
+A polynomial *terminates*: after a finite amount of data nothing new arises, and the tail of the process is identically zero. It is wholly given by a finite list of coefficients. A constant function, the identity, any polynomial—all are on the Element side.[^3]
 
-A process function is a *role-limit* if its coefficient process does *not* terminate: whatever threshold $N$ we take, a nonzero coefficient will be found beyond it. This is exactly a *nonpolynomial* formal series: the coefficient process has no zero tail (transcendence is a stronger property and does not coincide with being nonpolynomial: the geometric function is nonpolynomial but rational). And this status is proved directly: the geometric function and the exponential are *not* polynomials.[^4] All the coefficients of the geometric function equal one; those of the exponential equal $1/n!$, and neither ever vanishes. There is no zero tail—the process does not break off—the function is a role-limit.
+A process function is a *role-limit* if its coefficient process does *not* terminate: whatever threshold $N$ we take, a nonzero coefficient will be found beyond it. This is exactly a *nonpolynomial* formal series: the coefficient process has no zero tail (transcendence is a stronger property and does not coincide with being nonpolynomial: the geometric function is nonpolynomial but rational). And this status is proved directly: the geometric function, the exponential, and the logarithm are *not* polynomials.[^4] All the coefficients of the geometric function equal the number one; those of the exponential equal $1/n!$, those of the logarithm $1/n$ for $n\ge1$. There is no zero tail—the process does not break off—the function is a role-limit.
 
-It is worth seeing how much this is *the very same* boundary as in Part IV. There a number was an Element if and only if its process of approximations stabilized on a finite fraction (the rational), and a role-limit when the approximations went on without end (the irrational). Here a function is an Element if and only if its process of coefficients stabilizes at zero (the polynomial), and a role-limit when the coefficients go on without end (the nonpolynomial series). *One cut*—whether the process breaks off or not—applied to objects of different levels.
+It is worth seeing how much this is *the very same* boundary as in Part IV. There a number is an Element if and only if its process of approximations *is equal* to a finite fraction (the rational), and a role-limit when it is equal to no finite fraction (the irrational). Here a function is an Element if and only if its process of coefficients *is equal* to a finite list (the polynomial), and a role-limit when it is equal to no finite list (the nonpolynomial series). *One cut*—whether the process is equal to a finite datum—applied to objects of different levels.
+
+What belongs to each level is its equality. Series are equal coefficient by coefficient, so the breaking off belongs to the series itself: equal series break off together. Process numbers are equal when their difference tends to zero (a point is a class of equal processes, Chapter 4.3), so the stopping of the approximations belongs to the *record* of a number. The number one is written by the process $1, 1, 1, …$, which stands still, and by the process $2,\; 1\tfrac12,\; 1\tfrac14,\; 1\tfrac18, …$, which goes on without end; what makes it rational is equality with a fraction. $\sqrt2$ has no such fraction, whatever record we take.[^7]
 
 And just as the irrational number was a process rather than a hole (Part IV), so the nonpolynomial function here is a full-fledged process object rather than an unfinished polynomial. That this is a *working* object and not an empty name is visible already now: the defining equation of the geometric function $(1-x)\cdot
 \frac{1}{1-x} = 1$ is checked *at the level of coefficients*—the convolution of the processes $(1,-1,0,…)$ and $(1,1,1,…)$ gives $(1,0,0,…)$.[^5]
 
 ## The Reification Ladder: Number $\to$ Function $\to$ Functional
 
-What has been done in this chapter takes its place in a common series. The process program of the volume proceeds along a *ladder of objects*, and the Element/role-limit boundary runs through each of its rungs in the same way—along whether the process breaks off or not.
+What has been done in this chapter takes its place in a common series. The process program of the volume proceeds along a *ladder of objects*, and the Element/role-limit boundary runs through each of its rungs in the same way—along whether the process is equal to a finite datum.
 
-| level of the object | Element (terminates) | role-limit (does not break off) |
+| level of the object | Element (equal to a finite datum) | role-limit (not equal to a finite datum) |
 |---|---|---|
 | number | rational | irrational |
 | function | polynomial | nonpolynomial series |
 | functional | *(finitary)* | *(general)—horizon* |
 
-The first row is Part IV (and, in algorithmic form, Part XV). The second is this part; and within its role-limit layer the nonpolynomial series are further divided into rational, algebraic, and transcendental—a finer classification to which the part will return. The third is the *horizon*: functionals (maps of functions to numbers or to functions) await their reification just as functions awaited it before this part; in our system this rung has not yet been built, and we honestly hold it as a direction, not as a ready storey.
+The first row is Part IV (and, in algorithmic form, Part XV). The second is this part; and within its role-limit layer the series are further divided into layers nested one inside another: the polynomials lie among the rational series, the rational among the algebraic, and beyond the algebraic stand the transcendental—the exponential and the logarithm.[^8] The third is the *horizon*: functionals (maps of functions to numbers or to functions) await their reification just as functions awaited it before this part. Individual functionals exist in the system—the integral of Part V and the evaluation of a value in Chapter 16.5; the general rung has not yet been built, and we honestly hold it as a direction, not as a ready storey.
 
 What matters is that this is *one* boundary rising through the levels, not three different boundaries. The same P4 triad: at every rung the Element side is the finitely actual, computable in a finite number of steps; the role-limit side is a process not reducible to a completed object. The reification of the function is the *ontological completion* of the program at the next rung, not a separate trick: after numbers, functions too become processes.
 
@@ -110,9 +112,9 @@ Let us gather the chapter into the E/R/R triad—as it is read in the very carri
 
 **Roles.** `FPS` plays the role of a *function* reified as a process. The function here is an object-in-the-theory, a rule that yields a coefficient, not an external map. This removes the ontological asymmetry with which the chapter began.
 
-**Rules.** The boundary is set by one rule about the *tail* of the process: if there is a terminating zero tail, the function is an Element (a polynomial); if not, a role-limit (a nonpolynomial series). The same rule about the breaking off of a process that divided numbers in Part IV now works on functions.
+**Rules.** The boundary is set by one rule about the *tail* of the process: if there is a terminating zero tail, the function is an Element (a polynomial); if not, a role-limit (a nonpolynomial series). This is the rule of Part IV about equality to a finite datum: for series, equal coefficient by coefficient, it is precisely the rule about the tail.
 
-**P4 diagnostics.** The function-as-coefficient-process is divided by the finitization boundary exactly as the number-as-process-of-approximations: Element $\Leftrightarrow$ the process terminates, role-limit $\Leftrightarrow$ it does not terminate. This is *the same* boundary raised one level higher in the hierarchy of objects (number $\to$ function). It requires no new axiom: everything built in the chapter has 0 axioms and is machine-checked.[^6]
+**P4 diagnostics.** The function-as-coefficient-process is divided by the finitization boundary exactly as the number-as-process-of-approximations: Element $\Leftrightarrow$ the process is equal to a finite datum, role-limit $\Leftrightarrow$ it is equal to none. This is *the same* boundary raised one level higher in the hierarchy of objects (number $\to$ function). It requires no new axiom: everything built in the chapter has 0 axioms and is machine-checked.[^6]
 
 **What the chapter prepares.** We have a carrier—the function as a coefficient process—and a boundary on it. For reified functions to *live*, this carrier needs operations: addition, multiplication (convolution), the derivative—that is, a *calculus*. Chapter 16.2 builds it: formal power series form a commutative ring on which the derivative and the Leibniz and power rules are defined. And the defining equation of the geometric function that appeared briefly here ($(1-x)\cdot\frac{1}{1-x}=1$ on coefficients) will turn out to be the first example of how the identities of analysis become checkable *process recurrences*.
 
@@ -121,9 +123,11 @@ Let us gather the chapter into the E/R/R triad—as it is read in the very carri
 [^1]: `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 axioms**): `Definition FPS := nat -> Q`. The reification of a function as the process of its coefficients; the name `FPS` stands for formal power series.
 [^2]: Ibid., `src/FormalPowerSeries.v`: `geom_fps := fun _ => 1` (the geometric $1/(1-x)$, all $c_n = 1$); `exp_fps := fun n => / Qfact n` (the exponential, $c_n = 1/n!$); `log1m_fps` ($-\ln(1-x)$, $c_0 = 0$, $c_{k+1} = 1/(k{+}1)$). Machine-checked, 0 axioms.
 [^3]: `src/FormalPowerSeries.v`: `fps_one_polynomial` (one is a polynomial), `fps_X_polynomial` (the monomial $x$ is a polynomial). Machine-checked, 0 axioms.
-[^4]: Ibid.: `geom_not_polynomial` ($1/(1-x)$ is not a polynomial—all $c_n = 1 \neq 0$) and `exp_fps_not_polynomial` ($e^x$ is not a polynomial—$1/n! \neq 0$ for every $n$). Machine-checked, 0 axioms.
+[^4]: Ibid.: `geom_not_polynomial` ($1/(1-x)$ is not a polynomial—all $c_n = 1 \neq 0$) and `exp_fps_not_polynomial` ($e^x$ is not a polynomial—$1/n! \neq 0$ for every $n$). The strong form for all three series—after every place there is a nonzero coefficient: `geom_never_ends`, `exp_never_ends`, `log1m_never_ends` in `src/algebra/FormalSeriesLayers.v`. Machine-checked, 0 axioms.
 [^5]: `src/FormalPowerSeries.v`: `geom_inverse_fps`—$(1-X)\cdot\texttt{geom} = \texttt{1}$ on coefficients. Machine-checked, 0 axioms. This is already the calculus of process functions—Chapter 16.2 turns to it.
 [^6]: The whole carrier and the boundary of the chapter come from `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 axioms**, `Print Assumptions` = “Closed under the global context” for the key lemmas).
+[^7]: `src/analysis/ElementByEquality.v` (12 Qed, 0 Admitted, **0 axioms**): `both_records` (every rational number has a record that stops and the record $q+1/2^n$, which does not stop), `number_element_by_equality` (equality with a fraction carries over to every record of the same number), `square_two_is_not_element` (a process with square $2$ is equal to no fraction), `square_root_of_two_exists`, `polynomial_is_finitely_given` (a polynomial is exactly a series equal to a finite list), `polynomial_by_equality` (equal series break off together). The result is `element_by_equality`.
+[^8]: `src/algebra/FormalSeriesLayers.v` (42 Qed, 0 Admitted, **0 axioms**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` and `log1m_not_algebraic`—the series of the exponential and the series of the logarithm satisfy no equation $P_0+P_1f+…+P_Kf^K=0$ with polynomials $P_k$ among which there is a nonzero one. The result is `layers_capstone`.
 
 ---
 

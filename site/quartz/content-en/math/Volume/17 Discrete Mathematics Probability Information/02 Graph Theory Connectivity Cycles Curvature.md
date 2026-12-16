@@ -2,8 +2,8 @@
 title: "Chapter 2. Graph Theory: Connectivity, Cycles, Curvature"
 lang: en
 translationOf: "math/Том Математика/17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md"
-sourceBlob: 3bb2f3b55f0161b4a76f7c24087bbf04ab1a83cd
-translated: 2026-10-20
+sourceBlob: 66c272d3beac016abf582c860c30011b9b4520ab
+translated: 2026-12-16
 status: draft
 ---
 
@@ -22,18 +22,17 @@ A graph is built from the empty one by adding vertices and edges; the membership
 
 ## Connectivity and Acyclicity—Terminating Processes
 
-The main questions about a graph—whether one vertex is *reachable* from another and whether there is a *cycle*—are settled by depth-first search. And the key P4 point: this search *terminates*, because the graph is finite, and the depth of the search is bounded by the number of vertices itself[^2].
+The main questions about a graph—whether one vertex is *reachable* from another and whether there is a *cycle*—are settled by depth-first search. And the key P4 point: this search *terminates*, because the graph is finite, and the depth of the search is bounded by the number of vertices itself. The bound loses nothing: from every path the repetitions can be removed, and a path without repetitions is no longer than the list of vertices. Therefore the answer of the search is correct in both directions: “yes” when a path exists, “no” when it does not[^2].
 
 *The fuel bound is finitization itself: a search over a finite graph must stop, and reachability becomes an Element predicate.*
 
-The comparison with the finitization boundary is direct. Reachability in a finite graph is a terminating process (Element). Reachability in an *infinite* graph is already the role-limit side: the search may not terminate, and “is it reachable?” becomes a question about a completed infinite object. Discreteness keeps us on the finite side precisely because the fuel is finite.
+The comparison with the finitization boundary is direct. Reachability in a finite graph is a terminating process (Element). Reachability in an *infinite* graph is already the role-limit side: the search may not terminate. The price has been measured on the simplest such graph, a single infinite path: the answer “arrives—does not arrive” for every path is equivalent to LPO[^7]. Discreteness keeps us on the finite side precisely because the fuel is finite.
 
 ## The Laplacian and the Spectrum
 
 It is convenient to gather the structure of a graph into one operator—the *graph Laplacian* $L = D - A$ (degrees minus adjacency). It is computed exactly over ℚ, and its rows *sum to zero*—a structural conservation law, a direct property of the definition[^3].
 
-The spectrum of the Laplacian is a bridge from structure to number: its eigenvalues (algebraic in general, not necessarily rational) encode connectivity (the second-smallest eigenvalue $\lambda_2$ is the algebraic connectivity; for a connected graph it is the smallest nonzero one), and the spectral entropy measures the “spread” of the structure[^4]. And the same Laplacian links the graph with physics: the spectral gap plays the role of the mass gap[^5].
-All of this is exact ℚ-arithmetic on a finite matrix: the Element side.
+The spectrum of the Laplacian is a bridge from structure to number. The quadratic form of the Laplacian of every graph equals the sum of the squares of the differences along the edges, so it is nonnegative, and every rational eigenvalue of the Laplacian is nonnegative. The form takes the value zero exactly on functions constant on the connected parts—this is how the operator *recognizes connectivity*: a graph is connected if and only if zero is given only by a constant function[^4]. The eigenvalues are algebraic in general, not necessarily rational; the second-smallest, $\lambda_2$, is called the algebraic connectivity. The spectral entropy compares the “spread” of several chosen graphs, and the spectral gap, in the physical reading, plays the role of the mass gap[^5]. The Laplacian is computed in exact ℚ-arithmetic on a finite matrix: the Element side.
 
 ## Discrete Curvature and the Physical Substrate
 
@@ -60,11 +59,12 @@ The structure and its spectrum are built; in the next chapter a measure is laid 
 ---
 
 [^1]: `Graph` as a pair of lists `mkGraph`; `has_node`, `has_edge` (Boolean, decidable), `neighbors`, `out_degree`, `well_formed`. Machine-checked, 0 axioms.
-[^2]: `is_reachable` and `is_acyclic_bool` are Boolean functions computed by fuel-bounded search (fuel $=$ the number of vertices). Machine-checked, 0 axioms.
-[^3]: `graph_laplacian` $=$ `path_degree` $-$ `path_adj` ($D-A$); the lemmas `L_row_sum_*`: every row of the Laplacian sums to $0$. Machine-checked, 0 axioms.
-[^4]: The spectral entropy of a graph and the graph propagator are formalized in separate clusters (`graph/SpectralEntropy`, `graph/GraphPropagator`); machine-checked, 0 axioms.
-[^5]: `laplacian_mass_gap_connection`: the spectral gap of the Laplacian as a discrete analogue of the mass gap. Machine-checked, 0 axioms.
-[^6]: The graph zoo and the graph–physics synthesis (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, the Anderson model) gather these bridges; machine-checked, 0 axioms.
+[^2]: `is_reachable` and `is_acyclic_bool` are Boolean functions computed by fuel-bounded search (fuel $=$ the number of vertices). Their correctness in both directions on every correctly written graph is `is_reachable_correct` and `is_acyclic_correct` (in `graph/GraphReachability`); the shortening of a path is `path_without_repetition`. Machine-checked, 0 axioms.
+[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (in `graph/GraphLaplacianGeneral`)—for every finite graph; on the path of three vertices the same is computed explicitly (`graph_laplacian`, `L_row_sum_*`). Machine-checked, 0 axioms.
+[^4]: `laplacian_energy` (the sum of the squares of the differences along the edges), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (in `graph/GraphLaplacianGeneral`). Machine-checked, 0 axioms.
+[^5]: `graph/SpectralEntropy` and `graph/GraphPropagator`: tables of values for several graphs and their comparison; `laplacian_mass_gap_connection`: the matrix entries from which the gap is composed on the path of three vertices. Reading the gap as a mass gap is a bridge to physics, not a theorem about a general graph. Machine-checked, 0 axioms.
+[^6]: The discrete Forman curvature along the edges of an adjacency list is `forman_curvature` (in `physics/GraphCurvature`); the sum of the angle defects of the Platonic solids is `geometry/DiscreteGaussBonnet`. The graph zoo and the graph–physics synthesis (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, the Anderson model) gather the bridges to physics on chosen graphs. Machine-checked, 0 axioms.
+[^7]: `reachability_on_infinite_paths_is_LPO` (in `graph/GraphReachability`). Machine-checked, 0 axioms: the equivalence is asserted; LPO itself is not assumed.
 
 ---
 

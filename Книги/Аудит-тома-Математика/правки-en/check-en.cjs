@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05|06|07|08|09 (по умолчанию 09)] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05|06|07|08|09|10|11 (по умолчанию 11)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -142,6 +142,26 @@ const PORTIONS = {
       '03 Category of Systems Sys L.md', '04 Functors Between Levels and Adjunction.md',
       '05 Adjunctions as a Universal Language of Dualities.md', '06 Processes as Universal Constructions Setoid as Topos.md',
       '07 Synthesis All of Tos as a Category Bridge to Type Theory Map of Boundaries.md'].map((p) => ({ en: V + '14 Category of Systems/' + p, mode: 'full' })),
+  ],
+  // Порция 10 — Части XV, XVI и XVII целиком
+  '10': [
+    ...['index.md', '01 Computation as Finitization.md', '02 Finite Memory and the Chomsky Hierarchy.md',
+      '03 One Diagonal Halting Rice Cantor Kolmogorov.md', '04 One Discriminant Reduction Atlas and the Decidable Side.md',
+      '05 Type Safety as Fuel Finitization.md', '06 Complexity as the Price of Finitization.md',
+      '07 Synthesis One Diagonal One Discriminant.md'].map((p) => ({ en: V + '15 Computation and the Finitization Boundary/' + p, mode: 'full' })),
+    ...['index.md', '01 Finitization Boundary at the Level of Functions.md', '02 Calculus of Process Functions.md',
+      '03 Composition Chain Rule and the Formal Heart E L.md', '04 Process Exponential Exp R.md',
+      '05 Analytic Bridge Eval and Tannery Theorem Closing the Logarithm Equation.md',
+      '06 Reification Ladder Number Function Functional.md'].map((p) => ({ en: V + '16 Function as Process/' + p, mode: 'full' })),
+    ...['index.md', '01 Combinatorics Process Counting.md', '02 Graph Theory Connectivity Cycles Curvature.md',
+      '03 Probability as an Operational Theory.md', '04 Random Processes and Markov Chains.md', '05 Shannon Entropy.md',
+      '06 Kolmogorov Complexity and Algorithmic Information.md', '07 Uncertainty Principle in Information.md'].map((p) => ({ en: V + '17 Discrete Mathematics Probability Information/' + p, mode: 'full' })),
+  ],
+  // Порция 11 — Часть XVIII целиком
+  '11': [
+    ...['index.md', '01 Ascending Tower of Role Types.md', '02 Depth Equals Rung of Omniscience.md',
+      '03 Determinacy Up the Hierarchy.md', '04 Well Ordering as Process over the Decidable.md',
+      '05 Synthesis the Hierarchy Is a Process.md'].map((p) => ({ en: V + '18 Process Hierarchy/' + p, mode: 'full' })),
   ],
 };
 
@@ -386,7 +406,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '09';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '11';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));
