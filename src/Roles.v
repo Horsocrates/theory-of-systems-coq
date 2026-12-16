@@ -222,15 +222,15 @@ Qed.
   ROLE-LEVEL SEPARATION
   ======================
 
-  Roles don't cross levels. An element at level < L plays roles
-  within systems at level L (not at levels > L or < L).
-
-  This follows directly from P1 + P2 (criterion level constraint).
+  L is the level of the system playing the role. Its containing
+  system must be one or more levels higher in this hierarchy.
+  The level test alone cannot establish which system contains it.
+  The criterion of the role bearer is checked separately below.
 *)
 
-(** A role instance is level-valid if it respects P1 *)
+(** Check the strict order of the bearer and parent levels. *)
 Definition role_level_valid (ri : RoleInstance L) : Prop :=
-  ri_parent_level L ri << L \/ ri_parent_level L ri = L.
+  L << ri_parent_level L ri.
 
 (** The system that plays a role has its criterion at a lower level *)
 Lemma role_instance_respects_P2 :
