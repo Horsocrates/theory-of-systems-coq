@@ -2,7 +2,7 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 702; записей с файлом: 8401.**
+**Файлов формализации, названных в проверенных главах: 702; записей с файлом: 8407.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/algebra/QuadraticExtension.v` | 5 | 1 | 0 |
 | — | `src/algebra/QuadraticFieldsQ.v` | 9 | 2 | 0 |
 | — | `src/algebra/QuadraticTower.v` | 29 | 4 | 0 |
-| 1870 | `src/algebra/QuinticUnsolvable.v` | 6 | 3 | 1 |
+| 1870 | `src/algebra/QuinticUnsolvable.v` | 6 | 3 | 0 |
 | — | `src/algebra/RadicalTower.v` | 22 | 3 | 0 |
 | 26 | `src/algebra/RationalRootTest.v` | 14 | 3 | 0 |
 | 27 | `src/algebra/SolvableGroup.v` | 22 | 3 | 0 |
@@ -163,7 +163,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 217 | `src/foundation/DeterminantModB.v` | 1 | 1 | 0 |
 | 2243 | `src/foundation/DichotomyOfCollections.v` | 3 | 1 | 0 |
 | 227 | `src/foundation/DiscriminantCompleteEigenvalue.v` | 1 | 1 | 0 |
-| 228 | `src/foundation/Distinction.v` | 159 | 13 | 0 |
+| 228 | `src/foundation/Distinction.v` | 163 | 14 | 1 |
 | 1965 | `src/foundation/DistinctionCoDefinition.v` | 48 | 9 | 0 |
 | 229 | `src/foundation/DistinctionProcess.v` | 1 | 1 | 0 |
 | 1966 | `src/foundation/DistinctionSideRole.v` | 11 | 2 | 0 |
@@ -196,7 +196,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2016 | `src/foundation/GraphTransitionN2.v` | 4 | 1 | 0 |
 | 2017 | `src/foundation/GroundedOrderedStructure.v` | 1 | 1 | 0 |
 | 277 | `src/foundation/H1AlgebraicDecider.v` | 3 | 3 | 0 |
-| 278 | `src/foundation/H1AlgebraicElement.v` | 3 | 2 | 1 |
+| 278 | `src/foundation/H1AlgebraicElement.v` | 3 | 2 | 0 |
 | 1884 | `src/foundation/HierarchyDepthLadder.v` | 7 | 1 | 0 |
 | 290 | `src/foundation/IndivisibleDistinction.v` | 2 | 1 | 0 |
 | 2023 | `src/foundation/KnowledgeDeterminacy.v` | 1 | 1 | 0 |
@@ -207,15 +207,15 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 302 | `src/foundation/L5_NatFromHierarchy.v` | 14 | 2 | 0 |
 | 1851 | `src/foundation/LambdaRunningVacuumBound.v` | 1 | 1 | 0 |
 | 1885 | `src/foundation/LandauerFromP4.v` | 1 | 1 | 0 |
-| 313 | `src/foundation/LawsFromDistinction.v` | 81 | 6 | 0 |
+| 313 | `src/foundation/LawsFromDistinction.v` | 82 | 7 | 0 |
 | 2058 | `src/foundation/LevelAscent.v` | 15 | 1 | 0 |
 | 2059 | `src/foundation/LevelNatIso.v` | 14 | 2 | 0 |
 | 315 | `src/foundation/LevelStructure.v` | 1 | 1 | 0 |
-| 316 | `src/foundation/LiouvilleBeyondAlgebraic.v` | 4 | 1 | 2 |
-| 1915 | `src/foundation/LiouvilleTranscendence.v` | 14 | 3 | 2 |
+| 316 | `src/foundation/LiouvilleBeyondAlgebraic.v` | 4 | 1 | 0 |
+| 1915 | `src/foundation/LiouvilleTranscendence.v` | 14 | 3 | 0 |
 | 321 | `src/foundation/MeasurementSynthesis.v` | 1 | 1 | 0 |
 | 2060 | `src/foundation/MetaPairStrength.v` | 11 | 4 | 0 |
-| 328 | `src/foundation/MonicRationalRoot.v` | 5 | 3 | 1 |
+| 328 | `src/foundation/MonicRationalRoot.v` | 5 | 3 | 0 |
 | 330 | `src/foundation/NestedDimensionsOpenTower.v` | 1 | 1 | 0 |
 | 331 | `src/foundation/NestedDistinction.v` | 1 | 1 | 0 |
 | 1847 | `src/foundation/NormFormTowerBridge.v` | 4 | 1 | 0 |
@@ -246,7 +246,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2229 | `src/foundation/QuantifierDepthLadder.v` | 16 | 3 | 0 |
 | 2242 | `src/foundation/QuestionsAboutANumber.v` | 5 | 1 | 0 |
 | 2204 | `src/foundation/RationalSpectrumDecidable.v` | 4 | 2 | 0 |
-| 1889 | `src/foundation/RecordingFromP4.v` | 2 | 1 | 1 |
+| 1889 | `src/foundation/RecordingFromP4.v` | 2 | 1 | 0 |
 | 1890 | `src/foundation/RecordingIsBedrock.v` | 1 | 1 | 0 |
 | 1891 | `src/foundation/RecordingVsDeterminacy.v` | 1 | 1 | 0 |
 | 1856 | `src/foundation/RoleLimitLadder.v` | 9 | 3 | 0 |
@@ -314,16 +314,16 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1837 | `src/LnMulReduction.v` | 4 | 1 | 0 |
 | 1830 | `src/Log2FunctionalEq.v` | 2 | 1 | 0 |
 | 609 | `src/MeanValueTheorem.v` | 51 | 3 | 0 |
-| 610 | `src/Measure.v` | 3 | 1 | 2 |
-| 611 | `src/MonotoneConvergence.v` | 8 | 4 | 2 |
+| 610 | `src/Measure.v` | 3 | 1 | 0 |
+| 611 | `src/MonotoneConvergence.v` | 8 | 4 | 0 |
 | 1866 | `src/Motzkin.v` | 2 | 1 | 0 |
 | 612 | `src/navier_stokes/AdvectionEnergyConservation.v` | 2 | 1 | 0 |
 | 613 | `src/navier_stokes/AttackSynthesis.v` | 4 | 1 | 0 |
 | 616 | `src/navier_stokes/ConcentrationBound.v` | 2 | 1 | 0 |
-| 617 | `src/navier_stokes/Depletion.v` | 2 | 1 | 1 |
-| 618 | `src/navier_stokes/EnergyConstraint.v` | 3 | 1 | 2 |
+| 617 | `src/navier_stokes/Depletion.v` | 2 | 1 | 0 |
+| 618 | `src/navier_stokes/EnergyConstraint.v` | 3 | 1 | 0 |
 | 619 | `src/navier_stokes/EnergyEstimate.v` | 11 | 1 | 0 |
-| 622 | `src/navier_stokes/FatouRegularity.v` | 3 | 1 | 2 |
+| 622 | `src/navier_stokes/FatouRegularity.v` | 3 | 1 | 0 |
 | 623 | `src/navier_stokes/FiniteDifference.v` | 9 | 2 | 0 |
 | — | `src/navier_stokes/GalerkinAdvection.v` | 22 | 1 | 0 |
 | 626 | `src/navier_stokes/GalerkinConvergence.v` | 1 | 1 | 0 |
@@ -334,7 +334,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1927 | `src/navier_stokes/GeometricGalerkinCayleyNS.v` | 35 | 1 | 0 |
 | 628 | `src/navier_stokes/GridFunction.v` | 4 | 2 | 0 |
 | 630 | `src/navier_stokes/HonestAssessment.v` | 1 | 1 | 0 |
-| 631 | `src/navier_stokes/InvariantRegion.v` | 4 | 1 | 2 |
+| 631 | `src/navier_stokes/InvariantRegion.v` | 4 | 1 | 1 |
 | 636 | `src/navier_stokes/PerModeBound.v` | 1 | 1 | 0 |
 | 643 | `src/navier_stokes/TriadicInteraction.v` | 9 | 3 | 0 |
 | 1895 | `src/nonstandard/BoundaryIsInvertibility.v` | 3 | 1 | 0 |
@@ -404,11 +404,11 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 728 | `src/process/ProcessCompactSpectral.v` | 6 | 2 | 0 |
 | — | `src/process/ProcessConvergenceTheorems.v` | 42 | 2 | 0 |
 | 734 | `src/process/ProcessCore.v` | 69 | 26 | 0 |
-| 1929 | `src/process/ProcessCyclotomicFFTCompression.v` | 51 | 3 | 8 |
+| 1929 | `src/process/ProcessCyclotomicFFTCompression.v` | 51 | 3 | 0 |
 | 745 | `src/process/ProcessDCT.v` | 15 | 2 | 0 |
 | 748 | `src/process/ProcessDerivative.v` | 27 | 3 | 0 |
 | 749 | `src/process/ProcessDerivedVsConsistent.v` | 8 | 1 | 0 |
-| — | `src/process/ProcessDiscreteCharacters.v` | 40 | 2 | 3 |
+| — | `src/process/ProcessDiscreteCharacters.v` | 40 | 2 | 0 |
 | 754 | `src/process/ProcessDiscreteEinstein.v` | 1 | 1 | 0 |
 | 755 | `src/process/ProcessDiscreteTrig.v` | 3 | 1 | 0 |
 | 763 | `src/process/ProcessEnergyConservation.v` | 4 | 1 | 0 |
@@ -457,12 +457,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 862 | `src/process/ProcessL2Triangle.v` | 3 | 1 | 0 |
 | — | `src/process/ProcessLadderRational.v` | 28 | 1 | 0 |
 | 869 | `src/process/ProcessLebesgue.v` | 8 | 1 | 0 |
-| 1926 | `src/process/ProcessLebesgueHaarRadonNikodym.v` | 52 | 4 | 20 |
+| 1926 | `src/process/ProcessLebesgueHaarRadonNikodym.v` | 52 | 4 | 1 |
 | 872 | `src/process/ProcessLimitColimit.v` | 13 | 1 | 0 |
 | 878 | `src/process/ProcessMCT.v` | 13 | 4 | 0 |
 | — | `src/process/ProcessMeasureIntervals.v` | 24 | 3 | 0 |
 | 880 | `src/process/ProcessMeasureTheory.v` | 6 | 1 | 0 |
-| 1931 | `src/process/ProcessMeasureWeakKonig.v` | 38 | 3 | 2 |
+| 1931 | `src/process/ProcessMeasureWeakKonig.v` | 38 | 3 | 0 |
 | 888 | `src/process/ProcessNinePoint.v` | 25 | 3 | 0 |
 | — | `src/process/ProcessNullCovers.v` | 31 | 2 | 0 |
 | 893 | `src/process/ProcessODE.v` | 5 | 1 | 0 |
@@ -490,7 +490,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 952 | `src/process/ProcessSchrodingerEvolution.v` | 4 | 1 | 0 |
 | 954 | `src/process/ProcessSelfAdjointSpectral.v` | 14 | 2 | 0 |
 | 956 | `src/process/ProcessSigmaAdditive.v` | 14 | 2 | 0 |
-| 1920 | `src/process/ProcessSignedBinary.v` | 14 | 2 | 5 |
+| 1920 | `src/process/ProcessSignedBinary.v` | 14 | 2 | 0 |
 | 961 | `src/process/ProcessSimple.v` | 1 | 1 | 0 |
 | 992 | `src/process/ProcessTaylor.v` | 1 | 1 | 0 |
 | 998 | `src/process/ProcessTopCompact.v` | 7 | 1 | 0 |
@@ -509,7 +509,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1016 | `src/process/ProcessWalshConvolutionGeneral.v` | 10 | 2 | 0 |
 | 1017 | `src/process/ProcessWalshHadamard.v` | 22 | 4 | 0 |
 | — | `src/process/ProcessWalshReconstruction.v` | 32 | 1 | 0 |
-| 1916 | `src/process/ProcessWalshUncertainty.v` | 11 | 3 | 2 |
+| 1916 | `src/process/ProcessWalshUncertainty.v` | 11 | 3 | 0 |
 | — | `src/process/ProcessWaveConservation.v` | 41 | 2 | 0 |
 | 1019 | `src/process/ProcessWaveEnergy.v` | 22 | 3 | 0 |
 | — | `src/process/ProcessWaveProcess.v` | 18 | 2 | 0 |
@@ -538,7 +538,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1059 | `src/settheory/CantorBendixsonFull.v` | 16 | 2 | 0 |
 | 1060 | `src/settheory/CantorTheoremGeneral.v` | 12 | 3 | 0 |
 | 1061 | `src/settheory/CardinalityWithoutChoice.v` | 54 | 5 | 0 |
-| 1062 | `src/settheory/ChoicePriceMap.v` | 25 | 7 | 2 |
+| 1062 | `src/settheory/ChoicePriceMap.v` | 25 | 7 | 0 |
 | 1921 | `src/settheory/DicksonGeneral.v` | 8 | 2 | 0 |
 | 1063 | `src/settheory/FiniteTreeEmbedding.v` | 3 | 1 | 0 |
 | 1932 | `src/settheory/HigmanGeneralAlphabet.v` | 24 | 2 | 0 |
@@ -557,7 +557,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2146 | `src/settheory/ZermeloDeterminacy.v` | 6 | 1 | 0 |
 | 1068 | `src/ShrinkingIntervals_ERR.v` | 68 | 10 | 0 |
 | 1869 | `src/Sqrt2Approx.v` | 1 | 1 | 0 |
-| 2130 | `src/Sqrt2Processes.v` | 42 | 5 | 7 |
+| 2130 | `src/Sqrt2Processes.v` | 42 | 5 | 0 |
 | 1078 | `src/stdlib/Adjunction.v` | 12 | 2 | 0 |
 | 1081 | `src/stdlib/AngleTrisection.v` | 9 | 2 | 0 |
 | 1085 | `src/stdlib/Automata.v` | 1 | 1 | 0 |
@@ -661,20 +661,20 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2245 | `src/stdlib/TwoGatesOfTheMatrix.v` | 9 | 2 | 0 |
 | 1767 | `src/stdlib/WalshHadamardN.v` | 3 | 1 | 1 |
 | 1768 | `src/stdlib/WalshOrthogonality.v` | 3 | 2 | 0 |
-| 1769 | `src/stdlib/WalshQuantum.v` | 2 | 1 | 1 |
+| 1769 | `src/stdlib/WalshQuantum.v` | 2 | 1 | 0 |
 | 1780 | `src/SubjectReduction.v` | 3 | 2 | 0 |
 | 1784 | `src/SystemCategory.v` | 18 | 1 | 0 |
 | 1785 | `src/SystemMorphism.v` | 13 | 1 | 0 |
 | 1839 | `src/Tannery.v` | 2 | 1 | 0 |
 | 1786 | `src/TaylorSeries.v` | 4 | 1 | 0 |
-| 1789 | `src/TheoryOfSystems_Core_ERR.v` | 126 | 32 | 0 |
+| 1789 | `src/TheoryOfSystems_Core_ERR.v` | 127 | 33 | 0 |
 | 1793 | `src/ToS_Axioms.v` | 86 | 27 | 0 |
 | 1795 | `src/TypeChecker.v` | 1 | 1 | 0 |
 | 2203 | `src/TypedTermination.v` | 6 | 1 | 0 |
 | 1796 | `src/TypeSafety.v` | 5 | 2 | 0 |
 | 1797 | `src/Typing_Expr.v` | 2 | 1 | 0 |
 | 1798 | `src/UniformConvergence.v` | 11 | 1 | 0 |
-| 2131 | `src/UnitIntervalUncountableGeneral.v` | 19 | 5 | 3 |
+| 2131 | `src/UnitIntervalUncountableGeneral.v` | 19 | 5 | 0 |
 | 1799 | `src/UniversePolymorphism.v` | 9 | 3 | 0 |
 | 1803 | `src/zeta/ComplexZeta.v` | 7 | 1 | 0 |
 | 1804 | `src/zeta/ContractionZeros.v` | 6 | 1 | 0 |
@@ -1305,7 +1305,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `QuinticUnsolvable` | модуль |  | XI.1 Поле как роль-расширение; степень как ярус, стр. 226 | верно | имя модуля; файл существует |
 | _файл целиком_ | файл |  | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 218 | верно | упоминание файла; проверено существование |
 | `QuinticUnsolvable` | модуль |  | XI.6 Синтез и карта границ, стр. 94 | верно | имя модуля; файл существует |
-| `gen_report_true` (97) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 218 | не проверено | теорема без ручной сверки формулировки |
+| `gen_report_true` (97) | Lemma | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 218 | верно | Формулировка сверена с файлом 16.12.2026. Вычислением: 120 различных перестановок, замкнутость, единица. |
 | `no_rational_root` (117) | Definition | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 218 | верно | упоминание имени (Definition); проверено существование |
 | `sign_changes` (125) | Definition | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 218 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
 
@@ -3746,6 +3746,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
+| _файл целиком_ |  |  | 00 Методологическое введение, стр. 125 | верно | 16.12.2026, первая вычитка: `L1_stability` и `L1_through_distinction`: рефлексивность равенства. |
+| _файл целиком_ |  |  | 00 Методологическое введение, стр. 126 | верно | 16.12.2026, первая вычитка: Поле записи (Distinction.v): ~ (positive /\ negative). |
+| _файл целиком_ |  |  | 00 Методологическое введение, стр. 127 | расходится формулировка | 16.12.2026, первая вычитка: Место В5. Поле готовой записи аксиом не требует (`L3_from_distinction`, 0 аксиом); `classic` входит, когда различение строится для произвольной пропозиции (`distinction_of`). Вопрос 369. |
 | `positive` | внешнее |  | I.1 Первоначало A = ∃, стр. 1023, 1023, 1023, 1041, 1058, 1156, 1167, 1178 | верно | Поле записи: `positive : Prop` (Distinction.v:68). «`positive` есть `positive`» — `L1_stability : forall D, positive D = positive D` (:93), доказательство `reflexivity`; равенство терма самому себе выполнено для любого терма и полей записи не использует. |
 | `negative` | внешнее |  | I.1 Первоначало A = ∃, стр. 1024, 1042, 1156, 1163, 1165, 1167, 1178 | верно | Поле записи: `negative : Prop` (Distinction.v:69). |
 | `exclusive` | внешнее |  | I.1 Первоначало A = ∃, стр. 1025, 1043, 1059, 1158, 1168, 1194, 1195 | верно | Поле записи: `exclusive : ~ (positive /\ negative)` (Distinction.v:70). |
@@ -3793,6 +3796,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `negative` | внешнее | не применимо (поле записи Distinction) | III.1 Целые числа координатная разметка, стр. 164 | верно | Поля positive и negative (Distinction.v:72–73) — две стороны записи; negative D <-> ~ positive D — negative_iff_not_positive (src/foundation/DistinctionCoDefinition.v), Closed under the global context. |
 | _файл целиком_ | файл |  | III.1 Целые числа координатная разметка, стр. 1089 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 142 | верно | упоминание файла; проверено существование |
+| `Distinction` (71) | Record | Closed under the global context | 00 Методологическое введение, стр. 54, 96, 126, 127, 132, 136, 153 | верно | 16.12.2026, первая вычитка: Запись сверена с файлом: четыре поля, те же имена и типы. |
 | `Distinction` (71) | Record | Closed under the global context | I.1 Первоначало A = ∃, стр. 996, 1102, 1114, 1165, 1172, 1176, 1191, 1202 | верно | исправлено 13.11 (Часть I, шаг 4, слово автора): было «исторически появилась раньше других основных структур и служит основанием для дальнейших определений». Цепочка: Distinction.v → LawsFromDistinction.v → PrinciplesFromLaws.v → PrinciplesToERR.v, ERRFromDistinction.v. |
 | `Distinction` (71) | Record | Closed under the global context | I.1 Первоначало A = ∃, стр. 996, 1102, 1114, 1165, 1172, 1176, 1191, 1202 | верно | Блок стр. 1145–1150 совпадает с исходником (Distinction.v:67–72) с точностью до пробела после `~` и точки с запятой после последнего поля. Closed under the global context. |
 | `Distinction` (71) | Record | Closed under the global context | I.2 Акт различия запись Distinction, стр. 154, 374, 425, 426, 449, 452, 465, 580 | верно | `Record Distinction` (Distinction.v:67): поля `positive`, `negative : Prop`, `exclusive : ~ (positive /\ negative)`, `exhaustive : positive \/ negative`. Closed under the global context. Файл на странице не назван; объявлений с именем `Distinction` в src пять: ещё KnowledgeInformation.v:86 (другая запись) и три `Definition Distinction := nat` в src/physics. |
@@ -4368,7 +4372,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 167 | верно | упоминание файла; проверено существование |
-| `rational_root_criterion` (137) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | не проверено | теорема без ручной сверки формулировки |
+| `rational_root_criterion` (137) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | верно | Формулировка сверена с файлом 16.12.2026. Несократимая дробь с положительным знаменателем; степень не ниже первой. |
 
 ---
 
@@ -4509,6 +4513,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `L3_from_distinction` (90) | Theorem | Closed under the global context | I.4 ERR онтология системы, стр. 1598 | верно | исправлено 13.11 (Часть I, шаг 6, слово автора): было «как теоремы, выведенные в Главе 3». L3_from_distinction читает поле exhaustive; Closed under the global context. |
 | `L3_from_distinction` (90) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 583, 1573 | верно | L3_from_distinction : forall D, positive D \/ negative D (:67); доказательство — `exact L3_totality`, то есть проекция поля exhaustive. Closed under the global context: исчерпанность дана при построении экземпляра; в каноническом distinction_of её даёт аксиома classic (стр. 390–402 главы). |
 | `L3_from_distinction` (90) | Theorem | Closed under the global context | I.5 Со-определение A и ¬ A, стр. 583, 1573 | верно | Доказательство — `exact L3_totality` (LawsFromDistinction.v:69); L3_totality (Distinction.v:117) — `exact (exhaustive D)`: обращение к полю через одну промежуточную теорему. Closed under the global context. |
+| `Law_of_SufficientReason` (104) | Theorem | Closed under the global context | 00 Методологическое введение, стр. 128 | верно | 16.12.2026, первая вычитка: Формулировка сверена: forall D, positive D -> ~ negative D; доказательство — один шаг из `exclusive`. |
 | `Law_of_SufficientReason` (104) | Theorem | Closed under the global context | I.2 Акт различия запись Distinction, стр. 456 | верно | `Law_of_SufficientReason : forall D, positive D -> ~ negative D` (LawsFromDistinction.v:79) — повторяет `L4_self_grounding`. Closed. Статус «теорема о записи» честный: источник (поле `exclusive`) назван. |
 | `Law_of_SufficientReason` (104) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 788, 813 | верно | исправлено 13.11 (Часть I, шаг 2, слово автора): добавлено, что теоремой представлено самообоснование из поля exclusive (Law_of_SufficientReason, L4_contra — из L4_self_grounding, Distinction.v). Closed under the global context. [06.12.2026, аудит foundation, слово автора 101-а: фраза дополнена второй стороной — обоснованностью (L4_grounds_are_founded, Closed under the global context).] |
 | `Law_of_SufficientReason` (104) | Theorem | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 788, 813 | верно | `Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D)` (:79), `exact L4_self_grounding`. Closed under the global context. Блок кода страницы (стр. 752) отличается от исходника только скобками. |
@@ -4617,8 +4622,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 142, 173 | верно | упоминание файла; проверено существование |
 | `lsum` (56) | Fixpoint | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | упоминание имени (Fixpoint); проверено существование |
-| `liouville_gap` (119) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | не проверено | теорема без ручной сверки формулировки |
-| `liouville_beyond_algebraic` (189) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | не проверено | теорема без ручной сверки формулировки |
+| `liouville_gap` (119) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | Формулировка сверена с файлом 16.12.2026. При n ≥ 1; на странице показатели те же. |
+| `liouville_beyond_algebraic` (189) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
 ---
 
@@ -4636,10 +4641,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `newton_step_eq_pell_double` (482) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 1081 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/LiouvilleTranscendence.v:482: Theorem newton_step_eq_pell_double : forall (D x y : Z), (0 < x)%Z -> (0 < y)%Z -> newton_step_D D (inject_Z x / inject_Z y) == inject_Z (fst (pell_double_pair D (x, y))) / inject_Z (snd (pell_double_pair D (x, y))). |
 | `newton_iter_eq_pell_dyadic` (514) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 331 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `newton_sqrt2_doubly_exponential` (586) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 331 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `newton_sqrt2_doubly_exponential` (586) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | не проверено | теорема без ручной сверки формулировки |
+| `newton_sqrt2_doubly_exponential` (586) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | Формулировка сверена с файлом 16.12.2026. r² − 2 = 1/y² и ≤ 1/4^(2^k): насыщение барьера при d = 2. |
 | `liouville_class_transcendental` (1119) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `liouville_process_is_transcendental` (1162) | Corollary | Closed under the global context | III.4 От позиции к процессу, стр. 1081 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
-| `liouville_process_is_transcendental` (1162) | Corollary | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | не проверено | теорема без ручной сверки формулировки |
+| `liouville_process_is_transcendental` (1162) | Corollary | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
 ---
 
@@ -4677,7 +4682,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 167 | верно | упоминание файла; проверено существование |
 | `rational_root_monic_is_integer` (76) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 1081 | верно | Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/MonicRationalRoot.v:76: Theorem rational_root_monic_is_integer : forall (cs : list Z) (a b : Z), rel_prime a b -> b > 0 -> mhom cs a b = 0 -> b = 1. |
-| `rational_root_monic_is_integer` (76) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | не проверено | теорема без ручной сверки формулировки |
+| `rational_root_monic_is_integer` (76) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 174 | верно | Формулировка сверена с файлом 16.12.2026. Монический случай: знаменатель равен единице. |
 
 ---
 
@@ -5343,7 +5348,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | верно | упоминание файла; проверено существование |
-| `forgetting_not_actualization` (146) | Theorem | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | не проверено | теорема без ручной сверки формулировки |
+| `forgetting_not_actualization` (146) | Theorem | Closed under the global context | II.4 Бинарный путь число как количество двоичного выбора, стр. 385 | верно | Формулировка сверена с файлом 16.12.2026. «Запрещающая стирание»: если начало записи b не совпадает с записью a, то b не получается из a актуализацией. |
 
 ---
 
@@ -6699,8 +6704,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VI.3 Измеримые функции и интеграл Лебега, стр. 197 | верно | упоминание файла; проверено существование |
-| `lower_upper_bound` (277) | Lemma | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 197 | не проверено | теорема без ручной сверки формулировки |
-| `integral_bounds` (318) | Lemma | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 197 | не проверено | теорема без ручной сверки формулировки |
+| `lower_upper_bound` (277) | Lemma | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `integral_bounds` (318) | Lemma | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
 ---
 
@@ -6713,9 +6718,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XVI.4 Процессная экспонента exp_ℝ, стр. 179 | верно | упоминание файла; проверено существование |
 | `q_inc_bounded_cauchy` (134) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.4 Процессная экспонента exp_ℝ, стр. 179 | верно | Формулировка сверена с файлом (MonotoneConvergence.v:134): Theorem q_inc_bounded_cauchy : forall (d : nat -> Q) (B : Q), (forall n, d n <= d (S n)) -> (forall n, d n <= B) -> is_cauchy d. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
 | `q_inc_bounded_cauchy` (134) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XVI.6 Лестница реификации число → функция → функционал, стр. 121 | верно | Формулировка сверена с файлом (MonotoneConvergence.v:134): Theorem q_inc_bounded_cauchy : forall (d : nat -> Q) (B : Q), (forall n, d n <= d (S n)) -> (forall n, d n <= B) -> is_cauchy d. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. |
-| `mct_inc_upper_bound` (216) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.2 Мера Лебега на процессном континууме, стр. 252 | не проверено | теорема без ручной сверки формулировки |
+| `mct_inc_upper_bound` (216) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.2 Мера Лебега на процессном континууме, стр. 252 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `mct_inc_least` (230) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | V.4 Производная, стр. 1017 | верно | MonotoneConvergence.v:230; Restart на стр. 306, лемма закрыта Qed. Print Assumptions mct_inc_least: Classical_Prop.classic. На теоремы главы не влияет — верно. |
-| `mct_inc_least` (230) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.2 Мера Лебега на процессном континууме, стр. 252 | не проверено | теорема без ручной сверки формулировки |
+| `mct_inc_least` (230) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.2 Мера Лебега на процессном континууме, стр. 252 | верно | Формулировка сверена с файлом 16.12.2026. Предел не выше всякой верхней грани; цена `classic` на странице — «цена L3». |
 
 ---
 
@@ -6762,7 +6767,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | IX.5 Навье–Стокс и синтез, стр. 170 | верно | упоминание файла; проверено существование |
-| `helicity_energy_bound` (175) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | не проверено | теорема без ручной сверки формулировки |
+| `helicity_energy_bound` (175) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
 ---
 
@@ -6771,8 +6776,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | IX.5 Навье–Стокс и синтез, стр. 170 | верно | упоминание файла; проверено существование |
-| `ep_interpolation` (82) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | не проверено | теорема без ручной сверки формулировки |
-| `palinstrophy_lower_bound` (138) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | не проверено | теорема без ручной сверки формулировки |
+| `ep_interpolation` (82) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `palinstrophy_lower_bound` (138) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
 ---
 
@@ -6799,8 +6804,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | IX.5 Навье–Стокс и синтез, стр. 170 | верно | упоминание файла; проверено существование |
-| `markov_count_bound` (213) | Lemma | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | не проверено | теорема без ручной сверки формулировки |
-| `blowup_measure_zero` (256) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | не проверено | теорема без ручной сверки формулировки |
+| `markov_count_bound` (213) | Lemma | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `blowup_measure_zero` (256) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 170 | верно | Формулировка сверена с файлом 16.12.2026. При посылке на сумму энстрофии — она стоит на странице. |
 
 ---
 
@@ -6995,8 +7000,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | IX.5 Навье–Стокс и синтез, стр. 174, 174 | верно | упоминание файла; проверено существование |
 | `in_region` (65) | Definition | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 174 | верно | Definition in_region (nu : Q) (K : nat) (a : modal_state) : Prop := forall k, (1 <= k)%nat -> (k <= K)%nat -> Qabs (a k) <= A_inv nu / inject_Z (Z.of_nat k) (InvariantRegion.v:65); A_inv nu := nu / C_B (:38); boundary_damping nu k := nu * k * A_inv nu (:196). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
-| `harmonic_linear_bound` (249) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 174 | не проверено | теорема без ручной сверки формулировки |
-| `boundary_flow_all_modes` (393) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 174 | не проверено | теорема без ручной сверки формулировки |
+| `harmonic_linear_bound` (249) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 174 | расходится формулировка | Место С3. Формула верна (2H(n) ≤ n + 1, при n = k − 1 — как на странице), но лемма стоит в `InvariantRegion.v`, а не в `PerModeBound.v`. Вопрос 368. |
+| `boundary_flow_all_modes` (393) | Theorem | Closed under the global context | IX.5 Навье–Стокс и синтез, стр. 174 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
 ---
 
@@ -8216,29 +8221,29 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `xn_m1_squarefree` (716) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclotomic_master_spec` (927) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclotomic_pow2_succ` (1080) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `cyclotomic_pow2_succ` (1080) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | не проверено | теорема без ручной сверки формулировки |
+| `cyclotomic_pow2_succ` (1080) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `cyclotomic_concrete_catalog` (1139) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclotomic_palindromic` (1346) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_scalar_inj` (1571) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 265 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_geom_sum_zero` (1705) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `cyclo_conj_compat` (1986) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | не проверено | теорема без ручной сверки формулировки |
+| `cyclo_conj_compat` (1986) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Формулировка сверена с файлом 16.12.2026. Сопряжение согласовано с равенством кругового кольца; инволютивность — соседняя `cyclo_conj_invol`. |
 | `cyclo_conj_invol` (2025) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_instantiates_discrete_char_gen` (2082) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_dft_hermitian_orthogonality` (2115) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `cyclo_dft_hermitian_orthogonality` (2115) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | не проверено | теорема без ручной сверки формулировки |
+| `cyclo_dft_hermitian_orthogonality` (2115) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `cyclo_dft` (2164) | Definition | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 108 | верно | упоминание имени (Definition); проверено существование |
 | `cyclo_dft_inversion` (2201) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `cyclo_dft_inversion` (2201) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | не проверено | теорема без ручной сверки формулировки |
+| `cyclo_dft_inversion` (2201) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `cyclo_dft_plancherel` (2245) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `cyclo_dft_plancherel` (2245) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | не проверено | теорема без ручной сверки формулировки |
-| `cyclic_shift_perm` (2309) | Lemma | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 229 | не проверено | теорема без ручной сверки формулировки |
+| `cyclo_dft_plancherel` (2245) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `cyclic_shift_perm` (2309) | Lemma | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 229 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `cyclo_cyclic_convolution` (2345) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_cyclic_convolution` (2345) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 139, 197, 229 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_dft5_pentagonal_showcase` (2487) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `fft_ct` (2563) | Fixpoint | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 25, 108, 176, 228 | верно | упоминание имени (Fixpoint); проверено существование |
 | `fft_ct_butterflies` (2605) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `fft_ct_correct_gen` (2656) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `cyclo_pow2_twiddle_valid` (2781) | Lemma | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | не проверено | теорема без ручной сверки формулировки |
+| `cyclo_pow2_twiddle_valid` (2781) | Lemma | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `cyclo_fft_correct_and_cost` (2812) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 108, 199, 228 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclo_fft_8_showcase` (2839) | Lemma | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 228 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `walsh_mask_error_eq` (2908) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 226 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
@@ -8257,7 +8262,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `seq_to_had_eq_bitrev_gray` (3604) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `seq_to_had_bijection` (3630) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `walsh_sequency_exact` (3811) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 115, 307 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `walsh_sequency_exact` (3811) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 196 | не проверено | теорема без ручной сверки формулировки |
+| `walsh_sequency_exact` (3811) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 196 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `walsh_sequency_8_showcase` (3821) | Lemma | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `cyclotomic_fft_compression_synthesis` (3831) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 226 | верно | Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 
@@ -8343,7 +8348,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `chi_forced_zero` (69) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 266 | верно | chi_forced_zero : forall N (chi : nat -> nat -> Q), 3 <= N -> (forall j, chi 0 j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k') j) -> (forall m, 0 < m -> m < N -> q_sum (fun j => chi m j) N == 0) -> forall m j, 0 < m -> j < N -> chi m j == 0 (:69); из (2) и (3) при m = 2: Σ_j chi(1,j)² = 0. Closed under the global context. |
 | `chi_forced_zero` (69) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 266 | верно | исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «трансцендентность в гипотезе (3)» — гипотеза (3) есть рациональное равенство и содержания корней единицы не несёт. chi_forced_zero : forall N (chi : nat -> nat -> Q), 3 <= N -> (forall j, chi 0 j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k') j) -> (forall m, 0 < m -> m < N -> q_sum (fun j => chi m j) N == 0) -> forall m j, 0 < m -> j < N -> chi m j == 0 (:69); из (2) и (3) при m = 2: Σ_j chi(1,j)² = 0. Closed under the global context. |
 | `chi_forced_zero` (69) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 266 | верно | chi_forced_zero : forall N (chi : nat -> nat -> Q), 3 <= N -> (forall j, chi 0 j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k') j) -> (forall m, 0 < m -> m < N -> q_sum (fun j => chi m j) N == 0) -> forall m j, 0 < m -> j < N -> chi m j == 0 (:69); из (2) и (3) при m = 2: Σ_j chi(1,j)² = 0. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
-| `chi_forced_zero` (69) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | не проверено | теорема без ручной сверки формулировки |
+| `chi_forced_zero` (69) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. «Ненулевых» — с ненулевым номером: при трёх гипотезах над ℚ и N ≥ 3 значение всякого характера с номером m > 0 равно нулю. |
 | `chi_forced_zero_bounded` (90) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 266 | верно | chi_forced_zero_bounded (:90): то же при посылке (2), суженной до k + k' < N, — для 0 < m < N. Closed under the global context. |
 | `char_square_sum_zero` (124) | Corollary | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 156 | верно | char_square_sum_zero (:124): из трёх посылок при 0 < k, k + k < N — q_sum (fun j => chi k j * chi k j) N == 0; orthogonality_terms_zero (:110): при N >= 3 каждое слагаемое суммы теоремы равно нулю, кроме k = k' = 0. Closed under the global context. |
 | `chi_triv_model` (143) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 155 | верно | исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «за пределы ℚ выходит только свойство (3)» — все три свойства суть равенства о значениях и над ℚ выполнимы (вместе — тривиальным семейством). chi_triv_model (:143): семейство chi_triv k j := if k =? 0 then 1 else 0 (:141) удовлетворяет трём посылкам при всяком N. Closed under the global context. |
@@ -8367,7 +8372,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `dft4_hermitian` (339) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `dft4_hermitian` (339) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `dft4_hermitian` (339) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
-| `dft4_hermitian` (339) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | не проверено | теорема без ручной сверки формулировки |
+| `dft4_hermitian` (339) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `chi3_model` (393) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `chi3_model` (393) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `chi3_model` (393) | Lemma | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
@@ -8377,7 +8382,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `dft3_hermitian` (423) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `dft3_hermitian` (423) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `dft3_hermitian` (423) | Theorem | Closed under the global context | VII.3 Тригонометрия и комплексный DFT где граница, стр. 268 | верно | dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
-| `dft3_hermitian` (423) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | не проверено | теорема без ручной сверки формулировки |
+| `dft3_hermitian` (423) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 197 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
 ---
 
@@ -9367,45 +9372,45 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `l1_on_add` (94) | Definition | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 307 | верно | упоминание имени (Definition); проверено существование |
 | `l1_on_scale` (107) | Definition | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 98, 200 | верно | упоминание имени (Definition); проверено существование |
 | `l1_on_scale` (107) | Definition | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 307 | верно | упоминание имени (Definition); проверено существование |
-| `on_integral_add` (122) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | не проверено | теорема без ручной сверки формулировки |
-| `on_integral_scale` (134) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | не проверено | теорема без ручной сверки формулировки |
-| `l1_on_add_compat` (145) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | не проверено | теорема без ручной сверки формулировки |
-| `l1_on_scale_compat` (158) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | не проверено | теорема без ручной сверки формулировки |
+| `on_integral_add` (122) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `on_integral_scale` (134) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `l1_on_add_compat` (145) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `l1_on_scale_compat` (158) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `l1_on_riesz_fischer_complete` (234) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 98, 200 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `l1_on_riesz_fischer_complete` (234) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 307 | не проверено | теорема без ручной сверки формулировки |
+| `l1_on_riesz_fischer_complete` (234) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 307 | верно | Формулировка сверена с файлом 16.12.2026. Теорема о последовательностях с данной скоростью сближения («регулярных»); сноска это слово несёт. Текст главы (стр. 67–69) называет полноту «не отдельной теоремой» — место С4. |
 | `dyadic_sf` (368) | Definition | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 87, 200 | верно | упоминание имени (Definition); проверено существование |
 | `ucont_to_l1_on` (906) | Definition | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 87, 200 | верно | упоминание имени (Definition); проверено существование |
 | `ucont_lebesgue_eq_riemann` (963) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 87, 200 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `id_on_01` (998) | Definition | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 87, 200 | верно | упоминание имени (Definition); проверено существование |
 | `id_on_01_integral_exact` (1025) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 87, 200 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `ucont_lattice_closed` (1071) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 87, 200 | не проверено | теорема без ручной сверки формулировки |
-| `nonneg_tail_norm_eq_integral_gap` (1146) | Lemma | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70 | не проверено | теорема без ручной сверки формулировки |
+| `ucont_lattice_closed` (1071) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 87, 200 | верно | Формулировка сверена с файлом 16.12.2026. Максимум и минимум записаны формулой через модуль разности. |
+| `nonneg_tail_norm_eq_integral_gap` (1146) | Lemma | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `beppo_levi_nonneg_series_iff` (1164) | Theorem | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70, 210 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `beppo_levi_series_limit` (1198) | Corollary | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70, 210 | не проверено | теорема без ручной сверки формулировки |
-| `dyadic_monotone_norm_eq_integral_gap` (1238) | Lemma | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70, 210 | не проверено | теорема без ручной сверки формулировки |
+| `beppo_levi_series_limit` (1198) | Corollary | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70, 210 | верно | Формулировка сверена с файлом 16.12.2026. Посылка — неотрицательные ступени и процесс интегралов Коши; названа. |
+| `dyadic_monotone_norm_eq_integral_gap` (1238) | Lemma | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70, 210 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `beppo_levi_dyadic_iff` (1298) | Theorem | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 70, 210 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `enum_Q_l1` (1397) | Definition | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 132, 217 | верно | упоминание имени (Definition); проверено существование |
 | `enum_Q_prefix_l1_zero` (1401) | Theorem | Closed under the global context | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 132, 217 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `dyadic_sf_norm_minimal` (1507) | Theorem | Closed under the global context | VI.3 Измеримые функции и интеграл Лебега, стр. 200 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `dyadic_sf_norm_minimal` (1507) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90 | не проверено | теорема без ручной сверки формулировки |
+| `dyadic_sf_norm_minimal` (1507) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `haar_jm_pred` (1559) | Fixpoint | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 182 | верно | упоминание имени (Fixpoint); проверено существование |
 | `haar_step_fun` (1640) | Definition | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 47 | верно | упоминание имени (Definition); проверено существование |
-| `haar_no_N_rebuild_inside` (1643) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 182, 274 | не проверено | теорема без ручной сверки формулировки |
-| `haar_norm_sq` (1795) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 182, 274 | не проверено | теорема без ручной сверки формулировки |
+| `haar_no_N_rebuild_inside` (1643) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 182, 274 | расходится формулировка | Место С2. Страница: функция h_k не зависит от порога N. Теорема говорит, что все h_k лежат в [0,1]. Независимость от N доказана другой теоремой — `haar_step_fun_eval_at_scale`: при всяком N с k < 2^N запись на сетке 2^N даёт ту же функцию. Вопрос 368. |
+| `haar_norm_sq` (1795) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 182, 274 | верно | Формулировка сверена с файлом 16.12.2026. Квадрат нормы при всяком N, для которого k < 2^N. |
 | `haar_orthogonal` (1820) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 182, 274 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `haar_partial_sum_is_dyadic_avg` (2047) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | не проверено | теорема без ручной сверки формулировки |
-| `haar_completeness_dyadic` (2090) | Corollary | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | не проверено | теорема без ручной сверки формулировки |
-| `haar_butterfly_energy` (2101) | Lemma | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184 | не проверено | теорема без ручной сверки формулировки |
-| `haar_parseval_scale_n` (2108) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | не проверено | теорема без ручной сверки формулировки |
+| `haar_partial_sum_is_dyadic_avg` (2047) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `haar_completeness_dyadic` (2090) | Corollary | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `haar_butterfly_energy` (2101) | Lemma | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `haar_parseval_scale_n` (2108) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | верно | Формулировка сверена с файлом 16.12.2026. Равенство на каждом масштабе n ≤ N. |
 | `haar_parseval_exact` (2152) | Corollary | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `haar_converges_ucont` (2203) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `DyadicMeasureTower` (2331) | Record | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 88, 307 | верно | упоминание имени (Record); проверено существование |
 | `rn_step_fun` (2354) | Definition | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 88 | верно | упоминание имени (Definition); проверено существование |
-| `rn_martingale_property` (2372) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 88, 307 | не проверено | теорема без ручной сверки формулировки |
-| `rn_eq_haar_partial_sum` (2451) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 88 | не проверено | теорема без ручной сверки формулировки |
+| `rn_martingale_property` (2372) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 88, 307 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `rn_eq_haar_partial_sum` (2451) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 88 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `rn_eq_haar_partial_sum` (2451) | Theorem | Closed under the global context | VII.4 Сходимость рядов Фурье в L2, стр. 184, 274 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `rn_energy_monotone` (2476) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90 | не проверено | теорема без ручной сверки формулировки |
-| `rn_l2_diff_eq_energy_gap` (2497) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90, 307 | не проверено | теорема без ручной сверки формулировки |
+| `rn_energy_monotone` (2476) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `rn_l2_diff_eq_energy_gap` (2497) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90, 307 | верно | Формулировка сверена с файлом 16.12.2026. При всех m ≤ n, как на странице. |
 | `dyadic_l1_sq_le_l2_sq` (2527) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 84, 308 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `rn_derivative` (2606) | Definition | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90 | верно | упоминание имени (Definition); проверено существование |
 | `radon_nikodym_l2_tower` (2689) | Theorem | Closed under the global context | VI.5 L^1 и L^2 пространства как процессы, полнота как конструируемость, стр. 90, 307 | верно | Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
@@ -9507,7 +9512,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `ProcessMeasureWeakKonig` | модуль |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | имя модуля; файл существует |
 | _файл целиком_ | файл |  | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | упоминание файла; проверено существование |
 | `finite_cover_length_lower_bound` (202) | Theorem | Closed under the global context | VI.1 Мера как процесс приписывания, стр. 165, 373 | верно | Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `finite_cover_length_lower_bound` (202) | Theorem | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 256 | не проверено | теорема без ручной сверки формулировки |
+| `finite_cover_length_lower_bound` (202) | Theorem | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 256 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `prefix_cover_q_sum_lower_bound` (284) | Corollary | Closed under the global context | VI.1 Мера как процесс приписывания, стр. 373 | верно | Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `hb_open_implies_segment_not_null` (306) | Theorem | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 256 | верно | Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `short_cover_amplifies_to_null_01` (813) | Theorem | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 256 | верно | Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
@@ -9528,7 +9533,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `L3_statement` (2027) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
 | `UC_bool` (2029) | Definition | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 24, 256 | верно | упоминание имени (Definition); проверено существование |
 | `UC_bool` (2029) | Definition | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55, 176 | верно | упоминание имени (Definition); проверено существование |
-| `dd_implies_uc_bool` (2040) | Lemma | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 256 | не проверено | теорема без ручной сверки формулировки |
+| `dd_implies_uc_bool` (2040) | Lemma | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 256 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `dd_implies_uc_bool` (2040) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `em_wwkl_iff_coded_segment_not_null` (2048) | Theorem | Closed under the global context | VI.2 Мера Лебега на процессном континууме, стр. 256 | верно | Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `em_wwkl_iff_coded_segment_not_null` (2048) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Сверка Carbon (package3-tier-P2.3c, 2026-12-04): Модуль P2.3c ProcessMeasureWeakKonig.v (100 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
@@ -10274,17 +10279,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | IV.5 Процессный континуум, стр. 925 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | IV.6 P4 как фильтр, стр. 376, 376, 419 | верно | упоминание файла; проверено существование |
 | `bin_to_real_is_Cauchy_0ax` (91) | Theorem | Closed under the global context | IV.5 Процессный континуум, стр. 925 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessSignedBinary.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `bin_to_real_is_Cauchy_0ax` (91) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | не проверено | теорема без ручной сверки формулировки |
-| `bin_midpoint_double_representation` (146) | Theorem | Closed under the global context | IV.5 Процессный континуум, стр. 925 | не проверено | теорема без ручной сверки формулировки |
+| `bin_to_real_is_Cauchy_0ax` (91) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `bin_midpoint_double_representation` (146) | Theorem | Closed under the global context | IV.5 Процессный континуум, стр. 925 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `no_bp_eq_extensional_section` (179) | Theorem | Closed under the global context | IV.5 Процессный континуум, стр. 925 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessSignedBinary.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `no_bp_eq_extensional_section` (179) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | не проверено | теорема без ручной сверки формулировки |
+| `no_bp_eq_extensional_section` (179) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | верно | Формулировка сверена с файлом 16.12.2026. Обратного отображения, согласованного с эквивалентностью, нет — как на странице. |
 | `SDStream` (203) | Definition | Closed under the global context | IV.5 Процессный континуум, стр. 925 | верно | упоминание имени (Definition); проверено существование |
 | `has_dyadic_modulus` (292) | Definition | Closed under the global context | IV.5 Процессный континуум, стр. 925 | верно | упоминание имени (Definition); проверено существование |
 | `has_dyadic_modulus` (292) | Definition | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | верно | упоминание имени (Definition); проверено существование |
 | `real_to_sdigit_roundtrip` (387) | Theorem | Closed under the global context | IV.5 Процессный континуум, стр. 925 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessSignedBinary.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `real_to_sdigit_roundtrip` (387) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | не проверено | теорема без ручной сверки формулировки |
+| `real_to_sdigit_roundtrip` (387) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | верно | Формулировка сверена с файлом 16.12.2026. С предъявленным двоичным модулем сближения; на странице посылка названа. |
 | `unit_interval_signed_binary_bridge` (426) | Theorem | Closed under the global context | IV.5 Процессный континуум, стр. 925 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessSignedBinary.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `unit_interval_signed_binary_bridge` (426) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | не проверено | теорема без ручной сверки формулировки |
+| `unit_interval_signed_binary_bridge` (426) | Theorem | Closed under the global context | IV.6 P4 как фильтр, стр. 376 | верно | Формулировка сверена с файлом 16.12.2026. Обе стороны моста на [0,1]; модуль сближения — посылка обратной стороны, названа. |
 
 ---
 
@@ -10629,8 +10634,8 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 78, 225 | верно | упоминание файла; проверено существование |
-| `walsh_linf_l1_bound` (199) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | не проверено | теорема без ручной сверки формулировки |
-| `walsh_pointwise_support_bound` (243) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | не проверено | теорема без ручной сверки формулировки |
+| `walsh_linf_l1_bound` (199) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `walsh_pointwise_support_bound` (243) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 307 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `walsh_donoho_stark_uncertainty` (296) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 37, 307 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `walsh_donoho_stark_uncertainty` (296) | Theorem | Closed under the global context | XVII.7 Принцип неопределённости в информации, стр. 137 | верно | Формулировка сверена с файлом (ProcessWalshUncertainty.v:296): Theorem walsh_donoho_stark_uncertainty : forall k (f : nat -> Q), 0 < seq_inner f f (pow2 k) -> (pow2 k <= support_count f (pow2 k) * support_count (walsh_transform k f) (pow2 k))%nat. По компилятору: замкнуто (Closed under the global context). |
 | `walsh_sparse_incompressibility` (387) | Corollary | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 78, 225 | верно | Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
@@ -11382,7 +11387,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `higman_general_alphabet_costs_nothing` (227) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). settheory/ChoicePriceMap.v:217: Lemma higman_general_alphabet_costs_nothing : price RHigmanGeneralAlphabet = PZero. [06.12.2026 (106-а): фраза страницы изменена; цитата обновлена.] |
 | `full_kruskal_costs_classic` (232) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | Сверено 06.12.2026 (106-а). settheory/ChoicePriceMap.v: Lemma full_kruskal_costs_classic : price RFullKruskal = PL3. Свойство таблицы; Closed under the global context. Опорная теорема строки — KruskalTheorem.kruskal_full (classic). |
 | `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | I.3 Вывод законов логики из Distinction, стр. 884 | верно | l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context (L4 — посылкой). |
-| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | не проверено | теорема без ручной сверки формулировки |
+| `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | IV.6 P4 как фильтр, стр. 331 | верно | техническая сила подтверждена машинно: из утверждения L4_witness следует функциональный выбор по произвольному семейству (ChoicePriceMap.v:164, без допущений), вместе с classic — эпсилон Гильберта; слово главы «choice-подобный» этому отвечает |
 | `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.1 Множество как Система, а не объект, стр. 153 | верно | l4_statement_gives_functional_choice (ChoicePriceMap.v:164): L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i). Closed under the global context: утверждение L4_witness взято посылкой. Страница «Формализация» (стр. 101) называет ту же лемму. |
 | `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.3 Сравнение мощностей без выбора Шрёдер–Бернштейн и теорема Кантора, стр. 193 | верно | l4_statement_gives_functional_choice (ChoicePriceMap.v): из утверждения L4_witness (посылкой) — функция выбора по семейству. Closed under the global context. |
@@ -11390,7 +11395,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.4 Аксиома выбора запрет и переинтерпретация, стр. 182 | верно | (:164) L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i); Closed (формулировка L4 — посылкой). Доказана одна сторона: L4 не слабее функционального выбора по произвольному семейству. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 66, 176 | верно | l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context. |
 | `l4_statement_gives_functional_choice` (261) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 66, 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «без аксиомы выбора». Аксиома выбора не объявлена; но из записи L4_witness выбор по семейству следует (l4_statement_gives_functional_choice, Closed), и три результата берут L4 в полную силу — они названы в таблице цен. |
-| `l3_l4_statements_give_epsilon` (272) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | не проверено | теорема без ручной сверки формулировки |
+| `l3_l4_statements_give_epsilon` (272) | Lemma | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 341 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `proven_results_below_boundary` (335) | Lemma | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 176 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): прежде лемма была конъюнкцией десяти True. Теперь: forall r, below_boundary (price r) <-> ~ In r [RFullKruskal; RBorelDeterminacy; RHigmanGeneralAlphabet; RPowerSetObject; RCompletedChoiceGraph]. Свойство таблицы; Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [06.12.2026 (106-а): список леммы стал [RBorelDeterminacy; RPowerSetObject; RCompletedChoiceGraph] — строка RFullKruskal перешла в PL3; страница говорит «три».] |
 
 ---
@@ -11729,12 +11734,12 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `gives_pos_sqrt2` (131) | Definition | Closed under the global context | III.4 От позиции к процессу, стр. 357, 606, 941 | верно | исправлено 14.11 (Часть III, шаг 4, слово автора) (формализацией): было «предикат sqrt2_process — формализация-цель». Definition gives_pos_sqrt2 (R : nat -> Q) : Prop := (forall n, 0 <= R n) /\ sq_to_2 R (:131). Closed under the global context. Три процесса: newton_gives_pos_sqrt2, cf_gives_pos_sqrt2, sqrt2_bisect_gives_pos_sqrt2. |
 | `pos_sqrt2_unique` (170) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 608, 1075 | верно | pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S (:170). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `pos_sqrt2_unique` (170) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 608, 1075 | верно | pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S (:170). Closed under the global context. |
-| `pos_sqrt2_unique` (170) | Theorem | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 620 | не проверено | теорема без ручной сверки формулировки |
-| `pos_sqrt2_unique` (170) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | не проверено | теорема без ручной сверки формулировки |
+| `pos_sqrt2_unique` (170) | Theorem | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 620 | верно | Формулировка сверена с файлом 16.12.2026. Любые два процесса, дающие положительный корень из двух, эквивалентны — попарная эквивалентность следует. |
+| `pos_sqrt2_unique` (170) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | верно | Формулировка сверена с файлом 16.12.2026. Любые два процесса, дающие положительный корень из двух, эквивалентны — попарная эквивалентность следует. |
 | `pos_sqrt2_Cauchy` (193) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 359, 607, 876 | верно | pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R (:193). Closed under the global context. |
 | `pos_sqrt2_Cauchy` (193) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 359, 607, 876 | верно | исправлено 14.11 (Часть III, шаг 4, слово автора) (формализацией): «всякий такой процесс … есть процесс Коши» — теорема. pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R (:193). Closed under the global context. Достижение любой точности входит в сам предикат (sq_to_2). Открытое семейство по-прежнему не формализовано — страница говорит это сама в § 4.5; предъявлены три члена класса. |
-| `pos_sqrt2_Cauchy` (193) | Theorem | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 620 | не проверено | теорема без ручной сверки формулировки |
-| `pos_sqrt2_Cauchy` (193) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | не проверено | теорема без ручной сверки формулировки |
+| `pos_sqrt2_Cauchy` (193) | Theorem | Closed under the global context | IV.1 P4 бесконечность как процесс, стр. 620 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
+| `pos_sqrt2_Cauchy` (193) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `gives_sqrt2_opp` (232) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 358 | верно | gives_sqrt2_opp : forall R, gives_sqrt2 R -> gives_sqrt2 (fun n => - R n) (:232); что R и −R не эквивалентны — pos_not_equiv_opp, сводно page_predicate_two_classes. Closed under the global context. |
 | `cf_eq_sx` (294) | Lemma | Closed under the global context | III.4 От позиции к процессу, стр. 865 | верно | cf_eq_sx : forall k, sqrt2_cf k == sx k (:294) — sx есть процесс Пелля файла Sqrt2Approx.v. Closed under the global context. |
 | `cf_gives_pos_sqrt2` (300) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 361 | верно | cf_gives_pos_sqrt2 : gives_pos_sqrt2 sqrt2_cf (:300). Closed under the global context. |
@@ -11749,14 +11754,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `sqrt2_bisect_Cauchy` (445) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 1079 | верно | исправлено 14.11 (Часть III, шаг 4, слово автора) (формализацией): sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect (:445); что этот процесс даёт корень — sqrt2_bisect_gives_pos_sqrt2, с оценкой \|m_n^2 − 2\| <= 4/2^n (sqrt2_bisect_quality). Closed under the global context. |
 | `sqrt2_bisect_Cauchy` (445) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 1079 | верно | исправлено 14.11 (Часть III, шаг 4, слово автора) (формализацией): «обладает им доказанно» — sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect (:445); что этот процесс даёт корень — sqrt2_bisect_gives_pos_sqrt2, с оценкой \|m_n^2 − 2\| <= 4/2^n (sqrt2_bisect_quality). Closed under the global context. |
 | `sqrt2_bisect_Cauchy` (445) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 1079 | верно | sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect (:445); что этот процесс даёт корень — sqrt2_bisect_gives_pos_sqrt2, с оценкой \|m_n^2 − 2\| <= 4/2^n (sqrt2_bisect_quality). Closed under the global context. |
-| `sqrt2_bisect_Cauchy` (445) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | не проверено | теорема без ручной сверки формулировки |
+| `sqrt2_bisect_Cauchy` (445) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `sqrt2_bisect_gives_pos_sqrt2` (506) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 362 | верно | sqrt2_bisect_gives_pos_sqrt2 : gives_pos_sqrt2 sqrt2_bisect (:506). Closed under the global context. |
 | `bisect_gives_sqrt2` (528) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 35 | верно | src/Sqrt2Processes.v (файл главы III.4): три процесса — Ньютона, цепной дроби, деления отрезка — суть процессы Коши с квадратом, стремящимся к 2: newton_gives_sqrt2 (:522), cf_gives_sqrt2 (:525), bisect_gives_sqrt2 (:528); попарно эквивалентны (:538–544). Closed under the global context. О диапазоне «II–IV» — заметки, сомнительное место 1. [Print Assumptions: newton_gives_sqrt2, cf_gives_sqrt2, bisect_gives_sqrt2: Closed under the global context] |
 | `newton_Cauchy_SI` (531) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 866 | верно | newton_Cauchy_SI : SI.is_Cauchy sqrt2_newton (:531). Closed under the global context. |
 | `newton_Cauchy_SI` (531) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 866 | верно | newton_Cauchy_SI : SI.is_Cauchy sqrt2_newton (:531); cf_Cauchy_SI : SI.is_Cauchy sqrt2_cf (:534); оценки — newton_quality_bound и sx_abs_eq через cf_eq_sx. Closed under the global context. |
-| `newton_Cauchy_SI` (531) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | не проверено | теорема без ручной сверки формулировки |
+| `newton_Cauchy_SI` (531) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `cf_Cauchy_SI` (534) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 866 | верно | cf_Cauchy_SI : SI.is_Cauchy sqrt2_cf (:534). Closed under the global context. |
-| `cf_Cauchy_SI` (534) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | не проверено | теорема без ручной сверки формулировки |
+| `cf_Cauchy_SI` (534) | Theorem | Closed under the global context | IV.2 RealProcess как тип, стр. 251 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 | `newton_cf_equiv` (538) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 617, 1075 | верно | newton_cf_equiv : PC.process_equiv sqrt2_newton sqrt2_cf (:538). Closed under the global context. |
 | `newton_cf_equiv` (538) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 617, 1075 | верно | исправлено 14.11 (Часть III, шаг 4, слово автора) (формализацией): было «в репозитории ещё не доказана». newton_cf_equiv : PC.process_equiv sqrt2_newton sqrt2_cf (:538). Closed under the global context. |
 | `newton_bisect_equiv` (541) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 617 | верно | newton_bisect_equiv : PC.process_equiv sqrt2_newton sqrt2_bisect (:541). Closed under the global context. |
@@ -11955,7 +11960,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 225 | верно | упоминание файла; проверено существование |
 | `compress_pipeline` (58) | Definition | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 225 | верно | упоминание имени (Definition); проверено существование |
-| `pipeline_lossless` (122) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 225 | не проверено | теорема без ручной сверки формулировки |
+| `pipeline_lossless` (122) | Theorem | Closed under the global context | VII.5 Сжатие, быстрое преобразование, свёртка, стр. 225 | расходится формулировка | Место С5. Теорема — об одном образцовом сигнале из четырёх отсчётов при шаге 1/2; страница этого не говорит. Вопрос 368. |
 
 ---
 
@@ -13092,7 +13097,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 315 | верно | упоминание файла; проверено существование |
 | `wval` (40) | Fixpoint | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 315 | верно | упоминание имени (Fixpoint); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
-| `walsh_flat_born` (132) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 315 | не проверено | теорема без ручной сверки формулировки |
+| `walsh_flat_born` (132) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 315 | расходится формулировка | Место С1. Страница: вероятность 1/2^k на регистре из k кубитов, для всякого k. Теорема — три примера (k = 1, 2, 3). Общее утверждение доказуемо в одну строку из `idot_diag` и `wval_sq`; черновик `walsh_flat_born_all` собран, аксиом нет. Вопрос 368. |
 
 ---
 
@@ -13111,7 +13116,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 315 | верно | упоминание файла; проверено существование |
-| `hadamard_conjugates_X_to_Z` (83) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 315 | не проверено | теорема без ручной сверки формулировки |
+| `hadamard_conjugates_X_to_Z` (83) | Theorem | Closed under the global context | VII.2 Уолш–Адамар преобразование без трансцендентностей, стр. 315 | верно | Формулировка сверена с файлом 16.12.2026. H X H = 2Z — множитель 2 на странице назван. |
 
 ---
 
@@ -13214,6 +13219,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ |  |  | X.1 Множество как Система, а не объект, стр. 90 | верно | P2 в Rocq — поле crit_level_valid записи Criterion (Core_ERR.v:167); P2_valid и P2_always_holds (Core_ERR.v:171, 174): условие выполнено у всякого критерия по построению. Отдельного свойства «корректна», равносильного P2, нет; имя ERR_WellFormed (Roles.v:290) занято другим условием — заметки, сомнительное место 4. |
 | _файл целиком_ |  |  | X.1 Множество как Система, а не объект, стр. 142 | верно | Равносильность — по определению, теоремы за ней нет: P2 — поле записи Criterion, P2_always_holds (Core_ERR.v:174) — forall L (C : Criterion L), P2_valid L C. Заметки, сомнительное место 4. |
 | _файл целиком_ | файл |  | XIV.4 Функторы между уровнями и сопряжение, стр. 249 | верно | упоминание файла; проверено существование |
+| `Level` (59) | Inductive | Closed under the global context | 00 Методологическое введение, стр. 129, 134 | верно | 16.12.2026, первая вычитка: Тип уровней и отношение `<<` — в TheoryOfSystems_Core_ERR.v. |
 | `Level` (59) | Inductive | Closed under the global context | I.1 Первоначало A = ∃, стр. 1204 | верно | `Inductive Level := L1 \| LS` (TheoryOfSystems_Core_ERR.v:59), `level_lt` (:68), нотация `<<` (:74). Теоремы об L5 в `foundation/LawsFromDistinction.v` (`L5_hierarchy`, :111, и следующие) записи `Distinction` не используют — слова страницы соответствуют. Объявлений с именем `Level` в формализации пять. |
 | `Level` (59) | Inductive | Closed under the global context | I.2 Акт различия запись Distinction, стр. 495, 1694, 1694 | верно | `Inductive Level : Set := L1 \| LS : Level -> Level` (TheoryOfSystems_Core_ERR.v:59) с порядком `level_lt` (:68) — этот файл называет глава 3. Closed. Объявлений с именем `Level` в формализации пять (четыре в src, одно в Architecture_of_Reasoning); в запись `Distinction` тип не входит. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `Level` (59) | Inductive | Closed under the global context | I.2 Акт различия запись Distinction, стр. 495, 1694, 1694 | верно | исправлено 13.11 (Часть I, шаг 3, слово автора): было «В Главе 6». Тип Level вводится в главе 3 (раздел «Формальный аппарат: тип Level»). |
@@ -13484,18 +13490,18 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | IV.6 P4 как фильтр, стр. 271 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | упоминание файла; проверено существование |
 | `UnitIntervalUncountableGeneral` | модуль |  | XX.1 Граница финитизации, стр. 260 | верно | имя модуля; файл существует |
-| `unit_interval_uncountable_modulated` (168) | Theorem | Closed under the global context | IV.4 Несчётность процессов, стр. 355 | не проверено | теорема без ручной сверки формулировки |
+| `unit_interval_uncountable_modulated` (168) | Theorem | Closed under the global context | IV.4 Несчётность процессов, стр. 355 | верно | Формулировка сверена с файлом 16.12.2026. Для перечисления с данным модулем сближения; цена страницы верна. |
 | `unit_interval_uncountable_modulated` (168) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated). |
 | `unit_interval_uncountable_modulated` (168) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | исправлено 13.11 (Часть X, шаг 3, слово автора): было «и над процессами отрезка» без условия. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated). |
 | `unit_interval_uncountable_modulated` (168) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | исправлено 13.11 (Часть X, шаг 3, слово автора): было «над 2^ℕ и над отрезком» без условия. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated). |
 | `unit_interval_uncountable_modulated` (168) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | Новая теорема шага 3. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated). |
 | `unit_interval_uncountable_modulated` (168) | Theorem | Closed under the global context | XX.1 Граница финитизации, стр. 260 | верно | Формулировка сверена с файлом (UnitIntervalUncountableGeneral.v:168): Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)). По компилятору: замкнуто (Closed under the global context). |
 | `least_witness_exists` (225) | Lemma | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 101 | верно | least_witness_exists : (forall P, P \/ ~ P) -> forall P : nat -> Prop, (exists n, P n) -> exists! n, P n /\ forall m, m < n -> ~ P m. Closed under the global context. На ней стоит unit_interval_uncountable_general_definite. |
-| `unit_interval_uncountable_general_definite` (249) | Theorem | Closed under the global context | IV.4 Несчётность процессов, стр. 360 | не проверено | теорема без ручной сверки формулировки |
+| `unit_interval_uncountable_general_definite` (249) | Theorem | Closed under the global context | IV.4 Несчётность процессов, стр. 360 | верно | Формулировка сверена с файлом 16.12.2026. Обе посылки — исключённое третье и извлечение единственного — стоят в утверждении, как на странице. |
 | `unit_interval_uncountable_general_definite` (249) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | исправлено 13.11 (Часть X, шаг 3, слово автора): было «по любому перечислению… и её предел лежит в [0,1]» при теореме, требовавшей регулярности. Теперь слова о перечислении общие, а цена названа следующими фразами. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated). unit_interval_uncountable_general_definite: то же для valid_enumeration (произвольные процессы Коши в [0,1]) из двух посылок — исключённого третьего и извлечения единственного свидетеля (наименьшая скорость) — Closed under the global context; unit_interval_uncountable_general: без исключённого третьего, Axioms: ToS_Axioms.L4_witness. Теоремы дают процесс Коши со значениями в [0,1]; рационального предела не утверждают. |
 | `unit_interval_uncountable_general_definite` (249) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | исправлено 13.11 (Часть X, шаг 3, слово автора): было «нужен лишь там, где завершённая сторона классифицируется целиком». unit_interval_uncountable_general_definite: то же для valid_enumeration (произвольные процессы Коши в [0,1]) из двух посылок — исключённого третьего и извлечения единственного свидетеля (наименьшая скорость) — Closed under the global context; unit_interval_uncountable_general: без исключённого третьего, Axioms: ToS_Axioms.L4_witness. Необходимость исключённого третьего (или L4) для произвольных перечислений не доказана: это цена нынешних доказательств. |
 | `unit_interval_uncountable_general_definite` (249) | Theorem | Closed under the global context | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | Новая теорема шага 3. unit_interval_uncountable_general_definite: то же для valid_enumeration (произвольные процессы Коши в [0,1]) из двух посылок — исключённого третьего и извлечения единственного свидетеля (наименьшая скорость) — Closed under the global context; unit_interval_uncountable_general: без исключённого третьего, Axioms: ToS_Axioms.L4_witness. При classic и L4_definite — unit_interval_uncountable_general_L3_L4 (classic + L4_witness). |
-| `unit_interval_uncountable_general` (280) | Theorem | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | IV.4 Несчётность процессов, стр. 358 | не проверено | теорема без ручной сверки формулировки |
+| `unit_interval_uncountable_general` (280) | Theorem | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | IV.4 Несчётность процессов, стр. 358 | верно | Формулировка сверена с файлом 16.12.2026. Для всякого перечисления процессов Коши; `L4_witness` без `classic` — как на странице. |
 | `unit_interval_uncountable_general` (280) | Theorem | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | X.2 Счётность конструктивна; несчётность — правило о процессах, стр. 183 | верно | Новая теорема шага 3: forall E, valid_enumeration E -> exists D, … ; скорость каждого члена извлекается L4_witness из условия Коши (свидетель не единствен). Axioms: ToS_Axioms.L4_witness. |
 | `unit_interval_uncountable_general` (280) | Theorem | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 57 | верно | unit_interval_uncountable_general — Axioms: ToS_Axioms.L4_witness (шаг 3). С исключённым третьим и единственным свидетелем (посылками) — unit_interval_uncountable_general_definite, Closed. |
 | `unit_interval_uncountable_general` (280) | Theorem | Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XX.1 Граница финитизации, стр. 260 | верно | Формулировка сверена с файлом (UnitIntervalUncountableGeneral.v:280): Theorem unit_interval_uncountable_general : forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\ (forall m, 0 <= D m <= 1) /\ (forall n, not_equiv D (E n)). По компилятору: Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x}. |

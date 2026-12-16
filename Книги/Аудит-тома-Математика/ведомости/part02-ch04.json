@@ -68,6 +68,24 @@
    "note": "Статус назван честно: обе леммы суть свойства объявления индуктивного типа (discriminate; destruct), законы посылками в них не входят. С 13.11.2026 для самой записи Distinction различие сторон — теорема: sides_distinct : forall D, positive D <> negative D и sides_not_equivalent (DistinctionCoDefinition.v:125, :117; используют оба поля), «третьего нет» из со-определения — binarity_from_codefinition (:193); все Closed under the global context. К типу Side эти теоремы не относятся."
   },
   {
+   "line": 199,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "exactly_one_side_holds : forall D : Distinction, exists s : DistinctionSide, side_holds D s /\\ (forall s', side_holds D s' -> s' = s). Существование — из поля exhaustive, единственность — из поля exclusive. Closed under the global context. Тип Side остаётся отдельным объявлением (Binarity.v) — страница говорит это выше.",
+   "theorem": "exactly_one_side_holds",
+   "file": "src/foundation/DistinctionSideRole.v",
+   "claim": "Связь типа `Side` с записью `Distinction` записана отдельно: у всякого различения положена ровно одна из двух сторон типа `Side` — существование даёт исчерпанность ($L3$ записи), единственность — несовместность ($L2$ записи) (`exactly_one_side_holds`, файл `DistinctionSideRole.v`);"
+  },
+  {
+   "line": 203,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "every_list_has_exactly_one_record : forall Ds : list Distinction, exists bs : BitString, binary_record Ds bs /\\ bit_length bs = length Ds /\\ (forall bs', binary_record Ds bs' -> bs' = bs); binary_record Ds bs := Forall2 side_holds Ds bs. Closed under the global context.",
+   "theorem": "every_list_has_exactly_one_record",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "и всякий список совершённых различений имеет ровно одну двоичную запись, той же длины (`every_list_has_exactly_one_record`, файл `BitStringCount.v`)."
+  },
+  {
    "line": 214,
    "theorem": "Side",
    "file": "src/foundation/Binarity.v",
@@ -93,6 +111,42 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 14.11 (Часть II, шаг 5, слово автора): было «комбинаторные». Леммы Binarity.v о two_pow (pow_monotone, pow_positive, pow_double, new_dist_doubles и значения) — арифметика функции 2^K; счёта объектов в них нет. Все Closed under the global context."
+  },
+  {
+   "line": 381,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "bitstrings_of_length_count : forall K, NoDup (all_bitstrings K) /\\ (forall bs, In bs (all_bitstrings K) <-> bit_length bs = K) /\\ length (all_bitstrings K) = microstates K. Closed under the global context.",
+   "theorem": "bitstrings_of_length_count",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "счёт самих записей дан отдельно (файл `BitStringCount.v`, теорема `bitstrings_of_length_count`): записей длины $K$ ровно $2^K$ — их перечисление полно и без повторов,"
+  },
+  {
+   "line": 384,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "bitstrings_count_is_forced : forall K l, NoDup l -> (forall bs, In bs l <-> bit_length bs = K) -> length l = two_pow K. Closed under the global context.",
+   "theorem": "bitstrings_count_is_forced",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "и всякое другое такое перечисление имеет ту же длину (`bitstrings_count_is_forced`)."
+  },
+  {
+   "line": 385,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Верно: в Binarity.v и BitStringCount.v об энтропии — только комментарии; теорем нет.",
+   "theorem": "microstates",
+   "file": "src/foundation/Binarity.v",
+   "claim": "Полный физический вывод энтропийных законов в них ещё не содержится и относится к физике."
+  },
+  {
+   "line": 385,
+   "theorem": "forgetting_not_actualization",
+   "file": "src/foundation/RecordingFromP4.v",
+   "claim": "перечисление имеет ту же длину (`bitstrings_count_is_forced`). Кроме того, в `RecordingFromP4.v` (0 аксиом) разведены голый счётчик глубины (`Level`) и накапливаемая битовая запись `actualize a c := a ++ [c]`, запрещающая стирание прошлых выборов (`forgetting_",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. «Запрещающая стирание»: если начало записи b не совпадает с записью a, то b не получается из a актуализацией."
   },
   {
    "line": 437,
@@ -149,6 +203,15 @@
    "note": "исправлено 14.11 (Часть II, шаг 5, слово автора) (формализацией): было «читается с него прямо». positive_nat_is_bit_count : forall n, 1 <= n -> exists bs : BitString, bs <> [] /\\ bit_length bs = n. Closed under the global context (свидетель — запись из n знаков Marked)."
   },
   {
+   "line": 472,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "bit_count_iff_positive : forall n, (exists bs : BitString, bs <> [] /\\ bit_length bs = n) <-> 1 <= n. Closed under the global context.",
+   "theorem": "bit_count_iff_positive",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "а вместе с обратным направлением — `bit_count_iff_positive`: длины непустых записей суть в точности числа $n \\ge 1$."
+  },
+  {
    "line": 474,
    "theorem": "positive_nat_is_distinction_count",
    "file": "src/foundation/PrimalityOfOne.v",
@@ -165,6 +228,24 @@
    "page_price": "без единой аксиомы",
    "verdict": "ok",
    "note": "BitString.v: 7 строк Qed (не менялся); BitStringCount.v: 30 Qed и одно Defined. У всех объявлений обоих файлов Print Assumptions — Closed under the global context; строк Axiom и Parameter нет."
+  },
+  {
+   "line": 534,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "empty_not_positive_count : ~ positive_bit_count []. Closed under the global context.",
+   "theorem": "empty_not_positive_count",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "Формально: пустая запись положительного счёта не имеет (`empty_not_positive_count`)"
+  },
+  {
+   "line": 535,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "one_bit_is_least_positive_count : forall bs : BitString, positive_bit_count bs -> bit_length one_bit <= bit_length bs; bit_length one_bit = 1 (one_bit_length). Closed under the global context.",
+   "theorem": "one_bit_is_least_positive_count",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "а единица — наименьший положительный счёт (`one_bit_is_least_positive_count`)."
   },
   {
    "line": 583,
@@ -184,6 +265,24 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Слева — add_bit_increments_length (BitString.v:56; add_bit b bs := b :: bs). Для добавления справа леммы в BitString.v нет; факт верен (length_app стандартной библиотеки) и проверен в пробном файле: add_bit_right_increments_length : bit_length (bs ++ [b]) = S (bit_length bs), Closed under the global context."
+  },
+  {
+   "line": 592,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "add_bit_right_increments_length : forall (b : Bit) (bs : BitString), bit_length (bs ++ [b]) = S (bit_length bs). Closed under the global context.",
+   "theorem": "add_bit_right_increments_length",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "длина в обоих случаях возрастает ровно на единицу (`add_bit_increments_length`, `add_bit_right_increments_length`)"
+  },
+  {
+   "line": 592,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "add_bit_increments_length : forall b bs, bit_length (add_bit b bs) = S (bit_length bs) (BitString.v:56). Closed under the global context.",
+   "theorem": "add_bit_increments_length",
+   "file": "src/foundation/BitString.v",
+   "claim": "длина в обоих случаях возрастает ровно на единицу (`add_bit_increments_length`, `add_bit_right_increments_length`)"
   },
   {
    "line": 657,
@@ -214,6 +313,15 @@
    "note": "О доказанности в Rocq здесь не заявлено. В формализации «одна операция» означает: три леммы с S в заключении (см. запись стр. 566). О началах: one_bit_length даёт 1 (BitString.v:63), first_count_is_one — 1 (PrimalityOfOne.v:58, цена Classical_Prop.classic); у уровней level_to_nat L1 = 0, а level_depth L1 = 1 (LevelNatIso.v:37, :121) — предмет главы II.3."
   },
   {
+   "line": 829,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 14.11 (Часть II, шаг 5, слово автора) (развилка — А): вставлено слово «непустой» (здесь и в абзаце «Отсюда и правомерность»). Без него принцип неверен: induction_from_one_bit_misses_empty (src/foundation/BitStringCount.v), Closed under the global context.",
+   "theorem": "induction_from_one_bit_misses_empty",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "свойство было верно для всякой *непустой* двоичной записи, довольно двух вещей"
+  },
+  {
    "line": 861,
    "theorem": "nonempty_bitstring_ind",
    "file": "src/foundation/BitString.v",
@@ -239,6 +347,33 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Блок кода (стр. 876–880) совпадает с BitString.v:77–81. Closed under the global context."
+  },
+  {
+   "line": 905,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "nonempty_bitstring_ind_via_nat — тот же принцип, доказанный индукцией по nat по длине записи. Closed under the global context.",
+   "theorem": "nonempty_bitstring_ind_via_nat",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "даёт тот же результат — это проверено в обе стороны (файл `BitStringCount.v`: `nonempty_bitstring_ind_via_nat`, `nat_ind_from_one_via_bitstrings`);"
+  },
+  {
+   "line": 905,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "nat_ind_from_one_via_bitstrings : forall Q, Q 1 -> (forall n, 1 <= n -> Q n -> Q (S n)) -> forall n, 1 <= n -> Q n — из nonempty_bitstring_ind. Closed under the global context.",
+   "theorem": "nat_ind_from_one_via_bitstrings",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "даёт тот же результат — это проверено в обе стороны (файл `BitStringCount.v`: `nonempty_bitstring_ind_via_nat`, `nat_ind_from_one_via_bitstrings`);"
+  },
+  {
+   "line": 908,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "induction_from_one_bit_misses_empty : ~ (forall P : BitString -> Prop, (forall b, P [b]) -> (forall b bs, P bs -> P (b :: bs)) -> forall bs, P bs). Closed under the global context.",
+   "theorem": "induction_from_one_bit_misses_empty",
+   "file": "src/foundation/BitStringCount.v",
+   "claim": "без условия непустоты принцип неверен — пустая запись им не покрыта (`induction_from_one_bit_misses_empty`)."
   },
   {
    "line": 909,
@@ -358,150 +493,6 @@
    "note": "Сноска 1. Lemma all_sides_length : length all_sides = 2%nat (BitString.v:42), reflexivity. Closed under the global context. Формулировка совпадает; о том, что вместе с полнотой это ещё не «счёт сторон = 2», — запись all_sides_complete."
   },
   {
-   "line": 1122,
-   "theorem": "nonempty_bitstring_ind",
-   "file": "src/foundation/BitString.v",
-   "claim": "Принцип `nonempty_bitstring_ind`, как и весь слой двоичных записей (`Bit`, `BitString`, `bit_length`, `add_bit`), теперь построен — в файле `BitString.v` поверх `Binarity.v` (последний даёт тип `Side` и леммы $L2$ / $L3$). Принцип доказан там в точности в приведённой форме; см. итог главы.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Сноска 2 (знак — стр. 889). Lemma nonempty_bitstring_ind (BitString.v:77–81) совпадает с блоком кода главы (стр. 876–880). Closed under the global context."
-  },
-  {
-   "line": 1123,
-   "theorem": null,
-   "file": "src/foundation/Binarity.v",
-   "claim": "E/R/R-разметка в шапке файла `Binarity.v` (объекты `Side`, `two_pow`, `microstates`; леммы $L2$/$L3$; рост).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Сноска 3 (знак — стр. 976). Шапка Binarity.v:2–3: «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth». Шапка не имеет принятого в проекте вида (нет строк Roles и STATUS); действительный счёт файла — 17 Qed, 0 Axiom."
-  },
-  {
-   "line": 199,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "exactly_one_side_holds : forall D : Distinction, exists s : DistinctionSide, side_holds D s /\\ (forall s', side_holds D s' -> s' = s). Существование — из поля exhaustive, единственность — из поля exclusive. Closed under the global context. Тип Side остаётся отдельным объявлением (Binarity.v) — страница говорит это выше.",
-   "theorem": "exactly_one_side_holds",
-   "file": "src/foundation/DistinctionSideRole.v",
-   "claim": "Связь типа `Side` с записью `Distinction` записана отдельно: у всякого различения положена ровно одна из двух сторон типа `Side` — существование даёт исчерпанность ($L3$ записи), единственность — несовместность ($L2$ записи) (`exactly_one_side_holds`, файл `DistinctionSideRole.v`);"
-  },
-  {
-   "line": 203,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "every_list_has_exactly_one_record : forall Ds : list Distinction, exists bs : BitString, binary_record Ds bs /\\ bit_length bs = length Ds /\\ (forall bs', binary_record Ds bs' -> bs' = bs); binary_record Ds bs := Forall2 side_holds Ds bs. Closed under the global context.",
-   "theorem": "every_list_has_exactly_one_record",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "и всякий список совершённых различений имеет ровно одну двоичную запись, той же длины (`every_list_has_exactly_one_record`, файл `BitStringCount.v`)."
-  },
-  {
-   "line": 381,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "bitstrings_of_length_count : forall K, NoDup (all_bitstrings K) /\\ (forall bs, In bs (all_bitstrings K) <-> bit_length bs = K) /\\ length (all_bitstrings K) = microstates K. Closed under the global context.",
-   "theorem": "bitstrings_of_length_count",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "счёт самих записей дан отдельно (файл `BitStringCount.v`, теорема `bitstrings_of_length_count`): записей длины $K$ ровно $2^K$ — их перечисление полно и без повторов,"
-  },
-  {
-   "line": 384,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "bitstrings_count_is_forced : forall K l, NoDup l -> (forall bs, In bs l <-> bit_length bs = K) -> length l = two_pow K. Closed under the global context.",
-   "theorem": "bitstrings_count_is_forced",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "и всякое другое такое перечисление имеет ту же длину (`bitstrings_count_is_forced`)."
-  },
-  {
-   "line": 385,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Верно: в Binarity.v и BitStringCount.v об энтропии — только комментарии; теорем нет.",
-   "theorem": "microstates",
-   "file": "src/foundation/Binarity.v",
-   "claim": "Полный физический вывод энтропийных законов в них ещё не содержится и относится к физике."
-  },
-  {
-   "line": 472,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "bit_count_iff_positive : forall n, (exists bs : BitString, bs <> [] /\\ bit_length bs = n) <-> 1 <= n. Closed under the global context.",
-   "theorem": "bit_count_iff_positive",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "а вместе с обратным направлением — `bit_count_iff_positive`: длины непустых записей суть в точности числа $n \\ge 1$."
-  },
-  {
-   "line": 534,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "empty_not_positive_count : ~ positive_bit_count []. Closed under the global context.",
-   "theorem": "empty_not_positive_count",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "Формально: пустая запись положительного счёта не имеет (`empty_not_positive_count`)"
-  },
-  {
-   "line": 535,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "one_bit_is_least_positive_count : forall bs : BitString, positive_bit_count bs -> bit_length one_bit <= bit_length bs; bit_length one_bit = 1 (one_bit_length). Closed under the global context.",
-   "theorem": "one_bit_is_least_positive_count",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "а единица — наименьший положительный счёт (`one_bit_is_least_positive_count`)."
-  },
-  {
-   "line": 592,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "add_bit_right_increments_length : forall (b : Bit) (bs : BitString), bit_length (bs ++ [b]) = S (bit_length bs). Closed under the global context.",
-   "theorem": "add_bit_right_increments_length",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "длина в обоих случаях возрастает ровно на единицу (`add_bit_increments_length`, `add_bit_right_increments_length`)"
-  },
-  {
-   "line": 592,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "add_bit_increments_length : forall b bs, bit_length (add_bit b bs) = S (bit_length bs) (BitString.v:56). Closed under the global context.",
-   "theorem": "add_bit_increments_length",
-   "file": "src/foundation/BitString.v",
-   "claim": "длина в обоих случаях возрастает ровно на единицу (`add_bit_increments_length`, `add_bit_right_increments_length`)"
-  },
-  {
-   "line": 829,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 14.11 (Часть II, шаг 5, слово автора) (развилка — А): вставлено слово «непустой» (здесь и в абзаце «Отсюда и правомерность»). Без него принцип неверен: induction_from_one_bit_misses_empty (src/foundation/BitStringCount.v), Closed under the global context.",
-   "theorem": "induction_from_one_bit_misses_empty",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "свойство было верно для всякой *непустой* двоичной записи, довольно двух вещей"
-  },
-  {
-   "line": 905,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "nonempty_bitstring_ind_via_nat — тот же принцип, доказанный индукцией по nat по длине записи. Closed under the global context.",
-   "theorem": "nonempty_bitstring_ind_via_nat",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "даёт тот же результат — это проверено в обе стороны (файл `BitStringCount.v`: `nonempty_bitstring_ind_via_nat`, `nat_ind_from_one_via_bitstrings`);"
-  },
-  {
-   "line": 905,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "nat_ind_from_one_via_bitstrings : forall Q, Q 1 -> (forall n, 1 <= n -> Q n -> Q (S n)) -> forall n, 1 <= n -> Q n — из nonempty_bitstring_ind. Closed under the global context.",
-   "theorem": "nat_ind_from_one_via_bitstrings",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "даёт тот же результат — это проверено в обе стороны (файл `BitStringCount.v`: `nonempty_bitstring_ind_via_nat`, `nat_ind_from_one_via_bitstrings`);"
-  },
-  {
-   "line": 908,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "induction_from_one_bit_misses_empty : ~ (forall P : BitString -> Prop, (forall b, P [b]) -> (forall b bs, P bs -> P (b :: bs)) -> forall bs, P bs). Closed under the global context.",
-   "theorem": "induction_from_one_bit_misses_empty",
-   "file": "src/foundation/BitStringCount.v",
-   "claim": "без условия непустоты принцип неверен — пустая запись им не покрыта (`induction_from_one_bit_misses_empty`)."
-  },
-  {
    "line": 1121,
    "page_price": "",
    "verdict": "ok",
@@ -536,6 +527,24 @@
    "theorem": "complete_length_two_is_not_exactly_two",
    "file": "src/foundation/BitStringCount.v",
    "claim": "Полнота и длина одни дают только «не больше двух»."
+  },
+  {
+   "line": 1122,
+   "theorem": "nonempty_bitstring_ind",
+   "file": "src/foundation/BitString.v",
+   "claim": "Принцип `nonempty_bitstring_ind`, как и весь слой двоичных записей (`Bit`, `BitString`, `bit_length`, `add_bit`), теперь построен — в файле `BitString.v` поверх `Binarity.v` (последний даёт тип `Side` и леммы $L2$ / $L3$). Принцип доказан там в точности в приведённой форме; см. итог главы.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сноска 2 (знак — стр. 889). Lemma nonempty_bitstring_ind (BitString.v:77–81) совпадает с блоком кода главы (стр. 876–880). Closed under the global context."
+  },
+  {
+   "line": 1123,
+   "theorem": null,
+   "file": "src/foundation/Binarity.v",
+   "claim": "E/R/R-разметка в шапке файла `Binarity.v` (объекты `Side`, `two_pow`, `microstates`; леммы $L2$/$L3$; рост).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сноска 3 (знак — стр. 976). Шапка Binarity.v:2–3: «E: Side (Marked/Unmarked), two_pow, microstates», «R: L2 exclusion, L3 exhaustion, exponential growth». Шапка не имеет принятого в проекте вида (нет строк Roles и STATUS); действительный счёт файла — 17 Qed, 0 Axiom."
   }
  ]
 }

@@ -142,6 +142,25 @@
    "assumptions": "Closed under the global context"
   },
   {
+   "line": 228,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): в курсиве названа теорема о самой Коши-сходимости. picard_iter_sup_cauchy : forall (f : Q -> Q -> Q) (L : Q), 0 < L -> (forall t y1 y2, Qabs (f t y1 - f t y2) <= L * Qabs (y1 - y2)) -> forall h, 0 <= h -> forall (y0 : Q) (N : nat), L * Tlen h N < 1 -> forall eps, 0 < eps -> exists M : nat, forall m n, (M <= m)%nat -> (M <= n)%nat -> forall k, (k <= N)%nat -> Qabs (picard_iter f h y0 m k - picard_iter f h y0 n k) < eps (ProcessPicardGridSolution.v:611). Closed under the global context.",
+   "theorem": "picard_iter_sup_cauchy",
+   "file": "src/process/ProcessPicardGridSolution.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Доказано конструктивно (0 аксиом) — алгебра сжатия, геометрический зазор итератов (Глава 8.3, `picard_iter_gap`) и сама Коши-сходимость итераций (`picard_iter_sup_cauchy`; лемма о затухании `Qpow_vanish` аксиом не требует — `Print Assumptions`: «closed under the global context»)."
+  },
+  {
+   "line": 232,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новая концовка курсива. Статус честный. Теорем о завершённом пределе (числе или функции) в файлах главы нет: во всех теоремах предел либо не упоминается, либо входит посылкой как рациональное число (euler_picard_iterate_limit). Слова об L3 страница относит к тезису § «Где появляется граница» (слово автора).",
+   "theorem": null,
+   "file": "src/process/ProcessPicardLipschitz.v",
+   "claim": "Завершённого предела формальный слой не строит: он — роль-предел, не актуализируемый как функция-объект.*"
+  },
+  {
    "line": 240,
    "theorem": "System",
    "file": "src/TheoryOfSystems_Core_ERR.v",
@@ -216,6 +235,53 @@
    "verdict": "ok",
    "note": "iterate_is_cauchy : forall f a b c x, is_contraction f a b c -> a <= x -> x <= b -> is_cauchy (fun n => iterate f x n) (FixedPoint.v:263). Closed under the global context. На неё опираются и euler_picard_cauchy (ProcessPicard.v:206), и euler_picard_cauchy_lip (ProcessPicardLipschitz.v:142).",
    "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 313,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новое имя в сноске. euler_picard_contraction_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_contraction (euler_picard g y0 h) (y0 - ep_radius g y0 h L) (y0 + ep_radius g y0 h L) (L * h) (ProcessPicardLipschitz.v:128); euler_picard g y0 h y := y0 + g y * h (ProcessPicard.v:115); ep_radius g y0 h L := Qabs (g y0) * h / (1 - L * h) (:83); is_lipschitz_auto g L := 0 < L /\\ forall y1 y2, Qabs (g y1 - g y2) <= L * Qabs (y1 - y2) (ProcessPicard.v:80). Посылки ограниченности нет. Closed under the global context.",
+   "theorem": "euler_picard_contraction_lip",
+   "file": "src/process/ProcessPicardLipschitz.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Скалярное сжатие Эйлера–Пикара и его Коши-свойство — `euler_picard_contraction` и `euler_picard_cauchy` в `ProcessPicard.v` (при правой части, ограниченной на всём ℚ) и `euler_picard_contraction_lip`, `euler_picard_cauchy_lip` в `ProcessPicardLipschitz.v` (при одной липшицевости); банахов слой — `iterate_is_cauchy` в `FixedPoint.v`."
+  },
+  {
+   "line": 313,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "euler_picard_cauchy_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_cauchy (euler_picard_process g y0 h) (ProcessPicardLipschitz.v:142); euler_picard_process g y0 h n = n-я итерация отображения y |-> y0 + g y * h от точки y0 (ProcessPicard.v:192). Для f(t, y) в фиксированный момент t — euler_picard_cauchy_vf (:157). Closed under the global context.",
+   "theorem": "euler_picard_cauchy_lip",
+   "file": "src/process/ProcessPicardLipschitz.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Скалярное сжатие Эйлера–Пикара и его Коши-свойство — `euler_picard_contraction` и `euler_picard_cauchy` в `ProcessPicard.v` (при правой части, ограниченной на всём ℚ) и `euler_picard_contraction_lip`, `euler_picard_cauchy_lip` в `ProcessPicardLipschitz.v` (при одной липшицевости); банахов слой — `iterate_is_cauchy` в `FixedPoint.v`."
+  },
+  {
+   "line": 313,
+   "theorem": "lyapunov_regular",
+   "file": "src/foundation/ERRDynamicsLyapunov.v",
+   "claim": "[^1]: Опорные файлы — `ProcessODE.v` и `ProcessPicard.v` (каталог `src/process/` Rocq-репозитория ToS), плюс `stdlib/ODE.v` (запись `ODE` с шагом Эйлера как `GenProcess`, 22 доказанных утверждения, 0 `Admitted`). Скалярное сжатие Эйлера–Пикара и его Коши-свойс",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ERRDynamicsLyapunov.v:89: Lemma lyapunov_regular : forall {L} {S : FunctionalSystem L} (f : InsideOperator S) (V : get_Elements S -> Q), Lyapunov f V -> forall x, RegularLimit (fun n => V (evolve f x n))."
+  },
+  {
+   "line": 313,
+   "theorem": "not_equilibrium_no_return",
+   "file": "src/foundation/ERRDynamicsLyapunov.v",
+   "claim": "[^1]: Опорные файлы — `ProcessODE.v` и `ProcessPicard.v` (каталог `src/process/` Rocq-репозитория ToS), плюс `stdlib/ODE.v` (запись `ODE` с шагом Эйлера как `GenProcess`, 22 доказанных утверждения, 0 `Admitted`). Скалярное сжатие Эйлера–Пикара и его Коши-свойс",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ERRDynamicsLyapunov.v:107: Lemma not_equilibrium_no_return : forall {L} {S : FunctionalSystem L} (f : InsideOperator S) (V : get_Elements S -> Q), StrictLyapunov f V -> forall x, ~ equilibrium f x -> forall p, evolve f x (Datatypes.S p) <> x."
+  },
+  {
+   "line": 313,
+   "theorem": null,
+   "file": null,
+   "claim": "`stdlib/LyapunovProcess.v` (15 утверждений",
+   "page_price": "",
+   "verdict": "wrong-number",
+   "note": "16.12.2026. Место С6. В файле 13; 15 стоит в его шапке. Вопросы 368 и 371."
   },
   {
    "line": 314,
@@ -343,6 +409,16 @@
    "assumptions": "Closed under the global context"
   },
   {
+   "line": 316,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новое имя в сноске. «Оценивает расстояние от стадии до всех следующих и стремится к нулю»: ode_is_process_err : forall g y0 h L, is_lipschitz_auto g L -> 0 <= h -> L * h < 1 -> exists sol_proc err_proc : RealProcess, (forall n, sol_proc n == euler_picard_iterate g y0 h n) /\\ (forall n m, (n <= m)%nat -> Qabs (sol_proc m - sol_proc n) <= err_proc n) /\\ (forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> err_proc n < eps) /\\ is_Cauchy sol_proc (ProcessPicardLipschitz.v:434). Свидетель процесса-ошибки — ep_err g y0 h L n := Qabs (g y0 * h) * Qpow (L * h) n / (1 - L * h) (:370); оценка — euler_picard_error_process (:383), стремление к нулю — ep_err_vanishes (:406). Closed under the global context.",
+   "theorem": "ode_is_process_err",
+   "file": "src/process/ProcessPicardLipschitz.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Что решение *есть* процесс, а не его предел, зафиксировано в `ode_is_process` (`ProcessODE.v`) и, в усиленном виде, в `ode_is_process_err` (`ProcessPicardLipschitz.v`): пара «процесс-решение / процесс-ошибка», где процесс-решение совпадает с итерацией Эйлера–Пикара одного шага, а процесс-ошибка — во второй записи — оценивает расстояние от стадии до всех следующих и стремится к нулю."
+  },
+  {
    "line": 317,
    "theorem": "picard_step",
    "file": "src/process/ProcessPicard.v",
@@ -350,6 +426,55 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Definition picard_step f y0 y_prev t N := y0 + integral_process (fun s => f s (y_prev s)) 0 t N (ProcessPicard.v:308); integral_process (process/ProcessIntegral.v:56) — процесс Главы V.5: сумма Римана по левым концам на стадии N."
+  },
+  {
+   "line": 317,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Равномерный процесс Коши на отрезке при LT < 1, при каждой стадии интеграла-процесса»: picard_iterate_uniformly_cauchy : forall (f : VectorField) (L y0 T C : Q) (N : nat), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall eps, 0 < eps -> exists K : nat, forall m n, (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps (ProcessPicardStepContraction.v:254) — номер K один для всех рациональных t из [0, T]. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "picard_iterate_uniformly_cauchy",
+   "file": "src/process/ProcessPicardStepContraction.v",
+   "assumptions": "Closed under the global context",
+   "claim": "$ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом). Полноценная теорема о сжатии оператора Пикара *на пространстве функций* (а не только скалярного шага)"
+  },
+  {
+   "line": 317,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новая фраза. picard_step_contraction : forall (f : VectorField) (L y0 : Q) (y z : Q -> Q) (D t : Q) (N : nat), is_lipschitz f L -> 0 <= t -> 0 <= D -> (forall s, 0 <= s -> s <= t -> Qabs (y s - z s) <= D) -> Qabs (picard_step f y0 y t N - picard_step f y0 z t N) <= (L * t) * D (ProcessPicardStepContraction.v:185); picard_step f y0 y_prev t N := y0 + integral_process (fun s => f s (y_prev s)) 0 t N (ProcessPicard.v:308). Оценка верна при всякой стадии N. Closed under the global context.",
+   "theorem": "picard_step_contraction",
+   "file": "src/process/ProcessPicardStepContraction.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Сжатие этого оператора на функциях $ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом)."
+  },
+  {
+   "line": 317,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "picard_iterate_gap : forall (f : VectorField) (L y0 T C : Q) (N n : nat), is_lipschitz f L -> 0 <= T -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 (S n) t N - picard_iterate f y0 n t N) <= Qpow (L * T) n * C (ProcessPicardStepContraction.v:220). Closed under the global context.",
+   "theorem": "picard_iterate_gap",
+   "file": "src/process/ProcessPicardStepContraction.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Сжатие этого оператора на функциях $ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом)."
+  },
+  {
+   "line": 317,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "picard_iterate_uniformly_cauchy : forall (f : VectorField) (L y0 T C : Q) (N : nat), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall eps, 0 < eps -> exists K : nat, forall m n, (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps (ProcessPicardStepContraction.v:254) — номер K один для всех рациональных t из [0, T]. Closed under the global context.",
+   "theorem": "picard_iterate_uniformly_cauchy",
+   "file": "src/process/ProcessPicardStepContraction.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Сжатие этого оператора на функциях $ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом)."
+  },
+  {
+   "line": 317,
+   "theorem": "picard_step_cyl_maps_into_band",
+   "file": "src/process/ProcessCauchyCylinderODE.v",
+   "claim": "$\\Phi(y)_k = y_0 + h\\sum_{j<k} f(t_j, y_j)$) и на локальном инвариантном цилиндре $MT\\le b$ над непрерывным рациональным отрезком в `ProcessCauchyCylinderODE.v` (`picard_step_cyl_maps_into_band`, `picard_iter_uniform_t_lipschitz`, `picard_joint_and_diag_cauchy`; 0 аксиом).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.6, 2026-12-02): Модуль P1.6 ProcessCauchyCylinderODE.v (48 Qed + 2 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
    "line": 318,
@@ -390,53 +515,6 @@
    "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): фраза переписана по компилятору. Print Assumptions: euler_picard_contraction_lip, euler_picard_cauchy_lip (ProcessPicardLipschitz.v), euler_picard_contraction, euler_picard_cauchy (ProcessPicard.v), iterate_is_cauchy (FixedPoint.v), Qpow_vanish (SeriesConvergence.v) — все Closed under the global context. Теорем о завершённом пределе (числе или функции) в файлах главы нет: во всех теоремах предел либо не упоминается, либо входит посылкой как рациональное число (euler_picard_iterate_limit). Слова об L3 страница относит к тезису § «Где появляется граница» (слово автора)."
   },
   {
-   "line": 319,
-   "theorem": "banach_fixed_point",
-   "file": "src/FixedPoint.v",
-   "claim": "В `FixedPoint.v` `banach_fixed_point` — определение: оно записывает итераты сжатия как процесс Коши (`CauchySeq`) и аксиом не требует.",
-   "page_price": "аксиом не требует",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): `banach_fixed_point` назван определением. Definition banach_fixed_point (f : Q -> Q) (a b c x : Q) (Hc : is_contraction f a b c) (Hxa : a <= x) (Hxb : x <= b) : CauchySeq := mkCauchy (fun n => iterate f x n) (iterate_is_cauchy f a b c x Hc Hxa Hxb) (FixedPoint.v:386). Print Assumptions: Closed under the global context.",
-   "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 319,
-   "theorem": "CauchySeq",
-   "assumptions": "",
-   "claim": "В `FixedPoint.v` `banach_fixed_point` — определение: оно записывает итераты сжатия как процесс Коши (`CauchySeq`) и аксиом не требует.",
-   "page_price": "наследует classic",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): имя `classic` со страницы снято. Record CauchySeq := mkCauchy { cs_seq :> nat -> Q; cs_cauchy : is_cauchy cs_seq } (CauchyReal.v:48) — последовательность рациональных вместе с доказательством свойства Коши (is_cauchy, :43).",
-   "file": "src/CauchyReal.v"
-  },
-  {
-   "line": 319,
-   "theorem": null,
-   "file": "src/process/ProcessPicardGridSolution.v",
-   "claim": "См. также Главу 8.3: *сжатие на пространстве функций*, *единственность* решения на сетке и *геометрический зазор* итератов (`ProcessPicardOperator.v`), их сходимость и существование решения на сетке (`ProcessPicardGridSolution.v`) доказаны без аксиом; функции-решения на отрезке как завершённого объекта формальный слой не строит.",
-   "page_price": "без аксиом",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): слова об «обёртке, отнесённой к L3-слою» сняты. picard_op_contraction (ProcessPicardOperator.v:102), picard_unique (:183), picard_iter_gap (:234), picard_iter_sup_cauchy (ProcessPicardGridSolution.v:611), picard_fixed_exists (:243) — все Closed under the global context. Определения функции-решения на отрезке в файлах Главы 8.3 нет."
-  },
-  {
-   "line": 320,
-   "theorem": null,
-   "file": "src/process/ProcessODE.v",
-   "claim": "Шапки дают разметку: `ProcessODE.v` — Elements: итераты метода Эйлера, процесс Пикара–Линделёфа; Roles: существование и единственность решения через сходимость процесса; Rules: сжатие Пикара и устойчивость по Гронуоллу.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): пересказ приведён к шапкам. ProcessODE.v (:2–4): «Elements: Euler method iterates, Picard-Lindelöf process; Roles: existence and uniqueness of ODE solutions via process convergence; Rules: Picard contraction + Gronwall stability → ODE well-posedness»."
-  },
-  {
-   "line": 320,
-   "theorem": null,
-   "file": "src/process/ProcessPicardOperator.v",
-   "claim": "Шапка `ProcessPicardOperator.v` (Глава 8.3) помечает завершённую функцию-решение как роль-предел явно.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Шапка (:20–22): «global continuation, blow-up, and the COMPLETED solution-function as an object remain role-limits»; (:33): «завершённая функция-решение (предел) / глобальное продолжение — роль-предел / граница»."
-  },
-  {
    "line": 318,
    "page_price": "",
    "verdict": "ok",
@@ -445,115 +523,6 @@
    "file": "src/process/ProcessPicardLipschitz.v",
    "assumptions": "Closed under the global context",
    "claim": "этой итерации — решение уравнения $p = y_0 + h f(p)$, значение одного неявного шага Эйлера: если такое рациональное $p$ есть, итерации сходятся к нему (`euler_picard_fixed_iff`, `euler_picard_iterate_limit`). С пределом стадий ломаной Эйлера он не совпадает: при $y' = y$, $y_0 = 1$, $h = 1/2$ итерация стремится к $2$, а значения ломаных Эйлера в момент $t = 1/2$"
-  },
-  {
-   "line": 321,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "«Они приходят к ломаной Эйлера за конечное число шагов»: picard_iter_reaches_fix : forall (N m k : nat), (S N <= m)%nat -> (k <= N)%nat -> picard_iter f h y0 m k = picard_fix N k (ProcessPicardGridSolution.v:224) — начиная с номера N + 1 итерации совпадают с неподвижной точкой во всех узлах. Closed under the global context. Неподвижная точка есть ломаная: picard_fixed_is_euler : forall N (y : nat -> Q), (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> y 0%nat == y0 /\\ forall k, (k < N)%nat -> y (S k) == y k + h * f (tgrid h k) (y k) (ProcessPicardGridSolution.v:252). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "picard_iter_reaches_fix",
-   "file": "src/process/ProcessPicardGridSolution.v",
-   "assumptions": "Closed under the global context",
-   "claim": "[^9]: Итерации одного шага — `euler_picard_cauchy_lip` (`ProcessPicardLipschitz.v`). Итерации Пикара на сетке — `picard_iter_reaches_fix`, `picard_fixed_is_euler`, `picard_iter_sup_cauchy` (`ProcessPicardGridSolution.v`, Глава 8.3). Итерации Пикара на функциях $ℚ\\toℚ$ — `picard_iterate_uniformly_cauchy`; номер, с которого итерации $\\varepsilon$-близки, не зависит от стадии"
-  },
-  {
-   "line": 317,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "«Равномерный процесс Коши на отрезке при LT < 1, при каждой стадии интеграла-процесса»: picard_iterate_uniformly_cauchy : forall (f : VectorField) (L y0 T C : Q) (N : nat), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall eps, 0 < eps -> exists K : nat, forall m n, (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps (ProcessPicardStepContraction.v:254) — номер K один для всех рациональных t из [0, T]. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "picard_iterate_uniformly_cauchy",
-   "file": "src/process/ProcessPicardStepContraction.v",
-   "assumptions": "Closed under the global context",
-   "claim": "$ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом). Полноценная теорема о сжатии оператора Пикара *на пространстве функций* (а не только скалярного шага)"
-  },
-  {
-   "line": 321,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "«Для самих ломаных Эйлера при удвоении сетки — при автономной правой части, ограниченной и липшицевой»: euler_dyadic_is_Cauchy : forall T, 0 <= T -> is_Cauchy (euler_dyadic T) (ProcessEulerRefinement.v:439); посылки раздела Refinement (:168–:175): правая часть g : Q -> Q не зависит от t, липшицева (0 <= L, Qabs (g y1 - g y2) <= L * Qabs (y1 - y2)) и ограничена (Qabs (g y) <= M). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "euler_dyadic_is_Cauchy",
-   "file": "src/process/ProcessEulerRefinement.v",
-   "assumptions": "Closed under the global context",
-   "claim": "от стадии интеграла-процесса — `picard_iterate_modulus_stage_free` (`ProcessPicardStepContraction.v`). Ломаные Эйлера при удвоении сетки в глобально ограниченном автономном случае — `euler_dyadic_is_Cauchy` (`ProcessEulerRefinement.v`, Глава 8.3). Полное замыкание на локальном инвариантном цилиндре `CauchyCylinder` ($[t_0, t_0+T]\\times[y_0-b, y_0+b]$, $MT\\le b$) для"
-  },
-  {
-   "line": 228,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): в курсиве названа теорема о самой Коши-сходимости. picard_iter_sup_cauchy : forall (f : Q -> Q -> Q) (L : Q), 0 < L -> (forall t y1 y2, Qabs (f t y1 - f t y2) <= L * Qabs (y1 - y2)) -> forall h, 0 <= h -> forall (y0 : Q) (N : nat), L * Tlen h N < 1 -> forall eps, 0 < eps -> exists M : nat, forall m n, (M <= m)%nat -> (M <= n)%nat -> forall k, (k <= N)%nat -> Qabs (picard_iter f h y0 m k - picard_iter f h y0 n k) < eps (ProcessPicardGridSolution.v:611). Closed under the global context.",
-   "theorem": "picard_iter_sup_cauchy",
-   "file": "src/process/ProcessPicardGridSolution.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Доказано конструктивно (0 аксиом) — алгебра сжатия, геометрический зазор итератов (Глава 8.3, `picard_iter_gap`) и сама Коши-сходимость итераций (`picard_iter_sup_cauchy`; лемма о затухании `Qpow_vanish` аксиом не требует — `Print Assumptions`: «closed under the global context»)."
-  },
-  {
-   "line": 232,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новая концовка курсива. Статус честный. Теорем о завершённом пределе (числе или функции) в файлах главы нет: во всех теоремах предел либо не упоминается, либо входит посылкой как рациональное число (euler_picard_iterate_limit). Слова об L3 страница относит к тезису § «Где появляется граница» (слово автора).",
-   "theorem": null,
-   "file": "src/process/ProcessPicardLipschitz.v",
-   "claim": "Завершённого предела формальный слой не строит: он — роль-предел, не актуализируемый как функция-объект.*"
-  },
-  {
-   "line": 313,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новое имя в сноске. euler_picard_contraction_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_contraction (euler_picard g y0 h) (y0 - ep_radius g y0 h L) (y0 + ep_radius g y0 h L) (L * h) (ProcessPicardLipschitz.v:128); euler_picard g y0 h y := y0 + g y * h (ProcessPicard.v:115); ep_radius g y0 h L := Qabs (g y0) * h / (1 - L * h) (:83); is_lipschitz_auto g L := 0 < L /\\ forall y1 y2, Qabs (g y1 - g y2) <= L * Qabs (y1 - y2) (ProcessPicard.v:80). Посылки ограниченности нет. Closed under the global context.",
-   "theorem": "euler_picard_contraction_lip",
-   "file": "src/process/ProcessPicardLipschitz.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Скалярное сжатие Эйлера–Пикара и его Коши-свойство — `euler_picard_contraction` и `euler_picard_cauchy` в `ProcessPicard.v` (при правой части, ограниченной на всём ℚ) и `euler_picard_contraction_lip`, `euler_picard_cauchy_lip` в `ProcessPicardLipschitz.v` (при одной липшицевости); банахов слой — `iterate_is_cauchy` в `FixedPoint.v`."
-  },
-  {
-   "line": 313,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "euler_picard_cauchy_lip : forall g y0 h L, 0 <= h -> is_lipschitz_auto g L -> L * h < 1 -> is_cauchy (euler_picard_process g y0 h) (ProcessPicardLipschitz.v:142); euler_picard_process g y0 h n = n-я итерация отображения y |-> y0 + g y * h от точки y0 (ProcessPicard.v:192). Для f(t, y) в фиксированный момент t — euler_picard_cauchy_vf (:157). Closed under the global context.",
-   "theorem": "euler_picard_cauchy_lip",
-   "file": "src/process/ProcessPicardLipschitz.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Скалярное сжатие Эйлера–Пикара и его Коши-свойство — `euler_picard_contraction` и `euler_picard_cauchy` в `ProcessPicard.v` (при правой части, ограниченной на всём ℚ) и `euler_picard_contraction_lip`, `euler_picard_cauchy_lip` в `ProcessPicardLipschitz.v` (при одной липшицевости); банахов слой — `iterate_is_cauchy` в `FixedPoint.v`."
-  },
-  {
-   "line": 316,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новое имя в сноске. «Оценивает расстояние от стадии до всех следующих и стремится к нулю»: ode_is_process_err : forall g y0 h L, is_lipschitz_auto g L -> 0 <= h -> L * h < 1 -> exists sol_proc err_proc : RealProcess, (forall n, sol_proc n == euler_picard_iterate g y0 h n) /\\ (forall n m, (n <= m)%nat -> Qabs (sol_proc m - sol_proc n) <= err_proc n) /\\ (forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> err_proc n < eps) /\\ is_Cauchy sol_proc (ProcessPicardLipschitz.v:434). Свидетель процесса-ошибки — ep_err g y0 h L n := Qabs (g y0 * h) * Qpow (L * h) n / (1 - L * h) (:370); оценка — euler_picard_error_process (:383), стремление к нулю — ep_err_vanishes (:406). Closed under the global context.",
-   "theorem": "ode_is_process_err",
-   "file": "src/process/ProcessPicardLipschitz.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Что решение *есть* процесс, а не его предел, зафиксировано в `ode_is_process` (`ProcessODE.v`) и, в усиленном виде, в `ode_is_process_err` (`ProcessPicardLipschitz.v`): пара «процесс-решение / процесс-ошибка», где процесс-решение совпадает с итерацией Эйлера–Пикара одного шага, а процесс-ошибка — во второй записи — оценивает расстояние от стадии до всех следующих и стремится к нулю."
-  },
-  {
-   "line": 317,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новая фраза. picard_step_contraction : forall (f : VectorField) (L y0 : Q) (y z : Q -> Q) (D t : Q) (N : nat), is_lipschitz f L -> 0 <= t -> 0 <= D -> (forall s, 0 <= s -> s <= t -> Qabs (y s - z s) <= D) -> Qabs (picard_step f y0 y t N - picard_step f y0 z t N) <= (L * t) * D (ProcessPicardStepContraction.v:185); picard_step f y0 y_prev t N := y0 + integral_process (fun s => f s (y_prev s)) 0 t N (ProcessPicard.v:308). Оценка верна при всякой стадии N. Closed under the global context.",
-   "theorem": "picard_step_contraction",
-   "file": "src/process/ProcessPicardStepContraction.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Сжатие этого оператора на функциях $ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом)."
-  },
-  {
-   "line": 317,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "picard_iterate_gap : forall (f : VectorField) (L y0 T C : Q) (N n : nat), is_lipschitz f L -> 0 <= T -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 (S n) t N - picard_iterate f y0 n t N) <= Qpow (L * T) n * C (ProcessPicardStepContraction.v:220). Closed under the global context.",
-   "theorem": "picard_iterate_gap",
-   "file": "src/process/ProcessPicardStepContraction.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Сжатие этого оператора на функциях $ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом)."
-  },
-  {
-   "line": 317,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "picard_iterate_uniformly_cauchy : forall (f : VectorField) (L y0 T C : Q) (N : nat), is_lipschitz f L -> 0 <= T -> L * T < 1 -> 0 <= C -> (forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 1 t N - picard_iterate f y0 0 t N) <= C) -> forall eps, 0 < eps -> exists K : nat, forall m n, (K <= m)%nat -> (K <= n)%nat -> forall t, 0 <= t -> t <= T -> Qabs (picard_iterate f y0 m t N - picard_iterate f y0 n t N) < eps (ProcessPicardStepContraction.v:254) — номер K один для всех рациональных t из [0, T]. Closed under the global context.",
-   "theorem": "picard_iterate_uniformly_cauchy",
-   "file": "src/process/ProcessPicardStepContraction.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Сжатие этого оператора на функциях $ℚ\\toℚ$ в равномерной оценке по рациональным точкам отрезка, геометрический зазор его итераций и их равномерное Коши-свойство при $LT<1$ — `picard_step_contraction`, `picard_iterate_gap`, `picard_iterate_uniformly_cauchy` в `ProcessPicardStepContraction.v` (0 аксиом)."
   },
   {
    "line": 318,
@@ -637,6 +606,35 @@
   },
   {
    "line": 319,
+   "theorem": "banach_fixed_point",
+   "file": "src/FixedPoint.v",
+   "claim": "В `FixedPoint.v` `banach_fixed_point` — определение: оно записывает итераты сжатия как процесс Коши (`CauchySeq`) и аксиом не требует.",
+   "page_price": "аксиом не требует",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): `banach_fixed_point` назван определением. Definition banach_fixed_point (f : Q -> Q) (a b c x : Q) (Hc : is_contraction f a b c) (Hxa : a <= x) (Hxb : x <= b) : CauchySeq := mkCauchy (fun n => iterate f x n) (iterate_is_cauchy f a b c x Hc Hxa Hxb) (FixedPoint.v:386). Print Assumptions: Closed under the global context.",
+   "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 319,
+   "theorem": "CauchySeq",
+   "assumptions": "",
+   "claim": "В `FixedPoint.v` `banach_fixed_point` — определение: оно записывает итераты сжатия как процесс Коши (`CauchySeq`) и аксиом не требует.",
+   "page_price": "наследует classic",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): имя `classic` со страницы снято. Record CauchySeq := mkCauchy { cs_seq :> nat -> Q; cs_cauchy : is_cauchy cs_seq } (CauchyReal.v:48) — последовательность рациональных вместе с доказательством свойства Коши (is_cauchy, :43).",
+   "file": "src/CauchyReal.v"
+  },
+  {
+   "line": 319,
+   "theorem": null,
+   "file": "src/process/ProcessPicardGridSolution.v",
+   "claim": "См. также Главу 8.3: *сжатие на пространстве функций*, *единственность* решения на сетке и *геометрический зазор* итератов (`ProcessPicardOperator.v`), их сходимость и существование решения на сетке (`ProcessPicardGridSolution.v`) доказаны без аксиом; функции-решения на отрезке как завершённого объекта формальный слой не строит.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): слова об «обёртке, отнесённой к L3-слою» сняты. picard_op_contraction (ProcessPicardOperator.v:102), picard_unique (:183), picard_iter_gap (:234), picard_iter_sup_cauchy (ProcessPicardGridSolution.v:611), picard_fixed_exists (:243) — все Closed under the global context. Определения функции-решения на отрезке в файлах Главы 8.3 нет."
+  },
+  {
+   "line": 319,
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): новая фраза. contraction_without_rational_fixed_point : is_contraction newton2 1 2 (1#2) /\\ is_cauchy (fun n => iterate newton2 1 n) /\\ (forall p : Q, 1 <= p -> p <= 2 -> ~ newton2 p == p) (ProcessPicardLipschitz.v:516); newton2 x := (1#2) * x + / x (:474). Отсутствие неподвижной точки — newton2_no_rational_fixed_point (:506): из p == p/2 + 1/p следует p * p == 2, что невозможно (Sqrt2Irrational.no_rational_sqrt2). Closed under the global context.",
@@ -667,6 +665,24 @@
   },
   {
    "line": 320,
+   "theorem": null,
+   "file": "src/process/ProcessODE.v",
+   "claim": "Шапки дают разметку: `ProcessODE.v` — Elements: итераты метода Эйлера, процесс Пикара–Линделёфа; Roles: существование и единственность решения через сходимость процесса; Rules: сжатие Пикара и устойчивость по Гронуоллу.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 3, слово автора): пересказ приведён к шапкам. ProcessODE.v (:2–4): «Elements: Euler method iterates, Picard-Lindelöf process; Roles: existence and uniqueness of ODE solutions via process convergence; Rules: Picard contraction + Gronwall stability → ODE well-posedness»."
+  },
+  {
+   "line": 320,
+   "theorem": null,
+   "file": "src/process/ProcessPicardOperator.v",
+   "claim": "Шапка `ProcessPicardOperator.v` (Глава 8.3) помечает завершённую функцию-решение как роль-предел явно.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Шапка (:20–22): «global continuation, blow-up, and the COMPLETED solution-function as an object remain role-limits»; (:33): «завершённая функция-решение (предел) / глобальное продолжение — роль-предел / граница»."
+  },
+  {
+   "line": 320,
    "page_price": "",
    "verdict": "ok",
    "note": "ProcessPicard.v (:2–4): «Elements: Picard iterates y_n(t) (rational approximations); Roles: Cauchy process converging to ODE solution; Rules: Lipschitz contraction via FixedPoint.v».",
@@ -691,6 +707,26 @@
    "theorem": null,
    "file": "src/analysis/PicardLindelof.v",
    "claim": "В таблице главы шаг $h$ отнесён к элементам как рациональное число; шапки называют его по роли."
+  },
+  {
+   "line": 321,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Они приходят к ломаной Эйлера за конечное число шагов»: picard_iter_reaches_fix : forall (N m k : nat), (S N <= m)%nat -> (k <= N)%nat -> picard_iter f h y0 m k = picard_fix N k (ProcessPicardGridSolution.v:224) — начиная с номера N + 1 итерации совпадают с неподвижной точкой во всех узлах. Closed under the global context. Неподвижная точка есть ломаная: picard_fixed_is_euler : forall N (y : nat -> Q), (forall k, (k <= N)%nat -> picard_op f h y0 y k == y k) -> y 0%nat == y0 /\\ forall k, (k < N)%nat -> y (S k) == y k + h * f (tgrid h k) (y k) (ProcessPicardGridSolution.v:252). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "picard_iter_reaches_fix",
+   "file": "src/process/ProcessPicardGridSolution.v",
+   "assumptions": "Closed under the global context",
+   "claim": "[^9]: Итерации одного шага — `euler_picard_cauchy_lip` (`ProcessPicardLipschitz.v`). Итерации Пикара на сетке — `picard_iter_reaches_fix`, `picard_fixed_is_euler`, `picard_iter_sup_cauchy` (`ProcessPicardGridSolution.v`, Глава 8.3). Итерации Пикара на функциях $ℚ\\toℚ$ — `picard_iterate_uniformly_cauchy`; номер, с которого итерации $\\varepsilon$-близки, не зависит от стадии"
+  },
+  {
+   "line": 321,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Для самих ломаных Эйлера при удвоении сетки — при автономной правой части, ограниченной и липшицевой»: euler_dyadic_is_Cauchy : forall T, 0 <= T -> is_Cauchy (euler_dyadic T) (ProcessEulerRefinement.v:439); посылки раздела Refinement (:168–:175): правая часть g : Q -> Q не зависит от t, липшицева (0 <= L, Qabs (g y1 - g y2) <= L * Qabs (y1 - y2)) и ограничена (Qabs (g y) <= M). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "euler_dyadic_is_Cauchy",
+   "file": "src/process/ProcessEulerRefinement.v",
+   "assumptions": "Closed under the global context",
+   "claim": "от стадии интеграла-процесса — `picard_iterate_modulus_stage_free` (`ProcessPicardStepContraction.v`). Ломаные Эйлера при удвоении сетки в глобально ограниченном автономном случае — `euler_dyadic_is_Cauchy` (`ProcessEulerRefinement.v`, Глава 8.3). Полное замыкание на локальном инвариантном цилиндре `CauchyCylinder` ($[t_0, t_0+T]\\times[y_0-b, y_0+b]$, $MT\\le b$) для"
   },
   {
    "line": 321,
@@ -761,15 +797,6 @@
    "file": "src/process/ProcessEulerRefinement.v",
    "assumptions": "Closed under the global context",
    "claim": "от стадии интеграла-процесса — `picard_iterate_modulus_stage_free` (`ProcessPicardStepContraction.v`). Ломаные Эйлера при удвоении сетки в глобально ограниченном автономном случае — `euler_dyadic_is_Cauchy` (`ProcessEulerRefinement.v`, Глава 8.3). Полное замыкание на локальном инвариантном цилиндре `CauchyCylinder` ($[t_0, t_0+T]\\times[y_0-b, y_0+b]$, $MT\\le b$) для"
-  },
-  {
-   "line": 317,
-   "theorem": "picard_step_cyl_maps_into_band",
-   "file": "src/process/ProcessCauchyCylinderODE.v",
-   "claim": "$\\Phi(y)_k = y_0 + h\\sum_{j<k} f(t_j, y_j)$) и на локальном инвариантном цилиндре $MT\\le b$ над непрерывным рациональным отрезком в `ProcessCauchyCylinderODE.v` (`picard_step_cyl_maps_into_band`, `picard_iter_uniform_t_lipschitz`, `picard_joint_and_diag_cauchy`; 0 аксиом).",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.6, 2026-12-02): Модуль P1.6 ProcessCauchyCylinderODE.v (48 Qed + 2 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
    "line": 321,
@@ -880,22 +907,13 @@
    "note": "Сверка Carbon (package3-tier-P1.6, 2026-12-02): Модуль P1.6 ProcessCauchyCylinderODE.v (48 Qed + 2 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
-   "line": 313,
-   "theorem": "lyapunov_regular",
-   "file": "src/foundation/ERRDynamicsLyapunov.v",
-   "claim": "[^1]: Опорные файлы — `ProcessODE.v` и `ProcessPicard.v` (каталог `src/process/` Rocq-репозитория ToS), плюс `stdlib/ODE.v` (запись `ODE` с шагом Эйлера как `GenProcess`, 22 доказанных утверждения, 0 `Admitted`). Скалярное сжатие Эйлера–Пикара и его Коши-свойс",
+   "line": 321,
+   "theorem": null,
+   "file": null,
+   "claim": "(48 доказанных утверждений и 2 определения цилиндров",
    "page_price": "",
-   "verdict": "ok",
-   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ERRDynamicsLyapunov.v:89: Lemma lyapunov_regular : forall {L} {S : FunctionalSystem L} (f : InsideOperator S) (V : get_Elements S -> Q), Lyapunov f V -> forall x, RegularLimit (fun n => V (evolve f x n))."
-  },
-  {
-   "line": 313,
-   "theorem": "not_equilibrium_no_return",
-   "file": "src/foundation/ERRDynamicsLyapunov.v",
-   "claim": "[^1]: Опорные файлы — `ProcessODE.v` и `ProcessPicard.v` (каталог `src/process/` Rocq-репозитория ToS), плюс `stdlib/ODE.v` (запись `ODE` с шагом Эйлера как `GenProcess`, 22 доказанных утверждения, 0 `Admitted`). Скалярное сжатие Эйлера–Пикара и его Коши-свойс",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/ERRDynamicsLyapunov.v:107: Lemma not_equilibrium_no_return : forall {L} {S : FunctionalSystem L} (f : InsideOperator S) (V : get_Elements S -> Q), StrictLyapunov f V -> forall x, ~ equilibrium f x -> forall p, evolve f x (Datatypes.S p) <> x."
+   "verdict": "wrong-number",
+   "note": "16.12.2026. Место С6. В файле 49. Вопрос 368."
   }
  ]
 }

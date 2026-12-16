@@ -1,0 +1,160 @@
+{
+ "batch": "audit-part-00",
+ "chapter": "00 Методологическое введение.md",
+ "checked": "2026-12-16",
+ "auto": true,
+ "records": [
+  {
+   "line": 12,
+   "theorem": null,
+   "claim": "доводит развёртывание до",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В1. Квантовая информация в томе — мост, названный прозой (Глава 17.7), а не построенная часть. Туда же: основания теперь на двух страницах — законы на «Логике», начала и свидетель на «Метафизике». Вопрос 369."
+  },
+  {
+   "line": 95,
+   "theorem": null,
+   "claim": "отрицание его отрицательной стороны, и это выражается отдельным",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В2. Отдельного свойства записи нет: это теорема `Law_of_SufficientReason`, по формуле та же исключительность (`L4_for_sides_is_exclusivity`). Собственное содержание закона — конечность цепи оснований (`L4_grounds_are_founded`). Вопрос 369."
+  },
+  {
+   "line": 99,
+   "theorem": null,
+   "claim": "аксиоматического слоя, и он, как будет показано, не совпадает с",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В3. Глава 10.4 говорит точнее: категории разные, сила сопоставима — применённый к каждому слою семейства, `L4_witness` даёт и правило выбора (`l4_statement_gives_functional_choice`). Имя принципа не названо. Вопрос 369."
+  },
+  {
+   "line": 113,
+   "theorem": null,
+   "claim": "В «Метафизике» законы логики выделяются и нумеруются следующим",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В4. Законы стоят на странице «Логика», без номеров; Порядок там — второй мета-закон, у Исключённого третьего два тезиса. Вопрос 369."
+  },
+  {
+   "line": 125,
+   "theorem": null,
+   "claim": "`positive D = positive D`, доказываемый через",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026, первая вычитка: `L1_stability` и `L1_through_distinction`: рефлексивность равенства.",
+   "file": "src/foundation/Distinction.v"
+  },
+  {
+   "line": 126,
+   "theorem": null,
+   "claim": "`exclusive` — поле записи `Distinction`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026, первая вычитка: Поле записи (Distinction.v): ~ (positive /\\ negative).",
+   "file": "src/foundation/Distinction.v"
+  },
+  {
+   "line": 126,
+   "theorem": "exclusive",
+   "external": true,
+   "claim": "- $L2$ — Закон Непротиворечия: `exclusive` — поле записи `Distinction`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи `Distinction` (src/foundation/Distinction.v)."
+  },
+  {
+   "line": 127,
+   "theorem": null,
+   "claim": "`exhaustive` — поле записи `Distinction`, опирающееся на аксиому `classic`",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В5. Поле готовой записи аксиом не требует (`L3_from_distinction`, 0 аксиом); `classic` входит, когда различение строится для произвольной пропозиции (`distinction_of`). Вопрос 369.",
+   "file": "src/foundation/Distinction.v"
+  },
+  {
+   "line": 127,
+   "theorem": "exhaustive",
+   "external": true,
+   "claim": "- $L3$ — Закон Исключённого Третьего: `exhaustive` — поле записи `Distinction`, опирающееся на аксиому `classic`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Поле записи `Distinction` (src/foundation/Distinction.v)."
+  },
+  {
+   "line": 128,
+   "theorem": "Law_of_SufficientReason",
+   "claim": "теорема `positive D -> ~ negative D`, выводимая из `exclusive`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026, первая вычитка: Формулировка сверена: forall D, positive D -> ~ negative D; доказательство — один шаг из `exclusive`.",
+   "file": "src/foundation/LawsFromDistinction.v"
+  },
+  {
+   "line": 129,
+   "theorem": "Level",
+   "claim": "$L5$ — Закон Порядка: тип `Level`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026, первая вычитка: Тип уровней и отношение `<<` — в TheoryOfSystems_Core_ERR.v.",
+   "file": "src/TheoryOfSystems_Core_ERR.v"
+  },
+  {
+   "line": 147,
+   "theorem": null,
+   "claim": "порядок *не может быть воспроизведён*",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В6. Половина воспроизведена: `L3_binarity : forall P, ~ ~ (P \\/ ~ P)`, без аксиом. Не выводится вторая половина — что одна из сторон уже имеет место. Вопрос 369."
+  },
+  {
+   "line": 228,
+   "theorem": null,
+   "claim": "утверждается положительная сторона, утверждается отрицательная",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В7. Обе стороны сразу не утверждаются — это запрещает `exclusive`. Выделяется одна, другая ей противостоит. Вопрос 369."
+  },
+  {
+   "line": 236,
+   "theorem": "Distinction",
+   "claim": "Record Distinction := mkDistinction {",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026, первая вычитка: Запись сверена с файлом: четыре поля, те же имена и типы.",
+   "file": "src/foundation/Distinction.v"
+  },
+  {
+   "line": 256,
+   "theorem": null,
+   "claim": "дискретной математики и информации (Части XV–XVII), процессной иерархии",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026, первая вычитка: Место В10 (слова). Часть XVI — «Функция как процесс» — в перечне не названа. Вопрос 369."
+  },
+  {
+   "line": 265,
+   "theorem": null,
+   "claim": "Принципиальная открытость иерархии уровней (Глава 14.4)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В8. В Главе 14.4 — переход от уровня к следующему; что верхнего этажа нет, доказано в Главе 18.1 (`no_maximal_level`). Вопрос 369."
+  },
+  {
+   "line": 302,
+   "theorem": null,
+   "claim": "Части XV–XVII (вычисления, дискретная математика, информация)",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026, первая вычитка: Место В9. Маршрут читателя-математика кончается Частью XVII; Части XVIII и XIX не попали ни в один маршрут. Вопрос 369."
+  },
+  {
+   "line": 313,
+   "theorem": null,
+   "claim": "самостоятельно их верифицировать.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026, первая вычитка: Место В11 (дополнение). Введение нигде не говорит, что значат «0 аксиом», `classic`, `L4_witness`, «классическое чтение» и «горизонт», — слова, которыми пользуются все двадцать Частей. Вопрос 369."
+  }
+ ]
+}

@@ -50747,6 +50747,23 @@
  {
   "batch": "audit-part-08",
   "chapter": "08 Обыкновенные дифференциальные уравнения/02 Метод Эйлера решение на сетке.md",
+  "line": 285,
+  "claim": "`foundation/EulerProcessRoleLimit.v` (9 утверждений",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В файле 10. Вопрос 368."
+ },
+ {
+  "batch": "audit-part-08",
+  "chapter": "08 Обыкновенные дифференциальные уравнения/02 Метод Эйлера решение на сетке.md",
   "line": 286,
   "claim": "Шапка `PicardLindelof.v` даёт разметку прямо: Elements — правая часть $f$, узлы сетки $t_k$, значения траектории $y_k$; Roles — $f$ как векторное поле, $y_k$ как приближение, $h$ как размер шага; Rules — рекуррентность Эйлера $y_{k+1} = y_k + h f(t_k,y_k)$ и липшицево сжатие как оценка.",
   "theorem": null,
@@ -52956,6 +52973,23 @@
    213
   ],
   "file_sha": "94a50cf1ab67451e8871baaa5ac8f39e2337d2ff"
+ },
+ {
+  "batch": "audit-part-08",
+  "chapter": "08 Обыкновенные дифференциальные уравнения/05 Экспонента, линейные уравнения, применения.md",
+  "line": 213,
+  "claim": "`stdlib/ComplexOscillator.v`, 49 утверждений",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В трёх названных файлах 35 + 16 + 15 = 66. Вопрос 368."
  },
  {
   "batch": "audit-part-08",
@@ -58276,9 +58310,9 @@
   "statement": "Theorem forgetting_not_actualization : forall a b : actual, firstn (length a) b <> a -> forall c : bool, actualize a c <> b.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-13",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. «Запрещающая стирание»: если начало записи b не совпадает с записью a, то b не получается из a актуализацией.",
   "lines": [
    385
   ],
@@ -61861,9 +61895,9 @@
   "statement": "Theorem cf_Cauchy_SI : SI.is_Cauchy sqrt2_cf.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    251
   ],
@@ -61883,9 +61917,9 @@
   "statement": "Theorem newton_Cauchy_SI : SI.is_Cauchy sqrt2_newton.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    251
   ],
@@ -61927,9 +61961,9 @@
   "statement": "Theorem pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    251
   ],
@@ -61949,9 +61983,9 @@
   "statement": "Theorem pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Любые два процесса, дающие положительный корень из двух, эквивалентны — попарная эквивалентность следует.",
   "lines": [
    251
   ],
@@ -61971,9 +62005,9 @@
   "statement": "Theorem sqrt2_bisect_Cauchy : SI.is_Cauchy sqrt2_bisect.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    251
   ],
@@ -65992,9 +66026,9 @@
   "statement": "Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Для перечисления с данным модулем сближения; цена страницы верна.",
   "lines": [
    355
   ],
@@ -66036,9 +66070,9 @@
   "statement": "Theorem unit_interval_uncountable_general : forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Для всякого перечисления процессов Коши; `L4_witness` без `classic` — как на странице.",
   "lines": [
    358
   ],
@@ -66058,9 +66092,9 @@
   "statement": "Theorem unit_interval_uncountable_general_definite : (forall P : Prop, P \\/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T | P x}) -> forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Обе посылки — исключённое третье и извлечение единственного — стоят в утверждении, как на странице.",
   "lines": [
    360
   ],
@@ -69038,9 +69072,9 @@
   "statement": "Theorem ucont_lattice_closed : forall (f g : Q -> Q) (a b : Q), ucont_on f a b -> ucont_on g a b -> ucont_on (fun x => Qabs (f x)) a b /\\ ucont_on (fun x => (1#2) * (f x + g x + Qabs (f x - g x))) a b /\\ ucont_on (fun x => (1#2) * (f x + g x - Qabs (f x - g x))) a b.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Максимум и минимум записаны формулой через модуль разности.",
   "lines": [
    87,
    200
@@ -69505,9 +69539,9 @@
   "statement": "Lemma integral_bounds : forall sf lo hi, widths_nonneg sf -> Forall (fun p => lo <= fst p /\\ fst p <= hi) sf -> lo * total_width sf <= integral_step sf /\\ integral_step sf <= hi * total_width sf.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    197
   ],
@@ -69569,9 +69603,9 @@
   "statement": "Lemma lower_upper_bound : forall lo_vals hi_vals widths, length lo_vals = length widths -> length hi_vals = length widths -> (forall i, (i < length widths)%nat -> nth i lo_vals 0 <= nth i hi_vals 0) -> (forall i, (i < length widths)%nat -> 0 <= nth i widths 0) -> integral_step (zip_step lo_vals widths) <= integral_step (zip_step hi_vals widths).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    197
   ],
@@ -70090,9 +70124,9 @@
   "statement": "Theorem l1_on_add_compat : forall a b (F1 F2 G1 G2 : L1On a b), l1_on_equiv F1 F2 -> l1_on_equiv G1 G2 -> l1_on_equiv (l1_on_add F1 G1) (l1_on_add F2 G2).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    200
   ],
@@ -70176,9 +70210,9 @@
   "statement": "Theorem l1_on_scale_compat : forall a b (c : Q) (F1 F2 : L1On a b), l1_on_equiv F1 F2 -> l1_on_equiv (l1_on_scale c F1) (l1_on_scale c F2).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    200
   ],
@@ -70237,9 +70271,9 @@
   "statement": "Theorem on_integral_add : forall a b (F G : L1On a b), on_integral (l1_on_add F G) ~~ process_add (on_integral F) (on_integral G).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    200
   ],
@@ -70259,9 +70293,9 @@
   "statement": "Theorem on_integral_scale : forall a b (c : Q) (F : L1On a b), on_integral (l1_on_scale c F) ~~ process_scale c (on_integral F).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    200
   ],
@@ -70827,9 +70861,9 @@
   "statement": "Corollary beppo_levi_series_limit : forall (a b : Q) (s : nat -> SI.Step), (forall k, a <= SI.step_left (s k) /\\ SI.step_right (s k) <= b) -> (forall k, 0 <= SI.step_val (s k)) -> is_Cauchy (fun n => SI.step_fun_integral (prefix s n)) -> exists F_inf : L1On a b, (forall n, on_seq F_inf n = prefix s n) /\\ (forall n, on_integral F_inf n = SI.step_fun_integral (prefix s n)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Посылка — неотрицательные ступени и процесс интегралов Коши; названа.",
   "lines": [
    70,
    210
@@ -70850,9 +70884,9 @@
   "statement": "Lemma dyadic_monotone_norm_eq_integral_gap : forall a b (Hab : a < b) (sc : nat -> nat) (vals : nat -> nat -> Q) (k m : nat), let Hab_le := Qlt_le_weak a b Hab in (forall r, (sc r <= sc (S r))%nat) -> (forall r x, step_eval (dyadic_sf a b Hab_le (sc r) (vals r)) x <= step_eval (dyadic_sf a b Hab_le (sc (S r)) (vals (S r))) x) -> (k <= m)%nat -> let d := (sc m - sc k)%nat in let diff_sf := dyadic_sf a b Hab_le (sc m) (fun j => vals m j - vals k (div_pow2 d j)) in inside a b diff_sf /\\ (forall x, step_eval diff_sf x == step_eval (dyadic_sf a b Hab_le (sc m) (vals m)) x - step_eval (dyadic_sf a b Hab_le (sc k) (vals k)) x) /\\ SI.step_fun_norm diff_sf == SI.step_fun_integral (dyadic_sf a b Hab_l",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    70,
    210
@@ -70873,9 +70907,9 @@
   "statement": "Lemma nonneg_tail_norm_eq_integral_gap : forall (s : nat -> SI.Step) (n d : nat), (forall k, 0 <= SI.step_val (s k)) -> SI.step_fun_norm (tail s n d) == SI.step_fun_integral (prefix s (n + d)) - SI.step_fun_integral (prefix s n).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    70
   ],
@@ -75001,9 +75035,9 @@
   "statement": "Theorem walsh_linf_l1_bound : forall k (f : nat -> Q) i, Qabs (walsh_transform k f i) <= q_sum (fun j => Qabs (f j)) (pow2 k).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    307
   ],
@@ -75023,9 +75057,9 @@
   "statement": "Theorem walsh_pointwise_support_bound : forall k (f : nat -> Q) i, walsh_transform k f i * walsh_transform k f i <= inject_Z (Z.of_nat (support_count f (pow2 k))) * seq_inner f f (pow2 k).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    307
   ],
@@ -75761,9 +75795,9 @@
   "statement": "Theorem hadamard_conjugates_X_to_Z : mat2_eq (mul2 (mul2 Hm Xm) Hm) (scal2 2 Zm).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. H X H = 2Z — множитель 2 на странице назван.",
   "lines": [
    315
   ],
@@ -75934,9 +75968,9 @@
   "statement": "Theorem walsh_flat_born : born_w 1 0 0 == 1#2 /\\ born_w 2 1 3 == 1#4 /\\ born_w 3 2 5 == 1#8.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "Место С1. Страница: вероятность 1/2^k на регистре из k кубитов, для всякого k. Теорема — три примера (k = 1, 2, 3). Общее утверждение доказуемо в одну строку из `idot_diag` и `wval_sq`; черновик `walsh_flat_born_all` собран, аксиом нет. Вопрос 368.",
   "lines": [
    315
   ],
@@ -77204,6 +77238,23 @@
  {
   "batch": "audit-part-07",
   "chapter": "07 Гармонический анализ/03 Тригонометрия и комплексный DFT где граница.md",
+  "line": 265,
+  "claim": "(~190 утверждений",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В четырнадцати файлах ветки 173 утверждения. Вопрос 368."
+ },
+ {
+  "batch": "audit-part-07",
+  "chapter": "07 Гармонический анализ/03 Тригонометрия и комплексный DFT где граница.md",
   "line": 266,
   "claim": "В `ProcessDiscreteTrig.v` (значения в ℚ): `char_sum_full` (нулевая частота суммируется в $N$, из (1) и суммы констант)",
   "theorem": "char_sum_full",
@@ -77660,9 +77711,9 @@
   "statement": "Lemma cyclo_conj_compat : forall N : nat, forall a b : Cyclo, (1 <= N)%nat -> cyclo_eq N a b -> cyclo_eq N (cyclo_conj N a) (cyclo_conj N b).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Сопряжение согласовано с равенством кругового кольца; инволютивность — соседняя `cyclo_conj_invol`.",
   "lines": [
    268
   ],
@@ -78641,9 +78692,9 @@
   "statement": "Theorem haar_no_N_rebuild_inside : forall k : nat, inside 0 1 (haar_step_fun k).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "Место С2. Страница: функция h_k не зависит от порога N. Теорема говорит, что все h_k лежат в [0,1]. Независимость от N доказана другой теоремой — `haar_step_fun_eval_at_scale`: при всяком N с k < 2^N запись на сетке 2^N даёт ту же функцию. Вопрос 368.",
   "lines": [
    182,
    274
@@ -78664,9 +78715,9 @@
   "statement": "Theorem haar_norm_sq : forall k N : nat, (k < dpow2 N)%nat -> dyadic_inner_n N (haar_at_scale k N) (haar_at_scale k N) == haar_norm_sq_val k.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Квадрат нормы при всяком N, для которого k < 2^N.",
   "lines": [
    182,
    274
@@ -78709,9 +78760,9 @@
   "statement": "Lemma haar_butterfly_energy : forall L R : Q, (1#2) * (L * L + R * R) == ((1#2) * (L + R)) * ((1#2) * (L + R)) + ((1#2) * (L - R)) * ((1#2) * (L - R)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    184
   ],
@@ -78731,9 +78782,9 @@
   "statement": "Corollary haar_completeness_dyadic : forall (N : nat) (v : nat -> Q) (x : Q), step_eval (haar_series_sf (haar_coeff_n N v) (dpow2 N)) x == step_eval (dyadic_sf 0 1 Qle_0_1 N v) x.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    184,
    274
@@ -78798,9 +78849,9 @@
   "statement": "Theorem haar_parseval_scale_n : forall (N n : nat) (v : nat -> Q), (n <= N)%nat -> q_sum (fun k => haar_coeff_n N v k * haar_coeff_n N v k * haar_norm_sq_val k) (dpow2 n) == dyadic_norm2_n n (avg_down (N - n) v).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Равенство на каждом масштабе n ≤ N.",
   "lines": [
    184,
    274
@@ -78821,9 +78872,9 @@
   "statement": "Theorem haar_partial_sum_is_dyadic_avg : forall (N n : nat) (v : nat -> Q) (x : Q), (n <= N)%nat -> step_eval (haar_series_sf (haar_coeff_n N v) (dpow2 n)) x == step_eval (dyadic_sf 0 1 Qle_0_1 n (avg_down (N - n) v)) x.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    184,
    274
@@ -80759,9 +80810,9 @@
   "statement": "Theorem walsh_sequency_exact : forall k s : nat, (s < pow2 k)%nat -> sign_changes (had k (bit_rev k (gray_code s))) (pow2 k) = s.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    196
   ],
@@ -80781,9 +80832,9 @@
   "statement": "Theorem chi_forced_zero : forall (N : nat) (chi : nat -> nat -> Q), (3 <= N)%nat -> (forall j, chi 0%nat j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k')%nat j) -> (forall m, (0 < m)%nat -> (m < N)%nat -> q_sum (fun j => chi m j) N == 0) -> forall m j, (0 < m)%nat -> (j < N)%nat -> chi m j == 0.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. «Ненулевых» — с ненулевым номером: при трёх гипотезах над ℚ и N ≥ 3 значение всякого характера с номером m > 0 равно нулю.",
   "lines": [
    197
   ],
@@ -80803,9 +80854,9 @@
   "statement": "Theorem cyclo_dft_hermitian_orthogonality : forall N k k' : nat, (1 <= N)%nat -> (k < N)%nat -> (k' < N)%nat -> cyclo_eq N (c_sum (fun j => qp_mul (chi_cyclo k j) (cyclo_conj N (chi_cyclo k' j))) N) (if Nat.eqb k k' then [inject_Z (Z.of_nat N)] else []).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    197
   ],
@@ -80825,9 +80876,9 @@
   "statement": "Theorem cyclo_dft_inversion : forall N : nat, forall f : nat -> Cyclo, forall m : nat, (1 <= N)%nat -> (m < N)%nat -> cyclo_eq N (cyclo_idft N (cyclo_dft N f) m) (f m).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    197
   ],
@@ -80847,9 +80898,9 @@
   "statement": "Theorem cyclo_dft_plancherel : forall N : nat, forall f g : nat -> Cyclo, (1 <= N)%nat -> cyclo_eq N (c_sum (fun k => qp_mul (cyclo_dft N f k) (cyclo_conj N (cyclo_dft N g k))) N) (qp_mul [inject_Z (Z.of_nat N)] (c_sum (fun j => qp_mul (f j) (cyclo_conj N (g j))) N)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    197
   ],
@@ -80869,9 +80920,9 @@
   "statement": "Theorem dft3_hermitian : forall k k', (k < 3)%nat -> (k' < 3)%nat -> gw_eq (gw_sum (fun j => E.gwmul (chi3 k j) (E.gwconj (chi3 k' j))) 3) (if (k =? k')%nat then (3, 0) else E.gw0).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    197
   ],
@@ -80891,9 +80942,9 @@
   "statement": "Theorem dft4_hermitian : forall k k', (k < 4)%nat -> (k' < 4)%nat -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k')%nat then mkQi 4 0 else qi_zero).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    197
   ],
@@ -81173,14 +81224,31 @@
   "statement": "Theorem pipeline_lossless : forall j, (j < 4)%nat -> compress_pipeline sig4 keep_all (1#2) j == sig4 j.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "Место С5. Теорема — об одном образцовом сигнале из четырёх отсчётов при шаге 1/2; страница этого не говорит. Вопрос 368.",
   "lines": [
    225
   ],
   "auto": true,
   "file_sha": "6600f9d8037b52a31acc3c25e5f4903c82c1f919"
+ },
+ {
+  "batch": "audit-part-07",
+  "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
+  "line": 225,
+  "claim": "суммарно 30 утверждений",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В трёх файлах 8 + 9 + 10 = 27; 30 — сумма чисел из шапок, шапки неверны. Вопросы 368 и 371."
  },
  {
   "batch": "audit-part-07",
@@ -82002,9 +82070,9 @@
   "statement": "Lemma cyclo_pow2_twiddle_valid : forall k : nat, is_radix2_twiddle (pow2 k) k (cyclo_conj (pow2 k) zeta).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    228
   ],
@@ -82024,9 +82092,9 @@
   "statement": "Theorem cyclotomic_pow2_succ : forall k : nat, qp_eq (cyclotomic (pow2 (S k))) (qp_add (qp_monom (pow2 k) 1) [1]).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    228
   ],
@@ -82362,9 +82430,9 @@
   "statement": "Lemma cyclic_shift_perm : forall N m : nat, (1 <= N)%nat -> (m < N)%nat -> Permutation (map (fun n => (n + N - m) mod N)%nat (seq 0 N)) (seq 0 N).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-15",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    229
   ],
@@ -88724,9 +88792,9 @@
   "statement": "Theorem blowup_measure_zero : forall (Omega : nat -> Q) (N : nat) (E0 nu M : Q), 0 < E0 -> 0 < nu -> 0 < M -> (forall j, (j < N)%nat -> 0 <= Omega j) -> sum_Q_ns Omega N <= integrated_enstrophy_bound E0 nu -> inject_Z (Z.of_nat (count_large Omega N M)) <= integrated_enstrophy_bound E0 nu / M.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. При посылке на сумму энстрофии — она стоит на странице.",
   "lines": [
    170
   ],
@@ -88812,9 +88880,9 @@
   "statement": "Theorem ep_interpolation : forall K (a : modal_state), modal_enstrophy K a * modal_enstrophy K a <= modal_energy K a * palinstrophy K a.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    170
   ],
@@ -88965,9 +89033,9 @@
   "statement": "Theorem helicity_energy_bound : forall K (a : modal_state), modal_helicity K a * modal_helicity K a <= 4 * modal_energy K a * modal_enstrophy K a.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    170
   ],
@@ -88987,9 +89055,9 @@
   "statement": "Lemma markov_count_bound : forall Omega N M, 0 < M -> (forall j, (j < N)%nat -> 0 <= Omega j) -> inject_Z (Z.of_nat (count_large Omega N M)) * M <= sum_Q_ns Omega N.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    170
   ],
@@ -89347,9 +89415,9 @@
   "statement": "Theorem palinstrophy_lower_bound : forall K (a : modal_state), 0 < modal_energy K a -> modal_enstrophy K a * modal_enstrophy K a / modal_energy K a <= palinstrophy K a.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    170
   ],
@@ -89421,6 +89489,23 @@
    174
   ],
   "file_sha": "6480a1032f9c2cf2aed91c747a43d788714cb446"
+ },
+ {
+  "batch": "audit-part-09",
+  "chapter": "09 Уравнения в частных производных/05 Навье–Стокс и синтез.md",
+  "line": 170,
+  "claim": "`stdlib/HeatKernelLattice.v` (41 утверждение",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В трёх названных файлах 11 + 12 + 13 = 36; 41 — сумма чисел из шапок. Вопросы 368 и 371."
  },
  {
   "batch": "audit-part-09",
@@ -90520,9 +90605,9 @@
   "statement": "Theorem boundary_flow_all_modes : forall nu k, 0 < nu -> (1 <= k)%nat -> forcing_in_region nu k <= boundary_damping nu k.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    174
   ],
@@ -90648,9 +90733,9 @@
   "statement": "Theorem harmonic_linear_bound : forall n, (1 <= n)%nat -> 2 * harmonic_sum n <= inject_Z (Z.of_nat n) + 1.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "Место С3. Формула верна (2H(n) ≤ n + 1, при n = k − 1 — как на странице), но лемма стоит в `InvariantRegion.v`, а не в `PerModeBound.v`. Вопрос 368.",
   "lines": [
    174
   ],
@@ -103110,6 +103195,23 @@
  {
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/05 L^1 и L^2 пространства как процессы, полнота как конструируемость.md",
+  "line": 67,
+  "claim": "Полнота $L^1$ при этом — не отдельная",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С4. Полнота доказана и отдельной теоремой — `l1_on_riesz_fischer_complete`, для последовательностей с данной скоростью сближения, без аксиом; её называет сноска к этой же фразе. Вопрос 368."
+ },
+ {
+  "batch": "audit-part-06",
+  "chapter": "06 Меры и интегрирование/05 L^1 и L^2 пространства как процессы, полнота как конструируемость.md",
   "line": 71,
   "claim": "На конечной выборке из $N$ точек оба измеряют ту же функцию, и доказанное неравенство Коши–Шварца (§ «Скалярное произведение и неравенство Коши–Шварца») немедленно их связывает: взяв вторым аргументом постоянную единицу, получаем",
   "theorem": null,
@@ -103207,9 +103309,9 @@
   "statement": "Theorem rn_eq_haar_partial_sum : forall (mu : DyadicMeasureTower) (n : nat) (x : Q), step_eval (rn_step_fun mu n) x == step_eval (haar_series_sf (haar_coeff_tower mu) (dpow2 n)) x.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    88
   ],
@@ -103229,9 +103331,9 @@
   "statement": "Theorem rn_martingale_property : forall (mu : DyadicMeasureTower) (n i : nat), (i < dpow2 n)%nat -> rn_val mu n i == avg1 (rn_val mu (S n)) i.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    88,
    307
@@ -103296,9 +103398,9 @@
   "statement": "Theorem dyadic_sf_norm_minimal : forall a b (Hab : a <= b) n w (h : SI.StepFun), (forall x, step_eval h x == step_eval (dyadic_sf a b Hab n w) x) -> SI.step_fun_norm (dyadic_sf a b Hab n w) <= SI.step_fun_norm h.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    90
   ],
@@ -103384,9 +103486,9 @@
   "statement": "Theorem rn_energy_monotone : forall (mu : DyadicMeasureTower) (m n : nat), (m <= n)%nat -> rn_energy mu m <= rn_energy mu n.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    90
   ],
@@ -103406,9 +103508,9 @@
   "statement": "Theorem rn_l2_diff_eq_energy_gap : forall (mu : DyadicMeasureTower) (m n : nat), (m <= n)%nat -> dyadic_norm2_n n (fun j => rn_val mu n j - rn_val mu m (div_pow2 (n - m) j)) == rn_energy mu n - rn_energy mu m.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. При всех m ≤ n, как на странице.",
   "lines": [
    90,
    307
@@ -104109,9 +104211,9 @@
   "statement": "Theorem l1_on_riesz_fischer_complete : forall a b (Fs : nat -> L1On a b) (Hreg : reg_l1_seq_cauchy a b Fs), a < b -> (forall eps : Q, 0 < eps -> exists K : nat, forall k : nat, (K <= k)%nat -> exists N : nat, forall n : nat, (N <= n)%nat -> l1_close a b (on_seq (Fs k) n) (on_seq (l1_on_diag_limit Fs Hreg) n) eps) /\\ (forall eps : Q, 0 < eps -> exists K : nat, forall k : nat, (K <= k)%nat -> exists N : nat, forall n : nat, (N <= n)%nat -> Qabs (on_integral (Fs k) n - on_integral (l1_on_diag_limit Fs Hreg) n) < eps).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Теорема о последовательностях с данной скоростью сближения («регулярных»); сноска это слово несёт. Текст главы (стр. 67–69) называет полноту «не отдельной теоремой» — место С4.",
   "lines": [
    307
   ],
@@ -109151,9 +109253,9 @@
   "statement": "Theorem liouville_beyond_algebraic : (forall n, (qden (S n) = (qden n) ^ Z.of_nat (S n))%Z) /\\ (forall n, (1 <= n)%nat -> lsum (S n) - lsum n < 1 / inject_Z ((qden n ^ Z.of_nat n)%Z)) /\\ (forall n, exists p : Z, inject_Z p == inject_Z (qden n) * lsum n).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    173
   ],
@@ -109194,9 +109296,9 @@
   "statement": "Theorem liouville_gap : forall n, (1 <= n)%nat -> lsum (S n) - lsum n < 1 / inject_Z ((qden n ^ Z.of_nat n)%Z).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. При n ≥ 1; на странице показатели те же.",
   "lines": [
    173
   ],
@@ -109216,9 +109318,9 @@
   "statement": "Corollary liouville_process_is_transcendental : is_Cauchy lsum /\\ ~ is_algebraic_process lsum.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    173
   ],
@@ -109260,9 +109362,9 @@
   "statement": "Theorem newton_sqrt2_doubly_exponential : forall k : nat, let r_k := newton_iter_D 2 (3 # 2) k in let y_k := snd (pell_dyadic 2 (3%Z, 2%Z) k) in r_k * r_k - 2 == 1 / inject_Z (y_k * y_k)%Z /\\ r_k * r_k - 2 <= 1 / inject_Z (zpow 4 (pow2_nat k)).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. r² − 2 = 1/y² и ≤ 1/4^(2^k): насыщение барьера при d = 2.",
   "lines": [
    173
   ],
@@ -109561,9 +109663,9 @@
   "statement": "Theorem rational_root_criterion : forall (a0 : Z) (mid : list Z) (an a b : Z), rat_root (a0 :: (mid ++ [an])) a b -> (a | a0) /\\ (b | an).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Несократимая дробь с положительным знаменателем; степень не ниже первой.",
   "lines": [
    174
   ],
@@ -109583,9 +109685,9 @@
   "statement": "Theorem rational_root_monic_is_integer : forall (cs : list Z) (a b : Z), rel_prime a b -> b > 0 -> mhom cs a b = 0 -> b = 1.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Монический случай: знаменатель равен единице.",
   "lines": [
    174
   ],
@@ -112500,9 +112602,9 @@
   "statement": "Lemma gen_report_true : gen_report = true.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-23",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Вычислением: 120 различных перестановок, замкнутость, единица.",
   "lines": [
    218
   ],
@@ -113519,6 +113621,23 @@
   ],
   "auto": true,
   "file_sha": "a5a059eb1faad72d0790b22db8ca7c9e5f91d131"
+ },
+ {
+  "batch": "audit-part-08",
+  "chapter": "08 Обыкновенные дифференциальные уравнения/01 Задача Коши и решение как процесс.md",
+  "line": 313,
+  "claim": "`stdlib/LyapunovProcess.v` (15 утверждений",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В файле 13; 15 стоит в его шапке. Вопросы 368 и 371."
  },
  {
   "batch": "audit-part-08",
@@ -114999,6 +115118,23 @@
    321
   ],
   "file_sha": "b55d99a1decaecb0e8a3bf03b3871dd1b2ffd91c"
+ },
+ {
+  "batch": "audit-part-08",
+  "chapter": "08 Обыкновенные дифференциальные уравнения/01 Задача Коши и решение как процесс.md",
+  "line": 321,
+  "claim": "(48 доказанных утверждений и 2 определения цилиндров",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В файле 49. Вопрос 368."
  },
  {
   "batch": "audit-part-08",
@@ -116898,6 +117034,23 @@
    322
   ],
   "file_sha": "b55d99a1decaecb0e8a3bf03b3871dd1b2ffd91c"
+ },
+ {
+  "batch": "audit-part-08",
+  "chapter": "08 Обыкновенные дифференциальные уравнения/03 Пикар–Линделёф оператор-сжатие на пространстве функций.md",
+  "line": 322,
+  "claim": "(48 утверждений и 2 определения цилиндров",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место С6. В файле 49. Вопрос 368."
  },
  {
   "batch": "audit-part-08",
@@ -131265,9 +131418,9 @@
   "statement": "Theorem bin_to_real_is_Cauchy_0ax : forall b : BinProcess, is_Cauchy (bin_to_real b).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    376
   ],
@@ -131309,9 +131462,9 @@
   "statement": "Theorem no_bp_eq_extensional_section : ~ exists enc : RealProcess -> BinProcess, (forall R1 R2, R1 ~~ R2 -> bp_eq (enc R1) (enc R2)) /\\ (forall b, bp_eq (enc (bin_to_real b)) b).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Обратного отображения, согласованного с эквивалентностью, нет — как на странице.",
   "lines": [
    376
   ],
@@ -131377,9 +131530,9 @@
   "statement": "Theorem real_to_sdigit_roundtrip : forall (R : RealProcess) (mod_fn : nat -> nat), in_interval (- (1)) 1 R -> has_dyadic_modulus R mod_fn -> sdigit_to_real (real_to_sdigit R mod_fn) ~~ R.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. С предъявленным двоичным модулем сближения; на странице посылка названа.",
   "lines": [
    376
   ],
@@ -131399,9 +131552,9 @@
   "statement": "Theorem unit_interval_signed_binary_bridge : (forall s : SDStream, in_interval 0 1 (sdigit_to_unit_real s) /\\ is_Cauchy (sdigit_to_unit_real s)) /\\ (forall (R : RealProcess) (mod_fn : nat -> nat), in_interval 0 1 R -> has_dyadic_modulus R mod_fn -> sdigit_to_unit_real (unit_real_to_sdigit R mod_fn) ~~ R).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Обе стороны моста на [0,1]; модуль сближения — посылка обратной стороны, названа.",
   "lines": [
    376
   ],
@@ -132356,6 +132509,23 @@
  {
   "batch": "audit-part-01",
   "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 121,
+  "claim": "Файл содержит *двадцать две теоремы*",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место Г2. С 06.12.2026 в файле двадцать пять теорем, и определение `laws_theorem_count` говорит 25. Вопрос 370."
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
   "line": 128,
   "claim": "$L1$ и $L2$ имеют три формы — общую (в стандартной логической формулировке для произвольной пропозиции, например `Law_of_Identity : forall A, A = A`), структурную (как утверждение о произвольной `Distinction`, например `L1_through_distinction`) и каноническую (применённую к каноническому различению `distinction_of` $(P)$).",
   "theorem": null,
@@ -132887,6 +133057,23 @@
    1280,
    1312
   ]
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 451,
+  "claim": "что онтологический тезис не имеет конструктивного формального",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место Г1. Половина тезиса имеет формального двойника: `L3_binarity : forall P, ~ ~ (P \\/ ~ P)`, без аксиом; так говорят Главы 1.2 и 1.6. Вопрос 370."
  },
  {
   "batch": "audit-part-01",
@@ -134530,6 +134717,23 @@
   "checked": "2026-11-13",
   "note": "3 + 3 + 3 + 4 + 5 + 4 = 22; в файле 22 `Theorem` и 22 `Qed.` (`L3_independence` сосчитана среди форм $L3$).",
   "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
+ },
+ {
+  "batch": "audit-part-01",
+  "chapter": "01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md",
+  "line": 1292,
+  "claim": "Двадцать две теоремы файла `LawsFromDistinction.v`",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "wrong-number",
+  "checked": "2026-12-16",
+  "note": "16.12.2026. Место Г2. Двадцать пять: к четырём формам L4 прибавились две теоремы о его собственном содержании, объединяющих теперь пять. Вопрос 370."
  },
  {
   "batch": "audit-part-01",
@@ -142631,9 +142835,9 @@
   "statement": "Lemma l3_l4_statements_give_epsilon : L3_statement -> L4_statement -> forall (A : Type) (P : A -> Prop), inhabited A -> {x : A | (exists y, P y) -> P x}.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    341
   ],
@@ -142653,9 +142857,9 @@
   "statement": "Lemma l4_statement_gives_functional_choice : L4_statement -> forall (I X : Type) (R : I -> X -> Prop), (forall i, exists x, R i x) -> exists f : I -> X, forall i, R i (f i).",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    341
   ],
@@ -143447,9 +143651,9 @@
   "statement": "Theorem pos_sqrt2_Cauchy : forall R : nat -> Q, gives_pos_sqrt2 R -> PC.is_Cauchy R.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    620
   ],
@@ -143469,9 +143673,9 @@
   "statement": "Theorem pos_sqrt2_unique : forall R S : nat -> Q, gives_pos_sqrt2 R -> gives_pos_sqrt2 S -> PC.process_equiv R S.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Любые два процесса, дающие положительный корень из двух, эквивалентны — попарная эквивалентность следует.",
   "lines": [
    620
   ],
@@ -146356,9 +146560,9 @@
   "statement": "Theorem bin_midpoint_double_representation : ~ bp_eq bin_half_upper bin_half_lower /\\ bin_to_real bin_half_upper ~~ const_process (1 # 2) /\\ bin_to_real bin_half_lower ~~ const_process (1 # 2) /\\ bin_to_real bin_half_upper ~~ bin_to_real bin_half_lower.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-12",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    925
   ],
@@ -147602,9 +147806,9 @@
   "statement": "Lemma mct_inc_least : forall d B Hinc Hbnd (C : CauchySeq), (forall n, cauchy_le (cauchy_const (d n)) C) -> cauchy_le (mct_limit_inc d B Hinc Hbnd) C.",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Предел не выше всякой верхней грани; цена `classic` на странице — «цена L3».",
   "lines": [
    252
   ],
@@ -147624,9 +147828,9 @@
   "statement": "Lemma mct_inc_upper_bound : forall d B Hinc Hbnd n, cauchy_le (cauchy_const (d n)) (mct_limit_inc d B Hinc Hbnd).",
   "assumptions": "Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    252
   ],
@@ -148091,9 +148295,9 @@
   "statement": "Lemma dd_implies_uc_bool : DD_statement -> UC_bool.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    256
   ],
@@ -148155,9 +148359,9 @@
   "statement": "Theorem finite_cover_length_lower_bound : forall (l : list (Q * Q)) (c d : Q), valid_segs l -> covers_open_rationals l c d -> d - c <= total_len l.",
   "assumptions": "Closed under the global context",
   "page_price": "",
-  "verdict": "not-checked",
-  "checked": "2026-11-14",
-  "note": "теорема без ручной сверки формулировки",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    256
   ],
@@ -204130,5 +204334,381 @@
    119
   ],
   "file_sha": "89e0bf98f2572317171d0a87406cc9e85c32031b"
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 12,
+  "claim": "доводит развёртывание до",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В1. Квантовая информация в томе — мост, названный прозой (Глава 17.7), а не построенная часть. Туда же: основания теперь на двух страницах — законы на «Логике», начала и свидетель на «Метафизике». Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 95,
+  "claim": "отрицание его отрицательной стороны, и это выражается отдельным",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В2. Отдельного свойства записи нет: это теорема `Law_of_SufficientReason`, по формуле та же исключительность (`L4_for_sides_is_exclusivity`). Собственное содержание закона — конечность цепи оснований (`L4_grounds_are_founded`). Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 99,
+  "claim": "аксиоматического слоя, и он, как будет показано, не совпадает с",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В3. Глава 10.4 говорит точнее: категории разные, сила сопоставима — применённый к каждому слою семейства, `L4_witness` даёт и правило выбора (`l4_statement_gives_functional_choice`). Имя принципа не названо. Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 113,
+  "claim": "В «Метафизике» законы логики выделяются и нумеруются следующим",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В4. Законы стоят на странице «Логика», без номеров; Порядок там — второй мета-закон, у Исключённого третьего два тезиса. Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 125,
+  "claim": "`positive D = positive D`, доказываемый через",
+  "theorem": null,
+  "file": "src/foundation/Distinction.v",
+  "file_line": null,
+  "file_num": 228,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: `L1_stability` и `L1_through_distinction`: рефлексивность равенства.",
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 125,
+  "claim": "- $L1$ — Закон Тождества: `positive D = positive D`, доказываемый через `reflexivity`.",
+  "theorem": "reflexivity",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": "Constant Corelib.Classes.CRelationClasses.reflexivity (shorter name to refer to it in current context is CRelationClasses.reflexivity) Constant Corelib.Classes.RelationClasses.reflexivity (shorter nam",
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
+  "lines": [
+   125
+  ],
+  "auto": true
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 126,
+  "claim": "- $L2$ — Закон Непротиворечия: `exclusive` — поле записи `Distinction`.",
+  "theorem": "exclusive",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Поле записи `Distinction` (src/foundation/Distinction.v).",
+  "lines": [
+   126,
+   128
+  ]
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 126,
+  "claim": "`exclusive` — поле записи `Distinction`.",
+  "theorem": null,
+  "file": "src/foundation/Distinction.v",
+  "file_line": null,
+  "file_num": 228,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Поле записи (Distinction.v): ~ (positive /\\ negative).",
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 127,
+  "claim": "- $L3$ — Закон Исключённого Третьего: `exhaustive` — поле записи `Distinction`, опирающееся на аксиому `classic`.",
+  "theorem": "classic",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": "Constant Stdlib.Logic.Classical_Prop.classic (shorter name to refer to it in current context is Classical_Prop.classic)",
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
+  "lines": [
+   127,
+   150
+  ],
+  "auto": true
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 127,
+  "claim": "- $L3$ — Закон Исключённого Третьего: `exhaustive` — поле записи `Distinction`, опирающееся на аксиому `classic`.",
+  "theorem": "exhaustive",
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": "внешнее",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "Поле записи `Distinction` (src/foundation/Distinction.v).",
+  "lines": [
+   127
+  ]
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 127,
+  "claim": "`exhaustive` — поле записи `Distinction`, опирающееся на аксиому `classic`",
+  "theorem": null,
+  "file": "src/foundation/Distinction.v",
+  "file_line": null,
+  "file_num": 228,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В5. Поле готовой записи аксиом не требует (`L3_from_distinction`, 0 аксиом); `classic` входит, когда различение строится для произвольной пропозиции (`distinction_of`). Вопрос 369.",
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 128,
+  "claim": "теорема `positive D -> ~ negative D`, выводимая из `exclusive`",
+  "theorem": "Law_of_SufficientReason",
+  "file": "src/foundation/LawsFromDistinction.v",
+  "file_line": 104,
+  "file_num": 313,
+  "kind": "Theorem",
+  "statement": "Theorem Law_of_SufficientReason : forall D : Distinction, (positive D -> ~ negative D).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Формулировка сверена: forall D, positive D -> ~ negative D; доказательство — один шаг из `exclusive`.",
+  "lines": [],
+  "file_sha": "461e593b32e253d397f39e3f23518310da713c60"
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 129,
+  "claim": "$L5$ — Закон Порядка: тип `Level`",
+  "theorem": "Level",
+  "file": "src/TheoryOfSystems_Core_ERR.v",
+  "file_line": 59,
+  "file_num": 1789,
+  "kind": "Inductive",
+  "statement": "Inductive Level : Set := | L1 : Level | LS : Level -> Level.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Тип уровней и отношение `<<` — в TheoryOfSystems_Core_ERR.v.",
+  "lines": [
+   129,
+   134
+  ],
+  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 147,
+  "claim": "порядок *не может быть воспроизведён*",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В6. Половина воспроизведена: `L3_binarity : forall P, ~ ~ (P \\/ ~ P)`, без аксиом. Не выводится вторая половина — что одна из сторон уже имеет место. Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 228,
+  "claim": "утверждается положительная сторона, утверждается отрицательная",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В7. Обе стороны сразу не утверждаются — это запрещает `exclusive`. Выделяется одна, другая ей противостоит. Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 236,
+  "claim": "Record Distinction := mkDistinction {",
+  "theorem": "Distinction",
+  "file": "src/foundation/Distinction.v",
+  "file_line": 71,
+  "file_num": 228,
+  "kind": "Record",
+  "statement": "Record Distinction := mkDistinction { positive : Prop; negative : Prop; exclusive : ~ (positive /\\ negative); exhaustive : positive \\/ negative; }.",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Запись сверена с файлом: четыре поля, те же имена и типы.",
+  "lines": [
+   54,
+   96,
+   126,
+   127,
+   132,
+   136,
+   153
+  ],
+  "file_sha": "2fc6c3c8719a4ac6116e2337b14109c5a8b756b8"
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 256,
+  "claim": "дискретной математики и информации (Части XV–XVII), процессной иерархии",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В10 (слова). Часть XVI — «Функция как процесс» — в перечне не названа. Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 265,
+  "claim": "Принципиальная открытость иерархии уровней (Глава 14.4)",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В8. В Главе 14.4 — переход от уровня к следующему; что верхнего этажа нет, доказано в Главе 18.1 (`no_maximal_level`). Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 302,
+  "claim": "Части XV–XVII (вычисления, дискретная математика, информация)",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "mismatch-statement",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В9. Маршрут читателя-математика кончается Частью XVII; Части XVIII и XIX не попали ни в один маршрут. Вопрос 369."
+ },
+ {
+  "batch": "audit-part-00",
+  "chapter": "00 Методологическое введение.md",
+  "line": 313,
+  "claim": "самостоятельно их верифицировать.",
+  "theorem": null,
+  "file": null,
+  "file_line": null,
+  "file_num": null,
+  "kind": null,
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "16.12.2026, первая вычитка: Место В11 (дополнение). Введение нигде не говорит, что значат «0 аксиом», `classic`, `L4_witness`, «классическое чтение» и «горизонт», — слова, которыми пользуются все двадцать Частей. Вопрос 369."
  }
 ]

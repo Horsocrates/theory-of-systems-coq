@@ -347,57 +347,40 @@
    "note": "ProcessBinReal.v: bin_to_real, bin_to_real_in_interval, bin_ones_equiv_one — без допущений, bin_to_real_is_Cauchy — на classic; обратного отображения в src нет (в журнале формализации это задача F-23) [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 402,
-   "theorem": null,
-   "claim": "с явно размеченной аксиомной ценой — прежде всего $L3$ и локально $L4$ — вместо неявного сет-теоретического фона",
-   "page_price": "прежде всего L3 и локально L4",
-   "verdict": "ok",
-   "note": "общая формула тома, согласуется с ChoicePriceMap.v; сверх L3 и L4 компилятор находит функциональную экстенсиональность в 9 леммах пяти файлов — см. запись строки 147"
-  },
-  {
-   "line": 412,
-   "theorem": null,
-   "file": "src/process/ProcessDerivedVsConsistent.v",
-   "claim": "Две шкалы — `DerivationStrength` и `IFStrength` — введены в коде на физическом материале; здесь они взяты как инструмент, а разметка математики тома — авторская, опертая на `Print Assumptions`, не отдельная Coq-таблица.",
+   "line": 376,
+   "theorem": "bin_to_real_is_Cauchy_0ax",
+   "file": "src/process/ProcessSignedBinary.v",
+   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
    "page_price": "",
    "verdict": "ok",
-   "note": "для шкал силы верно; для оси цены таблица в Rocq есть — settheory/ChoicePriceMap.v (см. запись строки 242)"
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
   },
   {
-   "line": 416,
-   "theorem": "unit_interval_uncountable_trisect_v2",
-   "file": "src/ShrinkingIntervals_ERR.v",
-   "claim": "Ядро тома стоит на нуле аксиом — включая несчётность процессов отрезка; дихотомия Части IV — на $L3+L4$",
-   "page_price": "несчётность — 0 аксиом; дихотомия — L3 + L4",
-   "verdict": "ok",
-   "note": "исправлено 12.11 (шаг 13, слово автора): было «два результата Части IV — на L3 и на L3+L4» — место, пропущенное при правке 12.11; unit_interval_uncountable_trisect_v2 и process_uncountable — «Closed under the global context»; на classic + L4_witness в Части IV один результат — process_continuum_hypothesis"
-  },
-  {
-   "line": 417,
-   "theorem": "L4_witness",
-   "file": "src/ToS_Axioms.v",
-   "claim": "внешней аксиомы выбора нет, но есть choice-подобный закон свидетельствования $L4$",
+   "line": 376,
+   "theorem": "no_bp_eq_extensional_section",
+   "file": "src/process/ProcessSignedBinary.v",
+   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
    "page_price": "",
    "verdict": "ok",
-   "note": "согласуется со строками 310–326 и с ChoicePriceMap.v (из утверждения L4_witness следует функциональный выбор)"
+   "note": "Формулировка сверена с файлом 16.12.2026. Обратного отображения, согласованного с эквивалентностью, нет — как на странице."
   },
   {
-   "line": 426,
-   "theorem": null,
-   "file": "src/process/ProcessAxiomAudit.v",
-   "claim": "Тип `DerivationStrength` и его применения — в файле `ProcessAxiomAudit.v` Rocq-репозитория ToS (каталог `src/process/`).",
+   "line": 376,
+   "theorem": "real_to_sdigit_roundtrip",
+   "file": "src/process/ProcessSignedBinary.v",
+   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
    "page_price": "",
    "verdict": "ok",
-   "note": "файл на месте: src/process/ProcessAxiomAudit.v, 10 Qed (после шага 3), 0 Admitted, аксиом не объявляет; все объявления замкнуты"
+   "note": "Формулировка сверена с файлом 16.12.2026. С предъявленным двоичным модулем сближения; на странице посылка названа."
   },
   {
-   "line": 427,
-   "theorem": "all_derivations",
-   "file": "src/process/ProcessDerivedVsConsistent.v",
-   "claim": "`ProcessDerivedVsConsistent.v` Rocq-репозитория ToS; тип `IFStrength`, запись `DerivationRecord`, список `all_derivations`.",
+   "line": 376,
+   "theorem": "unit_interval_signed_binary_bridge",
+   "file": "src/process/ProcessSignedBinary.v",
+   "claim": "*Мост между моделями* ($F$-19 — закрыто в `process/ProcessSignedBinary.v`, 0 аксиом). В базовом `ProcessBinReal.v` был построен лишь односторонний `bin_to_real` $\\colon 2^{ℕ}\\to [0,1]$ с опорой на $L3$. В `ProcessSignedBinary.v` доказана 0-аксиомная фундамента",
    "page_price": "",
    "verdict": "ok",
-   "note": "все три имени объявлены в файле (строки 33, 39, 184); в списке 12 записей; файл — 20 Qed, все 38 объявлений замкнуты"
+   "note": "Формулировка сверена с файлом 16.12.2026. Обе стороны моста на [0,1]; модуль сближения — посылка обратной стороны, названа."
   },
   {
    "line": 378,
@@ -479,6 +462,59 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:440: Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l."
+  },
+  {
+   "line": 402,
+   "theorem": null,
+   "claim": "с явно размеченной аксиомной ценой — прежде всего $L3$ и локально $L4$ — вместо неявного сет-теоретического фона",
+   "page_price": "прежде всего L3 и локально L4",
+   "verdict": "ok",
+   "note": "общая формула тома, согласуется с ChoicePriceMap.v; сверх L3 и L4 компилятор находит функциональную экстенсиональность в 9 леммах пяти файлов — см. запись строки 147"
+  },
+  {
+   "line": 412,
+   "theorem": null,
+   "file": "src/process/ProcessDerivedVsConsistent.v",
+   "claim": "Две шкалы — `DerivationStrength` и `IFStrength` — введены в коде на физическом материале; здесь они взяты как инструмент, а разметка математики тома — авторская, опертая на `Print Assumptions`, не отдельная Coq-таблица.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "для шкал силы верно; для оси цены таблица в Rocq есть — settheory/ChoicePriceMap.v (см. запись строки 242)"
+  },
+  {
+   "line": 416,
+   "theorem": "unit_interval_uncountable_trisect_v2",
+   "file": "src/ShrinkingIntervals_ERR.v",
+   "claim": "Ядро тома стоит на нуле аксиом — включая несчётность процессов отрезка; дихотомия Части IV — на $L3+L4$",
+   "page_price": "несчётность — 0 аксиом; дихотомия — L3 + L4",
+   "verdict": "ok",
+   "note": "исправлено 12.11 (шаг 13, слово автора): было «два результата Части IV — на L3 и на L3+L4» — место, пропущенное при правке 12.11; unit_interval_uncountable_trisect_v2 и process_uncountable — «Closed under the global context»; на classic + L4_witness в Части IV один результат — process_continuum_hypothesis"
+  },
+  {
+   "line": 417,
+   "theorem": "L4_witness",
+   "file": "src/ToS_Axioms.v",
+   "claim": "внешней аксиомы выбора нет, но есть choice-подобный закон свидетельствования $L4$",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "согласуется со строками 310–326 и с ChoicePriceMap.v (из утверждения L4_witness следует функциональный выбор)"
+  },
+  {
+   "line": 426,
+   "theorem": null,
+   "file": "src/process/ProcessAxiomAudit.v",
+   "claim": "Тип `DerivationStrength` и его применения — в файле `ProcessAxiomAudit.v` Rocq-репозитория ToS (каталог `src/process/`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "файл на месте: src/process/ProcessAxiomAudit.v, 10 Qed (после шага 3), 0 Admitted, аксиом не объявляет; все объявления замкнуты"
+  },
+  {
+   "line": 427,
+   "theorem": "all_derivations",
+   "file": "src/process/ProcessDerivedVsConsistent.v",
+   "claim": "`ProcessDerivedVsConsistent.v` Rocq-репозитория ToS; тип `IFStrength`, запись `DerivationRecord`, список `all_derivations`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "все три имени объявлены в файле (строки 33, 39, 184); в списке 12 записей; файл — 20 Qed, все 38 объявлений замкнуты"
   }
  ]
 }

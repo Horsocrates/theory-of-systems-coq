@@ -112,13 +112,31 @@
    "note": "Верно: trisect_ref n := 48 * 3^n (ShrinkingIntervals_ERR.v:2835); шаг trisect_iter_v2 берёт приближение E n (trisect_ref n) (:2882–2892)."
   },
   {
-   "line": 597,
-   "theorem": "unit_interval_uncountable_trisect_v2",
-   "file": "src/ShrinkingIntervals_ERR.v",
-   "claim": "`unit_interval_uncountable_trisect_v2`.",
+   "line": 355,
+   "theorem": "unit_interval_uncountable_modulated",
+   "file": "src/UnitIntervalUncountableGeneral.v",
+   "claim": "(`unit_interval_uncountable_modulated`), а для *произвольных*",
    "page_price": "",
    "verdict": "ok",
-   "note": "Статус честен: теорем несчётности с условием valid_enumeration в src нет; устаревший DiagonalArgument_ERR.v (цифровая диагональ) доказывает лишь сходимость диагонали и её нахождение в отрезке, но не отличие от членов перечисления. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "Формулировка сверена с файлом 16.12.2026. Для перечисления с данным модулем сближения; цена страницы верна."
+  },
+  {
+   "line": 358,
+   "theorem": "unit_interval_uncountable_general",
+   "file": "src/UnitIntervalUncountableGeneral.v",
+   "claim": "без `classic` (`unit_interval_uncountable_general`), либо на посылках",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Для всякого перечисления процессов Коши; `L4_witness` без `classic` — как на странице."
+  },
+  {
+   "line": 360,
+   "theorem": "unit_interval_uncountable_general_definite",
+   "file": "src/UnitIntervalUncountableGeneral.v",
+   "claim": "(`unit_interval_uncountable_general_definite`, 0 глобальных аксиом). Это",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Обе посылки — исключённое третье и извлечение единственного — стоят в утверждении, как на странице."
   },
   {
    "line": 385,
@@ -265,6 +283,15 @@
    "note": "Верно: process/ProcessUncountable.v:97 — destruct (unit_interval_uncountable_trisect_v2 E Hvalid)."
   },
   {
+   "line": 597,
+   "theorem": "unit_interval_uncountable_trisect_v2",
+   "file": "src/ShrinkingIntervals_ERR.v",
+   "claim": "`unit_interval_uncountable_trisect_v2`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Статус честен: теорем несчётности с условием valid_enumeration в src нет; устаревший DiagonalArgument_ERR.v (цифровая диагональ) доказывает лишь сходимость диагонали и её нахождение в отрезке, но не отличие от членов перечисления. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
    "line": 602,
    "theorem": "is_Cauchy",
    "file": "src/process/ProcessCore.v",
@@ -408,6 +435,15 @@
    "note": "Исправлено 12.11; подтверждено повторно на полной сборке 12.11: обе теоремы — Closed under the global context."
   },
   {
+   "line": 816,
+   "theorem": "process_uncountable",
+   "file": "src/process/ProcessUncountable.v",
+   "claim": "в `ShrinkingIntervals_ERR.v` и `process_uncountable` в",
+   "page_price": "без допущений",
+   "verdict": "ok",
+   "note": "Исправлено 12.11; совпадает с Print Assumptions обеих теорем. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
    "line": 819,
    "theorem": null,
    "file": "src/ShrinkingIntervals_ERR.v",
@@ -480,15 +516,6 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Итоговая формулировка совпадает с теоремой: условие регулярности названо, вывод — not_equiv."
-  },
-  {
-   "line": 816,
-   "theorem": "process_uncountable",
-   "file": "src/process/ProcessUncountable.v",
-   "claim": "в `ShrinkingIntervals_ERR.v` и `process_uncountable` в",
-   "page_price": "без допущений",
-   "verdict": "ok",
-   "note": "Исправлено 12.11; совпадает с Print Assumptions обеих теорем. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 924,

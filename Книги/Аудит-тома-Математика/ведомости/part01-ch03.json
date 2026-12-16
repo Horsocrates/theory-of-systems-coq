@@ -94,6 +94,15 @@
    "note": "В файле 22 объявления `Theorem` и 22 строки `Qed.`; `Definition laws_theorem_count := 22%nat` (:196). Число вписано рукой и со счётом совпадает; с теоремами определение не связано."
   },
   {
+   "line": 121,
+   "theorem": null,
+   "file": null,
+   "claim": "Файл содержит *двадцать две теоремы*",
+   "page_price": "",
+   "verdict": "wrong-number",
+   "note": "16.12.2026. Место Г2. С 06.12.2026 в файле двадцать пять теорем, и определение `laws_theorem_count` говорит 25. Вопрос 370."
+  },
+  {
    "line": 128,
    "theorem": null,
    "claim": "$L1$ и $L2$ имеют три формы — общую (в стандартной логической формулировке для произвольной пропозиции, например `Law_of_Identity : forall A, A = A`), структурную (как утверждение о произвольной `Distinction`, например `L1_through_distinction`) и каноническую (применённую к каноническому различению `distinction_of` $(P)$).",
@@ -264,6 +273,15 @@
    "external": true
   },
   {
+   "line": 451,
+   "theorem": null,
+   "file": null,
+   "claim": "что онтологический тезис не имеет конструктивного формального",
+   "page_price": "",
+   "verdict": "mismatch-statement",
+   "note": "16.12.2026. Место Г1. Половина тезиса имеет формального двойника: `L3_binarity : forall P, ~ ~ (P \\/ ~ P)`, без аксиом; так говорят Главы 1.2 и 1.6. Вопрос 370."
+  },
+  {
    "line": 454,
    "theorem": null,
    "claim": "*Формально* в Rocq, однако, $L3$ как утверждение *для произвольной пропозиции* $\\forall P : \\mathbf{Prop},\\; P \\vee \\neg P$ *не выводимо* конструктивно.",
@@ -397,6 +415,24 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «пришлось бы для каждого конкретного D отдельно применять classic» — classic даёт positive D \\/ ~ positive D и стороны не связывает; страница теперь говорит это и называет леммы о независимости полей."
   },
   {
+   "line": 634,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "third_way_without_exhaustive : exists p n, ~ (p /\\ n) /\\ ~ p /\\ ~ n. Closed under the global context.",
+   "theorem": "third_way_without_exhaustive",
+   "file": "src/foundation/DistinctionCoDefinition.v",
+   "claim": "Глава 3 даёт формальный коррелят: без поля `exhaustive` теорема `L3_from_distinction` не была бы доказуемой — пара сторон, обе из которых ложны, удовлетворяет исключительности, и ни одна из сторон не имеет места (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`)."
+  },
+  {
+   "line": 634,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "exhaustive_not_from_exclusive : ~ (forall p n, ~ (p /\\ n) -> p \\/ n). Closed under the global context.",
+   "theorem": "exhaustive_not_from_exclusive",
+   "file": "src/foundation/DistinctionCoDefinition.v",
+   "claim": "Глава 3 даёт формальный коррелят: без поля `exhaustive` теорема `L3_from_distinction` не была бы доказуемой — пара сторон, обе из которых ложны, удовлетворяет исключительности, и ни одна из сторон не имеет места (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`)."
+  },
+  {
    "line": 645,
    "theorem": null,
    "claim": "Таким образом, поля `exclusive` и `exhaustive` играют параллельные роли: содержательно они фиксируют две стороны полноты разделения (исключительность и исчерпанность); формально они служат встроенными доказательствами $L2$ и $L3$ соответственно для каждой `Distinction`.",
@@ -421,6 +457,33 @@
    "page_price": "",
    "verdict": "ok",
    "note": "`L4_self_grounding` (Distinction.v:128): `intros D p n. apply (exclusive D). split; [exact p | exact n]`. Closed under the global context. Равносильность форм проверена: `forall A B : Prop, (A -> ~ B) <-> ~ (A /\\ B)` (пробный `L4_form_iff_L2_form`, Closed) — структурная форма $L4$ есть структурная форма $L2$ в другой записи."
+  },
+  {
+   "line": 763,
+   "theorem": "L4_for_sides_is_exclusivity",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "Для сторон одного различения самообоснование и исключительность — одна формула; файл доказывает это отдельной теоремой `L4_for_sides_is_exclusivity`.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). L4_for_sides_is_exclusivity : forall D, (positive D -> ~ negative D) <-> ~ (positive D /\\ negative D). Closed under the global context."
+  },
+  {
+   "line": 767,
+   "theorem": "L4_grounds_are_founded",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "На иерархии уровней это теорема без посылок:",
+   "page_price": "без посылок",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Блок кода совпадает с исходником; доказательство — exact no_infinite_level_regress (MetaPairStrength.v). Closed under the global context."
+  },
+  {
+   "line": 776,
+   "theorem": "order_does_not_give_anti_regress",
+   "file": "src/foundation/MetaPairStrength.v",
+   "claim": "Один порядок этого не даёт: строгий порядок целых чисел имеет бесконечный спуск (`order_does_not_give_anti_regress`, файл `MetaPairStrength.v`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). order_does_not_give_anti_regress : exists (V : Type) (R : V -> V -> Prop), strict_order R /\\ has_infinite_descent R; свидетель — целые числа с порядком «меньше». Closed under the global context."
   },
   {
    "line": 783,
@@ -492,6 +555,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): фраза автора сохранена; следом добавлено, что по силе аксиома от выбора не отделена (записана без условия единственности свидетеля) и что граница проходит по единственности свидетеля — согласовано с главой 10.4."
+  },
+  {
+   "line": 884,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context (L4 — посылкой).",
+   "theorem": "l4_statement_gives_functional_choice",
+   "file": "src/settheory/ChoicePriceMap.v",
+   "claim": "По силе они при этом не разделены: аксиома записана без условия единственности свидетеля и, применённая к каждому члену семейства, даёт выбирающую функцию (`l4_statement_gives_functional_choice`); граница между L4 и выбором проходит по тому, единствен ли свидетель (Глава 10.4)."
   },
   {
    "line": 975,
@@ -601,6 +673,15 @@
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «сама теорема фиксирует лишь конечность глубины». no_infinite_level_regress : forall f : nat -> Level, ~ (forall n, level_lt (f (S n)) (f n)). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
+   "line": 1083,
+   "theorem": "kruskal_full",
+   "file": "src/settheory/KruskalTheorem.v",
+   "claim": "во всякой истории конечных деревьев более раннее дерево вложено в более позднее — это теорема Крускала (`kruskal_full`, файл `settheory/KruskalTheorem.v`; цена — `classic`)",
+   "page_price": "classic",
+   "verdict": "ok",
+   "note": "Сверено 06.12.2026 (103-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Сохранение на каждом шаге (forall k, tree_embed (D k) (D (S k))) остаётся посылкой — foundation/L5_as_Theorem.v, пункт (a) шапки. Фраза страницы написана при этой сверке."
+  },
+  {
    "line": 1092,
    "theorem": null,
    "claim": "В отличие от $L1$–$L4$, теоремы $L5$ не привязаны к одной записи `Distinction`. Они работают с самостоятельной структурой — типом `Level` и оператором $\\ll$.",
@@ -624,6 +705,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «не сумма уже сказанного, а самостоятельные формальные утверждения». Три из четырёх объединяющих теорем — конъюнкции доказанного; утверждение, которому два поля нужны вместе, названо следом (sides_codetermined)."
+  },
+  {
+   "line": 1164,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "sides_codetermined : forall D, (negative D <-> ~ positive D) /\\ (positive D <-> ~ negative D). Closed under the global context. Ни из одного поля в отдельности не следует: codefinition_needs_exclusive, codefinition_needs_exhaustive.",
+   "theorem": "sides_codetermined",
+   "file": "src/foundation/DistinctionCoDefinition.v",
+   "claim": "Утверждение, которому два правила записи нужны именно вместе, — со-определённость сторон (`sides_codetermined`): оно не следует ни из одного поля в отдельности."
   },
   {
    "line": 1170,
@@ -662,6 +752,24 @@
    "note": "Соответствует исходнику (:145–:152): `split; reflexivity`, `exact (exclusive D)`, `exact (exhaustive D)`, шаг из `exclusive D`, `exact (level_lt_irrefl l)`."
   },
   {
+   "line": 1207,
+   "theorem": "five_laws_from_distinction",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "В этой конъюнкции конъюнкт $L4$ по форме совпадает с конъюнктом $L2$, а конъюнкт $L1$ — рефлексивность равенства.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Соответствует исходнику: четвёртый конъюнкт `positive D -> ~ negative D` равносилен второму (L4_for_sides_is_exclusivity); первый доказан `reflexivity`."
+  },
+  {
+   "line": 1208,
+   "theorem": "laws_by_own_content",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "Законы, каждый своим содержанием, собраны в теореме `laws_by_own_content`: $L2$ и $L3$ — два поля записи; $L4$ — обоснованность, конечность всякой цепи оснований по уровням; $L5$ — строгий порядок уровней; последний конъюнкт — свидетельство того, что обоснованность есть содержание сверх порядка. Теорема доказана без аксиом.",
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Четыре конъюнкта: поля exclusive и exhaustive для всякого различения; нет бесконечного спуска уровней; strict_order level_lt; существует строгий порядок с бесконечным спуском. Closed under the global context."
+  },
+  {
    "line": 1225,
    "theorem": "laws_consistent",
    "file": "src/foundation/LawsFromDistinction.v",
@@ -669,6 +777,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "`Theorem laws_consistent : exists D : Distinction, positive D /\\ ~ negative D` (:155). Аксиома здесь не нужна: свидетель `mkDistinction True False …` даёт то же утверждение без допущений (пробный `laws_consistent_free`, Closed). С 13.11 (Часть I, шаг 2) свидетель предъявлен прямо — `mkDistinction True False …`; Print Assumptions: Closed under the global context (прежде свидетелем было `distinction_of True`, цена — `Distinction.classic`)."
+  },
+  {
+   "line": 1236,
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «универсальная конструкция distinction_of (P)… даёт нужный экземпляр». С шага 2 свидетель — mkDistinction True False …; Closed under the global context.",
+   "theorem": "laws_consistent",
+   "file": "src/foundation/LawsFromDistinction.v",
+   "claim": "`laws_consistent` показывает, что построение возможно, — и показывает без аксиом: экземпляр предъявлен прямо, со сторонами `True` и `False`."
   },
   {
    "line": 1263,
@@ -723,6 +840,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "3 + 3 + 3 + 4 + 5 + 4 = 22; в файле 22 `Theorem` и 22 `Qed.` (`L3_independence` сосчитана среди форм $L3$)."
+  },
+  {
+   "line": 1292,
+   "theorem": null,
+   "file": null,
+   "claim": "Двадцать две теоремы файла `LawsFromDistinction.v`",
+   "page_price": "",
+   "verdict": "wrong-number",
+   "note": "16.12.2026. Место Г2. Двадцать пять: к четырём формам L4 прибавились две теоремы о его собственном содержании, объединяющих теперь пять. Вопрос 370."
   },
   {
    "line": 1296,
@@ -828,105 +954,6 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Сноска 5 (знак на стр. 975). `Lemma level_lt_irrefl : forall l, ~ (l << l)` — TheoryOfSystems_Core_ERR.v:96, через `level_lt_depth` (:85). Closed under the global context."
-  },
-  {
-   "line": 634,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "third_way_without_exhaustive : exists p n, ~ (p /\\ n) /\\ ~ p /\\ ~ n. Closed under the global context.",
-   "theorem": "third_way_without_exhaustive",
-   "file": "src/foundation/DistinctionCoDefinition.v",
-   "claim": "Глава 3 даёт формальный коррелят: без поля `exhaustive` теорема `L3_from_distinction` не была бы доказуемой — пара сторон, обе из которых ложны, удовлетворяет исключительности, и ни одна из сторон не имеет места (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`)."
-  },
-  {
-   "line": 634,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "exhaustive_not_from_exclusive : ~ (forall p n, ~ (p /\\ n) -> p \\/ n). Closed under the global context.",
-   "theorem": "exhaustive_not_from_exclusive",
-   "file": "src/foundation/DistinctionCoDefinition.v",
-   "claim": "Глава 3 даёт формальный коррелят: без поля `exhaustive` теорема `L3_from_distinction` не была бы доказуемой — пара сторон, обе из которых ложны, удовлетворяет исключительности, и ни одна из сторон не имеет места (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`)."
-  },
-  {
-   "line": 884,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "l4_statement_gives_functional_choice : L4_statement -> forall I X R, (forall i, exists x, R i x) -> exists f, forall i, R i (f i). Closed under the global context (L4 — посылкой).",
-   "theorem": "l4_statement_gives_functional_choice",
-   "file": "src/settheory/ChoicePriceMap.v",
-   "claim": "По силе они при этом не разделены: аксиома записана без условия единственности свидетеля и, применённая к каждому члену семейства, даёт выбирающую функцию (`l4_statement_gives_functional_choice`); граница между L4 и выбором проходит по тому, единствен ли свидетель (Глава 10.4)."
-  },
-  {
-   "line": 1164,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "sides_codetermined : forall D, (negative D <-> ~ positive D) /\\ (positive D <-> ~ negative D). Closed under the global context. Ни из одного поля в отдельности не следует: codefinition_needs_exclusive, codefinition_needs_exhaustive.",
-   "theorem": "sides_codetermined",
-   "file": "src/foundation/DistinctionCoDefinition.v",
-   "claim": "Утверждение, которому два правила записи нужны именно вместе, — со-определённость сторон (`sides_codetermined`): оно не следует ни из одного поля в отдельности."
-  },
-  {
-   "line": 1236,
-   "page_price": "без аксиом",
-   "verdict": "ok",
-   "note": "исправлено 13.11 (Часть I, шаг 2, слово автора): было «универсальная конструкция distinction_of (P)… даёт нужный экземпляр». С шага 2 свидетель — mkDistinction True False …; Closed under the global context.",
-   "theorem": "laws_consistent",
-   "file": "src/foundation/LawsFromDistinction.v",
-   "claim": "`laws_consistent` показывает, что построение возможно, — и показывает без аксиом: экземпляр предъявлен прямо, со сторонами `True` и `False`."
-  },
-  {
-   "line": 763,
-   "theorem": "L4_for_sides_is_exclusivity",
-   "file": "src/foundation/LawsFromDistinction.v",
-   "claim": "Для сторон одного различения самообоснование и исключительность — одна формула; файл доказывает это отдельной теоремой `L4_for_sides_is_exclusivity`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). L4_for_sides_is_exclusivity : forall D, (positive D -> ~ negative D) <-> ~ (positive D /\\ negative D). Closed under the global context."
-  },
-  {
-   "line": 767,
-   "theorem": "L4_grounds_are_founded",
-   "file": "src/foundation/LawsFromDistinction.v",
-   "claim": "На иерархии уровней это теорема без посылок:",
-   "page_price": "без посылок",
-   "verdict": "ok",
-   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Блок кода совпадает с исходником; доказательство — exact no_infinite_level_regress (MetaPairStrength.v). Closed under the global context."
-  },
-  {
-   "line": 776,
-   "theorem": "order_does_not_give_anti_regress",
-   "file": "src/foundation/MetaPairStrength.v",
-   "claim": "Один порядок этого не даёт: строгий порядок целых чисел имеет бесконечный спуск (`order_does_not_give_anti_regress`, файл `MetaPairStrength.v`).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). order_does_not_give_anti_regress : exists (V : Type) (R : V -> V -> Prop), strict_order R /\\ has_infinite_descent R; свидетель — целые числа с порядком «меньше». Closed under the global context."
-  },
-  {
-   "line": 1207,
-   "theorem": "five_laws_from_distinction",
-   "file": "src/foundation/LawsFromDistinction.v",
-   "claim": "В этой конъюнкции конъюнкт $L4$ по форме совпадает с конъюнктом $L2$, а конъюнкт $L1$ — рефлексивность равенства.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Соответствует исходнику: четвёртый конъюнкт `positive D -> ~ negative D` равносилен второму (L4_for_sides_is_exclusivity); первый доказан `reflexivity`."
-  },
-  {
-   "line": 1208,
-   "theorem": "laws_by_own_content",
-   "file": "src/foundation/LawsFromDistinction.v",
-   "claim": "Законы, каждый своим содержанием, собраны в теореме `laws_by_own_content`: $L2$ и $L3$ — два поля записи; $L4$ — обоснованность, конечность всякой цепи оснований по уровням; $L5$ — строгий порядок уровней; последний конъюнкт — свидетельство того, что обоснованность есть содержание сверх порядка. Теорема доказана без аксиом.",
-   "page_price": "без аксиом",
-   "verdict": "ok",
-   "note": "добавлено 06.12.2026 (аудит foundation, слово автора 101-а). Четыре конъюнкта: поля exclusive и exhaustive для всякого различения; нет бесконечного спуска уровней; strict_order level_lt; существует строгий порядок с бесконечным спуском. Closed under the global context."
-  },
-  {
-   "line": 1083,
-   "theorem": "kruskal_full",
-   "file": "src/settheory/KruskalTheorem.v",
-   "claim": "во всякой истории конечных деревьев более раннее дерево вложено в более позднее — это теорема Крускала (`kruskal_full`, файл `settheory/KruskalTheorem.v`; цена — `classic`)",
-   "page_price": "classic",
-   "verdict": "ok",
-   "note": "Сверено 06.12.2026 (103-а). settheory/KruskalTheorem.v: Theorem kruskal_full : kruskal_full_statement (is_wqo tree_embed). Print Assumptions: Classical_Prop.classic. Сохранение на каждом шаге (forall k, tree_embed (D k) (D (S k))) остаётся посылкой — foundation/L5_as_Theorem.v, пункт (a) шапки. Фраза страницы написана при этой сверке."
   }
  ]
 }
