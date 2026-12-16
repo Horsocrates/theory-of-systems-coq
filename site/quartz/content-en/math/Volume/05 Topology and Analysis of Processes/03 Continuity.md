@@ -2,7 +2,7 @@
 title: "Chapter 3. Continuity"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/03 Непрерывность.md"
-sourceBlob: c1251d6958f6ce1ee682d415d2a52a3a788e054a
+sourceBlob: 73ba7a6e84a5b61f8d89c13b397aee250ca0046a
 translated: 2026-12-16
 status: draft
 ---
@@ -340,7 +340,7 @@ The *process of values*, `sup_process`, converges. The file proves `sup_process_
 
 The *process of positions*, `argmax_process`, is *not bound* to converge. And `EVT_ERR.v` states this directly in a comment. Imagine a constant function: $f(x) = 1$ everywhere. Then the largest value is attained *at every* node of the grid. Without a fixed rule of choice, the “position of the maximum” is not uniquely defined here at all: under different admissible choices it can jump from node to node at each refinement. The process of values meanwhile converges impeccably: it is simply constant and equal to one.
 
-The index version (§ 3.7) introduces exactly such a rule, the $L5$ order of positions, to make the position deterministic at each step. But determinism is not enough either: even with a uniquely chosen position, the process `argmax_process` need not be Cauchy. If the function has two equally high maxima, the grids of different steps land now on one, now on the other, and the position jumps between them however many steps have passed: for a function with two equal peaks at $1/3$ and $1/2$ this has been proved (`argmax_process_need_not_be_Cauchy`, the file `EVT_ArgmaxNotCauchy.v`). The approach of the position to an irrational point would not hinder the Cauchy property: such a process is Cauchy; it merely has no rational limit, like the root in § 3.4. The process of values is free of the jumping.
+The index version (§ 3.7) introduces exactly such a rule, the $L5$ order of positions, to make the position deterministic at each step. But determinism is not enough either: even with a uniquely chosen position, the process `argmax_process` need not be Cauchy. If the function has two equally high maxima, the grids of different steps land now on one, now on the other, and the position jumps between them however many steps have passed: for a function with two equal peaks at $1/3$ and $1/2$ this has been proved (`argmax_process_need_not_be_Cauchy`, the file `EVT_ArgmaxNotCauchy.v`). The approach of the position to an irrational limit would not hinder the Cauchy property: such a process is Cauchy; it merely has no rational limit, like the root in § 3.4. The process of values is free of the jumping.
 
 The conclusion that the chapter must state directly: over $ℚ$, the extreme value theorem proves the convergence of the *process of values*, not of the process of positions. By $P4$ this is the right reading of “maximum”: the process of the value of the supremum is fundamental; the position is a derivative, more fragile notion that requires additional structure (isolation of the maximum), which in general is absent. In the terms of the analysis of § 3.2.4, we have before us a splitting of the *role*: value and position are two roles of the maximum, and over $ℚ$ only the first is Cauchy-stable.
 

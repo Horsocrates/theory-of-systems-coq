@@ -12,7 +12,7 @@
 (*                                                                          *)
 (*  REUSES: FixedPoint.v theorems (is_contraction, iterate, Banach)         *)
 (*                                                                          *)
-(*  AXIOMS: classic (inherited from FixedPoint via MonotoneConvergence)     *)
+(*  AXIOMS: none                                                            *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)

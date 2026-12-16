@@ -9,7 +9,7 @@
 (*    - Geometric convergence rate with contraction factor                  *)
 (*    - Optimal learning rate eta = 1/2 gives 1-step convergence           *)
 (*                                                                          *)
-(*  AXIOMS: classic (inherited from MonotoneConvergence via SeriesConv)     *)
+(*  AXIOMS: none                                                            *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)

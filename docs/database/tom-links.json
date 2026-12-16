@@ -47546,7 +47546,7 @@
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
   "line": 19,
-  "claim": "Формально в этой главе доказан *не* процесс измельчающихся двумерных разбиений, а конечный *ступенчатый* уровень: списки прямоугольных вкладов с точной рациональной арифметикой.",
+  "claim": "Опорный файл главы доказывает *не* процесс измельчающихся двумерных разбиений, а конечный *ступенчатый* уровень: списки прямоугольных вкладов с точной рациональной арифметикой.",
   "theorem": null,
   "file": "src/analysis/FubiniProcess.v",
   "file_line": null,
@@ -47626,7 +47626,7 @@
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
   "line": 30,
-  "claim": "«Двойной интеграл как процесс по 2D-разбиениям» останется в этой главе *философской рамкой* и программой, а не доказанным объектом; доказан конечный прототип, который этот процесс в будущем должен поднять к пределу.",
+  "claim": "«Двойной интеграл как процесс по 2D-разбиениям» строит отдельный модуль `process/ProcessRiemannComplete.v`: для равномерно непрерывных функций он поднимает конечный прототип к пределу (§ 7.5).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -47634,10 +47634,35 @@
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
+  "page_price": "0 аксиом",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "Предельный шаг для равномерно непрерывной функции доказан: fubini_2d_joint_cauchy и continuous_fubini_process_theorem (process/ProcessRiemannComplete.v), обе Closed under the global context. [16.12.2026, слово автора, вопрос 380: было «останется философской рамкой и программой».]"
+ },
+ {
+  "batch": "audit-part-05",
+  "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
+  "line": 31,
+  "claim": "строит отдельный модуль `process/ProcessRiemannComplete.v`: для",
+  "theorem": null,
+  "file": "src/process/ProcessRiemannComplete.v",
+  "file_line": null,
+  "file_num": 1917,
+  "kind": "файл",
+  "statement": null,
+  "assumptions": "not-checked",
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "Статус честен: теоремы о сходимости двумерных сеточных сумм к двойному интегралу в src нет (поиск; шапка process/ProcessFubiniGeneral.v, строки 19–23, говорит то же)."
+  "note": "упоминание файла; проверено существование",
+  "lines": [
+   31,
+   287,
+   292,
+   400
+  ],
+  "auto": true,
+  "file_sha": "835d2ef57baee52ca0ec3bfbaddecada17ebe682"
  },
  {
   "batch": "audit-part-05",
@@ -47657,9 +47682,9 @@
   "note": "fubini_step (:138) доказана (Qed); вычисления — example_rect_integral (:174), example_fubini_concrete (:181), example_two_rects (:189), example_fubini_two (:198).",
   "lines": [
    161,
-   316,
-   340,
-   380
+   317,
+   341,
+   381
   ],
   "file_sha": "e1f9d28dce6be5bf27f910b513486e8054c80752"
  },
@@ -48028,9 +48053,9 @@
   "note": "Ход доказательства (:140–144) описан верно: induction f; база — simpl. ring; шаг — rewrite fubini_rectangle, rewrite IH, ring.",
   "lines": [
    161,
-   316,
-   340,
-   380
+   317,
+   341,
+   381
   ],
   "file_sha": "e1f9d28dce6be5bf27f910b513486e8054c80752"
  },
@@ -48052,9 +48077,9 @@
   "note": "Совпадает с FubiniProcess.v:138. iterated_xy_list (:95) и iterated_yx_list (:102) — суммы iterated_xy и iterated_yx по списку, обе в порядке списка.",
   "lines": [
    161,
-   316,
-   340,
-   380
+   317,
+   341,
+   381
   ],
   "file_sha": "e1f9d28dce6be5bf27f910b513486e8054c80752"
  },
@@ -48238,9 +48263,9 @@
   "note": "Статус fubini_step назван честно. Между этим прототипом и пределом в формализации есть промежуточная ступень, которой глава не называет: перестановка двойной суммы на произвольной сетке (process/ProcessFubiniGeneral.v) — см. запись стр. 266.",
   "lines": [
    161,
-   316,
-   340,
-   380
+   317,
+   341,
+   381
   ],
   "file_sha": "e1f9d28dce6be5bf27f910b513486e8054c80752"
  },
@@ -48248,7 +48273,7 @@
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
   "line": 224,
-  "claim": "само доказательство перестановки двух предельных процессов требует $L^1$-слоя и доминированной сходимости и в репозитории ещё не собрано в машинную теорему.",
+  "claim": "Для функции, равномерно непрерывной на прямоугольнике, перестановка двух предельных процессов доказана; $L^1$-слой и доминированная сходимость нужны дальше — для разрывных функций (§ 7.5).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -48259,13 +48284,13 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "Статус «не собрано» верен: теоремы о перестановке пределов или о сходимости сеточных сумм к двойному интегралу в src нет. Слово «требует» — сомнительное место: шапка ProcessFubiniGeneral.v (строки 19–23) называет недостающим равномерную непрерывность на компакте, а не L1-слой (см. заметки)."
+  "note": "Предельный шаг для равномерно непрерывной функции доказан: fubini_2d_joint_cauchy и continuous_fubini_process_theorem (process/ProcessRiemannComplete.v), обе Closed under the global context. [16.12.2026, слово автора, вопрос 380: было «в репозитории ещё не собрано в машинную теорему».]"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
   "line": 238,
-  "claim": "*Этот слой здесь не собран.* Единой машинной теоремы «Фубини для непрерывных» в репозитории нет.[^2]",
+  "claim": "Второй — общее измельчение двух сеток; для равномерно непрерывных функций он пройден до конца, и теорема доказана",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -48276,12 +48301,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "Верно: поиск по src (27 файлов со словом Fubini) такой теоремы не находит; MeasureSynthesis.v:236 числит «General Fubini for L1 functions» в недостающем; ProcessFubiniGeneral.v доказывает равенство повторных сеточных сумм, но не сходимость к двойному интегралу."
+  "note": "Предельный шаг для равномерно непрерывной функции доказан: fubini_2d_joint_cauchy и continuous_fubini_process_theorem (process/ProcessRiemannComplete.v), обе Closed under the global context. Путь: общее измельчение сеток, rect_grid_coarse_vs_fine. [16.12.2026, слово автора, вопрос 380: было «единой машинной теоремы нет».]"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 247,
+  "line": 248,
   "claim": "Файл `StepIntegral.v` (17 Qed, 0 аксиом) даёт точный интеграл ступенчатых функций над ℚ",
   "theorem": null,
   "file": "src/analysis/StepIntegral.v",
@@ -48299,7 +48324,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 248,
+  "line": 249,
   "claim": "даёт точный интеграл ступенчатых функций над ℚ — основание подхода Бишопа–Ченга, на котором всё остальное есть $L^1$-пополнение.",
   "theorem": "step_integral",
   "file": "src/analysis/StepIntegral.v",
@@ -48320,7 +48345,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 250,
+  "line": 251,
   "claim": "Это будущий *носитель* аппроксимации; сама теорема о приближении непрерывной функции ступенчатыми в этой главе *не доказана*.",
   "theorem": null,
   "file": null,
@@ -48337,7 +48362,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 255,
+  "line": 256,
   "claim": "даёт основания *ступенчатого* уровня: доминирование, $L^1$-сходимость, сходимость интегралов — и теорему, которая на этом уровне действительно верна: на общем разбиении $L^1$-сходимость влечёт сходимость интегралов (`l1_convergence_integral`",
   "theorem": "l1_convergence_integral",
   "file": "src/analysis/DominatedConvergence.v",
@@ -48351,14 +48376,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 15, слово автора): было «скелет теоремы о доминированной сходимости» — заключение dominated_convergence_step дословно повторяло третью посылку, мажоранта не работала; теорема снята (вариант А, слово автора). Добавлена l1_convergence_integral : (forall n, aligned (seq n) limit) -> l1_converges seq limit -> integral_converges seq (step_fun_integral limit). Closed under the global context.",
   "lines": [
-   259
+   260
   ],
   "file_sha": "002ad8de23b7d8bb057b804ed6dbf2b1688b60b0"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 255,
+  "line": 256,
   "claim": "`DominatedConvergence.v` (26 Qed, 0 аксиом)",
   "theorem": null,
   "file": "src/analysis/DominatedConvergence.v",
@@ -48376,7 +48401,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 259,
+  "line": 260,
   "claim": "для последовательностей Коши — `l1_cauchy_integral_cauchy`)",
   "theorem": "l1_cauchy_integral_cauchy",
   "file": "src/analysis/DominatedConvergence.v",
@@ -48390,14 +48415,14 @@
   "checked": "2026-11-12",
   "note": "Новая теорема шага 15: (forall m n, aligned (seq m) (seq n)) -> l1_cauchy seq -> integral_cauchy seq. Closed under the global context.",
   "lines": [
-   260
+   261
   ],
   "file_sha": "002ad8de23b7d8bb057b804ed6dbf2b1688b60b0"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 260,
+  "line": 261,
   "claim": "Без общего разбиения это неверно, и контрпример проверен (`l1_convergence_alone_is_not_enough`). Мажоранта на общем конечном разбиении ничего не добавляет; её содержание возникает при переходе к $L^1$-пополнению.",
   "theorem": "l1_convergence_alone_is_not_enough",
   "file": "src/analysis/DominatedConvergence.v",
@@ -48411,15 +48436,15 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 15, слово автора): было — довод файла «L1-сходимость уже влечёт сходимость интегралов» в его определениях без общего разбиения неверен (step_fun_diff обрезает списки по более короткому). Контрпример внесён теоремой; заметка в конце файла исправлена.",
   "lines": [
-   261
+   262
   ],
   "file_sha": "002ad8de23b7d8bb057b804ed6dbf2b1688b60b0"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 263,
-  "claim": "Это *ещё не* та доминированная сходимость, что доказывает непрерывную Фубини.",
+  "line": 264,
+  "claim": "Это *ещё не* та доминированная сходимость, что доказывает Фубини для $L^1$-функций.",
   "theorem": null,
   "file": "src/analysis/DominatedConvergence.v",
   "file_line": null,
@@ -48436,7 +48461,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 267,
+  "line": 268,
   "claim": "*Компактность — с ограничением ℚ.* Файл `HeineBorelComplete.v` (28 Qed; собственных аксиом нет",
   "theorem": null,
   "file": "src/analysis/HeineBorelComplete.v",
@@ -48454,7 +48479,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 268,
+  "line": 269,
   "claim": "одна лемма — `mono_bounded_is_cauchy` — опирается на $L3$, см. Главу 5.2)",
   "theorem": "mono_bounded_is_cauchy",
   "file": "src/analysis/HeineBorelComplete.v",
@@ -48468,14 +48493,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 15, слово автора): было «0 аксиом» — mono_bounded_is_cauchy стоит на Classical_Prop.classic; остальные 27 утверждений закрыты. Цена названа.",
   "lines": [
-   269
+   270
   ],
   "file_sha": "af0e9aeb78a49115abf84fc615a1685326117f4c"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 269,
+  "line": 270,
   "claim": "даёт тотальную ограниченность ℚ-интервалов",
   "theorem": "totally_bounded_interval",
   "file": "src/analysis/HeineBorelComplete.v",
@@ -48494,7 +48519,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 270,
+  "line": 271,
   "claim": "и равномерную непрерывность *из липшицевости*",
   "theorem": "lipschitz_uniform_cont",
   "file": "src/analysis/HeineBorelComplete.v",
@@ -48513,7 +48538,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 271,
+  "line": 272,
   "claim": "Но он же прямо отмечает: полный Гейне–Борель и переход «непрерывность $\\Rightarrow$ равномерность» в общем виде над ℚ *не доступны в текущем слое* — используются лишь липшицев частный случай или допущение о числе Лебега.",
   "theorem": null,
   "file": "src/analysis/HeineBorelComplete.v",
@@ -48531,7 +48556,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 271,
+  "line": 272,
   "claim": "плюс теорию $\\varepsilon$-сетей.",
   "theorem": "rational_eps_net",
   "file": "src/analysis/HeineBorelComplete.v",
@@ -48550,7 +48575,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 279,
+  "line": 280,
   "claim": "доказывает перестановку двойной конечной суммы для сетки любого размера $N\\times M$ (`q_sum_swap`)",
   "theorem": "q_sum_swap",
   "file": "src/process/ProcessFubiniGeneral.v",
@@ -48564,14 +48589,14 @@
   "checked": "2026-11-12",
   "note": "q_sum_swap : forall (f : nat -> nat -> Q) (N M : nat), dsum_xy f N M == dsum_yx f N M. Closed under the global context.",
   "lines": [
-   280
+   281
   ],
   "file_sha": "1fc90e6de8995e76be2f1a73c2e75327ce780ce8"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 280,
+  "line": 281,
   "claim": "равенство двух повторных сеточных сумм для любой функции, заданной значениями в узлах (`fubini_iterated_eq`).",
   "theorem": "fubini_iterated_eq",
   "file": "src/process/ProcessFubiniGeneral.v",
@@ -48585,15 +48610,15 @@
   "checked": "2026-11-12",
   "note": "fubini_iterated_eq : forall f wx wy N M, iter_xy f wx wy N M == iter_yx f wx wy N M. Closed under the global context. Сходимости к двойному интегралу файл не доказывает.",
   "lines": [
-   282,
-   383
+   283,
+   384
   ],
   "file_sha": "1fc90e6de8995e76be2f1a73c2e75327ce780ce8"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 282,
+  "line": 283,
   "claim": "(`fubini_iterated_eq`). Равенство выполняется на каждой ступени",
   "theorem": "fubini_iterated_eq",
   "file": "src/process/ProcessFubiniGeneral.v",
@@ -48607,44 +48632,20 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 15, слово автора): было — непрерывный случай назван программой целиком; равенство порядков на любой конечной сетке доказано (ProcessFubiniGeneral.v: q_sum_swap, fubini_iterated_eq), открыта только сходимость к двойному интегралу (горизонт; не доказана и не пробовалась). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   282,
-   383
+   283,
+   384
   ],
   "file_sha": "1fc90e6de8995e76be2f1a73c2e75327ce780ce8"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 286,
-  "claim": "### Закрытие непрерывного случая над ℚ (`ProcessRiemannComplete.v`)",
-  "theorem": null,
-  "file": "src/process/ProcessRiemannComplete.v",
-  "file_line": null,
-  "file_num": null,
-  "kind": "файл",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "упоминание файла; проверено существование",
-  "lines": [
-   286,
-   291,
-   399
-  ],
-  "auto": true,
-  "file_sha": "835d2ef57baee52ca0ec3bfbaddecada17ebe682"
- },
- {
-  "batch": "audit-part-05",
-  "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 291,
+  "line": 292,
   "claim": "интегралу — стоял открытой задачей `F-1`. Модуль `process/ProcessRiemannComplete.v` (0 аксиом) полностью закрывает этот шаг для всякой функции $f:ℚ\\toℚ\\toℚ$, равномерно непрерывной на прямоугольнике $[a,b]\\times[c,d]$ (`ucont_2d_on`), *без* $L^1$-пополнения Лебега и без аксиомы выбора: через общее четырёхкратное измель",
   "theorem": "continuous_fubini_process_theorem",
   "file": "src/process/ProcessRiemannComplete.v",
   "file_line": 1283,
-  "file_num": null,
+  "file_num": 1917,
   "kind": "Theorem",
   "statement": "Theorem continuous_fubini_process_theorem : forall (f : Q -> Q -> Q) (a b c d : Q), a < b -> c < d -> ucont_2d_on f a b c d -> (forall y, c <= y -> y <= d -> is_Cauchy (integral_process (fun x => f x y) a b)) /\\ (forall x, a <= x -> x <= b -> is_Cauchy (integral_process (fun y => f x y) c d)) /\\ is_Cauchy (double_integral_process f a b c d) /\\ is_Cauchy (iterated_yx_process f a b c d) /\\ double_integral_process f a b c d ~~ iterated_yx_process f a b c d.",
   "assumptions": "Closed under the global context",
@@ -48653,20 +48654,21 @@
   "checked": "2026-11-12",
   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessRiemannComplete.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны.",
   "lines": [
-   291,
-   399
+   292,
+   345,
+   400
   ],
   "file_sha": "835d2ef57baee52ca0ec3bfbaddecada17ebe682"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 291,
+  "line": 292,
   "claim": "интегралу — стоял открытой задачей `F-1`. Модуль `process/ProcessRiemannComplete.v` (0 аксиом) полностью закрывает этот шаг для всякой функции $f:ℚ\\toℚ\\toℚ$, равномерно непрерывной на прямоугольнике $[a,b]\\times[c,d]$ (`ucont_2d_on`), *без* $L^1$-пополнения Лебега и без аксиомы выбора: через общее четырёхкратное измель",
   "theorem": "fubini_2d_joint_cauchy",
   "file": "src/process/ProcessRiemannComplete.v",
   "file_line": 1228,
-  "file_num": null,
+  "file_num": 1917,
   "kind": "Theorem",
   "statement": "Theorem fubini_2d_joint_cauchy : forall (f : Q -> Q -> Q) (a b c d : Q), a < b -> c < d -> ucont_2d_on f a b c d -> forall eps : Q, 0 < eps -> exists N0 : nat, forall m m' k k' : nat, (N0 <= m)%nat -> (N0 <= m')%nat -> (N0 <= k)%nat -> (N0 <= k')%nat -> Qabs (iter_xy_rect f a b c d m k - iter_yx_rect f a b c d m' k') < eps.",
   "assumptions": "Closed under the global context",
@@ -48675,15 +48677,16 @@
   "checked": "2026-11-12",
   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessRiemannComplete.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны.",
   "lines": [
-   291,
-   399
+   292,
+   385,
+   400
   ],
   "file_sha": "835d2ef57baee52ca0ec3bfbaddecada17ebe682"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 291,
+  "line": 292,
   "claim": "интегралу — стоял открытой задачей `F-1`. Модуль `process/ProcessRiemannComplete.v` (0 аксиом) полностью закрывает этот шаг для всякой функции $f:ℚ\\toℚ\\toℚ$, равномерно непрерывной на прямоугольнике $[a,b]\\times[c,d]$ (`ucont_2d_on`), *без* $L^1$-пополнения Ле",
   "theorem": "RealPoint",
   "file": "src/RealPointSetoid.v",
@@ -48697,7 +48700,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   291
+   292
   ],
   "auto": true,
   "file_sha": "477c43f90871f415eea5e96aaa588c59e3445a1c"
@@ -48705,12 +48708,12 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 291,
+  "line": 292,
   "claim": "интегралу — стоял открытой задачей `F-1`. Модуль `process/ProcessRiemannComplete.v` (0 аксиом) полностью закрывает этот шаг для всякой функции $f:ℚ\\toℚ\\toℚ$, равномерно непрерывной на прямоугольнике $[a,b]\\times[c,d]$ (`ucont_2d_on`), *без* $L^1$-пополнения Ле",
   "theorem": "rect_grid_coarse_vs_fine",
   "file": "src/process/ProcessRiemannComplete.v",
   "file_line": 1077,
-  "file_num": null,
+  "file_num": 1917,
   "kind": "Lemma",
   "statement": "Lemma rect_grid_coarse_vs_fine : forall f a b c d eps delta (M M' K K' : nat), a < b -> c < d -> ucont_2d_on f a b c d -> 0 < eps -> 0 < delta -> (forall x1 x2 y1 y2, a <= x1 -> x1 <= b -> a <= x2 -> x2 <= b -> c <= y1 -> y1 <= d -> c <= y2 -> y2 <= d -> Qabs (x1 - x2) < delta -> Qabs (y1 - y2) < delta -> Qabs (f x1 y1 - f x2 y2) < eps) -> (0 < M)%nat -> (0 < M')%nat -> (0 < K)%nat -> (0 < K')%nat -> (b - a) / inject_Z (Z.of_nat M) < delta -> (d - c) / inject_Z (Z.of_nat K) < delta -> Qabs (rect_grid_sum f a b c d M K - rect_grid_sum f a b c d (M * M') (K * K')) <= eps * ((b - a) * (d - c)).",
   "assumptions": "Closed under the global context",
@@ -48719,19 +48722,19 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. process/ProcessRiemannComplete.v:1077: Lemma rect_grid_coarse_vs_fine : forall f a b c d eps delta (M M' K K' : nat), a < b -> c < d -> ucont_2d_on f a b c d -> 0 < eps -> 0 < delta -> (forall x1 x2 y1 y2, a <= x1 -> x1 <= b -> a <= x2 -> x2 <= b -> c <= y1 -> y1 <= d -> c <= y2 -> y2 <= d -> Qabs ",
   "lines": [
-   291
+   292
   ],
   "file_sha": "835d2ef57baee52ca0ec3bfbaddecada17ebe682"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 291,
+  "line": 292,
   "claim": "интегралу — стоял открытой задачей `F-1`. Модуль `process/ProcessRiemannComplete.v` (0 аксиом) полностью закрывает этот шаг для всякой функции $f:ℚ\\toℚ\\toℚ$, равномерно непрерывной на прямоугольнике $[a,b]\\times[c,d]$ (`ucont_2d_on`), *без* $L^1$-пополнения Ле",
   "theorem": "ucont_2d_on",
   "file": "src/process/ProcessRiemannComplete.v",
   "file_line": 917,
-  "file_num": null,
+  "file_num": 1917,
   "kind": "Definition",
   "statement": "Definition ucont_2d_on (f : Q -> Q -> Q) (a b c d : Q) : Prop := a <= b /\\ c <= d /\\ forall eps : Q, 0 < eps -> exists delta : Q, 0 < delta /\\ forall x1 x2 y1 y2 : Q, a <= x1 -> x1 <= b -> a <= x2 -> x2 <= b -> c <= y1 -> y1 <= d -> c <= y2 -> y2 <= d -> Qabs (x1 - x2) < delta -> Qabs (y1 - y2) < delta -> Qabs (f x1 y1 - f x2 y2) < eps.",
   "assumptions": "Closed under the global context",
@@ -48740,8 +48743,8 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   291,
-   291
+   292,
+   292
   ],
   "auto": true,
   "file_sha": "835d2ef57baee52ca0ec3bfbaddecada17ebe682"
@@ -48749,7 +48752,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 295,
+  "line": 296,
   "claim": "Ниже — *не* результаты текущего файла, а направления, для которых ступенчатая Фубини есть первый конечный прототип.",
   "theorem": null,
   "file": null,
@@ -48766,7 +48769,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 300,
+  "line": 301,
   "claim": "В коде этого обобщения нет — оно намечено как программа.",
   "theorem": null,
   "file": null,
@@ -48783,7 +48786,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 311,
+  "line": 312,
   "claim": "шапка опорного файла даёт разметку прямо.",
   "theorem": null,
   "file": "src/analysis/FubiniProcess.v",
@@ -48801,7 +48804,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 315,
+  "line": 316,
   "claim": "*Rules* — конституция: порядок интегрирования не влияет на итог (`fubini_step`); на ступенчатом уровне это коммутативность умножения.",
   "theorem": "fubini_step",
   "file": "src/analysis/FubiniProcess.v",
@@ -48816,16 +48819,16 @@
   "note": "Соответствует строке Rules шапки и утверждению fubini_step (:138).",
   "lines": [
    161,
-   316,
-   340,
-   380
+   317,
+   341,
+   381
   ],
   "file_sha": "e1f9d28dce6be5bf27f910b513486e8054c80752"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 317,
+  "line": 318,
   "claim": "*Roles* — значимые позиции: двойной интеграл, повторный интеграл, обмен порядка.",
   "theorem": null,
   "file": "src/analysis/FubiniProcess.v",
@@ -48843,7 +48846,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 318,
+  "line": 319,
   "claim": "*Elements* — носители: прямоугольники и конечные списки прямоугольных вкладов; по $P4$ всякий такой список конечен, интеграл вычисляется точно.",
   "theorem": null,
   "file": "src/analysis/FubiniProcess.v",
@@ -48861,7 +48864,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 325,
+  "line": 326,
   "claim": "на конечном ступенчатом уровне правило перестановки *доказано* (коммутативность); на уровне *предела* оно становится трудной теоремой.",
   "theorem": null,
   "file": null,
@@ -48878,7 +48881,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 338,
+  "line": 339,
   "claim": "Доказан — точно и без аксиом — ступенчатый случай: двойной интеграл конечного списка прямоугольных вкладов не зависит от порядка интегрирования (`fubini_step`).",
   "theorem": "fubini_step",
   "file": "src/analysis/FubiniProcess.v",
@@ -48893,17 +48896,17 @@
   "note": "Print Assumptions fubini_step: Closed under the global context. Строго fubini_step — равенство двух повторных сумм; равенство каждой из них двойному интегралу — iterated_xy_eq_2d (:147) и iterated_yx_eq_2d (:156), тоже без допущений.",
   "lines": [
    161,
-   316,
-   340,
-   380
+   317,
+   341,
+   381
   ],
   "file_sha": "e1f9d28dce6be5bf27f910b513486e8054c80752"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 344,
-  "claim": "И честно очерчено, что непрерывный случай остаётся программой: каркас трёх условий верен, кирпичи названы, но $L^1$-слой не собран.",
+  "line": 343,
+  "claim": "равномерная непрерывность на прямоугольнике даёт синхронизацию сеток, и для таких функций перестановка доказана без аксиом (`continuous_fubini_process_theorem`).",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -48911,15 +48914,15 @@
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
-  "page_price": "",
+  "page_price": "без аксиом",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "«L1-слой не собран» верно: в analysis/L1Space.v есть запись L1Process (:86), но сходимость интегралов L1-процесса не доказана, а l1_equiv_integral (:178) повторяет свою посылку. О неназванном кирпиче — запись стр. 266."
+  "note": "Предельный шаг для равномерно непрерывной функции доказан: fubini_2d_joint_cauchy и continuous_fubini_process_theorem (process/ProcessRiemannComplete.v), обе Closed under the global context. L1-слой для разрывных функций не собран: в analysis/L1Space.v есть запись L1Process (:86), сходимость интегралов L1-процесса не доказана. [16.12.2026, слово автора, вопрос 380.]"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 353,
+  "line": 354,
   "claim": "компактность взята через конструктивные и условно-классические формы — $\\varepsilon$-сети, uniform-вариант Гейне–Бореля и Cauchy-версию Больцано–Вейерштрасса, с явной маркировкой $L3$/$L4$ там, где она нужна (5.2).",
   "theorem": null,
   "file": null,
@@ -48936,7 +48939,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 369,
+  "line": 370,
   "claim": "Ступенчатый интеграл, служивший здесь носителем, есть основание меры в подходе Бишопа–Ченга; $L^1$-пополнение, оставленное фронтиром в § 7.5, и есть предмет Части VI.",
   "theorem": null,
   "file": null,
@@ -48953,8 +48956,8 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 372,
-  "claim": "ToS строит там интегрирование *без внешней сет-теоретической аксиомы выбора*, с явной локальной маркировкой $L3$ и $L4$ там, где они понадобятся. Непрерывная Фубини и после Части VI остаётся программой: её предельный шаг в формализации ещё не собран.",
+  "line": 375,
+  "claim": "Фубини для разрывных $L^1$-функций и после Части VI остаётся программой: её предельный шаг в формализации ещё не собран.",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -48965,12 +48968,12 @@
   "page_price": "L3 и L4 там, где понадобятся",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 12.11 (Часть V, шаг 15, слово автора): было «и тогда непрерывная Фубини … получит своё полное доказательство» — в Части VI теорема упомянута только отсылками назад, доказательства нет."
+  "note": "Верно: для равномерно непрерывных функций теорема доказана (ProcessRiemannComplete.v), для разрывных L1-функций предельного шага в src нет. [16.12.2026, слово автора, вопрос 380.]"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 378,
+  "line": 379,
   "claim": "Теорема Фубини для конечных списков прямоугольных вкладов: двойной интеграл не зависит от порядка интегрирования (`fubini_step`) — точно, без аксиом, как коммутативность умножения.",
   "theorem": "fubini_step",
   "file": "src/analysis/FubiniProcess.v",
@@ -48985,17 +48988,17 @@
   "note": "Closed under the global context; формулировка — как на стр. 318.",
   "lines": [
    161,
-   316,
-   340,
-   380
+   317,
+   341,
+   381
   ],
   "file_sha": "e1f9d28dce6be5bf27f910b513486e8054c80752"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 382,
-  "claim": "Доказаны ступенчатый прототип и равенство повторных сумм на произвольной конечной сетке (`fubini_iterated_eq`); сходимость к двойному интегралу для непрерывной функции — программа на трёх условиях",
+  "line": 383,
+  "claim": "Доказаны ступенчатый прототип, равенство повторных сумм на произвольной конечной сетке (`fubini_iterated_eq`) и предельный шаг для равномерно непрерывной функции (`fubini_2d_joint_cauchy`).",
   "theorem": "fubini_iterated_eq",
   "file": "src/process/ProcessFubiniGeneral.v",
   "file_line": 113,
@@ -49006,64 +49009,22 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 12.11 (Часть V, шаг 15, слово автора): итог приведён к действительному состоянию: fubini_iterated_eq : forall f wx wy N M, iter_xy f wx wy N M == iter_yx f wx wy N M. Closed under the global context.",
+  "note": "fubini_iterated_eq : forall f wx wy N M, iter_xy f wx wy N M == iter_yx f wx wy N M. Предельный шаг для равномерно непрерывной функции доказан: fubini_2d_joint_cauchy и continuous_fubini_process_theorem (process/ProcessRiemannComplete.v), обе Closed under the global context. [16.12.2026, слово автора, вопрос 380.]",
   "lines": [
-   282,
-   383
+   283,
+   384
   ],
   "file_sha": "1fc90e6de8995e76be2f1a73c2e75327ce780ce8"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 386,
-  "claim": "названными кирпичами (`StepIntegral`, `DominatedConvergence`,",
-  "theorem": "DominatedConvergence",
-  "file": "src/analysis/DominatedConvergence.v",
-  "file_line": null,
-  "file_num": 33,
-  "kind": "модуль",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "имя модуля; файл существует",
-  "lines": [
-   386
-  ],
-  "auto": true
- },
- {
-  "batch": "audit-part-05",
-  "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 386,
-  "claim": "названными кирпичами (`StepIntegral`, `DominatedConvergence`,",
+  "line": 387,
+  "claim": "и $L^1$-слой с названными кирпичами (`StepIntegral`,",
   "theorem": "StepIntegral",
   "file": "src/analysis/StepIntegral.v",
   "file_line": null,
   "file_num": 64,
-  "kind": "модуль",
-  "statement": null,
-  "assumptions": "not-checked",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-11-12",
-  "note": "имя модуля; файл существует",
-  "lines": [
-   386
-  ],
-  "auto": true
- },
- {
-  "batch": "audit-part-05",
-  "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 387,
-  "claim": "`HeineBorelComplete`), без собранного предельного слоя. Третье: куда",
-  "theorem": "HeineBorelComplete",
-  "file": "src/analysis/HeineBorelComplete.v",
-  "file_line": null,
-  "file_num": 51,
   "kind": "модуль",
   "statement": null,
   "assumptions": "not-checked",
@@ -49079,8 +49040,50 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 389,
-  "claim": "ступенчатая Фубини есть её конечный прототип, а полное доказательство остаётся горизонтом — за пределами доказанного в этом томе.",
+  "line": 388,
+  "claim": "`DominatedConvergence`, `HeineBorelComplete`). Третье: куда",
+  "theorem": "DominatedConvergence",
+  "file": "src/analysis/DominatedConvergence.v",
+  "file_line": null,
+  "file_num": 33,
+  "kind": "модуль",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "имя модуля; файл существует",
+  "lines": [
+   388
+  ],
+  "auto": true
+ },
+ {
+  "batch": "audit-part-05",
+  "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
+  "line": 388,
+  "claim": "`DominatedConvergence`, `HeineBorelComplete`). Третье: куда",
+  "theorem": "HeineBorelComplete",
+  "file": "src/analysis/HeineBorelComplete.v",
+  "file_line": null,
+  "file_num": 51,
+  "kind": "модуль",
+  "statement": null,
+  "assumptions": "not-checked",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-12",
+  "note": "имя модуля; файл существует",
+  "lines": [
+   388
+  ],
+  "auto": true
+ },
+ {
+  "batch": "audit-part-05",
+  "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
+  "line": 390,
+  "claim": "ступенчатая Фубини есть её конечный прототип, а случай разрывных функций остаётся горизонтом — за пределами доказанного в этом томе.",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -49091,12 +49094,12 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "исправлено 12.11 (Часть V, шаг 15, слово автора): было «полное доказательство ждёт меры Части VI» — Часть VI его не даёт; назван горизонт."
+  "note": "Предельный шаг для равномерно непрерывной функции доказан: fubini_2d_joint_cauchy и continuous_fubini_process_theorem (process/ProcessRiemannComplete.v), обе Closed under the global context. Для разрывных функций доказательства нет — горизонт. [16.12.2026, слово автора, вопрос 380.]"
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 398,
+  "line": 399,
   "claim": "0 `Admitted`, 0 аксиом",
   "theorem": "Admitted",
   "file": null,
@@ -49110,13 +49113,13 @@
   "checked": "2026-11-12",
   "note": "Ключевое слово Rocq, не имя; в FubiniProcess.v вхождений «Admitted.» нет.",
   "lines": [
-   398
+   399
   ]
  },
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 398,
+  "line": 399,
   "claim": "Опорный файл — `FubiniProcess.v` Rocq-репозитория ToS (каталог `src/analysis/`), 30 доказанных утверждений, 0 `Admitted`, 0 аксиом. Имена, приводимые ниже, — из него.",
   "theorem": null,
   "file": "src/analysis/FubiniProcess.v",
@@ -49134,7 +49137,7 @@
  {
   "batch": "audit-part-05",
   "chapter": "05 Топология и анализ процессов/07 Теорема Фубини на процессах.md",
-  "line": 399,
+  "line": 400,
   "claim": "[^2]: Ступенчатый случай доказан в опорном файле главы `FubiniProcess.v`, равенство повторных сумм на произвольной конечной сетке $N\\times M$ — в `ProcessFubiniGeneral.v`, а полный предельный переход для равномерно непрерывных функций $f:ℚ\\toℚ\\toℚ$ на $[a,b]\\times[c,d]$ (включая независимые шаги измельчения по $x$ и $y$) закрыт с 0 аксиом в `process/ProcessRiemannComplete.v`",
   "theorem": null,
   "file": "src/process/ProcessFubiniGeneral.v",
@@ -70641,7 +70644,7 @@
   "theorem": "process_dct_lebesgue",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 374,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_dct_lebesgue : forall (fs : nat -> Q -> Q) (f : Q -> Q) (a b : Q), a < b -> integrals_converge (fun k => PL.lebesgue_process (fun x => Qabs (fs k x - f x)) a b) (const_process 0) -> integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b).",
   "assumptions": "Closed under the global context",
@@ -70662,7 +70665,7 @@
   "theorem": "process_fatou_inf",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 111,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n.",
   "assumptions": "Closed under the global context",
@@ -70862,13 +70865,12 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-14",
   "note": "Формулировка сверена с файлом 16.12.2026. Посылка — неотрицательные ступени и процесс интегралов Коши; названа.",
   "lines": [
    70,
    210
   ],
-  "auto": true,
   "file_sha": "41fc29c6ad9f4cf1bd7a5b14262d67cea67b6780"
  },
  {
@@ -70885,13 +70887,12 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-14",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    70,
    210
   ],
-  "auto": true,
   "file_sha": "41fc29c6ad9f4cf1bd7a5b14262d67cea67b6780"
  },
  {
@@ -70908,12 +70909,11 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-14",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    70
   ],
-  "auto": true,
   "file_sha": "41fc29c6ad9f4cf1bd7a5b14262d67cea67b6780"
  },
  {
@@ -71090,7 +71090,7 @@
   "theorem": "process_dct_lebesgue",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 374,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_dct_lebesgue : forall (fs : nat -> Q -> Q) (f : Q -> Q) (a b : Q), a < b -> integrals_converge (fun k => PL.lebesgue_process (fun x => Qabs (fs k x - f x)) a b) (const_process 0) -> integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b).",
   "assumptions": "Closed under the global context",
@@ -71111,7 +71111,7 @@
   "theorem": "grid_pointwise_from_residual",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 302,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem grid_pointwise_from_residual : forall (fs : nat -> Q -> Q) (f : Q -> Q) (pts : nat -> Q) (w : Q) (N : nat), 0 < w -> (fun n => MCT.riemann_sum (fun x => Qabs (fs n x - f x)) pts w N) ~~ const_process 0 -> forall i, (i < N)%nat -> (fun n => fs n (pts i)) ~~ const_process (f (pts i)).",
   "assumptions": "Closed under the global context",
@@ -71132,7 +71132,7 @@
   "theorem": "grid_residual_from_pointwise",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 258,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem grid_residual_from_pointwise : forall (fs : nat -> Q -> Q) (f : Q -> Q) (pts : nat -> Q) (w : Q) (N : nat), (forall i, (i < N)%nat -> (fun n => fs n (pts i)) ~~ const_process (f (pts i))) -> (fun n => MCT.riemann_sum (fun x => Qabs (fs n x - f x)) pts w N) ~~ const_process 0.",
   "assumptions": "Closed under the global context",
@@ -71153,7 +71153,7 @@
   "theorem": "dct_fails_on_rational_grid",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 582,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Corollary",
   "statement": "Corollary dct_fails_on_rational_grid : ~ integrals_converge (fun k => PL.lebesgue_process (first_ind enum_Q k) 0 1) (PL.lebesgue_process (fun _ : Q => 1) 0 1).",
   "assumptions": "Closed under the global context",
@@ -71174,7 +71174,7 @@
   "theorem": "almost_uniform_residual",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 613,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem almost_uniform_residual : forall (fs : nat -> Q -> Q) (f g : Q -> Q) (a b : Q), a < b -> (forall n x, Qabs (fs n x - f x) <= 2 * g x) -> (forall delta, 0 < delta -> exists (bad : Q -> bool) (S0 : nat), (forall s, (S0 <= s)%nat -> PL.lebesgue_process (fun x => if bad x then 2 * g x else 0) a b s < delta) /\\ (forall eta, 0 < eta -> exists N, forall n, (N <= n)%nat -> forall x, bad x = false -> Qabs (fs n x - f x) <= eta)) -> integrals_converge (fun k => PL.lebesgue_process (fun x => Qabs (fs k x - f x)) a b) (const_process 0).",
   "assumptions": "Closed under the global context",
@@ -71195,7 +71195,7 @@
   "theorem": "dominated_almost_uniform_convergence",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 664,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem dominated_almost_uniform_convergence : forall (fs : nat -> Q -> Q) (f g : Q -> Q) (a b : Q), a < b -> (forall n x, Qabs (fs n x) <= g x) -> (forall x, Qabs (f x) <= g x) -> (forall delta, 0 < delta -> exists (bad : Q -> bool) (S0 : nat), (forall s, (S0 <= s)%nat -> PL.lebesgue_process (fun x => if bad x then 2 * g x else 0) a b s < delta) /\\ (forall eta, 0 < eta -> exists N, forall n, (N <= n)%nat -> forall x, bad x = false -> Qabs (fs n x - f x) <= eta)) -> integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b).",
   "assumptions": "Closed under the global context",
@@ -71261,7 +71261,7 @@
   "theorem": "process_fatou_inf",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 111,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n.",
   "assumptions": "Closed under the global context",
@@ -71282,7 +71282,7 @@
   "theorem": "process_fatou_inf",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 111,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n.",
   "assumptions": "Closed under the global context",
@@ -71303,7 +71303,7 @@
   "theorem": "process_fatou_tail",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 124,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Corollary",
   "statement": "Corollary process_fatou_tail : forall (fs : nat -> Q -> Q) (a b : Q) (m n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs (m + k)%nat x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b (m + k)%nat s) n.",
   "assumptions": "Closed under the global context",
@@ -71324,7 +71324,7 @@
   "theorem": "process_fatou_bounded_g",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 155,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_bounded_g : forall (fs : nat -> Q -> Q) (g : Q -> Q) (a b : Q) (n : nat), a < b -> (forall k x, Qabs (fs k x) <= g x) -> Qabs (PF.q_min_seq (fun k => PF.integral_sequence fs a b k n) n) <= PL.lebesgue_process g a b n.",
   "assumptions": "Closed under the global context",
@@ -71366,7 +71366,7 @@
   "theorem": "process_fatou_inf",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 111,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n.",
   "assumptions": "Closed under the global context",
@@ -71387,7 +71387,7 @@
   "theorem": "process_fatou_inf",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 111,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n.",
   "assumptions": "Closed under the global context",
@@ -71451,7 +71451,7 @@
   "theorem": "process_dct_lebesgue",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 374,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_dct_lebesgue : forall (fs : nat -> Q -> Q) (f : Q -> Q) (a b : Q), a < b -> integrals_converge (fun k => PL.lebesgue_process (fun x => Qabs (fs k x - f x)) a b) (const_process 0) -> integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b).",
   "assumptions": "Closed under the global context",
@@ -71472,7 +71472,7 @@
   "theorem": "process_fatou_inf",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 111,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n.",
   "assumptions": "Closed under the global context",
@@ -71745,7 +71745,7 @@
   "theorem": "lebesgue_engine",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 332,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Lemma",
   "statement": "Lemma lebesgue_engine : forall (f1 f2 : Q -> Q) (a b : Q) (s : nat), a < b -> Qabs (PL.lebesgue_process f1 a b s - PL.lebesgue_process f2 a b s) <= PL.lebesgue_process (fun x => Qabs (f1 x - f2 x)) a b s.",
   "assumptions": "Closed under the global context",
@@ -71766,7 +71766,7 @@
   "theorem": "lebesgue_envelope",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 354,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Lemma",
   "statement": "Lemma lebesgue_envelope : forall (f1 f2 g : Q -> Q) (a b : Q) (s : nat), a < b -> (forall x, Qabs (f1 x - f2 x) <= 2 * g x) -> PL.lebesgue_process (fun x => Qabs (f1 x - f2 x)) a b s <= PL.lebesgue_process (fun x => 2 * g x) a b s.",
   "assumptions": "Closed under the global context",
@@ -71829,7 +71829,7 @@
   "theorem": "process_dct_lebesgue",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 374,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_dct_lebesgue : forall (fs : nat -> Q -> Q) (f : Q -> Q) (a b : Q), a < b -> integrals_converge (fun k => PL.lebesgue_process (fun x => Qabs (fs k x - f x)) a b) (const_process 0) -> integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b).",
   "assumptions": "Closed under the global context",
@@ -71871,7 +71871,7 @@
   "theorem": "dominated_integral_bound_g",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 167,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem dominated_integral_bound_g : forall (f1 f2 g : Q -> Q) (a b : Q) (s : nat), a < b -> (forall x, Qabs (f1 x) <= g x) -> (forall x, Qabs (f2 x) <= g x) -> Qabs (PL.lebesgue_process f1 a b s - PL.lebesgue_process f2 a b s) <= PL.lebesgue_process (fun x => 2 * g x) a b s.",
   "assumptions": "Closed under the global context",
@@ -71892,7 +71892,7 @@
   "theorem": "grid_fatou",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 98,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem grid_fatou : forall (fs : nat -> Q -> Q) (pts : nat -> Q) (w : Q) (N n : nat), 0 <= w -> MCT.riemann_sum (fun x => PF.q_min_seq (fun k => fs k x) n) pts w N <= PF.q_min_seq (fun k => MCT.riemann_sum (fs k) pts w N) n.",
   "assumptions": "Closed under the global context",
@@ -71913,7 +71913,7 @@
   "theorem": null,
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2071,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -71952,7 +71952,7 @@
   "theorem": "process_fatou_bounded_g",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 155,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_bounded_g : forall (fs : nat -> Q -> Q) (g : Q -> Q) (a b : Q) (n : nat), a < b -> (forall k x, Qabs (fs k x) <= g x) -> Qabs (PF.q_min_seq (fun k => PF.integral_sequence fs a b k n) n) <= PL.lebesgue_process g a b n.",
   "assumptions": "Closed under the global context",
@@ -71973,7 +71973,7 @@
   "theorem": "process_fatou_inf",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 111,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n.",
   "assumptions": "Closed under the global context",
@@ -72015,7 +72015,7 @@
   "theorem": "process_fatou_tail",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 124,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Corollary",
   "statement": "Corollary process_fatou_tail : forall (fs : nat -> Q -> Q) (a b : Q) (m n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs (m + k)%nat x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b (m + k)%nat s) n.",
   "assumptions": "Closed under the global context",
@@ -72036,7 +72036,7 @@
   "theorem": "grid_dct_pointwise",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 278,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem grid_dct_pointwise : forall (fs : nat -> Q -> Q) (f : Q -> Q) (pts : nat -> Q) (w : Q) (N : nat), 0 <= w -> (forall i, (i < N)%nat -> (fun n => fs n (pts i)) ~~ const_process (f (pts i))) -> (fun n => MCT.riemann_sum (fs n) pts w N) ~~ const_process (MCT.riemann_sum f pts w N).",
   "assumptions": "Closed under the global context",
@@ -72057,7 +72057,7 @@
   "theorem": "grid_pointwise_from_residual",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 302,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem grid_pointwise_from_residual : forall (fs : nat -> Q -> Q) (f : Q -> Q) (pts : nat -> Q) (w : Q) (N : nat), 0 < w -> (fun n => MCT.riemann_sum (fun x => Qabs (fs n x - f x)) pts w N) ~~ const_process 0 -> forall i, (i < N)%nat -> (fun n => fs n (pts i)) ~~ const_process (f (pts i)).",
   "assumptions": "Closed under the global context",
@@ -72078,7 +72078,7 @@
   "theorem": "grid_residual_from_pointwise",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 258,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem grid_residual_from_pointwise : forall (fs : nat -> Q -> Q) (f : Q -> Q) (pts : nat -> Q) (w : Q) (N : nat), (forall i, (i < N)%nat -> (fun n => fs n (pts i)) ~~ const_process (f (pts i))) -> (fun n => MCT.riemann_sum (fun x => Qabs (fs n x - f x)) pts w N) ~~ const_process 0.",
   "assumptions": "Closed under the global context",
@@ -72095,11 +72095,11 @@
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/04 Теоремы сходимости монотонная и мажорированная.md",
   "line": 217,
-  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
+  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
   "theorem": "dct_fails_on_rational_grid",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 582,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Corollary",
   "statement": "Corollary dct_fails_on_rational_grid : ~ integrals_converge (fun k => PL.lebesgue_process (first_ind enum_Q k) 0 1) (PL.lebesgue_process (fun _ : Q => 1) 0 1).",
   "assumptions": "Closed under the global context",
@@ -72116,11 +72116,11 @@
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/04 Теоремы сходимости монотонная и мажорированная.md",
   "line": 217,
-  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
+  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
   "theorem": "pointwise_dominated_not_enough",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 561,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem pointwise_dominated_not_enough : exists (fs : nat -> Q -> Q) (f g : Q -> Q), (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1.",
   "assumptions": "Closed under the global context",
@@ -72137,11 +72137,11 @@
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/04 Теоремы сходимости монотонная и мажорированная.md",
   "line": 217,
-  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
+  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
   "theorem": "pointwise_dominated_not_enough",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 561,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem pointwise_dominated_not_enough : exists (fs : nat -> Q -> Q) (f g : Q -> Q), (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1.",
   "assumptions": "Closed under the global context",
@@ -72158,11 +72158,11 @@
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/04 Теоремы сходимости монотонная и мажорированная.md",
   "line": 217,
-  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
+  "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс",
   "theorem": "pointwise_dominated_not_enough",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 561,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem pointwise_dominated_not_enough : exists (fs : nat -> Q -> Q) (f g : Q -> Q), (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1.",
   "assumptions": "Closed under the global context",
@@ -72183,7 +72183,7 @@
   "theorem": "almost_uniform_residual",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 613,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem almost_uniform_residual : forall (fs : nat -> Q -> Q) (f g : Q -> Q) (a b : Q), a < b -> (forall n x, Qabs (fs n x - f x) <= 2 * g x) -> (forall delta, 0 < delta -> exists (bad : Q -> bool) (S0 : nat), (forall s, (S0 <= s)%nat -> PL.lebesgue_process (fun x => if bad x then 2 * g x else 0) a b s < delta) /\\ (forall eta, 0 < eta -> exists N, forall n, (N <= n)%nat -> forall x, bad x = false -> Qabs (fs n x - f x) <= eta)) -> integrals_converge (fun k => PL.lebesgue_process (fun x => Qabs (fs k x - f x)) a b) (const_process 0).",
   "assumptions": "Closed under the global context",
@@ -72204,7 +72204,7 @@
   "theorem": "dominated_almost_uniform_convergence",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 664,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem dominated_almost_uniform_convergence : forall (fs : nat -> Q -> Q) (f g : Q -> Q) (a b : Q), a < b -> (forall n x, Qabs (fs n x) <= g x) -> (forall x, Qabs (f x) <= g x) -> (forall delta, 0 < delta -> exists (bad : Q -> bool) (S0 : nat), (forall s, (S0 <= s)%nat -> PL.lebesgue_process (fun x => if bad x then 2 * g x else 0) a b s < delta) /\\ (forall eta, 0 < eta -> exists N, forall n, (N <= n)%nat -> forall x, bad x = false -> Qabs (fs n x - f x) <= eta)) -> integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b).",
   "assumptions": "Closed under the global context",
@@ -72242,7 +72242,7 @@
   "theorem": "uniform_convergence_integral",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 687,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Theorem",
   "statement": "Theorem uniform_convergence_integral : forall (fs : nat -> Q -> Q) (f : Q -> Q) (e : nat -> Q) (a b : Q), a < b -> (forall n, 0 <= e n) -> (forall n x, Qabs (fs n x - f x) <= e n) -> e ~~ const_process 0 -> forall eps, 0 < eps -> exists N0, forall n, (N0 <= n)%nat -> forall s, Qabs (PL.lebesgue_process (fs n) a b s - PL.lebesgue_process f a b s) < eps.",
   "assumptions": "Closed under the global context",
@@ -72263,7 +72263,7 @@
   "theorem": "uniform_is_almost_uniform",
   "file": "src/process/ProcessConvergenceTheorems.v",
   "file_line": 715,
-  "file_num": null,
+  "file_num": 2071,
   "kind": "Corollary",
   "statement": "Corollary uniform_is_almost_uniform : forall (fs : nat -> Q -> Q) (f g : Q -> Q) (e : nat -> Q) (a b : Q), a < b -> (forall n x, Qabs (fs n x - f x) <= e n) -> e ~~ const_process 0 -> forall delta, 0 < delta -> exists (bad : Q -> bool) (S0 : nat), (forall s, (S0 <= s)%nat -> PL.lebesgue_process (fun x => if bad x then 2 * g x else 0) a b s < delta) /\\ (forall eta, 0 < eta -> exists N, forall n, (N <= n)%nat -> forall x, bad x = false -> Qabs (fs n x - f x) <= eta).",
   "assumptions": "Closed under the global context",
@@ -80999,7 +80999,7 @@
   "batch": "audit-part-07",
   "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
   "line": 225,
-  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (3 — определение самой диадической свёртки `dcon",
+  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; ряд",
   "theorem": "compress_pipeline",
   "file": "src/stdlib/compression/CompressionPipeline.v",
   "file_line": 58,
@@ -81146,7 +81146,7 @@
   "batch": "audit-part-07",
   "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
   "line": 225,
-  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (3 — определение самой диадической свёртки `dcon",
+  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; ряд",
   "theorem": null,
   "file": "src/process/ProcessFourierSynthesis.v",
   "file_line": null,
@@ -81168,7 +81168,7 @@
   "batch": "audit-part-07",
   "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
   "line": 225,
-  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (3 — определение самой диадической свёртки `dcon",
+  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; ряд",
   "theorem": null,
   "file": "src/process/ProcessWalshConvolution.v",
   "file_line": null,
@@ -81190,7 +81190,7 @@
   "batch": "audit-part-07",
   "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
   "line": 225,
-  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (3 — определение самой диадической свёртки `dcon",
+  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; ряд",
   "theorem": null,
   "file": "src/stdlib/compression/SpectralCompression.v",
   "file_line": null,
@@ -81212,7 +81212,7 @@
   "batch": "audit-part-07",
   "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
   "line": 225,
-  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (3 — определение самой диадической свёртки `dcon",
+  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; ряд",
   "theorem": null,
   "file": "src/stdlib/compression/VerifiedQuantization.v",
   "file_line": null,
@@ -81234,7 +81234,7 @@
   "batch": "audit-part-07",
   "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
   "line": 225,
-  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (3 — определение самой диадической свёртки `dcon",
+  "claim": "[^1]: Опорные файлы (каталог `src/process/`): `ProcessFourierCompression.v` (6 утверждений), `ProcessFourierSynthesis.v` (3), `ProcessWalshCompaction.v` (2), `ProcessFastWalsh.v` (2), `ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; ряд",
   "theorem": null,
   "file": "src/stdlib/compression/CompressionPipeline.v",
   "file_line": null,
@@ -81272,6 +81272,27 @@
    225
   ],
   "file_sha": "b05127f9652b89d60347b81ceffce6632a4fdbfe"
+ },
+ {
+  "batch": "audit-part-07",
+  "chapter": "07 Гармонический анализ/05 Сжатие, быстрое преобразование, свёртка.md",
+  "line": 225,
+  "claim": "`ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; рядом определение самой диадической свёртки `dconv`)",
+  "theorem": "walsh_convolution_4",
+  "file": "src/process/ProcessWalshConvolution.v",
+  "file_line": 47,
+  "file_num": 1015,
+  "kind": "Example",
+  "statement": "Example walsh_convolution_4 : let f := fun n => inject_Z (Z.of_nat (n + 1)) in let g := fun n => inject_Z (Z.of_nat (n + 5)) in (op_apply (had 2%nat) (dconv f g 4%nat) 4%nat 0%nat == op_apply (had 2%nat) f 4%nat 0%nat * op_apply (had 2%nat) g 4%nat 0%nat) /\\ (op_apply (had 2%nat) (dconv f g 4%nat) 4%nat 1%nat == op_apply (had 2%nat) f 4%nat 1%nat * op_apply (had 2%nat) g 4%nat 1%nat) /\\ (op_apply (had 2%nat) (dconv f g 4%nat) 4%nat 2%nat == op_apply (had 2%nat) f 4%nat 2%nat * op_apply (had 2%nat) g 4%nat 2%nat) /\\ (op_apply (had 2%nat) (dconv f g 4%nat) 4%nat 3%nat == op_apply (had 2%nat) f 4%nat 3%nat * op_apply (had 2%nat) g 4%nat 3%nat).",
+  "assumptions": "Closed under the global context",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-11-15",
+  "note": "В файле один Qed — walsh_convolution_4 (N=4); dconv — определение. Closed under the global context. [16.12.2026, слово автора, вопрос 383: было «3 — определение dconv и база N=2,4».]",
+  "lines": [
+   225
+  ],
+  "file_sha": "f8df9b84d0952b6c69fee1163a30619c40174ada"
  },
  {
   "batch": "audit-part-07",
@@ -86743,7 +86764,7 @@
   "theorem": "transport_nonneg_iff_cfl",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 212,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_nonneg_iff_cfl : forall nu N, (2 <= N)%nat -> ((forall u : grid_fn, (forall k, 0 <= u k) -> forall j, (j < N)%nat -> 0 <= transport_step nu N u j) <-> (0 <= nu /\\ nu <= 1)).",
   "assumptions": "Closed under the global context",
@@ -86786,7 +86807,7 @@
   "theorem": "transport_step_zero",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 101,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Lemma",
   "statement": "Lemma transport_step_zero : forall N (u : grid_fn) j, transport_step 0 N u j == u j.",
   "assumptions": "Closed under the global context",
@@ -86807,7 +86828,7 @@
   "theorem": "transport_step_energy",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 409,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_step_energy : forall nu N (u : grid_fn), (0 < N)%nat -> sum_Q_ns (fun j => transport_step nu N u j * transport_step nu N u j) N == sum_Q_ns (fun j => u j * u j) N - nu * (1 - nu) * sum_Q_ns (fun j => (u j - u (ppred N j)) * (u j - u (ppred N j))) N.",
   "assumptions": "Closed under the global context",
@@ -86828,7 +86849,7 @@
   "theorem": "transport_iter_mass",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 108,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_mass : forall nu N (u : grid_fn) n, (0 < N)%nat -> sum_Q_ns (transport_iter nu N u n) N == sum_Q_ns u N.",
   "assumptions": "Closed under the global context",
@@ -86892,7 +86913,7 @@
   "theorem": "transport_iter_nonneg",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 121,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_nonneg : forall nu N, 0 <= nu -> nu <= 1 -> forall n (u : grid_fn), (forall k, 0 <= u k) -> forall j, 0 <= transport_iter nu N u n j.",
   "assumptions": "Closed under the global context",
@@ -87123,7 +87144,7 @@
   "theorem": null,
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2095,
   "kind": null,
   "statement": null,
   "assumptions": "все 45 объявлений ProcessTransportProcess.v: Closed under the global context",
@@ -87162,7 +87183,7 @@
   "theorem": "transport_nonneg_iff_cfl",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 212,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_nonneg_iff_cfl : forall nu N, (2 <= N)%nat -> ((forall u : grid_fn, (forall k, 0 <= u k) -> forall j, (j < N)%nat -> 0 <= transport_step nu N u j) <-> (0 <= nu /\\ nu <= 1)).",
   "assumptions": "Closed under the global context",
@@ -87204,7 +87225,7 @@
   "theorem": "transport_unstable_outside_cfl",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 309,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_unstable_outside_cfl : forall nu N, (0 < N)%nat -> Nat.even N = true -> nu < 0 \\/ 1 < nu -> forall B : Q, exists n, B < Qabs (transport_iter nu N transport_alt n 0%nat).",
   "assumptions": "Closed under the global context",
@@ -87225,7 +87246,7 @@
   "theorem": "transport_full_cycle",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 486,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_full_cycle : forall N (u : grid_fn) k, (0 < N)%nat -> gperiodic N u -> transport_iter 1 N u N k == u k.",
   "assumptions": "Closed under the global context",
@@ -87246,7 +87267,7 @@
   "theorem": "transport_full_step_energy",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 451,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Corollary",
   "statement": "Corollary transport_full_step_energy : forall N (u : grid_fn), (0 < N)%nat -> sum_Q_ns (fun j => transport_step 1 N u j * transport_step 1 N u j) N == sum_Q_ns (fun j => u j * u j) N.",
   "assumptions": "Closed under the global context",
@@ -87265,7 +87286,7 @@
   "theorem": "transport_iter_shift",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 476,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_shift : forall N (u : grid_fn) n k, transport_iter 1 N u n (n + k)%nat == u k.",
   "assumptions": "Closed under the global context",
@@ -87308,7 +87329,7 @@
   "theorem": "transport_step_energy",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 409,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_step_energy : forall nu N (u : grid_fn), (0 < N)%nat -> sum_Q_ns (fun j => transport_step nu N u j * transport_step nu N u j) N == sum_Q_ns (fun j => u j * u j) N - nu * (1 - nu) * sum_Q_ns (fun j => (u j - u (ppred N j)) * (u j - u (ppred N j))) N.",
   "assumptions": "Closed under the global context",
@@ -87329,7 +87350,7 @@
   "theorem": "transport_step_zero",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 101,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Lemma",
   "statement": "Lemma transport_step_zero : forall N (u : grid_fn) j, transport_step 0 N u j == u j.",
   "assumptions": "Closed under the global context",
@@ -87371,7 +87392,7 @@
   "theorem": "transport_iter_mass",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 108,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_mass : forall nu N (u : grid_fn) n, (0 < N)%nat -> sum_Q_ns (transport_iter nu N u n) N == sum_Q_ns u N.",
   "assumptions": "Closed under the global context",
@@ -87414,7 +87435,7 @@
   "theorem": "transport_iter_nonneg",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 121,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_nonneg : forall nu N, 0 <= nu -> nu <= 1 -> forall n (u : grid_fn), (forall k, 0 <= u k) -> forall j, 0 <= transport_iter nu N u n j.",
   "assumptions": "Closed under the global context",
@@ -87435,7 +87456,7 @@
   "theorem": "transport_iter_nonneg_grid",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 161,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_nonneg_grid : forall nu N, 0 <= nu -> nu <= 1 -> forall n (u : grid_fn), (forall k, (k < N)%nat -> 0 <= u k) -> forall j, (j < N)%nat -> 0 <= transport_iter nu N u n j.",
   "assumptions": "Closed under the global context",
@@ -87478,7 +87499,7 @@
   "theorem": "transport_iter_box_grid",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 151,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_box_grid : forall nu N lo hi, 0 <= nu -> nu <= 1 -> forall n (u : grid_fn), in_box_grid N u lo hi -> in_box_grid N (transport_iter nu N u n) lo hi.",
   "assumptions": "Closed under the global context",
@@ -87499,7 +87520,7 @@
   "theorem": "transport_iter_mono",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 339,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_mono : forall nu N, 0 <= nu -> nu <= 1 -> forall n (u v : grid_fn), (forall k, u k <= v k) -> forall j, transport_iter nu N u n j <= transport_iter nu N v n j.",
   "assumptions": "Closed under the global context",
@@ -87520,7 +87541,7 @@
   "theorem": "transport_iter_stable",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 375,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_iter_stable : forall nu N eps, 0 <= nu -> nu <= 1 -> forall (u v : grid_fn), (forall k, Qabs (u k - v k) <= eps) -> forall n j, Qabs (transport_iter nu N u n j - transport_iter nu N v n j) <= eps.",
   "assumptions": "Closed under the global context",
@@ -87563,7 +87584,7 @@
   "theorem": "transport_step_l1",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 385,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Lemma",
   "statement": "Lemma transport_step_l1 : forall nu N (u : grid_fn), 0 <= nu -> nu <= 1 -> (0 < N)%nat -> sum_Q_ns (fun j => Qabs (transport_step nu N u j)) N <= sum_Q_ns (fun j => Qabs (u j)) N.",
   "assumptions": "Closed under the global context",
@@ -87584,7 +87605,7 @@
   "theorem": "p_prof_half_step",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 77,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Lemma",
   "statement": "Lemma p_prof_half_step : transport_step (1#2) 4%nat p_prof 0%nat == 5#2 /\\ transport_step (1#2) 4%nat p_prof 1%nat == 4 /\\ transport_step (1#2) 4%nat p_prof 2%nat == 3#2 /\\ transport_step (1#2) 4%nat p_prof 3%nat == 0.",
   "assumptions": "Closed under the global context",
@@ -87627,7 +87648,7 @@
   "theorem": "p_prof_full_cycle",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 93,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Lemma",
   "statement": "Lemma p_prof_full_cycle : transport_iter 1 4%nat p_prof 4%nat 0%nat == 5 /\\ transport_iter 1 4%nat p_prof 4%nat 1%nat == 3 /\\ transport_iter 1 4%nat p_prof 4%nat 2%nat == 0 /\\ transport_iter 1 4%nat p_prof 4%nat 3%nat == 0.",
   "assumptions": "Closed under the global context",
@@ -87648,7 +87669,7 @@
   "theorem": "p_prof_full_step",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 85,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Lemma",
   "statement": "Lemma p_prof_full_step : transport_step 1 4%nat p_prof 0%nat == 0 /\\ transport_step 1 4%nat p_prof 1%nat == 5 /\\ transport_step 1 4%nat p_prof 2%nat == 3 /\\ transport_step 1 4%nat p_prof 3%nat == 0.",
   "assumptions": "Closed under the global context",
@@ -87705,11 +87726,11 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/04 Перенос и нелинейность.md",
   "line": 215,
-  "claim": "сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в",
+  "claim": "сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в",
   "theorem": "burgers_mass",
   "file": "src/process/ProcessBurgersStep.v",
   "file_line": 61,
-  "file_num": null,
+  "file_num": 2070,
   "kind": "Theorem",
   "statement": "Theorem burgers_mass : forall lam N (u : grid_fn), (0 < N)%nat -> sum_Q_ns (burgers_step lam N u) N == sum_Q_ns u N.",
   "assumptions": "Closed under the global context",
@@ -87726,11 +87747,11 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/04 Перенос и нелинейность.md",
   "line": 215,
-  "claim": "на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы",
+  "claim": "на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы",
   "theorem": "burgers_steepens_concrete",
   "file": "src/process/ProcessBurgersStep.v",
   "file_line": 113,
-  "file_num": null,
+  "file_num": 2070,
   "kind": "Lemma",
   "statement": "Lemma burgers_steepens_concrete : bdiff 8 ramp8 2%nat == - (1#4) /\\ bdiff 8 (burgers_step 1 8 ramp8) 2%nat == - (5#16) /\\ sum_Q_ns (burgers_step 1 8 ramp8) 8 == sum_Q_ns ramp8 8.",
   "assumptions": "Closed under the global context",
@@ -87747,11 +87768,11 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/04 Перенос и нелинейность.md",
   "line": 215,
-  "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в",
+  "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в",
   "theorem": "burgers_step",
   "file": "src/process/ProcessBurgersStep.v",
   "file_line": 50,
-  "file_num": null,
+  "file_num": 2070,
   "kind": "Definition",
   "statement": "Definition burgers_step (lam : Q) (N : nat) (u : grid_fn) : grid_fn := fun j => u j - lam * (1#2) * (u j * u j - u (ppred N j) * u (ppred N j)).",
   "assumptions": "Closed under the global context",
@@ -87769,11 +87790,11 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/04 Перенос и нелинейность.md",
   "line": 215,
-  "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в",
+  "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в",
   "theorem": "burgers_step",
   "file": "src/process/ProcessBurgersStep.v",
   "file_line": 50,
-  "file_num": null,
+  "file_num": 2070,
   "kind": "Definition",
   "statement": "Definition burgers_step (lam : Q) (N : nat) (u : grid_fn) : grid_fn := fun j => u j - lam * (1#2) * (u j * u j - u (ppred N j) * u (ppred N j)).",
   "assumptions": "Closed under the global context",
@@ -87791,11 +87812,11 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/04 Перенос и нелинейность.md",
   "line": 215,
-  "claim": "сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0",
+  "claim": "сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0",
   "theorem": "burgers_step_box",
   "file": "src/process/ProcessBurgersStep.v",
   "file_line": 80,
-  "file_num": null,
+  "file_num": 2070,
   "kind": "Theorem",
   "statement": "Theorem burgers_step_box : forall lam N (u : grid_fn) lo hi, 0 <= lam -> 0 <= lo -> lam * hi <= 1 -> in_box u lo hi -> in_box (burgers_step lam N u) lo hi.",
   "assumptions": "Closed under the global context",
@@ -87812,11 +87833,11 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/04 Перенос и нелинейность.md",
   "line": 215,
-  "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в",
+  "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в",
   "theorem": "burgers_step_local_courant",
   "file": "src/process/ProcessBurgersStep.v",
   "file_line": 55,
-  "file_num": null,
+  "file_num": 2070,
   "kind": "Lemma",
   "statement": "Lemma burgers_step_local_courant : forall lam N (u : grid_fn) j, burgers_step lam N u j == transport_step (lam * (1#2) * (u j + u (ppred N j))) N u j.",
   "assumptions": "Closed under the global context",
@@ -88089,7 +88110,7 @@
   "theorem": null,
   "file": "src/process/ProcessBurgersStep.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2070,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -88171,11 +88192,11 @@
   "batch": "audit-part-09",
   "chapter": "09 Уравнения в частных производных/04 Перенос и нелинейность.md",
   "line": 215,
-  "claim": "5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы Римана–Годунова для знакопеременных профилей:",
+  "claim": "5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы Римана–Годунова для знакопеременных профилей:",
   "theorem": "transport_no_steepening",
   "file": "src/process/ProcessTransportProcess.v",
   "file_line": 505,
-  "file_num": null,
+  "file_num": 2095,
   "kind": "Theorem",
   "statement": "Theorem transport_no_steepening : forall nu N (u : grid_fn) lo hi, 0 <= nu -> nu <= 1 -> in_box (bdiff N u) lo hi -> in_box (bdiff N (transport_step nu N u)) lo hi.",
   "assumptions": "Closed under the global context",
@@ -105160,7 +105181,7 @@
   "theorem": "commutator_canonical_rational",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 256,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem commutator_canonical_rational : forall psi n, gann al1 (gcre be1 psi) n - gcre be1 (gann al1 psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -105181,7 +105202,7 @@
   "theorem": "commuting_isometric_evolution_conserves_both",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 367,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Corollary",
   "statement": "Corollary commuting_isometric_evolution_conserves_both : forall (U H : nat -> nat -> Q) (N : nat), Isometry U N -> (forall (w : nat -> Q) (i : nat), (i < N)%nat -> op_apply H (op_apply U w N) N i == op_apply U (op_apply H w N) N i) -> forall (v : nat -> Q) (n : nat), seq_inner (evolve U N v n) (evolve U N v n) N == seq_inner v v N /\\ energy H (evolve U N v n) N == energy H v N.",
   "assumptions": "Closed under the global context",
@@ -105202,7 +105223,7 @@
   "theorem": "isometry_commuting_preserves_energy",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 352,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem isometry_commuting_preserves_energy : forall (U H : nat -> nat -> Q) (N : nat), Isometry U N -> (forall (w : nat -> Q) (i : nat), (i < N)%nat -> op_apply H (op_apply U w N) N i == op_apply U (op_apply H w N) N i) -> EnergyPreserving U H N.",
   "assumptions": "Closed under the global context",
@@ -105262,7 +105283,7 @@
   "theorem": "isometry_commuting_preserves_energy",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 352,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem isometry_commuting_preserves_energy : forall (U H : nat -> nat -> Q) (N : nat), Isometry U N -> (forall (w : nat -> Q) (i : nat), (i < N)%nat -> op_apply H (op_apply U w N) N i == op_apply U (op_apply H w N) N i) -> EnergyPreserving U H N.",
   "assumptions": "Closed under the global context",
@@ -105405,7 +105426,7 @@
   "theorem": "diag_eigen_is_entry",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 93,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_eigen_is_entry : forall (lam v : nat -> Q) (mu : Q) (n : nat), (forall m, diag_op lam v m == mu * v m) -> ~ v n == 0 -> mu == lam n.",
   "assumptions": "Closed under the global context",
@@ -105426,7 +105447,7 @@
   "theorem": "diag_eigenspace_finite",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 121,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_eigenspace_finite : forall (lam v : nat -> Q) (mu : Q), (lam ~~ const_process 0) -> ~ mu == 0 -> (forall m, diag_op lam v m == mu * v m) -> exists N, forall n, (N <= n)%nat -> v n == 0.",
   "assumptions": "Closed under the global context",
@@ -105468,7 +105489,7 @@
   "theorem": "diag_finite_rank_approx",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 139,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_finite_rank_approx : forall lam : nat -> Q, (lam ~~ const_process 0) -> forall eps, 0 < eps -> exists N, forall (f : nat -> Q) (M : nat), seq_inner (diag_op (lam_tail lam N) f) (diag_op (lam_tail lam N) f) M <= (eps * eps) * seq_inner f f M.",
   "assumptions": "Closed under the global context",
@@ -105489,7 +105510,7 @@
   "theorem": "diag_nonzero_value_finitely_often",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 104,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_nonzero_value_finitely_often : forall (lam : nat -> Q) (mu : Q), (lam ~~ const_process 0) -> ~ mu == 0 -> exists N, forall n, (N <= n)%nat -> ~ lam n == mu.",
   "assumptions": "Closed under the global context",
@@ -105510,7 +105531,7 @@
   "theorem": "diag_eigen_is_entry",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 93,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_eigen_is_entry : forall (lam v : nat -> Q) (mu : Q) (n : nat), (forall m, diag_op lam v m == mu * v m) -> ~ v n == 0 -> mu == lam n.",
   "assumptions": "Closed under the global context",
@@ -105531,7 +105552,7 @@
   "theorem": "symmetric_without_rational_eigenvector",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 401,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example symmetric_without_rational_eigenvector : let T := fun i j : nat => match i, j with | O, O => 1 | O, S O => 1 | S O, O => 1 | S O, S O => - (1) | _, _ => 0 end in op_symmetric T 2 /\\ forall (v : nat -> Q) (lam : Q), is_eigenpair T v lam 2 -> v 0%nat == 0 /\\ v 1%nat == 0.",
   "assumptions": "Closed under the global context",
@@ -105633,7 +105654,7 @@
   "theorem": "ladder_weights_unbounded",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 303,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem ladder_weights_unbounded : forall al be : nat -> Q, (forall n, al n * be n == inject_Z (Z.of_nat n)) -> forall K : Q, exists n, K < al n * al n \\/ K < be n * be n.",
   "assumptions": "Closed under the global context",
@@ -105717,7 +105738,7 @@
   "theorem": "no_finite_ccr_complex",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 213,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem no_finite_ccr_complex : forall (A1 A2 B1 B2 : nat -> nat -> Q) (c1 c2 : Q) (N : nat), (1 <= N)%nat -> (forall i j, (i < N)%nat -> (j < N)%nat -> mat_sub (comm A1 B1 N) (comm A2 B2 N) i j == mat_scal c1 mat_id i j) -> (forall i j, (i < N)%nat -> (j < N)%nat -> mat_add (comm A1 B2 N) (comm A2 B1 N) i j == mat_scal c2 mat_id i j) -> c1 == 0 /\\ c2 == 0.",
   "assumptions": "Closed under the global context",
@@ -105778,7 +105799,7 @@
   "theorem": "commutator_canonical_rational",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 256,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem commutator_canonical_rational : forall psi n, gann al1 (gcre be1 psi) n - gcre be1 (gann al1 psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -105799,7 +105820,7 @@
   "theorem": "gham_from_ladder",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 124,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem gham_from_ladder : forall psi n, gcre (gann psi) n + (1 # 2) * psi n == ProcessHarmonicLadder.ham psi n.",
   "assumptions": "Closed under the global context",
@@ -105820,7 +105841,7 @@
   "theorem": "number_operator_rational",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 260,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem number_operator_rational : forall psi n, gcre be1 (gann al1 psi) n == ProcessHarmonicLadder.num psi n.",
   "assumptions": "Closed under the global context",
@@ -105902,7 +105923,7 @@
   "theorem": "truncated_commutator_below_top",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 216,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem truncated_commutator_below_top : forall K psi n, (S n < K)%nat -> tann K (tcre K psi) n - tcre K (tann K psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -105923,7 +105944,7 @@
   "theorem": "truncated_commutator_below_top",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 216,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem truncated_commutator_below_top : forall K psi n, (S n < K)%nat -> tann K (tcre K psi) n - tcre K (tann K psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -105944,7 +105965,7 @@
   "theorem": "truncated_commutator_top",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 233,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem truncated_commutator_top : forall k psi, tann (S k) (tcre (S k) psi) k - tcre (S k) (tann (S k) psi) k == - inject_Z (Z.of_nat k) * psi k.",
   "assumptions": "Closed under the global context",
@@ -105965,7 +105986,7 @@
   "theorem": "ladder_premise_unsatisfiable",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 69,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Lemma",
   "statement": "Lemma ladder_premise_unsatisfiable : forall s : nat -> Q, (forall n, s n * s n == inject_Z (Z.of_nat n)) -> False.",
   "assumptions": "Closed under the global context",
@@ -105986,7 +106007,7 @@
   "theorem": "al1_be1",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 253,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Lemma",
   "statement": "Lemma al1_be1 : forall n, al1 n * be1 n == inject_Z (Z.of_nat n).",
   "assumptions": "Closed under the global context",
@@ -106005,7 +106026,7 @@
   "theorem": "gann_ket_S",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 143,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Lemma",
   "statement": "Lemma gann_ket_S : forall n m, gann (ProcessHarmonicLadder.ket (S n)) m == al (S n) * ProcessHarmonicLadder.ket n m.",
   "assumptions": "Closed under the global context",
@@ -106024,7 +106045,7 @@
   "theorem": "gcommutator_canonical",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 114,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem gcommutator_canonical : forall psi n, gann (gcre psi) n - gcre (gann psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -106045,7 +106066,7 @@
   "theorem": "ladder_adjoint_factorial",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 282,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem ladder_adjoint_factorial : forall psi phi K, q_sum (fun n => fq n * gann al1 psi n * phi n) K == q_sum (fun n => fq n * psi n * gcre be1 phi n) (S K).",
   "assumptions": "Closed under the global context",
@@ -106066,7 +106087,7 @@
   "theorem": "gcommutator_canonical",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 114,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem gcommutator_canonical : forall psi n, gann (gcre psi) n - gcre (gann psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -106087,7 +106108,7 @@
   "theorem": "commutator_canonical_rational",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 256,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem commutator_canonical_rational : forall psi n, gann al1 (gcre be1 psi) n - gcre be1 (gann al1 psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -106108,7 +106129,7 @@
   "theorem": "ham_rational_eigen",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 264,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem ham_rational_eigen : forall n m, gcre be1 (gann al1 (ProcessHarmonicLadder.ket n)) m + (1 # 2) * ProcessHarmonicLadder.ket n m == ProcessHarmonicLadder.energy n * ProcessHarmonicLadder.ket n m.",
   "assumptions": "Closed under the global context",
@@ -106208,7 +106229,7 @@
   "theorem": "isometry_commuting_preserves_energy",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 352,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem isometry_commuting_preserves_energy : forall (U H : nat -> nat -> Q) (N : nat), Isometry U N -> (forall (w : nat -> Q) (i : nat), (i < N)%nat -> op_apply H (op_apply U w N) N i == op_apply U (op_apply H w N) N i) -> EnergyPreserving U H N.",
   "assumptions": "Closed under the global context",
@@ -106229,7 +106250,7 @@
   "theorem": "isometry_not_energy_preserving",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 273,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example isometry_not_energy_preserving : Isometry (rotation (3 # 5) (4 # 5)) 2 /\\ ~ EnergyPreserving (rotation (3 # 5) (4 # 5)) (Hdiag 1 0) 2.",
   "assumptions": "Closed under the global context",
@@ -106268,7 +106289,7 @@
   "theorem": "isometry_commuting_preserves_energy",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 352,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem isometry_commuting_preserves_energy : forall (U H : nat -> nat -> Q) (N : nat), Isometry U N -> (forall (w : nat -> Q) (i : nat), (i < N)%nat -> op_apply H (op_apply U w N) N i == op_apply U (op_apply H w N) N i) -> EnergyPreserving U H N.",
   "assumptions": "Closed under the global context",
@@ -106289,7 +106310,7 @@
   "theorem": "commutator_canonical_rational",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 256,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem commutator_canonical_rational : forall psi n, gann al1 (gcre be1 psi) n - gcre be1 (gann al1 psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -106415,7 +106436,7 @@
   "theorem": null,
   "file": "src/process/ProcessLadderRational.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -106449,6 +106470,7 @@
   "note": "упоминание файла; проверено существование",
   "lines": [
    294,
+   300,
    300
   ],
   "auto": true,
@@ -106638,7 +106660,7 @@
   "theorem": "diag_eigen_is_entry",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 93,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_eigen_is_entry : forall (lam v : nat -> Q) (mu : Q) (n : nat), (forall m, diag_op lam v m == mu * v m) -> ~ v n == 0 -> mu == lam n.",
   "assumptions": "Closed under the global context",
@@ -106659,7 +106681,7 @@
   "theorem": "diag_eigenspace_finite",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 121,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_eigenspace_finite : forall (lam v : nat -> Q) (mu : Q), (lam ~~ const_process 0) -> ~ mu == 0 -> (forall m, diag_op lam v m == mu * v m) -> exists N, forall n, (N <= n)%nat -> v n == 0.",
   "assumptions": "Closed under the global context",
@@ -106701,7 +106723,7 @@
   "theorem": "diag_finite_rank_approx",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 139,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_finite_rank_approx : forall lam : nat -> Q, (lam ~~ const_process 0) -> forall eps, 0 < eps -> exists N, forall (f : nat -> Q) (M : nat), seq_inner (diag_op (lam_tail lam N) f) (diag_op (lam_tail lam N) f) M <= (eps * eps) * seq_inner f f M.",
   "assumptions": "Closed under the global context",
@@ -106722,7 +106744,7 @@
   "theorem": "diag_nonzero_value_finitely_often",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 104,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem diag_nonzero_value_finitely_often : forall (lam : nat -> Q) (mu : Q), (lam ~~ const_process 0) -> ~ mu == 0 -> exists N, forall n, (N <= n)%nat -> ~ lam n == mu.",
   "assumptions": "Closed under the global context",
@@ -106764,7 +106786,7 @@
   "theorem": "to_zero_unfold",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 81,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Lemma",
   "statement": "Lemma to_zero_unfold : forall lam : nat -> Q, (lam ~~ const_process 0) <-> (forall eps, 0 < eps -> exists N, forall n, (N <= n)%nat -> Qabs (lam n) < eps).",
   "assumptions": "Closed under the global context",
@@ -106800,11 +106822,11 @@
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/06 Операторы на L^2 самосопряжённость, спектр и мост в квантовую динамику.md",
   "line": 300,
-  "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
+  "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete` в `ProcessCanonicalCommutator.v`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
   "theorem": "commutator_concrete_entries",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 163,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example commutator_concrete_entries : let A := fun i j => if andb ((i =? 0)%nat) ((j =? 1)%nat) then 1 else 0 in let B := fun i j => if andb ((i =? 1)%nat) ((j =? 0)%nat) then 1 else 0 in let C := mat_sub (mat_mul A B 2%nat) (mat_mul B A 2%nat) in C 0%nat 0%nat == 1 /\\ C 0%nat 1%nat == 0 /\\ C 1%nat 0%nat == 0 /\\ C 1%nat 1%nat == - (1).",
   "assumptions": "Closed under the global context",
@@ -106821,11 +106843,11 @@
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/06 Операторы на L^2 самосопряжённость, спектр и мост в квантовую динамику.md",
   "line": 300,
-  "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
+  "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete` в `ProcessCanonicalCommutator.v`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
   "theorem": "commutator_concrete_not_scalar",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 171,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example commutator_concrete_not_scalar : let A := fun i j => if andb ((i =? 0)%nat) ((j =? 1)%nat) then 1 else 0 in let B := fun i j => if andb ((i =? 1)%nat) ((j =? 0)%nat) then 1 else 0 in let C := mat_sub (mat_mul A B 2%nat) (mat_mul B A 2%nat) in forall c : Q, ~ (C 0%nat 0%nat == mat_scal c mat_id 0%nat 0%nat /\\ C 1%nat 1%nat == mat_scal c mat_id 1%nat 1%nat).",
   "assumptions": "Closed under the global context",
@@ -106846,7 +106868,7 @@
   "theorem": "no_finite_ccr_complex",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 213,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem no_finite_ccr_complex : forall (A1 A2 B1 B2 : nat -> nat -> Q) (c1 c2 : Q) (N : nat), (1 <= N)%nat -> (forall i j, (i < N)%nat -> (j < N)%nat -> mat_sub (comm A1 B1 N) (comm A2 B2 N) i j == mat_scal c1 mat_id i j) -> (forall i j, (i < N)%nat -> (j < N)%nat -> mat_add (comm A1 B2 N) (comm A2 B1 N) i j == mat_scal c2 mat_id i j) -> c1 == 0 /\\ c2 == 0.",
   "assumptions": "Closed under the global context",
@@ -106867,7 +106889,7 @@
   "theorem": null,
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2088,
   "kind": null,
   "statement": null,
   "assumptions": "not-checked",
@@ -106881,7 +106903,7 @@
   "batch": "audit-part-06",
   "chapter": "06 Меры и интегрирование/06 Операторы на L^2 самосопряжённость, спектр и мост в квантовую динамику.md",
   "line": 300,
-  "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
+  "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete` в `ProcessCanonicalCommutator.v`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
   "theorem": "trace_commutator_concrete",
   "file": "src/process/ProcessCanonicalCommutator.v",
   "file_line": 150,
@@ -106946,7 +106968,7 @@
   "theorem": "position_commutator_entry",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 241,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem position_commutator_entry : forall (x : nat -> Q) (B : nat -> nat -> Q) (N i j : nat), (i < N)%nat -> (j < N)%nat -> mat_sub (mat_mul (qhat x) B N) (mat_mul B (qhat x) N) i j == (x i - x j) * B i j.",
   "assumptions": "Closed under the global context",
@@ -106967,7 +106989,7 @@
   "theorem": "position_commutator_zero_diagonal",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 259,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Corollary",
   "statement": "Corollary position_commutator_zero_diagonal : forall (x : nat -> Q) (B : nat -> nat -> Q) (N i : nat), (i < N)%nat -> mat_sub (mat_mul (qhat x) B N) (mat_mul B (qhat x) N) i i == 0.",
   "assumptions": "Closed under the global context",
@@ -107009,7 +107031,7 @@
   "theorem": "commutator_canonical_rational",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 256,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem commutator_canonical_rational : forall psi n, gann al1 (gcre be1 psi) n - gcre be1 (gann al1 psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -107093,7 +107115,7 @@
   "theorem": "gcommutator_canonical",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 114,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem gcommutator_canonical : forall psi n, gann (gcre psi) n - gcre (gann psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -107114,7 +107136,7 @@
   "theorem": "gham_from_ladder",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 124,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem gham_from_ladder : forall psi n, gcre (gann psi) n + (1 # 2) * psi n == ProcessHarmonicLadder.ham psi n.",
   "assumptions": "Closed under the global context",
@@ -107156,7 +107178,7 @@
   "theorem": "ham_rational_eigen",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 264,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem ham_rational_eigen : forall n m, gcre be1 (gann al1 (ProcessHarmonicLadder.ket n)) m + (1 # 2) * ProcessHarmonicLadder.ket n m == ProcessHarmonicLadder.energy n * ProcessHarmonicLadder.ket n m.",
   "assumptions": "Closed under the global context",
@@ -107177,7 +107199,7 @@
   "theorem": "ladder_adjoint_factorial",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 282,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem ladder_adjoint_factorial : forall psi phi K, q_sum (fun n => fq n * gann al1 psi n * phi n) K == q_sum (fun n => fq n * psi n * gcre be1 phi n) (S K).",
   "assumptions": "Closed under the global context",
@@ -107198,7 +107220,7 @@
   "theorem": "ladder_premise_unsatisfiable",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 69,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Lemma",
   "statement": "Lemma ladder_premise_unsatisfiable : forall s : nat -> Q, (forall n, s n * s n == inject_Z (Z.of_nat n)) -> False.",
   "assumptions": "Closed under the global context",
@@ -107219,7 +107241,7 @@
   "theorem": "number_operator_rational",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 260,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem number_operator_rational : forall psi n, gcre be1 (gann al1 psi) n == ProcessHarmonicLadder.num psi n.",
   "assumptions": "Closed under the global context",
@@ -107240,7 +107262,7 @@
   "theorem": "truncated_commutator_below_top",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 216,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem truncated_commutator_below_top : forall K psi n, (S n < K)%nat -> tann K (tcre K psi) n - tcre K (tann K psi) n == psi n.",
   "assumptions": "Closed under the global context",
@@ -107261,7 +107283,7 @@
   "theorem": "truncated_commutator_top",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 233,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem truncated_commutator_top : forall k psi, tann (S k) (tcre (S k) psi) k - tcre (S k) (tann (S k) psi) k == - inject_Z (Z.of_nat k) * psi k.",
   "assumptions": "Closed under the global context",
@@ -107341,7 +107363,7 @@
   "theorem": "commuting_isometric_evolution_conserves_both",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 367,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Corollary",
   "statement": "Corollary commuting_isometric_evolution_conserves_both : forall (U H : nat -> nat -> Q) (N : nat), Isometry U N -> (forall (w : nat -> Q) (i : nat), (i < N)%nat -> op_apply H (op_apply U w N) N i == op_apply U (op_apply H w N) N i) -> forall (v : nat -> Q) (n : nat), seq_inner (evolve U N v n) (evolve U N v n) N == seq_inner v v N /\\ energy H (evolve U N v n) N == energy H v N.",
   "assumptions": "Closed under the global context",
@@ -107362,7 +107384,7 @@
   "theorem": "isometry_commuting_preserves_energy",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 352,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem isometry_commuting_preserves_energy : forall (U H : nat -> nat -> Q) (N : nat), Isometry U N -> (forall (w : nat -> Q) (i : nat), (i < N)%nat -> op_apply H (op_apply U w N) N i == op_apply U (op_apply H w N) N i) -> EnergyPreserving U H N.",
   "assumptions": "Closed under the global context",
@@ -107383,7 +107405,7 @@
   "theorem": "isometry_not_energy_preserving",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 273,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example isometry_not_energy_preserving : Isometry (rotation (3 # 5) (4 # 5)) 2 /\\ ~ EnergyPreserving (rotation (3 # 5) (4 # 5)) (Hdiag 1 0) 2.",
   "assumptions": "Closed under the global context",
@@ -107404,7 +107426,7 @@
   "theorem": "isometry_polarization",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 334,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem isometry_polarization : forall (U : nat -> nat -> Q) (N : nat), Isometry U N -> forall a b : nat -> Q, seq_inner (op_apply U a N) (op_apply U b N) N == seq_inner a b N.",
   "assumptions": "Closed under the global context",
@@ -107425,7 +107447,7 @@
   "theorem": "cayley_evolution_conserves_both",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 384,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example cayley_evolution_conserves_both : forall (t e : Q) (v : nat -> Q) (n : nat), let U := rotation (cn_c t) (cn_s t) in seq_inner (evolve U 2 v n) (evolve U 2 v n) 2 == seq_inner v v 2 /\\ energy (Hdiag e e) (evolve U 2 v n) 2 == energy (Hdiag e e) v 2.",
   "assumptions": "Closed under the global context",
@@ -107446,7 +107468,7 @@
   "theorem": "cayley_evolution_conserves_both",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 384,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example cayley_evolution_conserves_both : forall (t e : Q) (v : nat -> Q) (n : nat), let U := rotation (cn_c t) (cn_s t) in seq_inner (evolve U 2 v n) (evolve U 2 v n) 2 == seq_inner v v 2 /\\ energy (Hdiag e e) (evolve U 2 v n) 2 == energy (Hdiag e e) v 2.",
   "assumptions": "Closed under the global context",
@@ -107467,7 +107489,7 @@
   "theorem": "cayley_half_is_345",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 309,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example cayley_half_is_345 : cn_c (1 # 2) == 3 # 5 /\\ cn_s (1 # 2) == 4 # 5.",
   "assumptions": "Closed under the global context",
@@ -107530,7 +107552,7 @@
   "theorem": "cayley_step_equation",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 299,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem cayley_step_equation : forall (t : Q) (v : nat -> Q), let w := op_apply (rotation (cn_c t) (cn_s t)) v 2 in w 0%nat - v 0%nat == - t * (w 1%nat + v 1%nat) /\\ w 1%nat - v 1%nat == t * (w 0%nat + v 0%nat).",
   "assumptions": "Closed under the global context",
@@ -107551,7 +107573,7 @@
   "theorem": "cayley_step_isometry",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 291,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem cayley_step_isometry : forall t : Q, Isometry (rotation (cn_c t) (cn_s t)) 2.",
   "assumptions": "Closed under the global context",
@@ -107572,7 +107594,7 @@
   "theorem": "cayley_step_isometry",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 291,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Theorem",
   "statement": "Theorem cayley_step_isometry : forall t : Q, Isometry (rotation (cn_c t) (cn_s t)) 2.",
   "assumptions": "Closed under the global context",
@@ -107677,7 +107699,7 @@
   "theorem": "ladder_weights_unbounded",
   "file": "src/process/ProcessLadderRational.v",
   "file_line": 303,
-  "file_num": null,
+  "file_num": 2084,
   "kind": "Theorem",
   "statement": "Theorem ladder_weights_unbounded : forall al be : nat -> Q, (forall n, al n * be n == inject_Z (Z.of_nat n)) -> forall K : Q, exists n, K < al n * al n \\/ K < be n * be n.",
   "assumptions": "Closed under the global context",
@@ -107715,7 +107737,7 @@
   "theorem": "symmetric_without_rational_eigenvector",
   "file": "src/process/ProcessOperatorSpectrumEvolution.v",
   "file_line": 401,
-  "file_num": null,
+  "file_num": 2088,
   "kind": "Example",
   "statement": "Example symmetric_without_rational_eigenvector : let T := fun i j : nat => match i, j with | O, O => 1 | O, S O => 1 | S O, O => 1 | S O, S O => - (1) | _, _ => 0 end in op_symmetric T 2 /\\ forall (v : nat -> Q) (lam : Q), is_eigenpair T v lam 2 -> v 0%nat == 0 /\\ v 1%nat == 0.",
   "assumptions": "Closed under the global context",
@@ -123925,7 +123947,7 @@
   "theorem": "bounded_seq_const_pair",
   "file": "src/analysis/DiscreteBolzanoWeierstrass.v",
   "file_line": 153,
-  "file_num": null,
+  "file_num": 2132,
   "kind": "Theorem",
   "statement": "Theorem bounded_seq_const_pair : forall (a : nat -> nat) (M : nat), (forall n, n <= S M -> a n <= M) -> exists i j, i < j /\\ j <= S M /\\ a i = a j.",
   "assumptions": "Closed under the global context",
@@ -123946,7 +123968,7 @@
   "theorem": "discrete_BW_pair",
   "file": "src/analysis/DiscreteBolzanoWeierstrass.v",
   "file_line": 246,
-  "file_num": null,
+  "file_num": 2132,
   "kind": "Corollary",
   "statement": "Corollary discrete_BW_pair : forall (a : nat -> nat) (M : nat), (forall n, a n <= M) -> exists v i j, i < j /\\ j <= S M /\\ a i = v /\\ a j = v.",
   "assumptions": "Closed under the global context",
@@ -123967,7 +123989,7 @@
   "theorem": null,
   "file": "src/analysis/DiscreteBolzanoWeierstrass.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2132,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -125641,7 +125663,7 @@
   "theorem": null,
   "file": "src/EVT_ArgmaxNotCauchy.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2127,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -127521,7 +127543,7 @@
   "theorem": "argmax_process_need_not_be_Cauchy",
   "file": "src/EVT_ArgmaxNotCauchy.v",
   "file_line": 273,
-  "file_num": null,
+  "file_num": 2127,
   "kind": "Theorem",
   "statement": "Theorem argmax_process_need_not_be_Cauchy : exists f : Q -> Q, uniformly_continuous_on f 0 1 /\\ ~ is_Cauchy (argmax_process f 0 1).",
   "assumptions": "Closed under the global context",
@@ -128000,7 +128022,7 @@
   "theorem": "argmax_process_need_not_be_Cauchy",
   "file": "src/EVT_ArgmaxNotCauchy.v",
   "file_line": 273,
-  "file_num": null,
+  "file_num": 2127,
   "kind": "Theorem",
   "statement": "Theorem argmax_process_need_not_be_Cauchy : exists f : Q -> Q, uniformly_continuous_on f 0 1 /\\ ~ is_Cauchy (argmax_process f 0 1).",
   "assumptions": "Closed under the global context",
@@ -128588,7 +128610,7 @@
   "theorem": "argmax_process_need_not_be_Cauchy",
   "file": "src/EVT_ArgmaxNotCauchy.v",
   "file_line": 273,
-  "file_num": null,
+  "file_num": 2127,
   "kind": "Theorem",
   "statement": "Theorem argmax_process_need_not_be_Cauchy : exists f : Q -> Q, uniformly_continuous_on f 0 1 /\\ ~ is_Cauchy (argmax_process f 0 1).",
   "assumptions": "Closed under the global context",
@@ -142397,15 +142419,15 @@
    255,
    268,
    276,
-   372,
-   378,
-   413,
-   503,
-   1222,
-   1231,
-   1263,
-   1279,
-   1322
+   370,
+   376,
+   411,
+   501,
+   1220,
+   1229,
+   1261,
+   1277,
+   1320
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142433,15 +142455,15 @@
    255,
    268,
    276,
-   372,
-   378,
-   413,
-   503,
-   1222,
-   1231,
-   1263,
-   1279,
-   1322
+   370,
+   376,
+   411,
+   501,
+   1220,
+   1229,
+   1261,
+   1277,
+   1320
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142464,7 +142486,7 @@
   "lines": [
    155,
    259,
-   373
+   371
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142511,15 +142533,15 @@
    255,
    268,
    276,
-   372,
-   378,
-   413,
-   503,
-   1222,
-   1231,
-   1263,
-   1279,
-   1322
+   370,
+   376,
+   411,
+   501,
+   1220,
+   1229,
+   1261,
+   1277,
+   1320
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142543,7 +142565,7 @@
    192,
    198,
    207,
-   1350
+   1348
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142565,7 +142587,7 @@
   "note": "length all_instances = 12 (:131)",
   "lines": [
    200,
-   1350
+   1348
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142587,7 +142609,7 @@
   "note": "NoDup all_instances (:144)",
   "lines": [
    201,
-   1350
+   1348
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142615,15 +142637,15 @@
    255,
    268,
    276,
-   372,
-   378,
-   413,
-   503,
-   1222,
-   1231,
-   1263,
-   1279,
-   1322
+   370,
+   376,
+   411,
+   501,
+   1220,
+   1229,
+   1261,
+   1277,
+   1320
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142651,15 +142673,15 @@
    255,
    268,
    276,
-   372,
-   378,
-   413,
-   503,
-   1222,
-   1231,
-   1263,
-   1279,
-   1322
+   370,
+   376,
+   411,
+   501,
+   1220,
+   1229,
+   1261,
+   1277,
+   1320
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
@@ -142680,8 +142702,8 @@
   "checked": "2026-11-12",
   "note": "соответствует теореме completed_inf_contradicts_P4 (P4CompletedInfinity.v:64)",
   "lines": [
-   789,
-   1234
+   787,
+   1232
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
@@ -142742,14 +142764,12 @@
   "note": "ToS_Axioms.v:31 — Require Export Coq.Logic.Classical_Prop; в выводе Print Assumptions аксиома значится как Classical_Prop.classic",
   "lines": [
    298,
-   309,
-   312,
+   358,
+   359,
    360,
-   361,
-   362,
-   365,
-   1091,
-   1349
+   363,
+   1089,
+   1347
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -142771,12 +142791,12 @@
   "note": "Axiom L4_witness : forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x : A | P x} (:105)",
   "lines": [
    301,
-   317,
-   328,
-   332,
+   315,
+   326,
+   330,
+   337,
    339,
-   341,
-   360
+   358
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -142784,7 +142804,7 @@
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
   "line": 307,
-  "claim": "Технически в отдельных файлах репозитория могут встречаться локальные объявления и параметры — скажем, локальное переобъявление `classic` в одном из файлов оснований или неинтерпретированный параметр в файле о $\\Pi^1_1$-выделении",
+  "claim": "Технически в отдельных файлах репозитория встречаются переменные раздела — скажем, произвольная таблица кодов в файле о $\\Pi^1_1$-выделении (о ней § 1.5).",
   "theorem": "classic",
   "file": null,
   "file_line": null,
@@ -142795,23 +142815,21 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "сомнительное: перечень неполон — classic переобъявлена в трёх файлах (foundation/Distinction.v:36, EVT_idx.v:338, settheory/BorelDeterminacy.v:21), а в допущениях девяти лемм стоит ещё аксиома стандартной библиотеки functional_extensionality_dep (ProcessWholeness.v:274, 283; DependentSystems.v:106; Conversion.v:127; stdlib/GameTheory.v:84, 91, 103; foundation/Ordinal.v:81, 92) С 13.11.2026 объявление одно — `Classical_Prop.classic` стандартной библиотеки (местное объявление в Distinction.v снято; файл подключает библиотечное).",
+  "note": "С 13.11.2026 classic объявлена один раз (библиотечная Classical_Prop.classic), а eval_program — переменная раздела Section Codes; местных переобъявлений и Parameter в src нет. [16.12.2026, слово автора, вопрос 381: фраза приведена к коду.]",
   "lines": [
    298,
-   309,
-   312,
+   358,
+   359,
    360,
-   361,
-   362,
-   365,
-   1091,
-   1349
+   363,
+   1089,
+   1347
   ]
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 330,
+  "line": 328,
   "claim": "По своей форме — полиморфный переход от `exists` к `sig`, от доказательства существования к паре «свидетель плюс доказательство» — `L4_witness` есть принцип неопределённой дескрипции",
   "theorem": "L4_witness",
   "file": "src/ToS_Axioms.v",
@@ -142826,19 +142844,19 @@
   "note": "форма (exists x, P x) -> {x : A | P x} соответствует описанию",
   "lines": [
    301,
-   317,
-   328,
-   332,
+   315,
+   326,
+   330,
+   337,
    339,
-   341,
-   360
+   358
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 331,
+  "line": 329,
   "claim": "`exists` к `sig`, от доказательства существования к",
   "theorem": "exists",
   "file": null,
@@ -142852,14 +142870,14 @@
   "checked": "2026-11-12",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   331
+   329
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 331,
+  "line": 329,
   "claim": "`exists` к `sig`, от доказательства существования к",
   "theorem": "sig",
   "file": null,
@@ -142873,14 +142891,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   331
+   329
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 341,
+  "line": 339,
   "claim": "«неизмеримо слабое всякого выбора» не следует (формально совпадение высказывания `L4_witness` с конструктивным неопределённым описанием и поточечное построение правила выбора зафиксированы в `settheory/ChoicePriceMap.v`: `l4_statement_gives_functional_choice`,",
   "theorem": "l3_l4_statements_give_epsilon",
   "file": "src/settheory/ChoicePriceMap.v",
@@ -142891,18 +142909,17 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-12",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
-   341
+   339
   ],
-  "auto": true,
   "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 341,
+  "line": 339,
   "claim": "«неизмеримо слабое всякого выбора» не следует (формально совпадение высказывания `L4_witness` с конструктивным неопределённым описанием и поточечное построение правила выбора зафиксированы в `settheory/ChoicePriceMap.v`: `l4_statement_gives_functional_choice`,",
   "theorem": "l4_statement_gives_functional_choice",
   "file": "src/settheory/ChoicePriceMap.v",
@@ -142913,18 +142930,17 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-12",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
-   341
+   339
   ],
-  "auto": true,
   "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 341,
+  "line": 339,
   "claim": "«неизмеримо слабое всякого выбора» не следует (формально совпадение высказывания `L4_witness` с конструктивным неопределённым описанием и поточечное построение правила выбора зафиксированы в `settheory/ChoicePriceMap.v`: `l4_statement_gives_functional_choice`,",
   "theorem": null,
   "file": "src/settheory/ChoicePriceMap.v",
@@ -142938,7 +142954,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   341
+   339
   ],
   "auto": true,
   "file_sha": "82e32d1348cee4becc1b41f6b6e1682572aa2587"
@@ -142946,7 +142962,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 349,
+  "line": 347,
   "claim": "Сам файл указывает, что опирается на результаты команды `Print Assumptions`, запускаемой отдельно",
   "theorem": null,
   "file": "src/process/ProcessAxiomAudit.v",
@@ -142964,7 +142980,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 352,
+  "line": 350,
   "claim": "Его определение `key_results_hold` собирает шесть ключевых результатов в один объект доказательства, и команда `Print Assumptions`, стоящая в файле сразу за ним, отвечает: «Closed under the global context» — ни один из шести не опирается ни на одно допущение.",
   "theorem": "key_results_hold",
   "file": "src/process/ProcessAxiomAudit.v",
@@ -142978,14 +142994,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 3, слово автора): было «Его теорема axiom_minimal — формализованная документация вывода…»; теоремы-вывески axiom_minimal, l4_witness_localized, classic_is_L3 и определение uses_classic из файла удалены (утверждали «L3 влечёт L3», нигде больше не использовались); key_results_hold — конъюнкция pauli_exclusion, spectral_gap_beta_1, weinberg_physical, trace_gauge_invariant_concrete, regge_equation_uniform, sm_anomaly_cancels; команда Print Assumptions стоит в файле и при сборке отвечает «Closed under the global context»",
   "lines": [
-   353
+   351
   ],
   "file_sha": "d97e36e680a083440c52abdd701e7772ef90f9de"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 356,
+  "line": 354,
   "claim": "Вывод обо всей формализации файл записывает комментарием, а проверяется он сплошным прогоном `Print Assumptions`: аксиом бесконечности, выбора, унивалентности и функциональной экстенсиональности нет; логических допущений в действии два — `classic` и `L4_witness`.",
   "theorem": null,
   "file": "src/process/ProcessAxiomAudit.v",
@@ -143003,7 +143019,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 360,
+  "line": 358,
   "claim": "В процессной части почти все объявления допущений не имеют вовсе; `classic` входит в несколько десятков теорем, а `classic` вместе с $L4$ — в одну группу, процессную теорему Больцано–Вейерштрасса (`ProcessBW.v`).",
   "theorem": null,
   "file": "src/process/ProcessBW.v",
@@ -143021,7 +143037,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 366,
+  "line": 364,
   "claim": "процессная часть почти целиком обходится без допущений, $L3$ входит в немногие её теоремы, а $L4$ — в одну группу.",
   "theorem": null,
   "file": "src/process/ProcessAxiomAudit.v",
@@ -143039,7 +143055,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 373,
+  "line": 371,
   "claim": "доказательство не опирается ни на одно допущение (`Print Assumptions`: «Closed under the global context»).",
   "theorem": "P4_holds_formalized",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -143055,14 +143071,14 @@
   "lines": [
    155,
    259,
-   373
+   371
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "completed_level_is_finite",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143076,14 +143092,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:223: Theorem completed_level_is_finite : forall (C : SequentialActSystem) (lvl k : nat) (sample : list (SAct C)), level_completed_by C lvl k -> NoDup sample -> (forall a, In a sample -> (slevel C a <= lvl)%nat /\\ exists j : nat, history C j = Some a) -> (length sam",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "finite_levels_follow_from_sequential_order",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143097,14 +143113,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:272: Theorem finite_levels_follow_from_sequential_order : forall (C : SequentialActSystem) (Hall : forall a : SAct C, exists j : nat, history C j = Some a) (next : nat -> nat) (Hnext : forall lvl : nat, level_completed_by C lvl (next lvl)), P4_stage_bounded (id_act",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "считаются по актам (`SL1_distinct_acts_distinct_elements`). В `foundation/CausalHistoryP4.v` тот же итог получен поуровнево — при условии, что на каждом уровне актов конечное число (`finite_levels_imply_P4`); для систем, все уровни которых завершаются, это условие само выводится из ряда (`finite_levels_follow_from_sequential_order`). В этой записи места ряда взяты",
   "theorem": "finite_levels_imply_P4",
   "file": "src/foundation/CausalHistoryP4.v",
@@ -143118,14 +143134,14 @@
   "checked": "2026-11-12",
   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/CausalHistoryP4.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   413
+   411
   ],
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "finitely_many_acts_by_every_place",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143139,14 +143155,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:221: Theorem finitely_many_acts_by_every_place : forall (R : DistinctionRow) (A : Type) (h : Place R -> option A) (p : Place R), exists l : list A, forall a : A, performed_by_place R A h p a <-> In a l.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "first_place_not_next",
   "file": null,
@@ -143160,14 +143176,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   413
+   411
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "history",
   "file": "src/foundation/RecordingIsBedrock.v",
@@ -143181,7 +143197,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   413
+   411
   ],
   "auto": true,
   "file_sha": "88c2134faa890c171db57cad23f658703dfb2258"
@@ -143189,7 +143205,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "identity_alone_does_not_give_P4",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143203,14 +143219,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:334: Theorem identity_alone_does_not_give_P4 : exists (A : Type) (ident : A -> nat), (forall a b : A, ident a = ident b -> a = b) /\\ ~ P4_stage_bounded (fun (_ : nat) (n : nat) => exists a : A, ident a = n).",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "next_place_injective",
   "file": null,
@@ -143224,14 +143240,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   413
+   411
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "no_infinite_family_at_moment",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143245,14 +143261,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:144: Theorem no_infinite_family_at_moment : forall (C : SequentialActSystem) (t : nat) (f : nat -> SAct C), (forall m n : nat, f m = f n -> m = n) -> ~ (forall n : nat, performed_by C t (f n)).",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": null,
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143266,9 +143282,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   413,
-   413,
-   1231
+   411,
+   411,
+   1229
   ],
   "auto": true,
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
@@ -143276,7 +143292,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": null,
   "file": "src/foundation/CausalHistoryP4.v",
@@ -143290,7 +143306,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   413
+   411
   ],
   "auto": true,
   "file_sha": "4beea71af4db6fee29d9a5ee6a1aea100647d0db"
@@ -143298,7 +143314,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": null,
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143312,9 +143328,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   413,
-   1231,
-   1279
+   411,
+   1229,
+   1277
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -143322,7 +143338,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "open_level_has_no_finite_listing",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143336,14 +143352,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:317: Theorem open_level_has_no_finite_listing : ~ exists listing : nat -> list (SAct open_level_clock), forall (lvl : nat) (a : SAct open_level_clock), slevel open_level_clock a = lvl -> In a (listing lvl).",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "open_level_is_potential_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143357,14 +143373,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:301: Theorem open_level_is_potential_infinity : P4_stage_bounded (sid_actual_at open_level_clock) /\\ (forall n : nat, exists stage : nat, sid_actual_at open_level_clock stage n) /\\ (forall stage : nat, exists n : nat, ~ sid_actual_at open_level_clock stage n).",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "P4_at_every_place",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143378,14 +143394,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:337: Theorem P4_at_every_place : forall (W : RowActSystem) (p : Place (rrow W)), exists bound : nat, forall n : nat, rid_actual_at W p n -> n <= bound.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный вывод проведён в двух файлах, оба без аксиом. В `foundation/SequentialOrderP4.v` закон $L5$ записан так, как он работает в выводе § 1.3: акты стоят в ряд, на",
   "theorem": "P4_independent",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -143399,14 +143415,14 @@
   "checked": "2026-11-12",
   "note": "forall L : Level, exists R : RealProcess, is_Cauchy R (:182); уровень L в заключении не участвует — свидетель тот же const_process 0 [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
   "lines": [
-   413
+   411
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "place_of_stage_counts",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143420,14 +143436,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:394: Theorem place_of_stage_counts : forall (Ds : list Distinction) (n : nat), counts Ds n <-> stage_place Ds = place_of unit_row n.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "places_are_numbers",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143441,17 +143457,17 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:172: Theorem places_are_numbers : forall (R : DistinctionRow) (p : Place R), exists! n : nat, place_of R n = p.",
   "lines": [
-   413,
-   503,
-   1231,
-   1279
+   411,
+   501,
+   1229,
+   1277
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "row_generated",
   "file": null,
@@ -143465,14 +143481,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   413
+   411
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "row_le_place_of",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143486,14 +143502,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:181: Theorem row_le_place_of : forall (R : DistinctionRow) (m n : nat), row_le R (place_of R m) (place_of R n) <-> m <= n.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_of_row",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143507,7 +143523,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   413
+   411
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -143515,7 +143531,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_order_finite_at_moment",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143529,14 +143545,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:118: Theorem sequential_order_finite_at_moment : forall (C : SequentialActSystem) (t : nat) (sample : list (SAct C)), NoDup sample -> (forall a, In a sample -> performed_by C t a) -> (length sample <= S t)%nat.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_order_implies_P4",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143550,17 +143566,17 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:161: Theorem sequential_order_implies_P4 : forall C : SequentialActSystem, P4_stage_bounded (sid_actual_at C).",
   "lines": [
-   413,
-   503,
-   1231,
-   1279
+   411,
+   501,
+   1229,
+   1277
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "sequential_order_prohibits_completed_infinity",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143574,14 +143590,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:172: Theorem sequential_order_prohibits_completed_infinity : forall (C : SequentialActSystem) (S : nat -> Prop) (stage0 : nat), CompletedInfSet S -> bridge_at_stage S (sid_actual_at C) stage0 -> False.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "SL1_distinct_acts_distinct_elements",
   "file": "src/foundation/SequentialOrderP4.v",
@@ -143595,14 +143611,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/SequentialOrderP4.v:201: Lemma SL1_distinct_acts_distinct_elements : forall (C : SequentialActSystem) (sample : list (SAct C)), NoDup sample -> NoDup (map (sact_id C) sample) /\\ length (map (sact_id C) sample) = length sample.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "5788adeb246870a0036463b6b46ce16d688594d6"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "SL5_level_before_next",
   "file": null,
@@ -143616,14 +143632,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   413
+   411
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "ungenerated_row_has_infinite_past",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143637,14 +143653,14 @@
   "checked": "2026-11-12",
   "note": "Сверено 04.12.2026: фраза страницы написана при этой сверке по утверждению теоремы (вывод конечности из закона порядка, слово автора «Давай выведем из L5»). foundation/PlacesFromDistinction.v:440: Theorem ungenerated_row_has_infinite_past : exists (P : Type) (first : P) (nx : P -> P), (forall p q : P, nx p = nx q -> p = q) /\\ (forall p : P, nx p <> first) /\\ exists p : P, ~ exists l : list P, forall q : P, chain_le nx q p -> In q l.",
   "lines": [
-   413
+   411
   ],
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 413,
+  "line": 411,
   "claim": "онтологическая цепочка $L1 \\land L5 \\Rightarrow P4$ не воспроизводилась машинно — тот файл доказывает процессный предикат `P4_formalized` через постоянный процесс и леммы замыкания (§ 1.2.2) и отмечает самостоятельность этого следа (`P4_independent`). Машинный",
   "theorem": "unit_row",
   "file": "src/foundation/PlacesFromDistinction.v",
@@ -143658,7 +143674,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   413
+   411
   ],
   "auto": true,
   "file_sha": "3e0ba90ee965fb0285657bad6c50323c05038c5e"
@@ -143666,7 +143682,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 535,
+  "line": 533,
   "claim": "предполагает. Rocq реализует это прямо: натуральный ряд `nat`",
   "theorem": "nat",
   "file": null,
@@ -143680,23 +143696,23 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   535,
-   543,
+   533,
+   541,
+   544,
    546,
    548,
-   550,
-   635,
-   683,
-   1234,
-   1264,
-   1266
+   633,
+   681,
+   1232,
+   1262,
+   1264
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 620,
+  "line": 618,
   "claim": "попарно эквивалентны (`pos_sqrt2_Cauchy`, `pos_sqrt2_unique` в",
   "theorem": "pos_sqrt2_Cauchy",
   "file": "src/Sqrt2Processes.v",
@@ -143707,18 +143723,17 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-12",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
-   620
+   618
   ],
-  "auto": true,
   "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 620,
+  "line": 618,
   "claim": "попарно эквивалентны (`pos_sqrt2_Cauchy`, `pos_sqrt2_unique` в",
   "theorem": "pos_sqrt2_unique",
   "file": "src/Sqrt2Processes.v",
@@ -143729,18 +143744,17 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-12",
   "note": "Формулировка сверена с файлом 16.12.2026. Любые два процесса, дающие положительный корень из двух, эквивалентны — попарная эквивалентность следует.",
   "lines": [
-   620
+   618
   ],
-  "auto": true,
   "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 621,
+  "line": 619,
   "claim": "`Sqrt2Processes.v`). В последующих главах Части IV эта конструкция",
   "theorem": null,
   "file": "src/Sqrt2Processes.v",
@@ -143754,7 +143768,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   621
+   619
   ],
   "auto": true,
   "file_sha": "4819c7a6460523e5b6a382f3d9123c97aadbeac9"
@@ -143762,7 +143776,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 684,
+  "line": 682,
   "claim": "В файле построены и доказаны: принцип индукции (как встроенное правило, не аксиома), частичные суммы, предикат сходимости, сильная индукция, факториал, ограниченность конечного списка.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -143780,7 +143794,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 686,
+  "line": 684,
   "claim": "Итоговая теорема `P4_eliminates_Infinity` — *не* отрицание аксиомы бесконечности; это *конъюнкция четырёх позитивных фактов*: принцип индукции работает, всякое $n$ конечно, факториал пяти равен ста двадцати, частичная сумма первых натуральных чисел вычисляется.",
   "theorem": "P4_eliminates_Infinity",
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -143794,14 +143808,14 @@
   "checked": "2026-11-12",
   "note": "четыре конъюнкта: индукция; forall n, n < S n; factorial 5 = 120; partial_sum (fun n => n) 3 = 6 (:79)",
   "lines": [
-   687
+   685
   ],
   "file_sha": "2760be62153c0603b11a029aef6dc112bf69cabd"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 701,
+  "line": 699,
   "claim": "Файл доказывает леммы конечного выбора, конечный вариант леммы Цорна (максимум списка) и теорему о выборе по конечному фронту: для фиксированного конечного $N$ и непустых списков $F(n)$ при $n < N$ функция выбора строится явно — как взятие головы.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -143819,7 +143833,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 707,
+  "line": 705,
   "claim": "У того же файла есть и теорема без ограничения на $N$ — для семейства `family` с индексом по *всем* натуральным числам",
   "theorem": "P4_eliminates_AC",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -143838,7 +143852,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 708,
+  "line": 706,
   "claim": "для семейства `family` с индексом по *всем*",
   "theorem": "family",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -143852,17 +143866,17 @@
   "checked": "2026-11-12",
   "note": "не объявление, а имя связанной переменной в формулировках P4_eliminates_AC (:279) и P4_eliminates_AC_finite (:297)",
   "lines": [
-   708,
-   1357,
-   1357,
-   1357
+   706,
+   1355,
+   1355,
+   1355
   ],
   "file_sha": "5dd39bd84521092c3c836e3d08b030012fd3ef99"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 716,
+  "line": 714,
   "claim": "В файле объявлен индуктивный тип ординалов — с конструкторами нуля, следующего и предельного, — и трансфинитная рекурсия определена как обыкновенная `Fixpoint`-функция по этому типу.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_ATR.v",
@@ -143880,7 +143894,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 718,
+  "line": 716,
   "claim": "обыкновенная `Fixpoint`-функция по этому типу. Termination-checker",
   "theorem": "Fixpoint",
   "file": null,
@@ -143894,17 +143908,17 @@
   "checked": "2026-11-12",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
-   718,
-   758,
-   893,
-   956
+   716,
+   756,
+   891,
+   954
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 730,
+  "line": 728,
   "claim": "а функция восстанавливается через таблицу кодов `eval_program`",
   "theorem": "eval_program",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143918,15 +143932,15 @@
   "checked": "2026-11-12",
   "note": "С 13.11 eval_program — переменная раздела файла P4_Eliminates_Pi11.v: Variable eval_program : Program -> nat -> nat. Прежде — Parameter.",
   "lines": [
-   731,
-   742
+   729,
+   740
   ],
   "file_sha": "2be02aa793b08a8b18091e156a0eb68678b57f26"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 730,
+  "line": 728,
   "claim": "а функция восстанавливается через таблицу кодов `eval_program`",
   "theorem": "P4_forall_functions",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143945,7 +143959,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 742,
+  "line": 740,
   "claim": "И `eval_program` здесь — не доказанное утверждение и не определённая функция, а *переменная раздела*: произвольная таблица, сопоставляющая коду функцию, без каких-либо свойств.",
   "theorem": "P4_forall_functions",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143964,7 +143978,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 745,
+  "line": 743,
   "claim": "Все утверждения файла верны для любой такой таблицы; допущений они не имеют, кроме одной леммы на исключённом третьем (`pi11_negation`).",
   "theorem": "pi11_negation",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143978,14 +143992,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 7, слово автора): поправка неточности шага 6 («допущений не имеют»). pi11_negation — Axioms: Classical_Prop.classic; остальные утверждения файла — Closed under the global context.",
   "lines": [
-   747
+   745
   ],
   "file_sha": "2be02aa793b08a8b18091e156a0eb68678b57f26"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 747,
+  "line": 745,
   "claim": "Доказано и то, что ни одна таблица не содержит всех функций: диагональная функция в неё не входит (`no_table_covers_all_functions`).",
   "theorem": "no_table_covers_all_functions",
   "file": "src/foundation/P4_Eliminates_Pi11.v",
@@ -143999,14 +144013,14 @@
   "checked": "2026-11-12",
   "note": "Фраза добавлена 13.11 (Часть X, шаг 6, слово автора). no_table_covers_all_functions : forall eval_program, ~ (forall f, exists c, f = eval_program c). Closed under the global context.",
   "lines": [
-   749
+   747
   ],
   "file_sha": "2be02aa793b08a8b18091e156a0eb68678b57f26"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 781,
+  "line": 779,
   "claim": "*Завершённое бесконечное множество* — предикат $S$ на натуральных числах, для которого *всякое* $n$ есть член $S$",
   "theorem": "CompletedInfSet",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144028,7 +144042,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 783,
+  "line": 781,
   "claim": "*$P4$-стадийная ограниченность* — свойство «актуальности»: на всякой стадии число актуальных элементов ограничено сверху некоторым рубежом.",
   "theorem": "P4_stage_bounded",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144044,14 +144058,14 @@
   "lines": [
    263,
    277,
-   413
+   411
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 785,
+  "line": 783,
   "claim": "*Мост* — условие, связывающее эти две картины: если $n$ есть член завершённого множества, то $n$ актуально уже на нулевой стадии.",
   "theorem": "bridge",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144073,7 +144087,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 789,
+  "line": 787,
   "claim": "И тогда центральная теорема, `completed_inf_contradicts_P4`, гласит: завершённое бесконечное множество, $P4$-стадийная ограниченность и мост — вместе ведут к противоречию.",
   "theorem": "completed_inf_contradicts_P4",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144087,15 +144101,15 @@
   "checked": "2026-11-12",
   "note": "CompletedInfSet S -> P4_stage_bounded actual -> bridge S actual -> False (:64); ход доказательства в главе (рубеж B, число B+1) совпадает с :69–80",
   "lines": [
-   789,
-   1234
+   787,
+   1232
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 805,
+  "line": 803,
   "claim": "такая функция выбора есть *сама по себе* завершённый бесконечный объект — её график (совокупность пар «индекс, выбранное значение») тотален, определён для всякого натурального индекса.",
   "theorem": "choice_graph",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144114,7 +144128,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 808,
+  "line": 806,
   "claim": "Теорема `ac_implies_completed` доказывает это: из аксиомы выбора по натуральному ряду следует существование функции, чей график есть завершённое бесконечное множество.",
   "theorem": "ac_implies_completed",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144128,14 +144142,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — правка формализации, слова главы не менялись: теперь ac_implies_completed : AC_on_nat -> forall F, (forall n, F n <> nil) -> exists f, (forall n m, choice_graph f n m -> In m (F n)) /\\ CompletedInfSet (graph_indices (choice_graph f)) — функция выбора привязана к семейству, посылка в доказательстве используется; Print Assumptions: Closed under the global context. Граница доказанного названа в самом файле: AC_on_nat_as_rule (посылка есть теорема) и completed_graph_contradicts_P4 (то же для графика любой функции)",
   "lines": [
-   808
+   806
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 813,
+  "line": 811,
   "claim": "Всё рассуждение собрано и одной теоремой — `ac_completed_graph_contradicts_P4`.",
   "theorem": "ac_completed_graph_contradicts_P4",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144149,14 +144163,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — фраза добавлена: AC_on_nat -> forall F, (forall n, F n <> nil) -> forall actual, P4_stage_bounded actual -> (forall f, (forall n, In (f n) (F n)) -> bridge (graph_indices (choice_graph f)) actual) -> False; Closed under the global context",
   "lines": [
-   814
+   812
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 815,
+  "line": 813,
   "claim": "то же противоречие даёт график *любой* всюду определённой функции, взятый как завершённое целое (`completed_graph_contradicts_P4`)",
   "theorem": "completed_graph_contradicts_P4",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144170,14 +144184,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — фраза добавлена: forall f actual, P4_stage_bounded actual -> bridge (graph_indices (choice_graph f)) actual -> False; Closed under the global context",
   "lines": [
-   817
+   815
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 817,
+  "line": 815,
   "claim": "а сам выбор из непустых списков есть теорема — голова списка (`AC_on_nat_as_rule`).",
   "theorem": "AC_on_nat_as_rule",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144191,14 +144205,14 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 4, слово автора «А») — фраза добавлена: Lemma AC_on_nat_as_rule : AC_on_nat, свидетель fun n => L5_choose (F n) 0; Closed under the global context; то же утверждение — P4_Eliminates_AC.AC_is_L5",
   "lines": [
-   818
+   816
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 820,
+  "line": 818,
   "claim": "Файл `P4ProhibitsAC.v` *не* доказывает замкнутого утверждения «аксиома выбора ложна».",
   "theorem": null,
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144216,7 +144230,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 841,
+  "line": 839,
   "claim": "Конечная теорема `P4_eliminates_AC_finite` (§ 1.5.2) говорит о конечном фронте $N$",
   "theorem": "P4_eliminates_AC_finite",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144230,15 +144244,15 @@
   "checked": "2026-11-12",
   "note": "forall family N, (forall i, i < N -> family i <> nil) -> forall i, i < N -> In (finite_choice_fn family i) (family i) (:297)",
   "lines": [
-   842,
-   1357
+   840,
+   1355
   ],
   "file_sha": "5dd39bd84521092c3c836e3d08b030012fd3ef99"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 844,
+  "line": 842,
   "claim": "Но `P4_Eliminates_AC.v` содержит и теорему для семейства с индексом по *всем* натуральным числам.",
   "theorem": "P4_eliminates_AC",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144257,7 +144271,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 869,
+  "line": 867,
   "claim": "Файл содержит и теорему с говорящим именем — `prohibition_implies_reinterpretation`.",
   "theorem": "prohibition_implies_reinterpretation",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144271,15 +144285,15 @@
   "checked": "2026-11-12",
   "note": "утверждение — «несовместимость -> potential_infinity» (:72); доказательство: intros _. exact potential_inf_exists. (:79) — посылка действительно не используется, как и сказано в главе",
   "lines": [
-   870,
-   877
+   868,
+   875
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 873,
+  "line": 871,
   "claim": "По доказательству же она устроена просто: посылку она *не использует* — доказывает заключение напрямую, возвращая уже доказанную в репозитории лемму существования потенциальной бесконечности (`potential_inf_exists`).",
   "theorem": "potential_inf_exists",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144293,14 +144307,14 @@
   "checked": "2026-11-12",
   "note": "Lemma potential_inf_exists : potential_infinity (P4CompletedInfinity.v:87); potential_infinity := forall n, exists m, n < m",
   "lines": [
-   876
+   874
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 886,
+  "line": 884,
   "claim": "Теоремой оно выражено в другом месте — для двух чтений графика функции: `completed_reading_strictly_stronger` (`P4ProhibitsAC.v`, Глава 10.4).",
   "theorem": "completed_reading_strictly_stronger",
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144314,14 +144328,14 @@
   "checked": "2026-11-12",
   "note": "Фраза добавлена 13.11 (Часть X, шаг 4, слово автора). completed_reading_strictly_stronger : (forall S actual, bridge S actual -> rule_reading S actual) /\\ (forall f, exists actual, P4_stage_bounded actual /\\ rule_reading (graph_indices (choice_graph f)) actual /\\ ~ bridge (graph_indices (choice_graph f)) actual). Closed under the global context.",
   "lines": [
-   887
+   885
   ],
   "file_sha": "c3b664e331fc65f4e02b75013c8a36e339faf3ef"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 893,
+  "line": 891,
   "claim": "проверено четырьмя файлами `P4_Eliminates_*`: в выводе `Print Assumptions` для их теорем нет ни аксиомы бесконечности, ни аксиомы выбора.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -144339,7 +144353,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 919,
+  "line": 917,
   "claim": "теорема `P4_preserves_three` устанавливает, что $P4$ *совместим* с тремя вещами — потенциальной бесконечностью, конечным выбором и индуктивными типами.",
   "theorem": "P4_preserves_three",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144353,15 +144367,15 @@
   "checked": "2026-11-12",
   "note": "три конъюнкта (:49): potential_infinity; конечный выбор; P4_stage_bounded nat_staged_actual — стадийная модель nat ограничена; «индуктивные типы» — прочтение третьего конъюнкта по комментарию файла",
   "lines": [
-   919,
-   1362
+   917,
+   1360
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1185,
+  "line": 1183,
   "claim": "образцом, а двенадцать образцов из `ProcessFourPrinciples.v`",
   "theorem": null,
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144379,7 +144393,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1188,
+  "line": 1186,
   "claim": "Этот тип в Rocq-формализации ToS называется `RealProcess` и определяется — предельно просто — как тип функций из натуральных чисел в рациональные, `nat -> Q`.",
   "theorem": "RealProcess",
   "file": "src/process/ProcessCore.v",
@@ -144393,18 +144407,18 @@
   "checked": "2026-11-12",
   "note": "Definition RealProcess := nat -> Q (ProcessCore.v:34); то же определение повторено ещё в девяти файлах",
   "lines": [
-   1188,
-   1200,
-   1204,
-   1210,
-   1292
+   1186,
+   1198,
+   1202,
+   1208,
+   1290
   ],
   "file_sha": "bc7935bcca1688c0a6dbd6954e73de37d6a6b9e3"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1231,
+  "line": 1229,
   "claim": "Слой несовместимости добавляет: при точном определении завершённого бесконечного объекта он с $P4$ несовместим (`P4CompletedInfinity.v`, теорема `completed_inf_contradicts_P4`; `nat` при этом — правило индукции, не готовое множество)",
   "theorem": "completed_inf_contradicts_P4",
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144418,15 +144432,15 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 5, слово автора): было «(`P4_Eliminates_Infinity`: `nat` — правило индукции, не готовое множество)» — это файл слоя ненужности; теорема несовместимости — completed_inf_contradicts_P4 (P4CompletedInfinity.v:64), для nat — nat_not_completed_under_P4 (:146)",
   "lines": [
-   789,
-   1234
+   787,
+   1232
   ],
   "file_sha": "9f97926e820e9557fbf0cc388acf0e672774971c"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1231,
+  "line": 1229,
   "claim": "$P4$ (`P4_formalized`: процессы Коши есть и замкнуты по арифметике) доказан самостоятельно.",
   "theorem": "P4_formalized",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144447,22 +144461,22 @@
    255,
    268,
    276,
-   372,
-   378,
-   413,
-   503,
-   1222,
-   1231,
-   1263,
-   1279,
-   1322
+   370,
+   376,
+   411,
+   501,
+   1220,
+   1229,
+   1261,
+   1277,
+   1320
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1278,
+  "line": 1276,
   "claim": "класс по `Qeq`, не quotient-объект (Глава III.2). Честная",
   "theorem": "Qeq",
   "file": null,
@@ -144476,14 +144490,14 @@
   "checked": "2026-11-12",
   "note": "имя не объявлено на верхнем уровне формализации; найдено командой Locate (конструктор, поле записи или стандартная библиотека)",
   "lines": [
-   1278
+   1276
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1322,
+  "line": 1320,
   "claim": "его формальный процессный след `P4_formalized`, доказанный в Rocq (процессы Коши существуют, сумма и произведение сохраняют свойство Коши);",
   "theorem": "P4_formalized",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144504,22 +144518,22 @@
    255,
    268,
    276,
-   372,
-   378,
-   413,
-   503,
-   1222,
-   1231,
-   1263,
-   1279,
-   1322
+   370,
+   376,
+   411,
+   501,
+   1220,
+   1229,
+   1261,
+   1277,
+   1320
   ],
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1326,
+  "line": 1324,
   "claim": "Фундаментальных логических аксиом у ToS две, $L3$ и $L4$; ни аксиомы бесконечности, ни сет-теоретической аксиомы выбора среди них нет, что зафиксировано документированным мета-аудитом.",
   "theorem": null,
   "file": "src/ToS_Axioms.v",
@@ -144537,7 +144551,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1349,
+  "line": 1347,
   "claim": "[^2]: `ProcessFourPrinciples.v` Rocq-репозитория ToS (каталог `src/process/`); файл содержит 25 доказанных утверждений, 0 `Admitted`; он импортирует классический модуль, но ни одна его теорема аксиому `classic` не применяет — `Print Assumptions` для всех отвеч",
   "theorem": "Admitted",
   "file": null,
@@ -144551,21 +144565,21 @@
   "checked": "2026-11-12",
   "note": "ключевое слово Rocq, не имя",
   "lines": [
+   1347,
    1349,
-   1351,
-   1355,
+   1353,
+   1354,
    1356,
    1358,
-   1360,
-   1361,
-   1362
+   1359,
+   1360
   ],
   "auto": true
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1349,
+  "line": 1347,
   "claim": "он импортирует классический модуль, но ни одна его теорема аксиому `classic` не применяет",
   "theorem": null,
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144583,7 +144597,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1350,
+  "line": 1348,
   "claim": "[^3]: Тип `ProcessInstance`, список `all_instances`; лемма `twelve_instances` доказывает, что список имеет длину двенадцать, лемма `all_instances_nodup` — что в нём нет повторов.",
   "theorem": "all_instances",
   "file": "src/process/ProcessFourPrinciples.v",
@@ -144597,7 +144611,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование",
   "lines": [
-   1350
+   1348
   ],
   "auto": true,
   "file_sha": "25d2695a717e29f15816e56dc13fd822990c87f8"
@@ -144605,7 +144619,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1351,
+  "line": 1349,
   "claim": "3 доказанных производных утверждения, 0 `Admitted`.",
   "theorem": null,
   "file": "src/ToS_Axioms.v",
@@ -144623,7 +144637,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1352,
+  "line": 1350,
   "claim": "`ProcessAxiomAudit.v` (каталог `src/process/`), 10 доказанных утверждений.",
   "theorem": null,
   "file": "src/process/ProcessAxiomAudit.v",
@@ -144641,7 +144655,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1354,
+  "line": 1352,
   "claim": "вступительный комментарий файла противопоставляет ранний слой («$P4$ делает аксиому ненужной») позднему («$P4$ несовместим с завершёнными бесконечностями») и фиксирует, что второе сильнее первого.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144659,7 +144673,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1356,
+  "line": 1354,
   "claim": "`P4_Eliminates_AC.v` (каталог `src/foundation/`), 0 `Admitted`, 0 новых аксиом.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144677,7 +144691,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1357,
+  "line": 1355,
   "claim": "Теорема `P4_eliminates_AC_finite`: для всякого семейства `family` и всякого конечного фронта $N$, если `family` $i$ непуст при $i < N$, то выбор головы списка попадает в `family` $i$ при всех $i < N$.",
   "theorem": "P4_eliminates_AC_finite",
   "file": "src/foundation/P4_Eliminates_AC.v",
@@ -144691,16 +144705,16 @@
   "checked": "2026-11-12",
   "note": "формулировка сноски совпадает с утверждением (:297)",
   "lines": [
-   842,
-   1357
+   840,
+   1355
   ],
   "file_sha": "5dd39bd84521092c3c836e3d08b030012fd3ef99"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1359,
-  "claim": "доказанных утверждений. В этом файле, в отличие от трёх предыдущих, есть объявленный параметр (см. ниже).",
+  "line": 1357,
+  "claim": "доказанных утверждений. В этом файле, в отличие от трёх предыдущих, есть переменная раздела — произвольная таблица кодов (см. ниже).",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Pi11.v",
   "file_line": null,
@@ -144711,13 +144725,13 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "15 Qed; Parameter eval_program (:28) [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
+  "note": "15 Qed; eval_program — переменная раздела Section Codes, в выводе Print Assumptions её нет. [16.12.2026, слово автора, вопрос 381: было «объявленный параметр».]",
   "file_sha": "2be02aa793b08a8b18091e156a0eb68678b57f26"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1360,
+  "line": 1358,
   "claim": "Infinity.v` (каталог `src/foundation/`), 10 доказанных утверждений, 0 `Admitted`, 0 новых аксиом.",
   "theorem": null,
   "file": "src/foundation/P4_Eliminates_Infinity.v",
@@ -144735,7 +144749,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1360,
+  "line": 1358,
   "claim": "доказанных утверждений, 0 `Admitted`, 0 новых аксиом. Это ядро, на которое опираются файлы `P4ProhibitsAC.v` и `P4ProhibitsImpredicative.v`.",
   "theorem": null,
   "file": "src/foundation/P4CompletedInfinity.v",
@@ -144753,7 +144767,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1360,
+  "line": 1358,
   "claim": "[^13]: `P4CompletedInfinity.v` (каталог `src/foundation/`), 10 доказанных утверждений, 0 `Admitted`, 0 новых аксиом. Это ядро, на которое опираются файлы `P4ProhibitsAC.v` и `P4ProhibitsImpredicative.v`.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitsImpredicative.v",
@@ -144767,7 +144781,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   1360
+   1358
   ],
   "auto": true,
   "file_sha": "a8ad23194069e7318c2b55ead8cbe179ce60130e"
@@ -144775,7 +144789,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1361,
+  "line": 1359,
   "claim": "доказанных утверждений, 0 `Admitted`, 0 новых аксиом; опирается на `P4CompletedInfinity.v`.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitsAC.v",
@@ -144793,7 +144807,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1362,
+  "line": 1360,
   "claim": "`P4ProhibitionSynthesis.v` (каталог `src/foundation/`), 6 доказанных утверждений, 0 `Admitted`.",
   "theorem": null,
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144811,7 +144825,7 @@
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1362,
+  "line": 1360,
   "claim": "и `P4_preserves_three` (совместимость с тремя: потенциальной бесконечностью, конечным выбором, индуктивными типами).",
   "theorem": "P4_preserves_three",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144825,15 +144839,15 @@
   "checked": "2026-11-12",
   "note": "см. запись к строке 924",
   "lines": [
-   919,
-   1362
+   917,
+   1360
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },
  {
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/01 P4 бесконечность как процесс.md",
-  "line": 1362,
+  "line": 1360,
   "claim": "Файл доказывает `P4_prohibits_three` (несовместимость с тремя вещами: завершёнными множествами, функцией выбора, взятой как завершённый график, [[Парадокс Рассела|парадоксом Рассела]])",
   "theorem": "P4_prohibits_three",
   "file": "src/foundation/P4ProhibitionSynthesis.v",
@@ -144847,7 +144861,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (шаг 5, слово автора): было «полной аксиомой выбора»; три конъюнкта (:30) — условная несовместимость завершённого множества; AC_gives_completed_graph (функция выбора с графиком из выбранных пар, содержащим пару на всяком индексе); противоречивость множества Рассела. Сомнительным остаётся третье: в противоречивости множества Рассела P4 не участвует (лемма названа russell_contradiction_without_P1)",
   "lines": [
-   1362
+   1360
   ],
   "file_sha": "b1a9ee3adc12cc3498800e94bb7a9322bb9f7940"
  },

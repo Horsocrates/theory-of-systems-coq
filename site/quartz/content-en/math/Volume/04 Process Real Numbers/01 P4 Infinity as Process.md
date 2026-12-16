@@ -2,7 +2,7 @@
 title: "Chapter 1. P4: Infinity as Process"
 lang: en
 translationOf: "math/Том Математика/04 Процессные действительные числа/01 P4 бесконечность как процесс.md"
-sourceBlob: 6354098e3cc9feff9570d02f3e0f25b58d6db035
+sourceBlob: 98d8cfcf180ee3e103317c27142dd1b45b088e6b
 translated: 2026-12-16
 status: draft
 ---
@@ -103,7 +103,7 @@ Since the chapter insists on checking against the formalization, it is obliged t
 In the intended-foundation layer of ToS, *two* logical axioms are singled out, and both are declared in one file, `ToS_Axioms.v`.[^4]
 The first is $L3$, the Law of Excluded Middle: for every proposition $P$, $P \lor \lnot P$ holds. In Rocq this is the standard axiom `classic`; ToS borrows it from the standard library and re-exports it. The second is $L4$, the Law of Sufficient Reason in formalized form: from a proved existence a witness can be extracted. Formally, this is the axiom `L4_witness`: for every type $A$ and every predicate $P$ on it, if $\exists x, P(x)$, then a concrete $x$ can be presented together with a proof of $P(x)$.
 
-The words “two axioms are singled out” refer to the intended-foundation layer—to the assumptions ToS *deliberately* lays at its foundation. Technically, individual files of the repository may contain local declarations and parameters—say, a local redeclaration of `classic` in one of the foundation files, or an uninterpreted parameter in the file on $\Pi^1_1$-comprehension (on which see § 1.5). These should be distinguished from the fundamental logical axioms of the theory: a local declaration of the already accepted `classic` adds nothing new, and a declared parameter is not a logical axiom of choice or of infinity. ToS has two fundamental logical axioms.
+The words “two axioms are singled out” refer to the intended-foundation layer—to the assumptions ToS *deliberately* lays at its foundation. Technically, individual files of the repository contain section variables—say, an arbitrary table of codes in the file on $\Pi^1_1$-comprehension (on which see § 1.5). These should be distinguished from the fundamental logical axioms of the theory: the statements of the file are proved for every such table, and it introduces no new assumption. ToS has two fundamental logical axioms.
 
 Special precision is needed here, because $L4$ is easily mistaken for the Axiom of Choice. `L4_witness` is *not* an axiom of choice in the set-theoretic sense in which choice is the simultaneous extraction of representatives from a *completed family* of sets: the Axiom of Choice takes a whole family of nonempty sets at once and gives each of its members its own representative; $L4$ extracts a witness from *one* existential statement. In the *ontological* sense of ToS this is precisely the distinction needed: $L4$ says that a single existence is determinate—if something is, it is something identifiable—and does not sanction a completed simultaneous choice over an arbitrary collection.
 
@@ -388,7 +388,7 @@ The present chapter has been a philosophical-methodological introduction to all 
 [^9]: `P4_Eliminates_AC.v` (directory `src/foundation/`), 0 `Admitted`, 0 new axioms.
 [^10]: The theorem `P4_eliminates_AC_finite`: for every family `family` and every finite front $N$, if `family` $i$ is nonempty for $i < N$, then the choice of the head of the list lands in `family` $i$ for all $i < N$. This is a *finite*, stage-wise formulation of choice; it is precisely this formulation that is unconditionally compatible with $P4$.
 [^11]: `P4_Eliminates_ATR.v` (directory `src/foundation/`), 22 proved statements, 0 `Admitted`, 0 new axioms.
-[^12]: `P4_Eliminates_Pi11.v` (directory `src/foundation/`), 17 proved statements. Unlike the three preceding files, this file contains a declared parameter (see below).
+[^12]: `P4_Eliminates_Pi11.v` (directory `src/foundation/`), 17 proved statements. Unlike the three preceding files, this file contains a section variable—an arbitrary table of codes (see below).
 [^13]: `P4CompletedInfinity.v` (directory `src/foundation/`), 10 proved statements, 0 `Admitted`, 0 new axioms. This is the core on which the files `P4ProhibitsAC.v` and `P4ProhibitsImpredicative.v` rely.
 [^14]: `P4ProhibitsAC.v` (directory `src/foundation/`), 15 proved statements, 0 `Admitted`, 0 new axioms; it relies on `P4CompletedInfinity.v`.
 [^15]: `P4ProhibitionSynthesis.v` (directory `src/foundation/`), 6 proved statements, 0 `Admitted`. The file proves `P4_prohibits_three` (incompatibility with three things: completed sets, the choice function taken as a completed graph, and [[Russells Paradox|Russell’s paradox]]) and `P4_preserves_three` (compatibility with three: potential infinity, finite choice, inductive types).

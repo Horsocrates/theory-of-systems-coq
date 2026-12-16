@@ -436,5 +436,5 @@ Qed.
   DESIGN: Shallow embedding — judgments are Prop-valued functions
   combining existing System/Criterion predicates. No deep syntax.
 
-  AXIOMS: classic (inherited from Core_ERR via Classical)
+  AXIOMS: none
 *)

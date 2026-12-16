@@ -11,7 +11,7 @@
 (*                                                                           *)
 (*  Part of: Theory of Systems — Projective Systems (P4 Frontier)           *)
 (*  STATUS: 29 Qed, 0 Admitted                                               *)
-(*  AXIOMS: classic (via MonotoneConvergence)                                *)
+(*  AXIOMS: none                                                             *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -487,7 +487,7 @@ Proof. exact zero_bounded. Qed.
 
 (**
   STATUS: 29 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  AXIOMS: none
 
   Part I   — Process Operator Core:
     po_eq_refl, po_eq_sym, po_eq_trans,

@@ -14,7 +14,7 @@
   Depends on: BernoulliNumbers, ZetaNegative, CasimirProcess,
               SeriesConvergence, MonotoneConvergence, CauchyReal
   STATUS: target ~40 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  AXIOMS: none
 *)
 
 From Stdlib Require Import QArith.

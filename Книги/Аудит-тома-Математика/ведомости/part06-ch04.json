@@ -624,7 +624,7 @@
    "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): pointwise_dominated_not_enough (:561): exists fs f g, (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1. Свидетели: fs = first_ind enum_Q (:434 — индикатор первых k членов нумерации рациональных чисел), f = g = 1; интеграл индикатора равен нулю, потому что каждая точка стоит не больше шага сетки (first_ind_integral_null, :522). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "pointwise_dominated_not_enough",
    "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
+   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
   },
   {
    "line": 217,
@@ -633,7 +633,7 @@
    "note": "pointwise_dominated_not_enough (:561): exists fs f g, (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1. Свидетели: fs = first_ind enum_Q (:434 — индикатор первых k членов нумерации рациональных чисел), f = g = 1; интеграл индикатора равен нулю, потому что каждая точка стоит не больше шага сетки (first_ind_integral_null, :522). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "pointwise_dominated_not_enough",
    "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
+   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
   },
   {
    "line": 217,
@@ -642,7 +642,7 @@
    "note": "dct_fails_on_rational_grid : ~ integrals_converge (fun k => PL.lebesgue_process (first_ind enum_Q k) 0 1) (PL.lebesgue_process (fun _ => 1) 0 1) (:582). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "dct_fails_on_rational_grid",
    "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
+   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
   },
   {
    "line": 217,
@@ -651,7 +651,7 @@
    "note": "Первый член заключения теоремы — forall k x, fs k x <= fs (S k) x (first_ind_mono). Функции имеют тип Q -> Q; сходимость утверждается в каждой рациональной точке (Q_countable). Теорема главы о монотонной сходимости (process_mct) говорит о другом — что процесс интегралов есть процесс Коши, — и примером не затронута. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "pointwise_dominated_not_enough",
    "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
+   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; в `L1On 0 1` такой парадокс не формируется — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
   },
   {
    "line": 218,
