@@ -8,7 +8,7 @@
 (*  Dx * Dp >= defect_min > 0: derived, not postulated.                     *)
 (*                                                                          *)
 (*  STATUS: 22 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith_base Qabs.

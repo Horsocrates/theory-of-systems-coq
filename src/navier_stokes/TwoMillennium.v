@@ -13,7 +13,7 @@
 (*  Roles:    process mathematics as unifier                                *)
 (*  Rules:    A = exists → both Millennium Problems                         *)
 (*  STATUS: target ~30 Qed, 0 Admitted                                     *)
-(*  AXIOMS: classic, L4_witness. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound *)
+(*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound                *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 

@@ -2,7 +2,7 @@
 title: "Chapter 4. From Position to Process"
 lang: en
 translationOf: "math/Том Математика/03 От натуральных к рациональным/04 От позиции к процессу.md"
-sourceBlob: a4cf2e66d4bd61ee0854446e51c06e61c4c1b14e
+sourceBlob: 8f11df4fbc4eb40ed8516b6632b8933f91dc789b
 translated: 2026-12-16
 status: draft
 ---

@@ -885,7 +885,7 @@
    "line": 1081,
    "theorem": "liouville_process_is_transcendental",
    "file": "src/foundation/LiouvilleTranscendence.v",
-   "claim": "конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`) `foundation/GapPythagoreanBoundary.v` (рациональность спектральной щели бесследового $2\\times 2$-гамильтониана равносильна пифагоровости тройки",
+   "claim": "конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`), `foundation/GapPythagoreanBoundary.v` (рациональность спектральной щели бесследового $2\\times 2$-гамильтониана равносильна пифагоровости тройки",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/foundation/LiouvilleTranscendence.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"

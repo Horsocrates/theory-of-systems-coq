@@ -11,7 +11,7 @@
 (*  Roles:    compactness as regulator, energy as invariant                *)
 (*  Rules:    energy ball → compact → bounded RHS → global existence      *)
 (*  STATUS: target ~35 Qed, 0 Admitted                                     *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 

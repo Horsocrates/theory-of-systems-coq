@@ -14,7 +14,7 @@
 (*  Roles:    constructivity as foundation, resolution as ontology         *)
 (*  Rules:    finite ODE -> computable -> rational -> constructive         *)
 (*  STATUS: target ~35 Qed, 0 Admitted                                     *)
-(*  AXIOMS: classic (B_antisym: Lemma since 06.2026)                                              *)
+(*  AXIOMS: none (B_antisym: Lemma since 06.2026)                                                 *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 

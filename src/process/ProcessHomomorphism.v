@@ -15,7 +15,7 @@
 (*  Kernel and image are processes: finite at each level.                   *)
 (*                                                                           *)
 (*  STATUS: ~20 Qed, 0 Admitted                                             *)
-(*  AXIOMS: classic (for decidability)                                       *)
+(*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.

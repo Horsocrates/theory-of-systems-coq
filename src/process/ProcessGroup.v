@@ -15,7 +15,7 @@
 (*  At each level: finitely many elements, bounded operations.              *)
 (*                                                                           *)
 (*  STATUS: ~30 Qed, 0 Admitted                                             *)
-(*  AXIOMS: classic (for decidability)                                       *)
+(*  AXIOMS: none                                                             *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith.Qabs Lia ZArith.

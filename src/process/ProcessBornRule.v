@@ -10,7 +10,7 @@
 (*  This IS the Born rule. Derived, not postulated.                         *)
 (*                                                                          *)
 (*  STATUS: 21 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith_base QArith.Qabs Lia ZArith.

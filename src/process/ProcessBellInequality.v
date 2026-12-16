@@ -6,7 +6,7 @@
 (*  Over Q: 2*sqrt(2) ~ 20/7 ~ 2.857                                       *)
 (*                                                                          *)
 (*  STATUS: 15 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith_base Qabs.

@@ -7,7 +7,7 @@
 (*  No collapse postulate. The process naturally determines outcomes.        *)
 (*                                                                          *)
 (*  STATUS: 13 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith_base QArith.Qabs Lia ZArith.

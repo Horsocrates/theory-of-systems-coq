@@ -11,7 +11,7 @@
 (*  Explicit bound: su2_mass_gap(β) ≥ 9/4 for all β ∈ [2,4]             *)
 (*                                                                          *)
 (*  STATUS: ~18 Qed, 0 Admitted                                            *)
-(*  AXIOMS: classic (via PowerSeries)                                       *)
+(*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

@@ -121880,7 +121880,7 @@
   "batch": "audit-part-03",
   "chapter": "03 От натуральных к рациональным/04 От позиции к процессу.md",
   "line": 1081,
-  "claim": "конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`) `foundation/GapPythagoreanBoundary.v` (рациональность спектральной щели бесследового $2\\times 2$-гамильтониана равносильна пифагоровости тройки",
+  "claim": "конструктивный диофантов барьер Лиувилля `process_liouville_barrier`, который квадратичные иррациональности в точности насыщают при $d=2$, и полная трансцендентность процесса Лиувилля `liouville_process_is_transcendental`), `foundation/GapPythagoreanBoundary.v` (рациональность спектральной щели бесследового $2\\times 2$-гамильтониана равносильна пифагоровости тройки",
   "theorem": "liouville_process_is_transcendental",
   "file": "src/foundation/LiouvilleTranscendence.v",
   "file_line": 1162,
@@ -128802,8 +128802,8 @@
   "checked": "2026-11-12",
   "note": "Для двоичных процессов верно без условий: cantor_for_processes (ProcessDiagonal.v:118): forall f : nat -> BinProcess, exists g, forall n, ~ bp_eq g (f n). Для отрезка теорема требует регулярности перечисления — см. запись к стр. 95.",
   "lines": [
-   108,
-   182
+   109,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -128876,7 +128876,7 @@
   "checked": "2026-11-12",
   "note": "ProcessContinuumHypothesis.v:620: forall C : BinCollection, is_closed C -> is_enumerable C \\/ has_perfect_subset C. is_closed C (:44) — C есть совокупность путей дерева list bool -> bool; is_enumerable (ProcessTypes.v:54) — покрывается некоторым f : nat -> BinProcess (пустая и конечная совокупности включены: «не более чем счётно»). Print Assumptions: Classical_Prop.classic и ToS_Axioms.L4_witness. Условие замкнутости глава называет на стр. 35.",
   "lines": [
-   179
+   180
   ],
   "file_sha": "a288bdd5755ae466a36fec1074bab4f5df661aaf"
  },
@@ -128901,7 +128901,7 @@
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md",
   "line": 37,
-  "claim": "Граница финитизации совпадает с границей конструктивности — это пройдёт сквозь всю главу.",
+  "claim": "Линий здесь две, и это пройдёт сквозь всю главу: граница финитизации отделяет процесс, равный конечному данному, от не равного никакому; цена же входит там, где спрашивают не об одном процессе, а о всей совокупности сразу.",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -128912,7 +128912,7 @@
   "page_price": "",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "Тезис-наблюдение (так он назван на стр. 159); теоремы с такой формулировкой глава не называет и ей не приписывает. Опора — три ответа компилятора: ядро без допущений, дихотомия на classic и L4_witness."
+  "note": "исправлено 16.12.2026 (вопрос 376-а, слово автора): было «Граница финитизации совпадает с границей конструктивности — это пройдёт сквозь всю главу.»; теперь совпадает с Главой 20.1. Ядро главы — Closed under the global context; дихотомия о всякой замкнутой совокупности — Classical_Prop.classic и ToS_Axioms.L4_witness."
  },
  {
   "batch": "audit-part-10",
@@ -129024,7 +129024,7 @@
   "checked": "2026-11-12",
   "note": "Проверено вычислением (vm_compute, CheckQ.v): enum_Q 0…6 = 0, 1, −1, 1/2, −1/2, 2, −2; index_of_Q (−2) = 6, index_of_Q 0 = 0. Допущений у определений нет.",
   "lines": [
-   180
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -129064,9 +129064,9 @@
   "checked": "2026-11-12",
   "note": "enum_QPos (:106): nat -> QPos — обход положительных несократимых пар; обход всех рациональных — enum_Q (:582). Допущений нет.",
   "lines": [
-   62,
-   161,
-   180
+   63,
+   162,
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -129087,7 +129087,7 @@
   "checked": "2026-11-12",
   "note": "ProcessDiagonal.v:41: Definition diagonal (f : nat -> BinProcess) : BinProcess := fun n => flip (f n n); BinProcess := nat -> bool (ProcessTypes.v:34). Формула главы совпадает с определением.",
   "lines": [
-   181
+   182
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129146,13 +129146,13 @@
   "checked": "2026-11-12",
   "note": "diagonal_differs (:85): forall f n, ~ bp_eq (diagonal f) (f n); bp_eq — поточечное равенство (ProcessTypes.v:37). Условий на f нет.",
   "lines": [
-   91,
-   109,
-   139,
-   162,
-   179,
-   181,
-   182
+   92,
+   110,
+   140,
+   163,
+   180,
+   182,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129192,13 +129192,13 @@
   "checked": "2026-11-12",
   "note": "Print Assumptions diagonal_differs — Closed under the global context.",
   "lines": [
-   91,
-   109,
-   139,
-   162,
-   179,
-   181,
-   182
+   92,
+   110,
+   140,
+   163,
+   180,
+   182,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129219,8 +129219,8 @@
   "checked": "2026-11-12",
   "note": "binary_processes_not_enumerable (:108): ~ exists f : nat -> BinProcess, forall p, exists n, bp_eq (f n) p; доказательство (:110–116) — diagonal_differs и симметрия bp_eq.",
   "lines": [
-   108,
-   182
+   109,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129241,8 +129241,8 @@
   "checked": "2026-11-12",
   "note": "Обе теоремы говорят о функциях nat -> bool (BinProcess, ProcessTypes.v:34) и их перечислениях; множества-степени в формулировках нет.",
   "lines": [
-   108,
-   182
+   109,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129263,7 +129263,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 3, слово автора): было «по любому перечислению… и её предел лежит в [0,1]» при теореме, требовавшей регулярности. Теперь слова о перечислении общие, а цена названа следующими фразами. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated). unit_interval_uncountable_general_definite: то же для valid_enumeration (произвольные процессы Коши в [0,1]) из двух посылок — исключённого третьего и извлечения единственного свидетеля (наименьшая скорость) — Closed under the global context; unit_interval_uncountable_general: без исключённого третьего, Axioms: ToS_Axioms.L4_witness. Теоремы дают процесс Коши со значениями в [0,1]; рационального предела не утверждают.",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -129284,7 +129284,7 @@
   "checked": "2026-11-12",
   "note": "unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated).",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -129341,8 +129341,8 @@
   "checked": "2026-11-12",
   "note": "Print Assumptions обеих теорем — Closed under the global context; доказательства (:110–116, :120–123) применяют diagonal_differs (первая — ещё bp_eq_sym).",
   "lines": [
-   108,
-   182
+   109,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129363,9 +129363,9 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 3, слово автора): добавлено условие «при заданной скорости сходимости». unit_interval_uncountable_trisect_v2 (регулярные перечисления) и unit_interval_uncountable_modulated (любая заданная скорость) — Closed under the global context. Устойчивость зазора для процессов Коши — not_equiv_stable_gap (UnitIntervalUncountableGeneral.v), Closed.",
   "lines": [
-   163,
-   179,
-   183
+   164,
+   180,
+   184
   ],
   "file_sha": "583068d9e1bc57600040cd2f056e4976bba65417"
  },
@@ -129405,7 +129405,7 @@
   "checked": "2026-11-12",
   "note": "Диагональные результаты — Closed under the global context. У дихотомии компилятор называет два допущения: Classical_Prop.classic и ToS_Axioms.L4_witness; второе глава называет на стр. 32 и в сноске 1, здесь — сокращённо.",
   "lines": [
-   179
+   180
   ],
   "file_sha": "a288bdd5755ae466a36fec1074bab4f5df661aaf"
  },
@@ -129426,7 +129426,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 3, слово автора): было «и над процессами отрезка» без условия. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated).",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -129447,7 +129447,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 3, слово автора): было «нужен лишь там, где завершённая сторона классифицируется целиком». unit_interval_uncountable_general_definite: то же для valid_enumeration (произвольные процессы Коши в [0,1]) из двух посылок — исключённого третьего и извлечения единственного свидетеля (наименьшая скорость) — Closed under the global context; unit_interval_uncountable_general: без исключённого третьего, Axioms: ToS_Axioms.L4_witness. Необходимость исключённого третьего (или L4) для произвольных перечислений не доказана: это цена нынешних доказательств.",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -129468,7 +129468,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 3, слово автора): было «над 2^ℕ и над отрезком» без условия. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated).",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -129523,8 +129523,8 @@
   "checked": "2026-11-12",
   "note": "Countability_Q.v:471: (forall n m, enum_QPos n = enum_QPos m -> n = m) /\\ (forall a b, Z.gcd (Z.pos a) (Z.pos b) = 1 -> exists n, enum_QPos n = (a, b)) — биекция с положительными несократимыми парами (попадание в несократимые — enum_coprime, :189). Для всех рациональных то же даёт Q_bijection (:759). Closed under the global context.",
   "lines": [
-   138,
-   180
+   139,
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -129545,13 +129545,13 @@
   "checked": "2026-11-12",
   "note": "diagonal f : BinProcess — функция, определённая при всех n; diagonal_differs (:85): forall f n, ~ bp_eq (diagonal f) (f n).",
   "lines": [
-   91,
-   109,
-   139,
-   162,
-   179,
-   181,
-   182
+   92,
+   110,
+   140,
+   163,
+   180,
+   182,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129640,9 +129640,9 @@
   "checked": "2026-11-12",
   "note": "Цена верна. Неточность ссылки: enum_QPos обходит положительные несократимые пары; обход всех рациональных — enum_Q (:582), его свойства — Q_countable (:610) и Q_bijection (:759). Все — Closed under the global context.",
   "lines": [
-   62,
-   161,
-   180
+   63,
+   162,
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -129663,17 +129663,17 @@
   "checked": "2026-11-12",
   "note": "Цена обеих — Closed under the global context. Теорема об отрезке из diagonal_differs не выводится: ShrinkingIntervals_ERR.v файл ProcessDiagonal.v не подключает, доказательства независимы; общее у них — приём (на шаге n уйти от n-го члена). Теорема об отрезке — для регулярных перечислений.",
   "lines": [
-   163,
-   179,
-   183
+   164,
+   180,
+   184
   ],
   "file_sha": "583068d9e1bc57600040cd2f056e4976bba65417"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md",
-  "line": 163,
-  "claim": "Классическая логика входит позже — в дихотомии завершённой стороны; там граница финитизации и совпадает с границей конструктивности — наблюдение, к которому Часть X будет возвращаться.",
+  "line": 165,
+  "claim": "Классическая логика входит позже — в дихотомии завершённой стороны, где спрашивают о всей совокупности сразу. Граница финитизации и граница конструктивности — две линии: к этому наблюдению Часть X будет возвращаться, а сводит его Глава 20.1.",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -129684,7 +129684,7 @@
   "page_price": "классическая логика — в дихотомии",
   "verdict": "ok",
   "checked": "2026-11-12",
-  "note": "статус честен: совпадение границ названо наблюдением. У дихотомии компилятор называет Classical_Prop.classic и ToS_Axioms.L4_witness."
+  "note": "исправлено 16.12.2026 (вопрос 376-а, слово автора): было «Классическая логика входит позже — в дихотомии завершённой стороны; там граница финитизации и совпадает с границей конструктивности — наблюдение, к которому Часть X будет возвращаться.»; у дихотомии компилятор называет Classical_Prop.classic и ToS_Axioms.L4_witness."
  },
  {
   "batch": "audit-part-10",
@@ -129758,8 +129758,8 @@
   "checked": "2026-11-12",
   "note": "В допущениях process_continuum_hypothesis стоит Classical_Prop.classic стандартной библиотеки; ToS_Axioms.v её реэкспортирует. Одноимённые местные объявления (foundation/Distinction.v, settheory/BorelDeterminacy.v) здесь не участвуют.",
   "lines": [
-   179,
-   183
+   180,
+   184
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -129780,13 +129780,13 @@
   "checked": "2026-11-12",
   "note": "ProcessDiagonal.v:94: Print Assumptions diagonal_differs; ответ сборки — Closed under the global context.",
   "lines": [
-   91,
-   109,
-   139,
-   162,
-   179,
-   181,
-   182
+   92,
+   110,
+   140,
+   163,
+   180,
+   182,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -129807,8 +129807,8 @@
   "checked": "2026-11-12",
   "note": "ToS_Axioms.v:105: Axiom L4_witness : forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x : A | P x}; стоит в допущениях process_continuum_hypothesis.",
   "lines": [
-   179,
-   183
+   180,
+   184
   ],
   "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
@@ -129833,7 +129833,7 @@
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md",
-  "line": 179,
+  "line": 180,
   "claim": "[^1]: Счётность: `Countability_Q.v`, заголовок «AXIOMS: NONE (not even classic!)». Диагональ: `diagonal_differs` (`ProcessDiagonal.v`) — файл явно печатает `Print Assumptions` и получает «Closed under the global context». Несчётность $[0,1]$: `unit_interval_un",
   "theorem": null,
   "file": "src/ProcessDiagonal.v",
@@ -129847,9 +129847,9 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   179,
-   181,
-   182
+   180,
+   182,
+   183
   ],
   "auto": true,
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
@@ -129857,7 +129857,7 @@
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md",
-  "line": 179,
+  "line": 180,
   "claim": "[^1]: Счётность: `Countability_Q.v`, заголовок «AXIOMS: NONE (not even classic!)». Диагональ: `diagonal_differs` (`ProcessDiagonal.v`) — файл явно печатает `Print Assumptions` и получает «Closed under the global context». Несчётность $[0,1]$: `unit_interval_un",
   "theorem": null,
   "file": "src/ShrinkingIntervals_ERR.v",
@@ -129871,8 +129871,8 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   179,
-   183
+   180,
+   184
   ],
   "auto": true,
   "file_sha": "583068d9e1bc57600040cd2f056e4976bba65417"
@@ -129880,7 +129880,7 @@
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md",
-  "line": 179,
+  "line": 180,
   "claim": "[^1]: Счётность: `Countability_Q.v`, заголовок «AXIOMS: NONE (not even classic!)». Диагональ: `diagonal_differs` (`ProcessDiagonal.v`) — файл явно печатает `Print Assumptions` и получает «Closed under the global context». Несчётность $[0,1]$: `unit_interval_un",
   "theorem": null,
   "file": "src/ProcessContinuumHypothesis.v",
@@ -129894,7 +129894,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   179
+   180
   ],
   "auto": true,
   "file_sha": "a288bdd5755ae466a36fec1074bab4f5df661aaf"
@@ -129916,7 +129916,7 @@
   "checked": "2026-11-12",
   "note": "Print Assumptions: Classical_Prop.classic и ToS_Axioms.L4_witness — совпадает дословно. Формулировка — запись к стр. 30.",
   "lines": [
-   179
+   180
   ],
   "file_sha": "a288bdd5755ae466a36fec1074bab4f5df661aaf"
  },
@@ -129937,9 +129937,9 @@
   "checked": "2026-11-12",
   "note": "Команда стоит в файле (:3632); ответ сборки — Closed under the global context. Запись сверки 12.11 подтверждена.",
   "lines": [
-   163,
-   179,
-   183
+   164,
+   180,
+   184
   ],
   "file_sha": "583068d9e1bc57600040cd2f056e4976bba65417"
  },
@@ -129960,7 +129960,7 @@
   "checked": "2026-11-12",
   "note": "enum_injective (:291): forall n m, enum_QPos n = enum_QPos m -> n = m. Closed under the global context.",
   "lines": [
-   180
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -129981,7 +129981,7 @@
   "checked": "2026-11-12",
   "note": "enum_Q (:582) — определение; теоремы о нём — Q_countable (:610, каждое рациональное получено) и Q_bijection (:759, взаимная обратность с index_of_Q) — Closed under the global context; в сноске они не названы.",
   "lines": [
-   180
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -130002,9 +130002,9 @@
   "checked": "2026-11-12",
   "note": "Countability_Q.v:106: enum_QPos : nat -> QPos, QPos := positive * positive (:42); несократимость значений — отдельная теорема enum_coprime (:189), Closed under the global context.",
   "lines": [
-   62,
-   161,
-   180
+   63,
+   162,
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -130025,7 +130025,7 @@
   "checked": "2026-11-12",
   "note": "enum_surjective (:450): forall a b : positive, Z.gcd (Z.pos a) (Z.pos b) = 1 -> exists n, enum_QPos n = (a, b) — сюръективность на несократимые пары; свидетель вычисляется (index_of_QPos). Closed under the global context.",
   "lines": [
-   180
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -130046,8 +130046,8 @@
   "checked": "2026-11-12",
   "note": "Q_positive_countable (:471) — конъюнкция enum_injective и enum_surjective. Closed under the global context.",
   "lines": [
-   138,
-   180
+   139,
+   181
   ],
   "file_sha": "a89df02e9b97609af3e40d4bc18f7505ac68d401"
  },
@@ -130068,20 +130068,20 @@
   "checked": "2026-11-12",
   "note": "Совпадает с утверждением: Lemma diagonal_differs : forall f n, ~ bp_eq (diagonal f) (f n) (:85).",
   "lines": [
-   91,
-   109,
-   139,
-   162,
-   179,
-   181,
-   182
+   92,
+   110,
+   140,
+   163,
+   180,
+   182,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md",
-  "line": 181,
+  "line": 182,
   "claim": "[^3]: `diagonal` и `diagonal_differs` (`ProcessDiagonal.v`): $\\forall f n,\\ \\lnot \\texttt{bp\\_eq} (\\texttt{diagonal}  f) (f n)$. Используется только то, что `flip` (булево отрицание) не оставляет на месте ни одно значение (`flip_neq`: $\\texttt{flip}\\ b \\neq b$",
   "theorem": "flip",
   "file": "src/ProcessDiagonal.v",
@@ -130095,7 +130095,7 @@
   "checked": "2026-11-12",
   "note": "упоминание имени (Definition); проверено существование; объявлений с таким именем 2 (файл назван в главе)",
   "lines": [
-   181
+   182
   ],
   "auto": true,
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
@@ -130117,7 +130117,7 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 3, слово автора): было «используется только инволютивность flip» — доказательство diagonal_differs применяет flip_neq : forall b, flip b <> b; одной инволютивности недостаточно (тождественная функция инволютивна). Closed under the global context.",
   "lines": [
-   181
+   182
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
@@ -130138,15 +130138,15 @@
   "checked": "2026-11-12",
   "note": "cantor_for_processes (:118): forall f : nat -> BinProcess, exists g, forall n, ~ bp_eq g (f n); доказательство (:120–123) — свидетель diagonal f и diagonal_differs. Closed under the global context.",
   "lines": [
-   108,
-   182
+   109,
+   183
   ],
   "file_sha": "5d78e9d2e6ee4624eff1f08b22f074b583e0dac8"
  },
  {
   "batch": "audit-part-10",
   "chapter": "10 Теория множеств без аксиомы выбора/02 Счётность конструктивна; несчётность — правило о процессах.md",
-  "line": 183,
+  "line": 184,
   "claim": "[^5]: `unit_interval_uncountable_trisect_v2` (`ShrinkingIntervals_ERR.v`) — главная теорема файла: никакое *регулярное* перечисление (каждый член — процесс в $[0,1]$ с оценкой $|R_m - R_k| \\le 1/m + 1/k$) не исчерпывает процессы отрезка. Допущений нет: файл им",
   "theorem": null,
   "file": "src/UnitIntervalUncountableGeneral.v",
@@ -130160,7 +130160,7 @@
   "checked": "2026-11-12",
   "note": "упоминание файла; проверено существование",
   "lines": [
-   183
+   184
   ],
   "auto": true,
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
@@ -130182,7 +130182,7 @@
   "checked": "2026-11-12",
   "note": "Новая теорема шага 3: forall E, valid_enumeration E -> exists D, … ; скорость каждого члена извлекается L4_witness из условия Коши (свидетель не единствен). Axioms: ToS_Axioms.L4_witness.",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -130203,7 +130203,7 @@
   "checked": "2026-11-12",
   "note": "Новая теорема шага 3. unit_interval_uncountable_general_definite: то же для valid_enumeration (произвольные процессы Коши в [0,1]) из двух посылок — исключённого третьего и извлечения единственного свидетеля (наименьшая скорость) — Closed under the global context; unit_interval_uncountable_general: без исключённого третьего, Axioms: ToS_Axioms.L4_witness. При classic и L4_definite — unit_interval_uncountable_general_L3_L4 (classic + L4_witness).",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -130224,7 +130224,7 @@
   "checked": "2026-11-12",
   "note": "Новая теорема шага 3. unit_interval_uncountable_modulated : forall E mu, valid_modulated_enumeration E mu -> exists D, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)) — Closed under the global context; теорема ShrinkingIntervals_ERR.v (регулярные перечисления) — её частный случай (regular_is_modulated).",
   "lines": [
-   183
+   184
   ],
   "file_sha": "975b7582d6cf7e67ab35341c8c1417ffc2e2e2c1"
  },
@@ -130245,9 +130245,9 @@
   "checked": "2026-11-12",
   "note": "исправлено 13.11 (Часть X, шаг 3, слово автора): было «[0,1] несчётен» без условия. unit_interval_uncountable_trisect_v2 : forall E, valid_regular_enumeration E -> exists D, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)). Closed under the global context.",
   "lines": [
-   163,
-   179,
-   183
+   164,
+   180,
+   184
   ],
   "file_sha": "583068d9e1bc57600040cd2f056e4976bba65417"
  },
@@ -130268,9 +130268,9 @@
   "checked": "2026-11-12",
   "note": "Импорты: ToS_Axioms (:72) и Classical_Pred_Type (:73); Print Assumptions — Closed under the global context; слово classic в файле встречается только в комментариях.",
   "lines": [
-   163,
-   179,
-   183
+   164,
+   180,
+   184
   ],
   "file_sha": "583068d9e1bc57600040cd2f056e4976bba65417"
  },

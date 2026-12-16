@@ -1,0 +1,8 @@
+// node apply-377.cjs [--write] — замены в записях базы; каждая фраза обязана встретиться в записи ровно один раз.
+const fs=require('fs'),path=require('path');const R=path.resolve(__dirname,'../../..')+'/';const S=JSON.parse(fs.readFileSync(__dirname+'/spec-377.json','utf8'));const W=process.argv.includes('--write');
+const pa={};for(const l of fs.readFileSync('C:/Users/abary/tos-audit-build/pa-all.tsv','utf8').split('\n')){const [f,,,n,o]=l.split('\t');if(o)(pa[f]=pa[f]||[]).push(o)}
+const T={};let bad=0,n=0;const esc=s=>JSON.stringify(s).slice(1,-1);const md=['# Вопрос 377: цена, которой больше нет — записи базы','','В каждом из этих файлов компилятор не находит ни одной аксиомы (`Print Assumptions` по всем объявлениям). Оценки новизны не меняются.',''];
+for(const [f,p,reps] of S){const F=R+'docs/database/'+f+'.json';T[F]=T[F]||fs.readFileSync(F,'utf8');let t=T[F];if(pa[p].some(o=>/classic|L4_w/.test(o))&&!p.endsWith('ChoicePriceMap.v')){console.log('цена не нулевая',p);bad++}
+ const i=t.indexOf(JSON.stringify(p));const pos=t.indexOf('"path"',i+p.length);const e=pos<0?t.length:pos;let r=t.slice(i,e);md.push('## `'+p+'` ('+pa[p].length+' объявлений, с аксиомами — '+pa[p].filter(o=>/classic|L4_w/.test(o)).length+')','');
+ for(const [a,b] of reps){const A=a.startsWith('"')?a:esc(a),B=a.startsWith('"')?b:esc(b);const c=r.split(A).length-1;if(c!==1){console.log('совпадений '+c+': '+p+' | '+a.slice(0,80));bad++;continue}r=r.split(A).join(B);n++;md.push('- было: '+a,'  стало: '+b)}md.push('');T[F]=t.slice(0,i)+r+t.slice(e)}
+console.log('замен',n,'; ошибок',bad,'; файлов',S.length);if(!bad){for(const F in T)JSON.parse(T[F]);fs.writeFileSync(__dirname+'/таблица-377.md',md.join('\n'));if(W)for(const F in T)fs.writeFileSync(F,T[F])}
