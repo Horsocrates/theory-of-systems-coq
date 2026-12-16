@@ -221,10 +221,10 @@
   {
    "line": 257,
    "theorem": null,
-   "claim": "(16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»).",
+   "claim": "(17 файлов, 440 `Qed`, 0 `Admitted`, 0 аксиом — все 498 объявлений проходят `Print Assumptions` как «Closed under the global context»).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8). [05.12.2026, закрытие Части XIII, решение автора 56-а: счёт каталога на странице приведён к действительному — 14 файлов, 287 Qed.] [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): в слой приняты DirichletMobiusComplete.v (51 Qed) и ChebyshevPsiBounds.v (75 Qed); счёт на странице — 16 файлов, 413 Qed, 465 объявлений, все замкнуты по общей таблице Print Assumptions (45 218 строк).]"
+   "note": "Место 1.7. Исправлено 05.12.2026 словами (слово автора «Все А; делай», вопрос 56). На 05.12.2026 в src/numbertheory/ 12 файлов и 234 Qed (ArithmeticFunctions 23, Bezout 23, ChineseRemainder 17, EuclidInfinitude 5, EulerFermat 14, EulerTheorem 13, FTA 34, MobiusDirichlet 21, PrimeCounting 9, PrimeFactorization 21, PrimesAsAlgorithm 39, VonMangoldt 15); Admitted нет; все 272 объявления каталога замкнуты. Если следующие шаги добавят файлы в каталог, число правится при закрытии Части. То же прежнее число остаётся на странице 13.7 (место 7.7, шаг 8). [05.12.2026, закрытие Части XIII, решение автора 56-а: счёт каталога на странице приведён к действительному — 14 файлов, 287 Qed.] [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): в слой приняты DirichletMobiusComplete.v (51 Qed) и ChebyshevPsiBounds.v (75 Qed); счёт на странице — 16 файлов, 413 Qed, 465 объявлений, все замкнуты по общей таблице Print Assumptions (45 218 строк).] [16.12.2026, слово автора, вопрос 387.]"
   },
   {
    "line": 257,
