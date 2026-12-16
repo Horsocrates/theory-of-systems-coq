@@ -1,0 +1,11 @@
+@@FILE site/math/cards/src/foundation/H1ConstructivityDecidable.v.md
+@@OLD
+Чтение, которому служит файл, — наблюдение проекта H1 («граница финитизации есть граница конструктивности»). Формулы файла держат одну его часть: на целых числах вопрос решён, и обе стороны доказаны без аксиом. Место, где исключённое третье требуется как аксиома, формулы файла не называют: это его горизонт.
+@@NEW
+Чтение, которому служит файл, — запись свода H1, и линий в ней две. Одна делит «равен конечному данному» и «никакому не равен»; здесь это «есть рациональный корень» и «рационального корня нет», и обе стороны доказаны без аксиом. Другая — решается ли вопрос сразу для всякого данного: на целых числах решается, и это держит `decide_elementZ`. Цена появляется там, где тот же вопрос задан о произвольном процессе (Глава 20.1 тома); формулы файла этого места не называют: это его горизонт.
+@@END
+@@OLD
+The reading the file serves is the project's observation H1 ("the finitization boundary is the constructivity boundary"). The formulas of the file hold one part of it: on the integers the question is decided, and both sides are proved without axioms. The place where excluded middle is required as an axiom is not named by the formulas of the file: it is its horizon.
+@@NEW
+The reading the file serves is entry H1 of the summary of results, and there are two lines in it. One separates "equal to a finite datum" from "equal to none"; here these are "there is a rational root" and "there is no rational root", and both sides are proved without axioms. The other asks whether the question is decided at once for every datum: on the integers it is, and this is held by `decide_elementZ`. A price appears where the same question is asked about an arbitrary process (Chapter 20.1 of the tome); the formulas of the file do not name that place: it is its horizon.
+@@END
