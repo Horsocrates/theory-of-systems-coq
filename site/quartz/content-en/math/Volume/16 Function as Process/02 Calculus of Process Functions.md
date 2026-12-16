@@ -2,7 +2,7 @@
 title: "Chapter 2. The Calculus of Process Functions"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/02 Исчисление функций-процессов.md"
-sourceBlob: dc402c833c4c13e94aaedf97cb3d4191334f767f
+sourceBlob: ea7a74d45e0d54f0e451d30bacbeacf83598432a
 translated: 2026-12-16
 status: draft
 ---
@@ -65,7 +65,7 @@ $$
 Definition fps_deriv (f : FPS) : FPS := fun n => inject_Z (Z.of_nat (S n)) * f (S n).
 ```
 
-And here is the observation for the sake of which reification was undertaken. *Classically* the derivative is the *limit* of a difference quotient—an object of the role-limit side, $\varepsilon$-$\delta$, an infinite process of approximation. But for a function *reified as a coefficient process*, the derivative is *finite arithmetic*: a shift of the sequence by one step and multiplication of the $n$-th term by $(n+1)$. Neither limit nor analysis. The differentiation of a process function is an *Element* operation: it is *computed*, not *taken as a limit*. What classically lives on the role-limit side passes, on the reified function, to the Element side—exactly as multiplication reduced to a finite convolution. The two derivatives are moreover coordinated: where the series has values, the limit of the difference quotient of the values equals the value of the series obtained by this computation.[^12]
+And here is the observation for the sake of which reification was undertaken. *Classically* the derivative is the *limit* of a difference quotient—a role-limit: $\varepsilon$-$\delta$, an infinite process of approximation. But for a function *reified as a coefficient process*, the derivative is *finite arithmetic*: a shift of the sequence by one step and multiplication of the $n$-th term by $(n+1)$. Neither limit nor analysis. The differentiation of a process function is an *Element* operation: it is *computed*, not *taken as a limit*. What classically lives on the role-limit side passes, on the reified function, to the Element side—exactly as multiplication reduced to a finite convolution. The two derivatives are moreover coordinated: where the series has values, the limit of the difference quotient of the values equals the value of the series obtained by this computation.[^12]
 
 And the reified basic functions satisfy their defining identities *at the level of coefficients*—in the formal sense, as equalities of coefficient processes, without any convergence. The formal exponential is a *fixed point* of the formal derivative: $(e^x)' = e^x$, because $(n+1)\cdot\frac{1}{(n+1)!} = \frac{1}{n!}$. And the series $-\ln(1-x)$—which is exactly $\texttt{log1m\_fps}$ (with coefficients $c_0 = 0$, $c_{k+1} = 1/(k{+}1)$)—gives the geometric function: $\bigl(-\ln(1-x)\bigr)' =
 \frac{1}{1-x}$, because $(n+1)\cdot\frac{1}{n+1} = 1$ is the constant coefficient of the geometric function. Both identities are finite equalities of coefficients, not passages to the limit.[^7]
