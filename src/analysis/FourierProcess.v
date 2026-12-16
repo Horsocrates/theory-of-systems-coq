@@ -2,7 +2,7 @@
     Elements: DFTProcess, dft_at_stage, fourier_is_process
     Roles:    DFT_N at stage N is finite; {DFT_N} is a process
     Rules:    P4: no completed "infinite Fourier transform" — only the process
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE P4 DIFFERENCE:

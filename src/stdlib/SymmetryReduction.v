@@ -3,7 +3,7 @@
     Roles:    Z₂ × Z₂ symmetry reduces 8×8 → four 2×2 blocks
     Rules:    Involutions commute with transfer matrix → block diag
     Status:   Stdlib
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

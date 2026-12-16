@@ -2,7 +2,7 @@
     Elements: |U_{ij}|^p row sums for p=1,2,4
     Roles:    p=2 is the ONLY exponent giving normalized probabilities
     Rules:    U†U=I → Σ|U_{ij}|²=1. p≠2 → Σ|U_{ij}|^p≠1.
-    STATUS:   15 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     ★★★★★ BORN RULE FROM LOGIC

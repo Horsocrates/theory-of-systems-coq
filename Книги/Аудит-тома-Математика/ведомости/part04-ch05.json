@@ -555,24 +555,6 @@
    "note": "исправлено 12.11 (шаг 12, слово автора «А»): было «место это поучительное… в одном месте»; мест два — countable_union_enum (:70–78, L4_witness применён напрямую) и pick_dir (:272–275, через L3_informative); Print Assumptions pick_dir: Classical_Prop.classic и ToS_Axioms.L4_witness; countable_union_enum: только L4_witness"
   },
   {
-   "line": 834,
-   "theorem": "pick_dir",
-   "file": "src/ProcessContinuumHypothesis.v",
-   "claim": "Второе место — сама главная цепь. Функция `pick_dir` на каждом шаге смотрит на одно из двух продолжений узла: если путей через него неперечислимо много, цепь идёт туда, иначе — в другую сторону.",
-   "page_price": "classic + L4_witness",
-   "verdict": "ok",
-   "note": "исправлено 12.11 (шаг 12, слово автора «А») — абзац добавлен: pick_dir T sigma := if L3_informative (perf_subtree T (sigma ++ [false])) then false else true; perf_subtree T s := T s /\\ ~ is_enumerable (paths_extending T s); L3_informative : forall P, {P} + {~P} (ToS_Axioms.v:119) стоит на classic + L4_witness; Print Assumptions pick_dir: Classical_Prop.classic и ToS_Axioms.L4_witness; countable_union_enum: только L4_witness"
-  },
-  {
-   "line": 838,
-   "theorem": "L3_informative",
-   "file": "src/ToS_Axioms.v",
-   "claim": "закон исключённого третьего нужен в информативной форме (`L3_informative` из `ToS_Axioms.v`), а она выводится из `classic` вместе с `L4_witness`",
-   "page_price": "classic + L4_witness",
-   "verdict": "ok",
-   "note": "исправлено 12.11 (шаг 12) — фраза добавлена: Lemma L3_informative : forall P : Prop, {P} + {~P} (ToS_Axioms.v:119); Print Assumptions: Classical_Prop.classic и ToS_Axioms.L4_witness"
-  },
-  {
    "line": 823,
    "theorem": null,
    "file": "src/ProcessContinuumHypothesis.v",
@@ -589,6 +571,24 @@
    "page_price": "L4",
    "verdict": "ok",
    "note": "apply L4_witness к (HF n) — из exists f в {f | …} (ProcessContinuumHypothesis.v:76–78); Print Assumptions: только L4_witness"
+  },
+  {
+   "line": 834,
+   "theorem": "pick_dir",
+   "file": "src/ProcessContinuumHypothesis.v",
+   "claim": "Второе место — сама главная цепь. Функция `pick_dir` на каждом шаге смотрит на одно из двух продолжений узла: если путей через него неперечислимо много, цепь идёт туда, иначе — в другую сторону.",
+   "page_price": "classic + L4_witness",
+   "verdict": "ok",
+   "note": "исправлено 12.11 (шаг 12, слово автора «А») — абзац добавлен: pick_dir T sigma := if L3_informative (perf_subtree T (sigma ++ [false])) then false else true; perf_subtree T s := T s /\\ ~ is_enumerable (paths_extending T s); L3_informative : forall P, {P} + {~P} (ToS_Axioms.v:119) стоит на classic + L4_witness; Print Assumptions pick_dir: Classical_Prop.classic и ToS_Axioms.L4_witness; countable_union_enum: только L4_witness"
+  },
+  {
+   "line": 838,
+   "theorem": "L3_informative",
+   "file": "src/ToS_Axioms.v",
+   "claim": "закон исключённого третьего нужен в информативной форме (`L3_informative` из `ToS_Axioms.v`), а она выводится из `classic` вместе с `L4_witness`",
+   "page_price": "classic + L4_witness",
+   "verdict": "ok",
+   "note": "исправлено 12.11 (шаг 12) — фраза добавлена: Lemma L3_informative : forall P : Prop, {P} + {~P} (ToS_Axioms.v:119); Print Assumptions: Classical_Prop.classic и ToS_Axioms.L4_witness"
   },
   {
    "line": 845,
@@ -715,6 +715,15 @@
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessSignedBinary.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 925,
+   "theorem": "bin_midpoint_double_representation",
+   "file": "src/process/ProcessSignedBinary.v",
+   "claim": "`bin_ones_equiv_one` ($0{,}111\\ldots_2 = 1$). Полный же конструктивный мост без единой аксиомы ($F$-19) закрыт в модуле `process/ProcessSignedBinary.v` (0 аксиом): во-первых, с `bin_to_real_is_Cauchy` снята зависимость от $L3$ (`bin_to_real_is_Cauchy_0ax`), до",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
   }
  ]
 }

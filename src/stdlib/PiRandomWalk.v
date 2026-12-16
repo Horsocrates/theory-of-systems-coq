@@ -3,7 +3,7 @@
     Roles:    P(return to origin after 2K steps) = C(2K,K)/4^K
     Rules:    1/(K·P²) → π as K → ∞ (Stirling's approximation)
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

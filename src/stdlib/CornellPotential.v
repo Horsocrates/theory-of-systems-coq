@@ -3,7 +3,7 @@
     Roles:    Lattice discretization of Cornell potential; crossover physics
     Rules:    All Q arithmetic, no Admitted
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

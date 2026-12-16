@@ -5,7 +5,7 @@
     Rules:    Padé approximant for exp(-x) decay of overlap
     Status:   computed | verified
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

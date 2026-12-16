@@ -7,7 +7,7 @@
     Rules:    S = S_Regge + S_gauge, back-reaction modifies deficit
     Status:   complete
 
-    STATUS: 30 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

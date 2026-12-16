@@ -3,7 +3,7 @@
     Roles:    Classical requires n queries to learn secret s; quantum requires 1
     Rules:    Exponential-to-constant speedup for hidden linear function problem
     Status:   Stdlib -- Six Directions Phase 2, Section C4
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

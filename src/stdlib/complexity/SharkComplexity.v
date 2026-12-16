@@ -12,7 +12,7 @@
     to keep this file standalone; see SharkovskiiMarkov.v for the
     formal Sharkovskii ordering.
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

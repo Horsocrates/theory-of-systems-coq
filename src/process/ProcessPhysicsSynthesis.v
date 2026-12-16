@@ -14,7 +14,7 @@
     Ground state = flat + vacuum -> Mass gap = 289/384 ->
     Confinement across phase transition.
 
-    STATUS: 21 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

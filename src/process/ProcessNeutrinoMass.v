@@ -7,7 +7,7 @@
     Rules:    m_ν/m_D = (1/3)^distance, distance = P3 level separation
     Status:   complete
 
-    STATUS: 30 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -154,6 +154,26 @@
    "assumptions": "Closed under the global context"
   },
   {
+   "line": 142,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Метод недооценивает решение»: euler_quadratic_underestimates : forall N : nat, (0 < N)%nat -> euler_traj f_two_t 0 N N < 1 (EulerTrajectoryGeneral.v:129) — значение метода в момент t = 1 строго меньше точного. Closed under the global context.",
+   "theorem": "euler_quadratic_underestimates",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Метод недооценивает решение (выпуклая кривая обгоняет свои касательные), и мера этого отставания на каждой конкретной сетке вычислена точно: в момент $t = 1$ ошибка равна шагу сетки, $1/N$."
+  },
+  {
+   "line": 144,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Убывание ошибки с ростом N — теорема: euler_quadratic_error_decreases : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 (S N) (S N) < 1 - euler_traj f_two_t 0 N N (EulerTrajectoryGeneral.v:140) — при переходе от сетки N к сетке N + 1 ошибка строго убывает. Closed under the global context. Предел N → ∞ не строится — как и сказано на странице.",
+   "theorem": "euler_quadratic_error_decreases",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Уменьшение ошибки — это *измельчение сетки*, рост $N$: следующее направление процесса, а не достроенный предел."
+  },
+  {
    "line": 150,
    "theorem": "euler_step_concrete",
    "file": "src/analysis/PicardLindelof.v",
@@ -191,6 +211,16 @@
    "note": "2, 9/4, 625/256 — euler_traj_exp_1, _2, _4 (PicardLindelof.v:87, :98, :109); 64/27 — exp1_2 (ProcessExpProcess.v:64), стадия разрешения 3. Для euler_traj при N = 3 отдельной леммы нет; замкнутый вид на всякой сетке — euler_traj_exp_closed (EulerTrajectoryGeneral.v:159), связь с exp1_process — exp1_is_euler_traj (:176)."
   },
   {
+   "line": 178,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора) (формализацией; текст страницы не менялся): монотонный рост и ограниченность сверху названы свойствами процесса; до 19.11 они были проверены на отдельных стадиях. Теперь: exp1_ladder : forall N : nat, 2 <= exp1_process N /\\ exp1_process N < exp1_process (S N) /\\ exp1_process (S N) < 3 (ProcessExpLadder.v:669). Closed under the global context. Свойство Коши — exp1_is_Cauchy : is_Cauchy exp1_process (ProcessExpLadder.v:729), где is_Cauchy R := forall eps, 0 < eps -> exists N, forall m n, (N <= m)%nat -> (N <= n)%nat -> Qabs (R m - R n) < eps (ProcessCore.v:68). Номер стадии предъявлен явно — из exp1_modulus (:699) и ladder_archimedean (:86). Closed under the global context. «Ни одна не равна e» — теоремы нет и в этом слое быть не может: e как объект не строится; из строгого роста следует, что никакие две стадии не равны между собой.",
+   "theorem": "exp1_ladder",
+   "file": "src/process/ProcessExpLadder.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Каждая стадия конечна и предъявима; ни одна не равна $e$; и сходимость — это свойство процесса (монотонный рост, ограниченность сверху), а не достроенный объект на его конце."
+  },
+  {
    "line": 183,
    "theorem": "exp1_is_euler",
    "file": "src/process/ProcessExpProcess.v",
@@ -217,6 +247,36 @@
    "verdict": "ok",
    "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): было «рост проверен на конкретных стадиях» (exp1_climb, ProcessExpProcess.v:149 — две пары соседних стадий). Теперь: exp1_increasing : forall N : nat, exp1_process N < exp1_process (S N) (ProcessExpLadder.v:657) — строгий рост на каждой стадии. Closed under the global context.",
    "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 183,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): слова «и сверху тройкой… для всех N» имеют опору: exp1_upper : forall N : nat, exp1_process N < 3 (ProcessExpLadder.v:601). Доказательство — через qpow_quad_strict (:318): при 0 < h и (k+1)·h <= 1 верно (1 + h)^(k+1) < 1 + (k+1)·h + ((k+1)·h)²; бином не используется. Closed under the global context.",
+   "theorem": "exp1_upper",
+   "file": "src/process/ProcessExpLadder.v",
+   "assumptions": "Closed under the global context",
+   "claim": "тамошняя последовательность $(1+1/(N{+}1))^{N+1}$ — та же лестница рациональных стадий, и доказано, что она *есть* траектория Эйлера уравнения $y' = y$ при $t = 1$, ограничена снизу двойкой (по неравенству Бернулли) и сверху тройкой и растёт на каждой стадии — всё это *для всех* $N$;"
+  },
+  {
+   "line": 183,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Она есть траектория Эйлера» — для траектории самой главы: exp1_is_euler_traj : forall N : nat, exp1_process N == euler_traj f_identity 1 (S N) (S N) (EulerTrajectoryGeneral.v:176); euler_traj_is_euler_yeqy : forall (y0 : Q) (N k : nat), euler_traj f_identity y0 N k == euler_yeqy (1 / inject_Z (Z.of_nat N)) y0 k (:169) — рекурсия главы (euler_traj) и локальная рекурсия ProcessExpProcess.v (euler_yeqy, :40) связаны теоремой. Closed under the global context.",
+   "theorem": "exp1_is_euler_traj",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "тамошняя последовательность $(1+1/(N{+}1))^{N+1}$ — та же лестница рациональных стадий, и доказано, что она *есть* траектория Эйлера уравнения $y' = y$ при $t = 1$, ограничена снизу двойкой (по неравенству Бернулли) и сверху тройкой и растёт на каждой стадии — всё это *для всех* $N$;"
+  },
+  {
+   "line": 186,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): новое утверждение страницы (сближение стадий). exp1_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (exp1_process m - exp1_process n) < 3 / inject_Z (Z.of_nat (S N0)) (ProcessExpLadder.v:699). exp1_process N есть стадия разрешения N + 1 (ProcessExpProcess.v:47), поэтому в счёте по разрешениям: при разрешениях не меньше N0 + 1 разность меньше 3/(N0 + 1). Closed under the global context. Страница считает по разрешениям: «при разрешениях не меньше N₀… меньше чем на 3/N₀» — это exp1_modulus при N0 := N₀ − 1 (N₀ >= 1). На траектории главы — euler_exp_ladder_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (euler_exp_ladder m - euler_exp_ladder n) < 3 / inject_Z (Z.of_nat (S N0)) (EulerTrajectoryGeneral.v:210), где euler_exp_ladder N := euler_traj f_identity 1 (S N) (S N) (:207); euler_exp_ladder_is_Cauchy : is_Cauchy euler_exp_ladder (:217). Closed under the global context.",
+   "theorem": "exp1_modulus",
+   "file": "src/process/ProcessExpLadder.v",
+   "assumptions": "Closed under the global context",
+   "claim": "доказано и то, что стадии сближаются: при разрешениях не меньше $N_0$ любые две стадии $(1+1/N)^N$ различаются меньше чем на $3/N_0$.[^9]"
   },
   {
    "line": 188,
@@ -283,6 +343,35 @@
    "page_price": "",
    "verdict": "ok",
    "note": "ring закрывает euler_step_concrete (PicardLindelof.v:68), euler_step_additive, euler_step_scaling, grid_0; сравнения чисел — lia после развёртывания Qlt; euler_traj_0 — lra."
+  },
+  {
+   "line": 277,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): тактика field добавлена в перечень — ею закрыты названные в сноске euler_traj_linear_4 и euler_quadratic_error (PicardLindelof.v:157, :175). Это тактика Rocq; одноимённое определение field в src/foundation/KnowledgeDeterminacy.v:106 к главе отношения не имеет.",
+   "theorem": "field",
+   "external": true,
+   "assumptions": "не применимо (тактика)",
+   "claim": "Опорные файлы (Rocq-репозиторий ToS). `analysis/PicardLindelof.v`: `grid`, `euler_step`, `euler_traj` и теоремы о конкретных траекториях (`euler_traj_linear_4`, `euler_quadratic_error`, `euler_traj_exp_4` и др.) — точная рациональная арифметика (`vm_compute`, `field` или `ring`)."
+  },
+  {
+   "line": 277,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): новый файл назван. src/analysis/EulerTrajectoryGeneral.v — 18 Qed, одно определение (euler_exp_ladder); строк Axiom, Parameter, Admitted нет. Три названные теоремы: euler_traj_const_exact (:79), euler_traj_quadratic_closed (:105), euler_traj_exp_closed (:159) — каждая с кванторами по сетке N и узлу k, без посылок.",
+   "theorem": null,
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "claim": "`analysis/EulerTrajectoryGeneral.v`: те же три траектории в общем виде — на всякой сетке и во всяком узле (`euler_traj_const_exact`, `euler_traj_quadratic_closed`, `euler_traj_exp_closed`)."
+  },
+  {
+   "line": 277,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): убрано слово «батч C», названа проверка. src/process/ProcessExpLadder.v — 44 Qed; строк Axiom, Parameter, Admitted нет; оценки — exp1_upper (:601) и exp1_lower (ProcessExpProcess.v:129), рост — exp1_increasing (:657), сближение стадий — exp1_modulus (:699). Print Assumptions всех объявлений четырёх файлов — Closed under the global context (новые файлы — _p08step1/VerifyA.v, VerifyB.v). Оговорка: глава 8.5 сейчас называет только ProcessExpProcess.v; ProcessExpLadder.v она назовёт на шаге 5 — до того ссылка «(Глава 8.5)» для второго файла есть ссылка на тему главы.",
+   "theorem": null,
+   "file": "src/process/ProcessExpLadder.v",
+   "claim": "Для экспоненты как процесса — `ProcessExpProcess.v` и `ProcessExpLadder.v` (Глава 8.5): оценки, рост и сближение стадий для всех $N$. Все — 0 аксиом (проверено `Print Assumptions`).",
+   "assumptions": "все объявления четырёх файлов (PicardLindelof.v — 23 утверждения, EulerTrajectoryGeneral.v — 19 объявлений, ProcessExpProcess.v — 12 утверждений, ProcessExpLadder.v — 44 объявления): Closed under the global context"
   },
   {
    "line": 278,
@@ -366,6 +455,16 @@
    "note": "Lemma lipschitz_const : is_lipschitz_y f_const_one 0 (:195); is_lipschitz_y f L := forall t y1 y2, Qabs (f t y1 - f t y2) <= L * Qabs (y1 - y2) (:57). Одноимённая лемма есть в analysis/FTC.v:61; глава называет PicardLindelof.v."
   },
   {
+   "line": 281,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): добавлено имя общей теоремы. euler_traj_const_exact : forall (a y0 : Q) (N k : nat), euler_traj (f_const a) y0 N k == y0 + a * grid N k (EulerTrajectoryGeneral.v:79) — всякая постоянная правая часть a (f_const, PicardLindelof.v:322), всякое начальное значение, всякая сетка, всякий узел; посылок нет. Следствия: euler_traj_linear_exact : euler_traj f_const_one 0 N k == grid N k (:89); euler_traj_linear_end : (0 < N)%nat -> euler_traj f_const_one 0 N N == 1 (:96). Closed under the global context.",
+   "theorem": "euler_traj_const_exact",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В общем виде — `euler_traj_const_exact` в `EulerTrajectoryGeneral.v`: при всякой постоянной правой части $a$, всяком начальном значении, на всякой сетке и во всяком узле $y_k = y_0 + a\\,t_k$."
+  },
+  {
    "line": 282,
    "theorem": "euler_quadratic_error",
    "file": "src/analysis/PicardLindelof.v",
@@ -373,6 +472,46 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Утверждения совпадают: euler_traj f_two_t 0 4 4 == 3 # 4 (:165); 1 - euler_traj f_two_t 0 4 4 == 1 # 4 (:172). Обе леммы закрыты тактикой field."
+  },
+  {
+   "line": 282,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): добавлены имена общих теорем. euler_traj_quadratic_closed : forall N k : nat, euler_traj f_two_t 0 N k == grid N k * grid N k - grid N k * (1 / inject_Z (Z.of_nat N)) (EulerTrajectoryGeneral.v:105) — без посылок; euler_quadratic_defect (:116): отставание от t_k² в узле k равно grid N k * (1 / inject_Z (Z.of_nat N)). Closed under the global context. На странице h = 1/N — в утверждении 1 / inject_Z (Z.of_nat N).",
+   "theorem": "euler_traj_quadratic_closed",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
+  },
+  {
+   "line": 282,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "euler_quadratic_error_general : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 N N == 1 / inject_Z (Z.of_nat N) (EulerTrajectoryGeneral.v:122). Посылка 0 < N — сетка хотя бы из одного шага. Closed under the global context.",
+   "theorem": "euler_quadratic_error_general",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
+  },
+  {
+   "line": 282,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "«Ошибка положительна»: euler_quadratic_underestimates : forall N : nat, (0 < N)%nat -> euler_traj f_two_t 0 N N < 1 (EulerTrajectoryGeneral.v:129) — значение метода в момент t = 1 строго меньше точного. Closed under the global context.",
+   "theorem": "euler_quadratic_underestimates",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
+  },
+  {
+   "line": 282,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "euler_quadratic_error_decreases : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 (S N) (S N) < 1 - euler_traj f_two_t 0 N N (EulerTrajectoryGeneral.v:140) — при переходе от сетки N к сетке N + 1 ошибка строго убывает. Closed under the global context.",
+   "theorem": "euler_quadratic_error_decreases",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
   },
   {
    "line": 283,
@@ -391,6 +530,16 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Lemma lipschitz_identity : is_lipschitz_y f_identity 1 (:183). Одноимённая лемма есть в analysis/FTC.v:73; глава называет PicardLindelof.v."
+  },
+  {
+   "line": 283,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): добавлен замкнутый вид траектории главы. euler_traj_exp_closed : forall (y0 : Q) (N k : nat), euler_traj f_identity y0 N k == y0 * qpow (1 + 1 / inject_Z (Z.of_nat N)) k (EulerTrajectoryGeneral.v:159) — без посылок. Closed under the global context.",
+   "theorem": "euler_traj_exp_closed",
+   "file": "src/analysis/EulerTrajectoryGeneral.v",
+   "assumptions": "Closed under the global context",
+   "claim": "Замкнутый вид всей траектории — `euler_traj_exp_closed` в `EulerTrajectoryGeneral.v`: $y_k = y_0\\,(1+1/N)^k$ на всякой сетке."
   },
   {
    "line": 284,
@@ -446,164 +595,6 @@
    "verdict": "ok",
    "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): убрано слово «батч C»; цена относится к трём названным в сноске файлам. Print Assumptions: 12 утверждений ProcessExpProcess.v (команды для exp1_is_euler и exp1_lower стоят в конце самого файла, :166–:167), 44 объявления ProcessExpLadder.v и 19 объявлений EulerTrajectoryGeneral.v (_p08step1/VerifyA.v, VerifyB.v) — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
    "assumptions": "все объявления трёх файлов (ProcessExpProcess.v — 12 утверждений, ProcessExpLadder.v — 44 объявления, EulerTrajectoryGeneral.v — 19 объявлений): Closed under the global context"
-  },
-  {
-   "line": 286,
-   "theorem": null,
-   "file": "src/analysis/PicardLindelof.v",
-   "claim": "Шапка `PicardLindelof.v` даёт разметку прямо: Elements — правая часть $f$, узлы сетки $t_k$, значения траектории $y_k$; Roles — $f$ как векторное поле, $y_k$ как приближение, $h$ как размер шага; Rules — рекуррентность Эйлера $y_{k+1} = y_k + h f(t_k,y_k)$ и липшицево сжатие как оценка.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): роли и правила приведены к записанным в шапке (PicardLindelof.v:10–:12): «Elements: ODE rhs f, grid points t_k, trajectory values y_k»; «Roles: f -> VectorField, y_k -> Approximation, h -> StepSize»; «Rules: Euler recurrence (constitution), Lipschitz contraction (bound)». Формула шага — в строке :6 шапки: y_{k+1} = y_k + h*f(t_k,y_k)."
-  },
-  {
-   "line": 142,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "«Метод недооценивает решение»: euler_quadratic_underestimates : forall N : nat, (0 < N)%nat -> euler_traj f_two_t 0 N N < 1 (EulerTrajectoryGeneral.v:129) — значение метода в момент t = 1 строго меньше точного. Closed under the global context.",
-   "theorem": "euler_quadratic_underestimates",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Метод недооценивает решение (выпуклая кривая обгоняет свои касательные), и мера этого отставания на каждой конкретной сетке вычислена точно: в момент $t = 1$ ошибка равна шагу сетки, $1/N$."
-  },
-  {
-   "line": 144,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Убывание ошибки с ростом N — теорема: euler_quadratic_error_decreases : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 (S N) (S N) < 1 - euler_traj f_two_t 0 N N (EulerTrajectoryGeneral.v:140) — при переходе от сетки N к сетке N + 1 ошибка строго убывает. Closed under the global context. Предел N → ∞ не строится — как и сказано на странице.",
-   "theorem": "euler_quadratic_error_decreases",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Уменьшение ошибки — это *измельчение сетки*, рост $N$: следующее направление процесса, а не достроенный предел."
-  },
-  {
-   "line": 178,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора) (формализацией; текст страницы не менялся): монотонный рост и ограниченность сверху названы свойствами процесса; до 19.11 они были проверены на отдельных стадиях. Теперь: exp1_ladder : forall N : nat, 2 <= exp1_process N /\\ exp1_process N < exp1_process (S N) /\\ exp1_process (S N) < 3 (ProcessExpLadder.v:669). Closed under the global context. Свойство Коши — exp1_is_Cauchy : is_Cauchy exp1_process (ProcessExpLadder.v:729), где is_Cauchy R := forall eps, 0 < eps -> exists N, forall m n, (N <= m)%nat -> (N <= n)%nat -> Qabs (R m - R n) < eps (ProcessCore.v:68). Номер стадии предъявлен явно — из exp1_modulus (:699) и ladder_archimedean (:86). Closed under the global context. «Ни одна не равна e» — теоремы нет и в этом слое быть не может: e как объект не строится; из строгого роста следует, что никакие две стадии не равны между собой.",
-   "theorem": "exp1_ladder",
-   "file": "src/process/ProcessExpLadder.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Каждая стадия конечна и предъявима; ни одна не равна $e$; и сходимость — это свойство процесса (монотонный рост, ограниченность сверху), а не достроенный объект на его конце."
-  },
-  {
-   "line": 183,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): слова «и сверху тройкой… для всех N» имеют опору: exp1_upper : forall N : nat, exp1_process N < 3 (ProcessExpLadder.v:601). Доказательство — через qpow_quad_strict (:318): при 0 < h и (k+1)·h <= 1 верно (1 + h)^(k+1) < 1 + (k+1)·h + ((k+1)·h)²; бином не используется. Closed under the global context.",
-   "theorem": "exp1_upper",
-   "file": "src/process/ProcessExpLadder.v",
-   "assumptions": "Closed under the global context",
-   "claim": "тамошняя последовательность $(1+1/(N{+}1))^{N+1}$ — та же лестница рациональных стадий, и доказано, что она *есть* траектория Эйлера уравнения $y' = y$ при $t = 1$, ограничена снизу двойкой (по неравенству Бернулли) и сверху тройкой и растёт на каждой стадии — всё это *для всех* $N$;"
-  },
-  {
-   "line": 183,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "«Она есть траектория Эйлера» — для траектории самой главы: exp1_is_euler_traj : forall N : nat, exp1_process N == euler_traj f_identity 1 (S N) (S N) (EulerTrajectoryGeneral.v:176); euler_traj_is_euler_yeqy : forall (y0 : Q) (N k : nat), euler_traj f_identity y0 N k == euler_yeqy (1 / inject_Z (Z.of_nat N)) y0 k (:169) — рекурсия главы (euler_traj) и локальная рекурсия ProcessExpProcess.v (euler_yeqy, :40) связаны теоремой. Closed under the global context.",
-   "theorem": "exp1_is_euler_traj",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "тамошняя последовательность $(1+1/(N{+}1))^{N+1}$ — та же лестница рациональных стадий, и доказано, что она *есть* траектория Эйлера уравнения $y' = y$ при $t = 1$, ограничена снизу двойкой (по неравенству Бернулли) и сверху тройкой и растёт на каждой стадии — всё это *для всех* $N$;"
-  },
-  {
-   "line": 186,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): новое утверждение страницы (сближение стадий). exp1_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (exp1_process m - exp1_process n) < 3 / inject_Z (Z.of_nat (S N0)) (ProcessExpLadder.v:699). exp1_process N есть стадия разрешения N + 1 (ProcessExpProcess.v:47), поэтому в счёте по разрешениям: при разрешениях не меньше N0 + 1 разность меньше 3/(N0 + 1). Closed under the global context. Страница считает по разрешениям: «при разрешениях не меньше N₀… меньше чем на 3/N₀» — это exp1_modulus при N0 := N₀ − 1 (N₀ >= 1). На траектории главы — euler_exp_ladder_modulus : forall N0 m n : nat, (N0 <= m)%nat -> (N0 <= n)%nat -> Qabs (euler_exp_ladder m - euler_exp_ladder n) < 3 / inject_Z (Z.of_nat (S N0)) (EulerTrajectoryGeneral.v:210), где euler_exp_ladder N := euler_traj f_identity 1 (S N) (S N) (:207); euler_exp_ladder_is_Cauchy : is_Cauchy euler_exp_ladder (:217). Closed under the global context.",
-   "theorem": "exp1_modulus",
-   "file": "src/process/ProcessExpLadder.v",
-   "assumptions": "Closed under the global context",
-   "claim": "доказано и то, что стадии сближаются: при разрешениях не меньше $N_0$ любые две стадии $(1+1/N)^N$ различаются меньше чем на $3/N_0$.[^9]"
-  },
-  {
-   "line": 277,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): тактика field добавлена в перечень — ею закрыты названные в сноске euler_traj_linear_4 и euler_quadratic_error (PicardLindelof.v:157, :175). Это тактика Rocq; одноимённое определение field в src/foundation/KnowledgeDeterminacy.v:106 к главе отношения не имеет.",
-   "theorem": "field",
-   "external": true,
-   "assumptions": "не применимо (тактика)",
-   "claim": "Опорные файлы (Rocq-репозиторий ToS). `analysis/PicardLindelof.v`: `grid`, `euler_step`, `euler_traj` и теоремы о конкретных траекториях (`euler_traj_linear_4`, `euler_quadratic_error`, `euler_traj_exp_4` и др.) — точная рациональная арифметика (`vm_compute`, `field` или `ring`)."
-  },
-  {
-   "line": 277,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): новый файл назван. src/analysis/EulerTrajectoryGeneral.v — 18 Qed, одно определение (euler_exp_ladder); строк Axiom, Parameter, Admitted нет. Три названные теоремы: euler_traj_const_exact (:79), euler_traj_quadratic_closed (:105), euler_traj_exp_closed (:159) — каждая с кванторами по сетке N и узлу k, без посылок.",
-   "theorem": null,
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "claim": "`analysis/EulerTrajectoryGeneral.v`: те же три траектории в общем виде — на всякой сетке и во всяком узле (`euler_traj_const_exact`, `euler_traj_quadratic_closed`, `euler_traj_exp_closed`)."
-  },
-  {
-   "line": 277,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): убрано слово «батч C», названа проверка. src/process/ProcessExpLadder.v — 44 Qed; строк Axiom, Parameter, Admitted нет; оценки — exp1_upper (:601) и exp1_lower (ProcessExpProcess.v:129), рост — exp1_increasing (:657), сближение стадий — exp1_modulus (:699). Print Assumptions всех объявлений четырёх файлов — Closed under the global context (новые файлы — _p08step1/VerifyA.v, VerifyB.v). Оговорка: глава 8.5 сейчас называет только ProcessExpProcess.v; ProcessExpLadder.v она назовёт на шаге 5 — до того ссылка «(Глава 8.5)» для второго файла есть ссылка на тему главы.",
-   "theorem": null,
-   "file": "src/process/ProcessExpLadder.v",
-   "claim": "Для экспоненты как процесса — `ProcessExpProcess.v` и `ProcessExpLadder.v` (Глава 8.5): оценки, рост и сближение стадий для всех $N$. Все — 0 аксиом (проверено `Print Assumptions`).",
-   "assumptions": "все объявления четырёх файлов (PicardLindelof.v — 23 утверждения, EulerTrajectoryGeneral.v — 19 объявлений, ProcessExpProcess.v — 12 утверждений, ProcessExpLadder.v — 44 объявления): Closed under the global context"
-  },
-  {
-   "line": 281,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): добавлено имя общей теоремы. euler_traj_const_exact : forall (a y0 : Q) (N k : nat), euler_traj (f_const a) y0 N k == y0 + a * grid N k (EulerTrajectoryGeneral.v:79) — всякая постоянная правая часть a (f_const, PicardLindelof.v:322), всякое начальное значение, всякая сетка, всякий узел; посылок нет. Следствия: euler_traj_linear_exact : euler_traj f_const_one 0 N k == grid N k (:89); euler_traj_linear_end : (0 < N)%nat -> euler_traj f_const_one 0 N N == 1 (:96). Closed under the global context.",
-   "theorem": "euler_traj_const_exact",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "В общем виде — `euler_traj_const_exact` в `EulerTrajectoryGeneral.v`: при всякой постоянной правой части $a$, всяком начальном значении, на всякой сетке и во всяком узле $y_k = y_0 + a\\,t_k$."
-  },
-  {
-   "line": 282,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): добавлены имена общих теорем. euler_traj_quadratic_closed : forall N k : nat, euler_traj f_two_t 0 N k == grid N k * grid N k - grid N k * (1 / inject_Z (Z.of_nat N)) (EulerTrajectoryGeneral.v:105) — без посылок; euler_quadratic_defect (:116): отставание от t_k² в узле k равно grid N k * (1 / inject_Z (Z.of_nat N)). Closed under the global context. На странице h = 1/N — в утверждении 1 / inject_Z (Z.of_nat N).",
-   "theorem": "euler_traj_quadratic_closed",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
-  },
-  {
-   "line": 282,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "euler_quadratic_error_general : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 N N == 1 / inject_Z (Z.of_nat N) (EulerTrajectoryGeneral.v:122). Посылка 0 < N — сетка хотя бы из одного шага. Closed under the global context.",
-   "theorem": "euler_quadratic_error_general",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
-  },
-  {
-   "line": 282,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "«Ошибка положительна»: euler_quadratic_underestimates : forall N : nat, (0 < N)%nat -> euler_traj f_two_t 0 N N < 1 (EulerTrajectoryGeneral.v:129) — значение метода в момент t = 1 строго меньше точного. Closed under the global context.",
-   "theorem": "euler_quadratic_underestimates",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
-  },
-  {
-   "line": 282,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "euler_quadratic_error_decreases : forall N : nat, (0 < N)%nat -> 1 - euler_traj f_two_t 0 (S N) (S N) < 1 - euler_traj f_two_t 0 N N (EulerTrajectoryGeneral.v:140) — при переходе от сетки N к сетке N + 1 ошибка строго убывает. Closed under the global context.",
-   "theorem": "euler_quadratic_error_decreases",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "В общем виде — в `EulerTrajectoryGeneral.v`: `euler_traj_quadratic_closed` ($y_k = t_k^2 - t_k h$ на всякой сетке, $h = 1/N$), `euler_quadratic_error_general` (в момент $t = 1$ ошибка равна $1/N$), `euler_quadratic_underestimates` (ошибка положительна) и `euler_quadratic_error_decreases` (с ростом $N$ она убывает)."
-  },
-  {
-   "line": 283,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): добавлен замкнутый вид траектории главы. euler_traj_exp_closed : forall (y0 : Q) (N k : nat), euler_traj f_identity y0 N k == y0 * qpow (1 + 1 / inject_Z (Z.of_nat N)) k (EulerTrajectoryGeneral.v:159) — без посылок. Closed under the global context.",
-   "theorem": "euler_traj_exp_closed",
-   "file": "src/analysis/EulerTrajectoryGeneral.v",
-   "assumptions": "Closed under the global context",
-   "claim": "Замкнутый вид всей траектории — `euler_traj_exp_closed` в `EulerTrajectoryGeneral.v`: $y_k = y_0\\,(1+1/N)^k$ на всякой сетке."
   },
   {
    "line": 285,
@@ -686,15 +677,6 @@
    "claim": "= N$ — `exp1_is_euler_traj` в `EulerTrajectoryGeneral.v`; там же оценки, рост и сближение стадий записаны для самой траектории (`euler_traj_exp_sandwich_all`, `euler_traj_exp_increasing`, `euler_exp_ladder_modulus`). Аналитическая парная конструкция экспоненты через ряд Тейлора и теорему Мертенса (`exp_R : CauchySeq -> CauchySeq` с групповым законом $e^{s+t}\\sim e^s e^t$,"
   },
   {
-   "line": 286,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): «траектория как процесс» отнесена к своей строке шапки (PicardLindelof.v:14–:15): «P4 connection: Euler trajectory IS a process (nat -> Q), convergence of (1+1/N)^N to e is a process limit».",
-   "theorem": null,
-   "file": "src/analysis/PicardLindelof.v",
-   "claim": "Траектория как процесс (`nat -> Q`) названа там же, в строке о связи с P4."
-  },
-  {
    "line": 285,
    "theorem": "e_excludes_rational",
    "file": "src/foundation/EulerProcessRoleLimit.v",
@@ -711,6 +693,33 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Сверено 04.12.2026 при приёмке правок Carbon: фраза страницы и утверждение прочитаны вместе, расхождения нет. foundation/EulerProcessRoleLimit.v:172: Lemma e_is_role_limit : e_process_is_role_limit."
+  },
+  {
+   "line": 285,
+   "theorem": null,
+   "file": null,
+   "claim": "`foundation/EulerProcessRoleLimit.v` (10 утверждений)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В файле 10. Исправлено 16.12.2026 (368-а)."
+  },
+  {
+   "line": 286,
+   "theorem": null,
+   "file": "src/analysis/PicardLindelof.v",
+   "claim": "Шапка `PicardLindelof.v` даёт разметку прямо: Elements — правая часть $f$, узлы сетки $t_k$, значения траектории $y_k$; Roles — $f$ как векторное поле, $y_k$ как приближение, $h$ как размер шага; Rules — рекуррентность Эйлера $y_{k+1} = y_k + h f(t_k,y_k)$ и липшицево сжатие как оценка.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): роли и правила приведены к записанным в шапке (PicardLindelof.v:10–:12): «Elements: ODE rhs f, grid points t_k, trajectory values y_k»; «Roles: f -> VectorField, y_k -> Approximation, h -> StepSize»; «Rules: Euler recurrence (constitution), Lipschitz contraction (bound)». Формула шага — в строке :6 шапки: y_{k+1} = y_k + h*f(t_k,y_k)."
+  },
+  {
+   "line": 286,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 19.11 (Часть VIII, шаг 1, слово автора): «траектория как процесс» отнесена к своей строке шапки (PicardLindelof.v:14–:15): «P4 connection: Euler trajectory IS a process (nat -> Q), convergence of (1+1/N)^N to e is a process limit».",
+   "theorem": null,
+   "file": "src/analysis/PicardLindelof.v",
+   "claim": "Траектория как процесс (`nat -> Q`) названа там же, в строке о связи с P4."
   }
  ]
 }

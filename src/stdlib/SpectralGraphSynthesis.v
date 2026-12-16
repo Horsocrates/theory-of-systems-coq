@@ -3,7 +3,7 @@
     Roles:    Eigenvalue tests and Cheeger inequality on path graph P₃
     Rules:    L·1 = 0 (constant vector), λ₂ ≥ h²/(2d_max) (Cheeger)
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

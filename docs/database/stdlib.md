@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**710 files / 8332 Qed.** Score distribution: s5=1 / s4=28 / s3=105 / s2=253 / s1=300 / s0=23
+**710 files / 8333 Qed.** Score distribution: s5=1 / s4=28 / s3=105 / s2=253 / s1=300 / s0=23
 
 ---
 
@@ -28486,14 +28486,14 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 - **Topic.** Builds the 2^n x 2^n real Hadamard entry wval n i j = (-1)^popcount(i AND j) by the Sylvester recurrence, proves every entry is +-1 and each row's squared self-inner-product is 2^n for EVERY n (idot_diag, general), then SAMPLES off-diagonal orthogonality at n<=3 and exhibits the flat rational Born probability 1/2^n for a few (n,i,k).
 - **Role.** Middle of the Walsh-QM vein (after the single-qubit WalshQuantum #1769, before WalshOrthogonality #1768 which upgrades the sampled orthogonality to a general theorem). Self-contained over Stdlib QArith/ZArith; WalshOrthogonality.v imports wval/idot/idotaux from here. Carries the ToS reading: the Element/constructive side of the finitization boundary scales with n.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith ZArith Lia Lqa
 - **E/R/R.** _Elements:_ +-1-рациональные входы 2^n x 2^n Адамара (wval); плоская борновская вероятность 1/2^n (L1+P4). _Roles:_ вычислительный базис vs Уолш-базис как комплементарные контексты измерения, теперь на n кубитах. _Rules:_ рекуррентность Сильвестра H_{n+1}(i,j)=(-1)^{i0 j0}·H_n(div2 i, div2 j); каждый вход ±1 (wval_pm1); диагональ H_n^T H_n равна 2^n для всякого n (idot_diag). _P4:_ ДИАГНОСТИКА: Element-сторона границы финитизации МАСШТАБИРУЕТСЯ — 2^n-Уолш замыкается (H_n^T H_n = 2^n·I по диагонали ОБЩО, вне диагонали ВЫБОРОЧНО n<=3), всё рационально, без аксиом, на каждом n. Каждый вход — конечно-актуальный ±1; норма строки — конкретное 2^n.
 - **Classical counterpart.** Classical: the Sylvester/Walsh-Hadamard matrix H_n with entries (-1)^{<i,j>}, its orthogonality H_n^T H_n = 2^n I, and mutual unbiasedness of the computational vs Walsh basis (flat 1/2^n overlap). WHAT DIFFERS: built entirely over exact Q/Z with 0 axioms; the diagonal H_n^T H_n = 2^n I is proved GENERAL (idot_diag), but the off-diagonal orthogonality is only VERIFIED at n<=3 here (the general proof is deferred to WalshOrthogonality.v #1768), and Born flatness is checked on three sample triples; the framing as the 'Element side of the finitization boundary scaling with n' is the ToS contribution.
 - **Tags.** walsh, hadamard, n-qubit, rational-Q, born, MUB, finitization-boundary, new-framing, scaling
-- **Notes.** Pairs with WalshOrthogonality.v (#1768), which imports wval/idot and upgrades the n<=3 orthogonality samples to a general theorem for all n.
+- **Notes.** Pairs with WalshOrthogonality.v (#1768), which imports wval/idot and upgrades the n<=3 orthogonality samples to a general theorem for all n. 16.12.2026 (368-а): добавлена walsh_flat_born_all — born_w n i k = 1/2^n для всякого n; примеры n = 1, 2, 3 остались как счёт. Qed 10 → 11.
 
-**Lemmas (14):**
+**Lemmas (15):**
 
 | name | kind | role |
 |---|---|---|
@@ -28510,6 +28510,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `walsh_orthogonal_3` | Theorem | n=3: диагональ 8, четыре внедиагональных = 0 |
 | `born_w` | Definition | борновская вероятность исхода i из Уолш-состояния k: wval^2 / idot k k |
 | `walsh_flat_born` | Theorem | плоский Борн: born_w 1 0 0=1/2, 2 1 3=1/4, 3 2 5=1/8 (=1/2^n на образцах) |
+| `walsh_flat_born_all` | Theorem | плоский Борн для всякого n: born_w n i k = 1/2^n при любых i, k |
 | `walsh_hadamard_n_synthesis` | Theorem | ★ свод: ±1 (общо) /\ диагональ 2^n (общо) /\ две внедиагонали=0 (n=2) /\ Борн 1/4 |
 
 **Key lemmas (deep):**

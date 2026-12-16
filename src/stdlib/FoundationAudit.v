@@ -44,7 +44,7 @@
     счёты (12 генераторов, ≥3-для-CP = first_principles_strict) едут с постулатами ([3,2,1], «ровно 3» =
     derived-но-rides_on_model, как 3/8 на SU(5)). Честная новая физика = счёты; интерпретативные принципы постулированы.
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 

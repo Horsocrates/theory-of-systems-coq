@@ -3,7 +3,7 @@
     Roles:    Topological entropy via lap number for piecewise monotone maps
     Rules:    h_top = lim (1/n) ln(lap(f^n)), h_top > 0 ↔ chaos
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

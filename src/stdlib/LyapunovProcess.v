@@ -3,7 +3,7 @@
     Roles:    λ(f,x,K) = (1/K) Σ ln|f'(f^k(x))| as process over Q
     Rules:    λ > 0 ↔ chaotic, λ = 0 ↔ neutral, λ < 0 ↔ stable
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

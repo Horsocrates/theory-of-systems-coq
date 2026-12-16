@@ -3,7 +3,7 @@
     Roles:    CF digit a_n → matrix A(a_n) = [[a,1],[1,0]]
     Rules:    Π A(a_k) = [[p_{K+1}, p_K],[q_{K+1}, q_K]], det = (-1)^K
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -46,7 +46,7 @@
     target, no indep, no posit), and `rides_on_model`.  The old `fully_first_principles` is BLIND to
     posits (it does not count them); `first_principles_strict` sees them.  strict ⊂ fully ⊂ derived.
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 

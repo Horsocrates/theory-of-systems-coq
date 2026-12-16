@@ -2,7 +2,7 @@
     Elements: finite_state, inner_product_exact, spectral_finite
     Roles:    at each N: state in Q^N, operators = N*N matrices, everything exact
     Rules:    "infinite-dimensional" = process that never terminates
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     Standard QM: Hilbert space H = complete inner product space (AXIOM).

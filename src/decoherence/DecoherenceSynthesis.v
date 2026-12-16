@@ -2,7 +2,7 @@
     Elements: synthesis of DecoherenceFromModes results
     Roles:    no coupling → no decoherence, full → instant, partial → monotone
     Rules:    connects decoherence to damping on mode graph
-    STATUS:   8 Qed, 0 Admitted, 0 new axioms
+    STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     SYNTHESIS: Decoherence is NOT a mysterious quantum phenomenon.

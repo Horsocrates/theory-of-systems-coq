@@ -3,7 +3,7 @@
     Roles:    3+1D = temporal transfer × spatial penalty
     Rules:    t^{3+1D} = t(β) · (1 - C₂·β_s), gap > 0 for physical params
     Status:   Gauge
-    STATUS: 14 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

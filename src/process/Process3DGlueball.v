@@ -7,7 +7,7 @@
     Rules:    m_G = E₂ − E₁ = σ₂D in simplified model (m_G/σ = 1)
     Status:   complete
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

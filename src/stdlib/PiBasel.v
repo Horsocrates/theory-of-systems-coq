@@ -3,7 +3,7 @@
     Roles:    π via ζ(2): double process (zeta terms + Newton √)
     Rules:    √ as Newton: quadratic convergence
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

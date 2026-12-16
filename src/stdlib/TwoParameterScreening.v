@@ -3,7 +3,7 @@
     Roles:    Extend single-parameter screening to two-term model for accuracy
     Rules:    Z_eff_two = 1 + c1*pade22(i/(r1*M)) + c2*pade22(i/(r2*M))
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

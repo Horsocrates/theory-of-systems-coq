@@ -9,7 +9,7 @@
 (*  from existing predicates.                                               *)
 (*                                                                          *)
 (*  Depends on: TheoryOfSystems_Core_ERR.v, UniversePolymorphism.v         *)
-(*  STATUS: 20 Qed, 0 Admitted, 0 axioms beyond Classical                  *)
+(*  STATUS: 23 Qed, 0 Admitted, 0 axioms beyond Classical                  *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

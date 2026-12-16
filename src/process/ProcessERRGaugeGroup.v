@@ -12,7 +12,7 @@
     For physics:
       1 Role → U(1), 2 Roles → SU(2), 3 Roles → SU(3)
 
-    STATUS: 15 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

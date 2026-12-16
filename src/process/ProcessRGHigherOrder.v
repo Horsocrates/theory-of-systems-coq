@@ -12,7 +12,7 @@
     At M=2: further refinement from next order.
     The correction from M=0 to M=1 is bounded: theory is perturbative.
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 17 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

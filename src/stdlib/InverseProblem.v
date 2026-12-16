@@ -3,7 +3,7 @@
     Roles:    G_{ij}(1) = M_{ij} (trivial inverse), traces → char poly
     Rules:    Two traces suffice for 2×2, process inverse problem is solvable
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

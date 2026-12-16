@@ -3,7 +3,7 @@
     Roles:    Concrete Q values for quantum gravity observables
     Rules:    All derived from κ = 1/10, deficit angles, triangle areas
     Status:   Stdlib (Gap D.1)
-    STATUS: 25 Qed, 0 Admitted, 0 new axioms
+    STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

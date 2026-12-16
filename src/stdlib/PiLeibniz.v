@@ -3,7 +3,7 @@
     Roles:    Simplest π formula. Convergence O(1/K).
     Rules:    Each partial sum exact Q. Alternating bounds for π.
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

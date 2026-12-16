@@ -2,7 +2,7 @@
     CLASSICAL: ∫₀¹ f(x)dx = 1/2. One number.
     PROCESS:   S_K = (1/K) Σ f(k/K). Full Riemann sum sequence.
     WITNESS:   f(x)=1/2 (constant) vs g(x)=x (linear).
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

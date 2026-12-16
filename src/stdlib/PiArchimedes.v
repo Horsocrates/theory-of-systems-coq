@@ -3,7 +3,7 @@
     Roles:    geometric convergence: s(k) → 0 as polygon sides double
     Rules:    s(k+1) = 2 - 2·√(1 - s(k)/4), using Newton √
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

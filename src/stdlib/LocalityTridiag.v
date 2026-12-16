@@ -3,7 +3,7 @@
     Roles:    Laplacian is tridiagonal (local); biharmonic has wider bandwidth
     Rules:    All Q arithmetic, no Admitted. Nat functions before Q_scope.
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

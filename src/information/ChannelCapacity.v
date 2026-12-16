@@ -40,7 +40,7 @@
    сторона (Паде-прокси) точна, 0-аксиом. ЧЕСТНО: log=Паде-прокси (истинный log2=role-limit); общий n-арный
    max + единственность M1 + n-арный канал = ГОРИЗОНТ.
 
-   STATUS: 9 Qed, 0 Admitted, 0 axioms
+   STATUS: 13 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

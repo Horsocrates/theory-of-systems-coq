@@ -17,7 +17,7 @@
                      = the coupling between GR and QFT
                      = the quantum gravity effect
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

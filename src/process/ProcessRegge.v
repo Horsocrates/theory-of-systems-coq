@@ -16,7 +16,7 @@
     Then: all angles = π/3 (rational approx: 22/21 ≈ 1.047).
     Deficit at valence-k vertex: δ = 2π − k·π/3 ≈ 44/7 − k·22/21.
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

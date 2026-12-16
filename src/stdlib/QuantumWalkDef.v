@@ -3,7 +3,7 @@
     Roles:    Coin operator defines evolution; amplitudes are exact Q integers
     Rules:    P = |amp|^2 / norm_sq; asymmetry emerges at K=3 (5:1 ratio)
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     (actual count verified after compilation)
     Author: Horsocrates | Date: March 2026
 *)

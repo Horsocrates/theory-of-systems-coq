@@ -2,7 +2,7 @@
     CLASSICAL: λ_max(M) = one number.
     PROCESS:   Rayleigh_K = tr(M^{K+1})/tr(M^K) → λ_max.
     WITNESS:   diag(3,1) vs diag(3,2): same λ_max=3, different Rayleigh process.
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

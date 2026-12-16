@@ -2,7 +2,7 @@
     Elements: 2D maps (cyclic permutation, negation, shear)
     Roles:    period structure without forcing
     Rules:    period-3 does NOT imply chaos in 2D (counterexample: rotation)
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 From Stdlib Require Import QArith Qabs Lia ZArith List Bool.

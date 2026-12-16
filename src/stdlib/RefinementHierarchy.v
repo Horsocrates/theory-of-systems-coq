@@ -3,7 +3,7 @@
     Level 1: {tr(M^K)}_K     — n numbers (char poly)
     Level 2: {G_{ij}(K)}_K   — n² numbers (full matrix)
     Each level STRICTLY refines the previous.
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

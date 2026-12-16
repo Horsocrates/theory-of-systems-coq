@@ -3,7 +3,7 @@
     Roles:    Period 3 implies chaos (Li-Yorke 1975)
     Rules:    tent has period-3 orbit at 2/7, positive Lyapunov, exponential divergence
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -11,7 +11,7 @@
     Rules:    projectors partition identity (L5: sum to I on orthonormal basis)
     Status:   verified | concrete_checked
 
-    STATUS: 17 Qed, 0 Admitted, 0 axioms
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

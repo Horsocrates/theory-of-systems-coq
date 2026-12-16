@@ -3,7 +3,7 @@
     Roles:    Symbolic coding of tent map orbits, subshift entropy
     Rules:    Itinerary I(x) = s₀s₁s₂... with sₙ = 0 if f^n(x) < 1/2, else 1
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

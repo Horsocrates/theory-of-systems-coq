@@ -11,7 +11,7 @@
     m_W^2 = g^2 v^2 / 4, m_Z^2 = (g^2+g'^2) v^2 / 4, m_H^2 = 2 mu^2.
     All masses are functions of ONE parameter: g^2 (with r=3/10 fixed).
 
-    STATUS: 20 Qed, 0 Admitted
+    STATUS: 15 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -2,7 +2,7 @@
     Elements: convolution, inverse DFT, unitarity
     Roles:    DFT converts convolution to pointwise multiply
     Rules:    DFT·DFT⁻¹ = I, Parseval exact over Q
-    STATUS:   15 Qed, 0 Admitted, 0 axioms
+    STATUS:   13 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: March 2026
 *)
 

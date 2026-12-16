@@ -16,7 +16,7 @@
     Its EXISTENCE is derived from 3 generations + chirality.
     Its VALUE is a parameter (not derived).
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 15 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

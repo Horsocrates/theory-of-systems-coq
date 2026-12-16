@@ -14,7 +14,7 @@
     Under P4: this process adjunction IS the adjunction.
     The defect at each stage IS the quantum gravity correction.
 
-    STATUS: 18 Qed, 0 Admitted, 0 axioms
+    STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

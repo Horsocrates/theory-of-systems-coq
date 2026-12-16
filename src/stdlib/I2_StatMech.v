@@ -3,7 +3,7 @@
     Roles:    p = exp(-beta*S)/Z (Boltzmann), S = -sum p*ln(p), F = -ln(Z)/beta
     Rules:    All via process ln approximation; entropy non-negative
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

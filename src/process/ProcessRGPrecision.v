@@ -12,7 +12,7 @@
     The distance chain 3, 9/4, 81/64, 6561/16384, ... squares at each step.
     Higher M (more Bessel terms) refines the RG map but preserves convergence.
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 16 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

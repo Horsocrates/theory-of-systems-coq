@@ -11,7 +11,7 @@
     each query reveals which half contains the answer. This is referenced
     in IVT_ERR.v (not imported to keep this file standalone).
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

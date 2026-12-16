@@ -6,7 +6,7 @@
 (*  P4 (process): transition n -> n+1 IS the measurement.                   *)
 (*  No collapse postulate. The process naturally determines outcomes.        *)
 (*                                                                          *)
-(*  STATUS: 22 Qed, 0 Admitted                                              *)
+(*  STATUS: 13 Qed, 0 Admitted                                              *)
 (*  AXIOMS: classic                                                         *)
 (* ========================================================================= *)
 

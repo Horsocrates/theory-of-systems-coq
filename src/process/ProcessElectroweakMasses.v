@@ -11,7 +11,7 @@
     m_W = g*v/2, m_Z = m_W/cos(theta_W), m_H = sqrt(2*mu^2)*v.
     Over Q: ratios are exact rationals.
 
-    STATUS: 25 Qed, 0 Admitted
+    STATUS: 20 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

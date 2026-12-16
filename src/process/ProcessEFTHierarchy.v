@@ -7,7 +7,7 @@
     Rules:    heavy modes decouple, EFT coupling runs differently at each scale
     Status:   complete
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

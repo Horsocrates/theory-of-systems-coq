@@ -33,7 +33,7 @@
    ДИАГНОСТИКА (P4): чистая Element-сторона — конечная комбинаторика 0-аксиомна (перебор+ℕ, ни LEM/AC/∞).
    ЧЕСТНО: формальная произв.функция = арена XVII (цитата); асимптотика φⁿ/√5 = role-limit (φ).
 
-   STATUS: 8 Qed, 0 Admitted, 0 axioms
+   STATUS: 7 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026
 *)
 

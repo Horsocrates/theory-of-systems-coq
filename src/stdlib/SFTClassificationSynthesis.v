@@ -3,7 +3,7 @@
     Roles:    Entropy process distinguishes SFTs that h_top alone cannot
     Rules:    {tr(M^K)}_K = complete spectral invariant for finite matrices
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -7,7 +7,7 @@
     Rules:    S_BH ∝ M² (area law) from 2D surface counting
     Status:   complete
 
-    STATUS: 30 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

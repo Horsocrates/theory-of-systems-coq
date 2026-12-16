@@ -14,15 +14,6 @@
    "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «если принять одно свойство корней единицы, то дискретная ортогональность становится конечной теоремой над ℚ… трансцендентность сжата в одну посылку» — посылок три, и над ℚ при N >= 3 им удовлетворяют только нулевые характеры. discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context."
   },
   {
-   "line": 266,
-   "theorem": "discrete_orthogonality_gen",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «доказанный над ℚ… (характер как гомоморфизм плюс зануляющаяся геометрическая сумма)» — названы все три посылки; носитель произвольный. discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context. Примеры: dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
-  },
-  {
    "line": 31,
    "theorem": null,
    "file": "src/process/ProcessIntegral.v",
@@ -30,6 +21,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Статус честный: утверждения о непрерывной ортогональности в формализации нет (функций sin и cos в src нет), и страница доказанным его не называет («в принципе доступна», стр. 87). Процесс римановых сумм — integral_process (:56)."
+  },
+  {
+   "line": 36,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "imaginary_unit_is_element (stdlib/GaussianMUB.v:103): gi — пара (0, 1) с i² = −1 и i⁴ = 1; qi_i := mkQi 0 1 (process/ProcessGaussianQ.v:42), qi_i_squared (:58). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "imaginary_unit_is_element",
+   "file": "src/stdlib/GaussianMUB.v",
+   "claim": "Мнимая единица $i$, кубический корень $\\omega$ и алгебраические классы корней $\\zeta_N\\in\\mathbb{Q}[x]/(\\Phi_N(x))$ в эту трансцендентную границу не входят: они построены конечными кортежами рациональных коэффициентов (Часть XI: Элемент-роли конечного порядка)."
   },
   {
    "line": 37,
@@ -86,6 +86,15 @@
    "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «становится рациональным, если значения характеров заменить абстрактными рациональными параметрами с нужными законами» — такие параметры при N >= 3 обязаны быть нулями. discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context."
   },
   {
+   "line": 136,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi_forced_zero : forall N (chi : nat -> nat -> Q), 3 <= N -> (forall j, chi 0 j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k') j) -> (forall m, 0 < m -> m < N -> q_sum (fun j => chi m j) N == 0) -> forall m j, 0 < m -> j < N -> chi m j == 0 (:69); из (2) и (3) при m = 2: Σ_j chi(1,j)² = 0. Closed under the global context.",
+   "theorem": "chi_forced_zero",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "Алгебраический скелет (зануляющаяся сумма) от носителя не зависит: он доказан для любых значений с нужными законами, но рациональных значений с этими законами при $N\\ge3$ нет, кроме нулевых;"
+  },
+  {
    "line": 147,
    "theorem": null,
    "file": "src/process/ProcessDiscreteCharacters.v",
@@ -102,6 +111,24 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «за пределы ℚ выходит только свойство (3)» — все три свойства суть равенства о значениях и над ℚ выполнимы (вместе — тривиальным семейством). chi_triv_model (:143): семейство chi_triv k j := if k =? 0 then 1 else 0 (:141) удовлетворяет трём посылкам при всяком N. Closed under the global context."
+  },
+  {
+   "line": 156,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi_forced_zero : forall N (chi : nat -> nat -> Q), 3 <= N -> (forall j, chi 0 j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k') j) -> (forall m, 0 < m -> m < N -> q_sum (fun j => chi m j) N == 0) -> forall m j, 0 < m -> j < N -> chi m j == 0 (:69); из (2) и (3) при m = 2: Σ_j chi(1,j)² = 0. Closed under the global context.",
+   "theorem": "chi_forced_zero",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "Вместе же над ℚ при $N\\ge3$ они оставляют только нулевые характеры: из (2) и (3) следует $\\sum_j\\chi(1,j)^2=0$."
+  },
+  {
+   "line": 156,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "char_square_sum_zero (:124): из трёх посылок при 0 < k, k + k < N — q_sum (fun j => chi k j * chi k j) N == 0; orthogonality_terms_zero (:110): при N >= 3 каждое слагаемое суммы теоремы равно нулю, кроме k = k' = 0. Closed under the global context.",
+   "theorem": "char_square_sum_zero",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "Вместе же над ℚ при $N\\ge3$ они оставляют только нулевые характеры: из (2) и (3) следует $\\sum_j\\chi(1,j)^2=0$."
   },
   {
    "line": 158,
@@ -129,42 +156,6 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Оговорка стоит честно: в файле билинейная сумма без сопряжения. Следствие диапазона: норма ненулевого характера (пара k = k' >= 1) теоремой не утверждается; при 2k < N теорема даёт для неё нуль (Check.v, char_square_sum_zero)."
-  },
-  {
-   "line": 266,
-   "theorem": "discrete_orthogonality_gen",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «вся ортогональность DFT есть рациональная алгебра характеров плюс один вход… Граница сжата в единственную явную гипотезу» — гипотез три, а над ℚ они вырождены. discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context. dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
-  },
-  {
-   "line": 266,
-   "theorem": "discrete_orthogonality_gen",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): теорема — discrete_orthogonality_gen (:226) и discrete_orthogonality (ProcessDiscreteTrig.v:63); примеры — chi4_model (:306), dft4_hermitian (:339), chi3_model (:393), dft3_hermitian (:423). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
-  },
-  {
-   "line": 265,
-   "theorem": "omega_is_element",
-   "file": "src/stdlib/EisensteinMUB.v",
-   "claim": "IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ:",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «значения sin/cos, e^{2πik/N}, мнимая единица i, число π, континуум-интеграл — роль-пределы… которые ToS не актуализирует». Автор выбрал чтение главы XI (XI.1, XI.4: i и ω — Элемент-роли конечного порядка). omega_is_element (stdlib/EisensteinMUB.v:67): gww — пара (0, 1) в ℚ[ω] с ω³ = 1 и 1 + ω + ω² = 0; fourier_orthogonality (:123): трёхточечный базис (1,1,1), (1,ω,ω²), (1,ω²,ω) ортогонален. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
-  },
-  {
-   "line": 266,
-   "theorem": "discrete_orthogonality_gen",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «при их ключевом свойстве вся ортогональность рациональна». discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 254,
@@ -196,6 +187,15 @@
   },
   {
    "line": 265,
+   "theorem": "omega_is_element",
+   "file": "src/stdlib/EisensteinMUB.v",
+   "claim": "IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «значения sin/cos, e^{2πik/N}, мнимая единица i, число π, континуум-интеграл — роль-пределы… которые ToS не актуализирует». Автор выбрал чтение главы XI (XI.1, XI.4: i и ω — Элемент-роли конечного порядка). omega_is_element (stdlib/EisensteinMUB.v:67): gww — пара (0, 1) в ℚ[ω] с ω³ = 1 и 1 + ω + ω² = 0; fourier_orthogonality (:123): трёхточечный базис (1,1,1), (1,ω,ω²), (1,ω²,ω) ортогонален. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 265,
    "theorem": "RealProcess",
    "file": "src/process/ProcessCore.v",
    "claim": "Процессные вещественные — это $ℕ\\toℚ$ (Часть IV);",
@@ -211,6 +211,141 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «e^{2πik/N} трансцендентно. Поэтому комплексный DFT — роль-предел, а не построенный объект» — корни единицы алгебраичны, а при N = 3, 4 построены. omega_is_element (stdlib/EisensteinMUB.v:67): gww — пара (0, 1) в ℚ[ω] с ω³ = 1 и 1 + ω + ω² = 0; fourier_orthogonality (:123): трёхточечный базис (1,1,1), (1,ω,ω²), (1,ω²,ω) ортогонален. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 265,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "omega_is_element (stdlib/EisensteinMUB.v:67): gww — пара (0, 1) в ℚ[ω] с ω³ = 1 и 1 + ω + ω² = 0; fourier_orthogonality (:123): трёхточечный базис (1,1,1), (1,ω,ω²), (1,ω²,ω) ортогонален. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "omega_is_element",
+   "file": "src/stdlib/EisensteinMUB.v",
+   "claim": "IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ:"
+  },
+  {
+   "line": 265,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "omega_is_element (stdlib/EisensteinMUB.v:67): gww — пара (0, 1) в ℚ[ω] с ω³ = 1 и 1 + ω + ω² = 0; fourier_orthogonality (:123): трёхточечный базис (1,1,1), (1,ω,ω²), (1,ω²,ω) ортогонален. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "omega_is_element",
+   "file": "src/stdlib/EisensteinMUB.v",
+   "claim": "IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ:"
+  },
+  {
+   "line": 265,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "qi_i := mkQi 0 1 (ProcessGaussianQ.v:42) — мнимая единица как пара рациональных; qi_i_squared : qi_eq (qi_mul qi_i qi_i) (mkQi (-(1)) 0) (:58). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "qi_i",
+   "file": "src/process/ProcessGaussianQ.v",
+   "claim": "[^2]: Процессные вещественные — это $ℕ\\toℚ$ (Часть IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены"
+  },
+  {
+   "line": 265,
+   "theorem": "totient_divisor_sum",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "$N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ: доказаны тождество Эйлера $\\sum_{d\\mid N}\\varphi(d)=N$ (`totient_divisor_sum`), бесквадратность $x^N-1$ через формальную производную (`xn_m1_squarefree`), унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 265,
+   "theorem": "xn_m1_squarefree",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "многочлены `cyclotomic N` над ℚ: доказаны тождество Эйлера $\\sum_{d\\mid N}\\varphi(d)=N$ (`totient_divisor_sum`), бесквадратность $x^N-1$ через формальную производную (`xn_m1_squarefree`), унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 265,
+   "theorem": "cyclotomic_master_spec",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "$x^N-1$ через формальную производную (`xn_m1_squarefree`), унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 265,
+   "theorem": "cyclotomic_pow2_succ",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 265,
+   "theorem": "cyclotomic_concrete_catalog",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "$\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения скаляров $\\mathbb{Q}\\hookrightarrow\\mathbb{Q}[x]/(\\Phi_N(x))$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 265,
+   "theorem": "cyclotomic_palindromic",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "$\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения скаляров $\\mathbb{Q}\\hookrightarrow\\mathbb{Q}[x]/(\\Phi_N(x))$ (`cyclo_scalar_inj`). Параллельный вещественный спектральный маршрут на",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 265,
+   "theorem": "cyclo_scalar_inj",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "инъективность вложения скаляров",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 265,
+   "theorem": null,
+   "file": null,
+   "claim": "`FourierBranchSynthesis.v` (173 утверждения, 0 аксиом)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "16.12.2026. Место С6. В четырнадцати файлах ветки 173 утверждения. Исправлено 16.12.2026 (368-а)."
+  },
+  {
+   "line": 266,
+   "theorem": "discrete_orthogonality_gen",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «доказанный над ℚ… (характер как гомоморфизм плюс зануляющаяся геометрическая сумма)» — названы все три посылки; носитель произвольный. discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context. Примеры: dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 266,
+   "theorem": "discrete_orthogonality_gen",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «вся ортогональность DFT есть рациональная алгебра характеров плюс один вход… Граница сжата в единственную явную гипотезу» — гипотез три, а над ℚ они вырождены. discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context. dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 266,
+   "theorem": "discrete_orthogonality_gen",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): теорема — discrete_orthogonality_gen (:226) и discrete_orthogonality (ProcessDiscreteTrig.v:63); примеры — chi4_model (:306), dft4_hermitian (:339), chi3_model (:393), dft3_hermitian (:423). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 266,
+   "theorem": "discrete_orthogonality_gen",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "(нулевая частота суммируется в $N$, из (1) и суммы констант) и `discrete_orthogonality` ($\\sum_{j<N}\\chi(k,j)\\chi(k',j)=N$ при $k+k'=0$, иначе $0$, для $k+k'<N$). Над любым носителем — `discrete_orthogonality_gen` (`ProcessDiscreteCharacters.v`). Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 18.11 (Часть VII, шаг 4, слово автора: вариант 1): было «при их ключевом свойстве вся ортогональность рациональна». discrete_orthogonality_gen : для носителя R с отношением req (рефлексивным, транзитивным), сложением radd, согласованным с req, и умножением rmul; для chi : nat -> nat -> R с посылками (1) req (chi 0 j) rI, (2) req (rmul (chi k j) (chi k' j)) (chi (k + k') j), (3) 0 < m -> m < N -> req (r_sum (fun j => chi m j) N) rO — forall k k', k + k' < N -> req (r_sum (fun j => rmul (chi k j) (chi k' j)) N) (if (k + k' =? 0) then r_sum (fun _ => rI) N else rO) (:226); r_sum — конечная сумма в носителе (:204). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 266,
@@ -249,159 +384,6 @@
    "claim": "Доказательство: гомоморфизм (2) сворачивает произведение в $\\chi(k+k',j)$, далее (1) или (3). Над ℚ при $N\\ge3$ гипотезы оставляют только нулевые характеры — `chi_forced_zero` (то же при гомоморфизме, суженном до $k+k'<N$, — `chi_forced_zero_bounded`); при $N=2$ им удовлетворяет знаковый характер Уолша — `chi_w_model`. 0 аксиом."
   },
   {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi4_model (:306): для chi4 k j := i_pow (k * j) (:301; i_pow — степени мнимой единицы qi_i, :282) над гауссовыми рациональными Qi — (1) qi_eq (chi4 0 j) qi_one, (2) qi_eq (qi_mul (chi4 k j) (chi4 k' j)) (chi4 (k + k') j), (3) 0 < m -> m < 4 -> qi_eq (qi_sum (fun j => chi4 m j) 4) qi_zero; chi4_nonzero (:320). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "chi4_model",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "chi3_model",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "dft4_hermitian",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "dft3_hermitian",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 36,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "imaginary_unit_is_element (stdlib/GaussianMUB.v:103): gi — пара (0, 1) с i² = −1 и i⁴ = 1; qi_i := mkQi 0 1 (process/ProcessGaussianQ.v:42), qi_i_squared (:58). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "imaginary_unit_is_element",
-   "file": "src/stdlib/GaussianMUB.v",
-   "claim": "Мнимая единица $i$, кубический корень $\\omega$ и алгебраические классы корней $\\zeta_N\\in\\mathbb{Q}[x]/(\\Phi_N(x))$ в эту трансцендентную границу не входят: они построены конечными кортежами рациональных коэффициентов (Часть XI: Элемент-роли конечного порядка)."
-  },
-  {
-   "line": 265,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "omega_is_element (stdlib/EisensteinMUB.v:67): gww — пара (0, 1) в ℚ[ω] с ω³ = 1 и 1 + ω + ω² = 0; fourier_orthogonality (:123): трёхточечный базис (1,1,1), (1,ω,ω²), (1,ω²,ω) ортогонален. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "omega_is_element",
-   "file": "src/stdlib/EisensteinMUB.v",
-   "claim": "IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ:"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi4_model (:306): для chi4 k j := i_pow (k * j) (:301; i_pow — степени мнимой единицы qi_i, :282) над гауссовыми рациональными Qi — (1) qi_eq (chi4 0 j) qi_one, (2) qi_eq (qi_mul (chi4 k j) (chi4 k' j)) (chi4 (k + k') j), (3) 0 < m -> m < 4 -> qi_eq (qi_sum (fun j => chi4 m j) 4) qi_zero; chi4_nonzero (:320). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "chi4_model",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "chi3_model",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 136,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi_forced_zero : forall N (chi : nat -> nat -> Q), 3 <= N -> (forall j, chi 0 j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k') j) -> (forall m, 0 < m -> m < N -> q_sum (fun j => chi m j) N == 0) -> forall m j, 0 < m -> j < N -> chi m j == 0 (:69); из (2) и (3) при m = 2: Σ_j chi(1,j)² = 0. Closed under the global context.",
-   "theorem": "chi_forced_zero",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "Алгебраический скелет (зануляющаяся сумма) от носителя не зависит: он доказан для любых значений с нужными законами, но рациональных значений с этими законами при $N\\ge3$ нет, кроме нулевых;"
-  },
-  {
-   "line": 156,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi_forced_zero : forall N (chi : nat -> nat -> Q), 3 <= N -> (forall j, chi 0 j == 1) -> (forall k k' j, chi k j * chi k' j == chi (k + k') j) -> (forall m, 0 < m -> m < N -> q_sum (fun j => chi m j) N == 0) -> forall m j, 0 < m -> j < N -> chi m j == 0 (:69); из (2) и (3) при m = 2: Σ_j chi(1,j)² = 0. Closed under the global context.",
-   "theorem": "chi_forced_zero",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "Вместе же над ℚ при $N\\ge3$ они оставляют только нулевые характеры: из (2) и (3) следует $\\sum_j\\chi(1,j)^2=0$."
-  },
-  {
-   "line": 156,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "char_square_sum_zero (:124): из трёх посылок при 0 < k, k + k < N — q_sum (fun j => chi k j * chi k j) N == 0; orthogonality_terms_zero (:110): при N >= 3 каждое слагаемое суммы теоремы равно нулю, кроме k = k' = 0. Closed under the global context.",
-   "theorem": "char_square_sum_zero",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "Вместе же над ℚ при $N\\ge3$ они оставляют только нулевые характеры: из (2) и (3) следует $\\sum_j\\chi(1,j)^2=0$."
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "dft4_hermitian",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "dft3_hermitian",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi4_model (:306): для chi4 k j := i_pow (k * j) (:301; i_pow — степени мнимой единицы qi_i, :282) над гауссовыми рациональными Qi — (1) qi_eq (chi4 0 j) qi_one, (2) qi_eq (qi_mul (chi4 k j) (chi4 k' j)) (chi4 (k + k') j), (3) 0 < m -> m < 4 -> qi_eq (qi_sum (fun j => chi4 m j) 4) qi_zero; chi4_nonzero (:320). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "chi4_model",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 268,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "chi3_model",
-   "file": "src/process/ProcessDiscreteCharacters.v",
-   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
-  },
-  {
-   "line": 265,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "omega_is_element (stdlib/EisensteinMUB.v:67): gww — пара (0, 1) в ℚ[ω] с ω³ = 1 и 1 + ω + ω² = 0; fourier_orthogonality (:123): трёхточечный базис (1,1,1), (1,ω,ω²), (1,ω²,ω) ортогонален. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "omega_is_element",
-   "file": "src/stdlib/EisensteinMUB.v",
-   "claim": "IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ:"
-  },
-  {
-   "line": 265,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "qi_i := mkQi 0 1 (ProcessGaussianQ.v:42) — мнимая единица как пара рациональных; qi_i_squared : qi_eq (qi_mul qi_i qi_i) (mkQi (-(1)) 0) (:58). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "qi_i",
-   "file": "src/process/ProcessGaussianQ.v",
-   "claim": "[^2]: Процессные вещественные — это $ℕ\\toℚ$ (Часть IV); комплексные потребовали бы пар таких процессов. Значения корней единицы алгебраичны: при $N=4$ это $\\pm1,\\pm i$ (`qi_i` в `ProcessGaussianQ.v`), при $N=3$ — $1,\\omega,\\omega^2$ (`omega_is_element`, `fourier_orthogonality` в `EisensteinMUB.v`), а для **произвольного $N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены"
-  },
-  {
    "line": 266,
    "page_price": "",
    "verdict": "ok",
@@ -427,6 +409,96 @@
    "theorem": "chi_w_model",
    "file": "src/process/ProcessDiscreteCharacters.v",
    "claim": "Над ℚ при $N\\ge3$ гипотезы оставляют только нулевые характеры — `chi_forced_zero` (то же при гомоморфизме, суженном до $k+k'<N$, — `chi_forced_zero_bounded`); при $N=2$ им удовлетворяет знаковый характер Уолша — `chi_w_model`. 0 аксиом."
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi4_model (:306): для chi4 k j := i_pow (k * j) (:301; i_pow — степени мнимой единицы qi_i, :282) над гауссовыми рациональными Qi — (1) qi_eq (chi4 0 j) qi_one, (2) qi_eq (qi_mul (chi4 k j) (chi4 k' j)) (chi4 (k + k') j), (3) 0 < m -> m < 4 -> qi_eq (qi_sum (fun j => chi4 m j) 4) qi_zero; chi4_nonzero (:320). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "chi4_model",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "chi3_model",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "dft4_hermitian",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "dft3_hermitian",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi4_model (:306): для chi4 k j := i_pow (k * j) (:301; i_pow — степени мнимой единицы qi_i, :282) над гауссовыми рациональными Qi — (1) qi_eq (chi4 0 j) qi_one, (2) qi_eq (qi_mul (chi4 k j) (chi4 k' j)) (chi4 (k + k') j), (3) 0 < m -> m < 4 -> qi_eq (qi_sum (fun j => chi4 m j) 4) qi_zero; chi4_nonzero (:320). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "chi4_model",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "chi3_model",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "dft4_hermitian : forall k k', k < 4 -> k' < 4 -> qi_eq (qi_sum (fun j => qi_mul (chi4 k j) (qi_conj (chi4 k' j))) 4) (if (k =? k') then mkQi 4 0 else qi_zero) (:339); билинейная форма — dft4_bilinear (:324), из discrete_orthogonality_gen. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "dft4_hermitian",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "dft3_hermitian : forall k k', k < 3 -> k' < 3 -> gw_eq (gw_sum (fun j => gwmul (chi3 k j) (gwconj (chi3 k' j))) 3) (if (k =? k') then (3, 0) else gw0) (:423); билинейная форма — dft3_bilinear (:411). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "dft3_hermitian",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi4_model (:306): для chi4 k j := i_pow (k * j) (:301; i_pow — степени мнимой единицы qi_i, :282) над гауссовыми рациональными Qi — (1) qi_eq (chi4 0 j) qi_one, (2) qi_eq (qi_mul (chi4 k j) (chi4 k' j)) (chi4 (k + k') j), (3) 0 < m -> m < 4 -> qi_eq (qi_sum (fun j => chi4 m j) 4) qi_zero; chi4_nonzero (:320). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "chi4_model",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
+  },
+  {
+   "line": 268,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "chi3_model (:393): для chi3 k j := w_pow (k * j) (:389; w_pow — степени ω, :356) над числами Эйзенштейна GQw — три посылки при N = 3; chi3_nonzero (:407). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "chi3_model",
+   "file": "src/process/ProcessDiscreteCharacters.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
   },
   {
    "line": 268,
@@ -501,69 +573,6 @@
    "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[x]/(\\Phi_N(x))$ — в `ProcessCyclotomicFFTCompression.v`: зануление геометрической суммы"
   },
   {
-   "line": 265,
-   "theorem": "totient_divisor_sum",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "$N\\ge1$** в `ProcessCyclotomicFFTCompression.v` построены круговые многочлены `cyclotomic N` над ℚ: доказаны тождество Эйлера $\\sum_{d\\mid N}\\varphi(d)=N$ (`totient_divisor_sum`), бесквадратность $x^N-1$ через формальную производную (`xn_m1_squarefree`), унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 265,
-   "theorem": "xn_m1_squarefree",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "многочлены `cyclotomic N` над ℚ: доказаны тождество Эйлера $\\sum_{d\\mid N}\\varphi(d)=N$ (`totient_divisor_sum`), бесквадратность $x^N-1$ через формальную производную (`xn_m1_squarefree`), унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 265,
-   "theorem": "cyclotomic_master_spec",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "$x^N-1$ через формальную производную (`xn_m1_squarefree`), унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 265,
-   "theorem": "cyclotomic_pow2_succ",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "унитарность степени $\\varphi(N)\\ge1$ и факторизация Гаусса–Эйлера $\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 265,
-   "theorem": "cyclotomic_concrete_catalog",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "$\\prod_{d\\mid N}\\Phi_d(x)=x^N-1$ (`cyclotomic_master_spec`), формула $\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения скаляров $\\mathbb{Q}\\hookrightarrow\\mathbb{Q}[x]/(\\Phi_N(x))$",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 265,
-   "theorem": "cyclotomic_palindromic",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "$\\Phi_{2^{k+1}}(x)=x^{2^k}+1$ (`cyclotomic_pow2_succ`), каталог для $N\\in\\{1,2,3,4,5,6,8,12\\}$ (`cyclotomic_concrete_catalog`), палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения скаляров $\\mathbb{Q}\\hookrightarrow\\mathbb{Q}[x]/(\\Phi_N(x))$ (`cyclo_scalar_inj`). Параллельный вещественный спектральный маршрут на",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 265,
-   "theorem": "cyclo_scalar_inj",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "палиндромность $\\Phi_N$ при $N\\ge2$ (`cyclotomic_palindromic`) и инъективность вложения скаляров $\\mathbb{Q}\\hookrightarrow\\mathbb{Q}[x]/(\\Phi_N(x))$ (`cyclo_scalar_inj`). Параллельный вещественный спектральный маршрут на 4-цикле $C_4$ развёрнут в 14-файловой ветке `analysis/FourierBasis.v`–`FourierBranchSynthesis.v` (~190 утверждений, 0",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
    "line": 268,
    "theorem": "cyclo_geom_sum_zero",
    "file": "src/process/ProcessCyclotomicFFTCompression.v",
@@ -634,6 +643,15 @@
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 268,
+   "theorem": "cyclo_conj_compat",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "[^5]: Модели $N=4$ над ℚ[i] (`chi4_model`, `dft4_bilinear`, `dft4_hermitian`, `chi4_nonzero`) и $N=3$ над ℚ[ω] (`chi3_model`, `dft3_bilinear`, `dft3_hermitian`, `chi3_nonzero`) — в `ProcessDiscreteCharacters.v`. Полная теорема для всех $N\\ge1$ над $\\mathbb{Q}[",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Сопряжение согласовано с равенством кругового кольца; инволютивность — соседняя `cyclo_conj_invol`."
   }
  ]
 }

@@ -97,6 +97,51 @@
    "note": "Статус честный: RefinementSqrt.v содержит newton_0…2, cf_0…2, differ_at_2, newton_better_at_2; теоремы is_Cauchy для ньютонова или цепно-дробного процесса в src нет (foundation/ContinuumLimitIsReal.v:27 сам оговаривает, что полное эпсилон-N не выведено). [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
+   "line": 251,
+   "theorem": "cf_Cauchy_SI",
+   "file": "src/Sqrt2Processes.v",
+   "claim": "проведено сравнение качества приближения на конкретном шаге (`RefinementSqrt.v`), а в файле `Sqrt2Processes.v` (52 Qed, 0 аксиом) доказаны и фундаментальность Коши (`pos_sqrt2_Cauchy`, `newton_Cauchy_SI`, `cf_Cauchy_SI`, `sqrt2_bisect_Cauchy`), и попарная экви",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 251,
+   "theorem": "newton_Cauchy_SI",
+   "file": "src/Sqrt2Processes.v",
+   "claim": "проведено сравнение качества приближения на конкретном шаге (`RefinementSqrt.v`), а в файле `Sqrt2Processes.v` (52 Qed, 0 аксиом) доказаны и фундаментальность Коши (`pos_sqrt2_Cauchy`, `newton_Cauchy_SI`, `cf_Cauchy_SI`, `sqrt2_bisect_Cauchy`), и попарная экви",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 251,
+   "theorem": "pos_sqrt2_Cauchy",
+   "file": "src/Sqrt2Processes.v",
+   "claim": "проведено сравнение качества приближения на конкретном шаге (`RefinementSqrt.v`), а в файле `Sqrt2Processes.v` (52 Qed, 0 аксиом) доказаны и фундаментальность Коши (`pos_sqrt2_Cauchy`, `newton_Cauchy_SI`, `cf_Cauchy_SI`, `sqrt2_bisect_Cauchy`), и попарная экви",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 251,
+   "theorem": "pos_sqrt2_unique",
+   "file": "src/Sqrt2Processes.v",
+   "claim": "проведено сравнение качества приближения на конкретном шаге (`RefinementSqrt.v`), а в файле `Sqrt2Processes.v` (52 Qed, 0 аксиом) доказаны и фундаментальность Коши (`pos_sqrt2_Cauchy`, `newton_Cauchy_SI`, `cf_Cauchy_SI`, `sqrt2_bisect_Cauchy`), и попарная экви",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Любые два процесса, дающие положительный корень из двух, эквивалентны — попарная эквивалентность следует."
+  },
+  {
+   "line": 251,
+   "theorem": "sqrt2_bisect_Cauchy",
+   "file": "src/Sqrt2Processes.v",
+   "claim": "проведено сравнение качества приближения на конкретном шаге (`RefinementSqrt.v`), а в файле `Sqrt2Processes.v` (52 Qed, 0 аксиом) доказаны и фундаментальность Коши (`pos_sqrt2_Cauchy`, `newton_Cauchy_SI`, `cf_Cauchy_SI`, `sqrt2_bisect_Cauchy`), и попарная экви",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
    "line": 258,
    "theorem": "is_Cauchy",
    "file": "src/process/ProcessCore.v",
@@ -589,6 +634,15 @@
    "note": "исправлено 12.11 (Часть V, шаг 4, слово автора): было «полная метрическая полнота пространства классов CauchySeq — отдельная задача, выходящая за пределы Главы 4.2» (статус был честен). Шагом 4 Части V создан src/RealPointComplete.v: regular_class_complete — Closed under the global context; class_complete_L4 — только ToS_Axioms.L4_witness."
   },
   {
+   "line": 844,
+   "file": "src/RealPointComplete.v",
+   "page_price": "L4",
+   "verdict": "ok",
+   "note": "Шаг 4 Части V: вторая из двух теорем, названных фразой (произвольные представители). Print Assumptions: только ToS_Axioms.L4_witness.",
+   "theorem": "class_complete_L4",
+   "claim": "без допущений для регулярных представителей, на $L4$ для произвольных."
+  },
+  {
    "line": 850,
    "theorem": null,
    "file": "src/CauchyReal.v",
@@ -740,15 +794,6 @@
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Действительный счёт: 11 Qed, 0 Admitted, 0 Axiom; все 11 — «Closed under the global context» (шапка файла в двух местах называет 11 и 14)."
-  },
-  {
-   "line": 844,
-   "file": "src/RealPointComplete.v",
-   "page_price": "L4",
-   "verdict": "ok",
-   "note": "Шаг 4 Части V: вторая из двух теорем, названных фразой (произвольные представители). Print Assumptions: только ToS_Axioms.L4_witness.",
-   "theorem": "class_complete_L4",
-   "claim": "без допущений для регулярных представителей, на $L4$ для произвольных."
   }
  ]
 }

@@ -12,7 +12,7 @@
     Connection: SAT phase transition at alpha_c ~ 4.267 for 3-SAT.
     Basin fraction measures what fraction of search space leads to solutions.
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

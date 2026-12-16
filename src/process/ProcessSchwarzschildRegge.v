@@ -11,7 +11,7 @@
     Edge lengths from Schwarzschild metric, all over Q.
     Event horizon: tau(kH) = 0 at kH where (kH+1) ell = 2 M.
 
-    STATUS: 22 Qed, 0 Admitted
+    STATUS: 17 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

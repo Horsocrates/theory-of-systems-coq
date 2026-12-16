@@ -5,7 +5,7 @@
     Rules:    all three viewpoints unified through Euler characteristic
     Status:   synthesis of D1 + H1 + H2
 
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    sigma, <P>, mass gap ALL derivable from partition function Z
     Rules:    Z encodes everything: observables = functional derivatives of ln Z
     Status:   complete
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 6 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

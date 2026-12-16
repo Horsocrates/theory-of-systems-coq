@@ -3,7 +3,7 @@
     Roles:    For positive matrix: gap > 0 always (Perron-Frobenius)
     Rules:    Power method convergence rate = |λ₂/λ₁|^K
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -2,7 +2,7 @@
     Elements: synthesis combining EntanglementFromModes results
     Roles:    entanglement = irreducible correlation = nonzero determinant
     Rules:    Bell entangled, product separable, Schmidt rank characterizes
-    STATUS:   8 Qed, 0 Admitted, 0 new axioms
+    STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     SYNTHESIS: Entanglement is NOT mysterious "spooky action."

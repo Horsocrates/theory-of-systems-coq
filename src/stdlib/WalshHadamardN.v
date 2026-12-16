@@ -26,7 +26,7 @@
     ДИАГНОСТИКА (P4): Element-сторона границы финитизации МАСШТАБИРУЕТСЯ — 2ⁿ-Уолш
     замыкается (H_nᵀH_n = 2ⁿ·I), всё рационально, без аксиом, на каждом n.
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
@@ -132,6 +132,15 @@ Definition born_w (n i k : nat) : Q :=
 Theorem walsh_flat_born :
   born_w 1 0 0 == 1#2 /\ born_w 2 1 3 == 1#4 /\ born_w 3 2 5 == 1#8.
 Proof. repeat split; vm_compute; reflexivity. Qed.
+
+(** The same for EVERY register: each outcome i of every Walsh state k on n qubits
+    has probability 1/2ⁿ. *)
+Theorem walsh_flat_born_all : forall n i k : nat,
+  born_w n i k == / inject_Z (Z.of_nat (Nat.pow 2 n)).
+Proof.
+  intros n i k. unfold born_w. rewrite idot_diag, <- inject_Z_mult, wval_sq.
+  unfold Qdiv. change (inject_Z 1) with 1. ring.
+Qed.
 
 (* ===================================================================== *)
 (*  Synthesis: the Element side scales                                    *)

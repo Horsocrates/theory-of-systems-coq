@@ -2,7 +2,7 @@
     Elements: spectral_component, spectral_reconstruction, transfer_spectral
     Roles:    f = Σ_k f̂_k·φ_k (reconstruction), T^K via eigenvalue powers
     Rules:    verified on C_4 with concrete signals and matrix powers
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     SPECTRAL DECOMPOSITION:

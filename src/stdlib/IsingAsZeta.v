@@ -3,7 +3,7 @@
     Roles:    ζ_T(s) = Σ λ_α^{-s} unifies Ising with lattice counting
     Rules:    Same "sum of inverse eigenvalues" structure
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

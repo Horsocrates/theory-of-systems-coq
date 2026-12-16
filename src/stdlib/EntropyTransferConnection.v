@@ -3,7 +3,7 @@
     Roles:    Mass gap = topological entropy of correlation decay
     Rules:    gap ≈ 1 - λ₁/λ₀ > 0, same math as Lyapunov/h_top
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

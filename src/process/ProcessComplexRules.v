@@ -11,7 +11,7 @@
     the effective Rule is complex: R = R_L + i*R_R in Q[i].
     The imaginary part encodes the parity violation.
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

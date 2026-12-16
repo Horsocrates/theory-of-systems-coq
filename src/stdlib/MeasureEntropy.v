@@ -3,7 +3,7 @@
     Roles:    h_μ = -Σ μ_i · Σ P_{ij}·ln(P_{ij}) — exact over Q
     Rules:    Padé for ln, exact μ from PF eigenvector
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -2,7 +2,7 @@
     Elements: cyclic rotations, doubling map, degree
     Roles:    orbit structure on circle vs interval
     Rules:    period-3 on circle does NOT force all periods (topology matters)
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 From Stdlib Require Import QArith Qabs Lia ZArith List Bool.

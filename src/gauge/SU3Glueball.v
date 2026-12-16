@@ -3,7 +3,7 @@
     Roles:    Glueball mass = mass gap in lattice units
     Rules:    m_G(1) = 5/6, mass ratio from gap hierarchy
     Status:   Gauge
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

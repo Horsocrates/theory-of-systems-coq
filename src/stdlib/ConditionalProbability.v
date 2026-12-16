@@ -9,7 +9,7 @@
 
     Connection: Probability.v (extends), SoftmaxProbability.v
 
-    STATUS: 24 Qed, 0 Admitted, 0 axioms
+    STATUS: 26 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

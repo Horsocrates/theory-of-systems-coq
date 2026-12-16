@@ -3,7 +3,7 @@
     Roles:    Li-Yorke pairs from exponential divergence under tent map
     Rules:    |f^n(x) - f^n(y)| = 2^n · |x-y| (before folding)
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

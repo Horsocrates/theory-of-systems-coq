@@ -3,7 +3,7 @@
     Roles:    4×4 transfer matrix with entries exp(nβ) over Q
     Rules:    Exact Q arithmetic, Taylor truncation at order M
     Status:   Stdlib
-    STATUS: 18 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

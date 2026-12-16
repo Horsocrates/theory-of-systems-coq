@@ -12,7 +12,7 @@
     Both mu^2 and lambda are determined by the gauge couplings g, g'.
     No free parameters beyond r = g'^2/g^2 (fixed in Phase 28).
 
-    STATUS: 22 Qed, 0 Admitted
+    STATUS: 18 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

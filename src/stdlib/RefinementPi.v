@@ -2,7 +2,7 @@
     CLASSICAL: π = 3.14159... One number.
     PROCESS:   π_Leibniz, π_Machin = different processes.
     WITNESS:   Same limit π, different convergence rates.
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

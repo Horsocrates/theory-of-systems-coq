@@ -11,7 +11,7 @@
     graph distance: d(x,y) = length of shortest path in the order graph.
     This distance is a Q-metric (non-negative, symmetric, triangle ineq).
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

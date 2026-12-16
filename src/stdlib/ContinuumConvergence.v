@@ -3,7 +3,7 @@
     Roles:    Error = O(ℓ²) where ℓ = 1/K, decreasing, → 0
     Rules:    Finer lattice = better approximation, W9 = continuum limit
     Status:   Stdlib (Gap C.2)
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

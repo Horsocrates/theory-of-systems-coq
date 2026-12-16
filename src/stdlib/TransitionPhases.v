@@ -3,7 +3,7 @@
     Roles:    ε < 1/2 dissipative (|det|<1), ε = 1/2 critical (|det|=1), ε > 1/2 expanding (|det|>1)
     Rules:    Phase determines qualitative behavior of Green's function growth
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

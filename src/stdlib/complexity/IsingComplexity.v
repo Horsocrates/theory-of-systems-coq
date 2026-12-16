@@ -13,7 +13,7 @@
     Both show exponential decay of correlations, but SAT's decay rate
     is slower, reflecting greater computational hardness.
 
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

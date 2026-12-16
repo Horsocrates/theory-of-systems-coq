@@ -79,16 +79,6 @@
    "assumptions": "Closed under the global context"
   },
   {
-   "line": 282,
-   "theorem": "std_fourier_l2_convergence_iff",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "системы ошибка на $N$ координатах есть кусок энергии: $\\norm{f-P_K}^2=\\sum_{K\\le i<N}f_i^2$ при $K\\le N$ (`std_error_is_tail`) и нуль при $N\\le K$ (`std_error_zero_beyond`). Отсюда `std_fourier_l2_convergence_iff`: процесс энергии есть процесс Коши $\\Leftrightarrow$ для всякого $\\varepsilon>0$ есть $M$, после которого ошибка меньше $\\varepsilon$ при всех $K\\ge M$ и",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 18.11 (Часть VII, шаг 5, слово автора): было «L²-полнота по построению (Рисс–Фишер Части VI)» — теорема Рисса — Фишера верна при фиксированном усечении и к частичным суммам не применялась. Теперь для стандартной системы названо доказанное. std_fourier_l2_convergence_iff : forall f : nat -> Q, is_Cauchy (fun n => captured f n) <-> (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) (:182); прямая сторона — std_fourier_tail_to_zero (:152), обратная — std_fourier_tail_to_zero_conv (:166). Здесь captured f n = Σ_{i<n} f_i², ferr delta f N K — квадрат ошибки K-членной частичной суммы стандартной системы на N координатах; стадия M не зависит от N. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "assumptions": "Closed under the global context"
-  },
-  {
    "line": 94,
    "theorem": "bessel_b",
    "file": "src/process/ProcessL2Orthonormal.v",
@@ -116,6 +106,15 @@
    "note": "Оговорка честная: утверждения об исчезновении хвоста в формализации нет. Для стандартной системы оно доказано в пробном файле в процессной форме (усечение N не фиксировано): остаток стремится к нулю равномерно по N тогда и только тогда, когда энергетический процесс f — Коши (Check.v, std_fourier_l2_convergence_iff; пример с бесконечным числом ненулевых коэффициентов — geometric_fourier_converges)."
   },
   {
+   "line": 111,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_fourier_l2_convergence_iff : forall f : nat -> Q, is_Cauchy (fun n => captured f n) <-> (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) (:182); прямая сторона — std_fourier_tail_to_zero (:152), обратная — std_fourier_tail_to_zero_conv (:166). Здесь captured f n = Σ_{i<n} f_i², ferr delta f N K — квадрат ошибки K-членной частичной суммы стандартной системы на N координатах; стадия M не зависит от N. Closed under the global context.",
+   "theorem": "std_fourier_l2_convergence_iff",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Для стандартной системы оно доказано в процессной форме: остаток $\\norm{f-P_K}^2$ меньше любого $\\varepsilon$ при всех усечениях $N$ сразу, начиная с некоторого $K$, тогда и только тогда, когда процесс энергии $n\\mapsto\\sum_{i<n}f_i^2$ есть процесс Коши.[^9]"
+  },
+  {
    "line": 113,
    "theorem": "l2_riesz_fischer",
    "file": "src/process/ProcessL2RieszFischer.v",
@@ -126,6 +125,15 @@
    "assumptions": "Closed under the global context"
   },
   {
+   "line": 115,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_fourier_tail_to_zero_conv : forall f, (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) -> is_Cauchy (fun n => captured f n) (:166): для стандартной системы сходимость остатка при всех усечениях влечёт, что процесс энергии есть процесс Коши, — условие необходимо. Closed under the global context.",
+   "theorem": "std_fourier_tail_to_zero_conv",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Но сама Коши-сходимость ряда Фурье к $f$ из одного Бесселя *не* следует: она требует полноты системы и сходимости процесса энергии."
+  },
+  {
    "line": 117,
    "theorem": "l2_limit",
    "file": "src/process/ProcessL2RieszFischer.v",
@@ -133,6 +141,24 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Носитель — определение l2_limit (:112): координата i есть процесс s ↦ F s i; что координаты (i < N) — процессы Коши: l2_limit_is_cauchy_real (:116), l2_limit_coord_is_Cauchy (ProcessL2Orthonormal.v:530). Что предел есть f, в src не утверждается — страница так и говорит. Для стандартной системы это доказано в пробном файле: std_limit_is_f."
+  },
+  {
+   "line": 118,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_partial_sums_cauchy : forall f, is_Cauchy (fun n => captured f n) -> forall eps, 0 < eps -> exists M, forall N K K', (M <= K)%nat -> (M <= K')%nat -> seq_inner (fun i => std_psum f N K i - std_psum f N K' i) (fun i => std_psum f N K i - std_psum f N K' i) N <= eps (:201); std_psum f N K — K-членная частичная сумма стандартной системы как вектор (:196); стадия M стоит до квантора по N. Closed under the global context.",
+   "theorem": "std_partial_sums_cauchy",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Для стандартной системы оба недостающих звена доказаны: при процессе энергии Коши частичные суммы образуют L<sup>2</sup>-Коши-процесс со стадией, не зависящей от $N$, и координаты построенного предела совпадают с координатами $f$."
+  },
+  {
+   "line": 118,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_limit_is_f : forall f N m s, (m < N)%nat -> (m < s)%nat -> l2_limit (std_psum f N) m s == f m (:233): координата m построенного предела с некоторой стадии равна f m. Closed under the global context.",
+   "theorem": "std_limit_is_f",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Для стандартной системы оба недостающих звена доказаны: при процессе энергии Коши частичные суммы образуют L<sup>2</sup>-Коши-процесс со стадией, не зависящей от $N$, и координаты построенного предела совпадают с координатами $f$."
   },
   {
    "line": 137,
@@ -216,6 +242,96 @@
    "note": "исправлено 18.11 (Часть VII, шаг 1, слово автора): было «для стандартного полного N-направленного набора»; доказано для всякого набора из N ортонормированных векторов. fourier_truncation_ends_exactly : (forall i j, i < N -> j < N -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0)) -> forall f, ferr e f N 0 == seq_inner f f N /\\ (forall K K', K <= K' -> K' <= N -> ferr e f N K' <= ferr e f N K) /\\ ferr e f N N == 0 (:500); std_truncation_ends_exactly (:516): ferr delta f N N == 0; rot_truncation_ends_exactly (:524). Closed under the global context."
   },
   {
+   "line": 182,
+   "theorem": "haar_orthogonal",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "попарно ортогональны",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 182,
+   "theorem": "haar_no_N_rebuild_inside",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "при всяком $N$ с $k<2^N$ запись на сетке $2^N$ даёт ту же самую функцию (`haar_step_fun_eval_at_scale`), и все $h_k$ лежат в $[0,1]$ (`haar_no_N_rebuild_inside`)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место С2. Страница: функция h_k не зависит от порога N. Теорема говорит, что все h_k лежат в [0,1]. Независимость от N доказана другой теоремой — `haar_step_fun_eval_at_scale`: при всяком N с k < 2^N запись на сетке 2^N даёт ту же функцию. Исправлено 16.12.2026 (368-а)."
+  },
+  {
+   "line": 182,
+   "theorem": "haar_norm_sq",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "У матриц Уолша–Адамара из Главы 7.2 есть одно структурное ограничение: при удвоении разрешения $N=2^n\\mapsto 2^{n+1}$ само пространство $\\mathbb{Q}^N$ и строки матрицы $H_N$ строятся заново. Вейвлет-система **Альфреда Хаара** (1910), формализованная за **0 акс",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Квадрат нормы при всяком N, для которого k < 2^N."
+  },
+  {
+   "line": 184,
+   "theorem": "haar_parseval_exact",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "(2) на каждом масштабе выполнено **точное рациональное равенство Парсеваля** $\\sum_{k<2^n} c_k^2\\,\\|h_k\\|_2^2 = \\|P_n f\\|_{L^2}^2$ (`haar_parseval_scale_n`, `haar_parseval_exact`); и (3) для всякой равномерно непрерывной функции $f\\in C_{\\mathrm{unif}}([0,1])$ её разложение по системе Хаара сходится к $f$ одновременно **равномерно на всём",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 184,
+   "theorem": "haar_converges_ucont",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "**равномерно на всём отрезке $[0,1]$**, **по норме $L^2$** и **в пространстве интегрируемых функций `L1On 0 1`** с совпадением интеграла с интегралом Лебега–Римана (`haar_converges_ucont`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 184,
+   "theorem": "rn_eq_haar_partial_sum",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "диадическую ступенчатую функцию без остатка (`haar_completeness_dyadic`, а для проективной башни мер из Главы 6.5 — даёт единый ряд Хаара мартингала Радона–Никодима `rn_eq_haar_partial_sum`); (2) на каждом масштабе выполнено **точное рациональное равенство Парсеваля** $\\sum_{k<2^n} c_k^2\\,\\|h_k\\|_2^2 = \\|P_n f\\|_{L^2}^2$ (`haar_parseval_scale_n`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 184,
+   "theorem": "haar_butterfly_energy",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "Движок многомасштабного разложения — тождество локальной бабочки $\\tfrac12(L^2+R^2)=\\bigl(\\tfrac{L+R}{2}\\bigr)^2+\\bigl(\\tfrac{L-R}{2}\\bigr)^2$ (`haar_butterfly_energy`): добавление $2^n$ деталей масштаба $n$ превращает среднее по ячейке $\\tfrac{L+R}{2}$ в пару",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 184,
+   "theorem": "haar_completeness_dyadic",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "Движок многомасштабного разложения — тождество локальной бабочки $\\tfrac12(L^2+R^2)=\\bigl(\\tfrac{L+R}{2}\\bigr)^2+\\bigl(\\tfrac{L-R}{2}\\bigr)^2$ (`haar_butterfly_energy`): добавление $2^n$ деталей масштаба $n$ превращает среднее по ячейке $\\tfrac{L+R}{2}$ в пару",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 184,
+   "theorem": "haar_parseval_scale_n",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "Движок многомасштабного разложения — тождество локальной бабочки $\\tfrac12(L^2+R^2)=\\bigl(\\tfrac{L+R}{2}\\bigr)^2+\\bigl(\\tfrac{L-R}{2}\\bigr)^2$ (`haar_butterfly_energy`): добавление $2^n$ деталей масштаба $n$ превращает среднее по ячейке $\\tfrac{L+R}{2}$ в пару",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Равенство на каждом масштабе n ≤ N."
+  },
+  {
+   "line": 184,
+   "theorem": "haar_partial_sum_is_dyadic_avg",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "Движок многомасштабного разложения — тождество локальной бабочки $\\tfrac12(L^2+R^2)=\\bigl(\\tfrac{L+R}{2}\\bigr)^2+\\bigl(\\tfrac{L-R}{2}\\bigr)^2$ (`haar_butterfly_energy`): добавление $2^n$ деталей масштаба $n$ превращает среднее по ячейке $\\tfrac{L+R}{2}$ в пару",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
    "line": 193,
    "theorem": null,
    "file": "src/process/ProcessFourierSeriesL2.v",
@@ -223,6 +339,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Граница названа честно: утверждений о завершённом ряде и о его пределе в формализации нет. О словах «пространство полно по построению» — запись к стр. 110."
+  },
+  {
+   "line": 196,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_fourier_l2_convergence_iff : forall f : nat -> Q, is_Cauchy (fun n => captured f n) <-> (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) (:182); прямая сторона — std_fourier_tail_to_zero (:152), обратная — std_fourier_tail_to_zero_conv (:166). Здесь captured f n = Σ_{i<n} f_i², ferr delta f N K — квадрат ошибки K-членной частичной суммы стандартной системы на N координатах; стадия M не зависит от N. Closed under the global context. Для произвольной ортонормированной системы при нефиксированном усечении такой теоремы в src нет: полные системы для неограниченного N, кроме стандартной, не построены.",
+   "theorem": "std_fourier_l2_convergence_iff",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Для стандартной системы оно доказано в процессной форме (§ «Энергетический бюджет, не гарантия предела»); для произвольной — остаётся границей."
   },
   {
    "line": 219,
@@ -263,6 +388,25 @@
    "note": "исправлено 18.11 (Часть VII, шаг 5, слово автора): добавлен новый файл. ProcessFourierConvergenceStd.v подключает ProcessL2RieszFischer.v и ProcessL2Orthonormal.v и применяет Рисса — Фишера к частичным суммам стандартной системы (std_fourier_riesz_fischer, :245). Прежние опорные файлы ProcessFourierSeriesL2.v и ProcessBestApproximation.v файл ProcessL2RieszFischer.v не подключают. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
+   "line": 274,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). on_count_le_dim : forall e N K0, (forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0)) -> K0 <= N (:208). Closed under the global context.",
+   "theorem": "on_count_le_dim",
+   "file": "src/process/ProcessOrthonormalFourier.v",
+   "claim": "условие ортонормированности наложено на первые $K_0$ векторов, теоремы доказаны для $K\\le K_0$, и $K_0\\le N$ (`on_count_le_dim`)."
+  },
+  {
+   "line": 274,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "В ProcessFourierConvergenceStd.v 26 строк Qed и два определения (std_psum, half_pow); Admitted, Axiom, Parameter нет; все объявления — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": null,
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "assumptions": "все 28 объявлений файла: Closed under the global context",
+   "claim": "[^1]: Опорный файл — `ProcessOrthonormalFourier.v` (каталог `src/process/`, 30 утверждений, 0 `Admitted`, 0 аксиом), поверх `ProcessL2Orthonormal.v` (Часть VI): условие ортонормированности наложено на первые $K_0$ векторов, теоремы доказаны для $K\\le K_0$, и $K_0\\le N$ (`on_count_le_dim`). В прежних `ProcessFourierSeriesL2.v` и `ProcessBestApproximation.v` те же утверждения"
+  },
+  {
    "line": 275,
    "theorem": "l2_riesz_fischer",
    "file": "src/process/ProcessL2RieszFischer.v",
@@ -271,6 +415,60 @@
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 5, слово автора): было «L²-пространство процессов Коши-полно по построению; это мост к носителю предела» — без оговорки об усечении и о том, что заключение совпадает с посылкой. Theorem l2_riesz_fischer (ProcessL2RieszFischer.v:134): L2CauchySq F N -> forall eps > 0, exists M, forall n s >= M, ‖F n − l2_limit F · s‖²_N <= eps — при фиксированном N (L2CauchySq F N, :87); l2_limit F i s = F s i (:112). Closed under the global context.",
    "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 275,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_limit_is_f : forall f N m s, (m < N)%nat -> (m < s)%nat -> l2_limit (std_psum f N) m s == f m (:233): координата m построенного предела с некоторой стадии равна f m. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "std_limit_is_f",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "предела, см. § «Граница: завершённый ряд, поточечная сходимость, Гиббс». Для частичных сумм стандартной системы посылка моста доказана — `std_partial_sums_L2CauchySq`, а предел опознан — `std_limit_is_f` (`ProcessFourierConvergenceStd.v`)."
+  },
+  {
+   "line": 275,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Definition l2_limit (F : nat -> nat -> Q) : nat -> (nat -> Q) := fun i s => F s i (ProcessL2RieszFischer.v:112): координата i предела есть процесс s ↦ F s i. Closed under the global context.",
+   "theorem": "l2_limit",
+   "file": "src/process/ProcessL2RieszFischer.v",
+   "claim": "Процессное прочтение Рисса–Фишера — `l2_riesz_fischer` в `ProcessL2RieszFischer.v` (Часть VI), при фиксированном усечении $N$: предел строится покоординатно как процесс (`l2_limit`), и заключение теоремы есть её посылка, развёрнутая по этому определению (`rf_conclusion_is_hypothesis`), — «полно по построению» в точном смысле;"
+  },
+  {
+   "line": 275,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "rf_conclusion_is_hypothesis : forall F N, L2CauchySq F N <-> (forall eps, eps > 0 -> exists M, forall n s, (M <= n)%nat -> (M <= s)%nat -> seq_inner (fun i => F n i - l2_limit F i s) (fun i => F n i - l2_limit F i s) N <= eps) (:372); доказательство — split; intro H; exact H: обе стороны совпадают по определению l2_limit. Closed under the global context.",
+   "theorem": "rf_conclusion_is_hypothesis",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Процессное прочтение Рисса–Фишера — `l2_riesz_fischer` в `ProcessL2RieszFischer.v` (Часть VI), при фиксированном усечении $N$: предел строится покоординатно как процесс (`l2_limit`), и заключение теоремы есть её посылка, развёрнутая по этому определению (`rf_conclusion_is_hypothesis`), — «полно по построению» в точном смысле;"
+  },
+  {
+   "line": 275,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "riesz_fischer_process_form (ProcessL2Orthonormal.v:618): при L2CauchySq F N — координаты предела суть процессы Коши, расстояние до предела dist_to_limit (:547) есть процесс Коши и стремится к нулю. Closed under the global context.",
+   "theorem": "riesz_fischer_process_form",
+   "file": "src/process/ProcessL2Orthonormal.v",
+   "claim": "содержательная трёхчастная форма — `riesz_fischer_process_form` (`ProcessL2Orthonormal.v`)."
+  },
+  {
+   "line": 275,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_partial_sums_L2CauchySq : forall f N, is_Cauchy (fun n => captured f n) -> L2CauchySq (std_psum f N) N (:225) — посылка l2_riesz_fischer (ProcessL2RieszFischer.v:134) для частичных сумм, при каждом N. Closed under the global context.",
+   "theorem": "std_partial_sums_L2CauchySq",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Для частичных сумм стандартной системы посылка моста доказана — `std_partial_sums_L2CauchySq`, а предел опознан — `std_limit_is_f` (`ProcessFourierConvergenceStd.v`)."
+  },
+  {
+   "line": 275,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "std_limit_is_f : forall f N m s, (m < N)%nat -> (m < s)%nat -> l2_limit (std_psum f N) m s == f m (:233): координата m построенного предела с некоторой стадии равна f m. Closed under the global context.",
+   "theorem": "std_limit_is_f",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "Для частичных сумм стандартной системы посылка моста доказана — `std_partial_sums_L2CauchySq`, а предел опознан — `std_limit_is_f` (`ProcessFourierConvergenceStd.v`)."
   },
   {
    "line": 276,
@@ -298,6 +496,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 1, слово автора): доказательство fourier_error_eq_b — rewrite (resid_norm_b e N K0 Hon f K HK). resid_norm_b : K <= K0 -> ‖f − P_K‖² == seq_inner f f N - q_sum (fun k => seq_inner (e k) f N * seq_inner (e k) f N) K (ProcessL2Orthonormal.v:231); частный случай gen_resid (:208, произвольные веса; индукция по K). Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). Closed under the global context."
+  },
+  {
+   "line": 276,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "fourier_error_is_tail_b : K <= K0 -> captured cf K0 == seq_inner f f N -> ferr e f N K == q_sum (fun i => seq_inner (e (K + i)) f N * seq_inner (e (K + i)) f N) (K0 - K) (:365). Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). Closed under the global context.",
+   "theorem": "fourier_error_is_tail_b",
+   "file": "src/process/ProcessOrthonormalFourier.v",
+   "claim": "Если $K_0$ векторов полны для $f$, эта разность есть сумма квадратов отброшенных коэффициентов $\\sum_{K\\le k<K_0}c_k^2$ — `fourier_error_is_tail_b`. 0 аксиом."
   },
   {
    "line": 277,
@@ -334,6 +541,24 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Lemma captured_mono (:49): (K <= K')%nat -> captured c K <= captured c K' — без посылок; файл относится к Главе 7.5, там имя названо. Closed under the global context."
+  },
+  {
+   "line": 278,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "fourier_error_step_b : S K <= K0 -> ferr e f N (S K) == ferr e f N K - seq_inner (e K) f N * seq_inner (e K) f N (:315). Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). Closed under the global context.",
+   "theorem": "fourier_error_step_b",
+   "file": "src/process/ProcessOrthonormalFourier.v",
+   "claim": "Точнее: очередной коэффициент уменьшает ошибку ровно на свой квадрат, $\\norm{f-P_{K+1}}^2=\\norm{f-P_K}^2-c_K^2$, — `fourier_error_step_b`."
+  },
+  {
+   "line": 278,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "monotone_fails_without_on (:277): для семейства e_0 = (2) и f = (1) на одной координате ferr … 0 < ferr … 1 (1 < 9) — без ортонормированности ошибка растёт. Closed under the global context.",
+   "theorem": "monotone_fails_without_on",
+   "file": "src/process/ProcessOrthonormalFourier.v",
+   "claim": "Без ортонормированности ошибка может расти — `monotone_fails_without_on`. Все — в `ProcessOrthonormalFourier.v`, 0 аксиом."
   },
   {
    "line": 279,
@@ -381,60 +606,6 @@
    "note": "исправлено 18.11 (Часть VII, шаг 1, слово автора): было «fourier_error_zero_iff опирается на parseval_iff_complete» — её доказательство критерием полноты не пользовалось. Теперь связь записана отдельной теоремой. fourier_error_zero_iff_recovers_b : K <= K0 -> ferr e f N K == 0 <-> (forall m, m < N -> q_sum (fun k => seq_inner (e k) f N * e k m) K == f m) (:344); из fourier_error_zero_iff_b (:337) и parseval_iff_complete_b (ProcessL2Orthonormal.v:296). Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). Closed under the global context."
   },
   {
-   "line": 281,
-   "theorem": null,
-   "file": "src/process/ProcessFourierSeriesL2.v",
-   "claim": "Шапки: `ProcessFourierSeriesL2.v` — Rules: ошибка $=\\norm{f}^2-$захваченная, монотонна, нуль $\\Leftrightarrow$ Парсеваль; Roles: $P_K$ — приближение, хвост — дефект полноты; $N\\to\\infty$ помечено как P4-граница.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Шапка файла (стр. 4–7, 15–18, 21–25): Rules и граница N→∞ — так. В строке Roles шапки стоят err(K) (хвостовая энергия, дефект полноты) и captured(K); P_K как наилучшее приближение названа ролью в шапке ProcessBestApproximation.v (стр. 5)."
-  },
-  {
-   "line": 281,
-   "theorem": null,
-   "file": "src/process/ProcessBestApproximation.v",
-   "claim": "`ProcessBestApproximation.v` — Rules: $P_K$ — единственный минимум невязки.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Шапка файла (стр. 6–7): «hence ≥ ‖f−P_K‖², with equality iff aₖ=cₖ (unique minimiser)»."
-  },
-  {
-   "line": 274,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). on_count_le_dim : forall e N K0, (forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0)) -> K0 <= N (:208). Closed under the global context.",
-   "theorem": "on_count_le_dim",
-   "file": "src/process/ProcessOrthonormalFourier.v",
-   "claim": "условие ортонормированности наложено на первые $K_0$ векторов, теоремы доказаны для $K\\le K_0$, и $K_0\\le N$ (`on_count_le_dim`)."
-  },
-  {
-   "line": 276,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "fourier_error_is_tail_b : K <= K0 -> captured cf K0 == seq_inner f f N -> ferr e f N K == q_sum (fun i => seq_inner (e (K + i)) f N * seq_inner (e (K + i)) f N) (K0 - K) (:365). Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). Closed under the global context.",
-   "theorem": "fourier_error_is_tail_b",
-   "file": "src/process/ProcessOrthonormalFourier.v",
-   "claim": "Если $K_0$ векторов полны для $f$, эта разность есть сумма квадратов отброшенных коэффициентов $\\sum_{K\\le k<K_0}c_k^2$ — `fourier_error_is_tail_b`. 0 аксиом."
-  },
-  {
-   "line": 278,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "fourier_error_step_b : S K <= K0 -> ferr e f N (S K) == ferr e f N K - seq_inner (e K) f N * seq_inner (e K) f N (:315). Посылка раздела — ортонормированность первых K0 векторов: forall i j, i < K0 -> j < K0 -> seq_inner (e i) (e j) N == (if Nat.eqb i j then 1 else 0); теоремы — при K <= K0. Посылка выполнима: std_basis_on (ProcessL2Orthonormal.v:323), rot_orthonormal (:361). Closed under the global context.",
-   "theorem": "fourier_error_step_b",
-   "file": "src/process/ProcessOrthonormalFourier.v",
-   "claim": "Точнее: очередной коэффициент уменьшает ошибку ровно на свой квадрат, $\\norm{f-P_{K+1}}^2=\\norm{f-P_K}^2-c_K^2$, — `fourier_error_step_b`."
-  },
-  {
-   "line": 278,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "monotone_fails_without_on (:277): для семейства e_0 = (2) и f = (1) на одной координате ferr … 0 < ferr … 1 (1 < 9) — без ортонормированности ошибка растёт. Closed under the global context.",
-   "theorem": "monotone_fails_without_on",
-   "file": "src/process/ProcessOrthonormalFourier.v",
-   "claim": "Без ортонормированности ошибка может расти — `monotone_fails_without_on`. Все — в `ProcessOrthonormalFourier.v`, 0 аксиом."
-  },
-  {
    "line": 280,
    "page_price": "0 аксиом",
    "verdict": "ok",
@@ -442,15 +613,6 @@
    "theorem": "fourier_truncation_ends_exactly",
    "file": "src/process/ProcessOrthonormalFourier.v",
    "claim": "Точное восстановление при $K=N$ для $N$ ортонормированных векторов — `fourier_truncation_ends_exactly` (через `full_on_recovers`); для стандартного базиса — `std_truncation_ends_exactly`, для повёрнутого — `rot_truncation_ends_exactly`. Все — в `ProcessOrthonormalFourier.v`, 0 аксиом."
-  },
-  {
-   "line": 281,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Шапка файла: Roles — [ferr e f N K] — the squared error ||f - P_K||^2 of the K-term partial sum: a function of the stage K of the truncation process; P4 diagnostic — K ranges over the vectors actually given (K <= K0 <= N); the truncation process … ends with exact recovery at K = N.",
-   "theorem": null,
-   "file": "src/process/ProcessOrthonormalFourier.v",
-   "claim": "`ProcessOrthonormalFourier.v` — Roles: `ferr` — квадрат ошибки как функция стадии $K$; P4: $K\\le K_0\\le N$, процесс усечений заканчивается точным восстановлением при $K=N$."
   },
   {
    "line": 280,
@@ -480,6 +642,43 @@
    "claim": "Точное восстановление при $K=N$ для $N$ ортонормированных векторов — `fourier_truncation_ends_exactly` (через `full_on_recovers`); для стандартного базиса — `std_truncation_ends_exactly`, для повёрнутого — `rot_truncation_ends_exactly`. Все — в `ProcessOrthonormalFourier.v`, 0 аксиом."
   },
   {
+   "line": 281,
+   "theorem": null,
+   "file": "src/process/ProcessFourierSeriesL2.v",
+   "claim": "Шапки: `ProcessFourierSeriesL2.v` — Rules: ошибка $=\\norm{f}^2-$захваченная, монотонна, нуль $\\Leftrightarrow$ Парсеваль; Roles: $P_K$ — приближение, хвост — дефект полноты; $N\\to\\infty$ помечено как P4-граница.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Шапка файла (стр. 4–7, 15–18, 21–25): Rules и граница N→∞ — так. В строке Roles шапки стоят err(K) (хвостовая энергия, дефект полноты) и captured(K); P_K как наилучшее приближение названа ролью в шапке ProcessBestApproximation.v (стр. 5)."
+  },
+  {
+   "line": 281,
+   "theorem": null,
+   "file": "src/process/ProcessBestApproximation.v",
+   "claim": "`ProcessBestApproximation.v` — Rules: $P_K$ — единственный минимум невязки.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Шапка файла (стр. 6–7): «hence ≥ ‖f−P_K‖², with equality iff aₖ=cₖ (unique minimiser)»."
+  },
+  {
+   "line": 281,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Шапка файла: Roles — [ferr e f N K] — the squared error ||f - P_K||^2 of the K-term partial sum: a function of the stage K of the truncation process; P4 diagnostic — K ranges over the vectors actually given (K <= K0 <= N); the truncation process … ends with exact recovery at K = N.",
+   "theorem": null,
+   "file": "src/process/ProcessOrthonormalFourier.v",
+   "claim": "`ProcessOrthonormalFourier.v` — Roles: `ferr` — квадрат ошибки как функция стадии $K$; P4: $K\\le K_0\\le N$, процесс усечений заканчивается точным восстановлением при $K=N$."
+  },
+  {
+   "line": 282,
+   "theorem": "std_fourier_l2_convergence_iff",
+   "file": "src/process/ProcessFourierConvergenceStd.v",
+   "claim": "системы ошибка на $N$ координатах есть кусок энергии: $\\norm{f-P_K}^2=\\sum_{K\\le i<N}f_i^2$ при $K\\le N$ (`std_error_is_tail`) и нуль при $N\\le K$ (`std_error_zero_beyond`). Отсюда `std_fourier_l2_convergence_iff`: процесс энергии есть процесс Коши $\\Leftrightarrow$ для всякого $\\varepsilon>0$ есть $M$, после которого ошибка меньше $\\varepsilon$ при всех $K\\ge M$ и",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 18.11 (Часть VII, шаг 5, слово автора): было «L²-полнота по построению (Рисс–Фишер Части VI)» — теорема Рисса — Фишера верна при фиксированном усечении и к частичным суммам не применялась. Теперь для стандартной системы названо доказанное. std_fourier_l2_convergence_iff : forall f : nat -> Q, is_Cauchy (fun n => captured f n) <-> (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) (:182); прямая сторона — std_fourier_tail_to_zero (:152), обратная — std_fourier_tail_to_zero_conv (:166). Здесь captured f n = Σ_{i<n} f_i², ferr delta f N K — квадрат ошибки K-членной частичной суммы стандартной системы на N координатах; стадия M не зависит от N. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "assumptions": "Closed under the global context"
+  },
+  {
    "line": 282,
    "page_price": "",
    "verdict": "ok",
@@ -487,115 +686,6 @@
    "theorem": "std_partial_sums_cauchy",
    "file": "src/process/ProcessFourierConvergenceStd.v",
    "claim": "для всякого $\\varepsilon>0$ есть $M$, после которого ошибка меньше $\\varepsilon$ при всех $K\\ge M$ и всех $N$. Тогда частичные суммы L<sup>2</sup>-Коши со стадией, не зависящей от $N$ (`std_partial_sums_cauchy`), посылка Рисса–Фишера выполнена (`std_partial_sums_L2CauchySq`, `std_fourier_riesz_fischer`), а координаты предела суть координаты $f$ (`std_limit_is_f`). Условие"
-  },
-  {
-   "line": 275,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_limit_is_f : forall f N m s, (m < N)%nat -> (m < s)%nat -> l2_limit (std_psum f N) m s == f m (:233): координата m построенного предела с некоторой стадии равна f m. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "std_limit_is_f",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "предела, см. § «Граница: завершённый ряд, поточечная сходимость, Гиббс». Для частичных сумм стандартной системы посылка моста доказана — `std_partial_sums_L2CauchySq`, а предел опознан — `std_limit_is_f` (`ProcessFourierConvergenceStd.v`)."
-  },
-  {
-   "line": 111,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_fourier_l2_convergence_iff : forall f : nat -> Q, is_Cauchy (fun n => captured f n) <-> (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) (:182); прямая сторона — std_fourier_tail_to_zero (:152), обратная — std_fourier_tail_to_zero_conv (:166). Здесь captured f n = Σ_{i<n} f_i², ferr delta f N K — квадрат ошибки K-членной частичной суммы стандартной системы на N координатах; стадия M не зависит от N. Closed under the global context.",
-   "theorem": "std_fourier_l2_convergence_iff",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Для стандартной системы оно доказано в процессной форме: остаток $\\norm{f-P_K}^2$ меньше любого $\\varepsilon$ при всех усечениях $N$ сразу, начиная с некоторого $K$, тогда и только тогда, когда процесс энергии $n\\mapsto\\sum_{i<n}f_i^2$ есть процесс Коши.[^9]"
-  },
-  {
-   "line": 115,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_fourier_tail_to_zero_conv : forall f, (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) -> is_Cauchy (fun n => captured f n) (:166): для стандартной системы сходимость остатка при всех усечениях влечёт, что процесс энергии есть процесс Коши, — условие необходимо. Closed under the global context.",
-   "theorem": "std_fourier_tail_to_zero_conv",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Но сама Коши-сходимость ряда Фурье к $f$ из одного Бесселя *не* следует: она требует полноты системы и сходимости процесса энергии."
-  },
-  {
-   "line": 118,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_partial_sums_cauchy : forall f, is_Cauchy (fun n => captured f n) -> forall eps, 0 < eps -> exists M, forall N K K', (M <= K)%nat -> (M <= K')%nat -> seq_inner (fun i => std_psum f N K i - std_psum f N K' i) (fun i => std_psum f N K i - std_psum f N K' i) N <= eps (:201); std_psum f N K — K-членная частичная сумма стандартной системы как вектор (:196); стадия M стоит до квантора по N. Closed under the global context.",
-   "theorem": "std_partial_sums_cauchy",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Для стандартной системы оба недостающих звена доказаны: при процессе энергии Коши частичные суммы образуют L<sup>2</sup>-Коши-процесс со стадией, не зависящей от $N$, и координаты построенного предела совпадают с координатами $f$."
-  },
-  {
-   "line": 118,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_limit_is_f : forall f N m s, (m < N)%nat -> (m < s)%nat -> l2_limit (std_psum f N) m s == f m (:233): координата m построенного предела с некоторой стадии равна f m. Closed under the global context.",
-   "theorem": "std_limit_is_f",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Для стандартной системы оба недостающих звена доказаны: при процессе энергии Коши частичные суммы образуют L<sup>2</sup>-Коши-процесс со стадией, не зависящей от $N$, и координаты построенного предела совпадают с координатами $f$."
-  },
-  {
-   "line": 196,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_fourier_l2_convergence_iff : forall f : nat -> Q, is_Cauchy (fun n => captured f n) <-> (forall eps, 0 < eps -> exists M, forall K N, (M <= K)%nat -> ferr delta f N K < eps) (:182); прямая сторона — std_fourier_tail_to_zero (:152), обратная — std_fourier_tail_to_zero_conv (:166). Здесь captured f n = Σ_{i<n} f_i², ferr delta f N K — квадрат ошибки K-членной частичной суммы стандартной системы на N координатах; стадия M не зависит от N. Closed under the global context. Для произвольной ортонормированной системы при нефиксированном усечении такой теоремы в src нет: полные системы для неограниченного N, кроме стандартной, не построены.",
-   "theorem": "std_fourier_l2_convergence_iff",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Для стандартной системы оно доказано в процессной форме (§ «Энергетический бюджет, не гарантия предела»); для произвольной — остаётся границей."
-  },
-  {
-   "line": 274,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "В ProcessFourierConvergenceStd.v 26 строк Qed и два определения (std_psum, half_pow); Admitted, Axiom, Parameter нет; все объявления — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": null,
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "assumptions": "все 28 объявлений файла: Closed under the global context",
-   "claim": "[^1]: Опорный файл — `ProcessOrthonormalFourier.v` (каталог `src/process/`, 30 утверждений, 0 `Admitted`, 0 аксиом), поверх `ProcessL2Orthonormal.v` (Часть VI): условие ортонормированности наложено на первые $K_0$ векторов, теоремы доказаны для $K\\le K_0$, и $K_0\\le N$ (`on_count_le_dim`). В прежних `ProcessFourierSeriesL2.v` и `ProcessBestApproximation.v` те же утверждения"
-  },
-  {
-   "line": 275,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Definition l2_limit (F : nat -> nat -> Q) : nat -> (nat -> Q) := fun i s => F s i (ProcessL2RieszFischer.v:112): координата i предела есть процесс s ↦ F s i. Closed under the global context.",
-   "theorem": "l2_limit",
-   "file": "src/process/ProcessL2RieszFischer.v",
-   "claim": "Процессное прочтение Рисса–Фишера — `l2_riesz_fischer` в `ProcessL2RieszFischer.v` (Часть VI), при фиксированном усечении $N$: предел строится покоординатно как процесс (`l2_limit`), и заключение теоремы есть её посылка, развёрнутая по этому определению (`rf_conclusion_is_hypothesis`), — «полно по построению» в точном смысле;"
-  },
-  {
-   "line": 275,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "rf_conclusion_is_hypothesis : forall F N, L2CauchySq F N <-> (forall eps, eps > 0 -> exists M, forall n s, (M <= n)%nat -> (M <= s)%nat -> seq_inner (fun i => F n i - l2_limit F i s) (fun i => F n i - l2_limit F i s) N <= eps) (:372); доказательство — split; intro H; exact H: обе стороны совпадают по определению l2_limit. Closed under the global context.",
-   "theorem": "rf_conclusion_is_hypothesis",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Процессное прочтение Рисса–Фишера — `l2_riesz_fischer` в `ProcessL2RieszFischer.v` (Часть VI), при фиксированном усечении $N$: предел строится покоординатно как процесс (`l2_limit`), и заключение теоремы есть её посылка, развёрнутая по этому определению (`rf_conclusion_is_hypothesis`), — «полно по построению» в точном смысле;"
-  },
-  {
-   "line": 275,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "riesz_fischer_process_form (ProcessL2Orthonormal.v:618): при L2CauchySq F N — координаты предела суть процессы Коши, расстояние до предела dist_to_limit (:547) есть процесс Коши и стремится к нулю. Closed under the global context.",
-   "theorem": "riesz_fischer_process_form",
-   "file": "src/process/ProcessL2Orthonormal.v",
-   "claim": "содержательная трёхчастная форма — `riesz_fischer_process_form` (`ProcessL2Orthonormal.v`)."
-  },
-  {
-   "line": 275,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_partial_sums_L2CauchySq : forall f N, is_Cauchy (fun n => captured f n) -> L2CauchySq (std_psum f N) N (:225) — посылка l2_riesz_fischer (ProcessL2RieszFischer.v:134) для частичных сумм, при каждом N. Closed under the global context.",
-   "theorem": "std_partial_sums_L2CauchySq",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Для частичных сумм стандартной системы посылка моста доказана — `std_partial_sums_L2CauchySq`, а предел опознан — `std_limit_is_f` (`ProcessFourierConvergenceStd.v`)."
-  },
-  {
-   "line": 275,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "std_limit_is_f : forall f N m s, (m < N)%nat -> (m < s)%nat -> l2_limit (std_psum f N) m s == f m (:233): координата m построенного предела с некоторой стадии равна f m. Closed under the global context.",
-   "theorem": "std_limit_is_f",
-   "file": "src/process/ProcessFourierConvergenceStd.v",
-   "claim": "Для частичных сумм стандартной системы посылка моста доказана — `std_partial_sums_L2CauchySq`, а предел опознан — `std_limit_is_f` (`ProcessFourierConvergenceStd.v`)."
   },
   {
    "line": 282,
@@ -698,39 +788,12 @@
   },
   {
    "line": 182,
-   "theorem": "haar_orthogonal",
+   "theorem": "haar_step_fun_eval_at_scale",
    "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
-   "claim": "функция $h_k$ не зависит от порога усечения $N$ (`haar_no_N_rebuild_inside`), все они попарно ортогональны относительно инвариантного по масштабу $L^2$-спаривания (`haar_orthogonal`), а квадраты их норм строго рациональны — $\\|h_0\\|_2^2=1$ и $\\|h_{j,m}\\|_2^2=2^{-j}$ (`haar_norm_sq`), что полностью избавляет теорию от иррациональных нормировочных",
-   "page_price": "0 аксиом",
+   "claim": "при всяком $N$ с $k<2^N$ запись на сетке $2^N$ даёт ту же самую функцию (`haar_step_fun_eval_at_scale`)",
+   "page_price": "",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 184,
-   "theorem": "haar_parseval_exact",
-   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
-   "claim": "(2) на каждом масштабе выполнено **точное рациональное равенство Парсеваля** $\\sum_{k<2^n} c_k^2\\,\\|h_k\\|_2^2 = \\|P_n f\\|_{L^2}^2$ (`haar_parseval_scale_n`, `haar_parseval_exact`); и (3) для всякой равномерно непрерывной функции $f\\in C_{\\mathrm{unif}}([0,1])$ её разложение по системе Хаара сходится к $f$ одновременно **равномерно на всём",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 184,
-   "theorem": "haar_converges_ucont",
-   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
-   "claim": "**равномерно на всём отрезке $[0,1]$**, **по норме $L^2$** и **в пространстве интегрируемых функций `L1On 0 1`** с совпадением интеграла с интегралом Лебега–Римана (`haar_converges_ucont`).",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 184,
-   "theorem": "rn_eq_haar_partial_sum",
-   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
-   "claim": "диадическую ступенчатую функцию без остатка (`haar_completeness_dyadic`, а для проективной башни мер из Главы 6.5 — даёт единый ряд Хаара мартингала Радона–Никодима `rn_eq_haar_partial_sum`); (2) на каждом масштабе выполнено **точное рациональное равенство Парсеваля** $\\sum_{k<2^n} c_k^2\\,\\|h_k\\|_2^2 = \\|P_n f\\|_{L^2}^2$ (`haar_parseval_scale_n`,",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Формулировка сверена: значение h_k в точке равно значению её записи на сетке 2^N при всяком N с k < 2^N."
   }
  ]
 }

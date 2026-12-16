@@ -12,7 +12,7 @@
     Trace of Wilson loop Tr(prod R) is gauge-invariant.
     Trace cyclicity: Tr(AB) = Tr(BA) for all 2x2 Q-matrices.
 
-    STATUS: 16 Qed, 0 Admitted
+    STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

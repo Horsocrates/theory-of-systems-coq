@@ -37,7 +37,7 @@
     (n_gaps=0∧n_indep=0). Дихотомия кластера и здесь: конечные линии = Elements (точные рациональные),
     предел серии (n→∞) = role-limit. 27/5 ВЫХОДИТ из закона (forcing), не выбрано под данные = «выведено».
 
-    STATUS: 11 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 

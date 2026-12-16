@@ -3,7 +3,7 @@
     Roles:    K₀ = formal differences [P]-[Q], rank homomorphism K₀ → Z
     Rules:    rank(P⊕Q) = rank(P) + rank(Q), rank respects equivalence
     Status:   complete
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.

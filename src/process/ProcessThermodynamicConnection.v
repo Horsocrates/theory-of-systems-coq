@@ -7,7 +7,7 @@
     Rules:    wall_cost > 0 -> gap uniform -> no finite-size artifact
     Status:   complete
 
-    STATUS: 18 Qed, 0 Admitted, 0 axioms
+    STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

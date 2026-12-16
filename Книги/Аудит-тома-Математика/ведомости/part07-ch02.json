@@ -24,15 +24,6 @@
    "note": "Theorem hadamard_orthogonal (:152): forall k i i', i < pow2 k -> i' < pow2 k -> q_sum (fun j => had k i j * had k i' j) (pow2 k) == (if Nat.eqb i i' then inject_Z (Z.of_nat (pow2 k)) else 0) — для всякого k, индукцией по k. Матрица — Fixpoint had (:50). Closed under the global context."
   },
   {
-   "line": 310,
-   "theorem": "had_character",
-   "file": "src/process/ProcessWalshCharacter.v",
-   "claim": "[^4]: Теорема `had_character` в `ProcessWalshCharacter.v`: $\\texttt{had }k i (a\\oplus b) = \\texttt{had }k i a \\cdot \\texttt{had }k i b$, доказано индукцией по $k$ с разбором битовой структуры `Nat.lxor` (XOR). 0 аксиом. XOR здесь — операция группы $\\mathbb{Z}_2^k$. Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом).",
-   "page_price": "без единой аксиомы",
-   "verdict": "ok",
-   "note": "Theorem had_character (:129): forall k i a b, i < pow2 k -> a < pow2 k -> b < pow2 k -> had k i (Nat.lxor a b) == had k i a * had k i b — для всякого k. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
-  },
-  {
    "line": 35,
    "theorem": "parseval_walsh",
    "file": "src/process/ProcessFourierON.v",
@@ -58,6 +49,24 @@
    "page_price": "без единой аксиомы",
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 3, слово автора): было «если вынести 1/√2 в абстрактный параметр s с соотношением s²·2 = 1» — параметр раздела Gate рационален, и соотношение невыполнимо. Теперь вентиль построен над ℚ[√2]. hgateR_involution : forall (f : nat -> RQ) m, m < pow2 1 -> req (hgateR (hgateR f) m) (f m) (:181) — без посылок; hgateR f m := rmul s2 (Σ_{j<2} had 1 m j · f j) (:143), амплитуды — пары рациональных (CliffordField.RQ). Closed under the global context. s2_relation_holds : req (rmul (rmul s2 s2) (2, 0)) r1 (:148), где s2 := (0, 1 # 2) — пара 0 + (1/2)·√2 = 1/√2 в ℚ[√2] (CliffordField.v:110); s2_sq_half : req (rmul s2 s2) (1 # 2, 0) (:155). Closed under the global context."
+  },
+  {
+   "line": 37,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgate_premise_unsat : forall s : Q, ~ (s * s * 2 == 1) (:66) — посылка раздела Gate файла ProcessHadamardGate.v (:68–69) невыполнима; через Sqrt2Irrational.no_rational_sqrt2. Closed under the global context.",
+   "theorem": "hgate_premise_unsat",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "Наконец, нормированный случай $N=2$ — это в точности квантовый вентиль Адамара: множитель $s=1/\\sqrt2$ с соотношением $s^2\\cdot2=1$ не рационален, и вентиль построен над расширенным носителем ℚ[√2] — парами рациональных чисел $a+b\\sqrt2$."
+  },
+  {
+   "line": 37,
+   "theorem": "walsh_donoho_stark_uncertainty",
+   "file": "src/process/ProcessWalshUncertainty.v",
+   "claim": "до масштаба, $H(Hf)=N f$. Из того же равенства Планшереля и ограниченного неравенства Коши–Шварца на носителе следует чисто рациональный *дискретный принцип неопределённости Донохо–Старка* (`walsh_donoho_stark_uncertainty`): для всякого ненулевого сигнала $f$ на $N=2^k$ точках произведение числа ненулевых отсчётов во в",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   },
   {
    "line": 42,
@@ -88,6 +97,15 @@
    "note": "Fixpoint had (:50): на шаге S k' знак −1 ровно при pow2 k' <= i и pow2 k' <= j, остальное — had k' (i mod pow2 k') (j mod pow2 k'). Блочный вид — леммы had_lo (:104) и had_hi (:115)."
   },
   {
+   "line": 115,
+   "theorem": "walsh_sequency_exact",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "задаёт биекцию на $\\{0,\\dots,2^k-1\\}$, при которой строка с индексом $\\mathrm{bit\\_rev}_k(g(s))$ матрицы $H_{2^k}$ имеет *ровно $s$ перемен знака* (`walsh_sequency_exact`; так, при $N=8$ секвентности $0,\\dots,7$ обходят строки $[0,4,6,2,3,7,5,1]$). Поскольку это чистая перестановка строк, она не меняет",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
    "line": 134,
    "theorem": "hadamard_orthogonal",
    "file": "src/process/ProcessWalshHadamard.v",
@@ -105,24 +123,6 @@
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 2, слово автора): было «буквально выполняется вся абстрактная теория Главы 7.1» — её теоремы требуют нормы 1 и к строкам Уолша не применялись. Теперь теория доказана в ортогональной форме и применена: walsh_bessel : K <= pow2 k -> q_sum (fun i => seq_inner (had k i) f (pow2 k) * seq_inner (had k i) f (pow2 k) / inject_Z (Z.of_nat (pow2 k))) K <= seq_inner f f (pow2 k) (:309); из bessel_og (:191) и walsh_og (:298). Closed under the global context. walsh_best_approx : K <= pow2 k -> ‖f − Σ_{i<K} (⟨H_i,f⟩/N) H_i‖² <= ‖f − Σ_{i<K} a_i H_i‖² для любых весов a (:321); из best_approx_og (:217). Closed under the global context. walsh_complete : m < pow2 k -> q_sum (fun i => seq_inner (had k i) f (pow2 k) / inject_Z (Z.of_nat (pow2 k)) * had k i m) (pow2 k) == f m (:353); из parseval_iff_complete_og (:263) и walsh_parseval_divided (:336). Closed under the global context.",
    "assumptions": "Closed under the global context"
-  },
-  {
-   "line": 310,
-   "theorem": "had_character",
-   "file": "src/process/ProcessWalshCharacter.v",
-   "claim": "[^4]: Теорема `had_character` в `ProcessWalshCharacter.v`: $\\texttt{had }k i (a\\oplus b) = \\texttt{had }k i a \\cdot \\texttt{had }k i b$, доказано индукцией по $k$ с разбором битовой структуры `Nat.lxor` (XOR). 0 аксиом. XOR здесь — операция группы $\\mathbb{Z}_2^k$. Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "had_character (:129), операция — Nat.lxor; значения ±1 — had_sq. Замкнутость (a ⊕ b < 2^k) доказана внутри leb_pow2_lxor (:115–119) и отдельной леммой не вынесена (Check.v, lxor_lt_pow2). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
-  },
-  {
-   "line": 310,
-   "theorem": "had_character",
-   "file": "src/process/ProcessWalshCharacter.v",
-   "claim": "[^4]: Теорема `had_character` в `ProcessWalshCharacter.v`: $\\texttt{had }k i (a\\oplus b) = \\texttt{had }k i a \\cdot \\texttt{had }k i b$, доказано индукцией по $k$ с разбором битовой структуры `Nat.lxor` (XOR). 0 аксиом. XOR здесь — операция группы $\\mathbb{Z}_2^k$. Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом).",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "had_character (:129) — для всякого k и всех i, a, b < 2^k; значение в нейтральном элементе равно 1 (Check.v, had_char_unit). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 188,
@@ -188,6 +188,24 @@
    "note": "исправлено 18.11 (Часть VII, шаг 3, слово автора): было «доказаны как рациональные факты, с единственной трансцендентностью — нормировкой — вынесенной в абстрактный параметр»: инволюция была доказана только под невыполнимой посылкой; √2 алгебраичен. hgateR_involution : forall (f : nat -> RQ) m, m < pow2 1 -> req (hgateR (hgateR f) m) (f m) (:181) — без посылок; hgateR f m := rmul s2 (Σ_{j<2} had 1 m j · f j) (:143), амплитуды — пары рациональных (CliffordField.RQ). Closed under the global context. hgateR_superposition : req (hgateR e0R 0) s2 /\\ req (hgateR e0R 1) s2 (:198); e0R — состояние |0⟩ (:194). Closed under the global context."
   },
   {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgate_sq_scale : forall (s : Q) f m, m < pow2 1 -> hgate s (hgate s f) m == (s * s * 2) * f m (:75) — без посылки. Closed under the global context.",
+   "theorem": "hgate_sq_scale",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "Над самим ℚ такого вентиля нет: при рациональном множителе $s$ дважды применённый вентиль есть умножение на $2s^2$, а $2s^2=1$ в ℚ неразрешимо."
+  },
+  {
+   "line": 224,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgate_never_involution_over_Q : forall s : Q, ~ (forall f m, m < pow2 1 -> hgate s (hgate s f) m == f m) (:101); через hgate_involution_iff (:86): вентиль с рациональным множителем — инволюция <-> s * s * 2 == 1. Closed under the global context. hgate_premise_unsat : forall s : Q, ~ (s * s * 2 == 1) (:66) — посылка раздела Gate файла ProcessHadamardGate.v (:68–69) невыполнима; через Sqrt2Irrational.no_rational_sqrt2. Closed under the global context.",
+   "theorem": "hgate_never_involution_over_Q",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "Над самим ℚ такого вентиля нет: при рациональном множителе $s$ дважды применённый вентиль есть умножение на $2s^2$, а $2s^2=1$ в ℚ неразрешимо."
+  },
+  {
    "line": 227,
    "theorem": "hgateR_involution",
    "file": "src/process/ProcessHadamardGateSqrt2.v",
@@ -204,6 +222,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 3, слово автора) (добавлено о квадрате амплитуды): hgateR_superposition : req (hgateR e0R 0) s2 /\\ req (hgateR e0R 1) s2 (:198); e0R — состояние |0⟩ (:194). Closed under the global context."
+  },
+  {
+   "line": 228,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "s2_relation_holds : req (rmul (rmul s2 s2) (2, 0)) r1 (:148), где s2 := (0, 1 # 2) — пара 0 + (1/2)·√2 = 1/√2 в ℚ[√2] (CliffordField.v:110); s2_sq_half : req (rmul s2 s2) (1 # 2, 0) (:155). Closed under the global context.",
+   "theorem": "s2_sq_half",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "Во-вторых, он создаёт *равную суперпозицию*: из базисного состояния $\\lvert0\\rangle$ он делает вектор с равными амплитудами $1/\\sqrt2$ на обоих исходах; квадрат амплитуды рационален: $1/2$.[^9]"
   },
   {
    "line": 234,
@@ -280,6 +307,89 @@
    "note": "grep -c 'Qed\\.' src/process/ProcessHadamardGate.v — 5 (hadamard_2x2, op_apply_scale, hadamard_unnormalised_square, hgate_involution, hgate_superposition). Число верно; о посылке hgate_involution — расхождение 1. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]"
   },
   {
+   "line": 307,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В ProcessOrthogonalWalsh.v 32 строки Qed; Admitted, Axiom, Parameter нет; все объявления — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
+   "theorem": null,
+   "file": "src/process/ProcessOrthogonalWalsh.v",
+   "assumptions": "все 34 объявления файла: Closed under the global context",
+   "claim": "дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения)"
+  },
+  {
+   "line": 307,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В ProcessHadamardGateSqrt2.v 14 строк Qed и четыре определения; Admitted, Axiom, Parameter нет; все объявления — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
+   "theorem": null,
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "assumptions": "все 18 объявлений файла: Closed under the global context",
+   "claim": "дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения)"
+  },
+  {
+   "line": 307,
+   "theorem": "walsh_uncertainty_sharp_dirac",
+   "file": "src/process/ProcessWalshUncertainty.v",
+   "claim": "[^1]: Опорный файл — `ProcessWalshHadamard.v` (каталог `src/process/` Rocq-репозитория ToS, 12 доказанных утверждений, 0 `Admitted`, 0 аксиом), дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 307,
+   "theorem": "walsh_uncertainty_sharp_dc",
+   "file": "src/process/ProcessWalshUncertainty.v",
+   "claim": "[^1]: Опорный файл — `ProcessWalshHadamard.v` (каталог `src/process/` Rocq-репозитория ToS, 12 доказанных утверждений, 0 `Admitted`, 0 аксиом), дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 307,
+   "theorem": "seq_to_had_bijection",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "всё без $\\pi$, $i$ и квадратных корней) и `ProcessCyclotomicFFTCompression.v` (201 утверждение, 0 аксиом; в части этой главы — биекция секвентности `seq_to_had_bijection`, формула через код Грея и бит-реверс `seq_to_had_eq_bitrev_gray`, точная теорема секвентности Уолша–Пэли `walsh_sequency_exact` и проверка $N=8$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 307,
+   "theorem": "seq_to_had_eq_bitrev_gray",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "и `ProcessCyclotomicFFTCompression.v` (201 утверждение, 0 аксиом; в части этой главы — биекция секвентности `seq_to_had_bijection`, формула через код Грея и бит-реверс `seq_to_had_eq_bitrev_gray`, точная теорема секвентности Уолша–Пэли `walsh_sequency_exact` и проверка $N=8$ `walsh_sequency_8_showcase`). Имена лемм — в сносках ниже.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 307,
+   "theorem": "walsh_sequency_8_showcase",
+   "file": "src/process/ProcessCyclotomicFFTCompression.v",
+   "claim": "`seq_to_had_bijection`, формула через код Грея и бит-реверс `seq_to_had_eq_bitrev_gray`, точная теорема секвентности Уолша–Пэли `walsh_sequency_exact` и проверка $N=8$ `walsh_sequency_8_showcase`). Имена лемм — в сносках ниже.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 307,
+   "theorem": "walsh_linf_l1_bound",
+   "file": "src/process/ProcessWalshUncertainty.v",
+   "claim": "[^1]: Опорный файл — `ProcessWalshHadamard.v` (каталог `src/process/` Rocq-репозитория ToS, 12 доказанных утверждений, 0 `Admitted`, 0 аксиом), дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 307,
+   "theorem": "walsh_pointwise_support_bound",
+   "file": "src/process/ProcessWalshUncertainty.v",
+   "claim": "[^1]: Опорный файл — `ProcessWalshHadamard.v` (каталог `src/process/` Rocq-репозитория ToS, 12 доказанных утверждений, 0 `Admitted`, 0 аксиом), дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v`",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
    "line": 308,
    "theorem": "had",
    "file": "src/process/ProcessWalshHadamard.v",
@@ -346,6 +456,33 @@
    "line": 310,
    "theorem": "had_character",
    "file": "src/process/ProcessWalshCharacter.v",
+   "claim": "[^4]: Теорема `had_character` в `ProcessWalshCharacter.v`: $\\texttt{had }k i (a\\oplus b) = \\texttt{had }k i a \\cdot \\texttt{had }k i b$, доказано индукцией по $k$ с разбором битовой структуры `Nat.lxor` (XOR). 0 аксиом. XOR здесь — операция группы $\\mathbb{Z}_2^k$. Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом).",
+   "page_price": "без единой аксиомы",
+   "verdict": "ok",
+   "note": "Theorem had_character (:129): forall k i a b, i < pow2 k -> a < pow2 k -> b < pow2 k -> had k i (Nat.lxor a b) == had k i a * had k i b — для всякого k. Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 310,
+   "theorem": "had_character",
+   "file": "src/process/ProcessWalshCharacter.v",
+   "claim": "[^4]: Теорема `had_character` в `ProcessWalshCharacter.v`: $\\texttt{had }k i (a\\oplus b) = \\texttt{had }k i a \\cdot \\texttt{had }k i b$, доказано индукцией по $k$ с разбором битовой структуры `Nat.lxor` (XOR). 0 аксиом. XOR здесь — операция группы $\\mathbb{Z}_2^k$. Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "had_character (:129), операция — Nat.lxor; значения ±1 — had_sq. Замкнутость (a ⊕ b < 2^k) доказана внутри leb_pow2_lxor (:115–119) и отдельной леммой не вынесена (Check.v, lxor_lt_pow2). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 310,
+   "theorem": "had_character",
+   "file": "src/process/ProcessWalshCharacter.v",
+   "claim": "[^4]: Теорема `had_character` в `ProcessWalshCharacter.v`: $\\texttt{had }k i (a\\oplus b) = \\texttt{had }k i a \\cdot \\texttt{had }k i b$, доказано индукцией по $k$ с разбором битовой структуры `Nat.lxor` (XOR). 0 аксиом. XOR здесь — операция группы $\\mathbb{Z}_2^k$. Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "had_character (:129) — для всякого k и всех i, a, b < 2^k; значение в нейтральном элементе равно 1 (Check.v, had_char_unit). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+  },
+  {
+   "line": 310,
+   "theorem": "had_character",
+   "file": "src/process/ProcessWalshCharacter.v",
    "claim": "Теорема `had_character` в `ProcessWalshCharacter.v`: $\\texttt{had }k i (a\\oplus b) = \\texttt{had }k i a \\cdot \\texttt{had }k i b$, доказано индукцией по $k$ с разбором битовой структуры `Nat.lxor` (XOR). 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
@@ -360,6 +497,15 @@
    "verdict": "ok",
    "note": "`Nat.lxor` — функция стандартной библиотеки (Corelib.Init.Nat.lxor : nat -> nat -> nat), в src не объявлена; в файле используется именно она (ProcessWalshCharacter.v:131). Инструмент по короткому имени lxor показал N.lxor (на двоичных числах N) — это другая функция; файла Nat.v в формализации нет и быть не должно.",
    "assumptions": "Closed under the global context"
+  },
+  {
+   "line": 310,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "walsh_rows_distinct : i < pow2 k -> i' < pow2 k -> i <> i' -> ~ (forall j, j < pow2 k -> had k i j == had k i' j) (:366); из hadamard_orthogonal и walsh_norm. Closed under the global context.",
+   "theorem": "walsh_rows_distinct",
+   "file": "src/process/ProcessOrthogonalWalsh.v",
+   "claim": "Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом)."
   },
   {
    "line": 311,
@@ -416,6 +562,15 @@
    "note": "Утверждение (:61) совпадает, условие m < pow2 k. Доказательство опирается на hadamard_orthogonal и had_symmetric (:80–82). Closed under the global context."
   },
   {
+   "line": 313,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "walsh_inverse : forall k f m, m < pow2 k -> op_apply (had k) (fun j => / inject_Z (Z.of_nat (pow2 k)) * op_apply (had k) f (pow2 k) j) (pow2 k) m == f m (:112); из walsh_HH (ProcessFourierON.v:61). Closed under the global context.",
+   "theorem": "walsh_inverse",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "В виде обратного преобразования, $H\\big(\\tfrac1N Hf\\big)=f$ при всяком $N=2^k$, — `walsh_inverse` (`ProcessHadamardGateSqrt2.v`)."
+  },
+  {
    "line": 314,
    "theorem": "hgateR_involution",
    "file": "src/process/ProcessHadamardGateSqrt2.v",
@@ -443,6 +598,60 @@
    "note": "Example hadamard_2x2 (:44): had 1 0 0 == 1 /\\ had 1 0 1 == 1 /\\ had 1 1 0 == 1 /\\ had 1 1 1 == -(1). Closed under the global context."
   },
   {
+   "line": 314,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "s2_relation_holds : req (rmul (rmul s2 s2) (2, 0)) r1 (:148), где s2 := (0, 1 # 2) — пара 0 + (1/2)·√2 = 1/√2 в ℚ[√2] (CliffordField.v:110); s2_sq_half : req (rmul s2 s2) (1 # 2, 0) (:155). Closed under the global context.",
+   "theorem": "s2_relation_holds",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "`hgateR_involution` в `ProcessHadamardGateSqrt2.v`: над ℚ[√2] — парами $a+b\\sqrt2$ из `CliffordField.v`, где $s=1/\\sqrt2$ есть пара $(0,1/2)$ и соотношение $s^2\\cdot2=1$ выполнено (`s2_relation_holds`), — дважды применённый вентиль возвращает состояние; посылок теорема не берёт."
+  },
+  {
+   "line": 314,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgate_premise_unsat : forall s : Q, ~ (s * s * 2 == 1) (:66) — посылка раздела Gate файла ProcessHadamardGate.v (:68–69) невыполнима; через Sqrt2Irrational.no_rational_sqrt2. Closed under the global context.",
+   "theorem": "hgate_premise_unsat",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "В `ProcessHadamardGate.v` параметр $s$ рационален, а рационального $s$ с $s^2\\cdot2=1$ нет (`hgate_premise_unsat`): при рациональном множителе дважды применённый вентиль есть умножение на $2s^2$ (`hgate_sq_scale`) и тождественным не бывает (`hgate_never_involution_over_Q`)."
+  },
+  {
+   "line": 314,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgate_sq_scale : forall (s : Q) f m, m < pow2 1 -> hgate s (hgate s f) m == (s * s * 2) * f m (:75) — без посылки. Closed under the global context.",
+   "theorem": "hgate_sq_scale",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "В `ProcessHadamardGate.v` параметр $s$ рационален, а рационального $s$ с $s^2\\cdot2=1$ нет (`hgate_premise_unsat`): при рациональном множителе дважды применённый вентиль есть умножение на $2s^2$ (`hgate_sq_scale`) и тождественным не бывает (`hgate_never_involution_over_Q`)."
+  },
+  {
+   "line": 314,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgate_never_involution_over_Q : forall s : Q, ~ (forall f m, m < pow2 1 -> hgate s (hgate s f) m == f m) (:101); через hgate_involution_iff (:86): вентиль с рациональным множителем — инволюция <-> s * s * 2 == 1. Closed under the global context.",
+   "theorem": "hgate_never_involution_over_Q",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "В `ProcessHadamardGate.v` параметр $s$ рационален, а рационального $s$ с $s^2\\cdot2=1$ нет (`hgate_premise_unsat`): при рациональном множителе дважды применённый вентиль есть умножение на $2s^2$ (`hgate_sq_scale`) и тождественным не бывает (`hgate_never_involution_over_Q`)."
+  },
+  {
+   "line": 314,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "mH_invol : rm_eq (rm_mul mH mH) rm_id (CliffordField.v:129), mH := (s2, s2, s2, ns2) (:112) — матрица (1/√2)[[1,1],[1,−1]] над ℚ[√2]. Closed under the global context.",
+   "theorem": "mH_invol",
+   "file": "src/stdlib/CliffordField.v",
+   "claim": "Тот же вентиль в матричной записи — `mH_invol` (`CliffordField.v`), связь — `hgateR_rows`."
+  },
+  {
+   "line": 314,
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "hgateR_rows (:165): req (hgateR f 0) (radd (rmul s2 (f 0)) (rmul s2 (f 1))) /\\ req (hgateR f 1) (radd (rmul s2 (f 0)) (rmul ns2 (f 1))) — строки матрицы mH = (s2, s2, s2, ns2) файла CliffordField.v (:112); mH_invol : rm_eq (rm_mul mH mH) rm_id (CliffordField.v:129). Closed under the global context.",
+   "theorem": "hgateR_rows",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "Тот же вентиль в матричной записи — `mH_invol` (`CliffordField.v`), связь — `hgateR_rows`."
+  },
+  {
    "line": 315,
    "theorem": "hgate_superposition",
    "file": "src/process/ProcessHadamardGate.v",
@@ -450,6 +659,51 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 18.11 (Часть VII, шаг 3, слово автора): hgate_superposition (ProcessHadamardGate.v:93): hgate s2inv e0 0 == s2inv /\\ hgate s2inv e0 1 == s2inv; доказательство посылкой Hs2 не пользуется, после закрытия раздела — forall s2inv : Q. Closed under the global context."
+  },
+  {
+   "line": 315,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgateR_superposition : req (hgateR e0R 0) s2 /\\ req (hgateR e0R 1) s2 (:198); e0R — состояние |0⟩ (:194). Closed under the global context.",
+   "theorem": "hgateR_superposition",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "`hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`)."
+  },
+  {
+   "line": 315,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "s2_relation_holds : req (rmul (rmul s2 s2) (2, 0)) r1 (:148), где s2 := (0, 1 # 2) — пара 0 + (1/2)·√2 = 1/√2 в ℚ[√2] (CliffordField.v:110); s2_sq_half : req (rmul s2 s2) (1 # 2, 0) (:155). Closed under the global context.",
+   "theorem": "s2_sq_half",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "`hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`)."
+  },
+  {
+   "line": 315,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "hgateR_isometry : forall f : nat -> RQ, req (radd (rmul (hgateR f 0) (hgateR f 0)) (rmul (hgateR f 1) (hgateR f 1))) (radd (rmul (f 0) (f 0)) (rmul (f 1) (f 1))) (:210). Closed under the global context.",
+   "theorem": "hgateR_isometry",
+   "file": "src/process/ProcessHadamardGateSqrt2.v",
+   "claim": "`hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`)."
+  },
+  {
+   "line": 315,
+   "theorem": "hadamard_conjugates_X_to_Z",
+   "file": "src/stdlib/WalshQuantum.v",
+   "claim": "[^9]: `hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`). В `ProcessHa",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. H X H = 2Z — множитель 2 на странице назван."
+  },
+  {
+   "line": 315,
+   "theorem": "walsh_flat_born",
+   "file": "src/stdlib/WalshHadamardN.v",
+   "claim": "на $k$-кубитном регистре (для всякого $k$ — `walsh_flat_born_all`; `walsh_flat_born` — счёт при $k=1,2,3$)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место С1. Страница: вероятность 1/2^k на регистре из k кубитов, для всякого k. Теорема — три примера (k = 1, 2, 3). Общее утверждение доказуемо в одну строку из `idot_diag` и `wval_sq`; черновик `walsh_flat_born_all` собран, аксиом нет. Исправлено 16.12.2026 (368-а)."
   },
   {
    "line": 316,
@@ -477,25 +731,6 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Шапка файла (:6): «Rules: H symmetric (Hᵢⱼ=Hⱼᵢ); H² = N·I (on f: H(Hf)=N·f); Plancherel ‖Hf‖²=N‖f‖²». Пересказ точен (названо одно правило из трёх)."
-  },
-  {
-   "line": 307,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "В ProcessOrthogonalWalsh.v 32 строки Qed; Admitted, Axiom, Parameter нет; все объявления — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
-   "theorem": null,
-   "file": "src/process/ProcessOrthogonalWalsh.v",
-   "assumptions": "все 34 объявления файла: Closed under the global context",
-   "claim": "дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения)"
-  },
-  {
-   "line": 310,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "walsh_rows_distinct : i < pow2 k -> i' < pow2 k -> i <> i' -> ~ (forall j, j < pow2 k -> had k i j == had k i' j) (:366); из hadamard_orthogonal и walsh_norm. Closed under the global context.",
-   "theorem": "walsh_rows_distinct",
-   "file": "src/process/ProcessOrthogonalWalsh.v",
-   "claim": "Разные строки — разные функции на $\\{0,\\dots,N-1\\}$: `walsh_rows_distinct` (`ProcessOrthogonalWalsh.v`, 0 аксиом)."
   },
   {
    "line": 317,
@@ -651,203 +886,13 @@
    "claim": "Нормировка: рациональное $s$ с $s^2=2^k$ существует тогда и только тогда, когда $k$ чётно (`walsh_rational_norm_iff_even`); при $N=4^j$ строки, делённые на $2^j$, ортонормированы (`walsh_4j_orthonormal`), и к ним применимы теоремы Главы 7.1 в исходной форме (`walsh_normalized_bessel`, `walsh_normalized_parseval`, `walsh_normalized_complete`)."
   },
   {
-   "line": 37,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgate_premise_unsat : forall s : Q, ~ (s * s * 2 == 1) (:66) — посылка раздела Gate файла ProcessHadamardGate.v (:68–69) невыполнима; через Sqrt2Irrational.no_rational_sqrt2. Closed under the global context.",
-   "theorem": "hgate_premise_unsat",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "Наконец, нормированный случай $N=2$ — это в точности квантовый вентиль Адамара: множитель $s=1/\\sqrt2$ с соотношением $s^2\\cdot2=1$ не рационален, и вентиль построен над расширенным носителем ℚ[√2] — парами рациональных чисел $a+b\\sqrt2$."
-  },
-  {
-   "line": 224,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgate_sq_scale : forall (s : Q) f m, m < pow2 1 -> hgate s (hgate s f) m == (s * s * 2) * f m (:75) — без посылки. Closed under the global context.",
-   "theorem": "hgate_sq_scale",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "Над самим ℚ такого вентиля нет: при рациональном множителе $s$ дважды применённый вентиль есть умножение на $2s^2$, а $2s^2=1$ в ℚ неразрешимо."
-  },
-  {
-   "line": 224,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgate_never_involution_over_Q : forall s : Q, ~ (forall f m, m < pow2 1 -> hgate s (hgate s f) m == f m) (:101); через hgate_involution_iff (:86): вентиль с рациональным множителем — инволюция <-> s * s * 2 == 1. Closed under the global context. hgate_premise_unsat : forall s : Q, ~ (s * s * 2 == 1) (:66) — посылка раздела Gate файла ProcessHadamardGate.v (:68–69) невыполнима; через Sqrt2Irrational.no_rational_sqrt2. Closed under the global context.",
-   "theorem": "hgate_never_involution_over_Q",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "Над самим ℚ такого вентиля нет: при рациональном множителе $s$ дважды применённый вентиль есть умножение на $2s^2$, а $2s^2=1$ в ℚ неразрешимо."
-  },
-  {
-   "line": 228,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "s2_relation_holds : req (rmul (rmul s2 s2) (2, 0)) r1 (:148), где s2 := (0, 1 # 2) — пара 0 + (1/2)·√2 = 1/√2 в ℚ[√2] (CliffordField.v:110); s2_sq_half : req (rmul s2 s2) (1 # 2, 0) (:155). Closed under the global context.",
-   "theorem": "s2_sq_half",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "Во-вторых, он создаёт *равную суперпозицию*: из базисного состояния $\\lvert0\\rangle$ он делает вектор с равными амплитудами $1/\\sqrt2$ на обоих исходах; квадрат амплитуды рационален: $1/2$.[^9]"
-  },
-  {
-   "line": 307,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "В ProcessHadamardGateSqrt2.v 14 строк Qed и четыре определения; Admitted, Axiom, Parameter нет; все объявления — Closed under the global context. [04.12.2026: фраза страницы изменена правкой Carbon; цитата сокращена до уцелевшей части.]",
-   "theorem": null,
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "assumptions": "все 18 объявлений файла: Closed under the global context",
-   "claim": "дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения)"
-  },
-  {
-   "line": 313,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "walsh_inverse : forall k f m, m < pow2 k -> op_apply (had k) (fun j => / inject_Z (Z.of_nat (pow2 k)) * op_apply (had k) f (pow2 k) j) (pow2 k) m == f m (:112); из walsh_HH (ProcessFourierON.v:61). Closed under the global context.",
-   "theorem": "walsh_inverse",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "В виде обратного преобразования, $H\\big(\\tfrac1N Hf\\big)=f$ при всяком $N=2^k$, — `walsh_inverse` (`ProcessHadamardGateSqrt2.v`)."
-  },
-  {
-   "line": 314,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "s2_relation_holds : req (rmul (rmul s2 s2) (2, 0)) r1 (:148), где s2 := (0, 1 # 2) — пара 0 + (1/2)·√2 = 1/√2 в ℚ[√2] (CliffordField.v:110); s2_sq_half : req (rmul s2 s2) (1 # 2, 0) (:155). Closed under the global context.",
-   "theorem": "s2_relation_holds",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "`hgateR_involution` в `ProcessHadamardGateSqrt2.v`: над ℚ[√2] — парами $a+b\\sqrt2$ из `CliffordField.v`, где $s=1/\\sqrt2$ есть пара $(0,1/2)$ и соотношение $s^2\\cdot2=1$ выполнено (`s2_relation_holds`), — дважды применённый вентиль возвращает состояние; посылок теорема не берёт."
-  },
-  {
-   "line": 314,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgate_premise_unsat : forall s : Q, ~ (s * s * 2 == 1) (:66) — посылка раздела Gate файла ProcessHadamardGate.v (:68–69) невыполнима; через Sqrt2Irrational.no_rational_sqrt2. Closed under the global context.",
-   "theorem": "hgate_premise_unsat",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "В `ProcessHadamardGate.v` параметр $s$ рационален, а рационального $s$ с $s^2\\cdot2=1$ нет (`hgate_premise_unsat`): при рациональном множителе дважды применённый вентиль есть умножение на $2s^2$ (`hgate_sq_scale`) и тождественным не бывает (`hgate_never_involution_over_Q`)."
-  },
-  {
-   "line": 314,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgate_sq_scale : forall (s : Q) f m, m < pow2 1 -> hgate s (hgate s f) m == (s * s * 2) * f m (:75) — без посылки. Closed under the global context.",
-   "theorem": "hgate_sq_scale",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "В `ProcessHadamardGate.v` параметр $s$ рационален, а рационального $s$ с $s^2\\cdot2=1$ нет (`hgate_premise_unsat`): при рациональном множителе дважды применённый вентиль есть умножение на $2s^2$ (`hgate_sq_scale`) и тождественным не бывает (`hgate_never_involution_over_Q`)."
-  },
-  {
-   "line": 314,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgate_never_involution_over_Q : forall s : Q, ~ (forall f m, m < pow2 1 -> hgate s (hgate s f) m == f m) (:101); через hgate_involution_iff (:86): вентиль с рациональным множителем — инволюция <-> s * s * 2 == 1. Closed under the global context.",
-   "theorem": "hgate_never_involution_over_Q",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "В `ProcessHadamardGate.v` параметр $s$ рационален, а рационального $s$ с $s^2\\cdot2=1$ нет (`hgate_premise_unsat`): при рациональном множителе дважды применённый вентиль есть умножение на $2s^2$ (`hgate_sq_scale`) и тождественным не бывает (`hgate_never_involution_over_Q`)."
-  },
-  {
-   "line": 314,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "mH_invol : rm_eq (rm_mul mH mH) rm_id (CliffordField.v:129), mH := (s2, s2, s2, ns2) (:112) — матрица (1/√2)[[1,1],[1,−1]] над ℚ[√2]. Closed under the global context.",
-   "theorem": "mH_invol",
-   "file": "src/stdlib/CliffordField.v",
-   "claim": "Тот же вентиль в матричной записи — `mH_invol` (`CliffordField.v`), связь — `hgateR_rows`."
-  },
-  {
-   "line": 314,
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "hgateR_rows (:165): req (hgateR f 0) (radd (rmul s2 (f 0)) (rmul s2 (f 1))) /\\ req (hgateR f 1) (radd (rmul s2 (f 0)) (rmul ns2 (f 1))) — строки матрицы mH = (s2, s2, s2, ns2) файла CliffordField.v (:112); mH_invol : rm_eq (rm_mul mH mH) rm_id (CliffordField.v:129). Closed under the global context.",
-   "theorem": "hgateR_rows",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "Тот же вентиль в матричной записи — `mH_invol` (`CliffordField.v`), связь — `hgateR_rows`."
-  },
-  {
    "line": 315,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgateR_superposition : req (hgateR e0R 0) s2 /\\ req (hgateR e0R 1) s2 (:198); e0R — состояние |0⟩ (:194). Closed under the global context.",
-   "theorem": "hgateR_superposition",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "`hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`)."
-  },
-  {
-   "line": 315,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "s2_relation_holds : req (rmul (rmul s2 s2) (2, 0)) r1 (:148), где s2 := (0, 1 # 2) — пара 0 + (1/2)·√2 = 1/√2 в ℚ[√2] (CliffordField.v:110); s2_sq_half : req (rmul s2 s2) (1 # 2, 0) (:155). Closed under the global context.",
-   "theorem": "s2_sq_half",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "`hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`)."
-  },
-  {
-   "line": 315,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "hgateR_isometry : forall f : nat -> RQ, req (radd (rmul (hgateR f 0) (hgateR f 0)) (rmul (hgateR f 1) (hgateR f 1))) (radd (rmul (f 0) (f 0)) (rmul (f 1) (f 1))) (:210). Closed under the global context.",
-   "theorem": "hgateR_isometry",
-   "file": "src/process/ProcessHadamardGateSqrt2.v",
-   "claim": "`hgateR_superposition`: над ℚ[√2] вентиль переводит $e_0$ в $(s,s)$ — равные амплитуды на двух координатах; квадрат амплитуды — рациональное $1/2$ (`s2_sq_half`); сумма квадратов амплитуд сохраняется для любого состояния (`hgateR_isometry`)."
-  },
-  {
-   "line": 37,
-   "theorem": "walsh_donoho_stark_uncertainty",
-   "file": "src/process/ProcessWalshUncertainty.v",
-   "claim": "до масштаба, $H(Hf)=N f$. Из того же равенства Планшереля и ограниченного неравенства Коши–Шварца на носителе следует чисто рациональный *дискретный принцип неопределённости Донохо–Старка* (`walsh_donoho_stark_uncertainty`): для всякого ненулевого сигнала $f$ на $N=2^k$ точках произведение числа ненулевых отсчётов во в",
+   "theorem": "walsh_flat_born_all",
+   "file": "src/stdlib/WalshHadamardN.v",
+   "claim": "(для всякого $k$ — `walsh_flat_born_all`;",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 307,
-   "theorem": "walsh_uncertainty_sharp_dirac",
-   "file": "src/process/ProcessWalshUncertainty.v",
-   "claim": "[^1]: Опорный файл — `ProcessWalshHadamard.v` (каталог `src/process/` Rocq-репозитория ToS, 12 доказанных утверждений, 0 `Admitted`, 0 аксиом), дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 307,
-   "theorem": "walsh_uncertainty_sharp_dc",
-   "file": "src/process/ProcessWalshUncertainty.v",
-   "claim": "[^1]: Опорный файл — `ProcessWalshHadamard.v` (каталог `src/process/` Rocq-репозитория ToS, 12 доказанных утверждений, 0 `Admitted`, 0 аксиом), дополненный `ProcessFourierON.v` (5 утверждений), `ProcessWalshCharacter.v` (8 утверждений), `ProcessHadamardGate.v` (5 утверждений), `ProcessOrthogonalWalsh.v` (32 утверждения",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P0, 2026-12-02): Новый модуль Эшелона P0 (src/process/ProcessWalshUncertainty.v), проверено coqc 9.0.1 + Print Assumptions. Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 307,
-   "theorem": "seq_to_had_bijection",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "всё без $\\pi$, $i$ и квадратных корней) и `ProcessCyclotomicFFTCompression.v` (201 утверждение, 0 аксиом; в части этой главы — биекция секвентности `seq_to_had_bijection`, формула через код Грея и бит-реверс `seq_to_had_eq_bitrev_gray`, точная теорема секвентности Уолша–Пэли `walsh_sequency_exact` и проверка $N=8$",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 307,
-   "theorem": "seq_to_had_eq_bitrev_gray",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "и `ProcessCyclotomicFFTCompression.v` (201 утверждение, 0 аксиом; в части этой главы — биекция секвентности `seq_to_had_bijection`, формула через код Грея и бит-реверс `seq_to_had_eq_bitrev_gray`, точная теорема секвентности Уолша–Пэли `walsh_sequency_exact` и проверка $N=8$ `walsh_sequency_8_showcase`). Имена лемм — в сносках ниже.",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 115,
-   "theorem": "walsh_sequency_exact",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "задаёт биекцию на $\\{0,\\dots,2^k-1\\}$, при которой строка с индексом $\\mathrm{bit\\_rev}_k(g(s))$ матрицы $H_{2^k}$ имеет *ровно $s$ перемен знака* (`walsh_sequency_exact`; так, при $N=8$ секвентности $0,\\dots,7$ обходят строки $[0,4,6,2,3,7,5,1]$). Поскольку это чистая перестановка строк, она не меняет",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 307,
-   "theorem": "walsh_sequency_8_showcase",
-   "file": "src/process/ProcessCyclotomicFFTCompression.v",
-   "claim": "`seq_to_had_bijection`, формула через код Грея и бит-реверс `seq_to_had_eq_bitrev_gray`, точная теорема секвентности Уолша–Пэли `walsh_sequency_exact` и проверка $N=8$ `walsh_sequency_8_showcase`). Имена лемм — в сносках ниже.",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P2.3a, 2026-12-03): Модуль P2.3a ProcessCyclotomicFFTCompression.v (201 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Доказано 16.12.2026 (368-а): born_w n i k == 1/2^n при всяких n, i, k."
   }
  ]
 }

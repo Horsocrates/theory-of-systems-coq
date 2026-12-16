@@ -3,7 +3,7 @@
     Roles:    Define variational energy targets and verify convergence properties
     Rules:    Energy converges as grid resolution increases; NIST deltas rational
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

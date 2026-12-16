@@ -3,7 +3,7 @@
     Roles:    nuclear attraction, electron repulsion, kinetic energy
     Rules:    Hamiltonian diagonal dominance, dimension formulas
     Status:   Dir 1, File 1 of Atomic Physics
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

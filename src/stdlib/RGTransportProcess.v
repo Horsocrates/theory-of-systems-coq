@@ -3,7 +3,7 @@
     Roles:    Each RG step = transport with positive cost
     Rules:    Coupling increases (asymptotic freedom), cost > 0
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

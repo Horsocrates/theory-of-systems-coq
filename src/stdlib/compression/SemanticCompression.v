@@ -2,7 +2,7 @@
     Elements: ERRDescription, constitution_size, compression_gain
     Roles:    structured systems compress (Rules < Enumeration)
     Rules:    random = incompressible, structured = compressible
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   8 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     SEMANTIC COMPRESSION:

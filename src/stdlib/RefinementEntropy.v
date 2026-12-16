@@ -2,7 +2,7 @@
     CLASSICAL: h_top(M) = ln(λ_max). One number.
     PROCESS:   {tr(M^K)}_K. Full sequence. Strictly finer.
     WITNESS:   diag(2,1) vs diag(2,-1): same λ_max, different trace at K=1.
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

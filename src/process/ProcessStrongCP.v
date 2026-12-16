@@ -7,7 +7,7 @@
     Rules:    finite lattice → finite topological sectors → θ=0 natural
     Status:   complete
 
-    STATUS: 45 Qed, 0 Admitted, 0 axioms
+    STATUS: 39 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

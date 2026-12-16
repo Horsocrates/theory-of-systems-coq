@@ -7,7 +7,7 @@
 (*  This file provides the unified theory of shrinking intervals that       *)
 (*  underlies IVT, EVT, and the diagonal argument.                          *)
 (*                                                                          *)
-(*  STATUS: 167 Qed, 0 Admitted (100% COMPLETE)                             *)
+(*  STATUS: 166 Qed, 0 Admitted (100% COMPLETE)                             *)
 (*                                                                          *)
 (* ========================================================================= *)
 (*                                                                          *)

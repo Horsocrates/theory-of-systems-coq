@@ -3,7 +3,7 @@
     Roles:    ε=1/2 is the unique critical point where |det|=1 and Fibonacci emerges
     Rules:    Critical = neither growing nor shrinking; golden ratio is the fixed point
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

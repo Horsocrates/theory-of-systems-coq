@@ -3,7 +3,7 @@
     Roles:    Weak duality (dual <= primal), 1-Lipschitz witnesses
     Rules:    First formally verified OT duality in Rocq
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -2,7 +2,7 @@
     Elements: spectral_error, quant_error, total_error
     Roles:    triangle inequality composes stage errors
     Rules:    |f - f'| ≤ |f - f_trunc| + |f_trunc - f'|
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     ERROR COMPOSITION:

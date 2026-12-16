@@ -2,7 +2,7 @@
     Elements: Oscillation, Vibration, Wave, Sound records
     Roles:    each level = previous + one ingredient
     Rules:    remove ingredient → level collapses
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     HIERARCHY:

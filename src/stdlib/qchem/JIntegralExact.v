@@ -5,7 +5,7 @@
     Rules:    J = 5α/8, E = 2h + J (constitution)
     Status:   verified | computed
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

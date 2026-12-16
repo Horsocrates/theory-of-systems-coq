@@ -1197,7 +1197,7 @@ F10	529	src/stdlib/TOption.v	4		нет	14
 F10	536	src/stdlib/CrystallographicTrace.v	4		нет	11
 F10	1213	src/stdlib/WalshQuantum.v	3		нет	6
 F10	1214	src/stdlib/compression/CompressionPipeline.v	3		нет	10
-F10	1215	src/stdlib/WalshHadamardN.v	3		нет	10
+F10	1215	src/stdlib/WalshHadamardN.v	3		нет	11
 F10	1216	src/stdlib/Category.v	3		нет	20
 F10	1217	src/stdlib/GreenFunction.v	4		нет	20
 F10	1218	src/stdlib/Primes.v	3		нет	21

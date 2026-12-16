@@ -5,7 +5,7 @@
     Rules:    |R^n| <= C^n/n! implies convergence (ratio test)
     Status:   connected to D1_LoopExpansion
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

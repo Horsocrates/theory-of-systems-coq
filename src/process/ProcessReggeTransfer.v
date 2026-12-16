@@ -14,7 +14,7 @@
     Analogy to gauge: gauge eigenvalues from Bessel, gravity from deficit.
     Both diagonal. Both Q-valued. Both have PMG structure.
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

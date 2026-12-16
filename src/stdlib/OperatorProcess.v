@@ -3,7 +3,7 @@
     Roles:    Abstract operator framework: works infinite-dim
     Rules:    Eigenprocess = geometric sequence for shift
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

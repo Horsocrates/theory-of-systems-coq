@@ -7,7 +7,7 @@
     Rules:    all three run toward different FPs: u₃→7/2, u₂→4, u₁→1
     Status:   complete
 
-    STATUS: 25 Qed, 0 Admitted, 0 axioms
+    STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

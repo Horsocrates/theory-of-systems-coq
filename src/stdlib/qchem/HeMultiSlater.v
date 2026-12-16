@@ -5,7 +5,7 @@
     Rules:    S_ij = 2/(a_i+a_j)^3, h_ij = a_i*a_j/(a_i+a_j)^3 - 2/(a_i+a_j)^2
     Status:   computed | verified
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

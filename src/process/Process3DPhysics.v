@@ -7,7 +7,7 @@
     Rules:    gap_3d = 15/16 -> sigma_3d ~ ln(16) ~ 2.773
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

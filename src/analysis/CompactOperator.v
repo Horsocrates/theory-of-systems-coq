@@ -13,7 +13,7 @@
               self-adjoint operators (L5: verified concretely)
     Status:   verified | concrete_checked
 
-    STATUS: 16 Qed, 0 Admitted, 0 axioms
+    STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

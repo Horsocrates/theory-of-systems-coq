@@ -10,7 +10,7 @@
     Each headline theorem now references actually proven lemmas.
     No more True. Every conjunct is a reference to an existing Qed.
 
-    STATUS: 18 Qed, 0 Admitted
+    STATUS: 17 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

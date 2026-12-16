@@ -3,7 +3,7 @@
     Roles:    Zeta function = complete dynamical invariant
     Rules:    Same ζ ↔ same orbit counts ↔ same eigenvalues
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

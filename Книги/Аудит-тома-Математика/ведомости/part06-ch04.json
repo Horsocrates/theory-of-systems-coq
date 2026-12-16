@@ -95,13 +95,49 @@
    "note": "Print Assumptions monotone_bounded_Cauchy: Classical_Prop.classic. Счётная аддитивность главы 6.1 — sigma_additive_converges (src/process/ProcessSigmaAdditive.v:98), Print Assumptions: Classical_Prop.classic. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
-   "line": 210,
-   "theorem": "process_mct",
-   "file": "src/process/ProcessMCT.v",
-   "claim": "[^2]: Утверждение `process_mct`: для поточечно растущей и равномерно ограниченной последовательности интегрируемых функций последовательность их интегралов есть процесс Коши — `is_Cauchy`. Опирается на `riemann_sum_monotone` (поточечное $f\\le g$ влечёт $\\int f\\le\\int g$) и `monotone_bounded_Cauchy`. Цена — `classic` (L3); новых аксиом нет. В `ProcessMCT.v` утверждение доказано",
-   "page_price": "L3, единственная",
+   "line": 70,
+   "theorem": "beppo_levi_nonneg_series_iff",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "= I(f_m)-I(f_k)$ (`nonneg_tail_norm_eq_integral_gap`, `dyadic_monotone_norm_eq_integral_gap`). Отсюда за **0 аксиом** следует двусторонний критерий Беппо Леви (`beppo_levi_nonneg_series_iff`, `beppo_levi_dyadic_iff`, `beppo_levi_series_limit` в `ProcessLebesgueHaarRadonNikodym.v`): *монотонная последовательность сходится в `L1On a b` (и определяет",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Print Assumptions process_mct и process_mct_nonneg: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P — и только она. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 70,
+   "theorem": "beppo_levi_dyadic_iff",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "`dyadic_monotone_norm_eq_integral_gap`). Отсюда за **0 аксиом** следует двусторонний критерий Беппо Леви (`beppo_levi_nonneg_series_iff`, `beppo_levi_dyadic_iff`, `beppo_levi_series_limit` в `ProcessLebesgueHaarRadonNikodym.v`): *монотонная последовательность сходится в `L1On a b` (и определяет интегрируемый предел $F_\\infty$",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
+   "line": 70,
+   "theorem": "beppo_levi_series_limit",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "от голой ограниченности монотонного процесса к его Cauchy-поведению без предъявления скорости (та же зависимость, что у счётной аддитивности в Главе 6.1). Зато само аналитическое ядро теоремы Беппо Леви в пространстве интегрируемых функций `L1On a b` вовсе **н",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Посылка — неотрицательные ступени и процесс интегралов Коши; названа."
+  },
+  {
+   "line": 70,
+   "theorem": "dyadic_monotone_norm_eq_integral_gap",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "от голой ограниченности монотонного процесса к его Cauchy-поведению без предъявления скорости (та же зависимость, что у счётной аддитивности в Главе 6.1). Зато само аналитическое ядро теоремы Беппо Леви в пространстве интегрируемых функций `L1On a b` вовсе **н",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 70,
+   "theorem": "nonneg_tail_norm_eq_integral_gap",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "от голой ограниченности монотонного процесса к его Cauchy-поведению без предъявления скорости (та же зависимость, что у счётной аддитивности в Главе 6.1). Зато само аналитическое ядро теоремы Беппо Леви в пространстве интегрируемых функций `L1On a b` вовсе **н",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
   },
   {
    "line": 79,
@@ -176,6 +212,60 @@
    "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (формализацией; текст страницы не менялся), следом добавлен абзац о месте границы: process_dct_lebesgue : forall fs f a b, a < b -> integrals_converge (fun k => PL.lebesgue_process (fun x => Qabs (fs k x - f x)) a b) (const_process 0) -> integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b) (:374). Definition integrals_converge (I : nat -> RealProcess) (J : RealProcess) : Prop := forall eps, 0 < eps -> exists K, forall k, K <= k -> exists S0, forall s, S0 <= s -> Qabs (I k s - J s) < eps (:366) — сначала предел по сетке (по s), затем по k. Здесь посылка о невязках — утверждение о пределе по сетке. Closed under the global context. Движок и конверт для процесса интегралов — lebesgue_engine (:332), lebesgue_envelope (:354)."
   },
   {
+   "line": 127,
+   "page_price": "без мажоранты",
+   "verdict": "ok",
+   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): grid_residual_from_pointwise : forall fs f pts w N, (forall i, i < N -> (fun n => fs n (pts i)) ~~ const_process (f (pts i))) -> (fun n => MCT.riemann_sum (fun x => Qabs (fs n x - f x)) pts w N) ~~ const_process 0 (:258) — без мажоранты. Closed under the global context.",
+   "theorem": "grid_residual_from_pointwise",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "На фиксированной сетке узлов границы нет: там стремление невязки к нулю равносильно поточечной сходимости в узлах и доказывается без мажоранты."
+  },
+  {
+   "line": 127,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "grid_pointwise_from_residual : то же в обратную сторону при 0 < w (:302): на фиксированной сетке посылка process_dct равносильна поточечной сходимости в узлах. Closed under the global context.",
+   "theorem": "grid_pointwise_from_residual",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "На фиксированной сетке узлов границы нет: там стремление невязки к нулю равносильно поточечной сходимости в узлах и доказывается без мажоранты."
+  },
+  {
+   "line": 129,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "dct_fails_on_rational_grid : ~ integrals_converge (fun k => PL.lebesgue_process (first_ind enum_Q k) 0 1) (PL.lebesgue_process (fun _ => 1) 0 1) (:582). Closed under the global context.",
+   "theorem": "dct_fails_on_rational_grid",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "Граница появляется при переходе к процессу интегралов — к пределу по сетке: там посылка о невязках уже не следует из поточечной сходимости и мажоранты."
+  },
+  {
+   "line": 132,
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): almost_uniform_residual (:613): при a < b, forall n x, Qabs (fs n x - f x) <= 2 * g x и условии «для всякого delta > 0 есть множество bad : Q -> bool и стадия S0 такие, что PL.lebesgue_process (fun x => if bad x then 2 * g x else 0) a b s < delta при s >= S0, а вне bad сходимость равномерна» невязки сходятся к нулю в смысле integrals_converge. Closed under the global context.",
+   "theorem": "almost_uniform_residual",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "И там же посылка снимается, если недостающее предъявлено как данные, подобно мажоранте: сходимость равномерна вне множества, на котором интеграл мажоранты сколь угодно мал, — тогда невязки стремятся к нулю, и сходимость интегралов доказана без аксиом."
+  },
+  {
+   "line": 132,
+   "page_price": "без аксиом",
+   "verdict": "ok",
+   "note": "dominated_almost_uniform_convergence (:664): при a < b, forall n x, Qabs (fs n x) <= g x, forall x, Qabs (f x) <= g x и том же условии почти равномерной сходимости — integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b). Мажоранта несёт оценку на «плохом» множестве. Closed under the global context.",
+   "theorem": "dominated_almost_uniform_convergence",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "И там же посылка снимается, если недостающее предъявлено как данные, подобно мажоранте: сходимость равномерна вне множества, на котором интеграл мажоранты сколь угодно мал, — тогда невязки стремятся к нулю, и сходимость интегралов доказана без аксиом."
+  },
+  {
+   "line": 132,
+   "theorem": "enum_Q_prefix_l1_zero",
+   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
+   "claim": "`L1On 0 1` (`enum_Q_l1`) каждый этап и весь предельный ряд имеют *нулевую* $L^1$-норму и эквивалентны нулевой функции `zero_on 0 1` с интегралом тождественно $0$ (`enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v`, 0 аксиом) — патология исчезает, поскольку счётное множество рациональных точек невидимо для $L^1$-нормы.[^9] И там же посылка",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+  },
+  {
    "line": 139,
    "theorem": "process_fatou_inf",
    "file": "src/process/ProcessConvergenceTheorems.v",
@@ -185,6 +275,24 @@
    "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (формализацией; продолжение фразы дополнено): process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n (:111) — на стадии s интеграл минимума функций fs 0 … fs n не больше минимума их интегралов. Closed under the global context. Нижнего предела в утверждении нет: конечный минимум на стадии; хвостовая форма — process_fatou_tail (:124)."
   },
   {
+   "line": 140,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n (:111) — на стадии s интеграл минимума функций fs 0 … fs n не больше минимума их интегралов. Closed under the global context.",
+   "theorem": "process_fatou_inf",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "на каждой стадии интеграл нижней огибающей конечного набора функций не превосходит нижней огибающей их интегралов;"
+  },
+  {
+   "line": 140,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "process_fatou_tail (:124) — то же для минимума по k из [m, m + n] (хвост последовательности). Closed under the global context.",
+   "theorem": "process_fatou_tail",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "на каждой стадии интеграл нижней огибающей конечного набора функций не превосходит нижней огибающей их интегралов;"
+  },
+  {
    "line": 141,
    "theorem": "process_fatou_bounded_g",
    "file": "src/process/ProcessConvergenceTheorems.v",
@@ -192,6 +300,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора): было «при доминировании ограничена» — process_fatou_bounded (ProcessFatou.v:199) требует ещё g x <= M и даёт оценку M·(b − a). process_fatou_bounded_g : forall fs g a b n, a < b -> (forall k x, Qabs (fs k x) <= g x) -> Qabs (PF.q_min_seq (fun k => PF.integral_sequence fs a b k n) n) <= PL.lebesgue_process g a b n (:155) — оценка интегралом самой мажоранты на стадии n, без постоянной M; через lebesgue_abs_le_majorant (:138). Closed under the global context."
+  },
+  {
+   "line": 141,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Первая половина фразы: process_fatou_nonneg (:187): a < b -> (forall k x, 0 <= fs k x) -> 0 <= q_min_seq (fun k => integral_sequence fs a b k n) n. Closed under the global context.",
+   "theorem": "process_fatou_nonneg",
+   "file": "src/process/ProcessFatou.v",
+   "claim": "для неотрицательных функций нижняя огибающая последовательности интегралов неотрицательна, а при доминировании ограничена интегралом мажоранты."
   },
   {
    "line": 143,
@@ -255,6 +372,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Все три файла есть в src/process/: ProcessMCT.v — 9 Qed, ProcessDCT.v — 7 Qed, ProcessFatou.v — 16 Qed; строк Axiom, Parameter, Admitted нет. ProcessMCT.v и ProcessDCT.v файл ProcessFatou.v не подключают."
+  },
+  {
+   "line": 210,
+   "theorem": "process_mct",
+   "file": "src/process/ProcessMCT.v",
+   "claim": "[^2]: Утверждение `process_mct`: для поточечно растущей и равномерно ограниченной последовательности интегрируемых функций последовательность их интегралов есть процесс Коши — `is_Cauchy`. Опирается на `riemann_sum_monotone` (поточечное $f\\le g$ влечёт $\\int f\\le\\int g$) и `monotone_bounded_Cauchy`. Цена — `classic` (L3); новых аксиом нет. В `ProcessMCT.v` утверждение доказано",
+   "page_price": "L3, единственная",
+   "verdict": "ok",
+   "note": "Print Assumptions process_mct и process_mct_nonneg: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P — и только она. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
   },
   {
    "line": 210,
@@ -357,105 +483,6 @@
    "note": "process_dct_dominated (:148) — конъюнкция двух независимых утверждений: оценка невязки через сумму 2g (из посылки доминирования, без посылки о невязках) и сходимость сумм (из посылки о невязках, без посылки доминирования). Слово «объединяет» это описывает. Closed under the global context."
   },
   {
-   "line": 215,
-   "theorem": "process_fatou_nonneg",
-   "file": "src/process/ProcessFatou.v",
-   "claim": "В `ProcessFatou.v` (0 аксиом): `process_fatou_nonneg`, а также `process_fatou_bounded` и `dominated_integral_bound` — оценки с постоянной $M$ на месте мажоранты-функции.",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Цена: Print Assumptions process_fatou_nonneg и process_fatou_bounded — Closed under the global context. process_fatou_nonneg (:187) — знак минимума интегралов неотрицательных функций."
-  },
-  {
-   "line": 215,
-   "theorem": "dominated_integral_bound",
-   "file": "src/process/ProcessFatou.v",
-   "claim": "В `ProcessFatou.v` (0 аксиом): `process_fatou_nonneg`, а также `process_fatou_bounded` и `dominated_integral_bound` — оценки с постоянной $M$ на месте мажоранты-функции.",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора): было «оценка разности интегралов через мажоранту» — в dominated_integral_bound (:234) обе функции ограничены одной постоянной M, оценка 2 * M * (b - a); сноска теперь так и говорит. Оценка с мажорантой-функцией — dominated_integral_bound_g (src/process/ProcessConvergenceTheorems.v:167). Closed under the global context."
-  },
-  {
-   "line": 127,
-   "page_price": "без мажоранты",
-   "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): grid_residual_from_pointwise : forall fs f pts w N, (forall i, i < N -> (fun n => fs n (pts i)) ~~ const_process (f (pts i))) -> (fun n => MCT.riemann_sum (fun x => Qabs (fs n x - f x)) pts w N) ~~ const_process 0 (:258) — без мажоранты. Closed under the global context.",
-   "theorem": "grid_residual_from_pointwise",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "На фиксированной сетке узлов границы нет: там стремление невязки к нулю равносильно поточечной сходимости в узлах и доказывается без мажоранты."
-  },
-  {
-   "line": 127,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "grid_pointwise_from_residual : то же в обратную сторону при 0 < w (:302): на фиксированной сетке посылка process_dct равносильна поточечной сходимости в узлах. Closed under the global context.",
-   "theorem": "grid_pointwise_from_residual",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "На фиксированной сетке узлов границы нет: там стремление невязки к нулю равносильно поточечной сходимости в узлах и доказывается без мажоранты."
-  },
-  {
-   "line": 129,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "dct_fails_on_rational_grid : ~ integrals_converge (fun k => PL.lebesgue_process (first_ind enum_Q k) 0 1) (PL.lebesgue_process (fun _ => 1) 0 1) (:582). Closed under the global context.",
-   "theorem": "dct_fails_on_rational_grid",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "Граница появляется при переходе к процессу интегралов — к пределу по сетке: там посылка о невязках уже не следует из поточечной сходимости и мажоранты."
-  },
-  {
-   "line": 217,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): pointwise_dominated_not_enough (:561): exists fs f g, (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1. Свидетели: fs = first_ind enum_Q (:434 — индикатор первых k членов нумерации рациональных чисел), f = g = 1; интеграл индикатора равен нулю, потому что каждая точка стоит не больше шага сетки (first_ind_integral_null, :522). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
-   "theorem": "pointwise_dominated_not_enough",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
-  },
-  {
-   "line": 132,
-   "page_price": "без аксиом",
-   "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): almost_uniform_residual (:613): при a < b, forall n x, Qabs (fs n x - f x) <= 2 * g x и условии «для всякого delta > 0 есть множество bad : Q -> bool и стадия S0 такие, что PL.lebesgue_process (fun x => if bad x then 2 * g x else 0) a b s < delta при s >= S0, а вне bad сходимость равномерна» невязки сходятся к нулю в смысле integrals_converge. Closed under the global context.",
-   "theorem": "almost_uniform_residual",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "И там же посылка снимается, если недостающее предъявлено как данные, подобно мажоранте: сходимость равномерна вне множества, на котором интеграл мажоранты сколь угодно мал, — тогда невязки стремятся к нулю, и сходимость интегралов доказана без аксиом."
-  },
-  {
-   "line": 132,
-   "page_price": "без аксиом",
-   "verdict": "ok",
-   "note": "dominated_almost_uniform_convergence (:664): при a < b, forall n x, Qabs (fs n x) <= g x, forall x, Qabs (f x) <= g x и том же условии почти равномерной сходимости — integrals_converge (fun k => PL.lebesgue_process (fs k) a b) (PL.lebesgue_process f a b). Мажоранта несёт оценку на «плохом» множестве. Closed under the global context.",
-   "theorem": "dominated_almost_uniform_convergence",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "И там же посылка снимается, если недостающее предъявлено как данные, подобно мажоранте: сходимость равномерна вне множества, на котором интеграл мажоранты сколь угодно мал, — тогда невязки стремятся к нулю, и сходимость интегралов доказана без аксиом."
-  },
-  {
-   "line": 140,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): process_fatou_inf : forall (fs : nat -> Q -> Q) (a b : Q) (n s : nat), a < b -> PL.lebesgue_process (fun x => PF.q_min_seq (fun k => fs k x) n) a b s <= PF.q_min_seq (fun k => PF.integral_sequence fs a b k s) n (:111) — на стадии s интеграл минимума функций fs 0 … fs n не больше минимума их интегралов. Closed under the global context.",
-   "theorem": "process_fatou_inf",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "на каждой стадии интеграл нижней огибающей конечного набора функций не превосходит нижней огибающей их интегралов;"
-  },
-  {
-   "line": 140,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "process_fatou_tail (:124) — то же для минимума по k из [m, m + n] (хвост последовательности). Closed under the global context.",
-   "theorem": "process_fatou_tail",
-   "file": "src/process/ProcessConvergenceTheorems.v",
-   "claim": "на каждой стадии интеграл нижней огибающей конечного набора функций не превосходит нижней огибающей их интегралов;"
-  },
-  {
-   "line": 141,
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Первая половина фразы: process_fatou_nonneg (:187): a < b -> (forall k x, 0 <= fs k x) -> 0 <= q_min_seq (fun k => integral_sequence fs a b k n) n. Closed under the global context.",
-   "theorem": "process_fatou_nonneg",
-   "file": "src/process/ProcessFatou.v",
-   "claim": "для неотрицательных функций нижняя огибающая последовательности интегралов неотрицательна, а при доминировании ограничена интегралом мажоранты."
-  },
-  {
    "line": 214,
    "page_price": "0 аксиом",
    "verdict": "ok",
@@ -481,6 +508,24 @@
    "theorem": "process_dct_lebesgue",
    "file": "src/process/ProcessConvergenceTheorems.v",
    "claim": "Это утверждения о сумме на фиксированной сетке узлов; для процесса интегралов (предел по сетке) те же три звена — `lebesgue_engine`, `lebesgue_envelope`, `process_dct_lebesgue` (файл `ProcessConvergenceTheorems.v`, 0 аксиом)."
+  },
+  {
+   "line": 215,
+   "theorem": "process_fatou_nonneg",
+   "file": "src/process/ProcessFatou.v",
+   "claim": "В `ProcessFatou.v` (0 аксиом): `process_fatou_nonneg`, а также `process_fatou_bounded` и `dominated_integral_bound` — оценки с постоянной $M$ на месте мажоранты-функции.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Цена: Print Assumptions process_fatou_nonneg и process_fatou_bounded — Closed under the global context. process_fatou_nonneg (:187) — знак минимума интегралов неотрицательных функций."
+  },
+  {
+   "line": 215,
+   "theorem": "dominated_integral_bound",
+   "file": "src/process/ProcessFatou.v",
+   "claim": "В `ProcessFatou.v` (0 аксиом): `process_fatou_nonneg`, а также `process_fatou_bounded` и `dominated_integral_bound` — оценки с постоянной $M$ на месте мажоранты-функции.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора): было «оценка разности интегралов через мажоранту» — в dominated_integral_bound (:234) обе функции ограничены одной постоянной M, оценка 2 * M * (b - a); сноска теперь так и говорит. Оценка с мажорантой-функцией — dominated_integral_bound_g (src/process/ProcessConvergenceTheorems.v:167). Closed under the global context."
   },
   {
    "line": 215,
@@ -574,6 +619,15 @@
   },
   {
    "line": 217,
+   "page_price": "",
+   "verdict": "ok",
+   "note": "исправлено 15.11 (Часть VI, шаг 4, слово автора) (добавлено): pointwise_dominated_not_enough (:561): exists fs f g, (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1. Свидетели: fs = first_ind enum_Q (:434 — индикатор первых k членов нумерации рациональных чисел), f = g = 1; интеграл индикатора равен нулю, потому что каждая точка стоит не больше шага сетки (first_ind_integral_null, :522). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
+   "theorem": "pointwise_dominated_not_enough",
+   "file": "src/process/ProcessConvergenceTheorems.v",
+   "claim": "[^9]: `pointwise_dominated_not_enough` и `dct_fails_on_rational_grid` в `ProcessConvergenceTheorems.v` (0 аксиом) — для поточечного опроса на рациональной сетке; разрешение этого парадокса при переходе в `L1On 0 1` — `enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v` (0 аксиом): при значениях $\\ge 1$ на первых $n$ точках нумерации $q_0,\\dots,q_{n-1}$ весь процесс"
+  },
+  {
+   "line": 217,
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "pointwise_dominated_not_enough (:561): exists fs f g, (forall k x, fs k x <= fs (S k) x) /\\ (forall k x, Qabs (fs k x) <= g x) /\\ (forall x, (fun k => fs k x) ~~ const_process (f x)) /\\ (forall k, PL.lebesgue_process (fs k) 0 1 ~~ const_process 0) /\\ PL.lebesgue_process g 0 1 ~~ const_process 1 /\\ PL.lebesgue_process f 0 1 ~~ const_process 1. Свидетели: fs = first_ind enum_Q (:434 — индикатор первых k членов нумерации рациональных чисел), f = g = 1; интеграл индикатора равен нулю, потому что каждая точка стоит не больше шага сетки (first_ind_integral_null, :522). Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
@@ -643,33 +697,6 @@
    "theorem": null,
    "file": null,
    "claim": "Классически переход от поточечной сходимости к равномерной вне множества малой меры даёт теорема Егорова — над завершённой мерой."
-  },
-  {
-   "line": 70,
-   "theorem": "beppo_levi_nonneg_series_iff",
-   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
-   "claim": "= I(f_m)-I(f_k)$ (`nonneg_tail_norm_eq_integral_gap`, `dyadic_monotone_norm_eq_integral_gap`). Отсюда за **0 аксиом** следует двусторонний критерий Беппо Леви (`beppo_levi_nonneg_series_iff`, `beppo_levi_dyadic_iff`, `beppo_levi_series_limit` в `ProcessLebesgueHaarRadonNikodym.v`): *монотонная последовательность сходится в `L1On a b` (и определяет",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 70,
-   "theorem": "beppo_levi_dyadic_iff",
-   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
-   "claim": "`dyadic_monotone_norm_eq_integral_gap`). Отсюда за **0 аксиом** следует двусторонний критерий Беппо Леви (`beppo_levi_nonneg_series_iff`, `beppo_levi_dyadic_iff`, `beppo_levi_series_limit` в `ProcessLebesgueHaarRadonNikodym.v`): *монотонная последовательность сходится в `L1On a b` (и определяет интегрируемый предел $F_\\infty$",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
-  },
-  {
-   "line": 132,
-   "theorem": "enum_Q_prefix_l1_zero",
-   "file": "src/process/ProcessLebesgueHaarRadonNikodym.v",
-   "claim": "`L1On 0 1` (`enum_Q_l1`) каждый этап и весь предельный ряд имеют *нулевую* $L^1$-норму и эквивалентны нулевой функции `zero_on 0 1` с интегралом тождественно $0$ (`enum_Q_prefix_l1_zero` в `ProcessLebesgueHaarRadonNikodym.v`, 0 аксиом) — патология исчезает, поскольку счётное множество рациональных точек невидимо для $L^1$-нормы.[^9] И там же посылка",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.4, 2026-12-02): Модуль P1.4 ProcessLebesgueHaarRadonNikodym.v (139 Qed + 6 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
   }
  ]
 }

@@ -3,7 +3,7 @@
     Roles:    S(K,t) = Σ_{n=-K}^{K} e^{-t·n²}, ratio S²/S' → π
     Rules:    exp via Taylor truncation, sum via Fixpoint
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

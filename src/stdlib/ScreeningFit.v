@@ -3,7 +3,7 @@
     Roles:    Evaluates Z-screening model against NIST data
     Rules:    Imports NIST_Splitting. All Qed, no Admitted.
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

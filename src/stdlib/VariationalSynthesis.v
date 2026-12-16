@@ -3,7 +3,7 @@
     Roles:    sup h_μ = h_top verified for finite Markov chains
     Rules:    Padé gap is artifact; true equality holds for Parry measure
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    Unify entropy process, convergence rate, transfer connection
     Rules:    Process refines h_top; convergence rate = new invariant
     Status:   Stdlib
-    STATUS: 5 Qed, 0 Admitted, 0 new axioms
+    STATUS: 4 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

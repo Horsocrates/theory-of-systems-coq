@@ -3,7 +3,7 @@
     Roles:    Unified statement of the one-parameter transition M(ε)
     Rules:    ε parametrizes classical→quantum; golden mean = unique critical point
     Status:   Stdlib
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

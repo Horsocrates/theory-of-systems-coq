@@ -7,7 +7,7 @@
     Rules:    C(t) = (t1/t0)^t -> exp(-sigma*t), m_eff -> sigma
     Status:   complete
 
-    STATUS: 14 Qed, 0 Admitted, 0 axioms
+    STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

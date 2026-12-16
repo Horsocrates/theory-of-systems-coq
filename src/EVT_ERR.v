@@ -974,7 +974,7 @@ Print Assumptions argmax_in_interval.
 Print Assumptions near_grid_point.
 
 (*
-  FINAL STATUS: 34 Qed, 0 Admitted (DEPRECATED — use EVT_idx.v)
+  FINAL STATUS: 36 Qed, 0 Admitted (DEPRECATED — use EVT_idx.v)
 
   FULLY PROVEN (Qed) — Phase 3 additions:
   ========================================

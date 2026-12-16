@@ -3,7 +3,7 @@
     Roles:    Cauchy process converging to series value
     Rules:    geometric_series_cauchy, comparison_test from SeriesConvergence.v
     Status:   complete
-    STATUS: 12 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -19,7 +19,7 @@
 (*    Roles:    Cauchy process converging to series value                    *)
 (*    Rules:    geometric convergence, comparison test                       *)
 (*                                                                            *)
-(*  STATUS: 12 Qed, 0 Admitted                                               *)
+(*  STATUS: 13 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                              *)
 (* ========================================================================= *)
 

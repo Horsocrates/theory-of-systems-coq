@@ -11,7 +11,7 @@
     U(1):  u_y → FP=1 (not AF, IR approach from below)
     Ratio r = u_y/u_w decreases: GUT → low energy
 
-    STATUS: 28 Qed, 0 Admitted, 0 axioms
+    STATUS: 23 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    Decidable classification based on spectral gap sign
     Rules:    gap <= 0 → conductor; gap > 0 → insulator
     Status:   Stdlib — Six Directions Phase 2, Section F5
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

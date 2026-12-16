@@ -3,7 +3,7 @@
     Roles:    Much faster than Leibniz: O(1/25^K)
     Rules:    Each partial sum exact Q. 3 terms → 5 digits.
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

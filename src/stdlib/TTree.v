@@ -1,5 +1,5 @@
 (* TTree: Binary Search Tree as ToS System *)
-(* STATUS: 22 Qed, 0 Admitted, 0 axioms *)
+(* STATUS: 23 Qed, 0 Admitted, 0 axioms *)
 From Stdlib Require Import List.
 From Stdlib Require Import PeanoNat.
 From Stdlib Require Import Bool.

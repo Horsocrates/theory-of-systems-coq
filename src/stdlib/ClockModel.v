@@ -3,7 +3,7 @@
     Roles:    Z₃ clock has same symmetry as Potts Q=3, different interactions
     Rules:    Eigenvalues: λ₀ = e^β + 2e^{-β/2}, λ₁ = e^β - e^{-β/2}
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

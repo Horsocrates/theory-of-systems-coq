@@ -11,7 +11,7 @@
     Bekenstein-Hawking entropy: S_BH = 4 pi M^2 / G = (88/7) M^2.
     Information: from Phase 16A, info is in adjunction defect, finite.
 
-    STATUS: 20 Qed, 0 Admitted
+    STATUS: 17 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

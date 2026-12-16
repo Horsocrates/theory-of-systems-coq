@@ -3,7 +3,7 @@
     Roles:    tr(M^n) counts n-periodic points; prime orbits via Möbius
     Rules:    Exact over Q, no approximation needed
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

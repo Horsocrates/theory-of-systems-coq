@@ -3,7 +3,7 @@
     Roles:    Power method and Newton method are DIFFERENT PROCESSES → SAME LIMIT
     Rules:    Process equivalence: same limit, different convergence rates
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

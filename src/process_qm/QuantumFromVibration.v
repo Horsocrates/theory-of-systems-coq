@@ -2,7 +2,7 @@
     Elements: QState, is_normalized, measurement_probability, expected_value
     Roles:    |psi> = {A_k} = which modes excited; Born rule = |A_k|^2
     Rules:    QM = vibration theory on distinction graph
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     State |psi> = [A_0, A_1, ..., A_{N-1}] = mode amplitudes.

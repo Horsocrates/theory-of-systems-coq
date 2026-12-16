@@ -16,7 +16,7 @@
 (*    5. IBP rounding safety: composition of rounding is safe                *)
 (*    6. CROWN rounding safety                                               *)
 (*                                                                           *)
-(*  STATUS: 15 Qed, 0 Admitted (100%)                                       *)
+(*  STATUS: 13 Qed, 0 Admitted (100%)                                       *)
 (*                                                                           *)
 (*  AXIOMS: NONE - fully constructive over Q                                 *)
 (*                                                                           *)

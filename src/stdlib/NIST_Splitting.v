@@ -3,7 +3,7 @@
     Roles:    Compare lattice-predicted splittings to NIST reference data
     Rules:    All Q arithmetic, no Admitted. Qabs handled via compute-then-lra.
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

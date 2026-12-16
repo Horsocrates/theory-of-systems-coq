@@ -2,7 +2,7 @@
     Elements: linear_entropy, purity, sum_sq, sum_list
     Roles:    pure state = one mode = zero entropy; mixed = nonzero entropy
     Rules:    purity + linear entropy = 1. Uniform = max entropy.
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     INFORMATION ENTROPY FROM MODES:

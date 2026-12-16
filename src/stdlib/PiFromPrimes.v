@@ -3,7 +3,7 @@
     Roles:    Each prime adds to π². Small primes dominate.
     Rules:    Route 1 (ζ(2)) monotone. Route 2 (L) oscillates.
     Status:   Stdlib
-    STATUS: 14 Qed, 0 Admitted, 0 new axioms
+    STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

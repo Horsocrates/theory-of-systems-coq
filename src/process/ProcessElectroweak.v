@@ -11,7 +11,7 @@
       E/R/R with 3 Roles → S₂ × S₁ ≈ SU(2) × U(1)
       Higgs breaks S₂ → U(1)_em survives → photon massless
 
-    STATUS: 16 Qed, 0 Admitted
+    STATUS: 17 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

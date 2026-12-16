@@ -3,7 +3,7 @@
     Roles:    gap² = sum_even² - 4·det(B) — always positive on finite strip
     Rules:    Phase transition = gap minimum, not gap closure
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    Structure sheaf assigns Q-values to each K; global sections = processes
     Rules:    Restriction = evaluation truncation; gluing recovers the process
     Status:   complete
-    STATUS: 10 Qed, 0 Admitted, 0 axioms
+    STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

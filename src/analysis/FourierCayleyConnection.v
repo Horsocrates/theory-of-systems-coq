@@ -2,7 +2,7 @@
     Elements: cayley_eigenvalue, circulant_via_dft, transfer_spectral
     Roles:    Cayley parametrizes unitary → DFT diagonalizes circulant → spectral form
     Rules:    eigenvalue(Cayley(H)) = (1-iλ)/(1+iλ) over Q via i_block
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   16 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     THE BRIDGE:

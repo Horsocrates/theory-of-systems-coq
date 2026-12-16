@@ -7,7 +7,7 @@
     Rules:    gap > 0 → C(t) = r^t → 0 (exponential cluster decay)
     Status:   complete
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

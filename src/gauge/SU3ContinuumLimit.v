@@ -3,7 +3,7 @@
     Roles:    Scaling test: does σa² decrease with β?
     Rules:    σ(6) > σ(12) > σ(18) = 0, comparison with MC data
     Status:   Gauge
-    STATUS: 10 Qed, 0 Admitted, 0 new axioms
+    STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

@@ -3,7 +3,7 @@
     Roles:    β_c(W) → β_c(∞) as process in strip width W
     Rules:    β_c(W) - β_c(∞) ~ A·W^{-1/ν}, convergence rate = exponent
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

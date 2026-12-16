@@ -3,7 +3,7 @@
     Roles:    n-fold composition, covering chain length
     Rules:    f^m continuous if f continuous; iterate verifies periodicity
     Uses SharkovskiiCovering concepts — replicated locally where needed.
-    STATUS: 14 Qed, 0 Admitted, 0 axioms
+    STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 From Stdlib Require Import QArith Qabs Lia ZArith.

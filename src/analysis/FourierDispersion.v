@@ -2,7 +2,7 @@
     Elements: omega_sq, dispersion_4, speed_of_light, mass_gap
     Roles:    ω²(k) = Laplacian eigenvalue μ_k
     Rules:    ω(0) = 0 → massless; ω(N/2) = max → lattice cutoff; dω/dk|_0 = c
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     DISPERSION:

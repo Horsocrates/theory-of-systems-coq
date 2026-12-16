@@ -2,7 +2,7 @@
     Elements: tree values (DERIVED), SM β (BORROWED), α(lab) (PREDICTED)
     Roles:    Honest separation: what's derived vs what's borrowed
     Rules:    Tree level + SM running → lab values. Consistency check.
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     METHODOLOGICAL HONESTY:

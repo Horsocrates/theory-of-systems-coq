@@ -3,7 +3,7 @@
     Roles:    sinh(2β_c) = 1 → β_c ∈ (3/7, 4/9) ≈ (0.429, 0.444)
     Rules:    Bisection over Q with small-denominator β values
     Status:   Stdlib
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

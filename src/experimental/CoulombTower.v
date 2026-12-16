@@ -554,7 +554,7 @@ Proof. exact p4_finiteness. Qed.
 
 (** Summary:
 
-  STATUS: 45 Qed, 0 Admitted
+  STATUS: 42 Qed, 0 Admitted
 
   Helpers — inject_Z_S_pos, inject_Z_S_neq_0, eight_K_sq_neq_0,
             four_nK_neq_0, four_n_neq_0

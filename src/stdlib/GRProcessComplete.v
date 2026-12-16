@@ -3,7 +3,7 @@
     Roles:    Synthesis of all GR results into one theorem
     Rules:    Einstein eq + κ + Schwarzschild + precession + W9
     Status:   Stdlib (Gap C.3)
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

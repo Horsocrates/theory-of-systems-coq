@@ -2,7 +2,7 @@
     Elements: proper_time_sq, newton_sqrt_Q, dilation_factor
     Roles:    Timelike paths have τ²=N²-k², Newton iteration approximates √
     Rules:    k=0 → no dilation, k=N → lightlike (τ=0), Pythagorean triples
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   13 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
     ★★★★ TIME DILATION FROM GRAPH GEOMETRY

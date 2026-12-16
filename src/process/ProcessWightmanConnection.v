@@ -7,7 +7,7 @@
     Rules:    lattice at each K -> W1-W5 -> QFT is well-defined
     Status:   complete — W1-W5 are now REAL propositions
 
-    STATUS: 20 Qed, 0 Admitted, 0 axioms
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

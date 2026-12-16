@@ -11,7 +11,7 @@
     Rules:    bilinearity of inner product (L5: verified by structural induction)
     Status:   verified | concrete_checked
 
-    STATUS: 18 Qed, 0 Admitted, 0 axioms
+    STATUS: 19 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

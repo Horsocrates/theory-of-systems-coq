@@ -3,7 +3,7 @@
     Roles:    tr(M^K) = exact integer for integer M; h_K = ln(tr(M^K))/K
     Rules:    General entropy process for ANY SFT via matrix power trace
     Status:   Stdlib
-    STATUS: 15 Qed, 0 Admitted, 0 new axioms
+    STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

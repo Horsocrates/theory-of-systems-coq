@@ -1,7 +1,7 @@
 (** * ProcessRefinementSynthesis.v -- The principle across all domains
     "Limit loses information. Process preserves."
     Six witnesses, six domains, all machine-checked.
-    STATUS: 12 Qed, 0 Admitted, 0 new axioms
+    STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

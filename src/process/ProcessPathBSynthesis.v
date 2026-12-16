@@ -18,7 +18,7 @@
     3. Crossing at K* where they're equal
     4. Combined gap > 0 at ALL scales (physics continuous)
 
-    STATUS: 15 Qed, 0 Admitted, 0 axioms
+    STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 

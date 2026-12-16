@@ -2,7 +2,7 @@
     Elements: oscillator, energy, period
     Roles:    L2 (deviation real) + L3 (state determinate) + L5 (inertia) → oscillation
     Rules:    delta(t+1) = (2-k)*delta(t) - delta(t-1), period for k=1,2,3
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   14 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     WHY SOUND EXISTS (not just how it behaves):

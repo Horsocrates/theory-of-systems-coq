@@ -11,7 +11,7 @@
     massless mode (Goldstone boson). In gauge theory, these are eaten
     by gauge bosons → massive W/Z.
 
-    STATUS: 16 Qed, 0 Admitted
+    STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
 *)
 

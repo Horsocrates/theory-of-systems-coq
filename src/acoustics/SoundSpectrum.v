@@ -2,7 +2,7 @@
     Elements: modes, eigenfrequencies, spectral energy
     Roles:    P4 (finite graph) → finite modes → quantized frequency
     Rules:    n_modes = N (graph size), omega_k from Laplacian eigenvalues
-    STATUS:   10 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     NORMAL MODES:

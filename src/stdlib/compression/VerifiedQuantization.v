@@ -2,7 +2,7 @@
     Elements: quantize, dequantize, quantization_error
     Roles:    round to nearest grid point, reconstruct, bound error
     Rules:    |x - dequantize(quantize(x))| ≤ Δ/2
-    STATUS:   8 Qed, 0 Admitted, 0 new axioms
+    STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     QUANTIZATION:

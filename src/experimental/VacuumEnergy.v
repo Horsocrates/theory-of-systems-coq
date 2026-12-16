@@ -490,7 +490,7 @@ Qed.
 
 (** Summary:
 
-  STATUS: 40 Qed, 0 Admitted
+  STATUS: 44 Qed, 0 Admitted
 
   Helpers — Qpow_exp_1, partial_sum_scale_local, partial_sum_ext, Qle_Qabs
 

@@ -3,7 +3,7 @@
     Roles:    W1 is metric-like (nonneg, self=0, symmetric)
     Rules:    All values exact Q, process indexed by K
     Status:   Stdlib
-    STATUS: 20 Qed, 0 Admitted, 0 new axioms
+    STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

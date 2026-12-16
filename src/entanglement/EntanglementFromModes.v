@@ -2,7 +2,7 @@
     Elements: ProductState (list (list Q)), is_rank1, is_entangled, bell_state
     Roles:    product states are separable (rank 1), entangled states are not
     Rules:    Bell state not rank 1 → entangled. Product state separable.
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     ENTANGLEMENT = IRREDUCIBLE MODE CORRELATION.

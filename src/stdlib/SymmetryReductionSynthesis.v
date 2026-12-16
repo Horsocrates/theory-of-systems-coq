@@ -3,7 +3,7 @@
     Roles:    Z₂ × Z₂ reduces 8×8 → 2×2, all exact Q
     Rules:    Method scales to W=4 (4×4 blocks), W=5 needs more symmetry
     Status:   Stdlib
-    STATUS: 8 Qed, 0 Admitted, 0 new axioms
+    STATUS: 6 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
 *)
 

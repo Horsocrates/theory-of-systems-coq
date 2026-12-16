@@ -2,7 +2,7 @@
     Elements: E_vac, casimir_energy, casimir_force
     Roles:    P4 finite graph → finite modes → finite zero-point sum
     Rules:    E_vac(N) = Sum omega_k/2. Boundary restricts modes → force.
-    STATUS:   12 Qed, 0 Admitted, 0 new axioms
+    STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     ToS: E_vac = Sum_{k=0}^{N-1} omega_k/2. FINITE. No infinities.
