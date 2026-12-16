@@ -2,8 +2,8 @@
 title: "Chapter 2. The Heat Equation: Diffusion as Smoothing"
 lang: en
 translationOf: "math/Том Математика/09 Уравнения в частных производных/02 Уравнение теплопроводности диффузия как сглаживание.md"
-sourceBlob: acb8ca0df5dd0827fbb334500e324cff160e5574
-translated: 2026-10-20
+sourceBlob: f917bff020b41c553dcbde64193397c98bb785ba
+translated: 2026-12-16
 status: draft
 ---
 
@@ -23,7 +23,7 @@ The key to the whole chapter is a single observation about the structure of the 
 
 ### What This Chapter Claims—and What It Does Not
 
-The proved core is concrete and over ℚ. The explicit heat scheme is defined as a recursion over grid functions; for $0\le r\le \tfrac12$ the *maximum principle* (values do not leave their initial bounds) and the *dissipation of energy* (the norm does not grow) are proved, and the smoothing of an impulse is computed exactly.[^1]
+The proved core is concrete and over ℚ. The explicit heat scheme is defined as a recursion over grid functions; for $0\le r\le \tfrac12$ the *maximum principle* (values do not leave their initial bounds) and the *dissipation of energy* (on a periodic grid the norm does not grow at any step) are proved, and the smoothing of an impulse is computed exactly.[^1]
 
 What the chapter does *not* do: it does not build the completed solution function $u(x,t)$, does not prove the continuum limit (refinement of the grid down to zero), does not introduce the heat kernel (the Gaussian) as a ready object, and does not prove convergence to equilibrium as $t\to\infty$. These limits are role-limits.
 
@@ -90,7 +90,7 @@ $$
   \;\le\; \sum_j \bigl[ r u_{j-1}^2 + (1-2r) u_j^2 + r u_{j+1}^2 \bigr],
 $$
 
-and on a periodic grid the sums of the shifted squares equal the unshifted one (a cyclic permutation of the nodes does not change the sum), so the right-hand side equals $[ r+(1-2r)+r ]\sum_j u_j^2 = \sum_j u_j^2$.[^6] The energy dissipates: with each step the profile becomes “smoother” in this exact rational measure. The periodic grid is used essentially here: the left and right shifts are permutations of a finite set of nodes; for other boundaries (Dirichlet, Neumann) separate boundary terms would appear.
+and on a periodic grid the sums of the shifted squares equal the unshifted one (a cyclic permutation of the nodes does not change the sum), so the right-hand side equals $[ r+(1-2r)+r ]\sum_j u_j^2 = \sum_j u_j^2$.[^6] The energy dissipates: with each step the profile becomes “smoother” in this exact rational measure. Periodicity here is a property of the profile itself, $u_{j+N}=u_j$ for all $j$: the step of the scheme preserves it, and therefore the estimate acts at every step, over the whole process. The periodic grid is used essentially here: the left and right shifts are permutations of a finite set of nodes; for other boundaries (Dirichlet, Neumann) separate boundary terms would appear.
 
 This is a secondary layer relative to the maximum principle: it is stronger (it gives a quantitative measure of smoothing) but also more technical (it relies on convexity and shifts of sums). Both together are finite facts over ℚ.
 
@@ -134,13 +134,13 @@ The next chapter changes the role of the spatial operator: from smoothing diffus
 
 ---
 
-[^1]: The supporting file is `ProcessHeatEquation.v` (directory `process/` of the ToS Rocq repository): `heat_step`, the maximum principle `heat_step_box`/`heat_iter_box`, dissipation `heat_step_energy`, the concrete smoothing `heat_peak_drops` and `heat_energy_decreased`. 8 proved statements, 0 axioms (`Print Assumptions`: “closed under the global context”). The instruments of dissipation come from `ProcessPDEGreen.v` (Chapter 9.1).
-[^2]: Here, as was cautioned in Chapter 9.1, the *centered* Laplacian is used (not the repeated forward difference `dd`); the left neighbor on the periodic grid is the cyclic predecessor `ppred`.
-[^3]: `heat_step` in `ProcessHeatEquation.v`; linearity is `heat_step_linear`. The condition $0\le r\le\tfrac12$ is exactly the nonnegativity of the weights: it is *also* the CFL stability condition.
+[^1]: The supporting file is `ProcessHeatEquation.v` (directory `process/` of the ToS Rocq repository): `heat_step`, the maximum principle `heat_step_box`/`heat_iter_box`, dissipation `heat_step_energy`, the concrete smoothing `heat_peak_drops` and `heat_energy_decreased`. 8 proved statements, 0 axioms (`Print Assumptions`: “closed under the global context”). The instruments of dissipation come from `ProcessPDEGreen.v` (Chapter 9.1). The laws over the whole process are `ProcessHeatProcess.v` (the preservation of periodicity by the step, the energy and the sum of the values over the whole process, the exactness of the condition on $r$; 42 statements, 0 axioms); periodicity as a property of the profile is `ProcessPeriodicGrid.v` (27 statements, 0 axioms).
+[^2]: Here, as was cautioned in Chapter 9.1, the *centered* Laplacian is used (not the repeated forward difference `dd`); the left neighbor on the periodic grid is the cyclic predecessor `ppred`. The right neighbor is the node $j+1$; the grid is closed by the periodicity of the profile, $u_{j+N}=u_j$ (`gperiodic`, `ProcessPeriodicGrid.v`). The step written through the centered difference is `heat_step_euler_form`; at the interior nodes it is `dd` with a shift of the index, `heat_step_dd` (`ProcessHeatProcess.v`).
+[^3]: `heat_step` in `ProcessHeatEquation.v`; linearity is `heat_step_linear`. The condition $0\le r\le\tfrac12$ is exactly the nonnegativity of the weights: it is *also* the CFL stability condition. That the condition is exact is `heat_box_iff` (`ProcessHeatProcess.v`): the maximum principle for every profile is equivalent to $0\le r\le\tfrac12$; for $r>\tfrac12$ the energy of an alternating profile grows (`heat_alt_energy_grows`). 0 axioms.
 [^4]: `heat_step_box` in `ProcessHeatEquation.v`: for $0\le r$ and $2r\le1$, `in_box u lo hi` implies `in_box (heat_step r N u) lo hi`. The proof is the nonnegativity of the weights plus the fact that they sum to one; there is no need to build the maximum or the minimum as separate objects—we work with the interval invariant. 0 axioms.
-[^5]: `heat_iter_box`: for any number of steps, `in_box` is preserved. 0 axioms.
-[^6]: `heat_step_energy` in `ProcessHeatEquation.v`: the nodewise Jensen `jensen3` (the nonnegativity of the variance of a three-point convex combination) plus the lemmas on the cyclic shift of a sum (`sum_pred_shift_periodic`, `sum_ns_shift_periodic` from `ProcessPDEGreen.v`, Chapter 9.1). 0 axioms.
-[^7]: `heat_peak_drops`: `heat_step (1#4) 4 u_imp 0 == 1#2`. Exact rational arithmetic (`vm_compute`).
+[^5]: `heat_iter_box`: for any number of steps, `in_box` is preserved. 0 axioms. A consequence is stability with respect to the initial data: two processes whose initial profiles differ by no more than $d$ at each node differ by no more than $d$ at every step (`heat_iter_stable`, `ProcessHeatProcess.v`).
+[^6]: `heat_step_energy` in `ProcessHeatEquation.v`: the nodewise Jensen `jensen3` (the nonnegativity of the variance of a three-point convex combination) plus the lemmas on the cyclic shift of a sum (`sum_pred_shift_periodic`, `sum_ns_shift_periodic` from `ProcessPDEGreen.v`, Chapter 9.1). 0 axioms. The lemma speaks of one step and takes as a premise the equality $u_N=u_0$; this alone is not enough: the step does not preserve this equality, and there is a profile whose energy grows at the second step (`premise_not_preserved`, `energy_two_steps_fails`). Under the periodicity of the profile the step preserves it (`heat_step_gperiodic`), and the energy does not grow at every step and over the whole process (`heat_iter_energy_step`, `heat_iter_energy`), while the sum of the values (the “mass”) is preserved (`heat_iter_mass`). The exact balance: the energy after the step and the nodewise dissipation sum to the energy before the step (`heat_energy_balance`); for $0<r<\tfrac12$ and a nonconstant profile the decrease is strict (`heat_energy_strict`); for $r=\tfrac12$ the energy can be preserved (`heat_alt_energy_conserved_half`). All in `ProcessHeatProcess.v`, 0 axioms.
+[^7]: `heat_peak_drops`: `heat_step (1#4) 4 u_imp 0 == 1#2`. Exact rational arithmetic (`vm_compute`). All four nodes: `heat_impulse_profile` (`ProcessHeatProcess.v`). The function `u_imp` equals the number one at the nodes 0 and 4 and zero at the others; the impulse extended periodically (`pext`) gives the same profile at the first step (`pext_impulse_profile`).
 [^8]: `heat_energy_value` ($E = 3/8$) and `heat_energy_decreased` ($3/8 < 1$) in `ProcessHeatEquation.v`.
 [^9]: The header labels directly: Rules—`heat_step` as a convex combination for $r\le\tfrac12$, the maximum principle, dissipation; Roles—$u^n$ the role-state, $r$ the role-rate, the box the role-invariant, energy the role-dissipating quantity; Elements—rational $u_j$, a finite grid, a step.
 

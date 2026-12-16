@@ -2,8 +2,8 @@
 title: "Chapter 1. The Solution as a Process on a Space-Time Grid"
 lang: en
 translationOf: "math/Том Математика/09 Уравнения в частных производных/01 Решение как процесс на пространственно-временной сетке.md"
-sourceBlob: fd32eb938e9c70eca37e5576e44bf01a2107327c
-translated: 2026-10-20
+sourceBlob: 1422f7da832fe744d31ea10b262b1d89cdc8933f
+translated: 2026-12-16
 status: draft
 ---
 
@@ -39,8 +39,7 @@ The framework in the generating order Rules $\to$ Roles $\to$ Elements; the full
 
 **Roles ($\leftrightarrow$ L4).** The profile $u^n$ is the role-state (an instantaneous snapshot in time); the discrete operator $\mathcal L_h$ is the role-spatial-law (how the profile changes across space); the Courant number is the role-condition of stability; the completed $u(x,t)$ is the role-limit.
 
-**Elements ($\leftrightarrow$ L1${}+{}$P4).** Grid functions
-$u^n:\{0,…,N{-}1\}\toℚ$, the rational values at the nodes $u^n_j$, a finite spatial grid, a finite step number. Under P4 the completed solution function and the continuum limit lie outside the elements: finite grid functions at finite stages are actual.
+**Elements ($\leftrightarrow$ L1${}+{}$P4).** Grid functions $u^n:ℕ\toℚ$ (on a periodic grid, with period $N$: they are given by the values at the nodes $0,…,N{-}1$), the rational values at the nodes $u^n_j$, a finite spatial grid, a finite step number. Under P4 the completed solution function and the continuum limit lie outside the elements: finite grid functions at finite stages are actual.
 
 ## From ODE to PDE: The State Becomes a Function
 
@@ -80,7 +79,7 @@ $$
   \quad\text{(periodic grid),}
 $$
 
-and the accompanying estimate $\norm{\Delta_h u}^2 \le 4 \norm{\nabla_h u}^2$.[^4] These identities are finite sums over ℚ; the continuous Green’s formula $\int u \Delta u = -\int|\nabla u|^2$ is their role-limit.
+and, under the same condition, the accompanying estimate $\norm{\Delta_h u}^2 \le 4 \norm{\nabla_h u}^2$.[^4] These identities are finite sums over ℚ; the continuous Green’s formula $\int u \Delta u = -\int|\nabla u|^2$ is their role-limit.
 
 *A finite difference is a role-derivative: the place that the derivative occupies on a discrete grid. Green’s formula is a role-instrument: a rule that translates the spatial operator into an energy quantity. They are finite and rational; the continuous derivative and integral are their role-limits.*
 
@@ -92,7 +91,7 @@ The partial differential equations that Part IX analyzes differ in *what role* t
 
 **Hyperbolic—the wave** ($\partial_t^2 u = c^2\partial_x^2 u$, Chapter 9.3). An equation of second order in time; the process *propagates*: a disturbance runs along the grid. The role of the operator is *finite speed*: causality, the front advances by at most one node per step.
 
-**Transport—advection** ($\partial_t u + a \partial_x u = 0$, Chapter 9.4). The spatial operator is the first derivative; the process *moves* the profile without changing its shape. The role of the operator is *conservation*: the total mass does not change, and the profile only shifts.
+**Transport—advection** ($\partial_t u + a \partial_x u = 0$, Chapter 9.4). The spatial operator is the first derivative; the process *moves* the profile—at the Courant number $\nu=1$ without changing its shape, at a smaller one slightly smearing it. The role of the operator is *conservation*: the total mass does not change.
 
 All three are processes of grid functions on one space-time grid; the difference lies in the role of the spatial operator (smoothing, propagation, transport). The culmination is the Navier–Stokes equations (Chapter 9.5), a nonlinear system in which the same energy methods give dissipation and conditional regularity.
 
@@ -110,8 +109,7 @@ Let us analyze the constructed system—the solution of a partial differential e
 
 **Roles ($\leftrightarrow$ L4).** The rules set the roles. The profile $u^n$ is the role-state (a snapshot of the field in time). The discrete operator $\mathcal L_h$ is the role-spatial-law, and its concrete form decides the type: smoothing, propagation, or transport. The Courant number is the role-condition of stability. The discrete energy and mass are role-conserved (or role-dissipating) quantities. And the completed $u(x,t)$ and the continuum limit are the role-limit.
 
-**Elements ($\leftrightarrow$ L1${}+{}$P4).** The bearers are finite:
-grid functions $u^n:\{0,…,N{-}1\}\toℚ$, the values at the nodes $u^n_j\inℚ$, finite sums $\sum_{j<N}$, a finite grid, and a finite step number. Under P4 neither the completed solution function nor the continuum limit is an element: finite profiles at finite stages are actual; what is actualized is the process of refinement, not its limit.
+**Elements ($\leftrightarrow$ L1${}+{}$P4).** The bearers are finite: grid functions $u^n:ℕ\toℚ$ (on a periodic grid, with period $N$), the values at the nodes $u^n_j\inℚ$, finite sums $\sum_{j<N}$, a finite grid, and a finite step number. Under P4 neither the completed solution function nor the continuum limit is an element: finite profiles at finite stages are actual; what is actualized is the process of refinement, not its limit.
 
 | **Component** | **What it determines** | **E/R/R** |
 |---|---|---|
@@ -129,10 +127,10 @@ The next chapter presents the first and canonical process of this kind, the heat
 
 ---
 
-[^1]: The supporting infrastructure is `GridFunction.v` and `FiniteDifference.v` (directory `navier_stokes/` of the ToS Rocq repository; grid functions, sums, norms, `fd`, `dd`, summation by parts `abel_summation`; ${\sim}45$ proved statements, 0 axioms), plus the new file `ProcessPDEGreen.v` (`process/`: the discrete Green’s formula and the estimate $\norm{\Delta u}^2\le 4\norm{\nabla u}^2$; 8 statements, 0 axioms, `Print Assumptions`: “closed under the global context”).
+[^1]: The supporting infrastructure is `GridFunction.v` and `FiniteDifference.v` (directory `navier_stokes/` of the ToS Rocq repository; grid functions, sums, norms, `fd`, `dd`, summation by parts `abel_summation`; 84 proved statements, 43 and 41, 0 axioms), plus the new file `ProcessPDEGreen.v` (`process/`: the discrete Green’s formula and the estimate $\norm{\Delta u}^2\le 4\norm{\nabla u}^2$; 8 statements, 0 axioms, `Print Assumptions`: “closed under the global context”) and `ProcessPeriodicGrid.v` (in the same place: periodicity as a property of the profile, Green’s formula and the estimate of the Laplacian with boundary terms; 27 statements, 0 axioms).
 [^2]: `fd` (the forward difference) and `dd` (the second difference) in `FiniteDifference.v`; the identity `dd_eq_fd_fd`: the second difference is the composition of first differences. The linearity of both operators is in the same file, 0 axioms.
 [^3]: `abel_summation` and `abel_periodic` in `FiniteDifference.v`: $\sum (\nabla_h f)_i  g_i + \sum f_{i+1}(\nabla_h g)_i = f_N g_N - f_0 g_0$, and for periodic functions the right-hand side is zero. 0 axioms.
-[^4]: `green_dirichlet_periodic` and `lap_norm_bound` in `ProcessPDEGreen.v` (a new file of Part IX, checked with `Print Assumptions`: “closed under the global context”), 0 axioms, for the forward Laplacian. The energy estimate for heat conduction (Chapter 9.2) is given not by this identity directly but by convexity (Jensen’s inequality) together with the lemmas on the cyclic shift of a sum (`sum_ns_shift_periodic`, `sum_pred_shift_periodic`, in the same file); Green’s formula is a canonical discrete instrument in its own right.
+[^4]: `green_dirichlet_periodic` and `lap_norm_bound` in `ProcessPDEGreen.v` (a new file of Part IX, checked with `Print Assumptions`: “closed under the global context”), 0 axioms, for the forward Laplacian; the premises are $u_N=u_0$, $u_{N+1}=u_1$ for the identity and $(\nabla_h u)_N=(\nabla_h u)_0$ for the estimate. Periodicity as a property of the profile is $u_{j+N}=u_j$ for all $j$ (`gperiodic`, `ProcessPeriodicGrid.v`); both premises follow from it (`gperiodic_green`, `gperiodic_lap_bound`). For every grid function the identity and the estimate hold with boundary terms (`green_boundary`, `lap_norm_bound_boundary`); with zero values at the ends, the identity is `green_zero_boundary`; without a condition at the ends the estimate is false (`lap_bound_not_unconditional`), and the constant 4 is attained (`lap_bound_sharp`). 0 axioms. The energy estimate for heat conduction (Chapter 9.2) is given not by this identity directly but by convexity (Jensen’s inequality) together with the lemmas on the cyclic shift of a sum (`sum_ns_shift_periodic`, `sum_pred_shift_periodic`, in the same file); Green’s formula is a canonical discrete instrument in its own right.
 [^5]: The headers label directly: `ProcessPDEGreen.v`—Elements: grid functions, finite sums; Roles: `fd` is the role-gradient, `dd` the role-Laplacian, Green’s formula the role-instrument; Rules: summation by parts, $\norm{\Delta u}^2\le4\norm{\nabla u}^2$.
 
 ---

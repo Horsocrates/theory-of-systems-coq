@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05 (по умолчанию 05)] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05|06 (по умолчанию 06)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -103,6 +103,15 @@ const PORTIONS = {
     ...['index.md', '01 Orthonormal Systems and Fourier Coefficients.md', '02 Walsh Hadamard Transform without Transcendentals.md',
       '03 Trigonometry and Complex Dft Where the Boundary Lies.md', '04 Convergence of Fourier Series in L2.md',
       '05 Compression Fast Transform Convolution.md'].map((p) => ({ en: V + '07 Harmonic Analysis/' + p, mode: 'full' })),
+  ],
+  // Порция 6 — Части VIII и IX целиком
+  '06': [
+    ...['index.md', '01 Cauchy Problem and Solution as Process.md', '02 Euler Method Solution on a Grid.md',
+      '03 Picard Lindelof Contraction on Function Space.md', '04 Stability Uniqueness Gronwall Inequality.md',
+      '05 Exponential Linear Equations Applications.md'].map((p) => ({ en: V + '08 Ordinary Differential Equations/' + p, mode: 'full' })),
+    ...['index.md', '01 Solution as Process on a Space Time Grid.md', '02 Heat Equation Diffusion as Smoothing.md',
+      '03 Wave Equation Propagation.md', '04 Transport and Nonlinearity.md',
+      '05 Navier Stokes and Synthesis.md'].map((p) => ({ en: V + '09 Partial Differential Equations/' + p, mode: 'full' })),
   ],
 };
 
@@ -345,7 +354,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '05';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '06';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));
