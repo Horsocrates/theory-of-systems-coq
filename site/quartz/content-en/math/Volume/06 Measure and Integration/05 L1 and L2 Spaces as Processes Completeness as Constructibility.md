@@ -2,8 +2,8 @@
 title: "Chapter 5. L¹ and L²: Spaces as Processes, Completeness as Constructibility"
 lang: en
 translationOf: "math/Том Математика/06 Меры и интегрирование/05 L^1 и L^2 пространства как процессы, полнота как конструируемость.md"
-sourceBlob: e664bdd7a763c53e6f126c0d298ee38f2005f10e
-translated: 2026-10-20
+sourceBlob: 8d00e347a614c993acb15a6c362440042afdc3f2
+translated: 2026-12-16
 status: draft
 ---
 
@@ -22,7 +22,7 @@ ToS rereads completeness the same way as everywhere in Part VI: *completeness is
 ### The E/R/R Framework of the Chapter
 
 Before building, let us set out the framework of the system in the generating order
-Rules $\to$ Roles $\to$ Elements; the full analysis with a table and a check of correctness is in § “E/R/R Analysis: The L^2 Space as a System.” The chapter introduces a system: the space $L^2$.
+Rules $\to$ Roles $\to$ Elements; the full analysis with a table and a check of correctness is in § “E/R/R Analysis: The $L^2$ Space as a System.” The chapter introduces a system: the space $L^2$.
 
 **Rules ($\leftrightarrow$ L5).** The geometry of the inner product (Cauchy–Schwarz, best approximation, Bessel, Parseval) and completeness as the constructibility of the limit-process. These rules organize everything else.
 
@@ -35,7 +35,7 @@ The subsequent sections fill in the framework: § “The Inner Product and the C
 
 ## $L^1$: The Result of Chapter 6.3 and Its Place in the Hierarchy
 
-The present chapter does not build the space $L^1$ anew: it was built in Chapter 6.3. Let us recall the result: *an integrable function is a limit of step functions in the integral norm* $\|f\|_1=\int|f|$, that is, a Cauchy sequence of step functions. The space $L^1$ itself is the type of such Cauchy processes, up to the relation “to coincide in the mean” ($\|f-g\|_1\to0$, the process reading of “almost everywhere”). The completeness of $L^1$ is then not a separate theorem but a *property of the construction*: $L^1$ *is* the space of Cauchy processes of step functions, and its limit elements are constructible by definition.[^2]
+The present chapter does not build the space $L^1$ anew: it was built in Chapter 6.3. Let us recall the result: *an integrable function is a limit of step functions in the integral norm* $\|f\|_1=\int|f|$, that is, a Cauchy sequence of step functions. The space $L^1$ itself is the type of such Cauchy processes, up to the relation “to coincide in the mean” ($\|f-g\|_1\to0$, the process reading of “almost everywhere”). The completeness of $L^1$ is then a *property of the construction*: $L^1$ *is* the space of Cauchy processes of step functions. The limit of a sequence of integrable functions with a given rate of approach is built directly, along the diagonal, and this is proved: `l1_on_riesz_fischer_complete`, 0 axioms.[^2]
 
 Where, then, is the place of $L^2$ relative to $L^1$? On a finite sample of $N$ points both measure the same function, and the proved Cauchy–Schwarz inequality (§ “The Inner Product and the Cauchy–Schwarz Inequality”) links them at once: taking the constant one as the second argument, we get
 
@@ -100,7 +100,7 @@ $d(f,h)\le d(f,g)+d(g,h)$ but its square-root-free squared substitute, sufficien
 
 ## Best Approximation: Projection, Pythagoras, Bessel
 
-An *orthonormal* (ON) system is a family $\{e_k\}$ with $\langle e_i,e_j\rangle=1$ for $i=j$ and $0$ otherwise. The *projection* of a function $f$ onto the first $K$ directions is the sum $P_K f=\sum_{k<K}c_k e_k$ with coefficients $c_k=\langle e_k,f\rangle$; the *remainder* is $r_K=f-P_K f$. The core of the theory is the *identity for the norm of the remainder*:
+An *orthonormal* (ON) system is a finite family $\{e_k\}_{k<K_0}$ with $\langle e_i,e_j\rangle=1$ for $i=j$ and $0$ otherwise. The *projection* of a function $f$ onto the first $K\le K_0$ directions is the sum $P_K f=\sum_{k<K}c_k e_k$ with coefficients $c_k=\langle e_k,f\rangle$; the *remainder* is $r_K=f-P_K f$. The core of the theory is the *identity for the norm of the remainder*:
 
 $$
 \|r_K\|^2 \;=\; \|f\|^2-\sum_{k<K}c_k^2 .
@@ -120,7 +120,7 @@ e,f\rangle$ is exactly the share that lies along the direction.[^8]
 From the nonnegativity $\|r_K\|^2\ge0$ follows at once the *general Bessel inequality*:
 
 $$
-\sum_{k<K}c_k^2 \;\le\; \|f\|^2 \quad(\text{for any ON system and any }K).
+\sum_{k<K}c_k^2 \;\le\; \|f\|^2 \quad(\text{for any ON system and any }K\le K_0).
 $$
 
 The energy collected over $K$ directions does not exceed the full energy $\|f\|^2$: projection does not create energy; it only redistributes it.[^9]
@@ -143,7 +143,7 @@ The last equivalence holds because over ℚ a finite sum of squares equals zero 
 Completeness is the heart of the Riesz–Fischer theorem: every $L^2$-Cauchy sequence $\{f_n\}$ has a limit in $L^2$. Classically the limit is a ready function obtained by choosing a subsequence and taking a limit almost everywhere. ToS *builds* it, and moreover without any choice.
 
 The engine of the construction is the inequality *“one coordinate is no greater than the norm”*: for each
-$i<N$ we have $(a_i)^2\le\|a\|^2$ (one term is no greater than a sum of nonnegative terms). Hence, if $\{f_n\}$ is Cauchy in the $L^2$ norm, then *each coordinate* $\bigl(f_n(i)\bigr)_n$ is a Cauchy sequence in ℚ. And a Cauchy sequence in ℚ is exactly the definition of a real number as a process (`RealProcess`, $ℕ\toℚ$). Therefore the limit *is built coordinatewise*: coordinate $i$ is a process real
+$i<N$ we have $(a_i)^2\le\|a\|^2$ (one term is no greater than a sum of nonnegative terms). Hence, if $\{f_n\}$ is Cauchy in the $L^2$ norm, then *each coordinate* $\bigl(f_n(i)\bigr)_n$ is a Cauchy sequence in ℚ. And a Cauchy sequence in ℚ is exactly a real number as a process: `RealProcess` ($ℕ\toℚ$) with the Cauchy condition `is_Cauchy`. Therefore the limit *is built coordinatewise*: coordinate $i$ is a process real
 
 $$
 f_\infty(i)\;:=\;\bigl(n\mapsto f_n(i)\bigr).
@@ -187,20 +187,20 @@ Having obtained a space with an inner product, a squared distance, best approxim
 
 ---
 
-[^1]: The supporting files in the directory `src/process/` of the ToS Rocq repository: `ProcessL2CauchySchwarz.v`, `ProcessL2Triangle.v`, `ProcessL2Bessel.v`, `ProcessL2BesselGeneral.v`, `ProcessL2Parseval.v`, `ProcessL2RieszFischer.v`; the links between them are in `ProcessL2HilbertSynthesis.v`. According to the headers of these files and the synthesis file of the cluster, 0 axioms; for a full audit, the key theorems carry `Print Assumptions`. The theorem names are in the notes below.
-[^2]: The file `L1Space.v` (directory `analysis/`, 25 Qed by its header): `L1Process` (representatives), `step_fun_norm`, `l1_integral_approx`, `l1_equiv` ($\|f-g\|_1\to0$), `step_to_l1`. Discussed in Chapter 6.3.
-[^3]: A direct consequence of `q_sum_cauchy_schwarz` in `ProcessL2CauchySchwarz.v` (0 axioms) with $g\equiv1$. Written in squared form: the factor $\sqrt N$ would arise only after extracting the root, that is, after passing to the process-ℝ.
-[^4]: `q_sum_cauchy_schwarz` and `l2_cauchy_schwarz` in `ProcessL2CauchySchwarz.v` (0 axioms); the supporting facts are the nonnegativity of a square, `q_sq_nonneg`, and Lagrange’s identity, `sos_identity`.
-[^5]: The symmetry `l2_inner_sym` and the expansion of the squared norm `l2_inner_expand` in `ProcessL2CauchySchwarz.v` (0 axioms); polarization is their direct consequence.
+[^1]: The supporting files in the directory `src/process/` of the ToS Rocq repository: `ProcessL2CauchySchwarz.v`, `ProcessL2Triangle.v`, `ProcessL2Bessel.v`, `ProcessL2BesselGeneral.v`, `ProcessL2Parseval.v`, `ProcessL2RieszFischer.v`, `ProcessL2Orthonormal.v` (adjoining them are the list proof of Cauchy–Schwarz in `analysis/CauchySchwarz.v`, 17 Qed, 0 axioms, and the tower of finite-dimensional embeddings $ℚ^n \hookrightarrow ℚ^{n+1}$ with orthoprojectors in `ProcessFiniteDim.v`, 30 Qed, 0 axioms; the early synthesis file `ProcessL2HilbertSynthesis.v` linked the old modules before `ProcessL2Orthonormal.v` was introduced and kept in its second bridge the unsatisfiable premise of orthonormality at all indices—see note 9). All seven supporting files have 0 axioms (`Print Assumptions`: `Closed`). The theorem names are in the notes below.
+[^2]: The file `ProcessL1Integrable.v` (directory `src/process/`, 83 proved statements, 0 axioms): `L1On` (representatives), `l1_close` (closeness in the integral norm), `on_integral`, `l1_on_equiv` ($\|f-g\|_1\to0$; that this is an equivalence relation is `l1_on_equiv_equivalence`), `step_to_l1_on`. The linear structure and the regular diagonal Riesz–Fischer completeness of `L1On` (`l1_on_add`, `l1_on_scale`, `l1_on_riesz_fischer_complete`), as well as the constructive martingale Radon–Nikodym theorem (`DyadicMeasureTower`, `rn_martingale_property`, `rn_l2_diff_eq_energy_gap`, `radon_nikodym_l2_tower`, `linear_density_rn_is_2x`, `dirac0_singular_not_radon_nikodym`), are proved at 0 axioms in `ProcessLebesgueHaarRadonNikodym.v` (139 Qed + 6 Defined). The former file `L1Space.v` (directory `src/analysis/`, 16 proved statements): the type `L1Process`, for stages on a common partition. Discussed in Chapter 6.3.
+[^3]: A direct consequence of `q_sum_cauchy_schwarz` in `ProcessL2CauchySchwarz.v` (0 axioms) with $g\equiv1$ is `l1_sq_le_N_l2_sq` (`ProcessL2Orthonormal.v`), and for seamless dyadic step functions on $[0,1]$ with cell weight $2^{-n}$, the dimensionless form `dyadic_l1_sq_le_l2_sq` ($\|w\|_1^2\le\|w\|_2^2$ in `ProcessLebesgueHaarRadonNikodym.v`, 0 axioms). Written in squared form: the root would arise only in the passage to the process-ℝ.
+[^4]: `q_sum_cauchy_schwarz` and `l2_cauchy_schwarz` in `ProcessL2CauchySchwarz.v` (0 axioms); the supporting facts are the nonnegativity of a square, `q_sq_nonneg`, and the expansion of a sum of squares, `sos_identity`. Lagrange’s identity is `lagrange_identity`; in the form of the formula above, `cs_gap_is_sum_of_squares`; the inequality from it, `cauchy_schwarz_via_lagrange` (`ProcessL2Orthonormal.v`, 0 axioms).
+[^5]: The symmetry `l2_inner_sym` and the expansion of the squared norm `l2_inner_expand` in `ProcessL2CauchySchwarz.v` (0 axioms); polarization is their direct consequence (`l2_polarization`, `ProcessL2Orthonormal.v`).
 [^6]: `l2_dist_sq_triangle` in `ProcessL2Triangle.v` (0 axioms); the squared distance `l2_dist_sq`, its symmetry and nonnegativity; the gap is handled through `q_sq_nonneg` applied to a composite square.
-[^7]: Linearity over an expansion is `inner_proj_swap` in `ProcessL2BesselGeneral.v` (through the interchange of sums `q_sum_swap`); the orthogonality of the projection is `proj_ortho`; the remainder identity for one direction is `seq_inner_residual_identity` in `ProcessL2Bessel.v`. All: 0 axioms.
-[^8]: `pythagoras_one` and `bessel_one` in `ProcessL2Bessel.v` (0 axioms).
-[^9]: `bessel_general` in `ProcessL2BesselGeneral.v` (0 axioms): from the remainder identity `resid_norm` and the nonnegativity of a sum of squares.
-[^10]: `parseval_iff_complete` in `ProcessL2Parseval.v` (0 axioms): `energy_split` $\sum c_k^2+\|r_K\|^2=\|f\|^2$, `parseval_iff_resid_zero`, and the lemma `q_sum_sq_zero` (a sum of squares is zero $\Rightarrow$ each term is zero, through the integral-domain property of multiplication in ℚ). A concrete witness that the equality is attainable is `parseval_std_concrete` (the standard basis).
-[^11]: `coord_sq_le_normsq`, `l2cauchy_coord_cauchy`, `l2_limit`, and `l2_riesz_fischer` in `ProcessL2RieszFischer.v` (0 axioms). A concrete witness is `const_l2cauchy`.
+[^7]: Linearity over an expansion is `inner_proj_swap` in `ProcessL2BesselGeneral.v` (through the interchange of sums `q_sum_swap`); the orthogonality of the projection is `proj_ortho_b` (`ProcessL2Orthonormal.v`); the remainder identity for one direction is `seq_inner_residual_identity` in `ProcessL2Bessel.v`. All: 0 axioms.
+[^8]: `pythagoras_one` and `bessel_one` in `ProcessL2Bessel.v` (0 axioms); the orthogonality of the remainder is `resid_ortho_one`, the least norm of the remainder among the multiples of $e$ is `best_approx_one` (`ProcessL2Orthonormal.v`, 0 axioms).
+[^9]: `bessel_b` in `ProcessL2Orthonormal.v` (0 axioms): from the remainder identity `resid_norm_b` and the nonnegativity of a sum of squares; the premise is the orthonormality of the first $K_0$ vectors, $K\le K_0$. Best approximation is `best_approx_b`: the projection gives the least remainder among all combinations of the first $K$ vectors. The premise is satisfiable: the standard basis (`std_basis_on`) and the rotated rational basis $(3/5,4/5)$, $(-4/5,3/5)$ (`rot_orthonormal`). The former `bessel_general` and `resid_norm` (`ProcessL2BesselGeneral.v`) require orthonormality for all indices $i,j$; on $N$ coordinates such a premise is unsatisfiable (`on_all_indices_unsat`).
+[^10]: `parseval_iff_complete_b` in `ProcessL2Orthonormal.v` (0 axioms): `energy_split_b` $\sum c_k^2+\|r_K\|^2=\|f\|^2$, `parseval_iff_resid_zero_b`, and the lemma `q_sum_sq_zero` from `ProcessL2Parseval.v` (a sum of squares is zero $\Rightarrow$ each term is zero, through the integral-domain property of multiplication in ℚ). The equality is attained on the standard basis for every $N$ and every $f$—`parseval_std_all`—and on the rotated basis—`parseval_rot`; a particular witness is `parseval_std_concrete`.
+[^11]: `coord_sq_le_normsq`, `l2cauchy_coord_cauchy`, `l2_limit`, and `l2_riesz_fischer` in `ProcessL2RieszFischer.v` (0 axioms). A concrete witness is `const_l2cauchy`. That each coordinate of the limit is a Cauchy process (`is_Cauchy`) is `l2_limit_coord_is_Cauchy`; the three-part form (the coordinates of the limit are Cauchy processes; the distance from $f_n$ to the limit is a Cauchy process; it tends to zero) is `riesz_fischer_process_form` (`ProcessL2Orthonormal.v`, 0 axioms).
 
 ---
 
 Part: [[06 Measure and Integration|Part VI. Measure and Integration]] · Volume: [[math/index|“Mathematics”]]
 
-Navigation: ← [[04 Convergence Theorems Monotone and Dominated|Chapter 4. Convergence Theorems: Monotone and Dominated]] · [[06 Operators on L2 Self Adjointness Spectrum and Bridge to Quantum Dynamics|Chapter 6. Operators on L²: Self-Adjointness, Spectrum, and the Bridge to Quantum Dynamics]] →
+Navigation: ← [[math/Volume/06 Measure and Integration/04 Convergence Theorems Monotone and Dominated|Chapter 4. Convergence Theorems: Monotone and Dominated]] · [[math/Volume/06 Measure and Integration/06 Operators on L2 Self Adjointness Spectrum and Bridge to Quantum Dynamics|Chapter 6. Operators on L²: Self-Adjointness, Spectrum, and the Bridge to Quantum Dynamics]] →
