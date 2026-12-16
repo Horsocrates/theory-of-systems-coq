@@ -146388,7 +146388,7 @@
   "batch": "audit-part-04",
   "chapter": "04 Процессные действительные числа/05 Процессный континуум.md",
   "line": 857,
-  "claim": "Нет и *завершённой бесконечности* как готового объекта: ZFC- подобной аксиомы бесконечности доказательство не использует.",
+  "claim": "Нет и *завершённой бесконечности* как готового объекта: ZFC-подобной аксиомы бесконечности доказательство не использует.",
   "theorem": "process_continuum_hypothesis",
   "file": "src/ProcessContinuumHypothesis.v",
   "file_line": 624,
@@ -146616,12 +146616,11 @@
   "assumptions": "Closed under the global context",
   "page_price": "",
   "verdict": "ok",
-  "checked": "2026-12-16",
+  "checked": "2026-11-12",
   "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема.",
   "lines": [
    925
   ],
-  "auto": true,
   "file_sha": "4745e93300361eb53b69c5e8a89dfb226191e167"
  },
  {
@@ -200932,7 +200931,32 @@
   "batch": "audit-part-20",
   "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
   "line": 172,
-  "claim": "| о замкнутой *совокупности* процессов: перечислима она или содержит совершенную часть | не меньше LPO; достаточно $L3$[^10] |",
+  "claim": "| о замкнутой *совокупности* процессов: перечислима она или содержит совершенную часть | не меньше LPO; достаточно $L3$ и извлечения свидетеля (`L4_witness`)[^10] |",
+  "theorem": "L4_witness",
+  "file": "src/ToS_Axioms.v",
+  "file_line": 109,
+  "file_num": 1793,
+  "kind": "Axiom",
+  "statement": "Axiom L4_witness : forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x : A | P x}.",
+  "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
+  "page_price": "",
+  "verdict": "ok",
+  "checked": "2026-12-16",
+  "note": "упоминание имени (Axiom); проверено существование",
+  "lines": [
+   172,
+   247,
+   251,
+   260
+  ],
+  "auto": true,
+  "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
+ },
+ {
+  "batch": "audit-part-20",
+  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
+  "line": 172,
+  "claim": "| о замкнутой *совокупности* процессов: перечислима она или содержит совершенную часть | не меньше LPO; достаточно $L3$ и извлечения свидетеля (`L4_witness`)[^10] |",
   "theorem": null,
   "file": null,
   "file_line": null,
@@ -202566,30 +202590,6 @@
    257
   ],
   "auto": true
- },
- {
-  "batch": "audit-part-20",
-  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
-  "line": 247,
-  "claim": "[^6]: `spectral_dichotomy` (в `SpectralDichotomy`): при данном коде состояний процессами из нулей и единиц совокупность состояний при $\\lambda$, если она замкнута, перечислима или содержит совершенную часть; стоит на $L3$ и `L4_witness`. При собственном значен",
-  "theorem": "L4_witness",
-  "file": "src/ToS_Axioms.v",
-  "file_line": 109,
-  "file_num": 1793,
-  "kind": "Axiom",
-  "statement": "Axiom L4_witness : forall (A : Type) (P : A -> Prop), (exists x, P x) -> {x : A | P x}.",
-  "assumptions": "Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}",
-  "page_price": "",
-  "verdict": "ok",
-  "checked": "2026-12-16",
-  "note": "упоминание имени (Axiom); проверено существование",
-  "lines": [
-   247,
-   251,
-   260
-  ],
-  "auto": true,
-  "file_sha": "0dfdc949fc79824e53af1df36f04e866afa1a7be"
  },
  {
   "batch": "audit-part-20",

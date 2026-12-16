@@ -2,7 +2,7 @@
 title: "Chapter 3. The Reduction Atlas"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/03 Редукционный атлас.md"
-sourceBlob: a4d5c816b72e74943a61df5252aa807da1e5cb8f
+sourceBlob: 3cafaeaf8f662fdfdc1b59464b4c5c1ceac5139b
 translated: 2026-12-16
 status: draft
 ---
