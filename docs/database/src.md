@@ -585,11 +585,11 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 **EVT by argmax-by-INDEX: deterministic max selection dodging Qeq (vein B)**
 
-- **Topic.** A grid over [a,b], find_max_idx (argmax by nat index, not Q value), proven to maximize and within bound, the sup process Cauchy, x_between_grid_points (classic only here), and EVT_strong_process -- the grid maximizer as a process.
-- **Role.** Vein B FLAGSHIP (argmax-by-index, 0-axiom core). Defines grid_point/argmax_idx. The Qeq-vs-Leibniz avoidance. classic only in x_between_grid_points.
+- **Topic.** A grid over [a,b], find_max_idx (argmax by nat index, not Q value), proven to maximize and within bound, the sup process Cauchy, x_between_grid_points (the grid cell is found by computation), and EVT_strong_process -- the grid maximizer as a process.
+- **Role.** Vein B FLAGSHIP (argmax-by-index, 0-axiom core). Defines grid_point/argmax_idx. The Qeq-vs-Leibniz avoidance. The whole chain is axiom-free since November 2026.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; CauchyReal
-- **E/R/R.** _Elements:_ сетка grid_point над [a,b]; индексы (nat) максимума. _Roles:_ argmax-по-ИНДЕКСУ как роль селекции (позиция, не значение); sup как процесс. _Rules:_ find_max_idx ищет ПОЗИЦИЮ max (nat) ⟹ выбор по Leibniz-reflexivity, минуя Qeq. _P4:_ ★ выбор максимума ДЕТЕРМИНИРОВАН по индексу (nat), не по значению (Q): «ищи позицию, не значение» обходит Qeq-vs-Leibniz препятствие — селекция правилом без AC (вена B); classic нужен лишь в x_between_grid_points.
+- **E/R/R.** _Elements:_ сетка grid_point над [a,b]; индексы (nat) максимума. _Roles:_ argmax-по-ИНДЕКСУ как роль селекции (позиция, не значение); sup как процесс. _Rules:_ find_max_idx ищет ПОЗИЦИЮ max (nat) ⟹ выбор по Leibniz-reflexivity, минуя Qeq. _P4:_ ★ выбор максимума ДЕТЕРМИНИРОВАН по индексу (nat), не по значению (Q): «ищи позицию, не значение» обходит Qeq-vs-Leibniz препятствие — селекция правилом без AC (вена B); клетку сетки находит вычисление, вся цепочка без аксиом.
 - **Classical counterpart.** The extreme value theorem (a continuous function on a compact attains its max) is classical and over Q must be approximated; NEW is the argmax-BY-INDEX device: seek the POSITION of the grid-max (a nat) not its value (a Q), so the max is selected by Leibniz-equality reflexivity, dodging the Qeq-vs-Leibniz obstruction -- a deterministic no-AC selection (vein B).
 - **Tags.** EVT, argmax-by-index, vein-B, deterministic, qeq-avoidance, flagship
 
@@ -600,15 +600,15 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 | `grid_point/grid_list/uniformly_continuous_on/find_max_idx_acc/argmax_idx/max_on_grid/sup_process` | Definition | ★ сетка и argmax по индексу |
 | `find_max_idx_acc_invariant/bound/argmax_idx_bound/maximizes/max_on_grid_attained/grid_value_le_max` | Lemma | ★ argmax-индекс достигает максимума сетки |
 | `grid_point_in_interval/n_is_b/pow2_unbounded/Archimedean_nat/sup_process_is_Cauchy/argmax_process/max_is_f_of_argmax` | Lemma | сетка в интервале; sup-процесс Cauchy |
-| `x_between_grid_points/near_grid_point/EVT_strong_process` | Lemma/Theorem | ★ EVT как процесс (classic лишь в x_between_grid_points) |
+| `x_between_grid_points/near_grid_point/EVT_strong_process` | Lemma/Theorem | ★ EVT как процесс (без аксиом) |
 
 **Key lemmas (deep):**
 
 - **`argmax_idx_maximizes`** - Максимум на сетке выбран по ИНДЕКСУ (nat-позиция), а не по значению (Q): find_max_idx возвращает первую позицию с максимальным значением, и доказательство закрывается Leibniz-reflexivity по nat — обходя нерефлексивность Qeq (== vs =). Это ядро вены B: детерминированная селекция без AC, «ищи позицию, не значение». Дизайн-решение проекта (decision-log 2026-01-18). _(argmax-by-index, qeq-avoidance, vein-B, deterministic)_
-- **`EVT_strong_process`** - EVT как процесс: grid-максимизатор уточняется по сетке, sup_process Cauchy. classic нужен ТОЛЬКО в x_between_grid_points (заполнение между узлами); сам argmax 0-аксиомный. Честная локализация цены — максимум-по-индексу свободен, интерполяция платит classic. _(EVT, process, honest-cost)_
+- **`EVT_strong_process`** - EVT как процесс: grid-максимизатор уточняется по сетке, sup_process Cauchy. Клетку сетки, в которой лежит точка, находит вычисление (x_between_grid_points), поэтому и выбор максимума, и переход между узлами сделаны без аксиом. _(EVT, process, honest-cost)_
 
-**Uniqueness - score 4 (synthesis+observation).** EVT через argmax-по-ИНДЕКСУ: выбор максимума по nat-позиции (не Q-значению) закрывается Leibniz-reflexivity, обходя Qeq-vs-Leibniz — детерминированная no-AC селекция (вена B); classic лишь в интерполяции между узлами.
-> _Caveat:_ Сеточная аппроксимация EVT стандартна; уникальность — в argmax-by-index приёме (позиция, не значение) как чистом образце детерминированной селекции вены B + честной локализации classic, не в теореме.
+**Uniqueness - score 4 (synthesis+observation).** EVT через argmax-по-ИНДЕКСУ: выбор максимума по nat-позиции (не Q-значению) закрывается Leibniz-reflexivity, обходя Qeq-vs-Leibniz — детерминированная no-AC селекция (вена B); вся цепочка без аксиом.
+> _Caveat:_ Сеточная аппроксимация EVT стандартна; уникальность — в argmax-by-index приёме (позиция, не значение) как чистом образце детерминированной селекции вены B, не в теореме.
 
 ---
 
@@ -1824,7 +1824,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 **Uncountability of [0,1] cap Q via adaptive ternary trisection (axiom-free, no AoI)**
 
 - **Topic.** The flagship uncountability file (167 Qed): bisection and trisection interval processes over Q, the Archimedean/pow2/pow3 machinery, a smart trisection that adaptively avoids each enumerated real E_n keeping a 2*delta < w/3 gap, the diagonal interval process Cauchy and in [0,1], and unit_interval_uncountable_trisect_v2.
-- **Role.** Uncountability FLAGSHIP (vein E). Exports unit_interval_uncountable_trisect_v2 (used by PCH). Only the classic axiom. Invariant-heavy (~3600 lines).
+- **Role.** Uncountability FLAGSHIP (vein E). Exports unit_interval_uncountable_trisect_v2 (used by PCH). Axiom-free. Invariant-heavy (~3600 lines).
 - **Counts.** Qed 166 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith; ToS_Axioms (classic)
 - **E/R/R.** _Elements:_ вложенные интервалы над Q; трисекции; перечисление E реалов-процессов. _Roles:_ несчётность как ПРАВИЛО (диагональ-интервал избегает каждого E_n); трисекция как роль уклонения. _Rules:_ smart_trisect выбирает треть, держа зазор 2*delta < w/3 от E_n; диагональ-интервал — Cauchy в [0,1]. _P4:_ несчётность БЕЗ завершённой ℝ и БЕЗ Аксиомы Бесконечности: диагональ — конечно-стадийный процесс уклонения над Q; «избегает каждого перечисленного» — правило, не объект.
@@ -1844,10 +1844,10 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 **Key lemmas (deep):**
 
-- **`unit_interval_uncountable_trisect_v2`** - [0,1]∩Q несчётно через АДАПТИВНУЮ ТЕРНАРНУЮ трисекцию: на каждом шаге диагональ-интервал выбирает треть, держащую зазор 2*delta < w/3 от перечисленного E_n, оставаясь Cauchy в [0,1]. Аксиомо-свободно (только classic), БЕЗ завершённой ℝ и БЕЗ Аксиомы Бесконечности. Ключевое решение: трисекция (не digit-диагональ) обходит нестабильность Qfloor над Q — вена E без онтологического долга. _(uncountability, trisection, no-AoI, vein-E)_
+- **`unit_interval_uncountable_trisect_v2`** - [0,1]∩Q несчётно через АДАПТИВНУЮ ТЕРНАРНУЮ трисекцию: на каждом шаге диагональ-интервал выбирает треть, держащую зазор 2*delta < w/3 от перечисленного E_n, оставаясь Cauchy в [0,1]. Без аксиом, БЕЗ завершённой ℝ и БЕЗ Аксиомы Бесконечности. Ключевое решение: трисекция (не digit-диагональ) обходит нестабильность Qfloor над Q — вена E без онтологического долга. _(uncountability, trisection, no-AoI, vein-E)_
 - **`E_n_excluded_from_next_interval_adaptive`** - Каждый перечисленный E_n ИСКЛЮЧАЕТСЯ из следующего интервала с явным зазором (6*delta) — несущий инвариант, делающий уклонение строгим. Локализует, ПОЧЕМУ диагональ отличается от всякого E_n: не предельное свойство, а конечно-проверяемый зазор на каждом шаге. _(exclusion, gap-invariant, adaptive)_
 
-**Uniqueness - score 4 (synthesis+observation).** Несчётность [0,1]∩Q через адаптивную ТЕРНАРНУЮ трисекцию, аксиомо-свободно (только classic), БЕЗ завершённой ℝ и Аксиомы Бесконечности; трисекция обходит нестабильность Qfloor цифровой диагонали — несчётность как процесс-правило (вена E).
+**Uniqueness - score 4 (synthesis+observation).** Несчётность [0,1]∩Q через адаптивную ТЕРНАРНУЮ трисекцию, без аксиом, БЕЗ завершённой ℝ и Аксиомы Бесконечности; трисекция обходит нестабильность Qfloor цифровой диагонали — несчётность как процесс-правило (вена E).
 > _Caveat:_ Несчётность Кантора классична; уникальность — в трисекционном Q-исполнении без AoI/без ℝ + честном обходе digit-нестабильности, не в самой теореме. Огромный (167 Qed) инвариант-тяжёлый файл.
 
 ---

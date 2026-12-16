@@ -935,7 +935,7 @@
       "caveat": "CHSH/Цирельсон — классика (Clauser et al. 1969, Цирельсон 1980). Ново лишь обрамление (P1, ℚ-role-limit). Честные пробелы: 20/7 — приближение, не точный оптимум; конкретное нарушение bell_state = 50/49≈1.02 (мягкое, неоптимальные углы), реальный максимум 2√2 недостижим над ℚ. Дублирует мотивы BellTsirelson.v кластера cs."
     },
     "tags": ["chsh", "bell", "tsirelson", "entanglement", "P1", "role-limit", "rational", "no-spooky-action"],
-    "notes": "ДРЕЙФ: шапка заявляет '21 Qed', фактически 15 Qed (комментарии-оценки Part I/II/III '~8/~6/~7' завышены). 0 собственных Axiom/Parameter (шапка пишет 'AXIOMS: classic' как зависимость импорта ProcessCore/Gaussian, не объявление здесь). 22 именованных декларации."
+    "notes": "ДРЕЙФ: шапка заявляет '21 Qed', фактически 15 Qed (комментарии-оценки Part I/II/III '~8/~6/~7' завышены). 0 собственных Axiom/Parameter (шапка пишет 'AXIOMS: classic' как зависимость импорта ProcessCore/Gaussian, не объявление здесь). 22 именованных декларации. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 709,
@@ -3660,7 +3660,7 @@
       "caveat": "Не-сепарабельность ранга 2, Bell-состояние и детерминант-свидетель (concurrence) классичны (Schmidt; EPR). Ново лишь обрамление: (а) над Q[i] с 5/7 как рациональным суррогатом 1/sqrt2 (точная нормировка = role-limit), (б) перенос на 'композитные Rules'. Заголовок гласит 25 Qed, фактически 19; заголовок 'AXIOMS: classic' — classic НЕ объявлен в файле (тянется транзитивно через импорты; локально доказательства конструктивны над Q[i] через Qeq_dec/Qmult_integral/nsatz)."
     },
     "tags": ["entanglement", "bell-state", "quantum-mechanics", "Q[i]", "non-factorization", "P1", "schmidt-rank", "new-framing"],
-    "notes": "STATUS header says '25 Qed', actual Qed. count = 19 (drift). 0 Admitted. Own axioms = 0: header line 'AXIOMS: classic' refers to a transitively-imported axiom (ProcessCore/ProcessGaussianQ), NOT an in-file Axiom declaration; over Q[i] the proofs use constructive decidability (Qeq_dec, Qmult_integral, Lagrange identity + nsatz). 5/7 is a deliberate rational approximation of 1/sqrt2 (exact value = role-limit)."
+    "notes": "STATUS header says '25 Qed', actual Qed. count = 19 (drift). 0 Admitted. Own axioms = 0: header line 'AXIOMS: classic' refers to a transitively-imported axiom (ProcessCore/ProcessGaussianQ), NOT an in-file Axiom declaration; over Q[i] the proofs use constructive decidability (Qeq_dec, Qmult_integral, Lagrange identity + nsatz). 5/7 is a deliberate rational approximation of 1/sqrt2 (exact value = role-limit). [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 765,
@@ -5199,7 +5199,7 @@
     ],
     "key_lemmas": [
       {"name": "four_principles_complete", "analysis": "Капстоун-конъюнкция: P1∧P2∧P3∧P4 доказана четырьмя `exact <imported>`. Ценность чисто организационная — единый объект-утверждение «все четыре закона держатся», на который ссылаются книжные главы; содержательная работа целиком в импортируемых файлах (ProcessAdjunction, LevelAdjunction, ProcessCore). Сама по себе не несёт нового математического содержания.", "tags": ["capstone", "synthesis", "four-principles", "plumbing"]},
-      {"name": "tos_grand_synthesis", "analysis": "Расширенная версия короны: добавляет разрешимость эмерджентности (emergence_decidable, опирается на classic), петлю монады forget∘embed=Id (forget_embed_roundtrip) и индуктивность уровней. Восемь конъюнктов, все делегированы. Демонстрирует, что P4-процессы (const_process 0) сосуществуют с категориальной P2-структурой в одном утверждении — наблюдение, не теорема.", "tags": ["grand-synthesis", "monad-id", "decidable", "aggregation"]},
+      {"name": "tos_grand_synthesis", "analysis": "Расширенная версия короны: добавляет разрешимость эмерджентности (emergence_decidable, без аксиом), петлю монады forget∘embed=Id (forget_embed_roundtrip) и индуктивность уровней. Восемь конъюнктов, все делегированы. Демонстрирует, что P4-процессы (const_process 0) сосуществуют с категориальной P2-структурой в одном утверждении — наблюдение, не теорема.", "tags": ["grand-synthesis", "monad-id", "decidable", "aggregation"]},
       {"name": "P4_holds_formalized", "analysis": "Единственное место, где P4 получает конкретного свидетеля: Коши-процесс = const_process 0 (тривиальный, |0−0|<eps), плюс замкнутость по произведению/сумме через product_cauchy/sum_cauchy. Это и есть «P4 как декларация»: финитная актуальность свидетельствуется простейшим процессом, а не выводится из остального; 12-инстансный перечень — иллюстративная широта, не доказательство.", "tags": ["P4", "cauchy-witness", "const-process"]}
     ],
     "uniqueness": {
@@ -6880,12 +6880,12 @@
       {"name": "eventually_const_cauchy", "analysis": "Мост к процессной онтологии чисел: любой в конце концов постоянный процесс является Cauchy (is_Cauchy из ProcessCore), откуда Z_element_cauchy / Q_element_cauchy. Это связывает 'элемент группы как усечённый процесс' с определением реального числа в ToS (RealProcess + Cauchy). Доказательство — выбрать N стабилизации, разность =0. Маленькая, но именно она встраивает группы в калькулюс-цепочку репозитория.", "tags": ["cauchy", "bridge", "eventually-constant", "real-process"]},
       {"name": "free_group_monotone", "analysis": "Свободная группа на k генераторах как процесс уровней: число доступных слов растёт монотонно с грубой границей (2k+1)^(n+1). Это иллюстрация 'неабелева бесконечная группа = процесс конструируемых слов', но здесь только МОНОТОННОСТЬ грубой ВЕРХНЕЙ границы числа слов — без редукции слов, без точного подсчёта, без самой групповой структуры на словах. Честный задел, не теорема о свободных группах.", "tags": ["free-group", "word-count", "monotone", "upper-bound-only"]}
     ],
-    "classical_counterpart": "Standard fact that Z = colim [−n,n], Q = union of bounded-height rationals, and the free group F_k = union of length-≤n reduced words — i.e. these groups are directed/inductive limits (colimits) of finite approximants; embedding Z,Q into the reals as constant Cauchy sequences is also classical. NEW is only the P4 reading (the group IS the indexed process, a potential not actual infinity), the explicit 'closure costs a level' accounting (sum → level 2n / quadratic), and the eventually-constant ⟹ Cauchy hook into ToS's RealProcess. No new group theory; the free-group part proves only monotonicity of a crude word-count upper bound (no reduction, no exact count, no group law on words). Uses the imported `classic` axiom for decidability.",
+    "classical_counterpart": "Standard fact that Z = colim [−n,n], Q = union of bounded-height rationals, and the free group F_k = union of length-≤n reduced words — i.e. these groups are directed/inductive limits (colimits) of finite approximants; embedding Z,Q into the reals as constant Cauchy sequences is also classical. NEW is only the P4 reading (the group IS the indexed process, a potential not actual infinity), the explicit 'closure costs a level' accounting (sum → level 2n / quadratic), and the eventually-constant ⟹ Cauchy hook into ToS's RealProcess. No new group theory; the free-group part proves only monotonicity of a crude word-count upper bound (no reduction, no exact count, no group law on words). No statement uses an axiom.",
     "uniqueness": {
       "score": 3,
       "level": "new-framing",
       "claim": "Z, Q и свободная группа как восходящие процессы конечных приближений (потенциальная бесконечность P4): монотонные уровни, замыкание-с-ценой (сумма → уровень 2n / квадратично), элемент-как-Cauchy-процесс.",
-      "caveat": "Классика: эти группы суть индуктивные пределы (колимиты) конечных приближений; вложение Z/Q в R постоянными последовательностями стандартно. Ново только P4-прочтение и учёт 'замыкание стоит уровень'. Свободная группа покрыта лишь монотонностью ГРУБОЙ верхней границы числа слов (без редукции, без точного счёта, без групповой операции на словах). Зависит от импортированного `classic` (объявлен не здесь — собственных аксиом 0; шапка 'AXIOMS: classic' относится к импорту Classical)."
+      "caveat": "Классика: эти группы суть индуктивные пределы (колимиты) конечных приближений; вложение Z/Q в R постоянными последовательностями стандартно. Ново только P4-прочтение и учёт 'замыкание стоит уровень'. Свободная группа покрыта лишь монотонностью ГРУБОЙ верхней границы числа слов (без редукции, без точного счёта, без групповой операции на словах). Все объявления без аксиом."
     },
     "tags": ["process", "groups", "potential-infinity", "inductive-limit", "free-group", "cauchy", "P4", "new-framing"]
   },
@@ -7234,7 +7234,7 @@
       "caveat": "НЕ квантовое Dx*Dp>=hbar/2 (нет операторов/дисперсий/Коши-Шварца). Все факты делегированы ProcessIntrinsicDefect; этот файл — тонкий слой переименования. Значение 1/2 — константа конструкции, а не выведенная hbar. Комментарий 'это и ЕСТЬ принцип, не аналогия' = ОВЕРКЛЕЙМ (флаг). 'classic' в шапке — импортированная аксиома, в этом файле своих аксиом нет."
     },
     "tags": ["heisenberg", "uncertainty", "adjunction-defect", "P2", "complementarity", "geometry-gauge", "new-framing", "overclaim-flag"],
-    "notes": "DRIFT: STATUS header says '28 Qed', actual is 22 Qed. Header 'AXIOMS: classic' refers to an IMPORTED axiom (from Distinction.v via the process stack); this file declares NO Axiom/Parameter of its own, so own-axioms=0. Over-branding flagged: 'this is NOT an analogy, it IS the uncertainty principle'."
+    "notes": "DRIFT: STATUS header says '28 Qed', actual is 22 Qed. Header 'AXIOMS: classic' refers to an IMPORTED axiom (from Distinction.v via the process stack); this file declares NO Axiom/Parameter of its own, so own-axioms=0. Over-branding flagged: 'this is NOT an analogy, it IS the uncertainty principle'. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 838,
@@ -7672,7 +7672,7 @@
       "caveat": "Всё классично и здесь дано в ОСЛАБЛЕННОМ виде: Кэли = констатация конечности мишени (без регулярного представления), фактор = ограниченность образа (без теоремы об изоморфизме). Заголовок 'classic для decidability' — классика приходит лишь импортом Classical, СОБСТВЕННЫХ аксиом 0. Уровень — необычная формализация стандартного, не новое содержание."
     },
     "tags": ["group-theory", "homomorphism", "cayley", "quotient", "kernel-image", "P4", "process-recast"],
-    "notes": "Header says '~20 Qed' (approximate); actual Qed = 16. Header line 'AXIOMS: classic (for decidability)' refers to the imported Classical module — the file declares NO own Axiom/Parameter (own axioms = 0); classic is not actually used in any proof here."
+    "notes": "Header says '~20 Qed' (approximate); actual Qed = 16. Header line 'AXIOMS: classic (for decidability)' refers to the imported Classical module — the file declares NO own Axiom/Parameter (own axioms = 0); classic is not actually used in any proof here. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 847,
@@ -9187,7 +9187,7 @@
       "claim": "Дисолюция проблемы измерения переформулировкой: шаг процесса n→n+1 = «коллапс», L3 даёт определённое состояние на каждом шаге, P4 убирает непрерывную (завершённо-бесконечную) шрёдингерову эволюцию; с конкретным 2-шаговым примером суперпозиция→базис над Q[i].",
       "caveat": "Физика не вычисляется: состояния — игрушечные списки Q[i], «измерит. процесс» — собранный вручную 2-шаговый пример, l3_definite_states тривиальна (exists (qp n)). Проблема измерения и коллапс — классика (фон Нейман). ОВЕР-БРЕНДИНГ в названиях (quantum_from_logic, theory_of_systems_step10 «СМ+ОТО+КГ»), но June-2026 honesty-rollback добавил честный SCOPE-комментарий и убрал вакуумные True-связки."
     },
-    "notes": "ДРИФТ: заголовок утверждает «22 Qed», фактически 13 Qed. Также заголовок объявляет AXIOMS: classic — это импортируемый L3, СВОИХ Axiom/Parameter в файле 0. June-2026 honesty rollback: Part IV ранее был 'True/\\True/\\True/\\True/\\True' (вакуумная связка), теперь теоремы переписаны на реальные результаты файла. Over-branding во ВНУТРЕННИХ названиях теорем (quantum_from_logic, theory_of_systems_step10), частично смягчённый HONEST SCOPE-комментариями.",
+    "notes": "ДРИФТ: заголовок утверждает «22 Qed», фактически 13 Qed. Также заголовок объявляет AXIOMS: classic — это импортируемый L3, СВОИХ Axiom/Parameter в файле 0. June-2026 honesty rollback: Part IV ранее был 'True/\\True/\\True/\\True/\\True' (вакуумная связка), теперь теоремы переписаны на реальные результаты файла. Over-branding во ВНУТРЕННИХ названиях теорем (quantum_from_logic, theory_of_systems_step10), частично смягчённый HONEST SCOPE-комментариями. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]",
     "tags": ["measurement-problem", "quantum-foundations", "collapse", "L3", "P4", "over-branding", "honesty-rollback", "header-drift", "methods"]
   },
   {
@@ -9693,7 +9693,7 @@
       "caveat": "Сам no-cloning классичен (Wootters-Zurek-Dieks 1982). Ново только Q[i]-конечное исполнение и L2/E/R/R-обёртка (no_cloning_from_l2/_from_err — обёртки, тело = apply). Линейность клонера ПОСТУЛИРОВАНА (linear_clone_output задано), а не выведена из общей теории операций. Комментарии слегка оверклеймят («★★★»)."
     },
     "tags": ["process-physics", "no-cloning", "rational-QM", "Q[i]", "L2", "gottesman-knill-family", "new-framing", "P4"],
-    "notes": "STATUS-заголовок: '20 Qed'; фактических Qed=12 (header says 20, actual 12). DRIFT. Заголовок 'AXIOMS: classic', но classic импортируется транзитивно (ProcessCore), СОБСТВЕННЫХ Axiom/Parameter в файле нет (0); 0 Admitted. Доказательства видимо classic не используют (ring/lra/транзитивность)."
+    "notes": "STATUS-заголовок: '20 Qed'; фактических Qed=12 (header says 20, actual 12). DRIFT. Заголовок 'AXIOMS: classic', но classic импортируется транзитивно (ProcessCore), СОБСТВЕННЫХ Axiom/Parameter в файле нет (0); 0 Admitted. Доказательства видимо classic не используют (ring/lra/транзитивность). [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 890,
@@ -10905,7 +10905,7 @@
       "elements": "грид-функции y:nat->Q, значения y_k при t_k=k*h, конечные суммы, k<=N (L1+P4).",
       "roles": "Phi = роль-оператор (отображение функций); равномерная sup-оценка = роль-метрика; итерат Phi^n = роль-приближение; неподвижная точка = роль-решение на сетке; L*T<1 = режим.",
       "rules": "Phi(y)_k=y0+h*Σ_{j<k}f(t_j,y_j); Липшиц => Phi сжатие в sup-метрике, rate L*T; итераты — геом. зазор (L*T)^n; неподвижная точка единственна.",
-      "p4": "существование (Коши-зазор) + единственность решения = сходимость/жёсткость сжатия на ПРОСТРАНСТВЕ ФУНКЦИЙ, финитно (сетка Q^{N+1}, sup-оценка); завершённая функция-решение (предел) / глобальное продолжение / blow-up — role-limit (явный is_cauchy-обёртка переиспользует L3/classic геом-ряд)."
+      "p4": "существование (Коши-зазор) + единственность решения = сходимость/жёсткость сжатия на ПРОСТРАНСТВЕ ФУНКЦИЙ, финитно (сетка Q^{N+1}, sup-оценка); завершённая функция-решение (предел) / глобальное продолжение / blow-up — role-limit (явная is_cauchy-обёртка — через геометрический ряд, который доказан без аксиом)."
     },
     "lemmas": [
       {"name": "Tlen", "kind": "Definition", "role": "длина интервала T = N*h"},
@@ -10931,14 +10931,14 @@
     "key_lemmas": [
       {"name": "picard_op_contraction", "analysis": "Подлинный центр: ОПЕРАТОР Phi на пространстве грид-функций (точка Q^{N+1}) — сжатие в sup-метрике с коэффициентом L*T. Если y,z равномерно ближе D на сетке (k<=N), то |Phi y_k - Phi z_k| <= L*T*D. Это именно то, чего нет в ProcessPicard.v (там сжатие скалярное, rate L*h на фиксированном шаге). Доказательство: почленная Липшиц-оценка picard_diff_bound (<= k*L*D), затем k<=N даёт T=N*h. Конструктивно, над Q, без аксиом — финитный Пикар-Линделёф на функциях.", "tags": ["contraction", "function-space", "sup-metric", "picard-lindeloef", "centerpiece"]},
       {"name": "picard_unique", "analysis": "Sup-нормовая Banach-единственность БЕЗ предела: вводит D* = gmax_{j<=N} |y_j - z_j| (конечный максимум по сетке), показывает D* <= (L*T)*D* через picard_op_contraction, откуда при L*T<1 получает D*==0 (nra), т.е. y==z поточечно на сетке. Тонко: жёсткость (единственность) доказана чисто конечными средствами — gmax есть наименьшая верхняя грань конечного набора, поэтому Qle_antisym замыкает без всякого завершённого sup или классической полноты. Это Element-сторона: единственность достижима финитно.", "tags": ["uniqueness", "sup-norm", "banach", "finite", "no-limit"]},
-      {"name": "picard_iter_gap", "analysis": "Содержание Коши итеративного процесса: |Phi^{n+1} - Phi^n|_sup <= (L*T)^n * C0 индукцией через picard_op_contraction. Вместе с L*T<1 это sup-Коши итератов. Заголовок ЧЕСТНО оговаривает фронтир: явный is_cauchy/limit-обёртка (итераты -> завершённая функция-решение) переиспользует репозиторный геом-ряд слой, который L3/classic-основан; глобальное продолжение и завершённая функция-решение как объект остаются role-limit. Образцовая P4-локализация границы.", "tags": ["geometric-gap", "sup-cauchy", "role-limit", "honest-frontier"]}
+      {"name": "picard_iter_gap", "analysis": "Содержание Коши итеративного процесса: |Phi^{n+1} - Phi^n|_sup <= (L*T)^n * C0 индукцией через picard_op_contraction. Вместе с L*T<1 это sup-Коши итератов. Заголовок ЧЕСТНО оговаривает фронтир: явный is_cauchy/limit-обёртка (итераты -> завершённая функция-решение) переиспользует слой геометрического ряда, доказанный без аксиом; глобальное продолжение и завершённая функция-решение как объект остаются role-limit. Образцовая P4-локализация границы.", "tags": ["geometric-gap", "sup-cauchy", "role-limit", "honest-frontier"]}
     ],
     "classical_counterpart": "Picard-Lindeloef / Banach fixed-point on the function space C([0,T]) with the sup (uniform) norm — the textbook proof that the integral operator is a contraction. WHAT DIFFERS: here the operator acts on FINITE grid functions Q^{N+1} (not the completed function space), the sup is a finite max gmax (no completeness invoked), arithmetic is exact over Q, uniqueness is obtained finitely with 0 axioms, and the completed solution-function / global continuation / blow-up are explicitly left as role-limits.",
     "uniqueness": {
       "score": 4,
       "level": "synthesis+observation",
       "claim": "Подлинный function-space Пикар-Линделёф конечно над Q: оператор Phi — sup-метрик сжатие rate L*T + геом. зазор итератов + sup-Banach единственность на сетке, всё 0 аксиом; закрывает зазор, диагностированный в скалярном ProcessPicard.v.",
-      "caveat": "Классика (Пикар-Линделёф на C([0,T]) с sup-нормой, Banach) известна. Ново — конечная (Q^{N+1}) реализация с gmax вместо завершённого sup и явная P4-локализация границы: завершённая функция-решение/глобальное продолжение/blow-up остаются role-limit (явная is_cauchy-обёртка опирается на L3/classic геом-ряд). Не новая теорема анализа."
+      "caveat": "Классика (Пикар-Линделёф на C([0,T]) с sup-нормой, Banach) известна. Ново — конечная (Q^{N+1}) реализация с gmax вместо завершённого sup и явная P4-локализация границы: завершённая функция-решение/глобальное продолжение/blow-up остаются role-limit (явная is_cauchy-обёртка — через геометрический ряд, который доказан без аксиом). Не новая теорема анализа."
     },
     "tags": ["process", "ode", "picard", "function-space", "contraction", "sup-metric", "banach", "no-AC", "P4", "synthesis", "honest-frontier"],
     "notes": "STATUS header says 11 Qed; actual Qed. count = 11 (MATCH, no drift). 19 named declarations; 0 Admitted, 0 own axioms. Single Section with f,L,h,y0,N,L*T<1 as Variables/Hypotheses. Ends with three `Print Assumptions` (picard_op_contraction / picard_unique / picard_iter_gap) confirming the 0-axiom claim. Explicitly the centerpiece closing the SCALAR ProcessPicard.v (#912)."
@@ -11638,7 +11638,7 @@
       "caveat": "Правило Борна (постулат 1926) и его вывод Глисоном (1957), частотная интерпретация и единственность предела — классика. Ново только обрамление (Q[i] вместо гильбертова пространства, частота как nat->Q-процесс). Несущие факты (norm2_additive_orthogonal, frequency_process_cauchy) импортированы из ProcessBornRule; 'вывод' слабее Глисона (подбор на примере, не единственность меры). Заголовок: header says 22 Qed, actual 16."
     },
     "tags": ["process", "physics", "quantum-mechanics", "born-rule", "probability", "frequentist", "Q[i]", "gleason", "framing", "P4"],
-    "notes": "Qed DRIFT: STATUS header claims 22 Qed, actual count is 16. 0 Admitted. 0 local axioms (header 'AXIOMS: classic' refers to a transitively-imported axiom, not declared in this file). 20 named declarations."
+    "notes": "Qed DRIFT: STATUS header claims 22 Qed, actual count is 16. 0 Admitted. 0 local axioms (header 'AXIOMS: classic' refers to a transitively-imported axiom, not declared in this file). 20 named declarations. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 929,
@@ -15497,7 +15497,7 @@
       "caveat": "Соотношение неопределённостей классично; доказанные тела — арифметика над Q (|l-1/2|, hbar=1). Заявка 'глубже стандарта' (P2->дефект vs постулат [x,p]) шире формального содержания: ряд 'теорем' (commutator_is_linearized_defect, phase_44_45_connection) доказывают тривиальные тождества, а физический тезис несут комментарии. Сам файл НЕ 0-axiom: наследует classic (заголовок отмечает); СОБСТВЕННЫХ Axiom/Parameter 0. Заголовок: 28 Qed, фактически 22."
     },
     "tags": ["heisenberg", "uncertainty", "adjunction-defect", "hbar", "per-scale", "over-Q", "P4", "P2", "new-framing", "interpretation-over-proof"],
-    "notes": "Header STATUS says 28 Qed, actual Qed. count = 22 (drift). axioms field = 0 = THIS file's own Axiom/Parameter declarations; header 'AXIOMS: classic' is an inherited axiom from the imported Heisenberg/adjunction tower, not declared here. Several 'Theorem's (commutator_is_linearized_defect, deeper_than_standard, phase_44_45_connection, phase_44_uncertainty_complete) carry physical claims in comments but prove only arithmetic identities — interpretation exceeds proved content (noted, not over-branded physics-completeness)."
+    "notes": "Header STATUS says 28 Qed, actual Qed. count = 22 (drift). axioms field = 0 = THIS file's own Axiom/Parameter declarations; header 'AXIOMS: classic' is an inherited axiom from the imported Heisenberg/adjunction tower, not declared here. Several 'Theorem's (commutator_is_linearized_defect, deeper_than_standard, phase_44_45_connection, phase_44_uncertainty_complete) carry physical claims in comments but prove only arithmetic identities — interpretation exceeds proved content (noted, not over-branded physics-completeness). [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
 {
     "num": 1006,

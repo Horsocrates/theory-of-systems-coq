@@ -949,7 +949,7 @@
       "caveat": "Полностью классическое содержание (ряд Тейлора cos, лейбницева оценка остатка). Ново только оформление над Q без Reals в контексте решётки. Не доказывает сходимость к cos и не связано с самим mass-gap результатом. Заголовок честно заявляет AXIOMS: classic (через PowerSeries), хотя сам файл новых аксиом не вводит (axioms=0 локально)."
     },
     "tags": ["gauge", "wilson-action", "taylor-series", "cosine", "factorial", "rational", "alternating-series", "methods"],
-    "notes": "Заголовок 'AXIOMS: classic (via PowerSeries)' — это транзитивная зависимость импорта, СОБСТВЕННЫХ Axiom/Parameter в файле нет (локально axioms=0). Qed=22 совпадает с заголовком ~22."
+    "notes": "Заголовок 'AXIOMS: classic (via PowerSeries)' — это транзитивная зависимость импорта, СОБСТВЕННЫХ Axiom/Parameter в файле нет (локально axioms=0). Qed=22 совпадает с заголовком ~22. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 443,
@@ -2010,7 +2010,7 @@
       "caveat": "Игрушечная 1+1D U(1) на 2x2-передаточной матрице; 'точность' = инверсия линейной 2-beta/4, математически тривиальна. Это методологическое обрамление RG-потока, НЕ новая физика и НЕ континуумный результат; сохранение зазора — прямое следствие обратимости."
     },
     "tags": ["gauge", "RG", "mass-gap", "non-perturbative", "process", "gap-matching", "methods"],
-    "notes": "Qed actual = 21, но шапка заявляет '~26' (и блок SUMMARY перечисляет 21 имя в 8+6+4+3) — ДРЕЙФ счёта ~26 -> фактически 21. 0 own axioms (шапка пишет 'AXIOMS: classic (inherited)' — это наследуемый, не собственный)."
+    "notes": "Qed actual = 21, но шапка заявляет '~26' (и блок SUMMARY перечисляет 21 имя в 8+6+4+3) — ДРЕЙФ счёта ~26 -> фактически 21. 0 own axioms (шапка пишет 'AXIOMS: classic (inherited)' — это наследуемый, не собственный). [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 463,
@@ -3045,7 +3045,7 @@
     "classical_counterpart": "Mirrors the lattice-gauge transfer-matrix spectral-gap picture (Osterwalder-Seiler, strong-coupling expansion) plus Banach fixed-point RG flow. What differs: there is NO genuine lattice spectral computation here — su2_mass_gap(beta) is the polynomial (2-beta/8)^2*(2-beta/4); the 'gap >= 9/4' is a calculus minimum of that polynomial on [2,4] via lra/nra, and the RG is a linearized affine map, not the QCD beta-function.",
     "title": "Explicit SU(2) gap lower bound 9/4 on beta in [2,4]; the linearized mass-gap chain assembled",
     "topic": "Proves that the closed-form SU(2) mass-gap polynomial su2_mass_gap(beta) is >= 9/4 for beta in [2,4] (minimum at beta=4) and bundles the linearized RG-contraction chain (contraction factor 1/4, Taylor corrections < 1/10, orbits stay in [2,4]) into a single 'step 7 synthesis'.",
-    "role": "Assembly node of the Gaussian/linearized branch. Imports gauge.RGFlow, SU2TransferMatrix, StrongCoupling, SU2Group/Synthesis, CosineAction, HigherOrderRG, PerturbationRG, RGConvergence; consumed by gauge.MillenniumSynthesis. Inherits classic transitively via the PowerSeries chain.",
+    "role": "Assembly node of the Gaussian/linearized branch. Imports gauge.RGFlow, SU2TransferMatrix, StrongCoupling, SU2Group/Synthesis, CosineAction, HigherOrderRG, PerturbationRG, RGConvergence; consumed by gauge.MillenniumSynthesis. Axiom-free.",
     "qed": 12, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal FixedPoint", "gauge: RGFlow SU2TransferMatrix StrongCoupling SU2Group SU2Synthesis CosineAction HigherOrderRG PerturbationRG RGConvergence"],
     "err": {
@@ -3079,10 +3079,10 @@
       "score": 2,
       "level": "methods",
       "claim": "Явная рациональная нижняя граница 9/4 на щель замкнутой формулы su2_mass_gap на [2,4] + конечная сборка линеаризованной RG-цепи (сжатие/коррекции/самоотображение) в один конъюнкт, с встроенной маркировкой зазора до Clay.",
-      "caveat": "НЕ доказательство Clay Yang-Mills. su2_mass_gap — заданный многочлен (2-beta/8)^2*(2-beta/4), '9/4' = минимум этого многочлена на ОДНОМ отрезке [2,4] (lra/nra), RG линеаризован/аффинен (не QCD beta-функция); what_is_open_step7 сам фиксирует linear!=quartic. Только SU(2). Header '~18 Qed' — фактически 12 (drift); 'AXIOMS: classic' наследуется транзитивно, своих аксиом 0."
+      "caveat": "НЕ доказательство Clay Yang-Mills. su2_mass_gap — заданный многочлен (2-beta/8)^2*(2-beta/4), '9/4' = минимум этого многочлена на ОДНОМ отрезке [2,4] (lra/nra), RG линеаризован/аффинен (не QCD beta-функция); what_is_open_step7 сам фиксирует linear!=quartic. Только SU(2). Header '~18 Qed' — фактически 12 (drift); все объявления без аксиом."
     },
     "tags": ["mass-gap", "SU2", "explicit-bound", "RG", "contraction", "finite-interval", "aspirational-name", "honesty", "vm-compute"],
-    "notes": "Qed drift: header says '~18', actual 12. 'AXIOMS: classic (via PowerSeries)' — транзитивно наследуемая аксиома, СВОИХ Axiom/Parameter 0. su2_mass_gap/su2_gap_formula определены в импортах (SU2TransferMatrix), не здесь."
+    "notes": "Qed drift: header says '~18', actual 12. 'AXIOMS: classic (via PowerSeries)' — транзитивно наследуемая аксиома, СВОИХ Axiom/Parameter 0. su2_mass_gap/su2_gap_formula определены в импортах (SU2TransferMatrix), не здесь. [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 482,
@@ -4212,7 +4212,7 @@
       "caveat": "Содержание классично (частичная сумма теории возмущений, факториальный спад). 'Cauchy' тривиально, т.к. хвост ряда тождественно 0 (усечение на 2 порядках). Пороги delta_quartic/sextic постулированы в импортах. Заголовок '~18 Qed' и маркер total_count:(18=18) завышены: фактически 12 Qed."
     },
     "tags": ["gauge", "RG", "renormalization", "perturbation-series", "cauchy", "factorial-decay", "fixed-point", "honest-scope", "P4"],
-    "notes": "STATUS header '~18 Qed' AND end-marker `total_count : (18 = 18)%nat` AND the summary block list both claim 18; actual Qed = 12 (drift on both the header and the bogus 18=18 marker). 0 own axioms in this file (header notes 'classic via PowerSeries' = transitively imported, not declared here). convergence_what_is_open is an honest scope-boundary lemma. delta_quartic/delta_sextic thresholds are posited upstream (PerturbationRG)."
+    "notes": "STATUS header '~18 Qed' AND end-marker `total_count : (18 = 18)%nat` AND the summary block list both claim 18; actual Qed = 12 (drift on both the header and the bogus 18=18 marker). 0 own axioms in this file (header notes 'classic via PowerSeries' = transitively imported, not declared here). convergence_what_is_open is an honest scope-boundary lemma. delta_quartic/delta_sextic thresholds are posited upstream (PerturbationRG). [16.12.2026: строка AXIOMS шапки — none: по компилятору все объявления файла замкнуты, classic в них не входит.]"
   },
   {
     "num": 494,

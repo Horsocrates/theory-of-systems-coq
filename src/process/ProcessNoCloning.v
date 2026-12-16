@@ -7,7 +7,7 @@
 (*  Therefore: no perfect cloning.                                          *)
 (*                                                                          *)
 (*  STATUS: 12 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith_base QArith.Qabs Lia ZArith.

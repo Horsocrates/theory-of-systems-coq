@@ -6,7 +6,7 @@
 (*  and shows it is robust across different lattice sizes.                  *)
 (*                                                                          *)
 (*  STATUS: 22 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith_base Qabs.

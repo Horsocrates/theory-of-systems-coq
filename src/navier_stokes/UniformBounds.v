@@ -15,7 +15,7 @@
 (*  Roles:    bounds as regulators, uniformity as passage enabler          *)
 (*  Rules:    energy -> per-mode -> enstrophy -> bootstrap -> H^s          *)
 (*  STATUS: target ~40 Qed, 0 Admitted                                     *)
-(*  AXIOMS: classic. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound *)
+(*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound    *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 

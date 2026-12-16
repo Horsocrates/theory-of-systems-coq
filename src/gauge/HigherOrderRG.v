@@ -14,7 +14,7 @@
 (*    - Quartic and sextic RG maps still map [2,4]→[2,4]                  *)
 (*                                                                          *)
 (*  STATUS: ~25 Qed, 0 Admitted                                            *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

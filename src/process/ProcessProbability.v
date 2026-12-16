@@ -6,7 +6,7 @@
 (*  Concrete examples with Q[i] states.                                     *)
 (*                                                                          *)
 (*  STATUS: 16 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic                                                         *)
+(*  AXIOMS: none                                                            *)
 (* ========================================================================= *)
 
 From Stdlib Require Import QArith QArith_base Qabs.

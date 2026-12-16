@@ -13,7 +13,7 @@
 (*  The PROCESS {RG_k} is our exact non-perturbative RG.                     *)
 (*                                                                            *)
 (*  STATUS: ~26 Qed, 0 Admitted                                              *)
-(*  AXIOMS: classic (inherited)                                               *)
+(*  AXIOMS: none                                                              *)
 (*  Author: Horsocrates | Date: March 2026                                    *)
 (* ========================================================================= *)
 

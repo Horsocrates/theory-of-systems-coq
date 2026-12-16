@@ -8,7 +8,7 @@
 (*    - P4 process: limit = process, no completed infinity                 *)
 (*                                                                          *)
 (*  STATUS: ~18 Qed, 0 Admitted                                            *)
-(*  AXIOMS: classic (via PowerSeries)                                       *)
+(*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

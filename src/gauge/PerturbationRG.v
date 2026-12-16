@@ -9,7 +9,7 @@
 (*    5. Gap robustness across all Taylor correction orders                 *)
 (*                                                                          *)
 (*  STATUS: ~20 Qed, 0 Admitted                                            *)
-(*  AXIOMS: classic (via PowerSeries)                                       *)
+(*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

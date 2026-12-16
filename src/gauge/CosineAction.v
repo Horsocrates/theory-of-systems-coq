@@ -11,7 +11,7 @@
 (*    - Factorial growth dominates: terms decrease rapidly                  *)
 (*                                                                          *)
 (*  STATUS: ~22 Qed, 0 Admitted                                            *)
-(*  AXIOMS: classic (via PowerSeries)                                       *)
+(*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

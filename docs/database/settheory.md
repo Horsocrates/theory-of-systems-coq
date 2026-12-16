@@ -165,7 +165,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **The audited axiom-price map: which set-theory result costs what (0 / L3 / L3+L4 / AC)**
 
-- **Topic.** An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.
+- **Topic.** An enumerated price function over the repo's set-theoretic results: general Cantor / countability of Q / transfinite-level = 0 axioms; Higman (pairs and every finite alphabet) = 0 axioms; Kruskal for finite trees = L3 (classic); Schroeder-Bernstein / cardinal antisymmetry = L3+L4; full AC = the boundary. Proven results sit below the boundary.
 - **Role.** Vein B meta-artifact: the honest AC-price ledger for the whole set-theory cluster. Machine-checked. Self-contained.
 - **Counts.** Qed 22 / Admitted 0 / axioms 0
 - **Imports.** Stdlib
@@ -182,7 +182,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 | `ResultName` | Inductive | имена результатов репо |
 | `price` | Definition | функция стоимости результата |
 | `cantor_general_zero/countability_q_zero/transfinite_level_zero` | Lemma | ★ эти результаты = 0 аксиом |
-| `higman_uses_L3_not_AC` | Lemma | Хигман = L3 (classic), не AC |
+| `higman_costs_nothing` | Lemma | Хигман = 0 аксиом |
 | `sb_uses_L3_L4_not_AC/cardinal_antisym_uses_L3_L4` | Lemma | Шрёдер-Бернштейн = L3+L4, не AC |
 | `below_boundary` | Definition | цена строго ниже порога AC |
 | `full_AC_is_boundary` | Lemma | полная AC = граница |
@@ -240,11 +240,11 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 **Higman's lemma: concrete wqo cases (unit, bool) + Dickson**
 
 - **Topic.** Well-quasi-order definition, the list embedding order list_le, Dickson's lemma for pairs of nat-sequences, wqo on nat/unit/bool, and Higman's lemma for lists over unit (by length).
-- **Role.** wqo theory at the concrete/finite side. Re-declares classic. Self-contained.
+- **Role.** wqo theory at the concrete/finite side. Self-contained.
 - **Counts.** Qed 16 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List PeanoNat
-- **E/R/R.** _Elements:_ wqo-структуры на nat/unit/bool; список-вложение list_le. _Roles:_ is_wqo как роль «нет бесконечной антицепи»; Хигман как подъём wqo на списки. _Rules:_ list_le; Диксон для пар; wqo по длине для unit. _P4:_ конкретные wqo (nat/unit/bool) разрешимы (Element); общий Хигман над произвольным wqo использует classic (role-limit-сторона).
-- **Classical counterpart.** Higman's lemma (the embedding order on words over a wqo is a wqo) and Dickson's lemma are classical; NEW: only the concrete special cases (over unit, bool) proven directly, axiom-free apart from a local classic. (Re-declares classic.)
+- **E/R/R.** _Elements:_ wqo-структуры на nat/unit/bool; список-вложение list_le. _Roles:_ is_wqo как роль «нет бесконечной антицепи»; Хигман как подъём wqo на списки. _Rules:_ list_le; Диксон для пар; wqo по длине для unit. _P4:_ конкретные wqo (nat/unit/bool) разрешимы (Element); лемма Хигмана над всяким конечным алфавитом доказана без аксиом в HigmanGeneralAlphabet.v.
+- **Classical counterpart.** Higman's lemma (the embedding order on words over a wqo is a wqo) and Dickson's lemma are classical; NEW: only the concrete special cases (over unit, bool) proven directly, axiom-free.
 - **Tags.** higman, dickson, wqo, methods
 
 **Lemmas (9):**
@@ -263,11 +263,11 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Key lemmas (deep):**
 
-- **`higman_unit`** - Хигман для списков над unit (через длину): порядок вложения — wqo, доказано конкретно. Element-сторона теоремы Хигмана; общий случай над произвольным wqo требует classic (role-limit). Честная локализация силы. _(higman, wqo, concrete)_
+- **`higman_unit`** - Хигман для списков над unit (через длину): порядок вложения — wqo, доказано конкретно. Element-сторона теоремы Хигмана; случай всякого конечного алфавита — higman_general_alphabet (HigmanGeneralAlphabet.v), тоже без аксиом. _(higman, wqo, concrete)_
 - **`dickson_pair`** - Лемма Диксона для пар nat-последовательностей: всегда есть индекс-пара с покомпонентным ≤. Базовый wqo-факт, на котором стоят Хигман/Краскал. _(dickson, wqo)_
 
-**Uniqueness - score 2 (methods).** Лемма Хигмана и Диксон в конкретных wqo-случаях (nat/unit/bool), аксиомо-свободно (кроме локального classic) — Element-сторона wqo-теории.
-> _Caveat:_ Хигман и Диксон классичны; вклад — конкретные случаи + честная граница с общим случаем. Пере-объявляет classic локально (одна из 4 копий).
+**Uniqueness - score 2 (methods).** Лемма Хигмана и Диксон в конкретных wqo-случаях (nat/unit/bool), без аксиом — Element-сторона wqo-теории.
+> _Caveat:_ Хигман и Диксон классичны; вклад — конкретные случаи + честная граница с общим случаем.
 
 ---
 

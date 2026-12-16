@@ -12,14 +12,14 @@
 (*  Roles:    process mathematics as unifier, A = exists as origin         *)
 (*  Rules:    elementary inequalities -> Millennium problems               *)
 (*  STATUS: target ~30 Qed, 0 Admitted                                     *)
-(*  AXIOMS: classic, L4_witness. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound *)
+(*  AXIOMS: none. PREMISES (record NSCoupling, since 13.11.2026): C_B_positive, the coupling bound                *)
 (*  Author: Horsocrates | Date: March 2026                                 *)
 (* ========================================================================= *)
 
 (** HONEST NOTE (June 2026; cross-ref foundation/MillenniumHonesty.v):
     "MILLENNIUM COMPLETE" / "Unconditional" denote READING 2 — Galerkin / process regularity — and it is
-    CONDITIONAL on the axioms listed above (classic, L4_witness, C_B_positive, B_coeff_bounded; B_antisym was ELIMINATED June 2026 (now a Lemma via antisymmetrization);
-    this file is NOT axiom-free, so "Unconditional" is not literal).  READING 1 — the classical Clay
+    CONDITIONAL on the premises listed above (C_B_positive, the coupling bound; B_antisym was ELIMINATED June 2026 (now a Lemma via antisymmetrization);
+    the theorems are NOT premise-free, so "Unconditional" is not literal).  READING 1 — the classical Clay
     Millennium statement (global smoothness of continuum 3D Navier-Stokes, unconditionally) — is NOT
     proved here.  The gap Reading-2 -> Reading-1 is the finitization boundary. *)
 
