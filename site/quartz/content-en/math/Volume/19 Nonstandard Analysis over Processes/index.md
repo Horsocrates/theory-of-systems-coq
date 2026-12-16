@@ -2,8 +2,8 @@
 title: "Part XIX. Nonstandard Analysis over Processes"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/index.md"
-sourceBlob: 48b65322f4e314c4b3cef0ba38a84fbbecf88f24
-translated: 2026-10-20
+sourceBlob: 1193d4f0a9d9b5baa0de72f2d8c0c330142f0396
+translated: 2026-12-16
 status: draft
 description: "Mathematics beyond the finitization boundary: the infinitesimal as a process, the calculus through one operation st, the ultrafilter—and an analysis of illusory constructions."
 ---
@@ -16,7 +16,7 @@ Mathematics beyond the finitization boundary: the infinitesimal as a process, th
 2. [[02 Shadow Derivative Integral Calculus as One Operation St|Chapter 2. Shadow, Derivative, Integral: Calculus as One Operation st]]
 3. [[03 A Ring Not a Field One Gap Three Forms|Chapter 3. A Ring, Not a Field: One Gap, Three Forms]]
 4. [[04 Ultrafilter as Role Limit Engine|Chapter 4. The Ultrafilter as a Role-Limit Engine]]
-5. [[05 The Boundary Is Invertibility One Seed Negb|Chapter 5. The Boundary Is Invertibility; One Seed negb]]
+5. [[05 The Boundary Is Invertibility One Seed Negb|Chapter 5. The Boundary and Invertibility; One Seed negb]]
 6. [[06 Illusory Constructions of Zfc|Chapter 6. Illusory Constructions of ZFC]]
 7. [[07 Synthesis Map of Mathematics Beyond the Boundary|Chapter 7. Synthesis: A Map of Mathematics beyond the Boundary]]
 

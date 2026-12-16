@@ -2,24 +2,24 @@
 title: "Chapter 2. Depth = Rung of Omniscience"
 lang: en
 translationOf: "math/Том Математика/18 Процессная иерархия/02 Глубина = рунг всеведения.md"
-sourceBlob: 5af7c163d88bb58b3ae4dea8df00860c28a92719
-translated: 2026-10-20
+sourceBlob: 63296338e4c4b71bd489e172429a0de7bd9f3692
+translated: 2026-12-16
 status: draft
 ---
 
 ## Where the Chapter Stands
 
-Chapter 1 showed that the role-limit side is an ascending tower of role-types: strictly growing (a diagonal on every storey), generative (without a top), indexed by the ordinal-process $\omega$. But “higher” there meant only *wider*—more predicates. The present chapter adds a second dimension: the storeys are not only wider, they are *deeper*. A question posed on a storey requires a definite measure of “completed infinity”—and this measure grows with height.
+Chapter 1 showed that the role-limit side is an ascending tower of role-types: no storey covers the next one, there is no top, the ascent proceeds along ordinal-processes. It was found there as well that the *width* of a storey depends on the price paid for a decision about a thread. The present chapter measures this price. A question about a process requires a definite measure of “completed infinity”—and this measure grows with the *depth* of the question: with the number of alternating “there is” and “for every.”
 
-*To each storey of the tower there corresponds a **rung of omniscience**—exactly as much completed infinity as the question on that storey requires. The ascent is graded by depth.*
+*To each depth of a question there corresponds a **rung of omniscience**—as much completed infinity as the questions of this depth require. The ascent is graded by depth.*
 
 And here is the main observation of the chapter, one the classical view does not see: *this gradation is constructive*. Under the Law of Excluded Middle all the rungs collapse into one, the ladder becomes flat, and depth disappears. It shows through *only* in the constructive, P4 optics. In other words, “the depth of the hierarchy” is a phenomenon of *our* view of processes, not a property visible to classical logic.
 
 ## What the Chapter Establishes and What It Does Not
 
-Let us outline the contribution honestly. *Proved exactly and without axioms*: the lowest storey is decidable (rung 0), the storey of predicates over ℕ corresponds exactly to the *limited principle of omniscience*, and this gradation collapses under the Law of Excluded Middle—that is, it is constructive[^1].
+Let us outline the contribution honestly. *Proved exactly and without axioms*: the lowest storey is decidable (rung 0); the question about a thread “fires or never” is exactly the *limited principle of omniscience*; there is a rung for every depth, and it is equivalent to every game of this length having a winner; under the Law of Excluded Middle all the rungs hold—the gradation is constructive[^1].
 
-*Borrowed, not new*: the ascending implications between the rungs themselves ($\text{LPO}\to\text{WLPO}\to\text{LLPO}$ and others) are standard constructive reverse mathematics (Bishop, Ishihara). *Not proved here*: the *strictness* of the rungs—that the implications are irreversible, that the rungs are really distinct—requires model-theoretic constructions (realizability, Kripke models) and is not built in our foundation; this is stated honestly, and here we stop[^2]. Our own contribution is modest and exact: *to place the storeys of the tower on this ladder* and to record by machine *the constructivity of the gradation itself*.
+*Borrowed, not new*: the ascending implications between the rungs themselves ($\text{LPO}\to\text{WLPO}\to\text{LLPO}$ and others) are standard constructive reverse mathematics (Bishop, Ishihara); the ladder of the Law of Excluded Middle by quantifier depth is also known (Akama, Berardi, Hayashi, Kohlenbach, 2004). *Not proved here*: the *strictness* of the rungs—that the implications are irreversible, that the rungs are really distinct—requires model-theoretic constructions (realizability, Kripke models) and is not built in our foundation; this is stated honestly, and here we stop[^2]. Our own contribution is modest and exact: *to gather the rungs into one ladder where the depth of a question is the length of a game*, and to record by machine *the constructivity of the gradation itself*.
 
 ## The Zeroth Storey: Decidability without Omniscience
 
@@ -40,31 +40,47 @@ This is not an innocent question. To answer “never,” one must *survey the wh
 
 *The question of the storey of predicates—“fires or never”—is exactly LPO.*
 
-And this is not an analogy but an *identity*: the ability to decide the question on this storey is *equivalent* to LPO—no more and no less[^4]. Thus storey 1 receives an exact rung: $\Sigma^0_1$-omniscience, exactly one step of completed infinity above the decidable base.
+And this is not an analogy: the question of storey 1 and LPO are *the same formula*[^4]. The content shows when *one and the same* question is posed on two storeys. Let us ask about equality. On storey 0 it is decided by a finite count. On storey 1 the answer “two threads diverge at some place or are equal everywhere” is equivalent to LPO, and the answer “equal everywhere or not everywhere,” without indicating the place, to the weaker WLPO[^8]. Thus storey 1 receives an exact rung: $\Sigma^0_1$-omniscience, exactly one step of completed infinity above the decidable base.
 
 Here the ontology of the finitization boundary is visible in miniature. “Fires somewhere” is a *terminating* search (the stage is found—stop: an Element). “Never fires” is a *non-terminating* process, a role-limit: no finite stage confirms it. LPO is precisely the demand to decide *which* of the two roles the thread has—and this is already a demand concerning one completed infinity.
 
+## Higher Does Not Mean Deeper
+
+A continuation suggests itself: the higher the storey, the harder its question. This is not so. Take a decision about a thread—a point of storey 2—and ask the same about it: *is there a thread on which the decision says “yes,” or does it say “no” on every one?* A decision that reads a finite beginning distinguishes threads only by this beginning, and the beginnings of a given length are finitely many. The search ends, and the answer is obtained without any omniscience; the equality of two such decisions is decided in the same way[^9]. Storey 2 behaves here like the zeroth.
+
+*The height of a storey does not set the depth. The depth is set by the question.*
+
 ## The Ladder of Omniscience
 
-Storey 1 gives the first nontrivial rung, but not the only one. Beyond it there are finer and stronger principles, and they line up into a *ladder* ordered by *how much* completed infinity the question requires (by quantifier depth):
+The question of storey 1 gives the first nontrivial rung, but not the only one. Next to it there are weaker and stronger principles, and they line up into a *ladder* by *how much* completed infinity the question requires:
 
 $$
-\text{LLPO}\ \prec\ \text{WLPO}\ \prec\ \text{LPO}\ \prec\ \text{LPO}_\omega .
+\text{LPO}_\omega\ \to\ \text{LPO}\ \to\ \text{WLPO}\ \to\ \text{LLPO} .
 $$
 
 LLPO is an ultra-weak fork principle (“if two events cannot both fire, then one of them never fires”); WLPO decides the truth-value of “never” without a witness; LPO is our storey 1, a decision with a witness; and $\text{LPO}_\omega$ is the *cascade* rung: “do infinitely many threads fire, or only finitely many”—the boundary of boundaries.
 
-The ascending implications are proved: a higher rung implies a lower one[^5]. In particular, the cascade is strictly more demanding than a single question: $\text{LPO}_\omega\to\text{LPO}$ is proved directly[^6]. Thus the ladder grades the role-limit side: the higher up the tower a question rises, the higher its rung of omniscience.
+The implications are proved: a higher rung implies a lower one[^5]. In particular, the cascade is no weaker than a single question: $\text{LPO}_\omega\to\text{LPO}$ is proved directly[^6]; that it is *strictly* stronger is not proved here.
+
+## The Depth of a Question Is the Length of a Game
+
+The ladder does not end at $\text{LPO}_\omega$. Let two players name natural numbers in turn, $d$ moves in all, and after the last move a “yes/no” table says who has won. “The player to move has a win” means: *there is* a move after which *for every* reply *there is* a move—and so on until all $d$ moves are made. The length of the game is the depth of the question.
+
+> *Every game of $d$ moves has a winner—this is exactly the rung of depth $d$.*
+
+The equivalence is proved for each $d$[^10]. The rung of depth 0 is given without any premise; the rung of depth 1 is LPO, the rung of depth 2 is $\text{LPO}_\omega$; each rung implies the lower one, and there is a rung for every depth[^11]. LPO and $\text{LPO}_\omega$ are the first two steps of a single ladder, and it has no last step.
+
+When at each step there are finitely many moves, the winner is computed for any length, and the rung is not needed[^12]. As long as the game is finite, what requires omniscience is not the number of moves but an *infinite choice* at a step.
 
 ## The Gradation Is Constructive (and Visible Only through P4)
 
 Now for the observation for the sake of which the chapter was written.
 
-Take the Law of Excluded Middle. Under it the question of storey 1 is decided *for free*: “either the thread fires somewhere, or it does not” is simply an instance of “either $A$ or not $A$”[^7]. The same holds higher up the ladder: classically *all* the rungs hold. Hence, under the Law of Excluded Middle, *the ladder is flat*—all the principles are theorems, and there is no depth.
+Take the Law of Excluded Middle. Under it the question of storey 1 is decided *for free*: “either the thread fires somewhere, or it does not” is simply an instance of “either $A$ or not $A$”[^7]. The same holds higher up the ladder: classically *all* the rungs hold, whatever the depth. Hence, under the Law of Excluded Middle, *the ladder is flat*—all the principles are theorems, and there is no depth.
 
-*The depth of the storeys is visible only without the Law of Excluded Middle. This is a constructive, P4 phenomenon: classical logic does not distinguish it.*
+*The depth of questions is visible only without the Law of Excluded Middle. This is a constructive, P4 phenomenon: classical logic does not distinguish it.*
 
-This is the exact sense in which “the P4 optics is finer than the classical one.” It is neither a new theorem nor a dispute with classical mathematics; it is a known meta-fact—*classically flat, constructively graded*—made explicit by machine. For us it matters in principle: *the depth of the process hierarchy is a property of processes, readable only by a processual view*. Whoever accepts completed infinity for free (through the Law of Excluded Middle) does not see that different storeys require different measures of it—for them everything is already completed. P4, by declining completedness for free, makes the measure visible.
+This is the exact sense in which “the P4 optics is finer than the classical one.” It is neither a new theorem nor a dispute with classical mathematics; it is a known meta-fact—*classically flat, constructively graded*—made explicit by machine. For us it matters in principle: *the depth of the process hierarchy is a property of processes, readable only by a processual view*. Whoever accepts completed infinity for free (through the Law of Excluded Middle) does not see that questions of different depth require different measures of it—for them everything is already completed. P4, by declining completedness for free, makes the measure visible.
 
 ## E/R/R Analysis: The Ladder as a System
 
@@ -78,19 +94,24 @@ The ladder of rungs is itself a *system*, and its analysis by E/R/R—in the gen
 
 **Well-formedness check.** Each component is in one category: the implications and the collapse are Rules, the rung-as-measure is a Role, the threads and prefixes are Elements. There is no self-application: the rule that sorts the rungs stands above them and is not one of the rungs.
 
-**What the analysis yields.** It shows that the “depth” of the hierarchy is not a second “width” but a *relation to completed infinity*: a storey is the deeper, the more of it its question requires. And it explains why depth is invisible classically: the oracle L3 equalizes all the measures, erasing the very relation by which depth is measured.
+**What the analysis yields.** It shows that the “depth” of the hierarchy is not a second “width” but a *relation to completed infinity*: a question is the deeper, the more of it the question requires. And it explains why depth is invisible classically: the oracle L3 equalizes all the measures, erasing the very relation by which depth is measured.
 
 Chapter 1 gave the ascent; this chapter has given its *scale of depth*. In the next chapter the scale will go to work on a concrete problem—the determinacy of games: we will see that nonconstructivity enters the ascent not as a wall but *at one precisely localized point*, and this point is exactly the LPO rung from storey 1.
 
 ---
 
-[^1]: The file `HierarchyDepthLadder` together with `RoleLimitLadder`; machine-checked, 0 axioms. The principles of omniscience are *hypothesis-propositions* (Prop) here, not axioms: none of them is declared true; what is proved is only the implications between them and their collapse under the Law of Excluded Middle.
+[^1]: The files `HierarchyDepthLadder`, `RoleLimitLadder`, and `QuantifierDepthLadder`; machine-checked, 0 axioms. The principles of omniscience are *hypothesis-propositions* (Prop) here, not axioms: none of them is declared true; what is proved is only the implications between them and their collapse under the Law of Excluded Middle.
 [^2]: The irreversibility of the implications cannot be asserted without a model; invoking the Law of Excluded Middle, on the contrary, would *flatten* the ladder. Therefore the strictness of the rungs is cited as a known result rather than proved.
 [^3]: `level0_decidable`: equality on the zeroth storey is decidable. 0 axioms.
-[^4]: `level1_decision_is_LPO`: the decidability of the question “fires or never” on the storey of predicates is *equivalent* to LPO. Machine-checked, 0 axioms.
+[^4]: `the_level1_question_is_the_LPO_formula`: the question “fires or never” on the storey of predicates and LPO are the same formula; in the summary it stands as `level1_decision_is_LPO`. Machine-checked, 0 axioms.
 [^5]: The summary theorem `role_limit_ladder`: $\text{LPO}_\omega\to\text{LPO}\to\text{WLPO}\to\text{LLPO}$ (and $\text{LPO}\to$ Markov’s principle). Machine-checked, 0 axioms.
 [^6]: `lpo_omega_lpo`: the ability to decide “finitely or infinitely many firings” implies the ability to decide “does a single thread fire.” 0 axioms.
-[^7]: `lem_decides_level1`: the Law of Excluded Middle implies the decidability of the question of storey 1 (that is, LPO). 0 axioms. Likewise the whole top of the ladder: classically $\text{LPO}_\omega$ holds as well.
+[^7]: `lem_decides_level1`: the Law of Excluded Middle implies the decidability of the question of storey 1 (that is, LPO); `lem_lpo_omega` is the same for $\text{LPO}_\omega$, `excluded_middle_gives_every_rung` for every depth. 0 axioms.
+[^8]: `equality_on_level1_with_a_witness_is_LPO`, `equality_on_level1_without_a_witness_is_WLPO`. File `HierarchyDepthLadder`, 0 axioms.
+[^9]: `the_question_about_a_reading_is_decided`, `equality_of_readings_is_decided`: for decisions that read a finite beginning of a thread. File `TowerOfFloors`, 0 axioms.
+[^10]: `games_of_d_moves_are_determined_iff_rung`: for each $d$. Win and loss are given by the words “there is a move” and “for every move” (`outcome`), without negations. File `QuantifierDepthLadder`, 0 axioms.
+[^11]: `depth_0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; the summary is `depth_is_the_length_of_the_game`. File `QuantifierDepthLadder`, 0 axioms. That the rungs are distinct is not proved: that requires a model.
+[^12]: `bounded_games_are_determined_freely`: the winner is computed (`winner_below`). File `QuantifierDepthLadder`, 0 axioms.
 
 ---
 

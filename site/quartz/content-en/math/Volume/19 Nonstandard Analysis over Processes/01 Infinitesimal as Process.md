@@ -2,8 +2,8 @@
 title: "Chapter 1. The Infinitesimal as a Process"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/01 Бесконечно малое как процесс.md"
-sourceBlob: 8ea3f20a9d761b7702dfbeb683bdce4dfd527b60
-translated: 2026-10-20
+sourceBlob: edca4e1f0263c54f38462a341e547f029018919c
+translated: 2026-12-16
 status: draft
 ---
 
@@ -13,7 +13,7 @@ After function-as-process (Part XVI), discrete mathematics and information (Part
 
 *The flagship of the part: all the real content of nonstandard analysis is relocated onto processes. An infinitesimal is the process $\delta=1/(n+1)$, not a “vanishingly small number”; the hyperreals are the role-limit closure of germ-processes, and nonconstructivity sits at exactly ONE point: the maximization of the Fréchet filter (cofinite, constructive) to a nonprincipal ultrafilter (omniscience). This chapter builds the Element core—the ring of germs WITHOUT an ultrafilter.*
 
-Since the system is ontological, it must deliver a verdict on every construction “beyond the boundary”: an *Element core* (real content, expressible by processes, 0 axioms); a *role-limit instrument* (a real organizing role, but nonconstructive packaging—removable formwork); or the *illusory* (consistent in ZFC, but without a referent or application—ToS names it and dispels it, Chapter 6). The part goes through the constructions of nonstandard analysis with this verdict; we begin with the very core—the infinitesimal.
+Since the system is ontological, it must deliver a verdict on every construction “beyond the boundary”: an *Element core* (real content, expressible by processes, 0 axioms); a *role-limit instrument* (a real organizing role, but nonconstructive packaging—removable formwork); or the *illusory* (consistent in ZFC, but without a referent or application—a phantom, Chapter 6). The part goes through the constructions of nonstandard analysis with this verdict; we begin with the very core—the infinitesimal.
 
 The approach was not invented by ToS: infinitesimals through the Fréchet filter, without an ultrafilter, are close in spirit to the Schmieden–Laugwitz tradition (the $\Omega$-calculus, 1958). The contribution of ToS is the relocation ONTO PROCESSES $ℕ\toℚ$, the machine check of the Element core, zero divisors as the trace of the missing ultrafilter, and the tie to the finitization boundary. The index $n$ here runs over the natural type *from zero* (a convention of the instrument): $\delta_n=1/(n+1)$, that is, $1,\tfrac12,\tfrac13,…$ There is no completed infinity and no $ℝ$ as a primary object—only processes and their roles.
 
@@ -27,7 +27,7 @@ This is where the old riddle “is the infinitesimal zero or not?” falls away.
 
 ## The Ring of Germs: $\omega\cdot\delta=1$ and the Trace of the Missing Ultrafilter
 
-Processes $ℕ\toℚ$ are added and multiplied pointwise and identified as *germs*—by the Fréchet filter: $x\sim y$ if $x_n=y_n$ for all $n\ge N$, for some $N$ (cofinite agreement). This rule is given *constructively*: it requires no choice on $2^{ℕ}$ and does not select one of two infinite parts (although for arbitrary processes it is not a total Boolean decider). We work with germs at the *setoid* level—processes modulo $\sim$, with operations compatible with $\sim$ (congruent); an explicit quotient type is not needed, and no ultrafilter is used. This is the ring of germs $ℚ^{ℕ}/\text{Fréchet}$.
+Processes $ℕ\toℚ$ are added and multiplied pointwise and identified as *germs*—by the Fréchet filter: $x\sim y$ if $x_n=y_n$ for all $n\ge N$, for some $N$ (cofinite agreement). This rule is given *constructively*: it requires no choice on $2^{ℕ}$ and does not select one of two infinite parts (although for arbitrary processes it is not a total Boolean decider). We work with germs at the *setoid* level—processes modulo $\sim$, with operations compatible with $\sim$ (congruent); an explicit quotient type is not needed, and no ultrafilter is used. This is the ring of germs $ℚ^{ℕ}/\text{Fréchet}$: all the laws of a ring are checked, and the rational numbers stand in it as constant germs, distinct numbers as distinct germs[^6].
 
 $\delta$ is *invertible* in the ring of germs: its inverse representative is the process $\omega_n=n+1$ ($1,2,3,…$, an infinitely *large* quantity), and $\omega\cdot\delta\sim 1$[^2]. The infinitely large and the infinitesimal are mutually inverse processes; there is no mystery, just the ordinary $1/(n+1)\cdot(n+1)=1$.
 
@@ -37,7 +37,7 @@ But the ring of germs is precisely **a ring, not a field**: it has *zero divisor
 
 ## The Infinitesimals Form an Ideal
 
-Infinitesimals behave algebraically as the “negligible”: the sum of two infinitesimals is infinitesimal, and the product of a finite quantity and an infinitesimal is infinitesimal[^4]. That is, the infinitesimals form an *ideal* in the ring of finite germs—the algebraic backbone of the notion “negligibly small,” on which the whole technique of $\infty$-small quantities rests: to discard an infinitesimal correction is to factor by this ideal. The chapter’s capstone gathers four facts—$\delta$ is nonzero-and-$\infty$-small, $\omega\cdot\delta=1$, zero divisors, the ideal—into one machine-checked statement[^5].
+Infinitesimals behave algebraically as the “negligible”: the sum of two infinitesimals is infinitesimal, and the product of a finite quantity and an infinitesimal is infinitesimal[^4]. That is, the infinitesimals form an *ideal* in the ring of finite germs—the algebraic backbone of the notion “negligibly small,” on which the whole technique of $\infty$-small quantities rests: to discard an infinitesimal correction is to factor by this ideal. The word “finite” is necessary here: an infinitely large quantity turns an infinitesimal into a unit, $\omega\cdot\delta\sim 1$. And for Cauchy processes this factoring is already familiar: two such processes define the same number of Part IV exactly when their difference is infinitesimal[^7]. The chapter’s capstone gathers four facts—$\delta$ is nonzero-and-$\infty$-small, $\omega\cdot\delta=1$, zero divisors, the ideal—into one machine-checked statement[^5].
 
 ## E/R/R Analysis: The Germ as a System
 
@@ -45,13 +45,13 @@ Let us analyze the ring of germs by E/R/R in the generating order Rules $\to$ Ro
 
 **Rules (L5).** The holding rule is *germ equality* (the Fréchet filter): $x\sim y$ under cofinite agreement. The ring operations are pointwise and compatible with $\sim$ (congruent). The roles are read from the *eventual* behavior of the process, not from individual values.
 
-**Roles (L4).** The germ class; three roles by the behavior of the process: *finite*—a bounded process, *infinitely large*—an unbounded one, *infinitesimal*—one tending to zero (in the standard $\varepsilon$-sense). $\delta$ is the canonical infinitesimal, $\omega$ the canonical infinitely large quantity (inverse to $\delta$ in the ring). Invertibility is the role of a unit; a zero divisor is the role of the gap.
+**Roles (L4).** The germ class; three roles by the behavior of the process: *finite*—from some stage on not going beyond a given bound, *infinitely large*—from some stage on exceeding every bound, *infinitesimal*—one tending to zero (in the standard $\varepsilon$-sense). $\delta$ is the canonical infinitesimal, $\omega$ the canonical infinitely large quantity (inverse to $\delta$ in the ring). The three roles do not exhaust all germs: the process $\omega\cdot E$ grows at even stages and returns to zero at odd ones—it is neither finite nor infinitely large[^8]. Invertibility is the role of a unit; a zero divisor is the role of the gap.
 
 **Elements (L1 + P4).** The bearers are processes $ℕ\toℚ$, finitely actual at every stage: $\delta_n=1/(n+1)$, $\omega_n=n+1$, the even/odd indicators. There is no completed “infinitesimal number”—only a process.
 
 **Well-formedness check.** The rule is germ equality; the roles are infinitesimal / finite / infinitely large; the elements are rational processes; there are no overlaps. $\delta$ itself is a complete E/R/R system: the rule-descent $n\mapsto 1/(n+1)$ (Archimedean decrease), the role “$<$ every standard $\varepsilon$,” and the elements, rational values.
 
-**What the analysis yields.** It removes the riddle of the infinitesimal: $\delta$ is nonzero (an element) and $\infty$-small (a role)—this is not a paradox but two levels of one process. And it names the boundary: the ring of germs is the Element core (decidable, 0 axioms); the field $^{*}ℝ$ (a total order, full transfer) requires closing the gap of the zero divisors with an external ultrafilter—a role-limit, and this is the horizon of Chapter 4. Zero divisors are the honest price of “a ring, not a field”: the machine trace of that very undecided distinction.
+**What the analysis yields.** It removes the riddle of the infinitesimal: $\delta$ is nonzero (an element) and $\infty$-small (a role)—this is not a paradox but two levels of one process. And it names the boundary: the ring of germs is the Element core (built by rules, 0 axioms); the field $^{*}ℝ$ (a total order, full transfer) requires closing the gap of the zero divisors with an external ultrafilter—a role-limit, the subject of Chapter 4. “Built” does not yet mean “decided”: the question “is a germ equal to zero or distinct from it arbitrarily far out,” asked about *all* germs at once, has the price $\mathrm{LPO}_\omega$[^9]. Zero divisors are the honest price of “a ring, not a field”: the machine trace of that very undecided distinction.
 
 The infinitesimal has been built as a process. The next chapter brings the *shadow* (the standard part) and the *derivative* through the infinitesimal: one operation $\mathrm{st}$, on which the whole calculus rests, and a rigorous laying open of Berkeley’s paradox.
 
@@ -62,6 +62,10 @@ The infinitesimal has been built as a process. The next chapter brings the *shad
 [^3]: `even_ind`, `odd_ind`, `zero_divisors_exist`: $E\not\sim 0$, $O\not\sim 0$, but $E\cdot O\sim 0$. Machine-checked, 0 axioms.
 [^4]: `infinitesimal_add` (closure under addition) and `finite_times_infinitesimal` (finite $\times \infty$-small $=\infty$-small), with the definitions `g_finite`/`g_infinitesimal` (in `GermInfinitesimal`). Machine-checked, 0 axioms.
 [^5]: `germ_ring_infinitesimal_summary` (in `GermInfinitesimal`): the summary theorem of the Element core. Machine-checked, 19 Qed, 0 axioms.
+[^6]: `germs_are_a_ring` and `rationals_stand_in_the_ring` (in `GermRing`). Machine-checked, 0 axioms.
+[^7]: `equal_numbers_iff_infinitesimal_difference`; the finite germs are a ring with unit, and the infinitesimals are its ideal: `infinitesimals_are_an_ideal_of_the_finite_germs`; without the word “finite” this is false: `infinitesimals_are_not_an_ideal_of_all_germs` (in `GermRing`). Machine-checked, 0 axioms.
+[^8]: `the_three_roles_do_not_exhaust_the_germs` (in `GermRing`). An infinitely large germ is invertible, and its inverse is infinitesimal: `an_infinite_germ_has_an_infinitesimal_inverse`. Machine-checked, 0 axioms.
+[^9]: `zero_or_not_is_LPO_omega` (in `GermDichotomy`). Machine-checked, 0 axioms.
 
 ---
 

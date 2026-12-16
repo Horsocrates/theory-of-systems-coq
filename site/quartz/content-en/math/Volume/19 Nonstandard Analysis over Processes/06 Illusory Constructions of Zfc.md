@@ -2,8 +2,8 @@
 title: "Chapter 6. Illusory Constructions of ZFC"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/06 Иллюзорные конструкции ZFC.md"
-sourceBlob: 2df02145c96ca1d31aa351617261f7c340de3ae0
-translated: 2026-10-20
+sourceBlob: 9fd86e6dcbcc3174554a3ffeb8e006138685a39e
+translated: 2026-12-16
 status: draft
 ---
 
@@ -11,35 +11,39 @@ status: draft
 
 Chapters 1–5 went through the real content of nonstandard analysis: process infinitesimals, the shadow, the ring, the ultrafilter, the boundary as invertibility. But “beyond the boundary” there also live constructions of ZFC of another kind—those that exist only inside the formalism, through the Axiom of Choice, without a computable referent. Since ToS is ontological, it must deliver an honest verdict on them.
 
-*The flagship: a three-valued machine verdict—**Element core / role-limit instrument / illusory**. The Element core is expressible by processes (0 choice, there is a witness); the role-limit instrument is nonconstructive but *removable* scaffolding that delivers something (conservativity); the illusory is a ZFC phantom without an Element referent, delivering neither a witness nor removable formwork. The flagship anchor is Banach–Tarski: the doubling of the ball is incompatible with any nonzero Element measure ($\mu=2\mu\Rightarrow\mu=0$).*
+*The flagship: a three-valued verdict—**Element core / role-limit instrument / illusory**. The Element core is expressible by processes (0 choice, there is a witness); the role-limit instrument is nonconstructive but *removable* scaffolding that delivers something; the illusory is a ZFC phantom without an Element referent, delivering neither a witness nor removable formwork. The flagship anchor is Banach–Tarski. The doubling itself is given without the Axiom of Choice: on an infinite set of points of the sphere with rational coordinates. What does not form is a measure that its motions would preserve ($\mu=2\mu\Rightarrow\mu=0$), and choice enters only where the doubling is carried over to the whole ball.*
 
 And two clarifications at once. The first is terminological: “illusory” here is a *technical term* of ToS, not the everyday “does not exist.” A construction can be a theorem of ZFC and yet have no Element referent in the process ontology; this does **not** mean inconsistency or falsity inside ZFC. The second: we **do not assert** anything illusory (we do not postulate the existence of a Banach–Tarski decomposition)—we only classify, and for the flagship we prove incompatibility with Element preservation.
 
 ## Three Classes
 
-Every construction “beyond the boundary” receives exactly one of three statuses[^1]:
+Every construction “beyond the boundary” receives exactly one of three statuses. The status and the diagnostics are assigned in the registry by hand; their ground is the theorems and citations named below; what is machine-checked is the consistency of this table[^1]:
 
 - **Element core** ($\neg$AC, there is a witness): the $\delta$-process, the shadow of a convergent process, the derivative of a polynomial—all built in Chapters 1–2, 0 axioms[^2];
-- **role-limit instrument** (AC, but removable scaffolding): the free ultrafilter, $^{*}ℝ$-as-a-field—nonconstructive but *conservative* (in the metatheoretical sense of Nelson’s theorem: a standard consequence obtained through NSA scaffolding has a standard proof), hence removable, and they *deliver* something[^3];
+- **role-limit instrument** (AC, but removable scaffolding): the free ultrafilter, $^{*}ℝ$-as-a-field—nonconstructive but removable, and they *deliver* something: where the shadow is given by the process itself, every free ultrafilter gives that same shadow, and in general form infinitesimals exist also in a theory that is conservative over ZF without choice (Chapter 4)[^3];
 - **illusory** (AC, no witness, not scaffolding): the Hamel basis, the Vitali set, a well-ordering of $ℝ$, Banach–Tarski—pure ZFC phantoms[^4].
 
 *The key distinction is the illusory versus the role-limit instrument: scaffolding is **removable and delivers something** (an Element consequence through conservativity); a phantom delivers **neither an Element witness nor removable formwork** for a process result—it is only an “object” that does not exist on the Element side (which does not prevent it from having consequences *inside* ZFC). The ultrafilter (Chapter 4) is scaffolding; Banach–Tarski is a phantom.*
 
-## The Flagship: Banach–Tarski Is Incompatible with an Element Measure
+## The Flagship: Banach–Tarski—What Is Given and Where Choice Enters
 
-Among the illusory there is one with a proved theorem. The Banach–Tarski paradox *claims*: the unit ball (measure $\mu$) is cut into finitely many pieces that are reassembled by rigid motions into *two* unit balls (measure $2\mu$). Any nonzero, motion-invariant, finitely additive Element measure **rules this out**: $\mu=\mu+\mu$ implies $\mu=0$[^5].
+Among the illusory there is one with a proved theorem. The Banach–Tarski paradox *claims*: the unit ball (measure $\mu$) is cut into finitely many pieces that are reassembled by rigid motions into *two* unit balls (measure $2\mu$). Let us sort out what is given here and what is not.
 
-Hence the pieces cannot be at the same time Element-describable, measurable by this measure, and preserving of a nonzero motion-invariant finitely additive measure—they have no Element referent *as measurable geometric pieces*. This is *why* Banach–Tarski is illusory on the Element side: it is incompatible with the very preservation that an Element measure carries.
+*The doubling is given.* Take words in the letters $a$, $b$ and their inverses, without cancellations. The words beginning with $a$, together with the words beginning with $a^{-1}$ multiplied by $a$, give *all* words; the words beginning with $b$, together with the words beginning with $b^{-1}$ multiplied by $b$, give the same. Four disjoint pieces, two motions—and two copies of the whole. Each piece is decidable; there is no choice here. For the letters one can take rotations of the sphere: $a$ about the third axis, $b$ about the first, both with cosine $3/5$ and sine $4/5$. Different words send the point $(0,1,0)$ to different points. Hence what is doubled is the orbit of this point—an infinite set of points of the sphere with rational coordinates[^6].
 
-*Honestly about what is proved. We do **not** claim “Banach–Tarski is false in ZFC”—in ZFC$+$AC it is a theorem. We do **not** postulate the decomposition. What is proved is something else: *there is no describable, Element-measurable decomposition*—the doubling is incompatible with a nonzero Element measure. The dispelling takes place at the level of the referent, not of truth-value in ZFC.*
+*A measure does not form.* If the pieces of a set, without overlapping, fill it twice after the motions, then every nonnegative finitely additive measure that these motions preserve is zero on it: from $\mu=\mu+\mu$ follows $\mu=0$[^5]. There is no measure under which all the words together have weight $1$ and which multiplication by the letters preserves.
 
-## What It Means to “Dispel”
+*Choice enters at the next step.* To pass from a single orbit to the whole sphere, and from it to the ball, one must take a point in every orbit *at once*. No rule for this is given, and here the Axiom of Choice stands. This is *why* Banach–Tarski is illusory on the Element side: the pieces of the *whole ball* have no rule by which a point belongs to this or that piece.
 
-The Vitali set (non-measurable), the Hamel basis, a well-ordering of $ℝ$—the same story: each requires full choice and has no definable witness (the classical AC-dependence is cited, not reproved). But their phantomness is *of different types*: for Vitali and Banach–Tarski, through a break with measure; for the Hamel basis, through the absence of a canonical process witness; for a well-ordering of $ℝ$, through the absence of an Element order of this type. ToS names them phantoms and dispels them—but carefully.
+*Honestly about what is proved. We do **not** claim “Banach–Tarski is false in ZFC”—in ZFC it is a theorem. We do **not** postulate decompositions of the ball. What is proved is that a single orbit is doubled without choice and that the doubling is incompatible with a nonzero measure preserved by the motions. That the transfer to the whole ball requires choice is classical; it is cited here.*
 
-To dispel is not to “refute an axiom.” Free choice is consistent and independent. To dispel means this: the Element-describable sets of this block have a constructive measurability status, while non-measurability is *optional*—it arises only where an object is introduced by pure choice without such a process. In the Solovay model (ZF$+$DC), under the metatheoretic assumption that an inaccessible cardinal exists, all sets of *real numbers* are Lebesgue measurable—hence non-measurability is not an Element necessity but a consequence of added choice. A phantom is exactly what choice alone adds, without an Element referent; ToS holds to the Element side and honestly marks the rest as an artifact of the formal system.
+## What It Means to “Name a Phantom”
 
-*The registry is a synthesis, not new theorems (except for the Banach–Tarski anchor). Its value is honesty: every construction “beyond the boundary” receives an explicit status, and the boundary “real / removable scaffolding / phantom” is drawn by machine.*
+The Vitali set (non-measurable), the Hamel basis, a well-ordering of $ℝ$—the same story: each requires full choice and has no definable witness (the classical AC-dependence is cited, not reproved). But their phantomness is *of different types*: for Vitali and Banach–Tarski, through a break with measure; for the Hamel basis, through the absence of a canonical process witness; for a well-ordering of $ℝ$, through the absence of an Element order of this type. ToS names them phantoms—but carefully.
+
+To name a phantom is not to “refute an axiom.” Free choice is consistent and independent. To name a phantom means this: the Element-describable sets of this block have a constructive measurability status, while non-measurability is *optional*—it arises only where an object is introduced by pure choice without such a process. In the Solovay model (ZF$+$DC), under the metatheoretic assumption that an inaccessible cardinal exists, all sets of *real numbers* are Lebesgue measurable—hence non-measurability is not an Element necessity but a consequence of added choice. A phantom is exactly what choice alone adds, without an Element referent; ToS holds to the Element side and honestly marks the rest as an artifact of the formal system.
+
+*The registry is a synthesis, not new theorems (except for the Banach–Tarski anchor). Its value is honesty: every construction “beyond the boundary” receives an explicit status, and the boundary “real / removable scaffolding / phantom” is written down as an explicit table.*
 
 ## E/R/R Analysis: The Verdict Registry as a System
 
@@ -51,9 +55,9 @@ Let us analyze by E/R/R in the generating order Rules $\to$ Roles $\to$ Elements
 
 **Elements (L1 + P4).** The bearers are the enumeration of concrete constructions, Boolean diagnostics, the $ℚ$-measure. Under P4 the Element core (processes) and the diagnostics themselves are actual; the illusory “objects” (the Banach–Tarski pieces, the non-measurable Vitali set) are exactly what P4 does not actualize.
 
-**Well-formedness check.** The rule is the verdict; the roles are the status and the diagnostics; the elements are the constructions and the measure; there are no overlaps. Banach–Tarski as a system: the “pieces” (Elements) are declared measure-preserving (Roles), but Element preservation rules this out (Rules) $\Rightarrow$ pieces without a referent $\Rightarrow$ a phantom system.
+**Well-formedness check.** The rule is the verdict; the roles are the status and the diagnostics; the elements are the constructions and the measure; there are no overlaps. Banach–Tarski as a system: the pieces of a single orbit (Elements) are given, the motions are rules, but the role of a measure that the motions preserve cannot be assigned to them; the pieces of the whole ball are not given by any rule at all $\Rightarrow$ without a referent $\Rightarrow$ a phantom system.
 
-**What the analysis yields.** It separates the real (expressible by processes) from removable scaffolding and from phantoms—and does so by machine, with one anchor theorem (Banach–Tarski). The illusory is named honestly: consistent, but without an Element referent. It remains to bring the whole part into one map.
+**What the analysis yields.** It separates the real (expressible by processes) from removable scaffolding and from phantoms—and does so with an explicit table, with one anchor theorem (Banach–Tarski). The illusory is named honestly: consistent, but without an Element referent. It remains to bring the whole part into one map.
 
 All the constructions “beyond the boundary” have received a verdict. The concluding chapter of the part gives a single map: the real content of nonstandard analysis is entirely processual (Element $+$ removable scaffolding by conservativity), while in the ontology of ToS the ZFC phantoms stand to the side of Element mathematics—they are formal objects of the chosen set theory, but not senior to the process content.
 
@@ -63,10 +67,11 @@ All the constructions “beyond the boundary” have received a verdict. The con
 [^2]: `element_core_props`: ElementCore implies $\neg$`needs_AC` and `has_element_witness`; the witnesses are `GermInfinitesimal`, `StandardPart`, `deriv_sq`. Machine-checked, 0 axioms.
 [^3]: `role_limit_scaffold`: RoleLimitTool implies `is_conservative_scaffold` and `needs_AC`; the noncanonicity of the ultrafilter is proved in `UltrafilterRoleLimit` (Chapter 4). Machine-checked, 0 axioms.
 [^4]: `illusory_hallmark`: Illusory implies `needs_AC`, $\neg$`has_element_witness`, $\neg$`is_conservative_scaffold`. Machine-checked, 0 axioms.
-[^5]: `banach_tarski_contradicts_measure`: $\mu=p_1+p_2$, $p_1=\mu$, $p_2=\mu$ imply $\mu=0$; the summary theorem `illusory_constructions_summary` (8 Qed). Machine-checked, 0 axioms.
+[^5]: `a_doubled_set_has_measure_zero` (for any pieces and motions) and `no_measure_is_kept_by_the_letters` (in `ParadoxicalDoubling`). The arithmetic core is `banach_tarski_contradicts_measure`: $\mu=p_1+p_2$, $p_1=\mu$, $p_2=\mu$ imply $\mu=0$; the summary theorem `illusory_constructions_summary` (in `IllusoryConstructions`, 7 Qed). Machine-checked, 0 axioms.
+[^6]: `the_words_are_doubled`, `turns_are_motions_of_the_sphere`, `the_word_moves_the_point`, `different_words_give_different_points`; the summary theorem `the_doubling_without_choice` (in `ParadoxicalDoubling`). That two such rotations generate a free group has long been known; here it is proved by counting remainders modulo $5$. Machine-checked, 0 axioms.
 
 ---
 
 Part: [[19 Nonstandard Analysis over Processes|Part XIX. Nonstandard Analysis over Processes]] · Volume: [[math/index|“Mathematics”]]
 
-Navigation: ← [[math/Volume/19 Nonstandard Analysis over Processes/05 The Boundary Is Invertibility One Seed Negb|Chapter 5. The Boundary Is Invertibility; One Seed negb]] · [[math/Volume/19 Nonstandard Analysis over Processes/07 Synthesis Map of Mathematics Beyond the Boundary|Chapter 7. Synthesis: A Map of Mathematics beyond the Boundary]] →
+Navigation: ← [[math/Volume/19 Nonstandard Analysis over Processes/05 The Boundary Is Invertibility One Seed Negb|Chapter 5. The Boundary and Invertibility; One Seed negb]] · [[math/Volume/19 Nonstandard Analysis over Processes/07 Synthesis Map of Mathematics Beyond the Boundary|Chapter 7. Synthesis: A Map of Mathematics beyond the Boundary]] →
