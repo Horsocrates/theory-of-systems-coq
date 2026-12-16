@@ -2,8 +2,8 @@
 title: "Chapter 1. The First Principle: A = ∃"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/01 Первоначало A = ∃.md"
-sourceBlob: d5c09db05247f106da2dbb422f2bd703cbdd07a0
-translated: 2026-10-20
+sourceBlob: 309a9c9bd756844e2359d99825cf46dfde35aed6
+translated: 2026-12-16
 status: draft
 ---
 
@@ -372,8 +372,8 @@ Parmenides formulates this differently from the way we do here and
 builds it into a further ontological thesis about the character of being
 (one, motionless, eternal), which this volume does not fully share. But
 the *structural core*—the ineliminability of existence through the
-impossibility of denial—is established by Parmenides for the first time
-in the history of philosophy, and it remains valid.
+impossibility of denial—is first established in the history of philosophy
+by Parmenides, and it remains valid.
 
 **Aristotle.**  In Book IV of the *Metaphysics*, Aristotle formulates
 the Law of Non-Contradiction—the first principle of all that is and of
@@ -601,29 +601,23 @@ what is already in the system) or *introduces a name without content*
 (if it claims something that `True` does not contain, while formally
 having the same type).
 
-### The Attempt through `Inhabited`
+### The Attempt through `inhabited`
 
-A natural objection: “`True` is an unsuitable choice. Let us try another
-formalization—say, through the type class `Inhabited`.”
+A natural objection: “`True` is an unsuitable choice. Let us try another formalization—say, through the inhabitedness predicate `inhabited`.”
 
-In Rocq and in the standard library `Coq.Logic.Inhabited` there is a
-type class asserting that a certain type is *inhabited*, that is, has at
-least one inhabitant:
+The base library of Rocq (the module `Init.Logic`) has an inductive predicate asserting that a certain type is *inhabited*, that is, has at least one inhabitant:
 
 ```coq
-Class Inhabited (X : Type) : Prop :=
-  inhabited_witness : X.
+Inductive inhabited (A : Type) : Prop :=
+  inhabits : A -> inhabited A.
 ```
-
-(The exact definition in the standard library differs slightly, using
-`inhabits`, but this is immaterial for our discussion.)
 
 If we wanted to formalize “something exists” through this construction,
 the attempt would look like this:
 
 ```coq
 Axiom A_exists_inhabited :
-  exists (X : Type), Inhabited X.
+  exists (X : Type), inhabited X.
 ```
 
 or, equivalently,
@@ -659,29 +653,13 @@ existence of something *prior to* particular types” (without presenting
 and yet *is not any of the types already defined*. There is no such
 object in CIC.
 
-**Structurally.**  To prove `Inhabited X` for some `X`, one needs a
-*concrete inhabitant*. Otherwise the proof is impossible. But if
-confirming the existence of `X` requires its inhabitant, and inhabitants
-are objects that *already* exist in the type system, then we have
-returned to the same question: *where* do these objects in the type
-system come from? The answer: they appear *through the work of the type
-system itself, which rests on CIC, which in turn rests on the fact that
-existence *is**.
+**Structurally.**  To prove `inhabited X` for some `X`, one needs a *concrete inhabitant*. Otherwise the proof is impossible. But if confirming the existence of `X` requires its inhabitant, and inhabitants are objects that *already* exist in the type system, then we have returned to the same question: *where* do these objects in the type system come from? The answer: they appear *through the work of the type system itself, which rests on CIC, which in turn rests on the fact that existence *is**.
 
-This is the same circularity as in the first attempt, only more
-explicit. To formalize $A = \exists$ through `Inhabited`, one must
-present a type with an inhabitant. But *presenting* a type with an
-inhabitant *already uses* the fact that types and inhabitants *are*.
-Formalizing $A = \exists$ requires $A = \exists$ as the condition of its
-very possibility.
+This is the same circularity as in the first attempt, only more explicit. To formalize $A = \exists$ through `inhabited`, one must present a type with an inhabitant. But *presenting* a type with an inhabitant *already uses* the fact that types and inhabitants *are*. Formalizing $A = \exists$ requires $A = \exists$ as the condition of its very possibility.
 
 ### The Structure of the Boundary
 
-Two attempts—through `True` and through `Inhabited`—are enough to see
-the structure of the discovery. One could try several more
-variants—through `ex` in the standard library, through more general type classes,
-through higher sorts of types—but in every case *one and the same*
-structure will be found:
+Two attempts—through `True` and through `inhabited`—are enough to see the structure of the discovery. One could try several more variants—through `ex` in the standard library, through more general type classes, through higher sorts of types—but in every case *one and the same* structure will be found:
 
 - Either the entry is formally equivalent to what is already in CIC *without any axiom*, and adding it is redundant.
 - Or the entry requires for its proof the *presentation* of a concrete existing object, *and this presentation is exactly what we were trying to formulate as an axiom*.
@@ -713,14 +691,7 @@ $S$ in the same sense in which an ordinary axiom is an internal ground
 of a theory. It can only be a *pre-formal condition of the possibility*
 of formalization itself.
 
-We do not prove this claim formally: in the strict sense, no such proof
-exists, because what is at issue is a metatheoretical observation, not a
-theorem within one system. We *discover* it through the analysis of
-concrete attempts (as was done in the subsections “What the Entry Axiom
-A_exists : True Does” and “The Attempt through Inhabited”) and through
-structural reasoning about the status of formal systems as technical
-implementations of an already-working Logic (see the Methodological
-Introduction, the section on Logic as the structure of being).
+We do not prove this claim formally: in the strict sense, no such proof exists, because what is at issue is a metatheoretical observation, not a theorem within one system. We *discover* it through the analysis of concrete attempts (as was done in the subsections “What the Entry Axiom A_exists : True Does” and “The Attempt through inhabited”) and through structural reasoning about the status of formal systems as technical implementations of an already-working Logic (see the Methodological Introduction, the section on Logic as the structure of being).
 
 **The boundary is ontologically substantive.**  The thesis of the section “The
 Structure of the Boundary” should not be read as a defect of the method
@@ -1117,15 +1088,7 @@ The present volume does not unfold this ontology in its fullness: that is the wo
 time itself becomes possible as a structure, not one of many events
 occurring in time.
 
-**First in the record of the volume: structurally basic.**  In the
-mathematical work of the volume the act of distinction plays the role of
-the *first formalizable*: the first object that is written in Rocq and
-from which what follows is *derived*. This role is *structural*, not
-temporal (it asserts neither the order in which the chapters were
-written nor the order of the author’s research): the act of distinction
-lies at the foundation of the deductive chain, and every
-subsequent object of the volume (number systems, functions, spaces,
-categories) unfolds from it through a sequence of formalizations.
+**First in the record of the volume: structurally basic.**  In the mathematical work of the volume the act of distinction plays the role of the *first formalizable*: the first object that is written in Rocq and from which what follows is *derived*. This role is *structural*, not temporal (it asserts neither the order in which the chapters were written nor the order of the author’s research): the act of distinction lies at the foundation of the deductive chain, and every subsequent object of the volume (number systems, functions, spaces, categories) unfolds from it through a sequence of formalizations. In the formalization itself this link is drawn by the order of exposition, not by the dependence of files: what formally depends on the record `Distinction` is the chain of the foundation—the laws, the principles, E/R/R—whereas numbers, processes, and categories of systems are defined on the inductive types of Rocq and do not load the file of the record.
 
 This structural role agrees with temporal primacy in the ontology:
 precisely because the act of distinction generates time itself as a
@@ -1134,19 +1097,9 @@ sequence, it also turns out to be that with which any structural chain
 would be no sequence—neither ontologically (time) nor structurally
 (deduction).
 
-**First in the record in Rocq: technically prior.**  In the repository
-`theory-of-systems-coq` the record `Distinction` historically appeared
-earlier than the other main structures and serves as the basis for
-further definitions. This is a technical fact about the order of files
-and theorems in the repository, with no claim to an ontological
-statement.
+**First in the record in Rocq: the start of the chain of the foundation.**  In the repository `theory-of-systems-coq` the record `Distinction` stands in the file `foundation/Distinction.v`, with which the chain of the foundation begins: the theorems about the laws, the principles, and E/R/R proceed from it. In the time of writing it is not the first: the file was added in March 2026, after the definitions of levels, systems, and processes. This is a technical fact about the order of files and theorems in the repository, with no claim to an ontological statement.
 
-All three senses of “first”—ontological (generates time), structural
-(basic for deduction), technical (priority in the repository)—agree with
-one another, but they have different grounds and work at different
-levels. When we say that the act of distinction is *the first
-formalizable in the volume*, we use all three senses at once, since in
-our case they coincide on one object.
+The three senses of “first”—ontological (generates time), structural (basic for deduction), technical (the start of the chain of the foundation in the repository)—have different grounds and work at different levels. When we say that the act of distinction is *the first formalizable in the volume*, we use the first two senses; the third concerns one chain of files, not the whole repository.
 
 The properties of the act of distinction as the first formalizable—that
 it rests on $A = \exists$ without being identified with it; that it is
@@ -1208,14 +1161,7 @@ construction `distinction_of`, which builds the corresponding
 distinction from any proposition $P$; and the minimality of the record
 (the necessity of each field).
 
-Chapter 3 will show that the laws of logic $L1, L2, L3, L4$ are
-*derived* from the structure `Distinction` as theorems of Rocq about the
-properties of this record. The Law of Order $L5$ will be included in the
-unified scheme of laws, but it is not extracted from the four fields of
-`Distinction` as directly as $L1$–$L4$: its formal carrier is a separate
-structure of levels, `Level`, with the relation `<<`. Therefore $L5$ is
-the next layer of the formalization, connecting the act of distinction
-with the hierarchy; its status will be discussed separately.
+Chapter 3 will show that the laws of logic $L1, L2, L3, L4$ are *derived* from the structure `Distinction` as theorems of Rocq about the properties of this record—and of what kind this derivation is: $L2$ and $L3$ for the sides of the record are given by its fields `exclusive` and `exhaustive`, $L4$ is obtained from the field `exclusive` in one step, and $L1$ is the reflexivity of equality. Excluded middle for an arbitrary proposition is not derived from the record: it is accepted as the axiom `classic`, and it is proved without axioms that it is equivalent to every proposition being the positive side of some distinction (`every_prop_distinguishes_iff_EM`). The Law of Order $L5$ will be included in the unified scheme of laws, but it is not extracted from the four fields of `Distinction` as directly as $L1$–$L4$: its formal carrier is a separate structure of levels, `Level`, with the relation `<<`. Therefore $L5$ is the next layer of the formalization, connecting the act of distinction with the hierarchy; its status will be discussed separately.
 
 The later chapter on the co-definition of the positive and the negative
 will unfold *co-definition*: one cannot build a `Distinction` having
@@ -1223,11 +1169,7 @@ only one of the sides. The positive and the negative *co-arise* in the
 act itself, and this co-arising structure is the basis for the further
 understanding of dualities in the volume.
 
-The later chapter on the axiomatic layer of Rocq will spell out the
-technical axioms on which work with `Distinction` rests (`classic` and
-`L4_witness`), and will unfold for the first time the mechanism that
-replaces the Axiom of Choice—the transfer of status through E/R/R with
-the use of $L4$ and $L5$.
+The later chapter on the axiomatic layer of Rocq will spell out the technical axioms of the formalization—`classic`, on which work with `Distinction` rests, and `L4_witness`, which is needed further on, in the extraction of a witness—and will be the first place in the volume to unfold the mechanism that replaces the Axiom of Choice: the transfer of status through E/R/R with the use of $L4$ and $L5$.
 
 Chapter 7 will gather the ontological positions of the volume, to which
 it will return throughout all subsequent parts.
@@ -1246,12 +1188,7 @@ down (which, as we saw in § 1.3, leads to degeneration or circularity),
 and *do not pretend* that it is absent (which would be carelessness, a
 hidden appeal to what has been denied recognition).
 
-Within the formal system, the volume has a concrete ground: the act of
-distinction as the first formalizable. From it are derived the laws of
-logic (Chapter 3), typing (Chapter 2.4), and the ontology of the
-positive-negative (Chapter 4). The further work of the volume receives a
-firm foundation in the form of a formal object on which it rigorously
-stands.
+Within the formal system, the volume has a concrete ground: the act of distinction as the first formalizable. From it are derived the laws of logic (Chapter 3), typing (Chapter 2.4), and the ontology of the positive-negative (Chapter 5). The further work of the volume receives a firm foundation in the form of a formal object on which it rigorously stands.
 
 At the same time $A = \exists$ remains a *pre-formal ground* to which
 the volume refers—through the Methodological Introduction, through the
@@ -1274,7 +1211,7 @@ the most important returns:
 
 - **Part IV.** The principle $P4$: infinity is a property of processes, not of completed objects. No exclusion is introduced here; what is *stated* here is a structural fact about the nature of infinity—infinity as a completed object does not exist, since completedness and inexhaustibility are incompatible characteristics. What exists is an infinite *process* as an actual entity, unfolding step by step. The first formalizable in this ontology is `RealProcess` as a function $ℕ \to ℚ$: the primary object of analysis, from which the functions that $ℝ$ performs classically are then reconstructed.
 - **Part X.** Sets as a mode of consideration. The boundary lies between the list as an ontologically primary structure and the set as an abstract “already-gathered” object. The first formalizable on this side of the boundary is the list as an inductive type, on which an operator works in a mode that ignores some of the attributes.
-- **Chapter 14.4.** The fundamental openness of the category $\mathbf{ToS}$. The boundary lies between the concrete levels of the hierarchy $\Sys(L_0), \Sys(L_1), …, \Sys(L_n)$ and a hypothetical “universe of everything,” which this volume does not formalize as a completed object. The first formalizable on this side of the boundary is the very scheme of transition between levels (the functors `forget` and `embed` with their adjunction).
+- **Chapter 14.4.** The fundamental openness of the category $\mathbf{ToS}$. The boundary lies between the concrete levels of the hierarchy $\Sys(L_1), \Sys(L_2), …, \Sys(L_n)$ and a hypothetical “universe of everything,” which this volume does not formalize as a completed object. The first formalizable on this side of the boundary is the very scheme of transition between levels (the forgetful and embedding functors—`ForgetFunctor` and `EmbedToForgettable`—with their adjunction `LevelAdj` on forgettable systems).
 
 In each case *one and the same* matrix works:
 

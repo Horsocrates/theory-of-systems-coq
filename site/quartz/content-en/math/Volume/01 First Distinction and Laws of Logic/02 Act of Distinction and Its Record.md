@@ -2,8 +2,8 @@
 title: "Chapter 2. The Act of Distinction: The Distinction Record"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/02 Акт различия запись Distinction.md"
-sourceBlob: ee8e9abebe6f86b5a2789329c0c22891a37fa928
-translated: 2026-10-20
+sourceBlob: f08d30d7b365e988ad10db72ada9af6cfe3434ac
+translated: 2026-12-16
 status: draft
 ---
 
@@ -189,7 +189,7 @@ Let us take interim stock of the structure of the act of distinction from the st
 
 The Law of Identity $L1$ works twice—once for each of the two sides. The Law of Non-Contradiction $L2$ works once, providing mutual exclusion. The Law of Excluded Middle $L3$ works once, providing joint exhaustiveness. Sufficient Reason works as a meta-structure that shows itself in the very possibility of a grounded building of the act.
 
-The Law of Order $L5$ does not show itself explicitly in this structure; its work concerns the *hierarchy* of acts of distinction, not the structure of a single act. It will be introduced in the later chapter on the structure of levels—as the self-standing structure `Level`, which formalizes the order of levels.
+The Law of Order $L5$ does not show itself explicitly in this structure; its work concerns the *hierarchy* of acts of distinction, not the structure of a single act. It will be introduced in Chapter 4 (as part of the E/R/R ontology) and in Chapter 6—as the self-standing structure `Level`, which formalizes the order of levels.
 
 Thus all the laws of Logic manifest themselves in the act of distinction—some as substantive requirements on the structure of a single act, others as organizing principles of work with acts as a whole. This agrees with what was discovered in § 1.4 of Chapter 1: the act of distinction is *the simplest manifestation of the work of the laws of Logic accessible to a formal record*.
 
@@ -254,7 +254,7 @@ What does it mean “to define the type `Distinction`”? A new type is introduc
 
 This is one of the manifestations of what we discussed in “Over Everything: The Work of Sufficient Reason”: Sufficient Reason is built into the very work of Rocq. It is impossible to build an act of distinction without explicitly presenting grounds for all four of its moments. The formal system requires justifications; the requirement of grounds is the work of Sufficient Reason.
 
-Here it is important to distinguish two cases at once—the *general* record and the *canonical* construction—for in the text that follows we use both, and confusing them leads to imprecision. In the general record `Distinction`, the field `negative` is a *self-standing* proposition of type `Prop`. It is *not* defined syntactically as the negation of the field `positive`: the connection between the positive and the negative sides is given by the fields `exclusive` and `exhaustive`—exclusivity and exhaustiveness—not by an equality. The canonical case—the construction `distinction_of`, to which the chapter will pass in “The Construction distinction_of: Building a Distinction from a Proposition”—chooses the negative side equal to $\neg P$: for an arbitrary proposition $P$ it builds the canonical distinction of $P$ and $\neg P$. The general record is thus wider than the canonical construction: it leaves the negative side an explicit part of the act, without reducing it in advance to the negation of the positive. When below we speak of the negative side as “what the positive is not,” what is meant is the canonical case; the general record does not require this.
+Here it is important to distinguish two cases at once—the *general* record and the *canonical* construction—for in the text that follows we use both, and confusing them leads to imprecision. In the general record `Distinction`, the field `negative` is a *self-standing* proposition of type `Prop`. It is *not* defined syntactically as the negation of the field `positive`: the connection between the positive and the negative sides is given by the fields `exclusive` and `exhaustive`—exclusivity and exhaustiveness—not by an equality. The canonical case—the construction `distinction_of`, to which the chapter will pass in “The Construction distinction_of: Building a Distinction from a Proposition”—chooses the negative side equal to $\neg P$: for an arbitrary proposition $P$ it builds the canonical distinction of $P$ and $\neg P$. The general record is thus wider than the canonical construction in form: it leaves the negative side an explicit part of the act, without reducing it in advance to the negation of the positive. In content, however, the fields `exclusive` and `exhaustive` bind the sides rigidly: in every record the negative side is equivalent to the negation of the positive (`negative_iff_not_positive`, the file `DistinctionCoDefinition.v`, without axioms). When below we speak of the negative side as “what the positive is not,” in the canonical case this is true literally, and for every distinction it is true up to equivalence.
 
 ### Equivalent Mathematical Notation
 
@@ -280,7 +280,7 @@ $$
   \text{exhaustive}(D) = \eta.
 $$
 
-Note that $\varepsilon$ and $\eta$ are *proofs*, not *truth values*. This is a consequence of typing in `Prop`, which we shall discuss in detail in “Why Prop and Not bool: The Position of Logical Realism.” Here we fix only this: $\varepsilon$ and $\eta$ carry *structural* information—they show *how* exclusivity and exhaustiveness are established in the given distinction—and do not reduce to the Boolean values “true/false.”
+Note that $\varepsilon$ and $\eta$ are *proofs*, not *truth values*. This is a consequence of typing in `Prop`, which we shall discuss in detail in “Why Prop and Not bool: The Position of Logical Realism.” Here we fix only this: $\varepsilon$ and $\eta$ are proof terms by which exclusivity and exhaustiveness are established in the given distinction; they do not reduce to the Boolean values “true/false.”
 
 ### The Universe `Prop`
 
@@ -304,9 +304,9 @@ Let us sum up what we have obtained together with the entry `Record Distinction`
 
 **A universal template for subsequent structures.**  The record `Distinction` sets the pattern by which the subsequent structures of the volume will be built. The idea “fix the type, specify its fields, require justifications” works in all the parts:
 
-- In Part IV, the record `CauchyProcess` as a process with a convergence field.
+- In Part IV, the record `CauchySeq` as a process with a convergence field.
 - In Part XI, the record `Group` as a structure with an operation, an identity element, inverse elements, and associativity fields.
-- In Part XII, the record `Category` as a structure with objects, morphisms, composition, and fields of associativity and identity.
+- In Part XIV, the record `Category` as a structure with objects, morphisms, composition, and fields of associativity and identity.
 
 Each time the approach is the same: a structure is a record with fields; the fields divide into *carriers* (data) and *justifications* (proofs of properties). This is the work of Sufficient Reason at the mathematical level: each structure has its grounds, and these grounds are a full part of its formal definition.
 
@@ -371,9 +371,9 @@ In `bool`, proof-irrelevance is trivial: each Boolean value has *exactly one* wa
 
 **Proof-relevance.**  In a subtler version of type theory, proofs have *structure*, and different proofs of one theorem can carry *different information*. This position is called *proof-relevance*—the distinguishability of proofs. It is characteristic of Martin-Löf’s intensional type theory and of homotopy type theory (HoTT), where proofs of identity are interpreted as paths in a topological space, and different paths may be homotopically inequivalent.
 
-**The position of ToS.**  The present volume uses standard CIC, where `Prop` does *not* by default have strict proof-irrelevance, but in most concrete arguments we can accept it (for our purposes of structural analysis, different proofs of one lemma are equivalent).
+**The position of ToS.**  The present volume uses standard CIC, where `Prop` does *not* by default have strict proof-irrelevance; with the axiom `classic` accepted in the volume, it becomes a theorem (for our purposes of structural analysis, different proofs of one lemma are equivalent).
 
-But *the very structure* of the object `Distinction` is *relevant*. Different acts of distinction, even if they lead to one and the same abstract fact, can be *structurally different*: different positive sides, different negative sides, different justifications of exclusivity and exhaustiveness. The record stores this structure; it does not reduce the act to a simple Boolean outcome.
+But *the very structure* of the object `Distinction` is *relevant*. Different acts of distinction, even if they lead to one and the same abstract fact, can be *structurally different*: different positive sides, different negative sides. The record stores this structure; it does not reduce the act to a simple Boolean outcome. The record also stores the justifications of exclusivity and exhaustiveness, but they do not distinguish acts: under the accepted axiom `classic`, a distinction is determined by its two sides (`distinction_determined_by_sides`, the file `DistinctionCoDefinition.v`; the price is `classic`).
 
 In this sense the choice of `Prop` instead of `bool` *preserves structural information* where `bool` would lose it. If we wrote `positive : bool`, we would reduce the positive side to one of two values (`true` or `false`); the whole structure of the statement, its content, its connection with other statements—all of this would vanish. The choice of `Prop` preserves this content as part of the formal object.
 
@@ -450,13 +450,13 @@ The choice of `Prop` in the record `Distinction` is not a local decision concern
 
 Let us briefly indicate where this position will show itself in the subsequent parts, and *what in reality* each of these formalisms describes.
 
-**Part IV: `RealProcess` and analysis.**  Processes of approximation really exist—geometric approximations of the length of a circle, measurements of physical quantities with increasing precision, iterative computations. These processes have a common logical structure: a sequence of approximations with convergence. The type `RealProcess := nat -> Q` is a formal record of this structure in the language of Rocq. The process itself, $r : \texttt{nat} \to \texttt{Q}$, is a computable function living in `Set`. But statements about the process—that it converges, that it represents a concrete geometric or physical value, that it dominates another process—are propositions in `Prop`. In the subsequent parts this will be used as a working approach to the formalization of classical analysis: the data and the processes themselves live in computable types, while statements about their convergence and about the values they represent are formulated in `Prop` (see the discussion of the principle $P4$ and of the continuum hypothesis in the Methodological Introduction).
+**Part IV: `RealProcess` and analysis.**  Processes of approximation really exist—geometric approximations of the length of a circle, measurements of physical quantities with increasing precision, iterative computations. These processes have a common logical structure: a sequence of approximations with convergence. The type `RealProcess := nat -> Q` is a formal record of this structure in the language of Rocq. The process itself, $r : \texttt{nat} \to \texttt{Q}$, is a computable function living in `Set`. But statements about the process—that it converges, that it represents a concrete geometric or physical value, that it dominates another process—are propositions in `Prop`. In the subsequent parts this will be used as a working approach to the formalization of classical analysis: the data and the processes themselves live in computable types, while statements about their convergence and about the values they represent are formulated in `Prop` (see the introductory formulation of the principle $P4$ in the Methodological Introduction and the detailed analysis of $P4$ and of the continuum hypothesis in Chapter 7, as well as in Parts IV, V, and X).
 
 **Part V: topology.**  Continuous processes really exist—motion, deformation, the transfer of a state from one point of space to a neighboring one. They have a common logical structure: the preservation of “closeness” under transformations. The openness of a set, closedness, compactness, connectedness are formal records of aspects of this structure in the language of topology. They are propositions in `Prop`, not computable predicates: for many real topological properties there is no direct checking algorithm. Work in `Prop` here is not a choice of convenience but a way of preserving the logical structure of really discoverable properties of continuous processes.
 
-**Part XII: category theory.**  Families of structures of one kind with systematic transfers between them really exist—physical systems and their transformations, data types in programming and the functions between them, algebraic structures and homomorphisms. These families have a common logical structure: the composition of transfers, identity transfers, the matching of domains. The categorical apparatus is a formal record of this logic in the language of Rocq. The equality of morphisms, the commutativity of diagrams, the existence of universal constructions are propositions about the real structure of connections in the families. An attempt to reduce them to `bool` would destroy the very possibility of working with these real structures.
+**Part XIV: category theory.**  Families of structures of one kind with systematic transfers between them really exist—physical systems and their transformations, data types in programming and the functions between them, algebraic structures and homomorphisms. These families have a common logical structure: the composition of transfers, identity transfers, the matching of domains. The categorical apparatus is a formal record of this logic in the language of Rocq. The equality of morphisms, the commutativity of diagrams, the existence of universal constructions are propositions about the real structure of connections in the families. An attempt to reduce them to `bool` would destroy the very possibility of working with these real structures.
 
-**Part XV: quantum information.**  Quantum systems with their measurable properties really exist—the orthogonality of states, unitary evolution, Hermitian observables, limits on information (entropy). These properties have a logical structure expressed in the formalism of Hilbert spaces. The record of the properties of quantum states and operators in Rocq consists of propositions in `Prop`. The structural properties of physical systems are statements about real structure, not results of computations: for many interesting properties there is no direct checking algorithm, and work in `Prop` serves as the natural way of recording them.
+**Parts VI and XVII: quantum theory and information.**  Quantum systems with their measurable properties really exist—the orthogonality of states, unitary evolution, Hermitian observables, limits on information (entropy). These properties have a logical structure expressed in the formalism of Hilbert spaces. The record of the properties of quantum states and operators in Rocq consists of propositions in `Prop`. The structural properties of physical systems are statements about real structure, not results of computations: for many interesting properties there is no direct checking algorithm, and work in `Prop` serves as the natural way of recording them.
 
 In all four cases one and the same connection is at work: *processes and structures really exist; mathematics records their logical structure formally; in Rocq these records live as propositions, not as computable values, because the real structures being described are in general not decidable by a checking algorithm*. The choice of `Prop` instead of `bool` is the systematic carrying out of this position through all the subsequent work.
 
@@ -495,7 +495,7 @@ This agrees with what was established in Chapter 1: the act of distinction is th
 
 ### The Definition in Rocq
 
-The formal definition of `distinction_of` in Rocq:
+The scheme of the definition of `distinction_of` in Rocq:
 
 ```coq
 Definition distinction_of (P : Prop) : Distinction :=
@@ -511,10 +511,10 @@ Let us examine each of them.
 
 **The proof of `exclusive`.**  The statement $\neg(P \wedge \neg P)$ is provable in Rocq *without any axioms*, constructively. The proof is simple: suppose $P \wedge \neg P$, that is, we have at once $p : P$ and $np : \neg P$. By definition, $\neg P$ is a function $P \to \mathtt{False}$. Applying $np$ to $p$, we obtain an element of type `False`, which is the required contradiction.
 
-In Rocq this is written:
+In Rocq this is written (the theorem `L2_constructive`, the file `BinarityVsTotality.v`):
 
 ```coq
-Lemma no_contradiction_P : forall P : Prop, ~(P /\ ~ P).
+Theorem L2_constructive : forall P : Prop, ~ (P /\ ~ P).
 Proof.
   intros P [p np]. exact (np p).
 Qed.
@@ -540,7 +540,7 @@ Put differently: an algorithm that for any proposition $P$ would return a proof 
 Axiom classic : forall P : Prop, P \/ ~ P.
 ```
 
-This axiom postulates that for any proposition $P$, $P \vee \neg P$ holds. It is not proved constructively (as we have seen); it is *accepted* as a statement of classical logic.
+This axiom postulates that for any proposition $P$, $P \vee \neg P$ holds. It is not proved constructively (as we have seen); it is *accepted* as a statement of classical logic (in the repository the files `Distinction.v` and `ToS_Axioms.v` load this library declaration from the module `Classical_Prop` without introducing their own `Axiom` directive; the files `BinarityVsTotality.v` and `TotalityNow.v` explicitly separate the axiom-free *structural binarity* $\neg\neg(P \vee \neg P)$ and the operator of classical actualization `distinction_of P = actualize (pending_of P) (classic P)`).
 
 In ToS the acceptance of `classic` is grounded ontologically: according to “Metaphysics,” the Law of Excluded Middle is one of the conditions of the work of Logic on $A = \exists$. In reality there is *always* a determinate state of affairs: either something holds or it does not (in one respect). That we have no algorithm to establish, for each concrete $P$, which of the two it is does not cancel the ontological fact: the state of affairs is determinate.
 
@@ -554,7 +554,7 @@ A detailed discussion of all the technical axioms on which ToS rests (`classic` 
 
 ### The Full Proof in Rocq
 
-Taking the above into account, the full definition of `distinction_of` in Rocq has the form:
+Taking the above into account, the full definition of `distinction_of` can be written in Rocq step by step:
 
 ```coq
 Definition distinction_of (P : Prop) : Distinction.
@@ -575,6 +575,8 @@ Let us go through it line by line.
 - The second goal: `P \/ ~ P`. We apply the axiom `classic`: `apply classic.`
 - `Defined.` (rather than `Qed.`)—completes the construction, making the definition *transparent* for further work (the terms `distinction_of` $(P)$ can be unfolded in other proofs).
 
+In the repository the same object is written as one term, without step-by-step tactics: `exact (mkDistinction P (~P) (fun H => match H with conj p np => np p end) (classic P))`. Both records give one and the same definition—the equality is checked by computation (`distinction_of_by_steps_eq`, the file `DistinctionCoDefinition.v`).
+
 In mathematical notation the same object is written more briefly:
 
 $$
@@ -593,7 +595,7 @@ Let us sum up in substance. The construction `distinction_of` shows the followin
 
 **A bridge between statements and acts.**  `distinction_of` is a bridge between two levels of work: the level of *statements* in Rocq and the level of *acts of distinction* as the structural objects of the present work. Any statement available in Rocq can be considered *as* a distinction and worked with in this structure—through the four fields `positive`, `negative`, `exclusive`, `exhaustive`.
 
-**Preparation for deriving the laws.**  From `distinction_of` the laws of logic $L1, L2, L3, L4$ will be derived as theorems about the properties of `Distinction`. Chapter 3 will show concretely that for any $D : \texttt{Distinction}$, in particular for $D = \texttt{distinction\_of} (P)$, formal statements expressing the classical laws of logic are checked. This is the central result of Part I.
+**Preparation for deriving the laws.**  From the record `Distinction` the laws of logic $L1, L2, L3, L4$ will be derived as theorems about its properties; `distinction_of` brings these theorems to every proposition. Chapter 3 will show concretely that for any $D : \texttt{Distinction}$, in particular for $D = \texttt{distinction\_of} (P)$, formal statements expressing the classical laws of logic are checked. This is the central result of Part I.
 
 **Connection with operational realism.**  `distinction_of` agrees with the fixed ontological position: mathematics as a language for describing the logical structure of the real. The construction does not *create* a distinction where there was none; it *makes explicit* the logical structure already present in the statement itself. This is the structure of the *real*: in any real situation where the statement $P$ has meaning, the distinction between $P$ and $\neg P$ has meaning as well.
 
@@ -701,9 +703,9 @@ In other words, at the very first step of mathematical work we have no other obj
 
 **Further extensions come in later chapters.**  This does not mean that the present volume introduces no structures that extend `Distinction`. On the contrary, the later chapters will bring:
 
-- In Chapter 6 (Part I), the type `Level` as a self-standing structure for formalizing the Law of Order $L5$. `Level` *does not enter* `Distinction` itself, because $L5$ concerns the hierarchy of acts of distinction, not the inner structure of a single act.
-- In Part III, structures of relations between distinctions, resting on `Distinction` as the base object but introducing their own superstructure.
-- In Part XI, algebraic structures (groups, rings), in which `Distinction` is used indirectly, through records about the properties of elements and operations.
+- In Chapter 3 (Part I), the type `Level` as a self-standing structure for formalizing the Law of Order $L5$. `Level` *does not enter* `Distinction` itself, because $L5$ concerns the hierarchy of acts of distinction, not the inner structure of a single act.
+- In Part II, structures of relations between distinctions, resting on `Distinction` as the base object but introducing their own superstructure (counting as the length of a list of distinctions).
+- In Part XI, algebraic structures (groups, rings): records of the same kind—a carrier and fields justifying the properties of elements and operations. The record `Distinction` itself is not used in them; the act of distinction is present in them indirectly—every property field is a proposition.
 
 Each of these extensions is *justified* by the level of work at which it is introduced. But in the record `Distinction` itself, as the first formalizable, these extensions are absent. The minimality of the record means that *at the beginning* we carry with us no structure beyond what is strictly necessary for the act of distinction itself.
 
@@ -768,7 +770,7 @@ Chapter 2 introduced the first formal object of the present work—the record `D
 
 ### Connection with Chapter 1
 
-Chapter 1 established the methodological matrix of the present volume: on meeting a structural boundary of formalization, acknowledge it, do not shrink it, and move on to the nearest formalizable object. In Chapter 2 this matrix was *applied for the first time*.
+Chapter 1 established the methodological matrix of the present volume: on meeting a structural boundary of formalization, acknowledge it, do not shrink it, and move on to the nearest formalizable object. In Chapter 2 this matrix was *first applied*.
 
 - **Acknowledge the boundary.** $A = \exists$ remains the pre-formal ground and is not formalized in the entries of Rocq. The boundary established in § 1.3 is preserved.
 - **Do not shrink it.** No artificial constructions that try to get around this boundary are introduced (such as `Axiom A_exists : True` or the like); $A = \exists$ remains a fundamental fact of the ontology of “Metaphysics.”

@@ -2,8 +2,8 @@
 title: "Chapter 6. The Axiomatic Minimum and the Status Mechanism"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/06 Аксиоматический минимум и механизм статуса.md"
-sourceBlob: ccb0c406ca6789df92de7ba464af5aec31378557
-translated: 2026-10-20
+sourceBlob: 5f5bd60d73a92d1f8ed0dce6fdd0eee6687ca2be
+translated: 2026-12-16
 status: draft
 ---
 
@@ -95,9 +95,8 @@ potential (but not completed) infinity, which agrees with $P4$
 with a minimal number of explicit declarations: a significant part of the
 substantive requirements of ToS is already structurally built into CIC.
 
-**Layer B: the technical attestations of $L3$ and $L4$ in CIC.** 
-The second layer is two statements declared in the file
-`ToS_Axioms.v` of the repository[^1] as `Axiom`. They are:
+**Layer B: the technical attestations of $L3$ and $L4$ in CIC.**
+The second layer is two statements on which the logic of the repository stands: `L4_witness`, declared in the file `ToS_Axioms.v` of the repository[^1] as an `Axiom`, and `classic`, which the same file takes from the Rocq standard library, where it is declared as an `Axiom`. They are:
 
 - **`classic`**—the statement that for every proposition $P$, $P \vee \neg P$ holds. In substance, the law $L3$, derived in ToS from the arrangement of the act of distinction (Chapter 3, § 3.4). Technically, a declaration needed for working with $L3$ in the CIC environment, which does not have it by default.
 - **`L4_witness`**—the statement that from an existence $\exists x.  P(x)$ one can extract a concrete element $x$ together with a proof of $P(x)$. In substance, the formal apparatus of self-grounding by the law $L4$ (Chapter 3, § 3.5). Technically, a declaration needed for the constructive extraction of a witness in CIC.
@@ -106,22 +105,10 @@ This layer is discussed in detail in § 6.2 (`classic`) and § 6.3
 (`L4_witness`) of the present chapter. One thing is essential now:
 *beyond the CIC platform, ToS-Coq has no other `Axiom` declarations*.
 
-**Layer C: the definitions and theorems of ToS.** 
-The third layer is all the remaining content of the repository: the
-record `Distinction`, the construction `distinction_of`, the lemma
-`co_constitution`, the $E/R/R$ structure (Chapter 4), the theorems
-$L1$–$L5$ (Chapter 3), the theorems $P1$–$P4$ (Chapter 4), and the work
-of the subsequent parts of the present volume. These are definitions and
-proved statements; they introduce no new axioms but work on the two lower
-layers.
+**Layer C: the definitions and theorems of ToS.**
+The third layer is all the remaining content of the repository: the record `Distinction`, the construction `distinction_of`, the lemma `co_constitution`, the $E/R/R$ structure (Chapter 4), the theorems $L1$–$L5$ (Chapter 3), the theorems $P1$–$P4$ (Chapter 4), and the work of the subsequent parts of the present volume. These are definitions and proved statements; they introduce no new laws but work on the two lower layers. The law $L3$ for an arbitrary proposition belongs to layer B; the theorems of layer C about it are a property of an already built record (the field `exhaustive`) and the absence of a third side (`L3_binarity`).
 
-*All the content of the ToS repository that goes beyond the CIC platform
-reduces *logically* to two laws requiring axiomatic registration—$L3$
-and $L4$. These registrations are not founding postulates; they are
-technical marks that indicate the places where ontologically primary laws
-meet the concrete type system of CIC. (Technically, $L3$ is registered in
-more than one place in the current repository—see § 6.2; this is a
-matter of synchronization, not an extension of the axiomatics.)*
+*All the content of the ToS repository that goes beyond the CIC platform reduces *logically* to two laws requiring axiomatic registration—$L3$ and $L4$. These registrations are not founding postulates; they are technical marks that indicate the places where ontologically primary laws meet the concrete type system of CIC. (Technically, $L3$ is brought in from a single library module, `Classical_Prop`, and the repository has one `Axiom` declaration of its own—`L4_witness`; see § 6.2.)*
 
 ### A Terminological Clarification: $L4$ and `L4_level`
 
@@ -221,22 +208,7 @@ variant of the Law of Excluded Middle but uses what is already fixed in
 the Rocq platform—the very fact that working with classical logic in CIC
 requires an explicit declaration exists in Rocq independently of ToS.
 
-A precise remark on the current state of the repository is, however,
-necessary. Logically, the project has *two* assumed axiomatic
-declarations—$L3$ and $L4$. Technically, however, $L3$ is registered in
-more than one place: besides the re-export from `ToS_Axioms.v`, in some
-early foundation files—in particular, in `Distinction.v`—$L3$ is declared
-*locally*, by the direct line
-`Axiom classic : forall P : Prop, P \/ ~ P`,
-with the accompanying comment “1 axiom (classic = L3).” In substance this
-is the very same $L3$; but technically it is a separate local `Axiom`
-declaration, not reduced to the central `ToS_Axioms.v`. Therefore the
-thesis “everything beyond the CIC platform fits into two declarations”
-should be understood *logically* (two laws—$L3$ and $L4$), not as a claim
-that the code contains exactly two physical `Axiom` lines. This is a
-place that should be synchronized in the repository: remove the local
-`Axiom classic` from `Distinction.v` and replace it with an import of
-`ToS_Axioms`, bringing the project to a single center of axioms.
+A precise remark on the state of the repository is, however, necessary. Logically, the project has *two* axiomatic declarations—$L3$ and $L4$. Technically, $L3$ was for a long time registered in more than one place: besides the re-export from `ToS_Axioms.v`, in two files—`Distinction.v` and `BorelDeterminacy.v`—it was declared *locally*, by the direct line `Axiom classic : forall P : Prop, P \/ ~ P`. In substance this was the very same $L3$; but the compiler counted such declarations as different axioms. Since November 2026 they have been removed: both files load the declaration of the standard library—the same one that `ToS_Axioms.v` re-exports—and `Print Assumptions` names one axiom for $L3$. At the same time the declarations of the Navier–Stokes section (two axioms and two parameters about the coefficients of the nonlinear term) were turned into premises: the theorems of the section receive them as an argument. Therefore the thesis “everything beyond the CIC platform fits into two declarations” holds both *logically* (two laws—$L3$ and $L4$) and by lines of code: the repository has one `Axiom` line—`L4_witness`—while `classic` comes from the standard library.
 
 ### Why CIC Does Not Have $L3$ by Default
 
@@ -361,10 +333,7 @@ coincide here in result but differ in nature.
 
 ### Derived Principles from `classic`
 
-From `classic`, as from an initial statement, the ToS repository derives
-several frequently used derived principles. They are theorems (not
-axioms), but they are systematically applied in further code; it is
-useful to fix them already in the present section.
+From `classic`, as from an initial statement, derived principles are obtained in the ToS repository. They are theorems (not axioms); it is useful to fix them already in the present section.
 
 **Double negation (`NNPP_from_L3`).** 
 The statement $\neg \neg P \to P$—so-called *double negation*—is
@@ -401,16 +370,7 @@ statement is essential: it makes it possible to pass from a statement of
 the existence of one of the sides to the *computational* distinguishing
 of this side.
 
-Here it is important to avoid an inaccuracy. `L3_informative` is *not*
-required for the construction `distinction_of`: as can be seen from the
-file `Distinction.v`, `distinction_of` $(P)$ lives in Prop and, for the
-field `exhaustive`, uses only `classic` $P : P \vee \neg P$—a
-propositional disjunction, not the informative $\{P\}+\{\neg P\}$.
-`L3_informative` is needed in *other* places—where a branch must be
-distinguished computationally, that is, where a passage from a
-propositional disjunction to an informative one (from Prop to `Type`) has
-to be made. It is precisely for such a passage that *both* axioms are
-needed; `distinction_of` makes no such passage.
+Here it is important to avoid an inaccuracy. `L3_informative` is *not* required for the construction `distinction_of`: as can be seen from the file `Distinction.v`, `distinction_of` $(P)$ fills the field `exhaustive`, which lives in Prop, with the value `classic` $P : P \vee \neg P$—a propositional disjunction, not the informative $\{P\}+\{\neg P\}$. `L3_informative` is needed in *other* places—where a branch must be distinguished computationally, that is, where a passage from a propositional disjunction to an informative one (from Prop to `Type`) has to be made. It is precisely for such a passage that *both* axioms are needed; `distinction_of` makes no such passage.
 
 Having fixed `classic` as the first of the two `Axiom` declarations in
 ToS and its substantive connection with the law $L3$, we pass to the
@@ -766,20 +726,8 @@ platform, nothing more. They are not the “foundations” of the derivation;
 they are technical attestations that the derivation has reached points at
 which a particular platform requires registration.
 
-**Consequence for the rest of the chapter.** 
-§ 6.5 below discusses classical axioms and constructions that are
-*incompatible* with the position of ToS. It is essential to understand
-in what sense they are incompatible. They are *not* rejected as
-“postulates that ToS chooses not to accept”—such a choice would come from
-the postulational position, in which ToS does not stand. They turn out to
-be excluded as a *consequence*: the derivation from the act of
-distinction, unfolded in ToS, excludes them as structurally impossible.
-The principle $P4$ of Chapter 4 is a *theorem*, not an axiom (it is
-derived from the arrangement of the act of distinction through a chain of
-steps); and this theorem has a consequence: completed infinity as an
-object is structurally impossible. The Axiom of Choice, which requires
-completed infinity for its formulation, turns out to be incompatible with
-$P4$—not by our refusal, but by strict formal consequence.
+**Consequence for the rest of the chapter.**
+§ 6.5 below discusses classical axioms and constructions that are *incompatible* with the position of ToS. It is essential to understand in what sense they are incompatible. They are *not* rejected as “postulates that ToS chooses not to accept”—such a choice would come from the postulational position, in which ToS does not stand. They turn out to be excluded as a *consequence*: the derivation from the act of distinction, unfolded in ToS, excludes them as structurally impossible. The principle $P4$ of Chapter 4 is not an axiom: in substance it is derived from the arrangement of the act of distinction through a chain of steps. In the formalization it is written as the property of actuality bounded at each stage (`P4_stage_bounded`): for the process of stages this property is proved, and in the theorems on incompatibility it enters as a premise. Its consequence—completed infinity as an object is incompatible with it—is proved in conditional form, under a bridge connecting membership with actuality (§ 6.5). The Axiom of Choice, read as the completed graph of a choice function, turns out to be incompatible with $P4$—not by our refusal, but by formal consequence, under the same bridge.
 
 Having fixed the derivational nature of the position of ToS and having
 indicated that the incompatibilities with classical constructions are
@@ -837,14 +785,8 @@ from a nonempty list is an operation laid into the construction itself:
 $L5$ does not choose between equally valid alternatives but realizes the
 ontological order laid into the structure.[^6]
 
-**The stratification of levels.** 
-The principle $P1$ (Chapter 4) gives the hierarchy of levels: $L1$,
-`LS L1`, `LS (LS L1)`, and so on. Objects are distinguished by levels; an
-object of level $L$ cannot contain objects of the same level. This
-stratification is built into the type system of CIC through the universe
-hierarchy ($Prop$, $\texttt{Type}_0$, $\texttt{Type}_1$, $…$); in substance it
-expresses a structural consequence of the act of distinction—the
-impossibility of self-inclusion, analyzed in Chapter 4.
+**The stratification of levels.**
+The principle $P1$ (Chapter 4) gives the hierarchy of levels: $L1$, `LS L1`, `LS (LS L1)`, and so on. Objects are distinguished by levels; an object of level $L$ cannot contain objects of the same level. In the formalization the levels are given by an inductive type of labels of their own, `Level`, and the order on the labels has no loops (`P1_no_self_membership`). The type system of CIC carries an exclusion of the same kind in its universe hierarchy ($Prop$, $\texttt{Type}_0$, $\texttt{Type}_1$, $…$): a type does not contain the type of its own universe. In substance both express a structural consequence of the act of distinction—the impossibility of self-inclusion, analyzed in Chapter 4.
 
 **The $E/R/R$ structure.** 
 From the arrangement of distinction unfolded in Chapter 4, the separation
@@ -970,21 +912,10 @@ principle; but the Rocq theorem has precisely a conditional form, and one
 should not ascribe to the code an unconditional exclusion of “any completed
 infinity.”
 
-**The Axiom of Choice in its full formulation.** 
-The Axiom of Choice asserts the existence of a choice function
-$f : I \to A$ for an arbitrarily large indexed family of existentials. If
-$I$ is potentially infinite, such a function *as an object* means the
-simultaneous holding of infinitely many values—that is, a completed
-infinity. For the reason already analyzed, this is not built in ToS: the
-presence of a choice function $f : ℕ \to ℕ$ produces the graph
-$\{(n, f(n)) \mid n \in ℕ\}$—a completed infinite object, incompatible
-with $P4$.[^10]
+**The Axiom of Choice in its full formulation.**
+The Axiom of Choice asserts the existence of a choice function $f : I \to A$ for an arbitrarily large indexed family of existentials. If $I$ is potentially infinite, such a function *as an object* means the simultaneous holding of infinitely many values—that is, a completed infinity. For the reason already analyzed, such a reading is not accepted in ToS: the graph $\{(n, f(n)) \mid n \in ℕ\}$ of a function $f : ℕ \to ℕ$, taken as a completed whole, is incompatible with $P4$—in the same conditional form, under the bridge.[^10] The choice function itself, as a *rule* that answers a presented index, is built all the same (§ 6.6).
 
-The work for which classical mathematics requires the Axiom of Choice is
-performed in ToS by the $L5$ mechanism—but *only* for finite families.
-The case of infinite families has no analogue in ToS for a principled
-reason: simultaneous choice over infinitely many independent places is
-structurally incompatible with the process nature of infinity.
+The work for which classical mathematics requires the Axiom of Choice is performed in ToS by the $L5$ mechanism wherever each member of the family is presented by a finite list: for finite families and—as a rule that answers a presented index—for a family indexed by the whole of $ℕ$. What has no analogue in ToS is something else: the reading of an infinite family of choices as made all at once—simultaneous choice over infinitely many independent places is structurally incompatible with the process nature of infinity.
 
 **Russell’s paradox.** 
 The construction “the set of all sets that do not contain themselves,”
@@ -1003,32 +934,18 @@ In ToS, Russell’s paradox is not an “avoided paradox”: it simply *cannot
 be formulated*. The construction on which it is built has no place in the
 system.[^11]
 
-**Impredicative definitions through a totality.** 
-Definitions of the kind “$X$ is the object having such-and-such a
-property among all objects of its type,” in which what is being defined
-quantifies over a totality of which it is itself a part, are impossible in
-ToS precisely because the system has no corresponding *completed*
-totalities. Their role is played by inductive definitions, in which an
-object is specified by *listing* constructors, not by selection from a
-totality.
+**Impredicative definitions through a totality.**
+Definitions of the kind “$X$ is the object having such-and-such a property among all objects of its type,” in which what is being defined quantifies over a totality of which it is itself a part, are impossible in ToS precisely because the system has no corresponding *completed* totalities. Their role is played by inductive definitions, in which an object is specified by *listing* constructors, not by selection from a totality. (The summary ledger of all nine axioms of $\mathrm{ZFC}$ in relation to the laws of ToS is set out without axioms in the file `src/foundation/ZFCAxiomLedger.v`, 9 Qed: eight axioms are trivial in types or replaced by $P1$, $P4$, and $L5$, and exactly one axiom—the infinite power set `Powerset`—is assigned to the role-limit (`RoleLimit`) in the theorem `only_powerset_is_role_limit`, whereas the finite power set `bitvectors n` of cardinality $2^n$ is built on the side of the element; details in Chapter X.6.)
 
 ### The Rocq Standard Library: Which Modules Are Not Used
 
-The Rocq standard library contains a number of modules that implement
-classical constructions which turned out to be impossible in ToS:
+The Rocq standard library has modules that declare description principles as axioms of their own:
 
-- `Coq.Logic.ClassicalDescription`—the definition of an object through a property, relying on the Axiom of Choice.
-- `Coq.Logic.ClassicalEpsilon`—Hilbert’s $\epsilon$-operator, which chooses an arbitrary witness, relying on the Axiom of Choice.
-- `Coq.Logic.IndefiniteDescription`—indefinite description, another form of choice.
+- `Coq.Logic.ClassicalDescription`—excluded middle together with definite description: the extraction of a unique witness.
+- `Coq.Logic.ClassicalEpsilon`—excluded middle together with indefinite description, and Hilbert’s $\epsilon$-operator built on them.
+- `Coq.Logic.IndefiniteDescription`—indefinite description.
 
-These modules are not imported in the ToS repository. This is not an exclusion
-in the sense of an act of will—it is a natural consequence of the fact
-that these modules bring into CIC what ToS does not have (the Axiom of
-Choice and its variants). Were they imported, a construction would appear
-in the repository that has no ground in the derivation from the act of
-distinction. In a comment of the file `ToS_Axioms.v` the corresponding
-modules are explicitly marked as unused—this mark is a technical
-reminder, not an additional rule.
+These modules are not imported in the ToS repository. The reason is not that they are stronger than what has been accepted: by statement their axioms coincide with `classic` and `L4_witness` (definite description, with their consequence `L4_definite`), and everything these modules give is derived from the two declarations of ToS. The reason lies in accounting: an import would add a second declaration of the same statement under another name, and the output of `Print Assumptions` would no longer show that a theorem stands precisely on `L4_witness`. In a comment of the file `ToS_Axioms.v` the corresponding modules are explicitly marked as unused—this mark is a rule of accounting, not an additional postulate.
 
 Having fixed the relation of the constructions of ToS to classical
 material—what of the classical is reproducible, what is not, and why
@@ -1348,27 +1265,9 @@ status.
 Precision is needed here as to what has been formalized in the repository
 and what has not yet been.
 
-The repository formalizes a *simpler* mechanism than the full status
-mechanism analyzed in § 6.6. Namely: the resolution of a nonempty list by
-order—the lemma `l5_res_rule` in the file
-`src/FormationRules.v`[^13]—and the choice of the first element—the
-function `L5_choose` in the file
-`src/foundation/P4_Eliminates_AC.v`. These constructions formalize that,
-given an order on the elements and a nonempty list, a process unfolded by
-$L5$ always arrives at a definite result.
+The repository formalizes a *simpler* mechanism than the full status mechanism analyzed in § 6.6. Namely: the resolution of a nonempty list by order—the lemma `l5_res_rule` in the file `src/FormationRules.v`[^13] (and also the invariance of the resolution `l5_resolve_gen` under permutations and repetitions of the list over an arbitrary decidable linear order `DecTotalOrder`—`l5_resolve_gen_deterministic` in `src/L5Resolution.v`, 18 Qed, 0 axioms)—and the choice of the first element—the function `L5_choose` in the files `src/foundation/P4_Eliminates_AC.v` and `src/foundation/P4ProhibitsAC.v`. These constructions formalize that, given an order on the elements and a nonempty list, a process unfolded by $L5$ always arrives at a definite result.
 
-The full status mechanism described in § 6.6—with a state of the form
-“standing maximum plus list of repeated maxima,” with a step function,
-and with the reset of repeats when the maximum changes—is *not*
-formalized in the current repository as a separate automaton file. For
-now it should be understood as a *substantive scheme*: an exact
-description of how the process of status assignment is arranged, which
-*can* be formalized by a separate finite-automaton file (with a state
-record, a step function, and theorems about the uniqueness of the status
-of maximum at each stage and about the reset of repeats). The sequence
-$1,3,2,5,4,5,7,7$ analyzed step by step is an exact illustration of this
-scheme; but it is not yet backed by a machine-checked registration of the
-whole mechanism.
+The full status mechanism described in § 6.6—with a state of the form “standing maximum plus list of repeated maxima,” with a step function, and with the reset of repeats when the maximum changes—is formalized by a separate automaton file, `StatusMechanism.v`: the state of a stage and the step function are written down; proved are the uniqueness of the bearer of the status of maximum at each stage (`status_maximum_unique`), the reset of repeats when the maximum changes (`status_reset_on_new_max`), the transfer of status only under strict excess (`status_holder_changes_only_on_strict_excess`), and the invariant: the standing maximum is the greatest of the values passed, and the repeats are exactly the later positions equal to it (`status_run_inv`). The sequence $1,3,2,5,4,5,7,7$ analyzed step by step is reproduced by computation, stage by stage (from `example_stage_0` to `example_stage_8`), including the loss of status by the sixth element at step 7 (`example_sixth_gains_and_loses`). The values in the automaton are natural numbers, as in the example.
 
 **A remark on two files: `AC_is_L5` and the exclusion of AC.** 
 Let us separately note a place that requires care. The file
@@ -1459,9 +1358,7 @@ as its elements. The paradox is blocked neither by an axiom nor by an
 after-the-fact check—it is blocked by the fact that *the corresponding
 expression is not a well-formed type*.
 
-In the repository the hierarchy of levels of ToS[^14] is built on top of
-the universe hierarchy of CIC: the formal type hierarchy of ToS rests on
-the one that CIC already has.
+In the repository the hierarchy of levels of ToS[^14] is given alongside the universe hierarchy of CIC, by a separate markup: the type of labels `Level` with the order `level_lt`, for which the impossibility of self-inclusion is proved by a theorem (`P1_no_self_membership`). The universe hierarchy of CIC acts here independently of the labels: a system whose domain would be the systems themselves does not pass the universe check, and systems of a higher level refer in the code to systems of a lower one through indices.
 
 ### Inductive Types and $P4$
 
@@ -1803,10 +1700,7 @@ does not preexist the process—it is assigned at a step. In quantum
 measurement, a determinate value does not preexist the measurement—it is
 registered in it.
 
-And all of this is, at its root, the motif of the act of distinction with
-which ToS begins: determinacy arises *in* the act of distinction, not
-*before* it. What has not been distinguished is not “determinate but
-hidden”; it is *indeterminate*, and determinacy comes with the act.
+And all of this is, at its root, the motif of the act of distinction with which ToS begins: determinacy arises *in* the act of distinction, not *before* it. What has not been distinguished is not “determinate but hidden”; it is *indeterminate*, and determinacy comes with the act (formally, the three modes—the actual `actual_on`, the potential `potential_on`, and the absence of distinction—and the exclusion of a fourth, “semi-determinate” state, `no_partial_distinction`, are in the file `src/foundation/DistinctionCoDefinition.v`; that what is permitted need not come to be—“may be” does not mean “will be, but hidden”—is shown on a model example by the theorems `potential_expires` and `eternalism_refuted` in `src/foundation/TotalityNow.v`; binarity and totality are separated in `src/foundation/BinarityVsTotality.v`).
 
 ### The Derivation of Physics: Beyond the Volume
 
@@ -1846,10 +1740,7 @@ derivation is the subject of physics.*
 
 ### The Completion of the Chapter
 
-Chapter 6 has completed the *formal* dimension of Part I: the apparatus
-has been analyzed—the Laws, the Principles, the $E/R/R$ structure, the
-technical foundations of the implementation in Rocq, the status
-mechanism. This apparatus has been built and formally checked.
+Chapter 6 has completed the *formal* dimension of Part I: the apparatus has been analyzed—the Laws, the Principles, the $E/R/R$ structure, the technical foundations of the implementation in Rocq, the status mechanism. This apparatus has been built; what is formally checked in it is what the chapter names by name—the derived principles from the two declarations, the resolution of a list by the order $L5$, choice as a rule, the conditional exclusion of the completed graph, and the status mechanism of § 6.6. Two Laws—$L3$ and $L4$—are registered by declarations.
 
 There remains, however, one more layer of Part I—not a formal but an
 *ontological* one. Throughout Chapters 1–6, positional decisions were
@@ -1876,16 +1767,16 @@ the continuum, to the foundations of analysis.
 [^3]: More precisely, through the line `Require Export Coq.Logic.Classical_Prop` in the file `ToS_Axioms.v`: `classic` is declared as an `Axiom` in the Rocq standard library and re-exported from there.
 [^4]: These are the modules `Coq.Logic.ClassicalDescription`, `Coq.Logic.ClassicalEpsilon`, and `Coq.Logic.IndefiniteDescription`, listed in a comment of the file `ToS_Axioms.v` as excluded from import.
 [^5]: The formal check of this arrangement is in the file `src/foundation/P4_Eliminates_Infinity.v` of the repository `theory-of-systems-coq`.
-[^6]: The formalization of the mechanism is the function `L5_choose` in the file `src/foundation/P4ProhibitsAC.v` and the theorem `AC_is_L5` in the file `src/foundation/P4_Eliminates_AC.v`.
+[^6]: The formalization of the mechanism is the function `L5_choose` (defined in the files `src/foundation/P4_Eliminates_AC.v` and `src/foundation/P4ProhibitsAC.v`) and the theorem `AC_is_L5` in the file `src/foundation/P4_Eliminates_AC.v`.
 [^7]: The file `src/foundation/P4_Eliminates_ATR.v`. The theorem `P4_eliminates_ATR0` in it fixes the base and step equations of the iteration (`iterate_pred` at `OZero` and at `OSucc`).
-[^8]: The file `src/foundation/P4_Eliminates_Pi11.v`. In it `Program := nat`, and `eval_program` is declared as a `Parameter`; the theorem `P4_eliminates_Pi11` establishes the equivalence of the $P4$-defined quantification `P4_forall_functions` with quantification over `nat`.
+[^8]: The file `src/foundation/P4_Eliminates_Pi11.v`. In it `Program := nat`, and the table of codes `eval_program` is a section variable without any properties; the theorem `P4_eliminates_Pi11` establishes that the $P4$-defined quantification `P4_forall_functions` is quantification over functions given by codes.
 [^9]: The file `src/foundation/P4CompletedInfinity.v`, the type `CompletedInfSet`. The theorem `completed_inf_contradicts_P4`.
-[^10]: The formal proof of the incompatibility is in the file `src/foundation/P4ProhibitsAC.v`.
-[^11]: The formal check is in the file `src/foundation/P4ProhibitsImpredicative.v`, the theorem `P4_dissolves_russell`.
+[^10]: The file `src/foundation/P4ProhibitsAC.v`: the theorem `completed_graph_contradicts_P4`—the graph of a total function, read as a completed whole (a bridge premise), contradicts $P4$-boundedness; this holds for any function, not only for a choice function. The statement `AC_on_nat` about a family of nonempty lists is not refuted by this: in the same file it is proved (`AC_on_nat_as_rule`).
+[^11]: The formal side is in the file `src/foundation/P4ProhibitsImpredicative.v`: Russell’s condition, written as a premise, leads to a contradiction under any membership relation (`russell_contradiction_without_P1`); the collector of the condition over a domain lies outside this domain (`russell_collector_escapes`), therefore a domain that has the collector is not completed (`russell_requires_completed_totality`). The level side is `P1_no_self_membership` in the file `src/TheoryOfSystems_Core_ERR.v`.
 [^12]: The corresponding type `Observable` in the file `src/CoinductiveSystems.v` of the repository. A detailed discussion of coinductive systems is given in later parts of the present volume.
 [^13]: `l5_res_rule`: for a nonempty list with a decidable total order, the function `l5_resolve_gen` returns a value of a definite form (`Some v`).
-[^14]: The type `Level` and the relation `level_lt` in the file `src/TheoryOfSystems_Core_ERR.v`; the formal hierarchy of ToS is built on top of the universe hierarchy of CIC.
-[^15]: The process nature of infinity is fixed in the file `src/foundation/ProcessP4Synthesis.v` of the repository—in the formulation “infinity is a process, not an object” and in the construction of a generating process.
+[^14]: The type `Level` and the relation `level_lt` in the file `src/TheoryOfSystems_Core_ERR.v`; the irreflexivity of the order is `P1_no_self_membership`. Systems of all levels lie in one universe; the level of a domain is given by the label field `crit_level_witness` of the record `Criterion`.
+[^15]: The process nature of infinity is represented in the repository by theorems: every stage of a process of the general kind is continued by the next one, and no finite list holds all of its stages (`gen_process_stage_extends`, `gen_process_never_completed`, the file `src/foundation/StatusMechanism.v`). In the file `src/foundation/ProcessP4Synthesis.v`, whose header carries the formulation “infinity is a process, not an object,” there are proved the conditional exclusion of completed infinity (under the bridge, § 6.5), potential infinity—beyond every number there is a greater one—and the finiteness of every initial segment of the process `GenProcess`.
 [^16]: In particular, the file `src/foundation/UnistochasticFromGraph.v`: matrices over $ℚ$, orthogonality, the entrywise square (`gamma_of`), double stochasticity, unistochasticity, the concrete examples $2\times2$ and $3\times3$, and the theorem `unistochastic_implies_DS` are formalized.
 
 ---

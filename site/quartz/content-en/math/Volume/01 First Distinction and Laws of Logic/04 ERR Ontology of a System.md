@@ -2,8 +2,8 @@
 title: "Chapter 4. E/R/R: The Ontology of a System"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/04 ERR онтология системы.md"
-sourceBlob: 52f1321145342f196fa56842bc7aa59bcb56964b
-translated: 2026-10-20
+sourceBlob: f1075b656f1d283318ad004ccf8faa98760ac63c
+translated: 2026-12-16
 status: draft
 ---
 
@@ -20,7 +20,7 @@ A = \exists \;\to\; \text{Distinction} \;\to\;
   L1\text{–}L5 \;\to\; P1\text{–}P4 \;\to\; E/R/R.
 $$
 
-Here, however, precision is needed about what exactly has been formalized. The links $\text{Distinction} \to L1$–$L5$ and $L1$–$L5 \to P1$–$P4$ are formal theorems of Rocq (the files `LawsFromDistinction.v` and `PrinciplesFromLaws.v`). The concluding link is analyzed in the file `ERRFromDistinction.v`, and this file fixes a *narrower* core of the chain than the full architectural scheme: it derives the E/R/R structure directly from the record `Distinction` and the laws, without carrying out a *separate* formal theorem of the form “from $P1$–$P4$ follows E/R/R.” The full bridge through $P1$–$P4$ is a conceptual interpretation of the architecture: it is substantively correct and may later be strengthened by a separate theorem, but *at present* it is not written in the repository as a single formal dependency. We shall keep this difference between the architectural scheme of the volume and the actual content of the file in view throughout the chapter.
+Here, however, precision is needed about what exactly has been formalized. The links $\text{Distinction} \to L1$–$L5$ and $L1$–$L5 \to P1$–$P4$ are written as theorems of Rocq (the files `LawsFromDistinction.v` and `PrinciplesFromLaws.v`), and they are written differently. What in the first link is given by the record and what is derived from it is stated in Chapter 3. In the second link the theorems of the file `PrinciplesFromLaws.v` assert the principles themselves; the laws stand among the premises for one of them—$P1$ (the file `PrinciplesFromLawsDerived.v`, see below). For $P2$, $P3$, and $P4$ the passage from law to principle is carried out in the text of the present chapter: in the formalization $P2$ is a field of the record `Criterion`, $P3$ is the definition of a relation, $P4$ is the choice of the type $\mathbb{N} \to \mathbb{Q}$. The concluding link is analyzed in the file `ERRFromDistinction.v`, and this file fixes a *narrower* core of the chain than the full architectural scheme: it marks up the record `Distinction` by three aspects—elements, roles, rules—without carrying out a *separate* formal theorem of the form “from $P1$–$P4$ follows E/R/R.” The full bridge through $P1$–$P4$ is a conceptual interpretation of the architecture: it is substantively correct and may later be strengthened by a separate theorem, but *at present* it is not written in the repository as a single formal dependency. We shall keep this difference between the architectural scheme of the volume and the actual content of the file in view throughout the chapter.
 
 Let us begin by completing the derivation chain.
 
@@ -28,7 +28,7 @@ Let us begin by completing the derivation chain.
 
 ### From Laws to Principles
 
-The laws $L1$–$L5$, derived in Chapter 3, are the conditions of determinacy in their most general form. For these conditions to yield the *structure of a system*, one more intermediate step is needed: bringing to light the *principles* in which the laws work together.
+The laws $L1$–$L5$, traced in Chapter 3 in the record `Distinction`, are the conditions of determinacy in their most general form. For these conditions to yield the *structure of a system*, one more intermediate step is needed: bringing to light the *principles* in which the laws work together.
 
 There are four such principles: $P1$ (Hierarchy), $P2$ (Criterion Precedence), $P3$ (Intensional Identity), $P4$ (Finite Actuality). Each is obtained from the joint work of particular laws:[^1]
 
@@ -54,8 +54,7 @@ Proof. exact level_lt_irrefl. Qed.
 
 Particular structural properties are also at work in the $L5$-hierarchy: $L_1 \ll L_2$ and $\neg (L_2 \ll L_1)$ (the ground level $L_1$ is strictly below the second); $l \ll LS l$ for any $l$ (every level is strictly below its successor); asymmetry (if $l_1 \ll l_2$, then $\neg(l_2 \ll l_1)$).[^2]
 
-**Consequence: $S \notin S$.**  If a system $S$ contained itself as its own element, it would be at once the organizer and the organized—that is, it would stand at two different levels at once. This would mean $\text{Level}(S) <
-\text{Level}(S)$, which contradicts irreflexivity. Thus no system contains itself.
+**Consequence: $S \notin S$.**  If a system $S$ contained itself as its own element, it would be at once the organizer and the organized—that is, it would stand at two different levels at once. This would mean $\text{Level}(S) < \text{Level}(S)$, which contradicts irreflexivity. Thus no system contains itself. This step is written as a theorem in which both laws stand as premises: if a system has one level ($L1$), and the order of levels is irreflexive and what is organized lies below the organizer ($L5$), then no system is organized by itself (`P1_from_L1_and_L5`); without either of the two premises the derivation does not go through (`P1_needs_L1`, `P1_needs_L5`).
 
 **Consequence: [[Russells Paradox|Russell’s paradox]] is blocked.**  “The set of all sets that do not contain themselves” presupposes a construction in which the question of self-membership is meaningful. By $P1$ such a question has no determinate content: there is no self-membership in any correctly constructed system.[^3]
 
@@ -85,7 +84,7 @@ Theorem P2_no_circularity : forall L,
   ~ exists C : Criterion L, crit_level_witness L C = L.
 ```
 
-In other words, “$S$ is what satisfies $S$” is a formulation blocked by the type system of Rocq itself, since it requires constructing a criterion that violates $P2$.
+In other words, the level label of a criterion cannot coincide with the level of the system. By itself this label is not connected with the content of the criterion (`level_label_is_free`); for a criterion whose level is connected with its content—everything that satisfies it lies below its level—the formulation “$S$ is what satisfies $S$” is excluded by a theorem (`LevelledCriterion`, `levelled_membership_no_self`).
 
 **Consequence: stepwise definition is possible.**  The positive side of $P2$ is that it *provides* a sequence of definitions. Every new definition in Rocq can rest on what is already defined and stands at a level below. This sequence is a structural condition of the very possibility of building a formal system.
 
@@ -115,7 +114,7 @@ Theorem P3_from_L1_L4 : forall L (S1 S2 : System L),
   systems_intensionally_equal S1 S2.
 ```
 
-The first three ensure that intensional identity is an equivalence relation (reflexivity, symmetry, transitivity); the fourth fixes a substantive condition: the coincidence of the three components of the criterion entails the intensional equality of the systems.
+The first three ensure that intensional identity is an equivalence relation (reflexivity, symmetry, transitivity); the fourth unfolds the definition: the intensional equality of systems is the coincidence of the three fields of the record `System`—the criterion, the position bound, and the uniqueness constraint—that is, the equality of the records themselves (`intensional_iff_eq`).
 
 **Consequence: identity through the criterion, not through the elements.**  Traditional set theory works with extensional identity: “$A$ and $B$ have the same elements, hence $A = B$.” In ToS intensional identity is at work, and it is stronger: even if two systems contain the same elements, they are *not identical* if these elements are obtained under different criteria. Consider a classical example from Euclidean geometry: the set of *equilateral* triangles (the criterion: three equal sides) and the set of *equiangular* triangles (the criterion: three equal angles) in the plane contain the same figures. But the *criteria* differ essentially: one rests on the measure of the sides, the other on the measure of the angles. By $P3$ these two systems coincide extensionally but are not intensionally identical: they have different grounds, different ways of being what they are.
 
@@ -129,7 +128,8 @@ The first three ensure that intensional identity is an equivalence relation (ref
 
 ```coq
 Theorem P4_from_L5 : forall (R : nat -> Q) (n : nat),
-  exists q : Q, R n = q.
+  (exists (num : Z) (den : positive), R n = num # den) /\
+  (n = 0%nat \/ exists m : nat, n = S m).
 
 Theorem P4_no_completed_infinity :
   forall q : Q, exists (n : Z) (d : positive), q = n # d.
@@ -157,7 +157,8 @@ Theorem four_principles_from_five_laws :
   (forall L (C : Criterion L), P2_valid L C) /\     (* P2 *)
   (forall L (S : System L),
     systems_intensionally_equal S S) /\              (* P3 *)
-  (forall (R : nat -> Q) n, exists q : Q, R n = q). (* P4 *)
+  (forall (R : nat -> Q) n,
+     exists (num : Z) (den : positive), R n = num # den). (* P4 *)
 ```
 
 The proof of the unifying statement is the conjunction of the four theorems analyzed above.
@@ -177,7 +178,7 @@ $$
 
 Each link of the chain is a structural condition derived from the preceding ones. Each step *traces* the necessity by which any system is arranged, rather than *generating* it. The ontology of a system itself, the ultimate result of this tracing, is E/R/R.
 
-Here, however, it is necessary to state precisely what the formalization fixes. The theorem `complete_foundation` from the file `ERRFromDistinction.v`[^5] proves the following: from any proposition a `Distinction` is built; for every `Distinction` the laws $L2$ and $L3$ hold; every `Distinction` gives an E/R/R structure with at least two roles; and the level hierarchy is irreflexive. This is the core of the concluding link. What the theorem does *not* contain is a separate formal dependency of the form “from $P1$–$P4$ follows E/R/R”: the file `ERRFromDistinction.v` does not import `PrinciplesFromLaws.v` and works with the record `Distinction` directly. The full bridge through $P1$–$P4$ is an architectural interpretation of the chain, substantively correct but not yet written as a single theorem. In the exposition that follows we speak of the chain in the architectural sense, noting where the formalization has already caught up with it and where it has not yet.
+Here, however, it is necessary to state precisely what the formalization fixes. The theorem `complete_foundation` from the file `ERRFromDistinction.v`[^5] proves the following: from any proposition a `Distinction` is built (on the axiom `classic`); for every `Distinction` the laws $L2$ and $L3$ hold—these are its fields `exclusive` and `exhaustive`; the number of roles given by the definition `err_role_count` is at least two; and the level hierarchy is irreflexive. A third member with content—the two sides of every distinction are different, the list of sides has no repetitions and has length two—is proved separately (`complete_foundation_with_sides`; without the first member, `foundation_core_closed`, without axioms). This is the core of the concluding link. What the theorem does *not* contain is a separate formal dependency of the form “from $P1$–$P4$ follows E/R/R”: the file `ERRFromDistinction.v` does not import `PrinciplesFromLaws.v` and works with the record `Distinction` directly. The full bridge through $P1$–$P4$ is an architectural interpretation of the chain, substantively correct but not yet written as a single theorem. In the exposition that follows we speak of the chain in the architectural sense, noting where the formalization has already caught up with it and where it has not yet.
 
 ### Three Aspects of a System
 
@@ -223,13 +224,15 @@ Why precisely *two* roles? If there were one role, both sides would occupy one a
 
 What would happen if one of them were removed? In [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Minimality of the Record: Can One of the Four Fields Be Removed?|§ 2.6 “Minimality of the Record: Can One of the Four Fields Be Removed?”]] of Chapter 2 it was shown: without `exclusive` the sides can coincide, and the act of distinction collapses into identity; without `exhaustive` a “third way” appears between the sides, and the division becomes incomplete. Consequently, *fewer than two* rules are not enough to hold the structure of distinction together. And *more than two* rules are not needed in the simplest act: exclusivity and exhaustiveness together already fix all the laws of distinction—and this is precisely what the minimality of the record `Distinction`, proved in Chapter 2, consists in.
 
-**Numerical fixing in the formalization.**  In Rocq the duality is fixed by numerical invariants:[^7] for every $D : \texttt{Distinction}$:
+**Numerical fixing in the formalization.**  In Rocq the duality is written by definitions and proved by theorems.[^7] By definitions—for every $D : \texttt{Distinction}$:
 
 $$
 \texttt{err\_element\_count}(D) = 2, \quad
   \texttt{err\_role\_count}(D) = 2, \quad
   \texttt{err\_rule\_count}(D) = 2.
 $$
+
+By theorems, without axioms: the sides of every distinction are different, the list of sides has no repetitions and has length two (`sides_distinct`, `two_distinct_elements`); under any labeling of the sides by positions, the position of the singled-out and the position of the background are different—one position is not enough, two are enough (`two_positions_needed`, `one_position_insufficient`, `side_of_injective`); the two rules of the record are independent, and without either of them the sides can coincide (`exclusive_not_from_exhaustive`, `exhaustive_not_from_exclusive`, `without_exclusive_sides_may_coincide`, `without_exhaustive_sides_may_coincide`).
 
 **Consequence: duality as a structural minimum.**  The derivation shows that the number “two” in the simplest system is a structural minimum below which distinction does not exist, not an arbitrary convention. One element: no difference; one role: no functional asymmetry; one rule: the structure collapses. Duality is the minimal nontrivial structure of determinacy.
 
@@ -337,7 +340,7 @@ system and sets the selection of elements for these roles.***
 
 ### The Universal Layer: The Laws $L1$–$L5$
 
-**Structural content.**  The universal layer of Rules is the laws of logic $L1$–$L5$. They are *not tied* to a particular system: they work in any system, at any level of the hierarchy, under any configuration of elements and roles. These are the conditions of the very possibility of systemhood, obtained in the derivation chain and fixed in Chapter 3 as formal theorems of Rocq.
+**Structural content.**  The universal layer of Rules is the laws of logic $L1$–$L5$. They are *not tied* to a particular system: they work in any system, at any level of the hierarchy, under any configuration of elements and roles. These are the conditions of the very possibility of systemhood, obtained in the derivation chain and fixed in Chapter 3 in the formalization of Rocq: $L1$, $L2$, $L4$, $L5$ by theorems, $L3$ by the axiom `classic` and the field `exhaustive` of the record `Distinction`.
 
 **What the universal layer provides.**  This layer holds the *structural coherence* of any system—that without which a system could not be a system:
 
@@ -488,7 +491,7 @@ Applying these two principles: the elements of a given system ($\text{Level} = n
 
 - Each system $S$ is located at a definite level: $\text{Level}(S) \in \texttt{Level}$.
 - The elements of a system $S$ are located at a strictly lower level: $\text{Level}(e) \ll \text{Level}(S)$ for every element $e \in S$.
-- Each particular level has a finite depth relative to the ground; this is what the theorem `L5_no_infinite_descent` from Chapter 3 fixes. It is natural to interpret this fact as the absence of non-well-founded descent; but a theorem on the impossibility of an infinite descending chain of levels would have to be formulated separately—the theorem `L5_no_infinite_descent` proves the weaker statement that each level has finite depth.
+- Each particular level has a finite depth relative to the ground: depth is given by the function `level_depth` with values in the natural numbers. The theorem `L5_no_infinite_descent` from Chapter 3 fixes more—in a descent along $\ll$ the depth strictly decreases. Therefore the absence of non-well-founded descent is here not an interpretation but a theorem: there is no infinite descending chain of levels (`no_infinite_level_regress`), and the order $\ll$ is well-founded (`level_lt_wf`).
 
 **Consequence: the levels are numbered.**  Since each level has finite depth, a natural number can be assigned to it: this depth, counted from the ground. This gives a numbering of the levels: $L_1$ (the ground level), $L_2$, $L_3$, and so on, without bound upward.
 
@@ -521,7 +524,7 @@ Let us consider several examples in which the hierarchy of levels shows itself e
 
 **The universal layer works at all levels.**  The laws $L1$–$L5$—the universal layer of rules (“The Universal Layer: The Laws $L1$–$L5$”)—work in the same way at every level. Only the concrete layer differs: at $L_2$ the rules of set theory are at work, at $L_3$ those of the theory of functions, at $L_4$ those of higher theories. The universal laws are the common structure; the concrete rules are what characterizes precisely the given level.
 
-**The lowest level as a boundary.**  By the theorem `L5_no_infinite_descent` ([[math/Volume/01 First Distinction and Laws of Logic/03 Deriving the Laws of Logic from Distinction#The Theorems of L5|§ 3.6.3 “The Theorems of L5”]] of Chapter 3), each level has finite depth; hence the hierarchy has a *lower bound*—the base level $L_1$. What is at $L_1$? In each particular hierarchy, its own elements: the natural numbers in the arithmetical hierarchy, elementary particles in the physical one, the symbols of the alphabet in the formal-linguistic one. But in all cases $L_1$ is the level of elements *not further decomposable* in the given hierarchy: the limit below which the given hierarchy does not go.
+**The lowest level as a boundary.**  By the theorem `L5_no_infinite_descent` ([[math/Volume/01 First Distinction and Laws of Logic/03 Deriving the Laws of Logic from Distinction#The Theorems of L5|§ 3.6.3 “The Theorems of L5”]] of Chapter 3), the depth of a level strictly decreases in descent, so that the descent from any level is finite; hence the hierarchy has a *lower bound*—the base level $L_1$. What is at $L_1$? In each particular hierarchy, its own elements: the natural numbers in the arithmetical hierarchy, elementary particles in the physical one, the symbols of the alphabet in the formal-linguistic one. But in all cases $L_1$ is the level of elements *not further decomposable* in the given hierarchy: the limit below which the given hierarchy does not go.
 
 **Consequence: the limiting act of distinction.**  At the very lowest level of the hierarchy the simplest act of distinction is at work: the record `Distinction`, analyzed in Chapter 2. The elements of $L_1$ are *determinate* objects (distinct from what is not themselves), and this determinacy is provided by the work of $L1$–$L5$ in its simplest form. The hierarchy of levels begins with the act of distinction and unfolds upward through the repeated application of E/R/R at each next level.
 
@@ -602,7 +605,7 @@ Each link of the chain is a structural condition derived from the preceding ones
 
 **Consequence: the formal apparatus of E/R/R is universal.**  From the work of E/R/R at the meta-level (in the Absolute) and at each particular level ($L_1, L_2, L_3, …$) it follows that the E/R/R structure is a *universal* ontological structure, not a limited instrument applicable only to a certain class of systems. It works wherever determinate existence is at work—from the simplest act of distinction to the meta-system that contains everything. In the meta-system, moreover, the generating order is realized in a *limiting* form: as the simultaneous givenness of all three aspects rather than as a sequence of unfolding.
 
-**Consequence: ontological primacy is confirmed.**  The ontological primacy of the laws $L1$–$L5$, fixed in Chapter 3, receives further confirmation: these laws work at the level of the Rules of the meta-system itself, not *within* any particular system. They are already there in the very structure of the meta-arrangement; they are not “introduced” into the formal theory. Their derivation in Rocq as theorems (Chapter 3) is a methodological tracing, not an ontological ground.
+**Consequence: ontological primacy is confirmed.**  The ontological primacy of the laws $L1$–$L5$, fixed in Chapter 3, receives further confirmation: these laws work at the level of the Rules of the meta-system itself, not *within* any particular system. They are already there in the very structure of the meta-arrangement; they are not “introduced” into the formal theory. Their record in Rocq (Chapter 3: $L2$ in general form is a theorem without assumptions; $L3$ for an arbitrary proposition is the axiom `classic`; in the record `Distinction`, $L2$ and $L3$ are given by the fields `exclusive` and `exhaustive`) is a methodological tracing, not an ontological ground.
 
 With the analysis of the Absolute we obtain a full picture of the ontological structure of E/R/R: from the simplest act of distinction, through the hierarchy of levels, to the meta-system. In the next section we shall check the tenability of the E/R/R structure itself through its *self-application*: we shall analyze the structure of E/R/R as a system by means of its own apparatus.
 
@@ -610,7 +613,7 @@ With the analysis of the Absolute we obtain a full picture of the ontological st
 
 In the preceding sections the E/R/R structure was analyzed as the ontology of any system—from the simplest act of distinction through the hierarchy of levels to the meta-system of the Absolute. A natural question of verification arises: is the E/R/R structure *itself* well-formed as a system? In other words, if we apply an E/R/R analysis to E/R/R as a system, shall we obtain a consistent result, or will structural contradictions arise?
 
-This question is a test of the *tenability* of the structure. There is a parallel with the work of Chapter 3: in [[math/Volume/01 First Distinction and Laws of Logic/03 Deriving the Laws of Logic from Distinction#The Law of Sufficient Reason (L4)|§ 3.5 “The Law of Sufficient Reason (L4)”]] it was shown that $L4$ is *self-grounded* in the formal system of Rocq—the Law of Sufficient Reason grounds itself. An analogous check is required for E/R/R: if the structure is internally contradictory under self-application, it is unfit to be the universal ontology of systems.
+This question is a test of the *tenability* of the structure. There is a parallel with the work of Chapter 3: in [[math/Volume/01 First Distinction and Laws of Logic/03 Deriving the Laws of Logic from Distinction#The Law of Sufficient Reason (L4)|§ 3.5 “The Law of Sufficient Reason (L4)”]] it was shown how $L4$ is written in Rocq: its formal record is obtained from the record of distinction itself, from the field `exclusive`, without recourse to anything external. In substance this reads as *self-grounding*—the Law of Sufficient Reason grounds itself. An analogous check is required for E/R/R: if the structure is internally contradictory under self-application, it is unfit to be the universal ontology of systems.
 
 ### Setting the Problem
 
@@ -618,8 +621,7 @@ This question is a test of the *tenability* of the structure. There is a paralle
 
 **The difference in principle from the Absolute.**  In “The Meta-System: The Absolute” the Absolute was analyzed as a *meta-system*, with a peculiarity: its elements are given as primordial rather than selected for roles. E/R/R is not the Absolute. It is an *ontological structure*, traceable in any system (the Absolute included), but not itself a meta-system. Under self-application E/R/R works *in the ordinary mode*—with the selection of elements for roles, as in any system at a level of the hierarchy.
 
-**Remark: the self-application is formalized.**  This self-application is now fixed by machine as well. In the file `PrinciplesToERR.v` the E/R/R triad is written as an object `ERRSystem` (`err_meta_system`), and the theorem `err_self_well_formed` proves that it passes that very criterion of well-formedness from `ERRWellFormedness.v`[^16]: E/R/R satisfies its own criterion. What matters is precisely how: the theorem `self_application_not_self_membership` separates two senses of “E/R/R is applied to itself.” This is *self-application* (stratified self-description, one level down), *not* self-membership ($x \in x$, under which $\mathrm{level}(S) <
-\mathrm{level}(S)$), which $P1$ rules out; and therefore it is $P1$-*compatible*, not an exception to it. The self-consistency of E/R/R is proved by a separate Rocq theorem, without axioms; the substantive analysis below unfolds what this theorem fixes.
+**Remark: the self-application is formalized.**  This self-application is now fixed by machine as well. In the file `PrinciplesToERR.v` the E/R/R triad is written as an object `ERRSystem` (`err_meta_system`), and the theorem `err_self_well_formed` proves that it passes that very criterion of well-formedness from `ERRWellFormedness.v`[^16]: E/R/R satisfies its own criterion. What matters is precisely how: the theorem `self_application_vs_self_membership` (the file `ERRStratification.v`) separates two senses of “E/R/R is applied to itself.” This is *self-application* (stratified self-description, one level down), *not* self-membership ($x \in x$, under which $\mathrm{level}(S) < \mathrm{level}(S)$), which $P1$ rules out; and therefore it is $P1$-*compatible*, not an exception to it. It separates them by a property, not by two computations: the table of self-application is *stratified*—all references go strictly downward, from rules to roles and from roles to elements—and therefore has neither direct nor mediated self-reference; Russell’s table contains a component referring to itself and cannot be stratified (`stratified_no_reference_cycle`, `paradox_tables_not_stratified`). The self-consistency of E/R/R is proved by Rocq theorems, without axioms; the table written according to the substantive analysis below—three elements, three roles, three rules—is stratified too (`err_self_application_stratified`).
 
 ### E/R/R Applied to E/R/R: The Analysis
 
@@ -652,7 +654,7 @@ By $L4$, each assignment of a role is grounded: the category Elements plays the 
 
 ### Well-Formedness Check
 
-**The criterion of well-formedness.**  The file `ERRWellFormedness.v` (in detail, in “Paradoxes as a Confusion of E/R/R Categories”) fixes the criterion: a system is *well-formed* if each of its components belongs to exactly one E/R/R category and there is no *self-reference* through the categories.[^17]
+**The criterion of well-formedness.**  The file `ERRWellFormedness.v` (in detail, in “Paradoxes as a Confusion of E/R/R Categories”) fixes the criterion: a system is *well-formed* if none of its components refers to itself and no rule refers to a rule (`is_well_formed_spec`); a component has one category by the arrangement of the record.[^17] A stronger condition is *stratification*: every reference goes strictly downward by the rank of the category; it implies the criterion and excludes *self-reference* of any length through the categories (`stratified_well_formed`, `stratified_no_reference_cycle`).
 
 **The check for E/R/R itself.**  Let us apply the criterion to the self-application of E/R/R:
 
@@ -660,7 +662,7 @@ By $L4$, each assignment of a role is grounded: the category Elements plays the 
 
 *Absence of self-reference.* The category Rules does not act as an element of itself; the category Elements does not act as a rule for itself; the category Roles does not act as an element of itself. In substance this agrees with $P1$ (Hierarchy): no self-relation across levels arises. No self-referential relation through the categories is found in this analysis.
 
-**Consequence: the self-application reveals no violation.**  Let us formulate the conclusion cautiously, in accordance with the status of the analysis. The self-consistency of E/R/R is proved by machine (`err_self_well_formed`, `PrinciplesToERR.v`; see the remark above); the substantive check against the criterion of `ERRWellFormedness.v` agrees with it: the self-application of E/R/R *reveals no structural violation* by the same signs (self-reference, confusion of categories) by which paradoxical systems are formally diagnosed. This is substantive evidence that E/R/R is fit to be the universal ontology of systems; the self-consistency itself is a theorem proved in Rocq.
+**Consequence: the self-application reveals no violation.**  Let us formulate the conclusion cautiously, in accordance with the status of the analysis. The self-consistency of E/R/R is proved by machine—both for the short table of three components (`err_self_well_formed`, `PrinciplesToERR.v`; see the remark above) and for the table of nine, written according to the analysis given (`err_self_application_stratified`, `ERRStratification.v`); the substantive check agrees with it: the self-application of E/R/R *reveals no structural violation* by the same signs (self-reference, confusion of categories) by which paradoxical systems are formally diagnosed. This is substantive evidence that E/R/R is fit to be the universal ontology of systems; the self-consistency itself is a theorem proved in Rocq.
 
 ### The Parallel with the Self-Grounding of $L4$
 
@@ -684,7 +686,7 @@ The E/R/R analysis of `Distinction` gives two things: it shows how the methodolo
 
 ### Setup
 
-**What we analyze.**  The record `Distinction` with four fields `positive`, `negative`, `exclusive`, `exhaustive`, which formalizes the act of distinction. The structural analysis of the four fields was carried out in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Minimality of the Record: Can One of the Four Fields Be Removed?|§ 2.6 “Minimality of the Record: Can One of the Four Fields Be Removed?”]] of Chapter 2; the formal derivation of the laws from this record, in Chapter 3. Here we arrange the content of the act of distinction into the three E/R/R categories and check that the result is well-formed.
+**What we analyze.**  The record `Distinction` with four fields `positive`, `negative`, `exclusive`, `exhaustive`, which formalizes the act of distinction. The structural analysis of the four fields was carried out in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Minimality of the Record: Can One of the Four Fields Be Removed?|§ 2.6 “Minimality of the Record: Can One of the Four Fields Be Removed?”]] of Chapter 2; the formal analysis of the laws on this record, in Chapter 3. Here we arrange the content of the act of distinction into the three E/R/R categories and check that the result is well-formed.
 
 **The level of the system.**  In the substantive interpretation of the hierarchy of levels it is convenient to understand `Distinction` as a system of the ground level: the record contains no other systems as elements; it fixes the act of distinction directly. As in the case of `distinction_of` (“Application to distinction_of”), this is an interpretation in terms of the hierarchy, not a literal typing of `Distinction` in `Level`: formally, `Distinction` is a `Record`, not an object of `System L`.
 
@@ -695,7 +697,7 @@ The E/R/R analysis of `Distinction` gives two things: it shows how the methodolo
 **Rules: the universal laws and the fields `exclusive`,
 `exhaustive`.**  At the level of Rules, two layers are at work in `Distinction` (“The Two Layers of Rules: The Universal and the Concrete”):
 
-*The universal layer*—the laws $L1$–$L5$. They work in `Distinction` as the theorems derived in Chapter 3.
+*The universal layer*—the laws $L1$–$L5$. In `Distinction` they are written as theorems of Chapter 3; for $L2$ and $L3$ these theorems read the fields `exclusive` and `exhaustive`.
 
 *The concrete layer*—two structural fields of the record itself, which formalize the rules by which the act of distinction works:
 
@@ -750,8 +752,7 @@ The column “Level of the instance” is the literal E/R/R labeling of the inst
 
 *Absence of self-reference.* The field `exclusive` is a rule about the relation of the roles `positive` and `negative`, not about itself. The field `exhaustive` likewise. By $P1$ such self-reference across levels is structurally impossible. The elements $A$ and $\neg A$ play their roles without referring to themselves as rules or roles.
 
-**Consequence: `Distinction` is well-formed.**
-The simplest formal structure of the present volume satisfies the criterion of E/R/R analysis—and now not only substantively. In the file `PrinciplesToERR.v`, `Distinction` is written as an object `ERRSystem` (`distinction_meta_system`), and the theorem `distinction_err_well_formed` confirms by machine that it passes the criterion `is_well_formed`; and `every_distinction_err_well_formed` extends this to every such analysis. The substantive justification of its legitimacy as a formal model of the act of distinction is backed by a separate Rocq theorem.
+**Consequence: `Distinction` is well-formed.**  The simplest formal structure of the present volume satisfies the criterion of E/R/R analysis—and now not only substantively. In the file `PrinciplesToERR.v`, `Distinction` is written as an object `ERRSystem` (`distinction_meta_system`), and the theorem `distinction_err_well_formed` confirms by machine that it passes the criterion `is_well_formed`; and `every_distinction_err_well_formed` connects the table with every distinction: its element components are the two sides of the given $D$, and its rule components are statements true for $D$ by its fields `exclusive` and `exhaustive`. The substantive justification of its legitimacy as a formal model of the act of distinction is backed by a separate Rocq theorem.
 
 ### What the Analysis Yields
 
@@ -857,7 +858,7 @@ roles at once.***
 
 Laying open is not evasion. It is *exact diagnosis*: an indication of where exactly the construction goes beyond the bounds of a correct categorial labeling. Once the diagnosis has been made, the paradox receives no answer: it ceases to be a question.
 
-**E/R/R as a universal diagnostic instrument.**  Since every correct system has an E/R/R structure, any construction claiming the status of a system must be analyzable through the three categories—Elements, Roles, Rules—unambiguously and without self-reference. Paradoxes are precisely those constructions for which such an analysis is *impossible*: one and the same entity attempts to occupy the places of different categories at once. This is a structural violation that is formalized in Rocq and checked by machine.[^18]
+**E/R/R as a universal diagnostic instrument.**  Since every correct system has an E/R/R structure, any construction claiming the status of a system must be analyzable through the three categories—Elements, Roles, Rules—unambiguously and without self-reference. Paradoxes are precisely those constructions for which such an analysis is *impossible*: one and the same entity attempts to occupy the places of different categories at once. This is a structural violation that is formalized in Rocq and checked by machine.[^18] In the record `ERRSystem` a component has one category, and what is checked there is something else—a component’s reference to itself; the combination of categories is written in a separate structure, where a component can act in several categories: there Russell’s “Element = Rule” is a confusion, while no `ERRSystem` table contains a confusion (`russell_mixed_is_mixed`, `every_ERRSystem_unmixed`).
 
 ### The Place of Structural Paradoxes in the General Classification
 
@@ -901,7 +902,7 @@ This is a special case: *an Element applies a Rule to itself*. The self-referent
 
 **Laid open formally.**  The Liar construction is formalized as `liar_system`; the theorem `liar_is_ill_formed` establishes its ill-formed status.
 
-**The connection with Tarski’s hierarchy.**  Tarski separated the object language and the metalanguage: the truth-value evaluation of the statements of the object language is carried out in the metalanguage, at a level above. This is a particular case of the hierarchy of levels. The relation to our approach must be formulated precisely. Tarski builds an *open* hierarchy of languages and metalanguages, continuing upward without bound. In ToS the hierarchy of levels `Level` is arranged similarly in one respect and differently in another: each *particular* level has a finite depth relative to the ground (this is the content of $L5$ and of the theorem `L5_no_infinite_descent`), but the hierarchy itself *has no internal upper bound*—it continues upward without bound through the constructor of the next level. That is, the difference does not lie in “our hierarchy is finite, while Tarski’s is infinite”: it is true that each level is reachable in a finite number of steps from the ground, and at the same time there are unboundedly many levels.
+**The connection with Tarski’s hierarchy.**  Tarski separated the object language and the metalanguage: the truth-value evaluation of the statements of the object language is carried out in the metalanguage, at a level above. This is a particular case of the hierarchy of levels. The relation to our approach must be formulated precisely. Tarski builds an *open* hierarchy of languages and metalanguages, continuing upward without bound. In ToS the hierarchy of levels `Level` is arranged similarly in one respect and differently in another: each *particular* level has a finite depth relative to the ground, and in descent this depth strictly decreases (this is the content of $L5$ and of the theorem `L5_no_infinite_descent`), but the hierarchy itself *has no internal upper bound*—it continues upward without bound through the constructor of the next level. That is, the difference does not lie in “our hierarchy is finite, while Tarski’s is infinite”: it is true that each level is reachable in a finite number of steps from the ground, and at the same time there are unboundedly many levels.
 
 ### Grelling’s Paradox: Rule `=` Element
 
@@ -955,13 +956,13 @@ where `ParadoxType` enumerates the five paradoxes and `paradox_system` assigns t
 | Cantor | System `=` Element of itself | No univ. set |
 | Burali-Forti | Totality `=` Element of itself | Proper classes |
 
-**The contrapositive.**  If a system is well-formed, it cannot coincide with any of the paradoxical constructions. This is fixed by the theorem `well_formed_paradox_free`: well-formedness *excludes* paradoxicality.
+**The contrapositive.**  If a system is well-formed, it cannot coincide with any of the paradoxical constructions. This is fixed by the theorem `well_formed_paradox_free`: a well-formed table coincides with none of the tables of the paradoxes. The general statement is given by stratification: a stratified table has no self-reference of any length, while every table of a paradox has a component referring to itself (`stratified_no_reference_cycle`, `paradox_tables_self_referential`, `stratified_excludes_paradox_tables`).
 
 **The connection with the principles $P1$–$P4$.**  The principles analyzed in “The Four Principles” work as structural blocks against paradoxes:
 
 - $P1$ (Hierarchy) blocks the paradoxes of Russell, Cantor, and Burali-Forti by ruling out self-membership.
 - $P2$ (Criterion Precedence) blocks the Liar by requiring that truth-value evaluation be defined before it is applied to a statement.
-- $P3$ (Intensional Identity) distinguishes “empty” systems with different criteria—unlike ZFC, where there is a unique empty set.
+- $P3$ (Intensional Identity) distinguishes “empty” systems with different criteria—unlike ZFC, where there is a unique empty set (the formal separation of extensional equivalence `ext_equiv` and the intensional identity of criteria is carried out in `IntensionalIdentity.v`, 11 Qed, 0 axioms).
 - $P4$ (Finite Actuality) lays open the paradoxes of infinity (Hilbert, Galileo, Banach–Tarski), which the classification counts as *defective*: they arise from treating infinity as a completed object.
 
 ### Counterexamples: Well-Formed Systems
@@ -984,37 +985,38 @@ The categories are unambiguous; there is no self-reference.[^24] The natural num
 
 Each piece is precisely an element, not a rule; each rule is precisely a rule, not a piece. The categories do not mix; there is no self-reference. Chess is a well-formed system.[^25]
 
-**Consequence: the criterion works both ways.**  E/R/R diagnosis distinguishes paradoxes from well-formed systems exactly and formally. Paradoxes are revealed as ill-formed automatically (Rocq compiles and checks); well-formed systems—from arithmetic to games—pass the check. This is a systematic criterion that does not depend on the particular features of the structure under consideration.
+**Consequence: the criterion works both ways.**  E/R/R diagnosis distinguishes the analyzed paradoxes from the analyzed well-formed systems formally. The tables of the paradoxes are revealed as ill-formed automatically (Rocq compiles and checks); the tables of well-formed systems—from arithmetic to games—pass the check. The sufficient condition here is stratification: it excludes self-reference of any length. The criterion `is_well_formed` itself is weaker and does not draw an exact boundary: it accepts a mutual reference of two components and rejects a table without self-reference in which a rule refers to another rule (`two_cycle_well_formed`, `rule_refers_other_rule_ill_formed`). This is a systematic criterion that does not depend on the particular features of the structure under consideration.
 
-With the analysis of paradoxes as the diagnostic work of E/R/R we complete the substantive unfolding of the chapter. The unfolded structure—the record `Distinction`, the laws $L1$–$L5$, the principles $P1$–$P4$, the E/R/R arrangement, and the hierarchy of levels—becomes the basis for the following chapters, in which the formal apparatus will receive further technical refinements and will be applied to subtler questions of metamathematics.
+With the analysis of paradoxes as the diagnostic work of E/R/R we complete the substantive unfolding of the chapter. The unfolded structure—the record `Distinction`, the laws $L1$–$L5$, the principles $P1$–$P4$, the E/R/R arrangement, and the hierarchy of levels—becomes the basis for the following chapters, in which the formal apparatus will receive further technical refinements and will be applied to subtler questions of metamathematics.[^26]
 
 ---
 
-[^1]: The formalization of the four principles and their derivation from the laws is contained in the file `PrinciplesFromLaws.v` of the ToS-Coq repository; the file rests on `Distinction.v`, `LawsFromDistinction.v`, and `TheoryOfSystems_Core_ERR.v`.
+[^1]: The formalization of the four principles is contained in the file `PrinciplesFromLaws.v` of the ToS-Coq repository; the proofs rest on `TheoryOfSystems_Core_ERR.v`. The derivation of $P1$ from $L1$ and $L5$, taken as premises, is in the file `PrinciplesFromLawsDerived.v`.
 [^2]: The corresponding theorems of the file are `P1_concrete_L1_L2`, `P1_level_step`, `P1_asymmetry`.
-[^3]: This result is fixed in the theorem `P1_blocks_russell`. A detailed discussion of the connection with paradoxes is in “Paradoxes as a Confusion of E/R/R Categories.”
-[^4]: The corresponding theorem in the file is `four_principles_from_five_laws`. There is also the theorem `derivation_chain`, which explicitly indicates the source law for each principle: $P1$ from $L1 + L5$; $P2$ from $L5$; $P3$ from $L1 + L4$; $P4$ from $L5$.
+[^3]: This result is written as theorems whose statement includes the membership relation: if membership lowers the level, then Russell’s condition “$x$ does not contain itself” holds for everything (`russell_condition_holds_everywhere`), there is no collector of this condition over the whole universe (`no_russell_collector`), and a collector taken over the levels below its own exists without contradiction (`levelled_collector_is_harmless`); all three without axioms, the file `PrinciplesFromLawsDerived.v`. The theorem `P1_blocks_russell` repeats the irreflexivity of the order of levels. A detailed discussion of the connection with paradoxes is in “Paradoxes as a Confusion of E/R/R Categories.”
+[^4]: The corresponding theorem in the file is `four_principles_from_five_laws`. The theorem `derivation_chain` repeats its statement; the source law of each principle ($P1$ from $L1 + L5$; $P2$ from $L5$; $P3$ from $L1 + L4$; $P4$ from $L5$) is indicated in comments and does not enter the statement itself. For $P1$ the source stands among the premises of the theorem `P1_from_L1_and_L5`.
 [^5]: The file `ERRFromDistinction.v` of the ToS-Coq repository.
 [^6]: A direct quotation from the comments of the file `ERRFromDistinction.v`.
-[^7]: The corresponding functions of the file `ERRFromDistinction.v` are `err_element_count`, `err_role_count`, `err_rule_count`. There are also the theorems `distinction_has_two_elements`, `distinction_has_two_roles`, `minimum_two_roles`, which prove these equalities.
+[^7]: The corresponding functions of the file `ERRFromDistinction.v` are `err_element_count`, `err_role_count`, `err_rule_count`; each is defined as the number $2$ and does not depend on $D$, so the three equalities hold by definition (the theorems `distinction_has_two_roles` and `minimum_two_roles` unfold this definition; `distinction_has_two_elements` speaks of the length of the list of sides). The theorems on the difference of the sides, on positions, and on the rules are in the files `DistinctionCoDefinition.v` and `PrinciplesFromLawsDerived.v`.
 [^8]: The case in which an act of an operator is required in the absence of an algorithmic selection mechanism is closely connected with the Axiom of Choice in classical set theory. A detailed discussion is in Chapter 6, where both fundamental axioms of the ToS-Coq repository (`classic` and `L4_witness`) and their relation to the principle $P4$ are analyzed.
 [^9]: Here, for the sake of illustration, we count the natural numbers starting from $1$. If one works with `nat` in Rocq, where the naturals start from $0$, then already $0^2 < 1$, and the set of bearers for small $c$ is nonempty; the example is then more conveniently taken with $c = 0$, where the condition $n^2 < 0$ holds for no $n$.
-[^10]: The formal apparatus is in the file `FormationRules.v`, which rests on the type `System`, the field `sys_criterion` (the concrete criterion of a system), and the relation `HasType` (the typing of a system in a context). The key lemmas are `sys_form` (the formation rule of a system), `p1_check` (the check of the hierarchy), `l4_role_principle` (the check of the groundedness of roles), and `wf4_check` (the general check of well-formedness).
+[^10]: The formal apparatus is in the file `FormationRules.v`, which rests on the type `System`, the field `sys_criterion` (the concrete criterion of a system), and the judgment `HasType` from `Judgments.v`: the context is valid and the level of the system’s criterion is below its level. The second condition holds for every system by the construction of the record `Criterion`, so that `HasType` is equivalent to the validity of the context (`HasType_iff_ctx`). The lemmas `sys_form`, `p1_check`, `l4_role_principle`, `wf4_check` unfold this definition: `sys_form` assembles the judgment from the two conditions, `p1_check` and `l4_role_principle` extract the condition on the level of the criterion (in two notations), `wf4_check` extracts both conditions. There is no check of the groundedness of roles among them.
 [^11]: The connection with the Axiom of Choice in classical set theory: the situation in which an element must be chosen from each of a family of nonempty sets without an algorithm for such a choice. In ToS the two situations are formally separated: automatic selection is realized through the constructive constructions of Rocq, operator-driven selection through the axiom `L4_witness`. A detailed discussion is in Chapter 6.
 [^12]: “Nontrivial” in the sense of not degenerating into the simplest act of distinction. The simplest act of distinction is the limiting case of the hierarchy, in which the levels do not unfold further; see “Hierarchy as the Unfolding of E/R/R.”
 [^13]: A detailed discussion of `Level` as a structure in its own right is in Chapter 6. Here its role in the formalization of the hierarchy is enough for us.
 [^14]: Formally: the inductive definition of the natural numbers through one and the operation of adding one is the simplest E/R/R structure, with two elements at each step—“what is already built” and “the next.”
 [^15]: This structure agrees with the derivation in “Metaphysics,” where the Structure/Filling duality is derived by $L4$ for $A = \exists$: the very fact of existence requires both roles—performed by Logic and the Source.
 [^16]: A detailed discussion of the criterion is in “Paradoxes as a Confusion of E/R/R Categories.”
-[^17]: The exact formulations of `no_self_reference` and `rules_above_elements` are analyzed in “Paradoxes as a Confusion of E/R/R Categories.”
-[^18]: The formal apparatus is in the files `ERRWellFormedness.v` (the criterion of well-formedness) and `ParadoxDiagnosis.v` (the unified analysis of five paradoxes). The main theorem `all_paradoxes_ill_formed` establishes that all the classical paradoxes are structurally ill-formed.
+[^17]: The exact formulations of `no_self_reference` and `rules_above_elements` are analyzed in “Paradoxes as a Confusion of E/R/R Categories.” The first checks that no component refers to itself; the second, that no rule refers to a rule (it admits a reference of an element to a rule). Together they make up the criterion (`is_well_formed_spec`, the file `ERRStratification.v`); a mutual reference of two components is accepted by the criterion and excluded by stratification (`two_cycle_well_formed`, `two_cycle_not_stratified`).
+[^18]: The formal apparatus is in the files `ERRWellFormedness.v` (the criterion of well-formedness) and `ParadoxDiagnosis.v` (the unified analysis of five paradoxes). The theorem `all_paradoxes_ill_formed` establishes that the tables of the five named paradoxes (Russell, the Liar, Grelling, Cantor, Burali-Forti) do not pass the criterion; there are three records here—the tables of Cantor and Burali-Forti repeat the tables of Russell and Grelling.
 [^19]: The full classification of $46$ classical paradoxes into three classes (structural, defective, non-paradoxes) and a detailed method of domain analysis are in the author’s separate work on the diagnosis of paradoxes through the architecture of reasoning. In the present section we confine ourselves to structural paradoxes, since it is precisely they that are analyzed directly through E/R/R diagnosis.
-[^20]: In `PrinciplesFromLaws.v` (“$P1$: Hierarchy”) there is also a separate theorem `P1_blocks_russell`, fixing that $P1$ blocks Russell’s construction.
+[^20]: $P1$ itself is written in `PrinciplesFromLaws.v` (“$P1$: Hierarchy”) as the irreflexivity of the order of levels (`P1_from_L1_L5`; the same statement stands there under the name `P1_blocks_russell`). On Russell’s construction proper there are the theorems with the membership relation in the file `PrinciplesFromLawsDerived.v` (`no_russell_collector`, `levelled_collector_is_harmless`) and the theorems of the file `TransfiniteInductionLevel.v`: `criterion_label_never_own_level` (the level label of a criterion is never its own level) and `russell_blocked_every_level` (at no level is there a system that collects exactly those systems of this level that do not belong to themselves).
 [^21]: Formally: $L \Leftrightarrow \neg L$.
 [^22]: The theorems `cantor_is_ill_formed` and `buraliforti_is_ill_formed` in the file `ParadoxDiagnosis.v` establish the ill-formed status of both constructions—through the map `paradox_system`, in which Cantor is assigned `russell_system` and Burali-Forti `grelling_system`.
-[^23]: The full synthesis is in the theorem `paradox_diagnosis_synthesis`, which unites: (1) the ill-formed status of all the paradoxes; (2) the contrapositive `well_formed_paradox_free`; (3) the exact classification of violations for each paradox.
-[^24]: This is fixed in `ERRWellFormedness.v` by the theorem `nat_well_formed`: the formal representation of the natural numbers as an `ERRSystem` passes the check `is_well_formed`.
-[^25]: The theorem `chess_well_formed`.
+[^23]: The full synthesis is in the theorem `paradox_diagnosis_synthesis`, which unites: (1) the ill-formed status of all the paradoxes; (2) the contrapositive `well_formed_paradox_free`; (3) three equalities about the kind of violation that the table `paradox_violation` assigns to a paradox (Russell, the Liar, Grelling).
+[^24]: This is fixed in `ERRWellFormedness.v` by the theorem `nat_well_formed`: the formal representation of the natural numbers as an `ERRSystem` passes the check `is_well_formed`. In that table there are no references between components, and a table without references passes the check under any categories (`no_references_well_formed`). The table of the natural numbers with references—the rule “successor” refers to an element and to a role, the role to an element—is stratified (`nat_system_refs_stratified`, the file `ERRStratification.v`).
+[^25]: The theorem `chess_well_formed`; the chess table is written without references between components (see the previous footnote).
+[^26]: The categorical and inter-level development of E/R/R in the cluster `src/foundation/ERR*.v` (the overview assembly is `ERRGrandTour.v`, 0 axioms) includes the lifting operator `fs_lift` (“the products of level $L$ become elements of level $L+1$,” `ERRActualization.v`), the formalization of the three modes of being in `ERRBeingAndStatus.v`, and the structural characterization of the subobject classifier (`err_subobject_classifier` in `ERRSubobjectClassifier.v`, 0 axioms): a predicate admits a characteristic morphism in the category of E/R/R functional systems if and only if it is algorithmically decidable (the finitization boundary $H1$) and saturated with respect to roles (`roles_saturated`).
 
 ---
 

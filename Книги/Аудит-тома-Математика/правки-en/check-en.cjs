@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02 (по умолчанию 02)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -68,6 +68,17 @@ const PORTIONS = {
     { en: V + '20 Final Synthesis/05 Map of Volume II Everything Is a Process.md', mode: 'full' },
     { en: V + '20 Final Synthesis/06 What Is Proven What Is Observation What Is Horizon.md', mode: 'full' },
   ],
+  // Порция 2 — Часть I целиком (с Главой 1.3 из задачи 25 и именем из задачи 7)
+  '02': [
+    'index.md',
+    '01 First Principle A Equals Exists.md',
+    '02 Act of Distinction and Its Record.md',
+    '03 Deriving the Laws of Logic from Distinction.md',
+    '04 ERR Ontology of a System.md',
+    '05 Co Definition of A and Not A.md',
+    '06 Axiomatic Minimum and Status Mechanism.md',
+    '07 Ontological Core Recurring Motifs.md',
+  ].map((p) => ({ en: V + '01 First Distinction and Laws of Logic/' + p, mode: 'full' })),
 };
 
 // Намеренные отличия: ключ — путь EN-страницы, значение — список строк-меток проверок, которые не считать ошибкой,
@@ -87,6 +98,12 @@ const ALLOW = {
   [V + '19 Nonstandard Analysis over Processes/07 Synthesis Map of Mathematics Beyond the Boundary.md']: {
     'sourceBlob': 'точечная задача 10; глава целиком — в порции 11',
   },
+  // Порция 2. Сноски с цитатами: русские издания переводов заменены стандартными английскими
+  // (руководство переводчика, § 6 п. 3), поэтому годы и тома изданий в сносках расходятся намеренно.
+  [V + '01 First Distinction and Laws of Logic/01 First Principle A Equals Exists.md']: Object.fromEntries(
+    [3, 4, 6, 9, 10, 11, 12, 13].map((k) => [`fn-numbers:${k}`, 'английское издание вместо русского (руководство, § 6 п. 3)'])),
+  [V + '01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record.md']: Object.fromEntries(
+    [1, 2, 3, 4, 5].map((k) => [`fn-numbers:${k}`, 'английское издание вместо русского (руководство, § 6 п. 3)'])),
 };
 
 // ---------- разбор текста
@@ -306,7 +323,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '01';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '02';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));

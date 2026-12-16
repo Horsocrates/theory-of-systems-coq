@@ -2,8 +2,8 @@
 title: "Chapter 7. The Ontological Core"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/07 Онтологическое ядро сквозные мотивы.md"
-sourceBlob: 60a224216ea5dbbfba7c8ba80fd3a6457c5e3097
-translated: 2026-10-20
+sourceBlob: 16419c2cdcd334862877e951ca003c5c37c6321e
+translated: 2026-12-16
 status: draft
 ---
 
@@ -331,17 +331,7 @@ from the position of ToS. The paradox does not form—not by decree,
 but because the construction on which it is built has no source
 in a list.
 
-This list-based explanation agrees with the hierarchical blocking
-already introduced and complements it rather than replacing it. From the
-standpoint of the position “sets as a mode” (§ 7.3), the Russellian
-totality has no process source. From the standpoint of $P2/L5$, the same
-totality attempts to set a criterion at its own level, which the
-hierarchy of levels does not admit: formally this is analyzed in the
-file `TheoryOfSystems_Core_ERR.v`, where the theorem
-`russell_paradox_blocked` establishes the impossibility of a witness
-criterion at its own level through the irreflexivity of the relation
-`level_lt`. The list-based and the hierarchical explanations are two
-consistent descriptions of one and the same structural impossibility.
+This list-based explanation agrees with the hierarchical blocking already introduced and complements it rather than replacing it. From the standpoint of the position “sets as a mode” (§ 7.3), the Russellian totality has no process source. From the standpoint of $P2/L5$, the same totality attempts to set a criterion at its own level, which the hierarchy of levels does not admit: formally this is analyzed in the file `TheoryOfSystems_Core_ERR.v`, where the theorem `russell_paradox_blocked` establishes, for the level `L2`, the impossibility of a witness criterion at its own level through the irreflexivity of the relation `level_lt`; for every level the same is asserted by `criterion_label_never_own_level` (`TransfiniteInductionLevel.v`). The list-based and the hierarchical explanations are two consistent descriptions of one and the same structural impossibility.
 
 **The Axiom of Choice.** 
 In classical set theory the Axiom of Choice asserts the existence of a
@@ -378,14 +368,8 @@ ready-made totality and becomes a characteristic of a mode of
 consideration. Formal work with this reformulation is the task of later
 parts, and the present chapter does not prejudge it.
 
-**Set theory as a superstructure.** 
-What has been said does not abolish set theory. It indicates its
-*place*: formal set theory is a *superstructure* over the more primary
-level of lists, not a foundation beneath it. In the ToS repository this
-is reflected directly: the formalization of set-theoretic
-constructions[^2]
-is located *on top of* the list apparatus, as a derived layer rather than
-as a foundation.
+**Set theory as a superstructure.**
+What has been said does not abolish set theory. It indicates its *place*: formal set theory is a *superstructure* over the more primary level of lists, not a foundation beneath it. In the ToS repository this is reflected partially. The scheme itself is written as theorems: a set is obtained from a list in two steps—a multiset forgets order and only order, a set forgets multiplicity as well (`first_step_forgets_exactly_order`, `support_from_mult`, `second_step_well_defined`, the file `ListModes.v`). The layer of set-theoretic constructions,[^2] however, does not yet rest on this scheme: sets in it are given by predicates and types, while lists serve as working material—positions of games, words, collections of subtrees.
 
 ### What This View Does Not Assert
 
@@ -677,24 +661,11 @@ positions in a table indicating their formal anchors and status.
 |---|---|---|
 | processuality | `Generator`/`Process` in Core, `P4CompletedInfinity.v`, the physics-track files | partially formalized |
 | positive ontology | `Distinction`, fields `positive`, `negative`, `exclusive`, `exhaustive` | direct formal trace |
-| operational divisibility | `Level`, `System` $L$, `Criterion` in `Core_ERR.v` | formalized as the hierarchy of levels |
-| sets as a mode | lists, support, the layer `src/settheory/` | needs refinement |
+| operational divisibility | `Level`, `System` $L$, `Criterion` in `TheoryOfSystems_Core_ERR.v` | formalized as the hierarchy of levels |
+| sets as a mode | `ListModes.v` (list $\to$ multiset $\to$ set), the layer `src/settheory/` | basic core formalized |
 | structural inevitability | the recurrence of order, equivalence, categorical constructions | methodological guide |
 
-The table makes the difference in statuses explicit. Positive ontology
-has a direct formal trace: the record `Distinction` with its fields is
-machine-checked. Operational divisibility is formalized as the hierarchy
-of levels (the type `Level` and related constructions). The
-processuality of ontology is formalized *partially*: process
-constructions and the non-completion of infinity have been checked, but
-not as a single complete model. The position “sets as a mode” rests on
-the list apparatus, but the exact connection between the list, the
-support, and the set-theoretic layer still needs refinement. Structural
-inevitability is a methodological guide, a reading program, not a
-machine-checked theorem.
-This heterogeneity of statuses is normal for a chapter that fixes an
-*ontological core and a program*: part of the core is already formal,
-part is a guide for subsequent work.
+The table makes the difference in statuses explicit. Positive ontology has a direct formal trace: the record `Distinction` with its fields is given in Rocq, and it is proved about it that each side of every distinction is exactly the negation of the other and that the sides are different (`sides_codetermined`, `sides_distinct`, without axioms); the canonical instance `distinction_of` is built at the price of the axiom `classic`. Operational divisibility is formalized as the hierarchy of levels (the type `Level` and related constructions). The processuality of ontology is formalized *partially*: process constructions and the non-completion of infinity have been checked, but not as a single complete model. The position “sets as a mode” has a direct finite core in `ListModes.v` (10 Qed, 0 axioms: the irreversible chain of forgetting order and multiplicity, `multiset_mode_cannot_see_order`, `set_mode_cannot_see_multiplicity`), while its unfolding to infinite collections and cardinals is analyzed in Part X. Structural inevitability is a methodological guide, a reading program, not a machine-checked theorem. This heterogeneity of statuses is normal for a chapter that fixes an *ontological core and a program*: part of the core is already formal, part is a guide for subsequent work.
 
 ### The Completion of Part I
 
@@ -734,8 +705,8 @@ program; the volume continues with their application.
 
 ---
 
-[^1]: In the repository this line has several formal traces. The file `DistinctionProcess.v` sets up a sharpness/coherence model in which measurement is understood as a gradual sharpening of a distinction; `MeasurementSynthesis.v` formulates a quantum/classical bridge; `UnistochasticFromGraph.v` and the related Cayley files check concrete unistochastic constructions (matrices over $ℚ$, orthogonality, double stochasticity, examples of size $2\times2$ and $3\times3$); `ConnectionClosesGap.v` assembles a Barandes-style correspondence between the distinction graph, doubly stochastic / unistochastic transitions, and path-dependence. These files give formal *components* of the physical bridge, but they should not be read as an already completed formal derivation of the whole of quantum theory from `Distinction`; such a derivation belongs to physics.
-[^2]: The corresponding constructions are in the directory `src/settheory/` of the repository `theory-of-systems-coq`.
+[^1]: In the repository this line has several formal traces. The file `DistinctionProcess.v` sets up a sharpness/coherence model in which measurement is understood as a gradual sharpening of a distinction; `MeasurementSynthesis.v` formulates a quantum/classical bridge; `UnistochasticFromGraph.v` and the related Cayley files check concrete unistochastic constructions (matrices over $ℚ$, orthogonality, double stochasticity, examples of size $2\times2$ and $3\times3$); `ConnectionClosesGap.v` checks on examples the three links of a Barandes-style correspondence and gathers the checks into one theorem; the correspondence itself between the distinction graph, doubly stochastic / unistochastic transitions, and path-dependence is given in it as a table in a comment. For the graph of two nodes the chain is carried out by theorems in full (`GraphTransitionN2.v`): the matrix of the graph, its Cayley transform, orthogonality, a unistochastic and therefore doubly stochastic transition matrix—for any weight of the connection (`cayley_2_is_cayley_transform`, `graph_transition_unistochastic`); and indivisibility—the transition over two steps is not equal to the product of the transitions over one (`two_step_transition_indivisible`). These files give formal *components* of the physical bridge, but they should not be read as an already completed formal derivation of the whole of quantum theory from `Distinction`; such a derivation belongs to physics.
+[^2]: The corresponding constructions are in the directory `src/settheory/` of the repository `theory-of-systems-coq`. The scheme “list → multiset → set” is in the file `src/settheory/ListModes.v`.
 [^3]: The formalization of levels is in the file `src/TheoryOfSystems_Core_ERR.v` (the type `Level`, the relation `level_lt`, and its irreflexivity). An essential caveat: the type `Level` sets up a *hierarchy* of levels, but it does not prove that every object necessarily has a further internal decomposition. That is precisely why the position of operational divisibility is formulated as *operational* atomicity—a statement about the relativity of indivisibility to the level of consideration, not a theorem about the infinite divisibility of every object.
 
 ---
