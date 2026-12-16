@@ -2,8 +2,8 @@
 title: "Chapter 1. Field as Role-Extension; Degree as Tier"
 lang: en
 translationOf: "math/Том Математика/11 Алгебра, поля, Галуа/01 Поле как роль-расширение; степень как ярус.md"
-sourceBlob: 3032780e0545b3562708cc04fdeca478094e683d
-translated: 2026-10-20
+sourceBlob: 78728eabd1094ad139744f1fc8454490be1639e9
+translated: 2026-12-16
 status: draft
 ---
 
@@ -26,11 +26,11 @@ The central thesis of Part XI. *Within the P4 ontology of ToS*, the substantive 
 
 A short formula worth getting used to from the first page: ToS does *not* “formalize abstract Galois theory.” ToS realizes its *concrete degree-tier and norm-form shadow over $ℚ$*—and in doing so goes further than one might expect of a “shadow”:
 
-- for the extension $ℚ[\sqrt2,\sqrt3]$ a *genuine* Galois correspondence is built: four explicit automorphisms, their Klein group $V_4$, the computed fixed subfields, and a concrete table of the correspondence “subgroup $\leftrightarrow$ subfield” (the full bijection is its mathematical reading)—not counts (Chapter 11.5);[^2]
+- for the extension $ℚ[\sqrt2,\sqrt3]$ a *genuine* Galois correspondence is built: four explicit automorphisms, their Klein group $V_4$, the computed fixed subfields, and a concrete table of the correspondence “subgroup $\leftrightarrow$ subfield” (the table is proved in both directions)—not counts (Chapter 11.5);[^2]
 - the unsolvability of the quintic receives a *genuine engine*, not a flag: an abstract definition of solvability via the derived series is given, and it is proved that *a perfect nontrivial group is not solvable*—the group core of Abel–Ruffini (Chapter 11.5);[^3]
 - the algebraic closure of $ℚ$ turns out to be *not a wall but a process*—an ascending tower of finite extensions with no maximal rung (Chapter 11.6).[^4]
 
-What ToS does *not* do: it does not build the abstract correspondence $L/K\mapsto\Aut(L/K)$ for an *arbitrary* $L/K$ (only concretely, for concrete extensions); it does not prove the general Abel–Ruffini theorem and the Fundamental Theorem in full generality; it presents the simplicity of the group $A_5$ (heavy finite combinatorics) as an explicit premise rather than deriving it in the engine. This is an honest boundary—but a boundary that, as 11.6 will show, is *much narrower* than the classical one: almost everything usually called a “wall” turns out to be either a backlog of labor or one of the two prices already named in Part X (the Axiom of Choice for arbitrary fields; the continuum for embedding into $ℝ$/$\mathbb{C}$).
+What ToS does *not* do: it does not build the abstract correspondence $L/K\mapsto\Aut(L/K)$ for an *arbitrary* $L/K$ (only concretely, for concrete extensions); it does not prove the general Abel–Ruffini theorem and the Fundamental Theorem in full generality; it does not prove the simplicity of the group $A_5$ (the engine does not need it: the perfectness of $A_5$ is proved, and with it the unsolvability of $S_5$). This is an honest boundary—but a boundary that, as 11.6 will show, is *much narrower* than the classical one: almost everything usually called a “wall” turns out to be either a backlog of labor or one of the two prices already named in Part X (the Axiom of Choice for arbitrary fields; the continuum for embedding into $ℝ$/$\mathbb{C}$).
 
 *Part XI is the algebraic tier of the same optics: a field is a role-extension, a degree a tier, symmetry a concrete encoding. The substantive core of Galois-in-ToS is the reachable tier of degree and the work of the norm form, not a completed abstract object.*
 
@@ -39,8 +39,8 @@ What ToS does *not* do: it does not build the abstract correspondence $L/K\mapst
 The bearer that the classical theory calls “the field $ℚ[\sqrt d ]$” is in ToS a *role-extension*: $ℚ$, playing the role of the base, with the adjoined symbol $\sqrt d$ under the rule $(\sqrt d)^2=d$. An element of such a field is not a point of a mysterious continuum but *finite data over $ℚ$*: a pair $(a,b)$ meaning $a+b\sqrt d$. Addition and multiplication are defined on pairs by the rules[^5]
 
 $$
-(a,b)+(c,d) = (a+c,\;b+d), \quad
-  (a,b)\cdot(c,d) = (ac+bd d,\;ad+bc),
+(a,b)+(c,e) = (a+c,\;b+e), \quad
+  (a,b)\cdot(c,e) = (ac+d\,be,\;ae+bc),
 $$
 
 and every nonzero element has the norm $N(a+b\sqrt d)=a^2-d b^2\inℚ$, by which the inverse is built. The field does not precede these rules as an object—it is *constituted* by them as a role.
@@ -95,7 +95,7 @@ Let us gather the structure of the chapter in the generating order.
 
 **Diagnosis.** The root error that the chapter removes is the reification of *the field and its degree as a completed object*. ToS returns them to their category: a field is a role, a degree is a tier of a construction.
 
-**Honest boundaries.** The abstract $\Aut(L/K)$ for an arbitrary $L/K$ is not built here (concretely—in 11.5 for $ℚ[\sqrt2,\sqrt3]$). The general tower law for arbitrary extensions is not proved—only for concrete quadratic families. The detailed map of boundaries is in 11.6.
+**Honest boundaries.** The abstract $\Aut(L/K)$ for an arbitrary $L/K$ is not built here (concretely—in 11.5 for $ℚ[\sqrt2,\sqrt3]$). On the other hand, both general structural supports of the very notion of a tier—the universal Kronecker quotient $F[x]/(p(x))$ over any field $F$ with decidable equality (`kron_field_iff_irreducible`, `kron_adjoins_root`, `kron_power_basis`) and the invariance of the length of a basis together with the general tower law $[M:F]=[M:L]\cdot[L:F]$ and the divisibility of the degree of a subextension (`dimension_invariant`, `general_tower_law`, `subextension_degree_divides`)—are proved with 0 axioms in `algebra/KroneckerTowerQuintic.v` (217 Qed). The detailed map of boundaries is in 11.6.
 
 *A field is a role-extension; a degree is a tier; the minimal polynomial and the rules of surds are rules; the abstract record is a framework. The substantive core is the reachable tier, not a completed object.*
 
@@ -109,17 +109,17 @@ Further on, Part XI unfolds this optics. Chapter 11.2: the algebraic number as a
 
 ---
 
-[^1]: A contrast with Part X, where comparing cardinalities (Schröder–Bernstein) relied on L3 plus `L4_witness`. Each of the listed files (`GaloisQ23`, `GaloisDegreeQ23`, `IndependenceQ23`, `SplittingFieldQ23`, `FiniteFieldFp`, `RationalRootTest`, `SolvableGroup`, `AlgebraicClosureProcess`) is “Closed under the global context” (0 axioms), as checked by `Print Assumptions` for each; for the broader algebraic cluster this is verified file by file.
-[^2]: `GaloisQ23.v` (26 Qed, 0 axioms): `a_sig`, `a_tau`, `a_st`, and the fixed subfields.
-[^3]: `SolvableGroup.v` (18 Qed, 0 axioms): `perfect_nontrivial_not_solvable`.
-[^4]: `AlgebraicClosureProcess.v` (14 Qed, 0 axioms): `no_maximal_rung`, `germ_finitely_sited`.
-[^5]: For $ℚ[\sqrt2]$ vs $ℚ[i]$, the concrete records and closure are in `CliffordField.v`: $ℚ[\sqrt2]$ *really* contains a square root of $2$ but does *not* contain $i$ (`i_not_in_Qsqrt2`), and $ℚ[i]$ does not contain $\sqrt2$ (`no_gaussian_sqrt2`).
+[^1]: A contrast with Part X, where comparing cardinalities (Schröder–Bernstein) relied on L3 plus `L4_witness`. Each of the listed files (`GaloisQ23`, `GaloisDegreeQ23`, `IndependenceQ23`, `SplittingFieldQ23`, `FiniteFieldFp`, `RationalRootTest`, `SolvableGroup`, `AlgebraicClosureProcess`) is “Closed under the global context” (0 axioms), as checked by `Print Assumptions` for each; for the broader algebraic cluster this is verified file by file. The same holds for the files added during the checking and extension of Part XI: `QuadraticExtension`, `QuadraticFieldsQ`, `FieldQ23`, `IrreducibilityQ`, `FieldCbrt2`, `QuadraticTower`, `PrimeField`, `NormTowerUnits`, `GaloisCorrespondenceQ23`, `PermutationGroups`, `QuinticUnsolvable`, `KroneckerTowerQuintic`, `RadicalTower` (`algebra/`) and `CrystallographicOrders` (`stdlib/`).
+[^2]: `GaloisQ23.v` (26 Qed, 0 axioms): `a_sig`, `a_tau`, `a_st`, and the fixed subfields. The correspondence in both directions is `galois_correspondence_Q23` (`GaloisCorrespondenceQ23.v`).
+[^3]: `SolvableGroup.v` (18 Qed, 0 axioms): `perfect_nontrivial_not_solvable`. The application to $A_5$ and $S_5$ is `quintic_group_engine` (`PermutationGroups.v`).
+[^4]: `RadicalTower.v` (0 axioms): an infinite tower of fields over $ℚ$ in which “there is no maximal rung”—a theorem about fields (`radical_tower_no_maximal_rung`). The closure of $ℚ$ itself—that the roots of every rational polynomial lie on some rung—is not formalized. The earlier `AlgebraicClosureProcess.v` (14 Qed, 0 axioms) is a scheme of the tower: `no_maximal_rung`, `germ_finitely_sited`.
+[^5]: For $ℚ[\sqrt2]$ vs $ℚ[i]$, the concrete records and closure are in `CliffordField.v`: $ℚ[\sqrt2]$ *really* contains a square root of $2$ but does *not* contain $i$ (`i_not_in_Qsqrt2`), and $ℚ[i]$ does not contain $\sqrt2$ (`no_gaussian_sqrt2`). For every $d$ that is not the square of a rational number, the rules for pairs, the norm, and the inverse are in `QuadraticFieldsQ.v`: `QD_formulas`, `QD_invertible`.
 [^6]: `GaloisQ23.v`: `Record E := mkE {c0 c1 c2 c3}` with the coordinatewise equality `Eeq` and the multiplication `Emul` implementing the rules of surds. This is the free $ℚ$-module on the basis $\{1,\sqrt2,\sqrt3,\sqrt6\}$.
 [^7]: `FieldExtension.v`: `sqrt2_poly`${}=[-2;0;1]$ (that is, $x^2-2$), and `ext_degree_sqrt2_is_2` proves that the `poly_degree` of this polynomial equals $2$. The file itself *computes* the degree without proving irreducibility.
 [^8]: `no_rational_sqrt2` (`analysis/Sqrt2Irrational.v`): $\forall r\inℚ,\ r\cdot r\neq2$. Hence the minimality of $x^2-2$ and the basis $\{1,\sqrt2\}$ in the mathematical reading.
-[^9]: `GaloisDegreeQ23.v`: `galois_group_four_distinct` (the four automorphisms are pairwise distinct), `ext_degree`${}={}$`galois_order`${}=4$, the tower law `tower_law`: $2\cdot2=4$. Degree $4$ here is the dimension of the formal model (the free $ℚ$-module on the basis $\{1,\sqrt2,\sqrt3,\sqrt6\}$), which coincides with the number of automorphisms; its faithfulness to the real field is secured by the nondegeneracy of the tower (below).
-[^10]: `IndependenceQ23.v`: `sqrt3_not_in_Qsqrt2`, relying on the irrationality of $\sqrt3$ and $\sqrt6$. Together with `GaloisDegreeQ23.v` this makes degree $4$ genuine rather than a formal dimension.
-[^11]: `RingField.v`: `Record Ring` and `Record Field` with the full set of axioms. Similarly `GroupTheory.v`: `Record Group` (see also the solvability engine of Chapter 11.5, where the abstract group is used in earnest).
+[^9]: `FieldQ23.v`: $\{1,\sqrt2,\sqrt3,\sqrt6\}$ is a basis of the record `E` over $ℚ$—it generates and is linearly independent (`E_basis_over_Q`); `E` is a field (`E_is_field`); the four automorphisms are pairwise distinct (`galois_group_four_distinct`, `GaloisDegreeQ23.v`), and there are no others: every map of `E` into itself that preserves addition, multiplication, and $ℚ$ coincides with one of the four (`galois_group_exactly_four`); the summary is `degree_and_galois_order_Q23`. The tower law for this tower is a statement about bases (`tower_law_Q23`): $\{1,\sqrt2\}$ is a basis of $ℚ[\sqrt2]$ over $ℚ$, $\{1,\sqrt3\}$ is a basis of `E` over $ℚ[\sqrt2]$, and the four pairwise products are a basis of `E` over $ℚ$; the same for two quadratic floors over any field is `tower2_basis` (`QuadraticExtension.v`). The invariance of the length of a basis for an arbitrary extension with a decidable base field (`dimension_invariant`), the general tower law $[M:F]=[M:L]\cdot[L:F]$ (`tower_product_basis`, `general_tower_law`), and the divisibility of the degree of an intermediate subextension (`subextension_degree_divides`) are proved with 0 axioms in `algebra/KroneckerTowerQuintic.v`.
+[^10]: `IndependenceQ23.v`: `sqrt3_not_in_Qsqrt2`, relying on the irrationality of $\sqrt3$ and $\sqrt6$. From it, it is derived that the record `E` is a field: `E` is the quadratic extension of the field $ℚ[\sqrt2]$ by the number $3$, which is not a square in it (`three_nonsquare_in_Qsqrt2`, `E_is_iterated_quadratic`, `E_is_field`; `FieldQ23.v`). This is what makes degree $4$ genuine rather than a formal dimension.
+[^11]: `RingField.v`: `Record Ring` and `Record Field` with the axioms of a ring and a field; the condition $0\neq1$ is not in the record—it is proved for each field built. Instances: $ℚ$ (`Q_field`); $ℚ[\sqrt d]$ for every rational $d$ that is not the square of a rational number (`QD_field`, `QuadraticFieldsQ.v`)—among them $ℚ[\sqrt2]$, $ℚ[\sqrt3]$, $ℚ[\sqrt6]$, $ℚ[i]$; $ℚ[\sqrt2,\sqrt3]$ (`E_field`, `FieldQ23.v`). The step “adjoin a root of a non-square” is proved at once for any field already built: the quadratic extension of a field by a non-square is a field (`QuadExt`, `QuadraticExtension.v`); both floors of the tower are its applications; and the general step of arbitrary degree $d\ge 1$ for any field $F$ with decidable equality is given by the universal Kronecker quotient $F[x]/(p(x))$ (`KronExt` in `algebra/KroneckerTowerQuintic.v`: `kron_field_iff_irreducible`, `kron_adjoins_root`, `kron_power_basis`, 0 axioms). In `GroupTheory.v` a setoid record `Record Group` is given, in `stdlib/FiniteGroup.v` (13 Qed, 0 axioms) the finite groups $\mathbb{Z}/2\mathbb{Z}$, $\mathbb{Z}/3\mathbb{Z}$, $V_4$, and in the solvability engine of Chapter 11.5 (`SolvableGroup.v`, `PermutationGroups.v`) a separate record `Record GroupStr` with Leibniz equality `=` is used.
 
 ---
 

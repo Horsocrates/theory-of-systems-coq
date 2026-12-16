@@ -2,8 +2,8 @@
 title: "Chapter 1. Set as a System, Not an Object"
 lang: en
 translationOf: "math/Том Математика/10 Теория множеств без аксиомы выбора/01 Множество как Система, а не объект.md"
-sourceBlob: 2aef9d5e77c7facf78673a2d478dd47958577b48
-translated: 2026-10-20
+sourceBlob: d132f36467ea07b0dd4f83c1348a2bdf9a0a5070
+translated: 2026-12-16
 status: draft
 ---
 
@@ -71,10 +71,9 @@ Let us gather the structure of the chapter in the generating order.
 | *Roles* (L4) | set ${}={}$ System; $\in{}={}$`element_at` (position); “being a collection,” “being a member” |
 | *Elements* (L1${}+{}$P4) | at each stage, finite data; a completed infinite collection is a role-limit, not an Element |
 
-**Well-formedness.** A system is well-formed $\Longleftrightarrow$ its criterion domain is strictly below (P2); the irreflexivity of $\ll$ guarantees the absence of $\in$-cycles *by construction*.
+**Well-formedness.** A system is well-formed $\Longleftrightarrow$ its criterion domain is strictly below (P2); the well-foundedness of $\ll$ rules out cycles across levels and infinite descent *by construction*.
 
-**What it yields.** Foundation $\to$ a theorem (`level_lt_irrefl`); the work of Separation is done by
-criterion${}+{}$P2; paradoxes $\to$ structurally impossible. The strong axioms lose their work as soon as one stops reifying a collection as an Element.
+**What it yields.** Foundation $\to$ a theorem (`level_lt_wf`: the order of levels is well-founded; in the form of the axiom itself, `level_foundation_form`); the work of Separation is done by criterion${}+{}$P2; paradoxes $\to$ structurally impossible. The strong axioms lose their work as soon as one stops reifying a collection as an Element.
 
 **Diagnosis.** The root error is “the set as a completed object”; every strong axiom and every paradox is a particular manifestation of it.
 
@@ -92,12 +91,12 @@ Further on, Part X unfolds this optics on concrete theorems. Chapter 10.2: count
 
 ---
 
-[^1]: The basic definitions—`Level`, `System`, `element_at`, the criterion—are in `TheoryOfSystems_Core_ERR.v`. The level of a system is strictly above the level of its criterion domain (principle P2).
+[^1]: The basic definitions—`Level`, `System`, `element_at`, the criterion—are in `TheoryOfSystems_Core_ERR.v`. The level of a system is strictly above the level of its criterion domain (principle P2). The finitary factorization of the modes “list → multiset (`Permutation`) → set (`NoDup`)” and the strict irreversibility of forgetting order and multiplicity are formalized in `settheory/ListModes.v` (10 Qed, 0 axioms: `multiset_mode_cannot_see_order`, `set_mode_cannot_see_multiplicity`), and the executable algebra of finite ordered sets over `DecTotalOrder` in `stdlib/TSet.v` (30 Qed + 1 Defined, 0 axioms).
 [^2]: `level_lt_irrefl` and `P1_no_self_membership` (`TheoryOfSystems_Core_ERR.v`): $\forall l,\ \lnot(l \ll l)$, proved via `level_depth` (strictly decreasing under $\ll$). Constructively, without axioms.
-[^3]: `russell_paradox_blocked` (`TheoryOfSystems_Core_ERR.v`): the Russell collection cannot be built at any level. See also `P4ProhibitsImpredicative.v`: the impredicative definition $R=\{x \mid x\notin x\}$ requires a completed totality of “all sets,” which P4 does not admit.
-[^4]: `P4ProhibitsImpredicative.v`: $R$ requires a completed totality; P1${}+{}$P4 exclude it.
+[^3]: `russell_blocked_every_level` (`foundation/TransfiniteInductionLevel.v`): at no level is there a system that collects exactly those systems of this level that do not belong to themselves—whatever the membership relation may be. About the criterion itself: `criterion_label_never_own_level`: the level of the criterion domain is never equal to the level of the system (for $L_2$ this is `russell_paradox_blocked` in `TheoryOfSystems_Core_ERR.v`). See also `P4ProhibitsImpredicative.v`: the collector of the Russell condition over a range does not itself belong to this range (`russell_collector_escapes`); therefore a range that has such a collector is not completed (`russell_needs_incomplete_range`). All without axioms.
+[^4]: `P4ProhibitsImpredicative.v`: at each finite stage the collector of the Russell condition exists, lies outside the stage, and appears at the next one (`staged_russell_collector_exists`); a contradiction arises only when the range is obliged to contain its own collector, that is, to be completed (`russell_requires_completed_totality`). That P4 rules out a completed range is `completed_inf_contradicts_P4` (`P4CompletedInfinity.v`), under the condition `bridge`: all members of the range are actual already at the initial stage (see Chapter 4.1).
 [^5]: `no_universal_level` (`TransfiniteInductionLevel.v`, this work): $\lnot \exists \text{Top},\ \forall L,\ L \ll \text{Top} \lor L = \text{Top}$. Proved via the successor $\mathrm{LS}$; constructively, 0 axioms. The same file gives well-founded induction on the hierarchy of levels.
-[^6]: `cantor_paradox_blocked_v1` (`TheoryOfSystems_Core_ERR.v`).
+[^6]: `cantor_paradox_blocked_v1` (`TheoryOfSystems_Core_ERR.v`). The single diagonal root of the paradoxes of Russell, the Liar, and Grelling and of Cantor’s theorem, through Lawvere’s fixed-point theorem, is formalized in `cs/RussellViaLawvere.v` (6 Qed, 0 axioms).
 
 ---
 

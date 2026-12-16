@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05|06 (по умолчанию 06)] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05|06|07 (по умолчанию 07)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -112,6 +112,20 @@ const PORTIONS = {
     ...['index.md', '01 Solution as Process on a Space Time Grid.md', '02 Heat Equation Diffusion as Smoothing.md',
       '03 Wave Equation Propagation.md', '04 Transport and Nonlinearity.md',
       '05 Navier Stokes and Synthesis.md'].map((p) => ({ en: V + '09 Partial Differential Equations/' + p, mode: 'full' })),
+  ],
+  // Порция 7 — Части X и XI целиком
+  '07': [
+    ...['index.md', '01 Set as a System Not an Object.md',
+      '02 Countability Is Constructive Uncountability Is a Rule About Processes.md',
+      '03 Comparing Cardinalities without Choice Schroeder Bernstein and Cantor.md',
+      '04 Axiom of Choice Prohibition and Reinterpretation.md',
+      '05 Ordinals as Processes the Tower of Strong Axioms and Its Removal.md',
+      '06 Synthesis What Is Provable without Choice and Map of Boundaries.md'].map((p) => ({ en: V + '10 Set Theory without the Axiom of Choice/' + p, mode: 'full' })),
+    ...['index.md', '01 Field as Role Extension Degree as Tier.md', '02 Algebraic Number as Role Limit Minimal Polynomial.md',
+      '03 Constructibility as Reachability by Degree 2 Greek Impossibilities.md',
+      '04 Symmetry Groups over Q Norm Forms Finite Fields.md',
+      '05 Galois Group Concrete Correspondence and Unsolvability of the Quintic.md',
+      '06 Synthesis and Map of Boundaries.md'].map((p) => ({ en: V + '11 Algebra Fields Galois/' + p, mode: 'full' })),
   ],
 };
 
@@ -354,7 +368,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '06';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '07';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));
