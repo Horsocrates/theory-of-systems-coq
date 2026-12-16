@@ -2,16 +2,16 @@
 title: "Chapter 2. Finitization without Cutoff"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/02 Финитизация без обрезания.md"
-sourceBlob: 521070a35d5db164d244f9bbdbb4638c9d34b6f4
-translated: 2026-10-20
+sourceBlob: f7d6ad7f17627c6cd713877c0b377d9f1c7e2e41
+translated: 2026-12-16
 status: draft
 ---
 
 ## Where the Chapter Stands
 
-The previous chapter closed one line: in each instance analyzed, the rule of generation either *presents* a finite terminus—a finitely actual Element—or we *prove the impossibility* of such a terminus, and then the “value” remains a role-limit, which the process approaches but no finite stage fills with an Element (we do not presuppose a universal decider of termination for all processes). This dividing line we called the finitization boundary.
+The previous chapter closed one line: in each instance analyzed, the process is either *equal* to a finite datum—a finitely actual Element—or we *prove* that it is equal to no finite datum, and then the “value” remains a role-limit, which the process approaches but no finite stage fills with an Element (a decider for all processes at once has a price, and it is named there as well). This dividing line we called the finitization boundary.
 
-There remains, however, one tempting reading, and the present chapter exists to remove it. The stance of P4—“there is no completed infinity; only finite stages are actual”—is easily heard as a statement about the *substrate*: as if there existed a smallest grain, a finite resolution, a limiting precision beyond which there is nothing. As if finitization *cut the world off* from below. This reading is wrong, and its wrongness is provable.
+There remains, however, one tempting reading, and the present chapter exists to remove it. The stance of P4—“there is no completed infinity; only finite stages are actual”—is easily heard as a statement about the *substrate*: as if there existed a smallest grain, a finite resolution, a limiting precision beyond which there is nothing. As if finitization *cut the world off* from below. This reading brings a superfluous assumption into P4, and the difference between the two stances is visible on numbers: it is proved.
 
 *Finite actuality is not a finite substrate.* P4 requires that every *actualized stage* of a process be finite; it introduces neither a smallest grain nor an upper bound on resolution. The role-limit is an *unbounded* process, not a cutoff.
 
@@ -19,9 +19,9 @@ The difference between these two stances—“a finite stage” and “a finite 
 
 ## What the Chapter Establishes and What It Does Not
 
-Honesty is again needed from the very start. What is proved here is the *numerical core* and the *dichotomy*: for every role-limit of the form $\sqrt D$ (where $D$ is not a perfect square), the error of a rational approximation is bounded below by $1/q^2$, where $q$ is the denominator of the approximation; a theory of bounded resolution $q\le Q$ gets stuck on the uniform bottom $1/Q^2$, whereas the unbounded process *beats* this bottom—descends below any $1/Q^2$. The lower bound for a fixed denominator is a finite integer fact; and “beating any fixed floor” uses the *unbounded Pell process* (the infinite family of solutions of $p^2-Dq^2=\pm1$). Both are machine-checked without additional axioms[^1].
+Honesty is again needed from the very start. What is proved here is the *numerical core* and the *dichotomy*: for every role-limit of the form $\sqrt D$ (where $D$ is not a perfect square), the error of a rational approximation is bounded below by $1/q^2$, where $q$ is the denominator of the approximation; a theory of bounded resolution $q\le Q$ gets stuck on the uniform bottom $1/Q^2$, whereas the unbounded process *beats* this bottom—descends below any $1/Q^2$. The lower bound for a fixed denominator is a finite integer fact; and “beating any fixed floor” uses the *unbounded Pell process*—the solutions of the equation $p^2-Dq^2=1$ with arbitrarily large $q$, which exist for every non-square $D>0$. Both bounds are machine-checked without additional axioms[^1].
 
-What is *not* asserted is a new physical prediction. On the contrary: for quantities representable by such role-limits, rational approximations can be made arbitrarily precise, so that observationally the ℚ-view coincides with the usual continuum description. The contribution of the chapter is not a theory competing with the familiar one but an *exact demarcation*: the separation of “finite actuality” (our stance) from “a finite substrate” (the stance of programs that cut the world off from below), and a proof that the second—but not the first—yields a fixed deviation, falsifiable in principle[^2].
+About physics the chapter says exactly one thing: rational approximations to such role-limits can be made arbitrarily precise, so no finite precision of measurement distinguishes the ℚ-view from a continuum description of these quantities. The contribution of the chapter is an *exact demarcation*: the separation of “finite actuality” (our stance) from “a finite substrate” (the stance of programs that cut the world off from below), and a proof that the second—but not the first—leaves a fixed gap[^2].
 
 ## The Granular Floor
 
@@ -55,7 +55,9 @@ $$
 
 The deviation from the role-limit does not go below the fixed quantity $1/Q^2$, and no admissible approximation defeats this quantity[^6]. A cutoff leaves a *non-collapsing* gap—a fixed bottom.
 
-**The unbounded process.** Our role-limit side introduces no grain: the denominator is a quantity of the process, bounded above by nothing. And then the bottom *is beaten*—this is ensured by the *Pell process*: for a positive non-square $D$ the equation $p^2-Dq^2=1$ has solutions with arbitrarily large $q$, for which the integer gap is minimal, $|g(p,q)|=1$, and hence the error is exactly $1/q^2 < 1/Q^2$[^7]. The process descends below any bottom given in advance.
+**The unbounded process.** Our role-limit side introduces no grain: the denominator is a quantity of the process, bounded above by nothing. And then the bottom *is beaten*—this is ensured by the *Pell process*: for every positive non-square $D$ the equation $p^2-Dq^2=1$ has solutions with arbitrarily large $q$, for which the integer gap is minimal, $|g(p,q)|=1$, and hence the error is exactly $1/q^2 < 1/Q^2$[^7]. The process descends below any bottom given in advance.
+
+The converse is also true, and it gives the boundary one more face, wholly in integers: $\sqrt D$ is equal to a rational number if and only if the equation $p^2-Dq^2=1$ has no solutions except $q=0$[^11]. The solutions of the equation are not a way of approximating the root but the very sign that the root is a role-limit.
 
 *Bounded resolution gets stuck above the floor $1/Q^2$; the unbounded process beats this floor and drives the error toward zero, without reaching zero at any stage.* The first is a cutoff; the second is a role-limit.
 
@@ -69,9 +71,11 @@ Now let us assemble the verdict. Two stances that are easy to confuse are separa
 
 *From “amplitudes are processes” it does not follow that “the substrate is granular.” To obtain a cutoff, a separate assumption about a smallest grain is needed—an assumption that P4 does not make.*
 
-Hence an honest summary for the application to physics[^8]. Programs that cut the world off from below with a finite resolution—models introducing a finite rational resolution (a maximal denominator $q\le Q$)—by their very stance predict a fixed deviation from the continuum description: the floor $1/Q^2$, which experiment, descending to smaller gaps, refutes in principle[^9]. The ℚ-view predicts *zero* such deviation: its error beats any floor. For quantities representable by such role-limits, it coincides with the continuum description.
+Hence an honest summary for the application to physics[^8]. Programs that cut the world off from below with a finite resolution—models introducing a finite rational resolution (a maximal denominator $q\le Q$)—leave for such quantities a gap of no less than $1/Q^2$, and none of their stages will reduce it[^9]. The unbounded process has no such gap: its error beats any floor.
 
-Therefore the contribution here is not a prediction but a *demarcation*. The ℚ-ontology of process is empirically indistinguishable from ordinary mechanics; it differs from the programs that introduce a finite substrate—and this distinguishability is provable: they predict a non-collapsing floor, and it does not. Non-termination as the openness of a process (the future is not predetermined, the digit has not yet been issued) is, on our side, compatible with the ordinary predictions[^10]; a finite substrate is not.
+This is a property of numbers. It will become an experimental difference together with a model that names an observable quantity equal to such a root, and the number $Q$ itself; the construction of such a model is a horizon, outside the frame of the volume.
+
+Therefore the contribution here is a *demarcation*. It is proved that the two stances diverge on numbers: bounded resolution keeps a gap, the unbounded process does not. The openness of a process (the future is not predetermined, the digit has not yet been issued) brings in no gap by itself[^10]; the gap is brought in by a separate assumption of a smallest grain.
 
 ## E/R/R Analysis: The Floor as a System
 
@@ -85,22 +89,23 @@ The granular floor is itself a *system* in the sense of ToS, and it should be an
 
 **Well-formedness check.** Once the mode of resolution is fixed, each configuration is classified unambiguously (the resolution is bounded or not); no component is assigned to two at once. There is no self-application, which P1 rules out: the rule about resolution stands one level above the approximations it sorts and does not sort itself as an approximation.
 
-**What the analysis yields.** First, it shows that “is there a smallest grain?” and “is the world cut off from below?” are the same confusion of categories as “is $\sqrt2$ a completed number”: they demand that an unbounded process be a bounded substrate-object. Second, it names the source of the demarcation: the floor is positive precisely because the root does not terminate—that is, granular deviation is a theorem about numbers, and it is precisely its absence that distinguishes the unbounded process from a finite substrate.
+**What the analysis yields.** First, it shows that “is there a smallest grain?” and “is the world cut off from below?” are the same confusion of categories as “is $\sqrt2$ a completed number”: they demand that an unbounded process be a bounded substrate-object. Second, it names the source of the demarcation: the floor is positive precisely because the root does not terminate. The gap is a theorem about numbers; with the restriction $q\le Q$ it is fixed, and without the restriction it goes below any bound.
 
 Thus the role-limit side, outlined in the previous chapter, receives an exact form here: it is an *unbounded* process, not a cutoff. The finite actuality of a stage and the finiteness of the substrate are different stances, and number separates them; from here on the present work uses this distinction as ready, separating process non-termination from any assumption about a smallest grain.
 
 ---
 
-[^1]: The statements of the chapter are checked as “Closed under the global context” (without the Law of Excluded Middle and without additional witness axioms). The Pell part, `tos_beats_granular`, relies on the infinite sequence of Pell solutions and does not follow from `nonsquare_gap_nonzero` alone.
+[^1]: The statements of the chapter are checked as “Closed under the global context” (without the Law of Excluded Middle and without additional witness axioms). The lower bound is `nonsquare_gap_nonzero` and `granular_deviation`; the Pell part for every non-square $D>0$ is `every_floor_is_beaten`; both together—`bounded_resolution_and_the_process` (in `PellEveryNonSquare`).
 [^2]: The substantive illustration lies in the application to physics—in finite-precision readings of quantum mechanics; here they serve as an image of a single numerical form, not as the subject of the present volume. See § “Finitization Is Not a Cutoff.”
 [^3]: “$\sqrt D$ is a role-limit $\Leftrightarrow$ $D$ is not a perfect square” is proved in general form: a rational value of the square root would force $D$ to be a perfect square. This is `rational_square_is_perfect`; for each individual $D$ the impossibility of a rational value is `not_perfect_square_irrational`.
-[^4]: This statement—`nonsquare_gap_nonzero`—reduces “the impossibility of an exact hit” to a theorem about the root: the termination of $\sqrt D$ is exactly “$D$ is a perfect square.” The physical consequence, as we will see, turns out to be this theorem about numbers.
+[^4]: This statement—`nonsquare_gap_nonzero`—reduces “the impossibility of an exact hit” to a theorem about the root: the termination of $\sqrt D$ is exactly “$D$ is a perfect square.”
 [^5]: The floor is formulated for the *square* error $|D-r^2|$; for the error of the value itself, $|\sqrt D-r|$, a related estimate is obtained by dividing by $\sqrt D+r$.
 [^6]: The uniform lower bound for all configurations of resolution $q\le Q$ is `granular_deviation`; on the integer scale it is $q^2 \le Q^2 |q^2 D - p^2|$.
-[^7]: The existence of such approximations with arbitrarily large denominator is a property of the process going back to Pell’s equation: the integer gap takes the value $1$ at infinitely many stages, while the denominator grows without bound. The corresponding statement is `tos_beats_granular`.
+[^7]: `every_floor_is_beaten`—in integers, `the_process_leaves_every_floor`—in rationals (in `PellEveryNonSquare`). That the equation has a nontrivial solution for every non-square $D$ was proved by Lagrange (1768); here it is proved by counting residues, without real numbers and without axioms. For $D=2$ the solutions are written out explicitly: `tos_beats_granular`.
 [^8]: This section is an application to physics; it illustrates the numerical form on finite-precision readings of quantum mechanics and is not part of the subject of the present volume.
 [^9]: As a *numerical illustration* (not a physical Bell model): the correlation optimum is the role-limit $\sqrt8=2\sqrt2$; the rational approximation $14/5$ to it has the square error $8-(14/5)^2=4/25$. Any model that fixes a maximal denominator $Q$ leaves a similar nonzero floor; the unbounded process has no such floor. Likewise “a ceiling on the number of qubits”: a finite rational resolution gives an upper bound on the complexity of an exactly representable state, whereas the denominator $2^{m}$ of the process is unbounded.
 [^10]: This is the same side that the previous chapter called constructive non-termination: the process $\sqrt D$ has an exact nonzero error at every stage and does not reach a terminus—all without axioms. “The finite precision of a stage” and “a finite substrate” diverge precisely here.
+[^11]: `the_process_ends_iff_the_equation_is_trivial` (in `PellEveryNonSquare`): for every integer $D>0$ a rational number with square $D$ exists if and only if $x^2-Dy^2=1$ implies $y=0$. Machine-checked, 0 axioms.
 
 ---
 

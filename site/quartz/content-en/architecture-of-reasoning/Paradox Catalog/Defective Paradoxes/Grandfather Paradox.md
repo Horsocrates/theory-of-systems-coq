@@ -2,7 +2,7 @@
 title: "Grandfather Paradox"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог парадоксов/Дефектные парадоксы/Парадокс дедушки.md"
-sourceBlob: a14b2204909e02d93344a359e9812306a08b2356
+sourceBlob: b7d7f11bbf049a1eccca84f1df0fc966aafa4c80
 translated: 2026-10-20
 status: draft
 description: "“A changeable past” is a contradictory concept"
@@ -54,7 +54,7 @@ Three layers, from logic to physics. The first is to read the story as a proof: 
 
 [[Russells Paradox|Russell]] (machine-recorded kinship: a single rule against the reflexive loop), the predestination loop (bootstrap: an object without an origin—the second trouble of the same framework), [[Newcombs Paradox|Newcomb]] (an action that “influences” what is already fixed), Polchinski’s billiard ball (the physical form of the knot).
 
-**Machine check.** There is a named analysis: src/foundation/ObserverSystemTime.v—`no_causal_loop` (the causal order is acyclic: an event is never its own strict ancestor; the grandfather loop is blocked by the same irreflexivity P1 as Russell and Cantor—this is how the file records it), `proper_irreversible` and `cannot_move_back` (proper time is irreversible), the summary `observer_system_time`. In the registry of 46 it is `D12_Grandfather`: the category “defective,” laying open by rejecting the premise (`defective_46_requires_rejection`—ParadoxDissolution.v). Map: [[Formalization]].
+**Machine check.** There is a named analysis: src/foundation/ObserverSystemTime.v—`the_causal_order_is_acyclic` (the causal order is acyclic: there is no closed causal chain of any length) and `no_causal_loop` (an event is never its own strict ancestor), `proper_irreversible` and `cannot_move_back` (proper time is irreversible), the summary `observer_system_time`. That the grandfather loop is closed by the same irreflexivity P1 as in Russell and Cantor is a reading recorded in the file’s comments; P1 does not enter the formulas. In the registry of 46 it is `D12_Grandfather`: the category “defective,” laying open by rejecting the premise (`defective_46_requires_rejection`—ParadoxDissolution.v). Map: [[Formalization]].
 
 ---
 

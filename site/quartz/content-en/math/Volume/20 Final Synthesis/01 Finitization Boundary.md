@@ -2,8 +2,8 @@
 title: "Chapter 1. The Finitization Boundary"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/01 Граница финитизации.md"
-sourceBlob: 06ca11f668502281f5a3d50b5c7f8bf107e40c3e
-translated: 2026-10-20
+sourceBlob: d1df66cacab5a761405439a1d14bca0a73cbd0a2
+translated: 2026-12-16
 status: draft
 ---
 
@@ -11,33 +11,33 @@ status: draft
 
 One line runs through the whole of the present volume. In Part III a number turned out to be not a pre-existing object but a *position-role*, and the square root of two not a ready point but a *process* of approximations[^1]. In Part IV the principle P4 fixed this very stance: *infinity is a property of processes, not of completed objects*, and uncountability turned out to be a *rule about processes*, not a property of a ready set.
 
-The present chapter closes this line with one observation. Wherever we asked “does the process terminate?”, the answer split in two *with no middle*: the process either *closes* in finitely many steps—and then it has a terminus, a finitely actual Element—or *provably never closes*—and then its “value” remains only a role-limit, never actualized over ℚ. This dividing line we call the *finitization boundary*.
+The present chapter closes this line with one observation. Everywhere we asked one question about a process: *is it equal to a finite datum*—a rational number, a finite list, a finite cycle? And in each case analyzed one of two sides was proved. Either a finite datum is presented, and the process is a finitely actual *Element*. Or the process is equal to no finite datum, and its “value” remains a *role-limit* that no stage fills. This dividing line we call the *finitization boundary*.
 
-*The finitization boundary is, in the instances considered, one line running through ontology (Element versus role-limit), logic (constructive versus classical), and spectrum (discrete versus continuous).*
+*The finitization boundary is one question asked in different areas: is the process equal to a finite datum. The price of the answer is set by what the question is asked about: about a given process, about every process, or about a whole collection.*
 
-The thesis of the chapter is twofold. First, the scattered demarcations of the present volume and its applications are *one* principle, not a list of independent results. Second—and this is the main point—in the instances considered the finitization boundary coincides with the boundary of *axiom price*: the Element side (and the very non-termination of processes) is provable without axioms, while the classical layer enters only where the talk is of a *completed* continuum object. This is a working map by instances, not a proved identity.
+The thesis of the chapter is twofold. First, the scattered demarcations of the present volume and its applications are *one* question, not a list of independent results. Second—and this is the main point—this question has an *axiom price*, and the price is known. About a given process both sides are proved without axioms. About every process at once the question costs WLPO; about every closed collection, no less than LPO. The first is a map by instances; the second is theorems.
 
 ## What the Chapter Establishes and What It Does Not
 
 Honesty is needed here from the very start. The finitization boundary in the form in which it is asserted below is not a new universal theorem deriving all demarcations from one formula. It is an *observation over concrete cases*: in a number of areas—the kinematics of finite rotations, rational quantum information, finite-order rotations of space, the operator limit, the spectrum, the continuum—one and the same line runs through, and each individual case is *machine-checked*[^2]. The universality of the form is a matter of interpretation, not a proved metatheorem, and it is called just that.
 
-What is proved exactly are the *instances*: concrete role-limits (the impossibility of a rational value for $\sqrt2,\sqrt3,\sqrt5$), concrete closures (finite rotation groups), a concrete operator no-go, a concrete process non-convergence. What remains a matter of interpretation is the *unity* of the form and its coincidence with the boundary of constructivity; the latter rests on an honest audit of the axiom price of each instance, not on one general theorem.
+What is proved exactly are the *instances*: concrete role-limits (the impossibility of a rational value for $\sqrt2,\sqrt3,\sqrt5$), concrete closures (finite rotation groups), a concrete operator prohibition, a concrete process non-convergence; the price of the question is proved too, when it is asked about all at once[^13]. What remains a matter of interpretation is the *unity* of the form: that the rotation, the root, the order, and the operator ask about one thing.
 
 ## The Terminating Process and Its Role-Limit
 
-Take any object given by a *rule of generation*—a sequence of rational approximations, a step taking a state to the next. By the principle P4 such an object is a *process*, and at each finite stage it gives a finitely actual result—a rational number, an Element. The question that divides everything is one: *does the process close*?
+Take any object given by a *rule of generation*—a sequence of rational approximations, a step taking a state to the next. By the principle P4 such an object is a *process*, and at each finite stage it gives a finitely actual result—a rational number, an Element. The question that divides everything is one: *is the process equal to a finite datum*?
 
-**A terminating process** closes in finitely many steps. Its terminus is an Element: the rational value at which the process arrives and stops. Here the Element is not a primary category but precisely the *terminus* of a terminated process; the process is primary, the Element derived.
+**A terminating process** is equal to a finite datum. This datum is its terminus, an Element: a rational number, a finite list, a finite cycle. Here the Element is not a primary category but precisely the *terminus* of the process; the process is primary, the Element derived. The process terminates in this sense, and it need not stop at any step: the number one is recorded both by the process $1, 1, 1, …$, which stands still, and by the process $2,\; 1\tfrac12,\; 1\tfrac14,\; 1\tfrac18, …$, which goes on without end. Every rational number has both records; what makes it an Element is equality, while stopping belongs to the record[^14].
 
-**A non-terminating process** provably does not close. It has no terminus-Element; its “value” remains a *role-limit*—a role that the process approaches but that no finite stage fills with an Element. It is important to name this directly: the role-limit is a *positive* object (a non-terminating process), not “the absence of an Element.” To define it through a lack is a category mistake; it is a process that does not close.
+**A non-terminating process** is equal to no finite datum, and this is proved. It has no terminus-Element; its “value” remains a *role-limit*—a role that the process approaches but that no finite stage fills with an Element. It is important to name this directly: the role-limit is a *positive* object (a non-terminating process), not “the absence of an Element.” To define it through a lack is a category mistake; it is a process that does not close.
 
-*In each instance analyzed, one of the two sides is proved*—either a finite terminus-Element is presented, or it is proved that there can be no terminus (a role-limit). We do not assert a universal algorithm deciding this dichotomy *for all* processes: “there is nothing between them” means not a general decider but the absence of a third *status* once a concrete instance has already been classified.
+*In each instance analyzed, one of the two sides is proved*—either a finite terminus-Element is presented, or it is proved that there can be no terminus (a role-limit). A general decider that would answer about *every* process has an exact price: to be able to say of each process whether it is equal to a given rational number is the same as having WLPO[^15]. Therefore “there is nothing between them” speaks of *statuses*: once an instance has been classified, it has no third status.
 
-Hence one spurious question falls away at once. “Is $X$ infinite?”, “Is $X$ irrational?”—in the P4 ontology these are not primary questions. $X$ *is* a process; of a process it is meaningful to ask only whether it closes. The “irrationality” of $\sqrt2$ is neither a defect nor a property of a ready object but the correct P4 status of a process of approximations: it does not terminate in an Element. The statement of the impossibility of a rational value is a proof precisely of *non-termination*, not of a “flaw.”
+Hence one habitual question becomes clear. “Is $X$ infinite?”, “Is $X$ irrational?”—in the P4 ontology these questions are derivative. $X$ *is* a process, and the first question about a process is whether it is equal to a finite datum. The “irrationality” of $\sqrt2$ is the correct P4 status of a process of approximations: it is equal to no fraction. The statement of the impossibility of a rational value proves precisely *non-termination*.
 
 ## One Boundary—Many Areas
 
-The strength of the observation is that one and the same line runs through areas that look incompatible. Each has its own *criterion of termination*, but the form of the division is one—a dichotomy without a middle.
+The strength of the observation is that one and the same line runs through areas that look incompatible. Each has its own *finite datum* and its own criterion of equality to it, but the question is one.
 
 | **Area** | **Element side** | **Role-limit side** |
 |---|---|---|
@@ -45,18 +45,20 @@ The strength of the observation is that one and the same line runs through areas
 | Rational information | probability is rational | amplitude normalization ($\sqrt2$) |
 | Higher dimension | orders $\{1,2,3,4,6\}$ | icosahedron, order 5 ($\sqrt5$) |
 | Operator limit | finite-dimensional operators | canonical commutator |
-| Spectrum | discrete (enumerable) | continuum (a perfect subset) |
+| Spectrum of a diagonal observable | the eigenvalues are its finite list | the states at an eigenvalue: not given by a list |
 | Continuum | rational approximations | the process $\sqrt2$, the whole interval |
 
-The kinematics of finite rotations gives the purest case. A rational *orthogonal* rotation of the plane of finite order—that is, a rational point $(\cos\theta,\sin\theta)\inℚ^2$ on the circle that returns to the initial one after finitely many repetitions—turns out to be exactly one of four: the identity, the half-turn, and the two quarter-turns[^3]. Every other rational rotation *does not close*—for example, the rotation corresponding to the $3$–$4$–$5$ triangle never returns to the start. It closes or it does not—and nothing in between.
+The kinematics of finite rotations gives the purest case. A rational *orthogonal* rotation of the plane of finite order—that is, a rational point $(\cos\theta,\sin\theta)\inℚ^2$ on the circle that returns to the initial one after finitely many repetitions—turns out to be exactly one of four: the identity, the half-turn, and the two quarter-turns[^3]. Every other rational rotation *does not close*—for example, the rotation corresponding to the $3$–$4$–$5$ triangle never returns to the start.
 
-The same boundary in *rational quantum information*[^4] runs along the rule of passage from amplitude to probability: the “irrational” normalization lives only in the unobservable layer of amplitudes, while the observable quantity—probability—remains a rational Element. In the operator area the finite-dimensional analogue of the canonical commutator $[A,B]=c\cdot I$ forces $c=0$: a nonzero “constant” has no finite realization and is a role-limit[^5]. And the spectral dichotomy—“the spectrum is discrete or continuous, and there is no intermediate cardinality”[^6]—is *not* a separate fact but the same “there is nothing between them.” The finitization boundary *is* a dichotomy, everywhere; its spectral guise is only the sharpest form.
+The same boundary in *rational quantum information*[^4] runs along the rule of passage from amplitude to probability: the “irrational” normalization lives only in the unobservable layer of amplitudes, while the observable quantity—probability—remains a rational Element. In the operator area the finite-dimensional analogue of the canonical commutator $[A,B]=c\cdot I$ forces $c=0$: a nonzero “constant” has no finite realization and is a role-limit[^5].
+
+In the *spectrum* there are two questions, and the answers to them differ. The eigenvalues of a diagonal observable are exactly its finite list: a state that does not vanish entirely exists at $\lambda$ if and only if $\lambda$ stands in the list[^16]. The states at one eigenvalue are not given by a list: already the multiples of one nonzero state escape every list[^17]. The dichotomy runs in a third place—along *directions*. If a value is recorded in the list once, there is one direction at it; if it is repeated, there are more directions than in any list. Which of the sides holds is decided by the finite list itself, and decided without axioms[^18]. The theorem `spectral_dichotomy` speaks of something else: of the collection of states under a given way of coding them[^6].
 
 ## Irrationals as Obstructions: $\sqrt2,\sqrt3,\sqrt5$
 
 The boundary is concentrated in a few concrete role-limits. These are quadratic irrationals—but in our ontology they are not “ready numbers” but non-terminating processes; and each is an obstruction to a quite definite *finite structure*.
 
-**$\sqrt2$** locks the rotation by $45^\circ$: its process of approximations (the sides of nearly isosceles Pythagorean triangles—the legs differ by one) improves forever but does not reach a rational value[^7]—therefore the corresponding rotation does not close.
+**$\sqrt2$** locks the rotation by $45^\circ$: its process of approximations (the sides of nearly isosceles Pythagorean triangles—the legs differ by one, and the hypotenuse exceeds any bound given in advance) improves forever but does not reach a rational value[^7]—therefore the corresponding rotation does not close.
 
 **$\sqrt3$** locks the $60^\circ$ point. Here one sees exactly how a process becomes an obstruction: the cosine of $60^\circ$ is *rational* (equal to one half), but the sine is $\sqrt3/2$—a non-terminating process[^8]. A rational point of the circle requires the termination of *both* coordinates; the cosine-process closes, the sine-process does not; hence a *rational point* $(\cos,\sin)$ of order 6 on the circle is a phantom that has a closed cosine-role but no Element-point (as a matrix in another representation, order 6 is possible—the obstruction belongs precisely to the orthogonal point). It is excluded not by fiat but by the fact that $\sqrt3$ provably does not close.
 
@@ -66,50 +68,67 @@ The boundary is concentrated in a few concrete role-limits. These are quadratic 
 
 It is essential that in space *only* the number responsible for the trace (twice the cosine of the angle) is restricted, not the sine: a rotation matrix can be rational with an irrational sine—the axis “absorbs” the irrationality. Therefore the restriction falls directly on the trace, and it is carried by the same numerical obstruction as in the plane.
 
-## The Finitization Boundary Is the Boundary of Constructivity
+## The Finitization Boundary and the Boundary of Constructivity
 
 Now the main point. Let us look not at the content of the demarcations but at their *axiom price*.
 
-All the listed results of the Element side—the finite orders of rotations, rational probabilities, the crystallographic restriction, the operator no-go—are proved *without axioms*. The very *non-termination* of the role-limit is constructive too: the impossibility of a rational terminus for $\sqrt2,\sqrt3,\sqrt5$ is proved without classical choice. The classical axiom price appears not with the role-limit as a process but where the talk is of a *completed* continuum object: the spectral dichotomy and the dichotomy of closed collections of processes, in the current formalization, *inherit* the Law of Excluded Middle ($L3$) and the associated witness parameter[^10]. The uncountability of the interval itself is proved without assumptions.
+Everything listed—the finite orders of rotations, rational probabilities, the crystallographic restriction, the operator prohibition, the impossibility of a rational value for $\sqrt2,\sqrt3,\sqrt5$, the uncountability of the interval[^19]—is proved *without axioms*. *Both* sides of the boundary thus stand without axioms: both “equal to a finite datum” and “equal to none.” The price enters elsewhere—together with a question about *all* objects of a given kind at once. It is known and grows with what is asked about[^13]:
 
-This is no accident.
+| **What the question is about** | **Price of the answer** |
+|---|---|
+| a finite datum—a fraction, a matrix, a list (an eigenvalue, the return of the powers) | the answer is computed |
+| a *record* of a number with a margin: less than $q$ or greater than $p$, where $p<q$ | one finite stage; two records of one number may give different answers |
+| the *number* itself: any question that has two different answers | no less than WLPO; “is it equal to a given fraction” is exactly WLPO |
+| a closed *collection* of processes: is it enumerable or does it contain a perfect part | no less than LPO; $L3$ suffices[^10] |
+| what a program *does* | no program decides |
 
-*The Law of Excluded Middle is needed for talk of a *completed* continuum—of a perfect subset, of an uncountable set as a ready object. The Element side is constructive; so is the non-termination of the role-limit as a process. The classical layer enters only with the *completed* form of the infinite.*
+WLPO is the ability to say of every sequence of answers “yes” and “no” whether it holds only “no.” LPO is the same ability, but a “yes,” if there is one, must also be presented. The Law of Excluded Middle covers both prices and all those between them and above.
 
-Hence the working map: in the instances considered, the finitization boundary coincides with the boundary of *axiom price*. One and the same line divides ontology (Element / role-limit), logic (constructive / requiring $L3$ in completed form), and spectrum (discrete / continuous)—but this is a synthetic map by instances, not a proved identity. The demarcation that gathers the instances of the Element side into one statement turns out itself to be *zero-axiom*[^11]—and its own axiom status is testimony to the principle: it is constructive precisely because it gathers only the Element side.
+The third row says more about number than it seems. Only a question about a *record* is decided for free: take a stage and compare. But a question that belongs to the number itself—that is, gives the same answer on all its records—and has two answers is decided for free by *none*: neither “is it positive,” nor “what is its integer part,” nor “is it equal to zero.” In this exact sense a number does not stand before us as a ready thing: what stands before us is always its record.
 
-Let us also specify the reverse side. Even where external programs see “indeterminism”—non-completion, the openness of the future—our role-limit side remains constructive, *if* it is formulated as a non-terminating process rather than as a ready continuum[^12]. The Law of Excluded Middle is required not for non-termination as such, but for talk of a *completed* infinite object—which P4 does not have.
+*The finitization boundary and the boundary of constructivity are two lines. The first runs between “equal to a finite datum” and “equal to none,” and both of its sides are proved without axioms. The second runs between a question about a given object and a question about every object. They meet in one place: the question of the first boundary, asked about every number at once, is WLPO.*
+
+The demarcation that gathers the instances into one statement turns out itself to be *zero-axiom*[^11]—for the same reason: it gathers answers already given and does not undertake to answer about every process.
+
+Let us also specify the reverse side. Even where external programs see “indeterminism”—non-completion, the openness of the future—our role-limit side remains constructive, *if* it is formulated as a non-terminating process rather than as a ready continuum[^12]. The non-termination of a given process is proved without axioms; what has a price is an answer about all processes at once, that is, talk of a *completed* collection, which P4 does not have.
 
 ## E/R/R Analysis: The Boundary as a System
 
 The finitization boundary is itself a *system* in the sense of ToS, and it should be analyzed by E/R/R. Epistemically we went from the observed demarcations (Elements) to their common form (Rules); ontologically the structure is generated in the reverse, generating order: Rules $\to$ Roles $\to$ Elements.
 
-**Rules (L5).** The holding rule is the *criterion of termination*: does the process close in finitely many steps? This rule stands one level above the objects themselves and sorts them. Adjoining it is the *form* of the sorting—a dichotomy without a middle: it closes *or* it does not; there is no third. In separate areas the criterion is concrete (the return of an orbit, the integrality of the trace, the enumerability of the spectrum), but the form is one.
+**Rules (L5).** The holding rule is the *criterion of termination*: is the process equal to a finite datum? This rule stands one level above the objects themselves and sorts them. In separate areas the criterion is concrete (the return of an orbit, the integrality of the trace, a place in the finite list of eigenvalues), but the question is one.
 
-**Roles (L4).** Two roles that every object plays: a *terminating process* (its terminus is an Element) and a *non-terminating process* (a role-limit, outside the finitely actual). The positions are grounded by structure: the role of an object is defined not by its “nature” but by whether the rule closes it—that is, by its relation to the Rules.
+**Roles (L4).** Two roles that every object plays: a *terminating process* (it is equal to its terminus, and the terminus is an Element) and a *non-terminating process* (a role-limit, outside the finitely actual). The positions are grounded by structure: the role of an object is defined not by its “nature” but by equality to a finite datum—that is, by its relation to the Rules.
 
 **Elements (L1 + P4).** The bearers are the rational approximations that the process gives at each finite stage, and the termini of terminating processes. Actualization under P4 is *finite*: only finite approximations are actual; where the “value” is a completed limit (the role-limit side), it is *not* actualized as an Element—only the stages are actual. This is what gives all objects their processual character.
 
-**Well-formedness check.** Each object falls into exactly one role (it closes or it does not), and there is no third category; no component is assigned to two at once. Self-application, which P1 rules out, does not arise: the rule of sorting stands one level above the objects it sorts; it does not sort itself as an object.
+**Well-formedness check.** A classified object stands in exactly one role: equality to a finite datum and inequality to all finite data together are impossible, and there is no third role. Self-application, which P1 rules out, does not arise: the rule of sorting stands one level above the objects it sorts; it does not sort itself as an object.
 
-**What the analysis yields.** First, it shows that “is $X$ infinite” is a confusion of categories: it demands that a role-limit be an Element-object, whereas $X$ is a process. Second, it explains the coincidence with the boundary of constructivity: the Element side is generated by a terminating rule and is therefore constructive; the role-limit side is a non-terminating process, and only talk of its *completed* limit brings in the classical axiom.
+**What the analysis yields.** First, it shows that “is $X$ infinite” is a confusion of categories: it demands that a role-limit be an Element-object, whereas $X$ is a process. Second, it shows where the price comes from: an answer about a given process stands on one rule, and the rule is finite; an answer about every process undertakes to read all rules at once, and the measure of this is WLPO, LPO, and the Law of Excluded Middle.
 
-Thus the line begun in Part III by number-as-process and continued in Part IV by the principle P4 closes here as a single boundary—and in the following chapters it already works as a ready divider between the constructive core and the honestly marked remainder.
+Thus the line begun in Part III by number-as-process and continued in Part IV by the principle P4 closes here as one question with a known price—and in the following chapters it already works as a ready divider between what has been constructed and the honestly marked remainder.
 
 ---
 
 [^1]: Chapter III.4, “From Position to Process,” section “The Square Root of Two as a Functional System”: $\sqrt2$ is decomposed into three layers of the generating order; the exact statement of the impossibility of a rational value is `no_rational_sqrt2`.
-[^2]: Each corresponding file compiles with zero open goals; belonging to the Element side is confirmed by checking the axioms used (`Print Assumptions`).
-[^3]: “A rational orthogonal rotation of finite order $\Leftrightarrow$ one of four” (Niven’s theorem for rational $\cos,\sin$): proved through a bridge between the orbit and the integer trace. This concerns precisely the orthogonal arena with rational $\cos,\sin$; in other representations (e.g. $GL_2(ℚ)$) the orders $3,6$ also occur.
+[^2]: Each corresponding file compiles with zero open goals; the axioms used are shown by the check `Print Assumptions`.
+[^3]: “A rational orthogonal rotation of finite order $\Leftrightarrow$ one of four” (Niven’s theorem for rational $\cos,\sin$): proved through a bridge between the orbit and the integer trace—`capstone_only_Z4_terminates` and `Z4_terminates` (in `CliffordCapstone`); the $3$–$4$–$5$ rotation—`rotation_345_aperiodic`. This concerns precisely the orthogonal arena with rational $\cos,\sin$; in other representations (e.g. $GL_2(ℚ)$) the orders $3,6$ also occur.
 [^4]: These areas are an application to physics; here they serve as an illustration of a single mathematical form, not as the subject of the present volume.
 [^5]: The corresponding statement for an arbitrary finite dimension is `no_finite_ccr`; the synthesis uses its $2\times2$ representative.
-[^6]: `spectral_dichotomy`: within the *process* continuum hypothesis adopted in the project, not an arbitrary ZFC theorem about all spectra; in the current formalization it inherits $L3$.
-[^7]: `no_rational_sqrt2`.
-[^8]: `no_rational_sqrt3`, proved by infinite descent through the primality of three.
-[^9]: “There is no rational rotation of order 5” is obtained as follows: the fifth trace polynomial factors, and a nontrivial order 5 forces $x^2+x-1=0$, whence $x=(-1\pm\sqrt5)/2$; a rational root is excluded through `no_rational_sqrt5`. This is the crystallographic restriction over ℚ.
-[^10]: The technical Rocq object `L4_witness` is a declaration in the code connected with the Law of Sufficient Reason ($L4$), but it is *not* the law itself (not to be confused with a full-fledged axiom L4); “inherit” is meant according to `Print Assumptions` (sufficient dependencies in the current layer), not as a claim of minimality.
-[^11]: The synthesis file, which ties representatives of all the constructive areas into one statement, checks as “Closed under the global context”—that is, without axioms.
-[^12]: This is checked directly on the process formalization of Gisin’s numbers that reveal their digits in time: the process $\sqrt2$ has an exact nonzero error at every stage and does not reach a rational terminus—all without axioms. “Indeterminism as non-termination” is constructive.
+[^6]: `spectral_dichotomy` (in `SpectralDichotomy`): under a given code of states by processes of zeros and ones, the collection of states at $\lambda$, if it is closed, is enumerable or contains a perfect part; it stands on $L3$ and `L4_witness`. At an eigenvalue only the second side holds: if the code distinguishes states and there is a nonzero rational one among them, the first side is empty—`the_enumerable_side_is_empty` (in `DirectionsAtAnEigenvalue`). And such a code itself has a price: together with Markov’s principle it gives WLPO (`a_code_of_states_costs_WLPO`).
+[^7]: `no_rational_sqrt2`; triangles with legs $a$ and $a+1$ and a hypotenuse greater than any bound—`legs_that_differ_by_one` (in `PellEveryNonSquare`).
+[^8]: `no_rational_sqrt3`, proved by infinite descent through the primality of three; there is no rational point of the circle with cosine $\tfrac12$—`no_rational_60` (in `RationalRotationGroup`).
+[^9]: “There is no rational rotation of order 5” is obtained as follows: the fifth trace polynomial factors, and a nontrivial order 5 forces $x^2+x-1=0$, whence $x=(-1\pm\sqrt5)/2$; a rational root is excluded through `no_rational_sqrt5`; the theorem is `no_rational_order5`. The order of a rational trace is exactly $1,2,3,4$ or $6$—`trace_orders_exactly`; for integer matrices—`integer_matrix_orders_exactly` (in `CrystallographicOrders`). This is the crystallographic restriction over ℚ.
+[^10]: `process_continuum_hypothesis` and `spectral_dichotomy` stand, according to `Print Assumptions`, on `classic` ($L3$) and on `L4_witness`—a declaration connected with the Law of Sufficient Reason ($L4$) but not equal to the law itself. This is said of what is sufficient. From below it is proved: the dichotomy asked about every tree gives LPO (`the_dichotomy_costs_LPO`), and on search trees its price is exactly LPO (`the_dichotomy_on_search_trees_is_LPO`; both in `DichotomyOfCollections`). The full price is higher: in reverse mathematics the perfect subtree theorem is equivalent to $\mathrm{ATR}_0$ (S. Simpson, *cited*).
+[^11]: `finitization_principle` (in `FinitizationPrinciple`): representatives of the constructive areas in one statement; by `Print Assumptions`—without axioms.
+[^12]: The process form of Gisin’s numbers, which reveal their digits in time: the process $\sqrt2$ has a nonzero error at every stage (`gisin_never_exact`), and it has no rational terminus (`gisin_indeterminism`, in `FinitistQM`)—all without axioms. “Indeterminism as non-termination” is constructive.
+[^13]: `what_decides_a_question` and `the_prices_stand_in_order` (in `WhatDecidesAQuestion`). On a record with a margin—`the_margin_question_is_free`; on a number—`every_real_question_costs_WLPO` (in `QuestionsAboutANumber`); on a program—Rice’s theorem for programs of a defined language (`a_program_is_not_decided`). Machine-checked, 0 axioms: WLPO and LPO stand in the statements as premises and conclusions, not as assumptions.
+[^14]: `both_records` (in `ElementByEquality`): every rational number has a record that stops and a record that does not stop. See Chapter 16.1.
+[^15]: `equality_of_rated_numbers_is_WLPO`—for processes with a known rate of convergence; in one direction, from the decider to WLPO, for every Cauchy process (`equality_with_a_rational_costs_WLPO`, in `QuestionsAboutANumber`). That a discontinuous function on numbers gives WLPO was shown by H. Ishihara.
+[^16]: `the_eigenvalues_are_the_list` (in `DirectionsAtAnEigenvalue`). Machine-checked, 0 axioms.
+[^17]: `the_states_at_an_eigenvalue_are_not_a_list`—for lists of processes with a known rate of convergence, without axioms; for every list—`every_list_misses_the_line`, where the Law of Excluded Middle and witness extraction stand as premises.
+[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (for lists of processes with a known rate of convergence); whether a value is repeated in the list is decided by `once_or_again`. Machine-checked, 0 axioms.
+[^19]: `unit_interval_uncountable_modulated` (in `UnitIntervalUncountableGeneral`): no enumeration of processes whose rate of convergence is given exhausts the interval—0 axioms. For *every* enumeration of convergent processes the rate must still be presented, and here the price enters: `unit_interval_uncountable_general` stands on `L4_witness` (Chapter 10.2).
 
 ---
 

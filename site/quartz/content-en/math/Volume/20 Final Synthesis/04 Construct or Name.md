@@ -2,14 +2,14 @@
 title: "Chapter 4. Construct or Name"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/04 Построить или назвать.md"
-sourceBlob: 1ad3543f1f88bb0e9c4793382c3b50711484a045
-translated: 2026-10-20
+sourceBlob: 7a7acdf0869fd4e1c1a45e12b4c888b4babc662f
+translated: 2026-12-16
 status: draft
 ---
 
 ## Where the Chapter Stands
 
-Three chapters have drawn the finitization boundary and settled into it. The first fixed the line and its coincidence with the boundary of constructivity; the second refined the far side as an unbounded process, not a cutoff; the third compressed the near side into one $2\times2$ matrix with one gate. The boundary *sorts* objects.
+Three chapters have drawn the finitization boundary and settled into it. The first fixed the question—is the process equal to a finite datum—and the price of the answer; the second refined the far side as an unbounded process, not a cutoff; the third reduced the atlas cases to one $2\times2$ matrix with two gates. The boundary *sorts* objects.
 
 But the whole volume poses the question more sharply—*ontologically*. Of everything that mathematics produces, what does the theory genuinely **construct**—with a process witness—and what does it merely **name**: a consistent object of the chosen set theory that has no Element referent? The boundary of Chapters 1–3 spoke of objects *given by a rule of generation*; here we sort by what the theory *does* with them.
 
@@ -29,13 +29,13 @@ Every construction *in the chapter’s registry* receives exactly one of three s
 
 **Element core (constructs).** There is a process witness, 0 choice. The theory *constructs* the object; it is actualized at each finite stage. This is a terminating process or a directly presentable construction.
 
-**role-limit instrument (holds as scaffolding).** A classical principle is needed—choice, an ultrafilter, or the Law of Excluded Middle (these are *different* levels of price), but the construction is *conservative*—in the corresponding metatheoretical sense: for standard statements of the language under consideration, a standard consequence obtained through it has a standard proof (Nelson). Hence the scaffolding is *removable* and at the same time *delivers* an Element consequence. The free ultrafilter, the field $^{*}ℝ$ (Part XIX).
+**role-limit instrument (holds as scaffolding).** A classical principle is needed—choice, an ultrafilter, or the Law of Excluded Middle (these are *different* levels of price), but the scaffolding is *removable* and at the same time *delivers* an Element consequence. Where the shadow is given by the process itself, every free ultrafilter gives that same shadow; and in general form a calculus with infinitesimals is built without choice as well—conservatively over ZF (Hrbacek and Katz; *cited*, Chapter 19.4). The free ultrafilter, the field $^{*}ℝ$ (Part XIX).
 
 **illusory (names).** Choice is needed, there is *no* witness, and it is *not* removable scaffolding—it delivers neither an Element witness nor removable formwork for the class of Element results under consideration (although in ZFC itself it may have consequences). The Hamel basis, the Vitali set, a well-ordering of $ℝ$, Banach–Tarski.
 
 *The key distinction constructing $/$ naming: scaffolding is **removable and delivers something**; a phantom delivers neither an Element witness nor removable formwork—although in ZFC itself it may have consequences.*
 
-In the registry of set-theoretic assumptions, the power set and choice are assigned to the same role-limit side[^3]—that is, the very ladder on which the phantoms live is marked as the side of scaffolding, not of the Element.
+In the registry of set-theoretic assumptions, the power set is assigned to the same role-limit side[^3] (choice is recorded there as replaced by the law L5; Chapter X.6)—that is, the very ladder on which the phantoms live is marked as the side of scaffolding, not of the Element.
 
 ## What the Volume Constructs
 
@@ -45,8 +45,8 @@ The main thing is positive: most of the volume is *Element core*, built with a p
 - $ℝ$ is a Cauchy process, not a completed object (Part IV and beyond);
 - the Galois group of $ℚ[\sqrt2,\sqrt3]$ is a process-tower of extensions with four distinct automorphisms (Part XI)[^5];
 - a manifold is a process of charts (Part XII);
-- the Riemann Hypothesis is a fixed point of the reflection of the critical strip (Part XIII), *structurally*: the reflection itself is an isometry, not a contraction[^6];
-- computation is finitization; halting is a role-limit (the part on computation)[^7];
+- the Riemann Hypothesis is a statement about fixed points: every zero is fixed under the reflection $s\mapsto 1-\bar s$ of the critical strip (Part XIII), *structurally*: the reflection itself is an isometry, not a contraction[^6];
+- computation is finitization; halting is a role-limit (Part XV)[^7];
 - a function is a process, not a ready graph (Part XVI);
 - the calculus of the nonstandard is the shadow $\mathrm{st}$ over germs (Part XIX)[^8].
 
@@ -54,9 +54,9 @@ Each item has a checked Element fragment or a structural anchor in its part—bu
 
 ## What the Volume Merely Names; the Flagship Banach–Tarski
 
-Now the side “names.” The Hamel basis, the Vitali set, a well-ordering of $ℝ$—each requires full choice, has no definable witness (the classical AC-dependence is *cited*, not reproved), and does not serve as removable formwork: it delivers no Element witness. Their phantomness, moreover, is *of different types*: Vitali and Banach–Tarski break the measuring referent; the Hamel basis has no canonical process witness; a well-ordering of $ℝ$ sets an order made by choice, without an Element procedure. The theory *places* them as artifacts of the chosen set theory—it removes the claim to an Element referent, which means “there is no describable, Element-measurable witness,” not “false in ZFC.”
+Now the side “names.” The Hamel basis, the Vitali set, a well-ordering of $ℝ$—each requires full choice, has no definable witness (the classical AC-dependence is *cited*, not reproved), and does not serve as removable formwork: it delivers no Element witness. Their phantomness, moreover, is *of different types*: in Vitali and Banach–Tarski there is a break with measure; the Hamel basis has no canonical process witness; a well-ordering of $ℝ$ sets an order made by choice, without an Element procedure. The theory *places* them as artifacts of the chosen set theory—it removes the claim to an Element referent, which means “there is no describable, Element-measurable witness,” not “false in ZFC.”
 
-The flagship is the only illusory construction with a proved theorem. The Banach–Tarski paradox *claims*: a ball is cut into finitely many pieces and reassembled by rigid motions into *two* balls. If a nonzero, motion-invariant, finitely additive Element measure were defined *on all the pieces of the decomposition*, the doubling would give $\mu=\mu+\mu$, whence $\mu=0$—a contradiction[^9]. Hence the pieces have no Element referent *as measurable geometric pieces*—that is *why* the paradox is illusory on the Element side. Honestly: we do **not** claim “Banach–Tarski is false in ZFC” (in ZFC$+$AC it is a theorem); the dispelling takes place at the level of the referent.
+The flagship is the only illusory construction with a proved theorem. The Banach–Tarski paradox *claims*: a ball is cut into finitely many pieces and reassembled by rigid motions into *two* balls. Here three things must be distinguished. *The doubling is given*: two rotations of the sphere with cosine $\tfrac35$ double the orbit of a point with rational coordinates; the pieces are given by a rule, and there is no choice[^10]. *The measure is not formed*: a nonzero finitely additive measure preserved by the motions would give on the doubled set $\mu=\mu+\mu$, whence $\mu=0$[^9]. *Choice enters at the next step*: to pass from one orbit to the whole ball, one must take a point in every orbit at once, and there is no rule for this. Therefore the pieces of the *whole* ball are a phantom: they are not given by a rule, and no measure preserved by the motions can be ascribed to them. Honestly: we do **not** claim “Banach–Tarski is false in ZFC”—in ZFC it is a theorem.
 
 *This verdict was already at work in the nonstandard part (Chapter 6 of Part XIX, the registry of constructions “beyond the boundary”); here it is a **volume-wide** sorting: removable scaffolding versus phantom, over everything the volume has produced.*
 
@@ -68,9 +68,9 @@ The verdict itself is a *system* in the sense of ToS; let us analyze it by E/R/R
 
 **Roles (L4).** Status-of-construction, status-of-scaffolding, status-of-name—three roles of each construction; the role-diagnostics are whether choice is needed, whether there is a witness, and removability; the Element measure is the role-preservation that cuts off the phantom.
 
-**Elements (L1 + P4).** The bearers are the concrete constructions of the volume and the $ℚ$-measure of the flagship. Under P4 the Element core (processes) and the diagnostics are actual; the illusory “objects” (the Banach–Tarski pieces, the non-measurable Vitali set) are exactly what P4 does not actualize.
+**Elements (L1 + P4).** The bearers are the concrete constructions of the volume and the $ℚ$-measure of the flagship. Under P4 the Element core (processes) and the diagnostics are actual; the illusory “objects” (the pieces of the whole ball, the non-measurable Vitali set) are exactly what P4 does not actualize.
 
-**Well-formedness check.** In the chapter’s finite registry the statuses are given as disjoint—each construction receives exactly one; there are no overlaps. The verdict as a system: the “pieces” (Elements) are declared measure-preserving (Roles), but Element preservation rules this out (Rules) $\Rightarrow$ pieces without a referent $\Rightarrow$ a phantom system.
+**Well-formedness check.** In the chapter’s finite registry the statuses are given as disjoint—each construction receives exactly one; there are no overlaps. Banach–Tarski as a system: the pieces of one orbit (Elements) are given, the motions are rules, but the role of a measure preserved by the motions cannot be ascribed to them; the pieces of the whole ball are not given by a rule at all $\Rightarrow$ without a referent $\Rightarrow$ a phantom system.
 
 **What the analysis yields.** It separates the constructed (process) from removable scaffolding (role-limit, conservativity) and from the named phantom (the illusory)—over the whole volume, with one anchor theorem. And it shows where the ontological seam of the volume runs: not between the “useful” and the “useless” but between what the theory *constructs* and what it merely *names*.
 
@@ -78,15 +78,16 @@ The sorting is done. It remains to show the positive side as a whole: the next c
 
 ---
 
-[^1]: Each cited result is checked in its own part; the Element side is 0-axiom, as Chapter 1 showed (the contrast between the constructive core and the classically loaded role-limit side). The universality of the form of the verdict is a matter of interpretation, not a proved universal theorem.
-[^2]: The three-valued verdict is a function on the enumeration of constructions (`illusory_constructions_summary`, 8 Qed): illusory $\Rightarrow$ choice needed, no witness, not scaffolding; Element core $\Rightarrow$ 0 choice, a witness exists; role-limit $\Rightarrow$ conservative scaffolding. Machine-checked, 0 axioms.
-[^3]: `zfc_axiom_ledger` (in `ZFCAxiomLedger`, 10 Qed): the power set and choice are placed as role-limit steps. Machine-checked, 0 axioms.
+[^1]: Each cited result is checked in its own part; answers about given objects are 0-axiom, and the price belongs to the question about all at once (Chapter 1). The universality of the form of the verdict is a matter of interpretation, not a proved universal theorem.
+[^2]: The three-valued verdict is a function on the enumeration of constructions (`illusory_constructions_summary`, 7 Qed): illusory $\Rightarrow$ choice needed, no witness, not scaffolding; Element core $\Rightarrow$ 0 choice, a witness exists; role-limit $\Rightarrow$ removable scaffolding. The statuses and features of the constructions are a table written by hand; its consistency is checked, 0 axioms.
+[^3]: `zfc_axiom_ledger` (in `ZFCAxiomLedger`, 9 Qed): in the table of the registry the value role-limit stands at the power set and only at it (`only_powerset_is_role_limit`); choice is recorded as replaced by the law L5. The registry is a table written by hand: what is checked is the reading of its cells, 0 axioms.
 [^4]: $\sqrt2$ does not reach a rational value—`no_rational_sqrt2` (`analysis/Sqrt2Irrational`). This is a proof of *non-termination*, constructive; the Element side is 0-axiom.
 [^5]: `galois_group_four_distinct` (`algebra/`): $V_4$ as four distinct automorphisms; $\overline{ℚ}$ is given as an ascending process, not as a ready wall.
-[^6]: `RH_critical_strip_symmetric`, `reflect_zero_nontrivial` (`zeta/ContractionZeros`). This is a *structural* reading (a zero formally $=$ Cauchy $\wedge$ critical strip); the analytic functional equation is the horizon (Chapter 6).
+[^6]: `RH_forms_equivalent` (`zeta/RH_Forms`): the forms of the hypothesis are equivalent for every zero predicate. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (`zeta/LineReflection`): the critical line is the fixed set of the reflection $s\mapsto 1-\bar s$, and the reflection itself is an isometry, not a contraction. This is a *structural* reading: the formal predicate of the layer (`in_strip_cauchy`: Cauchy $\wedge$ critical strip) contains no condition on zeta; the predicate “zeta vanishes” and the analytic functional equation are the horizon (Chapter 6).
 [^7]: The file `cs/HaltingRoleLimit` (13 Qed, 0 axioms): the same diagonal as in uncountability.
-[^8]: `nonstandard_synthesis` (`nonstandard/`, 10 Qed): one root $\to$ three forms of the gap. Machine-checked, 0 axioms.
-[^9]: `banach_tarski_contradicts_measure` (the summary theorem `illusory_constructions_summary`): $\mu=p_1+p_2$, $p_1=\mu$, $p_2=\mu$ imply $\mu=0$. Machine-checked, 0 axioms.
+[^8]: `nonstandard_synthesis` (`nonstandard/`, 11 Qed). Machine-checked, 0 axioms.
+[^9]: `a_doubled_set_has_measure_zero`—for any pieces and motions (in `ParadoxicalDoubling`); the arithmetic core is `banach_tarski_contradicts_measure`: $\mu=p_1+p_2$, $p_1=\mu$, $p_2=\mu$ imply $\mu=0$. Machine-checked, 0 axioms.
+[^10]: `the_doubling_without_choice` (in `ParadoxicalDoubling`); see Chapter 19.6. That carrying the doubling over to the whole ball requires choice is *cited*.
 
 ---
 
