@@ -59519,7 +59519,7 @@
   "checked": "2026-12-15",
   "note": "count по определению: 0 при None, 1 при Some; переходы — fill_at, release_at (назначенный стоит на месте, после освобождения место свободно). Closed under the global context. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026).",
   "lines": [],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -59538,7 +59538,7 @@
   "checked": "2026-12-15",
   "note": "Для списка назначений: при L4_grounded и политике UniquePerRole у двух строк с одним номером роли носитель один (grounded_unique_bearer). В ConcreteRoles это даёт сам тип места (slot_zero_or_one). Closed under the global context. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026).",
   "lines": [],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -59723,7 +59723,7 @@
   "checked": "2026-12-15",
   "note": "ConcreteRoles: ключ роли — место; occupant возвращает option элемента; slot_zero_or_one — count = 0 и никого либо count = 1 и ровно один носитель. Состав ролей задаёт составитель плана (Plan). Пригодность носителя — поле qualified. Closed under the global context. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026).",
   "lines": [],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -60034,7 +60034,7 @@
    1049,
    1050
   ],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -60305,7 +60305,7 @@
   "verdict": "ok",
   "checked": "2026-12-15",
   "note": "Шапка Roles.v:9–12: Elements ← L1, Roles ← L4, Rules ← L5; шапка ERRProcess.v:15: «Rules → determine → Roles → distinguish → Elements». Оба места — комментарии; страница называет их заголовками файлов.",
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -61398,7 +61398,7 @@
    1049,
    1050
   ],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -61420,7 +61420,7 @@
    1049,
    1050
   ],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -61568,7 +61568,7 @@
    1049,
    1050
   ],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -61590,7 +61590,7 @@
    1049,
    1050
   ],
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-02",
@@ -167704,7 +167704,7 @@
   "theorem": "level_adj_is_natural_adjunction",
   "file": "src/category/AdjunctionCompleteness.v",
   "file_line": 902,
-  "file_num": null,
+  "file_num": 2192,
   "kind": "Theorem",
   "statement": "Theorem level_adj_is_natural_adjunction : forall (L : Level), is_natural_adjunction (LevelAdj L).",
   "assumptions": "Closed under the global context",
@@ -167726,7 +167726,7 @@
   "theorem": null,
   "file": "src/category/AdjunctionCompleteness.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2192,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -168605,7 +168605,7 @@
   "theorem": "equiv_F_faithful",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 291,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem equiv_F_faithful : forall (C D : Category) (Eqv : CatEquiv C D), is_faithful C D (ce_F Eqv).",
   "assumptions": "Closed under the global context",
@@ -168627,7 +168627,7 @@
   "theorem": "equiv_F_full",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 328,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem equiv_F_full : forall (C D : Category) (Eqv : CatEquiv C D), is_full C D (ce_F Eqv).",
   "assumptions": "Closed under the global context",
@@ -168672,7 +168672,7 @@
   "theorem": "equiv_trans",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 704,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Definition",
   "statement": "Definition equiv_trans (C D K : Category) (E1 : CatEquiv C D) (E2 : CatEquiv D K) : CatEquiv C K := mkCatEquiv C K (compose_functor C D K (ce_F E2) (ce_F E1)) (compose_functor K D C (ce_G E1) (ce_G E2)) (equiv_trans_unit C D K E1 E2) (equiv_trans_unit_inv C D K E1 E2) (equiv_trans_unit_inv K D C (equiv_sym D K E2) (equiv_sym C D E1)) (equiv_trans_unit K D C (equiv_sym D K E2) (equiv_sym C D E1)) (equiv_trans_unit_sect C D K E1 E2) (equiv_trans_unit_retr C D K E1 E2) (equiv_trans_unit_retr K D C (equiv_sym D K E2) (equiv_sym C D E1)) (equiv_trans_unit_sect K D C (equiv_sym D K E2) (equiv_sym C D E1)).",
   "assumptions": "Closed under the global context",
@@ -168695,7 +168695,7 @@
   "theorem": "any_two_nonbottom_levels_equivalent",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 757,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem any_two_nonbottom_levels_equivalent : forall (L : Level) (m n : nat), inhabited (CatEquiv (SystemCat (iter_LS m (LS L))) (SystemCat (iter_LS n (LS L)))).",
   "assumptions": "Closed under the global context",
@@ -168717,7 +168717,7 @@
   "theorem": "level_tower_equiv",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 728,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Definition",
   "statement": "Definition level_tower_equiv (L : Level) (k : nat) : CatEquiv (SystemCat (LS L)) (SystemCat (iter_LS k (LS L))).",
   "assumptions": "Closed under the global context",
@@ -168739,7 +168739,7 @@
   "theorem": "bottom_isolated_from_entire_tower",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 772,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem bottom_isolated_from_entire_tower : forall (L : Level) (k : nat), CatEquiv (SystemCat L1) (SystemCat (iter_LS k (LS L))) -> False.",
   "assumptions": "Closed under the global context",
@@ -168784,7 +168784,7 @@
   "claim": "**Элементы (L1${}+{}$P4).**  Конкретные данные: `ElemOf`, переносимые `embed`",
   "theorem": "ElemOf",
   "file": "src/Roles.v",
-  "file_line": 48,
+  "file_line": 49,
   "file_num": 1054,
   "kind": "Definition",
   "statement": "Definition ElemOf (S : System L) : Type := crit_domain L (sys_criterion L S).",
@@ -168798,7 +168798,7 @@
    220
   ],
   "auto": true,
-  "file_sha": "a77ffab9f14b535485a2f4675d738498bbc7e647"
+  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
  },
  {
   "batch": "audit-part-14",
@@ -168997,7 +168997,7 @@
   "theorem": null,
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": null,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "файл",
   "statement": null,
   "assumptions": "not-checked",
@@ -169427,7 +169427,7 @@
   "theorem": "level_adj_is_natural_adjunction",
   "file": "src/category/AdjunctionCompleteness.v",
   "file_line": 902,
-  "file_num": null,
+  "file_num": 2192,
   "kind": "Theorem",
   "statement": "Theorem level_adj_is_natural_adjunction : forall (L : Level), is_natural_adjunction (LevelAdj L).",
   "assumptions": "Closed under the global context",
@@ -169896,7 +169896,7 @@
   "theorem": "any_two_nonbottom_levels_equivalent",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 757,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem any_two_nonbottom_levels_equivalent : forall (L : Level) (m n : nat), inhabited (CatEquiv (SystemCat (iter_LS m (LS L))) (SystemCat (iter_LS n (LS L)))).",
   "assumptions": "Closed under the global context",
@@ -169918,7 +169918,7 @@
   "theorem": "bottom_isolated_from_entire_tower",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 772,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem bottom_isolated_from_entire_tower : forall (L : Level) (k : nat), CatEquiv (SystemCat L1) (SystemCat (iter_LS k (LS L))) -> False.",
   "assumptions": "Closed under the global context",
@@ -169940,7 +169940,7 @@
   "theorem": "equiv_F_faithful",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 291,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem equiv_F_faithful : forall (C D : Category) (Eqv : CatEquiv C D), is_faithful C D (ce_F Eqv).",
   "assumptions": "Closed under the global context",
@@ -169962,7 +169962,7 @@
   "theorem": "equiv_F_full",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 328,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem equiv_F_full : forall (C D : Category) (Eqv : CatEquiv C D), is_full C D (ce_F Eqv).",
   "assumptions": "Closed under the global context",
@@ -169984,7 +169984,7 @@
   "theorem": "equiv_F_full_faithful_ess_surj",
   "file": "src/category/EquivalenceAndGalois.v",
   "file_line": 405,
-  "file_num": null,
+  "file_num": 2193,
   "kind": "Theorem",
   "statement": "Theorem equiv_F_full_faithful_ess_surj : forall (C D : Category) (Eqv : CatEquiv C D), is_full C D (ce_F Eqv) /\\ is_faithful C D (ce_F Eqv) /\\ is_ess_surjective C D (ce_F Eqv).",
   "assumptions": "Closed under the global context",

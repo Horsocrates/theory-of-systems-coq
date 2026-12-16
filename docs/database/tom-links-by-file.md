@@ -64,7 +64,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1863 | `src/CantorHeineQ.v` | 6 | 1 | 0 |
 | 1865 | `src/Catalan_recurrence.v` | 2 | 1 | 0 |
 | 1864 | `src/Catalan.v` | 1 | 1 | 0 |
-| — | `src/category/AdjunctionCompleteness.v` | 31 | 2 | 0 |
+| 2192 | `src/category/AdjunctionCompleteness.v` | 31 | 2 | 0 |
 | — | `src/category/EquivalenceAndGalois.v` | 32 | 3 | 0 |
 | 70 | `src/category/EquivalenceOfCategories.v` | 11 | 1 | 0 |
 | — | `src/category/ERRCategoryRecord.v` | 16 | 2 | 0 |
@@ -1977,7 +1977,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/category/AdjunctionCompleteness.v`
+## #2192 — `src/category/AdjunctionCompleteness.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -11192,7 +11192,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ |  |  | II.5 Структурный путь число как позиция в системе, стр. 843 | верно | Шапка Roles.v:9–12: Elements ← L1, Roles ← L4, Rules ← L5; шапка ERRProcess.v:15: «Rules → determine → Roles → distinguish → Elements». Оба места — комментарии; страница называет их заголовками файлов. |
-| `ElemOf` (48) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 209, 220 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (по Locate в окружении файлов главы) |
+| `ElemOf` (49) | Definition | Closed under the global context | XIV.4 Функторы между уровнями и сопряжение, стр. 209, 220 | верно | упоминание имени (Definition); проверено существование; объявлений с таким именем 3 (по Locate в окружении файлов главы) |
 | `grounded_unique_bearer` (127) | Lemma | Closed under the global context | II.5 Структурный путь число как позиция в системе, стр. 114 | верно | Для списка назначений: при L4_grounded и политике UniquePerRole у двух строк с одним номером роли носитель один (grounded_unique_bearer). В ConcreteRoles это даёт сам тип места (slot_zero_or_one). Closed under the global context. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026). |
 | `resolve_role` (272) | Definition | Closed under the global context | II.5 Структурный путь число как позиция в системе, стр. 1049, 1050 | верно | resolve_role (Roles.v) = L5_resolve (role_candidates S decide positions) default — наименьшее из позиций-кандидатов и позиции по умолчанию; разрешение идёт по порядку nat. О том, что итог есть кандидат, см. записи сносок 5 и 6. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026). |
 | `resolve_role` (272) | Definition | Closed under the global context | II.5 Структурный путь число как позиция в системе, стр. 1049, 1050 | верно | исправлено 14.11 (Часть II, шаг 6, слово автора) (формализацией): «выбор одного из подходящих» теперь доказан при названном условии — resolve_role_first_candidate (src/foundation/StructuralPath.v): позиция из списка, занята элементом, прошедшим проверку, не больше всякого кандидата. Без условия итог может не быть кандидатом (resolve_role_may_miss). Closed under the global context. |
