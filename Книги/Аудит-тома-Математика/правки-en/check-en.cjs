@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02 (по умолчанию 02)] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03 (по умолчанию 03)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -79,6 +79,14 @@ const PORTIONS = {
     '06 Axiomatic Minimum and Status Mechanism.md',
     '07 Ontological Core Recurring Motifs.md',
   ].map((p) => ({ en: V + '01 First Distinction and Laws of Logic/' + p, mode: 'full' })),
+  // Порция 3 — Части II и III целиком (задачи 7 и 15; Глава 2.5 сверена в порции 1)
+  '03': [
+    ...['index.md', '01 Primacy of One.md', '02 Counting as Length of a List of Distinctions.md',
+      '03 Hierarchical Path Number as Level.md', '04 Binary Path Number as Count of Binary Choices.md',
+      '05 Structural Path Number as Position in a System.md'].map((p) => ({ en: V + '02 Natural Numbers/' + p, mode: 'full' })),
+    ...['index.md', '01 Integers Coordinate Marking.md', '02 Rational Numbers.md', '03 Countability of the Rationals.md',
+      '04 From Position to Process.md'].map((p) => ({ en: V + '03 From Naturals to Rationals/' + p, mode: 'full' })),
+  ],
 };
 
 // Намеренные отличия: ключ — путь EN-страницы, значение — список строк-меток проверок, которые не считать ошибкой,
@@ -91,9 +99,6 @@ const ALLOW = {
   },
   'architecture-of-reasoning/Paradox Catalog/Defective Paradoxes/Grandfather Paradox.md': {
     'copies': 'в рабочей копии ссылка [[Library/Formalization|Formalization]] — чужая общая правка ссылок, в хранилище ещё [[Formalization]]',
-  },
-  [V + '02 Natural Numbers/01 Primacy of One.md']: {
-    'sourceBlob': 'точечная задача 15 (сноска 4); глава целиком — в порции 2',
   },
   [V + '19 Nonstandard Analysis over Processes/07 Synthesis Map of Mathematics Beyond the Boundary.md']: {
     'sourceBlob': 'точечная задача 10; глава целиком — в порции 11',
@@ -323,7 +328,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '02';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '03';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));

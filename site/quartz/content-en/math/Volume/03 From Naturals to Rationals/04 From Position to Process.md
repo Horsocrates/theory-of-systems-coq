@@ -2,8 +2,8 @@
 title: "Chapter 4. From Position to Process"
 lang: en
 translationOf: "math/Том Математика/03 От натуральных к рациональным/04 От позиции к процессу.md"
-sourceBlob: ec69e019067a250969ff79e8502abdf25a911aa0
-translated: 2026-10-20
+sourceBlob: a4cf2e66d4bd61ee0854446e51c06e61c4c1b14e
+translated: 2026-12-16
 status: draft
 ---
 
@@ -335,14 +335,19 @@ square of the first term is $1$, of the second $9/4$, of the third
 $289/144$, and the third is already only $1/144$ away from two. Here,
 however, precision is needed about what exactly has been *proved*. The
 file `RefinementSqrt.v` proves the concrete values of the first terms
-and compares the quality of approximation at step $2$; but the
-statement that *each* next step is strictly more accurate than the
-previous one, and the statement that the process converges, are not
-proved as theorems in this file. The chapter therefore speaks
-cautiously: in the first steps the sharp refinement is visible by
-direct computation, while the full statement about monotone improvement
-and convergence requires a separate theorem about the given process
-(§ 4.5).
+and compares the quality of approximation at step $2$; but the statement
+that *each* next step is strictly more accurate than the previous one,
+and the statement that the process converges, are not proved as theorems
+in this file. Both are proved separately, in the file
+`Sqrt2Processes.v`: each step is strictly more accurate than the
+previous one (`newton_strictly_improves`), and the quadratic error at
+step $n$ does not exceed $1/2^n$ (`newton_quality_bound`), so that the
+process attains any precision (§ 4.5); moreover,
+`foundation/LiouvilleTranscendence.v` proves the exact algebraic
+coincidence of the $k$-th Newton iteration with the $2^k$-th
+Pell–Brahmagupta doubling (`newton_iter_eq_pell_dyadic`) and derives the
+exact *doubly exponential* estimate $r_k^2 - 2 = 1/y_k^2 \le 1/4^{2^k}$
+(`newton_sqrt2_doubly_exponential`).
 
 To say “the process gives $\sqrt{2}$” rigorously—and to say it without
 referring to $\sqrt{2}$ as a point that is already ready—let us
@@ -353,7 +358,7 @@ error of its square, $|R(n) \cdot R(n) - 2|$, becomes smaller than any
 prescribed precision. Formally:
 
 $$
-\mathrm{sqrt2\_process}(R) \;:=\;
+\mathrm{gives\_sqrt2}(R) \;:=\;
 \mathrm{is\_Cauchy}(R)
 \;\land\;
 \forall  \varepsilon > 0\;\;
@@ -365,12 +370,18 @@ $$
 Thus $\sqrt{2}$ is given as a predicate on processes—a condition that a
 process of rational approximations either satisfies or does not—and
 *not* as a ready point toward which something tends. It is worth saying
-at once what the status of this predicate in the repository is: the
-definition `sqrt2_process` itself is a natural formalization, but
-theorems of the form “`sqrt2_newton` satisfies `sqrt2_process`” have
-not yet been proved in the current version of `RefinementSqrt.v`; the
-chapter introduces this predicate as the exact formulation that the
-formalization must arrive at, not as an already proved fact.
+at once what the status of this predicate in the repository is (the file
+`Sqrt2Processes.v`). In the written form it is named there
+`gives_sqrt2`. In the formalization a third condition has been added to
+the two: the nonnegativity of the terms of $R$ (the predicate
+`gives_pos_sqrt2`); without it the process $-R$ would satisfy the same
+condition (`gives_sqrt2_opp`). With it the Cauchy condition follows from
+the convergence of the square (`pos_sqrt2_Cauchy`), and the Newton
+process, the continued-fraction process, and the process of halving the
+interval satisfy the predicate (`newton_gives_pos_sqrt2`,
+`cf_gives_pos_sqrt2`, `sqrt2_bisect_gives_pos_sqrt2`). The name
+`sqrt2_process` in the repository belongs to something else: the Newton
+process itself (the file `QPhysicsProcesses.v`).
 
 This unfolding sequence of approximations is one of the processes that
 give $\sqrt{2}$. It is *the sequence itself*, the unfolding itself—not a
@@ -570,15 +581,17 @@ precision about what is proved is needed. In the file `RefinementSqrt.v`
 a *concrete* comparison has been formally checked—at step $2$: there the
 Newton approximation is more accurate than the continued-fraction one.
 The general statement—that at *every* step one approximation is
-comparable with the other and one can say which is closer to the
-goal—is not proved by this file; it would require a separate theorem. A
-reservation about the word “comparable” itself should be added too: the
-qualities of two approximations are comparable by the relation
-$\le$—but if at some step the qualities are equal, one cannot say “which
-is better”; one can only state the equality. The exact formulation is
-this: the approximations of the processes can be set against each other
-by an explicit measure of quality, and one concrete comparison, at step
-$2$, is proved in the repository.
+comparable with the other and one can say which is closer to the goal—is
+not proved by this file; it follows from the decidability of the order
+of the rational numbers and is recorded separately
+(`quality_comparable`, the file `Sqrt2Processes.v`). A reservation about
+the word “comparable” itself should be added too: the qualities of two
+approximations are comparable by the relation $\le$—but if at some step
+the qualities are equal, one cannot say “which is better”; one can only
+state the equality. The exact formulation is this: the approximations of
+the processes can be set against each other by an explicit measure of
+quality, and one concrete comparison, at step $2$, is proved in the
+repository.
 
 ### What the Multiplicity of Processes Clarifies
 
@@ -615,32 +628,44 @@ $$
 |R(n) - S(n)| < \varepsilon,
 $$
 
-and for it reflexivity, symmetry, and transitivity are proved
-there—that is, it is a *genuine* equivalence relation.[^13]
-And then $\sqrt{2}$, in the process reading of ToS, is a *class of
-equivalent* processes of rational approximations—the class of all
-processes that satisfy the condition $\mathrm{sqrt2\_process}$ (§ 4.4)
-and are equivalent to one another by `process_equiv`—rather than a
-separate rational position or one distinguished process.
+and for it reflexivity, symmetry, and transitivity are proved there—that
+is, it is a *genuine* equivalence relation.[^13] And then $\sqrt{2}$, in
+the process reading of ToS, is not a separate rational position and not
+one distinguished process but a *class of equivalent* processes of
+rational approximations—the class of all processes with nonnegative
+terms that satisfy the condition `gives_pos_sqrt2` (§ 4.4, from which
+the Cauchy property is derived by the theorem `pos_sqrt2_Cauchy`): this
+class is one, and any two such processes are equivalent by
+`process_equiv` (`pos_sqrt2_unique`, the file `Sqrt2Processes.v`; and
+for the roots of an arbitrary polynomial $P\inℚ[x]$ of any degree
+$d\ge 1$ on an interval $[a,b]$ separated from the zeros of $P'$, the
+same automatic Cauchy property without a Cauchy postulate in the premise
+and the uniqueness of the `process_equiv` class are proved with 0 axioms
+in `algebra/SturmClosureAlgebraic.v`: `alg_root_auto_Cauchy`,
+`alg_root_unique_class`, `gives_alg_root_iff_squarefree`).
 
 The two analyzed processes are enough to see non-uniqueness—but it is
 worth saying exactly what is *shown* here and what is *sketched*.
 Formally, in the file `RefinementSqrt.v`, *two* concrete processes are
 built and compared—the Newton process and the continued-fraction
-process—and their difference at step $2$ is proved. These two alone are
-enough to assert that the process representation of $\sqrt{2}$ is not
-unique. The stronger statement—that there is an *open family* of such
-processes—is natural and mathematically standard, but in the current
-version of the repository it is not formalized, and the chapter presents
-it as a substantive program, not as a proved fact. In substance, its
-grounds are these: the Newton rule $x' = (x + 2/x)/2$ applies to any
-initial rational approximation (the chapter started with one, but one
-can start with $3/2$, with $2$, with another reasonable fraction—and
-every choice of starting point gives its own process with the same
-rule), and besides the Newton rule and the continued-fraction rule there
-are other refinement rules as well. A full formalization of the open
-family would require, for example, parametrized Newton processes with
-different initial approximations and a proof of their convergence.
+process—and their difference at step $2$ is proved. In the file
+`Sqrt2Processes.v` a third one is added to them—the process of halving
+the interval (`sqrt2_bisect`)—and it is proved that all three give
+$\sqrt{2}$ and are pairwise equivalent (`newton_cf_equiv`,
+`newton_bisect_equiv`). These two alone are enough to assert that the
+process representation of $\sqrt{2}$ is not unique. The stronger
+statement—that there is an *open family* of such processes—is natural
+and mathematically standard, but in the current version of the
+repository it is not formalized, and the chapter presents it as a
+substantive program, not as a proved fact. In substance, its grounds are
+these: the Newton rule $x' = (x + 2/x)/2$ applies to any initial
+rational approximation (the chapter started with one, but one can start
+with $3/2$, with $2$, with another reasonable fraction—and every choice
+of starting point gives its own process with the same rule), and besides
+the Newton rule and the continued-fraction rule there are other
+refinement rules as well. A full formalization of the open family would
+require, for example, parametrized Newton processes with different
+initial approximations and a proof of their convergence.
 
 And one more reservation about words. Speaking of the collection of
 processes that give $\sqrt{2}$, the chapter uses the words *class*,
@@ -745,9 +770,9 @@ which this precision is attained. This is the same operational
 understanding with which Chapter III.3 endowed countability: a property
 of a working procedure, not of a ready collection.[^15]
 
-And here is what the Archimedean property gives to the processes of
-§ 4.4 and § 4.5—but precision is needed here so as not to say more than
-is proved. The Archimedean property by itself does *not* prove the
+And here is what the Archimedean property gives to the processes of §
+4.4 and § 4.5—but precision is needed here so as not to say more than is
+proved. The Archimedean property by itself does *not* prove the
 convergence of *each concrete* process. It supplies a general
 *instrument*: it ensures the attainability of arbitrarily small rational
 measures—for every precision there is a step at which the fraction
@@ -759,16 +784,17 @@ intervals. If such an estimate is proved for the process, then the
 Archimedean property, applied to it, ensures that any precision is
 attained. By itself, without an error estimate for the concrete process,
 the Archimedean property does not give the convergence of that process.
-Thus the file `Archimedean_ERR.v` proves not only `Archimedean`
-but also `Archimedean_width` (attainability for a scaled
-width) and `shrinking_interval_Cauchy`—the theorem that a
-process held within intervals of decreasing width is a Cauchy process;
-and it is the combination “width estimate $+$ Archimedean property” that
-does vouch for convergence. The convergence of which the chapter spoke as
-a rule of the process (§ 4.4) turns out, then, to be a requirement that
-can be fulfilled—but fulfilled through an error estimate to which the
-Archimedean property is applied, not through the Archimedean property
-alone.
+Thus the file `Archimedean_ERR.v` proves not only `Archimedean` but also
+`Archimedean_width` (attainability for a scaled width) and
+`shrinking_interval_Cauchy`—the theorem that a process in which the
+mutual distances of the approximations are bounded by a width decreasing
+by half (as with a process held within nested intervals) is a Cauchy
+process; and it is the combination “width estimate $+$ Archimedean
+property” that does vouch for convergence. The convergence of which the
+chapter spoke as a rule of the process (§ 4.4) turns out, then, to be a
+requirement that can be fulfilled—but fulfilled through an error
+estimate to which the Archimedean property is applied, not through the
+Archimedean property alone.
 
 *The rule of convergence (§ 4.4) requires that the error of the
 approximations decrease to zero; whether this requirement can be
@@ -855,8 +881,10 @@ proves this connection as a theorem: the process of *shrinking
 intervals* that defines $\sqrt{2}$ is a Cauchy process.[^17]
 
 Precision is needed here so as not to say more than is proved. The
-theorem `shrinking_interval_Cauchy` speaks of a process of a *special
-kind*—a process of shrinking intervals that holds its approximations
+theorem `shrinking_interval_Cauchy` speaks of a process with an estimate
+*of a special kind*: the distance between the approximations with
+indices $m \le n$ does not exceed the width $(b - a)/2^m$—this is how a
+process of shrinking intervals behaves, holding its approximations
 within nested intervals whose width halves at each step. The Newton
 process and the continued-fraction process of § 4.4 and § 4.5 are
 processes of *another* type: they are generated by their own formulas
@@ -871,8 +899,11 @@ nested intervals whose width goes to zero; and the process of shrinking
 intervals that defines $\sqrt{2}$ is, by this mechanism, a Cauchy
 process. For the Newton and continued-fraction processes, however, the
 statement “this is a Cauchy process” needs convergence estimates of
-their own—and these estimates are not proved in the current version of
-`RefinementSqrt.v` (§ 4.5).[^18]
+their own; they are proved in the file `Sqrt2Processes.v`: for the
+Newton process $|x_n^2 - 2| \le 1/2^n$ (`newton_quality_bound`), the
+continued-fraction process coincides step by step with the Pell process
+(`cf_eq_sx`), whose error equals $1/q_n^2$, and both are Cauchy
+processes (`newton_Cauchy_SI`, `cf_Cauchy_SI`; § 4.5).[^18]
 
 ### Where the Boundary of Part III Lies
 
@@ -881,17 +912,17 @@ this limit lies.
 
 Part III has established: $\sqrt{2}$ is given by a process—a functional
 system of rational approximations (§ 4.4); there is an open class of
-such processes (§ 4.5); every such process attains any precision
-(§ 4.6) and is a Cauchy process (§ 4.7). Part III goes no further than
-this—by the design of its plan, not for want of means. For behind what
-has been analyzed rise questions of another order. The *process* as an
-independent subject—not as a process that gives $\sqrt{2}$ in
-particular, but as an object in its own right, with its own structure
-and its own relations—requires a separate construction. And the
-question posed back in Chapter III.3 (§ 3.7)—whether processes are
-enumerable in the same way as the rational numbers are—remains
-unresolved: the chapter on countability showed that a process is
-behavior, not data, and that there are no grounds here for
+such processes (§ 4.5); every such process attains any precision (§ 4.6)
+and is a Cauchy process (§ 4.7; the theorem `pos_sqrt2_Cauchy`, the file
+`Sqrt2Processes.v`). Part III goes no further than this—by the design of
+its plan, not for want of means. For behind what has been analyzed rise
+questions of another order. The *process* as an independent subject—not
+as a process that gives $\sqrt{2}$ in particular, but as an object in
+its own right, with its own structure and its own relations—requires a
+separate construction. And the question posed back in Chapter III.3 (§
+3.7)—whether processes are enumerable in the same way as the rational
+numbers are—remains unresolved: the chapter on countability showed that
+a process is behavior, not data, and that there are no grounds here for
 enumerability, but Part III does not undertake to *prove* that processes
 are not enumerable.
 
@@ -911,9 +942,9 @@ has it: nested intervals of halving width hold the approximations, and
 the Archimedean property vouches that their mutual distance becomes
 smaller than any measure. For processes of another type—the Newton and
 continued-fraction processes—the Cauchy property requires convergence
-estimates of their own. Here Part III reaches its limit: the process as
-an independent subject and the uncountability of processes are the
-subject of Part IV.*
+estimates of their own; they are proved (§ 4.7). Here Part III reaches
+its limit: the process as an independent subject and the uncountability
+of processes are the subject of Part IV.*
 
 ## Summary of Part III. Transition to Part IV
 
@@ -951,10 +982,11 @@ rules-constitution; let us now gather the analysis into a table—taking
 into it also what was added in § 4.5–4.7—and check the well-formedness
 of the system. The reservation about status is the same as before: the
 “system” here is a substantive interpretation on the model of the
-functional system of Part I, not an object `System` $L$ built
-in the code; the unity of the processes is taken through the *weak*
-relation `process_equiv`, and the predicate `sqrt2_process` is a target
-formalization (§ 4.4–4.5).
+functional system of Part I, not an object `System` $L$ built in the
+code; the unity of the processes is taken through the *weak* relation
+`process_equiv`, and the predicate “gives $\sqrt{2}$” is recorded in the
+file `Sqrt2Processes.v` (`gives_pos_sqrt2`), and three processes satisfy
+it (§ 4.4–4.5).
 
 | Component | What it determines | E/R/R |
 |---|---|---|
@@ -963,7 +995,7 @@ formalization (§ 4.4–4.5).
 | Archimedean attainability; Cauchy process | conditions of convergence | Rule |
 | quality `sqrt2_quality` $= |x \cdot x - 2|$ | the role of a component | Role |
 | rational approximations $1, 3/2, 17/12, …$ | bearers (finite, $P4$) | Element |
-| laws $L1$–$L5$ (here $L3$ for the limit) | universal layer | Rule (univ.) |
+| laws $L1$–$L5$ (here $L3$ for the limit; not applied in the theorems of this chapter) | universal layer | Rule (univ.) |
 
 *Well-formedness.* The labeling is unambiguous: the two rules are the
 constitution, the quality of approximation is the role, the rational
@@ -971,17 +1003,18 @@ approximations are the elements; no layer substitutes for another. The
 principle $P1$ (no self-membership) is observed as well: the system
 $\sqrt{2}$ is composed of elements *one level below*—existing rational
 positions—and not of itself; the chapter separated the level of the
-element and the level of the system back in § 4.3. And here the
-analysis turns into *diagnostics*. The classical picture “$\sqrt{2}$ is
-a missing number, a hole among the rationals” arises from a confusion of
+element and the level of the system back in § 4.3. And here the analysis
+turns into *diagnostics*. The classical picture “$\sqrt{2}$ is a missing
+number, a hole among the rationals” arises from a confusion of
 categories: a role within the power of a *system* alone (“squaring to
 two”) is sought among *element*-positions—and, not being found, is
 declared a lack. In the correct labeling there is no lack: the role is
 borne by a system of rational elements, and $\sqrt{2}$ exists positively
 (§ 4.4). The honest boundaries are preserved here: `sqrt2_not_in_Q` is
-proved constructively (without $L3$), whereas the theory of shrinking
-intervals of § 4.7 rests on $L3$—these are different statuses, and they
-should not be conflated.
+proved constructively (without $L3$); the theorems on shrinking
+intervals of § 4.7 also stand without $L3$, although their file includes
+the classical environment—import and support are different statuses, and
+they should not be conflated.
 
 What the analysis yields. It secures the whole path of Part III by a
 single distinction of levels. The integer and the rational are
@@ -1049,7 +1082,7 @@ customary view saw a shortfall, ToS discovered a surplus.
 Part III has brought the exposition to the threshold beyond which the
 subject of Part IV lies.
 
-The chapter analyzed the number-process on one example—$\sqrt{2}$. But
+The chapter analyzed the number-process on one example—$\sqrt{2}$.[^19] But
 $\sqrt{2}$ is only the first of the processes, and the process was taken
 here as the process that gives this number in particular. Part IV will
 take the *process as such*—as an independent subject, with its own
@@ -1089,12 +1122,13 @@ numbers as processes is the task of Part IV.
 [^10]: The coincidence at steps $0$ and $1$ is proved in `RefinementSqrt.v` by the lemmas `agree_at_0` and `agree_at_1`.
 [^11]: That the approximations of the two processes differ at step $2$ is proved by the lemma `differ_at_2` of the file `RefinementSqrt.v`.
 [^12]: That at step $2$ the Newton approximation is more accurate—smaller in the quality measure `sqrt2_quality`—is proved by the lemma `newton_better_at_2`; the coincidence at the early steps and the divergence with Newton’s advantage at step $2$ are combined in the theorem `sqrt2_strict_refinement` of the file `RefinementSqrt.v`.
-[^13]: `process_equiv` (notation `~~`) of the file `ProcessCore.v`; `process_equiv_refl`, `process_equiv_sym`, `process_equiv_trans` are proved there as well. Let us note for precision that in its current form the chapter *uses* `process_equiv` as a ready definition from the repository, but the theorem “the Newton process and the continued-fraction process are equivalent by `process_equiv`” has not yet been proved in the repository; the chapter points to this relation as the one by which the unity of the processes is to be expressed.
+[^13]: `process_equiv` (notation `~~`) of the file `ProcessCore.v`; `process_equiv_refl`, `process_equiv_sym`, `process_equiv_trans` are proved there as well. The theorem “the Newton process and the continued-fraction process are equivalent by `process_equiv`” is proved: `newton_cf_equiv` (the file `Sqrt2Processes.v`); the same file has the general theorem `pos_sqrt2_unique`: any two processes with nonnegative terms whose square converges to two are equivalent. The general polynomial generalization to any degree $d\ge 1$ without the assumption `is_Cauchy` in the premise (through the exact bivariate divided-difference identity $P(x)-P(y)=(x-y)\Delta_P(x,y)$, $\Delta_P(x,x)=P'(x)$, and the squarefree kernel $\operatorname{sf}(P)=P/\gcd(P,P')$ with the one-variable Hilbert Nullstellensatz $P\mid\operatorname{sf}(P)^m$) is closed with 0 axioms in `algebra/SturmClosureAlgebraic.v` (429 Qed + 9 Defined): `qp_eval_diff_factor`, `qp_div_diff_diag`, `qp_divides_pow_squarefree`, `gives_alg_root_iff_squarefree`, `alg_root_auto_Cauchy`, `alg_root_unique_class`.
 [^14]: The Archimedean property in this form is the theorem `Archimedean` of the file `Archimedean_ERR.v` of the ToS Rocq repository: for every $\varepsilon > 0$ there exists $N$ for which $1/2^N < \varepsilon$. The file contains 14 proved statements and introduces no axiom; in particular, no axiom of infinity is used.
 [^15]: The file `Archimedean_ERR.v` states explicitly that the Archimedean property is a statement about processes: for every precision the halving process attains it, and no completed infinity is required for this.
 [^16]: The definition `is_Cauchy` and the theorems of this section are in the file `ShrinkingIntervals_ERR.v` of the ToS Rocq repository. A reservation is in order: different files of the formalization use equivalent technical variants of the Cauchy condition—with indices $n > N$ (as in `ShrinkingIntervals_ERR.v` and `Archimedean_ERR.v`) or with indices $N \le n$ (as in the file `ProcessCore.v`). In substance they express one and the same thing—from some step on, all further terms of the process are mutually close—and they translate into each other by shifting the index by one; the chapter therefore speaks of one property in substance, written in equivalent forms, rather than of a *single* definition.
-[^17]: The theorem `shrinking_interval_Cauchy` of the file `ShrinkingIntervals_ERR.v`: if the width of nested intervals decreases like the halving fractions, then a process that stays inside them satisfies the property `is_Cauchy`. The proof rests on the Archimedean property (§ 4.6).
+[^17]: The theorem `shrinking_interval_Cauchy` of the file `ShrinkingIntervals_ERR.v`: if the distance between the approximations with indices $m \le n$ does not exceed $(b - a)/2^m$—as for a process that stays within nested intervals whose width decreases like the halving fractions—then the process satisfies the property `is_Cauchy`. For the process of halving the interval this estimate is checked by the theorem `bisect_is_Cauchy` of the same file, and the process of shrinking intervals for $\sqrt{2}$ itself—with the half chosen by comparing the square of the midpoint with two—is built in the file `Sqrt2Processes.v` (`sqrt2_bisect`, `sqrt2_bisect_Cauchy`). The proof rests on the Archimedean property (§ 4.6).
 [^18]: The difference in the logical environment of the files is also worth noting. The proof of the irrationality of $\sqrt{2}$ (§ 4.2, the file `Sqrt2Irrational.v`) is fully constructive—without the law of excluded middle. The general file `ShrinkingIntervals_ERR.v`, by contrast, works in the classical environment of ToS: it imports `ToS_Axioms` and classical logic (`Classical_Pred_Type`), and the comment in the file says so explicitly. But an environment is not a support: the theorems of the file that the chapter cites (`shrinking_interval_Cauchy`) and that will be needed later (`unit_interval_uncountable_trisect_v2`) are closed under `Print Assumptions`—the axiom `classic` is not applied in their proofs. Importing the classical module and using the law of excluded middle in a proof are different things, and they should not be conflated.
+[^19]: Beyond the particular example of $\sqrt{2}$, the general decidable boundary between a rational position (an element) and a process (a role-limit) is unfolded in the repository with 0 axioms in a series of adjacent modules: `stdlib/GeneralSqrt.v` ($\sqrt{n} \in ℚ \iff n = m^2$), `foundation/DecidableBoundaryQ.v` (a computable Boolean decider of squareness `is_square_Q_b` on the whole of $ℚ$, with the reflection `is_square_Q_reflect`), `foundation/MonicRationalRoot.v` (a rational root of an arbitrary monic integer polynomial is an integer: `rational_root_monic_is_integer`), `stdlib/ContinuedFractions.v` (the general recurrence of convergents with the determinant witness of nontermination $h_n k_{n-1} - h_{n-1} k_n = (-1)^{n+1} \neq 0$, `cf_det_nonzero`), `stdlib/PellDichotomy.v` (the splitting of the Pell equation $x^2 - D y^2 = 1$ into the trivial square case `pell_square_trivial` and the infinite Brahmagupta doubling `pell_double`), `foundation/LiouvilleTranscendence.v` (51 Qed, 0 axioms: the identity of the Newton step and the Pell doubling, `newton_step_eq_pell_double`; the doubly exponential rate $r_k^2 - 2 = 1/y_k^2 \le 1/4^{2^k}$; the constructive Diophantine Liouville barrier `process_liouville_barrier`, which quadratic irrationalities saturate exactly at $d=2$; and the full transcendence of the Liouville process, `liouville_process_is_transcendental`), `foundation/GapPythagoreanBoundary.v` (the rationality of the spectral gap of a traceless $2\times 2$ Hamiltonian is equivalent to the triple of parameters being Pythagorean), and `algebra/SturmClosureAlgebraic.v` (429 Qed + 9 Defined, 0 axioms: the constructive Euclidean Sturm theorem on the isolation of all real roots in $(a,b)$ without Heine–Borel compactness, `sturm_theorem_complete`; the bivariate annihilator-resultant `biv_annihilator_spec`; the Markov-free splitting “equal to zero or apart from zero” `alg_real_proc_zero_or_apart`; and the closure of real algebraic processes under all the operations of a subfield, `algebraic_real_subfield_closure`). The algebraic side of these boundaries returns in Part XI.
 
 ---
 
