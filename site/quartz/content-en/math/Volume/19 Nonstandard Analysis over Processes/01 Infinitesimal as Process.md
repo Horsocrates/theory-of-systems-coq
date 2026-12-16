@@ -2,7 +2,7 @@
 title: "Chapter 1. The Infinitesimal as a Process"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/01 Бесконечно малое как процесс.md"
-sourceBlob: edca4e1f0263c54f38462a341e547f029018919c
+sourceBlob: 7a278c2f077e4157e5a00a1067c3180c2711f3a5
 translated: 2026-12-16
 status: draft
 ---
@@ -11,7 +11,7 @@ status: draft
 
 After function-as-process (Part XVI), discrete mathematics and information (Part XVII), and the process hierarchy (Part XVIII), the volume takes a step *beyond the boundary* of finitization—to where classical mathematics builds the hyperreal numbers, infinitesimals, and the transfer principle through a nonprincipal ultrafilter. ToS asserts: this is *process mathematics in role-limit packaging*.
 
-*The flagship of the part: all the real content of nonstandard analysis is relocated onto processes. An infinitesimal is the process $\delta=1/(n+1)$, not a “vanishingly small number”; the hyperreals are the role-limit closure of germ-processes, and nonconstructivity sits at exactly ONE point: the maximization of the Fréchet filter (cofinite, constructive) to a nonprincipal ultrafilter (omniscience). This chapter builds the Element core—the ring of germs WITHOUT an ultrafilter.*
+*The flagship of the part: all the real content of nonstandard analysis is relocated onto processes. An infinitesimal is the process $\delta=1/(n+1)$, not a “vanishingly small number”; the hyperreals are the role-limit closure of germ-processes, and nonconstructivity sits at exactly ONE point: the maximization of the Fréchet filter (cofinite, constructive) to a nonprincipal ultrafilter (a fragment of the Axiom of Choice). This chapter builds the Element core—the ring of germs WITHOUT an ultrafilter.*
 
 Since the system is ontological, it must deliver a verdict on every construction “beyond the boundary”: an *Element core* (real content, expressible by processes, 0 axioms); a *role-limit instrument* (a real organizing role, but nonconstructive packaging—removable formwork); or the *illusory* (consistent in ZFC, but without a referent or application—a phantom, Chapter 6). The part goes through the constructions of nonstandard analysis with this verdict; we begin with the very core—the infinitesimal.
 
