@@ -2,8 +2,8 @@
 title: "Chapter 5. The Process Continuum"
 lang: en
 translationOf: "math/Том Математика/04 Процессные действительные числа/05 Процессный континуум.md"
-sourceBlob: 788e3d342a9a747014697b48c60dfc23a3266d71
-translated: 2026-10-20
+sourceBlob: 3305d942462b00f3c5dbbbae6fff6540f83a5b8b
+translated: 2026-12-16
 status: draft
 ---
 
@@ -332,7 +332,7 @@ theorem as `unit_interval_uncountable_trisect_v2` of Chapter 4.4. That
 one spoke of Cauchy processes in the interval $[0,1]$; this one speaks
 of binary processes in the Cantor space $2^ℕ$. Two different models—two
 different Cantor theorems, even if about “one and the same thing” in
-the informal sense. The binary one is simpler and more constructive; and
+the informal sense. The binary one is simpler and more transparent; and
 it clears the ground for the main result. Uncountability is
 established; now the question is not “how many” processes there are,
 but *how* their collections *are arranged*.
@@ -822,21 +822,32 @@ are laws of the logic of ToS. The first is $L3$, classical logic (the
 axiom `classic`). The second is $L4$, the law of sufficient reason (in
 the file, `L4_witness`).
 
-It is worth saying *where* $L4$ appears, because the place is
-instructive. At one point the proof takes a *countable union* of
-enumerable collections—when the paths that deviated from the main chain
-are gathered into one class over all the indices of the first deviation
-(§ 5.6). For such a union to remain enumerable, two things are needed.
-The first is the Cantor pairing of natural numbers from the standard
-library: a technical function that assigns one index to a pair $(a,b)$
-one-to-one; it makes it possible to number “the class index plus the index
-within the class” by a single number. This is a *computational device*,
-not “the cardinality of the continuum”—simply a way of reducing a double
-numbering to a single one. The second is $L4$, `L4_witness`: for each
-class it *extracts* a concrete enumerator. This is where the law of
-sufficient reason is at work: every enumerable class *has* a ground—a
-witness of its enumerability—and $L4$ makes it possible to take this
-witness.
+It is worth saying *where* $L4$ appears, because these places are
+instructive. There are two of them. The first: the proof takes a
+*countable union* of enumerable collections—when the paths that deviated
+from the main chain are gathered into one class over all the indices of
+the first deviation (§ 5.6). For such a union to remain enumerable, two
+things are needed. The first is the Cantor pairing of natural numbers
+from the standard library: a technical function that assigns one index
+to a pair $(a,b)$ one-to-one; it makes it possible to number “the class
+index plus the index within the class” by a single number. This is a
+*computational device*, not “the cardinality of the continuum”—simply a
+way of reducing a double numbering to a single one. The second is $L4$,
+`L4_witness`: for each class it *extracts* a concrete enumerator. This
+is where the law of sufficient reason is at work: every enumerable class
+*has* a ground—a witness of its enumerability—and $L4$ makes it possible
+to take this witness.
+
+The second place is the main chain itself. At each step the function
+`pick_dir` looks at one of the two continuations of a node: if there are
+non-enumerably many paths through it, the chain goes there; otherwise,
+the other way. For the answer to such a question to become a *value*
+along which the function proceeds, the law of excluded middle is needed
+in its informative form (`L3_informative` from `ToS_Axioms.v`), and this
+form is derived from `classic` together with `L4_witness`: “yes or no”
+is here a statement, and $L4$ extracts a definite answer from it. The
+command `Print Assumptions` shows this directly: already for `pick_dir`
+both axioms are on the list.
 
 And—just as important—let us name what the proof does *not* contain.
 There is no *axiom of choice* as a separate set-theoretic axiom—an act
@@ -903,27 +914,41 @@ countable and the inexhaustibly branching structural types, not an
 object.*
 
 *Second: what it rests on. The dichotomy is proved in the binary
-model—the Cantor space $2^ℕ$, separate from the Cauchy model of
-Chapters 4.2–4.4—on three supporting files. The central theorem rests on
-two axioms—the laws of logic $L3$ and $L4$ ($L4$ for the countable
-union of enumerable classes). A separate set-theoretic axiom of choice
-and an axiom of completed infinity are *not* used.*
+model—the Cantor space $2^ℕ$, separate from the Cauchy model of Chapters
+4.2–4.4—on three supporting files. The central theorem rests on two
+axioms—the laws of logic $L3$ and $L4$ ($L4$ for the countable union of
+enumerable classes and for the choice of direction of the main chain). A
+separate set-theoretic axiom of choice and an axiom of completed
+infinity are *not* used.*
 
 *Third: what remains open. The theorem applies to *closed*
 collections—those given by a tree; it does not cover arbitrary
 collections. The perfect subtree is extracted as a logical witness (a
 predicate over Prop), not as a decidable tree—the original tree of the
 collection is $P4$-decidable, but the Cantor–Bendixson kernel is not.
-The relation between the two models is now established *partially*: the
-file `ProcessBinReal.v` builds a direct translation
-`bin_to_real` $\colon 2^ℕ \to [0,1]$
-(`bin_to_real_in_interval`, `bin_to_real_is_Cauchy`—the latter rests on
-$L3$) and proves the model identification `bin_ones_equiv_one`
-($0.111\ldots_2 = 1$). What remains open is the *full* translation—the
-inverse map $[0,1] \to 2^ℕ$, the general ambiguity of representation,
-and the transfer of the Cantor–Bendixson dichotomy itself to the Cauchy
-model; the connection of the two branches in full awaits a separate
-investigation.*
+The relation between the two models is now established in two layers. In
+the original file `ProcessBinReal.v` a direct translation `bin_to_real`
+$\colon 2^ℕ \to [0,1]$ has been built (`bin_to_real_in_interval`,
+`bin_to_real_is_Cauchy`—the latter through $L3$), together with the
+model identification `bin_ones_equiv_one` ($0.111\ldots_2 = 1$). The
+full constructive bridge without a single axiom ($F$-19), however, is
+closed in the module `process/ProcessSignedBinary.v` (0 axioms): first,
+the dependence of `bin_to_real_is_Cauchy` on $L3$ has been removed
+(`bin_to_real_is_Cauchy_0ax`), the internal duality of the midpoint
+$0.1000\ldots_2 \sim 0.0111\ldots_2 \sim 1/2$ has been proved
+(`bin_midpoint_double_representation`), and it has been proved that
+binary notation has no extensional inverse map into the unsigned $2^ℕ$:
+two different streams give one process (`no_bp_eq_extensional_section`);
+second, in the passage to the *signed redundant* binary stream
+$\{-1,0,+1\}^ℕ$ (`SDStream`) with overlapping trisection thresholds
+$\pm 2^{-(k+2)}$, both sides of the bridge
+$[-1,1]\leftrightarrow\{-1,0,+1\}^ℕ$ and
+$[0,1]\leftrightarrow\{-1,0,+1\}^ℕ$ have been built
+(`real_to_sdigit_roundtrip`, `unit_interval_signed_binary_bridge`); the
+reverse side of the bridge is for processes with a presented modulus of
+convergence (`has_dyadic_modulus`). What remains open is only the
+transfer of the Cantor–Bendixson dichotomy itself directly to the
+quotient classes of the Cauchy model.*
 
 ---
 

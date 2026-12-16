@@ -2,8 +2,8 @@
 title: "Chapter 4. The Uncountability of Processes"
 lang: en
 translationOf: "math/Том Математика/04 Процессные действительные числа/04 Несчётность процессов.md"
-sourceBlob: 8d20b063521a6dee973a7ca700856527d6eb0d03
-translated: 2026-10-20
+sourceBlob: 172737d87049b2aaa24e89e118c76f3a71882bc1
+translated: 2026-12-16
 status: draft
 ---
 
@@ -345,16 +345,24 @@ Knowing this, it can step away safely: away from the place where $E(n)$
 what turns “step away from $E(n)$” from an indefinite intention into a
 feasible operation.
 
-Hence the reservation attached to the formulation of uncountability.
-The theorem is proved for *regular* enumerations; for arbitrary
-enumerations of Cauchy processes—without a guarantee of the rate—it is
-not established in the repository. This can be read both as a narrowing
-and as a refinement of the notion of an admissible enumeration: under
-$P4$ an enumeration of points *ought* to give controllable, regular
-access to each point—otherwise it is not quite an enumeration but
-merely a collection of processes without control over them. On this
-reading, regularity does not limit the theorem; it specifies what it
-means to enumerate points honestly.
+Hence the reservation attached to the basic formulation of
+uncountability in this chapter. In `ShrinkingIntervals_ERR.v` and
+`ProcessUncountable.v` the theorem is proved with 0 axioms for *regular*
+enumerations (`valid_regular_enumeration`). In the additional file
+`UnitIntervalUncountableGeneral.v` (analyzed in Chapter X.2) a full
+stratification by the status of the rate is carried out: for any
+enumeration with a presented modulus of convergence $\mu$, the
+resampling `regularize E mu` gives uncountability, also with 0 axioms
+(`unit_interval_uncountable_modulated`), while for *arbitrary*
+enumerations of Cauchy processes without a presented rate, removing
+regularity costs exactly the extraction of the modulus—either on
+`L4_witness` alone, without `classic`
+(`unit_interval_uncountable_general`), or on premises of the excluded
+middle and of the unique choice of the *least* modulus
+(`unit_interval_uncountable_general_definite`, 0 global axioms). This
+can also be read as a refinement of the notion of an admissible
+enumeration: under $P4$ a constructive enumeration of points *ought* to
+give controllable access to each point with respect to precision.
 
 ## Trisection, Not Bisection
 
@@ -596,16 +604,17 @@ directly on `unit_interval_uncountable_trisect_v2`.
 The translation requires one technical bridge. The Cauchy property is
 written slightly differently in the two files. In
 `ShrinkingIntervals_ERR.v` the cutoff is taken with a strict
-inequality—the approximations draw together for steps *strictly
-greater* than $N$. In `ProcessCore.v` it is taken with a non-strict
-one, for steps *not less* than $N$. The difference is small and purely a
-matter of quantifiers—one and the same convergence condition in two
+inequality—the approximations draw together for steps *strictly greater*
+than $N$. In `ProcessCore.v` it is taken with a non-strict one, for
+steps *not less* than $N$. The difference is small and purely a matter
+of quantifiers—one and the same convergence condition in two
 presentations—but formally these are two different predicates, and they
 must be linked. `ProcessUncountable.v` links them by the lemma
 `si_cauchy_compat`: the two notations of the Cauchy property are
-equivalent. This is a bridge, like the bridge between `is_Cauchy` and
-`is_cauchy` in Chapter 4.2: a proved equivalence of two formulations of
-one content, not an identity of terms.
+equivalent. This is a bridge with the same purpose as the bridge between
+`is_Cauchy` and `is_cauchy` in Chapter 4.2, but of a different kind:
+there the definitions coincided literally; here it is not an identity of
+terms but a proved equivalence of two formulations of one content.
 
 A similar bridge is needed for the “difference” of processes. In
 `ShrinkingIntervals_ERR.v` difference is expressed by the predicate
@@ -622,12 +631,12 @@ its process version looks like this:
 
 ```coq
 Theorem process_uncountable :
-  forall E : Enumeration,
-  valid_regular_enumeration E ->
+  forall E : ShrinkingIntervals_ERR.Enumeration,
+  ShrinkingIntervals_ERR.valid_regular_enumeration E ->
   exists D : RealProcess,
-    is_Cauchy D /\
+    ProcessCore.is_Cauchy D /\
     (forall m, 0 <= D m /\ D m <= 1) /\
-    (forall n, ~ process_equiv D (E n)).
+    (forall n, ~ ProcessCore.process_equiv D (E n)).
 Proof.
   intros E Hvalid.
   destruct (unit_interval_uncountable_trisect_v2 E Hvalid)
@@ -748,8 +757,8 @@ trisection: at step $n$ narrow the interval to a third *free* of $E(n)$
 difference of processes is fixed by the rule `not_equiv`—a persistent
 gap that the discrepancy *reaches again and again* (the count is kept by
 classes, not pointwise). The admissibility condition is the *regularity*
-of the enumeration (`valid_regular`), controllable access to each
-process (§ 4.4). And the most general constitution is $P4$:
+of the enumeration (`valid_regular_enumeration`), controllable access
+to each process (§ 4.4). And the most general constitution is $P4$:
 uncountability is a statement *about processes and enumeration*, not
 about a completed set. The honest boundary of the means: the proof rests
 on no assumption at all—neither on `classic`, nor on the Axiom of Choice,
@@ -790,8 +799,9 @@ elements, the enumerator and the rival are roles, trisection and
 arose from a confusion of categories—from reading “all the points of the
 interval” as a ready *element*-collection. In the correct labeling,
 uncountability is a *rule* about processes, not a property of a
-completed set: no enumerator process covers all the class-roles. There
-is no completed infinity, either at the input or at the output.
+completed set: no *regular* enumerator process covers all the
+class-roles. There is no completed infinity, either at the input or at
+the output.
 
  The analysis closes the process line of Part IV. Chapter 4.2 read the
 number as a progression of roles (candidate $\to$ representative $\to$
@@ -905,13 +915,14 @@ the diagonal is by trisection.*
 in `ShrinkingIntervals_ERR.v`; the process reformulation is in
 `ProcessUncountable.v`, which transfers the result into the language of
 `ProcessCore` through the bridge `si_cauchy_compat` and the implication
-`not_equiv_implies_not_process_equiv`. The theorem requires a *regular*
-enumeration—with a known modulus of convergence; for arbitrary Cauchy
-enumerations it is not established. Both theorems are proved without
-assumptions (`Print Assumptions`: “Closed under the global context”):
-neither `classic`, nor the Axiom of Choice, nor the axiom of infinity
-is used—trisection is deterministic, and there are no
-completed infinities.*
+`not_equiv_implies_not_process_equiv`. The basic theorem requires a
+*regular* enumeration—with a known modulus of convergence—and is proved
+without assumptions (`Print Assumptions`: “Closed under the global
+context”): neither `classic`, nor the Axiom of Choice, nor the axiom of
+infinity is used—trisection is deterministic, and there are no completed
+infinities (whereas the transfer to arbitrary Cauchy enumerations
+without a given rate in `UnitIntervalUncountableGeneral.v` isolates the
+pure price of extracting the modulus of convergence—see Chapter X.2).*
 
 *Third: what remains open. The process theorem gives
 $\neg \texttt{process\_equiv}$—the negation of equivalence; the original

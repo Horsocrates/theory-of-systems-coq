@@ -2,8 +2,8 @@
 title: "Chapter 6. P4 as a Filter"
 lang: en
 translationOf: "math/Том Математика/04 Процессные действительные числа/06 P4 как фильтр.md"
-sourceBlob: 5cb50bfd2b3b0d32d18a1bf86a5df8796985b534
-translated: 2026-10-20
+sourceBlob: 1528a4378a0314663d042f1befe4f03bd4c1245d
+translated: 2026-12-16
 status: draft
 ---
 
@@ -156,8 +156,8 @@ at every build the `Print Assumptions` command answers about it: “Closed
 under the global context”—there are no assumptions. About the whole
 formalization the file speaks in a comment: two logical assumptions are
 at work—`classic`, that is, $L3$, and `L4_witness`, the law of
-sufficient reason, which enters the theorems of nine files, not counting
-the axiom file; the axioms of choice, infinity, univalence, and
+sufficient reason, which enters the theorems of twelve files, not
+counting the axiom file; the axioms of choice, infinity, univalence, and
 functional extensionality are not used. This is a *documented* statement
 about the audit; it is verified by a complete run of `Print Assumptions`
 over all theorems, not by the file itself.
@@ -210,10 +210,11 @@ precisely this knowledge.
 Before applying the filter, let us analyze the filter itself by E/R/R
 (Part I): the apparatus of strength assessment is itself a system, and
 it is useful to see its arrangement. The headers of the supporting files
-give the labeling directly: *elements—results and their
-classifications; roles—meta-level significance, honest assessment;
-rules—classify every result by strength*.[^3] We conduct the analysis in the ontological
-order Rules $\to$ Roles $\to$ Elements.
+give the labeling directly: *elements—the scale of strength of
+derivation and the classifications of axioms; roles—meta-level analysis,
+honest assessment; rules—classify every result by strength*.[^3] We
+conduct the analysis in the ontological order Rules $\to$ Roles $\to$
+Elements.
 
 *Rules.* The constitution of the filter system is two rules of
 classification: the scale of derivation strength (`DerivationStrength`,
@@ -257,11 +258,14 @@ In the meta-files themselves the scales are applied first of all to the
 results of the future physical layer. In this chapter we use the same
 scales as a *retrospective instrument* for the mathematical corpus of
 the volume. This is the *author’s* classification of results already
-proved, not a separate Coq table automatically labeling Parts II–IV.
-The repository has no file that would list the mathematical theorems of
-the volume with their strength statuses; the labeling below was derived
-by the author from the chapters themselves and from their axiom price,
-checkable by the command `Print Assumptions`.
+proved, not a separate Coq table automatically labeling Parts II–IV. For
+the first axis—the axiom price of the key mathematical theorems—the
+repository keeps a formal register, `settheory/ChoicePriceMap.v`
+(analyzed in Chapter X.6), but the code has no summary table with the
+second axis (`IFStrength`) for all the chapters of the mathematical
+volume; the labeling below was derived by the author from the chapters
+themselves and from their axiom price, checkable by the command
+`Print Assumptions`.
 
 ### Two Independent Axes
 
@@ -283,8 +287,8 @@ Let us apply both axes to the key results of Parts II–IV.
 
 | Status | Mathematical results of the volume |
 |---|---|
-| 0 axioms, constructively | the countability of $ℚ^{+}$ via the Calkin–Wilf tree (Chapter III.3, `Countability_Q.v`); the irrationality of $\sqrt{2}$ constructively, without $L3$ (Chapter III.4, `Sqrt2Irrational.v`); the basic process constructions `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`); the uncountability of processes of the unit interval relative to regular enumerations (Chapter 4.4, `ShrinkingIntervals_ERR.v`) |
-| $L3 + L4$ | the Cantor–Bendixson dichotomy for closed collections of binary processes (Chapter 4.5; $L4$ in the countable union) |
+| 0 axioms, constructively | the countability of $ℚ$ via the Calkin–Wilf tree and the setoid bijection of values (Chapter III.3, `Countability_Q.v`, `CountabilityQValues.v`); the irrationality of $\sqrt{2}$ constructively, without $L3$ (Chapter III.4, `Sqrt2Irrational.v`, `Sqrt2Processes.v`); the basic process constructions `RealProcess`/`is_Cauchy`/`process_equiv` (`ProcessCore.v`); the uncountability of processes of the unit interval relative to regular and modulated enumerations (Chapter IV.4, `ShrinkingIntervals_ERR.v`, `UnitIntervalUncountableGeneral.v`) |
+| $L3 + L4$ | the Cantor–Bendixson dichotomy for closed collections of binary processes (Chapter 4.5; $L4$ in the countable union and in the choice of direction of the main chain) |
 | Choice of model or representation | the binary model $2^{ℕ}$ versus the Cauchy model (Chapter 4.5); the choice of a class representative, the registration of the unit (Chapter II.1), the encoding format |
 
 This slice is honest in both directions. On the one hand, the core of
@@ -330,18 +334,19 @@ translation into a completed carrier-object is ruled out.
 ### The External Axiom of Choice—but Not the Law of Witnessing
 
 And separately—about the Axiom of Choice, for here it is easiest to say
-too much. $P4$ does not use the external set-theoretic *Axiom of
-Choice* as an ontological principle of building objects: in the process
-ontology there is no act of simultaneous choice over a completed family
-of sets. But it would be inexact to say “there is no choice at all.”
-ToS has $L4$—the law of sufficient reason, `L4_witness` in the
-formalization—and it performs work *resembling* choice, but at the
-level of witnesses: from a proof of existence it extracts a concrete
-witness. In Chapter 4.5 this law works directly—in the countable union
-of enumerable families (`countable_union_enum`) it extracts for each
-class its enumerator. Therefore the correct formula is not “there is no
-choice” but this: *there is no external ZFC axiom of choice; there is a
-local law of witnessing, $L4$, within ToS*—choice-like in technical
+too much. $P4$ does not use the external set-theoretic *Axiom of Choice*
+as an ontological principle of building objects: in the process ontology
+there is no act of simultaneous choice over a completed family of sets.
+But it would be inexact to say “there is no choice at all.” ToS has
+$L4$—the law of sufficient reason, `L4_witness` in the formalization—and
+it performs work *resembling* choice, but at the level of witnesses:
+from a proof of existence it extracts a concrete witness. In Chapter 4.5
+this law works directly—in the countable union of enumerable families
+(`countable_union_enum`) it extracts for each class its enumerator, and
+in the construction of the main chain (`pick_dir`), a definite answer to
+the question “yes or no.” Therefore the correct formula is not “there is
+no choice” but this: *there is no external ZFC axiom of choice; there is
+a local law of witnessing, $L4$, within ToS*—choice-like in technical
 strength, but not set-theoretic in substance.
 
 ## What $P4$ Keeps
@@ -383,28 +388,54 @@ and its own honest final assessment is given for the physical layer.
 Here, by contrast, the subject is the mathematical tasks of the present
 volume.)
 
-### Open Problems of the Mathematics of the Volume
+### Problems $F$-18 and $F$-19: Carried Out by Machine
 
-The main open problems are these.
+The two central problems that stood on the working map of Part IV have
+now been carried out by machine with **0 axioms**; what remains a
+premise in each is named below:
 
-*The quotient type of points is not built* ($F$-10). The point rests on
-the setoid reading—a class by `process_equiv`; a genuine quotient type,
-in which equivalent processes are one term, does not exist in the
-repository. Both the metric and the topology on classes stand on it.
+*A bridge between the models* ($F$-19—closed in
+`process/ProcessSignedBinary.v`, 0 axioms). In the base
+`ProcessBinReal.v` only the one-sided `bin_to_real`
+$\colon 2^{ℕ}\to [0,1]$ had been built, relying on $L3$. In
+`ProcessSignedBinary.v` the 0-axiom Cauchy property
+`bin_to_real_is_Cauchy_0ax` has been proved, the exact reason for the
+absence of an extensional inverse section into the unsigned $2^{ℕ}$ has
+been established (the double representation
+$0.1000\ldots_2 \sim 0.0111\ldots_2 \sim 1/2$,
+`no_bp_eq_extensional_section`), and a full two-sided constructive
+bridge has been built for signed binary streams
+$\{-1,0,+1\}^{ℕ}\leftrightarrow [-1,1]$ and $[0,1]$
+(`real_to_sdigit_roundtrip`, `unit_interval_signed_binary_bridge`); the
+reverse side of the bridge is for processes with a presented modulus of
+convergence (`has_dyadic_modulus`). What remains as an open continuation
+is the direct transfer of the Cantor–Bendixson dichotomy to the quotient
+set of Cauchy processes.
 
-*A full enumeration of $ℚ$* ($F$-17). The Calkin–Wilf tree enumerates
-only the *positive* rationals; a full bijection $ℕ\leftrightarrowℚ$
-with sign and zero is a standard extension not secured by a theorem.
-
-*A bridge between the models* ($F$-19). The reals as Cauchy processes
-(Chapters 4.2–4.4) and the continuum as $2^{ℕ}$ (Chapter 4.5) live in
-*different* models; a full translation between them—$2^{ℕ}\leftrightarrow
-[0,1]$—does not exist in the code: only the direct `bin_to_real` is formalized (Chapter 4.5).
-
-*The derivation $L1\wedge L5\Rightarrow P4$* ($F$-18). The derivation of
-the principle $P4$ itself from the laws is carried out in the volume *in
-substance*, not by machine: in the code $P4$ stands as an independent
-predicate, without a formal chain from the laws.
+*The derivation $L1\wedge L5\Rightarrow P4$* ($F$-18—carried out by
+machine, 0 axioms: `foundation/SequentialOrderP4.v`,
+`foundation/PlacesFromDistinction.v`, `foundation/CausalHistoryP4.v`).
+The substantive derivation of § 4.1.3 has received a machine record:
+when the acts of distinction stand in a row—at one place no more than
+one act, and a level is completed before the next one begins—the
+finiteness of the number of acts by each moment is a theorem
+(`sequential_order_finite_at_moment`); from it follow `P4_stage_bounded`
+(`sequential_order_implies_P4`), the exclusion of completed infinity at
+any moment (`sequential_order_prohibits_completed_infinity`), and the
+finiteness of every completed level (`completed_level_is_finite`); an
+uncompleted level grows without bound while remaining finite at each
+moment (`open_level_is_potential_infinity`). The level-by-level record
+of the same result is `finite_levels_imply_P4`. The former premise—the
+places of the row are natural numbers (before any moment there are
+finitely many steps from the beginning)—is derived in
+`foundation/PlacesFromDistinction.v`: for a row whose places are created
+by acts of distinction one after another from the first, the places are
+the natural numbers (`places_are_numbers`), by each place finitely many
+acts have been performed (`finitely_many_acts_by_every_place`), while
+without the generation rule a place can have an infinite past
+(`ungenerated_row_has_infinite_past`). In place of the premise stands a
+definition: a place of the row is created by an act of distinction, and
+number is the count of such acts (Chapter II.2).
 
 This catalog is a map of the way, not an admission of failure. Each
 problem is named because it *can* be named exactly: it follows from what
@@ -448,15 +479,21 @@ on. The two scales—`DerivationStrength` and `IFStrength`—are introduced
 in the code on physical material; here they are taken as an instrument,
 and the labeling of the mathematics of the volume is the author’s own,
 based on `Print Assumptions`, not a separate Coq table. The core of the
-volume stands on zero axioms, the two results of Part IV on $L3$ and on
-$L3+L4$; there is no external axiom of choice, but there is the
-choice-like law of witnessing $L4$. Third: what remains open. The
-quotient type of points, a full enumeration of $ℚ$, a bridge between
-the models, a machine derivation of $P4$ from the laws—a working map,
-not proved theorems. With this Part IV comes to an end: by showing how
-$P4$ rebuilds analysis on process carriers—and by an honest labeling of
-the strength of each step—rather than by preserving the whole of
-analysis at once.*
+volume stands on zero axioms—including the uncountability of the
+processes of the interval; the dichotomy of Part IV, on $L3+L4$; there
+is no external axiom of choice, but there is the choice-like law of
+witnessing $L4$. Third: the former open problems of Part IV—the
+two-sided signed binary bridge for processes with a presented modulus of
+convergence ($F$-19, `ProcessSignedBinary.v`) and the machine derivation
+of $L1\wedge L5\Rightarrow P4$ ($F$-18, `SequentialOrderP4.v`,
+`PlacesFromDistinction.v`, `CausalHistoryP4.v`)—have been carried out
+with zero axioms; the premise about the row of moments has been derived
+from the count of acts of distinction (`places_are_numbers`); what
+remains on the horizon is the direct transfer of the Cantor–Bendixson
+dichotomy to the classes of Cauchy processes. With this Part IV comes to
+an end: by showing how $P4$ rebuilds analysis on process carriers—and by
+an honest labeling of the strength of each step—rather than by
+preserving the whole of analysis at once.*
 
 ---
 

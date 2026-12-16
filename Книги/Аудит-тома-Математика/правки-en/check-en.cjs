@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03 (по умолчанию 03)] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04 (по умолчанию 04)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -86,6 +86,13 @@ const PORTIONS = {
       '05 Structural Path Number as Position in a System.md'].map((p) => ({ en: V + '02 Natural Numbers/' + p, mode: 'full' })),
     ...['index.md', '01 Integers Coordinate Marking.md', '02 Rational Numbers.md', '03 Countability of the Rationals.md',
       '04 From Position to Process.md'].map((p) => ({ en: V + '03 From Naturals to Rationals/' + p, mode: 'full' })),
+  ],
+  // Порция 4 — Части IV и V целиком
+  '04': [
+    ...['index.md', '01 P4 Infinity as Process.md', '02 RealProcess as a Type.md', '03 Point as Equivalence Class of Processes.md',
+      '04 Uncountability of Processes.md', '05 Process Continuum.md', '06 P4 as a Filter.md'].map((p) => ({ en: V + '04 Process Real Numbers/' + p, mode: 'full' })),
+    ...['index.md', '01 Metric on Processes.md', '02 Topology and Compactness.md', '03 Continuity.md', '04 Derivative.md',
+      '05 Integral.md', '06 Fundamental Theorem of Calculus.md', '07 Fubini Theorem on Processes.md'].map((p) => ({ en: V + '05 Topology and Analysis of Processes/' + p, mode: 'full' })),
   ],
 };
 
@@ -328,7 +335,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '03';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '04';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));

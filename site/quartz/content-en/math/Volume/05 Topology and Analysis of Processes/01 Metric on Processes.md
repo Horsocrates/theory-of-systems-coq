@@ -2,8 +2,8 @@
 title: "Chapter 1. Metric on Processes"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/01 Метрика на процессах.md"
-sourceBlob: 3bc0c920d9b9f5e589315c3ac4f15e9caab7de66
-translated: 2026-10-20
+sourceBlob: 5df1e23703c76f178eb730a71a47f2e355db2068
+translated: 2026-12-16
 status: draft
 ---
 
@@ -35,7 +35,7 @@ One more word about genre. Parts I–IV kept to two layers: formal construction 
 
 ### The Plan of the Chapter
 
-The chapter moves from the simple to the composite. First comes the distance between rational numbers, the simplest case (§ 1.2). Then the abstract metric space as a general frame (§ 1.3). Then the central turn: the *pointwise* distance between processes is naturally itself a process—a process of rational discrepancies; and here we will have to separate it carefully from another construction of the repository, the *finite-horizon* distance `process_dist`, which measures the discrepancy up to a chosen horizon (§ 1.4). Next come the general scheme of processes and the bridges between their types (§ 1.5). A separate section, the most cautious one, concerns *completeness*: why it is a *notion* here rather than a proved theorem (§ 1.6). Then the Archimedean property as the “fuel” of $\varepsilon$-reasoning, with a computational example (§ 1.7). And finally the summary: what is built, what is not, and what is being prepared next (§ 1.8).
+The chapter moves from the simple to the composite. First comes the distance between rational numbers, the simplest case (§ 1.2). Then the abstract metric space as a general frame (§ 1.3). Then the central turn: the *pointwise* distance between processes is naturally itself a process—a process of rational discrepancies; and here we will have to separate it carefully from another construction of the repository, the *finite-horizon* distance `process_dist`, which measures the discrepancy up to a chosen horizon (§ 1.4). Next come the general scheme of processes and the bridges between their types (§ 1.5). A separate section, the most cautious one, concerns *completeness*: how the notion differs from the theorem, and in what form and at what price the completeness of the space of classes is proved (§ 1.6). Then the Archimedean property as the “fuel” of $\varepsilon$-reasoning, with a computational example (§ 1.7). And finally the summary: what is built, what is not, and what is being prepared next (§ 1.8).
 
 There are seven supporting files, and all of them have been checked against the repository verbatim. Let us note something important at once: by their headers and their verified key theorems, all seven have the status “0 axioms”—not a single axiom. For the first chapter of Part V this is a fortunate beginning: the foundation of analysis is laid on a fully constructive basis. (§ 1.7 will additionally draw on one more file, on the Archimedean property; its status will be discussed separately there.)
 
@@ -162,7 +162,7 @@ Within this frame we introduce the key notions of analysis—those that all of P
 
 The lemmas are general facts, true in *every* metric space. Non-negativity with the arguments swapped (`d_nonneg_alt`). If a sequence converges to two limits, the distance between these limits is arbitrarily small (`limit_dist_zero`)—the germ of the uniqueness of the limit. Every convergent sequence is Cauchy (`cauchy_of_limit`)—one of the two classical implications between convergence and the Cauchy property. And several lemmas on contraction mappings: the contraction factor is non-negative and strictly less than one, and a contraction does not increase distances.
 
-All this is general theory, proved once, for every metric space. `MetricSpace.v` carries eighteen verified lemmas and uses not a single axiom; of these, seven belong to the abstract section, and the rest belong to the metric on $ℚ$ and the $L^\infty$ metric on `QVec`, discussed below. Further constructions will rest on this general frame, beginning with the next section, where distance first becomes a process.
+All this is general theory, proved once, for every metric space. `MetricSpace.v` carries twenty-four verified lemmas and uses not a single axiom; of these, nine belong to the abstract section, and the rest belong to the metric on $ℚ$ and the $L^\infty$ metric on `QVec`, discussed below. Further constructions will rest on this general frame, beginning with the next section, where distance first becomes a process.
 
 ## Two Process Distances: Pointwise and Finite-Horizon
 
@@ -245,7 +245,7 @@ The first row is the pointwise distance of § 1.4.2; the second is `process_dist
 
 Around `process_dist` it is natural to build a small topological apparatus—and it has been built: `cylinder` (agreement of processes on the first $N$ coordinates within a radius), `process_ball` (a ball in the finite-horizon distance), `process_bounded` (boundedness of a process). Basic facts are proved: the distance from a process to itself is zero, the center lies in its ball, a constant process is bounded. All of this is gathered in the file `ProcessSpace.v`.
 
-Here it is important to outline precisely what this layer *is* and what it is not. `ProcessSpace.v` is an *infrastructure* layer: it lays down the rudiments of a topology on the space of processes, but it does not build a full metric on the type of classes `RealPoint`. It contains a theorem with a grand name, `process_space_complete`, and here the chapter is obliged to call things by their proper names. Contrary to its name, `process_space_complete` is *not* a theorem about the completeness of the space of processes. If one reads its proof closely, it turns out to be a simple *conjunction of two already proved trivial lemmas*: “the distance from a process to itself is zero” and “the center lies in its ball.” It is a useful summary of two elementary facts, but not a statement that every Cauchy sequence of processes converges. The name promises more than the theorem gives, and our audit notes this directly. Genuine completeness—and why it is a *notion* here rather than a proved theorem—is the subject of § 1.6.
+Here it is important to outline precisely what this layer *is* and what it is not. `ProcessSpace.v` is an *infrastructure* layer: it lays down the rudiments of a topology on the space of processes, but it does not build a full metric on the type of classes `RealPoint`. It contains a theorem with a grand name, `process_space_complete`, and here the chapter is obliged to call things by their proper names. Contrary to its name, `process_space_complete` is *not* a theorem about the completeness of the space of processes. If one reads its proof closely, it turns out to be a simple *conjunction of two already proved trivial lemmas*: “the distance from a process to itself is zero” and “the center lies in its ball.” It is a useful summary of two elementary facts, but not a statement that every Cauchy sequence of processes converges. The name promises more than the theorem gives, and our audit notes this directly. Genuine completeness—the notion and the proved theorem—is the subject of § 1.6.
 
 ## The Metric over Processes and the General Scheme
 
@@ -329,10 +329,8 @@ There is a tempting argument that must be examined carefully here, because it co
 
 There is a grain of truth here. The type `CauchySeq` combines a sequence with a proof of its Cauchy property; and in a constructive reading a Cauchy proof does indeed *point to a rule*: to a way of naming the cutoff for a given precision.
 
-But the exaggeration is close at hand too, and it must be named. `CauchySeq` stores the proof of the Cauchy property in Prop—in the world of logical propositions. This is enough for a *logical* formalization of the Cauchy property. But it does *not automatically follow* that from such a proof one can *computationally extract* a modulus of convergence as *data*—as a function “given $\varepsilon$, produce $N$” that can be run to obtain a number. Extracting the modulus as a computable object requires an *informative* variant of the property—for example, the regular Cauchy condition (`is_Regular_
-Cauchy` from `ProcessCore.v`) or an explicitly attached modulus. It is no accident that ToS
-*distinguishes* `is_Cauchy` and `is_Regular_
-Cauchy`: this distinction is exactly what separates the logical property from the one that carries computable data.
+But the exaggeration is close at hand too, and it must be named. `CauchySeq` stores the proof of the Cauchy property in Prop—in the world of logical propositions. This is enough for a *logical* formalization of the Cauchy property. But it does *not automatically follow* that from such a proof one can *computationally extract* a modulus of convergence as *data*—as a function “given $\varepsilon$, produce $N$” that can be run to obtain a number. Extracting the modulus as a computable object requires an *informative* variant of the property—for example, the regular Cauchy condition (`is_Regular_Cauchy` from `ProcessCore.v`) or an explicitly attached modulus. It is no accident that ToS
+*distinguishes* `is_Cauchy` and `is_Regular_Cauchy`: this distinction is exactly what separates the logical property from the one that carries computable data.
 
 Therefore the chapter formulates this cautiously. Not “a Cauchy proof already is an algorithm,” but this: in the ToS reading, a Cauchy proof *points to* a rule for finding the cutoff; and for a computable implementation of this rule an *explicit* modulus or a regular variant of the Cauchy property is useful. The ontological thesis that in ToS existence and constructibility draw close remains in force as an expression of the processuality of the ontology of ToS and as an *interpretation*—but it is not an automatic property of every Prop proof, and the chapter does not pass it off as one.
 
@@ -400,7 +398,7 @@ The chapter opened Part V, and it is most honest to sum it up as “infrastructu
 **Built and checked.**
 
 - The rational metric on $ℚ$: the distance $|x-y|$ and the four axioms of a metric, all proved (one construction under three names—`Q_dist`, `qdist`, `Qdist`).
-- The abstract metric frame: the metric space as a parametric `Section`, with the notions of Cauchy, limit, and contraction and with general lemmas—without axioms (the file records eighteen verified results, including the $ℚ$ and `QVec` layers).
+- The abstract metric frame: the metric space as a parametric `Section`, with the notions of Cauchy, limit, and contraction and with general lemmas—without axioms (the file records twenty-four verified results, including the $ℚ$ and `QVec` layers).
 - The process Cauchy condition via the rational distance: `metric_cauchy`, provably equivalent to the ordinary `is_Cauchy` (theorem `metric_cauchy_equiv`).
 - The finite-horizon observable distance on the space of processes: `process_dist`, a weighted sum of discrepancies up to level $N$.
 - Bridges between process types: `CauchySeq`, `RealProcess`, and the general `GenProcess` are stitched into one consistent picture (`ProcessBridge.v`, `cauchy_seq_is_gen_process`).
