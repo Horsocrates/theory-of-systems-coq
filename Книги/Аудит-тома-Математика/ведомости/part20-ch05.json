@@ -1,51 +1,51 @@
 {
  "batch": "audit-part-20",
  "chapter": "20 Заключительный синтез/05 Карта Тома II всё — процесс.md",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "auto": true,
  "records": [
   {
-   "line": 70,
+   "line": 75,
    "theorem": null,
-   "claim": "Одиннадцать строк — одиннадцать доменов, одна замена. Левый столбец — завершённый объект, на который классика",
+   "claim": "Шестнадцать строк — одна замена. Левый столбец — завершённый объект, на который классика",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П20. 15.12.2026, первая вычитка: сказано «через весь том», а Частей I, II, VII, VIII, IX, XVII в карте нет."
+   "verdict": "ok",
+   "note": "Место П20. закрыто 16.12.2026 (слово автора 362-а…366-а): строки Частей II, VII, VIII, IX, XVII внесены; о Части I сказано отдельно."
   },
   {
-   "line": 83,
+   "line": 89,
    "theorem": null,
-   "claim": "доказываем невозможность данного терминуса (предел-роль), либо помечаем вопрос как горизонт — общего",
+   "claim": "решатель для всех процессов имеет цену, и она названа (Глава 1). Вопрос о границе задаётся во",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: «дискретный спектр против континуального» — см. Главу 1; «решателя не утверждаем» — у него есть цена."
+   "verdict": "ok",
+   "note": "Место П2. закрыто 16.12.2026 (слово автора 362-а…366-а): цена названа; строка о спектре снята."
   },
   {
-   "line": 88,
+   "line": 93,
    "theorem": null,
-   "claim": "**Один корень.** Дальняя сторона границы — не россыпь патологий, а *одна схема*: неразрешённое",
+   "claim": "**Одно семя.** Четыре запрета — делитель нуля среди ростков, двузначность ультрафильтра, несчётность,",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П19. 15.12.2026, первая вычитка: семя держит четыре запрета; незавершаемость √2 на нём не стоит — у неё другое основание."
+   "verdict": "ok",
+   "note": "Место П19. закрыто 16.12.2026 (слово автора 362-а…366-а): one_seed: четыре запрета; у √2 основание другое."
   },
   {
-   "line": 92,
+   "line": 99,
    "theorem": null,
-   "claim": "*Том — это три единства, сводящиеся к одному: одна онтология (процесс), одна граница (финитизация",
+   "claim": "*Три единства тома: одна онтология — объект есть процесс; один вопрос границы — равен ли процесс конечному",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П19. 15.12.2026, первая вычитка: «финитизация = обратимость» — два независимых вопроса (19.5); сведение трёх единств к одному нигде не доказано."
+   "verdict": "ok",
+   "note": "Место П19. закрыто 16.12.2026 (слово автора 362-а…366-а): три утверждения, каждое на своём основании."
   },
   {
-   "line": 120,
+   "line": 127,
    "theorem": null,
-   "claim": "**Что даёт разбор.** Он показывает, что разнообразие частей — кажущееся: один ход (объект $\\to$",
+   "claim": "**Что даёт разбор.** Он показывает общее у разных частей: один ход (объект $\\to$",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П19. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Место П19. закрыто 16.12.2026 (слово автора 362-а…366-а): то же."
   },
   {
-   "line": 130,
+   "line": 137,
    "theorem": "no_rational_sqrt2",
    "file": "src/analysis/Sqrt2Irrational.v",
    "claim": "[^2]: Якоря сверяются по соответствующим главам: $\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурны",
@@ -54,7 +54,7 @@
    "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 130,
+   "line": 137,
    "theorem": "galois_group_four_distinct",
    "file": "src/algebra/GaloisDegreeQ23.v",
    "claim": "[^2]: Якоря сверяются по соответствующим главам: $\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурный* якорь, не доказательство R",
@@ -63,7 +63,7 @@
    "note": "Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\\ (~ Eeq (a_tau r3) r3) /\\ (~ Eeq (a_st r2) r2) /\\ (~ Eeq (a_sig r2) (a_tau r2)) /\\ (~ Eeq (a_sig r3) (a_st r3)) /\\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 130,
+   "line": 137,
    "theorem": "RH_forms_equivalent",
    "file": "src/zeta/RH_Forms.v",
    "claim": "$\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурный* якорь, не доказательство RH); вычисление — `cs/HaltingRoleLimit`; $\\infty$",
@@ -72,13 +72,31 @@
    "note": "Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 130,
+   "line": 137,
    "theorem": "nonstandard_synthesis",
    "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
-   "claim": "рный* якорь, не доказательство RH); вычисление — `cs/HaltingRoleLimit`; $\\infty$-малое — `nonstandard_synthesis`; $ℝ$ как процесс Коши, многообразие, функция — файлами своих частей. Предъявленные Elem",
+   "claim": "рный* якорь, не доказательство RH); вычисление — `cs/HaltingRoleLimit`; $\\infty$-малое — `nonstandard_synthesis`; семя — `one_seed` (в `OneSeedFourFaces`); цена общего вопроса — `what_decides_a_questi",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "one_seed",
+   "file": "src/nonstandard/OneSeedFourFaces.v",
+   "claim": "H); вычисление — `cs/HaltingRoleLimit`; $\\infty$-малое — `nonstandard_synthesis`; семя — `one_seed` (в `OneSeedFourFaces`); цена общего вопроса — `what_decides_a_question` (Глава 1); $ℝ$ как процесс К",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (OneSeedFourFaces.v:124): Theorem one_seed : forall f : bool -> bool, (turns_every_answer f <-> forall x, f x = negb x) /\\ (diagonal_is_no_row f <-> turns_every_answer f) /\\ (no_list_has_the_turned_diagonal f <-> turns_every_answer f) /\\ (indicators_split_the_unit f <-> turns_every_answer f) /\\ (measure_separates f <-> turns По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 137,
+   "theorem": "what_decides_a_question",
+   "file": "src/foundation/WhatDecidesAQuestion.v",
+   "claim": "`nonstandard_synthesis`; семя — `one_seed` (в `OneSeedFourFaces`); цена общего вопроса — `what_decides_a_question` (Глава 1); $ℝ$ как процесс Коши, уравнения, многообразие, функция, вероятность — файл",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WhatDecidesAQuestion.v:63): Theorem what_decides_a_question : (ElementDrawn TwoGatesOfTheMatrix.rational_eigenvalue /\\ ElementDrawn returns) /\\ (forall P : CauchySeq -> Prop, belongs_to_the_thing cauchy_equiv P -> ElementDrawn P -> WLPO) /\\ (dichotomy_of_trees -> LPO) /\\ (forall P : prog -> Prop, belongs_to_the_thing same P -> По компилятору: замкнуто (Closed under the global context)."
   }
  ]
 }

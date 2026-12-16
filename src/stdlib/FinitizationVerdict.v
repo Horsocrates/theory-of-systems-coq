@@ -41,6 +41,12 @@
     эмпирически КМ, с Гизином, против гранулярных. P4 = конечная актуальность ≠ конечный субстрат. Вклад — точная
     демаркация, не предсказание новой физики.
 
+    ДОПОЛНЕНИЕ (декабрь 2026).  Теоремы файла говорят о числах: при q ≤ Q зазор не меньше 1/Q², без ограничения он
+    уходит ниже всякой границы.  Слова «empirically QM», «falsifiable», «predicts no deviation» — чтение; опытным
+    различием это станет вместе с моделью, которая назовёт наблюдаемую величину и число Q.  Вторая половина доказана
+    теперь для всякого неквадратного D > 0: every_floor_is_beaten, bounded_resolution_and_the_process,
+    numbertheory/PellEveryNonSquare.v.
+
     STATUS: 3 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
@@ -78,7 +84,7 @@ Qed.
 (** ★ ToS imposes no bound: for any granular resolution Q there is a (Pell) configuration with
     q > Q that reaches the floor exactly, |q²·2 − p²| = 1 — gap 1/q² < 1/Q².  ToS gets arbitrarily
     below any granular deviation, so it predicts no deviation from continuum QM (here for √2 /
-    Tsirelson; the same holds for every √D by GranularFloor). *)
+    Tsirelson; for every non-square D > 0 see every_floor_is_beaten, numbertheory/PellEveryNonSquare.v). *)
 Theorem tos_beats_granular : forall Q : Z,
   exists p q : Z, 0 < q /\ Q < q /\ Z.abs (q * q * 2 - p * p) = 1.
 Proof.

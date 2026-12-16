@@ -2,7 +2,7 @@
 
 _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**16 files / 413 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=9 / s1=7 / s0=0
+**17 files / 440 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=9 / s1=7 / s0=0
 
 ---
 
@@ -822,4 +822,40 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 
 **Uniqueness - score 2 (methods).** Новое в корпусе: экспоненцированный слой фон Мангольдта (VonMangoldt / MangoldtIdentity / PsiExpLcm) и алгоритмический слой простых (PrimesAsAlgorithm) замкнуты в единую 0-аксиомную цепь над nat без обращения к вещественному логарифму: от формулы Лежандра и делимости (2n+1)C(2n,n) | psi_exp(2n+1) до двусторонних оценок Чебышёва для pi(x) и конструктивного постулата Бертрана с линейной границей next_prime n <= 2n.
 > _Caveat:_ Оценки Чебышёва (1852), постулат Бертрана–Чебышёва, элементарное доказательство Эрдёша (1932) и цепочка Ландау классичны и формализованы в ряде систем (Théry в Coq/Mathematical Components, Isabelle/HOL, Lean/Mathlib); асимптотический закон pi(x) ~ x / ln x (константа 1) не доказывается и остаётся классическим горизонтом. Приёмка 09.12.2026: Оценки записаны в целых числах: x - 2 <= pi(x) * (log2 x + 1) при x >= 2 и (pi(x) - sqrt x) * log2 (sqrt x) <= 2x при x >= 4 (целые части); постулат Бертрана доказан полностью: до 900 — цепочкой Ландау, дальше — рассуждением Эрдёша.
+
+---
+
+## #2246 - `src/numbertheory/PellEveryNonSquare.v` - score 3 (new-framing)
+
+**Pell's equation for every non-square D, and the root as a role-limit read from it**
+
+- **Topic.** For every D > 0 that is not a square and every Q there are q > Q and p with p^2 - D q^2 = 1. The proof counts remainders, over Z, without real numbers and without axioms. So the process of approximations beats every floor 1/Q^2, and the root of D is rational exactly when the equation has only the solutions with y = 0. There are right triangles with legs that differ by one beyond every bound.
+- **Role.** Core of Chapter 20.2; completes FinitizationVerdict.tos_beats_granular, which speaks of D = 2.
+- **Counts.** Qed 27 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Lia, QArith, Qabs, Znumtheory, List; ToS: stdlib.GeneralSqrt; ToS: stdlib.GranularFloor
+- **E/R/R.** _Elements:_ целые числа p и q на каждой ступени _Roles:_ щель p² − D·q² — то, что удержано; остаток — то, что различает ступени; граница — разрешение _Rules:_ две пары с одной щелью и одними остатками складываются в решение; решение, повторённое, растёт _P4:_ каждая ступень — конечная пара; ни одна не закрывает щель
+- **Classical counterpart.** Lagrange (1768); Dirichlet's pigeonhole proof; formalized in Mathlib and in Isabelle (AFP).
+- **Tags.** Pell equation, Lagrange, square root, role-limit, granular floor
+- **Notes.** Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context.
+
+**Lemmas (9):**
+
+| name | kind | role |
+|---|---|---|
+| `a_close_pair` | Lemma | пара с малой щелью |
+| `two_pairs_compose` | Lemma | ★ две пары дают решение |
+| `a_nontrivial_solution` | Theorem | ★ решение есть |
+| `solutions_beyond_every_bound` | Theorem | ★ решения за всякой границей |
+| `every_floor_is_beaten` | Theorem | ★ всякий пол побит |
+| `the_process_leaves_every_floor` | Theorem | то же в рациональных числах |
+| `the_process_ends_iff_the_equation_is_trivial` | Theorem | ★ корень рационален ⇔ решения только тривиальные |
+| `bounded_resolution_and_the_process` | Theorem | ★ КАПСТОУН: ограниченное разрешение и процесс |
+| `legs_that_differ_by_one` | Theorem | катеты, отличающиеся на единицу |
+
+**Key lemmas (deep):**
+
+- **`the_process_ends_iff_the_equation_is_trivial`** - Признак предела-роли целиком в целых числах. _(role-limit, Pell equation)_
+
+**Uniqueness - score 3 (new-framing).** Уравнение Пелля прочитано как признак: корень из D — предел-роль ровно тогда, когда решения есть.
+> _Caveat:_ Теорема Лагранжа известна и формализована; новое — прочтение и доказательство без аксиом в этом корпусе.
 

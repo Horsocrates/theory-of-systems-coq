@@ -1,123 +1,123 @@
 {
  "batch": "audit-part-20",
  "chapter": "20 Заключительный синтез/01 Граница финитизации.md",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "auto": true,
  "records": [
   {
-   "line": 16,
+   "line": 14,
    "theorem": null,
-   "claim": "либо *замыкается* в конечное число шагов — и тогда у него есть терминус,",
+   "claim": "Настоящая глава замыкает эту линию одним наблюдением. Везде мы задавали о процессе один вопрос:",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: Element определяется равенством конечному данному, а не остановкой (343-а): у всякого рационального числа есть и останавливающаяся, и неостанавливающаяся запись (both_records)."
+   "verdict": "ok",
+   "note": "Место П1. закрыто 16.12.2026 (слово автора 362-а…366-а): вопрос — «равен ли процесс конечному данному»: ElementByEquality.both_records."
   },
   {
-   "line": 28,
+   "line": 27,
    "theorem": null,
-   "claim": "*аксиомной цены*: сторона Элемента (и сама незавершаемость процессов) доказуема без аксиом, а",
+   "claim": "стороны доказываются без аксиом. О всяком процессе сразу вопрос стоит WLPO, о всякой замкнутой совокупности —",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П3. 15.12.2026, первая вычитка: обе стороны границы у данного процесса без аксиом; цена входит с вопросом о всяком. Снизу не стояло ничего: ни для числа, ни для совокупности."
+   "verdict": "ok",
+   "note": "Место П3. закрыто 16.12.2026 (слово автора 362-а…366-а): equality_of_rated_numbers_is_WLPO, the_dichotomy_costs_LPO."
   },
   {
-   "line": 59,
+   "line": 53,
    "theorem": null,
-   "claim": "**Завершающийся процесс** замыкается в конечное число шагов. Его терминус —",
+   "claim": "выдаёт конечно-актуальный результат — рациональное число, Элемент. Вопрос,",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Место П1. закрыто 16.12.2026 (слово автора 362-а…366-а): то же."
+  },
+  {
+   "line": 56,
+   "theorem": null,
+   "claim": "**Завершающийся процесс** конечному данному равен. Это данное — его терминус, Элемент: рациональное",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П1. закрыто 16.12.2026 (слово автора 362-а…366-а): то же; остановка принадлежит записи."
   },
   {
    "line": 73,
    "theorem": null,
-   "claim": "решающего эту дихотомию *для всех* процессов, мы не утверждаем: «между ними пусто» означает не общий",
+   "claim": "числу, — то же, что иметь WLPO[^15]. Поэтому «между ними пусто» говорит о *статусах*: когда инстанс",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П3. 15.12.2026, первая вычитка: у такого решателя есть точная цена — WLPO; это доказывается."
+   "verdict": "ok",
+   "note": "Место П3. закрыто 16.12.2026 (слово автора 362-а…366-а): equality_of_rated_numbers_is_WLPO; в одну сторону — equality_with_a_rational_costs_WLPO."
   },
   {
-   "line": 78,
+   "line": 93,
    "theorem": null,
-   "claim": "осмысленно спросить лишь, замыкается ли он. «Иррациональность» $\\sqrt2$ — это не",
+   "claim": "| Спектр диагональной наблюдаемой | собственные значения — её конечный список | состояния при собственном значении: списком не даны |",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Место П2. закрыто 16.12.2026 (слово автора 362-а…366-а): DirectionsAtAnEigenvalue.the_eigenvalues_are_the_list, the_states_at_an_eigenvalue_are_not_a_list."
   },
   {
-   "line": 95,
+   "line": 110,
    "theorem": null,
-   "claim": "| Спектр | дискретный (перечислимый) | континуальный (совершенное подмножество) |",
+   "claim": "В *спектре* вопросов два, и ответы на них разные. Собственные значения диагональной наблюдаемой — это",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: теорема говорит о совокупности состояний при одном собственном значении; перечислимая сторона при нём пуста, собственные значения диагональной наблюдаемой — конечный список."
+   "verdict": "ok",
+   "note": "Место П2. закрыто 16.12.2026 (слово автора 362-а…366-а): the_eigenvalues_are_the_list; the_dichotomy_of_directions решается без аксиом."
   },
   {
-   "line": 111,
+   "line": 126,
    "theorem": null,
-   "claim": "реализации и есть предел-роль[^5]. А спектральная дихотомия — «спектр дискретен либо",
+   "claim": "(стороны почти равнобедренных пифагоровых треугольников — катеты отличаются на единицу, а гипотенуза больше",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: то же; дихотомия стоит по направлениям и решается списком без аксиом."
+   "verdict": "ok",
+   "note": "Место П6. закрыто 16.12.2026 (слово автора 362-а…366-а): PellEveryNonSquare.legs_that_differ_by_one."
   },
   {
-   "line": 123,
+   "line": 156,
    "theorem": null,
-   "claim": "(стороны почти равнобедренных пифагоровых треугольников — катеты отличаются на единицу) улучшается вечно,",
+   "claim": "## Граница финитизации и граница конструктивности",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П6. 15.12.2026, первая вычитка: общего утверждения о катетах, отличающихся на единицу, в файлах не было: проверено на четырёх примерах."
+   "verdict": "ok",
+   "note": "Место П4. закрыто 16.12.2026 (слово автора 362-а…366-а): слово автора 363-а: две линии."
   },
   {
-   "line": 153,
+   "line": 164,
    "theorem": null,
-   "claim": "## Граница финитизации есть граница конструктивности",
+   "claim": "«никакому не равен». Цена входит в другом месте — вместе с вопросом обо *всех* объектах данного рода сразу.",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П4. 15.12.2026, первая вычитка: заголовок говорит «есть», текст раздела — «рабочая карта, не доказанное тождество»; а по самому разделу обе стороны границы конструктивны, то есть линии разные."
+   "verdict": "ok",
+   "note": "Место П3. закрыто 16.12.2026 (слово автора 362-а…366-а): what_decides_a_question."
   },
   {
-   "line": 162,
+   "line": 171,
    "theorem": null,
-   "claim": "цена появляется не у предела-роли как процесса, а там, где речь о *завершённом* континуальном объекте:",
+   "claim": "| о самом *числе*: любой вопрос, у которого есть два разных ответа | не меньше WLPO; «равно ли данной дроби» — ровно WLPO |",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П3. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Место П3. закрыто 16.12.2026 (слово автора 362-а…366-а): every_real_question_costs_WLPO."
   },
   {
-   "line": 169,
+   "line": 172,
    "theorem": null,
-   "claim": "*Закон Исключённого Третьего нужен для разговора о *завершённом* континууме — о совершенном",
+   "claim": "| о замкнутой *совокупности* процессов: перечислима она или содержит совершенную часть | не меньше LPO; достаточно $L3$[^10] |",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П3. 15.12.2026, первая вычитка: показано только достаточное; снизу доказывается WLPO для числа и LPO для совокупности."
+   "verdict": "ok",
+   "note": "Место П3. закрыто 16.12.2026 (слово автора 362-а…366-а): the_dichotomy_costs_LPO; достаточное — classic и L4_witness."
   },
   {
-   "line": 174,
+   "line": 184,
    "theorem": null,
-   "claim": "Отсюда — рабочая карта: в рассмотренных инстансах граница финитизации совпадает с границей *аксиомной",
+   "claim": "*Граница финитизации и граница конструктивности — две линии. Первая проходит между «равен конечному",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П4. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Место П4. закрыто 16.12.2026 (слово автора 362-а…366-а): what_decides_a_question, the_prices_stand_in_order."
   },
   {
-   "line": 187,
+   "line": 208,
    "theorem": null,
-   "claim": "таковой, а для разговора о *завершённом* бесконечном объекте — которого в",
+   "claim": "равен ли процесс конечному данному? Это правило стоит на уровне выше",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П3. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Место П1. закрыто 16.12.2026 (слово автора 362-а…366-а): то же."
   },
   {
-   "line": 197,
-   "theorem": null,
-   "claim": "**Rules (L5).** Удерживающее правило — *критерий завершаемости*:",
-   "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П1. 15.12.2026, первая вычитка: то же."
-  },
-  {
-   "line": 235,
+   "line": 242,
    "theorem": "no_rational_sqrt2",
    "file": "src/analysis/Sqrt2Irrational.v",
    "claim": "лоя порождающего порядка; точное утверждение о невозможности рационального значения есть `no_rational_sqrt2`.",
@@ -126,15 +126,42 @@
    "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 237,
-   "theorem": null,
-   "claim": "[^3]: «Рациональный ортогональный поворот конечного порядка $\\Leftrightarrow$ один из четырёх» (теорема Нивена для рациональных $\\cos,\\sin$): доказано через мост между орбитой и целочисленным следом. Речь именно об ортогональной арене с рациональными $\\cos,\\sin$; в иных представлениях (напр. $GL_2(ℚ",
+   "line": 244,
+   "theorem": "capstone_only_Z4_terminates",
+   "file": "src/stdlib/CliffordCapstone.v",
+   "claim": "ля рациональных $\\cos,\\sin$): доказано через мост между орбитой и целочисленным следом — `capstone_only_Z4_terminates` и `Z4_terminates` (в `CliffordCapstone`); поворот $3$–$4$–$5$ — `rotation_345_ape",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: теорема есть, имени в сноске нет: capstone_only_Z4_terminates, Z4_terminates."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CliffordCapstone.v:184): Theorem capstone_only_Z4_terminates : forall (a b : Q) (s t : Z), on_circle a b -> inject_Z s == 2 * a * inject_Z t -> (Z.gcd s t = 1)%Z -> (0 < t)%Z -> (exists n, (1 <= n)%nat /\\ fst (cpow (a, b) n) == 1) -> (a == 1 /\\ b == 0) \\/ (a == -1 /\\ b == 0) \\/ (a == 0 /\\ b == 1) \\/ (a == 0 /\\ b == -1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 239,
+   "line": 244,
+   "theorem": "Z4_terminates",
+   "file": "src/stdlib/CliffordCapstone.v",
+   "claim": "х $\\cos,\\sin$): доказано через мост между орбитой и целочисленным следом — `capstone_only_Z4_terminates` и `Z4_terminates` (в `CliffordCapstone`); поворот $3$–$4$–$5$ — `rotation_345_aperiodic`. Речь",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CliffordCapstone.v:276): Theorem Z4_terminates : fst (cpow (1, 0) 1) == 1 /\\ fst (cpow (-1, 0) 2) == 1 /\\ fst (cpow (0, 1) 4) == 1 /\\ fst (cpow (0, -1) 4) == 1. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 244,
+   "theorem": "rotation_345_aperiodic",
+   "file": "src/stdlib/NivenGeneral.v",
+   "claim": "tone_only_Z4_terminates` и `Z4_terminates` (в `CliffordCapstone`); поворот $3$–$4$–$5$ — `rotation_345_aperiodic`. Речь именно об ортогональной арене с рациональными $\\cos,\\sin$; в иных представлениях",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (NivenGeneral.v:109): Corollary rotation_345_aperiodic : forall k, ~ (5 | c 6 5 (S k)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 244,
+   "theorem": null,
+   "claim": "[^3]: «Рациональный ортогональный поворот конечного порядка $\\Leftrightarrow$ один из четырёх» (теорема Нивена для рациональных $\\cos,\\sin$): доказано через мост между орбитой и целочисленным следом — `capstone_only_Z4_terminates` и `Z4_terminates` (в `CliffordCapstone`); поворот $3$–$4$–$5$ — `rota",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 16.12.2026 (слово автора 362-а…366-а): capstone_only_Z4_terminates, Z4_terminates названы."
+  },
+  {
+   "line": 246,
    "theorem": "no_finite_ccr",
    "file": "src/process/ProcessCanonicalCommutator.v",
    "claim": "[^5]: Соответствующее утверждение для произвольной конечной размерности — `no_finite_ccr`; в синтезе используется его $2\\times2$-представитель.",
@@ -143,55 +170,325 @@
    "note": "Формулировка сверена с файлом (ProcessCanonicalCommutator.v:125): Theorem no_finite_ccr : forall (A B : nat -> nat -> Q) (c : Q) (N : nat), (1 <= N)%nat -> (forall i j, (i < N)%nat -> (j < N)%nat -> mat_sub (mat_mul A B N) (mat_mul B A N) i j == mat_scal c mat_id i j) -> c == 0. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 240,
+   "line": 247,
    "theorem": "spectral_dichotomy",
    "file": "src/physics/SpectralDichotomy.v",
-   "claim": "[^6]: `spectral_dichotomy`: в рамках принятой в проекте *процессной* гипотезы континуума, не произвольная ZFC-теорема",
+   "claim": "[^6]: `spectral_dichotomy` (в `SpectralDichotomy`): при данном коде состояний процессами из нулей и единиц совокупнос",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (SpectralDichotomy.v:106): Theorem spectral_dichotomy : forall (A : QObservable dim) (lambda : Q), is_closed (eigenspace A lambda) -> is_enumerable (eigenspace A lambda) \\/ has_perfect_subset (eigenspace A lambda). По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}."
+   "note": "Формулировка сверена с файлом (SpectralDichotomy.v:115): Theorem spectral_dichotomy : forall (A : QObservable dim) (lambda : Q), is_closed (eigenspace A lambda) -> is_enumerable (eigenspace A lambda) \\/ has_perfect_subset (eigenspace A lambda). По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}."
   },
   {
-   "line": 240,
-   "theorem": null,
-   "claim": "[^6]: `spectral_dichotomy`: в рамках принятой в проекте *процессной* гипотезы континуума, не произвольная ZFC-теорема о всех спектрах; в текущей формализации наследует $L3$.",
+   "line": 247,
+   "theorem": "the_enumerable_side_is_empty",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "код различает состояния и среди них есть ненулевое рациональное, первая сторона пуста — `the_enumerable_side_is_empty` (в `DirectionsAtAnEigenvalue`). И сам такой код имеет цену: вместе с принципом М",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П2. 15.12.2026, первая вычитка: то же."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:289): Theorem the_enumerable_side_is_empty : (forall P : Prop, P \\/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists x, P x) -> {x : T | P x}) -> forall dim (code : QState dim -> BinProcess), (forall s t, bp_eq (code s) (code t) -> state_equiv s t) -> forall (A : QObservable dim) (lambda : Q) (v : QVec По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 242,
+   "line": 247,
+   "theorem": "a_code_of_states_costs_WLPO",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "nsAtAnEigenvalue`). И сам такой код имеет цену: вместе с принципом Маркова он даёт WLPO (`a_code_of_states_costs_WLPO`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:475): Theorem a_code_of_states_costs_WLPO : forall dim, (0 < dim)%nat -> forall code : QState dim -> nat -> bool, (forall s t, state_equiv s t -> forall n, code s n = code t n) -> (forall s t, (forall n, code s n = code t n) -> state_equiv s t) -> (~ ~ WLPO) /\\ (MP -> WLPO). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 247,
+   "theorem": null,
+   "claim": "[^6]: `spectral_dichotomy` (в `SpectralDichotomy`): при данном коде состояний процессами из нулей и единиц совокупность состояний при $\\lambda$, если она замкнута, перечислима или содержит совершенную часть; стоит на $L3$ и `L4_witness`. При собственном значении имеет место только вторая сторона: ес",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П2. закрыто 16.12.2026 (слово автора 362-а…366-а): the_enumerable_side_is_empty; сказано, что теорема говорит о состояниях."
+  },
+  {
+   "line": 248,
+   "theorem": "legs_that_differ_by_one",
+   "file": "src/numbertheory/PellEveryNonSquare.v",
+   "claim": "ational_sqrt2`; треугольники с катетами $a$ и $a+1$ и гипотенузой больше любой границы — `legs_that_differ_by_one` (в `PellEveryNonSquare`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (PellEveryNonSquare.v:530): Theorem legs_that_differ_by_one : forall N : Z, exists a c : Z, 0 < a /\\ N < c /\\ a * a + (a + 1) * (a + 1) = c * c. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 249,
    "theorem": "no_rational_sqrt3",
    "file": "src/analysis/Sqrt3Irrational.v",
-   "claim": "[^8]: `no_rational_sqrt3`, доказано бесконечным спуском через простоту тройки.",
+   "claim": "[^8]: `no_rational_sqrt3`, доказано бесконечным спуском через простоту тройки; нет рациональной точки окружности с ко",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Sqrt3Irrational.v:152): Theorem no_rational_sqrt3 : forall r : Q, ~ (r * r == 3). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 243,
+   "line": 249,
+   "theorem": "no_rational_60",
+   "file": "src/stdlib/RationalRotationGroup.v",
+   "claim": "пуском через простоту тройки; нет рациональной точки окружности с косинусом $\\tfrac12$ — `no_rational_60` (в `RationalRotationGroup`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (RationalRotationGroup.v:118): Theorem no_rational_60 : ~ (exists y : Q, (1 # 2) * (1 # 2) + y * y == 1). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 250,
    "theorem": "no_rational_sqrt5",
    "file": "src/analysis/Sqrt5Irrational.v",
-   "claim": "5 вынуждает $x^2+x-1=0$, откуда $x=(-1\\pm\\sqrt5)/2$; рациональный корень исключён через `no_rational_sqrt5`. Это кристаллографическое ограничение над ℚ.",
+   "claim": "5 вынуждает $x^2+x-1=0$, откуда $x=(-1\\pm\\sqrt5)/2$; рациональный корень исключён через `no_rational_sqrt5`; теорема — `no_rational_order5`. Порядок рационального следа есть ровно $1,2,3,4$ или $6$ —",
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (Sqrt5Irrational.v:146): Theorem no_rational_sqrt5 : forall r : Q, ~ (r * r == 5). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 245,
-   "theorem": null,
-   "claim": "[^11]: Файл-синтез, связывающий представителей всех конструктивных областей в одно утверждение, проверяется как «закрытый под глобальным контекстом» — то есть без аксиом.",
+   "line": 250,
+   "theorem": "no_rational_order5",
+   "file": "src/stdlib/CrystallographicRestriction.v",
+   "claim": "а $x=(-1\\pm\\sqrt5)/2$; рациональный корень исключён через `no_rational_sqrt5`; теорема — `no_rational_order5`. Порядок рационального следа есть ровно $1,2,3,4$ или $6$ — `trace_orders_exactly`, для це",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: имени в сноске нет: finitization_principle."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CrystallographicRestriction.v:117): Theorem no_rational_order5 : ~ (exists x : Q, tau x 5 == 2 /\\ ~ (x == 2)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 246,
-   "theorem": null,
-   "claim": "[^12]: Это прямо проверено на процессной формализации Гизиновых чисел, раскрывающих цифры во времени: процесс $\\sqrt2$ имеет точную ненулевую погрешность на каждой ступени и не достигает рационального терминуса — всё без аксиом. «Индетерминизм как незавершаемость» конструктивен.",
+   "line": 250,
+   "theorem": "trace_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "орема — `no_rational_order5`. Порядок рационального следа есть ровно $1,2,3,4$ или $6$ — `trace_orders_exactly`, для целочисленных матриц — `integer_matrix_orders_exactly` (в `CrystallographicOrders`)",
    "page_price": "",
-   "verdict": "mismatch-statement",
-   "note": "Место П5. 15.12.2026, первая вычитка: имени в сноске нет: gisin_never_exact, gisin_indeterminism."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:239): Theorem trace_orders_exactly : forall n : nat, (exists x : Q, trace_order x n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6)%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 250,
+   "theorem": "integer_matrix_orders_exactly",
+   "file": "src/stdlib/CrystallographicOrders.v",
+   "claim": "следа есть ровно $1,2,3,4$ или $6$ — `trace_orders_exactly`, для целочисленных матриц — `integer_matrix_orders_exactly` (в `CrystallographicOrders`). Это кристаллографическое ограничение над ℚ.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:679): Theorem integer_matrix_orders_exactly : forall n : nat, (exists A : M2Z, M_order A n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6)%nat. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 251,
+   "theorem": "process_continuum_hypothesis",
+   "file": "src/ProcessContinuumHypothesis.v",
+   "claim": "[^10]: `process_continuum_hypothesis` и `spectral_dichotomy` стоят, по `Print Assumptions`, на `classic` ($L3$) и на `",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessContinuumHypothesis.v:624): Theorem process_continuum_hypothesis : forall C : BinCollection, is_closed C -> is_enumerable C \\/ has_perfect_subset C. По компилятору: Axioms: Classical_Prop.classic : forall P : Prop, P \\/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}."
+  },
+  {
+   "line": 251,
+   "theorem": "the_dichotomy_costs_LPO",
+   "file": "src/foundation/DichotomyOfCollections.v",
+   "claim": "то сказано о достаточном. Снизу доказано: дихотомия, заданная о всяком дереве, даёт LPO (`the_dichotomy_costs_LPO`), а на деревьях поиска её цена — ровно LPO (`the_dichotomy_on_search_trees_is_LPO`; о",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DichotomyOfCollections.v:171): Theorem the_dichotomy_costs_LPO : dichotomy_of_trees -> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 251,
+   "theorem": "the_dichotomy_on_search_trees_is_LPO",
+   "file": "src/foundation/DichotomyOfCollections.v",
+   "claim": "дереве, даёт LPO (`the_dichotomy_costs_LPO`), а на деревьях поиска её цена — ровно LPO (`the_dichotomy_on_search_trees_is_LPO`; обе в `DichotomyOfCollections`). Полная цена выше: в обратной математик",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DichotomyOfCollections.v:179): Theorem the_dichotomy_on_search_trees_is_LPO : (forall g, is_enumerable (is_path (search_tree g)) \\/ has_perfect_subtree (search_tree g)) <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 252,
+   "theorem": "finitization_principle",
+   "file": "src/stdlib/FinitizationPrinciple.v",
+   "claim": "[^11]: `finitization_principle` (в `FinitizationPrinciple`): представители конструктивных областей в одном утверждении",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitizationPrinciple.v:97): itself witnesses that the Element side is the constructive side. *) Theorem finitization_principle : (* ① kinematic Element: the Z₄ rotations close *) (fst (cpow (1, 0) 1) == 1 /\\ fst (cpow (-1, 0) 2) == 1 /\\ fst (cpow (0, 1) 4) == 1 /\\ fst (cpow (0, -1) 4) == 1) /\\ (* ① kinematic role-limit: the 3- По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 252,
+   "theorem": null,
+   "claim": "[^11]: `finitization_principle` (в `FinitizationPrinciple`): представители конструктивных областей в одном утверждении; по `Print Assumptions` — без аксиом.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 16.12.2026 (слово автора 362-а…366-а): имя названо."
+  },
+  {
+   "line": 253,
+   "theorem": "gisin_never_exact",
+   "file": "src/stdlib/FinitistQM.v",
+   "claim": "вающих цифры во времени: процесс $\\sqrt2$ имеет ненулевую погрешность на каждой ступени (`gisin_never_exact`), и рационального терминуса у него нет (`gisin_indeterminism`, в `FinitistQM`) — всё без ак",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitistQM.v:147): Theorem gisin_never_exact : forall k, ~ (sq2 k * sq2 k == 2). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 253,
+   "theorem": "gisin_indeterminism",
+   "file": "src/stdlib/FinitistQM.v",
+   "claim": "грешность на каждой ступени (`gisin_never_exact`), и рационального терминуса у него нет (`gisin_indeterminism`, в `FinitistQM`) — всё без аксиом. «Индетерминизм как незавершаемость» конструктивен.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (FinitistQM.v:180): Theorem gisin_indeterminism : (forall k, ~ (sq2 k * sq2 k == 2)) (* every finite stage misses *) /\\ ~ (exists q : Q, q * q == 2). (* no rational terminus *) Proof. split; [ exact gisin_never_exact | exact sqrt2_not_in_Q ]. Qed. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 253,
+   "theorem": null,
+   "claim": "[^12]: Процессная форма чисел Гизина, раскрывающих цифры во времени: процесс $\\sqrt2$ имеет ненулевую погрешность на каждой ступени (`gisin_never_exact`), и рационального терминуса у него нет (`gisin_indeterminism`, в `FinitistQM`) — всё без аксиом. «Индетерминизм как незавершаемость» конструктивен.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П5. закрыто 16.12.2026 (слово автора 362-а…366-а): gisin_never_exact, gisin_indeterminism названы."
+  },
+  {
+   "line": 254,
+   "theorem": "what_decides_a_question",
+   "file": "src/foundation/WhatDecidesAQuestion.v",
+   "claim": "[^13]: `what_decides_a_question` и `the_prices_stand_in_order` (в `WhatDecidesAQuestion`). О записи с допуском — `the_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WhatDecidesAQuestion.v:63): Theorem what_decides_a_question : (ElementDrawn TwoGatesOfTheMatrix.rational_eigenvalue /\\ ElementDrawn returns) /\\ (forall P : CauchySeq -> Prop, belongs_to_the_thing cauchy_equiv P -> ElementDrawn P -> WLPO) /\\ (dichotomy_of_trees -> LPO) /\\ (forall P : prog -> Prop, belongs_to_the_thing same P -> По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 254,
+   "theorem": "the_prices_stand_in_order",
+   "file": "src/foundation/WhatDecidesAQuestion.v",
+   "claim": "[^13]: `what_decides_a_question` и `the_prices_stand_in_order` (в `WhatDecidesAQuestion`). О записи с допуском — `the_margin_question_is_free`; о",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WhatDecidesAQuestion.v:76): Theorem the_prices_stand_in_order : (dichotomy_of_trees -> LPO) /\\ (LPO -> WLPO) /\\ (WLPO -> forall (a : nat -> Q) (q : Q), rated a -> goes_to a q \\/ ~ goes_to a q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 254,
+   "theorem": "the_margin_question_is_free",
+   "file": "src/foundation/QuestionsAboutANumber.v",
+   "claim": "uestion` и `the_prices_stand_in_order` (в `WhatDecidesAQuestion`). О записи с допуском — `the_margin_question_is_free`; о числе — `every_real_question_costs_WLPO` (в `QuestionsAboutANumber`); о програ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuestionsAboutANumber.v:442): Theorem the_margin_question_is_free : forall p q : Q, p < q -> exists d : (nat -> Q) -> bool, (forall a, rated a -> (d a = true -> below a q) /\\ (d a = false -> above a p)) /\\ (exists a b, rated a /\\ rated b /\\ goes_to a ((p + q) * (1 # 2)) /\\ goes_to b ((p + q) * (1 # 2)) /\\ d a = true /\\ d b = fal По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 254,
+   "theorem": "every_real_question_costs_WLPO",
+   "file": "src/foundation/QuestionsAboutANumber.v",
+   "claim": "`WhatDecidesAQuestion`). О записи с допуском — `the_margin_question_is_free`; о числе — `every_real_question_costs_WLPO` (в `QuestionsAboutANumber`); о программе — теорема Райса для программ определё",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuestionsAboutANumber.v:272): Theorem every_real_question_costs_WLPO : forall (X : Type) (X_dec : forall a b : X, {a = b} + {a <> b}) (f : CauchySeq -> X), (forall a b, a ~~ b -> f a = f b) -> (exists a b, f a <> f b) -> WLPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 254,
+   "theorem": "a_program_is_not_decided",
+   "file": "src/foundation/WhatDecidesAQuestion.v",
+   "claim": "`QuestionsAboutANumber`); о программе — теорема Райса для программ определённого языка (`a_program_is_not_decided`). Машинно проверено, 0 аксиом: WLPO и LPO стоят в формулировках посылками и выводами",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WhatDecidesAQuestion.v:58): Theorem a_program_is_not_decided : forall P : prog -> Prop, belongs_to_the_thing same P -> ~ exists r, decides r P. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 255,
+   "theorem": "both_records",
+   "file": "src/analysis/ElementByEquality.v",
+   "claim": "[^14]: `both_records` (в `ElementByEquality`): у всякого рационального числа есть запись, которая останавливается, и з",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:87): Theorem both_records : forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 256,
+   "theorem": "equality_of_rated_numbers_is_WLPO",
+   "file": "src/foundation/QuestionsAboutANumber.v",
+   "claim": "[^15]: `equality_of_rated_numbers_is_WLPO` — для процессов с известной скоростью сближения; в одну сторону, от решател",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuestionsAboutANumber.v:417): Theorem equality_of_rated_numbers_is_WLPO : WLPO <-> (forall (a : nat -> Q) (q : Q), rated a -> goes_to a q \\/ ~ goes_to a q). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 256,
+   "theorem": "equality_with_a_rational_costs_WLPO",
+   "file": "src/foundation/QuestionsAboutANumber.v",
+   "claim": "ой скоростью сближения; в одну сторону, от решателя к WLPO, — для всякого процесса Коши (`equality_with_a_rational_costs_WLPO`, в `QuestionsAboutANumber`). Что разрывная функция на числах даёт WLPO, п",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (QuestionsAboutANumber.v:306): Corollary equality_with_a_rational_costs_WLPO : forall q : Q, ElementDrawn (fun a : CauchySeq => a ~~ cauchy_const q) -> WLPO. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 257,
+   "theorem": "the_eigenvalues_are_the_list",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "[^16]: `the_eigenvalues_are_the_list` (в `DirectionsAtAnEigenvalue`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:371): Theorem the_eigenvalues_are_the_list : forall {dim} (e : QVec dim) (lambda : Q), (exists s, is_eigenstate (diag_observable e) s lambda /\\ ~ (forall i, (i < dim)%nat -> vanishes s i)) <-> (exists j, (j < dim)%nat /\\ qv_nth e j == lambda). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 258,
+   "theorem": "the_states_at_an_eigenvalue_are_not_a_list",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "[^17]: `the_states_at_an_eigenvalue_are_not_a_list` — для списков процессов с известной скоростью сближения, без аксио",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:273): Theorem the_states_at_an_eigenvalue_are_not_a_list : forall dim (A : QObservable dim) (lambda : Q) (v : QVec dim) (i : nat), (i < dim)%nat -> ~ qv_nth v i == 0 -> is_eigenstate A (const_state v) lambda -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nt По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 258,
+   "theorem": "every_list_misses_the_line",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "для списков процессов с известной скоростью сближения, без аксиом; для всякого списка — `every_list_misses_the_line`, где Закон Исключённого Третьего и извлечение свидетеля стоят посылками.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:228): Theorem every_list_misses_the_line : (forall P : Prop, P \\/ ~ P) -> (forall (T : Type) (P : T -> Prop), (exists! x, P x) -> {x : T | P x}) -> forall f : nat -> QState dim, exists c : CauchySeq, in_unit (cs_seq c) /\\ forall n, ~ state_equiv (on_line u v c) (f n). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 259,
+   "theorem": "the_dichotomy_of_directions",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известно",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:454): Theorem the_dichotomy_of_directions : forall {dim} (e : QVec dim) (j : nat), (j < dim)%nat -> (forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i) \\/ (exists i, (i < dim)%nat /\\ i <> j /\\ forall (f : nat -> QState dim) (mu : nat -> nat ->  По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 259,
+   "theorem": "one_direction",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известной скоростью сближения); повторе",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:411): Theorem one_direction : forall {dim} (e : QVec dim) (j : nat), (forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j) -> forall s, is_eigenstate (diag_observable e) s (qv_nth e j) -> forall i, (i < dim)%nat -> i <> j -> vanishes s i. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 259,
+   "theorem": "more_directions_than_a_list",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "[^18]: `the_dichotomy_of_directions`, `one_direction`, `more_directions_than_a_list` (для списков процессов с известной скоростью сближения); повторено ли значение в",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:435): Theorem more_directions_than_a_list : forall {dim} (e : QVec dim) (i j : nat), (i < dim)%nat -> (j < dim)%nat -> i <> j -> qv_nth e i == qv_nth e j -> forall (f : nat -> QState dim) (mu : nat -> nat -> nat), (forall n, modulus_for (fun k => qv_nth (state_at (f n) k) i) (mu n)) -> exists s, is_eigens По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 259,
+   "theorem": "once_or_again",
+   "file": "src/physics/DirectionsAtAnEigenvalue.v",
+   "claim": "исков процессов с известной скоростью сближения); повторено ли значение в списке, решает `once_or_again`. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (DirectionsAtAnEigenvalue.v:390): Theorem once_or_again : forall {dim} (e : QVec dim) (j : nat), {i : nat | (i < dim)%nat /\\ i <> j /\\ qv_nth e i == qv_nth e j} + {forall i, (i < dim)%nat -> i <> j -> ~ qv_nth e i == qv_nth e j}. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 260,
+   "theorem": "unit_interval_uncountable_modulated",
+   "file": "src/UnitIntervalUncountableGeneral.v",
+   "claim": "[^19]: `unit_interval_uncountable_modulated` (в `UnitIntervalUncountableGeneral`): ни одно перечисление процессов, у к",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitIntervalUncountableGeneral.v:168): Theorem unit_interval_uncountable_modulated : forall (E : Enumeration) (mu : nat -> nat -> nat), valid_modulated_enumeration E mu -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)). По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 260,
+   "theorem": "unit_interval_uncountable_general",
+   "file": "src/UnitIntervalUncountableGeneral.v",
+   "claim": "го* перечисления сходящихся процессов скорость надо ещё предъявить, и здесь входит цена: `unit_interval_uncountable_general` стоит на `L4_witness` (Глава 10.2).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (UnitIntervalUncountableGeneral.v:280): Theorem unit_interval_uncountable_general : forall E : Enumeration, valid_enumeration E -> exists D : RealProcess, is_Cauchy D /\\ (forall m, 0 <= D m <= 1) /\\ (forall n, not_equiv D (E n)). По компилятору: Axioms: ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A | P x}."
   }
  ]
 }

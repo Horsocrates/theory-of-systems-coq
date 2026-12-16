@@ -2358,5 +2358,99 @@
       "prime-counting"
     ],
     "notes": "Карточка Carbon (сдача «часть-13-второй-проход», 08.12.2026), принята при сверке 09.12.2026 (слово автора «Все А - делай»: 281-а): перечень объявлений и счёт Qed сверены с файлом, все объявления без допущений по Print Assumptions (сборка вне хранилища). Оценка при приёмке — 2 (сдана 4): по шкале базы новое здесь — способ записи известного; в слое оценки 0–3."
+  },
+  {
+    "num": 2246,
+    "path": "src/numbertheory/PellEveryNonSquare.v",
+    "cluster": "numbertheory",
+    "classical_counterpart": "Lagrange (1768); Dirichlet's pigeonhole proof; formalized in Mathlib and in Isabelle (AFP).",
+    "title": "Pell's equation for every non-square D, and the root as a role-limit read from it",
+    "topic": "For every D > 0 that is not a square and every Q there are q > Q and p with p^2 - D q^2 = 1. The proof counts remainders, over Z, without real numbers and without axioms. So the process of approximations beats every floor 1/Q^2, and the root of D is rational exactly when the equation has only the solutions with y = 0. There are right triangles with legs that differ by one beyond every bound.",
+    "role": "Core of Chapter 20.2; completes FinitizationVerdict.tos_beats_granular, which speaks of D = 2.",
+    "qed": 27,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith, Lia, QArith, Qabs, Znumtheory, List",
+      "ToS: stdlib.GeneralSqrt",
+      "ToS: stdlib.GranularFloor"
+    ],
+    "err": {
+      "elements": "целые числа p и q на каждой ступени",
+      "roles": "щель p² − D·q² — то, что удержано; остаток — то, что различает ступени; граница — разрешение",
+      "rules": "две пары с одной щелью и одними остатками складываются в решение; решение, повторённое, растёт",
+      "p4": "каждая ступень — конечная пара; ни одна не закрывает щель"
+    },
+    "lemmas": [
+      {
+        "name": "a_close_pair",
+        "kind": "Lemma",
+        "role": "пара с малой щелью"
+      },
+      {
+        "name": "two_pairs_compose",
+        "kind": "Lemma",
+        "role": "★ две пары дают решение"
+      },
+      {
+        "name": "a_nontrivial_solution",
+        "kind": "Theorem",
+        "role": "★ решение есть"
+      },
+      {
+        "name": "solutions_beyond_every_bound",
+        "kind": "Theorem",
+        "role": "★ решения за всякой границей"
+      },
+      {
+        "name": "every_floor_is_beaten",
+        "kind": "Theorem",
+        "role": "★ всякий пол побит"
+      },
+      {
+        "name": "the_process_leaves_every_floor",
+        "kind": "Theorem",
+        "role": "то же в рациональных числах"
+      },
+      {
+        "name": "the_process_ends_iff_the_equation_is_trivial",
+        "kind": "Theorem",
+        "role": "★ корень рационален ⇔ решения только тривиальные"
+      },
+      {
+        "name": "bounded_resolution_and_the_process",
+        "kind": "Theorem",
+        "role": "★ КАПСТОУН: ограниченное разрешение и процесс"
+      },
+      {
+        "name": "legs_that_differ_by_one",
+        "kind": "Theorem",
+        "role": "катеты, отличающиеся на единицу"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "the_process_ends_iff_the_equation_is_trivial",
+        "analysis": "Признак предела-роли целиком в целых числах.",
+        "tags": [
+          "role-limit",
+          "Pell equation"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 3,
+      "level": "new-framing",
+      "claim": "Уравнение Пелля прочитано как признак: корень из D — предел-роль ровно тогда, когда решения есть.",
+      "caveat": "Теорема Лагранжа известна и формализована; новое — прочтение и доказательство без аксиом в этом корпусе."
+    },
+    "tags": [
+      "Pell equation",
+      "Lagrange",
+      "square root",
+      "role-limit",
+      "granular floor"
+    ],
+    "notes": "Создан 16.12.2026 (аудит тома «Математика», Часть XX, 362-а). Все объявления Closed under the global context."
   }
 ]
