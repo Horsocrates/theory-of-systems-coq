@@ -18,7 +18,7 @@
 
   Self-contained: only CauchyReal + SeriesConvergence + MonotoneConvergence.
   STATUS: target ~45 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  AXIOMS: none
 *)
 
 From Stdlib Require Import QArith.

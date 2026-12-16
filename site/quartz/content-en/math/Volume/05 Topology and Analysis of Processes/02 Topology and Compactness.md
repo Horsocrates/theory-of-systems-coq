@@ -2,7 +2,7 @@
 title: "Chapter 2. Topology and Compactness"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/02 Топология и компактность.md"
-sourceBlob: 30b2728c69fc9c7cdb2b34664dad8686d1f38e43
+sourceBlob: 8b167dbea527dbd4958bb1b756b5f356febaba5e
 translated: 2026-12-16
 status: draft
 ---
@@ -224,7 +224,7 @@ $$
 is strictly positive, as the minimum of a finite collection of positive numbers. The ball around the center $x_i$ has radius $\tfrac12|x_i-\alpha|$ and therefore does not reach closer to $\alpha$ than $\tfrac12|x_i-\alpha| \ge
 \tfrac12 d$: every point lying closer to $\alpha$ than $\tfrac12 d$ is covered by *none* of the chosen balls. Rational points in this neighborhood of $\alpha$ exist—by the density of $ℚ$—and none of the finitely many balls covers them. A finite collection of centers does not cover the whole rational interval.[^2]
 
-It is essential to see what exactly breaks compactness. The gap at $\alpha$—an irrational point that is *absent* from $ℚ$ and takes no part in the set being covered—is the very “hole” through which the finiteness of the subcover leaks away. The balls shrink as they approach $\alpha$, and the half radius does not let them close over the gap.
+It is essential to see what exactly breaks compactness. The gap at $\alpha$—an irrational limit to which *no* element of $ℚ$ corresponds and which takes no part in the set being covered—is the very “hole” through which the finiteness of the subcover leaks away. The balls shrink as they approach $\alpha$, and the half radius does not let them close over the gap.
 
 The root lies in one word: *incompleteness*. The classical proof of Heine–Borel relies on completeness: nested intervals converge to a point, and this point *is bound to exist*. Over $ℚ$ it is not bound to exist: nested intervals can converge to an irrational gap. Compactness is exactly the place where $ℚ$ reveals the incompleteness of which Chapter 5.1 spoke as a notion. Here the notion becomes a tangible obstacle.
 

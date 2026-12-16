@@ -315,7 +315,7 @@
    "note": "«О нелинейной схеме доказаны лишь свойства одного шага»: Definition burgers_step (lam : Q) (N : nat) (u : grid_fn) : grid_fn := fun j => u j - lam * (1#2) * (u j * u j - u (ppred N j) * u (ppred N j)) (ProcessBurgersStep.v:50) — разность потоков u²/2 против потока; lam — отношение шагов Δt/Δx. Свойства шага — burgers_step_local_courant (:55), burgers_mass (:61), burgers_step_box (:80); итерации шага в файле нет. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "burgers_step",
    "file": "src/process/ProcessBurgersStep.v",
-   "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в"
+   "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в"
   },
   {
    "line": 81,
@@ -524,7 +524,7 @@
    "note": "исправлено 23.11 (Часть IX, шаг 2, слово автора) (вопрос 1 шага 2, вариант 1): новая сноска. Definition burgers_step (lam : Q) (N : nat) (u : grid_fn) : grid_fn := fun j => u j - lam * (1#2) * (u j * u j - u (ppred N j) * u (ppred N j)) (ProcessBurgersStep.v:50) — разность потоков u²/2 против потока; lam — отношение шагов Δt/Δx. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]",
    "theorem": "burgers_step",
    "file": "src/process/ProcessBurgersStep.v",
-   "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в"
+   "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в"
   },
   {
    "line": 215,
@@ -534,7 +534,7 @@
    "theorem": "burgers_step_local_courant",
    "file": "src/process/ProcessBurgersStep.v",
    "assumptions": "Closed under the global context",
-   "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в"
+   "claim": "[^10]: По эту сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в"
   },
   {
    "line": 215,
@@ -544,7 +544,7 @@
    "theorem": "burgers_mass",
    "file": "src/process/ProcessBurgersStep.v",
    "assumptions": "Closed under the global context",
-   "claim": "сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в"
+   "claim": "сторону границы сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в"
   },
   {
    "line": 215,
@@ -554,7 +554,7 @@
    "theorem": "burgers_step_box",
    "file": "src/process/ProcessBurgersStep.v",
    "assumptions": "Closed under the global context",
-   "claim": "сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0"
+   "claim": "сначала доказаны свойства одного шага схемы против потока на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0"
   },
   {
    "line": 215,
@@ -564,7 +564,7 @@
    "theorem": "burgers_steepens_concrete",
    "file": "src/process/ProcessBurgersStep.v",
    "assumptions": "Closed under the global context",
-   "claim": "на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы"
+   "claim": "на неотрицательном профиле (`burgers_step`, `ProcessBurgersStep.v`, 5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы"
   },
   {
    "line": 215,
@@ -574,7 +574,7 @@
    "theorem": "transport_no_steepening",
    "file": "src/process/ProcessTransportProcess.v",
    "assumptions": "Closed under the global context",
-   "claim": "5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы Римана–Годунова для знакопеременных профилей:"
+   "claim": "5 Qed, 0 аксиом: `burgers_step_local_courant`, `burgers_mass`, `burgers_step_box`, укручение наклона с $1/4$ до $5/16$ в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем в `process/ProcessBurgersGodunov.v` (48 Qed, **0 аксиом**) построена полная многошаговая теория схемы Римана–Годунова для знакопеременных профилей:"
   },
   {
    "line": 215,

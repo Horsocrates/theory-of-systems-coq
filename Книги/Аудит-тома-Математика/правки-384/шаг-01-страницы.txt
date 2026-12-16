@@ -1,0 +1,12 @@
+@@FILE math/Том Математика/08 Обыкновенные дифференциальные уравнения/01 Задача Коши и решение как процесс.md
+@@OLD
+сертифицирует регулярный предел `RegularLimit`, `lyapunov_regular`) и `stdlib/LyapunovProcess.v` (13 утверждений, 0 аксиом: строгий спуск вне равновесий исключает периодический возврат без L3, `not_equilibrium_no_return`).
+@@NEW
+сертифицирует регулярный предел `RegularLimit`, `lyapunov_regular`; строгий спуск вне равновесий исключает периодический возврат без L3, `not_equilibrium_no_return`); показатели Ляпунова отображений палатки, удвоения и логистического — `stdlib/LyapunovProcess.v` (13 утверждений, 0 аксиом).
+@@END
+@@FILE math/Том Математика/09 Уравнения в частных производных/04 Перенос и нелинейность.md
+@@OLD
+в `burgers_steepens_concrete` против линейного `transport_no_steepening`), а затем
+@@NEW
+в `burgers_steepens_concrete` против линейного `transport_no_steepening` из `ProcessTransportProcess.v`), а затем
+@@END

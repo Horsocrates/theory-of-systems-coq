@@ -22,7 +22,7 @@
   off-diagonal Coulomb coupling, not present in diagonal approximation.
 
   STATUS: target ~48 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  AXIOMS: none
 *)
 
 From Stdlib Require Import QArith.

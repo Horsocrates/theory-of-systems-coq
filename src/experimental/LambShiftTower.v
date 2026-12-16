@@ -17,7 +17,7 @@
     Textbook hydrogen has E(2S)=E(2P) at principal n=2.
 
   STATUS: 42 Qed, 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  AXIOMS: none
 *)
 
 From Stdlib Require Import QArith.

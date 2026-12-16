@@ -467,7 +467,7 @@
    "line": 300,
    "theorem": "trace_commutator_concrete",
    "file": "src/process/ProcessCanonicalCommutator.v",
-   "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
+   "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete` в `ProcessCanonicalCommutator.v`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`).",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "исправлено 15.11 (Часть VI, шаг 7, слово автора): было — пример утверждал только нулевой след. Example trace_commutator_concrete (ProcessCanonicalCommutator.v:150): mat_trace (…) 2 == 0. Элементы коммутатора и «не кратен единичной» — отдельные утверждения нового файла. Closed under the global context."
@@ -866,7 +866,7 @@
    "note": "commutator_concrete_entries (:163): для A = E_01, B = E_10 на двух координатах C = AB − BA имеет C 0 0 == 1, C 0 1 == 0, C 1 0 == 0, C 1 1 == −1. Closed under the global context.",
    "theorem": "commutator_concrete_entries",
    "file": "src/process/ProcessOperatorSpectrumEvolution.v",
-   "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`)."
+   "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete` в `ProcessCanonicalCommutator.v`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`)."
   },
   {
    "line": 300,
@@ -875,7 +875,7 @@
    "note": "commutator_concrete_not_scalar (:171): forall c : Q, ~ (C 0 0 == mat_scal c mat_id 0 0 /\\ C 1 1 == mat_scal c mat_id 1 1). Closed under the global context.",
    "theorem": "commutator_concrete_not_scalar",
    "file": "src/process/ProcessOperatorSpectrumEvolution.v",
-   "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`)."
+   "claim": "Конкретный свидетель: $[A,B]=\\mathrm{diag}(1,-1)$ (`commutator_concrete_entries`), след $0$ (`trace_commutator_concrete` в `ProcessCanonicalCommutator.v`), не кратен $\\mathbf{1}$ (`commutator_concrete_not_scalar`)."
   },
   {
    "line": 300,

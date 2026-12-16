@@ -1053,6 +1053,15 @@
    "page_price": "",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема."
+  },
+  {
+   "line": 225,
+   "theorem": "walsh_convolution_4",
+   "file": "src/process/ProcessWalshConvolution.v",
+   "claim": "`ProcessWalshConvolution.v` (1 — пример `walsh_convolution_4` для $N=4$; рядом определение самой диадической свёртки `dconv`)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "В файле один Qed — walsh_convolution_4 (N=4); dconv — определение. Closed under the global context. [16.12.2026, слово автора, вопрос 383: было «3 — определение dconv и база N=2,4».]"
   }
  ]
 }

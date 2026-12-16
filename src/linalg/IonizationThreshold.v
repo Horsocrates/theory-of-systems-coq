@@ -10,7 +10,7 @@
 (*  Builds on CoulombTower (1D) and CoulombFull3D (3D) results.            *)
 (*                                                                          *)
 (*  STATUS: ~20 Qed, 0 Admitted                                            *)
-(*  AXIOMS: classic (via MonotoneConvergence)                               *)
+(*  AXIOMS: none                                                            *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 

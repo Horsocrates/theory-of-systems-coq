@@ -2,7 +2,7 @@
 title: "Chapter 4. Convergence Theorems: Monotone and Dominated"
 lang: en
 translationOf: "math/Том Математика/06 Меры и интегрирование/04 Теоремы сходимости монотонная и мажорированная.md"
-sourceBlob: e0a62763325296cbdab9abe942bd4f0930f38d58
+sourceBlob: 13787b4d6623e51fa4f8d4549a24c509415a299d
 translated: 2026-12-16
 status: draft
 ---

@@ -18,7 +18,7 @@
 (*                                                                           *)
 (*  Part of: Theory of Systems — Projective Systems (P4 Frontier)           *)
 (*  STATUS: 35 Qed (+2 Defined), 0 Admitted                                               *)
-(*  AXIOMS: classic (via MonotoneConvergence)                                *)
+(*  AXIOMS: none                                                             *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
 
@@ -578,7 +578,7 @@ Proof. reflexivity. Qed.
 
 (**
   STATUS: 35 Qed (+2 Defined), 0 Admitted
-  AXIOMS: classic (via MonotoneConvergence)
+  AXIOMS: none
 
   Part I   — Truncation:
     firstn_length_le, qvec_trunc (Defined), qvec_trunc_nth

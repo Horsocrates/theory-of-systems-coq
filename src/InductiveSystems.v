@@ -259,4 +259,4 @@ Qed.
     Nat(7) + List(6) + BTree(4) + E/R/R(3) + Monotonicity(6) = 26.
     P4 = every element has finite depth.
     Constructors = Elements (L1), Induction = Constitution.
-    AXIOMS: classic (inherited via Core_ERR). *)
+    AXIOMS: none *)

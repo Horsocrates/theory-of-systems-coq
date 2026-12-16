@@ -10,8 +10,8 @@
         `yang_mills_mass_gap_FINAL` — but the proof is the LATTICE / process mass gap (Reading 2), NOT a
         continuum Wightman QFT (Reading 1 = the classical Millennium statement, OPEN).  OVERCLAIMS.
       • navier_stokes/MillenniumComplete.v: "MILLENNIUM COMPLETE — Unconditional 3D Regularity" — but its
-        own header lists `AXIOMS: classic, L4_witness, B_antisym, C_B_positive, B_coeff_bounded`.  So
-        "Unconditional" is FALSE (it is conditional on 3 physics axioms), and the classical NS regularity
+        own header lists no axioms and two premises (C_B_positive, the coupling bound).  So
+        "Unconditional" is FALSE (it is conditional on these premises), and the classical NS regularity
         statement (Reading 1) is OPEN — only the Galerkin/process version (Reading 2) is proved.  OVERCLAIMS.
       • zeta/RH_FinalAssessment.v: the GOLD STANDARD — its header explicitly states "What we have proved /
         What we have NOT proved (RH itself) / The honest gap: P4 computable checks ≠ completed infinity".

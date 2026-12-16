@@ -5502,7 +5502,7 @@
       {"name": "Reading/Side/reading_side/millennium_gap_is_finitization/millennium_honesty", "kind": "Definition/Lemma/Theorem", "role": "зазор R2->R1 = граница финитизации; капстоун"}
     ],
     "key_lemmas": [
-      {"name": "ns_not_unconditional", "analysis": "Машинно фиксирует, что Navier-Stokes-капстоун MillenniumComplete.v называет себя 'Unconditional', хотя его собственный header перечисляет 5 аксиом (classic, L4_witness, B_antisym, C_B_positive, B_coeff_bounded) — значит 'безусловно' ложно. Это ценный внутренний аудит честности (само-критика репо), но формально файл лишь кодирует булевы теги в enum и доказывает reflexivity. Содержание = суждение автора о других файлах, а не математика.", "tags": ["honesty", "overclaim", "millennium", "self-audit"]}
+      {"name": "ns_not_unconditional", "analysis": "Машинно фиксирует, что Navier-Stokes-капстоун MillenniumComplete.v называет себя 'Unconditional', хотя его собственный header перечисляет две посылки (C_B_positive и оценку связи) — значит 'безусловно' ложно. Это ценный внутренний аудит честности (само-критика репо), но формально файл лишь кодирует булевы теги в enum и доказывает reflexivity. Содержание = суждение автора о других файлах, а не математика.", "tags": ["honesty", "overclaim", "millennium", "self-audit"]}
     ],
     "uniqueness": {
       "score": 3,
