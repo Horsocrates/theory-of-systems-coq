@@ -2,7 +2,7 @@
 title: "Chapter 4. The Ultrafilter as a Role-Limit Engine"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/04 Ультрафильтр как role-limit-движок.md"
-sourceBlob: fb0743a87ff5cbf7db1085848e07674cf3d8dad6
+sourceBlob: 6fa6864293eba6ba470c4a5ab835939fce4958fe
 translated: 2026-12-16
 status: draft
 ---
@@ -11,7 +11,7 @@ status: draft
 
 Chapter 3 showed that the ring of germs is not a field, and that the cause is one undecided distinction, “which set is large.” To obtain a field (and with it a total order and the full Łoś transfer), this question must be *closed*. It is closed by the ultrafilter.
 
-*The flagship: a free ultrafilter is the rule “what is large,” pushed through to omniscience. It is needed for the field, the order, and transfer; the whole calculus of Chapter 2 lived on the ring of germs without it. Such an ultrafilter is **not** an Element: it cannot be presented (its existence is a fragment of the Axiom of Choice), and where the shadow is given by the process itself, it gives that same shadow, and therefore its scaffolding is **removable**. It is a role-limit engine: a real organizing role, nonconstructive packaging.*
+*The flagship: a free ultrafilter is the rule “what is large,” carried to every set. It is needed for the field, the order, and transfer; the whole calculus of Chapter 2 lived on the ring of germs without it. Such an ultrafilter is **not** an Element: it cannot be presented (its existence is a fragment of the Axiom of Choice), and where the shadow is given by the process itself, it gives that same shadow, and therefore its scaffolding is **removable**. It is a role-limit engine: a real organizing role, nonconstructive packaging.*
 
 Three steps: the ultrafilter as a 2-valued measure (what it is); the no-go and noncanonicity (why it is a role-limit); and what exactly it adds to the ring, and what it does not change.
 
