@@ -323,28 +323,28 @@
    "line": 141,
    "theorem": "zp_prim_part_spec",
    "file": "src/algebra/KroneckerTowerQuintic.v",
-   "claim": "степени $d\\ge 1$ за **0 аксиом** формализованы сведение Гаусса к примитивным целочисленным многочленам и **общий критерий неприводимости Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), тогда как",
+   "claim": "степени $d\\ge 1$ за **0 аксиом** формализованы сведение Гаусса к примитивным целочисленным многочленам и **общий критерий неприводимости Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), а полный алгоритм",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [16.12.2026, слово автора, вопрос 385.]"
   },
   {
    "line": 141,
    "theorem": "eisenstein_irreducible_Q",
    "file": "src/algebra/KroneckerTowerQuintic.v",
-   "claim": "за **0 аксиом** формализованы сведение Гаусса к примитивным целочисленным многочленам и **общий критерий неприводимости Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), тогда как полный алгоритм",
+   "claim": "за **0 аксиом** формализованы сведение Гаусса к примитивным целочисленным многочленам и **общий критерий неприводимости Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), а полный алгоритм",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [16.12.2026, слово автора, вопрос 385.]"
   },
   {
    "line": 141,
    "theorem": "quintic_x5m6x3_irreducible_Q",
    "file": "src/algebra/KroneckerTowerQuintic.v",
-   "claim": "Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), тогда как полный алгоритм факторизации произвольного приводимого многочлена остаётся вне формализации. Трансцендентность аналитических констант ($\\pi$, $e$)",
+   "claim": "Эйзенштейна над $ℚ[x]$** (`zp_prim_part_spec`, `eisenstein_irreducible_Q` в `algebra/KroneckerTowerQuintic.v`, 217 Qed; в частности, для квинтики $x^5-6x+3$ при $p=3$ — `quintic_x5m6x3_irreducible_Q`), а полный алгоритм факторизации над $ℚ[x]$ формализован в `algebra/SturmClosureAlgebraic.v` (`qp_factor_spec`). Трансцендентность аналитических констант ($\\pi$, $e$)",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны."
+   "note": "Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [16.12.2026, слово автора, вопрос 385.]"
   },
   {
    "line": 154,

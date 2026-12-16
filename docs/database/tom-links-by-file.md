@@ -2,39 +2,39 @@
 
 _Сгенерировано из `tom-links.json` скриптом `tom-links-generate.cjs`; руками не править — правится JSON._
 
-**Файлов формализации, названных в проверенных главах: 701; записей с файлом: 8416.**
+**Файлов формализации, названных в проверенных главах: 701; записей с файлом: 8423.**
 
 | # | файл | записей | глав | расхождений |
 |---|---|---|---|---|
 | 10 | `src/acoustics/HierarchyTheorem.v` | 1 | 1 | 0 |
 | 16 | `src/acoustics/WavePropagation.v` | 1 | 1 | 0 |
 | 18 | `src/algebra/AlgebraicClosureProcess.v` | 11 | 2 | 0 |
-| — | `src/algebra/FieldCbrt2.v` | 7 | 3 | 0 |
+| 1948 | `src/algebra/FieldCbrt2.v` | 7 | 3 | 0 |
 | 19 | `src/algebra/FieldExtension.v` | 12 | 3 | 0 |
-| — | `src/algebra/FieldQ23.v` | 28 | 3 | 0 |
+| 1949 | `src/algebra/FieldQ23.v` | 28 | 3 | 0 |
 | 20 | `src/algebra/FiniteFieldFp.v` | 13 | 2 | 0 |
 | 2207 | `src/algebra/FormalSeriesLayers.v` | 15 | 2 | 0 |
 | 2206 | `src/algebra/FormalSeriesRing.v` | 9 | 3 | 0 |
 | 21 | `src/algebra/GaloisCorrespondence.v` | 10 | 2 | 0 |
-| — | `src/algebra/GaloisCorrespondenceQ23.v` | 38 | 4 | 0 |
+| 1950 | `src/algebra/GaloisCorrespondenceQ23.v` | 38 | 4 | 0 |
 | 22 | `src/algebra/GaloisDegreeQ23.v` | 9 | 5 | 0 |
 | 23 | `src/algebra/GaloisGroup.v` | 9 | 2 | 0 |
 | 24 | `src/algebra/GaloisQ23.v` | 38 | 4 | 0 |
 | 25 | `src/algebra/IndependenceQ23.v` | 6 | 1 | 0 |
-| — | `src/algebra/IrreducibilityQ.v` | 24 | 3 | 0 |
+| 1951 | `src/algebra/IrreducibilityQ.v` | 24 | 3 | 0 |
 | 1925 | `src/algebra/KroneckerTowerQuintic.v` | 32 | 5 | 0 |
-| — | `src/algebra/NormTowerUnits.v` | 34 | 4 | 0 |
-| — | `src/algebra/PermutationGroups.v` | 46 | 3 | 0 |
-| — | `src/algebra/PrimeField.v` | 40 | 3 | 0 |
-| — | `src/algebra/QuadraticExtension.v` | 5 | 1 | 0 |
-| — | `src/algebra/QuadraticFieldsQ.v` | 9 | 2 | 0 |
-| — | `src/algebra/QuadraticTower.v` | 29 | 4 | 0 |
+| 1952 | `src/algebra/NormTowerUnits.v` | 34 | 4 | 0 |
+| 1953 | `src/algebra/PermutationGroups.v` | 46 | 3 | 0 |
+| 1954 | `src/algebra/PrimeField.v` | 40 | 3 | 0 |
+| 1955 | `src/algebra/QuadraticExtension.v` | 5 | 1 | 0 |
+| 1956 | `src/algebra/QuadraticFieldsQ.v` | 9 | 2 | 0 |
+| 1957 | `src/algebra/QuadraticTower.v` | 29 | 4 | 0 |
 | 1870 | `src/algebra/QuinticUnsolvable.v` | 6 | 3 | 0 |
-| — | `src/algebra/RadicalTower.v` | 22 | 3 | 0 |
+| — | `src/algebra/RadicalTower.v` | 23 | 3 | 0 |
 | 26 | `src/algebra/RationalRootTest.v` | 14 | 3 | 0 |
 | 27 | `src/algebra/SolvableGroup.v` | 22 | 3 | 0 |
 | 28 | `src/algebra/SplittingFieldQ23.v` | 1 | 1 | 0 |
-| 1930 | `src/algebra/SturmClosureAlgebraic.v` | 35 | 3 | 0 |
+| 1930 | `src/algebra/SturmClosureAlgebraic.v` | 40 | 4 | 0 |
 | 29 | `src/analysis/BolzanoWeierstrass.v` | 17 | 1 | 0 |
 | 30 | `src/analysis/CauchySchwarz.v` | 1 | 1 | 0 |
 | 32 | `src/analysis/Continuity.v` | 6 | 1 | 0 |
@@ -274,7 +274,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 541 | `src/geometry/DiscreteGaussBonnet.v` | 19 | 3 | 0 |
 | 542 | `src/geometry/DiscreteGeodesic.v` | 20 | 3 | 0 |
 | — | `src/geometry/DiscreteGeodesicsGravity.v` | 47 | 3 | 0 |
-| — | `src/geometry/FiniteRotationSubgroups.v` | 9 | 3 | 0 |
+| 2113 | `src/geometry/FiniteRotationSubgroups.v` | 9 | 3 | 0 |
 | — | `src/geometry/FormanCurvatureFamilies.v` | 8 | 2 | 0 |
 | — | `src/geometry/LatticePick.v` | 16 | 2 | 0 |
 | — | `src/geometry/LatticeRegularPolygons.v` | 13 | 2 | 0 |
@@ -285,7 +285,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | — | `src/geometry/RationalLoci.v` | 23 | 2 | 0 |
 | 546 | `src/geometry/RationalSO3.v` | 9 | 2 | 0 |
 | — | `src/geometry/ReggeDeficit.v` | 9 | 2 | 0 |
-| — | `src/geometry/RotationGroupsOverQ.v` | 64 | 4 | 0 |
+| 2120 | `src/geometry/RotationGroupsOverQ.v` | 64 | 4 | 0 |
 | — | `src/geometry/SimplicialBoundary.v` | 4 | 2 | 0 |
 | — | `src/geometry/TriangulationRefinement.v` | 23 | 2 | 0 |
 | 547 | `src/GradientDescent.v` | 5 | 1 | 0 |
@@ -369,7 +369,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 2143 | `src/numbertheory/FTA.v` | 4 | 1 | 0 |
 | 2171 | `src/numbertheory/MangoldtIdentity.v` | 10 | 2 | 0 |
 | 652 | `src/numbertheory/MobiusDirichlet.v` | 2 | 1 | 0 |
-| 2246 | `src/numbertheory/PellEveryNonSquare.v` | 7 | 2 | 0 |
+| 2246 | `src/numbertheory/PellEveryNonSquare.v` | 8 | 3 | 0 |
 | 653 | `src/numbertheory/PrimeCounting.v` | 3 | 1 | 0 |
 | 654 | `src/numbertheory/PrimeFactorization.v` | 13 | 2 | 0 |
 | 2169 | `src/numbertheory/PrimesAsAlgorithm.v` | 15 | 1 | 0 |
@@ -579,7 +579,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | 1153 | `src/stdlib/ConicDuality.v` | 4 | 2 | 0 |
 | 1156 | `src/stdlib/ConstructiblePolygons.v` | 6 | 1 | 0 |
 | 1157 | `src/stdlib/ContinuedFractions.v` | 5 | 2 | 0 |
-| — | `src/stdlib/CrystallographicOrders.v` | 36 | 8 | 0 |
+| 2148 | `src/stdlib/CrystallographicOrders.v` | 36 | 8 | 0 |
 | 1166 | `src/stdlib/CrystallographicRestriction.v` | 23 | 7 | 0 |
 | 1170 | `src/stdlib/CubicRoleLimit.v` | 7 | 2 | 0 |
 | 1173 | `src/stdlib/D1_DerivedFunctor.v` | 7 | 1 | 0 |
@@ -744,7 +744,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/FieldCbrt2.v`
+## #1948 — `src/algebra/FieldCbrt2.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -777,7 +777,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/FieldQ23.v`
+## #1949 — `src/algebra/FieldQ23.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -887,7 +887,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/GaloisCorrespondenceQ23.v`
+## #1950 — `src/algebra/GaloisCorrespondenceQ23.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1022,7 +1022,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/IrreducibilityQ.v`
+## #1951 — `src/algebra/IrreducibilityQ.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1074,9 +1074,9 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `quad_tower_has_pow2_basis` (2574) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 164 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `quad_tower_irreducible_root_deg_divides_pow2` (2811) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 126, 164 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `odd_degree_irreducible_no_root_in_quad_tower` (2876) | Theorem | Closed under the global context | XI.3 Конструктивность как достижимость степенью 2; греческие невозможности, стр. 126, 164 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `zp_prim_part_spec` (3175) | Lemma | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 141 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `eisenstein_irreducible_Q` (3228) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 141 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `quintic_x5m6x3_irreducible_Q` (3473) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 141 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+| `zp_prim_part_spec` (3175) | Lemma | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 141 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [16.12.2026, слово автора, вопрос 385.] |
+| `eisenstein_irreducible_Q` (3228) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 141 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [16.12.2026, слово автора, вопрос 385.] |
+| `quintic_x5m6x3_irreducible_Q` (3473) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 141 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. [16.12.2026, слово автора, вопрос 385.] |
 | `quintic_x5m6x3_irreducible_Q` (3473) | Theorem | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 128, 218 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `QuinticField` (3488) | Definition | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 128, 218 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `quintic_field_degree_5_and_root` (3494) | Theorem | Closed under the global context | XI.5 Группа Галуа конкретное соответствие и неразрешимость квинтики, стр. 218 | верно | Сверка Carbon (package3-tier-P1.3, 2026-12-02): Модуль P1.3 KroneckerTowerQuintic.v (217 Qed, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
@@ -1092,7 +1092,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/NormTowerUnits.v`
+## #1952 — `src/algebra/NormTowerUnits.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1114,7 +1114,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `unit_quaternions_form_group` (500) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 181 | верно | «Группа в размерности 4»: unit_quaternions_form_group (NormTowerUnits.v:500) — конъюнкция: Hunit a -> Hunit b -> Hunit (Hmul a b); ассоциативность Hmul; Hunit Hone; единица слева и справа; для единичного a сопряжённый единичен и есть двусторонний обратный. Hunit q := Hnorm2 q == 1 (:492); H, Hmul, Hconj — geometry/QuaternionRotation.v. Closed under the global context. |
 | `unit_quaternions_form_group` (500) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 181 | верно | исправлено 01.12 (Часть XI, шаг 5, слово автора): вместо ссылки на комментарий — теоремы. unit_quaternions_form_group (NormTowerUnits.v:500) — конъюнкция: Hunit a -> Hunit b -> Hunit (Hmul a b); ассоциативность Hmul; Hunit Hone; единица слева и справа; для единичного a сопряжённый единичен и есть двусторонний обратный. Hunit q := Hnorm2 q == 1 (:492); H, Hmul, Hconj — geometry/QuaternionRotation.v. Closed under the global context. |
 | `unit_quaternions_form_group` (500) | Theorem | Closed under the global context | XII.6 Синтез и карта границ, стр. 31 | верно | «Кватернионы»: unit_quaternions_form_group (:500) — единичные рациональные кватернионы (запись H из geometry/QuaternionRotation.v) замкнуты по умножению, умножение ассоциативно, есть единица и обратный-сопряжённый. Мультипликативность нормы — Hnorm2_mult (QuaternionRotation.v:82). «SU(2)» здесь — запись из четырёх рациональных чисел, не комплексные матрицы 2×2. О накрытии — следующая запись. |
-| `qhalf_pow6` (529) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 176 | верно | Слова о физике — чтение; формализованным страница их не называет. Формальный след на свидетеле главы: три трети оборота дают q³ = −1 (qhalf_cube, geometry/QuaternionRotation.v:166), шесть — q⁶ = 1 (qhalf_pow6, algebra/NormTowerUnits.v:529). Closed under the global context. |
+| `qhalf_pow6` (529) | Lemma | Closed under the global context | XII.3 Группы вращений над Q SO(2), кватернионы, SU(2), стр. 176 | верно | Слова о физике — чтение; формализованным страница их не называет. Формальный след на свидетеле главы: три трети оборота дают q³ = −1 (qhalf_cube, geometry/QuaternionRotation.v:166), шесть — q⁶ = 1 (qhalf_pow6, algebra/NormTowerUnits.v:529). Closed under the global context. [16.12.2026, слово автора, вопрос 388.] |
 | `qhalf_action_formula` (539) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 175 | верно | исправлено 01.12 (Часть XI, шаг 5, слово автора): сноска переписана. qhalf_action_formula (NormTowerUnits.v:539): forall w x y z, Heq (conjugate_action qhalf (mkH w x y z)) (mkH w z x y); qhalf = (1/2, 1/2, 1/2, 1/2), conjugate_action q v := q v conj(q) (geometry/QuaternionRotation.v:159, :131). Closed under the global context. |
 | `qhalf_rotation_has_order_3` (571) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 175 | верно | исправлено 01.12 (Часть XI, шаг 5, слово автора) (формализацией; текст фразы не менялся): порядок 3 — теорема. qhalf_rotation_has_order_3 (NormTowerUnits.v:571): Hunit qhalf /\ (forall v, Heq (conjugate_action qhalf (conjugate_action qhalf (conjugate_action qhalf v))) v) /\ ~ Heq (conjugate_action qhalf qi) qi. Сам кватернион как элемент имеет порядок 6: q³ = −1 (qhalf_cube, QuaternionRotation.v:166; qhalf_cube_not_one, :534), q⁶ = 1 (qhalf_pow6, :529). Closed under the global context. qhalf_action_formula (NormTowerUnits.v:539): forall w x y z, Heq (conjugate_action qhalf (mkH w x y z)) (mkH w z x y); qhalf = (1/2, 1/2, 1/2, 1/2), conjugate_action q v := q v conj(q) (geometry/QuaternionRotation.v:159, :131). Closed under the global context. Чтение сопряжения как поворота трёхмерного пространства — стандартная интерпретация (сноска 2). |
 | `qhalf_rotation_has_order_3` (571) | Theorem | Closed under the global context | XI.4 Группы симметрии над Q; норменные формы; конечные поля, стр. 175 | верно | qhalf_rotation_has_order_3 (NormTowerUnits.v:571): Hunit qhalf /\ (forall v, Heq (conjugate_action qhalf (conjugate_action qhalf (conjugate_action qhalf v))) v) /\ ~ Heq (conjugate_action qhalf qi) qi. Сам кватернион как элемент имеет порядок 6: q³ = −1 (qhalf_cube, QuaternionRotation.v:166; qhalf_cube_not_one, :534), q⁶ = 1 (qhalf_pow6, :529). Closed under the global context. |
@@ -1133,7 +1133,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/PermutationGroups.v`
+## #1953 — `src/algebra/PermutationGroups.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1186,7 +1186,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/PrimeField.v`
+## #1954 — `src/algebra/PrimeField.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1233,7 +1233,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/QuadraticExtension.v`
+## #1955 — `src/algebra/QuadraticExtension.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1245,7 +1245,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/QuadraticFieldsQ.v`
+## #1956 — `src/algebra/QuadraticFieldsQ.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1261,7 +1261,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/QuadraticTower.v`
+## #1957 — `src/algebra/QuadraticTower.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1310,7 +1310,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/algebra/RadicalTower.v`
+## #1958 — `src/algebra/RadicalTower.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -1322,13 +1322,14 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 229 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора): сноска переписана. radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v). |
 | `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора) (формализацией; текст фразы не менялся): в прежнем файле «нет максимальной ступени» было ростом числовой пометки записи AlgTower; теперь это теорема о полях: radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Башня формализации — корни степени 2ⁿ из двух; три первых этажа башни, выписанной на странице, — page_tower_three_floors (:445); следующий абзац страницы и сноска 1 называют это прямо. Вне формализации: само алгебраическое замыкание ℚ — что корни всякого рационального многочлена лежат на какой-то ступени (на ступенях башни rung лежат корни степени 2ⁿ из двух и их рациональные сочетания, не более); мультиквадратичная башня √2, √3, √5, … дальше третьего этажа (независимость корней из всех простых); прямой предел башни как одно поле; многочлены над полем и присоединение корня произвольного многочлена (шапка RadicalTower.v, «NOT claimed»). |
 | `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора): абзац переписан — названа башня, на которой доказана «башенная онтология». radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. «Каждая ступень — поле»: rF (rung n) : Field по типу записи Rung (:153). |
-| `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «замыкание ℚ как процесс» → «бесконечная башня полей без максимальной ступени (модель замыкания ℚ как процесса)». radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v). |
+| `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «замыкание ℚ как процесс» → «бесконечная башня полей без максимальной ступени (модель замыкания ℚ как процесса)». radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v). [16.12.2026, слово автора, вопрос 385.] |
 | `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «включая замыкание-процесс» → «включая башню полей без максимальной ступени». Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | «Бесконечную башню полей — модель замыкания как процесса»: radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v). [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. |
 | `radical_tower_no_maximal_rung` (207) | Theorem | Closed under the global context | XII.6 Синтез и карта границ, стр. 54 | верно | radical_tower_no_maximal_rung (:207): в башне полей ℚ ⊂ ℚ[2^(1/2)] ⊂ ℚ[2^(1/4)] ⊂ … вложение каждой ступени в следующую — инъективный гомоморфизм, на ступени есть элемент без квадратного корня, на следующей корень есть. Это модель замыкания как процесса (глава XI.6); само замыкание не построено — страница XI.6 это говорит. Closed under the global context. |
 | `raise_embedding` (255) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | «Каждый элемент локализован на какой-то конечной ступени»: элемент башни по построению есть элемент ступени rung n (вложенные пары рациональных), и при подъёме он остаётся тем же: raise_embedding (RadicalTower.v:255): forall n d : nat — отображение raise n d ступени n в ступень d + n (:247) отражает и сохраняет равенство, сохраняет сложение, умножение и единицу: элемент при подъёме на любое число ступеней остаётся тем же. Closed under the global context. |
 | `raise_embedding` (255) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | raise_embedding (RadicalTower.v:255): forall n d : nat — отображение raise n d ступени n в ступень d + n (:247) отражает и сохраняет равенство, сохраняет сложение, умножение и единицу: элемент при подъёме на любое число ступеней остаётся тем же. Closed under the global context. |
+| `no_greek_roots_in_radical_tower` (301) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 229 | верно | Теорема (RadicalTower.v:301): ни на одной ступени башни радикалов нет корней кубических уравнений удвоения куба (x^3 = 2), трисекции угла (x^3 = 3x + 1) и семиугольника (x^3 + x^2 = 2x + 1). Closed under the global context. [16.12.2026, слово автора, вопрос 385: было «Само замыкание ℚ … не формализовано».] |
 | `no_greek_roots_in_radical_tower` (301) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | no_greek_roots_in_radical_tower (RadicalTower.v:301): forall n : nat — на ступени n нет x с x³ = 2, нет x с x³ = 3x + 1, нет x с x³ + x² = 2x + 1 (числа — образы rung_iota n). Из rung_in_tower (:292): QuadTower (rF (rung n)) (rung_iota n), и greek_cubics_no_root_in_tower (QuadraticTower.v:334). Closed under the global context. |
 | `radical_tower` (325) | Definition | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | Definition radical_tower : AlgebraicClosureProcess.AlgTower (RadicalTower.v:325): носители ступеней — fld_car (rF (rung n)), пометка — 2 ^ n, вложения — qx_of; radical_tower_is_process (:332) — три прежних утверждения на этом экземпляре. Closed under the global context. |
 | `radical_tower_is_process` (332) | Lemma | Closed under the global context | XII.6 Синтез и карта границ, стр. 80 | верно | Башня полей без наибольшей ступени — radical_tower_no_maximal_rung (:207), radical_tower_is_process (:332); это модель замыкания ℚ как процесса, само замыкание в src не построено (глава XI.6 это называет). Closed under the global context. |
@@ -1402,8 +1403,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | III.4 От позиции к процессу, стр. 608, 1075, 1081 | верно | упоминание файла; проверено существование |
-| _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 129, 134, 176 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XI.1 Поле как роль-расширение; степень как ярус, стр. 229 | верно | упоминание файла; проверено существование |
+| _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 129, 134, 141, 176 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XI.6 Синтез и карта границ, стр. 81, 105, 132, 177 | верно | упоминание файла; проверено существование |
+| `SturmClosureAlgebraic` | модуль |  | XI.6 Синтез и карта границ, стр. 94 | верно | имя модуля; файл существует |
 | `qp_eval_diff_factor` (340) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 1075 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `qp_div_diff_diag` (350) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 1075 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `alg_root_auto_Cauchy` (737) | Theorem | Closed under the global context | III.4 От позиции к процессу, стр. 608, 1075 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
@@ -1426,14 +1429,17 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `qp_find_factor_spec` (5844) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `qp_irreducible_dec` (6019) | Corollary | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 134, 176 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `qp_irreducible_dec` (6019) | Corollary | Closed under the global context | XI.6 Синтез и карта границ, стр. 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
-| `qp_factor_spec` (6060) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 134, 176 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+| `qp_factor_spec` (6060) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 134, 141, 176 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `qp_factor_spec` (6060) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `nf_adjoin_one_root` (10375) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `nf_split_linear` (10478) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `encode_QPoly` (10608) | Definition | Closed under the global context | XI.6 Синтез и карта границ, стр. 81 | верно | упоминание имени (Definition); проверено существование |
-| `Qbar_tower` (11295) | Definition | Closed under the global context | XI.6 Синтез и карта границ, стр. 105, 110, 132 | верно | упоминание имени (Definition); проверено существование |
+| `Qbar_tower` (11295) | Definition | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 229 | верно | упоминание имени (Definition); проверено существование |
+| `Qbar_tower` (11295) | Definition | Closed under the global context | XI.6 Синтез и карта границ, стр. 94, 105, 110, 132 | верно | упоминание имени (Definition); проверено существование |
 | `Qbar_cemb_is_field_hom` (11304) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+| `Qbar_splits_every_Q_poly` (11364) | Theorem | Closed under the global context | XI.1 Поле как роль-расширение; степень как ярус, стр. 229 | верно | Теорема (SturmClosureAlgebraic.v:11364): всякий многочлен p над Q с qp_len p не меньше 2 раскладывается на линейные множители над ступенью S (encode_QPoly p) башни Qbar_tower; корней ровно qp_deg p. Closed under the global context. [16.12.2026, слово автора, вопрос 385: было «Само замыкание ℚ … не формализовано».] |
 | `Qbar_splits_every_Q_poly` (11364) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
+| `Qbar_splits_every_Q_poly` (11364) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Qbar_splits_every_Q_poly, Closed under the global context; всякий многочлен над самой ступенью башни раскладывается на одной из следующих — Qbar_algebraically_closed_tower. [16.12.2026, слово автора, вопрос 385.] |
 | `Qbar_algebraically_closed_tower` (11470) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 | `Qbar_process_closure_summary` (11638) | Theorem | Closed under the global context | XI.6 Синтез и карта границ, стр. 81, 177 | верно | Сверка Carbon (package3-tier-P2.3b, 2026-12-04): Модуль P2.3b SturmClosureAlgebraic.v (429 Qed + 9 Defined, 0 аксиом). Принято при сверке 04.12.2026: имя, цена и счётчики проверены машинно, утверждения сводных теорем модуля прочитаны. |
 
@@ -4625,7 +4631,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
 | _файл целиком_ | файл |  | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 142, 173 | верно | упоминание файла; проверено существование |
-| `lsum` (56) | Fixpoint | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | упоминание имени (Fixpoint); проверено существование |
+| `lsum` (56) | Fixpoint | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | упоминание имени (Fixpoint); проверено существование; объявлений с таким именем 2 (файл назван в главе) |
 | `liouville_gap` (119) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | Формулировка сверена с файлом 16.12.2026. При n ≥ 1; на странице показатели те же. |
 | `liouville_beyond_algebraic` (189) | Theorem | Closed under the global context | XI.2 Алгебраическое число как роль-предел; минимальный многочлен, стр. 173 | верно | Формулировка сверена с файлом 16.12.2026. Страница говорит то, что доказывает теорема. |
 
@@ -4792,10 +4798,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `wf_ord_below` (123) | Theorem | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 129, 156, 174 | верно | исправлено 13.11 (Часть X, шаг 5, слово автора): было «отношение ord_lt фундировано, и из этого следуют принципы индукции вплоть до ω, башни и ε₀». Прежнее отношение ord_lt слева допускает только конечные нотации (ord_lt_left_numeral: ord_lt a b -> exists n, a = nat_to_ord n); lim_not_lt, below_epsilon_0_iff_below_omega — Closed. ord_below := clos_trans ord_sub, где ord_sub a (OSucc a) и ord_sub (f n) (OLim f) — порядок построения. wf_ord_below : well_founded ord_below; structural_transfinite_ind : (forall a, (forall b, ord_below b a -> P b) -> P a) -> forall a, P a. Closed under the global context. induction_below_epsilon_0, tower_induction, nat_below_omega, tower_below_epsilon_0 — Closed. |
 | `wf_ord_below` (123) | Theorem | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 129, 156, 174 | верно | исправлено 13.11 (Часть X, шаг 5, слово автора): было «(wf_ord_lt, transfinite_ind)». ord_below := clos_trans ord_sub, где ord_sub a (OSucc a) и ord_sub (f n) (OLim f) — порядок построения. wf_ord_below : well_founded ord_below; structural_transfinite_ind : (forall a, (forall b, ord_below b a -> P b) -> P a) -> forall a, P a. Closed under the global context. |
 | `wf_ord_below` (123) | Theorem | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 129, 156, 174 | верно | Новый файл шага 5. ord_below := clos_trans ord_sub, где ord_sub a (OSucc a) и ord_sub (f n) (OLim f) — порядок построения. wf_ord_below : well_founded ord_below; structural_transfinite_ind : (forall a, (forall b, ord_below b a -> P b) -> P a) -> forall a, P a. Closed under the global context. |
-| `wf_ord_below` (123) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «wf_ord_lt, transfinite_ind» — прежнее отношение сравнивает только конечные обозначения (шаг 5). wf_ord_below — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
+| `wf_ord_below` (123) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора): было «wf_ord_lt, transfinite_ind» — прежнее отношение сравнивает только конечные обозначения (шаг 5). wf_ord_below — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [16.12.2026, слово автора, вопрос 386.] |
 | `structural_transfinite_ind` (137) | Theorem | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 130, 156, 174 | верно | исправлено 13.11 (Часть X, шаг 5, слово автора): слова страницы прежние; теперь они опираются на порядок построения. ord_below := clos_trans ord_sub, где ord_sub a (OSucc a) и ord_sub (f n) (OLim f) — порядок построения. wf_ord_below : well_founded ord_below; structural_transfinite_ind : (forall a, (forall b, ord_below b a -> P b) -> P a) -> forall a, P a. Closed under the global context. Рекурсия — ord_rec с уравнением ord_rec_eq. Прежнее отношение ord_lt слева допускает только конечные нотации (ord_lt_left_numeral: ord_lt a b -> exists n, a = nat_to_ord n); lim_not_lt, below_epsilon_0_iff_below_omega — Closed. |
 | `structural_transfinite_ind` (137) | Theorem | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 130, 156, 174 | верно | исправлено 13.11 (Часть X, шаг 5, слово автора): было «wf_ord_lt, transfinite_ind». ord_below := clos_trans ord_sub, где ord_sub a (OSucc a) и ord_sub (f n) (OLim f) — порядок построения. wf_ord_below : well_founded ord_below; structural_transfinite_ind : (forall a, (forall b, ord_below b a -> P b) -> P a) -> forall a, P a. Closed under the global context. |
-| `structural_transfinite_ind` (137) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора). structural_transfinite_ind — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
+| `structural_transfinite_ind` (137) | Theorem | Closed under the global context | X.6 Синтез Части X что доказуемо без выбора, и карта границ, стр. 55 | верно | исправлено 13.11 (Часть X, шаг 8, слово автора). structural_transfinite_ind — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [16.12.2026, слово автора, вопрос 386.] |
 | `induction_below_epsilon_0` (155) | Theorem | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 174 | верно | induction_below_epsilon_0 : (forall a, ord_below a epsilon_0 -> (forall b, ord_below b a -> P b) -> P a) -> forall a, ord_below a epsilon_0 -> P a. Closed under the global context. |
 | `tower_induction` (166) | Theorem | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 174 | верно | исправлено 13.11 (Часть X, шаг 5, слово автора): было имя omega_tower_induction — дословно индукция по ℕ; снята из TransfiniteInduction.v по слову автора (вариант А). tower_induction : P omega -> (forall n, P (omega_tower n) -> P (omega_tower (S n))) -> forall n, P (omega_tower n). Closed under the global context. |
 | `ord_rec` (172) | Definition | Closed under the global context | X.5 Ординалы как процессы; башня сильных аксиом (ATR_0, ^1_1) и её снятие, стр. 174 | верно | упоминание имени (Definition); проверено существование |
@@ -5888,7 +5894,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/geometry/FiniteRotationSubgroups.v`
+## #2113 — `src/geometry/FiniteRotationSubgroups.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -7520,6 +7526,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
+| _файл целиком_ | файл |  | XIII.1 Простые числа в операциональной онтологии, стр. 257 | верно | упоминание файла; проверено существование |
 | `PellEveryNonSquare` | модуль |  | XX.1 Граница финитизации, стр. 248 | верно | имя модуля; файл существует |
 | `PellEveryNonSquare` | модуль |  | XX.2 Финитизация без обрезания, стр. 205, 211, 215 | верно | имя модуля; файл существует |
 | `every_floor_is_beaten` (434) | Theorem | Closed under the global context | XX.2 Финитизация без обрезания, стр. 205, 211 | верно | Формулировка сверена с файлом (PellEveryNonSquare.v:434): Theorem every_floor_is_beaten : forall Q : Z, exists p q, 0 < q /\ Q < q /\ Z.abs (q * q * D - p * p) = 1. По компилятору: замкнуто (Closed under the global context). |
@@ -7824,10 +7831,10 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | `monotone_bounded_Cauchy` (311) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 69, 210 | верно | Print Assumptions monotone_bounded_Cauchy: Classical_Prop.classic. Счётная аддитивность главы 6.1 — sigma_additive_converges (src/process/ProcessSigmaAdditive.v:98), Print Assumptions: Classical_Prop.classic. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] |
 | `monotone_bounded_Cauchy` (311) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | VI.4 Теоремы сходимости монотонная и мажорированная, стр. 69, 210 | верно | classic входит в process_mct только через monotone_bounded_Cauchy (ProcessArithmetic.v:311). |
 | `monotone_bounded_Cauchy` (311) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 96 | верно | Формулировка сверена с файлом (process/ProcessArithmetic.v:311): Lemma monotone_bounded_Cauchy : forall R ub, monotone_increasing R -> (forall n, R n <= ub) -> is_Cauchy R. По компилятору: Classical_Prop.classic. |
-| `monotone_bounded_Cauchy` (311) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 142 | верно | Формулировка сверена с файлом (process/ProcessArithmetic.v:311): Lemma monotone_bounded_Cauchy : forall R ub, monotone_increasing R -> (forall n, R n <= ub) -> is_Cauchy R. По компилятору: Classical_Prop.classic. |
+| `monotone_bounded_Cauchy` (311) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 142 | верно | Формулировка сверена с файлом (process/ProcessArithmetic.v:311): Lemma monotone_bounded_Cauchy : forall R ub, monotone_increasing R -> (forall n, R n <= ub) -> is_Cauchy R. По компилятору: Classical_Prop.classic. [16.12.2026, слово автора, вопрос 389.] |
 | `decreasing_bounded_Cauchy` (339) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | IV.2 RealProcess как тип, стр. 754 | верно | ProcessArithmetic.v:339; формулировка верна; цена та же, что у основной — Classical_Prop.classic (выводится из monotone_bounded_Cauchy для -R), глава отдельно её не называет. |
 | `decreasing_bounded_Cauchy` (339) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIV.6 Процессы как универсальные конструкции; Setoid как топос, стр. 96 | верно | Формулировка сверена с файлом (process/ProcessArithmetic.v:339): Lemma decreasing_bounded_Cauchy : forall R lb, monotone_decreasing R -> (forall n, lb <= R n) -> is_Cauchy R. По компилятору: Classical_Prop.classic. |
-| `decreasing_bounded_Cauchy` (339) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 142 | верно | Формулировка сверена с файлом (process/ProcessArithmetic.v:339): Lemma decreasing_bounded_Cauchy : forall R lb, monotone_decreasing R -> (forall n, lb <= R n) -> is_Cauchy R. По компилятору: Classical_Prop.classic. |
+| `decreasing_bounded_Cauchy` (339) | Lemma | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P | XIV.7 Синтез вся ToS как категория; мост к теории типов; карта границ, стр. 142 | верно | Формулировка сверена с файлом (process/ProcessArithmetic.v:339): Lemma decreasing_bounded_Cauchy : forall R lb, monotone_decreasing R -> (forall n, lb <= R n) -> is_Cauchy R. По компилятору: Classical_Prop.classic. [16.12.2026, слово автора, вопрос 389.] |
 
 ---
 
@@ -12033,7 +12040,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 
 ---
 
-## #— — `src/stdlib/CrystallographicOrders.v`
+## #2148 — `src/stdlib/CrystallographicOrders.v`
 
 | имя (строка файла) | вид | допущения | где в томе | вердикт | пометка |
 |---|---|---|---|---|---|
@@ -13957,7 +13964,7 @@ _Сгенерировано из `tom-links.json` скриптом `tom-links-ge
 | _файл целиком_ | файл |  | XIII.1 Простые числа в операциональной онтологии, стр. 22 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XIII.4 Функциональное уравнение, стр. 188 | верно | упоминание файла; проверено существование |
 | _файл целиком_ | файл |  | XIII.6 Явная формула фон Мангольдта, стр. 124 | верно | упоминание файла; проверено существование |
-| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 178 | верно | Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.] [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 290-а, 291-а, 293-а): по общей таблице (45 215 строк) в src/zeta 1295 объявлений, из них 1292 замкнуты (удалены лемма face1_is_strip_sigma_half и местная копия записи TComplex с tc_norm_sq в ComplexZeta.v); три утверждения ZeroStructure.v — те же, цена прежняя; доказательство zero_classification берёт свидетеля обитаемости полосы явно. Страница называет новое число.] |
+| _файл целиком_ |  |  | XIII.7 Гипотеза Римана три формы и карта границ, стр. 178 | верно | Место 7.7. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 73). По общей таблице Print Assumptions (43 975 строк) в src/zeta допущения несут только zero_dichotomy, zero_structure, zero_classification (ZeroStructure.v, classic + L4_witness); остальные 1085 объявлений слоя и все 328 объявлений src/numbertheory замкнуты. Ярус «С classic» сведён к этим трём утверждениям, прежнее его содержимое перенесено в ярус «0 аксиом» (процессный слой и модели); абзац «Замечание о точности яруса» говорит о назначении яруса по самому утверждению. [09.12.2026, приёмка второго прохода Carbon по Части XIII (слово автора «Все А - делай»: 281-а, 283-а): по общей таблице (45 218 строк) в src/zeta 1298 объявлений, из них 1295 замкнуты, три — те же; в src/numbertheory 465, все замкнуты; страница называет новые числа.] [10.12.2026, приёмка второго прохода Carbon по Части XIII, шаг 3 (слово автора «Все А - делай»: 290-а, 291-а, 293-а): по общей таблице (45 215 строк) в src/zeta 1295 объявлений, из них 1292 замкнуты (удалены лемма face1_is_strip_sigma_half и местная копия записи TComplex с tc_norm_sq в ComplexZeta.v); три утверждения ZeroStructure.v — те же, цена прежняя; доказательство zero_classification берёт свидетеля обитаемости полосы явно. Страница называет новое число.] [16.12.2026, слово автора, вопрос 387.] |
 | `zero_dichotomy` (66) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.7 Гипотеза Римана три формы и карта границ, стр. 178 | верно | Формулировка сверена с файлом (zeta/ZeroStructure.v:66): Theorem zero_dichotomy : is_closed zero_collection -> is_enumerable zero_collection \/ has_perfect_subset zero_collection. По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness. |
 | `zero_structure` (156) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.4 Функциональное уравнение, стр. 188 | верно | Место 4.4. Исправлено 05.12.2026 словами (слово автора «Все А», вопрос 75). Сноска 4 называет четвёрку по утверждениям FunctionalEquation.v — zero_quadruple (rho, conj_zero rho, reflect_zero rho, conj_zero (reflect_zero rho)), quadruple_all_nontrivial, reflect_conj_commute, strip_on_line_quadruple_collapses (все четыре замкнуты) — и говорит, что zero_structure есть дихотомия собрания процессов полосы: is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \/ has_perfect_subset (zero_collection encode); цена classic + L4_witness по компилятору. conj_zero назван по файлу ZetaZeros.v. |
 | `zero_structure` (156) | Theorem | Axioms: Classical_Prop.classic : forall P : Prop, P \/ ~ P ToS_Axioms.L4_witness : forall (A : Type) (P : A -> Prop), (exists x : A, P x) -> {x : A \| P x} | XIII.7 Гипотеза Римана три формы и карта границ, стр. 178 | верно | Формулировка сверена с файлом (zeta/ZeroStructure.v:156): Theorem zero_structure : forall (encode : CauchyComplex -> BinProcess) (encode_compat : forall z1 z2, cc_equiv z1 z2 -> bp_eq (encode z1) (encode z2)), is_closed (zero_collection encode) -> is_enumerable (zero_collection encode) \/ has_perfect_subset (zero_collection encode). По компилятору: Classical_Prop.classic и ToS_Axioms.L4_witness. |

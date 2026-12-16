@@ -487,10 +487,10 @@
    "line": 176,
    "theorem": "qhalf_pow6",
    "file": "src/algebra/NormTowerUnits.v",
-   "claim": "Это geometric-side той же $2{:}1$-особенности, с которой в физике связан спинорный знак: оборот на $2\\pi$ меняет знак кватерниона, оборот на $4\\pi$ — возвращает его.",
+   "claim": "Это геометрическая сторона той же $2{:}1$-особенности, с которой в физике связан спинорный знак: оборот на $2\\pi$ меняет знак кватерниона, оборот на $4\\pi$ — возвращает его.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Слова о физике — чтение; формализованным страница их не называет. Формальный след на свидетеле главы: три трети оборота дают q³ = −1 (qhalf_cube, geometry/QuaternionRotation.v:166), шесть — q⁶ = 1 (qhalf_pow6, algebra/NormTowerUnits.v:529). Closed under the global context."
+   "note": "Слова о физике — чтение; формализованным страница их не называет. Формальный след на свидетеле главы: три трети оборота дают q³ = −1 (qhalf_cube, geometry/QuaternionRotation.v:166), шесть — q⁶ = 1 (qhalf_pow6, algebra/NormTowerUnits.v:529). Closed under the global context. [16.12.2026, слово автора, вопрос 388.]"
   },
   {
    "line": 177,

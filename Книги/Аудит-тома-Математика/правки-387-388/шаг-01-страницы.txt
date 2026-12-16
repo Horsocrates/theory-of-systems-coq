@@ -1,0 +1,28 @@
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/01 Простые числа в операциональной онтологии.md
+@@OLD
+(16 файлов, 413 `Qed`, 0 `Admitted`, 0 аксиом — все 465 объявлений проходят `Print Assumptions` как «Closed under the global context»)
+@@NEW
+(17 файлов, 440 `Qed`, 0 `Admitted`, 0 аксиом — все 498 объявлений проходят `Print Assumptions` как «Closed under the global context»)
+@@END
+@@OLD
+`src/numbertheory/PsiExpLcm.v`, 19 `Qed`).
+@@NEW
+`src/numbertheory/PsiExpLcm.v`, 19 `Qed`) и уравнение $a^2-Db^2=1$ для всякого неквадратного $D>0$ к Главам 20.1 и 20.2 (`src/numbertheory/PellEveryNonSquare.v`, 27 `Qed`).
+@@END
+@@FILE math/Том Математика/13 Дзета-функция и теория чисел/07 Гипотеза Римана три формы и карта границ.md
+@@OLD
+(слой `src/numbertheory/`, 16 файлов, 413 `Qed`; по `Print Assumptions` все 465 объявлений без допущений)
+@@NEW
+(слой `src/numbertheory/`, 17 файлов, 440 `Qed`; по `Print Assumptions` все 498 объявлений без допущений)
+@@END
+@@OLD
+(1292 в `src/zeta/`, 465 в `src/numbertheory/`;
+@@NEW
+(1292 в `src/zeta/`, 498 в `src/numbertheory/`;
+@@END
+@@FILE math/Том Математика/12 Геометрия, многообразия, группы Ли/03 Группы вращений над Q SO(2), кватернионы, SU(2).md
+@@OLD
+Это geometric-side той же
+@@NEW
+Это геометрическая сторона той же
+@@END

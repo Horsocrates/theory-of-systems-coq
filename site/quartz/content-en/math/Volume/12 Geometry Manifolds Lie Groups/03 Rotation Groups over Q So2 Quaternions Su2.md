@@ -2,7 +2,7 @@
 title: "Chapter 3. Rotation Groups over Q: SO(2), Quaternions, SU(2)"
 lang: en
 translationOf: "math/Том Математика/12 Геометрия, многообразия, группы Ли/03 Группы вращений над Q SO(2), кватернионы, SU(2).md"
-sourceBlob: 35d38581cc44e6db33291aab5b6aaf19bab3c9d6
+sourceBlob: fa6a39cb32743d71c42322a3e87a162e8aa3dd5a
 translated: 2026-12-16
 status: draft
 ---

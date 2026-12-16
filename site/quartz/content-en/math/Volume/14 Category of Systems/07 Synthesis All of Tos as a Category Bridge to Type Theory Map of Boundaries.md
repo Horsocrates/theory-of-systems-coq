@@ -2,7 +2,7 @@
 title: "Chapter 7. Synthesis: All of ToS as a Category; the Bridge to Type Theory; the Map of Boundaries"
 lang: en
 translationOf: "math/Том Математика/14 Категория систем/07 Синтез вся ToS как категория; мост к теории типов; карта границ.md"
-sourceBlob: 13ab290e1af92729805eb1a0dbdde4ea77e8bd75
+sourceBlob: 3f88f3625c3ab482cc9e544c11aa98b8ff49ebaa
 translated: 2026-12-16
 status: draft
 ---
@@ -71,7 +71,7 @@ Let us gather the tiers and walls of the part in one place—honestly and verifi
 
 **The 0-axiom tier.** The whole layer `src/category/` (21 files, 264 `Qed`, 489 declarations): $[C,D]$ and the interchange law of compositions, natural isomorphism, equivalence of categories with transitive gluing and the equivalence of the whole above-bottom tower of levels, the uniqueness of adjoints, the general finite RAPL/LAPL, induced monads and Galois adjunctions on orders, $\SetoidCat$ with pullback squares, image factorization, the classification of regular monomorphisms and the calibration of balancedness through `SetoidUniqueChoice`, the categories of Cauchy processes with the colimit of the diagonal, the Yoneda lemma and embedding, finite (co)limits, exponentials, the predicate classifier, the E/R/R category with the symmetry group $S_3$ on a uniform-role object, the witness of the universe wall, the Yoneda embedding with levels and laws. Plus the general category theory `stdlib/*` and `ERRCategory.v`. Plus the P3 separation (`P3_strictly_stronger_than_iso`). Plus the process side—process limits and adjunctions, the process category—and the synthesis E/R/R${}\to{}$gauge. The tier is assigned by the compiler: by `Print Assumptions` every declaration of the named files is closed.
 
-**Where `classic` (L3) stands.** The law of excluded middle stands a storey lower, in two places: in two lemmas of `ProcessArithmetic.v` about monotone bounded processes (`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`) and in six declarations of `Distinction.v`. The files of the Part import these storeys, and the statements of the Part rest on the rest of their content: they all stand in the 0-axiom tier.
+**Where `classic` (L3) stands.** The law of excluded middle stands a storey lower, in two places: in two lemmas of `ProcessArithmetic.v` about monotone bounded processes (`monotone_bounded_Cauchy`, `decreasing_bounded_Cauchy`) and in five declarations of `Distinction.v`. The files of the Part import these storeys, and the statements of the Part rest on the rest of their content: they all stand in the 0-axiom tier.
 
 **Zero domain axioms.** Like the zeta branch of Part XIII (where `functional_equation_structure` has been a lemma since June 2026), **the categorical layer introduces not a single domain axiom**. Universal properties and the laws of the category are theorems, not postulates. Nor do the statements of the Part pay the logical price L3: the process and foundational files import `Classical`, while the compiler closes the statements named by the Part without it. This is a strong side of the part.
 

@@ -197,19 +197,19 @@
    "line": 55,
    "theorem": "wf_ord_below",
    "file": "src/foundation/OrdinalOrders.v",
-   "claim": "Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$** (`higman_dickson_hybrid_wqo`, `HigmanGeneralAlphabet`, 58 Qed); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, гидра Кирби–Париса и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено",
+   "claim": "Хигмана–Диксона $\\Sigma^*\\times\\mathbb{N}^d$** (`higman_dickson_hybrid_wqo`, `HigmanGeneralAlphabet`, 58 Qed); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, обрыв строго убывающих последовательностей канонических форм (ядро довода о гидре Кирби–Париса) и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «wf_ord_lt, transfinite_ind» — прежнее отношение сравнивает только конечные обозначения (шаг 5). wf_ord_below — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора): было «wf_ord_lt, transfinite_ind» — прежнее отношение сравнивает только конечные обозначения (шаг 5). wf_ord_below — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [16.12.2026, слово автора, вопрос 386.]"
   },
   {
    "line": 55,
    "theorem": "structural_transfinite_ind",
    "file": "src/foundation/OrdinalOrders.v",
-   "claim": "$\\Sigma^*\\times\\mathbb{N}^d$** (`higman_dickson_hybrid_wqo`, `HigmanGeneralAlphabet`, 58 Qed); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, гидра Кирби–Париса и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено `Print",
+   "claim": "$\\Sigma^*\\times\\mathbb{N}^d$** (`higman_dickson_hybrid_wqo`, `HigmanGeneralAlphabet`, 58 Qed); детерминированность конечных деревьев игры; ординалы — порядок построения, `wf_ord_below`, `structural_transfinite_ind`, **нормальная форма Кантора до $\\varepsilon_0$, обрыв строго убывающих последовательностей канонических форм (ядро довода о гидре Кирби–Париса) и теорема Гудстейна** (`wf_lt_cnf`, `goodstein_sequence_terminates`, сверено `Print",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора). structural_transfinite_ind — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.]"
+   "note": "исправлено 13.11 (Часть X, шаг 8, слово автора). structural_transfinite_ind — Closed under the global context. [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [04.12.2026: фраза страницы переписана правкой Carbon; цитата обновлена при сверке.] [16.12.2026, слово автора, вопрос 386.]"
   },
   {
    "line": 55,

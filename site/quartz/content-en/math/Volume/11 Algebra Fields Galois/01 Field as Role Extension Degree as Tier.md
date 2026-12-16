@@ -2,7 +2,7 @@
 title: "Chapter 1. Field as Role-Extension; Degree as Tier"
 lang: en
 translationOf: "math/Том Математика/11 Алгебра, поля, Галуа/01 Поле как роль-расширение; степень как ярус.md"
-sourceBlob: 78728eabd1094ad139744f1fc8454490be1639e9
+sourceBlob: 3809cf15d20fb072d251df5715b35aace205c910
 translated: 2026-12-16
 status: draft
 ---
@@ -112,7 +112,7 @@ Further on, Part XI unfolds this optics. Chapter 11.2: the algebraic number as a
 [^1]: A contrast with Part X, where comparing cardinalities (Schröder–Bernstein) relied on L3 plus `L4_witness`. Each of the listed files (`GaloisQ23`, `GaloisDegreeQ23`, `IndependenceQ23`, `SplittingFieldQ23`, `FiniteFieldFp`, `RationalRootTest`, `SolvableGroup`, `AlgebraicClosureProcess`) is “Closed under the global context” (0 axioms), as checked by `Print Assumptions` for each; for the broader algebraic cluster this is verified file by file. The same holds for the files added during the checking and extension of Part XI: `QuadraticExtension`, `QuadraticFieldsQ`, `FieldQ23`, `IrreducibilityQ`, `FieldCbrt2`, `QuadraticTower`, `PrimeField`, `NormTowerUnits`, `GaloisCorrespondenceQ23`, `PermutationGroups`, `QuinticUnsolvable`, `KroneckerTowerQuintic`, `RadicalTower` (`algebra/`) and `CrystallographicOrders` (`stdlib/`).
 [^2]: `GaloisQ23.v` (26 Qed, 0 axioms): `a_sig`, `a_tau`, `a_st`, and the fixed subfields. The correspondence in both directions is `galois_correspondence_Q23` (`GaloisCorrespondenceQ23.v`).
 [^3]: `SolvableGroup.v` (18 Qed, 0 axioms): `perfect_nontrivial_not_solvable`. The application to $A_5$ and $S_5$ is `quintic_group_engine` (`PermutationGroups.v`).
-[^4]: `RadicalTower.v` (0 axioms): an infinite tower of fields over $ℚ$ in which “there is no maximal rung”—a theorem about fields (`radical_tower_no_maximal_rung`). The closure of $ℚ$ itself—that the roots of every rational polynomial lie on some rung—is not formalized. The earlier `AlgebraicClosureProcess.v` (14 Qed, 0 axioms) is a scheme of the tower: `no_maximal_rung`, `germ_finitely_sited`.
+[^4]: `RadicalTower.v` (0 axioms): an infinite tower of fields over $ℚ$ in which “there is no maximal rung”—a theorem about fields (`radical_tower_no_maximal_rung`). This tower does not contain the roots of all rational polynomials (`no_greek_roots_in_radical_tower`); on the rungs of another tower, `Qbar_tower`, lie the roots of every nonconstant polynomial over $ℚ$ (`Qbar_splits_every_Q_poly`, `algebra/SturmClosureAlgebraic.v`, Chapter 11.6). The earlier `AlgebraicClosureProcess.v` (14 Qed, 0 axioms) is a scheme of the tower: `no_maximal_rung`, `germ_finitely_sited`.
 [^5]: For $ℚ[\sqrt2]$ vs $ℚ[i]$, the concrete records and closure are in `CliffordField.v`: $ℚ[\sqrt2]$ *really* contains a square root of $2$ but does *not* contain $i$ (`i_not_in_Qsqrt2`), and $ℚ[i]$ does not contain $\sqrt2$ (`no_gaussian_sqrt2`). For every $d$ that is not the square of a rational number, the rules for pairs, the norm, and the inverse are in `QuadraticFieldsQ.v`: `QD_formulas`, `QD_invertible`.
 [^6]: `GaloisQ23.v`: `Record E := mkE {c0 c1 c2 c3}` with the coordinatewise equality `Eeq` and the multiplication `Emul` implementing the rules of surds. This is the free $ℚ$-module on the basis $\{1,\sqrt2,\sqrt3,\sqrt6\}$.
 [^7]: `FieldExtension.v`: `sqrt2_poly`${}=[-2;0;1]$ (that is, $x^2-2$), and `ext_degree_sqrt2_is_2` proves that the `poly_degree` of this polynomial equals $2$. The file itself *computes* the degree without proving irreducibility.

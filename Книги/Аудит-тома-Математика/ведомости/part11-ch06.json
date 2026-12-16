@@ -219,10 +219,10 @@
    "line": 94,
    "theorem": "radical_tower_no_maximal_rung",
    "file": "src/algebra/RadicalTower.v",
-   "claim": "**бесконечная башня полей без максимальной ступени** (модель замыкания $ℚ$ как процесса) | нет |",
+   "claim": "**бесконечная башня полей без максимальной ступени** (модель замыкания $ℚ$ как процесса); **процессное алгебраическое замыкание $ℚ$** — башня `Qbar_tower`, на ступенях которой всякий непостоянный многочлен над $ℚ$ раскладывается на линейные множители (`SturmClosureAlgebraic`) | нет |",
    "page_price": "нет (0 аксиом)",
    "verdict": "ok",
-   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «замыкание ℚ как процесс» → «бесконечная башня полей без максимальной ступени (модель замыкания ℚ как процесса)». radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v).",
+   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): «замыкание ℚ как процесс» → «бесконечная башня полей без максимальной ступени (модель замыкания ℚ как процесса)». radical_tower_no_maximal_rung (RadicalTower.v:207): forall n : nat — вложение qx_of ступени n в ступень n + 1 отражает равенство (инъективно) и сохраняет сложение, умножение и единицу; forall z, ~ fld_eq (rF (rung n)) (fld_mul (rF (rung n)) z z) (rt (rung n)) — у выделенного элемента ступени n нет в ней квадратного корня; fld_eq (rF (rung (S n))) (fld_mul … (rt (rung (S n))) (rt (rung (S n)))) (qx_of (rF (rung n)) (rt (rung n))) — на ступени n + 1 корень есть; forall a, ~ fld_eq (rF (rung (S n))) (rt (rung (S n))) (qx_of (rF (rung n)) a) — и в образ ступени n он не попадает. Closed under the global context. Цена верна: Print Assumptions всех 32 объявлений RadicalTower.v — Closed under the global context (_p11step7/VerifyStep7.v). [16.12.2026, слово автора, вопрос 385.]",
    "assumptions": "Closed under the global context"
   },
   {
@@ -527,13 +527,14 @@
    "claim": "Первые три этажа башни, выписанной выше, тоже построены как поля."
   },
   {
-   "line": 95,
+   "line": 94,
    "page_price": "",
    "verdict": "ok",
-   "note": "исправлено 01.12 (Часть XI, шаг 7, слово автора) (вопрос 1 — вариант 1): строка «Труд-бэклог» дополнена. Статус «не сделано» честен. Вне формализации: само алгебраическое замыкание ℚ — что корни всякого рационального многочлена лежат на какой-то ступени (на ступенях башни rung лежат корни степени 2ⁿ из двух и их рациональные сочетания, не более); мультиквадратичная башня √2, √3, √5, … дальше третьего этажа (независимость корней из всех простых); прямой предел башни как одно поле; многочлены над полем и присоединение корня произвольного многочлена (шапка RadicalTower.v, «NOT claimed»).",
-   "theorem": null,
-   "file": null,
-   "claim": "само замыкание $ℚ$ — что корни всякого рационального многочлена лежат на какой-то ступени башни"
+   "note": "Qbar_splits_every_Q_poly, Closed under the global context; всякий многочлен над самой ступенью башни раскладывается на одной из следующих — Qbar_algebraically_closed_tower. [16.12.2026, слово автора, вопрос 385.]",
+   "theorem": "Qbar_splits_every_Q_poly",
+   "file": "src/algebra/SturmClosureAlgebraic.v",
+   "claim": "**процессное алгебраическое замыкание $ℚ$** — башня `Qbar_tower`, на ступенях которой всякий непостоянный многочлен над $ℚ$ раскладывается на линейные множители (`SturmClosureAlgebraic`)",
+   "assumptions": "Closed under the global context"
   },
   {
    "line": 177,
