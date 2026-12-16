@@ -437,6 +437,7 @@ F6		src/foundation/OpenGameStrategies.v	2		нет	18
 F6		src/foundation/QuantifierDepthLadder.v	2		нет	25
 F6		src/foundation/QuestionsAboutANumber.v	2		нет	35
 F6		src/foundation/RationalSpectrumDecidable.v	2		нет	6
+F6		src/foundation/StageProcess.v	2	да	нет	51
 F6		src/foundation/TowerOfFloors.v	2		нет	24
 F6		src/foundation/WhatDecidesAQuestion.v	2		нет	5
 F7	101	src/ToS_Axioms.v	3		нет	2

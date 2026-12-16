@@ -2201,3 +2201,4 @@ num	path
 2244	src/physics/DirectionsAtAnEigenvalue.v
 2245	src/stdlib/TwoGatesOfTheMatrix.v
 2246	src/numbertheory/PellEveryNonSquare.v
+2247	src/foundation/StageProcess.v
