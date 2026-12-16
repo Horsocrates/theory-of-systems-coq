@@ -2,8 +2,8 @@
 title: "Chapter 3. The Point as an Equivalence Class of Processes"
 lang: en
 translationOf: "math/Том Математика/04 Процессные действительные числа/03 Точка как класс эквивалентности процессов.md"
-sourceBlob: 2d476e39f394a7aa21e7b00a26c76d8fdeabdef7
-translated: 2026-10-20
+sourceBlob: 83ea930ab40805d1a75748cb3f88be66b295fb45
+translated: 2026-12-16
 status: draft
 ---
 
@@ -276,7 +276,7 @@ So one may write with full formal right: *$0.999…$
 and $1$ are different processes* (different bearers: $\texttt{nine\_raw} 0 =
 0.9 \neq 1$), *but one class, one point*. The theorem is proved at
 the level of bare processes ($\texttt{nine\_raw} \mathbin{\sim\mkern-3mu\sim}
-\texttt{const\_process}\;1$); the transfer to the packaged line `CauchySeq` is available through `nine_raw_is_Cauchy` and the bridge, but the statement itself is the equality-as-points on processes. The formalization does not *change* the meaning of the substantive analysis of § 3.7.1–3.7.4 but *turns* it into a machine-checked theorem: $0.999… = 1$ is an equality of *points* ($\mathbin{\sim\mkern-3mu\sim}$), not an identity of objects ($=$)—the processes are distinct, the point is one.
+\texttt{const\_process}\;1$); the transfer to the packaged line `CauchySeq` is carried out in the same file (`nine_process_equiv_one`, through `nine_raw_is_Cauchy` and the bridge), but the statement itself is the equality-as-points on processes. The formalization does not *change* the meaning of the substantive analysis of § 3.7.1–3.7.4 but *turns* it into a machine-checked theorem: $0.999… = 1$ is an equality of *points* ($\mathbin{\sim\mkern-3mu\sim}$), not an identity of objects ($=$)—the processes are distinct, the point is one.
 
 ## The Point Has Been Built
 
@@ -305,7 +305,7 @@ Let us gather the analysis into a table.
 | point ${}={}$ class ${}={}$ mode of identification | role (derived) | Role |
 | $P4$: a number is a process, not a point | constitution | Rule |
 | `cauchy_equiv` (refl/sym/trans) | rule of identification | Rule (concr.) |
-| compatibility (`add_compat`); the bridge of representations | agreement | Rule (concr.) |
+| compatibility (`cauchy_add_compat`); the bridge of representations | agreement | Rule (concr.) |
 | laws $L1$–$L5$ | universal layer | Rule (univ.) |
 
 *Well-formedness.* The labeling is unambiguous: processes are elements, the point-class is a role, equivalence is a rule. And here the analysis turns into a *diagnosis*: the “paradox”
@@ -328,7 +328,7 @@ If a point is a class of processes, the question of *quantity* immediately arise
 
 This is the subject of Chapter 4.4. It will prove uncountability—a process reading of Cantor’s classical theorem. And here it is important to point out in advance two points of precision that follow directly from the present chapter.
 
-The first concerns *what exactly* the next chapter will prove. Chapter 4.4 will not work with an already built quotient type of points: there is no such type in the repository, as established in § 3.4.3. The file `ProcessUncountable.v`, on which it relies, proves not a theorem about a quotient type but a statement equivalent to uncountability for the setoid approach: for every enumeration of processes there is a Cauchy process (lying, in the file’s formulation, in the interval $[0,1]$) that is *not equivalent* to any element of the enumeration. In other words, no enumeration of representatives covers all the equivalence classes—there is always a class not represented in the enumeration. This is process uncountability: the count goes by classes, and the count does not suffice for all the classes.
+The first concerns *what exactly* the next chapter will prove. Chapter 4.4 will not work with an already built quotient type of points: there is no such type in the repository, as established in § 3.4.3. The file `ProcessUncountable.v`, on which it relies, proves not a theorem about a quotient type but a statement equivalent to uncountability for the setoid approach: for every *regular* enumeration of processes of the interval $[0,1]$ there is a Cauchy process (lying in the same interval) that is *not equivalent* to any element of the enumeration. In other words, no regular enumeration of representatives covers all the equivalence classes of the interval—there is always a class not represented in the enumeration. (What “regular” means and why this condition is needed is analyzed in Chapter 4.4.) This is process uncountability: the count goes by classes, and the count does not suffice for all the classes.
 
 The second concerns the sense in which the diagonal process “differs” from the enumerated ones. It differs *by process equivalence*: it is built so as not to fall into one class with the enumerated processes—that is, not to be equivalent to them by `process_equiv`. This must be distinguished from pointwise non-coincidence. Pointwise non-coincidence is *not enough* here: two processes can differ at every finite step and still define one class (like the decimal process and one in § 3.7); and conversely, they can coincide at infinitely many steps without being equivalent. These are simply different properties. The diagonal argument of Chapter 4.4 needs precisely *non-equivalence* by `process_equiv`, not falling into a common class—and the count there will be conducted by classes, as the present chapter has prepared it.
 
@@ -336,12 +336,12 @@ The second concerns the sense in which the diagonal process “differs” from t
 
 *Second: what has been proved formally. The relation by which the class is built is `cauchy_equiv` from `CauchyReal.v` on the representatives `CauchySeq`; on the bare processes `RealProcess` it corresponds to `process_equiv` from `ProcessCore.v`—the same relation of a common limit on another representation, and the bridge between them is proved in `ProcessBridge.v`. The relation is provably reflexive, symmetric, and transitive (and registered as an `Equivalence` in `RealPointSetoid.v`). Addition, negation, and multiplication of classes are provably well defined (`cauchy_add_compat`, `cauchy_neg_compat`, `cauchy_mul_Proper`); order also descends to classes fully (`cauchy_le_compat`).*
 
-*Third: what has been built and what, deliberately, has not. The passage to classes has been carried out at the formalized setoid level (`RealPointSetoid.v`: `Equivalence` + `Proper` morphisms); a reified quotient type as a separate Rocq type is not built—by $P4$, not for lack of means (§ 3.4.3). Addition, negation, multiplication, and—fully—order have been carried down to the classes (`cauchy_le_compat`); division is partial, as befits a constructive field. The equality $0.999… = 1$ is proved by the theorem `nine_equiv_one` (`process/ProcessNinePoint.v`, without axioms): the decimal and the constant processes are different representatives of one class, and the “paradox” was an artifact of the point picture. How many such classes there are in all—countably or uncountably many—is analyzed by Chapter 4.4.*
+*Third: what has been built and what, deliberately, has not. The passage to classes has been carried out at the formalized setoid level (`RealPointSetoid.v`: `Equivalence` + `Proper` morphisms); a reified quotient type as a separate Rocq type is not built—by $P4$, not for lack of means (§ 3.4.3). Addition, negation, multiplication, and—fully—order have been carried down to the classes (`cauchy_le_compat`); division is partial, as befits a constructive field. The equality $0.999… = 1$ is proved by the theorem `nine_equiv_one` (`process/ProcessNinePoint.v`, without axioms): the decimal and the constant processes are different representatives of one class, and the “paradox” was an artifact of the point picture (on the same setoid classes `RealPoint`, without a quotient type, there have been built a metric with values in the point-classes themselves, `RealPointMetric.v`, the topology of balls, `RealPointTopology.v`, two-mode completeness, `RealPointComplete.v`, and a bridge to the continuum limit of lattice models, `foundation/ContinuumLimitIsReal.v`). How many such classes there are in all—countably or uncountably many—is analyzed by Chapter IV.4.*
 
 ---
 
 [^1]: `ProcessBridge.v` of the ToS Rocq repository (directory `src/process/`), 10 proved statements, 0 `Admitted`, 0 axioms. The header of the file: to connect `CauchySeq` and `RealProcess`, making the bridge between them explicit.
-[^2]: This partiality is formalized as an *apartness field*. Being bounded away from zero is the predicate `apart0` (a presented rational gap $q<|x|$), and the theorem `apart_has_inverse` gives: the multiplicative inverse exists *exactly* for elements apart from zero; all together, `apartness_field`. Thus the partiality of division is not a defect but a proved constructive structure. Machine-checked, 6 Qed, 0 axioms.
+[^2]: This partiality is formalized as an *apartness field*. Being bounded away from zero is the predicate `apart0` (a presented rational gap $q<|x|$), and the theorem `invertible_iff_apart` gives: the multiplicative inverse exists *exactly* for elements apart from zero (in one direction, `apart_has_inverse`; in the other, `inverse_implies_apart`); all together, `apartness_field`. Thus the partiality of division is not a defect but a proved constructive structure. Machine-checked, 8 Qed, 0 axioms.
 [^3]: The E/R/R labeling in the headers of `ProcessCore.v` and `ProcessBridge.v`; here it is unfolded on the model of Part I.
 
 ---

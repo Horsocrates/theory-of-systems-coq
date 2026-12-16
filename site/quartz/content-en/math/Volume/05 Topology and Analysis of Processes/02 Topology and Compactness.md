@@ -2,8 +2,8 @@
 title: "Chapter 2. Topology and Compactness"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/02 Топология и компактность.md"
-sourceBlob: 8d89234e3cdaebc23f93a74d2fa13760b2fb6d7a
-translated: 2026-10-20
+sourceBlob: 30b2728c69fc9c7cdb2b34664dad8686d1f38e43
+translated: 2026-12-16
 status: draft
 ---
 
@@ -19,8 +19,7 @@ Having distance, we can build *topology*—the science of closeness, neighborhoo
 
 The chapter falls into two layers, and it is more honest to state the difference between them at once, from the very beginning.
 
-The first layer is *topology* proper: open and closed sets, separation, connectedness. Over $ℚ$ this layer is built *fully and constructively*. The supporting files of the topological layer—`Topology.v`, `ProcessTopOpen.v`, `ProcessTop
-Connected.v`—use not a single axiom. Here ToS obtains topology “for free”: from the rational distance alone, without any additional assumptions.
+The first layer is *topology* proper: open and closed sets, separation, connectedness. Over $ℚ$ this layer is built *fully and constructively*. The supporting files of the topological layer—`Topology.v`, `ProcessTopOpen.v`, `ProcessTopConnected.v`—use not a single axiom. Here ToS obtains topology “for free”: from the rational distance alone, without any additional assumptions.
 
 The second layer is *compactness*: the Heine–Borel and Bolzano–Weierstrass theorems. And here the picture changes. Compactness is the place where the rational numbers *reveal their incompleteness*. Over $ℚ$ the classical Heine–Borel theorem is simply *false* (more on this in § 2.5), and the compactness theorems have either to be repaired or to be proved with the help of the *laws of logic* of ToS. Of the files of the compactness layer, `BolzanoWeierstrass.v` relies on $L3$ and, locally, on $L4$; the restored Heine–Borel theorem in `HeineBorel_ERR.v` is proved without assumptions (§ 2.5).
 
@@ -40,7 +39,7 @@ Therefore, whenever the chapter marks an appeal to $L3$ or $L4$, this is an *hon
 
 The chapter goes from the simple to the difficult. First come open and closed sets over $ℚ$ (§ 2.2) and the process view of an open set as a process of covers (§ 2.3). Then separation: the Hausdorff property of $ℚ$ (§ 2.4). Next comes the central and most demanding section: compactness and the incompleteness of $ℚ$, the Heine–Borel theorem (§ 2.5). Then total boundedness and $\varepsilon$-nets, with a computational example (§ 2.6). Then Bolzano–Weierstrass, honestly examined together with its axiomatic basis (§ 2.7). And finally connectedness, the unification of the three faces of compactness, and the summary of the chapter (§ 2.8).
 
-There are eleven supporting files—six main ones and five auxiliary process wrappers; all have been checked against the repository verbatim. The topological layer is axiom-free; the compactness layer has $L3$ and $L4$ explicitly accounted for.
+There are eleven supporting files—seven main ones and four process wrappers and summaries; to them are added the axiom file `ToS_Axioms.v` and the counterexample file `QIntervalNotCompact.v`, on which footnote 2 relies; all have been checked against the repository verbatim. The topological layer is axiom-free; the compactness layer has $L3$ and $L4$ explicitly accounted for.
 
 ## Open and Closed Sets over $ℚ$
 
@@ -74,9 +73,9 @@ Definition is_closed (S : Q -> Prop) : Prop :=
 
 And finally, we call a set *bounded* if it fits entirely into some ball around zero.
 
-### Nineteen Lemmas of Topology over Q
+### Twenty-One Lemmas of Topology over Q
 
-On these definitions we build the whole basic apparatus of point-set topology over $ℚ$—and we build it constructively, without once resorting to an axiom. The nineteen lemmas of `Topology.v` confirm every step; let us list the main ones.
+On these definitions we build the whole basic apparatus of point-set topology over $ℚ$—and we build it constructively, without once resorting to an axiom. The twenty-one lemmas of `Topology.v` confirm every step; let us list the main ones.
 
 *The ball is open.* An open ball is itself an open set: each of its interior points $y$ has a margin of free space—a ball of radius $r - |y-c|$, which by the triangle inequality does not go beyond $B(c,r)$. This is the lemma `open_ball_is_open`.
 
@@ -86,15 +85,15 @@ On these definitions we build the whole basic apparatus of point-set topology ov
 
 *Intervals.* An open interval $(a,b)$ is an open set, and a closed interval $[a,b]$ is a closed one (`interval_open`, `closed_interval_closed`). These two facts support the whole future theory of compactness: it is precisely the *closed* interval that will turn out to be compact.
 
-*Continuity.* Here we also introduce continuity—at a point (`continuous_at`) and everywhere (`continuous`)—and establish its stability: the identity and constants are continuous, the shift $x \mapsto x+c$ is continuous, and the sum, negation, and composition of continuous functions are continuous. We also prove the lemma that is key for topology, `continuous_preserves_open_preimage`: the preimage of an open set under a continuous map is open. This is the topological *definition* of continuity in an equivalent form; Chapter 5.3 will return to it in detail.
+*Continuity.* Here we also introduce continuity—at a point (`continuous_at`) and everywhere (`continuous`)—and establish its stability: the identity and constants are continuous, the shift $x \mapsto x+c$ is continuous, and the sum, negation, and composition of continuous functions are continuous. We also prove the lemma that is key for topology, `continuous_preserves_open_preimage`: the preimage of an open set under a continuous map is open. Together with the converse (`continuous_iff_open_preimage`), this is the topological *definition* of continuity in an equivalent form; Chapter 5.3 will return to it in detail.
 
 ### Topology over Q, Not over Classes
 
 One clarification, important for the whole chapter. Everything built in `Topology.v` is topology over the *rational numbers*. An open set here is a predicate `Q -> Prop`, a subset of $ℚ$; continuity is a property of functions $ℚ \to ℚ$.
 
-This is *not* topology on the quotient classes `RealPoint`, those classes of equivalent processes by which Part IV defined the point. In the supporting files of *this* chapter, topology lives at the level of $ℚ$. But the *basis* of the metric topology on classes has already been carried over, in a separate file, `RealPointTopology.v`: it defines the open ball on classes `rp_in_ball` (the center is a point, the radius is rational) and proves its *well-definedness* on classes (`rp_in_ball_well_defined`: membership in the ball does not depend on the choice of representative), as well as `rp_in_ball_centre` (the center lies in its ball). The full theory of open and closed sets on classes, however, has not yet been carried over. The chapter will consistently distinguish the rational level and the level of classes: topology over $ℚ$ is a solid constructive foundation; on classes its metric basis has been built (the ball with well-definedness), while the full topology of classes is a direction of further work.
+This is *not* topology on the quotient classes `RealPoint`, those classes of equivalent processes by which Part IV defined the point. In the supporting files of *this* chapter, topology lives at the level of $ℚ$. But the *basis* of the metric topology on classes has already been carried over, in a separate file, `RealPointTopology.v`: it defines the ball on classes `rp_in_ball`—a closed one, with the distance to the center no greater than the radius (the center is a point, the radius is rational)—and proves its *well-definedness* on classes (`rp_in_ball_well_defined`: membership in the ball does not depend on the choice of representative), as well as `rp_in_ball_centre` (the center lies in its ball). The open ball `rp_in_open_ball` is defined through a closed ball of smaller radius; it, too, is well-defined on classes and is *open*: together with each point it contains a ball of positive radius around it (`rp_open_ball_is_open`). The full theory of open and closed sets on classes, however, has not yet been carried over. The chapter will consistently distinguish the rational level and the level of classes: topology over $ℚ$ is a solid constructive foundation; on classes its metric basis has been built (the ball with well-definedness), while the full topology of classes is a direction of further work.
 
-And let us note the main thing about the topological layer: `Topology.v` has nineteen lemmas and *zero axioms*. Open sets, closed sets, continuity, intervals—ToS obtains this whole apparatus purely constructively, from the rational distance alone. Axioms will appear later, when the chapter comes to compactness.
+And let us note the main thing about the topological layer: `Topology.v` has twenty-one lemmas and *zero axioms*. Open sets, closed sets, continuity, intervals—ToS obtains this whole apparatus purely constructively, from the rational distance alone. Axioms will appear later, when the chapter comes to compactness.
 
 ### E/R/R Analysis: Topology as a System
 
@@ -106,7 +105,7 @@ The caveat about status is the same as in Chapter 5.1. Topology here lives over 
 
 *Roles—the significance of positions* (the law $L4$: every role is structurally grounded). The header names three roles: the point plays the role of a *position*, the ball that of a *neighborhood*, the set that of a *region*. These roles are not arbitrary: by $L4$, their ground lies in the rules themselves (a ball *is* a neighborhood precisely because it gives a “margin of free space” around its point; a set *is* a region because openness endows each of its points with such a margin). In the process layer (§ 2.3) the roles of *cover* and *refinement* are added to them: finite collections of balls that cover a set, and the passage to finer collections.
 
-*Elements—the bearers* (the law $L1$ and the principle $P4$). The elements are the points of $ℚ$, the subsets `Q -> Prop`, and the open balls. By $L1$ each point is identical to itself. And in the process form of an open set (§ 2.3) the bearers are *finite* rational covers: the “whole” of an open set is potential, but every snapshot of it is finite and surveyable (lemma `p4_cover_finite`)—a direct manifestation of $P4$.
+*Elements—the bearers* (the law $L1$ and the principle $P4$). The elements are the points of $ℚ$, the subsets `Q -> Prop`, and the open balls. By $L1$ each point is identical to itself. And in the process form of an open set (§ 2.3) the bearers are *finite* rational covers: the “whole” of an open set is potential, but every snapshot of it is finite and surveyable (a snapshot is a finite list and therefore covers only a bounded set: lemma `cover_frame_bounded`)—a direct manifestation of $P4$.
 
 Let us gather the analysis into a table.
 
@@ -151,7 +150,7 @@ Definition is_refining (op : OpenProcess) : Prop :=
 
 `QBallCover` is a finite list of “center, radius” pairs: a finite collection of rational balls. `OpenProcess` is a function from the level number to such a collection: at each level, its own finite cover. `is_refining` is the property of *refinement*: everything covered at level $n$ stays covered at level $n+1$. A cover with levels loses no points; it only adds them.
 
-It is essential that at each level the cover is *finite*, a list of finite length; this is established by the lemma `p4_cover_finite`. And here $P4$ is directly visible: an open set unfolds as an infinite process, but every *snapshot* of it is a finite, surveyable collection of balls. The “whole” of an open set is potential; the “snapshot” is actually finite.
+It is essential that at each level the cover is *finite*, a list of finite length: this is given by the very type of the snapshot (`p4_cover_finite` only unfolds it—the list is either empty or has a head). What finiteness gives is stated by the lemma `cover_frame_bounded`: a finite snapshot covers only a bounded set. And here $P4$ is directly visible: an open set unfolds as an infinite process, but every *snapshot* of it is a finite, surveyable collection of balls. The “whole” of an open set is potential; the “snapshot” is actually finite.
 
 ### What the Process View Gives
 
@@ -231,16 +230,16 @@ The root lies in one word: *incompleteness*. The classical proof of Heine–Bore
 
 ### The Repair: The Lebesgue Number
 
-We do not leave the broken theorem broken; we *repair* it. The counterexample pointed out what exactly breaks compactness: the radii of the cover can tend to zero at an irrational gap. Hence the repair: to add to the cover a condition that does not admit this pathology and keeps the radii from petering out. Such a condition is the *uniformity* of the cover, or, in classical terms, the existence of a *Lebesgue number*. In Rocq it is written as follows:
+We do not leave the broken theorem broken; we *repair* it. The counterexample pointed out what exactly breaks compactness: the radii of the cover can tend to zero at an irrational gap. Hence the repair: to add to the cover a condition that does not admit this pathology and keeps the radii from petering out. Such a condition is the *uniformity* of the cover; from it follows the existence of a *Lebesgue number* in the classical sense. In Rocq uniformity is written as follows:
 
 ```coq
 Definition uniform_cover (C : OpenCover) (a b delta : Q) : Prop :=
   delta > 0 /\ forall x : Q, a <= x <= b -> C x >= delta.
 ```
 
-An ordinary cover (`valid_cover`) only requires that each point have a positive radius—and this, as the counterexample showed, is not enough. `uniform_cover` requires more: there exists a *single* positive $\delta$ that bounds every radius from below. The radii cannot “peter out”: they all have a common lower bound. This is the Lebesgue number: the scale at which the cover works *uniformly* over the whole interval.
+An ordinary cover (`valid_cover`) only requires that each point have a positive radius—and this, as the counterexample showed, is not enough. `uniform_cover` requires more: there exists a *single* positive $\delta$ that bounds every radius from below. The radii cannot “peter out”: they all have a common lower bound. Such a $\delta$ serves as a Lebesgue number of the cover—the scale at which the cover works *uniformly* over the whole interval: every piece narrower than $\delta$ lies entirely in one ball (lemma `uniform_cover_has_lebesgue`).
 
-With this condition, Heine–Borel is provable again. The argument is bisection: we divide the interval in half, then each half in half again. Since all radii are at least $\delta$, the subdivision can be stopped as soon as the width of a piece becomes less than $\delta$: such a piece is entirely covered by one ball. The Archimedean property of $ℚ$ guarantees that the required fineness is reached in a finite number of steps, and the finite subcover is assembled from a finite number of balls. This derivation is formalized in `HeineBorel_ERR.v` (the bisection descent: `hb_step`, `Qpow2`, `Heine_Borel_by_depth`) and assembled into the theorem:
+With this condition, Heine–Borel is provable again. The argument is bisection: we divide the interval in half, then each half in half again. Since all radii are at least $\delta$, the subdivision can be stopped as soon as the width of a piece becomes less than $\delta$: such a piece is entirely covered by one ball. The Archimedean property of $ℚ$ guarantees that the required fineness is reached in a finite number of steps, and the finite subcover is assembled from a finite number of balls. This derivation is formalized in `HeineBorel_ERR.v` (the descent by bisection depth: `Qpow2`, `pow2_eventually_large`, `Heine_Borel_by_depth`) and assembled into the theorem:
 
 ```coq
 Theorem Heine_Borel_uniform : forall (C : OpenCover) (a b delta : Q),
@@ -249,11 +248,11 @@ Theorem Heine_Borel_uniform : forall (C : OpenCover) (a b delta : Q),
   exists centers : FiniteSubcover, covers_interval C centers a b.
 ```
 
-Given a Lebesgue number, a finite subcover *exists*. The theorem `Heine_Borel` is the same statement with the hypothesis of the existence of a Lebesgue number made explicit.
+Given a uniform cover, a finite subcover *exists*. The theorem `Heine_Borel` is the same statement with the hypothesis “there is such a $\delta$.” And the theorem `Heine_Borel_lebesgue` proves it under a Lebesgue number in the proper sense as well (`has_lebesgue_number`: the $\delta$-neighborhood of each point lies in one ball of the cover)—here the radii are allowed not to be bounded away from zero; the uniform version is its special case.
 
 ### What Is Proved and What Is Not
 
-Let us be precise about what exactly has been established. What is proved is the *uniform* version of Heine–Borel, for covers that possess a Lebesgue number. *Full* classical compactness—“every cover has a finite subcover,” without the uniformity proviso—is *not* proved, and cannot be: the counterexample contradicts it. The chapter does not pass off `Heine_Borel_uniform` as the classical theorem. This is an honest repair: the theorem is restored on the class of covers on which it holds over $ℚ$ at all.
+Let us be precise about what exactly has been established. What is proved is Heine–Borel for covers that possess a Lebesgue number (`Heine_Borel_lebesgue`), and its *uniform* version (`Heine_Borel_uniform`). *Full* classical compactness—“every cover has a finite subcover,” without the proviso about a Lebesgue number—is *not* proved, and cannot be: the counterexample contradicts it. The chapter does not pass off these theorems as the classical one. This is an honest repair: the theorem is restored on the class of covers for which it certainly holds over $ℚ$; a Lebesgue number is a sufficient condition.
 
 ### Axiom Status: What the Check Showed
 
@@ -298,9 +297,9 @@ On the same foundation we also build a *bridge to uniform continuity*, groundwor
 
 ### A Caveat on Axiom Status
 
-An honest caveat is needed here—and it also illustrates a general rule of ToS auditing. The header of the file `HeineBorelComplete.v` declares the status “0 axioms.” But this is the status of the *file according to its header*, not of every theorem in it. Among the lemmas of the file is `mono_bounded_is_cauchy`—“a monotone bounded sequence is Cauchy”—and it *uses* `classic` (through the device `NNPP`, double-negation elimination).
+An honest caveat is needed here—and it also illustrates a general rule of ToS auditing. The header of the file `HeineBorelComplete.v` notes directly: the file introduces no axioms of its own, but one of its lemmas relies on `classic`. Namely, the lemma `mono_bounded_is_cauchy`—“a monotone bounded sequence is Cauchy”—*uses* `classic` (through the device `NNPP`, double-negation elimination).
 
-There is no contradiction with the header; there is a reminder of the rule established back in Chapter 4.6: axiom status is checked for a *concrete theorem*, with the command `Print Assumptions`, not ascribed wholesale to a file. `totally_bounded_interval` and the construction of $\varepsilon$-nets are constructive. But `mono_bounded_is_cauchy` rests on $L3$—and, as agreed in § 2.1, this is an *explicit accounting of the level*: the given lemma stands on the Law of Excluded Middle of ToS, and the audit records this.
+This is a good reminder of the rule established back in Chapter IV.6: axiom status is checked for a *concrete theorem*, with the command `Print Assumptions`, not ascribed wholesale to a file. `totally_bounded_interval` and the construction of $\varepsilon$-nets are constructive (as is the finite discrete prototype of Bolzano–Weierstrass on a bounded range of natural values via $L5$-search in the file `analysis/DiscreteBolzanoWeierstrass.v`, 12 Qed, 0 axioms: `bounded_seq_const_pair`, `discrete_BW_pair`). But `mono_bounded_is_cauchy` rests on $L3$—and, as agreed in § 2.1, this is an *explicit accounting of the level*: the given lemma stands on the Law of Excluded Middle of ToS, and the audit records this.
 
 ### A Computational Example: The Grid of an Interval
 
@@ -341,17 +340,16 @@ Proof.
 Defined.
 ```
 
-To choose whether to go to the left half or to the right, one must *decide* whether the left half contains infinitely many terms. And this, in the general case, cannot be decided constructively: the check “infinitely many” does not terminate in finite time. This is where `L3_
-informative` comes in—the informative form of the Law of Excluded Middle: it *settles* that one of the two possibilities holds and makes it possible to split into cases.
+To choose whether to go to the left half or to the right, one must *decide* whether the left half contains infinitely many terms. And this, in the general case, cannot be decided constructively: the check “infinitely many” does not terminate in finite time. This is where `L3_informative` comes in—the informative form of the Law of Excluded Middle: it *settles* that one of the two possibilities holds and makes it possible to split into cases.
 The lemma `infinite_pigeonhole`—the infinite version of the pigeonhole principle, “at least one half contains infinitely many”—uses `classic` for the same reason.
 
-By the convention of § 2.1, `L3_informative` and `classic` are technical Rocq implementations of $L3$. The choice of a half rests on the Law of Excluded Middle of ToS. This is the honestly presented structure of the proof, *not* a flaw in it. The Bolzano–Weierstrass bisection is non-constructive *by its very nature*: the “inhabited” half cannot be computed; it can only be *named* by $L3$. ToS accepts $L3$ as a law of logic, and therefore in ToS the theorem is *provable*; but it is provable precisely *with support from a law of logic*, not from pure computation, and the chapter says so directly.
+By the convention of § 2.1, `classic` is the technical Rocq implementation of $L3$, while `L3_informative` is obtained from it by extracting a witness—`L4_witness`. This is where $L4$ enters: to *build* the next interval from “one of the two holds,” the choice has to be in hand, not merely known to exist. The choice of a half rests on the Law of Excluded Middle of ToS, and turning this knowledge into a step of the process rests on the Law of Sufficient Reason. This is the honestly presented structure of the proof, *not* a flaw in it. The Bolzano–Weierstrass bisection is non-constructive *by its very nature*: the “inhabited” half cannot be computed; it can only be *named* by $L3$. ToS accepts $L3$ as a law of logic, and therefore in ToS the theorem is *provable*; but it is provable precisely *with support from a law of logic*, not from pure computation, and the chapter says so directly.
 
 Let us also specify the character of this step. `bw_step` chooses a half by a *classical case analysis* on the proposition “the left half contains infinitely many terms,” via `L3_informative`. This is *not* a full-fledged algorithm for constructing a subsequence by indices, nor a choice of a minimal index. The Bolzano–Weierstrass bisection is a process of constructing nested intervals and a Cauchy cluster point; the non-constructivity is concentrated in exactly one place—in maintaining the status of the “inhabited half” through case analysis—and nowhere else.
 
 ### The Main Theorem
 
-The remaining properties of the bisection are constructive and worked out in detail: each step preserves nesting and the “inhabitedness” of the chosen half; the width after $n$ steps does not exceed $(b-a)/2^n$ and, via the Archimedean property (`bw_width_to_zero`), tends to zero; and the left and right endpoints form Cauchy processes. Putting the choice of a half together with these properties, we obtain the main theorem; in `BolzanoWeierstrass.v` it is written as follows:
+The remaining properties of the bisection are worked out in detail: each step preserves nesting and the “inhabitedness” of the chosen half; the width after $n$ steps does not exceed $(b-a)/2^n$ and, via the Archimedean property (`bw_width_to_zero`), tends to zero; and the left and right endpoints form Cauchy processes. Nesting and width do not depend on the choice of a half: for bisection with an arbitrary choice they are proved without assumptions (`gen_step_nested`, `gen_step_width`), and the step `bw_step` is its special case with the choice named by `L3_informative` (`bw_step_is_gen_step`). “Inhabitedness” is precisely the content of this choice. Putting the choice of a half together with these properties, we obtain the main theorem; in `BolzanoWeierstrass.v` it is written as follows:
 
 ```coq
 Theorem bolzano_weierstrass : forall (s : nat -> Q) (a b : Q),
@@ -363,9 +361,9 @@ Every bounded sequence in $[a,b]$ has a cluster point, and this point is present
 
 ### Bisection as a Process
 
-It remains to translate the result into the process language of ToS; this wrapper is carried by the file `ProcessBW.v`. We regard the left and right endpoints of the bisection as processes over $ℚ$ (`bw_left_process` and `bw_right_process`) and establish that they are monotone (the left ones increase, the right ones decrease), that both are Cauchy, and that they converge to one limit. The theorem `bw_is_process_construction` assembles this into a single E/R/R picture, and `bw_convergence_rate` fixes the rate, $1/2$: the interval is halved at each step.
+It remains to translate the result into the process language of ToS; this wrapper is carried by the file `ProcessBW.v`. We regard the left and right endpoints of the bisection as processes over $ℚ$ (`bw_left_process` and `bw_right_process`) and establish that they are monotone (the left ones increase, the right ones decrease), that both are Cauchy, and that they converge to one limit. The theorem `bw_is_process_construction` assembles this into a single E/R/R picture, and `bw_convergence_rate` fixes the rate, $1/2$: the interval is halved at each step (lemma `bw_rate_is_width_ratio`).
 
-The process wrapper does not change the axiomatic basis: it adds nothing and takes nothing away, carrying over into the language of processes the theorem as it is—proved, with support from $L3$ and $L4$. The header of `ProcessBW.v` records exactly this: *“classic (inherited from BolzanoWeierstrass)”*.
+The theorem itself is carried over into the language of processes by `process_BW`: there exists a Cauchy process in $[a,b]$ to each far stage of which terms of the sequence with arbitrarily large indices come arbitrarily close. And `bw_is_process_construction` names the role of each stage: in the interval between the endpoints lie terms of the sequence with arbitrarily large indices. The process wrapper does not change the axiomatic basis: it stands on the same $L3$ and $L4$. The header of `ProcessBW.v` records exactly this: *“classic (inherited from BolzanoWeierstrass)”*.
 
 Ontologically, the Bolzano–Weierstrass bisection is a pure specimen of a ToS process. The cluster point is not given in advance; it is *built*—step by step, division after division, choice of an inhabited half after choice. The result is a Cauchy process unfolding at the rate $1/2$. What classical mathematics has as a ready “limit point” is a process here; and the only place where the process rests on a law of logic rather than on computation is the honestly named choice of a half.
 
@@ -393,7 +391,9 @@ Definition PathIn (S : Q -> Prop) (gamma : Q -> Q) (a b : Q) : Prop :=
 
 And here is an essential caveat, which the chapter makes directly. The definition of `PathIn` contains *no requirement of continuity* of the map `gamma`. A standard topological path is a *continuous* map of a connected interval; it is continuity that guarantees that the image is connected. `PathIn` requires only that the parametrization hit $a$ and $b$ at the endpoints and stay inside $S$ at every rational parameter. This is *not* standard path-connectedness, and we do not pass it off as such. It is *process path-reachability*: a rational parametrization that carries one point to another without leaving the set. In Rocq this layer is gathered in `ProcessTopConnected.v`.
 
-Therefore the chapter does not call $ℚ$ “path-connected” in the topological sense: that would be false. The chapter says something more precise: $ℚ$ is *process-reachable*. What has been established is this: `linear_path` stays inside the interval and is Lipschitz in $t$, and paths can be reversed and concatenated; `interval_path_connected` gives process reachability for a closed interval; the process form `process_path` is a walker moving from $a$ to $b$ that occupies the parameter $t = n/(n+1)$ at step $n$, and `process_path_cauchy` shows that this process is Cauchy and converges to $b$. This whole layer has zero axioms.
+Therefore the chapter does not call $ℚ$ “path-connected” in the topological sense: that would be false. The chapter says something more precise: $ℚ$ is *process-reachable*. What has been established is this: `linear_path` stays inside the interval and is Lipschitz in $t$, and paths can be reversed and concatenated; `interval_path_connected` gives process reachability for a closed interval; the process form `process_path` is a walker moving from $a$ to $b$ that occupies the parameter $t = n/(n+1)$ at step $n$, `process_path_cauchy` shows that this process is Cauchy, and `process_path_converges`, that it converges to $b$. This whole layer has zero axioms.
+
+Let us name directly the price of a definition without continuity: in it *every* set is reachable (`any_set_path_connected`)—a path is entitled to jump from $a$ to $b$ at the last point of the parameter. What distinguishes sets is Lipschitz reachability: an interval is connected by a Lipschitz path (`interval_lip_path_connected`), while the two-point set $\{0,1\}$ is not (`two_points_not_lip_path_connected`). A full three-tier classification of this phenomenon is given by the module `process/ProcessTunnelingConnectedness.v` (18 Qed, 0 axioms, `three_tier_process_connectedness`): over $ℚ$ itself even the globally $4$-Lipschitz path $\gamma(t)=2t^2$ on $[0,1]$ *tunnels* through the punctured rational point $x=1$ (since $2t^2=1$ has no solution in $ℚ$), so that the punctured rational interval $([0,2]\capℚ)\setminus\{1\}$ remains globally Lipschitz path-connected (`punctured_interval_lip_connected`), whereas any interval gap of positive width $(u,v)$ blocks all Lipschitz paths (`interval_gap_blocks_lip_path`); in the passage to the Cauchy completion (`CauchySeq`), however, the irrational tunnels are sealed—every uniformly continuous path with $\gamma(0)<p_0<\gamma(1)$ crosses $p_0$ along an explicit process $t^\ast$ (`cauchy_real_puncture_seals_path`, `tunnel_path_sealed_in_cauchy_reals`).
 
 The difference between the two notions is ontologically important. Topological connectedness asks about a *completed* continuum without holes, and $ℚ$ does not form one. Process reachability asks about a *process* of passage, and $ℚ$ builds the process of linear interpolation without difficulty. What for classical topology is a shortcoming of $ℚ$ (total disconnectedness) turns out to be inessential for the process ontology of ToS: what matters is the possibility to *pass through*, not static wholeness—and a rational process path does allow one to pass from point to point. In the terms of the E/R/R analysis (§ 2.2.4), reachability is a role (Role): a process path leading from one point to another.
 
@@ -401,7 +401,7 @@ The difference between the two notions is ontologically important. Topological c
 
 Let us now bring together the different guises of compactness: in ToS there turn out to be three of them, and they are one. Under $P4$, compactness is the *simplest* case of a process: a process that *terminates*, that is completed in a finite number of steps. This simplest case has three names.
 
-*Heine–Borel*: every (uniform) cover has a finite subcover. *Noetherianity*: every bounded ascending chain stabilizes. *Termination*: the process of construction is completed in a finite number of steps. These are three formulations of one thing; in `ProcessTopCompact.v` their unity is secured by the theorem `p4_compactness_summary`, while `compact_eq_noetherian` and `compact_eq_hb` link them pairwise.
+*Heine–Borel*: every (uniform) cover has a finite subcover. *Noetherianity*: every bounded ascending chain stabilizes. *Termination*: the process of construction is completed in a finite number of steps. These three formulations the chapter reads as one thing; in `ProcessTopCompact.v` they stand side by side in the conjunction theorem `p4_compactness_summary`; `compact_eq_hb` restates Heine–Borel in terms of `interval_compact`, and `compact_eq_noetherian`, Noetherianity together with its consequence for processes.
 
 It is worth saying precisely, however, what the *status* of these summary theorems is. `p4_compactness_summary` and its relatives are *conjunctions* of what has already been proved, not new results: they gather together theorems established in `HeineBorel_ERR.v` and in the files on Noetherianity. The same applies to the file `ProcessTopUnified.v`, a summary of all the topological material: it lists five subpatterns of topology (open sets, metric, compactness, connectedness, separation) and places topology eleventh in the series of process patterns of ToS. `ProcessTopUnified.v` is an *overview* file, a summary; the chapter refers to it as a map of ground already covered, not as a source of new proofs. And, as agreed in § 2.1, the headers of `ProcessTopCompact.v` and `ProcessTopUnified.v` honestly note that `classic` is inherited from the Noetherianity layer.
 
@@ -415,7 +415,7 @@ The summary of the chapter comes as three lists, following the discipline of the
 
 - The topological layer over $ℚ$—open and closed sets, balls, intervals, continuity, the Hausdorff property, process path-reachability; constructively, without axioms (`Topology.v`, `ProcessTopOpen.v`, `ProcessTopConnected.v`).
 - The open set in process form: a process of finite rational covers by balls, with refinement across levels.
-- Heine–Borel in the uniform version (`Heine_Borel_uniform`), for covers with a Lebesgue number; proved by bisection.
+- Heine–Borel for covers with a Lebesgue number (`Heine_Borel_lebesgue`) and its uniform version (`Heine_Borel_uniform`); proved by bisection.
 - The total boundedness of every interval (`totally_bounded_interval`), constructively, through the explicit construction of $\varepsilon$-grids.
 - Bolzano–Weierstrass (`bolzano_weierstrass`) in the `CauchySeq` form: every bounded sequence has a Cauchy cluster point (rather than an explicitly constructed subsequence).
 
@@ -426,10 +426,10 @@ The summary of the chapter comes as three lists, following the discipline of the
 
 **Not built in this chapter.**
 
-- The classical Heine–Borel theorem without the uniformity proviso: over $ℚ$ it is *false*, and this is a mathematical fact, not a gap.
-- The *full* topology of open sets and compactness on the quotient classes `RealPoint` are not built as a separate structure; the material of this chapter lives at the level of $ℚ$ and of processes over $ℚ$. (The basis of the metric topology on classes—the open ball `rp_in_ball` with well-definedness—is built separately, in `RealPointTopology.v`; see § 2.2.3.)
+- The classical Heine–Borel theorem without the uniformity proviso: over $ℚ$ it is *false*, and this is a mathematical fact, not a gap: the theorem `classical_Heine_Borel_fails_over_Q`.
+- The *full* topology of open sets and compactness on the quotient classes `RealPoint` are not built as a separate structure; the material of this chapter lives at the level of $ℚ$ and of processes over $ℚ$. (The basis of the metric topology on classes—the balls `rp_in_ball` (closed) and `rp_in_open_ball` (open) with well-definedness—is built separately, in `RealPointTopology.v`; see § 2.2.3.)
 
-**Prepares next.** Uniform continuity, the Lipschitz apparatus, and $\varepsilon$-nets are groundwork for Chapter 5.3 on continuity; the compactness of an interval is the instrument on which the intermediate value and extreme value theorems will stand.
+**Prepares next.** Uniform continuity, the Lipschitz apparatus, and $\varepsilon$-nets are groundwork for Chapter 5.3 on continuity; the intermediate value and extreme value theorems will go their own way there—by bisection and a grid—because compactness over $ℚ$ cannot be relied on.
 
 ### Summary of the Chapter
 
@@ -439,12 +439,12 @@ Chapter 5.2 has taken the topology of processes from the open ball to the cluste
 
 *Second: what this rests on. The topological layer rests on pure construction. The compactness layer is not homogeneous: the restored Heine–Borel theorem is proved without assumptions, while the bisection of Bolzano–Weierstrass rests on $L3$ and additionally on $L4$. The technical Rocq axioms `classic` and `L4_witness` are implementations of the ontological laws of logic of ToS; appealing to them is an explicit accounting of the level of a proof, not a departure from rigor.*
 
-*Third: what remains open. The classical Heine–Borel theorem without the uniformity proviso is false over $ℚ$: this is a mathematical fact. On the quotient classes `RealPoint` the *basis* of the metric topology has been built—the open ball `rp_in_ball` with well-definedness (`RealPointTopology.v`, § 2.2.3); the full theory of open sets and compactness on classes, however, has not been built as a separate structure. The chapter has given the topology of processes and two compactness theorems; continuity, which will stand on this basis, is the subject of the next chapter of Part V.*
+*Third: what remains open. The classical Heine–Borel theorem without the uniformity proviso is false over $ℚ$: this is a mathematical fact. On the quotient classes `RealPoint` the *basis* of the metric topology has been built—the balls `rp_in_ball` (closed) and `rp_in_open_ball` (open) with well-definedness (`RealPointTopology.v`, § 2.2.3); the full theory of open sets and compactness on classes, however, has not been built as a separate structure. The chapter has given the topology of processes and two compactness theorems; continuity, which will stand on this basis, is the subject of the next chapter of Part V.*
 
 ---
 
 [^1]: The verbatim E/R/R labeling in the header of the file `Topology.v`; here it is unfolded following the pattern of Part I.
-[^2]: This concrete construction is now machine-checked as well—as a *standalone* 0-axiom theorem, not only as the general sense of the obstacle. For $[1,2]\capℚ$ an explicit open cover $U_k=\{x : |x^2-2| > 1/(k{+}1)\}$ is given: it covers the whole rational interval (`covers`, since $x^2\neq 2$) but has no finite subcover (`no_finite_subcover`)—at the cut $\sqrt2$ the quantity $|x^2-2|$ decreases to zero faster than any finite threshold. Together they give `Q_interval_not_compact`; the witness is provided by Pell approximations of $\sqrt2$. Machine-checked, 5 Qed, 0 axioms.
+[^2]: The non-compactness of the rational interval is now machine-checked as well—as a *standalone* 0-axiom theorem, not only as the general sense of the obstacle—in two forms. For $[1,2]\capℚ$ an explicit open cover $U_k=\{x : |x^2-2| > 1/(k{+}1)\}$ is given (openness: `U_open`): it covers the whole rational interval (`covers`, since $x^2\neq 2$) but has no finite subcover (`no_finite_subcover`)—at the cut $\sqrt2$ the quantity $|x^2-2|$ decreases to zero faster than any finite threshold. Together they give `Q_interval_not_compact`; the witness is provided by Pell approximations of $\sqrt2$. And the construction of the chapter—a radius that shrinks at the cut—is written in the definitions of the Heine–Borel theorem itself: the cover `C_gap` with radius $\min(1,|x^2-2|)/8$ has no finite subcover (`C_gap_no_finite_subcover`), and therefore the classical Heine–Borel theorem over $ℚ$ is false (`classical_Heine_Borel_fails_over_Q`). Machine-checked, 15 Qed, 0 axioms.
 
 ---
 

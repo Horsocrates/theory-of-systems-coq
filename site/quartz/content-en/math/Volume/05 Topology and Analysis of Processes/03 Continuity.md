@@ -2,8 +2,8 @@
 title: "Chapter 3. Continuity"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/03 Непрерывность.md"
-sourceBlob: dc57ab273742ed6d1cbb032333cb9c07fca54a7b
-translated: 2026-10-20
+sourceBlob: c1251d6958f6ce1ee682d415d2a52a3a788e054a
+translated: 2026-12-16
 status: draft
 ---
 
@@ -33,7 +33,7 @@ From this follows a key fact about the structure of the chapter. Both main theor
 
 As in Chapter 5.2, let us agree on words in advance; otherwise the theorems of this chapter will sound more alarming than they should.
 
-The proof of the extreme value theorem *uses the axiom* `classic`, an object from the file `ToS_Axioms.v`; the intermediate value theorem, as the `Print Assumptions` check showed, does without assumptions. But `classic` is a *technical Rocq axiom that implements an ontological law of logic* of ToS, not a foreign crutch or a concession to looseness: it is the Law of Excluded Middle, $L3$, in the form in which Rocq accepts it.
+Both great theorems of this chapter—the intermediate value theorem and the extreme value theorem—do without assumptions, as the `Print Assumptions` check showed. The axiom `classic` works in this chapter only next door—in the Bolzano–Weierstrass bisection of Chapter 5.2, with which the chapter compares its constructions. Let us agree about it as we did there: `classic` is not a foreign crutch or a concession to looseness. It is a *technical Rocq axiom that implements an ontological law of logic* of ToS: the Law of Excluded Middle, $L3$, in the form in which Rocq accepts it.
 
 The difference is one of principle. In purely constructive mathematics the appearance of `classic` would be an admission of weakness. In ToS it is not: $L3$ is a law of logic of ToS, accepted at the level of the system itself (Part I). When a proof “uses `classic`,” it does not depart from rigor: it *explicitly takes into account* that it rests on a law of logic of ToS. Therefore, whenever the chapter marks an appeal to $L3$, this is an *honest accounting of the level*, not an alarm signal. Throughout the rest of the chapter, the recurring reference “as agreed in § 3.1” points here.
 
@@ -41,7 +41,7 @@ The difference is one of principle. In purely constructive mathematics the appea
 
 The chapter goes from the notion to the theorems. First comes continuity as such: its topological face (§ 3.2) and the discussion, central for the chapter, of uniform continuity and the boundary of $ℚ$ (§ 3.3). Then the first great theorem, the intermediate value theorem, through bisection (§ 3.4) and on three levels of typing (§ 3.5). Then the second, the extreme value theorem, through grid refinement (§ 3.6), in two versions of the formalization (§ 3.7). And finally the uniform limit of continuous functions and the summary of the chapter (§ 3.8).
 
-There are nine supporting files, all checked against the repository verbatim. The topological layer of continuity and the intermediate value theorem are axiom-free; the extreme value theorem has $L3$ explicitly accounted for.
+There are nine supporting files; adjoining them are the head file `analysis/Continuity.v`, the related groundwork `ProcessContinuity.v`, and two files of strict counterexamples over $ℚ$, `CantorHeineQ.v` and `EVT_ArgmaxNotCauchy.v`. The code blocks have been checked against the repository verbatim. The topological layer of continuity, the intermediate value theorem, and the extreme value theorem are axiom-free.
 
 ## Continuity: The Topological Face
 
@@ -51,8 +51,8 @@ Let us begin with the simplest face of continuity, the pointwise one. ToS define
 
 ```coq
 Definition continuous_at (f : Q -> Q) (x : Q) : Prop :=
-  forall eps, eps > 0 -> exists delta, delta > 0 /\
-    forall y, Qabs (y - x) < delta -> Qabs (f y - f x) < eps.
+  forall eps, 0 < eps -> exists delta, 0 < delta /\
+  forall y, Qabs (y - x) < delta -> Qabs (f y - f x) < eps.
 
 Definition continuous (f : Q -> Q) : Prop :=
   forall x, continuous_at f x.
@@ -80,8 +80,7 @@ Continuity is a *stable* property: it survives the basic operations on functions
 
 *Operations preserve continuity.* The sum of two functions continuous at a point is continuous at that point (`continuous_at_sum`); the negation of a continuous function is continuous (`continuous_at_neg`); the composition of continuous functions is continuous (`continuous_at_comp`). Each of these lemmas of `Topology.v` closes the class of continuous functions under one more operation.
 
-Putting the starting bricks together with these operations, we obtain a great deal at once: by addition, negation, shift, and composition, a rich class of continuous functions is built from the identity and the constants. The full claim—that *all* polynomials are continuous—requires one more link: a lemma on the preservation of continuity under multiplication. Among the lemmas of `Topology.v` on which the chapter relies here (`continuous_at_sum`, `continuous_at_neg`, `continuous_at_comp`, and the starting `identity_
-continuous`, `constant_continuous`), there is no such link;
+Putting the starting bricks together with these operations, we obtain a great deal at once: by addition, negation, shift, and composition, a rich class of continuous functions is built from the identity and the constants. The full claim—that *all* polynomials are continuous—requires one more link: a lemma on the preservation of continuity under multiplication. Among the lemmas of `Topology.v` on which the chapter relies here (`continuous_at_sum`, `continuous_at_neg`, `continuous_at_comp`, and the starting `identity_continuous`, `constant_continuous`), there is no such link;
 closure under multiplication is a standard extension of the algebra of continuous functions, and the chapter leaves it precisely an extension, without ascribing to `Topology.v` more than is proved there. What matters is something else: the foundation, a stable class of continuous functions closed under the basic operations, has been laid, and one can rely on it.
 
 ### The Preimage of an Open Set Is Open
@@ -91,16 +90,17 @@ Continuity also has a second face, a purely topological one: without $\delta$ an
 The reasoning goes as follows. Let $f$ be continuous and $S$ an open set. Take a point $x$ whose image $f(x)$ lies in $S$. Since $S$ is open, there is a margin of free space around $f(x)$: a ball of radius $\varepsilon$ lying entirely in $S$. Since $f$ is continuous at $x$, to this $\varepsilon$ there corresponds a $\delta$: every argument closer than $\delta$ to $x$ gives a value closer than $\varepsilon$ to $f(x)$, that is, a value that still falls into $S$. Hence the whole $\delta$-ball around $x$ is carried by $f$ into $S$: the point $x$ has a margin of free space *in the preimage*. And this is exactly what it means for the preimage of $S$ to be open. Thus topological continuity is derived from $\delta$-$\varepsilon$ continuity:
 
 ```coq
-Theorem continuous_preserves_open_preimage : forall f S,
-  continuous f -> is_open S ->
+Lemma continuous_preserves_open_preimage : forall f,
+  continuous f ->
+  forall S, is_open S ->
   is_open (fun x => S (f x)).
 ```
 
-This statement is a theorem proved in `Topology.v`, confirming the derivation just carried out: the preimage of an open set under a continuous function is open. In classical topology continuity is often *defined* by it: a continuous function is one that does not break openness when preimages are taken. ToS obtains this definition as a consequence of the $\delta$-$\varepsilon$ definition rather than as a postulate, and the two faces of continuity turn out to agree.
+This statement is a theorem proved in `Topology.v`, confirming the derivation just carried out: the preimage of an open set under a continuous function is open. In classical topology continuity is often *defined* by it: a continuous function is one that does not break openness when preimages are taken. ToS obtains this definition as a consequence of the $\delta$-$\varepsilon$ definition rather than as a postulate; the same file `Topology.v` also proves the converse lemma `open_preimage_implies_continuous` (substituting the open ball $B(f(x),\varepsilon)$ returns a local $\delta$) and the two-sided equivalence `continuous_iff_open_preimage`—the two faces of continuity turn out to be equivalent.
 
 Here a direct link with Chapter 5.2 is visible as well. The open set, which there was the central notion of topology, now becomes the *touchstone* of continuity: a continuous function is exactly one that respects the topological structure built by the previous chapter.
 
-And let us note what all this stands on. The topological face of continuity—the $\delta$-$\varepsilon$ definition, the algebra of continuous functions, the derivation of the preimage theorem—has been obtained *constructively*, without appeal to the laws of logic; `Topology.v`, as noted back in § 2.2, uses not a single axiom. Axioms will be needed later, when the chapter turns to the two great theorems of analysis.
+And let us note what all this stands on. The topological face of continuity—the $\delta$-$\varepsilon$ definition, the algebra of continuous functions, the derivation of the preimage theorem—has been obtained *constructively*, without appeal to the laws of logic; `Topology.v`, as noted back in § 2.2, uses not a single axiom. The two great theorems of analysis, to which the chapter turns next, will also do without axioms.
 
 ### E/R/R Analysis: Continuity as a System
 
@@ -108,7 +108,7 @@ Continuity is a system, and the E/R/R methodology (Part I) applies to it. The an
 
 *Rules* (the law $L5$). Continuity itself is a *constitution*, in two equivalent forms: the local one ($\delta$-$\varepsilon$) and the topological one (“the preimage of an open set is open”); § 3.2.3 showed that this is one rule written twice. Adjoining it is a concrete layer: the closure of the class of continuous functions under sum, negation, shift, and composition (§ 3.2.2); all of this is constructive, without axioms. But over $ℚ$ the rules of continuity undergo a *forced strengthening*: the pointwise form is *insufficient* for the theorems of analysis, since Heine–Cantor fails over $ℚ$ (§ 3.3.2). Therefore the requirement of *uniformity* enters the rules, and the constructive bridge to it is the Lipschitz property (§ 3.3.3). This is a Rule-level consequence of the incompleteness of $ℚ$, and it explains why both great theorems carry uniform continuity in their hypotheses. Finally, each theorem has its own rule-construction: bisection (the sign at the midpoint $\to$ the choice of a half) and grid refinement.
 
-*Roles—the significance of positions* (the law $L4$). A function plays the role of a *map*, a translation of input into output; continuity endows it with one of the qualitative *positions*: *continuous at a point*, *uniformly continuous*, *Lipschitz*—modes in which the function respects closeness with different strength. In the two great theorems the role is different: the object sought, the root or the maximizer, plays the role of a *Cauchy process in $[a,b]$* converging to the sign change or to the supremum.[^2] Here too belongs the subtle role distinction of § 3.6.3: for the maximum, the role of *value* (the supremum process, Cauchy) is primary, while the role of *position* (argmax) is derivative and fragile.
+*Roles—the significance of positions* (the law $L4$). A function plays the role of a *map*, a translation of input into output; continuity endows it with one of the qualitative *positions*: *continuous at a point*, *uniformly continuous*, *Lipschitz*—modes in which the function respects closeness with different strength. In the two great theorems the role is different: the root plays the role of a *Cauchy process in $[a,b]$* converging to the sign change; for the maximum this role is carried by the process of *values* approximating the supremum, while the process of positions merely lies in $[a,b]$.[^2] Here too belongs the subtle role distinction of § 3.6.3: for the maximum, the role of *value* (the supremum process, Cauchy) is primary, while the role of *position* (argmax) is derivative and fragile.
 
 *Elements—the bearers* (the law $L1$ and the principle $P4$). The elements are the functions $ℚ \to ℚ$ themselves and the points of $ℚ$ on which they are defined. In the processes of the two theorems the bearers are finite at every step: the midpoints of nested intervals (bisection) and the grid nodes (extremum); every snapshot is surveyable, in the spirit of $P4$. A completed “root” or “point of maximum” may be irrational and does not exist as a ready element; only the finite approximations are actual.
 
@@ -120,7 +120,7 @@ Let us gather the analysis into a table.
 | map; modes: continuous / uniformly / Lipschitz | role-positions | Role |
 | continuity ($\delta$-$\varepsilon$ $\equiv$ preimage of an open set is open) | constitution | Rule (constr.) |
 | closure under sum, composition, shift | algebra | Rule (constr.) |
-| uniformity as a requirement (Heine–Cantor fails over $ℚ$) | strengthening of the rule | Rule (incompleteness, $L3$) |
+| uniformity as a requirement (Heine–Cantor fails over $ℚ$) | strengthening of the rule | Rule (incompleteness) |
 | bisection, grid refinement | constructions of the theorems | Rule |
 | laws $L1$–$L5$ | universal layer | Rule (univ.) |
 
@@ -174,8 +174,8 @@ If the bridge “continuity $\Rightarrow$ uniformity” has collapsed over $ℚ$
 A function is *Lipschitz* with constant $L$ if the distance between values does not exceed $L$ times the distance between arguments: $|f(x) - f(y)| \le L |x-y|$. Uniform continuity follows from this property by direct calculation. Indeed: let $\varepsilon$ be given; take $\delta = \varepsilon / L$ (for $L > 0$); then for every pair of arguments closer than $\delta$ we have $|f(x) - f(y)| \le L |x-y| < L \cdot \varepsilon/L = \varepsilon$. A single $\delta$, fit for the whole interval at once, is *computed* from $\varepsilon$ and $L$, not picked at random. The degenerate case $L = 0$, a constant function, is simpler still: any $\delta$ will do. This derivation is formalized in `HeineBorelComplete.v` (the chapter met this file in § 2.6) by the theorem:
 
 ```coq
-Theorem lipschitz_uniform_cont : forall f a b L,
-  Lipschitz_on f a b L ->
+Theorem lipschitz_uniform_cont : forall f a b K,
+  Lipschitz_on f a b K ->
   uniformly_continuous_on f a b.
 ```
 
@@ -275,9 +275,9 @@ The intermediate value theorem is formalized in ToS *three times*—not out of r
 
 On the first level the root was a `RealProcess`: a function $ℕ \to ℚ$, a bare sequence of rational numbers to which the Cauchy property is *attached* by a separate lemma. To raise the result to the level of *processes* in the sense of `ProcessCore`—the apparatus on which all of Part V stands—means to rewrite the theorem in its language. This is what the second level does.
 
-The main work here is to build *compatibility bridges*. The snag is technical: the Cauchy property is defined in two slightly different ways. `Archimedean_ERR`, where the bisection came from, formulates it through the condition $(m > N)$; `ProcessCore` formulates it through $(N \le m)$. The conditions are equivalent—up to a shift of $N$ by one—but formally they are different predicates, and before carrying the theorem over, one has to prove their equivalence. Having proved it, we obtain the bridges: `cauchy_compat` (the Cauchy properties coincide), `interval_compat` (the definitions of “lying in $[a,b]$” coincide), `equiv_compat` (the definitions of equivalence of processes coincide). Along these bridges the intermediate value theorem is rewritten in the types of `ProcessCore` as `process_IVT`, and `ivt_convergence_rate` fixes the rate, $1/2$. All this is the content of the file `ProcessIVT.v` (175 lines).
+The main work here is to build *compatibility bridges*. The snag is technical: the Cauchy property is defined in two slightly different ways. `Archimedean_ERR`, where the bisection came from, formulates it through the condition $(m > N)$; `ProcessCore` formulates it through $(N \le m)$. The conditions are equivalent—up to a shift of $N$ by one—but formally they are different predicates, and before carrying the theorem over, one has to prove their equivalence. Having proved it, we obtain the bridges: `cauchy_compat` (the Cauchy properties coincide), `interval_compat` (the definitions of “lying in $[a,b]$” coincide), `equiv_compat` (the definitions of equivalence of processes coincide). Along these bridges the intermediate value theorem is rewritten in the types of `ProcessCore` as `process_IVT`, and `ivt_convergence_rate` fixes the rate, $1/2$: the width of the bisection interval is halved at each step (lemma `ivt_rate_is_width_ratio`). All this is the content of the file `ProcessIVT.v` (190 lines).
 
-There are no new mathematical difficulties at this level: bisection and its convergence have already been proved, and here there is only a careful joining of the theorem to the process language of ToS. Nor does this level bring in axioms: `process_IVT`, like the theorem of `IVT_ERR`, is proved without assumptions.
+There are no new mathematical difficulties at this level: bisection and its convergence have already been proved, and here there is only a careful joining of the theorem to the process language of ToS. Nor does this level bring in axioms: `process_IVT`, like the theorem `IVT_process`, is proved without assumptions.
 
 ### The Level of the Type: The Root as a CauchySeq
 
@@ -297,7 +297,7 @@ Theorem ivt_cauchy_real :
 
 The root is `c : CauchySeq`: not “a sequence about which it has been proved that it is Cauchy,” but an object whose *type membership* already carries the proof of the Cauchy property.
 
-The lemma essential for this level is `continuous_compose_cauchy`. It asserts that if $f$ is uniformly continuous and $c$ is a Cauchy sequence in $[a,b]$, then the composition $f \circ c$ is again Cauchy. Uniform continuity *preserves* the Cauchy property. And here again one sees why precisely uniform continuity is needed, not pointwise continuity: a common $\delta$ makes it possible to infer the closeness of the terms of $f \circ c$ from the closeness of the terms of $c$ *uniformly*, without picking $\delta$ anew for each point. The main theorem `ivt_cauchy_real` and its corollary `ivt_cauchy_real_equiv` (which expresses the result through `cauchy_equiv` with the constant zero) stand on this lemma.
+The lemma essential for this level is `continuous_compose_cauchy`. It asserts that if $f$ is uniformly continuous and $c$ is a Cauchy sequence in $[a,b]$, then the composition $f \circ c$ is again Cauchy. Uniform continuity *preserves* the Cauchy property. And here again one sees why precisely uniform continuity is needed, not pointwise continuity: a common $\delta$ makes it possible to infer the closeness of the terms of $f \circ c$ from the closeness of the terms of $c$ *uniformly*, without picking $\delta$ anew for each point. On this lemma stands the corollary `ivt_cauchy_real_equiv` (which expresses the result through `cauchy_equiv` with the constant zero): the lemma turns $f \circ c$ into an object of type `CauchySeq`. The main theorem `ivt_cauchy_real` does without it—its conclusion is written directly, through $|f(c_n)| < \varepsilon$.
 
 ### What the Three Levels Are For
 
@@ -334,13 +334,13 @@ And here it is worth noting $P4$ at work. The process of searching for the maxim
 
 Now comes the crucial point of precision of the whole section. On the grid the maximum has *two* aspects, and over $ℚ$ they behave *differently*.
 
-The *value* of the maximum is `max_on_grid`, the largest of the values of $f$ over the grid nodes. The *position* of the maximum is `argmax`, the node at which this largest value is attained. As the grid is refined, both would seem bound to converge. But this is not so.
+The *value* of the maximum is `max_on_grid`, the largest of the values of $f$ over the grid nodes. The *position* of the maximum is `argmax_on_grid`, the node at which this largest value is attained. As the grid is refined, both would seem bound to converge. But this is not so.
 
 The *process of values*, `sup_process`, converges. The file proves `sup_process_is_Cauchy`: the sequence of largest values over ever denser grids is a Cauchy process.
 
 The *process of positions*, `argmax_process`, is *not bound* to converge. And `EVT_ERR.v` states this directly in a comment. Imagine a constant function: $f(x) = 1$ everywhere. Then the largest value is attained *at every* node of the grid. Without a fixed rule of choice, the “position of the maximum” is not uniquely defined here at all: under different admissible choices it can jump from node to node at each refinement. The process of values meanwhile converges impeccably: it is simply constant and equal to one.
 
-The index version (§ 3.7) introduces exactly such a rule, the $L5$ order of positions, to make the position deterministic at each step. But determinism is not enough either: even with a uniquely chosen position, the process `argmax_process` over $ℚ$ need not be Cauchy. The maximum may approach an irrational point, and then the process of rational approximations of the position does not reduce to a Cauchy process; or the position may jump from one side to the other as the grid is refined. The process of values is free of all these troubles.
+The index version (§ 3.7) introduces exactly such a rule, the $L5$ order of positions, to make the position deterministic at each step. But determinism is not enough either: even with a uniquely chosen position, the process `argmax_process` need not be Cauchy. If the function has two equally high maxima, the grids of different steps land now on one, now on the other, and the position jumps between them however many steps have passed: for a function with two equal peaks at $1/3$ and $1/2$ this has been proved (`argmax_process_need_not_be_Cauchy`, the file `EVT_ArgmaxNotCauchy.v`). The approach of the position to an irrational point would not hinder the Cauchy property: such a process is Cauchy; it merely has no rational limit, like the root in § 3.4. The process of values is free of the jumping.
 
 The conclusion that the chapter must state directly: over $ℚ$, the extreme value theorem proves the convergence of the *process of values*, not of the process of positions. By $P4$ this is the right reading of “maximum”: the process of the value of the supremum is fundamental; the position is a derivative, more fragile notion that requires additional structure (isolation of the maximum), which in general is absent. In the terms of the analysis of § 3.2.4, we have before us a splitting of the *role*: value and position are two roles of the maximum, and over $ℚ$ only the first is Cauchy-stable.
 
@@ -396,17 +396,15 @@ Imagine a *plateau*: on the grid several nodes give one and the same largest val
 
 Let us specify what “distinguished” means—and here one should be attentive when reading the code. In the accumulator `find_max_idx_acc`, nodes are compared through `Qle_bool`, and the best index is updated *on equality* of values. If the grid is enumerated from left to right, one position will be distinguished; if the list implements the reverse order or updates differently on equality, another. What matters, therefore, is the *absence of an arbitrary external choice*, not “the leftmost first” as such: the “argmax” is determined by the order $L5$, by whatever concrete order of enumerating the nodes this $L5$ priority may be implemented. It is precisely the index version that makes the choice deterministic; for full transparency one need only keep in mind which order of traversing the grid this priority embodies.
 
-The result of the section `EVT_STRONG` of the file is the theorem `EVT_strong_process`: the process of values of the supremum is Cauchy, the process of positions lies in $[a,b]$, and at each step the value of the supremum coincides with $f$ of the position. This is the same honest content as in `EVT_complete` (§ 3.6.4): convergence is proved for the process of *values*; as for the process of positions, the comment of `EVT_idx.v` directly repeats that over $ℚ$ it need not be Cauchy and its limit may turn out to be irrational.
+The result of the section `EVT_STRONG` of the file is the theorem `EVT_strong_process`: the process of values of the supremum is Cauchy, the process of positions lies in $[a,b]$, at each step the value of the supremum coincides with $f$ of the position, and every value of the function on the interval eventually does not exceed the value of the process, with any margin (`EVT_idx_majorant`). This is the same honest content as in `EVT_complete` (§ 3.6.4): convergence is proved for the process of *values*; the process of positions need not be Cauchy—with two equally high maxima it jumps between them (`argmax_process_need_not_be_Cauchy`).
 
 ### The Process Wrapper
 
-The third file, `ProcessEVT.v` (133 lines), plays the same role as `ProcessIVT.v` does for the intermediate value theorem: a thin wrapper that carries the result over into the process language of `ProcessCore`. Cauchy-compatibility bridges (`evt_cauchy_
-compat`), `sup_process_cauchy`, `process_EVT`;
-`evt_convergence_rate` fixes the rate, $1/2$.
+The third file, `ProcessEVT.v` (194 lines), plays the same role as `ProcessIVT.v` does for the intermediate value theorem: a thin wrapper that carries the result over into the process language of `ProcessCore`. It contains the Cauchy-compatibility bridges (`evt_cauchy_compat`), `sup_process_cauchy`, and `process_EVT`; the last carries the whole content of `EVT_complete`: the process of values is Cauchy, the process of the points of the interval at which these values are attained, and the majorizing property. The rate is named by the theorem `evt_lipschitz_rate`: for a function with Lipschitz constant $K$, the value on the $n$-th grid lies within $K(b-a)/(n+1)$ of any value of the function on the interval. The grid has no constant ratio between stages—each stage adds one cell; $1/2$ appears only when the number of cells is doubled (`evt_step_halves_on_doubling`).
 
 Here one caveat about consistency matters. `ProcessEVT.v` wraps precisely the layer of `EVT_ERR.v`: it imports the *historical* argmax version, not the new index version `EVT_idx.v`. Therefore `ProcessEVT.v` should be read as a process adaptation of the historical formulation of the extreme value theorem. And for the question of the attainment of the maximum on the grid and for resolving the difficulty of “`Qeq` versus Leibniz equality,” the main file remains `EVT_idx.v`.
 
-And the last point of precision for the section, as agreed in § 3.1. The file `EVT_idx.v` has a peculiarity with respect to axioms: it *imports* `ToS_Axioms` and at the same time *declares* `Axiom classic` *once more* locally, inside the file itself. In substance this is the same $L3$, the Law of Excluded Middle: *by design* both instances of `classic` are one and the same technical Rocq implementation of a law of logic of ToS. But *technically* the file declares $L3$ as a *separate local axiom*, and when reading `Print Assumptions` this dependence should be counted precisely as a local declaration, not automatically as the same object from `ToS_Axioms.v`. The chapter notes this as a peculiarity of the file; it does not affect the status of the proof, since, as agreed in § 3.1, the appeal to $L3$ is an explicit accounting of the level.
+And the last point of precision for the section, as agreed in § 3.1. Formerly the extreme value theorem stood on $L3$: the file `EVT_idx.v` declared `Axiom classic` locally, and through it the grid cell containing a given point was sought. This search is computable—there are finitely many cells, and the comparison of rational numbers is decidable—and now the lemma `x_between_grid_points` is proved by running through the cells, and the local declaration of the axiom has been removed from the file. `Print Assumptions` for `EVT_strong_process` and for `EVT_complete` answers: “Closed under the global context.”
 
 ## The Uniform Limit, Connections, and the Summary of the Chapter
 
@@ -437,11 +435,9 @@ Theorem uniform_limit_continuous_on :
 
 *The uniform limit of continuous functions is continuous.* If all $f_n$ are continuous on $[a,b]$ and converge to $f$ uniformly, then $f$ is continuous as well. The proof is the classical “$\varepsilon/3$” trick: the distance $|f(x+h) - f(x)|$ is split into three parts—from $f$ to a nearby $f_n$, from $f_n(x+h)$ to $f_n(x)$ by the continuity of $f_n$, and back from $f_n$ to $f$—and each part is made less than $\varepsilon/3$. This is a full-fledged substantive theorem about continuity, and it completes the conceptual line of the chapter: continuity is not only defined and furnished with two great theorems but is also stable under uniform passage to the limit.
 
-One honest caveat about boundaries. The file `UniformConvergence.v` is broader than this one theorem: it also contains the interchange of limit and integral, the interchange with the derivative, and Dini’s theorem. But these topics rest on integration and differentiation, an apparatus that Part V builds *later*. Chapter 5.3 takes from `UniformConvergence.v` only what pertains to continuity proper: the definition `continuous_on` and the theorem on the uniform limit. The interchange of the limit with the integral and the derivative is material for one of the following chapters of Part V.
+One honest caveat about boundaries. The file `UniformConvergence.v` is broader than this one theorem: it contains the interchange of limit and integral (for Riemann sums), estimates of increments under uniform convergence, and a grid lemma on the finite number of nodes. But these topics rest on integration and differentiation, an apparatus that Part V builds *later*. Chapter 5.3 takes from `UniformConvergence.v` only what pertains to continuity proper: the definition `continuous_on` and the theorem on the uniform limit. The interchange of the limit with the integral is material for one of the following chapters of Part V.
 
-And, as agreed in § 3.1, a word about axiom status. The header of the file `UniformConvergence.v` declares that the file *as a whole* imports the classical layer: `classic` comes into it through adjacent results on monotone convergence and differentiation. The proof of `uniform_limit_continuous_on` itself has the standard $\varepsilon/3$ form. However, without a separate `Print Assumptions` check of precisely this theorem, the chapter does not assert its axiomatic purity, by the audit rule established back in Chapter 4.6: axiom status is established by the `Print
-Assumptions` of a *concrete* theorem, not ascribed to it from the file header.
-Therefore the chapter uses `uniform_limit_continuous_on` as a working result on uniform limits and leaves the judgment about its axiomatic purity to that check.
+And, as agreed in § 3.1, a word about axiom status. The proof of `uniform_limit_continuous_on` itself has the standard $\varepsilon/3$ form, and the `Print Assumptions` check answers: “Closed under the global context”—the theorem on the uniform limit is proved without assumptions, like the other statements of the file. This is an example of the rule established back in Chapter 4.6: axiom status is established by the `Print Assumptions` of a *concrete* theorem, not by the files it draws on—`UniformConvergence.v` draws on results on monotone convergence that stand on `classic`, but this theorem does not need them.
 
 ### An Adjacent Stub: Maps of Processes
 
@@ -453,7 +449,7 @@ The summary of the chapter comes as three lists, following the discipline of the
 
 **Built and checked.**
 
-- The topological face of continuity over $ℚ$—the $\delta$-$\varepsilon$ definition (`continuous_at`, `continuous`, `continuous_on`), the algebra of continuous functions, the preimage of an open set is open; constructively, without axioms (`Topology.v`).
+- The topological face of continuity over $ℚ$—the $\delta$-$\varepsilon$ definition (`continuous_at`, `continuous` in `Topology.v`; `continuous_on` in `UniformConvergence.v`), the algebra of continuous functions, the preimage of an open set is open; constructively, without axioms.
 - Uniform continuity and the constructive bridge to it: `lipschitz_uniform_cont` (the Lipschitz property implies uniform continuity), with the algebra of uniformly continuous functions.
 - The intermediate value theorem on three levels: the $\varepsilon$-version (`IVT_process`), the process wrapper (`process_IVT`), the type upgrade to `CauchySeq` (`ivt_cauchy_real`); the root is a bisection Cauchy process.
 - The extreme value theorem in two versions: the historical argmax version `EVT_complete` is kept but marked as deprecated; the current recommended index-based version is `EVT_strong_process`. In both, the process of values of the supremum is Cauchy.
@@ -462,17 +458,16 @@ The summary of the chapter comes as three lists, following the discipline of the
 **What this rests on.**
 
 - The topological face of continuity, on pure construction, without axioms (`Topology.v`).
-- The intermediate value theorem is proved without assumptions (`IVT_process`, `process_IVT`, `ivt_cauchy_real`); the extreme value theorem, on $L3$: `classic` comes into `EVT_ERR` and `EVT_idx` directly. This is an explicit accounting of the level, not a flaw: `classic` is the technical Rocq implementation of the Law of Excluded Middle of ToS.
+- The intermediate value theorem and the extreme value theorem are proved without assumptions (`IVT_process`, `process_IVT`, `ivt_cauchy_real`; `EVT_strong_process`, `EVT_complete`): both the choice of a half in the bisection and the search for a grid cell are computable.
 
 **Not built in this chapter.**
 
 - The Heine–Cantor theorem over $ℚ$: pointwise continuity on a closed interval *does not imply* uniform continuity; this is a mathematical fact, not a gap, and the reason is the incompleteness of $ℚ$.
-- Convergence of the process of *positions* of the maximum: over $ℚ$, `argmax_process` need not be Cauchy; only the convergence of the process of *values* is proved.
+- Convergence of the process of *positions* of the maximum: over $ℚ$, `argmax_process` need not be Cauchy (the counterexample: `argmax_process_need_not_be_Cauchy`); only the convergence of the process of *values* is proved.
 - Migration of the theorems onto the hub file: the canonical hub file of the theory of continuity has been built (`analysis/Continuity.v`: the canon `continuous_on`, `uniformly_continuous_on`, `Lipschitz_on` and the Lipschitz bridge), but the existing theorems (IVT, EVT, HeineBorelComplete) have not yet been moved onto it; each carries its own local definition.
 - Continuity of functions on the quotient classes `RealPoint`: the material of the chapter lives at the level of functions $ℚ \to ℚ$.
 
-**Prepares next.** Uniform continuity and the Lipschitz property are the working apparatus for the next chapter of Part V, on the derivative; the intermediate value and extreme value theorems are instruments on which the differential calculus will rely; the interchange of the uniform limit with the integral and the derivative (the rest of `Uniform
-Convergence.v`) is material for one of the following chapters.
+**Prepares next.** Uniform continuity and the Lipschitz property are the working apparatus for the next chapter of Part V, on the derivative; the intermediate value and extreme value theorems are instruments on which the differential calculus will rely; the interchange of the uniform limit with the integral (the rest of `UniformConvergence.v`) is material for one of the following chapters.
 
 ### Summary of the Chapter
 
@@ -480,7 +475,7 @@ Chapter 5.3 has taken continuity from the $\delta$-$\varepsilon$ definition to t
 
 *The summary of the chapter comes in three parts. First: what is built. The topological face of continuity over $ℚ$—the definition, the algebra of continuous functions, the preimage theorem—is built constructively, without axioms, within the file `Topology.v`. Uniform continuity is furnished with a constructive bridge—the Lipschitz property implies uniform continuity—in place of the Heine–Cantor theorem, which is unprovable over $ℚ$. The intermediate value theorem is proved on three levels of typing, the extreme value theorem in two versions; the uniform limit of continuous functions is continuous.*
 
-*Second: what this rests on. The topological face of continuity rests on pure construction. The intermediate value theorem is proved without assumptions; the extreme value theorem rests on $L3$, the Law of Excluded Middle of ToS. The technical Rocq axiom `classic` is an implementation of $L3$; appealing to it is an explicit accounting of the level of a proof, not a departure from rigor.*
+*Second: what this rests on. The topological face of continuity rests on pure construction. The intermediate value theorem and the extreme value theorem are without assumptions: the choice of a half and the search for a grid cell are computable.*
 
 *Third: what remains open. The Heine–Cantor theorem is false over $ℚ$: this is a mathematical fact. The process of positions of the maximum over $ℚ$ need not be Cauchy; only the convergence of the process of values is proved. The canonical hub file of the theory of continuity has been built (`analysis/Continuity.v`), but the migration of the existing theorems (IVT, EVT) onto it has been postponed for now. The chapter has given continuity and its two theorems; the derivative, which will stand on this basis, is the subject of the next chapter of Part V.*
 
@@ -488,7 +483,7 @@ Chapter 5.3 has taken continuity from the $\delta$-$\varepsilon$ definition to t
 
 [^1]: The E/R/R labeling in the header of the file `Topology.v`; here it is unfolded following the pattern of Part I.
 [^2]: This role labeling comes from the headers of `ProcessIVT.v` and `ProcessEVT.v`.
-[^3]: This example is now formally verified as well. For $f(x)=1/(x^2-2)$ on $[1,2]\capℚ$ both sides of the boundary are machine-established: pointwise continuity at every point of the interval (`cantor_heine_continuous`) and the *absence* of uniform continuity (`cantor_heine_not_uniform`); together they mean that the Heine–Cantor theorem is false over $ℚ$ (`cantor_heine_fails_Q`). The points approaching $\sqrt2$ are the rational approximations given by the Pell recurrence $x_k=p_k/q_k$ with the *exact* error $|x_k^2-2|=1/q_k^2$, at which $|f(x_k)|=q_k^2\to\infty$. Machine-checked, 11 Qed, 0 axioms.
+[^3]: This example is now formally verified as well, in the file `CantorHeineQ.v`. For $f(x)=1/(x^2-2)$ on $[1,2]\capℚ$ both sides of the boundary are machine-established: pointwise continuity at every point of the interval (`cantor_heine_continuous`) and the *absence* of uniform continuity (`cantor_heine_not_uniform`); together they mean that the Heine–Cantor theorem is false over $ℚ$ (`cantor_heine_fails_Q`). The points approaching $\sqrt2$ are the rational approximations given by the Pell recurrence $x_k=p_k/q_k$ with the *exact* error $|x_k^2-2|=1/q_k^2$, at which $|f(x_k)|=q_k^2\to\infty$. Machine-checked, 11 Qed, 0 axioms.
 
 ---
 

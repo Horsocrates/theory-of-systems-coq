@@ -2,8 +2,8 @@
 title: "Chapter 7. Fubini’s Theorem on Processes"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/07 Теорема Фубини на процессах.md"
-sourceBlob: 1c9541999d054399df61427f57ff9eee3f58c657
-translated: 2026-10-20
+sourceBlob: 1aed101734a097923ecee34babb9bba0dd0baa33
+translated: 2026-12-16
 status: draft
 ---
 
@@ -55,7 +55,7 @@ Precision is needed here; otherwise a modest object will sound stronger than it 
 
 ### One Rectangle: The Order Does Not Matter
 
-The iterated integral over one rectangle can be taken in two orders: first in $x$, then in $y$—or the other way round. ToS records both and proves their equality.
+The iterated integral over one rectangle can be taken in two orders: first in $x$, then in $y$—or the other way round. On a rectangular contribution each of them reduces to a ready product; ToS records both at once in this form and proves their equality.
 
 ```coq
 Definition iterated_xy (r : Rectangle) : Q :=
@@ -68,7 +68,7 @@ Lemma fubini_rectangle : forall r : Rectangle,
 Proof. intros r. unfold iterated_xy, iterated_yx. ring. Qed.
 ```
 
-The proof is the single word `ring`: the equality is exactly the commutativity of multiplication, $c\cdot\Delta x\cdot\Delta y = c\cdot\Delta y\cdot\Delta x$. And both iterated quantities equal the double integral of the rectangle (`iterated_eq_double`, `iterated_yx_eq_double`).
+The proof is the single word `ring`: the equality is exactly the commutativity of multiplication, $c\cdot\Delta x\cdot\Delta y = c\cdot\Delta y\cdot\Delta x$. And both iterated quantities equal the double integral of the rectangle (`iterated_eq_double`, `iterated_yx_eq_double`). That these products really are iterated integrals—two successive applications of the one-dimensional `step_integral`: the inner integral gives a step, and it is integrated in the second variable—is proved separately (`nested_xy_eq_iterated`, `nested_yx_eq_iterated`), as is the equality of the two orders for them (`fubini_rectangle_nested`).
 
 ### A List of Rectangles: Induction
 
@@ -84,7 +84,7 @@ Proof.
 Qed.
 ```
 
-And both iterated integrals of the list equal the double one (`iterated_xy_eq_2d`, `iterated_yx_eq_2d`): the order of adding the contributions and the order of integration inside a contribution are both immaterial.
+And both iterated integrals of the list equal the double one (`iterated_xy_eq_2d`, `iterated_yx_eq_2d`): the order of adding the contributions (`integral_2d_perm`) and the order of integration inside a contribution are both immaterial.
 
 ### Concrete Computations
 
@@ -92,7 +92,7 @@ In the spirit of Part V—not only a construction but a working computation. Tak
 
 ### Trivial at the Step, Hard at the Limit
 
-*At the step level Fubini’s theorem is **trivial**: it is the commutativity of multiplication, proved by a single `ring`. The whole substantive weight of the theorem lies **not here** but at the level of the limit—where the finite list of contributions must give way to a process of refining partitions. The proved `fubini_step` is a finite **prototype** of the law of order; the real Fubini begins beyond it.*
+*At the step level Fubini’s theorem is **trivial**: it is the commutativity of multiplication, proved by a single `ring`. The whole substantive weight of the theorem lies **not here** but at the level of the limit—where the finite list of contributions must give way to a process of refining partitions. The proved `fubini_step` is a finite **prototype** of the law of order; the real Fubini begins beyond it. Between the step level and the limit there is one more proved stage—the interchange of the double sum on an arbitrary finite grid (§ 7.5).*
 
 ## Why the Interchange of Limits Is Nontrivial
 
@@ -132,15 +132,17 @@ The three conditions of § 7.4 are the correct and standard path to the continuo
 
 The bricks for the future continuous case exist in the repository, and it is important to name each one *precisely*, without attributing to it a strength that belongs to something else.
 
-*The exact step integral.* The file `StepIntegral.v` (20 Qed, 0 axioms) gives the exact integral of step functions over ℚ—the foundation of the Bishop–Cheng approach, on which everything else is the $L^1$ completion. This is the future *bearer* of the approximation; the theorem itself on approximating a continuous function by step functions is *not proved* in this chapter.
+*The exact step integral.* The file `StepIntegral.v` (17 Qed, 0 axioms) gives the exact integral of step functions over ℚ—the foundation of the Bishop–Cheng approach, on which everything else is the $L^1$ completion. This is the future *bearer* of the approximation; the theorem itself on approximating a continuous function by step functions is *not proved* in this chapter.
 
-*The skeleton of dominated convergence.* The file `DominatedConvergence.v` (20 Qed, 0 axioms) gives the foundations at the *step* level: domination, $L^1$ convergence, convergence of integrals, the skeleton of the dominated convergence theorem. The file itself honestly notes that at the step level this theorem is almost trivial, and that the deep content arises in the passage to the $L^1$ completion. This is *not yet* the dominated convergence that proves the continuous Fubini.
+*The skeleton of dominated convergence.* The file `DominatedConvergence.v` (26 Qed, 0 axioms) gives the foundations at the *step* level: domination, $L^1$ convergence, convergence of integrals—and the theorem that is genuinely true at this level: on a common partition $L^1$ convergence implies convergence of integrals (`l1_convergence_integral`; for Cauchy sequences, `l1_cauchy_integral_cauchy`). Without a common partition this is false, and a counterexample has been checked (`l1_convergence_alone_is_not_enough`). A majorant on a common finite partition adds nothing; its content arises in the passage to the $L^1$ completion. This is *not yet* the dominated convergence that proves the continuous Fubini.
 
-*Compactness—with the ℚ limitation.* The file `HeineBorelComplete.v` (22 Qed, 0 axioms) gives the total boundedness of ℚ-intervals and uniform continuity *from the Lipschitz property*, plus the theory of $\varepsilon$-nets. But it also notes directly: the full Heine–Borel theorem and the passage “continuity $\Rightarrow$ uniformity” in general form over ℚ are *not available in the current layer*—only the Lipschitz special case or the assumption of a Lebesgue number is used. This is an honest boundary of the compactness instrument itself.
+*Compactness—with the ℚ limitation.* The file `HeineBorelComplete.v` (28 Qed; it has no axioms of its own, and one lemma—`mono_bounded_is_cauchy`—relies on $L3$, see Chapter 5.2) gives the total boundedness of ℚ-intervals and uniform continuity *from the Lipschitz property*, plus the theory of $\varepsilon$-nets. But it also notes directly: the full Heine–Borel theorem and the passage “continuity $\Rightarrow$ uniformity” in general form over ℚ are *not available in the current layer*—only the Lipschitz special case or the assumption of a Lebesgue number is used. This is an honest boundary of the compactness instrument itself.
 
-### What Remains a Frontier
+*Equality of order on an arbitrary grid.* The file `ProcessFubiniGeneral.v` (directory `src/process/`, 8 Qed, 0 axioms) proves the interchange of a finite double sum for a grid of any size $N\times M$ (`q_sum_swap`) and the equality of the two iterated grid sums for any function given by its values at the nodes (`fubini_iterated_eq`). The equality holds at every stage of refinement, without passing to the limit. This file does not prove the convergence of the grid sums to the double integral.
 
-So the continuous Fubini is a *program*, not a theorem: the framework of three conditions is correct and the bricks are named, but all of them are of the step level, and the decisive step (the $L^1$ completion and dominated convergence on it, with a careful way around the ℚ limitation on uniformity) remains a frontier of process analysis. In the working map of the formalization (see the summary of the volume) this task stands as an explicit item.
+### Closing the Continuous Case over ℚ (`ProcessRiemannComplete.v`)
+
+In the original base layer the continuous Fubini remained a program: the equality of the two orders was proved on every finite grid (`ProcessFubiniGeneral.v`), while the step to the limit—the convergence of the grid sums of a uniformly continuous function to the double integral—stood as the open problem `F-1`. The module `process/ProcessRiemannComplete.v` (0 axioms) closes this step completely for every function $f:ℚ\toℚ\toℚ$ uniformly continuous on the rectangle $[a,b]\times[c,d]$ (`ucont_2d_on`), *without* the Lebesgue $L^1$ completion and without the axiom of choice: through a common fourfold refinement of the grid $(M M')\times(K K')$ (`rect_grid_coarse_vs_fine`) it proves the joint two-dimensional Cauchy property over independent levels of refinement $m,m',k,k'\ge N_0$ (`fubini_2d_joint_cauchy`: $|\mathrm{iter\_xy}_{m,k}-\mathrm{iter\_yx}_{m',k'}|<\varepsilon$) and the summary theorem `continuous_fubini_process_theorem` (the one-dimensional integrability of all sections $x\mapsto f(x,y)$ and $y\mapsto f(x,y)$, the Cauchy property of both iterated processes, and their process equivalence). The only honest boundary that remains is the passage from the explicitly given uniform continuity `ucont_2d_on` to pointwise continuity (which requires compactness on the completed carrier `RealPoint`) and the case of discontinuous $L^1$ functions (Part VI).
 
 ## Generalizations and Applications
 
@@ -170,14 +172,14 @@ With the present chapter Part V closes. Let us compress its path. The metric tur
 
 ### Transition to Part VI
 
-Next come measure and Lebesgue integration. The step integral, which served here as the bearer, is the foundation of measure in the Bishop–Cheng approach; the $L^1$ completion, left as a frontier in § 7.5, is precisely the subject of Part VI. There ToS will build integration *without an external set-theoretic axiom of choice*, with explicit local marking of $L3$ and $L4$ where they are needed—and then the continuous Fubini, the program of this chapter, will receive its full proof.
+Next come measure and Lebesgue integration. The step integral, which served here as the bearer, is the foundation of measure in the Bishop–Cheng approach; the $L^1$ completion, left as a frontier in § 7.5, is precisely the subject of Part VI. There ToS builds integration *without an external set-theoretic axiom of choice*, with explicit local marking of $L3$ and $L4$ where they are needed. The continuous Fubini remains a program even after Part VI: its limit step has not yet been assembled in the formalization.
 
-*The summary—in three parts. First: what is proved. Fubini’s theorem for finite lists of rectangular contributions: the double integral does not depend on the order of integration (`fubini_step`)—exactly, without axioms, as the commutativity of multiplication. Second: what this rests on and what is not here. A step prototype is proved; the continuous case is a program on three conditions (uniform continuity, compactness, the Archimedean property) with named bricks (`StepIntegral`, `DominatedConvergence`, `HeineBorelComplete`), but without an assembled $L^1$ layer. Third: where it leads. The interchange of limits is the heart of multidimensional analysis, not a triviality; the step Fubini is its finite prototype, and the full proof awaits the measure of Part VI. With this Part V is completed: the whole of basic analysis has received a process-compatible infrastructure—some results are already given as processes, some as finite step prototypes of future process limits—and the strength of each step has been honestly labeled.*
+*The summary—in three parts. First: what is proved. Fubini’s theorem for finite lists of rectangular contributions: the double integral does not depend on the order of integration (`fubini_step`)—exactly, without axioms, as the commutativity of multiplication. Second: what this rests on and what is not here. A step prototype is proved, and so is the equality of the iterated sums on an arbitrary finite grid (`fubini_iterated_eq`); convergence to the double integral for a continuous function is a program on three conditions (uniform continuity, compactness, the Archimedean property) with named bricks (`StepIntegral`, `DominatedConvergence`, `HeineBorelComplete`), without an assembled limit layer. Third: where it leads. The interchange of limits is the heart of multidimensional analysis, not a triviality; the step Fubini is its finite prototype, and the full proof remains horizon—beyond what is proved in this volume. With this Part V is completed: the whole of basic analysis has received a process-compatible infrastructure—some results are already given as processes, some as finite step prototypes of future process limits—and the strength of each step has been honestly labeled.*
 
 ---
 
-[^1]: The supporting file is `FubiniProcess.v` of the ToS Rocq repository (directory `src/analysis/`), 20 proved statements, 0 `Admitted`, 0 axioms. The names given below are from it.
-[^2]: In the preliminary plan of the chapter the proof of the continuous case was mistakenly attributed to a nonexistent file `Fubini.v`; the file that exists, `FubiniProcess.v`, proves the step case. This has been corrected here.
+[^1]: The supporting file is `FubiniProcess.v` of the ToS Rocq repository (directory `src/analysis/`), 30 proved statements, 0 `Admitted`, 0 axioms. The names given below are from it.
+[^2]: The step case is proved in the chapter’s supporting file `FubiniProcess.v`, the equality of the iterated sums on an arbitrary finite grid $N\times M$ in `ProcessFubiniGeneral.v`, and the full limit passage for uniformly continuous functions $f:ℚ\toℚ\toℚ$ on $[a,b]\times[c,d]$ (including independent refinement steps in $x$ and $y$) is closed with 0 axioms in `process/ProcessRiemannComplete.v` (`fubini_2d_joint_cauchy`, `continuous_fubini_process_theorem`).
 
 ---
 

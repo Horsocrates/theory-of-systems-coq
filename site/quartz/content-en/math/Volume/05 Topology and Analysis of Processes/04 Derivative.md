@@ -2,8 +2,8 @@
 title: "Chapter 4. The Derivative"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/04 Производная.md"
-sourceBlob: 68ede80da095c62ffdf6f57dd5cc2c9fd4ae34f3
-translated: 2026-10-20
+sourceBlob: 52bb54f8f1dec48807fca927e4048fbb3115347c
+translated: 2026-12-16
 status: draft
 ---
 
@@ -56,7 +56,7 @@ Let us read it carefully. $L\cdot h$ is the linear approximation of the incremen
 Let us note the level of the type precisely (the Part V safeguard). Here $f :
 ℚ\toℚ$ is a function taking a rational number to a rational one. It is *not* a process and *not* a function on the quotient classes `RealPoint`; the chapter works with rational-valued functions of a rational argument, and this honest limitation is named at once.
 
-One more detail calls for a word. The step $h$ is taken to be *nonzero*: the condition is written as $0<|h|<\delta$. The main reason is substantive: the derivative checks the behavior of the function under small *nonzero* shifts, that is, in a *punctured* neighborhood of the point $x$. A zero step is uninformative: for $h=0$ the estimate turns into $0<0$ on the left and is trivially true; it carries no local content. In the code the nonzeroness of $h$ additionally helps to get around technical subtleties of the rational representation and of the relation `Qeq`—but this is a secondary motive, not the main one. The same device was applied to `continuous_at` in § 5.3; it is a deliberate detail, not an oversight.
+One more detail calls for a word. The step $h$ is taken to be *nonzero*: the condition is written as $0<|h|<\delta$. The main reason is substantive: the derivative checks the behavior of the function under small *nonzero* shifts, that is, in a *punctured* neighborhood of the point $x$. A zero step is uninformative: for $h=0$ the estimate turns into $0<0$ on the left and is trivially true; it carries no local content. In the code the nonzeroness of $h$ additionally helps to get around technical subtleties of the rational representation and of the relation `Qeq`—but this is a secondary motive, not the main one. The same device is applied to the local definition of `continuous_at` in `Differentiation.v` (§ 4.3.1); it is a deliberate detail, not an oversight.
 
 ### The Derivative-Process: `deriv_process` and the Bridge
 
@@ -97,7 +97,7 @@ It is worth separating three statuses so as not to confuse them later (the Part 
 
 And right here comes an important caveat about what `deriv_process` *is not*. By itself the process of difference quotients is a *candidate* for the derivative, not a full definition of differentiability. It takes one fixed sequence of *positive* steps $h_n=1/(n+1)$—that is, in essence, it is a right-sided process of difference quotients. Therefore its convergence by itself does not replace the two-sided criterion `has_derivative`, which checks *all* small nonzero $h$, in both directions. The classical counterexample is the function $|x|$ at zero: the right-sided difference quotients converge to $1$, but there is no two-sided derivative (the chapter will return to this example in § 4.3.3). The full meaning of the derivative is given precisely by `has_derivative`; the theorem `deriv_process_converges` asserts only *one direction*—if the derivative exists in the division-free sense, then the chosen process of difference quotients converges to it. To define differentiability as “the process `deriv_process` is a Cauchy process” would be a mistake.
 
-On the status of axioms: `ProcessDerivative.v` declares “0 axioms, 16 Qed” in its header; it imports `ProcessCore`, `ProcessArithmetic`, and `Differentiation`. The chapter will return in § 4.8 to the recurring caveat that a file header does not replace an audit of a particular theorem.
+On the status of axioms: `ProcessDerivative.v` declares “0 axioms, 17 Qed” in its header; it imports `ProcessCore`, `ProcessArithmetic`, and `Differentiation`. The chapter will return in § 4.8 to the recurring caveat that a file header does not replace an audit of a particular theorem.
 
 ### E/R/R Analysis: The Derivative as a System
 
@@ -118,7 +118,7 @@ Let us gather the analysis into a table.
 | the $o(h)$ criterion `has_derivative` | constitution (division-free) | Rule (constr.) |
 | linearity, product, power | rules of differentiation | Rule (constr.) |
 | the criterion–process bridge; uniqueness of the slope | agreement | Rule |
-| uniform differentiability (`udiff`) | strengthening for the mean value theorem | Rule |
+| uniform differentiability (`udiff_on`) | strengthening for the mean value theorem | Rule |
 | the laws $L1$–$L5$ | universal layer | Rule (univ.) |
 
 *Well-formedness.* The labeling is unambiguous: functions and difference quotients are elements, the slope is a role, the criterion $o(h)$ is a rule. The derivative as a role is defined correctly: the criterion singles out the slope as *unique* (§ 4.5.1)—this is $L1$ for the role. There is no self-reference: the criterion quantifies over steps $h$ and stands *above* the values of the function—by $L5$ the operation stands above its operands. The derivative is well-formed.
@@ -192,8 +192,7 @@ It is worth warning in advance, however, that linearity ends here. The product o
 
 ### The Smooth Is Continuous
 
-Chapter 5.3 introduced continuity; the present section connects it with the derivative. The statement is simple: if a function is differentiable at a point, then it is continuous at that point. In `Differentiation.v` this is `deriv_implies_continuous`: from `has_derivative f
-x L` follows `continuous_at f x`, where `continuous_at` is the definition of continuity from § 5.3.
+Chapter 5.3 introduced continuity; the present section connects it with the derivative. The statement is simple: if a function is differentiable at a point, then it is continuous at that point. In `Differentiation.v` this is `deriv_implies_continuous`: from `has_derivative f x L` follows `continuous_at f x`, where `continuous_at` is the definition of continuity through the increment, written down in `Differentiation.v` itself: for $0<|h|<\delta$ we have $|f(x+h)-f(x)|<\varepsilon$. The definition of § 5.3 (`Topology.v`) is stronger: the local one follows from it (`topo_continuous_implies_punctured`), while the converse holds only for a function that respects the equality of rationals (`deriv_implies_topo_continuous`); without this condition the passage is false, and a counterexample has been checked (`derivative_does_not_give_topo_continuity`).
 
 In substance the connection is evident. If the increment $f(x+h)-f(x)$ is approximated by the linear $L\cdot h$ with an error of order $o(h)$, then the increment itself is small for a small step: it is no greater than the sum of the linear part $|L|\cdot|h|$ and the small error. Both tend to zero together with $h$—hence $f$ makes no jump at the point $x$.
 
@@ -235,7 +234,7 @@ $$
 L_f\cdot g(x) + f(x)\cdot L_g.
 $$
 
-In `Differentiation.v` this is `deriv_product`—the longest proof of the file (`SECTION 4`, about one hundred fifty lines). We will not give it in full; let us name the idea.
+In `Differentiation.v` this is `deriv_product`—the longest proof of the file (`SECTION 4`, about two hundred lines). We will not give it in full; let us name the idea.
 
 The idea is an algebraic decomposition of the approximation error into three terms:
 
@@ -397,17 +396,17 @@ $$
 
 In the code this is `zero_deriv_near_constant`—a direct corollary of § 4.6.4 with $M=0$.
 
-The formulation is worth reading carefully. The theorem does *not* assert the full form “$f$ is constant on the whole interval.” The current file proves precisely the grid $\varepsilon$-form: the increment between the ends of the walk chain can be made arbitrarily small. The full statement of the equality of all values—say, $f(x)=f(y)$ for any $x,y$ in the interval—is perfectly formulable as a proposition, but it would require a separate theorem and additional bridges; it is not proved here. Under $P4$ the grid $\varepsilon$-form is appropriate and substantive: it says that the difference of $f$ at the ends can be driven below any threshold. This is a grid result—an estimate over the grid of walk points.
+The formulation is worth reading carefully. The lemma `zero_deriv_near_constant` itself is the grid $\varepsilon$-form: the increment between the ends of the walk chain can be made arbitrarily small. The full form—“$f$ is constant on the whole interval”—is proved by a separate theorem, `zero_deriv_constant`: if the derivative is zero on the interval, then $f(x)=f(y)$ for any $x,y$ in it. The bridge from the grid to the interval is given by continuity: a function continuous at two points that are equal as numbers takes equal values at them (`continuous_at_qeq_values`), and uniform differentiability gives continuity at every point of the interval. A separate condition that the function respect the equality of rationals is not required: on the interval it follows from uniform differentiability.
 
 ### The Sign of the Derivative Sets Monotonicity
 
 The second corollary connects the sign of the derivative with growth and decrease. The lemma `pos_deriv_increases`: if on the interval the derivative is bounded below by a positive number $c$, then the function has grown on the grid—the increment $f(\text{walk endpoint})-f(a)$ is strictly positive. The dual lemma `neg_deriv_decreases`: if the derivative is bounded above by a negative number, the function has decreased.
 
-In substance this is the classical corollary of the mean value theorem—“a positive derivative means growth”—but in grid form and without the point $c$. The proofs repeat the telescope of § 4.6.4, except that the estimate of one step is taken from below rather than from above. These are grid results, like everything in § 4.6–4.7.
+In substance this is the classical corollary of the mean value theorem—“a positive derivative means growth”—but in grid form and without the point $c$. The proofs repeat the telescope of § 4.6.4, except that the estimate of one step is taken from below rather than from above. The exact form is given by the theorem `pos_deriv_strictly_increasing`: if the derivative is bounded below by a positive number, then $f(x)<f(y)$ for any $x<y$ in the interval.
 
 ### The Lipschitz Property from a Bounded Derivative
 
-The third corollary is the Lipschitz property. The lemma `bounded_deriv_lipschitz_local` gives a local estimate: near a point $|f(x+h)-f(x)| \le (|L|+1)\cdot|h|$—the increment of the function is proportional to the step with a constant coefficient. The lemma `nonneg_deriv_approx_nondec` states that a nonnegative derivative makes the function approximately nondecreasing. The lemma `udiff_continuous_at` closes the connection with § 4.3: uniform differentiability implies continuity at every point of the interval—through `udiff_pointwise` (uniform differentiability gives pointwise differentiability) and `deriv_implies_continuous` from § 4.3.1.
+The third corollary is the Lipschitz property. The lemma `bounded_deriv_lipschitz_local` gives a local estimate: near a point $|f(x+h)-f(x)| \le (|L|+1)\cdot|h|$—the increment of the function is proportional to the step with a constant coefficient. On the whole interval the Lipschitz property is given by the theorem `bounded_deriv_lipschitz`: under uniform differentiability and $|f'|\le M$ on $[a,b]$ we have $|f(y)-f(x)|\le M\,|y-x|$ for any two points of the interval; in the terms of § 5.3 this is `bounded_deriv_Lipschitz_on`. The lemma `nonneg_deriv_approx_nondec` states that a nonnegative derivative makes the function approximately nondecreasing. The lemma `udiff_continuous_at` closes the connection with § 4.3: uniform differentiability implies continuity at every point of the interval—through `udiff_pointwise` (uniform differentiability gives pointwise differentiability) and `deriv_implies_continuous` from § 4.3.1.
 
 Here it is worth noting how the circle has closed. In § 5.3 the Lipschitz property was introduced *as a condition*—a constructive substitute for uniform continuity, which over $ℚ$ cannot be had for free. Now the Lipschitz property *is derived*—from a bounded derivative. In the analysis of § 4.1.5 this means: the Rules of the derivative yield a rule that in § 5.3 had to be required for continuity. What the chapter on continuity had to require, the chapter on the derivative proves.
 
@@ -421,7 +420,7 @@ $$
 
 In substance: for the square, that very “point $c$” of the classical theorem is found explicitly and exactly—it is the midpoint of the interval, $(a+b)/2$. Here the grid picture of § 4.6 and the classical formulation meet at one checkable point.
 
-One honest remark about the file. `MeanValueTheorem.v` ends with the lemma `mvt_quadratic_midpoint`—without the final block of `Check` and `Print Assumptions` that is present, for example, in `Differentiation.v`. This is *not* a sign that the proofs are incomplete: all eighteen lemmas of the file are closed with `Qed`. It is only the absence of a summary axiom audit at the end of the file; such an audit for the theorem one needs is run separately with the command `Print Assumptions`.
+One honest remark about the file. In `MeanValueTheorem.v`, `mvt_quadratic_midpoint` is followed by exact corollaries on the whole interval and continuity bridges up to `local_modulus_continuous_at`—but without the final block of `Check` and `Print Assumptions` that is present, for example, in `Differentiation.v`. This is *not* a sign that the proofs are incomplete: all twenty-nine lemmas of the file are closed with `Qed` (0 axioms). It is only the absence of a summary axiom audit at the end of the file; such an audit for the theorem one needs is run separately with the command `Print Assumptions`.
 
 ## What Has Been Built and What Is Being Prepared. Summary of the Chapter
 
@@ -438,15 +437,15 @@ Let us gather what has been done in infrastructure mode—what has been built, w
 - the product rule (a full theorem, the $\varepsilon/3$ splitting)—in criterion form and in process form (`deriv_product_process`); the power rule by induction; the uniqueness of the derivative;
 - Fermat’s theorem `local_min_zero_deriv`;
 - uniform differentiability `udiff_on` and walk points;
-- `bounded_deriv_bounded_increment`—a grid corollary of the mean value theorem—and monotonicity together with the Lipschitz property as further corollaries.
+- `bounded_deriv_bounded_increment`—a grid corollary of the mean value theorem—and monotonicity together with the Lipschitz property as further corollaries; the exact forms on the whole interval are `zero_deriv_constant`, `pos_deriv_strictly_increasing`, `bounded_deriv_lipschitz`.
 
 **Not built in this chapter:**
 
 - the classical mean value theorem with a point $c$—only grid corollaries are proved, and this is a deliberate choice;
 - the derivative of a function on the quotient classes `RealPoint`—the chapter works only with functions $ℚ\toℚ$;
-- higher-order derivatives and the Taylor series—beyond the supporting files;
+- higher-order derivatives and the Taylor formula—moved from this chapter into separate axiom-free modules, `TaylorSeries.v` (18 Qed: the expansion with integral remainder via integration by parts, `ibp_taylor1_decomp`, convexity, `taylor_convexity`, and a sufficient condition for a local minimum, `taylor_local_min`) and `process/ProcessTaylor.v` (13 Qed);
 - the chain rule for composition—`Differentiation.v` does not contain it;
-- L’Hôpital’s rule—moved outside the chapter; the repository has a separate file for it, but including it would require a section of its own and a separate check, which would overload an already dense chapter.
+- L’Hôpital’s rule—moved outside the chapter into a separate module, `analysis/LHopital.v` (24 Qed, 0 axioms).
 
 **Prepares next:**
 
@@ -461,7 +460,7 @@ It would be necessary, first, to prove that the criterion `has_derivative` is we
 
 ### A Caveat on the Status of Axioms
 
-The Part V safeguard requires precision on the question of axioms. All three supporting files—`Differentiation.v`, `ProcessDerivative.v`, `MeanValueTheorem.v`—declare the status “AXIOMS: none” in their headers (`ProcessDerivative.v`: “0 axioms, 16 Qed”). However, all of them import files through which the classical layer passes: `Differentiation.v` relies on `SeriesConvergence.v` and `GradientDescent.v`, and these on `MonotoneConvergence.v`, which carries the axiom `classic`; `ProcessDerivative.v` relies on `Differentiation.v`. Moreover, `MeanValueTheorem.v` imports `EVT_idx.v`, and in `EVT_idx.v` the axiom `classic` is declared locally (this file was examined in § 5.3). This does not mean that every mean value theorem depends on `classic`—it means only that for a particular theorem one has to look at `Print Assumptions`.
+The Part V safeguard requires precision on the question of axioms. All three supporting files—`Differentiation.v`, `ProcessDerivative.v`, `MeanValueTheorem.v`—declare the status “AXIOMS: none” in their headers (`ProcessDerivative.v`: “0 axioms, 17 Qed”). However, all of them import files through which the classical layer passes: `Differentiation.v` relies on `SeriesConvergence.v` and `GradientDescent.v`, and these on `MonotoneConvergence.v`, which carries the axiom `classic`; `ProcessDerivative.v` relies on `Differentiation.v`. Moreover, `MeanValueTheorem.v` imports `EVT_idx.v` (this file was examined in § 5.3; its theorems have no assumptions). The import of the classical layer does not mean that every mean value theorem depends on `classic`—it means only that for a particular theorem one has to look at `Print Assumptions`.
 
 The precise formulation—and precisely not a wholesale one—is this. The imports pass through files with a classical layer, and therefore a file header by itself does *not* replace the command `Print Assumptions` for a particular theorem (a rule adopted as early as Chapter 4.6). One should not assert “the dependencies drag in `classic`” as a blanket verdict on every theorem—the factual axiom status is given only by `Print Assumptions` for that very theorem. At the end of `Differentiation.v` such a check is written out for the key theorems—`deriv_product`, `deriv_power_succ`, `local_min_zero_deriv`, `gradient_step_uses_derivative`—and it is these outputs that give the factual picture. `MeanValueTheorem.v` and `ProcessDerivative.v` have no final block of `Print
 Assumptions`; for the theorem one needs, it should be run separately.
