@@ -384,6 +384,17 @@
       "order": 1,
       "primary": "Carbon (Gemini)",
       "acceptor": "Fable"
+    },
+    {
+      "id": "C2",
+      "title": "Процесс по таблице этапов",
+      "kind": "инструмент",
+      "about": "Новый файл формализации `StageProcess.v`: теоремы о ходе рассуждения — для любой конечной таблицы этапов. Нужен ЦУП. Задание — `Книги/audit-common/03 Процесс по таблице этапов/Задание.md`.",
+      "scope": {},
+      "deliver": "`StageProcess.v`, который проходит `Priemka.v` без изменений; паспорт, отчёт и карточка — раздел 7 задания.",
+      "order": 2,
+      "primary": "Carbon (Gemini)",
+      "acceptor": "Fable"
     }
   ],
   "lines": [
