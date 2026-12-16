@@ -1,7 +1,7 @@
 (** * ScaleHierarchyTransfer.v — the MISSING PRIMITIVE: inter-level energy FLUX on a finite scale
       hierarchy over Q.  ToS has a level ORDER (level_lt, level_strong_induction) but, until now, NO
-      inter-level transfer/flux of any kind (SystemMorphism.v: "cross-level = future work"; Roles.v:
-      "Roles don't cross levels").  A cascade is exactly inter-level flux on a hierarchy of levels.
+      inter-level transfer/flux of any kind (SystemMorphism.v: "cross-level = future work"; Roles.v
+      checks only the order of levels).  A cascade is exactly inter-level flux on a hierarchy of levels.
       This file gives the level hierarchy its missing PAYLOAD: a flux between adjacent shells and the
       conservation law it obeys, derived (0 axioms) by telescoping -- the discrete continuity equation.
 
