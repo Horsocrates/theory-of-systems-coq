@@ -2,7 +2,7 @@
 title: "Chapter 2. Algebraic Number as Role-Limit; Minimal Polynomial"
 lang: en
 translationOf: "math/Том Математика/11 Алгебра, поля, Галуа/02 Алгебраическое число как роль-предел; минимальный многочлен.md"
-sourceBlob: 38cb02a5be576ed814e45869c2021eacd0f47984
+sourceBlob: b2af974c256123e630e94f3737ac79d06f450863
 translated: 2026-12-16
 status: draft
 ---
@@ -13,13 +13,13 @@ Chapter 11.1 gave the *algebraic* side of a number: in the field $ℚ[\sqrt2]$ t
 
 The present chapter joins the two sides. Its protagonist is the *minimal polynomial*: the rule that turns a nonterminating process of approximation into a *finite algebraic role* of fixed degree. An algebraic number lives in two categories at once: as a *role-limit* of a process (the infinite side) and as a root of a *finite rule* (the minimal polynomial). Algebraicity is precisely this coexistence: *a finite rule taming an infinite process*.
 
-*An algebraic number is a role-limit of a process tamed by a finite rule (the minimal polynomial). “Irrational” means “the process does not terminate in $ℚ$”; the degree of the polynomial is the same tier as in 11.1.*
+*An algebraic number is a role-limit of a process tamed by a finite rule (the minimal polynomial). “Irrational” means “the process is equal to no fraction”; the degree of the polynomial is the same tier as in 11.1.*
 
 ## Algebraic Number as Role-Limit of a Process
 
 What does “$\sqrt2$ is irrational” mean in the optics of ToS? Not “$\sqrt2$ is a defective thing without a rational name,” but *the process of approximation to $\sqrt2$ closes at no rational stage*. The formal core is *infinite descent*: if one supposes that an irreducible fraction $p/q$ gives $\sqrt2$ (that is, $p^2=2q^2$), then a strictly smaller pair with the same property is built, and so on without bottom—which cannot happen in the natural numbers. Hence there is no rational point: the process is forever open.[^1]
 
-This is the positive reading of irrationality: $\sqrt2$ is a *role-limit* of the process $(q_n)$. As a process object, $\sqrt2$ is built by approximations in the already developed theory of the reals of Parts II–IV (`RealProcess`${}={}(ℕ\toℚ)$); the formal support of *this* chapter, however, is a negative fact: no rational stage closes the rule $x^2=2$. “Irrationality” turns from a defect into a *characteristic of the process*: it does not terminate in $ℚ$.
+This is the positive reading of irrationality: $\sqrt2$ is a *role-limit* of the process $(q_n)$. As a process object, $\sqrt2$ is built by approximations in the already developed theory of the reals of Parts II–IV (`RealProcess`${}={}(ℕ\toℚ)$); the formal support of *this* chapter, however, is a negative fact: no rational stage closes the rule $x^2=2$. “Irrationality” turns from a defect into a *characteristic of the process*: it is equal to no fraction.
 
 The model example is the *golden ratio* $\varphi$. It is the limit of the ratios of consecutive Fibonacci numbers $F_{n+1}/F_n$ and the value of the simplest continued fraction $[1;1,1,1,…]$—the most slowly converging of all. No convergent (no $F_{n+1}/F_n$) equals $\varphi$ exactly, and no rational number satisfies the defining relation $x^2=x+1$.[^2]
 Therefore $\varphi$ is the purest illustration of a role-limit: the process (Fibonacci / continued fraction) is fully determined and finitely actual at each stage, and its limit exists only as a *role* that the process approaches without ever reaching it in $ℚ$.
@@ -54,10 +54,10 @@ Let us gather the structure of the chapter in the generating order.
 | **Layer** | **Content** |
 |---|---|
 | *Rules* (L5) | the minimal polynomial as the rule of algebraicity ($\sqrt2\mapsto x^2-2$, $\sqrt[3]2\mapsto x^3-2$, $\varphi\mapsto x^2-x-1$); the general Gauss’s lemma / rational root test as a rule: whether the process of the root will close in $ℚ$; infinite descent as the rule of irrationality |
-| *Roles* (L4) | algebraic number ${}={}$ a role-limit of a process tamed by a finite rule; “irrational” ${}={}$ a nonterminating process; degree ${}={}$ tier; $\varphi={}$ the role-limit of Fibonacci / the continued fraction $[1;1,1,…]$ |
+| *Roles* (L4) | algebraic number ${}={}$ a role-limit of a process tamed by a finite rule; “irrational” ${}={}$ a process equal to no fraction; degree ${}={}$ tier; $\varphi={}$ the role-limit of Fibonacci / the continued fraction $[1;1,1,…]$ |
 | *Elements* (L1${}+{}$P4) | at each stage, finite data: rational approximations $q_n$, convergents of a continued fraction, Fibonacci ratios, steps of descent, lists of coefficients of a polynomial; the completed irrational as a point of the continuum is *not* an Element |
 
-**Well-formedness.** A number is well-formed as an algebraic role when its process is a Cauchy process (the approximations converge, in the sense of the theory of the reals of Parts II–IV) *and* there exists a finite algebraic rule $p(x)=0$, $p\inℚ[x]$, which the limit obeys (moreover, on any rational interval $[a,b]$ with the derivative bounded away from zero, $|p'|\ge m>0$, the decay $|p(R_n)|\to 0$ by itself entails the Cauchy property `is_Cauchy R` and the uniqueness of the class `process_equiv` without a postulated limit—`alg_root_auto_Cauchy`, `alg_root_unique_class` in `algebra/SturmClosureAlgebraic.v`). Irrationality is a property of the process (it does not terminate), not a missing property of an imaginary object.
+**Well-formedness.** A number is well-formed as an algebraic role when its process is a Cauchy process (the approximations converge, in the sense of the theory of the reals of Parts II–IV) *and* there exists a finite algebraic rule $p(x)=0$, $p\inℚ[x]$, which the limit obeys (moreover, on any rational interval $[a,b]$ with the derivative bounded away from zero, $|p'|\ge m>0$, the decay $|p(R_n)|\to 0$ by itself entails the Cauchy property `is_Cauchy R` and the uniqueness of the class `process_equiv` without a postulated limit—`alg_root_auto_Cauchy`, `alg_root_unique_class` in `algebra/SturmClosureAlgebraic.v`). Irrationality is a property of the process (it is equal to no fraction), not a missing property of an imaginary object.
 
 **What it yields.** The irrationality of $\sqrt2,\sqrt3,\sqrt5,\sqrt[3]2,\varphi$ consists of theorems about processes (descent; “never reached”). Algebraicity is a finite rule over a process: the Euclidean Sturm chain constructively counts and isolates all real roots of $p$ on $(a,b)$ (`sturm_theorem_complete`), the two-variable resultant annihilator `biv_annihilator_spec` and the Markov-free separator `alg_real_proc_zero_or_apart` turn the real algebraic processes into a closed subfield (`algebraic_real_subfield_closure`, in particular $\sqrt2+\sqrt3\mapsto t^4-10t^2+1$), and the full Kronecker factorizer over $ℚ[x]$ decides irreducibility and decomposes any nonconstant polynomial into irreducible factors (`qp_irreducible_dec`, `qp_factor_spec` in `algebra/SturmClosureAlgebraic.v`, 429 Qed + 9 Defined, 0 axioms). The general Gauss’s lemma is a single criterion instead of a scattering of descents. Degree is a tier, immediately yielding an obstruction (tier 3 vs the quadratic tower).
 
