@@ -6,7 +6,7 @@ aliases:
   - Efficiency
 lang: en
 translationOf: "theory-of-systems/index.md"
-sourceBlob: ac49e1f810a88a98217ff09f41499f27dc5f5e4d
+sourceBlob: e0557e48411446ef94ef6e5daa762334f0fd8797
 translated: 2026-12-13
 status: draft
 ---
@@ -56,7 +56,7 @@ The conclusion is the **representation theorem: system = ground ⊕ structure �
 
 ## Levels and Hierarchy
 
-The elements of a system of level n+1 are themselves systems of level n: piece → game → tournament. The triad works *within* each level, and mixing its categories within a level amounts to violating the boundary of levels.
+The elements of a system are themselves systems, and the level of each is below the level of the whole by one step or more: piece → game → tournament. The triad works *within* each level, and mixing its categories within a level amounts to violating the boundary of levels.
 
 The hierarchy of levels is strict: no level precedes itself—in the [[Library/Formalization|formalization]] this is a theorem (the irreflexivity of the order of levels), not an axiom. Hence: a system is never an element of itself—this is the principle of **Hierarchy**. The criterion that defines a system is established before questions of membership—the principle of **Criterion Precedence**; it speaks of the level below the system—of what can occupy its roles—and this requirement is built into the very type of a criterion. The Theory of Systems has four principles; the other two are **Intensional Identity** (the section on the constitution, below) and **Finite Actuality** (the section on processes). All four are derived from the laws ([[logic/index#From Laws to Principles|from laws to principles]]).
 
@@ -109,6 +109,8 @@ A system lives by **moves**: a move is a rule of transition between states. The 
 **The clock and zone statistics.** The clock grows—and on top of the steps stand the records of an observer. **Zone statistics** is the count of elements by the zones of the common field at each step: how many pieces are on the board, how many on the side field of captured pieces; a change in it betrays an event—a change of zone and a change of status. About the count on the board, observation of the rules yields a conclusion: it only falls or stays. **Rules give; they do not forbid**: they list the possible actions—a capture removes a piece from the board, a promotion puts a piece in the place of the departed pawn—and an action that would increase the count on the board is not on the list. “It will not grow” is a conclusion of the observer, held by the completeness of the rules: everything that happens in a system happens by the rules. Such a conclusion is a theorem about the system; a count that does not grow along a trajectory is called, in the theory of dynamical systems, a Lyapunov function. It cuts life into irreversible layers: the statistics has fallen from thirty-two to thirty-one—the layer “32” is left behind: within a layer the game may linger, but the count has one way to go—down. The spending of another irreversible count—of captures and pawn moves—is watched by the rules themselves. When the irreversible is long unspent, the fifty-move rule gives the right to a draw, and the seventy-five-move rule ends the game: there is no new distinction, and the rules stop the running.
 
 **Completion.** The completion of an instance is a **status of a step**: checkmate and stalemate are statuses that the rules assign to a step—to a relation of the pieces on the field—closing the game; by them the operators receive the statuses of the outcome: a win to one or a draw to both. Dynamics also has a role of another kind—the **attractor**: a direction that the trajectory approaches without bound, never occupying it; the attractor is a role-limit, a face of the boundary of the theory (below).
+
+**A process by stages.** Take a task whose stages follow one another: proofreading a manuscript, preparing a concert, reasoning. The rules set a table: what a stage takes from what has been done, and to which stage one may return. There are two conditions: to take only from what is earlier, and to return only to what is earlier. Then no stage can be skipped, the outcome rests on the accepted records of all the stages, and with a finite number of attempts and returns the process ends. A return does not undo the steps: everything accepted remains in the ledger, and only the place in the work goes back. Reasoning with its six domains is a particular case ([[Library/Formalization|Formalization]]).
 
 **The same life in another manifestation.** A game replayed on another board, or written in mirrored notation, is a conjugate dynamics: a translation of one manifestation into another that preserves the course of life—what was a transition remains a transition, what completed completes. The identity of the dynamics is held by the constitution, not by the manifestation—like the [[Identity|identity]] of the system itself.
 

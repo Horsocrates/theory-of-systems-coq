@@ -5,7 +5,7 @@ aliases:
   - Navigation
 lang: en
 translationOf: "architecture-of-reasoning/index.md"
-sourceBlob: f5ac0d239c0e0b2344d98d2982c22e8828bb480a
+sourceBlob: de7e6fcbf1a288bd9689cfa952c1b8da3ccfba34
 translated: 2026-10-20
 status: draft
 ---
@@ -102,6 +102,8 @@ All eight look like reasoning: an eye that seeks the error in the content of the
 **Returns** are a regular move of the architecture; they are not counted among the failures. Reflection, having found a defect, consciously returns thought to the domain where the failure occurred. Returns are of three kinds: *corrective*—an error has been found, and the return removes it; *deepening*—there is no error, but the understanding is too little for the task; *expanding*—an aspect has opened that was not visible before. Complex problems are solved by iterations: pass, check, return, refine, pass again—this is a spiral into depth. There is one danger—endless return, that is, stalling: a return is justified where a concrete defect or a concrete possibility of going deeper has been found.
 
 **Diagnosis** goes from the end to the beginning. When a conclusion has turned out to be wrong, the error in it is more often a symptom than a cause: the conclusion inherited the defect of a preceding domain. There is one rule: **look for the error in the earliest violated domain.** If the defect is in clarification, improving the comparison is pointless: first clarify, then revise everything that was built on the unclarified.
+
+**Order is compatible with returns, and this is proven.** In the model of a course of reasoning there are eight steps: the foundation, the six domains, and the answer. Only an accepted record leads forward; only a return with a named reason leads back. A return removes the record of the step returned to and all the records after it: what was built on a defect is built anew. With a finite number of attempts and returns the course always ends—in an answer or in a stop at a named step. The model describes the order of records; living thought is free to run ahead and to return ([[Library/Formalization|Formalization]]).
 
 **Reflection along the way.** In the architecture reflection stands last, but it works not only at the end: background observation catches an error earlier—to notice a missed clarification during framework selection is easier than after the conclusion. There is also the opposite extreme: if reflection interrupts every step, thinking is paralyzed. The balance is checkpoints at the junctions of domains: before framework selection—has enough been recognized and clarified; before the conclusion—is the comparison complete; before action—have the limits been taken into account.
 
