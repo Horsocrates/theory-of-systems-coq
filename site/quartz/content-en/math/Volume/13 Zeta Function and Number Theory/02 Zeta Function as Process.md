@@ -2,8 +2,8 @@
 title: "Chapter 2. The Zeta Function as a Process"
 lang: en
 translationOf: "math/Том Математика/13 Дзета-функция и теория чисел/02 Дзета-функция как процесс.md"
-sourceBlob: d26be5965af46fc1c87e6590b2ed4ff1fa852be8
-translated: 2026-10-20
+sourceBlob: 8f6064d3998658769a363f681bd972ed5c4b6d5e
+translated: 2026-12-16
 status: draft
 ---
 
@@ -27,12 +27,12 @@ This is exactly the move that in Part IV gave $ℝ$ as a Cauchy process, not as 
 For an integer exponent $k\ge 2$ zeta is given directly—as a process of partial sums over $ℚ$:
 
 ```coq
-Definition zeta_term (k n : nat) : Q := 1 / nat_power (S n) k.
-Definition zeta_partial (k N : nat) : Q := (* sum of zeta_term k n over n < N *).
-Definition zeta_process (k : nat) : nat -> Q := fun N => zeta_partial k N.
+Definition zeta_term (k : nat) (n : nat) : Q := / nat_power (S n) k.
+Definition zeta_partial (k N : nat) : Q := partial_sum (zeta_term k) N.
+Definition zeta_process (k : nat) : nat -> Q := zeta_partial k.
 ```
 
-Here $\texttt{nat\_power} (n) k = n^{k}$ is an exact integer power, so that each partial sum $\zeta_N(k)=\sum_{n=1}^{N} 1/n^{k}$ is a *concrete rational number*. The *process* $\texttt{zeta\_process} k$ is the sequence $N\mapsto\zeta_N(k)$.[^2]
+Here $\texttt{nat\_power} (n) k = n^{k}$ is an exact integer power, so that each partial sum is a *concrete rational number*. The stages in the file are counted from zero: `zeta_term k n` is the term $1/(n+1)^{k}$, and `zeta_partial k N` is the sum of the terms with indices from $0$ to $N$, that is, $\zeta_{N+1}(k)=\sum_{n=1}^{N+1} 1/n^{k}$. The *process* $\texttt{zeta\_process} k$ is the sequence of these sums over the stages $N$.[^2]
 
 **The restriction on the exponent.**  We work with *integer* $k\ge 2$ precisely because for them $n^{k}$ is exactly computable over $ℚ$—by finite data, without recourse to $ℝ$. For a non-integer $s$ (for example, $s=3/2$) already $n^{s}$ itself requires the exponential and the logarithm, that is, a transfer into the mode of Cauchy processes; this step honestly belongs to the continuum boundary of the part (the map is in 13.7).
 
@@ -49,7 +49,7 @@ $$
 \frac{1}{(n+1)^{k}} \;\le\; \frac{1}{(n+1)^{2}} \;\le\; \frac{1}{n(n+1)} \;=\; \frac1n-\frac1{n+1},
 $$
 
-the partial sums are dominated by the telescoping sum $\sum_n\bigl(\tfrac1n-\tfrac1{n+1}\bigr)=1$. Hence $\zeta(k)\le 2$ and, more importantly, the telescoping estimate of the tail is *explicit*: for a given $\varepsilon>0$ one writes out $N(\varepsilon)$ for which $|\zeta_N(k)-\zeta_M(k)|<\varepsilon$ for $M,N\ge N(\varepsilon)$. This estimate itself does not use the Axiom of Choice; at the same time, the passage “monotone bounded sequence $\Rightarrow$ Cauchy process” in the current formal layer goes through `MonotoneConvergence` and inherits `classic` (L3, not AC).
+the partial sums are dominated by the telescoping sum $\sum_n\bigl(\tfrac1n-\tfrac1{n+1}\bigr)=1$. Hence every partial sum does not exceed $2$ and, more importantly, the telescoping estimate of the tail is *explicit*: the tail of the sum after stage $m$ is less than $\tfrac1{m+1}$. Therefore, for a given rational $\varepsilon>0$ the index of the stage is written out: $N(\varepsilon)$ is the denominator of the fraction $\varepsilon$, and from this stage on any two partial sums differ by less than $\varepsilon$. For example, the accuracy $\tfrac1{1000}$ is reached from stage $1000$. The proof stands without axioms: each of its steps is an explicit computation with rational numbers.
 
 This is the meaning of the word “process”: convergence is not postulated by the existence of a limit in a ready $ℝ$ but *presented* as the controlled behavior of a rational sequence.
 
@@ -71,7 +71,7 @@ $$
                   \;=\; \sum_{n\ge 1}\frac{1}{n^{\sigma}} e^{-it\ln n}.
 $$
 
-What is formalized in Rocq is a *complex-structural* layer: a complex number as a pair of rational coordinates (`TComplex`), partial sums at an *integer* exponent (`zeta_complex_at_integer`—with zero imaginary part), norms, the modulus estimate $|\zeta_N(\sigma+it)|\le\zeta_N(\sigma)$, the pole, and the dichotomy “$k=1$ diverges / $k\ge 2$ converges.”[^5]
+What is formalized in Rocq is a *complex-structural* layer: a complex number as a pair of rational coordinates (`TComplex`), partial sums at an *integer* exponent (`zeta_complex_at_integer`—with zero imaginary part), the norm at such a point (its square equals the square of the real sum), the pole, and the dichotomy “$k=1$ diverges / $k\ge 2$ converges.” The modulus estimate $|\zeta_N(\sigma+it)|\le\zeta_N(\sigma)$ for $t\ne 0$ is horizon: it needs the exponential and the logarithm.[^5]
 
 Complexity adds no new ontology here—it only doubles the bearer: one coordinate for $\Re$, the other for $\Im$. We do not build the *completed* complex zeta at an arbitrary $s$ as an object; what is formalized is the structural layer and the dichotomy of convergence, and the full continuum zeta is honestly marked as a boundary.
 
@@ -81,7 +81,7 @@ The main nontrivial fact of the classical theory: $\zeta$ continues to the whole
 
 In ToS analytic continuation is read operationally—as a *new process*, *consistent* with the original one in the region of convergence $\Re s>1$. The key is *analytic rigidity*: an analytic function is uniquely determined by its values in a neighborhood, and therefore the continuation is unique.[^6]
 
-**An honest reservation.** The full analytic continuation to the *whole* plane is already work with the continuum (non-integer/complex $s$ as completed objects), and it belongs to the boundary of the part (13.7). In the repository `ComplexZeta.v` formalizes processes for separate regions and the dichotomy of convergence; we do not build the *completed* function on the whole plane as an object—we describe the rule of its consistent continuation and honestly mark the continuum price.
+**An honest reservation.** The full analytic continuation to the *whole* plane is already work with the continuum (non-integer/complex $s$ as completed objects), and it belongs to the boundary of the part (13.7). In the repository `ComplexZeta.v` formalizes the partial sums at integer exponents and the dichotomy of convergence. One step beyond the region of convergence has been taken: at the rational points $\sigma=p/q$ of the interval $(0,1)$ the value by the continuation formula $\eta(\sigma)/(1-2^{1-\sigma})$, where $\eta$ is the alternating Dirichlet series, is built as a Cauchy process without axioms (`DirichletEtaCriticalStrip.v`; Chapter 13.5, footnote 1), and at integers $k\ge 2$ the same formula agrees with the sum (`eta_integer_eq_factor_zeta`). That this formula gives the analytic continuation is a classical reading: there is no notion of analyticity in this file. We do not build the *completed* function on the whole plane as an object—we describe the rule of its consistent continuation and honestly mark the continuum price.
 
 ## Special Values and the Identity $\zeta(-1)=-\tfrac1{12}$
 
@@ -94,7 +94,7 @@ $$
   \zeta(2k)=(\text{rational})\cdot\pi^{2k}.
 $$
 
-These are deep identities (Euler’s Basel problem, 1735, and Euler’s general formula through the Bernoulli numbers). *Honestly:* the closed form $\zeta(2)=\pi^2/6$ is a classical result about a transcendental quantity, and we do not present it as a completed Rocq equality; what is machine-checked is the *process*—the convergence of the partial sums and partial products to this limit (Chapter 13.3). What is *proved* in the repository is the Bernoulli numbers themselves as exact rationals and the exact rational values of the Bernoulli layer.[^7]
+These are deep identities (Euler’s Basel problem, 1735, and Euler’s general formula through the Bernoulli numbers). *Honestly:* the closed form $\zeta(2)=\pi^2/6$ is a classical result about a transcendental quantity, and we do not present it as a completed Rocq equality; what is machine-checked is the *process*—the Cauchy property of the partial sums and their bound $2$ (on the partial products, see Chapter 13.3); there is no number $\pi$ in the formalization, and the equality of the limit to the value $\pi^2/6$ remains a classical reading. What is *proved* in the repository is the Bernoulli numbers themselves as exact rationals and the exact rational values of the Bernoulli layer.[^7]
 
 ### $\zeta(-1)=-\tfrac1{12}$: A Diagnosis of Two Processes
 
@@ -141,7 +141,7 @@ For the odd values no closed forms through $\pi$ are known. The irrationality of
 
 ## What the Chapter Has Prepared
 
-Zeta has been established as a *process of partial sums*: with an explicit telescoping estimate for integer $k\ge 2$ (the Cauchy formulation in the file inherits `classic` through `MonotoneConvergence`), divergent at $s=1$ (the pole as a role-singularity), doubled into a structural complex layer, and continued as a consistent new process. The famous $\zeta(-1)=-1/12$ has been read as a diagnosis of two processes, not as an identity of a divergent series.
+Zeta has been established as a *process of partial sums*: with an explicit telescoping estimate and a written-out modulus of convergence for integer $k\ge 2$ (without axioms), divergent at $s=1$ (the pole as a role-singularity), doubled into a structural complex layer, and continued as a consistent new process. The famous $\zeta(-1)=-1/12$ has been read as a diagnosis of two processes, not as an identity of a divergent series.
 
 Next:
 
@@ -153,13 +153,13 @@ Next:
 
 ---
 
-[^1]: Zeta as a process is formalized in `src/zeta/ZetaProcess.v` and in the complex-structural layer `src/zeta/ComplexZeta.v`—parts of the `src/zeta/` corpus (exact counts per the current build accounting). *A reservation about axioms:* `ZetaProcess.v`, in the Cauchy formulation, inherits `classic` (L3—the excluded middle, one of the two base axioms of the volume) through `MonotoneConvergence`; this is L3, not the Axiom of Choice.
+[^1]: Zeta as a process is formalized in `src/zeta/ZetaProcess.v` and in the complex-structural layer `src/zeta/ComplexZeta.v`—parts of the `src/zeta/` corpus (exact counts per the current build accounting). *Price:* by the compiler, all the statements of `ZetaProcess.v` and `ComplexZeta.v` stand without axioms. Until December 2026 the Cauchy property for $k\ge 2$ and the unboundedness of the harmonic sums were proved through the law of excluded middle (`classic`, L3) and did not name the index of the stage; now the index is written out (`zeta_modulus`, `harmonic_index`).
 [^2]: `ZetaProcess.v`: `zeta_term`, `zeta_partial`, `zeta_process`.
-[^3]: `zeta_process_cauchy` in `ZetaProcess.v`: $\forall k,\ 2\le k\Rightarrow \texttt{is\_cauchy}(\texttt{zeta\_process} k)$. The explicit telescoping estimate is given by `zeta_term_2_le_shifted_tele` and `zeta_partial_bounded`; the Cauchy formulation inherits `classic` through `MonotoneConvergence`.
-[^4]: `zeta_1_not_cauchy` in `ZetaProcess.v`. The standard grouping $1+\tfrac12+(\tfrac13+\tfrac14)+\dots>1+\tfrac12+\tfrac12+\dots$ gives unbounded growth: for every $M$ there is an $N$ with $\sum_{n\le N}1/n>M$. This is an algorithmic statement of divergence.
-[^5]: `ComplexZeta.v`: `TComplex`, `zeta_complex_at_integer`, norm estimates, `pole_unbounded`, `zeta_dichotomy`. *Honestly:* the full formula $n^{-s}=e^{-s\ln n}=n^{-\sigma}\bigl(\cos(t\ln n)-i\sin(t\ln n)\bigr)$ for an arbitrary complex $s$ is *not* built in this file (it stands in the header as an intention); its realization requires the exponential and the logarithm and belongs to the continuum boundary of the part (13.7).
-[^6]: This principle (the “algorithmic rigidity” of analytic functions) is discussed in detail in the line on analytic functions in Part VII; here we use only its consequence—the uniqueness of the consistent continuation.
-[^7]: `src/experimental/BernoulliNumbers.v`: the Bernoulli numbers $B_0=1$, $B_1=-\tfrac12$, $B_2=\tfrac16$, $B_3=0$, $B_4=-\tfrac1{30}$, … as exact rationals. The same file defines the Bernoulli layer $\texttt{zeta\_neg}(k):=-B_{k+1}/(k+1)$ and machine-computes the first values (`zeta_neg_0..3`, including $\texttt{zeta\_neg\_1}=-\tfrac1{12}$). This formalizes the exact *rational* side of the values of the continuation but does *not* prove the analytic continuation itself.
+[^3]: `zeta_process_cauchy` in `ZetaProcess.v`: $\forall k,\ 2\le k\Rightarrow \texttt{is\_cauchy}(\texttt{zeta\_process} k)$, without axioms. The telescoping estimate of a term is given by `zeta_term_2_le_shifted_tele`, the bound $2$ by `zeta_partial_bounded`, the estimate of the tail by `zeta_tail_tele` and `zeta_stage_error` (the tail after stage $m$ is less than $\tfrac1{m+1}$). The modulus of convergence is `zeta_modulus` (the denominator of $\varepsilon$); the Cauchy property with a written-out index of the stage is `zeta_process_cauchy_explicit`.
+[^4]: `zeta_1_not_cauchy` in `ZetaProcess.v` (without axioms). Unbounded growth is a separate theorem: the standard grouping $1+\tfrac12+(\tfrac13+\tfrac14)+\dots>1+\tfrac12+\tfrac12+\dots$ gives at stage $2^{j}-1$ a sum no less than $1+\tfrac{j}{2}$ (`harmonic_at_dyadic`), and for every rational $M$ the stage is written out: the sum at stage `harmonic_index M` is greater than $M$ (`harmonic_unbounded_explicit` in `src/zeta/ZetaExplicitModulus.v`, without axioms; for example, the sum is greater than $3$ at stage $63$). The index of the stage is named, so the statement of divergence is algorithmic.
+[^5]: `ComplexZeta.v` (by the compiler, without axioms; the representation of a complex number `TComplex` is from `stdlib/TComplex.v`): `zeta_complex_at_integer`, equalities for the norm at zero imaginary part (`zeta_integer_norm`, `modulus_bound_integer`), `pole_unbounded`, `zeta_dichotomy`. *Honestly:* the full formula $n^{-s}=e^{-s\ln n}=n^{-\sigma}\bigl(\cos(t\ln n)-i\sin(t\ln n)\bigr)$ for an arbitrary complex $s$ is *not* built in this file (it stands in the header as an intention); its realization requires the exponential and the logarithm and belongs to the continuum boundary of the part (13.7).
+[^6]: The uniqueness of analytic continuation (the uniqueness theorem for analytic functions) is a classical result of complex analysis; in the volume it is taken as a classical reading and is not part of the formalization. Here its consequence is used—the uniqueness of the consistent continuation.
+[^7]: `src/experimental/BernoulliNumbers.v`: the Bernoulli numbers $B_0=1$, $B_1=-\tfrac12$, $B_2=\tfrac16$, $B_3=0$, $B_4=-\tfrac1{30}$, … as exact rationals. The same file defines the Bernoulli layer $\texttt{zeta\_neg}(k):=-B^{+}_{k+1}/(k+1)$, where $B^{+}$ are the same Bernoulli numbers with one difference: $B^{+}_1=+\tfrac12$ (`bernoulli_plus`). For $k\ge 1$ this is $-B_{k+1}/(k+1)$ (`zeta_neg_ordinary`), for $k=0$ the classical $\zeta(0)=-\tfrac12$. The first values are machine-computed (`zeta_neg_0..3`: $-\tfrac12$, $-\tfrac1{12}$, $0$, $\tfrac1{120}$). This formalizes the exact *rational* side of the values of the continuation but does *not* prove the analytic continuation itself.
 [^8]: In the repository, regularization and the Casimir effect are touched on separately (`src/experimental/CasimirProcess.v`, `AbelRegularization.v`); full-fledged physics lies beyond this chapter.
 [^9]: `src/foundation/AperyConstantERR.v`: the standard and Apéry-accelerated partial sums of $\zeta(3)$, exact rational values and comparisons, $\zeta(3)\approx 1.202\dots$; the E/R/R analysis: $\zeta(3)$ is a process, not an Element. The *equality* of the limit values of both procedures and the *irrationality* of $\zeta(3)$ (Apéry, 1979) are a classical mathematical reading, not reformalized here.
 
