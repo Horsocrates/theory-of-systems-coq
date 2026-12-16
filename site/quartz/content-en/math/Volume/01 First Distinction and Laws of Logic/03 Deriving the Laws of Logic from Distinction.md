@@ -2,8 +2,8 @@
 title: "Chapter 3. Deriving the Laws of Logic from Distinction"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/03 Вывод законов логики из Distinction.md"
-sourceBlob: 641929e42e95d3c42b3892d3c72611435fffe742
-translated: 2026-10-20
+sourceBlob: c9fb6c6d929e4117a3df2a6f93be88738ae4654e
+translated: 2026-12-16
 status: draft
 ---
 
@@ -15,18 +15,18 @@ Chapter 2 introduced the record `Distinction` with four fields: the positive sid
 
 At the close of Chapter 2, in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Preparation for Chapter 3 and Beyond|§ 2.6.7 “Preparation for Chapter 3 and Beyond”]], a correspondence was indicated to which Chapter 3 now turns systematically:
 
-- The Law of Identity $L1$ rests on the fields `positive` and `negative` (the self-identity of the sides).
+- The Law of Identity $L1$ relates to the fields `positive` and `negative` (the self-identity of the sides).
 - The Law of Non-Contradiction $L2$ rests on the field `exclusive`.
 - The Law of Excluded Middle $L3$ rests on the field `exhaustive`.
-- The Law of Sufficient Reason $L4$ rests on the very structure of the record as a whole—through the requirement of justifications for all the fields.
+- The Law of Sufficient Reason $L4$ rests on the very structure of the record as a whole—through the requirement of justifications for all the fields; theorems in the file represent two of its sides: the self-grounding of the sides of one distinction, derived from the field `exclusive`, and groundedness—every chain of grounds on the hierarchy of levels is finite.
 
-This correspondence is not a rhetorical observation. In the present chapter each of the listed statements will be *formally proved* by the means of Rocq. The technical support is the file `LawsFromDistinction.v` of the ToS-Coq repository.
+This correspondence is not a rhetorical observation. In the present chapter, for each of the listed laws a theorem of Rocq about the sides of the record will be presented, and for each law it will be said what secures it: a field of the record, a step of derivation from a field, the reflexivity of equality, or an axiom. The technical support is the file `LawsFromDistinction.v` of the ToS-Coq repository.
 
 ### The Laws of Logic and Their Derivation as Theorems
 
 **The ontological primacy of the laws of logic.**  First of all, it is important to fix the ontological status of the laws of logic. According to [[metaphysics/index|“Metaphysics”]] and the position fixed in the Methodological Introduction, the laws $L1$, $L2$, $L3$, $L4$, $L5$ are *ontologically primary*. They do not *follow* from anything more primary; they are the very structure of the work of Logic on $A = \exists$, the conditions of the very possibility of the existence of anything determinate. Without them there would be no acts of distinction, no record `Distinction`, and no formal system whatsoever. This is a fact of ontology, not a consequence of mathematical work.
 
-**What “derivation as a theorem” means.**  Nevertheless, within the *formal system* Rocq, the laws of logic can be *derived as theorems*—that is, represented as provable statements about the properties of the record `Distinction`. This is not an ontological claim but a *methodological step* within the formal system: having the record `Distinction`, we formulate a law of logic as a statement about its properties and present a proof of this statement by the means of Rocq.
+**What “derivation as a theorem” means.**  Nevertheless, within the *formal system* Rocq, the laws of logic can be *derived as theorems*—that is, represented as provable statements about the properties of the record `Distinction`. This provability is of different kinds, and it is worth naming them at once: $L2$ and $L3$ for the sides of the record are *given* by its fields `exclusive` and `exhaustive`—the theorem presents the field; $L4$ is obtained from the field `exclusive` in one step of derivation; $L1$ is the reflexivity of equality of CIC itself; $L3$ for an arbitrary proposition is accepted as the axiom `classic`; $L5$ is proved about the self-standing type `Level`. A derivation from the record that needs both fields at once is the co-determination of the sides: each side of every distinction is exactly the negation of the other (`sides_codetermined`, the file `DistinctionCoDefinition.v`, without axioms). This is not an ontological claim but a *methodological step* within the formal system: having the record `Distinction`, we formulate a law of logic as a statement about its properties and present a proof of this statement by the means of Rocq.
 
 The difference is important. When we say that the law $L1$ “is derived as a theorem about `Distinction`,” we do *not* assert that in reality the law of identity arises from the act of distinction or depends on it. We assert something else: in the formal record in the language of Rocq there is a structural correspondence between the fields of `Distinction` and the laws of logic, and this correspondence can be fixed as a statement provable in Rocq.
 
@@ -47,11 +47,11 @@ From ToS Require Import TheoryOfSystems_Core_ERR.
 
 The first import is the record `Distinction` and the related constructions (including `distinction_of`) analyzed in Chapter 2. The second is the file containing the type `Level` and the order structures connected with it (the formalization of $L5$).
 
-The file contains *twenty-two theorems* that implement the formal representation of all five laws and their combinations; this number is fixed in the file itself by the definition `laws_theorem_count`. The laws are represented by *unequal* numbers of forms: the number of forms of each law corresponds to its formal status.
+The file contains *twenty-five theorems* that implement the formal representation of all five laws and their combinations; this number is fixed in the file itself by the definition `laws_theorem_count`. The laws are represented by *unequal* numbers of forms: the number of forms of each law corresponds to its formal status.
 
 - $L1$ and $L2$ have three forms: the general form (in the standard logical formulation for an arbitrary proposition, for example `Law_of_Identity : forall A, A = A`), the structural form (as a statement about an arbitrary `Distinction`, for example `L1_through_distinction`), and the canonical form (applied to the canonical distinction `distinction_of` $(P)$).
-- $L3$ has three forms: the general form through the axiom `classic`, the structural form through the field `exhaustive`, and the equivalence theorem `L3_independence`.
-- $L4$ has four forms: self-grounding, contraposition, canonical double negation, and classical double-negation elimination.
+- $L3$ has three forms: the general form through the axiom `classic`, the structural form through the field `exhaustive`, and the independence theorem `L3_independence`.
+- $L4$ has four forms: self-grounding, contraposition, canonical double negation, and classical double-negation elimination; two more theorems concern the law’s own content: `L4_for_sides_is_exclusivity` and `L4_grounds_are_founded`.
 - $L5$ is placed in a separate apparatus of the type `Level` and is represented by its own set of theorems about the order of levels.
 
 Such an *unequal* distribution of forms is not accidental: it reflects the difference in the formal status of the laws—$L1$ and $L2$ are constructive and read directly from the record, $L3$ requires a classical axiom, $L4$ has several working sides, and $L5$ rests on a separate layer of formalization. The chapter analyzes each law in the number of forms in which it is actually represented in the file.
@@ -107,7 +107,7 @@ Here it is asserted that the positive side of the canonical distinction built fr
 
 ### The Triviality of the Proofs
 
-All three proofs are one or two tactics, with no appeal to axioms. This does *not* mean that the law of identity is “too simple” or that its formal derivation shows nothing. The triviality of the proofs is a sign that the *record* `Distinction` already carries within itself all the information necessary for $L1$.
+All three proofs are one or two tactics, with no appeal to axioms. This does *not* mean that the law of identity is “too simple” or that its formal derivation shows nothing. The triviality of the proofs is a sign that for $L1$ typing itself suffices: equality in CIC is reflexive for any term, and it suffices for the sides of the record `Distinction` to be terms of type `Prop`.
 
 Concretely: the fields `positive` and `negative` have type `Prop` (see [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Why Prop and Not bool: The Position of Logical Realism|§ 2.4 “Why Prop and Not bool: The Position of Logical Realism”]]); propositions in CIC automatically satisfy the reflexivity of type equality; `positive` and `negative`, as sides of an act of distinction, are *by definition* determinate propositions, not indistinct ones. The proof of $L1$ does not *add* anything to this arrangement—it only *fixes* it as a theorem.
 
@@ -205,12 +205,12 @@ The Law of Excluded Middle occupies a special place among the laws of logic. Ont
 
 *Ontologically*, then, $L3$ is a *derived* law, deduced from the joint work of $L1$ and $L2$. This derivation is fixed in “Metaphysics” and briefly recalled in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Joint Exhaustiveness: That There Is No Third between the Sides|§ 2.2.5 “Joint Exhaustiveness: That There Is No Third between the Sides”]] of Chapter 2: if something determinately *is* (Identity) and cannot at once be and not be (Non-Contradiction), then the very structure of distinction leaves no room for a third. This is a structural consequence, not a self-standing condition.
 
-A caveat is needed here, to avoid misunderstanding. What has been said is *not* a claim that $L3$ is *formally derived* from $L1$ and $L2$ in intuitionistic logic. Within CIC such a derivation is impossible: intuitionistic logic accepts both the reflexivity of equality and non-contradiction but does *not* prove $P \vee \neg P$ for an arbitrary proposition $P$. What is at issue is an *ontological* thesis of ToS: a complete act of distinction leaves no third region between the positive and the negative sides. This is a thesis about the structure of distinction, not a theorem of a formal calculus. Formally, this completeness is fixed through the axiom `classic`—precisely because the ontological thesis has no constructive formal counterpart.
+A caveat is needed here, to avoid misunderstanding. What has been said is *not* a claim that $L3$ is *formally derived* from $L1$ and $L2$ in intuitionistic logic. Within CIC such a derivation is impossible: intuitionistic logic accepts both the reflexivity of equality and non-contradiction but does *not* prove $P \vee \neg P$ for an arbitrary proposition $P$. What is at issue is an *ontological* thesis of ToS: a complete act of distinction leaves no third region between the positive and the negative sides. This is a thesis about the structure of distinction, not a theorem of a formal calculus. One half of this thesis has a formal counterpart: that no third is given, `~ ~ (P \/ ~ P)`, is proved without axioms (`L3_binarity`, the file `BinarityVsTotality.v`). The other half—that one of the sides already holds—is fixed by the axiom `classic`.
 
 *Formally*, however, in Rocq $L3$ as a statement *for an arbitrary proposition*, $\forall P : \mathbf{Prop},\;
 P \vee \neg P$, is *not derivable* constructively. The reason was discussed in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Joint Exhaustiveness: That There Is No Third between the Sides|§ 2.2.5 “Joint Exhaustiveness: That There Is No Third between the Sides”]] of Chapter 2: to prove a disjunction constructively for an arbitrary $P$, one must *present* a concrete path—a proof of $P$ or a proof of $\neg P$. But without knowing the content of $P$, an algorithm for such a presentation is impossible. Therefore in CIC the law is fixed as the *axiom* `classic`.
 
-Herein lies the double status of $L3$: ontologically derived (from $L1$ and $L2$ in the structure of distinction), formally self-standing (since CIC does not reproduce the ontological derivation). This duality is not a contradiction but a manifestation of the difference between the ontological structure of Logic and the technical capabilities of a concrete formal system.
+Herein lies the double status of $L3$: ontologically derived (from $L1$ and $L2$ in the structure of distinction), formally self-standing (since CIC reproduces the ontological derivation only in the half that no third is given). This duality is not a contradiction but a manifestation of the difference between the ontological structure of Logic and the technical capabilities of a concrete formal system.
 
 ### Formulation
 
@@ -224,13 +224,13 @@ In terms of the act of distinction: for an arbitrary $D : \texttt{Distinction}$,
 
 ### The Axiom `classic` and Its Role
 
-In the file `Distinction.v`, and through it in `LawsFromDistinction.v`, the following axiom is postulated:
+The file `Distinction.v` (and through it `LawsFromDistinction.v`) loads the library axiom from the standard module `Classical_Prop`:
 
 ```coq
 Axiom classic : forall P : Prop, P \/ ~ P.
 ```
 
-This axiom is one of the two fundamental axioms of the ToS-Coq repository (the second is `L4_witness`, discussed in the later chapter on the axiomatic layer). It asserts that for every proposition $P$, $P \vee \neg P$ holds.
+This axiom is one of the two fundamental axiomatic foundations of the ToS-Coq repository (the second is the project’s own declaration `L4_witness` in `ToS_Axioms.v`, discussed in Chapter 6). It asserts that for every proposition $P$, $P \vee \neg P$ holds.
 
 **A comment of principle from the repository.**  In the source code of the file `LawsFromDistinction.v`, a comment is attached to this axiom that deserves to be quoted explicitly:
 
@@ -268,24 +268,25 @@ The proof rests on the auxiliary lemma `L3_totality`[^2], which expresses the wo
 
 Unlike `Law_of_ExcludedMiddle`, `L3_from_distinction` *does not require* a direct appeal to the axiom `classic` in its proof—the field `exhaustive` is enough for it. However, the very existence of the field `exhaustive` with arbitrary contents in the record `Distinction` is provided, in the final analysis, by the same axiom: the universal construction `distinction_of` $(P)$ ([[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#The Construction distinction_of: Building a Distinction from a Proposition|§ 2.5 “The Construction distinction_of: Building a Distinction from a Proposition”]] of Chapter 2) rests on `classic` in building the field `exhaustive` for an arbitrary $P$. Thus `classic` works in `distinction_of`, while `L3_from_distinction` works with an already built `Distinction`.
 
-**The equivalence of `classic` and $L3$-through-distinction:
-`L3_independence`.**  The file contains one more theorem about $L3$, which completes the picture:
+**The independence of $L3$ and its coincidence with `classic`: `L3_independence`.**  The file contains one more theorem about $L3$, which completes the picture:
 
 ```coq
 Theorem L3_independence :
-  (forall D : Distinction, positive D \/ negative D)
-  -> (forall P : Prop, P \/ ~ P).
-Proof. intros _ P. exact (classic P). Qed.
+  exists p n : Prop,
+    (* L1 *) (p = p /\ n = n) /\
+    (* L2 *) ~ (p /\ n) /\
+    (* L4 *) (p -> ~ n) /\
+    (* L5 *) (forall l : Level, ~ (l << l)) /\
+    (* L3 fails *) ~ (p \/ n).
 ```
 
-It asserts that excluded middle for every act of distinction implies excluded middle for every proposition. Together with `L3_from_distinction`, which gives the converse direction, this shows that $L3$-through-distinction and `classic` are *equivalent in strength*—the same identity `classic` $=$ $L3$, now carried through in both directions. The name of the theorem, `L3_independence`, indicates its role: $L3$ does not *reduce* to the other laws; it carries its own content, exactly coinciding with the content of `classic`. It is worth stating precisely, however, what the theorem does *not* do: it does not prove—and cannot prove *within* Rocq—the metatheoretical thesis that constructive logic satisfies $L1, L2, L4,
-L5$ but not $L3$ (this thesis is genuinely metatheoretical, for it speaks of a system *without* `classic`, whereas we work in a system *with* `classic`). The theorem fixes the internally accessible part: the exact coincidence of $L3$-through-distinction and `classic`.
+It asserts that there is a pair of sides for which $L1$, $L2$, $L4$, and $L5$ hold while $L3$ does not: both sides are false, and a “third way” remains between them. It is proved without axioms. The name of the theorem, `L3_independence`, indicates its role: $L3$ does not *reduce* to the other laws; it carries its own content, exactly coinciding with the content of `classic`. This coincidence is proved separately, in both directions and also without axioms: “every proposition is the positive side of some distinction” is equivalent to excluded middle for every proposition (`every_prop_distinguishes_iff_EM`, the file `DistinctionCoDefinition.v`). At the same time, $L3$-through-distinction and `classic` differ in strength: the first is read from a field of an already built record and is proved without axioms, the second is accepted; the axiom enters where a distinction is *built* for an arbitrary proposition. It is worth stating precisely, however, what the theorem does *not* do: it does not prove—and cannot prove *within* Rocq—the metatheoretical thesis that constructive logic satisfies $L1, L2, L4, L5$ but not $L3$ (this thesis is genuinely metatheoretical, for it speaks of a system *without* `classic`, whereas we work in a system *with* `classic`). The theorem fixes the internally accessible part: the independence of $L3$ from the other laws on a pair of sides.
 
 ### The Field `exhaustive` and the Connection with Minimality
 
 The situation parallels the case of $L2$: for $L3$, the proof `L3_from_distinction` rests on a concrete *field* of the record—`exhaustive`. Without this field the law $L3$ *would not follow* from the record `Distinction`.
 
-This again agrees with the minimality of the record analyzed in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Minimality of the Record: Can One of the Four Fields Be Removed?|§ 2.6 “Minimality of the Record: Can One of the Four Fields Be Removed?”]] of Chapter 2: it was shown that without the field `exhaustive` the record loses the status of a *complete* division, since a “third way” may turn up between the sides. Chapter 3 gives the formal correlate: without the field `exhaustive`, the theorem `L3_from_distinction` would not be provable; one would have to apply `classic` separately, for each concrete $D$, to the concrete $\texttt{positive} D$ and $\texttt{negative} D$, which contradicts the idea of the *structure* of distinction as a self-standing object.
+This again agrees with the minimality of the record analyzed in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#Minimality of the Record: Can One of the Four Fields Be Removed?|§ 2.6 “Minimality of the Record: Can One of the Four Fields Be Removed?”]] of Chapter 2: it was shown that without the field `exhaustive` the record loses the status of a *complete* division, since a “third way” may turn up between the sides. Chapter 3 gives the formal correlate: without the field `exhaustive`, the theorem `L3_from_distinction` would not be provable—a pair of sides both of which are false satisfies exclusivity, and neither side holds (`third_way_without_exhaustive`, `exhaustive_not_from_exclusive`). Nor would `classic` help: it gives $\texttt{positive} D \vee \neg\,\texttt{positive} D$ but does not connect the negation of the positive side with the negative side. Exhaustiveness must be given together with the record—this is precisely the idea of the *structure* of distinction as a self-standing object.
 
 Thus the fields `exclusive` and `exhaustive` play parallel roles: in substance they fix two sides of the completeness of division (exclusivity and exhaustiveness); formally they serve as built-in proofs of $L2$ and $L3$, respectively, for every `Distinction`.
 
@@ -331,6 +332,15 @@ $$
 The positive side $\texttt{positive} D$ is the *grounding* of the determinacy of the act of distinction—of the fact that the given act distinguishes precisely *this* and not something else. If the positive ground holds, then the opposite side *has no ground* for holding at the same time—otherwise the act would cease to be an act of distinction. The statement $\texttt{positive} D \to \neg \texttt{negative} D$ is thus an expression of the fact that *the presence of a ground* for one side *closes off* the ground for the opposite one. Self-grounding *is* the structural manifestation of Sufficient Reason at the level of the record: each field of `Distinction` is grounded not from outside but through its connection with the other fields.
 
 **Connection with the field `exclusive`.**  Formally, the statement $\texttt{positive} D \to \neg \texttt{negative} D$ is derived from the field `exclusive`, which has the type $\neg(\texttt{positive} D \wedge \texttt{negative} D)$. These are equivalent forms: “not both at once” is equivalent to “if one, then not the other.” In substance, however, these forms express different aspects of one structure: `exclusive` is a symmetric statement of incompatibility; `L4_self_grounding` is a directed statement that the presence of one side excludes the other. Sufficient Reason works in both forms, but in self-grounding it shows itself as an *asymmetric* consequence, which corresponds to the ontological character of grounding.
+
+**The law’s own content: groundedness.**  For the sides of one distinction, self-grounding and exclusivity are one formula; the file proves this by a separate theorem, `L4_for_sides_is_exclusivity`. What $L4$ adds to $L2$ concerns how what is distinguished stands on its grounds: every chain of grounds is finite. On the hierarchy of levels this is a theorem without premises:
+
+```coq
+Theorem L4_grounds_are_founded :
+  forall f : nat -> Level, ~ (forall n : nat, f (S n) << f n).
+```
+
+The descent “the ground of the ground of the ground…” through the levels always ends. Order alone does not give this: the strict order of the integers has an infinite descent (`order_does_not_give_anti_regress`, the file `MetaPairStrength.v`). Groundedness is the content of $L4$ beyond the order of $L5$.
 
 ### Four Forms of the Theorem
 
@@ -382,7 +392,7 @@ This deserves special emphasis. Despite the name `L4_double_negation` and its pl
 
 ### The Axiom `L4_witness`
 
-The ToS-Coq repository has a second fundamental axiom (besides `classic`) connected with $L4$—the axiom `L4_witness`. Its role is to provide the *witnessing* of individual existence, not an arbitrary *choice*: the passage from the statement `exists x, P x` to a definite witness `{x | P x}`. This is a formal trace of the thesis of the determinedness of existence, and it *should not* be confused with the Axiom of Choice: the Axiom of Choice builds a choice function for an arbitrary family of sets, whereas `L4_witness` extracts a witness from a *single* fact of existence. In the context of the E/R/R status-transfer mechanism, this is the central technical means.
+The ToS-Coq repository has a second fundamental axiom (besides `classic`) connected with $L4$—the axiom `L4_witness`. Its role is to provide the *witnessing* of individual existence, not an arbitrary *choice*: the passage from the statement `exists x, P x` to a definite witness `{x | P x}`. This is a formal trace of the thesis of the determinedness of existence, and it *should not* be confused with the Axiom of Choice: the Axiom of Choice builds a choice function for an arbitrary family of sets, whereas `L4_witness` extracts a witness from a *single* fact of existence. In strength, however, they are not separated: the axiom is written without the condition that the witness be unique and, applied to each member of a family, gives a choice function (`l4_statement_gives_functional_choice`); the boundary between L4 and choice runs along whether the witness is unique (Chapter 10.4). In the context of the E/R/R status-transfer mechanism, this is the central technical means.
 
 Here we only mention the existence of this axiom. Its detailed discussion is in the later chapter on the axiomatic layer of ToS, which analyzes both fundamental axioms (`classic` and `L4_witness`) and their relation to the principle $P4$ (the renunciation of the Axiom of Choice) and to the status-transfer mechanism in E/R/R.
 
@@ -416,7 +426,7 @@ Since $L5$ *gives* the hierarchy itself—makes it possible as a structure—its
 
 `Level` is introduced as an inductive type representing the levels of the hierarchy. In the current formalization in `TheoryOfSystems_Core_ERR.v`, $L_1$ is *not* an atomic level in the sense of “the level of atoms” but *the fundamental level of Logic and the ground*; the next level, $L_2$, is built over it, $L_3$ over $L_2$, and so on. On `Level` a strict order operator $\ll$ is defined (formally `level_lt`, abbreviated `<<`); the entry $l_1 \ll l_2$ reads: *$l_1$ is more fundamental, closer to the ground, than $l_2$*. A function `level_depth : Level -> nat` is also defined, giving the depth of each level.
 
-Here we do not unfold the definitions of `Level` and $\ll$ in full—they belong to the later chapter on the structure of levels, which discusses the formal apparatus of $L5$ as a self-standing structure, its role in the work of E/R/R, and its connection with the principles $P1$ (*Level Separation*) and $P2$ (*Hierarchy*). In the present section we concentrate on the *theorems* that formulate the properties of this structure as a formalization of $L5$.
+Here we do not unfold the definitions of `Level` and $\ll$ in full—they are disclosed in Chapter 4 (as part of the E/R/R ontology) and in Chapter 6, which discusses the formal apparatus of $L5$ as a self-standing structure, its role in the work of E/R/R, and its connection with the principles $P1$ (*Hierarchy*—the hierarchy of levels) and $P2$ (*Criterion Precedence*). In the present section we concentrate on the *theorems* that formulate the properties of this structure as a formalization of $L5$.
 
 ### The Theorems of $L5$
 
@@ -461,16 +471,15 @@ Proof. split.
 
 The atomic level precedes the second, and the second precedes the third. Combining two concrete statements demonstrates that the hierarchy *extends* through the levels successively, forming a chain.
 
-**The absence of infinite descent: `L5_no_infinite_descent`.**  Every level has a finite depth:
+**The absence of infinite descent: `L5_no_infinite_descent`.**  Depth strictly decreases along the order:
 
 ```coq
-Theorem L5_no_infinite_descent : forall l : Level,
-  exists n : nat, level_depth l = n.
-Proof. intro l. exists (level_depth l). reflexivity. Qed.
+Theorem L5_no_infinite_descent : forall l1 l2 : Level,
+  l1 << l2 -> (level_depth l1 < level_depth l2)%nat.
+Proof. exact level_lt_depth. Qed.
 ```
 
-For every level $l$ there exists a natural number $n$ expressing its depth. The name `L5_no_infinite_descent` should be understood as an *interpretation*, not as the literal content of the theorem. Formally, the theorem proves a weaker statement: each level is assigned a finite natural depth, and this follows trivially from the definition of `level_depth`. It does *not* formulate or prove the absence of an infinite descending chain as a statement about the relation on sequences of levels—that is, it does not assert $\neg \exists f : \mathbb{N} \to \texttt{Level},\
-\forall n,\ f(n{+}1) \ll f(n)$. The substantive interpretation is nonetheless legitimate: since `Level` is given inductively and each level has a finite depth, the very construction of the type points to the absence of non-well-founded descent—the hierarchy is grounded from below, and a descent through the levels sooner or later reaches the fundamental level $L_1$. But it is important to distinguish: *this* is an interpretation resting on the inductive arrangement of `Level`, whereas the theorem `L5_no_infinite_descent` itself fixes only the finiteness of depth. The property agrees with the principle $P4$ (constructivity, the completedness of processes), which will be analyzed in detail in the later chapter on the axiomatic layer.
+If $l_1 \ll l_2$, then the depth of $l_1$ is strictly less than the depth of $l_2$. The name `L5_no_infinite_descent` should be understood as an *interpretation*, not as the literal content of the theorem. Formally, the theorem proves a statement about a measure: each step down the order decreases a natural number—the depth of the level. It does *not* formulate the absence of an infinite descending chain as a statement about the relation on sequences of levels—that is, it does not assert $\neg \exists f : \mathbb{N} \to \texttt{Level},\ \forall n,\ f(n{+}1) \ll f(n)$. But this statement follows from it—a natural number cannot decrease forever—and in the repository it is proved separately, without axioms (`no_infinite_level_regress`, the file `MetaPairStrength.v`; the same file and `GroundedOrderedStructure.v` separate the roles within the meta-pair $L4$–$L5$: the strict order of $L5$ by itself excludes cycles of any length but admits an infinite descent like $(ℤ, <)$, whereas the well-foundedness of $L4$ secures the finiteness of descent and separates $(ℕ, <)$ from $(ℤ, <)$; and the file `L5_as_Theorem.v` separates the postulate of the sequence of acts `L5-ORDER` from the preservation of structure `L5-PRESERVATION`: in every history of finite trees an earlier tree embeds into a later one—this is Kruskal’s theorem (`kruskal_full`, the file `settheory/KruskalTheorem.v`; the price is `classic`), while preservation at each step remains a premise). The substantive interpretation is therefore legitimate: the hierarchy is grounded from below, and a descent through the levels sooner or later reaches the fundamental level $L_1$. The property agrees with the principle $P4$ (finite actuality and the processual character of infinity), which will be analyzed in detail in Chapter 6 and in Part IV.
 
 ### What the $L5$ Theorems Show
 
@@ -488,13 +497,13 @@ In reality, every determinate structure *unfolds at levels* that stand in a rela
 
 The irreflexivity of the order ($l \not\ll l$) expresses that a level cannot precede itself—a molecule does not precede a molecule, a number does not precede itself, a step of reasoning does not precede itself. Transitivity ($l_1 \ll l_2 \wedge l_2 \ll l_3 \to l_1 \ll l_3$) expresses that hierarchical relations are consistent: if elementary particles precede atoms and atoms precede molecules, then particles precede molecules. The absence of infinite descent expresses that the hierarchy has a ground—some base level below which there is nothing.
 
-The $L5$ theorems in Rocq do not create these structural facts of reality. They give them formal expression through the type `Level` and the operator $\ll$. The full disclosure of $L5$ as a structural condition of all work with hierarchical systems is in the later chapters: in the chapter on the structure of levels (the formal apparatus) and in the chapter on the methodology of E/R/R (in which $L5$ corresponds to the category *Rules*—the rules that order the work of a system).
+The $L5$ theorems in Rocq do not create these structural facts of reality. They give them formal expression through the type `Level` and the operator $\ll$. The full disclosure of $L5$ as a structural condition of all work with hierarchical systems is in Chapter 4 (the E/R/R ontology, in which $L5$ corresponds to the category *Rules*—the rules that order the work of a system—and the hierarchy of levels) and in Chapter 6 (the formal apparatus of status and order resolution).
 
 With $L1$, $L2$, $L3$, $L4$, $L5$, all five laws of logic have been established in their formal representation in Rocq. The file `LawsFromDistinction.v` also contains theorems that unite these laws into a single structure—we pass to them in the next section.
 
 ## Unifying Theorems
 
-The five preceding sections presented the formal derivations of each of the laws $L1$, $L2$, $L3$, $L4$, $L5$ separately. The file `LawsFromDistinction.v` also contains theorems that *unite* these laws into a single structure. These unifying theorems are not a sum of what has already been said but self-standing formal statements showing that the laws work *jointly* in one and the same record `Distinction`, in one and the same hierarchy `Level`, in agreement with one another.
+The five preceding sections gave the formal representation of each of the laws $L1$, $L2$, $L3$, $L4$, $L5$ separately. The file `LawsFromDistinction.v` also contains theorems that *unite* these laws into a single structure. These unifying theorems gather what has already been proved into one statement and thereby show that the laws work *jointly* in one and the same record `Distinction`, in one and the same hierarchy `Level`, in agreement with one another. The statement for which the two rules of the record are needed precisely together is the co-determination of the sides (`sides_codetermined`): it does not follow from either field alone.
 
 ### Five Laws at Once: `five_laws_from_distinction`
 
@@ -512,9 +521,11 @@ Theorem five_laws_from_distinction : forall D : Distinction,
 
 This statement formulates that for every act of distinction $D$ all five structural conditions hold *at once*: the identity of both sides, the exclusivity of the sides, their exhaustiveness, self-grounding, and the hierarchy of levels.
 
-The unifying theorem gives each of the five laws in its *full* form. The law $L1$ is represented by the identity of *both* sides—both the positive, `positive D = positive D`, and the negative, `negative D = negative D`. The law $L5$ is represented by a general statement of irreflexivity *for every level*, $\forall l,\ \neg(l \ll l)$, not only for the base one. Thus the theorem does not cut down any of the laws for the sake of brevity: each of the five conjuncts is the law in the same strength in which it was analyzed separately in “The Law of Identity ($L1$)”–“The Law of Order ($L5$).”
+The unifying theorem gives each of the five laws in its *structural* form, without cutting it down. The law $L1$ is represented by the identity of *both* sides—both the positive, `positive D = positive D`, and the negative, `negative D = negative D`. The law $L5$ is represented by a general statement of irreflexivity *for every level*, $\forall l,\ \neg(l \ll l)$, not only for the base one. The general form of $L3$ for an arbitrary proposition (on the axiom `classic`), contraposition and double negation from the $L4$ block, and transitivity and the decrease of depth from the $L5$ block do not enter the conjunction—therefore the theorem is proved without axioms.
 
 The proof of the theorem is the conjunction of the proofs of each of the laws separately, analyzed in “The Law of Identity ($L1$)”–“The Law of Order ($L5$).” In substance the theorem shows that the five laws *do not compete* and *do not contradict one another*: they are five aspects of one structural integrity, each of which works at full strength without canceling the others.
+
+In this conjunction the $L4$ conjunct coincides in form with the $L2$ conjunct, and the $L1$ conjunct is the reflexivity of equality. The laws, each with its own content, are gathered in the theorem `laws_by_own_content`: $L2$ and $L3$ are the two fields of the record; $L4$ is groundedness, the finiteness of every chain of grounds over the levels; $L5$ is the strict order of levels; the last conjunct is the evidence that groundedness is content beyond order. The theorem is proved without axioms.
 
 ### The Existence of a Consistent `Distinction`: `laws_consistent`
 
@@ -527,7 +538,7 @@ Theorem laws_consistent : exists D : Distinction,
 
 The statement: there exists an act of distinction $D$ in which the positive side holds and the negative side does not. In other words, the structure `Distinction` is *not empty* even in the strict sense that an instance with concrete determinate content is realizable in it—one that is not only formally admissible but also substantively consistent.
 
-The existence of such an instance is a nontrivial formal result. The definition of `Distinction` as a record with four fields does not by itself guarantee that any instance at all can be built with substantively nonzero fields. The theorem `laws_consistent` shows that the building is possible: the universal construction `distinction_of` $(P)$, analyzed in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#The Construction distinction_of: Building a Distinction from a Proposition|§ 2.5 “The Construction distinction_of: Building a Distinction from a Proposition”]] of Chapter 2, gives the required instance for any provable proposition $P$.
+The existence of such an instance is a nontrivial formal result. The definition of `Distinction` as a record with four fields does not by itself guarantee that any instance at all can be built with substantively nonzero fields. The theorem `laws_consistent` shows that the building is possible—and shows it without axioms: the instance is presented directly, with the sides `True` and `False`. For any provable proposition $P$ such an instance is also given by the universal construction `distinction_of` $(P)$, analyzed in [[math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record#The Construction distinction_of: Building a Distinction from a Proposition|§ 2.5 “The Construction distinction_of: Building a Distinction from a Proposition”]] of Chapter 2—now at the price of the axiom `classic`.
 
 In substance this means that the laws of logic represented in the record `Distinction` are *realizable*. They are not empty, do not contradict themselves, and leave room for the existence of objects that satisfy all of them at once. This agrees with the ontological position: the structure of the real work of Logic cannot be empty, since the real *is*.
 
@@ -550,19 +561,19 @@ The second theorem (`L3_L4_combined`) unites joint exhaustiveness and self-groun
 **What the paired unions are for.**  The paired unions are not random combinations. They single out two blocks of meaning within the structure of a single act of distinction:
 
 - The block $L1 + L2$: *determinacy and incompatibility*. A side is itself, and it is not itself and not-itself at once. This is the minimal structural condition of *any determinacy whatsoever*, provable *fully constructively*, without appeal to `classic`.
-- The block $L3 + L4$: *completeness and groundedness*. There is no third between the sides, and the presence of one side grounds the absence of the other. This is the structural condition of *the completeness of division*, in which a dependence on the axiom `classic` appears (through `exhaustive`).
+- The block $L3 + L4$: *completeness and groundedness*. There is no third between the sides, and the presence of one side grounds the absence of the other. This is the structural condition of *the completeness of division*; the paired theorem itself is proved without axioms—exhaustiveness is taken from the field `exhaustive`—and the dependence on the axiom `classic` appears where a distinction is built for an arbitrary proposition (`distinction_of`).
 
-The paired unions thus do not duplicate the general five but *structure* it into two levels: the primary constructive conditions ($L1, L2$) and the conditions requiring the classical axiom ($L3, L4$ in full form). $L5$ works at a separate level of the hierarchy and does not enter these paired unions.
+The paired unions thus do not duplicate the general five but *structure* it into two blocks: determinacy and incompatibility ($L1, L2$) and completeness with groundedness ($L3, L4$). Both paired theorems are proved without axioms; the classical axiom is required by the general forms for an arbitrary proposition—`Law_of_ExcludedMiddle` and `L4_double_negation`. $L5$ works at a separate level of the hierarchy and does not enter these paired unions.
 
 ### What the Collection of Theorems Shows
 
-The twenty-two theorems of the file `LawsFromDistinction.v`—three forms for $L1$, three for $L2$, three for $L3$, four for $L4$, five for $L5$, plus four unifying ones—jointly show the following.
+The twenty-five theorems of the file `LawsFromDistinction.v`—three forms for $L1$, three for $L2$, three for $L3$, four for $L4$ and two about its own content, five for $L5$, plus five unifying ones—jointly show the following.
 
-**The five laws work in one structure.**  The record `Distinction` with four fields and the type `Level` with its order operator form *one* formal structure in which all five laws receive their formal representations. This means that the laws are not “added” to one another from different sources; they are *read* from one and the same structure from different angles.
+**The five laws work in one structure.**  The record `Distinction` with four fields and the type `Level` with its order operator are two agreeing parts of *one* formalization in which all five laws receive their formal representations: the laws of one act are read from the record, the law of order from the type of levels (the record and the type are declared separately; the file has no theorem connecting a distinction with its level). This means that the laws are not “added” to one another from different sources; they are *read* from one and the same structure from different angles.
 
 **Minimality is confirmed.**  Each law rests on a concrete place in the structure:
 
-- $L1$, on the fields `positive` and `negative` (through the reflexivity of their types `Prop`);
+- $L1$, on the fields `positive` and `negative` (through the reflexivity of equality on the type `Prop`; the proof requires no other properties of the record);
 - $L2$, on the field `exclusive`;
 - $L3$, on the field `exhaustive` (and on the axiom `classic` in the general form);
 - $L4$, on the self-grounding lemma, derivable from the field `exclusive`;
@@ -572,7 +583,7 @@ This is a structural confirmation of the minimality of the record analyzed in [[
 
 **Consistency through `laws_consistent`.**  Precision matters here. The theorem `laws_consistent` is *not* a metatheoretical proof of the consistency of the whole formal system Rocq or of the whole formalization of ToS—an internal theorem of Rocq cannot give such a proof. It shows a more modest but important fact: the record `Distinction` is *inhabited* by a concrete instance in which the positive side holds and the negative side does not. This is the local realizability of the record, a sanity check: the structure is not empty and admits a substantive example. From this it is clear that the five laws represented in the record `Distinction` leave room for the existence of an object that satisfies them jointly—but to assert the consistency of the whole system on the basis of this one theorem would be an exaggeration.
 
-**Connection with the fixed ontology.**  In accordance with the position fixed in the Methodological Introduction and spelled out in “From Structure to Theorems: Statement of the Problem” of the present chapter, the formal theorems $L1$–$L5$ neither *create* nor *ground* the laws of logic. These laws are ontologically primary; their work in reality does not depend on any formal system. The collection of theorems of `LawsFromDistinction.v` shows something else: that the simplest formalizable object (the record `Distinction`) already carries within itself all five laws as its *structural properties*, accessible to machine checking. This is formal evidence of how deeply the work of Logic is built into the very possibility of determinate existence: even a minimal formal record of the act of distinction is insufficient to hide any of the five laws—all of them manifest themselves in it ineliminably.
+**Connection with the fixed ontology.**  In accordance with the position fixed in the Methodological Introduction and spelled out in “From Structure to Theorems: Statement of the Problem” of the present chapter, the formal theorems $L1$–$L5$ neither *create* nor *ground* the laws of logic. These laws are ontologically primary; their work in reality does not depend on any formal system. The collection of theorems of `LawsFromDistinction.v` shows something else: that the simplest formalizable object (the record `Distinction`) already carries within itself the laws of one act—$L1$–$L4$—as its *structural properties*, accessible to machine checking, while the law of order $L5$ is read just as directly from the type `Level`. This is formal evidence of how deeply the work of Logic is built into the very possibility of determinate existence: even a minimal formal record of the act of distinction is insufficient to hide any of the laws of one act—all of them manifest themselves in it ineliminably.
 
 ---
 

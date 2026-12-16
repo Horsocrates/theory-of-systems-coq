@@ -2,8 +2,8 @@
 title: "Chapter 5. The Co-Definition of A and ¬A"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/05 Со-определение A и ¬ A.md"
-sourceBlob: f6c21514ab86932b165c0ceca745ab9460e859c1
-translated: 2026-10-20
+sourceBlob: 08537c43499770888ccd43d46f7fd24b6a3cecca
+translated: 2026-12-16
 status: draft
 ---
 
@@ -11,14 +11,7 @@ status: draft
 
 ### Where We Have Come From
 
-By the beginning of the present chapter, the chain traced in Chapters 1–4
-has reached its final link. From the pre-formal first principle
-$A = \exists$, the act of distinction was singled out as the first
-formalizable; this act received the record `Distinction` with four fields
-(Chapter 2); from the structure of the record the laws $L1$–$L5$ were
-derived (Chapter 3); after the laws, the principles $P1$–$P4$ and the
-structure $E/R/R$ were introduced as the next ontological layer, and in
-Chapter 4 its metaphysical application to the Absolute as well.
+By the beginning of the present chapter, the chain traced in Chapters 1–4 has reached its final link. From the pre-formal first principle $A = \exists$, the act of distinction was singled out as the first formalizable; this act received the record `Distinction` with four fields (Chapter 2); through the structure of the record the laws $L1$–$L5$ were traced (Chapter 3): $L2$ and $L3$ enter the record as its two rules, $L4$ is derived from them by a theorem, $L1$ belongs to equality, $L5$ to the hierarchy of levels; after the laws, the principles $P1$–$P4$ and the structure $E/R/R$ were introduced as the next ontological layer, and in Chapter 4 its metaphysical application to the Absolute as well.
 
 *Architecturally*, these links form the chain
 
@@ -27,20 +20,7 @@ A = \exists \;\to\; \texttt{Distinction} \;\to\;
   L1\text{–}L5 \;\to\; P1\text{–}P4 \;\to\; E/R/R.
 $$
 
-At the same time, as was noted in Chapters 3 and 4, in the *current*
-formalization the links of this chain are represented by different files
-and are not always brought together into one single theorem: the
-derivation of $L1$–$L5$ from `Distinction` and the derivation of
-$P1$–$P4$ from the laws are formal theorems, whereas the bridge
-$P1$–$P4 \to E/R/R$ is an architectural interpretation, and the
-application of $E/R/R$ to the Absolute is a metaphysical step, not a
-machine-checked one. The present chapter does not move the chain further.
-It returns to its *first link*—the record `Distinction`—and unfolds what
-was fixed in its arrangement but not fully disclosed in substance.
-Namely: the positive and negative sides of the act of distinction are not
-two separate things that are afterward somehow related. They co-arise in
-the act itself, and this co-arising is a *central* property of the
-structure, not an auxiliary remark about `Distinction`.
+At the same time, as was noted in Chapters 3 and 4, in the *current* formalization the links of this chain are represented by different files and are not always brought together into one single theorem: the laws $L1$–$L5$ and the principles $P1$–$P4$ are written as formal theorems (what in them is derived and what is given by the record itself is the subject of Chapters 3 and 4), whereas the bridge $P1$–$P4 \to E/R/R$ is an architectural interpretation, and the application of $E/R/R$ to the Absolute is a metaphysical step, not a machine-checked one. The present chapter does not move the chain further. It returns to its *first link*—the record `Distinction`—and unfolds what was fixed in its arrangement but not fully disclosed in substance. Namely: the positive and negative sides of the act of distinction are not two separate things that are afterward somehow related. They co-arise in the act itself, and this co-arising is a *central* property of the structure, not an auxiliary remark about `Distinction`.
 
 In § 2.6 of the present work this was designated as the impossibility of
 building `Distinction` having only one of the sides. At that point the
@@ -480,14 +460,7 @@ expression as syntactically ill-formed.
 impossibility. What does not have the correct type does not exist as an
 object of the given type—regardless of effort, time, and ingenuity.*
 
-This is an important point. In Chapter 3 the laws $L1$–$L5$ were derived
-as *theorems* about an arbitrary `Distinction`—statements that *hold* on
-every instance. In § 5.3 of the present chapter we pass to another kind
-of statement: statements *about the very existence of instances*. These
-statements work at the level of the *conditions of possibility* of being
-an instance of this type, not at the level of the *properties* of
-`Distinction`. Accordingly, they are established by a direct structural
-analysis of the type, not by deriving a theorem.
+This is an important point. In Chapter 3 the laws $L1$–$L4$ were obtained as *theorems* about an arbitrary `Distinction`—statements that *hold* on every instance: $L2$ and $L3$ as the very rules of the record, $L4$ as a derivation from them; $L5$ as a theorem about levels. In § 5.3 of the present chapter we pass to another kind of statement: statements *about the very existence of instances*. These statements work at the level of the *conditions of possibility* of being an instance of this type, not at the level of the *properties* of `Distinction`. Accordingly, they are established by a direct structural analysis of the type, not by deriving a theorem.
 
 ### Impossibility without the Negative Side
 
@@ -597,21 +570,10 @@ co-definition:
 
 ```coq
 Lemma co_constitution : forall P : Prop,
-  (P -> exists Q, Q = ~P) /\ ((~P) -> exists Q, Q = P).
+  positive (distinction_of P) = P /\ negative (distinction_of P) = ~ P.
 ```
 
-Precision is required here as to *what exactly* this lemma proves. Its
-proof in the repository—`split; intro H; eexists; reflexivity`—is
-trivial, and this triviality is telling: the premises $P$ and $\neg P$
-are in fact *not used* in it. The simpler statements
-$\forall P,\ \exists Q,\ Q = \neg P$ and
-$\forall P,\ \exists Q,\ Q = P$ are provable just as well. Therefore
-`co_constitution` is *not* a strong proof of co-definition in the sense of
-a dependence of the truth-values or the meaningfulness of the sides. Its
-content is more modest: as soon as a proposition $P$ is given as an
-object of the language, the expression $\neg P$ is already syntactically
-available as a proposition. This is a *minimal syntactic trace* of
-co-definition, not a full formalization of the chapter’s central thesis.
+Precision is required here as to *what exactly* this lemma proves. Its proof in the repository—`intro P. split; reflexivity`—is trivial, and this triviality is telling: both equalities hold by the definition of `distinction_of`, which itself places $P$ in the field `positive` and $\neg P$ in the field `negative`. Therefore `co_constitution` is *not* a strong proof of co-definition in the sense of a dependence of the truth-values or the meaningfulness of the sides. Its content is more modest: the canonical distinction by $P$ sets both sides, $P$ and $\neg P$, in one act. This is a *minimal syntactic trace* of co-definition, not a full formalization of the chapter’s central thesis.
 
 The exact formal support for the chapter’s thesis is given by *other*
 statements—about the connection of the sides within a full instance of
@@ -653,18 +615,7 @@ through which `Distinction` is what it is; it is not one of the
 properties of `Distinction` that could be isolated and carefully
 weakened.
 
-The following observation is especially important, and precision is
-required here as to what the formalization fixes. In the file
-`Distinction.v` the single theorem `five_properties_of_distinction`
-asserts that for every $D : \texttt{Distinction}$ *four* properties of
-distinction hold: stability ($L1$), exclusivity ($L2$), exhaustiveness
-($L3$), and self-grounding ($L4$). The fifth law $L5$ does not enter this
-theorem: $L5$ concerns the hierarchy of *levels* and is not a property of
-an individual instance $D$. It is added in the file
-`LawsFromDistinction.v`: the unifying theorem
-`five_laws_from_distinction` brings in the hierarchical layer there, and
-$L5$ is represented in it by the irreflexivity of the base level and does
-not depend on the particular $D$ (as analyzed in Chapter 3).[^5]
+The following observation is especially important, and precision is required here as to what the formalization fixes. In the file `Distinction.v` the single theorem `five_properties_of_distinction` asserts that for every $D : \texttt{Distinction}$ *four* properties of distinction hold: stability ($L1$), exclusivity ($L2$), exhaustiveness ($L3$), and self-grounding ($L4$). The fifth law $L5$ does not enter this theorem: $L5$ concerns the hierarchy of *levels* and is not a property of an individual instance $D$. It is added in the file `LawsFromDistinction.v`: the unifying theorem `five_laws_from_distinction` brings in the hierarchical layer there, and $L5$ is represented in it by the irreflexivity of the order of levels—for every level, $\forall l,\ \neg(l \ll l)$—and does not depend on the particular $D$ (as analyzed in Chapter 3).[^5]
 
 This observation has an essential meaning in light of the present
 section: if co-definition were not built into the structure, one could
@@ -693,12 +644,7 @@ side without the other. In particular:
 - There is no stage “there are two sides, but they are not yet separated.” This stage is impossible as well: the separation is the field `exclusive` itself, without which there are no two *sides*, only two arbitrary propositions.
 - There is no stage “there are two sides, separated, but with something else between them.” This stage is excluded by the field `exhaustive`: there is no third.
 
-In other words, in ToS one cannot describe a “partial” distinction in
-which some part of the structure is present while another has not yet
-arrived. Either the act of distinction is there, and then all four fields
-and all five structural consequences are there, or it is not, and then we
-have the pre-formal indistinctness to which `Distinction` as a type does not
-apply.
+In other words, a “partial” distinction, in which some part of the structure is present while another has not yet arrived, is impossible—and this is a limit not of ToS but of logic itself: a distinction either is or is not; a potential for distinction is possible as well; by construction there are no other variants. If the act of distinction is there, then all four fields and all five structural consequences are there; if it is not, we have the pre-formal indistinctness to which `Distinction` as a type does not apply. A potential is the sides already co-defined while the side is not yet assigned. In the formalization these are three statements without axioms: there is no distinction with the given sides exactly when the sides are not co-defined, and then there is no potential either (`absent_iff_not_codefined`, `absent_iff_no_potential`); what separates a potential from a distinction is a single assignment of a side (`actual_iff_potential_and_assignment`); a potential that is denied completion is contradictory—there is no fourth (`no_partial_distinction`).
 
 This conclusion has an important methodological consequence, to which we
 turn in § 5.4: the operation of negation in ToS does not work on
@@ -843,14 +789,12 @@ proofs of `exclusive` and `exhaustive`—that is, from the very
 requirements of mutual exclusivity and joint exhaustiveness—it follows
 that `negative` and $\neg \texttt{positive}$ are *logically equivalent*.
 
-This statement is easy to check structurally. If `exclusive` asserts
-$\neg (\texttt{positive} \wedge \texttt{negative})$, and `exhaustive` asserts
-$\texttt{positive} \vee \texttt{negative}$, then taken together they are *equivalent*
-to the statement $\texttt{negative}
-\leftrightarrow \neg \texttt{positive}$:
+This statement is easy to check structurally. If `exclusive` asserts $\neg (\texttt{positive} \wedge \texttt{negative})$, and `exhaustive` asserts $\texttt{positive} \vee \texttt{negative}$, then from the two together there *follows* the statement $\texttt{negative} \leftrightarrow \neg \texttt{positive}$:
 
 - From `negative` follows $\neg \texttt{positive}$—this is a reformulation of `exclusive` (if `positive`, then not `negative`, and contrapositively).
 - From $\neg \texttt{positive}$ follows `negative`—this is a direct application of `exhaustive`: one of the sides must hold, and if not the positive one, then the negative one.
+
+The converse passage is not symmetric. From the equivalence $\texttt{negative} \leftrightarrow \neg \texttt{positive}$ the incompatibility of the sides follows at once, while joint exhaustiveness follows only together with the assignment of a side, that is, at the price of $L3$. In the formalization this is written as three statements, all without axioms: the two rules of the record are equivalent to co-definition *together with* the assignment of a side (`fields_iff_codefinition_and_assignment`); from co-definition alone follow incompatibility ($L2$), self-grounding ($L4$), and the absence of a third (`L2_from_codefinition`, `L4_from_codefinition`, `binarity_from_codefinition`); and the statement “in every co-defined pair one of the sides holds” is equivalent to excluded middle (`totality_from_codefinition_iff_EM`).
 
 In other words, *any* proposition that, together with `positive`,
 satisfies `exclusive` and `exhaustive` turns out to be logically
@@ -1395,7 +1339,7 @@ numbers—and the special case of one, which is neither prime nor
 composite. A group is introduced together with its homomorphisms into
 other groups—that is, with that by which this particular group *differs*
 from other groups with the same underlying set. A category, as we shall
-see in Part VIII, is introduced at once with both aspects—objects and
+see in Part XIV, is introduced at once with both aspects—objects and
 arrows—which do not exist one without the other.
 
 This simultaneity of introducing an object and its complement is not an
@@ -1517,21 +1461,14 @@ two ways of doing mathematics; it distinguishes *two levels* at which
 mathematics works—levels that in ToS are both preserved, both needed,
 and both at work.
 
-With this final methodological observation Chapter 5 is complete.
-Chapter 6 of the present part discusses the technical axioms of Rocq on
-which work with `Distinction` rests—the classical axiom `classic` and
-the axiom `L4_witness`, which implements the mechanism of status transfer
-through E/R/R in place of the Axiom of Choice. The theme of co-definition
-unfolded in the present chapter will return in later parts each time
-structures with pairs of sides are at issue—from duality in categories
-(Part VIII) to inverse elements in groups (Part XI).
+With this final methodological observation Chapter 5 is complete. Chapter 6 of the present part discusses the axioms of the formalization: the classical axiom `classic`, on which the canonical construction `distinction_of` rests, and the axiom `L4_witness`, which implements the mechanism of status transfer through E/R/R in place of the Axiom of Choice. The theme of co-definition unfolded in the present chapter will return in later parts each time structures with pairs of sides are at issue—from duality in categories (Part XIV) to inverse elements in groups (Part XI).
 
 ---
 
 [^1]: In the file `LawsFromDistinction.v` the theorem `L2_from_distinction` asserts that $\neg(\texttt{positive} D \wedge \texttt{negative} D)$ for every $D : \texttt{Distinction}$, and its proof is a direct application of `L2_exclusivity`—that is, a direct reference to the field `exclusive` of the record.
-[^2]: Analogously to `L2`: in `LawsFromDistinction.v` the theorem `L3_from_distinction` asserts $\texttt{positive} D \vee \texttt{negative} D$ for every $D$ and is proved by a direct appeal to the field `exhaustive`.
+[^2]: Analogously to $L2$: in `LawsFromDistinction.v` the theorem `L3_from_distinction` asserts $\texttt{positive} D \vee \texttt{negative} D$ for every $D$ and is proved by a direct appeal to the field `exhaustive`.
 [^3]: The lemma is located in the file `Distinction.v`, in the section marked as co-constitution.
-[^4]: In the current version of the repository these equivalences are not stated as separate named lemmas: their formal content is fully secured by the fields `exclusive` and `exhaustive`, but the file does not yet contain standalone lemmas `negative_iff_not_positive` and `positive_iff_not_negative`. Adding them would make the formal support of co-definition explicit; this is a natural direction for refining the repository.
+[^4]: Both equivalences are stated as the lemmas `negative_iff_not_positive` and `positive_iff_not_negative` in the file `DistinctionCoDefinition.v` and are proved from the fields `exclusive` and `exhaustive` without axioms. The same file proves: each side is determined by the other up to equivalence (`negative_determined_by_positive`, `positive_determined_by_negative`); the sides of every distinction are different (`sides_distinct`); the two rules of the record are independent, and co-definition needs both (`exclusive_not_from_exhaustive`, `exhaustive_not_from_exclusive`, `codefinition_needs_exclusive`, `codefinition_needs_exhaustive`).
 [^5]: A detailed analysis of the unifying theorem and of the form in which $L5$ enters it is given in § 3.7 of Chapter 3.
 [^6]: *Cours de linguistique générale*, published in 1916 from notes of lectures given in 1906–1911, by Saussure’s students (Ch. Bally and A. Sechehaye). The cited thesis is from Part II, Chapter IV, “Linguistic Value” (section 4). In the original: “dans la langue il n'y a que des différences.” Translations of the phrase vary across editions; the text gives its sense rather than a literal rendering.
 [^7]: *Wissenschaft der Logik*: first edition 1812–1816, second edition 1832.
