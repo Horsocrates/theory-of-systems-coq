@@ -2,8 +2,8 @@
 title: "Chapter 6. What Is Proved, What Is an Observation, What Is a Horizon"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md"
-sourceBlob: 6089e965b7e22a775d704b0ec0d7c3b9b78b83d4
-translated: 2026-10-20
+sourceBlob: 66305ec52fdb6ca737d2be37ba8bc01b78b32b46
+translated: 2026-12-16
 status: draft
 ---
 
@@ -11,7 +11,7 @@ status: draft
 
 The boundary is drawn, the verdict delivered, the map charted. What remains is that without which the synthesis would be not a summary but self-praise—an *honest accounting*: what of all that has been said in the volume is **proved** by machine, what is an **observation** on top of the proved, and what is an open **horizon**, not yet reached.
 
-*The flagship: three registers of honesty. **Proved**—the machine core of the volume ([[Formalization]]): not a single open gap, on two supporting axioms. **Observation**—the syntheses (the boundary, the atlas, the seed, “everything is a process”): backed by instances, but their universality is a matter of interpretation, not a theorem. **Horizon**—the honestly named open edges: the analytic content of zeta, full transfer, Navier–Stokes regularity.*
+*The flagship: three registers of honesty. **Proved**—the machine core of the volume ([[Formalization]]): not a single open gap, on two supporting axioms. **Observation**—the syntheses (the boundary, the atlas, the seed, “everything is a process”): backed by instances, but their universality is a matter of interpretation, not a theorem. **Horizon**—the honestly named open edges: the analytic content of zeta, the transfer of formulas with quantifiers, Navier–Stokes regularity.*
 
 This chapter hides nothing. The strength of the volume lies precisely in keeping the three registers apart: not passing off an observation as a theorem, and not keeping silent about the horizon.
 
@@ -19,7 +19,7 @@ This chapter hides nothing. The strength of the volume lies precisely in keeping
 
 Every key statement of our final registry stands in exactly one of the three registers, and they must not be mixed.
 
-**Proved** (by machine). The statement is checked by the compiler: the goal is closed, and the axioms used are visible on checking. This is the solid floor—what one can rely on without reservations.
+**Proved** (by machine). The statement is checked by the compiler: the goal is closed, and the axioms used are visible on checking. This is the solid floor—what one can rely on without reservations. If a theorem stands under a premise, the premise is written in the statement itself and is part of what is proved.
 
 **Observation** (synthesis). A form recurring across many machine-checked instances but not derived by one metatheorem. Each instance is solid; the *universality* of the form is a matter of interpretation. The honest word here is “observation over cases,” not “theorem.”
 
@@ -29,17 +29,17 @@ Every key statement of our final registry stands in exactly one of the three reg
 
 The solid floor of the volume is its machine core ([[Formalization]]): *not a single* open gap (0 `Admitted`), and all of it on a surprisingly narrow axiom picture[^1].
 
-**Where the classical layer appears.** The Law of Excluded Middle (L3) is used above all in talk of the completed side—of the structure of the continuum, of a perfect subset; the uncountability of the interval itself is proved without assumptions. The witness parameter (connected with $L4$—Sufficient Reason) turns proved existence into a presentable object. The Element side—that of terminating processes—does not require it: it is *zero-axiom*, and this is checkable for each of its summary theorems.
+**Where the classical layer appears.** An answer about a given process is proved without axioms on both sides of the boundary: both “equal to a finite datum” and “equal to none”; the uncountability of the interval is also proved without axioms—for enumerations with a known rate of convergence (Chapter 10.2). The price enters with the question about all at once: about every number—WLPO; about every closed collection—no less than LPO[^6]. The Law of Excluded Middle ($L3$) covers these prices at once; on it stand above all the theorems about the structure of the continuum and about a perfect subset. The declaration `L4_witness` (connected with $L4$—Sufficient Reason) turns proved existence into a presentable object.
 
-**One honest conditionality.** There is a single place where the volume rests on a domain estimate: in the Navier–Stokes problem regularity stands *conditionally*—on the bound on the triadic interaction, which is honestly named load-bearing[^2]. Elsewhere additional dependencies are either absent or explicitly brought out and checkable.
+**Named premises.** Some theorems stand under a premise, and the premise is visible in the statement. The premises are of two kinds. Some are *prices*: WLPO, LPO, Markov’s principle, the Law of Excluded Middle; such theorems say exactly what the question costs. Others are *substantive estimates*; the main one is in the Navier–Stokes problem, where regularity stands *conditionally*—on the bound on the triadic interaction, which is honestly named load-bearing[^2].
 
 ## What Is an Observation: The Syntheses of the Volume
 
 Above the solid floor stand the syntheses—and their status must be named exactly. Each is backed by machine instances, but the *universality* of each is an observation, not a derived theorem.
 
-- **The finitization boundary $=$ the boundary of constructivity** (H1). The Element side is zero-axiom, the continuum side requires L3—checked on concrete arenas (rotations, spectrum, roots)[^3]; the unity is an observation.
-- **The reduction atlas** (H78): dozens of domain facts are read off one $2\times2$ matrix[^4].
-- **One seed** (the P1 shadow): the far side of the boundary is generated by the anti-fixedness of $\mathrm{negb}$[^5].
+- **The finitization boundary** (Chapter 1). Rotations, roots, orders, and operators ask about one thing: is the process equal to a finite datum[^3]. Each answer is proved; that their question is one is an observation.
+- **The reduction atlas** (Chapter 3). Dozens of domain facts are read off one $2\times2$ matrix[^4]. That the matrix answers two independent questions and both are decidable is a theorem; that the atlas is assembled around it is an observation.
+- **One seed** (Chapter 19.5). Four prohibitions hold exactly when the map of the two answers leaves neither of them in place—this is a theorem[^5]; that the shadow of P1 is seen in the seed is an observation.
 - **Everything is a process** (Chapter 5): every object of the volume is relocated onto a process—an organizing ontology, checked in instances, one by observation.
 
 *These four are not theorems about the world but **observations** on top of the proved: forms that are solid by machine in each case and one by interpretation. To call them theorems would be an overstatement; to call them empty would be unjust to the checked instances.*
@@ -50,11 +50,11 @@ And finally, the honestly named horizons—content that the volume *names* but d
 
 **The analytic zeta.** The Riemann Hypothesis is read *structurally*—as the symmetry of the reflection of the critical strip; the *analytic* content of the zeros of zeta—the proof of statements about the location of the nontrivial zeros—remains beyond the horizon and is honestly marked as unbuilt.
 
-**Full transfer and Loeb measure.** Nonstandard analysis gave an Element core (germs, the shadow, the derivative, the integral) and an honestly marked role-limit packaging (the ultrafilter); the *full* Łoś transfer and Loeb measure in general form are the horizon.
+**The transfer of formulas with quantifiers and Loeb measure.** Nonstandard analysis gave an Element core (germs, the shadow, the derivative, the integral) and an honestly marked role-limit packaging (the ultrafilter); the transfer of formulas *without quantifiers* is proved. The Łoś transfer for formulas with quantifiers, saturation, and Loeb measure are the horizon.
 
 **Navier–Stokes regularity.** It stands conditionally—on the load-bearing estimate (§ “What Is Proved: The Machine Core”); removing the condition is an open edge, not a proved result.
 
-**Choice-requiring functional analysis.** Hahn–Banach, Tychonoff, and Baire have real Element cores (separable, countable, sequential cases), but in general form they are not built here.
+**Choice-requiring functional analysis.** The theorems of Hahn–Banach, Tychonoff, and Baire have not yet been built in the volume. It is known that in the separable and countable case they do not need full choice; the road begins with this case.
 
 *The horizon is neither a wall nor a failure. It is the edge of the constructed, named honestly: mathematically, as the uncompleted, not as the hushed-up.*
 
@@ -69,15 +69,16 @@ The accounting itself is a *system*; let us analyze it briefly and close the vol
 
 **Well-formedness check.** Each statement is in one register; there is no mixing, and the self-assessment of the accounting is honest: this chapter itself stands in the register “observation and horizon,” not passing itself off as a theorem.
 
-And—the final word. The volume has gone from number-as-process to the concluding boundary and gathered all of mathematics under one principle: P4—there is no completed infinity; only finite stages are actual. Under it a number became a position-role, the continuum a Cauchy process, the manifold charts, the structural layer of the zeros of zeta a fixed point of a reflection, computation finitization, a function observation, the infinitesimal a germ. Not a multitude of ready things but one ontology of process, refracted by domains; one boundary separating the constructed from the named; one root of the far side. The volume does not claim to have solved more than it has solved: the solid floor is machine-checked, the syntheses are named observations, the horizons horizons. But in this honesty lies its thesis: *mathematics is a process, not a warehouse of completed objects; and what can be constructed is separable from what can only be named*.
+And—the final word. The volume has gone from number-as-process to the concluding boundary and carried one principle through twenty parts: P4—there is no completed infinity; only finite stages are actual. Under it a number became a position-role, the continuum a Cauchy process, the manifold charts, the structural layer of the zeros of zeta a fixed point of a reflection, computation finitization, a function observation, the infinitesimal a germ. Not a multitude of ready things but one ontology of process, refracted by domains; one question of the boundary—is the process equal to a finite datum; one line between the constructed and the named. The volume does not claim to have solved more than it has solved: the solid floor is machine-checked, the syntheses are named observations, the horizons horizons. But in this honesty lies its thesis: *mathematics is a process, not a warehouse of completed objects; and what can be constructed is separable from what can only be named*.
 
 ---
 
-[^1]: The axiom picture is narrow and auditable. The Element fragments are closed *without axioms* on a mass scale (“Closed under the global context”); the classical layers show their dependence explicitly—above all `classic` (L3, the Law of Excluded Middle: $\forall P,\ P\vee\neg P$). The witness parameter `L4_witness` (connected with $L4$—Sufficient Reason, but *not* identical to the whole law) and several abstract parameters (inhabited types, which produce no contradictions) are honestly shown by the same check—this is not a hidden ZFC base but an explicit list of assumptions.
-[^2]: `B_coeff_bounded` (Navier–Stokes): regularity is *conditional* on this estimate. This is not a hidden axiom but an explicitly marked load—in exactly one place in the volume.
+[^1]: The axiom picture is narrow and auditable. The Element fragments are closed *without axioms* on a mass scale (“Closed under the global context”); the classical layers show their dependence explicitly—above all `classic` (L3, the Law of Excluded Middle: $\forall P,\ P\vee\neg P$) and `L4_witness` (connected with $L4$—Sufficient Reason, but *not* identical to the whole law). There are no other axioms or abstract parameters in the formalization: more than ninety-nine of every hundred statements are closed without assumptions, and the rest stand on these two. This is not a hidden ZFC base but an explicit list of assumptions.
+[^2]: The bound on the coupling of the nonlinear term (Navier–Stokes; the field `B_raw_antisym_bounded` of the record of premises `NSCoupling`, which is also the lemma `B_coeff_bounded`): regularity is *conditional* on this estimate. This is not an axiom of the project but an explicitly named premise of the theorems of the section.
 [^3]: `finitization_principle` (`stdlib/FinitizationPrinciple`): the summary theorem of the Element arenas; “Closed under the global context.” Machine-checked, 0 axioms. The level is synthesis $+$ observation, not a universal theorem.
-[^4]: `reduction_atlas_synthesis` (`stdlib/ReductionAtlasSynthesis`). Machine-checked, 0 axioms. The compression is a structural synthesis, not a metatheorem.
-[^5]: `rolelimit_is_p1_shadow` (`nonstandard/RoleLimitIsP1Shadow`). Machine-checked, 0 axioms. A unification of the classical Lawvere/Cantor/Russell, not new theorems.
+[^4]: `reduction_atlas_synthesis` (`stdlib/ReductionAtlasSynthesis`); the two gates—`one_matrix_two_gates` (`stdlib/TwoGatesOfTheMatrix`). Machine-checked, 0 axioms. The compression is a structural synthesis, not a metatheorem.
+[^5]: `one_seed` (`nonstandard/OneSeedFourFaces`); the link with P1—`rolelimit_is_p1_shadow` (`nonstandard/RoleLimitIsP1Shadow`). Machine-checked, 0 axioms. A unification of the classical Lawvere/Cantor/Russell, not new theorems.
+[^6]: `what_decides_a_question` (`foundation/WhatDecidesAQuestion`), see Chapter 1. Machine-checked, 0 axioms.
 
 ---
 

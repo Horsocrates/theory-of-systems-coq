@@ -45,7 +45,7 @@ Now the whole part is in one table. The rows are the layers of nonstandard analy
 
 The map reads as one sentence: the left and middle columns are one and the same process mathematics (Element plus *removable* formwork by conservativity), the right one holds artifacts of the chosen set theory.
 
-And the boundary between the left and the middle runs at *one* point—the maximization of the cofinite filter to a nonprincipal ultrafilter, that is, the omniscience $\mathrm{LPO}_\omega$ (a coherent decision of “is $S$ large” for *all* subsets at once). In the foundation of the project this place is marked by the ladder of principles of omniscience $\mathrm{LLPO}\sqsubset\mathrm{WLPO}\sqsubset\mathrm{LPO}$[^2], and in the registry of set-theoretic assumptions the power set and choice are assigned to the role-limit side[^3]. This is the same finitization boundary as in thesis H1 of the whole volume: *the finitization boundary $=$ the boundary of constructivity*.
+And the boundary between the left and the middle runs at *one* point—the maximization of the cofinite filter to a nonprincipal ultrafilter, that is, the omniscience $\mathrm{LPO}_\omega$ (a coherent decision of “is $S$ large” for *all* subsets at once). In the foundation of the project this place is marked by the ladder of principles of omniscience $\mathrm{LLPO}\sqsubset\mathrm{WLPO}\sqsubset\mathrm{LPO}$[^2], and in the registry of set-theoretic assumptions the power set is assigned to the role-limit side[^3] (choice is recorded there as replaced by the law L5; Chapter X.6). This is the same finitization boundary as in the whole volume; its general thesis is the subject of Part XX.
 
 ## What We Do Not Claim: The Horizon
 
@@ -80,7 +80,7 @@ With this the part on nonstandard analysis is complete. Its thesis in one line: 
 
 [^1]: `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis`, 10 Qed): from $\mathrm{undecided} S$ follow `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the canonical case is `undecided_evens`. Machine-checked, 0 axioms.
 [^2]: The ladder is `RoleLimitLadder` (9 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Machine-checked, 0 axioms.
-[^3]: `zfc_axiom_ledger` (in `ZFCAxiomLedger`, 10 Qed): the power set and choice are placed as role-limit steps. Machine-checked, 0 axioms.
+[^3]: `zfc_axiom_ledger` (in `ZFCAxiomLedger`, 9 Qed): in the table of the registry the value role-limit stands at the power set and only at it (`only_powerset_is_role_limit`); choice is recorded as replaced by the law L5. The registry is a table written by hand: what is checked is the reading of its cells, 0 axioms.
 
 ---
 
