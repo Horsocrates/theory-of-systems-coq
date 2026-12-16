@@ -2,7 +2,7 @@
 title: "Chapter 2. Finitization without Cutoff"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/02 Финитизация без обрезания.md"
-sourceBlob: f7d6ad7f17627c6cd713877c0b377d9f1c7e2e41
+sourceBlob: beb0aa89b03fa1f19edf968e59c1fa1de0e4c498
 translated: 2026-12-16
 status: draft
 ---

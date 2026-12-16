@@ -2,7 +2,7 @@
 title: "Chapter 1. The Finitization Boundary"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/01 Граница финитизации.md"
-sourceBlob: d1df66cacab5a761405439a1d14bca0a73cbd0a2
+sourceBlob: 92ac8ca21278aa7c1671bbf6f720d27c867f7107
 translated: 2026-12-16
 status: draft
 ---
@@ -79,7 +79,7 @@ Everything listed—the finite orders of rotations, rational probabilities, the 
 | a finite datum—a fraction, a matrix, a list (an eigenvalue, the return of the powers) | the answer is computed |
 | a *record* of a number with a margin: less than $q$ or greater than $p$, where $p<q$ | one finite stage; two records of one number may give different answers |
 | the *number* itself: any question that has two different answers | no less than WLPO; “is it equal to a given fraction” is exactly WLPO |
-| a closed *collection* of processes: is it enumerable or does it contain a perfect part | no less than LPO; $L3$ suffices[^10] |
+| a closed *collection* of processes: is it enumerable or does it contain a perfect part | no less than LPO; $L3$ and witness extraction (`L4_witness`) suffice[^10] |
 | what a program *does* | no program decides |
 
 WLPO is the ability to say of every sequence of answers “yes” and “no” whether it holds only “no.” LPO is the same ability, but a “yes,” if there is one, must also be presented. The Law of Excluded Middle covers both prices and all those between them and above.
