@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-en.cjs — сверка английских страниц с русскими после правок порции (чат «Английские страницы: правки аудита»).
 //
-//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05|06|07|08 (по умолчанию 08)] [--page <часть пути EN>] [-v]
+//   node "Книги/Аудит-тома-Математика/правки-en/check-en.cjs" [--portion 01|02|03|04|05|06|07|08|09 (по умолчанию 09)] [--page <часть пути EN>] [-v]
 //
 // Только читает. Ничего не пишет ни в одну копию.
 // Хранилище — папка на три уровня выше этого файла (или TOS_REPO); копия сайта — C:/Users/abary/quartz-put-mudrosti
@@ -135,6 +135,13 @@ const PORTIONS = {
     ...['index.md', '01 Primes in Operational Ontology.md', '02 Zeta Function as Process.md', '03 Euler Product and the Link to Primes.md',
       '04 Functional Equation.md', '05 Zeta Zeros and the Zero Free Region.md', '06 Von Mangoldt Explicit Formula.md',
       '07 Riemann Hypothesis Three Forms and Map of Boundaries.md'].map((p) => ({ en: V + '13 Zeta Function and Number Theory/' + p, mode: 'full' })),
+  ],
+  // Порция 9 — Часть XIV целиком
+  '09': [
+    ...['index.md', '01 Categories as Metasystems.md', '02 Functors Natural Transformations Yoneda Lemma.md',
+      '03 Category of Systems Sys L.md', '04 Functors Between Levels and Adjunction.md',
+      '05 Adjunctions as a Universal Language of Dualities.md', '06 Processes as Universal Constructions Setoid as Topos.md',
+      '07 Synthesis All of Tos as a Category Bridge to Type Theory Map of Boundaries.md'].map((p) => ({ en: V + '14 Category of Systems/' + p, mode: 'full' })),
   ],
 };
 
@@ -379,7 +386,7 @@ function checkPage(entry, verbose) {
 
 function main() {
   const argv = process.argv.slice(2);
-  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '08';
+  const portion = argv.includes('--portion') ? argv[argv.indexOf('--portion') + 1] : '09';
   const only = argv.includes('--page') ? argv[argv.indexOf('--page') + 1] : null;
   const verbose = argv.includes('-v');
   const list = (PORTIONS[portion] || []).filter((e) => !only || e.en.includes(only));

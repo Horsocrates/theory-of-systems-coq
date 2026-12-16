@@ -2,8 +2,8 @@
 title: "Chapter 3. The Category of Systems Sys(L)"
 lang: en
 translationOf: "math/Том Математика/14 Категория систем/03 Категория систем Sys(L).md"
-sourceBlob: ef627f0837aecba5e18005ac15a4ba62bf967857
-translated: 2026-10-20
+sourceBlob: ad274ee6862f28d65e6d1676348f7e10f7d83f38
+translated: 2026-12-16
 status: draft
 ---
 
@@ -14,7 +14,7 @@ Chapter 14.1 gave the category as a metasystem; Chapter 14.2 gave functors, natu
 > **isomorphism is strictly weaker than Leibniz equality**—there exist systems isomorphic in $\Sys(L)$
 > but not equal as Rocq objects (`P3_strictly_stronger_than_iso`).
 
-The Yoneda embedding of 14.2 (the local layer) is an abstract shadow of this fact. Here the fact is *machine-proved* on a concrete category of systems. All the anchors of the chapter are in the main branch (`origin/main`): they can be cited with confidence.
+The Yoneda embedding of 14.2 is an abstract shadow of this fact. Here the fact is *machine-proved* on a concrete category of systems. The compiler closes all the anchors of the chapter without axioms: they can be cited with confidence.
 
 ## A System Is an Object, a Morphism Is the Preservation of a Criterion
 
@@ -57,7 +57,7 @@ This is the center of the chapter and one of the summits of Part XIV. The relati
 Together this is `P3_separation_categorical`: *isomorphism is strictly weaker than Leibniz equality*. Isomorphism preserves everything visible “from outside”—the predicate-criterion (`iso_implies_predicate_equiv`), the bijection of elements, well-formedness—but *not* every internal marking: for example, the position bound is *not* invariant under isomorphism (`position_bound_not_iso_invariant`).
 [^5]
 
-**Why this is P3.**  P3 (Intensional Identity) asserted that *intensional* identity is finer than extensional coincidence. Here this becomes an exact categorical theorem: “to behave in the same way with respect to all arrows” (isomorphism) is *strictly weaker* than “to be the same object” (Leibniz equality). The link with 14.2 is direct: the Yoneda embedding (the local layer of 14.2) says that an object is determined by its roles *up to isomorphism*—and P3 adds that this precision is *not* identity. The categorical structure works invariantly with isomorphism; Leibniz equality remains a *meta-level* relation of Rocq objects and is not a categorical invariant—this is an *honest* boundary, not a defect.
+**Why this is P3.** P3 (Intensional Identity) asserted that *intensional* identity is finer than extensional coincidence. Here this becomes an exact categorical theorem: “to behave in the same way with respect to all arrows” (isomorphism) is *strictly weaker* than “to be the same object” (Leibniz equality). The link with 14.2 is direct: the Yoneda embedding (14.2) says that an object is determined by its roles *up to isomorphism*—and P3 adds that this precision is *not* identity. The categorical structure works invariantly with isomorphism; Leibniz equality remains a *meta-level* relation of Rocq objects and is not a categorical invariant—this is an *honest* boundary, not a defect.
 
 ## E/R/R Analysis: The Category of Systems as E/R/R, Categorically
 
@@ -77,16 +77,16 @@ Together this is `P3_separation_categorical`: *isomorphism is strictly weaker th
 
 ## What the Chapter Has Prepared
 
-The category of systems $\Sys(L)$ has been built (`SystemCat`, 29 Qed) with morphisms as criterion-preserving transfers (`SystemMorphism`, 17 Qed); the categorical iso/mono/epi have coincided with the systemic ones; the initial and terminal objects exist (at levels $LS L$, not at the bottom—P4); the forgetful `ElementsFunctor` is faithful and preserves isomorphisms. The core is the machine theorem `P3_strictly_stronger_than_iso`: *isomorphism is strictly weaker than Leibniz equality*. Everything is in `origin/main`, 0 axioms.
+The category of systems $\Sys(L)$ has been built (`SystemCat`, 29 Qed) with morphisms as criterion-preserving transfers (`SystemMorphism`, 17 Qed); the categorical iso/mono/epi have coincided with the systemic ones; the initial and terminal objects exist (at levels $LS L$, not at the bottom—P4); the forgetful `ElementsFunctor` is faithful and preserves isomorphisms. The core is the machine theorem `P3_strictly_stronger_than_iso`: *isomorphism is strictly weaker than Leibniz equality*. Everything is 0 axioms by the compiler.
 
 Next comes Chapter 14.4: functors *between levels* (`embed`/`forget`) and their adjunction—the crown of Part XIV, where the principle of complementarity turns out to be the categorical adjunction $\texttt{embed}\dashv\texttt{forget}$ (`embed` is the left adjoint, `forget` the right one).
 
 ---
 
-[^1]: `src/SystemMorphism.v` (17 Qed, 0 Admitted; in `origin/main`; isomorphism is defined constructively, without the Axiom of Choice—the file declares 0 axioms): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ refl./sym./trans.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).
-[^2]: `src/SystemCategory.v` (29 Qed, 0 axioms; in `origin/main`): `SystemCat` $L$ as a `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.
+[^1]: `src/SystemMorphism.v` (17 Qed, 0 Admitted; isomorphism is defined constructively, without the Axiom of Choice; all declarations closed by `Print Assumptions`): `ElemOf`, `Record SystemMorphism` (`mkSystemMorphism`), `id_morphism`, `compose_morphism`, `morphism_eq` (+ refl./sym./trans.), `compose_assoc`, `compose_id_left`/`_right`; `is_embedding`, `is_surjection`, `is_isomorphism` (+ `iso_symmetric`, `iso_pair_predicate_equiv`).
+[^2]: `src/SystemCategory.v` (29 Qed, 0 axioms): `SystemCat` $L$ as a `Category`; `SystemCat_valid`, `SystemCat_comp_is_compose`, `SystemCat_id_is_id`; `SystemCat_iso_iff_isomorphism`, `embedding_implies_SystemCat_mono`, `surjection_implies_SystemCat_epi`, `SystemCat_iso_compose`.
 [^3]: `SystemCategory.v`: `empty_system`, `empty_is_initial`; `unit_system`, `unit_is_terminal`; `SystemCat_initial_unique`, `SystemCat_terminal_unique`; `SystemCat_LS_has_initial_and_terminal`.
-[^4]: `src/ERR_Categorical.v` (24 Qed, 0 axioms; in `origin/main`): `ElementsFunctor`, `ElementsFunctor_obj`/`_mor`, `ElementsFunctor_faithful`, `ElementsFunctor_preserves_iso`; `iso_gives_element_bijection`.
+[^4]: `src/ERR_Categorical.v` (24 Qed, 0 axioms): `ElementsFunctor`, `ElementsFunctor_obj`/`_mor`, `ElementsFunctor_faithful`, `ElementsFunctor_preserves_iso`; `iso_gives_element_bijection`.
 [^5]: `ERR_Categorical.v`: `P3_eq_implies_iso`, `iso_implies_predicate_equiv`, `P3_strictly_stronger_than_iso`, `iso_not_implies_P3`, `P3_separation_categorical`, `position_bound_not_iso_invariant`, `well_formed_iso_invariant`, `err_decomposition`.
 
 ---

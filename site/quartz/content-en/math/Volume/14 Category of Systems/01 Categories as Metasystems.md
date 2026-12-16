@@ -2,8 +2,8 @@
 title: "Chapter 1. Categories as Metasystems"
 lang: en
 translationOf: "math/Том Математика/14 Категория систем/01 Категории как метасистемы.md"
-sourceBlob: 93a66e8ff02a43ce4dc9b50ba587e18ad83acd86
-translated: 2026-10-20
+sourceBlob: 860881357ce33e955b3078689f663d15abb4314e
+translated: 2026-12-16
 status: draft
 ---
 
@@ -76,13 +76,13 @@ $$
 \texttt{cat\_obj} : \mathrm{Type}, \quad \texttt{cat\_mor}\ a\ b : \mathrm{Type}.
 $$
 
-In the *basic categorical layer of this chapter* no axiom of choice is used; the equality of morphisms is a constructive setoid relation (`cat_mor_eq`), not the Leibniz one. `Category.v` is closed without axioms (20 machine-checked lemmas, 0 axioms). The *process* categories further on (14.6) have their own axiom price (they inherit `classic` through the Cauchy layer); this will enter the map of boundaries in 14.7.
+In the *basic categorical layer of this chapter* no axiom of choice is used; the equality of morphisms is a constructive setoid relation (`cat_mor_eq`), not the Leibniz one. `Category.v` is closed without axioms (20 machine-checked lemmas, 0 axioms). The compiler also closes the *process* categories further on (14.6) without axioms: the law of excluded middle stands lower down, in two lemmas of `ProcessArithmetic.v`, and the statements of the process categories do not rest on them; this will enter the map of boundaries in 14.7.
 
 The link with Part X is direct: there a “set” was read as a *mode* (a forgetful functor from structure) rather than a primary object. The category inherits this honesty: its carrier is a type (a rule of construction), not a completed set-object.
 
 ## The First New Working Category of the Part: `SetoidCat`
 
-So that the metalanguage does not remain a declaration, in the *locally built* layer `src/category/` we build a concrete, nontrivial category—the *category of setoids* (the first new working category of the part after the basic `TypeCat`). A *setoid* is a type with an equivalence relation given on it; a *morphism of setoids* is a function that *respects* the relation; the equality of morphisms is *pointwise* (by the relation of the target). All the laws of the category are derived *componentwise* from the reflexivity/symmetry/transitivity of the target relation.[^3]
+So that the metalanguage does not remain a declaration, in the layer `src/category/` we build a concrete, nontrivial category—the *category of setoids* (the first new working category of the part after the basic `TypeCat`). A *setoid* is a type with an equivalence relation given on it; a *morphism of setoids* is a function that *respects* the relation; the equality of morphisms is *pointwise* (by the relation of the target). All the laws of the category are derived *componentwise* from the reflexivity/symmetry/transitivity of the target relation.[^3]
 
 Why `SetoidCat` in particular? Because the natural equality of hom-sets is a *setoid* equality (the equality of morphisms `cat_mor_eq`), not the Leibniz one. `TypeCat` uses pointwise *Leibniz* equality of *values* ($f\sim g := \forall x,\ f x=g x$); to receive the hom-functor $\mathrm{Hom}(x,-)$ of an arbitrary category functorially, one needs a codomain in which the equalities of the hom-types themselves are *setoid* relations. `SetoidCat` serves as exactly that: it is what will make the Yoneda lemma possible in Chapter 14.2, and in Chapter 14.6 it will turn out to be a constructive predicate topos layer (finite limits and colimits, cartesian closedness, a predicate subobject classifier).
 
@@ -112,9 +112,9 @@ Yoneda embedding**. This will give an exact form to the thesis already built int
 
 ---
 
-[^1]: `src/stdlib/Category.v` (20 Qed, 0 axioms; in `origin/main`): `Record Category` with the fields `cat_obj`, `cat_mor`, `cat_mor_eq` (the equality of morphisms), `cat_id`, `cat_comp` and the axioms `cat_assoc`, `cat_id_l`, `cat_id_r`, `cat_comp_compat`; plus `TypeCat`, `is_iso`/`is_mono`/`is_epi`, `is_initial`/`is_terminal`, `opposite_cat`.
+[^1]: `src/stdlib/Category.v` (20 Qed, 0 axioms): `Record Category` with the fields `cat_obj`, `cat_mor`, `cat_mor_eq` (the equality of morphisms), `cat_id`, `cat_comp` and the axioms `cat_assoc`, `cat_id_l`, `cat_id_r`, `cat_comp_compat`; plus `TypeCat`, `is_iso`/`is_mono`/`is_epi`, `is_initial`/`is_terminal`, `opposite_cat`.
 [^2]: The same 20 Qed of the file `Category.v`: `iso_refl`, `iso_sym`, `iso_trans`, `iso_inv_unique`, `cat_id_unique`, `comp_mono`, `comp_epi`, `iso_is_mono`, `iso_is_epi`, `initial_unique_up_to_iso`, `terminal_unique_up_to_iso`, `iso_in_opposite`, and others. All 0 axioms.
-[^3]: `src/category/SetoidCategory.v` (3 Qed, 0 axioms): `Setoid` (a carrier + `st_eq`/`st_refl`/`st_sym`/ `st_trans`), `SetoidMor` (a map + `sm_resp`), `SetoidCat` as a `Category` (`SetoidCat_mor_eq_iff`, `SetoidCat_comp_map`, `SetoidCat_id_map`); `discrete_setoid` as an example. *A caveat on reproducibility:* the layer `src/category/` (13 files, 49 Qed, 0 axioms, `Print Assumptions`${}={}$“Closed under the global context”, commit `90ebd74`) has been built and checked *locally*; synchronization with the main branch is an item of the checklist (plan v2).
+[^3]: `src/category/SetoidCategory.v` (3 Qed, 0 axioms): `Setoid` (a carrier + `st_eq`/`st_refl`/`st_sym`/ `st_trans`), `SetoidMor` (a map + `sm_resp`), `SetoidCat` as a `Category` (`SetoidCat_mor_eq_iff`, `SetoidCat_comp_map`, `SetoidCat_id_map`); `discrete_setoid` as an example. *The price of the layer:* `src/category/` (21 files, 264 `Qed`, 489 declarations) has been checked by the compiler declaration by declaration: `Print Assumptions` gives “Closed under the global context”.
 
 ---
 
