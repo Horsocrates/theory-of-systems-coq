@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**433 files / 5891 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=231 / s1=50 / s0=0
+**434 files / 5935 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=232 / s1=50 / s0=0
 
 ---
 
@@ -15730,4 +15730,88 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Переходная машина восьмишагового прохода рассуждения обобщена на произвольную конечную таблицу этапов 0..last с разделением посылок по теоремам: grounds_earlier для устойчивости срезов и ацикличности FunctionalSystem, returns_go_earlier для инварианта и запрета прыжков вперёд, ослабленное returns_stay_inside для завершения. Общие типы состояния позволяют получить восьмишаговую машину как дефиниционный частный случай, а необходимость каждого из трёх условий на таблицу подтверждена отдельным конечным контрпримером.
 > _Caveat:_ Топологический порядок конечного ациклического графа, индуктивный инвариант и лексикографическая натуральная мера завершения стандартны. Файл не доказывает соответствие исполняемого кода ЦУП этой модели (это проверяется тестами программы) и не проверяет истинность содержания записей, так как rule остаётся параметром. Граница stage_work_left ограничивает только подачи записей ERecord и не ограничивает число команд оператора EOperator. Одна таблица моделирует одну линейную цепочку этапов без параллельного ветвления. StageProcess импортирует ReasoningConstitution, хотя по содержанию общая форма стоит раньше: уже принятый файл не менялся. Все 66 объявлений закрыты в глобальном контексте без аксиом.
+
+---
+
+## #2248 - `src/foundation/GroundedReturn.v` - score 2 (methods)
+
+**Revision along sufficient grounds under doubt and bridge to stage tables**
+
+- **Topic.** Models recorded sufficient grounds (conjunctive premises with alternative grounds for the same conclusion) and determines which units remain standing or must be revised when a list of units is placed under doubt. Proves stabilization of round-by-round checking within length gs rounds, constructive decidability, exact characterization of falling units, correspondence with acyclic stage tables from StageProcess.v, comparison with go_back on the eight-step reasoning table of ReasoningConstitution.v, and examples on alternative, copied, and cyclic grounds.
+- **Role.** Formal model of ground-directed revision (audit direction C3). GroundedReturn imports grounds_earlier from foundation.StageProcess and takes, PassState, ps_recs, go_back from foundation.ReasoningConstitution to compare ground-directed revision against tail truncation without modifying the accepted files.
+- **Counts.** Qed 44 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: List, Arith, Lia, Bool, Relations; foundation.ReasoningConstitution; foundation.StageProcess
+- **E/R/R.** _Elements:_ Идентификаторы единиц рассуждения или этапов (nat), записи достаточных оснований Ground (пара списка посылок gr_from : list nat и вывода gr_to : nat), конечные списки принятых без основания единиц given, записанных оснований gs, поставленных под сомнение единиц doubt и пошаговых срезов проверки standing doubt n. _Roles:_ Проекции gr_from и gr_to выделяют посылки и вывод основания; предикаты stands и revised задают стоящие и пересматриваемые при сомнении единицы; отношение rests_on описывает достижимость вниз по основаниям; булева функция memb и рекурсивная функция standing выполняют проверку по кругам; функция table_grounds переводит таблицу зависимостей этапов tk на участке 0..last в список оснований. _Rules:_ Поставленная под сомнение единица не стоит (doubted_does_not_stand); единица стоит только из given или при наличии несомненного основания из gs, все посылки которого стоят (stands_has_a_ground, stands_is_least); сужение списка сомнений сохраняет стоящие единицы (fewer_doubts_keep_more); не стоит ровно то, что под сомнением либо потеряло все свои достаточные основания (falls_exactly_without_grounds); для таблицы этапов с условием grounds_earlier возврат к этапу j оставляет ровно те этапы k <= last, которые не опираются на j (table_return_keeps_exactly), а все пересматриваемые этапы лежат в хвосте j <= k (tail_return_misses_nothing). _P4:_ Пошаговая проверка standing doubt n только дописывает элементы (rounds_only_add) и стабилизируется не более чем за length gs кругов по счёту задействованных записей из gs через Nat.eq_dec без классической логики (rounds_suffice, stands_decided, stands_or_not). Копирование зависимого пути не создаёт независимой опоры (a_copy_restores_nothing), а две единицы, названные основанием только друг для друга, не стоят (a_circle_grounds_nothing).
+- **Classical counterpart.** Justification-based Truth Maintenance Systems without non-monotonic out-lists (Doyle 1979; McAllester 1990), monotone Horn-clause / AND-OR hypergraph forward reachability, and least fixed points on a finite lattice (Knaster-Tarski / Kleene iteration). Here units are natural numbers, each Ground pairs a conjunctive premise list gr_from with a single conclusion gr_to, alternative grounds share gr_to, stabilization in at most length gs rounds is proved constructively via Nat.eq_dec on the active-ground count without NoDup or classical logic, and stage tables from StageProcess.v and ReasoningConstitution.v are embedded through table_grounds to compare ground-based revision with tail truncation go_back.
+- **Tags.** foundation, grounded-return, revision, architecture-of-reasoning, stage-process, E/R/R, P4, decidability, 0-axioms
+- **Notes.** Направление C3 (сдача C3-01, 17.12.2026). В файле 54 объявления (1 Record, 2 Inductive, 6 Definition, 1 Fixpoint, 19 Lemma, 25 Theorem), 44 Qed, 0 Defined, 0 Admitted, 0 аксиом; счётчик в шапке совпадает с файлом. Сверка с неизменённым Priemka.v (10 определений каркаса и 25 утверждений) и Print Assumptions по всем 54 объявлениям пройдены на Rocq 9.0.1.
+
+**Lemmas (54):**
+
+| name | kind | role |
+|---|---|---|
+| `Ground` | Record | Запись одного достаточного основания: список посылок gr_from и обосновываемая единица gr_to. |
+| `stands` | Inductive | Индуктивный предикат: единица стоит при списке сомнений doubt из given либо по основанию из gs. |
+| `revised` | Definition | Пересматриваемая единица: стояла при пустом списке сомнений и не стоит при doubt. |
+| `rests_on` | Inductive | Рефлексивно-транзитивная достижимость вниз по записям оснований gs от вывода к посылкам. |
+| `memb` | Definition | Булева проверка вхождения натурального числа в список через existsb (Nat.eqb x). |
+| `standing` | Fixpoint | Пошаговая проверка по кругам: нулевой круг берёт несомненные given, круг S m добавляет выводы готовых оснований. |
+| `memb_true_iff` | Lemma | Равносильность memb x l = true и пропозиционального вхождения In x l. |
+| `memb_false_iff` | Lemma | Равносильность memb x l = false и отсутствия элемента в списке ~ In x l. |
+| `fewer_doubts_keep_more` | Theorem | Антимонотонность по сомнениям: если список сомнений d вложен в d', то всё стоящее при d' стоит и при d. |
+| `doubted_does_not_stand` | Theorem | Единица, входящая в список сомнений d, не стоит при d. |
+| `stands_has_a_ground` | Theorem | Всякая стоящая единица либо входит в given, либо имеет в gs основание с стоящими посылками. |
+| `stands_is_least` | Theorem | Принцип наименьшей замкнутости для stands относительно несомненных given и несомненных оснований из gs. |
+| `ground_ready_iff` | Lemma | Спецификация булева фильтра готового основания: вывод не в d и все посылки входят в текущий список l. |
+| `round_is_sound` | Theorem | Корректность проверки по кругам: всякий элемент standing given gs d n удовлетворяет stands given gs d. |
+| `rounds_only_add` | Theorem | Монотонность одного шага проверки: элементы круга n сохраняются на круге S n. |
+| `rounds_mono` | Lemma | Монотонность проверки на произвольное число шагов: при m <= n список круга m вложен в список круга n. |
+| `filter_length_le` | Lemma | Длина отфильтрованного списка не превосходит длины исходного списка. |
+| `filter_sub_length` | Lemma | Поточечное следование булевых фильтров на списке даёт неравенство длин, а при равенстве длин — совпадение списков filter. |
+| `bounded_ascent_stops` | Lemma | Конструктивная лемма остановки: неубывающая функция f <= L с 1 + k <= f k имеет соседнее совпадение f i = f (S i) при i < L. |
+| `round_stabilizes` | Lemma | Существование круга m <= length gs, замкнутого относительно всех несомненных оснований из gs. |
+| `rounds_suffice` | Theorem | Полнота конечной проверки: всякая стоящая единица попадает в standing на круге length gs. |
+| `stands_decided` | Theorem | Точное совпадение предиката stands и принадлежности списку standing на круге length gs. |
+| `stands_or_not` | Theorem | Конструктивная разрешимость предиката stands для любых списков given, gs, d и единицы x. |
+| `all_stand_or_one_falls` | Lemma | Для любого списка посылок ps конструктивно либо все его элементы стоят, либо найдётся элемент, который не стоит. |
+| `falls_exactly_without_grounds` | Theorem | Критерий падения: единица не стоит тогда и только тогда, когда она под сомнением либо не в given и в каждом её основании не стоит хотя бы одна посылка. |
+| `all_stand_or_one_rests` | Lemma | Свёртка дизъюнкции по списку посылок: либо все посылки стоят при d, либо одна из них опирается по rests_on на элемент из d. |
+| `stands_or_rests_on_doubted` | Lemma | Единица, стоявшая до сомнения, конструктивно либо продолжает стоять при d, либо опирается по rests_on на некоторый элемент из d. |
+| `revised_rests_on_a_doubted` | Theorem | Всякая пересматриваемая при сомнении d единица опирается по цепочке rests_on хотя бы на одну единицу из d. |
+| `independent_stays` | Theorem | Единица, стоявшая до сомнения и не опирающаяся по rests_on ни на один элемент d, продолжает стоять. |
+| `another_ground_keeps` | Theorem | Несомненный вывод сохраняется, если у него есть хотя бы одно основание со стоявшими посылками, не опирающимися на d. |
+| `single_ground_falls` | Theorem | Если у каждого вывода не более одного основания в gs и выводы не входят в given, то опора на сомнительную единицу лишает вывод устойчивости. |
+| `table_grounds` | Definition | Перевод таблицы этапов 0..last с функцией зависимостей tk в список оснований mkGround (tk k) k. |
+| `in_table_grounds_iff` | Lemma | Описание элементов table_grounds last tk как записей mkGround (tk k) k при k <= last. |
+| `table_grounds_unique` | Lemma | Единственность записи основания в table_grounds last tk для каждого номера вывода gr_to. |
+| `table_stage_stands_below` | Lemma | Индуктивное по верхней границе доказательство устойчивости всех этапов k <= last при условии grounds_earlier. |
+| `table_stage_stands` | Theorem | При grounds_earlier каждый этап k <= last стоит в записи table_grounds last tk до введения сомнений. |
+| `table_return_keeps_exactly` | Theorem | При grounds_earlier и сомнении [j] этап k <= last стоит тогда и только тогда, когда он не опирается по rests_on на j. |
+| `table_rests_on_le` | Lemma | При grounds_earlier достижимость rests_on в table_grounds от k к j влечёт j <= k. |
+| `tail_return_misses_nothing` | Theorem | При grounds_earlier всякий пересматриваемый при сомнении [j] этап k удовлетворяет j <= k, поэтому хвостовой откат ничего не упускает. |
+| `pass_domain_check` | Lemma | Вычислительная проверка совпадения standing на таблице takes с условием k < j для всех 1 <= j <= 7 и 0 <= k <= 7. |
+| `pass_return_to_a_domain` | Theorem | На восьмишаговой таблице takes при сомнении в шаге j (1 <= j <= 7) этап k <= 7 стоит тогда и только тогда, когда k < j. |
+| `pass_foundation_check` | Lemma | Вычислительная проверка standing на таблице takes при сомнении [0] для всех этапов 0 <= k <= 7. |
+| `pass_return_to_the_foundation` | Theorem | На восьмишаговой таблице takes при сомнении в нулевом шаге [0] среди k <= 7 стоят в точности домены 1 <= k <= 4. |
+| `go_back_to_the_foundation_keeps_nothing` | Theorem | Хвостовой откат go_back к нулевому шагу полностью очищает список текущих записей ps_recs. |
+| `two_paths` | Definition | Пример записи с двумя независимыми путями к 3 ([0; 1] и [2]) и шагом от 3 к 4. |
+| `copied_path` | Definition | Пример записи, где второй путь к 3 проходит через единицу 2, сама опирающуюся на 0. |
+| `circle` | Definition | Пример циклической записи из двух единиц 0 и 1, указывающих друг на друга как на основание. |
+| `stands_by_check` | Lemma | Достаточное булево условие устойчивости через memb на круге length gs для конкретных примеров. |
+| `falls_by_check` | Lemma | Достаточное булево условие неустойчивости через memb = false на круге length gs для конкретных примеров. |
+| `second_path_keeps` | Theorem | В примере two_paths при сомнении [0] единицы 3 и 4 продолжают стоять за счёт второго основания [2]. |
+| `two_doubts_together` | Theorem | В примере two_paths единица 3 выдерживает сомнение [0] и сомнение [2] по отдельности, но падает вместе с 4 при [0; 2]. |
+| `resting_is_not_falling` | Theorem | В примере two_paths единица 3 опирается по rests_on на 0, но продолжает стоять при сомнении [0]. |
+| `a_copy_restores_nothing` | Theorem | В примере copied_path единица 3 стоит без сомнений, но падает при сомнении [0], так как оба пути зависят от 0. |
+| `a_circle_grounds_nothing` | Theorem | В циклической записи circle без принятых given ни 0, ни 1 не стоят даже при пустом списке сомнений. |
+
+**Key lemmas (deep):**
+
+- **`rounds_suffice`** - Доказывает, что всякая единица, удовлетворяющая индуктивному предикату stands given gs d, входит в список пошаговой проверки standing given gs d (length gs). Доказательство обходится без классической логики и без допущения отсутствия повторов в gs: отслеживается длина подсписка активных оснований filter по gs, которая неубывает, ограничена length gs и при равенстве на соседних кругах (проверяемом через Nat.eq_dec) даёт замкнутость следующего круга относительно всех оснований из gs. _(termination, fixed-point, P4, constructive)_
+- **`falls_exactly_without_grounds`** - Главное утверждение файла: устанавливает двустороннюю равносильность между ~ stands given gs d x и дизъюнкцией «x входит в список сомнений d либо x не входит в given и каждое основание g из gs с выводом x содержит посылку p, для которой ~ stands given gs d p». Прямая импликация выводится конструктивно благодаря разрешимости stands_or_not и проверке memb x d. _(characterization, grounds, revision)_
+- **`table_return_keeps_exactly`** - Связывает возврат по основаниям с произвольной конечной таблицей этапов из StageProcess.v при условии grounds_earlier. Так как в table_grounds last tk у каждого этапа ровно одна запись основания и given пуст, выполняются условия теорем independent_stays и single_ground_falls: при сомнении [j] этап k <= last стоит тогда и только тогда, когда в графе таблицы нет пути rests_on от k к j. Отсюда же следует tail_return_misses_nothing: любой пересматриваемый этап удовлетворяет j <= k. _(stage-table, bridge, reachability)_
+- **`pass_return_to_the_foundation`** - Показывает точное отличие возврата по основаниям от хвостового отката go_back на восьмишаговой таблице рассуждения takes из ReasoningConstitution.v. При сомнении в любом из шагов 1..7 (шесть доменов и ответ) оба подхода оставляют ровно шаги k < j (pass_return_to_a_domain), тогда как при сомнении в нулевом шаге [0] хвостовой откат очищает все записи (go_back_to_the_foundation_keeps_nothing), а возврат по основаниям сохраняет домены 1..4, не читающие шаг 0 по таблице takes. _(architecture-of-reasoning, comparison, foundation-step)_
+
+**Uniqueness - score 2 (methods).** Пересмотр при сомнении сведён к наименьшей индуктивной неподвижной точке над списком достаточных оснований с альтернативами. Полное совпадение с конечной проверкой за length gs кругов доказано конструктивно через счёт активных оснований без классической логики и без требования отсутствия повторов в gs. Через отображение table_grounds установлено соотношение с принятым хвостовым откатом go_back: на любой ацикличной таблице этапов хвостовой откат не пропускает ни одной единицы, потерявшей основание (tail_return_misses_nothing), а на восьмишаговой таблице рассуждения совпадает с возвратом по основаниям для шагов 1..7 (шесть доменов и ответ), но расходится при возврате к шагу 0, где домены 1..4 сохраняют основания.
+> _Caveat:_ Монотонная достижимость в конечных И-ИЛИ гиперграфах (Хорн-замыкание, монотонные JTMS) и стабилизация за число правил стандартны. «Не стоит» (~ stands doubt x) означает отсутствие действующего основания в записи, а не доказанную ложность вывода. Содержательная достаточность записанных оснований не проверяется: списки given и gs подаются на вход. Разбор случаев по дизъюнкции неявно не моделируется и требует отдельной записи основания. Файл не утверждает, что исполняемая программа выполняет возврат таким образом; функция go_back в принятых файлах ReasoningConstitution.v и StageProcess.v остаётся без изменений. GroundedReturn импортирует foundation.ReasoningConstitution и foundation.StageProcess. Все 54 объявления закрыты в глобальном контексте без аксиом.
 
