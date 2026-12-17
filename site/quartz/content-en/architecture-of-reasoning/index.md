@@ -5,7 +5,7 @@ aliases:
   - Navigation
 lang: en
 translationOf: "architecture-of-reasoning/index.md"
-sourceBlob: de7e6fcbf1a288bd9689cfa952c1b8da3ccfba34
+sourceBlob: 5dc71bd180c0f870a3481907c5d5a553cd06fcdd
 translated: 2026-10-20
 status: draft
 ---
@@ -103,7 +103,7 @@ All eight look like reasoning: an eye that seeks the error in the content of the
 
 **Diagnosis** goes from the end to the beginning. When a conclusion has turned out to be wrong, the error in it is more often a symptom than a cause: the conclusion inherited the defect of a preceding domain. There is one rule: **look for the error in the earliest violated domain.** If the defect is in clarification, improving the comparison is pointless: first clarify, then revise everything that was built on the unclarified.
 
-**Order is compatible with returns, and this is proven.** In the model of a course of reasoning there are eight steps: the foundation, the six domains, and the answer. Only an accepted record leads forward; only a return with a named reason leads back. A return removes the record of the step returned to and all the records after it: what was built on a defect is built anew. With a finite number of attempts and returns the course always ends—in an answer or in a stop at a named step. The model describes the order of records; living thought is free to run ahead and to return ([[Library/Formalization|Formalization]]).
+**Order is compatible with returns, and this is proven.** In the model of a course of reasoning there are eight steps: the foundation, the six domains, and the answer. Only an accepted record leads forward; only a return with a named reason leads back. A return removes the record of the step returned to and all the records after it: what was built on a defect is built anew. With a finite number of attempts and returns the course always ends—in an answer or in a stop at a named step. A more precise return is proven separately: only what has lost all its sufficient grounds is revised. A conclusion stays in force if it has another sufficient ground that does not rest on the defect. The model describes the order of records; living thought is free to run ahead and to return ([[Library/Formalization|Formalization]]).
 
 **Reflection along the way.** In the architecture reflection stands last, but it works not only at the end: background observation catches an error earlier—to notice a missed clarification during framework selection is easier than after the conclusion. There is also the opposite extreme: if reflection interrupts every step, thinking is paralyzed. The balance is checkpoints at the junctions of domains: before framework selection—has enough been recognized and clarified; before the conclusion—is the comparison complete; before action—have the limits been taken into account.
 
