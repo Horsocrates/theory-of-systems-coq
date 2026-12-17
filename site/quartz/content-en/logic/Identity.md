@@ -4,7 +4,7 @@ aliases:
   - Law of Identity
 lang: en
 translationOf: "logic/Тождество.md"
-sourceBlob: d85990d3de56e65f6657995eb50a8b3e9770c7eb
+sourceBlob: 762239daace33d3ac17b004b5ca8d396ed74eb20
 translated: 2026-10-09
 status: draft
 ---
@@ -57,6 +57,8 @@ The tradition knows this pair through Aristotle—as the essential and the accid
 The essence of *A* is its constitution: the rules and the necessary roles; it is what holds the identity of *A*. A change of manifestation *A*₁ → *A*₂ is a change of elements in roles and the filling or vacating of permitted roles under an unchanged constitution. A human being remains human with a five-fingered hand, with a six-fingered one, and with no hand at all: “hand” is a permitted role; the hand itself, whatever it is like, is the element occupying it; without a hand the role is empty.
 
 Heraclitus already said this: “Upon those who step into the same rivers, other and yet other waters flow.”[^12] The river is the same; the waters are different: the role stands, the elements change.
+
+The constitution answers the question of what the essence of *A* is. How many such *A* there are, and which of them is meant, it does not say. A report for November and a report for December are drawn up within one system: the rules and the roles are shared, yet there are two processes, because both reports are required. If the client asks instead for December in place of November, the process remains the same; only the value of a parameter changes. It also remains the same when one performer continues the work of another: the element in the role has been replaced.
 
 Two theorems of stability follow from the structure of *A* (both proved—[[Formalization]]). First: **the essence is always manifested as long as *A* is**—a necessary role without an element would mean that there is no *A*; the potential status (“can be, but is not”) is available only to optional characteristics. Second: **“a change of essence as a change of *A*” is an impossible construction**: a change in the status of a necessary role is not a change of *A*: what stands before the perceiver is not-*A* taken for *A* (registry entry: [[What Is Not and Cannot Be]]). Changeability of manifestation, meanwhile, is the norm for critical characteristics too: the element changes, the role stands.
 
