@@ -1,12 +1,12 @@
 {
   "id": "C3",
-  "state": "готово к запуску",
+  "state": "на приёмке",
   "updated": "2026-12-17",
-  "by": "Fable (начальная запись)",
-  "now": "",
-  "next": "написать GroundedReturn.v по заданию и сдать C3-01",
-  "waiting": "",
-  "percent": null,
+  "by": "Carbon (Gemini)",
+  "now": "сдана C3-01-возврат-по-основаниям: GroundedReturn.v (44 Qed, 0 Admitted, 0 axioms), приёмка Priemka.v пройдена",
+  "next": "дождаться приёмки C3-01 у Fable",
+  "waiting": "приёмка Fable (C3-01-возврат-по-основаниям)",
+  "percent": 100,
   "claims": [
     "src/foundation/GroundedReturn.v"
   ],
@@ -21,6 +21,7 @@
   ],
   "notes": [
     "Определения и 25 утверждений заданы заранее: Книги/audit-common/04 Возврат по основаниям/Skeleton.v и Priemka.v. Их не менять.",
-    "Рабочая папка — вне репозитория; готовый файл сдаётся в папке сдачи, в src/ его кладёт Fable."
+    "Рабочая папка — вне репозитория; готовый файл сдаётся в папке сдачи, в src/ его кладёт Fable.",
+    "17.12.2026: сдача C3-01-возврат-по-основаниям передана на приёмку (GroundedReturn.v, SHA-256 4d4c9801841f7094a30020dfee92dd877fbfcd09cd7ce7354f26ac64d05bebf1, 54 объявления, 44 Qed, 54/54 Closed under the global context)."
   ]
 }
