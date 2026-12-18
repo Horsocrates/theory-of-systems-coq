@@ -7,7 +7,7 @@
       - Progress:          well-typed closed terms are never unexpectedly stuck (Progress.v)
       - This file:         combines them into the master theorem + corollaries
 
-    All proofs: 13 Qed, 0 Admitted.
+    STATUS: 13 Qed, 0 Admitted, 0 axioms.
 *)
 
 From Stdlib Require Import Init.Nat.

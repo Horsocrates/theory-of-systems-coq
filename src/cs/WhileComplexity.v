@@ -4,8 +4,12 @@
     Roles:    verifier and decider; a certificate plays the part of the hint
     Rules:    a polynomial bound on the number of steps and on the size of a certificate
 
-    The step count is the number of elementary operations on trees.  The agreement of this
-    count with the time of a Turing machine is not formalized.
+    The step count [runs] is the number of elementary operations on trees; doubling a tree
+    costs one step.  Its relation to the single-tape Turing machine is in
+    cs/TuringWhileEquivalence.v: for the count that pays for the size of the created tree
+    ([runs_bitcost]) the polynomial class coincides with that of the machine in both
+    directions ([in_P_tm_iff_while_bitcost]); for [runs] itself one inclusion is proved
+    ([in_P_tm_to_while_P]); the converse inclusion is a horizon.
 
     P_equals_NP   the question P = NP as a statement about programs with a cost (a definition, not a theorem);
     P_subset_NP   every language of P is in NP;

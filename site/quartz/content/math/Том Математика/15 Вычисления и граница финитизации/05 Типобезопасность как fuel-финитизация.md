@@ -77,7 +77,7 @@ Halting этим не решён: самоприменение $x\,x$, на ко
 
 Типобезопасность — тот же положительный ход, что дискриминант (15.4): *свести role-limit-вопрос к
 терминирующей процедуре*. Дискриминант сводит «спектр рационален?» к тесту полного квадрата; проверка
-типа сводит «оборвётся ли редукция?» к конечному разбору самого текста программы. Оба критерия — на
+типа сводит «оборвётся ли редукция?» к конечному разбору самого текста программы. Сам вопрос «есть ли у программы тип?» тоже решается завершающейся процедурой — для термов с аннотациями по Чёрчу (`expr_has_type_iff_ann`) и для $\lambda$-выражений без аннотаций, через унификацию (`infer_type_iff`, `typability_decidable`, `curry_typability_element_drawn`). Оба критерия — на
 *положительной* стороне границы. Аналогия точна с оговоркой: дискриминант *решает* вопрос в обе
 стороны, а тип — в одну: типизированная программа завершается, а нетипизированная может и завершиться,
 и нет.
@@ -122,8 +122,8 @@ Halting этим не решён: самоприменение $x\,x$, на ко
 
 [^1]: Машинно проверено, **0 аксиом**: `src/Expressions.v` (тип `Expr`), `src/Typing_Expr.v` (типовое суждение `expr_has_type`), `src/Reduction.v` (отношение `step`, его детерминированность `step_deterministic`, и `multi_step`).
 [^2]: Машинно проверено, **0 аксиом**: `src/SubjectReduction.subject_reduction` (сохранение типа при шаге); `src/Progress.progress` (значение или шаг) с `is_benign_stuck` (благонамеренные тупики) и `no_unexpected_stuck`.
-[^3]: Машинно проверено, **0 аксиом**: `src/Reduction.v` — `eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafety.v` — `type_safety` и `P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safety_implies_no_paradox` в текущем файле — *мостовая формулировка сохранения типа* при `eval_fuel` (отдельный предикат «нет парадокса» не вводится); `src/Evaluator.v` — `safe_eval` / `safe_eval_sound` и сквозной `verified_pipeline` (типизация${}+{}$оценка).
-[^4]: Машинно проверено, **0 аксиом**: `src/TypedTermination.v` (22 Qed) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`.
+[^3]: Машинно проверено, **0 аксиом**: `src/Reduction.v` (25 `Qed`) — `eval_fuel`, `eval_fuel_terminates`; `SubjectReduction.eval_fuel_preservation` (`src/SubjectReduction.v`, 17 `Qed`); `src/TypeSafety.v` (13 `Qed`) — `type_safety` и `P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safety_implies_no_paradox` в том же файле — *мостовая формулировка сохранения типа* при `eval_fuel` (отдельный предикат «нет парадокса» не вводится); `src/TypeChecker.v` (26 `Qed`: базовый `typecheck` отклоняет неаннотированные $\lambda$-термы по `typecheck_lam_none`, тогда как для аннотированных термов Чёрча `ExprAnn` работает `typecheck_ann`), `src/Evaluator.v` (20 `Qed`: `safe_eval`, `safe_eval_sound`, `safe_eval_ann`, `verified_pipeline`) и экстракция вычислимого конвейера `src/ToS_Lang_Extraction.v` (6 `Qed`).
+[^4]: Машинно проверено, **0 аксиом**: `src/TypedTermination.v` (22 `Qed`) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`. Двусторонняя полнота аннотированной проверки Чёрча, завершаемость `safe_eval_ann` (включая $\lambda$-абстракции), алгоритм унификации Робинсона с наиболее общим унификатором и разрешимый вывод типов по Карри для неаннотированных термов `Expr` доказаны в `src/cs/TypeInferenceDecidable.v` (48 `Qed`, **0 аксиом**: `expr_has_type_iff_ann`, `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).
 
 ---
 

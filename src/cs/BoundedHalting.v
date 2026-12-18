@@ -11,8 +11,8 @@
 (*    unbounded_halting  →  role-limit (diagonal blocks decidability)     *)
 (*                                                                          *)
 (*  The L5 / μ-operator IS the boundary: bounded = inside, unbounded =     *)
-(*  outside. This is the precise CONTENT of H1 (finitization boundary =    *)
-(*  constructivity boundary) for the computability domain.                  *)
+(*  outside. This is the algorithmic form of the finitization boundary:    *)
+(*  a bounded run is an Element, the unbounded question is a role-limit.   *)
 (*                                                                          *)
 (*  KEY RESULTS:                                                            *)
 (*    [halts_within_decidable]  — halting is bool-decidable                *)
@@ -28,7 +28,7 @@
 (*    Order (L5):     smallest step number at which halting occurs.       *)
 (*    Process (P4):   N-indexed family of bounded queries.                *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 17 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

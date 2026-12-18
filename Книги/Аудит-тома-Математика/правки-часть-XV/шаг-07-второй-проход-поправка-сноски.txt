@@ -1,0 +1,6 @@
+@@FILE math/Том Математика/15 Вычисления и граница финитизации/04 Один дискриминант редукционный атлас и разрешимая сторона.md
+@@OLD
+а точная логическая цена бесконечной голубятни и бесконечной теоремы Рамсея через эквивалентность принципу ограниченного всеведения (LPO) — `src/combinatorics/InfinitePigeonholePrice.v` (19 `Qed`, **0 аксиом**: `infinite_pigeonhole_is_LPO`, `infinite_ramsey_gives_LPO`, `pigeonhole_and_ramsey_across_the_boundary`).
+@@NEW
+а логическая цена бесконечной голубятни и бесконечной теоремы Рамсея — `src/combinatorics/InfinitePigeonholePrice.v` (19 `Qed`, **0 аксиом**: `infinite_pigeonhole_is_LPO` — бесконечная голубятня равносильна принципу ограниченного всеведения (LPO) при правиле, которое записывает ответы «да — нет» в одну последовательность; `infinite_ramsey_gives_LPO` — бесконечная теорема Рамсея даёт LPO; свод — `pigeonhole_and_ramsey_across_the_boundary`).
+@@END

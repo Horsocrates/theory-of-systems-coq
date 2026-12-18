@@ -1,6 +1,6 @@
 (* =================================================================== *)
 (*  THEORY OF SYSTEMS: SMALL-STEP OPERATIONAL SEMANTICS FOR ToS-LANG   *)
-(*  Status: >=18 Qed, 0 Admitted | Author: Horsocrates | 2026-03-06    *)
+(*  STATUS: 25 Qed, 0 Admitted, 0 axioms | Author: Horsocrates         *)
 (* =================================================================== *)
 
 From Stdlib Require Import Init.Nat.
