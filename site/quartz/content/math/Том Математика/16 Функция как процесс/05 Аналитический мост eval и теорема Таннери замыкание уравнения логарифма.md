@@ -32,7 +32,7 @@ $$
 суммы $\sum a_n x^n$ образуют Коши-процесс, этот процесс и есть *значение* ряда в точке:
 
 $$
-\mathrm{eval} a x \;:=\; \operatorname{series\_limit}\Bigl(\textstyle\sum_n a_n x^n\Bigr).
+\mathrm{eval}\;a\;x \;:=\; \operatorname{series\_limit}\Bigl(\textstyle\sum_n a_n x^n\Bigr).
 $$
 
 Формальный ряд дан всегда, значение — там, где коэффициенты растут не слишком быстро. При оценке
@@ -40,14 +40,14 @@ $|a_n|\le B R^n$ значение есть в каждой точке с $|x|R<1
 экспоненты имеет значение всюду. У ряда $\sum n! x^n$ значения нет ни в одной точке, кроме нуля.[^5]
 Там, где значения есть, они определяют ряд: если два ряда с такой оценкой принимают равные значения на
 малом промежутке у нуля, их коэффициенты равны.[^6] Функция и её коэффициент-процесс несут одно и то же.
-В этой главе берём $0\le x<1$.
+В этой главе берём $0\le x<1$; на весь интервал $|x|<1$ ключ и уравнение перенесены в её конце.
 
 Вычисление — *гомоморфизм* из формального исчисления Главы 16.2 в числа-процессы:
 
 $$
-\mathrm{eval}(a + b) x \sim \mathrm{eval} a x + \mathrm{eval} b x, \quad
-  \mathrm{eval}(a \cdot b) x \sim \mathrm{eval} a x \cdot \mathrm{eval} b x, \quad
-  \mathrm{eval}(a^{k}) x \sim (\mathrm{eval} a x)^{k},
+\mathrm{eval}(a + b)\;x \sim \mathrm{eval}\;a\;x + \mathrm{eval}\;b\;x, \quad
+  \mathrm{eval}(a \cdot b)\;x \sim \mathrm{eval}\;a\;x \cdot \mathrm{eval}\;b\;x, \quad
+  \mathrm{eval}(a^{k})\;x \sim (\mathrm{eval}\;a\;x)^{k},
 $$
 
 где слева $\cdot$ — свёртка рядов, справа — произведение процессов, а ряды $a$ и $b$ сходятся в точке
@@ -55,8 +55,8 @@ $x$ абсолютно. И оно *отождествляет*
 именные ряды с их классическими значениями:
 
 $$
-\mathrm{eval} \texttt{exp\_fps} t \sim \exp(t), \quad
-  \mathrm{eval} \texttt{log1m\_fps} x \sim L(x).
+\mathrm{eval}\;\texttt{exp\_fps}\;t \sim \exp(t), \quad
+  \mathrm{eval}\;\texttt{log1m\_fps}\;x \sim L(x).
 $$
 
 Здесь $L$ — всюду в главе *положительный* логарифм-процесс $L(x) = -\ln(1-x) = \sum_{n\ge1}
@@ -72,7 +72,7 @@ x^n/n$; соответственно `log1m_fps` читается как ряд 
 точке $x$:
 
 $$
-\mathrm{eval} (\texttt{exp\_fps} \circ \texttt{log1m\_fps}) x \;\sim\; \frac{1}{1-x}.
+\mathrm{eval}(\texttt{exp\_fps} \circ \texttt{log1m\_fps})\;x \;\sim\; \frac{1}{1-x}.
 $$
 
 Тождество, жившее на коэффициентах, теперь держится как равенство *чисел*-процессов — в каждой
@@ -108,7 +108,7 @@ $$
 Итог — ключевая лемма-стык:
 
 $$
-\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval} (E\circ L) z.
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval}(E\circ L)\;z.
 $$
 
 Диагональная экспонента логарифма-процесса равна одношаговой оценке формальной
@@ -119,7 +119,7 @@ $$
 Сцепим стык с оценённым сердцем:
 
 $$
-\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval} (E\circ L) z \;\sim\; \frac{1}{1-z}.
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval}(E\circ L)\;z \;\sim\; \frac{1}{1-z}.
 $$
 
 Это *ключ*: вещественная экспонента логарифма-процесса *есть* геометрический процесс,
@@ -158,7 +158,8 @@ $$
 
 Это и есть `ln_mul_closed`. Утверждение, которое система прежде несла лишь как
 *горизонт* — выписанное как Prop, намеренно *не* подделанное через Admitted, — теперь
-доказанная теорема.[^4]
+доказанная теорема. На весь интервал она перенесена отдельно: при $|x|<1$, $|y|<1$ и $|x\oplus y|<1$
+верно то же равенство; при $y=-x/(1-x)$, $|y|<1$, оно даёт $L(x)+L(y)\sim 0$.[^4]
 
 ## Разбор E/R/R, ярус и что глава достигла
 
@@ -204,11 +205,11 @@ global context» для `tannery`, `eval_compose_swap`, `eval_add`, `eval_mul`, 
 
 ---
 
-[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\mathrm{eval} \texttt{exp\_fps} t \sim \texttt{exp\_limit} t$), `eval_log1m` ($\mathrm{eval} \texttt{log1m\_fps} x \sim \texttt{ln\_proc} x$). Машинно проверено.
-[^2]: `src/FPSEval.v`: `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L) x \sim \texttt{geometric\_limit} x$); её опора — `eval_compose_swap` (конечный Фубини при $g(0)=0$). 0 аксиом.
-[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery`. Стык — `boss`, мажоранта — `lnmul_MT` (`src/LnMulClosed.v`). 0 аксиом. Машинно проверено.
-[^4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (закон $\oplus$), `ln_mul_from_key` («ключ $\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (ключ), `ln_mul_closed` (замыкание). 0 аксиом. Сама формулировка-Prop `ln_mul_functional_equation` живёт в `src/Log2FunctionalEq.v` (13 Qed, 0 Admitted) как горизонт — здесь он снят. Машинно проверено.
-[^5]: `src/analysis/SeriesEvaluation.v` (36 Qed, 0 Admitted, **0 аксиом**): `geom_bounded_converges` (оценка роста даёт значение) и `factorial_series_diverges` (у $\sum n! x^n$ частичные суммы не образуют процесса Коши ни при каком $x\ne0$). Значение ряда экспоненты в любой рациональной точке — `exp_limit` в `src/PowerSeries.v`.
+[^1]: `src/FPSEval.v` (35 `Qed`, 0 `Admitted`, **0 аксиом**): `eval_add`, `eval_mul` и `eval_mul_abs`, `eval_pow`, `eval_exp` ($\mathrm{eval}\;\texttt{exp\_fps}\;t \sim \texttt{exp\_limit}\;t$), `eval_log1m` ($\mathrm{eval}\;\texttt{log1m\_fps}\;x \sim \texttt{ln\_proc}\;x$). Сам процесс логарифма `ln_proc`, частное `log2_of` и базовое схлопывание `log2_two` определены в `src/Log2Process.v` (8 `Qed`, 0 `Admitted`, **0 аксиом**: `ln_series_cauchy`, `ln_proc`, `ln2_process`, `log2_of`, `log2_two`).
+[^2]: `src/FPSEval.v` (35 `Qed`): `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L)\;x \sim \texttt{geometric\_limit}\;x$); её опора — `eval_compose_swap` (конечный Фубини при $g(0)=0$). **0 аксиом**.
+[^3]: `src/Tannery.v` (4 `Qed`, 0 `Admitted`, **0 аксиом**): `tannery`. Мажорация композиционных степеней логарифмического ряда геометрической прогрессией — `src/LnMulComposition.v` (5 `Qed`, **0 аксиом**: `sigma_bound`, `P_le_sigma_pow`), стык `boss` и экспоненциальная мажоранта — `src/LnMulClosed.v` (11 `Qed`, **0 аксиом**).
+[^4]: `src/LnMulReduction.v` (9 `Qed`, 0 `Admitted`, **0 аксиом**): `geom_inv`, `geom_mul` (закон $\oplus$), `ln_mul_from_key` («ключ $\Rightarrow$ уравнение»). `src/LnMulClosed.v` (11 `Qed`, 0 `Admitted`, **0 аксиом**): `exp_R_ln_proc_is_geom` (ключ при $0\le z<1$), `ln_mul_closed` (замыкание при $0\le x,y<1$). Сама формулировка `ln_mul_functional_equation` выписана в `src/Log2FunctionalEq.v` (13 `Qed`, 0 `Admitted`, **0 аксиом**: `log2_pow2_eq`). На весь интервал $|z|<1$ ключ и уравнение перенесены без аксиом в `src/analysis/RealLogarithmAndExpSurjectivity.v` (44 `Qed`): `ln_signed` (ряд $L(z)$ при $|z|<1$), `exp_R_ln_signed_is_inv_1mz` (ключ), `ln_mul_two_sided` (уравнение при $|x|<1$, $|y|<1$, $|x\oplus y|<1$), `ln_signed_dual_cancel` ($L(x)+L(-x/(1-x))\sim 0$).
+[^5]: `src/analysis/SeriesEvaluation.v` (36 `Qed`, 0 `Admitted`, **0 аксиом**): `geom_bounded_converges` (оценка роста даёт значение) и `factorial_series_diverges` (у $\sum n! x^n$ частичные суммы не образуют процесса Коши ни при каком $x\ne0$); затухание полиномиально взвешенного геометрического хвоста $n r^n \to 0$ при $0\le r<1$ — `src/PolyTimesGeom.v` (2 `Qed`, **0 аксиом**: `geom_decay`, `n_times_pow_limit`). Значение ряда экспоненты в любой рациональной точке — `exp_limit` в `src/PowerSeries.v` (20 `Qed`, **0 аксиом**).
 [^6]: Там же: `function_fixes_coefficients`.
 
 ---

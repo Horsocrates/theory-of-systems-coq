@@ -8,7 +8,7 @@
 (*    - IBP-based: remainder = RS(f''·(b-t)) with sharp (b-a)²/2 bound    *)
 (*  Applications: convexity, concavity, second derivative test              *)
 (*                                                                          *)
-(*  AXIOMS: none (fully constructive)                                       *)
+(*  STATUS: 18 Qed, 0 Admitted, 0 axioms (fully constructive)               *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)

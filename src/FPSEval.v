@@ -31,9 +31,9 @@
             сходимости относительно умножения — ИМЕННО это разблокировало power law, коэф. gᵏ растут].
             ★ eval_compose_swap (КОНЕЧНЫЙ Fubini композиции, 0-аксиомен): n-я стадия eval(f∘g) z =
             Σ_{k≤n} fₖ·(n-я стадия eval(gᵏ) z) — внутренняя половина босса (квадрат⟷треугольник + зануление).
-            ОСТАЁТСЯ (БОСС, оставшаяся половина): ДИАГОНАЛЬНЫЙ переход к пределу n→∞ (partial_sum(eval_terms gᵏ z) n
-            → (eval g z)ᵏ [eval_pow] + внешняя Σ_{k≤n} → ∞ равномерно, Tannery-тип) + связь Σ(1/k!)vᵏ с exp_R(v)
-            [диагональ exp_R] ⟹ eval(exp∘log1m) z ~~ exp_R(ln_proc z) ⟹ exp_R(L(z))~~1/(1−z) ⟹ ln_mul (LnMulReduction).
+            Диагональный переход Таннери (boss) и замыкание уравнения логарифма доказаны:
+            Tannery.v и LnMulClosed.v — для 0 <= z < 1;
+            analysis/RealLogarithmAndExpSurjectivity.v — для |z| < 1.
     Author: Horsocrates | Date: June 2026
 *)
 

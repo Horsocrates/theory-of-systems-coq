@@ -6,7 +6,7 @@
         FPS := nat → Q   (функция f(x)=Σ cₙxⁿ ЕСТЬ последовательность коэффициентов cₙ).
     Граница Element/role-limit (H1) поднимается на уровень функций:
         Element    ⟺ МНОГОЧЛЕН (конечно ненулевых коэф., «процесс терминирует»);
-        role-limit ⟺ ТРАНСЦЕНДЕНТНАЯ (бесконечный ряд, «процесс не терминирует»).
+        role-limit ⟺ НЕПОЛИНОМИАЛЬНЫЙ РЯД (бесконечный хвост коэф.: Poly ⊂≠ Rat ⊂≠ Alg ⊂≠ FPS).
 
     ЭТА ВЕХА (фундамент слоя): FPS-алгебра (операции), реификация геометрической / exp / log,
     ★ ФОРМАЛЬНОЕ тождество геометрической `(1−X)·(1/(1−x)) = 1` на уровне коэффициентов
@@ -32,9 +32,9 @@
             k>n — fps_pow_low_order) + ★★★ ЦЕПНОЕ ПРАВИЛО fps_chain_rule (f∘g)'=(f'∘g)·g' (через conv_compose_swap:
             квадрат⟷треугольник partial_sum_swap + зануление); (8) ★★★★ ФОРМАЛЬНОЕ СЕРДЦЕ E∘L:
             compose_exp_log1m_is_geom — exp(−ln(1−x))=1/(1−x) на уровне коэффициент-процессов (h'=h·geom + ode_geom_unique).
-            E∘L ЗАКРЫТ ФОРМАЛЬНО.  Всё аксиомо-СВОБОДНО.
-            ОСТАЁТСЯ: аналитический мост eval(f∘g) x ~~ exp_R(ln_proc x) ~~ geometric_limit x (от формальных рядов к
-            процессам-числам CauchyReal) → горизонт ln_mul L(x)+L(y)~~L(x⊕y).
+            E∘L ЗАКРЫТ ФОРМАЛЬНО.  Всё аксиомо-СВОБОДНО (54/54 Closed).
+            Аналитический мост и замыкание ln_mul доказаны в FPSEval.v, LnMulClosed.v и
+            analysis/RealLogarithmAndExpSurjectivity.v; строгая иерархия и обращение — в algebra/FormalSeriesStrictHierarchyAndInversion.v.
     Author: Horsocrates | Date: June 2026
 *)
 

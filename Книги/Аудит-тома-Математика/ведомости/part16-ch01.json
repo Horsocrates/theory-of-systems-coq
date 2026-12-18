@@ -47,10 +47,10 @@
   {
    "line": 169,
    "theorem": null,
-   "claim": "как функции ждали её до этой части. Отдельные функционалы в системе есть — интеграл Части V и",
+   "claim": "функционал конечному данному, то есть конечной взвешенной сумме коэффициентов. Значение в нуле и",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П13. закрыто 15.12.2026 (слово автора 341-а…344-а): глава согласована с Главой 16.6 и с интегралом Части V."
+   "note": "Место П13. закрыто 15.12.2026 (слово автора 341-а…344-а): глава согласована с Главой 16.6 и с интегралом Части V. Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом. Третья строка таблицы называет границу на функционалах над рядами (ProcessFunctionals: eval_functional_element_iff_zero, integ_functional_element_iff_zero); функционалы на функциях общего вида остаются горизонтом."
   },
   {
    "line": 209,
@@ -133,13 +133,49 @@
    "note": "Формулировка сверена с файлом (FormalPowerSeries.v:141): Lemma geom_inverse_fps : fps_eq (fps_mul (fps_sub fps_one fps_X) geom_fps) fps_one. По компилятору: замкнуто (Closed under the global context)."
   },
   {
+   "line": 229,
+   "theorem": "coeff_functional_is_element",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "оэффициентов; таковы значение в нуле и $k$-й коэффициент (`delta0_is_element_functional`, `coeff_functional_is_element`), а значение ряда и интеграл в точке $x_0$ при $|x_0|<1$ таковы только при $x_0=0$ (`eval_functional_element_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:232) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem coeff_functional_is_element : forall k : nat, is_element_functional (coeff_functional k)."
+  },
+  {
+   "line": 229,
+   "theorem": "delta0_is_element_functional",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "авен конечной взвешенной сумме коэффициентов; таковы значение в нуле и $k$-й коэффициент (`delta0_is_element_functional`, `coeff_functional_is_element`), а значение ряда и интеграл в точке $x_0$ при $|x_0|<1$ таковы только при $x_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:208) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma delta0_is_element_functional : is_element_functional delta0_functional."
+  },
+  {
+   "line": 229,
+   "theorem": "eval_functional_element_iff_zero",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "ment`), а значение ряда и интеграл в точке $x_0$ при $|x_0|<1$ таковы только при $x_0=0$ (`eval_functional_element_iff_zero`, `integ_functional_element_iff_zero`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:300) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem eval_functional_element_iff_zero : forall (x0 : Q) (Hx0 : Qabs x0 < 1), is_element_functional (eval_functional x0 Hx0) <-> x0 == 0."
+  },
+  {
+   "line": 229,
+   "theorem": "integ_functional_element_iff_zero",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": " точке $x_0$ при $|x_0|<1$ таковы только при $x_0=0$ (`eval_functional_element_iff_zero`, `integ_functional_element_iff_zero`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:338) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem integ_functional_element_iff_zero : forall (x0 : Q) (Hx0 : Qabs x0 < 1), is_element_functional (integ_functional x0 Hx0) <-> x0 == 0."
+  },
+  {
    "line": 230,
    "theorem": "both_records",
    "file": "src/analysis/ElementByEquality.v",
-   "claim": "[^7]: `src/analysis/ElementByEquality.v` (12 Qed, 0 Admitted, **0 аксиом**): `both_records` (у каждого рационального числа есть запись, которая останавливается, и запись $q+1/2^n$, которая",
+   "claim": "[^7]: `src/analysis/ElementByEquality.v` (12 `Qed`, 0 `Admitted`, **0 аксиом**): `both_records` (у каждого рационального числа есть запись, которая останавливается, и запись $q+1/2^n$, которая не останавли",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ElementByEquality.v:87): Theorem both_records : forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:87): Theorem both_records : forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P). По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 230,
@@ -199,37 +235,37 @@
    "line": 231,
    "theorem": "polynomial_is_rational",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "[^8]: `src/algebra/FormalSeriesLayers.v` (42 Qed, 0 Admitted, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebra",
+   "claim": "[^8]: `src/algebra/FormalSeriesLayers.v` (42 `Qed`, 0 `Admitted`, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:113): Theorem polynomial_is_rational : forall f, is_polynomial f -> is_rational_series f. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:113): Theorem polynomial_is_rational : forall f, is_polynomial f -> is_rational_series f. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 231,
    "theorem": "rational_is_algebraic",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "ebra/FormalSeriesLayers.v` (42 Qed, 0 Admitted, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд",
+   "claim": "a/FormalSeriesLayers.v` (42 `Qed`, 0 `Admitted`, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетв",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:121): Theorem rational_is_algebraic : forall f, is_rational_series f -> is_algebraic_series f. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:121): Theorem rational_is_algebraic : forall f, is_rational_series f -> is_algebraic_series f. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 231,
    "theorem": "geom_is_rational",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "` (42 Qed, 0 Admitted, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетворя",
+   "claim": "42 `Qed`, 0 `Admitted`, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетворяют никакому уравн",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:131): Theorem geom_is_rational : is_rational_series geom_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:131): Theorem geom_is_rational : is_rational_series geom_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 231,
    "theorem": "exp_not_algebraic",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "d, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетворяют никакому уравнени",
+   "claim": "d`, **0 аксиом**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` и `log1m_not_algebraic` — ряд экспоненты и ряд логарифма не удовлетворяют никакому уравнению $P_0+P_1f+…+P_Kf",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:421): Theorem exp_not_algebraic : ~ is_algebraic_series exp_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:421): Theorem exp_not_algebraic : ~ is_algebraic_series exp_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 231,
@@ -244,10 +280,73 @@
    "line": 231,
    "theorem": "layers_capstone",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "авнению $P_0+P_1f+…+P_Kf^K=0$ с многочленами $P_k$, среди которых есть ненулевой. Итог — `layers_capstone`.",
+   "claim": "равнению $P_0+P_1f+…+P_Kf^K=0$ с многочленами $P_k$, среди которых есть ненулевой; итог — `layers_capstone`. Строгость среднего вложения $\\mathrm{Rat}\\subsetneq\\mathrm{Alg}$ доказана на производящем ряде чисел Каталан",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:527): Theorem layers_capstone : (forall f, is_polynomial f -> is_rational_series f) /\\ (forall f, is_rational_series f -> is_algebraic_series f) /\\ (is_rational_series geom_fps /\\ never_ends geom_fps /\\ ~ is_polynomial geom_fps) /\\ (never_ends exp_fps /\\ ~ is_algebraic_series exp_fps) /\\ (never_ends log1m По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:527): Theorem layers_capstone : (forall f, is_polynomial f -> is_rational_series f) /\\ (forall f, is_rational_series f -> is_algebraic_series f) /\\ (is_rational_series geom_fps /\\ never_ends geom_fps /\\ ~ is_polynomial geom_fps) /\\ (never_ends exp_fps /\\ ~ is_algebraic_series exp_fps) /\\ (never_ends log1m По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 231,
+   "theorem": "catalan_discriminant",
+   "file": "src/combinatorics/CatalanSeries.v",
+   "claim": "CatalanSeries.v` (7 `Qed`, **0 аксиом**: `catalan_series`, `catalan_generating_equation`, `catalan_discriminant`) в `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 аксиом**): `catalan_is_algebraic`, ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/CatalanSeries.v:94) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem catalan_discriminant : let D := fps_sub fps_one (fps_mul fps_two (fps_mul fps_X catalan_series)) in fps_eq (fps_mul D D) (fps_sub fps_one (fps_mul (fps_mul fps_two fps_two) fps_X))."
+  },
+  {
+   "line": 231,
+   "theorem": "catalan_generating_equation",
+   "file": "src/combinatorics/CatalanSeries.v",
+   "claim": "Каталана из `src/combinatorics/CatalanSeries.v` (7 `Qed`, **0 аксиом**: `catalan_series`, `catalan_generating_equation`, `catalan_discriminant`) в `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 аксиом**): ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/CatalanSeries.v:58) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem catalan_generating_equation : fps_eq catalan_series (fps_add fps_one (fps_mul fps_X (fps_mul catalan_series catalan_series)))."
+  },
+  {
+   "line": 231,
+   "theorem": "catalan_is_algebraic",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "ant`) в `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 аксиом**): `catalan_is_algebraic`, `catalan_not_rational` (нечётность степени $(1-4X)q^2$ против чётной степени $(q-2Xp)^2$), `sqrt_1m4X_is_alg",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:204) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem catalan_is_algebraic : is_algebraic_series catalan_series."
+  },
+  {
+   "line": 231,
+   "theorem": "catalan_not_rational",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "malSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 аксиом**): `catalan_is_algebraic`, `catalan_not_rational` (нечётность степени $(1-4X)q^2$ против чётной степени $(q-2Xp)^2$), `sqrt_1m4X_is_algebraic`, `sqrt_1m4X_not_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:230) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem catalan_not_rational : ~ is_rational_series catalan_series."
+  },
+  {
+   "line": 231,
+   "theorem": "four_layers_strict_hierarchy",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "ив чётной степени $(q-2Xp)^2$), `sqrt_1m4X_is_algebraic`, `sqrt_1m4X_not_rational` и свод `four_layers_strict_hierarchy`: у каждой ступени лестницы $\\mathrm{Poly}\\subsetneq\\mathrm{Rat}\\subsetneq\\mathrm{Alg}\\subsetneq\\mathrm{FPS}$ ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:316) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem four_layers_strict_hierarchy : (forall f, is_polynomial f -> is_rational_series f) /\\ (forall f, is_rational_series f -> is_algebraic_series f) /\\ is_polynomial fps_X /\\ (is_rational_series geom_fps /\\ ~ is_polynomial geom_fps) /\\ (is_algebraic_series catalan_series /\\ ~ is_rational_series catalan_series) /\\ (~ is_algebraic_series exp_fps /\\ ~ is_algebraic_series log1m_fps)."
+  },
+  {
+   "line": 231,
+   "theorem": "sqrt_1m4X_is_algebraic",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "catalan_not_rational` (нечётность степени $(1-4X)q^2$ против чётной степени $(q-2Xp)^2$), `sqrt_1m4X_is_algebraic`, `sqrt_1m4X_not_rational` и свод `four_layers_strict_hierarchy`: у каждой ступени лестницы $\\mathrm{Poly}\\sub",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:269) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma sqrt_1m4X_is_algebraic : is_algebraic_series sqrt_1m4X_fps."
+  },
+  {
+   "line": 231,
+   "theorem": "sqrt_1m4X_not_rational",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "ётность степени $(1-4X)q^2$ против чётной степени $(q-2Xp)^2$), `sqrt_1m4X_is_algebraic`, `sqrt_1m4X_not_rational` и свод `four_layers_strict_hierarchy`: у каждой ступени лестницы $\\mathrm{Poly}\\subsetneq\\mathrm{Rat}\\subsetn",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:293) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma sqrt_1m4X_not_rational : ~ is_rational_series sqrt_1m4X_fps."
   }
  ]
 }

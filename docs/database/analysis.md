@@ -1345,7 +1345,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 - **`exp_R_positive`** - Квадрат неотрицателен, а произведение на экспоненту противоположного равно единице, поэтому нуль исключён. _(exp, positivity)_
 
 **Uniqueness - score 1 (exposition).** 
-> _Caveat:_ Классический факт. Горизонт: есть ли значением всякий положительный процесс — не доказано.
+> _Caveat:_ Классический факт. Что всякий положительный процесс есть значение экспоненты, доказано отдельно: analysis/RealLogarithmAndExpSurjectivity.v (exp_R_onto_positive_processes, 18.12.2026).
 
 ---
 

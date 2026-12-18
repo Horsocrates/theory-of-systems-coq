@@ -8,7 +8,7 @@
 (*    2. Constructive Sup via Bisection                                      *)
 (*    3. Metric Completeness (diagonal construction)                         *)
 (*                                                                           *)
-(*  AXIOMS: NONE - fully constructive over Q                                 *)
+(*  STATUS: 24 Qed, 0 Admitted, 0 axioms (fully constructive over Q)         *)
 (*                                                                           *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)

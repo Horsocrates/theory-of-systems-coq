@@ -5,7 +5,7 @@
  "auto": true,
  "records": [
   {
-   "line": 35,
+   "line": 37,
    "theorem": null,
    "claim": "Это и есть рубеж между Element (равен конечному данному) и role-limit (конечному данному не равен).",
    "page_price": "",
@@ -13,7 +13,7 @@
    "note": "Место П1. закрыто 15.12.2026 (слово автора 341-а…344-а): формула 343-а."
   },
   {
-   "line": 72,
+   "line": 74,
    "theorem": null,
    "claim": "возвращающее число. Таков уже определённый интеграл Части V: по функции с модулем непрерывности он даёт",
    "page_price": "",
@@ -21,7 +21,7 @@
    "note": "Место П13. закрыто 15.12.2026 (слово автора 341-а…344-а): eval — первый функционал на функциях-процессах."
   },
   {
-   "line": 103,
+   "line": 122,
    "theorem": null,
    "claim": "аналитический слой Глав 16.4–16.5 (вещественная $\\exp_{ℝ}$, мост $\\mathrm{eval}$,",
    "page_price": "",
@@ -29,103 +29,283 @@
    "note": "Место П7. закрыто 15.12.2026 (слово автора 341-а…344-а): вся Часть — 0 аксиом."
   },
   {
-   "line": 120,
+   "line": 139,
    "theorem": "geom_not_polynomial",
    "file": "src/FormalPowerSeries.v",
-   "claim": "[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хв",
+   "claim": "[^1]: `src/FormalPowerSeries.v` (37 `Qed`): `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хвост $=$ Element). `s",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:109): Lemma geom_not_polynomial : ~ is_polynomial geom_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 139,
    "theorem": "exp_fps_not_polynomial",
    "file": "src/FormalPowerSeries.v",
-   "claim": "[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хвост $=$ Element). `src/",
+   "claim": "[^1]: `src/FormalPowerSeries.v` (37 `Qed`): `geom_not_polynomial`, `exp_fps_not_polynomial` (прямые свидетели role-limit), `is_polynomial` (обрывающийся хвост $=$ Element). `src/algebra/FormalSeriesLay",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:115): Lemma exp_fps_not_polynomial : ~ is_polynomial exp_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 139,
    "theorem": "log1m_never_ends",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "), `is_polynomial` (обрывающийся хвост $=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEqua",
+   "claim": "ynomial` (обрывающийся хвост $=$ Element). `src/algebra/FormalSeriesLayers.v` (42 `Qed`): `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/algebra/FormalSeriesStrictHierarchyAndI",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:61): Lemma log1m_never_ends : never_ends log1m_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:61): Lemma log1m_never_ends : never_ends log1m_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 139,
    "theorem": "geom_is_rational",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "обрывающийся хвост $=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by",
+   "claim": "ся хвост $=$ Element). `src/algebra/FormalSeriesLayers.v` (42 `Qed`): `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:131): Theorem geom_is_rational : is_rational_series geom_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:131): Theorem geom_is_rational : is_rational_series geom_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 139,
    "theorem": "exp_not_algebraic",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. Все — «C",
+   "claim": "). `src/algebra/FormalSeriesLayers.v` (42 `Qed`): `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`): `catalan_is_algeb",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:421): Theorem exp_not_algebraic : ~ is_algebraic_series exp_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:421): Theorem exp_not_algebraic : ~ is_algebraic_series exp_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 139,
    "theorem": "log1m_not_algebraic",
    "file": "src/algebra/FormalSeriesLayers.v",
-   "claim": "ebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. Все — «Closed under the globa",
+   "claim": "lSeriesLayers.v` (42 `Qed`): `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`): `catalan_is_algebraic`, `catalan_not_rat",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:473): Theorem log1m_not_algebraic : ~ is_algebraic_series log1m_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesLayers.v:473): Theorem log1m_not_algebraic : ~ is_algebraic_series log1m_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 139,
    "theorem": "element_by_equality",
    "file": "src/analysis/ElementByEquality.v",
-   "claim": "tional`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. Все — «Closed under the global context», 0 аксиом. Машинно проверено.",
+   "claim": "etneq\\mathrm{Alg}\\subsetneq\\mathrm{FPS}$). `src/analysis/ElementByEquality.v` (12 `Qed`): `element_by_equality`. Все — «Closed under the global context», **0 аксиом**.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ElementByEquality.v:147): Theorem element_by_equality : (* numbers: the same number has a record that stops and a record that does not *) (forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P)) /\\ (forall P R, P ~~ R -> number_element P -> number_element R) /\\ (exists P, cauchy_ По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ElementByEquality.v:147): Theorem element_by_equality : (* numbers: the same number has a record that stops and a record that does not *) (forall q, (exists P, P ~~ cauchy_const q /\\ stops P) /\\ (exists P, P ~~ cauchy_const q /\\ ~ stops P)) /\\ (forall P R, P ~~ R -> number_element P -> number_element R) /\\ (exists P, cauchy_ По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 121,
-   "theorem": "exp_R",
-   "file": "src/ProcessExp.v",
-   "claim": "ormalPowerSeries.v`, `FormalSeriesRing.v`, `FormalSeriesLayers.v`) и аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт «Closed under the global context». На `Classical_P",
-   "page_price": "",
+   "line": 139,
+   "theorem": "catalan_is_algebraic",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "log1m_not_algebraic`. `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`): `catalan_is_algebraic`, `catalan_not_rational`, `four_layers_strict_hierarchy` ($\\mathrm{Poly}\\subsetneq\\mathrm{Rat}\\subsetneq\\mathr",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessExp.v:348): Definition exp_R (P : CauchySeq) : CauchySeq := diagonal_limit (fun n => exp_limit (P n)) (exp_meta_cauchy P). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:204) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem catalan_is_algebraic : is_algebraic_series catalan_series."
   },
   {
-   "line": 121,
-   "theorem": "ln_mul_closed",
-   "file": "src/LnMulClosed.v",
-   "claim": "v`, `FormalSeriesRing.v`, `FormalSeriesLayers.v`) и аналитический слой (`exp_R`, `eval`, `ln_mul_closed`) — `Print Assumptions` даёт «Closed under the global context». На `Classical_Prop.classic` стоя",
-   "page_price": "",
+   "line": 139,
+   "theorem": "catalan_not_rational",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "rc/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`): `catalan_is_algebraic`, `catalan_not_rational`, `four_layers_strict_hierarchy` ($\\mathrm{Poly}\\subsetneq\\mathrm{Rat}\\subsetneq\\mathrm{Alg}\\subsetneq\\mathrm{",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LnMulClosed.v:286): Theorem ln_mul_closed : ln_mul_functional_equation. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:230) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem catalan_not_rational : ~ is_rational_series catalan_series."
   },
   {
-   "line": 121,
+   "line": 139,
+   "theorem": "four_layers_strict_hierarchy",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "trictHierarchyAndInversion.v` (57 `Qed`): `catalan_is_algebraic`, `catalan_not_rational`, `four_layers_strict_hierarchy` ($\\mathrm{Poly}\\subsetneq\\mathrm{Rat}\\subsetneq\\mathrm{Alg}\\subsetneq\\mathrm{FPS}$). `src/analysis/ElementByE",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:316) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem four_layers_strict_hierarchy : (forall f, is_polynomial f -> is_rational_series f) /\\ (forall f, is_rational_series f -> is_algebraic_series f) /\\ is_polynomial fps_X /\\ (is_rational_series geom_fps /\\ ~ is_polynomial geom_fps) /\\ (is_algebraic_series catalan_series /\\ ~ is_rational_series catalan_series) /\\ (~ is_algebraic_series exp_fps /\\ ~ is_algebraic_series log1m_fps)."
+  },
+  {
+   "line": 140,
    "theorem": "q_inc_bounded_cauchy",
    "file": "src/MonotoneConvergence.v",
-   "claim": "t Assumptions` даёт «Closed under the global context». На `Classical_Prop.classic` стоят `q_inc_bounded_cauchy` и то, что из неё выводится.",
+   "claim": "nt Assumptions` даёт «Closed under the global context» (**0 аксиом**). На `classic` стоят `q_inc_bounded_cauchy` из `src/MonotoneConvergence.v` (15 `Qed`) и то, что из неё выводится; в файлах Части это `partial_sum_nonneg_",
    "page_price": "только L3",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MonotoneConvergence.v:134): Theorem q_inc_bounded_cauchy : forall (d : nat -> Q) (B : Q), (forall n, d n <= d (S n)) -> (forall n, d n <= B) -> is_cauchy d. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы."
+   "note": "Формулировка сверена с файлом (MonotoneConvergence.v:134): Theorem q_inc_bounded_cauchy : forall (d : nat -> Q) (B : Q), (forall n, d n <= d (S n)) -> (forall n, d n <= B) -> is_cauchy d. По компилятору: classic, как сказано на странице; место П7: черновик доказательства обходится без аксиомы. Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
-   "line": 122,
-   "theorem": "ucont_riemann_integrable",
-   "file": "src/process/ProcessRiemannComplete.v",
-   "claim": "[^3]: `ucont_riemann_integrable` в `src/process/ProcessRiemannComplete.v` (Глава 5.5): для равномерно непрерывной на",
+   "line": 140,
+   "theorem": "conv_cauchy",
+   "file": "src/CauchyProduct.v",
+   "claim": ".v` (15 `Qed`) и то, что из неё выводится; в файлах Части это `partial_sum_nonneg_bound`, `conv_cauchy`, `partial_sum_abs_cauchy` и `mertens_cauchy_product`.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessRiemannComplete.v:426): Theorem ucont_riemann_integrable : forall (f : Q -> Q) (a b : Q), a < b -> ucont_on f a b -> is_Cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (CauchyProduct.v:176) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma conv_cauchy : forall (g h : nat -> Q) (Mg Mh : Q), (forall n, 0 <= g n) -> (forall n, 0 <= h n) -> (forall N, partial_sum g N <= Mg) -> (forall N, partial_sum h N <= Mh) -> is_cauchy (partial_sum (conv g h))."
+  },
+  {
+   "line": 140,
+   "theorem": "mertens_cauchy_product",
+   "file": "src/CauchyProduct.v",
+   "claim": " в файлах Части это `partial_sum_nonneg_bound`, `conv_cauchy`, `partial_sum_abs_cauchy` и `mertens_cauchy_product`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CauchyProduct.v:563) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem mertens_cauchy_product : forall (a b : nat -> Q) (Ma Mb : Q) (HMa : forall N, partial_sum (fun k => Qabs (a k)) N <= Ma) (HMb : forall N, partial_sum (fun k => Qabs (b k)) N <= Mb) (HSa : is_cauchy (partial_sum a)) (HSb : is_cauchy (partial_sum b)) (Hconv : is_cauchy (partial_sum (conv a b))), series_limit (conv a b) Hconv ~~ cauchy_mul (series_limit a HSa) (series_limit b HSb)."
+  },
+  {
+   "line": 140,
+   "theorem": "partial_sum_abs_cauchy",
+   "file": "src/CauchyProduct.v",
+   "claim": "и то, что из неё выводится; в файлах Части это `partial_sum_nonneg_bound`, `conv_cauchy`, `partial_sum_abs_cauchy` и `mertens_cauchy_product`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (CauchyProduct.v:249) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma partial_sum_abs_cauchy : forall (b : nat -> Q) (Mb : Q), (forall N, partial_sum (fun k => Qabs (b k)) N <= Mb) -> is_cauchy (partial_sum (fun k => Qabs (b k)))."
+  },
+  {
+   "line": 140,
+   "theorem": "partial_sum_nonneg_bound",
+   "file": "src/SeriesConvergence.v",
+   "claim": " из `src/MonotoneConvergence.v` (15 `Qed`) и то, что из неё выводится; в файлах Части это `partial_sum_nonneg_bound`, `conv_cauchy`, `partial_sum_abs_cauchy` и `mertens_cauchy_product`.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (SeriesConvergence.v:329) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma partial_sum_nonneg_bound : forall (a : nat -> Q) (B : Q), (forall n, 0 <= a n) -> (forall n, partial_sum a n <= B) -> is_cauchy (partial_sum a)."
+  },
+  {
+   "line": 141,
+   "theorem": "ucont_riemann_integrable",
+   "file": "src/process/ProcessRiemannComplete.v",
+   "claim": "[^3]: `ucont_riemann_integrable` в `src/process/ProcessRiemannComplete.v` (40 `Qed`, Глава 5.5): для равномерно непрерывной на $[a,b]$ функции",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ProcessRiemannComplete.v:426): Theorem ucont_riemann_integrable : forall (f : Q -> Q) (a b : Q), a < b -> ucont_on f a b -> is_Cauchy (integral_process f a b). По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 143,
+   "theorem": "abs_half_not_differentiable_at_half",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "\\toℚ$ с модулем непрерывности на отрезке, `bf_eval` (значение на процессе), `bf_bounded`; `abs_half_not_differentiable_at_half`, `abs_half_not_power_series_on_unit_interval`; `bernstein_partition_of_unity_all`, `bernstein_first_moment_al",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:490) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem abs_half_not_differentiable_at_half : forall L : CauchySeq, ~ has_derivative_at abs_half_q (1 # 2) L."
+  },
+  {
+   "line": 143,
+   "theorem": "abs_half_not_power_series_on_unit_interval",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "е, `bf_eval` (значение на процессе), `bf_bounded`; `abs_half_not_differentiable_at_half`, `abs_half_not_power_series_on_unit_interval`; `bernstein_partition_of_unity_all`, `bernstein_first_moment_all`, `bernstein_variance_identity_all`, `bernst",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:531) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem abs_half_not_power_series_on_unit_interval : forall (a : FPS) (B R : Q), geom_bounded a B R -> R < 1 -> ~ (forall (x : Q) (Hx : is_cauchy (partial_sum (eval_terms a x))), 0 <= x -> x <= 1 -> eval a x Hx ~~ cauchy_const (abs_half_q x))."
+  },
+  {
+   "line": 143,
+   "theorem": "bernstein_first_moment_all",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "_half`, `abs_half_not_power_series_on_unit_interval`; `bernstein_partition_of_unity_all`, `bernstein_first_moment_all`, `bernstein_variance_identity_all`, `bernstein_fps_is_polynomial`, `bernstein_weierstrass_uniform_0ax`. Прежд",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:764) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem bernstein_first_moment_all : forall (n : nat) (x : Q), bernstein_weighted qn n x == qn n * x."
+  },
+  {
+   "line": 143,
+   "theorem": "bernstein_fps_is_polynomial",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "partition_of_unity_all`, `bernstein_first_moment_all`, `bernstein_variance_identity_all`, `bernstein_fps_is_polynomial`, `bernstein_weierstrass_uniform_0ax`. Прежде тождества Бернштейна были доказаны в `src/analysis/StoneWeierstr",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:936) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem bernstein_fps_is_polynomial : forall (fn : Q -> Q) (n : nat), is_polynomial (bernstein_fps fn n)."
+  },
+  {
+   "line": 143,
+   "theorem": "bernstein_partition_of_unity_all",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "ed`; `abs_half_not_differentiable_at_half`, `abs_half_not_power_series_on_unit_interval`; `bernstein_partition_of_unity_all`, `bernstein_first_moment_all`, `bernstein_variance_identity_all`, `bernstein_fps_is_polynomial`, `bernstein_w",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:747) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem bernstein_partition_of_unity_all : forall (n : nat) (x : Q), bernstein_weighted (fun _ => 1) n x == 1."
+  },
+  {
+   "line": 143,
+   "theorem": "bernstein_variance_identity_all",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "ries_on_unit_interval`; `bernstein_partition_of_unity_all`, `bernstein_first_moment_all`, `bernstein_variance_identity_all`, `bernstein_fps_is_polynomial`, `bernstein_weierstrass_uniform_0ax`. Прежде тождества Бернштейна были доказан",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:795) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem bernstein_variance_identity_all : forall (n : nat) (x : Q), bernstein_weighted (fun k => (qn k - qn n * x) * (qn k - qn n * x)) n x == qn n * x * (1 - x)."
+  },
+  {
+   "line": 143,
+   "theorem": "bernstein_weierstrass_uniform_0ax",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "tein_first_moment_all`, `bernstein_variance_identity_all`, `bernstein_fps_is_polynomial`, `bernstein_weierstrass_uniform_0ax`. Прежде тождества Бернштейна были доказаны в `src/analysis/StoneWeierstrass.v` (24 `Qed`) для степеней 1 и 2.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:983) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem bernstein_weierstrass_uniform_0ax : forall (f : BishopFun 0 1) (eps : Q), 0 < eps -> exists N : nat, (1 <= N)%nat /\\ forall n : nat, (N <= n)%nat -> is_polynomial (bernstein_fps (bf_q f) n) /\\ forall x : Q, 0 <= x -> x <= 1 -> Qabs (bernstein_poly (bf_q f) n x - bf_q f x) < eps /\\ Qabs (stage (bernstein_fps (bf_q f) n) x n - bf_q f x) < eps."
+  },
+  {
+   "line": 143,
+   "theorem": "bf_bounded",
+   "file": "src/analysis/BishopFunctionAndWeierstrass.v",
+   "claim": "` — функция $ℚ\\toℚ$ с модулем непрерывности на отрезке, `bf_eval` (значение на процессе), `bf_bounded`; `abs_half_not_differentiable_at_half`, `abs_half_not_power_series_on_unit_interval`; `bernstein_partition_of",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/BishopFunctionAndWeierstrass.v:158) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem bf_bounded : forall {a b : Q} (f : BishopFun a b), a <= b -> exists M : Q, 0 < M /\\ forall x : Q, a <= x -> x <= b -> Qabs (bf_q f x) <= M."
+  },
+  {
+   "line": 143,
+   "theorem": "coeff_functional_is_element",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "als.v` (40 `Qed`, **0 аксиом**): `is_element_functional`, `delta0_is_element_functional`, `coeff_functional_is_element`, `eval_functional_element_iff_zero`, `integ_functional_element_iff_zero` — граница на функционалах над рядами",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:232) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem coeff_functional_is_element : forall k : nat, is_element_functional (coeff_functional k)."
+  },
+  {
+   "line": 143,
+   "theorem": "delta0_is_element_functional",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "]: `src/analysis/ProcessFunctionals.v` (40 `Qed`, **0 аксиом**): `is_element_functional`, `delta0_is_element_functional`, `coeff_functional_is_element`, `eval_functional_element_iff_zero`, `integ_functional_element_iff_zero` — гра",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:208) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma delta0_is_element_functional : is_element_functional delta0_functional."
+  },
+  {
+   "line": 143,
+   "theorem": "eval_functional_element_iff_zero",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": ": `is_element_functional`, `delta0_is_element_functional`, `coeff_functional_is_element`, `eval_functional_element_iff_zero`, `integ_functional_element_iff_zero` — граница на функционалах над рядами с $|a_n|\\le 1$; запись `ProcessFunc",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:300) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem eval_functional_element_iff_zero : forall (x0 : Q) (Hx0 : Qabs x0 < 1), is_element_functional (eval_functional x0 Hx0) <-> x0 == 0."
+  },
+  {
+   "line": 143,
+   "theorem": "integ_functional_element_iff_zero",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "s_element_functional`, `coeff_functional_is_element`, `eval_functional_element_iff_zero`, `integ_functional_element_iff_zero` — граница на функционалах над рядами с $|a_n|\\le 1$; запись `ProcessFunctional`, `pf_plus`, `pf_eval_at`, `pf",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:338) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem integ_functional_element_iff_zero : forall (x0 : Q) (Hx0 : Qabs x0 < 1), is_element_functional (integ_functional x0 Hx0) <-> x0 == 0."
+  },
+  {
+   "line": 143,
+   "theorem": "pf_bernstein_convergence_0ax",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "ами с $|a_n|\\le 1$; запись `ProcessFunctional`, `pf_plus`, `pf_eval_at`, `pf_riemann_01`, `pf_bernstein_convergence_0ax`, `riemann_bernstein_quadrature_convergence_0ax` — функционалы на функциях записи `BishopFun`; `termwise_integ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:740) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem pf_bernstein_convergence_0ax : forall (Phi : ProcessFunctional) (f : BishopFun 0 1) (eps : Q), 0 < eps -> exists N : nat, (1 <= N)%nat /\\ forall n : nat, (N <= n)%nat -> cauchy_close (pf_apply Phi (fps_stage_to_bf (bernstein_fps (bf_q f) n) n 0 1)) (pf_apply Phi f) eps."
+  },
+  {
+   "line": 143,
+   "theorem": "riemann_bernstein_quadrature_convergence_0ax",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "essFunctional`, `pf_plus`, `pf_eval_at`, `pf_riemann_01`, `pf_bernstein_convergence_0ax`, `riemann_bernstein_quadrature_convergence_0ax` — функционалы на функциях записи `BishopFun`; `termwise_integration_power_series_0ax` — интеграл суммы ряда п",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:893) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem riemann_bernstein_quadrature_convergence_0ax : forall (f : BishopFun 0 1) (eps : Q), 0 < eps -> exists N : nat, (1 <= N)%nat /\\ forall n : nat, (N <= n)%nat -> bf_riemann_01 (fps_stage_to_bf (bernstein_fps (bf_q f) n) n 0 1) ~~ cauchy_const (stage (fps_integ (bernstein_fps (bf_q f) n)) 1 (S n)) /\\ cauchy_close (cauchy_const (stage (fps_integ (bernstein_fps (bf_q f) n)) 1 (S n))) (bf_riemann_01 f) eps."
+  },
+  {
+   "line": 143,
+   "theorem": "termwise_integration_power_series_0ax",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "emann_bernstein_quadrature_convergence_0ax` — функционалы на функциях записи `BishopFun`; `termwise_integration_power_series_0ax` — интеграл суммы ряда при оценке $|a_n|\\le BR^n$, $Rx<1$ и рациональной сумме в рациональных точках отрезка $",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:933) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem termwise_integration_power_series_0ax : forall (a : FPS) (B R x : Q) (f : BishopFun 0 x) (Hint : is_cauchy (partial_sum (eval_terms (fps_integ a) x))) (Hriem : is_cauchy (integral_process (bf_q f) 0 x)), geom_bounded a B R -> 0 < x -> R * x < 1 -> (forall (t : Q) (Ht : is_cauchy (partial_sum (eval_terms a t))), 0 <= t -> t <= x -> eval a t Ht ~~ cauchy_const (bf_q f t)) -> mkCauchy (integral_process (bf_q f) 0 x) Hriem ~~ eval (fps_integ a) x Hint."
   }
  ]
 }

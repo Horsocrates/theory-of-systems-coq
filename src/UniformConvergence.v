@@ -12,7 +12,7 @@
 (*    - Dini's theorem: monotone pointwise -> uniform on bounded interval   *)
 (*    - Algebraic closure (sums) of uniform convergence                     *)
 (*                                                                          *)
-(*  AXIOMS: none (Print Assumptions of all 20 statements: Closed)           *)
+(*  STATUS: 20 Qed, 0 Admitted, 0 axioms (every declaration is Closed)      *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)

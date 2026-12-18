@@ -1,0 +1,155 @@
+=== 1. src/FormalPowerSeries.v
+--- было
+    Граница Element/role-limit (H1) поднимается на уровень функций:
+        Element    ⟺ МНОГОЧЛЕН (конечно ненулевых коэф., «процесс терминирует»);
+        role-limit ⟺ ТРАНСЦЕНДЕНТНАЯ (бесконечный ряд, «процесс не терминирует»).
+--- стало
+    Граница Element/role-limit (H1) поднимается на уровень функций:
+        Element    ⟺ МНОГОЧЛЕН (конечно ненулевых коэф., «процесс терминирует»);
+        role-limit ⟺ НЕПОЛИНОМИАЛЬНЫЙ РЯД (бесконечный хвост коэф.: Poly ⊂≠ Rat ⊂≠ Alg ⊂≠ FPS).
+
+=== 2. src/FormalPowerSeries.v
+--- было
+            E∘L ЗАКРЫТ ФОРМАЛЬНО.  Всё аксиомо-СВОБОДНО.
+            ОСТАЁТСЯ: аналитический мост eval(f∘g) x ~~ exp_R(ln_proc x) ~~ geometric_limit x (от формальных рядов к
+            процессам-числам CauchyReal) → горизонт ln_mul L(x)+L(y)~~L(x⊕y).
+    Author: Horsocrates | Date: June 2026
+--- стало
+            E∘L ЗАКРЫТ ФОРМАЛЬНО.  Всё аксиомо-СВОБОДНО (54/54 Closed).
+            Аналитический мост и замыкание ln_mul доказаны в FPSEval.v, LnMulClosed.v и
+            analysis/RealLogarithmAndExpSurjectivity.v; строгая иерархия и обращение — в algebra/FormalSeriesStrictHierarchyAndInversion.v.
+    Author: Horsocrates | Date: June 2026
+
+=== 3. src/ProcessExp.v
+--- было
+    Цель (горизонт ln_mul): определить экспоненту вещественного числа-ПРОЦЕССА P (а не
+    рационального аргумента, как exp_limit), доказать корректность (Cauchy) и теорему
+    сложения для процессов.  Это движок, отсутствующий в репо: его требует маршрут
+    L(x)+L(y)~~L(x⊕y) (нужна E(L(x)), exp от ПРОЦЕССА L(x)).
+--- стало
+    Цель: определить экспоненту вещественного числа-ПРОЦЕССА P (а не рационального
+    аргумента, как exp_limit), доказать корректность (Cauchy), теорему сложения и
+    инъективность для процессов — аналитический движок для маршрута L(x)+L(y)~~L(x⊕y)
+    и биекции с положительными процессами (analysis/RealLogarithmAndExpSurjectivity.v).
+
+=== 4. src/ProcessExp.v
+--- было
+            ОСТАЁТСЯ для ln_mul: ТОЛЬКО E∘L=1/(1−x) (exp_R(ln_proc x)~~geometric_limit x, композиция рядов).
+    Author: Horsocrates | Date: June 2026
+--- стало
+            Мост E∘L=1/(1−x) и уравнение ln_mul замкнуты в LnMulClosed.v и analysis/RealLogarithmAndExpSurjectivity.v.
+    Author: Horsocrates | Date: June 2026
+
+=== 5. src/FPSEval.v
+--- было
+            ОСТАЁТСЯ (БОСС, оставшаяся половина): ДИАГОНАЛЬНЫЙ переход к пределу n→∞ (partial_sum(eval_terms gᵏ z) n
+            → (eval g z)ᵏ [eval_pow] + внешняя Σ_{k≤n} → ∞ равномерно, Tannery-тип) + связь Σ(1/k!)vᵏ с exp_R(v)
+            [диагональ exp_R] ⟹ eval(exp∘log1m) z ~~ exp_R(ln_proc z) ⟹ exp_R(L(z))~~1/(1−z) ⟹ ln_mul (LnMulReduction).
+    Author: Horsocrates | Date: June 2026
+--- стало
+            Диагональный переход Таннери (boss) и замыкание уравнения логарифма доказаны:
+            Tannery.v и LnMulClosed.v — для 0 <= z < 1;
+            analysis/RealLogarithmAndExpSurjectivity.v — для |z| < 1.
+    Author: Horsocrates | Date: June 2026
+
+=== 6. src/CauchyProduct.v
+--- было
+    Цель (горизонт ln_mul из Log2FunctionalEq.v): для абсолютно сходящихся рядов Σaᵢ, Σbⱼ
+    их произведение Коши Σcₙ (cₙ = Σ_{i+j=n} aᵢbⱼ) сходится к (Σaᵢ)(Σbⱼ) — теорема Мертенса.
+    Это движок, отсутствующий в репо (см. Log2FunctionalEq: автор репо даже Abort-нул
+    partial_sum_tail).  Строим с нуля, 0-Admitted, по кускам.
+--- стало
+    Цель (для функционального уравнения из Log2FunctionalEq.v): для абсолютно сходящихся
+    рядов Σaᵢ, Σbⱼ их произведение Коши Σcₙ (cₙ = Σ_{i+j=n} aᵢbⱼ) сходится к (Σaᵢ)(Σbⱼ).
+    Общая форма Мертенса (абсолютно сходится один ряд Σ|aᵢ|, второй Σbⱼ сходится) доказана без
+    аксиом в analysis/RealLogarithmAndExpSurjectivity.v (mertens_asymmetric_0ax).
+
+=== 7. src/Log2Process.v
+--- было
+      process-equality, держащаяся на функц. уравнении ln(2ᵏ)≈k·ln2 (равенство ПРОЦЕССОВ
+      `~~`, не поточечное `==`).  Здесь доказан БАЗОВЫЙ случай k=1: log₂(2) ~~ 1 через
+      самосокращение ln2/ln2 (cauchy_mul_inv_r_pos).  Общий k (аддитивность ln) и H(p)-
+      максимум — следующий файл (честный горизонт).
+--- стало
+      process-equality, держащаяся на функц. уравнении ln(2ᵏ)≈k·ln2 (равенство ПРОЦЕССОВ
+      `~~`, не поточечное `==`).  Здесь доказан БАЗОВЫЙ случай k=1: log₂(2) ~~ 1 через
+      самосокращение ln2/ln2 (cauchy_mul_inv_r_pos).  Общий k — в Log2FunctionalEq.v (там ln(2ᵏ) взят определением k·ln2);
+      функц. уравнение из ряда — в LnMulClosed.v и analysis/RealLogarithmAndExpSurjectivity.v; общий H(p)-максимум — горизонт.
+
+=== 8. src/PowerSeries.v
+--- было
+(*  AXIOMS: none (convergence by an explicit geometric tail)                *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+--- стало
+(*  STATUS: 20 Qed, 0 Admitted, 0 axioms (explicit geometric tail)          *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+
+=== 9. src/SeriesConvergence.v
+--- было
+(*  AXIOMS: none, except partial_sum_nonneg_bound, which rests on classic   *)
+(*          (bounded monotone => Cauchy, MonotoneConvergence); the          *)
+(*          geometric series and the comparison test use an explicit tail   *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+--- стало
+(*  STATUS: 22 Qed, 0 Admitted; classic only in partial_sum_nonneg_bound    *)
+(*          (bounded monotone => Cauchy, MonotoneConvergence); the          *)
+(*          geometric series and the comparison test use an explicit tail   *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+
+=== 10. src/Completeness.v
+--- было
+(*  AXIOMS: NONE - fully constructive over Q                                 *)
+(*                                                                           *)
+(*  Author: Horsocrates | Date: March 2026                                   *)
+(* ========================================================================= *)
+--- стало
+(*  STATUS: 24 Qed, 0 Admitted, 0 axioms (fully constructive over Q)         *)
+(*                                                                           *)
+(*  Author: Horsocrates | Date: March 2026                                   *)
+(* ========================================================================= *)
+
+=== 11. src/MonotoneConvergence.v
+--- было
+(*  AXIOMS: classic (Law of Excluded Middle) — required for MCT over Q      *)
+(*          MCT is equivalent to LPO in constructive settings               *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+--- стало
+(*  STATUS: 15 Qed, 0 Admitted, 1 axiom: classic (required for MCT over Q;  *)
+(*          MCT is equivalent to LPO in constructive settings)              *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+
+=== 12. src/TaylorSeries.v
+--- было
+(*  AXIOMS: none (fully constructive)                                       *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+--- стало
+(*  STATUS: 18 Qed, 0 Admitted, 0 axioms (fully constructive)               *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+
+=== 13. src/UniformConvergence.v
+--- было
+(*  AXIOMS: none (Print Assumptions of all 20 statements: Closed)           *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
+--- стало
+(*  STATUS: 20 Qed, 0 Admitted, 0 axioms (every declaration is Closed)      *)
+(*                                                                          *)
+(*  Author: Horsocrates | Date: March 2026                                  *)
+(* ========================================================================= *)
