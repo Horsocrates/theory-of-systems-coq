@@ -2,7 +2,7 @@
 title: "Diminished Responsibility"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Уменьшенная ответственность.md"
-sourceBlob: 931fb0752d23230464b2f8003228483d78e83942
+sourceBlob: 6160305a8f673608783e976cbb55d04322a1a731
 translated: 2026-10-20
 status: draft
 description: "Applying a legal concept (mitigation of punishment) to reality as a whole"
@@ -12,7 +12,7 @@ description: "Applying a legal concept (mitigation of punishment) to reality as 
 
 **Formulation.** Applying a legal concept (mitigation of punishment) to reality as a whole
 
-**Mechanism of the violation.** Meaning drift: “diminished responsibility” in the legal sense (a lesser punishment) turns into “the act does not count.” But the consequences are real regardless of the state of the one who acted.
+**Mechanism of the violation.** Meaning drift: “diminished responsibility” in the legal sense (a lesser punishment) turns into “the act does not count.” But the consequences are real regardless of the state of the one who acted. The appeal to panic belongs here too: “I panicked”—as if fright at the moment of action cancelled what was done.
 
 **Example.** “Yes, I was speeding and killed a man, but I was drunk, so it’s not so bad”
 
@@ -20,7 +20,7 @@ description: "Applying a legal concept (mitigation of punishment) to reality as 
 
 **Psychological source.** Self-justification, avoidance of responsibility
 
-**Related fallacies:** [[Actions Have Consequences]]
+**Related fallacies:** [[Actions Have Consequences]], [[Venting|Venting / Letting Off Steam]]
 
 ---
 

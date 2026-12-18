@@ -2,7 +2,7 @@
 title: "Either/Or Reasoning"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ложная дилемма — Чёрно-белое мышление.md"
-sourceBlob: 7fb007744930162b42a1c32bc051210bbd913df2
+sourceBlob: 1105c865c771522fb6f8d2d1da012271fd52f2c0
 translated: 2026-10-20
 status: draft
 description: "Falsely offering only two options when a wide range of alternatives exists"
@@ -20,8 +20,8 @@ description: "Falsely offering only two options when a wide range of alternative
 
 **Psychological source.** Cognitive simplicity, polarization
 
-**Related fallacies:** [[Taboo|Taboo / Dogmatism]], [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
+**Related fallacies:** [[Taboo|Taboo / Dogmatism]], [[Overgeneralization]]
 
 ---
 
-Navigation: ← [[Passive Voice Fallacy]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Plain Truth Fallacy|Plain Truth Fallacy / KISS Principle]] →
+Navigation: ← [[Be-verb Fallacy]] · [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · [[Plain Truth Fallacy|Plain Truth Fallacy / KISS Principle]] →

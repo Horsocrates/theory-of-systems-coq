@@ -2,7 +2,7 @@
 title: "Tu Quoque / Two Wrongs Make a Right"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Tu quoque — «Сам такой».md"
-sourceBlob: d0bcde452f8423da9c39f627edfa828c74ea536c
+sourceBlob: 5f2276411ad1983923c1f6ba3ae07f4c4b631bbc
 translated: 2026-10-20
 status: draft
 description: "Defending a position by pointing out that the opponent does the same or worse"
@@ -12,7 +12,7 @@ description: "Defending a position by pointing out that the opponent does the sa
 
 **Formulation.** Defending a position by pointing out that the opponent does the same or worse
 
-**Mechanism of the violation.** Object substitution: instead of defending the position, an attack on the opponent. “You too” does not make an action right.
+**Mechanism of the violation.** Object substitution: instead of defending the position, an attack on the opponent. “You too” does not make an action right. The reverse forms belong here too—*ego quoque* and *nos quoque* (“I do it too,” “we do it too”): someone else’s misdeed is excused or played down on the grounds that the speaker or the speaker’s side does the same or worse.
 
 **Example.** “Yes, I was late—but you didn’t show up at all yesterday!”; “Your own report was full of mistakes!”
 
@@ -24,4 +24,4 @@ description: "Defending a position by pointing out that the opponent does the sa
 
 ---
 
-Navigation: ← [[Transfer|Transfer / Name Dropping]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Availability Bias]] →
+Navigation: ← [[Transfer|Transfer / Name Dropping]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Red Herring]] →

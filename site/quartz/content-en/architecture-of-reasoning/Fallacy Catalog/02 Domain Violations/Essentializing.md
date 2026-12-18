@@ -2,13 +2,13 @@
 title: "Essentializing"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Эссенциализация — «По природе».md"
-sourceBlob: a0de5aac69b500f2850d11997f6d2552645fd611
+sourceBlob: 701e216d69956e2a2c1a2bcf3d4200f91297804d
 translated: 2026-10-20
 status: draft
 description: "The claim that something “is what it is” in its essence and cannot change"
 ---
 
-**2.6.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
+**2.6.1.3** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completeness|2.6.1 · Illusion of Completeness]]
 
 **Formulation.** The claim that something “is what it is” in its essence and cannot change
 
@@ -20,7 +20,7 @@ description: "The claim that something “is what it is” in its essence and ca
 
 **Psychological source.** Cognitive simplicity, the fundamental attribution error
 
-**Related fallacies:** [[Default Bias]], [[Appeal to Nature]]
+**Related fallacies:** [[Default Bias]], [[Appeal to Nature]], [[Red Herring]], [[Alternative Truth]]
 
 ---
 

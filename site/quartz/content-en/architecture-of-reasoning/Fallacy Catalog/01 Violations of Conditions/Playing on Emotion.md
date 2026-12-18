@@ -2,7 +2,7 @@
 title: "Playing on Emotion"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Игра на эмоциях — «Слёзная история».md"
-sourceBlob: edddcf36cc89397b40bda1c1b9deea7417fb6c36
+sourceBlob: 130ecaa15b82a0aceb9f6e279f2cc9e2950ddd5d
 translated: 2026-10-20
 status: draft
 description: "An appeal to feelings in pure form: the facts are set aside—nothing but the arousal of feelings"
@@ -20,7 +20,7 @@ description: "An appeal to feelings in pure form: the facts are set aside—noth
 
 **Psychological source.** Empathy as an instrument of manipulation
 
-**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Pity Instead of Argument|1.B.2 · Pity Instead of Argument]], [[Narrative Fallacy]], [[Othering]]
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Pity Instead of Argument|1.B.2 · Pity Instead of Argument]], [[Narrative Fallacy]], [[Othering]], [[Apathetic Fallacy|Apathetic Fallacy / Compassion Fatigue]]
 
 ---
 

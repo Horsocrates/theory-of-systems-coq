@@ -2,7 +2,7 @@
 title: "Big ‘But’ Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ошибка «Большого НО» — Особый случай.md"
-sourceBlob: db5c2cdaf6254fd298f747f6146e1c4f9295a40f
+sourceBlob: a21a36cacee0a7a07ecaed88f965fd9d85b79f6a
 translated: 2026-10-20
 status: draft
 description: "Proclaiming a general principle and immediately negating it with a “but” for a “special case”"
@@ -20,8 +20,8 @@ description: "Proclaiming a general principle and immediately negating it with a
 
 **Psychological source.** Self-justification, cognitive dissonance
 
-**Related fallacies:** [[2.4 Domain 4 Comparison#Unstable Criteria|2.4.3 · Unstable Criteria]]
+**Related fallacies:** [[2.4 Domain 4 Comparison#Unstable Criteria|2.4.3 · Unstable Criteria]], [[Shopping Hungry Fallacy]], [[We Have to Do Something]]
 
 ---
 
-Navigation: ← [[Soldiers Honor Fallacy|Soldiers’ Honor Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Moral Licensing]] →
+Navigation: ← [[Middle of the Road|Middle of the Road / Appeal to Moderation]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Moral Licensing]] →

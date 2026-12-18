@@ -2,7 +2,7 @@
 title: "MYOB / Appeal to Privacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Не твоё дело» — Апелляция к приватности.md"
-sourceBlob: 89170860d35b5955ed80dbbea528f0bac021fc12
+sourceBlob: 2025ed94b759de7922b867ad6e07b7a714fb4f50
 translated: 2026-10-20
 status: draft
 description: "Ending discussion of one’s actions by declaring them a “private matter”"
@@ -20,7 +20,7 @@ description: "Ending discussion of one’s actions by declaring them a “privat
 
 **Psychological source.** Avoidance of responsibility, defensive autonomy
 
-**Related fallacies:** [[Taboo|Taboo / Dogmatism]]
+**Related fallacies:** [[Taboo|Taboo / Dogmatism]], [[Nobody Will Ever Know]]
 
 ---
 

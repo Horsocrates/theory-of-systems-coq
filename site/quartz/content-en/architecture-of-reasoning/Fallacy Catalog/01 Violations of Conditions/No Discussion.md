@@ -2,7 +2,7 @@
 title: "No Discussion / No Negotiation"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/«Никаких переговоров» — Фашизм силы.md"
-sourceBlob: 4769868290b03cf27f35921e4cd5bbc0f47572f0
+sourceBlob: 271f5e3d98ad81f267383fab661aa42a604e1912
 translated: 2026-10-20
 status: draft
 description: "Refusal of a discussion on the merits: the other side is left a single way out—to submit unconditionally"

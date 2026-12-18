@@ -2,7 +2,7 @@
 title: "Calling ‘Cards’"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Разыгрывание «карт».md"
-sourceBlob: bd422b96e727fee9137c1c83e7e81ac77b1181f3
+sourceBlob: d97bf3cb558bb6d5a0dad9b3f964d2b9e14caf0d
 translated: 2026-10-20
 status: draft
 description: "Dismissing well-grounded objections as “cards” in a rhetorical game"
@@ -20,7 +20,7 @@ description: "Dismissing well-grounded objections as “cards” in a rhetorical
 
 **Psychological source.** Defense of one’s position, avoidance of inconvenient arguments
 
-**Related fallacies:** [[Argument from Incredulity]], [[Ad Hominem Argument]]
+**Related fallacies:** [[Argument from Incredulity]], [[Ad Hominem Argument]], [[Taboo|Taboo / Dogmatism]], [[Political Correctness]]
 
 ---
 

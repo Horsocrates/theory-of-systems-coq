@@ -2,7 +2,7 @@
 title: "Olfactory Rhetoric"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Обонятельная риторика.md"
-sourceBlob: f4e190388213b99f12abd4c30ff1216a73b65efc
+sourceBlob: 33b35a440850a58f0365ae809a3b9f24ff208638
 translated: 2026-10-20
 status: draft
 description: "Marginalizing opponents on the grounds of their alleged smell or “dirtiness”"
@@ -14,7 +14,7 @@ description: "Marginalizing opponents on the grounds of their alleged smell or �
 
 **Mechanism of the violation.** Object substitution: instead of the arguments, the opponent’s imagined smell is evaluated. Dehumanization through disgust.
 
-**Example.** “I’ll talk to you when you look decent”; “This proposal stinks”—instead of an analysis
+**Example.** “Go home and take a bath—then we’ll talk”; “This proposal stinks”—instead of an analysis
 
 **Diagnostic question.** Am I evaluating the arguments or the opponent’s physical characteristics?
 

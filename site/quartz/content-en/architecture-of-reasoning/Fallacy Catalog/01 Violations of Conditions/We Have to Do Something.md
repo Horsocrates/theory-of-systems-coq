@@ -2,7 +2,7 @@
 title: "We Have to Do Something"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/«Мы должны что-то сделать».md"
-sourceBlob: 54bc8a6a3400a7fc27df4423a4bea27656ad2a52
+sourceBlob: af724d04f650af5c89dc3597d0f1f74e22596f53
 translated: 2026-10-20
 status: draft
 description: "A demand to act immediately, no matter how: an action is chosen for the sake of acting, without asking what exactly to do and whether it will help"
@@ -24,4 +24,4 @@ description: "A demand to act immediately, no matter how: an action is chosen fo
 
 ---
 
-Navigation: ← [[Shopping Hungry Fallacy]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Alphabet Soup]] →
+Navigation: ← [[Shopping Hungry Fallacy]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Appeal to Rigor]] →

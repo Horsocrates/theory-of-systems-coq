@@ -2,7 +2,7 @@
 title: "They’re All Crooks"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Все они жулики».md"
-sourceBlob: 24f99fabf06a0f4011aff7bd647b40acc2e05e9c
+sourceBlob: 3e4ecc3906ce74c7d786c0bc0d1c1ed3bfcbc0f7
 translated: 2026-10-20
 status: draft
 description: "Refusing to take part in politics because “everyone” is corrupt"
@@ -12,7 +12,7 @@ description: "Refusing to take part in politics because “everyone” is corrup
 
 **Formulation.** Refusing to take part in politics because “everyone” is corrupt
 
-**Mechanism of the violation.** Reflection is blocked by cynicism: a universal accusation justifies inaction. Circular logic.
+**Mechanism of the violation.** Reflection is blocked by cynicism: a universal accusation justifies inaction. A vicious circle: refusing to take part leaves politics to the crooks—and confirms the original “they’re all crooks.” Next to it is *They’re All Biased*: since no media outlet delivers the objective truth, no news is read at all.
 
 **Example.** “All taxi drivers cheat—why ask the price?”; “All doctors are in cahoots—why go?”
 
@@ -20,7 +20,7 @@ description: "Refusing to take part in politics because “everyone” is corrup
 
 **Psychological source.** Cynicism, learned helplessness
 
-**Related fallacies:** [[3.2 Backward Movement|3.2 · Reverse Movement]], [[Deliberate Ignorance]]
+**Related fallacies:** [[Circular Reasoning]], [[Deliberate Ignorance]], [[Third Person Effect]]
 
 ---
 

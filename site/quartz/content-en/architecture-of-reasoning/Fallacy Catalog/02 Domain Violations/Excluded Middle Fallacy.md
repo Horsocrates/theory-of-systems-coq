@@ -2,7 +2,7 @@
 title: "Excluded Middle Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Исключённая середина — «Больше — лучше».md"
-sourceBlob: 4c0f5aa2584b78ea552250755ada13bdef62b1c1
+sourceBlob: 9b5628f4a141c8ea315f91f519bfb76d7afeebda
 translated: 2026-10-20
 status: draft
 description: "If a little X is good, then a lot of X is even better (or if less X is good, then zero X is ideal)"
@@ -20,8 +20,8 @@ description: "If a little X is good, then a lot of X is even better (or if less 
 
 **Psychological source.** Linear thinking, simplification
 
-**Related fallacies:** [[Big but Fallacy|Big ‘But’ Fallacy]]
+**Related fallacies:** [[Big but Fallacy|Big ‘But’ Fallacy]], [[Excluded Outliers]], [[Middle of the Road|Middle of the Road / Appeal to Moderation]]
 
 ---
 
-Navigation: ← [[Trust Your Gut Emotional Reasoning|Trust Your Gut / Emotional Reasoning]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Slippery Slope|Slippery Slope / Domino Theory]] →
+Navigation: ← [[Scapegoating|Scapegoating / Blamecasting]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Slippery Slope|Slippery Slope / Domino Theory]] →

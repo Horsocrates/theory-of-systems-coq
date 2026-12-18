@@ -2,7 +2,7 @@
 title: "Pseudo-Esoteric Appeal"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Ложная эзотерическая претензия.md"
-sourceBlob: c88f7ad6b06dd2083c07ca5b3f771f7b74f8b1b7
+sourceBlob: af4a12a20a2e9d1d408dde9e4c82f26e86c22db2
 translated: 2026-10-20
 status: draft
 description: "A claim to unverifiable “secret knowledge” as a way to avoid criticism or to create a hierarchy"
@@ -20,7 +20,7 @@ description: "A claim to unverifiable “secret knowledge” as a way to avoid c
 
 **Psychological source.** The desire to belong to the chosen few
 
-**Related fallacies:** [[Argumentum ad Mysteriam]], [[Appeal to Heaven]]
+**Related fallacies:** [[Argumentum ad Mysteriam]], [[Appeal to Heaven]], [[Taboo|Taboo / Dogmatism]]
 
 ---
 

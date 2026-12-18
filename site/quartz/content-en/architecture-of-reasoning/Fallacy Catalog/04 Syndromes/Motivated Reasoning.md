@@ -2,13 +2,13 @@
 title: "Motivated Reasoning"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/04 Синдромы/Мотивированное рассуждение.md"
-sourceBlob: de6b4d21796c3caf65364267e8adab7c4394bf9c
+sourceBlob: 726c99319b3a42f46bd84b9c648ef579c97b515a
 translated: 2026-10-20
 status: draft
 description: "Systematic distortion of reasoning in favor of a desired conclusion"
 ---
 
-**4.1.3** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.1 Cognitive Dissonance]] · mechanism [[4.1 Cognitive Dissonance#Systemic Rationalization|4.1.3 · Systemic Rationalization]]
+**4.1.3** · [[04 Syndromes|Syndromes (Type 4)]] → [[4.1 Cognitive Dissonance]] · mechanism: Systemic Rationalization
 
 **Formulation.** Systematic distortion of reasoning in favor of a desired conclusion
 

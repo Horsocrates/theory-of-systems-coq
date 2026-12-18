@@ -2,13 +2,13 @@
 title: "Nothing New Under the Sun"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Ничто не ново под солнцем».md"
-sourceBlob: 365d43da0cc767e6b9b4f0ffacdd4f56a962adb5
+sourceBlob: 278ca53a5421bc63f2df41f9e4f081a4f49aad8f
 translated: 2026-10-20
 status: draft
 description: "Any claim about something “new” is rejected a priori—all this has happened before"
 ---
 
-**2.6.1.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
+**2.6.1.5** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · mechanism [[2.6 Domain 6 Reflection#Illusion of Completeness|2.6.1 · Illusion of Completeness]]
 
 **Formulation.** Any claim about something “new” is rejected a priori—all this has happened before
 
@@ -20,7 +20,7 @@ description: "Any claim about something “new” is rejected a priori—all thi
 
 **Psychological source.** Cynicism, intellectual fatigue
 
-**Related fallacies:** [[Law of Unintended Consequences]], [[Cost Bias]]
+**Related fallacies:** [[Law of Unintended Consequences]], [[Appeal to Novelty]]
 
 ---
 

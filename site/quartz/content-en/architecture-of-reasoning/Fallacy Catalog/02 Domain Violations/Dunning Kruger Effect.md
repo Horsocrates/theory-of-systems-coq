@@ -2,7 +2,7 @@
 title: "Dunning-Kruger Effect"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Эффект Даннинга-Крюгера.md"
-sourceBlob: ce3c03b0bf278e1365be6132cdcc01eedc7a263f
+sourceBlob: 498a3a27af91af52c620ecd4eff058abc83a7e71
 translated: 2026-10-20
 status: draft
 description: "A cognitive bias in which people with limited knowledge overestimate their abilities"
@@ -18,10 +18,10 @@ description: "A cognitive bias in which people with limited knowledge overestima
 
 **Diagnostic question.** Do I know enough to assess how much I don’t know?
 
-**Psychological source.** Dunning-Kruger effect
+**Psychological source.** Metacognitive deficit
 
-**Related fallacies:** [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]], [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
+**Related fallacies:** [[2.6 Domain 6 Reflection#Illusion of Completeness|2.6.1 · Illusion of Completeness]], [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
 
 ---
 
-Navigation: ← [[Paralysis of Analysis|Paralysis of Analysis / Nirvana Fallacy]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Argument from Inertia]] →
+Navigation: ← [[Nihilism|Nihilism / Chaos Theory]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Angelism]] →

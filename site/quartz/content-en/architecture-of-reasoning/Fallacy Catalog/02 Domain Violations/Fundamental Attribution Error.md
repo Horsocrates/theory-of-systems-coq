@@ -2,7 +2,7 @@
 title: "Fundamental Attribution Error"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Фундаментальная ошибка атрибуции.md"
-sourceBlob: c97247f8ef4e1da8aae2952f9e7b9c56bf01b602
+sourceBlob: a91bc86269e687c852fc6633199da1acfeb34ea2
 translated: 2026-10-20
 status: draft
 description: "The bad behavior of others is explained by their character, one’s own by circumstances"
@@ -18,9 +18,9 @@ description: "The bad behavior of others is explained by their character, one’
 
 **Diagnostic question.** Do I apply the same criteria to myself and to others?
 
-**Psychological source.** Fundamental attribution error, self-serving bias
+**Psychological source.** Self-justification, self-serving bias
 
-**Related fallacies:** [[Defensiveness]]
+**Related fallacies:** [[Defensiveness]], [[Self Deprecation|Self-Deprecation]]
 
 ---
 

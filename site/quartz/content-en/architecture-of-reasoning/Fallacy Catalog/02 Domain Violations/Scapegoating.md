@@ -2,7 +2,7 @@
 title: "Scapegoating / Blamecasting"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Козёл отпущения — Перекладывание вины.md"
-sourceBlob: 6f5052b3f67ac367d0e1c1c48a0622c25a54a8e0
+sourceBlob: 252c003fae060f2e5dabbf6dc80f41523ff28503
 translated: 2026-10-20
 status: draft
 description: "When something goes wrong, there is always someone else to put the blame on"
@@ -24,4 +24,4 @@ description: "When something goes wrong, there is always someone else to put the
 
 ---
 
-Navigation: ← [[Post Hoc Ergo Propter Hoc]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Trust Your Gut Emotional Reasoning|Trust Your Gut / Emotional Reasoning]] →
+Navigation: ← [[Post Hoc Ergo Propter Hoc]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Excluded Middle Fallacy]] →

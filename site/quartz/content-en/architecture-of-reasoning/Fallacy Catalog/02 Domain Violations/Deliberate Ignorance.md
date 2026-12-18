@@ -2,7 +2,7 @@
 title: "Deliberate Ignorance"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Намеренное невежество — Закрытость.md"
-sourceBlob: ead2961ef272cc7298ffdc5c1666c4aa640f034b
+sourceBlob: 6d849d50e7e9b85e83f520d4681cfab30bd5f45c
 translated: 2026-10-20
 status: draft
 description: "A conscious choice not to listen, to “tune out” any information that challenges one’s beliefs"
@@ -20,7 +20,7 @@ description: "A conscious choice not to listen, to “tune out” any informatio
 
 **Psychological source.** Avoidance of cognitive dissonance
 
-**Related fallacies:** [[Argument from Incredulity]], [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]]
+**Related fallacies:** [[Argument from Incredulity]], [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]], [[Trust Your Gut Emotional Reasoning|Trust Your Gut / Emotional Reasoning]], [[Confirmation Bias]], [[Third Person Effect]], [[Theyre All Crooks|They’re All Crooks]], [[Simpletons Fallacy|Simpleton’s Fallacy]], [[Positive Thinking Fallacy]]
 
 ---
 

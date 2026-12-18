@@ -2,7 +2,7 @@
 title: "Argument from Incredulity"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Аргумент от недоверия.md"
-sourceBlob: b8114403801b5dcac47d917d03b0cbcf03b8c6ca
+sourceBlob: a0cbb5c1e007d868e2b37f7322fb4ce6d607a5c5
 translated: 2026-10-20
 status: draft
 description: "Rejecting a claim only because it seems “incredible” or contradicts personal experience"
@@ -20,7 +20,7 @@ description: "Rejecting a claim only because it seems “incredible” or contra
 
 **Psychological source.** The representativeness heuristic, limited experience
 
-**Related fallacies:** [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]]
+**Related fallacies:** [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]], [[Hoyles Fallacy|Hoyle’s Fallacy]]
 
 ---
 

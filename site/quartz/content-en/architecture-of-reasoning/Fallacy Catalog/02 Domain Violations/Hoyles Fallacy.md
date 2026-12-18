@@ -2,7 +2,7 @@
 title: "Hoyle’s Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ошибка Хойла.md"
-sourceBlob: 9c11d3716c41d813d93c05afc0b41d6c1422422c
+sourceBlob: f0a9f5ddd59220bcf1b003221666f43da76ca201
 translated: 2026-10-20
 status: draft
 description: "An event of low probability could not have happened / will never happen in reality"
@@ -12,7 +12,7 @@ description: "An event of low probability could not have happened / will never h
 
 **Formulation.** An event of low probability could not have happened / will never happen in reality
 
-**Mechanism of the violation.** The conclusion exceeds its ground: “highly improbable” does not imply “impossible.” Low probability ≠ zero probability. Given enough time, improbable events happen.
+**Mechanism of the violation.** The conclusion exceeds its ground: “highly improbable” does not imply “impossible.” Low probability ≠ zero probability. Given enough time, improbable events happen. The reverse side is *You Can’t Win if You Don’t Play*: negligible odds are used to lure people into lotteries, horse racing, and casinos—most often those who are poor, bad at arithmetic, or prone to gambling.
 
 **Example.** “The probability of such a deal is negligible—the deck is rigged!”—yet some deal always comes up
 
@@ -24,4 +24,4 @@ description: "An event of low probability could not have happened / will never h
 
 ---
 
-Navigation: ← [[Draw Your Own Conclusion Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Overgeneralization|Overgeneralization / Hasty Generalization]] →
+Navigation: ← [[Draw Your Own Conclusion Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Overgeneralization]] →

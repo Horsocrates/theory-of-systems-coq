@@ -2,7 +2,7 @@
 title: "Personalization"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Персонализация.md"
-sourceBlob: 3abe6e51ee56c478a0db69442d101c52dea6a8bf
+sourceBlob: c3930458ccd69a252b53543714ce3473d38403fa
 translated: 2026-10-20
 status: draft
 description: "Seeing oneself as the cause of an external event for which one bears no responsibility"

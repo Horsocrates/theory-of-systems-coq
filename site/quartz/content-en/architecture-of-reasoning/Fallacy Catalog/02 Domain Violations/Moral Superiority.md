@@ -2,7 +2,7 @@
 title: "Moral Superiority"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Моральное превосходство — Праведность.md"
-sourceBlob: 7d09f99ff9ee9acd5455c40627d9c0115efba20a
+sourceBlob: 5580e99c9ed54dadfa248292b9d8640112df9db4
 translated: 2026-10-20
 status: draft
 description: "Evil has no rights that Good is bound to respect; against the enemy everything is permitted"

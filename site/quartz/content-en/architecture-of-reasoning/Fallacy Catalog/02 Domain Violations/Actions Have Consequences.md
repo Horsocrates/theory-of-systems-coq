@@ -2,7 +2,7 @@
 title: "Actions Have Consequences"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Действия имеют последствия».md"
-sourceBlob: 3e7e26ce66f20189b3e71343eabe5925ae090be4
+sourceBlob: d6f8ef16522f5367cd3ac50b64c4b8c8b33b974c
 translated: 2026-10-20
 status: draft
 description: "An imposed punishment is described as a “natural consequence,” confusing causality and will"
@@ -12,7 +12,7 @@ description: "An imposed punishment is described as a “natural consequence,”
 
 **Formulation.** An imposed punishment is described as a “natural consequence,” confusing causality and will
 
-**Mechanism of the violation.** The term “consequence” drifts: in the premise it means a natural cause-and-effect connection, in the conclusion an arbitrarily imposed punishment. The equivocation lends the punishment a false ethos of inevitability.
+**Mechanism of the violation.** The term “consequence” drifts: in the premise it means a natural cause-and-effect connection, in the conclusion an arbitrarily imposed punishment. The equivocation lends the punishment a false aura of inevitability.
 
 **Example.** “The consequences of your behavior may include expulsion”—expulsion is not a consequence but an imposed punishment
 
@@ -20,7 +20,7 @@ description: "An imposed punishment is described as a “natural consequence,”
 
 **Psychological source.** The wish to shed responsibility for a decision
 
-**Related fallacies:** [[Appeal to Nature]]
+**Related fallacies:** [[Appeal to Nature]], [[Moral Licensing]], [[Scapegoating|Scapegoating / Blamecasting]]
 
 ---
 

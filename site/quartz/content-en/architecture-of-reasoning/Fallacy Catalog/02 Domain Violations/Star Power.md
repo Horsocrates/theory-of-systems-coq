@@ -2,7 +2,7 @@
 title: "Star Power / Testimonial"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Звёздная сила — Свидетельство знаменитости.md"
-sourceBlob: 7be7af931169c63f4a1d545d34362761becd8f90
+sourceBlob: f7cbcdb71be928c3a00bd103ed4d413847d6372f
 translated: 2026-10-20
 status: draft
 description: "Support for a position by a famous figure who is not an expert"

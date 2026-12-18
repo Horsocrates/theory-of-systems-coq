@@ -2,7 +2,7 @@
 title: "Worst-Case Fallacy / Just in Case"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ошибка худшего случая.md"
-sourceBlob: 69efe56055cff47d0b410b67ad7fe56c7c422258
+sourceBlob: 7db3eac49ba425a27d28abd066066361dbae7b01
 translated: 2026-10-20
 status: draft
 description: "Reasoning on the basis of an improbable worst-case scenario"
@@ -24,4 +24,4 @@ description: "Reasoning on the basis of an improbable worst-case scenario"
 
 ---
 
-Navigation: ← [[Wisdom of the Crowd|Wisdom of the Crowd / Wikipedia Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]]
+Navigation: ← [[Where Theres Smoke Theres Fire|Where There’s Smoke, There’s Fire]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]]

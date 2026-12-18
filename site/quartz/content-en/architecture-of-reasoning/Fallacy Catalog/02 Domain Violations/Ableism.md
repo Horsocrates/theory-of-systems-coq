@@ -2,7 +2,7 @@
 title: "Ableism / Con Artist’s Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Эйблизм — Ошибка мошенника.md"
-sourceBlob: 8f47aa6c0503b00197e608b440eaeace4cefa281
+sourceBlob: 585c16f92a5e7f78fadf333e00f2155e426ec00a
 translated: 2026-10-20
 status: draft
 description: "The claim that less able, less fortunate, or more trusting people “naturally” deserve to be exploited"
@@ -18,10 +18,10 @@ description: "The claim that less able, less fortunate, or more trusting people 
 
 **Diagnostic question.** Is ability/strength a relevant criterion for this moral judgment?
 
-**Psychological source.** Just-world hypothesis, self-justification
+**Psychological source.** Belief in a just world, self-justification
 
-**Related fallacies:** [[Appeal to Nature]], 2.3.3
+**Related fallacies:** [[Appeal to Nature]], [[Naturalistic Fallacy]], [[Argumentum ad Baculum]]
 
 ---
 
-Navigation: ← [[Procrustean Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]] →
+Navigation: ← [[Argument from Consequences]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]] →

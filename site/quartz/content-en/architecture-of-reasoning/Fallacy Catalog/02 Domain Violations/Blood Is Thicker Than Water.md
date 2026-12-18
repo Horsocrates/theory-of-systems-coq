@@ -2,7 +2,7 @@
 title: "Blood Is Thicker Than Water"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Кровь гуще воды — Фаворитизм.md"
-sourceBlob: bbff2a737c6ee0180d061105bd42d249810d9948
+sourceBlob: 2008b27d6c5ac2089b14cd990994337b65ff3a99
 translated: 2026-10-20
 status: draft
 description: "A claim is automatically considered true because it was made by a relative, a friend, or “one of us”"
@@ -20,7 +20,7 @@ description: "A claim is automatically considered true because it was made by a 
 
 **Psychological source.** Tribalism, in-group bias
 
-**Related fallacies:** [[Ad Hominem Argument]]
+**Related fallacies:** [[Ad Hominem Argument]], [[Identity Fallacy]]
 
 ---
 

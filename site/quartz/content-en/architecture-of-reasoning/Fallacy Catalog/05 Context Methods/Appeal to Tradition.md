@@ -2,7 +2,7 @@
 title: "Appeal to Tradition"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/05 Контекстные методы/Апелляция к традиции.md"
-sourceBlob: 4c57b513768f5e848cf63a605bdc02e7c134f2f2
+sourceBlob: 5fc4d0c89b90b0515a05b64c636c478dc60bf2de
 translated: 2026-10-20
 status: draft
 description: "“It has always been this way” as an argument for the rightness of a position or practice"
@@ -20,7 +20,7 @@ description: "“It has always been this way” as an argument for the rightness
 
 **Psychological source.** Status quo bias, nostalgia
 
-**Related fallacies:** [[Appeal to Nature]], [[Argument from Inertia]]
+**Related fallacies:** [[Appeal to Nature]], [[Argument from Inertia]], [[Default Bias]], [[Appeal to Novelty]]
 
 
 ## As a Method (Type 5)

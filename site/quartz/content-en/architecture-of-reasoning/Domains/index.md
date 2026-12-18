@@ -53,7 +53,7 @@ The principle of a domain is the application of one or several laws of logic to 
 | 5. Inference          | What follows from this?            | Rationalism                                    | Sufficient Reason; with it Order and Excluded Middle           | The consequence is recorded and marked—or a suspension of judgment is recorded with the lack named |
 | 6. Reflection         | How did I reason about this?       | Limitation                                     | Identity, taken from the side of the boundary                  | The answer is closed by a check against the goal; the limits are drawn; open questions are named |
 
-Six questions are the minimal architecture: remove any one—and an impassable gap opens; a seventh necessary question has not been found. The structural core of this is proved ([[Formalization#Domains|“Formalization,” “Domains”]]).
+Six questions are the minimal architecture: remove any one—and an impassable gap opens; a seventh necessary question has not been found. The structural core of this is proved ([[Library/Formalization#Domains|“Formalization,” “Domains”]]).
 
 ## The Cycle of the Domains and the Path of a Question
 

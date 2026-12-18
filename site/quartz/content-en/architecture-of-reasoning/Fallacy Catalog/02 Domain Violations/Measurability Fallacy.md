@@ -2,7 +2,7 @@
 title: "Measurability Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ошибка измеримости.md"
-sourceBlob: f6f42b7a67e080a2088649446b16fbac2105ddcb
+sourceBlob: 6fbac073b9ea3b819337dc7caa1cd6d3ff449b05
 translated: 2026-10-20
 status: draft
 description: "If something cannot be measured, it does not exist or does not deserve consideration"
@@ -18,9 +18,9 @@ description: "If something cannot be measured, it does not exist or does not des
 
 **Diagnostic question.** Is measurability an appropriate criterion? Are the data distorted?
 
-**Psychological source.** Scientism, quantomania
+**Psychological source.** Scientism, the cult of measurement
 
-**Related fallacies:** [[Lying with Statistics]], [[Procrustean Fallacy]]
+**Related fallacies:** [[Lying with Statistics]], [[Procrustean Fallacy]], [[A Priori Argument]]
 
 ---
 

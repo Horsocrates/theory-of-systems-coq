@@ -2,7 +2,7 @@
 title: "I Wish I Had a Magic Wand"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Если бы у меня была волшебная палочка».md"
-sourceBlob: 823df9cdf72b423082f1bd8be25e738f493abdba
+sourceBlob: 0f5458f1789dae35402c260eb3ffe9b571131eb3
 translated: 2026-10-20
 status: draft
 description: "A false claim of one’s own powerlessness to change a situation over which one has control"

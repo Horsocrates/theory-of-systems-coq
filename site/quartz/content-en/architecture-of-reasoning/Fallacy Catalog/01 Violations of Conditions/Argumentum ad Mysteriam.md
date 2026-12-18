@@ -2,7 +2,7 @@
 title: "Argumentum ad Mysteriam"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Аргумент от тайны — Мистагогия.md"
-sourceBlob: b1af5be6786c6a70b1184e77b8ec1c8fc70e668e
+sourceBlob: 3fa0674b788c484f738df37d4ae9665cec2787d8
 translated: 2026-10-20
 status: draft
 description: "Use of rituals, mysteries, incomprehensible language, and atmosphere to “persuade” without arguments"
@@ -12,7 +12,7 @@ description: "Use of rituals, mysteries, incomprehensible language, and atmosphe
 
 **Formulation.** Use of rituals, mysteries, incomprehensible language, and atmosphere to “persuade” without arguments
 
-**Mechanism of the violation.** Reasoning is replaced by an influence on perception: a darkened room, incense, chanting, rituals, and incomprehensible language create a quasi-hypnotic effect. What persuades is the atmosphere, not an argument.
+**Mechanism of the violation.** Reasoning is replaced by an influence on perception: a darkened room, incense, chanting, rituals, and incomprehensible language create a quasi-hypnotic effect. What persuades is the atmosphere, not an argument. The *Long Ago and Far Away* fallacy belongs here too: a fact, a custom, or an argument is given special weight because it came from deep antiquity, from a distant country, or from a foreign culture, or because it is couched in an old, incomprehensible language.
 
 **Example.** A “personal effectiveness” seminar: dim light, music, the host pronounces formulas in an “ancient language,” the hall repeats them in chorus—by the end of the evening the participants buy the course without having heard a single argument
 

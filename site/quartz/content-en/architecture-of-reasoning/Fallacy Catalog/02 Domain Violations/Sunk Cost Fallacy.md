@@ -2,7 +2,7 @@
 title: "Sunk Cost Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ошибка невозвратных затрат.md"
-sourceBlob: 5364b5254a4317380880882bfdd2e6bf4dd490cd
+sourceBlob: 4978468fabd9166c68a773fc555fd1012d4416f4
 translated: 2026-10-20
 status: draft
 description: "Justifying further investment on the grounds that what has already been invested would otherwise be lost"
@@ -20,7 +20,7 @@ description: "Justifying further investment on the grounds that what has already
 
 **Psychological source.** Loss aversion, escalation of commitment
 
-**Related fallacies:** [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]], [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]]
+**Related fallacies:** [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]], [[2.6 Domain 6 Reflection#Illusion of Completeness|2.6.1 · Illusion of Completeness]], [[Argument from Inertia]]
 
 ---
 

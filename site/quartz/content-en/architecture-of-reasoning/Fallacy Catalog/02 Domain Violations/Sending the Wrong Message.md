@@ -2,7 +2,7 @@
 title: "Sending the Wrong Message"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Пошлёт неправильный сигнал».md"
-sourceBlob: 48dd32335120d6b3f2fff1a0e28bb0d78ac27fdb
+sourceBlob: 5245a2998e53f757f29e6ef39de3d11c8700e7e3
 translated: 2026-10-20
 status: draft
 description: "Attacking a true statement because it would “send the wrong message”"
@@ -12,7 +12,7 @@ description: "Attacking a true statement because it would “send the wrong mess
 
 **Formulation.** Attacking a true statement because it would “send the wrong message”
 
-**Mechanism of the violation.** Reflection is blocked: the truth is rejected for the sake of preserving an illusion. An admission that absolute truth would destroy the lie.
+**Mechanism of the violation.** Reflection is blocked: the truth is rejected for the sake of preserving an illusion. The argument gives itself away: whoever fears the “message” admits that the truth would expose the deception.
 
 **Example.** “We don’t know how to cope, but admitting it would send the wrong message”
 

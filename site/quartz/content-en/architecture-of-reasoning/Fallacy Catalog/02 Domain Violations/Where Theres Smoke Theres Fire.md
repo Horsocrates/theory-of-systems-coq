@@ -2,7 +2,7 @@
 title: "Where There’s Smoke, There’s Fire"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Нет дыма без огня».md"
-sourceBlob: ab2bb84501151c3dccf2853970e10d4a40aaef74
+sourceBlob: 2205949400b20b60996302c2aa4f6485cef35ae2
 translated: 2026-10-20
 status: draft
 description: "A hasty conclusion or action without sufficient evidence"
@@ -24,4 +24,4 @@ description: "A hasty conclusion or action without sufficient evidence"
 
 ---
 
-Navigation: ← [[Silent Majority Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Wisdom of the Crowd|Wisdom of the Crowd / Wikipedia Fallacy]] →
+Navigation: ← [[Silent Majority Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Worst Case Fallacy|Worst-Case Fallacy / Just in Case]] →

@@ -2,12 +2,12 @@
 title: "Violations of Sequence (Type 3)"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/03 Нарушения последовательности/index.md"
-sourceBlob: db8b20e5269e68e2ff33f11fbd60c36eb5cc9872
+sourceBlob: e483be395074adeb3a9687ce40c35dce81214049
 translated: 2026-10-20
 status: draft
 ---
 
-Reasoning moves backward, in a circle, or with inverted roles. Total: **3**.
+Reasoning moves backward, in a circle, or with inverted roles. Total: **4**.
 
 <!-- PROSE:BEGIN -->
 ## The Nature of Order Violations
@@ -20,7 +20,7 @@ The [[Order|Law of Order]] requires that the [[Domains|domains]] be passed in se
 
 Each form has fallacies of its own.
 
-**[[Overgeneralization|Hasty generalization]]**—a premature transition from comparison to inference: a general conclusion is drawn from a handful of cases. “Two rude Frenchmen—so the French are rude”; “this company cheated me—so the whole industry is a pack of crooks.” The comparison is not complete—not all relevant cases have been considered, the sample has not been checked for representativeness—but the conclusion has already been drawn, as if the work were finished. The part is passed off as the whole. Check: are there enough cases? Is the sample representative? Which cases have been left out?
+**[[Hasty Generalization|Hasty generalization]]**—a premature transition from comparison to inference: a general conclusion is drawn from a handful of cases. “Two rude Frenchmen—so the French are rude”; “this company cheated me—so the whole industry is a pack of crooks.” The comparison is not complete—not all relevant cases have been considered, the sample has not been checked for representativeness—but the conclusion has already been drawn, as if the work were finished. The part is passed off as the whole. Check: are there enough cases? Is the sample representative? Which cases have been left out?
 
 **[[Circular Reasoning|The vicious circle]]**—reverse movement: the conclusion is already contained in the premise, and the argument presupposes what it is supposed to prove. “He is a reliable person because he is honest”—the illusion of an argument made by renaming the same thing. “Democracy is the best form of government because the people should make the decisions”—but why should they? Because democracy is the best. The circle is closed; there is no way out to an independent ground. Check: can the premise be accepted without already accepting the conclusion?
 
@@ -55,6 +55,7 @@ The fallacies of this type are different ways of breaking one order: the vicious
 
 | Code | Group | Fallacies |
 |---|---|---|
+| 3.1 | [[3.1 Premature Transition\|Premature Transition]] | 1 |
 | 3.2 | [[3.2 Backward Movement\|Reverse Movement]] | 2 |
 | 3.3 | [[3.3 Burden Inversion\|Burden Inversion]] | 1 |
 

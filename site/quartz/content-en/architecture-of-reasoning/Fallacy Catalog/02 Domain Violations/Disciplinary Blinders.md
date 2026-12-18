@@ -2,7 +2,7 @@
 title: "Disciplinary Blinders"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Дисциплинарные шоры.md"
-sourceBlob: 71f8b963f00d07f53dfa1ae23c1b371c13b3b73a
+sourceBlob: 11443dd67892c054919c3c032e00496cbe271dec
 translated: 2026-10-20
 status: draft
 description: "Automatically ignoring relevant data because they come from outside one’s own discipline"
@@ -12,7 +12,7 @@ description: "Automatically ignoring relevant data because they come from outsid
 
 **Formulation.** Automatically ignoring relevant data because they come from outside one’s own discipline
 
-**Mechanism of the violation.** Filtering at the input: data are sifted out not by relevance but by source. “This isn’t from our field” is a criterion unrelated to truth-value.
+**Mechanism of the violation.** Filtering at the input: data are sifted out not by relevance but by source. “This isn’t from our field” is a criterion unrelated to truth-value. *Denominational Blinders* belong here too: arguments about faith, morality, the spiritual, and the afterlife are dismissed without consideration if they come from outside one’s own church or tradition.
 
 **Example.** “This may be relevant, but it’s not at all what we’re working on in our field right now”
 
@@ -20,7 +20,7 @@ description: "Automatically ignoring relevant data because they come from outsid
 
 **Psychological source.** Professional identity, in-group bias
 
-**Related fallacies:** [[Availability Bias]], [[Blood Is Thicker Than Water]]
+**Related fallacies:** [[Availability Bias]], [[Blood Is Thicker Than Water]], [[Star Power|Star Power / Testimonial]], [[Two Truths|Two Truths / Compartmentalization]]
 
 ---
 

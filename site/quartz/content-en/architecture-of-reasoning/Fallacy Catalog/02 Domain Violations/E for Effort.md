@@ -2,7 +2,7 @@
 title: "‘E’ for Effort"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Пятёрка за старание» — Благородное усилие.md"
-sourceBlob: c8c19dbc889ed4b0957d7e99f319bb605bba0a72
+sourceBlob: f5affacf21623fe3902600bc902dcfa5f4996344
 translated: 2026-10-20
 status: draft
 description: "Something must be right/valuable only because much effort or sacrifice has been invested in it"
@@ -18,9 +18,9 @@ description: "Something must be right/valuable only because much effort or sacri
 
 **Diagnostic question.** Am I evaluating the result or the effort? Does sacrifice make a cause right?
 
-**Psychological source.** Sunk cost, respect for sacrifice
+**Psychological source.** The sunk cost effect, respect for sacrifice
 
-**Related fallacies:** [[Cost Bias]], [[Argument from Inertia]], [[1.B Reasoning Substitutions Manipulations#Pity Instead of Argument|1.B.2 · Pity Instead of Argument]]
+**Related fallacies:** [[Cost Bias]], [[Argument from Inertia]], [[1.B Reasoning Substitutions Manipulations#Pity Instead of Argument|1.B.2 · Pity Instead of Argument]], [[Appeal to Pity]], [[Heroes All]], [[Playing on Emotion]], [[Soldiers Honor Fallacy|Soldiers’ Honor Fallacy]]
 
 ---
 

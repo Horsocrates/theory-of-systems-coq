@@ -2,15 +2,15 @@
 title: "Argument from Motives"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Аргумент от мотивов.md"
-sourceBlob: 43e8a190973837f659b70a76cd228fcc0cb1a3ec
+sourceBlob: 6d779a9d409fc44ae812301b5eb393a7d6b1c542
 translated: 2026-10-20
 status: draft
-description: "An argument is declared invalid because of the motives of the one who advances it"
+description: "A position or argument is declared invalid solely because of the bad, self-serving, or dubious motives of the one who advances it"
 ---
 
 **2.1.2.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · mechanism [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]]
 
-**Formulation.** An argument is declared invalid because of the motives of the one who advances it
+**Formulation.** A position or argument is declared invalid solely because of the bad, self-serving, or dubious motives of the one who advances it
 
 **Mechanism of the violation.** Object substitution: instead of the argument (A), the motives of the speaker (B) are considered. But even evil people sometimes tell the truth, and good people make mistakes. A motive does not determine truth-value.
 
@@ -20,7 +20,7 @@ description: "An argument is declared invalid because of the motives of the one 
 
 **Psychological source.** Suspicion, tribalism
 
-**Related fallacies:** [[Ad Hominem Argument]], 1.B.6
+**Related fallacies:** [[Ad Hominem Argument]], [[Moral Licensing]]
 
 ---
 

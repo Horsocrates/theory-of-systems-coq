@@ -2,7 +2,7 @@
 title: "Lying with Statistics"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ложь со статистикой.md"
-sourceBlob: bdfbe11959fa1dd642689a4081273b6f61a7d245
+sourceBlob: e6e01076b128824665de26688973240286af891b
 translated: 2026-10-20
 status: draft
 description: "Misusing true figures to “prove” unrelated claims"
@@ -12,7 +12,7 @@ description: "Misusing true figures to “prove” unrelated claims"
 
 **Formulation.** Misusing true figures to “prove” unrelated claims
 
-**Mechanism of the violation.** Filtering and distortion: the data are true but are presented so as to create a false impression. Includes the “Tiny Percentage Fallacy.”
+**Mechanism of the violation.** Filtering and distortion: the data are true but are presented so as to create a false impression. The “tiny percentage” fallacy belongs here too.
 
 **Example.** “Education has never been cheaper—as a percentage of the national debt, it costs less than in 1965!”
 
@@ -20,7 +20,7 @@ description: "Misusing true figures to “prove” unrelated claims"
 
 **Psychological source.** The audience’s mathematical illiteracy
 
-**Related fallacies:** [[Half Truth|Half Truth / Card Stacking]], [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
+**Related fallacies:** [[Half Truth|Half Truth / Card Stacking]], [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]], [[Snow Job|Snow Job / Information Bias]], [[Red Herring]]
 
 ---
 

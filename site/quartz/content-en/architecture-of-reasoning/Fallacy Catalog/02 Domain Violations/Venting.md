@@ -2,7 +2,7 @@
 title: "Venting / Letting Off Steam"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Просто выпустил пар».md"
-sourceBlob: 37af387f843ef0f6b6c7a955cd110d2f671d0e38
+sourceBlob: caeb8072e9be08da0e28981ff77124c8367d020b
 translated: 2026-10-20
 status: draft
 description: "Words are exempt from criticism because the person was “just letting off steam”"
@@ -12,7 +12,7 @@ description: "Words are exempt from criticism because the person was “just let
 
 **Formulation.** Words are exempt from criticism because the person was “just letting off steam”
 
-**Mechanism of the violation.** Reflection is blocked: “I didn’t mean it”—although that is exactly what was said, and sincerely.
+**Mechanism of the violation.** Reflection is blocked: “I didn’t mean it”—although that is exactly what was said, and sincerely. The same defense is used for *Locker-room Talk* and *Alpha-male Speech*: coarse or offensive words are downplayed as idle chatter.
 
 **Example.** “I didn’t say it seriously—I just snapped”; “everyone jokes like that”
 
@@ -20,8 +20,8 @@ description: "Words are exempt from criticism because the person was “just let
 
 **Psychological source.** Excuse-making, accountability avoidance
 
-**Related fallacies:** [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]], [[Political Correctness]]
+**Related fallacies:** [[Affective Fallacy Follow Your Heart|Affective Fallacy / Follow Your Heart]], [[Political Correctness]], [[Scripted Message|Scripted Message / Talking Points]]
 
 ---
 
-Navigation: ← [[Third Person Effect]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]]
+Navigation: ← [[Third Person Effect]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Apathetic Fallacy|Apathetic Fallacy / Compassion Fatigue]] →
