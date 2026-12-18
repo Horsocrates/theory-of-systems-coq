@@ -2291,3 +2291,8 @@ src/stdlib/TwoGatesOfTheMatrix.v
 src/numbertheory/PellEveryNonSquare.v
 src/foundation/StageProcess.v
 src/foundation/GroundedReturn.v
+src/cs/UniversalWhileAndInvariance.v
+src/cs/TypeInferenceDecidable.v
+src/cs/KleeneRegexChomskyFull.v
+src/cs/TuringWhileEquivalence.v
+src/foundation/KroneckerCharPolyFactorization.v

@@ -439,6 +439,7 @@ F6		src/foundation/QuestionsAboutANumber.v	2		нет	35
 F6		src/foundation/RationalSpectrumDecidable.v	2		нет	6
 F6		src/foundation/StageProcess.v	2	да	нет	51
 F6		src/foundation/GroundedReturn.v	2	да	нет	44
+F6		src/foundation/KroneckerCharPolyFactorization.v	2		нет	114
 F6		src/foundation/TowerOfFloors.v	2		нет	24
 F6		src/foundation/WhatDecidesAQuestion.v	2		нет	5
 F7	101	src/ToS_Axioms.v	3		нет	2
@@ -2204,9 +2205,13 @@ F12	2160	src/synthesis/PhysicsInformationSynthesis.v	4		нет	7
 F12		src/cs/ComputationBoundary.v	2		нет	2
 F12		src/cs/ContextFreeLanguages.v	2		нет	15
 F12		src/cs/DescriptionLength.v	2		нет	32
+F12		src/cs/KleeneRegexChomskyFull.v	2		нет	163
 F12		src/cs/KonigLemma.v	2		нет	4
 F12		src/cs/OneDiagonal.v	2		нет	10
 F12		src/cs/PremiseCheck.v	2		нет	11
+F12		src/cs/TuringWhileEquivalence.v	2		нет	156
+F12		src/cs/TypeInferenceDecidable.v	2		нет	48
+F12		src/cs/UniversalWhileAndInvariance.v	2		нет	47
 F12		src/cs/WhileComplexity.v	2		нет	11
 F12		src/cs/WhileLanguage.v	2		нет	33
 F12		src/information/BitsUncertainty.v	2		нет	5

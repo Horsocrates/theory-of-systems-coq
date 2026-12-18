@@ -33696,5 +33696,853 @@
       "0-axioms"
     ],
     "notes": "Направление C3 (сдача C3-01, 17.12.2026). В файле 54 объявления (1 Record, 2 Inductive, 6 Definition, 1 Fixpoint, 19 Lemma, 25 Theorem), 44 Qed, 0 Defined, 0 Admitted, 0 аксиом; счётчик в шапке совпадает с файлом. Сверка с неизменённым Priemka.v (10 определений каркаса и 25 утверждений) и Print Assumptions по всем 54 объявлениям пройдены на Rocq 9.0.1."
+  },
+  {
+    "num": 2253,
+    "path": "src/foundation/KroneckerCharPolyFactorization.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Gauss's content/primitivity lemma equating monic Q[x] and Z[x] reducibility (Gauss 1801), Kronecker's finite divisor-tuple and Newton interpolation factorization algorithm over Z[x] and Q[x] (Kronecker 1882), and complete irreducible factorization of the characteristic polynomial det(xI - A) of an arbitrary n x n integer matrix over Q are classical constructive algebra. NEW: 0-axiom constructive implementation and proof over the corpus polynomial and matrix layers (IrreducibilityQ.v, DeterminantModB.v, RationalSpectrumDecidable.v).",
+    "title": "Gauss's lemma for monic Z[x]/Q[x] polynomials, Kronecker's constructive factorization algorithm, and full Q-irreducible factorization of characteristic polynomials of n x n integer matrices",
+    "topic": "Exact monic polynomial division in Z[x] (zpoly_div_monic_exact_iff), Euclid-Gauss prime-divisor lemma on polynomial products (zpoly_mul_prime_div), Gauss's lemma for monic polynomials (monic_reducible_Q_iff_Z), Newton falling-factorial interpolation (newton_interp_monic_complete), Kronecker reducibility/irreducibility decision procedure (kronecker_reducible_b_iff, kronecker_irreducible_b_iff, monic_irreducibility_Q_element_drawn), full recursive Q-irreducible factorization (kronecker_factorize_spec), symbolic characteristic polynomial det(xI - A) of any n x n integer matrix and its full Q-irreducible factorization (char_zpoly_eval, char_zpoly_monic, char_poly_full_Q_factorization) with degree-4 witnesses x^4 - 4 and x^4 + 1.",
+    "role": "Closes the explicit n >= 4 horizon of Part XV Chapters 15.4 and 15.7 (\"complete factorization of the characteristic polynomial into factors — starting at n = 4 root-testing no longer suffices\").",
+    "qed": 114,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith, Znumtheory, QArith, List, Bool, Lia, Lqa",
+      "ToS: algebra.FieldExtension, algebra.RationalRootTest, algebra.IrreducibilityQ",
+      "ToS: foundation.DeterminantModB, foundation.RationalSpectrumDecidable",
+      "ToS: cs.BoundaryDecidability"
+    ],
+    "err": {
+      "elements": "целочисленные многочлены ZPoly = list Z; кортежи целых делителей значений f(0)..f(k-1); базис убывающих факториалов Ньютона; целочисленные матрицы n x n и характеристические матрицы xI - A над Z[x].",
+      "roles": "приведённый многочлен степени d; простой делитель содержания масштабированного множителя в лемме Гаусса; интерполянт Ньютона как кандидат-делитель; неприводимый над Q множитель характеристического многочлена.",
+      "rules": "редукция приводимости над Q[x] к приведённому разложению над Z[x] (лемма Гаусса); конечный перебор кортежей делителей с восстановлением в базисе Ньютона и точным делением в Z[x] (алгоритм Кронекера); рекурсивное расщепление характеристического многочлена det(xI - A) по степени.",
+      "p4": "бесконечное пространство кандидатов с рациональными коэффициентами в Q[x] сведено леммой Гаусса и интерполяцией Ньютона к конечному перебору целых делителей в точках 0..k-1 за 0 аксиом (все 153 объявления замкнуты по Print Assumptions), переводя неприводимость и полную факторизацию det(xI - A) при любом n >= 1 на разрешимую Element-сторону."
+    },
+    "lemmas": [
+      {
+        "name": "zpoly_eval",
+        "kind": "Fixpoint",
+        "role": "вычисление значения целочисленного многочлена Z[x] в целой точке по схеме Горнера"
+      },
+      {
+        "name": "zpoly_add",
+        "kind": "Fixpoint",
+        "role": "покоэффициентное сложение целочисленных многочленов в Z[x]"
+      },
+      {
+        "name": "zpoly_opp",
+        "kind": "Definition",
+        "role": "обращение знаков коэффициентов целочисленного многочлена"
+      },
+      {
+        "name": "zpoly_sub",
+        "kind": "Definition",
+        "role": "вычитание целочисленных многочленов в Z[x]"
+      },
+      {
+        "name": "zpoly_scale",
+        "kind": "Definition",
+        "role": "умножение целочисленного многочлена на скаляр из Z"
+      },
+      {
+        "name": "zpoly_mul",
+        "kind": "Fixpoint",
+        "role": "свёрточное умножение целочисленных многочленов в Z[x]"
+      },
+      {
+        "name": "zpoly_eval_add",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_add)"
+      },
+      {
+        "name": "zpoly_eval_opp",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_opp)"
+      },
+      {
+        "name": "zpoly_eval_sub",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_sub)"
+      },
+      {
+        "name": "zpoly_eval_scale",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_scale)"
+      },
+      {
+        "name": "zpoly_eval_mul",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_mul)"
+      },
+      {
+        "name": "zpoly_add_nil_r",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_add_nil_r)"
+      },
+      {
+        "name": "zpoly_add_comm",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_add_comm)"
+      },
+      {
+        "name": "zpoly_add_assoc",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_add_assoc)"
+      },
+      {
+        "name": "length_zpoly_add",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_add)"
+      },
+      {
+        "name": "length_zpoly_opp",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_opp)"
+      },
+      {
+        "name": "length_zpoly_sub",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_sub)"
+      },
+      {
+        "name": "length_zpoly_scale",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_scale)"
+      },
+      {
+        "name": "length_zpoly_mul",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_mul)"
+      },
+      {
+        "name": "last_cons_ne",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_cons_ne)"
+      },
+      {
+        "name": "last_app",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_app)"
+      },
+      {
+        "name": "last_map_ne",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_map_ne)"
+      },
+      {
+        "name": "last_zpoly_scale",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_zpoly_scale)"
+      },
+      {
+        "name": "last_zpoly_opp",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_zpoly_opp)"
+      },
+      {
+        "name": "last_zpoly_add_lt_r",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_zpoly_add_lt_r)"
+      },
+      {
+        "name": "last_zpoly_add_lt_l",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_zpoly_add_lt_l)"
+      },
+      {
+        "name": "zpoly_mul_singleton_l",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_singleton_l)"
+      },
+      {
+        "name": "last_zpoly_mul",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_zpoly_mul)"
+      },
+      {
+        "name": "zpoly_scale_add",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_add)"
+      },
+      {
+        "name": "zpoly_scale_comp",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_comp)"
+      },
+      {
+        "name": "zpoly_scale_1",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_1)"
+      },
+      {
+        "name": "zpoly_scale_inj",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_inj)"
+      },
+      {
+        "name": "zpoly_mul_scale_l",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_scale_l)"
+      },
+      {
+        "name": "zpoly_mul_scale_r",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_scale_r)"
+      },
+      {
+        "name": "zpoly_mul_opp_both",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_opp_both)"
+      },
+      {
+        "name": "zpoly_mul_singleton_r",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_singleton_r)"
+      },
+      {
+        "name": "zpoly_mul_cons_r",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_cons_r)"
+      },
+      {
+        "name": "zpoly_mul_comm",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_comm)"
+      },
+      {
+        "name": "zpoly_monic_deg",
+        "kind": "Definition",
+        "role": "предикат приведённого (старший коэффициент 1) целочисленного многочлена точной степени d"
+      },
+      {
+        "name": "zpoly_monic_nonempty",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_monic_nonempty)"
+      },
+      {
+        "name": "zpoly_mul_monic",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_monic)"
+      },
+      {
+        "name": "zpoly_to_qpoly",
+        "kind": "Definition",
+        "role": "каноническое вложение коэффициентов многочлена из Z[x] в Q[x]"
+      },
+      {
+        "name": "length_zpoly_to_qpoly",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_to_qpoly)"
+      },
+      {
+        "name": "eval_zpoly_to_qpoly",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (eval_zpoly_to_qpoly)"
+      },
+      {
+        "name": "zpoly_monic_lead_nz",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_monic_lead_nz)"
+      },
+      {
+        "name": "Forall2_Qeq_refl",
+        "kind": "Lemma",
+        "role": "совместимость покоэффициентного равенства многочленов над Q (Forall2_Qeq_refl)"
+      },
+      {
+        "name": "Forall2_Qeq_sym",
+        "kind": "Lemma",
+        "role": "совместимость покоэффициентного равенства многочленов над Q (Forall2_Qeq_sym)"
+      },
+      {
+        "name": "Forall2_Qeq_trans",
+        "kind": "Lemma",
+        "role": "совместимость покоэффициентного равенства многочленов над Q (Forall2_Qeq_trans)"
+      },
+      {
+        "name": "zpoly_to_qpoly_add",
+        "kind": "Lemma",
+        "role": "сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_add)"
+      },
+      {
+        "name": "zpoly_to_qpoly_scale",
+        "kind": "Lemma",
+        "role": "сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_scale)"
+      },
+      {
+        "name": "Forall2_poly_add_comp",
+        "kind": "Lemma",
+        "role": "совместимость покоэффициентного равенства многочленов над Q (Forall2_poly_add_comp)"
+      },
+      {
+        "name": "Forall2_poly_scale_comp",
+        "kind": "Lemma",
+        "role": "совместимость покоэффициентного равенства многочленов над Q (Forall2_poly_scale_comp)"
+      },
+      {
+        "name": "zpoly_to_qpoly_mul",
+        "kind": "Lemma",
+        "role": "сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_mul)"
+      },
+      {
+        "name": "zpoly_to_qpoly_inj",
+        "kind": "Lemma",
+        "role": "сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_inj)"
+      },
+      {
+        "name": "zpoly_quot_monic",
+        "kind": "Fixpoint",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_quot_monic)"
+      },
+      {
+        "name": "zpoly_div_monic",
+        "kind": "Definition",
+        "role": "алгоритм точного деления целочисленного многочлена на приведённый многочлен в Z[x]"
+      },
+      {
+        "name": "length_zpoly_quot_monic",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_quot_monic)"
+      },
+      {
+        "name": "list_snoc_decomp",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (list_snoc_decomp)"
+      },
+      {
+        "name": "zpoly_mul_snoc",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_snoc)"
+      },
+      {
+        "name": "removelast_zpoly_sub_cancel",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (removelast_zpoly_sub_cancel)"
+      },
+      {
+        "name": "zpoly_quot_monic_complete",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_quot_monic_complete)"
+      },
+      {
+        "name": "zpoly_div_monic_exact_iff",
+        "kind": "Theorem",
+        "role": "критерий точной делимости в Z[x]: zpoly_div_monic f g = Some q тогда и только тогда, когда f = g * q"
+      },
+      {
+        "name": "smallest_prime_div",
+        "kind": "Lemma",
+        "role": "конструктивное выделение наименьшего простого делителя целого числа >= 2 за 0 аксиом"
+      },
+      {
+        "name": "zpoly_all_div",
+        "kind": "Definition",
+        "role": "свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div)"
+      },
+      {
+        "name": "zpoly_all_div_scale",
+        "kind": "Lemma",
+        "role": "свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_scale)"
+      },
+      {
+        "name": "zpoly_all_div_add_inv_r",
+        "kind": "Lemma",
+        "role": "свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_add_inv_r)"
+      },
+      {
+        "name": "zpoly_all_div_add",
+        "kind": "Lemma",
+        "role": "свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_add)"
+      },
+      {
+        "name": "zpoly_all_div_sub_cancel_l",
+        "kind": "Lemma",
+        "role": "свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_sub_cancel_l)"
+      },
+      {
+        "name": "zpoly_mul_0_cons_congr",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_0_cons_congr)"
+      },
+      {
+        "name": "zpoly_all_div_sub_inv_r",
+        "kind": "Lemma",
+        "role": "свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_sub_inv_r)"
+      },
+      {
+        "name": "zpoly_mul_cons_r_div_step",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_cons_r_div_step)"
+      },
+      {
+        "name": "zpoly_mul_prime_div",
+        "kind": "Theorem",
+        "role": "модулярная лемма Гаусса: если простое p делит все коэффициенты произведения u * v в Z[x], то p делит весь u или весь v"
+      },
+      {
+        "name": "zpoly_unscale_prime",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_unscale_prime)"
+      },
+      {
+        "name": "clear_qpoly",
+        "kind": "Fixpoint",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (clear_qpoly)"
+      },
+      {
+        "name": "clear_qpoly_spec",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (clear_qpoly_spec)"
+      },
+      {
+        "name": "poly_scale_mul_both",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (poly_scale_mul_both)"
+      },
+      {
+        "name": "gauss_cancel_scalar",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (gauss_cancel_scalar)"
+      },
+      {
+        "name": "monic_reducible_Q_iff_Z",
+        "kind": "Theorem",
+        "role": "лемма Гаусса для приведённых многочленов: приводимость в Q[x] равносильна разложению на два приведённых множителя в Z[x]"
+      },
+      {
+        "name": "zpoly_find_int_root",
+        "kind": "Definition",
+        "role": "конечный поиск целого корня приведённого многочлена среди делителей свободного члена"
+      },
+      {
+        "name": "zpoly_find_int_root_iff",
+        "kind": "Lemma",
+        "role": "эквивалентность успеха zpoly_find_int_root и существования целого корня приведённого многочлена"
+      },
+      {
+        "name": "last_zpoly_sub_eq_len",
+        "kind": "Lemma",
+        "role": "поведение старшего коэффициента целочисленного многочлена (last_zpoly_sub_eq_len)"
+      },
+      {
+        "name": "zpoly_sub_removelast_reconstruct",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_sub_removelast_reconstruct)"
+      },
+      {
+        "name": "zpoly_root_factor",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_root_factor)"
+      },
+      {
+        "name": "z_divisors",
+        "kind": "Definition",
+        "role": "полный конечный список всех положительных и отрицательных целых делителей ненулевого числа"
+      },
+      {
+        "name": "in_z_divisors",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (in_z_divisors)"
+      },
+      {
+        "name": "list_tuple_prod",
+        "kind": "Fixpoint",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (list_tuple_prod)"
+      },
+      {
+        "name": "in_list_tuple_prod",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (in_list_tuple_prod)"
+      },
+      {
+        "name": "falling_zpoly",
+        "kind": "Fixpoint",
+        "role": "приведённый базисный многочлен убывающего факториала x(x-1)...(x-m+1) в Z[x]"
+      },
+      {
+        "name": "falling_zpoly_monic",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_zpoly_monic)"
+      },
+      {
+        "name": "falling_zpoly_eval_lt",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_zpoly_eval_lt)"
+      },
+      {
+        "name": "falling_zpoly_eval_ge_pos",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_zpoly_eval_ge_pos)"
+      },
+      {
+        "name": "falling_diag",
+        "kind": "Definition",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_diag)"
+      },
+      {
+        "name": "falling_diag_pos",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_diag_pos)"
+      },
+      {
+        "name": "newton_lincomb",
+        "kind": "Fixpoint",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb)"
+      },
+      {
+        "name": "newton_monic",
+        "kind": "Definition",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_monic)"
+      },
+      {
+        "name": "length_newton_lincomb",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_newton_lincomb)"
+      },
+      {
+        "name": "newton_monic_is_monic",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_monic_is_monic)"
+      },
+      {
+        "name": "newton_lincomb_snoc",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb_snoc)"
+      },
+      {
+        "name": "zpoly_decompose_falling",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_decompose_falling)"
+      },
+      {
+        "name": "monic_decompose_newton",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (monic_decompose_newton)"
+      },
+      {
+        "name": "newton_coeffs_step",
+        "kind": "Fixpoint",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_coeffs_step)"
+      },
+      {
+        "name": "newton_interp_monic",
+        "kind": "Definition",
+        "role": "восстановление приведённого кандидата степени k по кортежу значений в точках 0..k-1 через разделённые разности Ньютона"
+      },
+      {
+        "name": "length_newton_coeffs_step",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_newton_coeffs_step)"
+      },
+      {
+        "name": "newton_interp_monic_deg",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_interp_monic_deg)"
+      },
+      {
+        "name": "newton_lincomb_eval_zero_above",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb_eval_zero_above)"
+      },
+      {
+        "name": "newton_lincomb_split_eval",
+        "kind": "Lemma",
+        "role": "лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb_split_eval)"
+      },
+      {
+        "name": "newton_interp_monic_complete",
+        "kind": "Theorem",
+        "role": "единственность и полнота интерполяции Ньютона для всякого приведённого многочлена в Z[x]"
+      },
+      {
+        "name": "find_map",
+        "kind": "Fixpoint",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (find_map)"
+      },
+      {
+        "name": "find_map_some",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (find_map_some)"
+      },
+      {
+        "name": "find_map_complete",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма целочисленной факторизации и леммы Гаусса (find_map_complete)"
+      },
+      {
+        "name": "kronecker_try_deg",
+        "kind": "Definition",
+        "role": "вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_try_deg)"
+      },
+      {
+        "name": "kronecker_find_factor",
+        "kind": "Definition",
+        "role": "конструктивный шаг алгоритма Кронекера: поиск нетривиального приведённого делителя степени <= n/2 в Z[x]"
+      },
+      {
+        "name": "kronecker_reducible_b",
+        "kind": "Definition",
+        "role": "булев решатель приводимости приведённого целочисленного многочлена над Q по методу Кронекера"
+      },
+      {
+        "name": "kronecker_irreducible_b",
+        "kind": "Definition",
+        "role": "булев решатель неприводимости приведённого целочисленного многочлена над Q"
+      },
+      {
+        "name": "kronecker_find_factor_sound",
+        "kind": "Lemma",
+        "role": "вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_find_factor_sound)"
+      },
+      {
+        "name": "kronecker_find_factor_complete",
+        "kind": "Lemma",
+        "role": "вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_find_factor_complete)"
+      },
+      {
+        "name": "kronecker_reducible_b_iff",
+        "kind": "Theorem",
+        "role": "полная корректность и полнота решателя Кронекера: kronecker_reducible_b f = true <-> reducible_Q (zpoly_to_qpoly f)"
+      },
+      {
+        "name": "kronecker_irreducible_b_iff",
+        "kind": "Theorem",
+        "role": "критерий неприводимости над Q: kronecker_irreducible_b f = true <-> irreducible_Q (zpoly_to_qpoly f)"
+      },
+      {
+        "name": "MonicZPoly",
+        "kind": "Record",
+        "role": "тип-носитель приведённых целочисленных многочленов степени >= 1 для разрешимой классификации"
+      },
+      {
+        "name": "monic_irreducibility_Q_element_drawn",
+        "kind": "Theorem",
+        "role": "Element-разрешимость неприводимости над Q для приведённых многочленов произвольной степени"
+      },
+      {
+        "name": "zpoly_mul_list",
+        "kind": "Fixpoint",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_list)"
+      },
+      {
+        "name": "kronecker_factorize_fuel",
+        "kind": "Fixpoint",
+        "role": "вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_factorize_fuel)"
+      },
+      {
+        "name": "kronecker_factorize",
+        "kind": "Definition",
+        "role": "рекурсивная факторизация Кронекера приведённого многочлена на неприводимые над Q множители"
+      },
+      {
+        "name": "zpoly_mul_assoc",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_assoc)"
+      },
+      {
+        "name": "zpoly_mul_list_nonempty_item",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_list_nonempty_item)"
+      },
+      {
+        "name": "zpoly_mul_list_app",
+        "kind": "Lemma",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_list_app)"
+      },
+      {
+        "name": "zpoly_eval_mul_list",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_mul_list)"
+      },
+      {
+        "name": "kronecker_factorize_spec",
+        "kind": "Theorem",
+        "role": "теорема полной факторизации: всякий приведённый многочлен из Z[x] раскладывается в произведение приведённых неприводимых над Q множителей"
+      },
+      {
+        "name": "minor_zpoly",
+        "kind": "Definition",
+        "role": "алгебра миноров и определителя матриц над Z[x] (minor_zpoly)"
+      },
+      {
+        "name": "cof_zpoly",
+        "kind": "Definition",
+        "role": "алгебра миноров и определителя матриц над Z[x] (cof_zpoly)"
+      },
+      {
+        "name": "zpoly_sum_list",
+        "kind": "Fixpoint",
+        "role": "алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_sum_list)"
+      },
+      {
+        "name": "det_zpoly",
+        "kind": "Fixpoint",
+        "role": "символический определитель матрицы над кольцом многочленов Z[x] разложением Лапласа по первой строке"
+      },
+      {
+        "name": "charmat_zpoly",
+        "kind": "Definition",
+        "role": "характеристическая матрица xI - A над кольцом целочисленных многочленов Z[x]"
+      },
+      {
+        "name": "char_zpoly",
+        "kind": "Definition",
+        "role": "характеристический многочлен det(xI - A) произвольной целочисленной матрицы размера n x n"
+      },
+      {
+        "name": "zpoly_eval_sum_list",
+        "kind": "Lemma",
+        "role": "гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_sum_list)"
+      },
+      {
+        "name": "det_zpoly_ext",
+        "kind": "Lemma",
+        "role": "алгебра миноров и определителя матриц над Z[x] (det_zpoly_ext)"
+      },
+      {
+        "name": "det_zpoly_eval",
+        "kind": "Lemma",
+        "role": "алгебра миноров и определителя матриц над Z[x] (det_zpoly_eval)"
+      },
+      {
+        "name": "char_zpoly_eval",
+        "kind": "Theorem",
+        "role": "совпадение значения характеристического многочлена char_zpoly A в каждой точке x с определителем det(xI - A)"
+      },
+      {
+        "name": "length_zpoly_sum_list_bound",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_zpoly_sum_list_bound)"
+      },
+      {
+        "name": "length_det_zpoly_deg1",
+        "kind": "Lemma",
+        "role": "оценка или формула списочной длины коэффициентов многочлена (length_det_zpoly_deg1)"
+      },
+      {
+        "name": "char_zpoly_monic",
+        "kind": "Theorem",
+        "role": "приведённость и точная степень n характеристического многочлена char_zpoly A при любом размере n"
+      },
+      {
+        "name": "char_poly_full_Q_factorization",
+        "kind": "Theorem",
+        "role": "капстоун Главы 15.4: конструктивное разложение характеристического многочлена любой целочисленной n x n матрицы на неприводимые над Q множители"
+      },
+      {
+        "name": "quartic_x4_minus_4",
+        "kind": "Definition",
+        "role": "многочлен четвёртой степени x^4 - 4 без рациональных корней, приводимый над Q"
+      },
+      {
+        "name": "quartic_x4_plus_1",
+        "kind": "Definition",
+        "role": "круговой многочлен четвёртой степени x^4 + 1, неприводимый над Q"
+      },
+      {
+        "name": "quartic_x4_minus_4_no_int_root",
+        "kind": "Example",
+        "role": "вычислительная проверка отсутствия целых и рациональных корней у многочлена x^4 - 4"
+      },
+      {
+        "name": "quartic_x4_minus_4_reducible_b",
+        "kind": "Example",
+        "role": "вычислительное обнаружение приводимости x^4 - 4 над Q алгоритмом Кронекера"
+      },
+      {
+        "name": "quartic_x4_minus_4_factors",
+        "kind": "Example",
+        "role": "явное разложение x^4 - 4 = (x^2 - 2)(x^2 + 2) на неприводимые над Q квадратичные множители"
+      },
+      {
+        "name": "quartic_x4_plus_1_irreducible_b",
+        "kind": "Example",
+        "role": "вычислительная проверка неприводимости x^4 + 1 булевым решателем Кронекера"
+      },
+      {
+        "name": "quartic_x4_plus_1_irreducible_Q",
+        "kind": "Theorem",
+        "role": "доказательство неприводимости многочлена x^4 + 1 над полем Q"
+      },
+      {
+        "name": "companion_x4_minus_4",
+        "kind": "Definition",
+        "role": "сопровождающая целочисленная матрица 4 x 4 с характеристическим многочленом x^4 - 4"
+      },
+      {
+        "name": "companion_x4_minus_4_no_rational_eigenvalue",
+        "kind": "Example",
+        "role": "отсутствие рациональных собственных значений у матрицы 4 x 4 companion_x4_minus_4"
+      },
+      {
+        "name": "companion_x4_minus_4_char_poly",
+        "kind": "Example",
+        "role": "вычисление характеристического многочлена det(xI - A) = x^4 - 4 сопровождающей матрицы 4 x 4"
+      },
+      {
+        "name": "companion_x4_minus_4_factorization",
+        "kind": "Example",
+        "role": "полная факторизация характеристического многочлена матрицы 4 x 4 на неприводимые над Q квадратичные множители (x^2 - 2)(x^2 + 2)"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "monic_reducible_Q_iff_Z",
+        "analysis": "Приведённый целочисленный многочлен степени n >= 2 приводим над Q тогда и только тогда, когда он равен произведению двух приведённых целочисленных многочленов степеней d1, d2 >= 1 с d1 + d2 = n.",
+        "tags": [
+          "Gauss lemma",
+          "reducibility"
+        ]
+      },
+      {
+        "name": "kronecker_irreducible_b_iff",
+        "analysis": "Для приведённого целочисленного многочлена степени не меньше единицы булева проверка kronecker_irreducible_b истинна тогда и только тогда, когда многочлен неприводим над Q.",
+        "tags": [
+          "Kronecker algorithm",
+          "decidability"
+        ]
+      },
+      {
+        "name": "monic_irreducibility_Q_element_drawn",
+        "analysis": "Неприводимость над Q приведённого целочисленного многочлена проведена завершающимся критерием (ElementDrawn).",
+        "tags": [
+          "ElementDrawn",
+          "irreducibility"
+        ]
+      },
+      {
+        "name": "kronecker_factorize_spec",
+        "analysis": "Список kronecker_factorize f непуст, его произведение равно f, и каждый множитель приведён, степени не меньше единицы и неприводим над Q. Единственность не утверждается.",
+        "tags": [
+          "factorization"
+        ]
+      },
+      {
+        "name": "char_poly_full_Q_factorization",
+        "analysis": "Для целочисленной матрицы n x n при n >= 1 характеристический многочлен раскладывается в произведение приведённых неприводимых над Q множителей, и при каждом целом x определитель xI - A равен произведению значений множителей.",
+        "tags": [
+          "characteristic polynomial",
+          "factorization"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: над существующими модулями IrreducibilityQ.v, DeterminantModB.v и RationalSpectrumDecidable.v за 0 аксиом формализованы лемма Гаусса для приведённых многочленов, конструктивный алгоритм факторизации Кронекера через базис убывающих факториалов Ньютона, символическое построение характеристического многочлена det(xI - A) матрицы размера n x n и его полное разложение на неприводимые над Q множители (с вычислительными примерами степени 4: x^4 - 4 = (x^2 - 2)(x^2 + 2) и неприводимым x^4 + 1).",
+      "caveat": "Лемма Гаусса и алгоритм Кронекера классические. Лемма Гаусса доказана для приведённых многочленов степени не меньше двух (monic_reducible_Q_iff_Z). Единственность разложения не утверждается: доказано, что произведение множителей равно многочлену и каждый множитель приведён и неприводим над Q. Алгоритм — конечный перебор делителей значений; в худшем случае экспоненциален, решёточной редукции нет; на степени 4 проверен вычислением. Все 153 объявления замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "Gauss lemma",
+      "Kronecker algorithm",
+      "factorization",
+      "characteristic polynomial",
+      "irreducibility",
+      "decidability",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 153 объявлений Closed under the global context, coqchk пройден. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
   }
 ]
