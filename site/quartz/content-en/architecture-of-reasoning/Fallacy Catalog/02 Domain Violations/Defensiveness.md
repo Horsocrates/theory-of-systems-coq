@@ -2,7 +2,7 @@
 title: "Defensiveness"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Защитная позиция — Предвзятость в пользу выбора.md"
-sourceBlob: 9cdc7452a27a9b54a6c4cd6daf748eb4642473a4
+sourceBlob: 09e2d371ee3fea0e87f1b8575fb1f7b6ed590d52
 translated: 2026-10-20
 status: draft
 description: "After a decision is made—automatic defense of that decision and irrational rejection of alternatives"
@@ -12,7 +12,7 @@ description: "After a decision is made—automatic defense of that decision and 
 
 **Formulation.** After a decision is made—automatic defense of that decision and irrational rejection of alternatives
 
-**Mechanism of the violation.** Reflection is distorted by a past choice: once a decision is made, it is defended regardless of new information. To admit an error = to devalue the investment.
+**Mechanism of the violation.** Reflection is distorted by a past choice: once a decision is made, it is defended regardless of new information. To admit an error = to devalue the investment. Another name is *Myside Bias*.
 
 **Example.** “Yes, I voted for Smith. He turned out to be a crook, but I still think that at the time he was better than the alternatives!”
 
@@ -20,7 +20,7 @@ description: "After a decision is made—automatic defense of that decision and 
 
 **Psychological source.** Cognitive dissonance, sunk cost
 
-**Related fallacies:** [[Argument from Inertia]], [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]]
+**Related fallacies:** [[Argument from Inertia]], [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]], [[Confirmation Bias]]
 
 ---
 

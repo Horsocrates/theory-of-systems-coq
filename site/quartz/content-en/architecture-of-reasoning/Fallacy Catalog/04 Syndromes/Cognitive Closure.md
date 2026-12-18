@@ -2,7 +2,7 @@
 title: "Cognitive Closure"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/04 Синдромы/Когнитивное закрытие.md"
-sourceBlob: a674788b43bd3c96a393477e710ae22f223977e7
+sourceBlob: 80c172e79a10a77460c71247ec174dd69d22e243
 translated: 2026-10-20
 status: draft
 description: "A need for certainty that leads to premature closing off from new information"
@@ -20,7 +20,7 @@ description: "A need for certainty that leads to premature closing off from new 
 
 **Psychological source.** Need for closure, intolerance of ambiguity
 
-**Related fallacies:** [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]], [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]]
+**Related fallacies:** [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]], [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]], [[Appeal to Closure]]
 
 ---
 

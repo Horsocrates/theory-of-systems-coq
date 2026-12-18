@@ -2,7 +2,7 @@
 title: "Brainwashing"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Промывание мозгов — Пропаганда.md"
-sourceBlob: 8fb288d28a283881c795efe0a6c6f49aaad823a6
+sourceBlob: 89d769ab87f210b8e97b003c100794df30501689
 translated: 2026-10-20
 status: draft
 description: "The fantasy that the enemy can instantly “radicalize” an audience with its irresistibly persuasive “propaganda”"
@@ -20,8 +20,8 @@ description: "The fantasy that the enemy can instantly “radicalize” an audie
 
 **Psychological source.** Fear, tribalism, projection
 
-**Related fallacies:** [[2.1 Domain 1 Recognition#Object Deformation|2.1.1 · Object Deformation]], 1.B.6
+**Related fallacies:** [[2.1 Domain 1 Recognition#Object Deformation|2.1.1 · Object Deformation]], [[Bribery]]
 
 ---
 
-Navigation: ← [[Pollyanna Principle|Pollyanna Principle / Projection Bias]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]]
+Navigation: ← [[Mind Blindness]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]]

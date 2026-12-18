@@ -1,9 +1,25 @@
 ﻿# catalog2md.ps1 v3 — per-entry pages + per-type and per-subcategory group pages.
-# Source of truth: docs/*.xlsx → dump_xlsx.ps1 → this script.
+# Source of truth (until 2026-12-04): docs/*.xlsx → dump_xlsx.ps1 → this script. Since 2026-12-04 — the catalog pages themselves (see ОТВЯЗКА below).
 $ErrorActionPreference = "Stop"
 $enc = New-Object System.Text.UTF8Encoding($false)
 $tables = Join-Path $PSScriptRoot "tables"
 $lib = "C:\Users\abary\quartz-put-mudrosti\content\Библиотека"
+
+# ---------- ОТВЯЗКА: Каталог ошибок ----------
+# ОТВЯЗАНО (2026-12-04, слово автора: «надо снять что бы изменение которые мы сейчас вносим уже становились
+# каноном»; внесено в Ко-10): страницы каталога ошибок — канон и ведутся РУКАМИ (русские и английские).
+# Таблица docs/logical_fallacies_classification (3).xlsx и выгрузка tables/fallacies--*.tsv — снимок на день
+# отвязки (по Ко-10 включительно); источником страниц они больше НЕ служат.
+# Вернуть генерацию: $regenFallacies = $true — СОТРЁТ всё, что внесено в страницы после отвязки (кроме
+# ПРОЗА-блоков), и перепишет дерево индекса; не включать без слова автора.
+# Каталог парадоксов отвязан раньше (2026-07-28, флаг $regenParadoxes ниже). Пока отвязаны оба каталога,
+# скрипт выходит здесь и ничего не пишет.
+$regenFallacies = $false
+if (-not $regenFallacies) {
+  Write-Output "fallacies: DETACHED - pages are hand-maintained, generation skipped"
+  Write-Output "paradox: DETACHED - pages are hand-maintained, generation skipped"
+  exit 0
+}
 
 function Read-Tsv([string]$name) {
   $out = New-Object System.Collections.Generic.List[object]
@@ -51,6 +67,8 @@ $pinnedCardFile = @{
   '1.B.10.1' = 'Умиротворение — «Скрипучее колесо смазывают»'            # «… — «Кто громче кричит, тому и уступают»»
   '1.B.12.1' = 'Ошибка «Большой мозг — Маленький мозг» — Фюрер-принцип'  # «… — «Мне виднее»»
   '1.B.14'   = 'Недобросовестная аргументация — Софизм'                  # «Недобросовестная аргументация»
+  # Ко-9, вопрос 23 — А (слово автора 2026-12-04 «Все А»; внесено в Ко-10): второе имя снято, адрес прежний.
+  '2.2.4.1'  = 'Переобъяснение — Менсплейнинг'                           # «Переобъяснение»
 }
 function CardFile([string]$id, [string]$title) { if ($pinnedCardFile.ContainsKey($id)) { $pinnedCardFile[$id] } else { $title } }
 function CardLink([string]$id, [string]$title, [bool]$inTable = $false) {

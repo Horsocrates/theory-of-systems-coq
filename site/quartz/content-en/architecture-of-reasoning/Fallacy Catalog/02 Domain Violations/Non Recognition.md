@@ -2,7 +2,7 @@
 title: "Non-Recognition"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Непризнание.md"
-sourceBlob: a0ad14895e430aaf8b5800e9cbb8dedf79c94b58
+sourceBlob: 27ab159e3d6df4bbc1c6fab20921253912819d78
 translated: 2026-10-20
 status: draft
 description: "Refusing to acknowledge an obvious reality on the grounds that acknowledging it would “reward” the villains"
@@ -20,7 +20,7 @@ description: "Refusing to acknowledge an obvious reality on the grounds that ack
 
 **Psychological source.** Wishful thinking, ideological rigidity
 
-**Related fallacies:** [[Deliberate Ignorance]], [[NIMBY Fallacy]]
+**Related fallacies:** [[Deliberate Ignorance]], [[NIMBY Fallacy]], [[Political Correctness]], [[Silent Treatment|The Pout / Silent Treatment]], [[Soldiers Honor Fallacy|Soldiers’ Honor Fallacy]]
 
 ---
 

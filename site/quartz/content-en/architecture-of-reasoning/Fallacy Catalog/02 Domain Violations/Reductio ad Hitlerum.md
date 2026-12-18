@@ -2,7 +2,7 @@
 title: "Reductio ad Hitlerum"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Сведение к Гитлеру.md"
-sourceBlob: 5152a3357f9ddc28fe817e94e66c8bbb90641152
+sourceBlob: f576a4ee925a7eb68901d71bf7d191cb746b19c1
 translated: 2026-10-20
 status: draft
 description: "“That’s what Hitler would say” as a refutation of a position"
@@ -12,7 +12,7 @@ description: "“That’s what Hitler would say” as a refutation of a position
 
 **Formulation.** “That’s what Hitler would say” as a refutation of a position
 
-**Mechanism of the violation.** Object substitution: instead of an evaluation of the argument, an association with Hitler. A form of Guilt by Association.
+**Mechanism of the violation.** Object substitution: instead of an evaluation of the argument, an association with Hitler; a variety of guilt by association. The comparison is legitimate where a position really does repeat Nazi doctrine: then it is the doctrine itself that is examined, not the name.
 
 **Example.** “Hitler was a vegetarian—so vegetarianism is bad”
 

@@ -2,7 +2,7 @@
 title: "Circular Reasoning"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/03 Нарушения последовательности/Круговое рассуждение — Порочный круг.md"
-sourceBlob: 09056f452dc2cc88af4b6af1dbe7c6bad48c6e07
+sourceBlob: 2750bdb3b0fa0154c3c337eae516777a3257ff17
 translated: 2026-10-20
 status: draft
 description: "A is true because of B, and B is true because of A; or the conclusion is contained in the premises"
@@ -20,7 +20,7 @@ description: "A is true because of B, and B is true because of A; or the conclus
 
 **Psychological source.** The illusion of justification
 
-**Related fallacies:** [[A Priori Argument]], [[2.2 Domain 2 Clarification#Excessive Clarification|2.2.4 · Excessive Clarification]]
+**Related fallacies:** [[A Priori Argument]], [[2.2 Domain 2 Clarification|2.2 · Domain 2: Clarification]]
 
 ---
 

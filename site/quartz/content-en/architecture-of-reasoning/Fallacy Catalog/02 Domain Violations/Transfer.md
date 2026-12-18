@@ -2,7 +2,7 @@
 title: "Transfer / Name Dropping"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Перенос — Упоминание имён.md"
-sourceBlob: 22040e73893118019bb83a364f10a6089e1ad177
+sourceBlob: 6be5fb62bed84f0d63cb66ceabb830153e017633
 translated: 2026-10-20
 status: draft
 description: "A false association of a famous person or symbol with an unrelated object"
@@ -12,9 +12,9 @@ description: "A false association of a famous person or symbol with an unrelated
 
 **Formulation.** A false association of a famous person or symbol with an unrelated object
 
-**Mechanism of the violation.** Object substitution: the evaluation is transferred from an authority to an unrelated object. MLK in a mattress ad.
+**Mechanism of the violation.** Object substitution: the evaluation is transferred from an authority to an unrelated object.
 
-**Example.** A photo of MLK in a mattress ad; the Texas flag for cars from Detroit; Genghis Khan for a Chinese restaurant
+**Example.** A portrait of Martin Luther King in a mattress ad; the Texas flag in an ad for cars from Detroit; the name of Genghis Khan on a Chinese restaurant
 
 **Diagnostic question.** Is there a real connection between the authority and the object?
 

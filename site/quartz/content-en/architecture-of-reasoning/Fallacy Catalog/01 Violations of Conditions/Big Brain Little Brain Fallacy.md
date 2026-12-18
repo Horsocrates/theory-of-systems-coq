@@ -2,13 +2,13 @@
 title: "Big Brain/Little Brain Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Ошибка «Большой мозг — Маленький мозг» — Фюрер-принцип.md"
-sourceBlob: f7d652bde2a1502115b4e0fcc557e0acdeb62f7f
+sourceBlob: b47860d18ebf1ea1e4109233bb56c76b4f48a2da
 translated: 2026-10-20
 status: draft
 description: "A leader’s demand not to think for oneself but to rely on the leader’s judgment—with a promise to take on all the responsibility"
 ---
 
-**1.B.12.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Abandoning Reasoning through Delegation|1.B.12 · Abandoning Reasoning through Delegation]]
+**1.B.12.1** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Leader’s Judgment Instead of Argument|1.B.12 · Leader’s Judgment Instead of Argument]]
 
 **Formulation.** A leader’s demand not to think for oneself but to rely on the leader’s judgment—with a promise to take on all the responsibility
 

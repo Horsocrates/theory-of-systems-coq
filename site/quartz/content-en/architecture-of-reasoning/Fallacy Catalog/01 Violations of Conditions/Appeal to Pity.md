@@ -2,7 +2,7 @@
 title: "Appeal to Pity"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Апелляция к жалости.md"
-sourceBlob: 88a3a75e10c45edcdc3429a548db12a77d758421
+sourceBlob: a8252e8cf071f98dde42da2e2480bc4f65521aec
 translated: 2026-10-20
 status: draft
 description: "A call to “root for the underdog” regardless of the merits of the question"
@@ -20,7 +20,7 @@ description: "A call to “root for the underdog” regardless of the merits of 
 
 **Psychological source.** Empathy, identification with the weak
 
-**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]], [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]]
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]], [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]], [[Appeal to Rigor]]
 
 ---
 

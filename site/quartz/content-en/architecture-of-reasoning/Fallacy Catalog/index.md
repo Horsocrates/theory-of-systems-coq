@@ -3,7 +3,7 @@ title: "Fallacy Catalog"
 aliases: ["Fallacies"]
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/index.md"
-sourceBlob: acd4be2125a4234cce5ce1ede2f6dfe25e31f3a8
+sourceBlob: 13319f2036796845ea6964e8c76c70786ff3e12e
 translated: 2026-10-20
 status: draft
 ---
@@ -36,22 +36,22 @@ But the catalog did not provide such an architecture—it only accumulated cases
 
 | Type | What is violated | Page | Records |
 |---|---|---|---|
-| 1. Violations of Conditions | Reasoning does not begin—its place is taken by manipulation, coercion, or a defective question | [[01 Violations of Conditions\|open]] | 38 |
-| 2. Domain Violations | Reasoning proceeds but fails within a specific domain | [[02 Domain Violations\|open]] | 105 |
-| 3. Violations of Sequence | Reasoning moves backward, in a circle, or with inverted roles | [[03 Sequence Violations\|open]] | 3 |
+| 1. Violations of Conditions | Reasoning does not begin—its place is taken by manipulation, coercion, or a defective question | [[01 Violations of Conditions\|open]] | 39 |
+| 2. Domain Violations | Reasoning proceeds but fails within a specific domain | [[02 Domain Violations\|open]] | 120 |
+| 3. Violations of Sequence | Reasoning moves backward, in a circle, or with inverted roles | [[03 Sequence Violations\|open]] | 4 |
 | 4. Syndromes | Systemic distortions of the whole process | [[04 Syndromes\|open]] | 6 |
 | 5. Context-Dependent Methods | Methods valid in some contexts and fallacious in others | [[05 Context Methods\|open]] | 6 (two-faced) |
 
-In all, the catalog has one hundred fifty-two records: each of the six methods of Type 5 has a double among the domain violations—one record with two faces—so the five types show one hundred fifty-eight faces. **The core of the catalog is Type 2**: 105 records across the six [[Domains|domains]]:
+In all, the catalog has one hundred sixty-nine records: each of the six methods of Type 5 has a double among the domain violations—one record with two faces—so the five types show one hundred seventy-five faces. **The core of the catalog is Type 2**: 120 records across the six [[Domains|domains]]:
 
 | Domain | Records |
 |---|---|
-| 1. Recognition | 26 |
-| 2. Clarification | 13 |
-| 3. Framework Selection | 16 |
-| 4. Comparison | 8 |
-| 5. Inference | 20 |
-| 6. Reflection | 22 |
+| 1. Recognition | 28 |
+| 2. Clarification | 14 |
+| 3. Framework Selection | 25 |
+| 4. Comparison | 7 |
+| 5. Inference | 19 |
+| 6. Reflection | 27 |
 
 The count shows which errors the tradition has given names to, and it is open: some errors analyzed on the domain pages do not have records yet.
 
@@ -62,11 +62,11 @@ How each domain fails:
 - Framework Selection—by distorting *the measure* (irrelevant criteria—“everyone thinks so,” the measurability fallacy);
 - Comparison—by distorting *relations* (false equation, unstable criteria);
 - Inference—by distorting *what follows* (non sequitur, [[Post Hoc Ergo Propter Hoc|post hoc]]—causality inferred from a temporal sequence alone, [[Overgeneralization|overgeneralization]]);
-- Reflection—by distorting *the limits* (the illusion of completion, errors of self-assessment).
+- Reflection—by distorting *the limits* (the illusion of completeness, errors of self-assessment).
 
 Recognition and reflection are linked by their arrangement: reflection is the observation above the process without which the errors of recognition are invisible.
 
-Type 3 is small: the order of reasoning has eight forms of failure, and the catalog has records for two of them—reverse movement ([[A Priori Argument|rationalization]]: the grounds are picked to fit a ready conclusion; [[Circular Reasoning|the vicious circle]]: the conclusion already lies in the premise) and burden inversion ([[Shifting the Burden of Proof|shifting the burden of proof]]). All eight forms are treated in [[architecture-of-reasoning/index#Movement through the Domains|“Movement through the Domains”]].
+Type 3 is small: the order of reasoning has eight forms of failure, and the catalog has records for three of them—premature transition ([[Hasty Generalization|hasty generalization]]: the conclusion is drawn before the comparison is complete), reverse movement ([[A Priori Argument|rationalization]]: the grounds are picked to fit a ready conclusion; [[Circular Reasoning|the vicious circle]]: the conclusion already lies in the premise), and burden inversion ([[Shifting the Burden of Proof|shifting the burden of proof]]). All eight forms are treated in [[architecture-of-reasoning/index#Movement through the Domains|“Movement through the Domains”]].
 
 Syndromes (Type 4) are patterns that pervade the whole process rather than local errors: pervasiveness across domains, self-reinforcement, invisibility to the one affected (the distortion is experienced as clear thinking); six syndromes in two groups—cognitive dissonance ([[Confirmation Bias|confirmation bias]], [[Two Truths|compartmentalization]], [[Motivated Reasoning|motivated reasoning]]) and systemic distortion ([[Echo Chamber|echo chamber]], [[Cognitive Closure|cognitive closure]], [[Groupthink|groupthink]]); a syndrome is treated by working with the pattern rather than by correcting a single error—seek refutation, separate the person from the belief, diversify sources, reward disagreement. 
 
@@ -79,63 +79,66 @@ Type 5 consists of *two-faced* records: each of the six methods has a double amo
 
 Five types → groups → mechanisms of violation; each node is a link.
 
-- **[[01 Violations of Conditions|Type 1 · Violations of Conditions]]** — 38
+- **[[01 Violations of Conditions|Type 1 · Violations of Conditions]]** — 39
   - [[1.A Question Framing Errors|1.A · Errors of Question-Setting]] — 5
     - [[1.A Question Framing Errors#Several Questions Merged into One|1.A.3 · Several Questions Merged into One]] — 1
     - [[1.A Question Framing Errors#Exclusion of Topics|1.A.4 · Exclusion of Topics]] — 1
     - [[1.A Question Framing Errors#Exclusion by Context|1.A.5 · Exclusion by Context]] — 1
     - [[1.A Question Framing Errors#A Question with a Built-In Assumption|1.A.6 · A Question with a Built-In Assumption]] — 1
     - [[1.A Question Framing Errors#Goal Outlining the Impossible|1.A.7 · Goal Outlining the Impossible]] — 1
-  - [[1.B Reasoning Substitutions Manipulations|1.B · Substitutes for Reasoning (Manipulations)]] — 33
+  - [[1.B Reasoning Substitutions Manipulations|1.B · Substitutes for Reasoning (Manipulations)]] — 34
     - [[1.B Reasoning Substitutions Manipulations#Force Instead of Argument|1.B.1 · Force Instead of Argument]] — 8
     - [[1.B Reasoning Substitutions Manipulations#Pity Instead of Argument|1.B.2 · Pity Instead of Argument]] — 3
-    - [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]] — 7
+    - [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]] — 8
     - [[1.B Reasoning Substitutions Manipulations#Jargon Instead of Argument|1.B.7 · Jargon Instead of Argument]] — 1
     - [[1.B Reasoning Substitutions Manipulations#Disinformation Instead of Argument|1.B.8 · Disinformation Instead of Argument]] — 5
     - [[1.B Reasoning Substitutions Manipulations#Unverifiable Authority Instead of Argument|1.B.9 · Unverifiable Authority Instead of Argument]] — 1
     - [[1.B Reasoning Substitutions Manipulations#Pressure Instead of Argument|1.B.10 · Pressure Instead of Argument]] — 1
     - [[1.B Reasoning Substitutions Manipulations#Mystery Instead of Argument|1.B.11 · Mystery Instead of Argument]] — 2
-    - [[1.B Reasoning Substitutions Manipulations#Abandoning Reasoning through Delegation|1.B.12 · Abandoning Reasoning through Delegation]] — 2
+    - [[1.B Reasoning Substitutions Manipulations#Leader’s Judgment Instead of Argument|1.B.12 · Leader’s Judgment Instead of Argument]] — 2
     - [[1.B Reasoning Substitutions Manipulations#Gain Instead of Argument|1.B.13 · Gain Instead of Argument]] — 1
     - [[1.B Reasoning Substitutions Manipulations#Deception Instead of Argument|1.B.14 · Deception Instead of Argument]] — 1
     - [[1.B Reasoning Substitutions Manipulations#Surprise Instead of Argument|1.B.15 · Surprise Instead of Argument]] — 1
-- **[[02 Domain Violations|Type 2 · Domain Violations]]** — 105
-  - [[2.1 Domain 1 Recognition|2.1 · Domain 1: Recognition]] — 26
-    - [[2.1 Domain 1 Recognition#Object Deformation|2.1.1 · Object Deformation]] — 2
-    - [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]] — 16
-    - [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]] — 5
-    - [[2.1 Domain 1 Recognition#Projection|2.1.4 · Projection]] — 2
+- **[[02 Domain Violations|Type 2 · Domain Violations]]** — 120
+  - [[2.1 Domain 1 Recognition|2.1 · Domain 1: Recognition]] — 28
+    - [[2.1 Domain 1 Recognition#Object Deformation|2.1.1 · Object Deformation]] — 1
+    - [[2.1 Domain 1 Recognition#Object Substitution|2.1.2 · Object Substitution]] — 17
+    - [[2.1 Domain 1 Recognition#Data Filtering|2.1.3 · Data Filtering]] — 6
+    - [[2.1 Domain 1 Recognition#Projection|2.1.4 · Projection]] — 3
     - [[2.1 Domain 1 Recognition#Source Distortion|2.1.5 · Source Distortion]] — 1
-  - [[2.2 Domain 2 Clarification|2.2 · Domain 2: Clarification]] — 13
+  - [[2.2 Domain 2 Clarification|2.2 · Domain 2: Clarification]] — 14
     - [[2.2 Domain 2 Clarification#Meaning Drift|2.2.1 · Meaning Drift]] — 7
-    - [[2.2 Domain 2 Clarification#Hidden Agent|2.2.2 · Hidden Agent]] — 1
+    - [[2.2 Domain 2 Clarification#Hidden Agent|2.2.2 · Hidden Agent]] — 2
     - [[2.2 Domain 2 Clarification#Incomplete Analysis|2.2.3 · Incomplete Analysis]] — 3
     - [[2.2 Domain 2 Clarification#Excessive Clarification|2.2.4 · Excessive Clarification]] — 2
-  - [[2.3 Domain 3 Framework Selection|2.3 · Domain 3: Framework Selection]] — 16
+  - [[2.3 Domain 3 Framework Selection|2.3 · Domain 3: Framework Selection]] — 25
     - [[2.3 Domain 3 Framework Selection#Category Mismatch|2.3.1 · Category Mismatch]] — 3
-    - [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]] — 9
+    - [[2.3 Domain 3 Framework Selection#Superficial Transfer|2.3.2 · Superficial Transfer]] — 2
+    - [[2.3 Domain 3 Framework Selection#Confusion of Fact and Norm|2.3.3 · Confusion of Fact and Norm]] — 1
+    - [[2.3 Domain 3 Framework Selection#Confusion of Norm and Fact|2.3.4 · Confusion of Norm and Fact]] — 2
+    - [[2.3 Domain 3 Framework Selection#Irrelevant Criterion|2.3.5 · Irrelevant Criterion]] — 13
     - [[2.3 Domain 3 Framework Selection#Framework for Result|2.3.6 · Framework for Result]] — 4
-  - [[2.4 Domain 4 Comparison|2.4 · Domain 4: Comparison]] — 8
-    - [[2.4 Domain 4 Comparison#False Equation|2.4.1 · False Equation]] — 4
+  - [[2.4 Domain 4 Comparison|2.4 · Domain 4: Comparison]] — 7
+    - [[2.4 Domain 4 Comparison#False Equation|2.4.1 · False Equation]] — 2
     - [[2.4 Domain 4 Comparison#Unstable Criteria|2.4.3 · Unstable Criteria]] — 3
+    - [[2.4 Domain 4 Comparison#Incompleteness of Comparison|2.4.4 · Incompleteness of Comparison]] — 1
     - [[2.4 Domain 4 Comparison#Comparison with Nonexistent|2.4.5 · Comparison with Nonexistent]] — 1
-  - [[2.5 Domain 5 Inference|2.5 · Domain 5: Inference]] — 20
-    - [[2.5 Domain 5 Inference#Logical Gap|2.5.1 · Logical Gap]] — 1
-    - [[2.5 Domain 5 Inference#Causal Error|2.5.2 · Causal Error]] — 7
+  - [[2.5 Domain 5 Inference|2.5 · Domain 5: Inference]] — 19
+    - [[2.5 Domain 5 Inference#Logical Gap|2.5.1 · Logical Gap]] — 3
+    - [[2.5 Domain 5 Inference#Causal Error|2.5.2 · Causal Error]] — 6
     - [[2.5 Domain 5 Inference#Chain Error|2.5.3 · Chain Error]] — 2
-    - [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]] — 10
-  - [[2.6 Domain 6 Reflection|2.6 · Domain 6: Reflection]] — 22
-    - [[2.6 Domain 6 Reflection#Illusion of Completion|2.6.1 · Illusion of Completion]] — 6
-    - [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]] — 1
+    - [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]] — 8
+  - [[2.6 Domain 6 Reflection|2.6 · Domain 6: Reflection]] — 27
+    - [[2.6 Domain 6 Reflection#Illusion of Completeness|2.6.1 · Illusion of Completeness]] — 7
+    - [[2.6 Domain 6 Reflection#Self-Assessment Distortion|2.6.2 · Self-Assessment Distortion]] — 3
     - [[2.6 Domain 6 Reflection#Past Investment Influence|2.6.3 · Past Investment Influence]] — 3
-    - [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]] — 12
-- **[[03 Sequence Violations|Type 3 · Violations of Sequence]]** — 3
+    - [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]] — 14
+- **[[03 Sequence Violations|Type 3 · Violations of Sequence]]** — 4
+  - [[3.1 Premature Transition|3.1 · Premature Transition]] — 1
   - [[3.2 Backward Movement|3.2 · Reverse Movement]] — 2
   - [[3.3 Burden Inversion|3.3 · Burden Inversion]] — 1
 - **[[04 Syndromes|Type 4 · Syndromes]]** — 6
   - [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]] — 3
-    - [[4.1 Cognitive Dissonance#Stable Dissonance|4.1.2 · Stable Dissonance]] — 1
-    - [[4.1 Cognitive Dissonance#Systemic Rationalization|4.1.3 · Systemic Rationalization]] — 1
   - [[4.2 Systemic Distortion|4.2 · Systemic Distortion]] — 3
 - **[[05 Context Methods|Type 5 · Context-Dependent Methods]]** — 6
   - [[5.1 Intuitive Cognition|5.1 · Intuitive Cognition]] — 2
@@ -151,7 +154,7 @@ Five types → groups → mechanisms of violation; each node is a link.
 
 ## Summary
 
-A fallacy is a failure in the architecture of reasoning, and each has an address: the conditions, a domain, the order, or the process as a whole. The catalog’s one hundred fifty-two records are laid out by these addresses into five types; six of them have two faces—a fallacy and a method. A fallacy is recognized not by a memory for names but by seeing the structure: find the place of failure, name the mechanism, return to it, and pass through the domain anew.
+A fallacy is a failure in the architecture of reasoning, and each has an address: the conditions, a domain, the order, or the process as a whole. The catalog’s one hundred sixty-nine records are laid out by these addresses into five types; six of them have two faces—a fallacy and a method. A fallacy is recognized not by a memory for names but by seeing the structure: find the place of failure, name the mechanism, return to it, and pass through the domain anew.
 
 ---
 

@@ -2,17 +2,17 @@
 title: "Argument from Consequences"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/05 Контекстные методы/Аргумент от последствий.md"
-sourceBlob: a69493e0ed768dddcb78d463010dd4c956f66982
+sourceBlob: f8ab0a89e3712414cd9545c4cb1c50c3acd2340b
 translated: 2026-10-20
 status: draft
 description: "A claim cannot be true because, if it were, the consequences would be unacceptable"
 ---
 
-**2.5.4.1** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · mechanism [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]]
+**2.3.4.2** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · mechanism [[2.3 Domain 3 Framework Selection#Confusion of Norm and Fact|2.3.4 · Confusion of Norm and Fact]]
 
 **Formulation.** A claim cannot be true because, if it were, the consequences would be unacceptable
 
-**Mechanism of the violation.** A conclusion about truth-value is drawn from the undesirability of the consequences. But the desirability/undesirability of the consequences does not affect the truth-value of the premises. “I don’t like the conclusion” ≠ “the premise is false.”
+**Mechanism of the violation.** The framework of what ought to be is applied to a question of truth: the falsity of a claim is inferred from the undesirability of its consequences. The desirability of the consequences does not affect truth-value: “I don’t like the conclusion” ≠ “the premise is false.” The moralistic fallacy has the same structure: “it ought not to be so—so it is not so.”
 
 **Example.** “The diagnosis can’t be right—otherwise I would have to rebuild my whole life”
 
@@ -20,7 +20,7 @@ description: "A claim cannot be true because, if it were, the consequences would
 
 **Psychological source.** Cognitive dissonance, anxiety avoidance
 
-**Related fallacies:** [[4.2 Systemic Distortion|4.2 · Systemic Distortion]]
+**Related fallacies:** [[4.2 Systemic Distortion|4.2 · Systemic Distortion]], [[Moralistic Fallacy]], [[Actions Have Consequences]]
 
 
 ## As a Method (Type 5)
@@ -39,4 +39,4 @@ description: "A claim cannot be true because, if it were, the consequences would
 
 ---
 
-Navigation: ← [[Slippery Slope|Slippery Slope / Domino Theory]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Argument from Ignorance]] →
+Navigation: ← [[Moralistic Fallacy]] · [[2.3 Domain 3 Framework Selection|2.3 Domain 3: Framework Selection]] · [[Ableism|Ableism / Con Artist’s Fallacy]] →

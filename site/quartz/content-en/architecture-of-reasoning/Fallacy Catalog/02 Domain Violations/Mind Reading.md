@@ -2,7 +2,7 @@
 title: "Mind-Reading"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Чтение мыслей.md"
-sourceBlob: 963b56de28aa97350c5e88b28d0d92e97cf604a1
+sourceBlob: e185a94f118ad472ad0cc2ace9d8f5dd0e7482af
 translated: 2026-10-20
 status: draft
 description: "Speculation about another person’s thoughts, emotions, and motives with a claim to exact knowledge"
@@ -20,8 +20,8 @@ description: "Speculation about another person’s thoughts, emotions, and motiv
 
 **Psychological source.** Overconfidence, projection
 
-**Related fallacies:** [[Argument from Motives]]
+**Related fallacies:** [[Argument from Motives]], [[Mind Blindness]]
 
 ---
 
-Navigation: ← [[NIMBY Fallacy]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Pollyanna Principle|Pollyanna Principle / Projection Bias]] →
+Navigation: ← [[Excluded Outliers]] · [[2.1 Domain 1 Recognition|2.1 Domain 1: Recognition]] · [[Pollyanna Principle|Pollyanna Principle / Projection Bias]] →

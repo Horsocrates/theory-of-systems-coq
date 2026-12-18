@@ -2,7 +2,7 @@
 title: "Argumentum ex Silentio"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/05 Контекстные методы/Аргумент от молчания.md"
-sourceBlob: 5282537126bf7d0c7b54f6bf8153b190b42228a9
+sourceBlob: b99e3dcfcfd03b2960be70d4286672c5afe7d7ee
 translated: 2026-10-20
 status: draft
 description: "The silence of sources or the absence of data in itself proves that a claim is true"

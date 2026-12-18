@@ -2,7 +2,7 @@
 title: "Affective Fallacy / Follow Your Heart"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Аффективная ошибка — «Следуй за сердцем».md"
-sourceBlob: 68d4d587e56c551959492a468e953c1ef129f112
+sourceBlob: 1b096106abdfa8e94ef693669d0883ee16fc2472
 translated: 2026-10-20
 status: draft
 description: "Emotions are declared self-validating and not subject to criticism: “I feel it—so it is the truth”"
@@ -22,7 +22,7 @@ description: "Emotions are declared self-validating and not subject to criticism
 
 **Psychological source.** Emotional reasoning
 
-**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]], [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]]
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Emotion Instead of Argument|1.B.3 · Emotion Instead of Argument]], [[2.6 Domain 6 Reflection#Immunization from Testing|2.6.4 · Immunization from Testing]], [[Playing on Emotion]], [[Mortification]], [[Angelism]]
 
 ---
 

@@ -196,8 +196,10 @@ $readme = @'
   папки, ссылки, translationOf и отметки sourceBlob. После — руками: suppressedFolderPages в dist плагинов
   breadcrumbs и folder-page, веса и mapFn проводника в quartz.config.yaml и tools\make-en-config.cjs
   (скрипт печатает оставшиеся упоминания прежних путей).
-- Каталоги из xlsx: dump_xlsx.ps1 (docs\*.xlsx -> tables\*.tsv, нужен Excel) -> catalog2md.ps1.
-  Без Excel: tables\*.tsv уже лежат здесь.
+- Каталоги ошибок и парадоксов ОТВЯЗАНЫ от xlsx (парадоксы — 2026-07-28, ошибки — 2026-12-04; слово автора):
+  страницы каталогов — канон, ведутся руками. catalog2md.ps1 сразу выходит ($regenFallacies = $false;
+  включать без слова автора нельзя — перегенерация сотрёт ручные правки). docs\*.xlsx и tables\*.tsv
+  (dump_xlsx.ps1, нужен Excel) — снимок на день отвязки.
 - База формализации /db/ (content\db, content-en\db; до 2026-12-09 — /math/db/) — ПРОИЗВОДНАЯ, в эту копию
   не входит. `node tools\math\math-cards.cjs build` пишет её из репозитория формализации (ветка и адрес —
   site\math\config.json), карточек site\math\cards и среза «Логики» по законам (site\logic\taxonomy.yaml и

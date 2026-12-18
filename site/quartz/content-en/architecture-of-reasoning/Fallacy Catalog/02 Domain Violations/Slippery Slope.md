@@ -2,7 +2,7 @@
 title: "Slippery Slope / Domino Theory"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Скользкий склон — Теория домино.md"
-sourceBlob: 88788da7e32ec1d83bc54593a6a2adde42606221
+sourceBlob: d63cb117f8264837414d1a7bd23ad1f40d47a9e0
 translated: 2026-10-20
 status: draft
 description: "“One thing inevitably leads to another”—a chain whose links are not justified"
@@ -24,4 +24,4 @@ description: "“One thing inevitably leads to another”—a chain whose links 
 
 ---
 
-Navigation: ← [[Excluded Middle Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Argument from Consequences]] →
+Navigation: ← [[Excluded Middle Fallacy]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Argument from Ignorance]] →

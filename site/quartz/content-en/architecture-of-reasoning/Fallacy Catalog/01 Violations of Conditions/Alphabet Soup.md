@@ -2,7 +2,7 @@
 title: "Alphabet Soup"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Алфавитный суп — Жаргонная завеса.md"
-sourceBlob: c6b4a0b74a4233f124b1c64bc0df45b53e062867
+sourceBlob: 9c2f01827b0954b3801f46a5ae4795c656f793d3
 translated: 2026-10-20
 status: draft
 description: "Abuse of abbreviations and professional jargon to create the impression of being an “insider” or to confuse"
@@ -22,4 +22,4 @@ description: "Abuse of abbreviations and professional jargon to create the impre
 
 ---
 
-Navigation: ← [[We Have to Do Something]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Alternative Truth]] →
+Navigation: ← [[Appeal to Rigor]] · [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · [[Alternative Truth]] →

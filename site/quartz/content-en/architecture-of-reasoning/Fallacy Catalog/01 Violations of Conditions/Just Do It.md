@@ -2,7 +2,7 @@
 title: "Just Do It"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/«Просто сделай это».md"
-sourceBlob: c6160b45bd854eba3696a337036409fb8236b9e1
+sourceBlob: 0ea39df52b7077f38db72e8819e8d97476ac3e9c
 translated: 2026-10-20
 status: draft
 description: "Imperious dismissal of subordinates’ moral objections, with an order to reach the goal by any means"
@@ -20,7 +20,7 @@ description: "Imperious dismissal of subordinates’ moral objections, with an o
 
 **Psychological source.** Power, impatience
 
-**Related fallacies:** [[Argumentum ad Baculum]], [[Plausible Deniability]], [[1.B Reasoning Substitutions Manipulations#Abandoning Reasoning through Delegation|1.B.12 · Abandoning Reasoning through Delegation]]
+**Related fallacies:** [[Argumentum ad Baculum]], [[Plausible Deniability]], [[1.B Reasoning Substitutions Manipulations#Leader’s Judgment Instead of Argument|1.B.12 · Leader’s Judgment Instead of Argument]]
 
 ---
 

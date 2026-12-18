@@ -2,7 +2,7 @@
 title: "Finish the Job"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Закончить дело».md"
-sourceBlob: 8ff4b252c26eef0a97fc348098880af8452f00ba
+sourceBlob: f8a30ab354e7ed73e5c879618590538f4c055ab1
 translated: 2026-10-20
 status: draft
 description: "An action or position cannot be questioned because “there is a job to be done”"
@@ -12,7 +12,7 @@ description: "An action or position cannot be questioned because “there is a j
 
 **Formulation.** An action or position cannot be questioned because “there is a job to be done”
 
-**Mechanism of the violation.** Reflection is blocked: the very fact of a “task” excludes discussing it. “It is not for us to reason; it is for us to carry out.” The task becomes part of one’s identity.
+**Mechanism of the violation.** Reflection is blocked: the very fact of a “task” excludes discussing it. “It is not for us to reason; it is for us to carry out.” The task becomes part of one’s identity. Next to it is the *Just a Job* fallacy: harmful work, up to and including torture, is justified by the fact that one is paid for it.
 
 **Example.** “Ours is not to reason why, ours is but to do or die”; “It’s just a job”—as a justification
 
@@ -20,7 +20,7 @@ description: "An action or position cannot be questioned because “there is a j
 
 **Psychological source.** Work identity, avoidance of moral responsibility
 
-**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Abandoning Reasoning through Delegation|1.B.12 · Abandoning Reasoning through Delegation]], [[Argument from Inertia]]
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Leader’s Judgment Instead of Argument|1.B.12 · Leader’s Judgment Instead of Argument]], [[Argument from Inertia]], [[Blind Loyalty]], [[Soldiers Honor Fallacy|Soldiers’ Honor Fallacy]]
 
 ---
 

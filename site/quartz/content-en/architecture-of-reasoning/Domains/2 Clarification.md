@@ -4,7 +4,7 @@ aliases:
   - Clarification
 lang: en
 translationOf: "architecture-of-reasoning/Домены/2. Прояснение.md"
-sourceBlob: 62b5a5760975ca8d384311a3abdf046a6ff6a682
+sourceBlob: 2051a78550ebd4dc0ec256b2bbcc2ff28ab7f317
 translated: 2026-10-17
 status: draft
 ---
@@ -85,7 +85,7 @@ The transition to [[3 Framework Selection|framework selection]] takes place by [
 
 ## Fallacies of the Domain of Clarification
 
-When this discipline is not observed, clarification breaks down: reasoning goes on, resting on words that only seem clear; the [[Identity|Law of Identity]] requires that *A* remain *A*—and there are several ways to fail to hold to this in thinking. In the [[Fallacy Catalog|catalog]] the group [[2.2 Domain 2 Clarification|2.2 “Domain 2: Clarification”]] counts **13 fallacies**: insufficient clarity of concepts and terms. Within it are four mechanisms: [[2.2 Domain 2 Clarification#Meaning Drift|meaning drift]] (a term imperceptibly changes its sense—7, the most populated), [[2.2 Domain 2 Clarification#Hidden Agent|hidden agent]] (1), [[2.2 Domain 2 Clarification#Incomplete Analysis|incomplete analysis]] (the analysis of possibilities is cut short—3), and [[2.2 Domain 2 Clarification#Excessive Clarification|excessive clarification]] (2). Analyzed below are three frequent representatives of the group—two from meaning drift, one from incomplete analysis—and a fourth case that by classification belongs to the [[03 Sequence Violations|violations of sequence]] (type 3): a question-begging definition is reverse movement, but it shows itself precisely in clarification, and so it is analyzed here.
+When this discipline is not observed, clarification breaks down: reasoning goes on, resting on words that only seem clear; the [[Identity|Law of Identity]] requires that *A* remain *A*—and there are several ways to fail to hold to this in thinking. In the [[Fallacy Catalog|catalog]] the group [[2.2 Domain 2 Clarification|2.2 “Domain 2: Clarification”]] counts **14 fallacies**: insufficient clarity of concepts and terms. Within it are four mechanisms: [[2.2 Domain 2 Clarification#Meaning Drift|meaning drift]] (a term imperceptibly changes its sense—7, the most populated), [[2.2 Domain 2 Clarification#Hidden Agent|hidden agent]] (2), [[2.2 Domain 2 Clarification#Incomplete Analysis|incomplete analysis]] (the analysis of possibilities is cut short—3), and [[2.2 Domain 2 Clarification#Excessive Clarification|excessive clarification]] (2). Analyzed below are three frequent representatives of the group—two from meaning drift, one from incomplete analysis—and a fourth case that by classification belongs to the [[03 Sequence Violations|violations of sequence]] (type 3): a question-begging definition is reverse movement, but it shows itself precisely in clarification, and so it is analyzed here.
 
 **[[Equivocation]]**—meaning drift. One term imperceptibly changes its sense in the course of reasoning: *A* seems equal to *A*, but these are different *A*s under one name. “The end of a thing is its goal; death is the end of life; therefore death is the goal of life”: “end” first means *purpose*, then *completion*. Check: write out the meaning of the term at each place where it occurs—do the meanings diverge?
 
@@ -141,7 +141,7 @@ The transition—by the [[#Grounds for Transition|grounds for transition]]: the 
 3. **Two directions:** inward—the arrangement and constitution of *A*; outward—the boundary with what is similar and the links with other systems.
 4. **The Principle of the Root:** dig down to a support; stopping is by sufficient reason relative to the goal.
 5. **The chief enemy is the illusion of understanding;** the defense is a check: to explain, to apply, to meet a counterexample.
-6. **The fallacies of the domain—group 2.2 of the catalog, 13 records:** meaning drift (the most populated), hidden agent, incomplete analysis, excessive clarification.
+6. **The fallacies of the domain—group 2.2 of the catalog, 14 records:** meaning drift (the most populated), hidden agent, incomplete analysis, excessive clarification.
 7. **One passes to framework selection when the terms are defined explicitly and do not change their meaning, hidden assumptions are named, and the goal of the question is formed.**
 
 ---

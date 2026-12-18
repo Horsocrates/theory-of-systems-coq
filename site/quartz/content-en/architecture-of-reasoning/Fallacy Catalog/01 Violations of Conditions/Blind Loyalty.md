@@ -2,13 +2,13 @@
 title: "Blind Loyalty"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Слепая лояльность — Нюрнбергская защита.md"
-sourceBlob: 2e43f68a3bbf60e2cd7f790cd20a831d76a5fbdb
+sourceBlob: 70423a86677ce8cbbccf6b0e1b6475c3ed88c7d7
 translated: 2026-10-20
 status: draft
 description: "An argument or action is considered right simply and solely because a respected leader or source said so; loyalty is set above truth, one’s own reason, and conscience"
 ---
 
-**1.B.12.2** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Abandoning Reasoning through Delegation|1.B.12 · Abandoning Reasoning through Delegation]]
+**1.B.12.2** · [[01 Violations of Conditions|Violations of Conditions (Type 1)]] → [[1.B Reasoning Substitutions Manipulations|1.B Substitutes for Reasoning (Manipulations)]] · mechanism [[1.B Reasoning Substitutions Manipulations#Leader’s Judgment Instead of Argument|1.B.12 · Leader’s Judgment Instead of Argument]]
 
 **Formulation.** An argument or action is considered right simply and solely because a respected leader or source said so; loyalty is set above truth, one’s own reason, and conscience
 

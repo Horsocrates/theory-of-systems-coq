@@ -2,7 +2,7 @@
 title: "Romantic Rebel / Brave Heretic"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Романтический бунтарь — Смелый еретик.md"
-sourceBlob: 804a67113e11b49272ca77576216f9eaab19ae10
+sourceBlob: 178ab37f5066826cab39e04e14f2fc1ce23fe3fa
 translated: 2026-10-20
 status: draft
 description: "A claim to be true only because the position opposes the mainstream"
@@ -12,9 +12,9 @@ description: "A claim to be true only because the position opposes the mainstrea
 
 **Formulation.** A claim to be true only because the position opposes the mainstream
 
-**Mechanism of the violation.** Object substitution: instead of justification, a heroic pose. The opposite of Bandwagon.
+**Mechanism of the violation.** Object substitution: instead of justification, a heroic pose. The opposite of the appeal to the majority.
 
-**Example.** “They used to think the Earth was flat! Now they say H2O. And what about Area 51?”
+**Example.** “They laughed at Galileo too—so if they laugh at me, I must be right”; “Official science denies it—so there must be something to it”
 
 **Diagnostic question.** Does opposing the mainstream show that the position is true?
 

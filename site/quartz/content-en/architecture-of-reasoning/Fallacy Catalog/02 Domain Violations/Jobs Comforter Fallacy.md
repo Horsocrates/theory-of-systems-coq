@@ -2,7 +2,7 @@
 title: "Job’s Comforter Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ошибка утешителей Иова — «Карма — сука».md"
-sourceBlob: e4855762294f016a763e2c23e1340cb4a4570fd8
+sourceBlob: b0ed07323817d080bf24229b4881c50d08c58489
 translated: 2026-10-20
 status: draft
 description: "Every misfortune must be a punishment for someone’s sin—there is no such thing as chance"
@@ -24,4 +24,4 @@ description: "Every misfortune must be a punishment for someone’s sin—there 
 
 ---
 
-Navigation: ← [[Non Sequitur]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Magical Thinking]] →
+Navigation: ← [[Denying the Antecedent]] · [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Magical Thinking]] →

@@ -2,7 +2,7 @@
 title: "Bribery"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Подкуп — Материальное убеждение.md"
-sourceBlob: ad5794ea47341daf359d9978e1f810a1b3507c20
+sourceBlob: 5dc3f32a5db058068c1460b3a9c26361306bd0df
 translated: 2026-10-20
 status: draft
 description: "“Persuasion” by bribes, gifts, or favors"
@@ -12,7 +12,7 @@ description: "“Persuasion” by bribes, gifts, or favors"
 
 **Formulation.** “Persuasion” by bribes, gifts, or favors
 
-**Mechanism of the violation.** Reasoning is replaced by a material incentive. The reverse side of the argumentum ad baculum: a reward instead of a threat. Bribery does not make a position true.
+**Mechanism of the violation.** Reasoning is replaced by a material incentive. The reverse side of the argumentum ad baculum: a reward instead of a threat. Bribery does not make a position true. *Love bombing* belongs here too: a person is showered with attention, affection, and pleasure and promised still more if they take the giver’s side; the reward is no longer a thing but a feeling.
 
 **Example.** “Give us five stars in a review—and get a 20% discount”
 
@@ -20,7 +20,7 @@ description: "“Persuasion” by bribes, gifts, or favors"
 
 **Psychological source.** Material interest
 
-**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Force Instead of Argument|1.B.1 · Force Instead of Argument]], [[Appeasement]]
+**Related fallacies:** [[1.B Reasoning Substitutions Manipulations#Force Instead of Argument|1.B.1 · Force Instead of Argument]], [[Appeasement]], [[Brainwashing]]
 
 ---
 

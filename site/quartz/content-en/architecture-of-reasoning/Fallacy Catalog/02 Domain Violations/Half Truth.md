@@ -2,7 +2,7 @@
 title: "Half Truth / Card Stacking"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Полуправда — Подтасовка.md"
-sourceBlob: fd9382102a72c58e76779af88647099b736ced80
+sourceBlob: eac54bf5a8ca064fb9be36fcd9cca992b92b3bed
 translated: 2026-10-20
 status: draft
 description: "Deliberately selecting only the information that supports a position while keeping silent about key details"
@@ -20,7 +20,7 @@ description: "Deliberately selecting only the information that supports a positi
 
 **Psychological source.** The wish to persuade, selective presentation
 
-**Related fallacies:** [[Availability Bias]], [[4.1 Cognitive Dissonance|4.1 · Cognitive Dissonance]]
+**Related fallacies:** [[Availability Bias]], [[Confirmation Bias]]
 
 ---
 

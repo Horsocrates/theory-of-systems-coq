@@ -2,7 +2,7 @@
 title: "Magical Thinking"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Магическое мышление.md"
-sourceBlob: 00ac490fe56aaff3e690184c1fa04d725d78364c
+sourceBlob: a377f6a577a403380e4d2c90d94a4d62f0d05aeb
 translated: 2026-10-20
 status: draft
 description: "With enough faith, the right words, or rituals, the laws of the universe will be suspended"
@@ -20,7 +20,7 @@ description: "With enough faith, the right words, or rituals, the laws of the un
 
 **Psychological source.** Illusion of control, wishful thinking
 
-**Related fallacies:** [[Appeal to Heaven]], [[Jobs Comforter Fallacy|Job’s Comforter Fallacy]]
+**Related fallacies:** [[Appeal to Heaven]], [[Jobs Comforter Fallacy|Job’s Comforter Fallacy]], [[Positive Thinking Fallacy]]
 
 ---
 

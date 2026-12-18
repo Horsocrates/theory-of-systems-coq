@@ -2,7 +2,7 @@
 title: "Non Sequitur"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Non sequitur — «Не следует».md"
-sourceBlob: 75c8401774a8638fbf539cab5f07675e23f83010
+sourceBlob: d39ed4395b0b00fd14aae2becad76a9bc44b58b1
 translated: 2026-10-20
 status: draft
 description: "Offering evidence or conclusions that are logically unconnected with the question under discussion"
@@ -20,8 +20,8 @@ description: "Offering evidence or conclusions that are logically unconnected wi
 
 **Psychological source.** Loose associations, confused thinking
 
-**Related fallacies:** [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]], [[Magical Thinking]]
+**Related fallacies:** [[2.5 Domain 5 Inference#Scale Error|2.5.4 · Scale Error]], [[Magical Thinking]], [[Red Herring]], [[Appeal to Heaven]]
 
 ---
 
-Navigation: [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Jobs Comforter Fallacy|Job’s Comforter Fallacy]] →
+Navigation: [[2.5 Domain 5 Inference|2.5 Domain 5: Inference]] · [[Affirming the Consequent]] →

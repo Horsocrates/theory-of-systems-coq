@@ -2,15 +2,15 @@
 title: "Etymological Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Этимологическая ошибка.md"
-sourceBlob: a807716715e3554c42c4affdb78a87364548939d
+sourceBlob: 47ea4b58fa8d9c25b82240c60cbd2711890c48d8
 translated: 2026-10-20
 status: draft
-description: "False conclusions drawn from the origin of a word or from its meaning in another language"
+description: "False conclusions drawn from the origin of a word (most often long forgotten) or from its imagined meanings and associations in another language"
 ---
 
 **2.2.1.4** · [[02 Domain Violations|Domain Violations (Type 2)]] → [[2.2 Domain 2 Clarification|2.2 Domain 2: Clarification]] · mechanism [[2.2 Domain 2 Clarification#Meaning Drift|2.2.1 · Meaning Drift]]
 
-**Formulation.** False conclusions drawn from the origin of a word or from its meaning in another language
+**Formulation.** False conclusions drawn from the origin of a word (most often long forgotten) or from its imagined meanings and associations in another language
 
 **Mechanism of the violation.** The meaning of a word in current usage is replaced by its etymology. Words change their meaning; origin does not determine present sense.
 

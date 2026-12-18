@@ -2,7 +2,7 @@
 title: "Appeal to Nature"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/05 Контекстные методы/Апелляция к природе.md"
-sourceBlob: 5e9c921ad87225d9c66d67d1fe8d27b6578d2fcc
+sourceBlob: 93d3d9401fb23b3765ac4b3c3b01cfd3decb87dd
 translated: 2026-10-20
 status: draft
 description: "“Natural” = good, “unnatural” = bad. Naturalness as a criterion of quality or morality."
@@ -12,7 +12,7 @@ description: "“Natural” = good, “unnatural” = bad. Naturalness as a crit
 
 **Formulation.** “Natural” = good, “unnatural” = bad. Naturalness as a criterion of quality or morality.
 
-**Mechanism of the violation.** The framework of evaluation is chosen by an irrelevant criterion: “naturalness” has no connection with usefulness, with safety, or with morality. Arsenic is natural; antibiotics are not.
+**Mechanism of the violation.** The framework of evaluation is chosen by an irrelevant criterion: “naturalness” has no connection with usefulness, with safety, or with morality. Arsenic is natural; eyeglasses are not. The reverse form is the *Argument from Natural Law*: what is unnatural is declared evil, while the speaker claims the right to decide what is natural.
 
 **Example.** “Our tea is made from 100% organic poison ivy leaves—no additives, nothing but nature!”
 
@@ -20,7 +20,7 @@ description: "“Natural” = good, “unnatural” = bad. Naturalness as a crit
 
 **Psychological source.** The romanticization of nature, the heuristic “natural = safe”
 
-**Related fallacies:** 2.3.3, 2.3.4
+**Related fallacies:** [[Naturalistic Fallacy]], [[Moralistic Fallacy]]
 
 
 ## As a Method (Type 5)

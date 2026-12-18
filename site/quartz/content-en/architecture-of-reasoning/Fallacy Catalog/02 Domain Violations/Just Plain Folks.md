@@ -2,7 +2,7 @@
 title: "Just Plain Folks"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/«Простой народ» — Апелляция к простоте.md"
-sourceBlob: 880829fddff829d594fc9d4328c2de154b748eda
+sourceBlob: 533e6dd7361c56efb1540963b7451b8efe27f5c3
 translated: 2026-10-20
 status: draft
 description: "An argument deserves trust because the speaker is “an ordinary person” who “says what he thinks”"
@@ -20,7 +20,7 @@ description: "An argument deserves trust because the speaker is “an ordinary p
 
 **Psychological source.** Tribalism, anti-intellectualism
 
-**Related fallacies:** [[Ad Hominem Argument]], [[Identity Fallacy]]
+**Related fallacies:** [[Ad Hominem Argument]], [[Identity Fallacy]], [[Plain Truth Fallacy|Plain Truth Fallacy / KISS Principle]], [[Simpletons Fallacy|Simpleton’s Fallacy]]
 
 ---
 

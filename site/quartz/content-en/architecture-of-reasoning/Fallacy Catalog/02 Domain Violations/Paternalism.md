@@ -2,7 +2,7 @@
 title: "Paternalism"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Патернализм.md"
-sourceBlob: a143aec2334fd76827951ee08b5a94542619c688
+sourceBlob: ebaf96a69c542be48f617f536ef84d768a3e23fe
 translated: 2026-10-20
 status: draft
 description: "Condescending dismissal of the opponent’s arguments as “childish” or “immature”"

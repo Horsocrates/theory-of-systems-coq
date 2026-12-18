@@ -2,7 +2,7 @@
 title: "Argument from Inertia"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Аргумент от инерции — «Продолжаем курс».md"
-sourceBlob: 794fdb198bea71dc3db346a4961c79a71a58ad67
+sourceBlob: 3951e173b13ac7b4fdf54a5b04dc384385d217bf
 translated: 2026-10-20
 status: draft
 description: "One must continue a mistaken course, because to admit the error would be to devalue all the sacrifices"
@@ -12,16 +12,16 @@ description: "One must continue a mistaken course, because to admit the error wo
 
 **Formulation.** One must continue a mistaken course, because to admit the error would be to devalue all the sacrifices
 
-**Mechanism of the violation.** Reflection is blocked by sunk cost: past investments (effort, sacrifice, blood) are used as an argument against revising the decision. “We’ve already invested so much” is not an argument that the course is right.
+**Mechanism of the violation.** Reflection is blocked by the fear of admitting a mistake: a change of course is read as a verdict on the earlier decision and on those who made it. To admit a mistake is not to devalue the sacrifices; continuing only adds new ones to them. A variety of the argument from consequences, of ‘E’ for Effort, and of the appeal to tradition.
 
-**Example.** “We can’t shut down the project—otherwise two years of work will have been in vain”
+**Example.** “To turn back would be to admit that all these years we have been going the wrong way; we are not changing course”
 
-**Diagnostic question.** Is a past investment an argument for continuing? If I were starting now, would I choose the same course?
+**Diagnostic question.** What would change if I admitted the mistake? If I were starting now, would I choose the same course?
 
-**Psychological source.** Sunk cost fallacy, avoidance of cognitive dissonance
+**Psychological source.** Reluctance to admit a mistake, avoidance of cognitive dissonance
 
-**Related fallacies:** [[Appeal to Tradition]], [[Argument from Consequences]]
+**Related fallacies:** [[Appeal to Tradition]], [[Argument from Consequences]], [[Sunk Cost Fallacy]], [[E for Effort|‘E’ for Effort]]
 
 ---
 
-Navigation: ← [[Dunning Kruger Effect|Dunning-Kruger Effect]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Defensiveness]] →
+Navigation: ← [[Self Deprecation|Self-Deprecation]] · [[2.6 Domain 6 Reflection|2.6 Domain 6: Reflection]] · [[Defensiveness]] →

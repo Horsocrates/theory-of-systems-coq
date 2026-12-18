@@ -118,7 +118,8 @@ for (const f of mdFiles) {
   let m;
   while ((m = re.exec(body))) {
     const target = m[1].trim().replace(/\\/g, "");
-    const anchor = m[2] ? m[2].slice(1).trim() : null;
+    // как у цели: в таблице разделитель пишут «\|», и обратная косая черта в якорь не входит (так читает и Quartz)
+    const anchor = m[2] ? m[2].slice(1).replace(/\\/g, "").trim() : null;
     // [[путь.md]] — то же, что [[путь]] (так читают Quartz и Obsidian; раздел /math/ пишет ссылки на карточки X.v.md)
     const key = target.toLowerCase().replace(/\.md$/, "");
     const hit = nameToFile.get(key) || aliasToFile.get(key) || fullPathToFile.get(key);

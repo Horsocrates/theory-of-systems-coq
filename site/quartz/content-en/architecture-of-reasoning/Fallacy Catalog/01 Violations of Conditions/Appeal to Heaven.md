@@ -2,7 +2,7 @@
 title: "Appeal to Heaven"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Апелляция к небесам — «Бог с нами».md"
-sourceBlob: 2abea30ee00cbf4dad729bf807228650fa7028cc
+sourceBlob: 8825756c2887c655b27532befa10ca2a00037d7b
 translated: 2026-10-20
 status: draft
 description: "The claim to know the will of God (or of History, of Fate) and that this will approves of your position, so that no further justification is required"

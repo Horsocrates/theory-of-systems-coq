@@ -23,7 +23,7 @@ TODO (после вычитки, как развитие направления 
 **Конечная актуальность и Порядок — математика без аксиом ZFC.** Наименьший выбор по Порядку в модели задан как μ-оператор теории вычислимости; над разрешимыми структурами он, по тезису тома, вместе с Конечной актуальностью несёт классический корпус этих структур — без аксиомы выбора и без завершённой бесконечности.
 
 ## H49 — выбор без AC (лестница)
-<!-- ВИТРИНА theme="Основания без ZFC" level="синтез" part="[[10 Теория множеств без аксиомы выбора|Часть X]]" cost="37 Qed (7 + 7 + 7 + 8 + 8), 0 аксиом" show="index+registry" support="`DecidableSelection.v`, `CountableSelectionFree.v`, `CountableDependentChoiceFree.v`, `DecidableKonig.v` (шаг Кёнига — гипотезой), `SelectionWithoutChoiceSynthesis.v`" -->
+<!-- ВИТРИНА theme="Основания без ZFC" level="синтез" part="[[10 Теория множеств без аксиомы выбора|Часть X]]" cost="41 Qed (7 + 7 + 7 + 8 + 4 + 8), 0 аксиом" show="index+registry" support="`DecidableSelection.v`, `CountableSelectionFree.v`, `CountableDependentChoiceFree.v`, `DecidableKonig.v`, `KonigLemma.v` (шаг Кёнига доказан: `konig_step_proved`; посылка — разрешимый признак бесконечного узла), `SelectionWithoutChoiceSynthesis.v`" -->
 **Выбор по Порядку без аксиомы выбора.** Роли «первый», «наименьший», «точка максимума» даёт Порядок; для разрешимых семейств над ℕ без аксиомы выбора проходит вся лестница — конечный выбор, счётный, зависимый и путь по лемме Кёнига, когда признак бесконечной ветви разрешим.
 
 ## H41 — граница вычислима над ℚ
@@ -31,7 +31,7 @@ TODO (после вычитки, как развитие направления 
 **Для квадратного корня из рационального числа граница вычислима над ℚ.** Полная процедура (корректность и полнота) решает, точный ли это квадрат; иррациональность *выводится* из её ответа (например, √(1/2) ∉ ℚ).
 
 ## H1 — одна диагональ
-<!-- ВИТРИНА theme="Разрешимые границы" level="синтез и наблюдение" part="[[15 Вычисления и граница финитизации|Часть XV]]" cost="12 Qed, 0 аксиом" show="index+registry" support="`ComputationModel.v`: `computation_is_finitization_boundary`; `KolmogorovRoleLimit.v`: `one_boundary_four_faces`; `RiceRoleLimit.v`: `rice_role_limit` (диагональ Райса — посылкой)" -->
+<!-- ВИТРИНА theme="Разрешимые границы" level="синтез и наблюдение" part="[[15 Вычисления и граница финитизации|Часть XV]]" cost="48 Qed (3 + 5 + 5 + 33 + 2), 0 аксиом" show="index+registry" support="`ComputationModel.v`: `computation_is_finitization_boundary`; `KolmogorovRoleLimit.v`: `one_boundary_four_faces`; `RiceRoleLimit.v`: `rice_role_limit` (диагональ Райса — посылкой); без посылок, для программ определённого языка — `WhileLanguage.v`: `no_program_decides_halting`, `no_program_decides_semantics`; `ComputationBoundary.v`: `computation_boundary`" -->
 **Одна диагональ.** Проблема остановки, теорема Райса и несчётность Кантора — одна и та же диагональная конструкция на границе уровней; невычислимость колмогоровской сложности — родственное рассуждение по образцу парадокса Берри.
 
 ## H1 — несчётность [0,1] без аксиом

@@ -2,7 +2,7 @@
 title: "Positive Thinking Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/02 Нарушения доменов/Ошибка позитивного мышления.md"
-sourceBlob: e95ef02f8759cd418bfabefdeec82553670c0798
+sourceBlob: 0ce543facd9a2486d4775aa0a804137080c96313
 translated: 2026-10-20
 status: draft
 description: "“Positive thinking” by itself bends reality in our favor before any action"
@@ -12,7 +12,7 @@ description: "“Positive thinking” by itself bends reality in our favor befor
 
 **Formulation.** “Positive thinking” by itself bends reality in our favor before any action
 
-**Mechanism of the violation.** False causality: thoughts → reality without a mechanism. Part of a cultlike ideology that bans “negative” facts.
+**Mechanism of the violation.** False causality: thoughts → reality without a mechanism. Often part of a closed ideology that admits no “negative” facts.
 
 **Example.** “Visualize success—and it will come”; “the Law of Attraction”; a refusal to discuss risks
 
@@ -20,7 +20,7 @@ description: "“Positive thinking” by itself bends reality in our favor befor
 
 **Psychological source.** Wishful thinking, illusion of control
 
-**Related fallacies:** [[Magical Thinking]], [[Deliberate Ignorance]]
+**Related fallacies:** [[Magical Thinking]], [[Deliberate Ignorance]], [[Worst Case Fallacy|Worst-Case Fallacy / Just in Case]]
 
 ---
 

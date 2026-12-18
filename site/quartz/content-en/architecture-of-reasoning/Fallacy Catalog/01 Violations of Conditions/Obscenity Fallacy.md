@@ -2,7 +2,7 @@
 title: "F-Bomb / Obscenity Fallacy"
 lang: en
 translationOf: "architecture-of-reasoning/Каталог ошибок/01 Нарушения условий/Ошибка нецензурности — Сальность.md"
-sourceBlob: 240407cab2d681756fd0141bd3c4ebf02be6a18b
+sourceBlob: c1cb763020a0f3413e410d4b7a59110b2891dc0c
 translated: 2026-10-20
 status: draft
 description: "An attempt to strengthen an argument with obscene or sexualized language unrelated to its content"
@@ -12,7 +12,7 @@ description: "An attempt to strengthen an argument with obscene or sexualized la
 
 **Formulation.** An attempt to strengthen an argument with obscene or sexualized language unrelated to its content
 
-**Mechanism of the violation.** Reasoning is replaced by emotional impact: shock, indignation, or identification through language. Obscenity does not make an argument stronger.
+**Mechanism of the violation.** Reasoning is replaced by emotional impact: shock, indignation, or identification through language. Obscenity does not make an argument stronger. Salaciousness in the proper sense (*Salacious Fallacy*) belongs here too: the very subject of the dispute is sexualized—a bedroom scandal or an “illicit” liaison is tied to the matter, and attention, along with agreement, is won by aroused interest, not by an argument.
 
 **Example.** A speaker at a meeting peppers the speech with swearing—the hall livens up, and there is still no argument for what is wrong with the project
 

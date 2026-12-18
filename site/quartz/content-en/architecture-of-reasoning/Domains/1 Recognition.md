@@ -5,7 +5,7 @@ aliases:
   - Perception
 lang: en
 translationOf: "architecture-of-reasoning/Домены/1. Распознавание.md"
-sourceBlob: 7cc730be3527505e406486e3ed0703da4a92f43b
+sourceBlob: 25a001176a4685b76b1f1949bacd6eccf4fefa17
 translated: 2026-12-02
 status: draft
 ---
@@ -146,7 +146,7 @@ The transition to the next domain takes place by [[Sufficient Reason|the Law of 
 
 ## Fallacies of the Domain of Recognition
 
-When the Principle of Presence is not observed, recognition breaks down—and always in the same way: the distortion enters *before* conscious reasoning and is therefore invisible from within. In the [[Fallacy Catalog|catalog]] the failures of the first domain are assigned the group [[2.1 Domain 1 Recognition|2.1 “Domain 1: Recognition”]]—**26 fallacies**, the largest of the domain groups: distortion of what is perceived as the object of reasoning. Within it are five mechanisms: [[2.1 Domain 1 Recognition#Object Deformation|object deformation]] (a distorted version—not-*A* resembling *A*—is taken for *A*—2 fallacies), [[2.1 Domain 1 Recognition#Object Substitution|object substitution]] (instead of *A*, *B* is recognized—16, the most populated mechanism of the catalog), [[2.1 Domain 1 Recognition#Data Filtering|data filtering]] (selection of material to fit expectation—5), [[2.1 Domain 1 Recognition#Projection|projection]] (adding what is not there—2), and [[2.1 Domain 1 Recognition#Source Distortion|source distortion]] (1). Three frequent representatives are analyzed below—one each from the mechanisms of deformation, filtering, and substitution. Errors of posing the question itself strike earlier than the domain—at the condition of entry; they are analyzed on the page [[Question]].
+When the Principle of Presence is not observed, recognition breaks down—and always in the same way: the distortion enters *before* conscious reasoning and is therefore invisible from within. In the [[Fallacy Catalog|catalog]] the failures of the first domain are assigned the group [[2.1 Domain 1 Recognition|2.1 “Domain 1: Recognition”]]—**28 fallacies**, the largest of the domain groups: distortion of what is perceived as the object of reasoning. Within it are five mechanisms: [[2.1 Domain 1 Recognition#Object Deformation|object deformation]] (a distorted version—not-*A* resembling *A*—is taken for *A*—1 fallacy), [[2.1 Domain 1 Recognition#Object Substitution|object substitution]] (instead of *A*, *B* is recognized—17, the most populated mechanism of the catalog), [[2.1 Domain 1 Recognition#Data Filtering|data filtering]] (selection of material to fit expectation—6), [[2.1 Domain 1 Recognition#Projection|projection]] (adding what is not there, and in the reverse form subtracting what is there—3), and [[2.1 Domain 1 Recognition#Source Distortion|source distortion]] (1). Three frequent representatives are analyzed below—one each from the mechanisms of deformation, filtering, and substitution. Errors of posing the question itself strike earlier than the domain—at the condition of entry; they are analyzed on the page [[Question]].
 
 **[[Straw Man]]**—object deformation. The opponent’s position is distorted, and it is the distorted version that is refuted: not-*A* taken for *A*. More often this is not calculation but self-deception: one hears what one expects or fears instead of what was said. Check: would the opponent recognize themselves in my retelling?
 
@@ -189,7 +189,7 @@ The transition is a conscious step, not a spontaneous jump of attention: attenti
 3. **The Principle of Presence is the Law of Identity applied to perception:** to see *A* as *A*, adding nothing and taking nothing away.
 4. **Perception is an act, the channels are its mechanism; between the channel and the filter stands attention**, a manifestation of the will; a channel can distort, the filter selects and completes, and the filter itself is invisible from within.
 5. **Errors of recognition are invisible to the one who commits them:** they add what is not there or subtract what is; against them stands the discipline of attention: slowing down, questioning, a multiplicity of angles, accepting uncertainty.
-6. **The fallacies of the domain—group 2.1 of the catalog, 26 records:** object deformation, object substitution, data filtering, projection, source distortion; all enter before conscious reasoning.
+6. **The fallacies of the domain—group 2.1 of the catalog, 28 records:** object deformation, object substitution, data filtering, projection, source distortion; all enter before conscious reasoning.
 7. **The outcome of the domain is record-fixation with a fork:** to fix what is—or what is not; the transition to clarification is made by sufficient reason, when a unit has been singled out.
 
 ---
