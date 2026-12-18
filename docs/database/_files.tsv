@@ -2208,3 +2208,7 @@ num	path
 2251	src/cs/KleeneRegexChomskyFull.v
 2252	src/cs/TuringWhileEquivalence.v
 2253	src/foundation/KroneckerCharPolyFactorization.v
+2254	src/algebra/FormalSeriesStrictHierarchyAndInversion.v
+2255	src/analysis/RealLogarithmAndExpSurjectivity.v
+2256	src/analysis/BishopFunctionAndWeierstrass.v
+2257	src/analysis/ProcessFunctionals.v

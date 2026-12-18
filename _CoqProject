@@ -2296,3 +2296,7 @@ src/cs/TypeInferenceDecidable.v
 src/cs/KleeneRegexChomskyFull.v
 src/cs/TuringWhileEquivalence.v
 src/foundation/KroneckerCharPolyFactorization.v
+src/algebra/FormalSeriesStrictHierarchyAndInversion.v
+src/analysis/RealLogarithmAndExpSurjectivity.v
+src/analysis/BishopFunctionAndWeierstrass.v
+src/analysis/ProcessFunctionals.v

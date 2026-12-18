@@ -2,7 +2,7 @@
 
 _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**27 files / 1337 Qed.** Score distribution: s5=2 / s4=7 / s3=7 / s2=11 / s1=0 / s0=0
+**28 files / 1394 Qed.** Score distribution: s5=2 / s4=7 / s3=7 / s2=12 / s1=0 / s0=0
 
 ---
 
@@ -2320,4 +2320,106 @@ _Generated from `algebra.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Uniqueness - score 2 (methods).** Трансцендентность двух рядов доказана без аксиом на коэффициентах, без комплексного анализа.
 > _Caveat:_ Классический факт; речь о ряде над многочленами, а не о трансцендентности чисел e и ln 2.
+
+---
+
+## #2254 - `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` - score 2 (methods)
+
+**Complete strict four-layer formal power series hierarchy Poly < Rat < Alg < FPS via Catalan series, multiplicative and compositional inversion theorems, and general causal formal Cauchy ODEs**
+
+- **Topic.** Constructive exact polynomial degree extraction nonzero_poly_exact_deg, parity degree separation square_exact_deg and one_minus_4X_mul_exact_deg, catalan_is_algebraic and catalan_not_rational, four_layers_strict_hierarchy, multiplicative unit theorem fps_invertible_iff with quotient derivative rule fps_inv_deriv, composition associativity fps_compose_assoc, formal inverse function theorem fps_comp_invertible_iff with inverse derivative formula fps_comp_inv_deriv and specialization comp_inv_of_log1m_is_one_minus_expneg, and general causal Cauchy problem solver fps_ode_solve_spec / fps_ode_unique (linear_ode_causal, polynomial_ode_causal).
+- **Role.** Closes audit gap XVI-P1 in Chapter 16.1 by separating rational from algebraic formal power series via catalan_series and completes the formal calculus of Chapters 16.2-16.3 with multiplicative units, compositional associativity/inversion, and general causal first-order formal ODEs.
+- **Counts.** Qed 57 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat; ToS: SeriesConvergence, CauchyProduct, ExpFunctionalEquation, PowerSeries, FormalPowerSeries; ToS: algebra.FormalSeriesRing, algebra.FormalSeriesLayers; ToS: combinatorics.CatalanSeries
+- **E/R/R.** _Elements:_ рациональные коэффициенты формальных рядов c_n; точные степени ненулевых многочленов d : nat; конечные стадии стабилизирующихся приближений fps_inv_approx, fps_comp_inv_approx и fps_ode_approx. _Roles:_ производящий ряд Каталана catalan_series как свидетель разреза Rat ⊂≠ Alg; оператор мультипликативного обращения fps_inv; оператор композиционного обращения fps_comp_inv; причинный дифференциальный оператор fps_causal. _Rules:_ удвоение степени квадрата против нечётного сдвига при умножении на (1 - 4X); критерий обратимости f(0) <> 0; критерий композиционной обратимости g(0)=0 /\ g'(0) <> 0 и ассоциативность композиции; однозначная пошаговая развёртка задачи Коши h' = Phi(h), h(0) = c_0. _P4:_ все четыре строгих включения Poly ⊂≠ Rat ⊂≠ Alg ⊂≠ FPS, оба вида обращения формальных рядов и решение общих причинных ОДУ первого порядка построены конечными стабилизирующимися рекуррентностями над Q без пределов и без аксиом (68/68 объявлений замкнуты по Print Assumptions).
+- **Classical counterpart.** Algebraicity and irrationality of the Catalan generating series C(X) = (1 - sqrt(1 - 4X)) / (2X), the four-tier inclusion chain Poly < Rat < Alg < FPS over Q[[X]], multiplicative unit characterization f invertible <-> f_0 != 0, associativity of formal composition, the formal inverse function theorem g invertible under composition <-> g_1 != 0, and existence-uniqueness of first-order formal Cauchy ODEs h' = Phi(h) (Stanley, Enumerative Combinatorics, Vol. 2; Henrici, Applied and Computational Complex Analysis, Vol. 1) are classical formal power series algebra. NEW: 0-axiom constructive formalization directly over ToS FormalPowerSeries.FPS closing the missing middle strict inclusion Rat < Alg of Chapter 16.1 and unifying formal multiplicative/compositional inversion and causal ODEs of Chapters 16.2-16.3.
+- **Tags.** formal power series, Catalan series, algebraic series, compositional inverse, formal ODE, Part XVI, methods
+- **Notes.** Создан Carbon (передача «часть-16-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 70 объявлений Closed under the global context, coqchk пройден. При приёмке в комментариях файла сужено: вместо «unit group» и «substitution group» названо доказанное — критерии обратимости по умножению и по подстановке. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2).
+
+**Lemmas (70):**
+
+| name | kind | role |
+|---|---|---|
+| `partial_sum_single` | Lemma | схлопывание конечной суммы к единственному индексу с возможно ненулевым слагаемым |
+| `is_polynomial_const` | Lemma | принадлежность постоянного формального ряда классу многочленов is_polynomial |
+| `is_polynomial_sub` | Lemma | замкнутость класса многочленов is_polynomial относительно вычитания рядов |
+| `is_polynomial_mul` | Lemma | замкнутость класса многочленов is_polynomial относительно свёртки Коши |
+| `is_polynomial_two` | Lemma | полиномиальность постоянного формального ряда fps_const 2 |
+| `has_exact_deg` | Definition | предикат точной степени многочлена над Q (старший коэффициент ненулевой, хвост выше занулён) |
+| `has_exact_deg_ext` | Lemma | перенос предиката точной степени has_exact_deg вдоль покоэффициентного равенства fps_eq |
+| `exact_deg_unique` | Lemma | единственность точной степени ненулевого многочлена |
+| `poly_zero_or_exact_deg_below` | Lemma | конструктивная дихотомия на конечном префиксе: нулевой хвост или извлечение точной степени ниже N |
+| `nonzero_poly_exact_deg` | Lemma | конструктивное извлечение точной степени всякого ненулевого многочлена над Q без классической логики |
+| `square_exact_deg` | Lemma | удвоение точной степени при возведении многочлена в квадрат: deg(p^2) = 2 * deg(p) |
+| `one_minus_4X` | Definition | формальный линейный многочлен 1 - 4X дискриминанта производящего ряда Каталана |
+| `one_minus_4X_eq` | Lemma | явная покоэффициентная формула ряда one_minus_4X на индексах 0, 1 и n >= 2 |
+| `one_minus_4X_mul_exact_deg` | Lemma | сдвиг точной степени на +1 при умножении ненулевого многочлена на (1 - 4X) |
+| `catalan_coeff_ge_one` | Lemma | нижняя оценка коэффициентов Каталана C_n >= 1 при всех n |
+| `catalan_never_ends` | Lemma | строгая бесконечность носителя производящего ряда чисел Каталана catalan_series |
+| `catalan_is_algebraic` | Theorem | алгебраичность производящего ряда Каталана над Q[X] по квадратному уравнению 1 - C + X C^2 = 0 |
+| `catalan_not_rational` | Theorem | нерациональность производящего ряда Каталана через чётностный конфликт степеней 2*deg(R) = 2*deg(q)+1 в (q - 2Xp)^2 = (1 - 4X)q^2 |
+| `sqrt_1m4X_fps` | Definition | формальный ряд квадратного корня 1 - 2 X C для sqrt(1 - 4X) |
+| `sqrt_1m4X_is_algebraic` | Lemma | алгебраичность ряда sqrt_1m4X_fps по квадратному тождеству S^2 = 1 - 4X |
+| `sqrt_1m4X_not_rational` | Lemma | нерациональность алгебраического ряда sqrt_1m4X_fps |
+| `four_layers_strict_hierarchy` | Theorem | полная четырёхслойная строгая иерархия формальных рядов Poly ⊂≠ Rat ⊂≠ Alg ⊂≠ FPS со свидетелями на каждом разрезе |
+| `fps_invertible` | Definition | предикат двусторонней мультипликативной обратимости формального степенного ряда относительно свёртки |
+| `fps_mul_X_pow_diag` | Lemma | зануление диагонального произведения сдвинутых рядов при совпадении начальных коэффициентов |
+| `fps_inv_approx` | Fixpoint | рекурсивное конечное приближение коэффициентов мультипликативно обратного ряда при f(0) <> 0 |
+| `fps_inv` | Definition | конструктивный мультипликативно обратный формальный ряд 1 / f |
+| `fps_inv_approx_stable` | Lemma | стабилизация коэффициентов приближения fps_inv_approx на индексах k <= m |
+| `fps_inv_approx_agree` | Lemma | совпадение n-го коэффициента fps_inv с приближением fps_inv_approx на любом горизонте m >= n |
+| `fps_inv_zero` | Lemma | формула свободного члена обратного ряда: (1/f)_0 = 1 / f_0 |
+| `fps_mul_inv_r` | Theorem | правое тождество мультипликативного обращения: f * fps_inv f == 1 при f_0 <> 0 |
+| `fps_mul_inv_l` | Theorem | левое тождество мультипликативного обращения: fps_inv f * f == 1 при f_0 <> 0 |
+| `fps_invertible_iff` | Theorem | критерий обратимости в кольце формальных рядов: ряд обратим тогда и только тогда, когда f(0) <> 0 |
+| `fps_inv_unique` | Lemma | единственность мультипликативно обратного ряда с точностью до fps_eq |
+| `fps_inv_proper` | Lemma | морфизм эквивалентности: уважение операции fps_inv к покоэффициентному равенству fps_eq |
+| `fps_inv_deriv` | Theorem | правило производной обратного ряда (частного): (1/f)' == - f' / f^2 при f(0) <> 0 |
+| `fps_pow_proper` | Instance | согласованность степени ряда fps_pow с равенством рядов fps_eq |
+| `fps_compose_proper_r` | Lemma | конгруэнтность формальной композиции fps_compose по правому аргументу относительно fps_eq |
+| `fps_compose_proper` | Instance | согласованность подстановки fps_compose с равенством рядов fps_eq по обоим аргументам |
+| `fps_compose_zero_l` | Lemma | левый нуль формальной композиции: подстановка в нулевой ряд даёт нулевой ряд |
+| `fps_compose_scale` | Lemma | линейность формальной композиции по масштабированию внешнего ряда |
+| `fps_compose_X_r` | Lemma | правая единица композиции: подстановка ряда X оставляет любой формальный ряд неизменным |
+| `fps_compose_assoc` | Theorem | ассоциативность формальной композиции (f ∘ g) ∘ h == f ∘ (g ∘ h) при g(0) = h(0) = 0 |
+| `fps_pow_local` | Lemma | локальность степени формального ряда: совпадение рядов до порядка N сохраняется для всех их степеней до порядка N |
+| `fps_compose_local_r` | Lemma | локальность композиции по внутреннему ряду до конечного порядка N |
+| `fps_pow_ge2_strict_local` | Lemma | усиленная строгая локальность при u(0)=v(0)=0 и k >= 2: коэффициент (u^k)_{n+1} зависит только от u_1..u_n |
+| `fps_comp_inv_step` | Definition | конечный шаг рекуррентного обращения Лагранжа — Бюрмана для следующего коэффициента обратного по композиции ряда |
+| `fps_comp_inv_approx` | Fixpoint | пошаговое полиномиальное приближение обратного по композиции формального ряда |
+| `fps_comp_inv` | Definition | конструктивный композиционно обратный формальный ряд g^{<-1>} при g(0) = 0 и g'(0) <> 0 |
+| `fps_comp_inv_approx_stable` | Lemma | стабилизация коэффициентов композиционного обращения fps_comp_inv_approx при росте горизонта |
+| `fps_comp_inv_approx_agree` | Lemma | совпадение коэффициентов fps_comp_inv с конечными приближениями на всех стадиях m >= n |
+| `fps_comp_inv_zero` | Lemma | зануление свободного члена композиционно обратного ряда: g^{<-1>}(0) == 0 |
+| `fps_comp_inv_one` | Lemma | формула линейного коэффициента композиционно обратного ряда: (g^{<-1>})_1 == 1 / g_1 |
+| `fps_comp_inv_approx_zero` | Lemma | сохранение нулевого свободного члена всеми приближениями композиционного обращения |
+| `fps_comp_inv_step_cancel` | Lemma | ключевое сокращение старшего члена и высших степеней на шаге композиционного обращения |
+| `fps_comp_inv_right` | Theorem | правая композиционная обратность: g ∘ g^{<-1>} == X при g(0) = 0 и g_1 <> 0 |
+| `fps_comp_inv_left` | Theorem | левая композиционная обратность: g^{<-1>} ∘ g == X, выведенная алгебраически через ассоциативность композиции |
+| `fps_comp_invertible` | Definition | предикат двусторонней композиционной обратимости формального ряда без свободного члена |
+| `fps_comp_invertible_iff` | Theorem | полная теорема об обратной формальной функции: ряд с g(0)=0 композиционно обратим тогда и только тогда, когда g_1 <> 0 |
+| `fps_comp_inv_unique` | Lemma | единственность композиционно обратного формального ряда |
+| `fps_comp_inv_deriv` | Theorem | формула производной обратной формальной функции: (g^{<-1>})' == 1 / (g' ∘ g^{<-1>}) |
+| `comp_inv_of_log1m_is_one_minus_expneg` | Corollary | единая специализация: классическая пара взаимно обратных рядов -ln(1-X) и 1 - exp(-X) Главы 16.3 совпадает с общим оператором fps_comp_inv |
+| `fps_causal` | Definition | предикат неантиципативности (причинности) оператора Phi на формальных рядах для задачи Коши первого порядка |
+| `fps_ode_approx` | Fixpoint | конечная итерация коэффициентов решения формальной задачи Коши h' = Phi(h), h(0) = c_0 |
+| `fps_ode_solve` | Definition | конструктивный решатель общей причинной формальной задачи Коши первого порядка |
+| `fps_ode_approx_stable` | Lemma | стабилизация коэффициентов приближённого решения задачи Коши fps_ode_approx |
+| `fps_ode_approx_agree` | Lemma | согласование коэффициентов решения fps_ode_solve со всеми достаточными горизонтами приближения |
+| `fps_ode_solve_spec` | Theorem | теорема существования решения формальной задачи Коши h' == Phi(h), h(0) == c_0 для всякого причинного оператора Phi |
+| `fps_ode_unique` | Theorem | теорема единственности решения формальной задачи Коши первого порядка над Q |
+| `linear_ode_causal` | Lemma | причинность общего линейного дифференциального оператора Phi(h) = A * h + B (обобщение exp_fps и ode_geom_unique) |
+| `polynomial_ode_causal` | Lemma | причинность общего полиномиального оператора Риккати Phi(h) = P_0 + P_1 h + ... + P_K h^K |
+
+**Key lemmas (deep):**
+
+- **`four_layers_strict_hierarchy`** - Шесть утверждений вместе: многочлен есть рациональный ряд; рациональный ряд алгебраичен; X — многочлен; геометрический ряд рационален и не многочлен; ряд Каталана алгебраичен и не рационален; экспонента и логарифмический ряд не алгебраичны. Каждое включение строгое, со свидетелем. _(four layers, strict inclusion)_
+- **`catalan_not_rational`** - Ряд Каталана не есть отношение многочленов. Если q·C = p, то R = q − 2Xp — многочлен с R² = (1 − 4X)·q²; степень слева чётная, справа нечётная. _(Catalan series, degree parity)_
+- **`fps_invertible_iff`** - У ряда есть обратный по умножению тогда и только тогда, когда его свободный член не ноль. Обратный строится по шагам (fps_inv): коэффициент n берётся с шага n. _(unit, multiplicative inverse)_
+- **`fps_compose_assoc`** - Подстановка ассоциативна: (f∘g)∘h = f∘(g∘h) при g(0) = h(0) = 0, для любого f. _(composition, associativity)_
+- **`fps_comp_invertible_iff`** - Для ряда с g(0) = 0 двусторонний обратный по подстановке существует тогда и только тогда, когда коэффициент при X не ноль. Левый обратный получен из правого через ассоциативность. _(compositional inverse, formal inverse function theorem)_
+- **`fps_ode_unique`** - Для причинного оператора Φ два формальных решения задачи h′ = Φ(h) с одним свободным членом равны. В паре с fps_ode_solve_spec (решение существует) это существование и единственность. _(formal ODE, uniqueness)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказано строгое включение рациональных рядов в алгебраические на ряде Каталана — недостававшее звено четырёх слоёв Главы 16.1; доказаны критерии обратимости ряда по умножению и по подстановке, ассоциативность подстановки, существование и единственность формального решения причинной задачи Коши первого порядка.
+> _Caveat:_ Всё содержание классическое (Стенли; Анрици). Слои заданы определениями FormalSeriesLayers.v: рациональный ряд — q·f = p с многочленами p, q и q не ноль; алгебраический — корень уравнения с полиномиальными коэффициентами, не все нули. Формула Лагранжа — Бюрмана для коэффициентов обратного ряда не доказана: доказаны существование, единственность и производная обратного по подстановке. Ассоциативность подстановки — при g(0) = h(0) = 0. Задача Коши формальная: решение есть ряд коэффициентов, о сходимости ничего не утверждается; причинный оператор — такой, у которого коэффициент n значения зависит от коэффициентов 0..n аргумента. Группы единиц и подстановок как структуры не оформлены: доказаны критерии обратимости. Все 70 объявлений (с двумя экземплярами Proper) замкнуты по Print Assumptions.
 
