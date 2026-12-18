@@ -2,7 +2,7 @@
 title: Code of Ethics
 lang: en
 translationOf: "Этический Кодекс.md"
-sourceBlob: 9cf25d47edc9fbeb7b5f71fb9813894eed26bb67
+sourceBlob: ecc2ca33eb850d682fe6310ffadd44ade9219969
 translated: 2026-10-20
 status: draft
 ---
@@ -29,7 +29,7 @@ The philosopher is a role of capacity. The roles are open: fitness is the outcom
 
 **Step 5—the mechanism of right choice** *(the derivation of ethics: steps 13–22)*. Before acting:
 
-1. Is there a choice with a status here—is [[Order|order]] at stake (steps 10, 13, 43)?
+1. Is there a choice with a status here—is [[Order|order]] at stake (the derivation of ethics: steps 10, 13, 43)?
 2. What is my role, and what are its rules (step 17)?
 3. What is my [[ethics/index#Intention and the Lie|intention]]—and is it an action against the will of another for my own ends (step 21)?
 4. Act in accord with the role and the rules (step 12).
@@ -43,7 +43,7 @@ The philosopher is a role of capacity. The roles are open: fitness is the outcom
 
 The obligations of the Follower remain; capacity adds its own.
 
-**Step 8—to carry wisdom** *(the derivation of ethics: steps 37, 73)*. One who is able to analyze order is obliged to carry wisdom—to enter where there is no order and to help others see and understand. The obligation is derived from the ground: order requires analysis, and analysis requires capacity; the capable are obliged. To carry wisdom is to hold an intention toward the true order—the best, not just any.
+**Step 8—to carry wisdom** *(the derivation of ethics: steps 37, 73)*. One who is able to analyze order is obliged to carry wisdom—to enter where there is no order and to help others see and understand. The obligation is derived from the ground: order requires analysis, and analysis requires capacity; the capable are obliged. Carrying wisdom holds an intention toward the true order—the best, not just any.
 
 **Step 9—demonstration, not imposition** *(the derivation of ethics: steps 52, 53)*. The way of logic is to show itself by being itself; its bearer shows the rules, and the will of the other is preserved. Imposition is an action against the will of another for one’s own ends (step 21): the path of the aggressor.
 

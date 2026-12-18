@@ -2,7 +2,7 @@
 title: "Social Systems"
 lang: en
 translationOf: "social-systems/index.md"
-sourceBlob: f14de33b16857441324c8a7a504c1c67e7f5d8bf
+sourceBlob: 86d0bd92db5fde560c24d6b0520294b7365efd2c
 translated: 2026-10-20
 status: draft
 description: "Social systems are open: selection for roles is led by the operator’s will; the task is the ground of the triad; governance is a gardener; Guilds, two lineages, flows of distribution."
@@ -50,7 +50,7 @@ Six systems are analyzed in depth—each on its own page, each by its own task:
 
 ## Governance as a Gardener
 
-The central one among the social systems is **governance**: its task is to define the roles and to make the selection for them so that the potential of each person unfolds most fully—each in one’s own place, by calling. But potential cannot be measured in advance: self-knowledge has a limit, and outside evaluation is incomplete. What needs to be known is not the potential but the **pull**—what the person is drawn to, within which system the person wants to perform a role. Potential is a process, not a ready-made quantity: it **unfolds** through doing and grows in the direction of the pull.
+The central one among the social systems is **governance** (the political system): its task is to define the roles and to make the selection for them so that the potential of each person unfolds most fully—each in one’s own place, by calling. But potential cannot be measured in advance: self-knowledge has a limit, and outside evaluation is incomplete. What needs to be known is not the potential but the **pull**—what the person is drawn to, within which system the person wants to perform a role. Potential is a process, not a ready-made quantity: it **unfolds** through doing and grows in the direction of the pull.
 
 Hence the nature of governance changes. Since one places oneself, by one’s own pull, and potential unfolds in the work, governance ceases to be an assessor-distributor. Its work is to maintain a rich space of roles, to provide for movement (to try, to follow one’s pull, to change places), and to give feedback. It **cultivates the field rather than placing people**—a gardener, not an allocator. There is one objective yardstick here: analysis gives only a **threshold**, the minimum for entering a role without doing harm; above the threshold the pull chooses, and “to measure” is the outcome of unfolding, not a condition of entry.[^1]
 
@@ -94,7 +94,7 @@ Everything in this arrangement is routed in the same way: by the level of nestin
 
 ---
 
-[^1]: Fitness unfolds through the pull rather than being measured in advance: “analysis” gives only the threshold of admission, the choice above the threshold is free, and “to measure” is the outcome of the process. [[ethics/index|The derivation of ethics]], steps 31, 44–46, and 71; the threshold, the pool, and “to measure” are machine-checked ([[Formalization]]).
+[^1]: Fitness unfolds through the pull rather than being measured in advance: “analysis” gives only the threshold of admission, the choice above the threshold is free, and “to measure” is the outcome of the process. [[ethics/index|The derivation of ethics]], steps 31, 44–46, and 71; the threshold, the pool, and “to measure” are machine-checked ([[Library/Formalization|Formalization]]).
 
 [^2]: Order = fitting elements in fitting roles; “the right = logic = order”; justice is the same order on a social scale. [[ethics/index|The derivation of ethics]], steps 29, 36, 70–74.
 

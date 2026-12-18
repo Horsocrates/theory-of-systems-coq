@@ -81,7 +81,7 @@ Movement along the ladder has a direction: the rungs go in order. What leads to 
 - with respect to what is—**honesty**: the orientation toward truth ([[Truth and Absolute Truth#Honesty|honesty]]);
 - with respect to itself—**taking its own position into account**: the context of the meeting, the channel, and the threshold. The data pass through the witness, and the witness takes this into account.
 
-In reasoning the same orientation is held by the Principle of Objectivity: one always looks through a framework, and one chooses it by the nature of the phenomenon and by the goal—not to fit the desired result ([[3 Framework Selection|Framework Selection]]).
+In reasoning the same orientation is held by the Principle of Objectivity: one always looks through a framework, and one chooses it by the nature of the phenomenon and by the goal—not to fit the desired result ([[3 Framework Selection#The Principle of Objectivity|Framework Selection]]).
 
 **The witness always looks from its own position.** An objective view is a view of the arrangement of the system: of what does not depend on position. One looks at the arrangement, too, from a position; the witness reaches the arrangement by reasoning, along a chain of grounds: the path to the objective goes through the subjective.
 

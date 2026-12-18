@@ -4,7 +4,7 @@ aliases:
   - Law of Non-Contradiction
 lang: en
 translationOf: "logic/Непротиворечие.md"
-sourceBlob: f49702107bcde17f78791fb1718982ecbe575857
+sourceBlob: 32700696c1d344818b8446e11ff31f8c3ccaaa57
 translated: 2026-10-09
 status: draft
 ---
@@ -66,7 +66,7 @@ In reality the law is unbreakable; it is broken in thinking. An open contradicti
 
 *[[Two Truths|Doublethink]].* The mind holds two mutually exclusive beliefs and accepts both without bringing them together. Orwell defines it as “the power of holding two contradictory beliefs in one’s mind simultaneously, and accepting both of them.”[^11] The contradiction is not resolved but hidden behind a partition between compartments of consciousness.
 
-*A sham “in different respects.”* The qualification “in one and the same respect” is legitimate: in different respects *A* can be both *B* and not-*B* (what moves relative to one thing is at rest relative to another). The violation begins where the respect is switched after the fact: one and the same respect is passed off as two in order to hide an actual contradiction. The nearest form in the catalog is the [[Big But Fallacy|“big but”]]: a principle is affirmed and at once lifted for a “special case.”
+*A sham “in different respects.”* The qualification “in one and the same respect” is legitimate: in different respects *A* can be both *B* and not-*B* (what moves relative to one thing is at rest relative to another). The violation begins where the respect is switched after the fact: one and the same respect is passed off as two in order to hide an actual contradiction. The nearest form in the Fallacy Catalog is the [[Big But Fallacy|“big but”]]: a principle is affirmed and at once lifted for a “special case.”
 
 ## Summary
 
@@ -92,7 +92,7 @@ Navigation: ← [[Identity]] · [[Excluded Middle]] →
 
 [^5]: Kant, I. *Kritik der reinen Vernunft* (1781/87), A150–153 / B189–193: “der oberste Grundsatz aller analytischen Urteile”—the supreme principle of all analytic judgments (our translation); the criterion is negative and insufficient for synthetic knowledge. English edition: *Critique of Pure Reason*, trans. Paul Guyer and Allen W. Wood (Cambridge: Cambridge University Press, 1998).
 
-[^6]: Łukasiewicz, J. *O zasadzie sprzeczności u Arystotelesa* (On the Principle of Contradiction in Aristotle) (Kraków: Akademia Umiejętności, 1910): the distinction between the ontological, logical, and psychological versions of the principle and the thesis that Aristotle’s arguments give no rigorous proof; hence the road to many-valued logic (Łukasiewicz, J. “O logice trójwartościowej,” 1920). English translation of the German article of the same year: “On the Principle of Contradiction in Aristotle,” *Review of Metaphysics* 24 (1971): 485–509.
+[^6]: Łukasiewicz, J. *O zasadzie sprzeczności u Arystotelesa* (On the Principle of Contradiction in Aristotle) (Kraków: Akademia Umiejętności, 1910): the distinction between the ontological, logical, and psychological versions of the principle and the thesis that Aristotle’s arguments give no rigorous proof; hence the road to many-valued logic (Łukasiewicz, J. “O logice trójwartościowej,” 1920). English translation of the German article of 1910: “On the Principle of Contradiction in Aristotle,” *Review of Metaphysics* 24 (1971): 485–509.
 
 [^7]: Hegel, G. W. F. *Phänomenologie des Geistes* (1807), Vorrede (§50–51 in the numbering of A. V. Miller’s English translation): “ein lebloses Schema” (our translation). On the triad “thesis–antithesis–synthesis” belonging not to Hegel but to Fichte: Mueller, G. E. “The Hegel Legend of ‘Thesis-Antithesis-Synthesis,’” *Journal of the History of Ideas* 19 (1958): 411–414; Kaufmann, W. *Hegel: A Reinterpretation* (New York: Anchor Books, 1966), §37.
 

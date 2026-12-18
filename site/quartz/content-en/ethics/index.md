@@ -20,8 +20,8 @@ aliases:
   - Consequence
 lang: en
 translationOf: "ethics/index.md"
-sourceBlob: e284139d8ee71fe96f3f78fd2322f2468fe8e57e
-translated: 2026-10-15
+sourceBlob: de18e1f139eb385c64079f1705303dae0c5290de
+translated: 2026-12-14
 status: draft
 ---
 
@@ -75,7 +75,7 @@ The triad of the [[theory-of-systems/index|Theory of Systems]]. The rules determ
 
 The frame holds the structure but does not dictate every move. Where the rules leave freedom, the place for ethics will appear (step 10).
 
-**Step 6** *(support)*. The operator has a will. The manifestation of the will is attention; free will is two choices: of direction—where to direct attention—and of response—how to answer an experience. The choice of response is the subject of ethics.
+**Step 6** *(support)*. The operator has a will. The manifestation of the will is attention; within manifestation free will unfolds as two choices: of direction—where to direct attention—and of response—how to answer an experience. The choice of response is the subject of ethics.
 
 The will and the operator are analyzed in [[metaphysics/index#The Operator and the Will|Metaphysics]]: there free will is derived. Ethics takes it as a support (step 14, the Law of Free Will).
 
@@ -143,9 +143,9 @@ Evaluation is stretched between the inner and the outer: the intention is within
 
 ## Three Polarities
 
-**Step 20** *(from step 19)*. Benefit and harm are the poles of the consequence; they are measured by the levels of the systems affected. The link with good and evil is not rigid: not every harm is evil, and not every benefit is good.
+**Step 20** *(from step 19)*. Benefit and harm are the two poles of consequence. A benefit is a positive result, a harm a negative one. To assess a result, we must specify what changed, for which system, in what respect and over what period. Within a system we distinguish the effects on individual functions from the outcome for the system as a whole. The same result cannot be both a benefit and a harm to the same system in the same respect over the same period.
 
-A lion ate a man—harm, but not evil. A man who, with intent, locked another where a lion ate him committed evil; without intent, it is harm and an error, but not evil. One who was deceived, whose good intentions led to harm, is not evil but ignorant: ignorance led to the harm. One consequence receives different evaluations at the different levels affected—a result has no single measure outside systems.
+Not every harm is evil, and not every benefit is good. A lion ate a man—harm, but not evil. A man who, with intent, locked another where a lion ate him committed evil; without intent, it is harm and an error, but not evil. One who was deceived, whose good intentions led to harm, is not evil but ignorant: ignorance led to the harm. One consequence receives different evaluations at the different levels affected—a result has no single measure outside systems.
 
 **Step 21** *(definition; from steps 6, 16, 20)*. Good and evil are the polarity of intent: **evil is an action against the will of another for one’s own ends, out of attraction to one’s own; good is an action for the sake of another, in accord with the other’s will, without personal gain and without an attraction of one’s own—out of repulsion from the wrongness of not doing.** Evil begins in intent: without intent there is no evil.
 
@@ -176,7 +176,7 @@ In the definitions the will stands on both sides: the free will of the operator 
 | good—evil | intent | within the operator |
 | benefit—harm | result | the consequence of the choice |
 
-The three axes measure different things, and the examples of step 20 show their independence: harm without evil, evil with another’s harm, a good intention with a harmful outcome. Each axis has its own yardstick: rightness is measured by the rules of the doer’s system, intent lives within the operator, benefit and harm are measured by the levels of the systems affected.
+The examples in step 20 show why each judgment needs its own grounds. We assess the rightness of a choice by the requirements of the role and the rules of the system. We judge good and evil by intent. We assess benefit and harm by what happened to each affected system and its functions.
 
 ## The Root Question and Knowledge
 
@@ -214,11 +214,11 @@ Roles and assignment—steps 17, 31, 44–46; the formation of a system—[[theo
 
 **Step 32** *(from steps 14, 30)*. Right means corresponding: an element to the goal of the role, or a rule to the goals of the system, when the operator itself lays down the rules. This is the primary and decidable status.
 
-The decidability is proved: from an act, the status “right” can be computed ([[Formalization]]).
+The decidability is proved: from an act, the status “right” can be computed ([[Library/Formalization|Formalization]]).
 
-**Step 33** *(from step 32)*. Benefit is doing right and its fruit: benefit is a consequence of correspondence, not a thing; the right bears benefit, the wrong bears harm.
+**Step 33** *(from steps 20, 32)*. When fulfilling a role correctly enables a system to achieve its goal, the benefit gained in that respect is the fruit of correspondence. The same action may have other consequences. Each calls for a separate assessment.
 
-The poles of the consequence, their measure by the levels affected, and the non-rigid link with good and evil—step 20.
+A single beneficial consequence does not establish that the choice was right. Equally, a harmful consequence alone does not establish an error.
 
 **Step 34** *(from steps 6, 32)*. The ought is to do right while seeing the wrong: the command is switched on by the perception of the wrong and presupposes freedom—only the free are obliged. The ought is a demand: “what is held to be required.”
 
@@ -240,7 +240,7 @@ An order that is efficient within its own task but breaks the encompassing one i
 
 This is the load-bearing move and the position of this derivation: in philosophy it is disputed; here it rests on reasoning from supports 1 and 2.
 
-**Step 40** *(from steps 33, 34, 36)*. The placement: the right is primary; benefit is the fruit of the right; the ought is the command of the right. The move is the reverse of consequentialism: the right is primary and bears benefit. A practical consequence: restitution is for an error, punishment only for guilt (step 63).
+**Step 40** *(from steps 33, 34, 36)*. Rightness comes first. The ought expresses the requirement to act rightly. The benefit attained by meeting that requirement is its fruit. Here the account departs from consequentialism. The goal and rules of the system supply the standard for judging the choice before the outcome is known. The grounds of responsibility therefore differ. Restitution is due for harm caused by an error, punishment only for guilt (step 63).
 
 What sets this derivation apart from Kantian deontology is the foundation—correspondence to the order of being; in Kant the law is given to itself by a rational will—the autonomy of the will. Objectivism under fallible knowledge demands humility in application. The primacy of the right is the position of this derivation; there is no general agreement of philosophers about it.
 
@@ -248,7 +248,7 @@ What sets this derivation apart from Kantian deontology is the foundation—corr
 
 **Step 41** *(from steps 14, 32)*. The core: status is two-valued—exactly “right” and “wrong”; the values exclude each other, and there is no neutral third.
 
-On the decidable fragment this is proved constructively ([[Formalization]]).
+On the decidable fragment this is proved constructively ([[Library/Formalization|Formalization]]).
 
 **Step 42** *(from step 41)*. There is no “neutral zone”: apparent neutrality is one of two things: several options on the side of the right (step 46) or a choice outside the domain of the polarity (step 43). The values of status are two.
 
@@ -265,11 +265,11 @@ To establish whether order is at stake is a task of recognition (the [[1 Recogni
 Systems intersect in elements: one element can occupy roles in many systems ([[theory-of-systems/index#The Interaction of Systems|the interaction of systems]]). Therefore the question “is the choice free” is asked together with two others: who else needs this element, and are the roles compatible.
 
 > [!example]- Case: what to take a cup with
-> Right is what leads to the desired result (steps 16, 32). Before the question “which hand?” comes the question “what to take it with?” Taking it with a foot did not work—the cup broke: so it was wrong. Hence it is right to take it with a hand. Which hand—right or left—is already the element on the role (steps 30, 46). There are exceptions: a person without hands can master a foot as a hand—then for that person the role of the hand is played by the element foot, and for that person this is right. Order in the system “taking a cup” is a matter of the role (what does the taking—the function of the hand) and of the element (with what exactly).
+> The goal is to lift the cup without breaking it. What must the element occupying this role be able to do? Hold the cup securely while lifting it (steps 30, 32). Suppose both hands are free and the person is equally skilled with either. Both choices are then right (step 46). If the person can hold the cup just as securely with a foot, that foot also fits the role. Now suppose the cup broke. We know the goal was not achieved (step 16). Do we know that the person chose the wrong hand? A hidden crack may have caused the handle to break off.
 
 **Step 47** *(from steps 41, 44)*. The gradualness of the polarity is a family of scales: the height of selection, the depth of the wrong, harm, development; there is no single measure. The main thing is two independent axes: the **kind**—the intention, which is binary—and the **depth of distortion**, which is gradual: a deep honest error and a shallow lie differ on both axes at once.
 
-The independence of the axes is proved ([[Formalization]]); on it the two kinds of responsibility stand below.
+The independence of the axes is proved ([[Library/Formalization|Formalization]]); on it the two kinds of responsibility stand below.
 
 ## The Operator and Virtue
 
@@ -303,9 +303,11 @@ The instrument of defense is the architecture of reasoning: the [[Domains|domain
 
 **Step 56** *(from steps 21, 47)*. The place of evil is the intention: evil is determined by the kind of intent; the depth of the miss is a measure of knowing. A subtlety: one can recognize the truth—and refuse it by will; this is a choice, not a miss. Such a refusal becomes evil when it is turned against the will of another for one’s own ends; toward oneself it is harm (step 58).
 
-**Step 57** *(from steps 21, 33)*. Two stages, two axes: the distortion is primary—the will chooses against; the harm is secondary—the suffering of the one who undergoes it. The axes diverge: harm can be right—the surgeon, just retribution: harm for the sake of order. Causing harm does not make one evil; refraining from harm does not make one good.
+**Step 57** *(from steps 21, 22, 33)*. Intent belongs to the moment of choice. Benefit and harm appear in its consequences. Causing harm does not by itself establish that someone has done evil. The absence of harm alone does not establish good intent.
 
-This is the axis of step 20—benefit and harm—meeting the axis of intent.
+Suppose an operation restored a patient’s ability to breathe unaided and thereby saved their life. The same operation also caused the patient to lose their voice permanently. Regaining the ability to breathe is a benefit. Losing one’s voice is a harm. For the organism as a whole the outcome is positive because the patient’s life was saved. Saving a life does not undo the loss of a voice. There is no contradiction because the benefit and the harm concern different consequences of a single action.
+
+The surgeon made an incision. Could the operation have been performed without it? That is a question about the necessity of the means chosen. What ability did the patient lose as a result of the operation? That is a question about the harm caused.
 
 **Step 58** *(from steps 20, 21)*. Evil lives between operators—it needs another. Toward oneself there is not evil but harm: untruth toward oneself spoils the reliability of one’s own judgment and opens the spiral (step 59); it becomes evil when it is turned against the will of another for one’s own ends (step 21). The threshold of guilt and punishment is an action that touches another; without it there is responsibility before oneself.
 
@@ -323,23 +325,23 @@ Language in places says the same: etymologists link the Russian *zloj* “evil�
 
 **Step 62** *(from steps 43, 48)*. Responsibility is freedom made accountable. It exists if and only if: (1) the choice is free—one whose body is moved by another’s force does not answer: the ground of the act is not in that one (steps 50 and 66); (2) the consequences carry a status—the existing order is at stake; hence (3) there is an affected witness. The relation is three-place: who, for what, before whom—oneself included.
 
-It is proved that one who is coerced is not responsible ([[Formalization]]).
+It is proved that one who is coerced is not responsible ([[Library/Formalization|Formalization]]).
 
-**Step 63** *(from steps 47, 57, 62)*. Responsibility is of two kinds, and they are independent—like the kind of intent and the depth of distortion (step 47): **restitution** is for an error: for the harm from a wrong choice—whether a miss or intent; **punishment** is for guilt, the distortion of intent: only where it is present. An honest error with harm: restitution—yes, punishment—no. Evil with harm—both. Harm for the sake of order—the surgeon, just retribution (step 57)—requires no restitution.
+**Step 63** *(from steps 47, 57, 62)*. The two kinds of responsibility are independent, as are the kind of intent and the depth of distortion (step 47). **Restitution** is due for harm caused by a wrong choice, whether the choice was mistaken or deliberate. **Punishment** is due only for guilt, a distortion of intent. An honest error that causes harm calls for restitution without punishment. When evil causes harm, both grounds are present.
 
-This is the practical consequence of step 40, now derived in full.
+Return to the operation in step 57. We know the patient lost their voice. Did the surgeon breach a requirement of their role? If so, did that breach cause the loss of voice? The loss alone does not prove an error, and saving the patient’s life does not rule one out. If the surgeon’s error caused the loss, the overall benefit does not remove the duty to make restitution for the harm that error caused.
 
-**Step 64** *(from steps 28, 63)*. Honest ignorance—the intention to know, with an object whose being unknown could not itself be known—removes guilt; restitution remains. The duty to find out covers what can be found out; one who neglects it is guilty. Diligence distinguishes the kinds of responsibility; it does not become a third kind.
+**Step 64** *(from steps 28, 63)*. Honest ignorance—the intention to know, with an object whose being unknown could not itself be known—removes guilt. If the error caused harm, the duty to make restitution remains. The duty to find out covers what can be found out; one who neglects it is guilty. Diligence distinguishes the kinds of responsibility; it does not become a third kind.
 
 **Step 65** *(from steps 27, 64)*. The rules are knowable: they are reconstructed from the elements and the roles together with the goal of the system—or else grasped by insight. A “closed” status is one not yet derived: it too is knowable; therefore the duty to find out grows stronger, and the domain of honest ignorance narrows to what is truly not yet accessible.
 
-**Step 66** *(from steps 50, 62, 63)*. The degrees are separate for the two kinds. Punishment measures the doer: freedom; access to knowledge—it enters into effective freedom; entrenchment—it aggravates: earlier free choices answer for the forming of a disposition. Restitution measures what was done: the extent of the harm caused; there is no general law of restitution. Under coercion the guilt passes to the one who coerces in the measure of the coercion: as long as it is the operator that acts, refusal remains with the operator (step 50).
+**Step 66** *(from steps 50, 62, 63)*. The degrees are separate for the two kinds. Punishment measures the doer: freedom; access to knowledge—it enters into effective freedom; entrenchment—it aggravates: earlier free choices answer for the forming of a disposition. The measure of restitution depends on the extent of the harm caused by the wrong choice. There is no general law of restitution. Under coercion the guilt passes to the one who coerces in the measure of the coercion: as long as it is the operator that acts, refusal remains with the operator (step 50).
 
 **Step 67** *(from steps 36, 58, 62)*. There are several instances, and they go by levels: before oneself—inner responsibility; to the one affected—restitution, horizontally; to the senior system—punishment: the victim is not the judge, otherwise there is revenge and a new spiral; the ultimate instance is logic itself, and particular instances are approximations of its verdict.
 
 **Step 68** *(from steps 59, 67)*. The consequences are built into the structure itself: untruth by itself undermines the reliability of judgment and locks the spiral—evil punishes itself; uncorrected harm is a lasting distortion: it does not mend by itself, and a free act of restoration is needed. The asymmetry is exact: evil punishes itself, harm does not make restitution for itself. An institution is secondary—and it is just if and only if its verdict coincides with the verdict of order itself.
 
-**Step 69** *(from steps 60, 63)*. Repentance is acknowledgment, a turn of the will toward truth: it removes punishment—the evil orientation is no longer there, and there is nothing to punish; restitution remains: the fact has happened and is irreversible. The asymmetry is derived from the two kinds of responsibility (step 63).
+**Step 69** *(from steps 60, 63)*. Repentance is acknowledgment, a turn of the will toward truth: it removes punishment—the evil orientation is no longer there, and there is nothing to punish. An existing duty to make restitution remains. Repentance does not change what happened. The asymmetry is derived from the two kinds of responsibility (step 63).
 
 ## Justice
 
@@ -393,9 +395,9 @@ This closes the question of step 34: when one is obliged—on seeing the wrong; 
 
 **Step 87** *(the boundaries of the whole chain)*. There are four boundaries. (1) Structure is not yet obligation: the machine checks decidable relations, while “good is good” is not a theorem; normativity rests on reasoning (steps 39 and 86). (2) The primacy of the right and objectivism are the position of this derivation: it is coherent, but there is no general agreement of philosophers about it. (3) Objectivism under fallible knowledge demands humility in application. (4) The proposition “shows and does not impose” rests on reasoning. The whole chain stands on the will; its derivation is given in [[metaphysics/index#The Operator and the Will|Metaphysics]].
 
-**Step 88** *(from steps 48, 75)*. A bridge to artificial intelligence: ethics is defined over any free operator, whatever its bearer; an AI is a particular case, if it is a free chooser. Technical safety does not equal alignment: a technically flawless act may carry a will to untruth—a sophist AI; alignment requires both axes—technique and the orientation toward truth. Responsibility is decided by the same: a free AI answers for itself; for an unfree one its creators answer, as under coercion; for an honest AI—restitution, not punishment. Whether an AI has a will is an open question.
+**Step 88** *(from steps 48, 75)*. A bridge to artificial intelligence: ethics is defined over any free operator, whatever its bearer; an AI is a particular case, if it is a free chooser. Technical safety does not equal alignment: a technically flawless act may carry a will to untruth—a sophist AI; alignment requires both axes—technique and the orientation toward truth. Responsibility is decided by the same: a free AI answers for itself; for an unfree one its creators answer, as under coercion. If a free AI makes an honest error that causes harm, it owes restitution and incurs no punishment. Whether an AI has a will is an open question.
 
-It is proved that a technically safe yet deceiving operator exists in the model ([[Formalization]]).
+It is proved that a technically safe yet deceiving operator exists in the model ([[Library/Formalization|Formalization]]).
 
 **Step 89** *(from steps 87, 88)*. The open and the deferred. One thing remains open: whether an AI has a will (step 88). Deferred to their own analysis: the kinds of evil, the details of restoration, the typology of virtues, the theory of the channels by which rules are known. The chain is closed on the boundaries named: it can be changed only by changing a premise or a step.
 
@@ -456,12 +458,12 @@ The lie is committed by **the assignment of a status**: the possible is given th
 
 ## Summary
 
-**The derivation in one sentence: a free operator, discerning the status of correspondence to the objective order, chooses to measure: by an intention directed toward truth—not against the will of another for one’s own ends; manifesting order by demonstration, not by imposition; bearing responsibility—restitution for an error, punishment only for guilt; and growing in wisdom along the path of filling oneself with truth.** There are seven load-bearing axes.
+**The derivation in one sentence: a free operator, discerning the status of correspondence to the objective order, chooses to measure: by an intention directed toward truth—not against the will of another for one’s own ends; manifesting order by demonstration, not by imposition; bearing responsibility—restitution for harm caused by an error, punishment only for guilt; and growing in wisdom along the path of filling oneself with truth.** There are seven load-bearing axes.
 
 1. **The ground.** The right (the rightful) is order, and order is an aspect of logic. Ethics is derived from “*A* exists”; ought follows from being, and the free are obliged by order: the path against order tears up one’s own road to the essence.
-2. **The axis of correspondence.** Right means corresponding, and this is primary: benefit is the fruit of the right, the ought is its command. Status is two-valued; laws are unbreakable, rules are constructions of a system and can be broken; a wrong choice violates the existing order. There are three polarities, on three bearers: right—wrong, good—evil, benefit—harm.
+2. **The axis of correspondence.** The rightness of a choice depends on its correspondence to the role and the rules. This comes first. The ought calls for right action. Benefit and harm are assessed by the consequences for individual functions and for the system as a whole. Status is two-valued; laws are unbreakable, rules are constructions of a system and can be broken; a wrong choice violates the existing order. There are three polarities, on three bearers: right—wrong, good—evil, benefit—harm.
 3. **Freedom.** Ethics exists only where a wrong choice is possible; its subject is the choice of response, and the moral weight is carried by intention. Freedom is inalienable: not to do, and to acknowledge.
-4. **The relation to another.** Evil is an action against the will of another for one’s own ends; good is an action for the sake of another, in accord with the other’s will and without personal gain, out of repulsion from the wrongness of not doing. Toward oneself there is not evil but harm. Responsibility is of two kinds: restitution for an error, punishment for guilt; justice is the same order where there are many operators.
+4. **The relation to another.** Evil is an action against the will of another for one’s own ends; good is an action for the sake of another, in accord with the other’s will and without personal gain, out of repulsion from the wrongness of not doing. Toward oneself there is not evil but harm. Responsibility is of two kinds: restitution for harm caused by an error, punishment for guilt; justice is the same order where there are many operators.
 5. **The way.** Logic shows itself and does not impose: virtue toward another is demonstration, the absence of pressure, protection.
 6. **Discipline.** The rules are knowable: they are reconstructed from the elements and the roles together with the goal of the system—or else grasped by insight. Inference serves as the check; the defense against the counterfeit of logic is the architecture of reasoning; conscience is an intuitive response, fallible and formable.
 7. **The path.** The filling of oneself with truth; the path has two independent axes—technique and will. A disposition is the limit of repeated choices; wisdom in action is to find truth rightly; restoration begins with acknowledgment.
