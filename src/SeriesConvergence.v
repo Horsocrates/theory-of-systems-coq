@@ -9,7 +9,7 @@
 (*    - Comparison test and absolute convergence                            *)
 (*    - CauchySeq constructions from convergent series                      *)
 (*                                                                          *)
-(*  AXIOMS: none, except partial_sum_nonneg_bound, which rests on classic   *)
+(*  STATUS: 22 Qed, 0 Admitted; classic only in partial_sum_nonneg_bound    *)
 (*          (bounded monotone => Cauchy, MonotoneConvergence); the          *)
 (*          geometric series and the comparison test use an explicit tail   *)
 (*                                                                          *)

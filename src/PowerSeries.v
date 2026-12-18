@@ -9,7 +9,7 @@
 (*    - Power series convergence inside radius                              *)
 (*    - Exponential series converges for all x (crown jewel)                *)
 (*                                                                          *)
-(*  AXIOMS: none (convergence by an explicit geometric tail)                *)
+(*  STATUS: 20 Qed, 0 Admitted, 0 axioms (explicit geometric tail)          *)
 (*                                                                          *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)

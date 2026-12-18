@@ -33,8 +33,8 @@
     КРЕСТ ЗАДАЧИ: флагман log₂(2ᵏ)=k — НЕ численный факт (2ᵏ вне радиуса сходимости), а
       process-equality, держащаяся на функц. уравнении ln(2ᵏ)≈k·ln2 (равенство ПРОЦЕССОВ
       `~~`, не поточечное `==`).  Здесь доказан БАЗОВЫЙ случай k=1: log₂(2) ~~ 1 через
-      самосокращение ln2/ln2 (cauchy_mul_inv_r_pos).  Общий k (аддитивность ln) и H(p)-
-      максимум — следующий файл (честный горизонт).
+      самосокращение ln2/ln2 (cauchy_mul_inv_r_pos).  Общий k — в Log2FunctionalEq.v (там ln(2ᵏ) взят определением k·ln2);
+      функц. уравнение из ряда — в LnMulClosed.v и analysis/RealLogarithmAndExpSurjectivity.v; общий H(p)-максимум — горизонт.
 
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026

@@ -77,64 +77,145 @@
    "line": 191,
    "theorem": "fps_ring_theory",
    "file": "src/algebra/FormalSeriesRing.v",
-   "claim": "[^6]: `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 аксиом**): `fps_ring_theory` — все законы коммутативного кольца для `fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`",
+   "claim": "[^6]: `src/algebra/FormalSeriesRing.v` (49 `Qed`, 0 `Admitted`, **0 аксиом**): `fps_ring_theory` — все законы коммутативного кольца для `fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`. Законы свёртки",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalSeriesRing.v:66): Theorem fps_ring_theory : ring_theory fps_zero fps_one fps_add fps_mul fps_sub fps_neg fps_eq. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalSeriesRing.v:66): Theorem fps_ring_theory : ring_theory fps_zero fps_one fps_add fps_mul fps_sub fps_neg fps_eq. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 191,
    "theorem": "fps_mul_comm",
    "file": "src/FormalPowerSeries.v",
-   "claim": "`fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v`. Машинно проверен",
+   "claim": "я `fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v` (37 `Qed`). Критерий обратимос",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:429): Lemma fps_mul_comm : forall a b, fps_eq (fps_mul a b) (fps_mul b a). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:429): Lemma fps_mul_comm : forall a b, fps_eq (fps_mul a b) (fps_mul b a). По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 191,
    "theorem": "fps_mul_assoc",
    "file": "src/FormalPowerSeries.v",
-   "claim": "_neg`, `fps_mul`, `fps_zero`, `fps_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v`. Машинно проверено.",
+   "claim": "s_neg`, `fps_mul`, `fps_zero`, `fps_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v` (37 `Qed`). Критерий обратимости ряда по умноже",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:438): Lemma fps_mul_assoc : forall a b c, fps_eq (fps_mul (fps_mul a b) c) (fps_mul a (fps_mul b c)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:438): Lemma fps_mul_assoc : forall a b c, fps_eq (fps_mul (fps_mul a b) c) (fps_mul a (fps_mul b c)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 191,
    "theorem": "fps_mul_one_l",
    "file": "src/FormalPowerSeries.v",
-   "claim": "`fps_zero`, `fps_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v`. Машинно проверено.",
+   "claim": ", `fps_zero`, `fps_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v` (37 `Qed`). Критерий обратимости ряда по умножению ($f$ обратим ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:432): Lemma fps_mul_one_l : forall f, fps_eq (fps_mul fps_one f) f. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:432): Lemma fps_mul_one_l : forall f, fps_eq (fps_mul fps_one f) f. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 191,
    "theorem": "fps_mul_one_r",
    "file": "src/FormalPowerSeries.v",
-   "claim": "_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v`. Машинно проверено.",
+   "claim": "s_one`. Законы свёртки по отдельности — `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` в `src/FormalPowerSeries.v` (37 `Qed`). Критерий обратимости ряда по умножению ($f$ обратим равносильно $f_0\\",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:435): Lemma fps_mul_one_r : forall f, fps_eq (fps_mul f fps_one) f. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:435): Lemma fps_mul_one_r : forall f, fps_eq (fps_mul f fps_one) f. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 191,
+   "theorem": "fps_inv_unique",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "7 `Qed`, **0 аксиом**: `fps_inv`, `fps_mul_inv_r`, `fps_mul_inv_l`, `fps_invertible_iff`, `fps_inv_unique`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:413) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Lemma fps_inv_unique : forall f g1 g2, fps_eq (fps_mul f g1) fps_one -> fps_eq (fps_mul f g2) fps_one -> fps_eq g1 g2."
+  },
+  {
+   "line": 191,
+   "theorem": "fps_invertible_iff",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "rchyAndInversion.v` (57 `Qed`, **0 аксиом**: `fps_inv`, `fps_mul_inv_r`, `fps_mul_inv_l`, `fps_invertible_iff`, `fps_inv_unique`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:403) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_invertible_iff : forall f, fps_invertible f <-> ~ f 0%nat == 0."
+  },
+  {
+   "line": 191,
+   "theorem": "fps_mul_inv_l",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "SeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 аксиом**: `fps_inv`, `fps_mul_inv_r`, `fps_mul_inv_l`, `fps_invertible_iff`, `fps_inv_unique`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:397) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_mul_inv_l : forall f, ~ f 0%nat == 0 -> fps_eq (fps_mul (fps_inv f) f) fps_one."
+  },
+  {
+   "line": 191,
+   "theorem": "fps_mul_inv_r",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "rc/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 аксиом**: `fps_inv`, `fps_mul_inv_r`, `fps_mul_inv_l`, `fps_invertible_iff`, `fps_inv_unique`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:380) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_mul_inv_r : forall f, ~ f 0%nat == 0 -> fps_eq (fps_mul f (fps_inv f)) fps_one."
   },
   {
    "line": 192,
    "theorem": "exp_fps_deriv",
    "file": "src/FormalPowerSeries.v",
-   "claim": "[^7]: `src/FormalPowerSeries.v`: `exp_fps_deriv` ($\\texttt{fps\\_deriv} \\texttt{exp\\_fps} = \\texttt{exp\\_fps}$) и `log1m_deriv` ($\\texttt{fps\\_de",
+   "claim": "[^7]: `src/FormalPowerSeries.v` (37 `Qed`): `exp_fps_deriv` ($\\texttt{fps\\_deriv}\\;\\texttt{exp\\_fps} = \\texttt{exp\\_fps}$) и `log1m_deriv` ($\\texttt{fps\\_deriv}\\;\\texttt",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:159): Lemma exp_fps_deriv : fps_eq (fps_deriv exp_fps) exp_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:159): Lemma exp_fps_deriv : fps_eq (fps_deriv exp_fps) exp_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
   },
   {
    "line": 192,
    "theorem": "log1m_deriv",
    "file": "src/FormalPowerSeries.v",
-   "claim": "ries.v`: `exp_fps_deriv` ($\\texttt{fps\\_deriv} \\texttt{exp\\_fps} = \\texttt{exp\\_fps}$) и `log1m_deriv` ($\\texttt{fps\\_deriv} \\texttt{log1m\\_fps} = \\texttt{geom\\_fps}$). Машинно проверено, 0 аксиом.",
+   "claim": " `Qed`): `exp_fps_deriv` ($\\texttt{fps\\_deriv}\\;\\texttt{exp\\_fps} = \\texttt{exp\\_fps}$) и `log1m_deriv` ($\\texttt{fps\\_deriv}\\;\\texttt{log1m\\_fps} = \\texttt{geom\\_fps}$). Правило производной обратного ряда $(1/f)'",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:171): Lemma log1m_deriv : fps_eq (fps_deriv log1m_fps) geom_fps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FormalPowerSeries.v:171): Lemma log1m_deriv : fps_eq (fps_deriv log1m_fps) geom_fps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XVI, слово автора «Все А»: 413-А … 417-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 192,
+   "theorem": "fps_deriv_integ",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "мальная первообразная, обратная производной с точностью до свободного члена (`fps_integ`, `fps_deriv_integ`, `fps_integ_deriv`, `fps_integ_geom_is_log1m`, `fps_integ_exp_is_expm1` в `src/analysis/ProcessFunctionals.v`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:91) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_deriv_integ : forall f : FPS, fps_eq (fps_deriv (fps_integ f)) f."
+  },
+  {
+   "line": 192,
+   "theorem": "fps_integ_deriv",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "ая, обратная производной с точностью до свободного члена (`fps_integ`, `fps_deriv_integ`, `fps_integ_deriv`, `fps_integ_geom_is_log1m`, `fps_integ_exp_is_expm1` в `src/analysis/ProcessFunctionals.v`, 40 `Qed`) также п",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:99) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_integ_deriv : forall f : FPS, fps_eq (fps_integ (fps_deriv f)) (fps_sub f (fps_const (f 0%nat)))."
+  },
+  {
+   "line": 192,
+   "theorem": "fps_integ_exp_is_expm1",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "ного члена (`fps_integ`, `fps_deriv_integ`, `fps_integ_deriv`, `fps_integ_geom_is_log1m`, `fps_integ_exp_is_expm1` в `src/analysis/ProcessFunctionals.v`, 40 `Qed`) также проверены машинно за **0 аксиом**.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:114) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_integ_exp_is_expm1 : fps_eq (fps_integ exp_fps) (fps_sub exp_fps fps_one)."
+  },
+  {
+   "line": 192,
+   "theorem": "fps_integ_geom_is_log1m",
+   "file": "src/analysis/ProcessFunctionals.v",
+   "claim": "одной с точностью до свободного члена (`fps_integ`, `fps_deriv_integ`, `fps_integ_deriv`, `fps_integ_geom_is_log1m`, `fps_integ_exp_is_expm1` в `src/analysis/ProcessFunctionals.v`, 40 `Qed`) также проверены машинно за **0 акс",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (analysis/ProcessFunctionals.v:108) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_integ_geom_is_log1m : fps_eq (fps_integ geom_fps) log1m_fps."
+  },
+  {
+   "line": 192,
+   "theorem": "fps_inv_deriv",
+   "file": "src/algebra/FormalSeriesStrictHierarchyAndInversion.v",
+   "claim": "og1m\\_fps} = \\texttt{geom\\_fps}$). Правило производной обратного ряда $(1/f)' = -f'/f^2$ (`fps_inv_deriv` в `src/algebra/FormalSeriesStrictHierarchyAndInversion.v`, 57 `Qed`) и формальная первообразная, обратная про",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (algebra/FormalSeriesStrictHierarchyAndInversion.v:434) при приёмке второго прохода Части XVI, 18.12.2026 (413-А … 417-А): Theorem fps_inv_deriv : forall f, ~ f 0%nat == 0 -> fps_eq (fps_deriv (fps_inv f)) (fps_neg (fps_mul (fps_deriv f) (fps_mul (fps_inv f) (fps_inv f))))."
   },
   {
    "line": 193,

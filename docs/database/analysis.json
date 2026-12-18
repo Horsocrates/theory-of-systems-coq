@@ -1406,7 +1406,7 @@
       "score": 1,
       "level": "exposition",
       "claim": "",
-      "caveat": "Классический факт. Горизонт: есть ли значением всякий положительный процесс — не доказано."
+      "caveat": "Классический факт. Что всякий положительный процесс есть значение экспоненты, доказано отдельно: analysis/RealLogarithmAndExpSurjectivity.v (exp_R_onto_positive_processes, 18.12.2026)."
     },
     "tags": [
       "exp",
