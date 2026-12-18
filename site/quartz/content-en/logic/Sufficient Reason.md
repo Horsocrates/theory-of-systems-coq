@@ -4,7 +4,7 @@ aliases:
   - Law of Sufficient Reason
 lang: en
 translationOf: "logic/Достаточное основание.md"
-sourceBlob: 80df390d73557835b9f5b7cdcda15a394a300d67
+sourceBlob: 6ccb2df69b3162af4db2af8c2eef822edff21934
 translated: 2026-10-14
 status: draft
 ---
@@ -95,7 +95,7 @@ In reality the law is unbreakable; it is broken in thinking: a ground is imitate
 3. **The cause is given by Sufficient Reason;** the relation of cause and effect is given by Order.
 4. **Why there is something:** for reality itself the conditions of existence are Logic and the Source; they are fulfilled, and reality exists—it “cannot not be.” The possible within reality passes to “can be—and is” only through an action, a cause—and may never be realized.
 5. **The regress of grounds is blocked at the root:** the primary distinction is grounded in the difference itself.
-6. **The objections of Kant, Hume, quantum mechanics, and Russell do not remove the law:** thinking is part of the same structure; the law requires a ground, not predetermination; the existence of logical structure is necessary.
+6. **The objections of Kant, Hume, quantum mechanics, and Russell do not remove the law:** thinking is part of the same structure; Hume points to the limits of knowledge, not to an absence of grounds; the law requires a ground, not predetermination; the existence of logical structure is necessary.
 7. **In reality the law is unbreakable.** In thinking a ground is imitated: rationalization, a sham ground, the gap.
 
 Yet even a grounded step can be taken in the wrong place. Sufficient Reason does not say *in what order* grounds are to be built: the demand “why” is carried out within the right form of “how.” The form is given by the paired meta-law—[[Order]].

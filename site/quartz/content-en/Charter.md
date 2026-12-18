@@ -2,7 +2,7 @@
 title: Charter
 lang: en
 translationOf: "Устав.md"
-sourceBlob: baff957b122c7d64b326a9028f1897d9fcc55289
+sourceBlob: 5e31521a3d3aefeda297bced366c89e758acfea4
 translated: 2026-10-20
 status: draft
 ---

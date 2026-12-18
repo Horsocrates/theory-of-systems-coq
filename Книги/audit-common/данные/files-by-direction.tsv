@@ -771,8 +771,12 @@ F8	859	src/zeta/RH_ModelStatementsRefuted.v	2		нет	8
 F8	860	src/zeta/ZeroStructureParametric.v	2		нет	25
 F8		src/algebra/FormalSeriesLayers.v	2		нет	42
 F8		src/algebra/FormalSeriesRing.v	2		нет	49
+F8		src/algebra/FormalSeriesStrictHierarchyAndInversion.v	2		нет	57
+F8		src/analysis/BishopFunctionAndWeierstrass.v	2		нет	57
 F8		src/analysis/ElementByEquality.v	2		нет	12
 F8		src/analysis/ExponentialPositive.v	2		нет	8
+F8		src/analysis/ProcessFunctionals.v	2		нет	40
+F8		src/analysis/RealLogarithmAndExpSurjectivity.v	2		нет	44
 F8		src/analysis/SeriesEvaluation.v	2		нет	36
 F8		src/category/AdjunctionCompleteness.v	2		нет	38
 F8		src/category/EquivalenceAndGalois.v	2		нет	31

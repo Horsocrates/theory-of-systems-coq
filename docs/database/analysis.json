@@ -1499,5 +1499,1187 @@
       "P4"
     ],
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVI, 342-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2255,
+    "path": "src/analysis/RealLogarithmAndExpSurjectivity.v",
+    "cluster": "analysis",
+    "classical_counterpart": "Mertens' asymmetric Cauchy product theorem (Mertens 1875: one series absolutely convergent, the other merely convergent), the Taylor series -ln(1 - z) and its functional equation on the whole symmetric interval (-1, 1), and the constructive real logarithm ln : R_{>0} -> R establishing the order-preserving group isomorphism (R, +) <-> (R_{>0}, *) (Bishop & Bridges, Constructive Analysis, Ch. 2.5) are classical real analysis. NEW: 0-axiom formalization over ToS Q-Cauchy processes closing audit gap XVI-P2 (extending LnMulClosed from [0, 1) to (-1, 1)) and closing the explicit open horizon of Chapter 16.4 (surjectivity of exp_R onto all positive Cauchy processes).",
+    "title": "Full asymmetric Mertens theorem, two-sided (-1, 1) logarithmic bridge and functional equation, constructive real logarithm ln_R_pos, and surjectivity of exp_R onto all positive Cauchy processes",
+    "topic": "Asymmetric Mertens Cauchy product theorem mertens_asymmetric_0ax, signed logarithmic process ln_signed on |z| < 1, two-sided Tannery bridge exp_R_ln_signed_is_inv_1mz, two-sided functional equation ln_mul_two_sided and dual sign cancellation ln_signed_dual_cancel, total rational logarithm ln_Q glued across 1 with uniform compact Lipschitz estimate ln_Q_lipschitz_compact, constructive real logarithm ln_R_pos via Completeness.diagonal_limit, full surjectivity exp_R_onto_positive_processes and bijection exp_R_bijection_onto_pos, group isomorphism ln_R_pos_mul, and strict order isomorphisms exp_R_strict_mono_iff / ln_R_pos_strict_mono_iff.",
+    "role": "Closes the asymmetric Mertens gap and the positive-process surjectivity horizon of Chapter 16.4, as well as the (-1, 1) vs [0, 1) domain gap XVI-P2 of Chapters 16.3 and 16.5, all with 0 axioms.",
+    "qed": 44,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat",
+      "ToS: CauchyReal, RealField, Completeness, SeriesConvergence, CauchyProduct, PowerSeries, ExpFunctionalEquation",
+      "ToS: zeta.LogZeta, Log2Process, FormalPowerSeries, FPSEval, LnMulComposition, Tannery, ProcessExp, LnMulReduction, LnMulClosed",
+      "ToS: analysis.ExponentialPositive"
+    ],
+    "err": {
+      "elements": "частичные суммы знакопеременных рядов на стадиях n; рациональные приближения положительного процесса P, усечённые снизу барьером q/2; компактный радиус мажорации rho(q, M) в (1/2, 1).",
+      "roles": "асимметричная свёртка Мертенса; двусторонний логарифм ln_signed на (-1, 1); рациональный логарифм ln_Q, склеенный в точке 1; вещественный логарифм ln_R_pos как двусторонний обратный оператор к exp_R.",
+      "rules": "оценка внедиагонального блока Мертенса через ограниченность простых частичных сумм и хвост модулей одного ряда; теорема Таннери с неотрицательной мажорантой в точке |z|; сквозная оценка Липшица ln_Q через точку r = 1 во всех четырёх знаковых режимах; диагональная полнота meta_cauchy.",
+      "p4": "вещественный логарифм ln_R_pos строится как диагональный Коши-процесс по рациональным приближениям положительного процесса без аксиом исключённого третьего и выбора, замыкая биективный порядково-групповой изоморфизм между (CauchySeq, +) и положительными процессами (50/50 объявлений замкнуты по Print Assumptions)."
+    },
+    "lemmas": [
+      {
+        "name": "abs_cauchy_to_cauchy",
+        "kind": "Lemma",
+        "role": "конструктивный вывод сходимости по Коши ряда из сходимости по Коши ряда его модулей"
+      },
+      {
+        "name": "mertens_asymmetric_diff_vanish",
+        "kind": "Lemma",
+        "role": "зануление внедиагонального разностного блока A_n B_n - C_n при абсолютной сходимости только первого ряда и простой сходимости второго"
+      },
+      {
+        "name": "mertens_asymmetric_conv_cauchy",
+        "kind": "Theorem",
+        "role": "сходимость по Коши ряда-свёртки в асимметричных условиях теоремы Мертенса"
+      },
+      {
+        "name": "mertens_asymmetric_0ax",
+        "kind": "Theorem",
+        "role": "полная асимметричная теорема Мертенса (1875) за 0 аксиом: произведение абсолютно сходящегося и условно сходящегося Коши-рядов сходится к произведению их пределов"
+      },
+      {
+        "name": "abs_eval_terms_signed",
+        "kind": "Lemma",
+        "role": "тождество модуля члена знакопеременного степенного ряда: |a_n x^n| = |a_n| |x|^n"
+      },
+      {
+        "name": "eval_terms_cauchy_signed_le1",
+        "kind": "Lemma",
+        "role": "сходимость по Коши степенного ряда с ограниченными коэффициентами |a_n| <= 1 на всём двустороннем интервале |x| < 1"
+      },
+      {
+        "name": "abs_conv_signed_eval_cauchy",
+        "kind": "Lemma",
+        "role": "извлечение сходимости ряда в точке произвольного знака из абсолютной сходимости при |x|"
+      },
+      {
+        "name": "eval_mul_signed",
+        "kind": "Lemma",
+        "role": "мультипликативность аналитической оценки свёртки рядов при произвольном знаке точки x"
+      },
+      {
+        "name": "eval_one_signed",
+        "kind": "Lemma",
+        "role": "значение единичного формального ряда fps_one в произвольной рациональной точке равно 1"
+      },
+      {
+        "name": "eval_pow_signed",
+        "kind": "Lemma",
+        "role": "закон степени для аналитической оценки формального ряда при знакопеременном аргументе"
+      },
+      {
+        "name": "eval_geom_signed_value",
+        "kind": "Lemma",
+        "role": "двустороннее тождество суммы геометрического ряда sum_{n>=0} z^n ~~ 1 / (1 - z) для всех рациональных |z| < 1"
+      },
+      {
+        "name": "ln_signed_cauchy",
+        "kind": "Lemma",
+        "role": "сходимость по Коши логарифмического ряда -ln(1 - z) = sum_{m>=1} z^m / m на всём двустороннем интервале |z| < 1"
+      },
+      {
+        "name": "ln_signed",
+        "kind": "Definition",
+        "role": "конструктивный двусторонний логарифм-процесс L(z) = -ln(1 - z) для |z| < 1"
+      },
+      {
+        "name": "ln_signed_agrees_with_ln_proc",
+        "kind": "Lemma",
+        "role": "совпадение двустороннего процесса ln_signed с односторонним ln_proc из Log2Process.v при 0 <= z < 1"
+      },
+      {
+        "name": "eval_log1m_signed",
+        "kind": "Lemma",
+        "role": "совпадение аналитической оценки формального ряда log1m_fps с процессом ln_signed на всём интервале |z| < 1"
+      },
+      {
+        "name": "ln_signed_stage_abs_bound",
+        "kind": "Lemma",
+        "role": "мажорация модуля частичной суммы знакопеременного ряда логарифма частичной суммой в точке |z|"
+      },
+      {
+        "name": "exp_R_ln_signed_is_inv_1mz",
+        "kind": "Theorem",
+        "role": "двусторонний аналитический мост Таннери за 0 аксиом: exp_R(L(z)) ~~ 1 / (1 - z) для всех рациональных |z| < 1"
+      },
+      {
+        "name": "ln_mul_two_sided",
+        "kind": "Theorem",
+        "role": "полное двустороннее функциональное уравнение логарифма L(x) + L(y) ~~ L(x + y - x*y) при |x| < 1, |y| < 1 и |x + y - x*y| < 1"
+      },
+      {
+        "name": "ln_signed_zero",
+        "kind": "Lemma",
+        "role": "зануление двустороннего логарифма-процесса в нуле: L(0) ~~ 0"
+      },
+      {
+        "name": "ln_signed_dual_cancel",
+        "kind": "Corollary",
+        "role": "двойственное сокращение знаков через нуль: L(x) + L(-x / (1 - x)) ~~ 0 при |x| < 1 и |-x / (1 - x)| < 1"
+      },
+      {
+        "name": "inv_above_one_in_unit",
+        "kind": "Lemma",
+        "role": "отображение r > 1 в точку 1 - 1/r интервала (0, 1) для редукции рационального логарифма выше единицы"
+      },
+      {
+        "name": "sub_below_one_in_unit",
+        "kind": "Lemma",
+        "role": "отображение 0 < r <= 1 в точку 1 - r полуинтервала [0, 1) для редукции рационального логарифма ниже единицы"
+      },
+      {
+        "name": "ln_Q",
+        "kind": "Definition",
+        "role": "тотальный рациональный логарифм Q -> CauchySeq, склеенный из L(1 - 1/r) при r > 1 и -L(1 - r) при 0 < r <= 1"
+      },
+      {
+        "name": "exp_R_ln_Q",
+        "kind": "Theorem",
+        "role": "обращение экспоненты на всех положительных рациональных числах: exp_R(ln_Q r) ~~ r при r > 0"
+      },
+      {
+        "name": "log_series_partial_zero",
+        "kind": "Lemma",
+        "role": "точное зануление частичных сумм логарифмического ряда в нуле на каждой стадии"
+      },
+      {
+        "name": "log_series_term_lipschitz",
+        "kind": "Lemma",
+        "role": "почленная оценка Липшица членов логарифмического ряда на компакте [0, rho]"
+      },
+      {
+        "name": "log_series_partial_lipschitz",
+        "kind": "Lemma",
+        "role": "равномерная оценка Липшица частичных сумм логарифмического ряда с константой 1 / (1 - rho)"
+      },
+      {
+        "name": "log_series_partial_uniform_tail",
+        "kind": "Lemma",
+        "role": "равномерная геометрическая оценка хвоста логарифмического ряда на [0, rho] subset [0, 1)"
+      },
+      {
+        "name": "ln_compact_delta",
+        "kind": "Definition",
+        "role": "явный барьер отделимости от единицы delta(q, M) = q / (2 * (1 + q) * M) для компактного отрезка [q, M] subset (0, +inf)"
+      },
+      {
+        "name": "ln_compact_rho",
+        "kind": "Definition",
+        "role": "компактный радиус мажорации rho(q, M) = 1 - delta(q, M) внутри интервала (1/2, 1)"
+      },
+      {
+        "name": "ln_compact_rho_props",
+        "kind": "Lemma",
+        "role": "конструктивные границы 1/2 <= rho < 1 и попадание обоих редуцированных аргументов 1 - r и 1 - 1/r в [0, rho] для всех r из [q, M]"
+      },
+      {
+        "name": "ln_Q_stage_bound_compact",
+        "kind": "Lemma",
+        "role": "равномерная ограниченность всех стадий ln_Q на положительном отрезке [q, M]"
+      },
+      {
+        "name": "ln_Q_uniform_tail_compact",
+        "kind": "Lemma",
+        "role": "равномерная малость хвостов (equi-Cauchy) семейства процессов ln_Q r на компактном отрезке [q, M]"
+      },
+      {
+        "name": "ln_Q_lipschitz_compact",
+        "kind": "Lemma",
+        "role": "сквозная равномерная оценка Липшица стадий ln_Q через точку склейки r = 1 во всех четырёх знаковых режимах с константой 1 / (q * (1 - rho))"
+      },
+      {
+        "name": "clamp_above",
+        "kind": "Definition",
+        "role": "усечение рациональных приближений положительного процесса снизу положительным барьером q / 2"
+      },
+      {
+        "name": "clamp_above_bounds",
+        "kind": "Lemma",
+        "role": "гарантия попадания усечённых приближений положительного ограниченного процесса в компактный отрезок [q/2, B_P + q]"
+      },
+      {
+        "name": "ln_R_meta_cauchy",
+        "kind": "Lemma",
+        "role": "свойство meta_cauchy последовательности процессов ln_Q от усечённых приближений всякого положительного Коши-процесса"
+      },
+      {
+        "name": "ln_R_pos",
+        "kind": "Definition",
+        "role": "конструктивный вещественный логарифм ln_R_pos положительного Коши-процесса через диагональный предел полноты"
+      },
+      {
+        "name": "exp_R_ln_R_pos",
+        "kind": "Theorem",
+        "role": "правая обратность вещественного логарифма: exp_R(ln_R_pos P) ~~ P для всякого положительного Коши-процесса P"
+      },
+      {
+        "name": "exp_R_onto_positive_processes",
+        "kind": "Theorem",
+        "role": "закрытие горизонта Главы 16.4: сюръективность вещественной экспоненты exp_R на все положительные Коши-процессы за 0 аксиом"
+      },
+      {
+        "name": "exp_R_bijection_onto_pos",
+        "kind": "Theorem",
+        "role": "существование и единственность (с точностью до ~~) вещественного прообраза exp_R для каждого положительного Коши-процесса"
+      },
+      {
+        "name": "ln_R_pos_wd",
+        "kind": "Theorem",
+        "role": "независимость вещественного логарифма ln_R_pos от выбора свидетеля положительности и представителя класса эквивалентности"
+      },
+      {
+        "name": "ln_R_pos_exp_R",
+        "kind": "Theorem",
+        "role": "левая обратность вещественного логарифма: ln_R_pos(exp_R A) ~~ A для любого Коши-процесса A"
+      },
+      {
+        "name": "ln_R_pos_mul",
+        "kind": "Theorem",
+        "role": "изоморфизм групп на положительных процессах: ln_R_pos(P * R) ~~ ln_R_pos P + ln_R_pos R"
+      },
+      {
+        "name": "ln_R_pos_one",
+        "kind": "Theorem",
+        "role": "значение вещественного логарифма на единице: ln_R_pos 1 ~~ 0"
+      },
+      {
+        "name": "ln_R_pos_inv",
+        "kind": "Theorem",
+        "role": "логарифм мультипликативно обратного положительного процесса: ln_R_pos(P^{-1}) ~~ - ln_R_pos P"
+      },
+      {
+        "name": "cauchy_pos_wd",
+        "kind": "Lemma",
+        "role": "инвариантность предиката положительности Коши-процесса cauchy_pos относительно эквивалентности ~~"
+      },
+      {
+        "name": "cauchy_pos_mul_compat",
+        "kind": "Lemma",
+        "role": "замкнутость положительных Коши-процессов относительно умножения"
+      },
+      {
+        "name": "exp_R_strict_mono_iff",
+        "kind": "Theorem",
+        "role": "строгий порядковый изоморфизм вещественной экспоненты: A < B <-> exp_R A < exp_R B за 0 аксиом"
+      },
+      {
+        "name": "ln_R_pos_strict_mono_iff",
+        "kind": "Corollary",
+        "role": "строгая монотонность вещественного логарифма в обе стороны: P < R <-> ln_R_pos P < ln_R_pos R"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "mertens_asymmetric_0ax",
+        "analysis": "Если ряд модулей первого ряда сходится по Коши, а второй ряд просто сходится по Коши, то ряд-свёртка сходится к произведению сумм. Теорема Мертенса; прежде в корпусе была версия с абсолютной сходимостью обоих рядов.",
+        "tags": [
+          "Mertens theorem",
+          "Cauchy product"
+        ]
+      },
+      {
+        "name": "exp_R_ln_signed_is_inv_1mz",
+        "analysis": "Для всякого рационального z с |z| < 1 экспонента от суммы ряда −ln(1 − z) эквивалентна 1/(1 − z). Прежний мост был доказан на [0, 1).",
+        "tags": [
+          "logarithm",
+          "two-sided"
+        ]
+      },
+      {
+        "name": "ln_mul_two_sided",
+        "analysis": "L(x) + L(y) ~~ L(x + y − xy) для рациональных x, y при |x| < 1, |y| < 1, |x + y − xy| < 1, где L — сумма ряда −ln(1 − z). Отрицательные аргументы допущены.",
+        "tags": [
+          "functional equation",
+          "logarithm"
+        ]
+      },
+      {
+        "name": "exp_R_ln_R_pos",
+        "analysis": "Экспонента от логарифма процесса эквивалентна самому процессу: exp_R (ln_R_pos P …) ~~ P, для всякого процесса со свидетелем положительности.",
+        "tags": [
+          "logarithm",
+          "inverse"
+        ]
+      },
+      {
+        "name": "exp_R_bijection_onto_pos",
+        "analysis": "Три утверждения вместе: exp_R A положителен; из exp_R A ~~ exp_R B следует A ~~ B; у всякого положительного процесса есть прообраз, и он единствен с точностью до ~~.",
+        "tags": [
+          "bijection",
+          "surjectivity"
+        ]
+      },
+      {
+        "name": "exp_R_strict_mono_iff",
+        "analysis": "B − A положителен тогда и только тогда, когда exp_R B − exp_R A положителен: экспонента сохраняет и отражает строгий порядок.",
+        "tags": [
+          "order",
+          "monotone"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом доказаны теорема Мертенса о произведении рядов (один сходится абсолютно, другой — просто), функциональное уравнение логарифмического ряда на всём интервале |x| < 1 и построен логарифм положительного процесса Коши ln_R_pos; экспонента exp_R взаимно однозначна между процессами Коши и положительными процессами Коши и сохраняет строгий порядок.",
+      "caveat": "Всё содержание классическое (Мертенс 1875; Бишоп — Бриджес). Логарифм берётся от процесса вместе со свидетелем положительности: рациональная граница q > 0 и номер N, с которого стадии выше q; от выбора свидетеля значение не зависит (ln_R_pos_wd). ln_Q на неположительных рациональных равен нулю — служебное значение. Двустороннее уравнение ln_mul_two_sided — для рациональных x, y при |x| < 1, |y| < 1 и |x + y − xy| < 1, в переменной ряда −ln(1 − z). Все равенства — эквивалентность процессов ~~; «положительный» — cauchy_pos (стадии с некоторого места выше рациональной границы). Все 50 объявлений замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "Mertens theorem",
+      "logarithm",
+      "exponential",
+      "surjectivity",
+      "Cauchy process",
+      "Part XVI",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-16-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 50 объявлений Closed under the global context, coqchk пройден. Код и комментарии не менялись. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
+  },
+  {
+    "num": 2256,
+    "path": "src/analysis/BishopFunctionAndWeierstrass.v",
+    "cluster": "analysis",
+    "classical_counterpart": "Bishop's constructive continuous functions on a compact interval equipped with an explicit modulus of uniform continuity, uniform boundedness without compactness axioms, non-analyticity of piecewise-linear kinks, and Bernstein's constructive proof (1912) of the Weierstrass uniform polynomial approximation theorem for all degrees n via the variance bound x(1 - x)/n <= 1/(4n) (Bishop & Bridges, Constructive Analysis, Ch. 2.4 & Ch. 4) are classical constructive analysis. NEW: 0-axiom record BishopFun in ToS (uniformly continuous Q -> Q with a modulus; rational values at rational points), separation from analytic FormalPowerSeries via |x - 1/2|, all-degree Pascal-Bernstein moment identities extending analysis/StoneWeierstrass.v beyond degrees <= 2, and reification of every Bernstein approximant directly inside the Element layer is_polynomial of FPS.",
+    "title": "Uniformly continuous functions Q -> Q with a modulus on [a,b] (record BishopFun), separation from power series via |x - 1/2|, all-degree Bernstein moment identities, and 0-axiom Bernstein-Weierstrass approximation inside FPS",
+    "topic": "Record BishopFun a b with explicit modulus bf_mod, real process evaluation bf_eval and extensionality bf_eval_wd, compactness-free uniform boundedness bf_bounded, vector-space algebra and Lipschitz constructor mkLipschitzBishopFun, embedding of FPS stages fps_stage_to_bf, non-differentiable kink abs_half_bf with abs_half_not_differentiable_at_half and abs_half_not_power_series_on_unit_interval, Pascal master recurrence bernstein_master_step, all-degree moments bernstein_partition_of_unity_all, bernstein_first_moment_all, bernstein_variance_identity_all, FPS reification bernstein_fps with bernstein_fps_is_polynomial and bernstein_fps_stage_eq, and quantitative Weierstrass theorem bernstein_weierstrass_uniform_0ax.",
+    "role": "Closes the explicit Bishop-function horizon of Chapter 16.6 beyond the analytic FPS case and links the Element polynomial layer of Chapter 16.1 to uniform approximation of every BishopFun 0 1 (rational-valued at rational points) on [0, 1].",
+    "qed": 57,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat",
+      "ToS: CauchyReal, RealField, SeriesConvergence, CauchyProduct, PowerSeries, FormalPowerSeries",
+      "ToS: analysis.SeriesEvaluation, analysis.StoneWeierstrass"
+    ],
+    "err": {
+      "elements": "рациональные значения f(x) на точках отрезка [a, b]; явный рациональный модуль непрерывности omega(eps) > 0; узловые значения f(k/n) и коэффициенты полиномиальных рядов bernstein_fps.",
+      "roles": "запись BishopFun a b — равномерно непрерывная функция Q → Q с модулем (значения в рациональных точках рациональны), за пределами аналитических рядов; функция излома abs_half_bf как свидетель выхода за FPS; оператор Бернштейна bernstein_fps как проектор в Element-слой многочленов.",
+      "rules": "рекуррентность Паскаля bernstein_master_step для моментов Бернштейна порядка 0, 1, 2 при всех n; количественное расщепление по дельта-окрестности с оценкой дисперсии 1 / (4 n); единственность коэффициентов степенного ряда по значениям.",
+      "p4": "непрерывная функция за пределами аналитических рядов реифицирована парой (отображение на Q, модуль непрерывности), не является единым степенным рядом (свидетель |x - 1/2|), но равномерно приближается последовательностью конечных Element-многочленов bernstein_fps с вычислимой скоростью за 0 аксиом (78/78 объявлений замкнуты по Print Assumptions)."
+    },
+    "lemmas": [
+      {
+        "name": "BishopFun",
+        "kind": "Record",
+        "role": "запись реифицированной непрерывной по Бишопу функции на отрезке [a, b] с явным модулем равномерной непрерывности"
+      },
+      {
+        "name": "bf_eq",
+        "kind": "Definition",
+        "role": "экстенсиональное равенство функций Бишопа на рациональных точках отрезка [a, b]"
+      },
+      {
+        "name": "clamp_seg",
+        "kind": "Definition",
+        "role": "1-липшицева проекция рациональной прямой Q на отрезок [a, b]"
+      },
+      {
+        "name": "clamp_seg_in_range",
+        "kind": "Lemma",
+        "role": "принадлежность проекции clamp_seg a b x отрезку [a, b] при a <= b"
+      },
+      {
+        "name": "clamp_seg_id",
+        "kind": "Lemma",
+        "role": "неподвижность точек самого отрезка [a, b] под действием проекции clamp_seg"
+      },
+      {
+        "name": "clamp_seg_lipschitz",
+        "kind": "Lemma",
+        "role": "нерастягивающее свойство проекции clamp_seg: |clamp x - clamp y| <= |x - y|"
+      },
+      {
+        "name": "bf_eval_is_cauchy",
+        "kind": "Lemma",
+        "role": "сохранение сходимости по Коши при вычислении функции Бишопа на усечённых приближениях вещественного аргумента"
+      },
+      {
+        "name": "bf_eval",
+        "kind": "Definition",
+        "role": "конструктивный оператор вычисления функции Бишопа на вещественном аргументе-процессе P : CauchySeq"
+      },
+      {
+        "name": "bf_eval_wd",
+        "kind": "Theorem",
+        "role": "совместная экстенсиональность оператора bf_eval по эквивалентности функций bf_eq и процессов ~~"
+      },
+      {
+        "name": "bf_eval_on_rational",
+        "kind": "Lemma",
+        "role": "согласованность вещественного вычисления bf_eval с исходным рациональным отображением в рациональных точках отрезка"
+      },
+      {
+        "name": "archimedean_pos_nat",
+        "kind": "Lemma",
+        "role": "конструктивный выбор положительного натурального числа m > L по рациональной границе L"
+      },
+      {
+        "name": "bf_bounded",
+        "kind": "Theorem",
+        "role": "конструктивная равномерная ограниченность всякой функции Бишопа на отрезке [a, b] через конечное разбиение по модулю непрерывности omega(1)"
+      },
+      {
+        "name": "bf_const_wd",
+        "kind": "Lemma",
+        "role": "уважение постоянной функции к равенству Qeq"
+      },
+      {
+        "name": "bf_const_mod_pos",
+        "kind": "Lemma",
+        "role": "положительность модуля непрерывности постоянной функции Бишопа"
+      },
+      {
+        "name": "bf_const_uc",
+        "kind": "Lemma",
+        "role": "равномерная непрерывность постоянной функции на [a, b]"
+      },
+      {
+        "name": "bf_const",
+        "kind": "Definition",
+        "role": "постоянная функция как объект типа BishopFun a b (0 Defined)"
+      },
+      {
+        "name": "bf_id_wd",
+        "kind": "Lemma",
+        "role": "уважение тождественной функции к равенству Qeq"
+      },
+      {
+        "name": "bf_id_mod_pos",
+        "kind": "Lemma",
+        "role": "положительность линейного модуля непрерывности eps для тождественной функции"
+      },
+      {
+        "name": "bf_id_uc",
+        "kind": "Lemma",
+        "role": "равномерная непрерывность тождественной функции на [a, b]"
+      },
+      {
+        "name": "bf_id",
+        "kind": "Definition",
+        "role": "тождественная функция x |-> x как объект типа BishopFun a b"
+      },
+      {
+        "name": "bf_add_wd",
+        "kind": "Lemma",
+        "role": "уважение поточечной суммы двух функций Бишопа к равенству Qeq"
+      },
+      {
+        "name": "bf_add_mod_pos",
+        "kind": "Lemma",
+        "role": "положительность комбинированного модуля min(omega_f(eps/2), omega_g(eps/2)) для суммы функций Бишопа"
+      },
+      {
+        "name": "bf_add_uc",
+        "kind": "Lemma",
+        "role": "равномерная непрерывность суммы двух функций Бишопа"
+      },
+      {
+        "name": "bf_add",
+        "kind": "Definition",
+        "role": "сложение в алгебре функций Бишопа BishopFun a b"
+      },
+      {
+        "name": "bf_scale_wd",
+        "kind": "Lemma",
+        "role": "уважение масштабированной функции Бишопа к равенству Qeq"
+      },
+      {
+        "name": "bf_scale_mod_pos",
+        "kind": "Lemma",
+        "role": "положительность модуля непрерывности при умножении функции Бишопа на рациональный скаляр"
+      },
+      {
+        "name": "bf_scale_uc",
+        "kind": "Lemma",
+        "role": "равномерная непрерывность масштабированной функции Бишопа"
+      },
+      {
+        "name": "bf_scale",
+        "kind": "Definition",
+        "role": "умножение функции Бишопа на рациональную константу"
+      },
+      {
+        "name": "bf_neg",
+        "kind": "Definition",
+        "role": "противоположная функция Бишопа -f"
+      },
+      {
+        "name": "bf_sub",
+        "kind": "Definition",
+        "role": "разность функций Бишопа f - g"
+      },
+      {
+        "name": "lipschitz_bf_mod_pos",
+        "kind": "Lemma",
+        "role": "положительность модуля eps / (L + 1) для конструктора липшицевых функций Бишопа"
+      },
+      {
+        "name": "lipschitz_bf_uc",
+        "kind": "Lemma",
+        "role": "вывод равномерной непрерывности из условия Липшица с неотрицательной константой L"
+      },
+      {
+        "name": "mkLipschitzBishopFun",
+        "kind": "Definition",
+        "role": "общий конструктор объекта BishopFun a b из любой липшицевой на [a, b] рациональной функции"
+      },
+      {
+        "name": "poly_lip_term",
+        "kind": "Definition",
+        "role": "почленный вклад k |a_k| M^{k-1} в константу Липшица частичной суммы степенного ряда"
+      },
+      {
+        "name": "poly_lip_const",
+        "kind": "Definition",
+        "role": "явная константа Липшица полиномиального усечения формального ряда на отрезке [-M, M]"
+      },
+      {
+        "name": "poly_lip_term_nonneg",
+        "kind": "Lemma",
+        "role": "неотрицательность почленных вкладов poly_lip_term при M >= 0"
+      },
+      {
+        "name": "poly_lip_const_pos",
+        "kind": "Lemma",
+        "role": "строгая положительность константы Липшица poly_lip_const"
+      },
+      {
+        "name": "stage_wd_x",
+        "kind": "Lemma",
+        "role": "морфизм Qeq по аргументу x для конечной частичной суммы stage формального ряда"
+      },
+      {
+        "name": "stage_lipschitz_on_seg",
+        "kind": "Lemma",
+        "role": "оценка Липшица конечного усечения stage формального ряда на любом ограниченном отрезке [a, b]"
+      },
+      {
+        "name": "fps_stage_to_bf",
+        "kind": "Definition",
+        "role": "каноническое вложение всякого полиномиального усечения формального ряда FPS в пространство BishopFun a b"
+      },
+      {
+        "name": "abs_half_q",
+        "kind": "Definition",
+        "role": "неаналитическая непрерывная функция излома |x - 1/2| на рациональных точках"
+      },
+      {
+        "name": "abs_half_wd",
+        "kind": "Lemma",
+        "role": "морфизм Qeq для функции излома abs_half_q"
+      },
+      {
+        "name": "abs_half_lipschitz",
+        "kind": "Lemma",
+        "role": "1-липшицевость функции излома |x - 1/2|"
+      },
+      {
+        "name": "abs_half_bf",
+        "kind": "Definition",
+        "role": "функция излома |x - 1/2| как реифицированный объект пространства BishopFun 0 1"
+      },
+      {
+        "name": "has_derivative_at",
+        "kind": "Definition",
+        "role": "предикат поточечной дифференцируемости рациональной функции в точке x_0 с вещественной производной-процессом L"
+      },
+      {
+        "name": "abs_half_not_differentiable_at_half",
+        "kind": "Theorem",
+        "role": "отсутствие производной у функции |x - 1/2| в точке x = 1/2 из-за расхождения правого наклона +1 и левого наклона -1"
+      },
+      {
+        "name": "abs_half_not_power_series_on_unit_interval",
+        "kind": "Theorem",
+        "role": "строгое отделение пространства BishopFun 0 1 от аналитического слоя FPS: никакой ряд с геометрической оценкой коэффициентов не представляет |x - 1/2| на [0, 1]"
+      },
+      {
+        "name": "qpower_eq_Qpow",
+        "kind": "Lemma",
+        "role": "совпадение локальной степени qpower из StoneWeierstrass.v со стандартной степенью Qpow корпуса"
+      },
+      {
+        "name": "bernstein_basis_0_0",
+        "kind": "Lemma",
+        "role": "краевое значение базисного многочлена Бернштейна B_{0,0}(x) == 1"
+      },
+      {
+        "name": "bernstein_basis_Sn_0",
+        "kind": "Lemma",
+        "role": "левый краевой базисный многочлен Бернштейна B_{n+1,0}(x) == (1 - x) B_{n,0}(x)"
+      },
+      {
+        "name": "bernstein_basis_Sn_Sn",
+        "kind": "Lemma",
+        "role": "правый краевой базисный многочлен Бернштейна B_{n+1,n+1}(x) == x B_{n,n}(x)"
+      },
+      {
+        "name": "bernstein_basis_pascal",
+        "kind": "Lemma",
+        "role": "тождество треугольника Паскаля для внутренних базисных многочленов Бернштейна степени n + 1"
+      },
+      {
+        "name": "bernstein_basis_nonneg",
+        "kind": "Lemma",
+        "role": "неотрицательность всех базисных многочленов Бернштейна B_{n,k}(x) >= 0 при x из [0, 1]"
+      },
+      {
+        "name": "bernstein_weighted",
+        "kind": "Definition",
+        "role": "обобщённая взвешенная сумма базисных многочленов Бернштейна sum_{k=0}^m w(k) B_{n,k}(x)"
+      },
+      {
+        "name": "bernstein_weighted_ext",
+        "kind": "Lemma",
+        "role": "экстенсиональность взвешенной суммы Бернштейна по весовой функции на индексах k <= m"
+      },
+      {
+        "name": "bernstein_weighted_add",
+        "kind": "Lemma",
+        "role": "аддитивность взвешенной суммы Бернштейна по весам"
+      },
+      {
+        "name": "bernstein_weighted_scale",
+        "kind": "Lemma",
+        "role": "однородность взвешенной суммы Бернштейна при умножении весов на скаляр"
+      },
+      {
+        "name": "bernstein_weighted_mono",
+        "kind": "Lemma",
+        "role": "монотонность взвешенной суммы Бернштейна по весам при x из [0, 1]"
+      },
+      {
+        "name": "bernstein_sum_eq_weighted",
+        "kind": "Lemma",
+        "role": "совпадение bernstein_sum из StoneWeierstrass.v со взвешенной суммой единичных весов"
+      },
+      {
+        "name": "bernstein_poly_eq_weighted",
+        "kind": "Lemma",
+        "role": "представление многочлена Бернштейна bernstein_poly как взвешенной суммы узловых значений f(k/n)"
+      },
+      {
+        "name": "bernstein_master_step",
+        "kind": "Theorem",
+        "role": "главная рекуррентность Паскаля для взвешенных сумм Бернштейна произвольной степени n + 1"
+      },
+      {
+        "name": "bernstein_partition_of_unity_all",
+        "kind": "Theorem",
+        "role": "нулевой момент (разбиение единицы) для всех степеней n: sum_{k=0}^n B_{n,k}(x) == 1"
+      },
+      {
+        "name": "bernstein_sum_partition_of_unity_all",
+        "kind": "Corollary",
+        "role": "следствие о разбиении единицы в терминах функции bernstein_sum из StoneWeierstrass.v для всех n"
+      },
+      {
+        "name": "bernstein_first_moment_all",
+        "kind": "Theorem",
+        "role": "первый момент Бернштейна для всех степеней n: sum_{k=0}^n k B_{n,k}(x) == n * x"
+      },
+      {
+        "name": "bernstein_reproduces_linear_all",
+        "kind": "Corollary",
+        "role": "точное воспроизведение аффинных функций c_0 + c_1 x оператором Бернштейна при всех n >= 1"
+      },
+      {
+        "name": "bernstein_variance_identity_all",
+        "kind": "Theorem",
+        "role": "точное центральное тождество дисперсии Бернштейна для всех n: sum_{k=0}^n (k - n x)^2 B_{n,k}(x) == n x (1 - x)"
+      },
+      {
+        "name": "bernstein_variance_bound_all",
+        "kind": "Corollary",
+        "role": "равномерная оценка квадратичного отклонения Бернштейна на [0, 1] величиной 1 / (4 n) при всех n >= 1"
+      },
+      {
+        "name": "bernstein_basis_fps",
+        "kind": "Definition",
+        "role": "реификация базисного многочлена Бернштейна B_{n,k} непосредственно как формального ряда в FPS"
+      },
+      {
+        "name": "bernstein_node_val",
+        "kind": "Definition",
+        "role": "узловое значение функции в точке k / n (с канонической обработкой n = 0)"
+      },
+      {
+        "name": "bernstein_fps",
+        "kind": "Definition",
+        "role": "реификация аппроксимирующего многочлена Бернштейна B_n(f) как объекта формального ряда FPS"
+      },
+      {
+        "name": "stage_extend_zero",
+        "kind": "Lemma",
+        "role": "неизменность частичной суммы stage при расширении горизонта суммирования за пределы носителя многочлена"
+      },
+      {
+        "name": "fps_mul_deg_and_stage",
+        "kind": "Lemma",
+        "role": "одновременная оценка степени и мультипликативность конечной оценки stage для свёртки двух многочленов в FPS"
+      },
+      {
+        "name": "linear_pow_deg_and_stage",
+        "kind": "Lemma",
+        "role": "степень и точное значение конечной оценки stage для степени линейного двучлена (c + d X)^m в FPS"
+      },
+      {
+        "name": "bernstein_basis_fps_deg_and_stage",
+        "kind": "Lemma",
+        "role": "ограничение носителя степенью n и совпадение оценки bernstein_basis_fps с bernstein_basis при всех x"
+      },
+      {
+        "name": "bernstein_fps_is_polynomial",
+        "kind": "Theorem",
+        "role": "принадлежность каждого ряда Бернштейна bernstein_fps fn n Element-слою многочленов is_polynomial в FPS"
+      },
+      {
+        "name": "bernstein_fps_stage_eq",
+        "kind": "Theorem",
+        "role": "точное совпадение полиномиальной оценки ряда bernstein_fps на стадии n со значением bernstein_poly fn n x"
+      },
+      {
+        "name": "bernstein_weierstrass_uniform_0ax",
+        "kind": "Theorem",
+        "role": "конструктивная теорема Вейерштрасса — Бернштейна за 0 аксиом с явной количественной скоростью равномерного приближения всякой BishopFun 0 1"
+      },
+      {
+        "name": "bernstein_is_polynomial_approx_all",
+        "kind": "Corollary",
+        "role": "плотность Element-слоя многочленов FPS во всём пространстве непрерывных по Бишопу функций BishopFun 0 1 за 0 аксиом"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "bf_bounded",
+        "analysis": "Всякая функция записи BishopFun на отрезке ограничена: есть рациональное M > 0 с |f(x)| ≤ M во всех рациональных точках отрезка. Граница берётся с конечной сетки шага, данного модулем; теорема о компактности не нужна.",
+        "tags": [
+          "boundedness",
+          "modulus"
+        ]
+      },
+      {
+        "name": "abs_half_not_differentiable_at_half",
+        "analysis": "У функции |x − 1/2| нет производной в точке 1/2: никакой процесс L не служит пределом разностных отношений (справа наклон +1, слева −1).",
+        "tags": [
+          "non-differentiable",
+          "kink"
+        ]
+      },
+      {
+        "name": "abs_half_not_power_series_on_unit_interval",
+        "analysis": "Никакой степенной ряд с центром в нуле и оценкой |a_n| ≤ B·R^n при R < 1 не равен |x − 1/2| во всех рациональных точках [0,1].",
+        "tags": [
+          "non-analytic",
+          "separation"
+        ]
+      },
+      {
+        "name": "bernstein_variance_identity_all",
+        "analysis": "Для всех n: сумма (k − n·x)²·B_{n,k}(x) равна n·x·(1 − x). Вместе с разбиением единицы и первым моментом получено из одной рекуррентности Паскаля (bernstein_master_step); прежде в корпусе тождества стояли для степеней не выше двух.",
+        "tags": [
+          "Bernstein moments",
+          "variance"
+        ]
+      },
+      {
+        "name": "bernstein_weierstrass_uniform_0ax",
+        "analysis": "Для всякой f записи BishopFun 0 1 и всякого eps > 0 есть N: при всех n ≥ N многочлен Бернштейна степени n отличается от f меньше чем на eps во всех рациональных точках [0,1], и этот многочлен есть ряд слоя is_polynomial.",
+        "tags": [
+          "Weierstrass approximation",
+          "uniform"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом оформлен класс равномерно непрерывных функций с рациональными значениями в рациональных точках и явным модулем непрерывности (запись BishopFun); показано, что |x − 1/2| в него входит, а степенным рядом на [0,1] не задаётся; доказана теорема Вейерштрасса — Бернштейна для функций этого класса при всех степенях n, и каждое приближение есть многочлен слоя Элементов.",
+      "caveat": "Всё содержание классическое (Бернштейн 1912; Бишоп — Бриджес). Запись BishopFun a b — функция Q → Q с модулем равномерной непрерывности на рациональных точках отрезка: значения в рациональных точках рациональны. Функции с иррациональными значениями в рациональных точках (экспонента, корень) в запись не входят; общий класс непрерывных по Бишопу функций, у которых значения — процессы, не оформлен. Приближение Бернштейна доказано в рациональных точках [0,1]; на процессы Коши функция переносится через bf_eval (срезка на отрезок), перенос самой теоремы о приближении на процессы не доказан. Отделение от рядов: |x − 1/2| не задаётся на [0,1] степенным рядом с центром в нуле и геометрической оценкой коэффициентов при R < 1 (радиус сходимости больше единицы); отдельно доказано, что в точке 1/2 у неё нет производной. Все 78 объявлений замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "uniform continuity",
+      "modulus of continuity",
+      "Bernstein polynomials",
+      "Weierstrass approximation",
+      "non-analytic",
+      "Part XVI",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-16-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 78 объявлений Closed under the global context, coqchk пройден. При приёмке в комментариях файла сужено: о записи BishopFun сказано, что это функции Q → Q с рациональными значениями в рациональных точках и что приближение доказано в рациональных точках отрезка. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
+  },
+  {
+    "num": 2257,
+    "path": "src/analysis/ProcessFunctionals.v",
+    "cluster": "analysis",
+    "classical_counterpart": "Formal antiderivatives of power series, Riesz/Bishop bounded linear functionals on C([0, 1]) in the uniform norm, convergence of Bernstein quadratures, and termwise Riemann integration of uniformly convergent power series inside their disk of convergence (Bishop & Bridges, Constructive Analysis, Ch. 2.6 & Ch. 4) are classical functional and real analysis. NEW: 0-axiom formalization of the third rung (number -> function -> functional) of the reification ladder of Chapters 16.1 and 16.6, proving sharp iff criteria for the Level-3 Element/role-limit boundary on evaluation and integration functionals and bridging ProcessRiemannComplete.integral_process with FormalPowerSeries via fps_integ.",
+    "title": "Third rung of the reification ladder: formal antiderivative fps_integ, sharp Level-3 Element/role-limit boundary on functionals, termwise power-series Riemann integration, and calculus of ProcessFunctionals on BishopFun 0 1",
+    "topic": "Formal antiderivative fps_integ with formal FTC (fps_deriv_integ, fps_integ_deriv, fps_integ_geom_is_log1m, fps_integ_exp_is_expm1), Level-3 finitization predicate is_element_functional via finite weight lists list Q, Element witnesses delta0_is_element_functional and coeff_functional_is_element, sharp role-limit characterizations eval_functional_element_iff_zero and integ_functional_element_iff_zero, Record ProcessFunctional on BishopFun 0 1 with vector addition pf_plus, Bernstein approximation pf_bernstein_convergence_0ax, evaluation pf_eval_at, Riemann integral pf_riemann_01, quadrature convergence riemann_bernstein_quadrature_convergence_0ax, and analytic termwise power-series integration termwise_integration_power_series_0ax.",
+    "role": "Closes the explicit third-rung functional horizon of Chapter 16.1 (§16.1.5 table) and Chapter 16.6 (§16.6.4), establishing the Element/role-limit finitization boundary on functionals and connecting Chapter 5 Riemann integration with Chapter 16 formal power series.",
+    "qed": 40,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, PeanoNat, List",
+      "ToS: CauchyReal, RealField, SeriesConvergence, CauchyProduct, PowerSeries, FormalPowerSeries, FPSEval, Tannery",
+      "ToS: process.ProcessDerivative, process.ProcessMCT, process.ProcessFubiniGeneral, RiemannIntegration, process.ProcessRiemannComplete",
+      "ToS: analysis.SeriesEvaluation, analysis.BishopFunctionAndWeierstrass"
+    ],
+    "err": {
+      "elements": "конечные списки рациональных весов w : list Q для финитных функционалов; левые суммы Римана на равномерных сетках; значения функционалов на полиномиальных аппроксимантах Бернштейна B_n(f).",
+      "roles": "формальная первообразная fps_integ; финитные Element-функционалы (delta_0 и k-й коэффициент Тейлора) против role-limit функционалов аналитической оценки и определённого интеграла при x_0 <> 0; запись ProcessFunctional на пространстве BishopFun 0 1.",
+      "rules": "лемма аннулирования конечного весового списка на мономах высокого порядка X^N; количественная оценка квадратуры монома через остаток Тейлора первого порядка; липшицева устойчивость функционалов в равномерной норме |Phi(f) - Phi(g)| <= ||Phi|| ||f - g||_inf.",
+      "p4": "третья ступень лестницы реификации (число -> функция -> функционал) подчиняется тому же разрезу P4: функционал является Element тогда и только тогда, когда он сводится к конечному списку весов (в точке x_0 == 0), а при 0 < |x_0| < 1 вычисление и интеграл суть role-limit процессы, сходящиеся вдоль полиномиальных приближений за 0 аксиом (54/54 объявлений замкнуты по Print Assumptions)."
+    },
+    "lemmas": [
+      {
+        "name": "fps_integ",
+        "kind": "Definition",
+        "role": "формальная первообразная (интеграл от 0 до X) коэффициент-процесса: (int f)_0 = 0, (int f)_{n+1} = f_n / (n + 1)"
+      },
+      {
+        "name": "fps_integ_at_0",
+        "kind": "Lemma",
+        "role": "зануление свободного члена формальной первообразной в нуле"
+      },
+      {
+        "name": "fps_integ_proper",
+        "kind": "Instance",
+        "role": "согласованность формальной первообразной fps_integ с равенством рядов fps_eq"
+      },
+      {
+        "name": "fps_integ_add",
+        "kind": "Lemma",
+        "role": "аддитивность формальной первообразной на коэффициент-процессах"
+      },
+      {
+        "name": "fps_integ_scale",
+        "kind": "Lemma",
+        "role": "однородность формальной первообразной относительно умножения на скаляр"
+      },
+      {
+        "name": "fps_integ_is_polynomial",
+        "kind": "Lemma",
+        "role": "сохранение Element-класса многочленов is_polynomial под действием формального интегрирования"
+      },
+      {
+        "name": "fps_deriv_integ",
+        "kind": "Theorem",
+        "role": "первая основная теорема формального исчисления: производная формальной первообразной равна исходному ряду"
+      },
+      {
+        "name": "fps_integ_deriv",
+        "kind": "Theorem",
+        "role": "вторая основная теорема формального исчисления (формула Ньютона — Лейбница на коэффициентах): int (f') == f - f(0)"
+      },
+      {
+        "name": "fps_integ_geom_is_log1m",
+        "kind": "Theorem",
+        "role": "формальная первообразная геометрического ряда geom_fps совпадает с логарифмическим рядом log1m_fps"
+      },
+      {
+        "name": "fps_integ_exp_is_expm1",
+        "kind": "Theorem",
+        "role": "формальная первообразная экспоненциального ряда exp_fps совпадает с exp_fps - 1"
+      },
+      {
+        "name": "fps_integ_coeff_le",
+        "kind": "Lemma",
+        "role": "сохранение геометрической мажоранты коэффициентов |a_n| <= B R^n при переходе к формальной первообразной"
+      },
+      {
+        "name": "fps_integ_coeff_le1",
+        "kind": "Lemma",
+        "role": "сохранение единичной ограниченности коэффициентов |a_n| <= 1 у формальной первообразной"
+      },
+      {
+        "name": "geom_bounded_integ_converges",
+        "kind": "Theorem",
+        "role": "сохранение аналитической сходимости внутри круга |x| R < 1 при почленном формальном интегрировании ряда"
+      },
+      {
+        "name": "eval_weight_list",
+        "kind": "Fixpoint",
+        "role": "вычисление линейной комбинации первых коэффициентов формального ряда по конечному списку рациональных весов"
+      },
+      {
+        "name": "finitary_fps_functional",
+        "kind": "Definition",
+        "role": "финитный рациональный функционал на FPS, заданный конечным списком весов list Q"
+      },
+      {
+        "name": "BoundedFPSFunctional",
+        "kind": "Definition",
+        "role": "тип функционалов третьего уровня из единично ограниченных формальных рядов в вещественные процессы Коши"
+      },
+      {
+        "name": "is_element_functional",
+        "kind": "Definition",
+        "role": "предикат Element-стороны третьего уровня лестницы реификации: эквивалентность функционала конечному списку весов"
+      },
+      {
+        "name": "delta0_functional",
+        "kind": "Definition",
+        "role": "функционал вычисления значения формального ряда в начале координат delta_0(a) = a_0"
+      },
+      {
+        "name": "delta0_is_element_functional",
+        "kind": "Lemma",
+        "role": "принадлежность функционала вычисления в нуле delta0_functional Element-стороне третьего уровня (список весов [1])"
+      },
+      {
+        "name": "unit_weight_at",
+        "kind": "Fixpoint",
+        "role": "конечный список весов с единицей на позиции k и нулями на остальных местах"
+      },
+      {
+        "name": "eval_unit_weight_at",
+        "kind": "Lemma",
+        "role": "извлечение ровно k-го коэффициента Тейлора a_k действием весового списка unit_weight_at k"
+      },
+      {
+        "name": "coeff_functional",
+        "kind": "Definition",
+        "role": "функционал извлечения k-го коэффициента Тейлора формального ряда"
+      },
+      {
+        "name": "coeff_functional_is_element",
+        "kind": "Theorem",
+        "role": "принадлежность функционала k-го коэффициента Тейлора Element-стороне третьего уровня при каждом k"
+      },
+      {
+        "name": "eval_weight_list_high_order",
+        "kind": "Lemma",
+        "role": "лемма аннулирования: всякий конечный список весов длины N зануляется на любом ряде порядка >= N"
+      },
+      {
+        "name": "X_pow_coeff_le1",
+        "kind": "Lemma",
+        "role": "принадлежность монома X^m носителю единично ограниченных формальных рядов"
+      },
+      {
+        "name": "cauchy_const_inj",
+        "kind": "Lemma",
+        "role": "инъективность вложения рациональных констант cauchy_const относительно эквивалентности процессов ~~"
+      },
+      {
+        "name": "Qpow_nonzero",
+        "kind": "Lemma",
+        "role": "необращение в нуль степени ненулевого рационального числа x_0^k <> 0"
+      },
+      {
+        "name": "eval_functional",
+        "kind": "Definition",
+        "role": "функционал аналитического вычисления формального ряда в точке x_0 (|x_0| < 1)"
+      },
+      {
+        "name": "eval_X_pow_at",
+        "kind": "Lemma",
+        "role": "значение функционала вычисления eval_functional в точке x_0 на мономе X^m равно константе x_0^m"
+      },
+      {
+        "name": "eval_functional_element_iff_zero",
+        "kind": "Theorem",
+        "role": "точная граница финитизации 3-го уровня для вычисления значения: eval_{x_0} является Element-функционалом тогда и только тогда, когда x_0 == 0"
+      },
+      {
+        "name": "integ_functional",
+        "kind": "Definition",
+        "role": "функционал определённого интегрирования формального ряда на [0, x_0] при |x_0| < 1"
+      },
+      {
+        "name": "integ_functional_element_iff_zero",
+        "kind": "Theorem",
+        "role": "точная граница финитизации 3-го уровня для определённого интеграла: I_{[0,x_0]} является Element-функционалом тогда и только тогда, когда x_0 == 0"
+      },
+      {
+        "name": "monomial_taylor1_remainder_bound",
+        "kind": "Lemma",
+        "role": "точная оценка остатка Тейлора первого порядка для монома: 0 <= b^k - a^k - k a^{k-1}(b - a) <= k^2 M^{k-2}(b - a)^2"
+      },
+      {
+        "name": "riemann_monomial_rate_0_x",
+        "kind": "Lemma",
+        "role": "количественная скорость сходимости левых сумм Римана монома t^k к x^{k+1}/(k+1) порядка O(1/M)"
+      },
+      {
+        "name": "riemann_stage_fps_integ",
+        "kind": "Theorem",
+        "role": "формула Ньютона — Лейбница для сумм Римана полиномиального усечения формального ряда на [0, x]"
+      },
+      {
+        "name": "ProcessFunctional",
+        "kind": "Record",
+        "role": "запись реифицированного линейного ограниченного в sup-норме процесс-функционала на пространстве BishopFun 0 1"
+      },
+      {
+        "name": "pf_wd",
+        "kind": "Lemma",
+        "role": "экстенсиональность всякого процесс-функционала ProcessFunctional относительно равенства функций Бишопа bf_eq"
+      },
+      {
+        "name": "pf_plus_norm_nonneg",
+        "kind": "Lemma",
+        "role": "неотрицательность нормы суммы двух процесс-функционалов"
+      },
+      {
+        "name": "pf_plus_add",
+        "kind": "Lemma",
+        "role": "линейность по сложению для суммы двух процесс-функционалов"
+      },
+      {
+        "name": "pf_plus_scale",
+        "kind": "Lemma",
+        "role": "однородность по умножению на скаляр для суммы двух процесс-функционалов"
+      },
+      {
+        "name": "pf_plus_lip",
+        "kind": "Lemma",
+        "role": "липшицева ограниченность в sup-норме для суммы двух процесс-функционалов"
+      },
+      {
+        "name": "pf_plus",
+        "kind": "Definition",
+        "role": "операция сложения в пространстве процесс-функционалов ProcessFunctional (0 Defined)"
+      },
+      {
+        "name": "pf_bernstein_convergence_0ax",
+        "kind": "Theorem",
+        "role": "общая теорема сходимости процесс-функционалов вдоль аппроксимаций Бернштейна Phi(B_n(f)) -> Phi(f) с явной оценкой скорости за 0 аксиом"
+      },
+      {
+        "name": "pf_eval_at_add",
+        "kind": "Lemma",
+        "role": "аддитивность точечного функционала вычисления на функциях Бишопа"
+      },
+      {
+        "name": "pf_eval_at_scale",
+        "kind": "Lemma",
+        "role": "однородность точечного функционала вычисления на функциях Бишопа"
+      },
+      {
+        "name": "pf_eval_at_lip",
+        "kind": "Lemma",
+        "role": "1-ограниченность точечного функционала вычисления в равномерной норме на [0, 1]"
+      },
+      {
+        "name": "pf_eval_at",
+        "kind": "Definition",
+        "role": "точечное вычисление в рациональной или вещественной точке отрезка [0, 1] как обитатель ProcessFunctional"
+      },
+      {
+        "name": "bf_ucont_on",
+        "kind": "Lemma",
+        "role": "вложение всякой функции Бишопа BishopFun 0 1 в предикат равномерной непрерывности ucont_on из ProcessRiemannComplete.v"
+      },
+      {
+        "name": "bf_riemann_01",
+        "kind": "Definition",
+        "role": "конструктивный определённый интеграл Римана на [0, 1] для любой функции из BishopFun 0 1"
+      },
+      {
+        "name": "bf_riemann_01_add",
+        "kind": "Lemma",
+        "role": "линейность интеграла Римана bf_riemann_01 по сложению функций Бишопа"
+      },
+      {
+        "name": "bf_riemann_01_scale",
+        "kind": "Lemma",
+        "role": "однородность интеграла Римана bf_riemann_01 по умножению на рациональный скаляр"
+      },
+      {
+        "name": "bf_riemann_01_lip",
+        "kind": "Lemma",
+        "role": "1-липшицева устойчивость интеграла Римана bf_riemann_01 в равномерной норме на [0, 1]"
+      },
+      {
+        "name": "pf_riemann_01",
+        "kind": "Definition",
+        "role": "конструктивный интеграл Римана на [0, 1] как обитатель типа ProcessFunctional (третья ступень лестницы реификации)"
+      },
+      {
+        "name": "riemann_bernstein_quadrature_convergence_0ax",
+        "kind": "Theorem",
+        "role": "сходимость квадратур Бернштейна к интегралу Римана для любой непрерывной по Бишопу функции на [0, 1] за 0 аксиом"
+      },
+      {
+        "name": "termwise_integration_power_series_0ax",
+        "kind": "Theorem",
+        "role": "теорема о почленном интегрировании сходящегося степенного ряда на [0, x]: совпадение интеграла Римана суммы ряда со значением формальной первообразной eval (fps_integ a) x за 0 аксиом"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "fps_integ_deriv",
+        "analysis": "Формальная первообразная производной ряда равна f − f(0). В паре с fps_deriv_integ (производная первообразной равна f) — формула Ньютона — Лейбница на коэффициентах.",
+        "tags": [
+          "formal antiderivative",
+          "FTC"
+        ]
+      },
+      {
+        "name": "eval_functional_element_iff_zero",
+        "analysis": "При |x0| < 1 вычисление ряда в точке x0 равно конечной взвешенной сумме коэффициентов тогда и только тогда, когда x0 = 0.",
+        "tags": [
+          "point evaluation",
+          "finitization boundary"
+        ]
+      },
+      {
+        "name": "integ_functional_element_iff_zero",
+        "analysis": "При |x0| < 1 интеграл ряда по [0, x0] равен конечной взвешенной сумме коэффициентов тогда и только тогда, когда x0 = 0.",
+        "tags": [
+          "integration",
+          "finitization boundary"
+        ]
+      },
+      {
+        "name": "pf_bernstein_convergence_0ax",
+        "analysis": "Для всякого ограниченного линейного функционала Φ на BishopFun 0 1 значения на многочленах Бернштейна функции f сходятся к Φ(f).",
+        "tags": [
+          "functional",
+          "Bernstein"
+        ]
+      },
+      {
+        "name": "riemann_bernstein_quadrature_convergence_0ax",
+        "analysis": "Интеграл Римана по [0,1] от многочлена Бернштейна равен значению его формальной первообразной в точке 1, и эти числа сходятся к интегралу f.",
+        "tags": [
+          "Bernstein quadrature",
+          "Riemann integral"
+        ]
+      },
+      {
+        "name": "termwise_integration_power_series_0ax",
+        "analysis": "Если коэффициенты ряда оценены геометрически, 0 < x, R·x < 1 и сумма ряда на [0, x] дана функцией f записи BishopFun 0 x, то интеграл Римана f по [0, x] эквивалентен значению формальной первообразной ряда в точке x.",
+        "tags": [
+          "termwise integration",
+          "power series"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом построена третья ступень — функционалы над рядами и над функциями записи BishopFun 0 1; для вычисления в точке и интеграла по [0, x0] доказан критерий: функционал равен конечной взвешенной сумме коэффициентов ровно при x0 = 0; доказаны почленное интегрирование по Риману через формальную первообразную fps_integ для рядов с рациональной суммой в рациональных точках и сходимость квадратур Бернштейна.",
+      "caveat": "Всё содержание классическое (Рис; Бишоп — Бриджес). «Элемент» здесь — функционал, равный конечной взвешенной сумме коэффициентов ряда (конечный список рациональных весов), на рядах с |a_n| ≤ 1; вычисление в точке x0 и интеграл по [0, x0] при |x0| < 1 таковы ровно при x0 = 0. Слово «роль-предел» для остальных — чтение корпуса: теоремы утверждают «не равен никакой конечной взвешенной сумме коэффициентов». ProcessFunctional — линейный функционал на BishopFun 0 1 с рациональной оценкой нормы; BishopFun — функции Q → Q. Почленное интегрирование (termwise_integration_power_series_0ax) требует, чтобы сумма ряда на [0, x] была задана функцией записи BishopFun 0 x, то есть была рациональной в рациональных точках: геометрический ряд подходит, экспонента — нет; условия — 0 < x и R·x < 1. Все 55 объявлений (с экземпляром Proper) замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "functional",
+      "formal antiderivative",
+      "termwise integration",
+      "Bernstein quadrature",
+      "finitization boundary",
+      "Part XVI",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-16-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 55 объявлений Closed under the global context, coqchk пройден. При приёмке в комментариях файла сужено: у почленного интегрирования названо условие — сумма ряда рациональна в рациональных точках (экспонента вне условия); слово «FULL» снято. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
   }
 ]
