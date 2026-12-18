@@ -2986,5 +2986,4103 @@
       "role-limit"
     ],
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2249,
+    "path": "src/cs/UniversalWhileAndInvariance.v",
+    "cluster": "cs",
+    "classical_counterpart": "Universal register/tree self-interpreters, Kleene's s-m-n parameterization theorem and second recursion theorem, Tarski's undefinability of truth inside a programming language, Post's theorem (decidable <-> RE and co-RE), and Solomonoff-Kolmogorov additive invariance across universal decoders (Kleene 1938/1952; Post 1944; Kolmogorov 1965) are classical computability theory. NEW: 0-axiom constructive formalization with no premises about the language, directly inside the 7-constructor binary-tree language of cs/WhileLanguage.v.",
+    "title": "Explicit self-interpreter Univ, s-m-n theorem, Kleene's second recursion theorem, internal Tarski undefinability, Post's theorem, and Kolmogorov additive invariance in WhileLanguage",
+    "topic": "Lazy branching IfL, explicit stack-machine self-interpreter Univ : prog (univ_universal : exec Univ (N (code p) x) y <-> exec p x y), total specializer smn : prog (smn_spec), Kleene's second recursion theorem (kleene_second_recursion_univ, kleene_second_recursion_code), an internal Tarski-style theorem with no premises about the language (while_tarski_no_total_truth_prog), RE <> co-RE and Post's theorem via lockstep interleaving (diag_halts_is_re, complement_diag_halts_not_re, post_theorem), and Kolmogorov additive invariance (kolmogorov_invariance_univ, kolmogorov_invariance_code, universal_decoders_bi_invariant).",
+    "role": "Closes the Kolmogorov machine-invariance horizon of Part XV Chapters 15.3 and 15.7 and internalizes self-interpretation, s-m-n, Kleene recursion, Tarski undefinability, and Post's theorem inside cs/WhileLanguage.v, with no premises about the language.",
+    "qed": 47,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Lia, Wf_nat",
+      "ToS: cs.WhileLanguage"
+    ],
+    "err": {
+      "elements": "бинарные деревья data; программы языка WhileLanguage и их коды code p; кадры продолжений FEval, FAfterLeft, FCons и конфигурации стека; пары (декодер, код описания).",
+      "roles": "универсальный интерпретатор Univ; специализатор кодов smn; неподвижная точка трансформации кода kleene_fix; положительный и отрицательный полуразрешители в чередующем решателе Поста; универсальный декодер описаний.",
+      "rules": "ленивое ветвление IfL; пошаговый переход стековой машины univ_step; поочерёдная развёртка двух полуразрешителей в post_decider; аддитивная граница длины описания sz c <= sz d + C при переводе на универсальный декодер.",
+      "p4": "самоинтерпретация, теорема Поста, неподвижная точка Клини и инвариантность длины описания построены явными конечными комбинаторами prog над индуктивной операционной семантикой exec за 0 аксиом (все 104 объявления замкнуты по Print Assumptions)."
+    },
+    "lemmas": [
+      {
+        "name": "Guard",
+        "kind": "Definition",
+        "role": "ленивый комбинатор охраны на паре (флаг, состояние) в WhileLanguage"
+      },
+      {
+        "name": "guard_L",
+        "kind": "Lemma",
+        "role": "выполнение Guard без запуска тела при флаге L"
+      },
+      {
+        "name": "tl_inv",
+        "kind": "Lemma",
+        "role": "лемма обращения выполнения инструкции Tl"
+      },
+      {
+        "name": "guard_L_inv",
+        "kind": "Lemma",
+        "role": "обращение выполнения Guard при флаге L"
+      },
+      {
+        "name": "guard_nonL",
+        "kind": "Lemma",
+        "role": "однократное выполнение тела под Guard при непустом флаге"
+      },
+      {
+        "name": "guard_nonL_inv",
+        "kind": "Lemma",
+        "role": "обращение выполнения Guard при непустом флаге"
+      },
+      {
+        "name": "IfL",
+        "kind": "Definition",
+        "role": "ленивое ветвление IfL без преждевременного вычисления невыбранной ветви"
+      },
+      {
+        "name": "ifL_true",
+        "kind": "Lemma",
+        "role": "семантика IfL при истинном результате селектора (равном L)"
+      },
+      {
+        "name": "ifL_false",
+        "kind": "Lemma",
+        "role": "семантика IfL при непустом результате селектора"
+      },
+      {
+        "name": "ifL_inv",
+        "kind": "Lemma",
+        "role": "полное обращение вычисления ленивого ветвления IfL"
+      },
+      {
+        "name": "total_prog",
+        "kind": "Definition",
+        "role": "предикат тотальности программы WhileLanguage на всех деревьях data"
+      },
+      {
+        "name": "total_id",
+        "kind": "Lemma",
+        "role": "тотальность тождественной программы Id"
+      },
+      {
+        "name": "total_hd",
+        "kind": "Lemma",
+        "role": "тотальность проекции головы Hd"
+      },
+      {
+        "name": "total_tl",
+        "kind": "Lemma",
+        "role": "тотальность проекции хвоста Tl"
+      },
+      {
+        "name": "total_quote",
+        "kind": "Lemma",
+        "role": "тотальность константной программы Quote d"
+      },
+      {
+        "name": "total_fork",
+        "kind": "Lemma",
+        "role": "сохранение тотальности бинарным конструктором Fork"
+      },
+      {
+        "name": "total_seq",
+        "kind": "Lemma",
+        "role": "сохранение тотальности последовательной композицией Seq"
+      },
+      {
+        "name": "total_ifL",
+        "kind": "Lemma",
+        "role": "сохранение тотальности ленивым ветвлением IfL при тотальных компонентах"
+      },
+      {
+        "name": "f_eval_d",
+        "kind": "Definition",
+        "role": "код тега кадра вычисления подпрограммы в стеке интерпретатора"
+      },
+      {
+        "name": "f_after_left_d",
+        "kind": "Definition",
+        "role": "код тега кадра ожидания правой ветви Fork после вычисления левой"
+      },
+      {
+        "name": "f_cons_d",
+        "kind": "Definition",
+        "role": "код тега кадра сборки пары N vL vR в стеке интерпретатора"
+      },
+      {
+        "name": "p_ktop",
+        "kind": "Definition",
+        "role": "проектор верхнего кадра стека продолжений в состоянии Univ"
+      },
+      {
+        "name": "p_krest",
+        "kind": "Definition",
+        "role": "проектор хвоста стека продолжений в состоянии Univ"
+      },
+      {
+        "name": "p_vs",
+        "kind": "Definition",
+        "role": "проектор стека значений в состоянии Univ"
+      },
+      {
+        "name": "p_v0",
+        "kind": "Definition",
+        "role": "проектор верхнего значения стека значений Univ"
+      },
+      {
+        "name": "p_vrest",
+        "kind": "Definition",
+        "role": "проектор хвоста стека значений после снятия верхнего элемента"
+      },
+      {
+        "name": "p_v1",
+        "kind": "Definition",
+        "role": "проектор второго сверху значения стека значений Univ"
+      },
+      {
+        "name": "p_vrest2",
+        "kind": "Definition",
+        "role": "проектор остатка стека значений после снятия двух элементов"
+      },
+      {
+        "name": "p_c",
+        "kind": "Definition",
+        "role": "проектор кода подпрограммы из верхнего кадра стека Univ"
+      },
+      {
+        "name": "p_ctag",
+        "kind": "Definition",
+        "role": "проектор синтаксического тега инструкции из кода подпрограммы"
+      },
+      {
+        "name": "p_cpay",
+        "kind": "Definition",
+        "role": "проектор полезной нагрузки инструкции из кода подпрограммы"
+      },
+      {
+        "name": "mk_feval",
+        "kind": "Definition",
+        "role": "конструктор закодированного кадра вычисления FEval в языке WhileLanguage"
+      },
+      {
+        "name": "mk_fafter",
+        "kind": "Definition",
+        "role": "конструктор закодированного кадра FAfterLeft в языке WhileLanguage"
+      },
+      {
+        "name": "step_id",
+        "kind": "Definition",
+        "role": "микрошаг интерпретатора Univ для инструкции Id"
+      },
+      {
+        "name": "step_hd",
+        "kind": "Definition",
+        "role": "микрошаг интерпретатора Univ для инструкции Hd"
+      },
+      {
+        "name": "step_tl",
+        "kind": "Definition",
+        "role": "микрошаг интерпретатора Univ для инструкции Tl"
+      },
+      {
+        "name": "step_quote",
+        "kind": "Definition",
+        "role": "микрошаг интерпретатора Univ для инструкции Quote"
+      },
+      {
+        "name": "step_fork",
+        "kind": "Definition",
+        "role": "микрошаг интерпретатора Univ для разветвления Fork на два кадра стека"
+      },
+      {
+        "name": "step_seq",
+        "kind": "Definition",
+        "role": "микрошаг интерпретатора Univ для последовательной композиции Seq"
+      },
+      {
+        "name": "step_while",
+        "kind": "Definition",
+        "role": "микрошаг интерпретатора Univ для развёртки цикла While"
+      },
+      {
+        "name": "step_eval_leaf",
+        "kind": "Definition",
+        "role": "обработка листовых инструкций (Id, Hd, Tl) в кадре FEval"
+      },
+      {
+        "name": "p_r",
+        "kind": "Definition",
+        "role": "проектор второй подпрограммы из полезной нагрузки составной инструкции"
+      },
+      {
+        "name": "step_eval_compound",
+        "kind": "Definition",
+        "role": "диспетчеризация составных инструкций (Quote, Fork, Seq, While) в кадре FEval"
+      },
+      {
+        "name": "step_eval",
+        "kind": "Definition",
+        "role": "полный шаг диспетчеризации кадра вычисления FEval"
+      },
+      {
+        "name": "step_after_left",
+        "kind": "Definition",
+        "role": "микрошаг перехода от вычисленной левой ветви Fork к правой ветви"
+      },
+      {
+        "name": "step_cons",
+        "kind": "Definition",
+        "role": "микрошаг склейки результатов двух ветвей Fork в узел N"
+      },
+      {
+        "name": "univ_step",
+        "kind": "Definition",
+        "role": "тотальная программа одного шага стековой виртуальной машины Univ"
+      },
+      {
+        "name": "univ_init",
+        "kind": "Definition",
+        "role": "программа инициализации стековой конфигурации интерпретатора Univ по паре (code p, x)"
+      },
+      {
+        "name": "Univ",
+        "kind": "Definition",
+        "role": "самоинтерпретатор WhileLanguage, исполняющий произвольный код программы на входе"
+      },
+      {
+        "name": "univ_step_total",
+        "kind": "Lemma",
+        "role": "тотальность программы одного шага стековой машины univ_step"
+      },
+      {
+        "name": "frame",
+        "kind": "Inductive",
+        "role": "индуктивный тип кадров стека продолжений (FEval, FAfterLeft, FCons)"
+      },
+      {
+        "name": "enc_frame",
+        "kind": "Definition",
+        "role": "кодирование кадра продолжения frame в бинарное дерево data"
+      },
+      {
+        "name": "enc_k",
+        "kind": "Fixpoint",
+        "role": "кодирование списка кадров стека продолжений и стека значений в конфигурацию data"
+      },
+      {
+        "name": "univ_init_exec",
+        "kind": "Lemma",
+        "role": "корректность инициализации стековой конфигурации программой univ_init"
+      },
+      {
+        "name": "univ_step_feval",
+        "kind": "Lemma",
+        "role": "совпадение шага univ_step на кадре FEval с операционной семантикой всех 7 конструкторов prog"
+      },
+      {
+        "name": "univ_step_fafter",
+        "kind": "Lemma",
+        "role": "корректность шага univ_step на кадре FAfterLeft"
+      },
+      {
+        "name": "univ_step_fcons",
+        "kind": "Lemma",
+        "role": "корректность шага univ_step на кадре FCons"
+      },
+      {
+        "name": "exec_to_univ_loop",
+        "kind": "Lemma",
+        "role": "прямая симуляция любого вывода exec p x y конечной цепочкой шагов цикла While univ_step"
+      },
+      {
+        "name": "loop_n",
+        "kind": "Inductive",
+        "role": "индексированное числом итераций отношение выполнения цикла While"
+      },
+      {
+        "name": "while_iff_loop_n",
+        "kind": "Lemma",
+        "role": "эквивалентность завершения While p и существования конечного числа итераций loop_n"
+      },
+      {
+        "name": "eval_frame_sound",
+        "kind": "Lemma",
+        "role": "обратная корректность стекового цикла Univ по индукции по числу шагов loop_n"
+      },
+      {
+        "name": "univ_universal",
+        "kind": "Theorem",
+        "role": "теорема универсальности: exec Univ (N (code p) x) y <-> exec p x y для всех p, x, y"
+      },
+      {
+        "name": "univ_halts_iff",
+        "kind": "Corollary",
+        "role": "эквивалентность остановки самоинтерпретатора Univ на (code p, x) и остановки p на x"
+      },
+      {
+        "name": "halts_iff_univ_loop_n",
+        "kind": "Lemma",
+        "role": "характеризация остановки p на x через конечный номер итерации стека Univ"
+      },
+      {
+        "name": "specialize",
+        "kind": "Definition",
+        "role": "синтаксическая специализация программы p фиксированным левым аргументом a"
+      },
+      {
+        "name": "specialize_spec",
+        "kind": "Lemma",
+        "role": "семантическая корректность специализации: exec (specialize p a) x y <-> exec p (N a x) y"
+      },
+      {
+        "name": "smn",
+        "kind": "Definition",
+        "role": "тотальная программа WhileLanguage, вычисляющая код специализированной программы (теорема s-m-n)"
+      },
+      {
+        "name": "smn_spec",
+        "kind": "Theorem",
+        "role": "теорема s-m-n для WhileLanguage: тотальная программа smn строит code (specialize p a)"
+      },
+      {
+        "name": "kleene_body",
+        "kind": "Definition",
+        "role": "вспомогательная программа самоподстановки для второй теоремы Клини о рекурсии"
+      },
+      {
+        "name": "kleene_fix",
+        "kind": "Definition",
+        "role": "конструкция неподвижной точки программы трансформации кода f"
+      },
+      {
+        "name": "kleene_second_recursion_univ",
+        "kind": "Theorem",
+        "role": "вторая теорема Клини о рекурсии в универсальной форме через Univ"
+      },
+      {
+        "name": "kleene_second_recursion_code",
+        "kind": "Theorem",
+        "role": "вторая теорема Клини о рекурсии для любого тотального преобразователя кодов f"
+      },
+      {
+        "name": "ProgTrue",
+        "kind": "Definition",
+        "role": "семантический предикат истинности кода программы (возврат значения tt_ на пустом входе L)"
+      },
+      {
+        "name": "inst_prog",
+        "kind": "Definition",
+        "role": "подстановка кода программы в качестве собственного аргумента"
+      },
+      {
+        "name": "self_inst_code",
+        "kind": "Definition",
+        "role": "тотальная программа построения кода самоприменённой программы"
+      },
+      {
+        "name": "self_inst_code_spec",
+        "kind": "Lemma",
+        "role": "корректность вычисления code (inst_prog c) программой self_inst_code"
+      },
+      {
+        "name": "is_total_pred_prog",
+        "kind": "Definition",
+        "role": "предикат тотальной булевой программы-классификатора в WhileLanguage"
+      },
+      {
+        "name": "while_tarski_no_total_truth_prog",
+        "kind": "Theorem",
+        "role": "внутренняя теорема Тарского для WhileLanguage: ни одна тотальная программа не выражает ProgTrue"
+      },
+      {
+        "name": "re_data",
+        "kind": "Definition",
+        "role": "определение рекурсивно-перечислимого предиката над деревьями data через остановку программы"
+      },
+      {
+        "name": "decidable_data",
+        "kind": "Definition",
+        "role": "определение разрешимого предиката над деревьями data через тотальную булеву программу"
+      },
+      {
+        "name": "DiagHalts",
+        "kind": "Definition",
+        "role": "диагональное множество кодов программ, останавливающихся на собственном входе"
+      },
+      {
+        "name": "diag_halts_on_code",
+        "kind": "Lemma",
+        "role": "характеризация принадлежности code p диагональному множеству DiagHalts"
+      },
+      {
+        "name": "diag_halts_is_re",
+        "kind": "Theorem",
+        "role": "рекурсивная перечислимость диагонального множества остановки DiagHalts (через Univ)"
+      },
+      {
+        "name": "complement_diag_halts_not_re",
+        "kind": "Theorem",
+        "role": "дополнение к DiagHalts не является рекурсивно-перечислимым"
+      },
+      {
+        "name": "re_neq_co_re",
+        "kind": "Corollary",
+        "role": "строгое отделение класса RE от co-RE внутри WhileLanguage"
+      },
+      {
+        "name": "decidable_implies_re",
+        "kind": "Lemma",
+        "role": "всякий разрешимый предикат над data рекурсивно-перечислим"
+      },
+      {
+        "name": "decidable_complement",
+        "kind": "Lemma",
+        "role": "замкнутость разрешимых предикатов над data относительно дополнения"
+      },
+      {
+        "name": "decidable_strictly_inside_re",
+        "kind": "Corollary",
+        "role": "строгое включение класса разрешимых предикатов в класс рекурсивно-перечислимых"
+      },
+      {
+        "name": "post_s1",
+        "kind": "Definition",
+        "role": "проектор первой полуразрешающей конфигурации в чередующем решателе Поста"
+      },
+      {
+        "name": "post_s2",
+        "kind": "Definition",
+        "role": "проектор второй полуразрешающей конфигурации в чередующем решателе Поста"
+      },
+      {
+        "name": "post_body",
+        "kind": "Definition",
+        "role": "тело цикла пошагового чередования двух стековых машин Univ для теоремы Поста"
+      },
+      {
+        "name": "mk_init_for",
+        "kind": "Definition",
+        "role": "начальная упаковка кода полуразрешителя и входа в стековую конфигурацию Univ"
+      },
+      {
+        "name": "post_decider",
+        "kind": "Definition",
+        "role": "программа-решатель Поста, чередующая шаги положительного и отрицательного полуразрешителей"
+      },
+      {
+        "name": "mk_init_for_exec",
+        "kind": "Lemma",
+        "role": "корректность подготовки начальной конфигурации mk_init_for"
+      },
+      {
+        "name": "post_loop_yes",
+        "kind": "Lemma",
+        "role": "завершение чередующего цикла Поста с ответом tt_ при остановке положительного полуразрешителя"
+      },
+      {
+        "name": "post_loop_no",
+        "kind": "Lemma",
+        "role": "завершение чередующего цикла Поста с ответом ff_ при остановке отрицательного полуразрешителя"
+      },
+      {
+        "name": "post_theorem",
+        "kind": "Theorem",
+        "role": "теорема Поста для WhileLanguage: предикат разрешим тогда и только тогда, когда он и его дополнение лежат в RE"
+      },
+      {
+        "name": "desc_by",
+        "kind": "Definition",
+        "role": "отношение описания объекта x кодом d относительно программы-декодера D"
+      },
+      {
+        "name": "kolmogorov_invariance_univ",
+        "kind": "Theorem",
+        "role": "аддитивная инвариантность колмогоровской длины описания относительно универсального декодера Univ"
+      },
+      {
+        "name": "empty_input_desc",
+        "kind": "Definition",
+        "role": "преобразование пары (код программы, вход) в замкнутую программу без входа"
+      },
+      {
+        "name": "kolmogorov_invariance_code",
+        "kind": "Theorem",
+        "role": "аддитивная инвариантность длины описания в модели программ на пустом входе L"
+      },
+      {
+        "name": "is_universal_decoder",
+        "kind": "Definition",
+        "role": "определение универсального декодера, симулирующего любой другой декодер с аддитивной константой"
+      },
+      {
+        "name": "univ_is_universal_decoder",
+        "kind": "Theorem",
+        "role": "доказательство универсальности самоинтерпретатора Univ как декодера описаний"
+      },
+      {
+        "name": "universal_decoders_bi_invariant",
+        "kind": "Theorem",
+        "role": "двусторонняя аддитивная эквивалентность длин описаний между любыми двумя универсальными декодерами"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "univ_universal",
+        "analysis": "Одна программа Univ на паре (код p, вход x) выдаёт y тогда и только тогда, когда p на x выдаёт y: exec Univ (N (code p) x) y <-> exec p x y. Посылок нет.",
+        "tags": [
+          "self-interpreter",
+          "universal"
+        ]
+      },
+      {
+        "name": "kleene_second_recursion_code",
+        "analysis": "Если программа t каждый код программы переводит в код программы, то найдутся e и q: t переводит код e в код q, а e и q ведут себя одинаково (same e q). Форма Роджерса второй теоремы Клини.",
+        "tags": [
+          "Kleene recursion",
+          "fixed point"
+        ]
+      },
+      {
+        "name": "post_theorem",
+        "analysis": "Q разрешим тогда и только тогда, когда Q полуразрешим, отрицание Q полуразрешимо и для каждого x верно Q x или его отрицание. Поточечная определённость — часть формулировки.",
+        "tags": [
+          "Post theorem",
+          "decidability"
+        ]
+      },
+      {
+        "name": "while_tarski_no_total_truth_prog",
+        "analysis": "Нет тотальной программы-предиката Tr, которая на коде S выдаёт истину ровно тогда, когда S на пустом входе выдаёт истину. Посылок о языке нет.",
+        "tags": [
+          "Tarski",
+          "diagonal"
+        ]
+      },
+      {
+        "name": "universal_decoders_bi_invariant",
+        "analysis": "Для двух универсальных декодеров есть одна константа C: описание размера не больше k у одного даёт описание размера не больше k + C у другого, в обе стороны. Утверждение о верхних оценках длины описания.",
+        "tags": [
+          "description length",
+          "invariance"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: построен явный самоинтерпретатор Univ (без посылок о языке) внутри семиконструкторного языка бинарных деревьев WhileLanguage.v и на нём за 0 аксиом доказаны теорема s-m-n, вторая теорема Клини о рекурсии, внутренняя неопределимость истины по Тарскому, теорема Поста (при поточечной определённости предиката) и аддитивная инвариантность длины описания между декодерами языка.",
+      "caveat": "Всё содержание классическое (Клини, Пост, Тарский, Соломонов — Колмогоров). В формулировке post_theorem справа стоят три условия: полуразрешимость Q, полуразрешимость отрицания и поточечная определённость (forall x, Q x \\/ ~ Q x); третье нужно, чтобы чередование двух полуразрешителей остановилось. while_tarski_no_total_truth_prog — диагональ для предиката ProgTrue S := exec S L tt_ («программа S на пустом входе выдаёт истину»); это вариант теоремы Тарского для программ языка, не теорема о формальной арифметике. Инвариантность доказана для верхних оценок длины описания desc_by D x k («есть описание размера не больше k»); сама наименьшая длина K как функция не определена. Декодеры — программы того же языка. Все 104 объявления замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "self-interpreter",
+      "s-m-n",
+      "Kleene recursion",
+      "Post theorem",
+      "description length",
+      "WhileLanguage",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 104 объявлений Closed under the global context, coqchk пройден. При приёмке в шапке файла сужено: строка о теореме Поста дополнена словами о поточечной определённости в её формулировке. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
+  },
+  {
+    "num": 2250,
+    "path": "src/cs/TypeInferenceDecidable.v",
+    "cluster": "cs",
+    "classical_counterpart": "Bidirectional completeness of Church-annotated simply-typed lambda checking, Robinson's first-order unification algorithm with occurs-check and most general unifiers (Robinson 1965), and Hindley-Milner monomorphic principal-type inference deciding Curry-style typability (Hindley 1969) are classical type theory. NEW: 0-axiom constructive formalization over the full 12-constructor ToS-Lang (Expressions.v / Typing_Expr.v / TypeChecker.v / Evaluator.v), closing the bare-ELam limitation of TypeChecker.typecheck.",
+    "title": "Church-style completeness, lambda-capable annotated pipeline termination, Robinson MGU unification, and decidable Curry-style typability and typing for ToS-Lang",
+    "topic": "Bidirectional completeness of Church-style typecheck_ann (expr_has_type_iff_ann) and end-to-end termination of safe_eval_ann including lambdas (safe_eval_ann_terminates_to_finished); verified first-order Robinson unification with occurs-check (unify_sound, unify_mgu, unify_complete); constraint generation and Curry-style type inference and checking for unannotated Expr (infer_type_iff, check_type_iff, typability_decidable, curry_typability_element_drawn).",
+    "role": "Clarifies and completes Part XV Chapter 15.5 by bridging TypeChecker.typecheck (which returns None on bare ELam) and TypeChecker.typecheck_ann with decidable Curry-style type inference and checking over unannotated ToS-Lang expressions.",
+    "qed": 48,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Bool, Lia",
+      "ToS: TheoryOfSystems_Core_ERR, UniversePolymorphism",
+      "ToS: Expressions, Reduction, Typing_Expr, SubjectReduction, Progress, TypeSafety, TypeChecker, Evaluator, TypedTermination",
+      "ToS: cs.BoundaryDecidability"
+    ],
+    "err": {
+      "elements": "неаннотированные выражения Expr и аннотированные по Чёрчу выражения ExprAnn языка ToS-Lang; схемы типов STy с типовыми переменными; списки уравнений ограничений и подстановки Sub.",
+      "roles": "конкретный тип Ty как допустимая роль выражения; наиболее общий унификатор (MGU) системы ограничений; выведенный тип infer_type как канонический свидетель типизируемости.",
+      "rules": "аннотированная проверка typecheck_ann; структурная декомпозиция уравнений и элиминация переменных с проверкой occurs-check в алгоритме унификации unify; генерация ограничений infer_cs по синтаксису Expr.",
+      "p4": "проверка и вывод типов сведены к конечным структурно-рекурсивным процедурам по числу конструкторов и числу активных переменных без аксиом (все 73 объявления замкнуты по Print Assumptions), превращая типизируемость по Чёрчу и по Карри в разрешимые ElementDrawn-критерии."
+    },
+    "lemmas": [
+      {
+        "name": "safe_eval_rejects_all_lambdas",
+        "kind": "Lemma",
+        "role": "фиксация ограничения базового safe_eval: всякая неаннотированная лямбда-абстракция отклоняется"
+      },
+      {
+        "name": "typecheck_ann_complete",
+        "kind": "Theorem",
+        "role": "полнота аннотированной проверки типов по Чёрчу: всякий вывод expr_has_type поднимается до ExprAnn"
+      },
+      {
+        "name": "expr_has_type_iff_ann",
+        "kind": "Theorem",
+        "role": "двусторонняя характеризация типизируемости Expr через стирание аннотаций и typecheck_ann"
+      },
+      {
+        "name": "church_typability_element_drawn",
+        "kind": "Theorem",
+        "role": "Element-разрешимость типизируемости аннотированных термов по Чёрчу"
+      },
+      {
+        "name": "safe_eval_ann_terminates_to_finished",
+        "kind": "Theorem",
+        "role": "полная завершаемость конвейера safe_eval_ann до значения или благонамеренного тупика (включая лямбда-термы)"
+      },
+      {
+        "name": "STy",
+        "kind": "Inductive",
+        "role": "индуктивный тип схем типов с переменными унификации для вывода типов по Карри"
+      },
+      {
+        "name": "sty_of_ty",
+        "kind": "Fixpoint",
+        "role": "вложение конкретных типов Ty в схемы типов STy без переменных"
+      },
+      {
+        "name": "eval_sty",
+        "kind": "Fixpoint",
+        "role": "оценка схемы типа STy при заданной подстановке конкретных типов"
+      },
+      {
+        "name": "eval_sty_of_ty",
+        "kind": "Lemma",
+        "role": "инвариантность вложенного конкретного типа sty_of_ty относительно оценки подстановкой"
+      },
+      {
+        "name": "occurs",
+        "kind": "Fixpoint",
+        "role": "проверка вхождения типовой переменной в схему типа (occurs-check алгоритма Робинсона)"
+      },
+      {
+        "name": "occurs_sty_of_ty",
+        "kind": "Lemma",
+        "role": "отсутствие типовых переменных во вложении конкретного типа sty_of_ty"
+      },
+      {
+        "name": "occurs_size_bound",
+        "kind": "Lemma",
+        "role": "нижняя оценка размера конкретного типа при вхождении переменной в схему"
+      },
+      {
+        "name": "occurs_strict_impossible",
+        "kind": "Lemma",
+        "role": "неразрешимость уравнения унификации при строгом собственном вхождении переменной (occurs-check)"
+      },
+      {
+        "name": "apply_one",
+        "kind": "Fixpoint",
+        "role": "элементарная подстановка схемы типа вместо одной типовой переменной"
+      },
+      {
+        "name": "Sub",
+        "kind": "Definition",
+        "role": "тип конечных последовательностей элементарных типовых подстановок"
+      },
+      {
+        "name": "apply_sub",
+        "kind": "Fixpoint",
+        "role": "последовательное применение композиции подстановок Sub к схеме типа"
+      },
+      {
+        "name": "eval_apply_one_comp",
+        "kind": "Lemma",
+        "role": "композиционный закон оценки схемы после элементарной подстановки apply_one"
+      },
+      {
+        "name": "eval_sub_eq",
+        "kind": "Lemma",
+        "role": "существование эквивалентного означивания переменных после применения составной подстановки Sub"
+      },
+      {
+        "name": "apply_one_cs",
+        "kind": "Definition",
+        "role": "применение элементарной подстановки ко всему списку уравнений ограничений"
+      },
+      {
+        "name": "satisfies",
+        "kind": "Definition",
+        "role": "предикат выполнимости системы типовых уравнений на означивании переменных"
+      },
+      {
+        "name": "eval_apply_one_eq",
+        "kind": "Lemma",
+        "role": "тождество оценки переменной и подставленной схемы при согласованном означивании"
+      },
+      {
+        "name": "eval_upd_not_occurs",
+        "kind": "Lemma",
+        "role": "независимость оценки схемы от изменения переменной, не входящей в неё"
+      },
+      {
+        "name": "eval_upd_apply_one",
+        "kind": "Lemma",
+        "role": "согласование точечного обновления означивания с подстановкой apply_one при отсутствии самовхождения"
+      },
+      {
+        "name": "satisfies_apply_one_fwd",
+        "kind": "Lemma",
+        "role": "сохранение выполнимости ограничений при элиминации переменной подстановкой"
+      },
+      {
+        "name": "satisfies_apply_one_bwd",
+        "kind": "Lemma",
+        "role": "восстановление решения исходной системы ограничений из решения после элиминации переменной"
+      },
+      {
+        "name": "vars_sty",
+        "kind": "Fixpoint",
+        "role": "список всех типовых переменных, встречающихся в схеме STy"
+      },
+      {
+        "name": "vars_cs",
+        "kind": "Fixpoint",
+        "role": "список всех типовых переменных системы уравнений ограничений"
+      },
+      {
+        "name": "in_vars_iff_occurs",
+        "kind": "Lemma",
+        "role": "эквивалентность принадлежности списку vars_sty и булевой проверки occurs"
+      },
+      {
+        "name": "vars_apply_one_subset",
+        "kind": "Lemma",
+        "role": "исключение элиминируемой переменной из множества переменных схемы после apply_one"
+      },
+      {
+        "name": "vars_cs_apply_one_subset",
+        "kind": "Lemma",
+        "role": "строгое сужение множества активных переменных системы ограничений при шаге элиминации"
+      },
+      {
+        "name": "sty_nodes",
+        "kind": "Fixpoint",
+        "role": "структурный размер схемы типа по числу конструкторов для меры завершения декомпозиции"
+      },
+      {
+        "name": "decomp_measure",
+        "kind": "Fixpoint",
+        "role": "суммарный структурный вес списка ограничений для рекурсии декомпозиции"
+      },
+      {
+        "name": "DecompRes",
+        "kind": "Inductive",
+        "role": "результат фазы структурной декомпозиции ограничений (успех, шаг элиминации переменной или конфликт)"
+      },
+      {
+        "name": "decomp",
+        "kind": "Fixpoint",
+        "role": "терминирующая структурная декомпозиция конструкторов типов в системе уравнений"
+      },
+      {
+        "name": "decomp_full",
+        "kind": "Definition",
+        "role": "полный запуск фазы декомпозиции ограничений с достаточным запасом по мере decomp_measure"
+      },
+      {
+        "name": "is_nonvar_false",
+        "kind": "Lemma",
+        "role": "характеризация схем типов, являющихся чистыми типовыми переменными"
+      },
+      {
+        "name": "decomp_spec",
+        "kind": "Lemma",
+        "role": "полная спецификация корректности и сохранения множества решений фазы декомпозиции decomp"
+      },
+      {
+        "name": "unify_loop",
+        "kind": "Fixpoint",
+        "role": "итеративный цикл унификации первого порядка, убывающий по числу различных переменных"
+      },
+      {
+        "name": "unify",
+        "kind": "Definition",
+        "role": "полный алгоритм унификации Робинсона первого порядка с проверкой occurs-check"
+      },
+      {
+        "name": "remove_nodup_length_lt",
+        "kind": "Lemma",
+        "role": "строгое убывание длины списка без повторений при удалении присутствующего элемента"
+      },
+      {
+        "name": "remove_NoDup",
+        "kind": "Lemma",
+        "role": "сохранение инварианта отсутствия дубликатов NoDup при удалении переменной"
+      },
+      {
+        "name": "unify_loop_spec",
+        "kind": "Lemma",
+        "role": "инвариант корректности, полноты и наиболее общего унификатора для цикла unify_loop"
+      },
+      {
+        "name": "unify_sound",
+        "kind": "Theorem",
+        "role": "корректность унификации: при unify cs = Some sub всякая оценка после apply_sub решает систему cs"
+      },
+      {
+        "name": "unify_mgu",
+        "kind": "Theorem",
+        "role": "свойство наиболее общего унификатора (MGU): всякое решение cs факторизуется через найденную подстановку sub"
+      },
+      {
+        "name": "unify_complete",
+        "kind": "Theorem",
+        "role": "полнота унификации: всякая выполнимая система ограничений cs успешно унифицируется"
+      },
+      {
+        "name": "unify_iff_satisfiable",
+        "kind": "Corollary",
+        "role": "разрешающая эквивалентность успешности unify и существования решения системы ограничений"
+      },
+      {
+        "name": "infer_cs",
+        "kind": "Fixpoint",
+        "role": "генератор типовых ограничений и свежих переменных по неаннотированному выражению Expr"
+      },
+      {
+        "name": "satisfies_app",
+        "kind": "Lemma",
+        "role": "расщепление выполнимости конкатенации двух списков типовых ограничений"
+      },
+      {
+        "name": "infer_cs_sound",
+        "kind": "Lemma",
+        "role": "корректность генерации ограничений: любое решение системы infer_cs даёт вывод expr_has_type"
+      },
+      {
+        "name": "vars_below",
+        "kind": "Definition",
+        "role": "инвариант ограниченности индексов всех типовых переменных схемы порогом n"
+      },
+      {
+        "name": "ctx_vars_below",
+        "kind": "Definition",
+        "role": "инвариант ограниченности индексов типовых переменных контекста порогом n"
+      },
+      {
+        "name": "cs_vars_below",
+        "kind": "Definition",
+        "role": "инвариант ограниченности индексов переменных системы ограничений порогом n"
+      },
+      {
+        "name": "eval_sty_ext_below",
+        "kind": "Lemma",
+        "role": "независимость оценки схемы типа от значений переменных выше порога n"
+      },
+      {
+        "name": "satisfies_ext_below",
+        "kind": "Lemma",
+        "role": "независимость выполнимости ограничений от значений переменных выше порога n"
+      },
+      {
+        "name": "forall_nth_error",
+        "kind": "Lemma",
+        "role": "перенос списочного инварианта Forall на выборку элемента по индексу nth_error"
+      },
+      {
+        "name": "infer_cs_vars",
+        "kind": "Lemma",
+        "role": "монотонность счётчика свежих переменных и локализация индексов переменных в infer_cs"
+      },
+      {
+        "name": "map_eval_ext_ctx",
+        "kind": "Lemma",
+        "role": "совпадение оценённых типовых контекстов на совпадающих ниже порога означиваниях"
+      },
+      {
+        "name": "infer_cs_complete",
+        "kind": "Lemma",
+        "role": "полнота генерации ограничений: всякий вывод expr_has_type продолжается на свежие переменные infer_cs"
+      },
+      {
+        "name": "default_val",
+        "kind": "Definition",
+        "role": "каноническое означивание оставшихся свободных типовых переменных базовым типом TyNat"
+      },
+      {
+        "name": "infer_type",
+        "kind": "Definition",
+        "role": "алгоритм вывода главного (конкретизированного) типа неаннотированного терма Expr в контексте Gamma"
+      },
+      {
+        "name": "check_type",
+        "kind": "Definition",
+        "role": "алгоритм разрешающей проверки суждения expr_has_type Gamma e T для заданного типа T"
+      },
+      {
+        "name": "sty_of_ty_no_vars",
+        "kind": "Lemma",
+        "role": "нулевой порог типовых переменных для схемы конкретного типа sty_of_ty"
+      },
+      {
+        "name": "ctx_sty_of_ty_below_0",
+        "kind": "Lemma",
+        "role": "нулевой порог типовых переменных для контекста из конкретных типов"
+      },
+      {
+        "name": "map_eval_sty_of_ty",
+        "kind": "Lemma",
+        "role": "восстановление исходного контекста Gamma при оценке вложенных конкретных типов"
+      },
+      {
+        "name": "infer_type_sound",
+        "kind": "Theorem",
+        "role": "корректность вывода типов: infer_type Gamma e = Some T влечёт expr_has_type Gamma e T"
+      },
+      {
+        "name": "infer_type_iff",
+        "kind": "Theorem",
+        "role": "полная характеризация типизируемости неаннотированного терма через успех infer_type"
+      },
+      {
+        "name": "check_type_iff",
+        "kind": "Theorem",
+        "role": "эквивалентность булевой проверки check_type Gamma e T = true и выводимости expr_has_type Gamma e T"
+      },
+      {
+        "name": "typability_decidable",
+        "kind": "Theorem",
+        "role": "конструктивная разрешимость типизируемости произвольного неаннотированного выражения ToS-Lang"
+      },
+      {
+        "name": "curry_typability_element_drawn",
+        "kind": "Theorem",
+        "role": "Element-нарисованность предиката типизируемости по Карри в смысле BoundaryDecidability"
+      },
+      {
+        "name": "curry_typing_element_drawn",
+        "kind": "Theorem",
+        "role": "Element-нарисованность трёхместного отношения типизации expr_has_type Gamma e T"
+      },
+      {
+        "name": "infer_unannotated_id",
+        "kind": "Example",
+        "role": "вычислительный пример: автоматический вывод типа для неаннотированного тождественного лямбда-терма"
+      },
+      {
+        "name": "infer_self_apply_rejected",
+        "kind": "Example",
+        "role": "вычислительный пример: отбраковка самоприменения x x проверкой occurs-check"
+      },
+      {
+        "name": "infer_omega_rejected",
+        "kind": "Example",
+        "role": "вычислительный пример: отбраковка расходящегося терма Омега алгоритмом вывода типов"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "expr_has_type_iff_ann",
+        "analysis": "Выражение e имеет тип T в контексте Gamma тогда и только тогда, когда есть аннотированное выражение, стирание которого даёт e и которое проверка typecheck_ann принимает с типом T.",
+        "tags": [
+          "Church typing",
+          "completeness"
+        ]
+      },
+      {
+        "name": "safe_eval_ann_terminates_to_finished",
+        "analysis": "Если typecheck_ann принимает замкнутое аннотированное выражение с типом T, то есть законченное значение r типа T и бюджет n, начиная с которого safe_eval_ann выдаёт r при любом большем бюджете. Лямбда-абстракции включены.",
+        "tags": [
+          "termination",
+          "fuel"
+        ]
+      },
+      {
+        "name": "unify_mgu",
+        "analysis": "Если unify вернул подстановку sub, то всякое решение g системы уравнений не меняет значение схемы после применения sub: всякое решение проходит через найденный унификатор.",
+        "tags": [
+          "unification",
+          "MGU"
+        ]
+      },
+      {
+        "name": "infer_type_iff",
+        "analysis": "Вывод типа успешен тогда и только тогда, когда у неаннотированного выражения есть тип. Это типизируемость, не теорема о главном типе.",
+        "tags": [
+          "type inference",
+          "typability"
+        ]
+      },
+      {
+        "name": "check_type_iff",
+        "analysis": "check_type Gamma e T = true тогда и только тогда, когда e имеет тип T в Gamma: решается каждое суждение о типе по Карри.",
+        "tags": [
+          "Curry typing",
+          "decidability"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: для двенадцатиконструкторного языка ToS-Lang (включающего системные операторы ESystem, EElem, EObserve, EResolve, ELayerProject) доказана полнота аннотированной проверки по Чёрчу и построен верифицированный за 0 аксиом алгоритм унификации Робинсона и вывода типов по Карри, разрешающий expr_has_type на неаннотированных лямбда-термах.",
+      "caveat": "Унификация Робинсона и вывод типов Хиндли классические. Теорема о главном типе («всякий тип терма — пример выведенной схемы») отдельным утверждением не сформулирована: доказано, что вывод успешен тогда и только тогда, когда терм типизируем (infer_type_iff), и что check_type решает каждое суждение Gamma |- e : T (check_type_iff). infer_type возвращает один конкретный тип: оставшиеся типовые переменные замещены типом TyNat. Типы простые, схем с кванторами нет. Все 73 объявления замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "type inference",
+      "unification",
+      "Curry typing",
+      "Church typing",
+      "decidability",
+      "ToS-Lang",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 73 объявлений Closed under the global context, coqchk пройден. При приёмке в шапке файла сужено: слова «principal-type» в заголовке и в двух комментариях заменены на «typability» и «completeness»: теорема о главном типе не сформулирована. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
+  },
+  {
+    "num": 2251,
+    "path": "src/cs/KleeneRegexChomskyFull.v",
+    "cluster": "cs",
+    "classical_counterpart": "Rabin-Scott NFA-to-DFA subset construction (1959), Kleene's equivalence between regular expressions and finite automata via McNaughton-Yamada dynamic programming (Kleene 1956; McNaughton-Yamada 1960), Chomsky normal form and the Bar-Hillel uvwxy pumping lemma for context-free languages (1961), Kuroda/Chomsky decidability of noncontracting context-sensitive grammars, and the strict four-level Chomsky hierarchy Reg < CF < CS < RE (Chomsky 1959) are classical formal language theory. NEW: one 0-axiom constructive formalization connecting Automata.v, RegularElementFloor.v, ContextFreeLanguages.v, and WhileLanguage.v.",
+    "title": "Rabin-Scott subset construction, full Kleene theorem, CNF and Bar-Hillel CFL pumping lemma, decidability of noncontracting grammars and their compilation to WhileLanguage, and the strict four-rung Chomsky hierarchy",
+    "topic": "Correctness of Automata.dfa_complement (dfa_complement_accepts) and NFA <-> DFA subset construction (nfa_to_dfa_accepts, nfa_iff_regular_recognized); bidirectional Kleene theorem (regex_iff_regular_recognized); epsilon/unit elimination, CNF parse trees, and Bar-Hillel pumping (cfl_pumping_lemma); noncontracting CSGs, ElementDrawn decidability (csg_decide_iff, context_sensitive_element_drawn), witness {0^n 1 0^n 1 0^n} separating CF from CS, compilation of every CSG into a total WhileLanguage decider (context_sensitive_is_while_decidable_bool), and strict 4-rung hierarchy (chomsky_four_rungs_strict).",
+    "role": "Closes the explicit formalization horizons of Part XV Chapter 15.2 (NFA semantics, Kleene equivalence RegExp <-> DFA, and the upper Chomsky rungs CF < CS < RE) as a single 0-axiom memory gradient ending at WhileLanguage halting.",
+    "qed": 163,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Bool, Lia",
+      "ToS: stdlib.Automata",
+      "ToS: cs.BoundaryDecidability, cs.RegularElementFloor, cs.PumpingRoleLimit, cs.PumpingPigeonhole, cs.ChomskyHierarchy, cs.ContextFreeLanguages",
+      "ToS: cs.WhileLanguage, cs.UniversalWhileAndInvariance"
+    ],
+    "err": {
+      "elements": "булевы векторы подмножеств BVec k; регулярные выражения RegExp; конечные КС-грамматики NatCFG и бинарные деревья разбора PTree в нормальной форме Хомского; неукорачивающие грамматики CSGrammar и сентенциальные формы длины <= |w|; битовые коды программ WhileLanguage.",
+      "roles": "конечная память 2^k в конструкции подмножеств; магазинная рекурсия дерева разбора CNF; линейно ограниченное пространство конфигураций длины <= |w| (Element-разрешимый КЗ-ярус); неограниченный поиск остановки в классе re_bool_lang (role-limit-верх лестницы).",
+      "rules": "детерминизация НКА nfa_to_dfa; динамическое программирование путей Мак-Нотона — Ямады kleene_re; нормализация КС-грамматик в CNF и хирургия древесных контекстов PTCtx; поиск в ширину по формам длины <= |w| и его компиляция в программу csg_decider_prog.",
+      "p4": "все четыре ступени иерархии Хомского и три строгих разделения между ними доказаны конструктивно за 0 аксиом (все 314 объявлений замкнуты по Print Assumptions): первые три яруса финитизируемы конечной памятью, стеком и линейной границей длины, тогда как четвёртый отделён диагональным языком остановки DiagHaltsBits."
+    },
+    "lemmas": [
+      {
+        "name": "in_bool",
+        "kind": "Definition",
+        "role": "булева проверка принадлежности элемента списку по разрешимому равенству"
+      },
+      {
+        "name": "in_bool_iff",
+        "kind": "Lemma",
+        "role": "эквивалентность in_bool = true и предиката принадлежности In"
+      },
+      {
+        "name": "add_unique_gen",
+        "kind": "Definition",
+        "role": "добавление новых кандидатов в список без создания дубликатов"
+      },
+      {
+        "name": "add_unique_gen_spec",
+        "kind": "Lemma",
+        "role": "сохранение NoDup, объединения элементов и неубывания длины в add_unique_gen"
+      },
+      {
+        "name": "fin_closure_loop",
+        "kind": "Fixpoint",
+        "role": "итеративный поиск наименьшей неподвижной точки в конечном универсуме по запасу мощности"
+      },
+      {
+        "name": "fin_closure",
+        "kind": "Definition",
+        "role": "конструктивное транзитивное замыкание в конечном универсуме"
+      },
+      {
+        "name": "fin_closure_spec",
+        "kind": "Lemma",
+        "role": "корректность, индуктивная замкнутость и стационарность конечного замыкания fin_closure"
+      },
+      {
+        "name": "in_accept_iff",
+        "kind": "Lemma",
+        "role": "характеризация принимающих состояний конечного автомата"
+      },
+      {
+        "name": "dfa_complement_accepts",
+        "kind": "Theorem",
+        "role": "корректность дополнения ДКА dfa_complement из Automata.v на всех достижимых в пределах границы словах"
+      },
+      {
+        "name": "dfa_run_bounded",
+        "kind": "Lemma",
+        "role": "сохранение границы номеров состояний вдоль прогона корректного ДКА"
+      },
+      {
+        "name": "BVec",
+        "kind": "Fixpoint",
+        "role": "тип булевых векторов фиксированной длины k (подмножеств {0..k-1})"
+      },
+      {
+        "name": "bvec_eq_dec",
+        "kind": "Lemma",
+        "role": "разрешимость равенства булевых векторов фиксированной длины"
+      },
+      {
+        "name": "all_bvecs",
+        "kind": "Fixpoint",
+        "role": "полный перечень всех 2^k булевых векторов длины k"
+      },
+      {
+        "name": "all_bvecs_complete",
+        "kind": "Lemma",
+        "role": "полнота перечисления all_bvecs для любого вектора из BVec k"
+      },
+      {
+        "name": "subset_of_list",
+        "kind": "Fixpoint",
+        "role": "характеристический булев вектор подмножества состояний НКА по списку"
+      },
+      {
+        "name": "list_of_subset",
+        "kind": "Fixpoint",
+        "role": "восстановление отсортированного списка состояний по булеву вектору BVec k"
+      },
+      {
+        "name": "subset_to_in",
+        "kind": "Lemma",
+        "role": "корректность чтения бита характеристического вектора подмножества"
+      },
+      {
+        "name": "in_to_subset",
+        "kind": "Lemma",
+        "role": "полнота записи элемента списка в характеристический булев вектор"
+      },
+      {
+        "name": "subset_roundtrip_iff",
+        "kind": "Lemma",
+        "role": "эквивалентность принадлежности списку состояний и восстановленному подмножеству list_of_subset"
+      },
+      {
+        "name": "index_bvec",
+        "kind": "Fixpoint",
+        "role": "биективное двоичное кодирование булева вектора BVec k натуральным числом < 2^k"
+      },
+      {
+        "name": "bvec_of_nat",
+        "kind": "Fixpoint",
+        "role": "обратное декодирование натурального номера < 2^k в булев вектор BVec k"
+      },
+      {
+        "name": "pow2_pos",
+        "kind": "Lemma",
+        "role": "строгая положительность степени двойки 2^k"
+      },
+      {
+        "name": "index_bvec_lt",
+        "kind": "Lemma",
+        "role": "оценка кода булева вектора сверху величиной 2^k"
+      },
+      {
+        "name": "bvec_of_index",
+        "kind": "Lemma",
+        "role": "левая обратимость двоичного кодирования булевых векторов"
+      },
+      {
+        "name": "nfa_enum",
+        "kind": "Definition",
+        "role": "перечисление всех состояний НКА в диапазоне 0..k-1"
+      },
+      {
+        "name": "encode_nat_subset",
+        "kind": "Definition",
+        "role": "кодирование списка состояний НКА номером подмножества < 2^k"
+      },
+      {
+        "name": "decode_nat_subset",
+        "kind": "Definition",
+        "role": "декодирование номера подмножества в список активных состояний НКА"
+      },
+      {
+        "name": "decode_encode_nat_subset",
+        "kind": "Lemma",
+        "role": "сохранение множества состояний < k при кодировании и декодировании подмножества"
+      },
+      {
+        "name": "decode_nat_subset_bounded",
+        "kind": "Lemma",
+        "role": "ограниченность всех декодированных состояний границей k"
+      },
+      {
+        "name": "nfa_to_dfa",
+        "kind": "Definition",
+        "role": "конструкция подмножеств Рабина — Скотта, переводящая НКА с k состояниями в ДКА с 2^k состояниями"
+      },
+      {
+        "name": "nfa_well_formed",
+        "kind": "Definition",
+        "role": "условие корректности переходов и стартовых состояний НКА внутри диапазона 0..k-1"
+      },
+      {
+        "name": "nfa_to_dfa_run_inv",
+        "kind": "Lemma",
+        "role": "инвариант совпадения состояния построенного ДКА с множеством достижимых состояний НКА вдоль слова"
+      },
+      {
+        "name": "nfa_to_dfa_accepts",
+        "kind": "Theorem",
+        "role": "теорема Рабина — Скотта: построенный ДКА nfa_to_dfa принимает те и только те слова, что и исходный НКА"
+      },
+      {
+        "name": "nfa_fold",
+        "kind": "Definition",
+        "role": "итеративный шаг перехода множества активных состояний абстрактного конечного НКА"
+      },
+      {
+        "name": "nfa_fold_app",
+        "kind": "Lemma",
+        "role": "композиционность множества достижимых состояний НКА на конкатенации слов"
+      },
+      {
+        "name": "nfa_recognized",
+        "kind": "Definition",
+        "role": "класс языков, распознаваемых недетерминированным конечным автоматом над конечным типом состояний"
+      },
+      {
+        "name": "nfa_to_regular_recognized",
+        "kind": "Lemma",
+        "role": "включение языков конечных НКА в класс regular_recognized через конструкцию подмножеств"
+      },
+      {
+        "name": "regular_to_nfa_recognized",
+        "kind": "Lemma",
+        "role": "вложение всякого ДКА-распознаваемого языка в класс языков конечных НКА"
+      },
+      {
+        "name": "nfa_iff_regular_recognized",
+        "kind": "Theorem",
+        "role": "полная двусторонняя эквивалентность распознаваемости конечным НКА и ДКА (nfa_recognized <-> regular_recognized)"
+      },
+      {
+        "name": "RegExp",
+        "kind": "Inductive",
+        "role": "индуктивный синтаксис регулярных выражений над произвольным алфавитом"
+      },
+      {
+        "name": "re_matches",
+        "kind": "Inductive",
+        "role": "индуктивная семантика сопоставления слова регулярному выражению"
+      },
+      {
+        "name": "unit_eq_dec",
+        "kind": "Lemma",
+        "role": "разрешимость равенства на одноэлементном типе unit"
+      },
+      {
+        "name": "opt_eq_dec",
+        "kind": "Lemma",
+        "role": "перенос разрешимого равенства с типа Q на option Q"
+      },
+      {
+        "name": "sum_eq_dec",
+        "kind": "Lemma",
+        "role": "перенос разрешимого равенства на дизъюнктную сумму типов Q1 + Q2"
+      },
+      {
+        "name": "regular_empty",
+        "kind": "Lemma",
+        "role": "регулярность пустого языка (конструкция ДКА для RE_Empty)"
+      },
+      {
+        "name": "regular_eps",
+        "kind": "Lemma",
+        "role": "регулярность языка из пустого слова (конструкция ДКА для RE_Eps)"
+      },
+      {
+        "name": "regular_char",
+        "kind": "Lemma",
+        "role": "регулярность однобуквенного языка (конструкция ДКА для RE_Char)"
+      },
+      {
+        "name": "regular_concat",
+        "kind": "Lemma",
+        "role": "замкнутость regular_recognized относительно конкатенации языков (через НКА-склейку и подмножества)"
+      },
+      {
+        "name": "star_pred",
+        "kind": "Inductive",
+        "role": "индуктивный предикат итерации Клини произвольного языкового предиката"
+      },
+      {
+        "name": "star_pred_app",
+        "kind": "Lemma",
+        "role": "замкнутость итерации Клини star_pred относительно конкатенации слов"
+      },
+      {
+        "name": "star_pred_last",
+        "kind": "Lemma",
+        "role": "разложение непустого слова из star_pred с выделением последнего непустого множителя"
+      },
+      {
+        "name": "regular_star",
+        "kind": "Lemma",
+        "role": "замкнутость regular_recognized относительно звезды Клини"
+      },
+      {
+        "name": "regular_ext",
+        "kind": "Lemma",
+        "role": "экстенсиональная инвариантность класса regular_recognized при поточечной эквивалентности языков"
+      },
+      {
+        "name": "regex_to_regular_recognized",
+        "kind": "Theorem",
+        "role": "первая половина теоремы Клини: всякое регулярное выражение распознаётся конечным автоматом"
+      },
+      {
+        "name": "kleene_path",
+        "kind": "Fixpoint",
+        "role": "предикат пути в ДКА с промежуточными состояниями, ограниченными индексом < k (динамическое программирование Мак-Нотона — Ямады)"
+      },
+      {
+        "name": "kleene_path_mono",
+        "kind": "Lemma",
+        "role": "монотонность допустимых путей kleene_path по верхней границе промежуточных состояний"
+      },
+      {
+        "name": "kleene_path_join",
+        "kind": "Lemma",
+        "role": "склейка двух путей ДКА через промежуточное состояние индекса k"
+      },
+      {
+        "name": "kleene_path_star",
+        "kind": "Lemma",
+        "role": "сборка многократного цикла через вершину k в путь уровня S k"
+      },
+      {
+        "name": "kleene_path_step_iff",
+        "kind": "Lemma",
+        "role": "рекуррентное разложение пути уровня S k на обход вершины k и циклы через вершину k"
+      },
+      {
+        "name": "kleene_re",
+        "kind": "Fixpoint",
+        "role": "построение регулярного выражения Мак-Нотона — Ямады — Клини для переходов ДКА уровня k"
+      },
+      {
+        "name": "re_matches_star_iff_pred",
+        "kind": "Lemma",
+        "role": "совпадение семантики конструктора RE_Star с предикатом итерации star_pred"
+      },
+      {
+        "name": "kleene_re_spec",
+        "kind": "Lemma",
+        "role": "точное совпадение языка выражения kleene_re k i j с путями ДКА kleene_path k"
+      },
+      {
+        "name": "kleene_path_full",
+        "kind": "Lemma",
+        "role": "исчерпание всех прогонов конечного ДКА путями уровня мощности списка состояний"
+      },
+      {
+        "name": "re_union_list",
+        "kind": "Fixpoint",
+        "role": "свёртка конечного списка регулярных выражений операцией объединения RE_Union"
+      },
+      {
+        "name": "re_union_list_spec",
+        "kind": "Lemma",
+        "role": "характеризация сопоставления объединению списка регулярных выражений"
+      },
+      {
+        "name": "find_index",
+        "kind": "Fixpoint",
+        "role": "поиск позиции состояния в полном перечне состояний конечного ДКА"
+      },
+      {
+        "name": "find_index_lt",
+        "kind": "Lemma",
+        "role": "строгая ограниченность индекса состояния длиной перечня состояний ДКА"
+      },
+      {
+        "name": "nth_find_index",
+        "kind": "Lemma",
+        "role": "обратимость индексации состояния ДКА функцией nth по найденному номеру"
+      },
+      {
+        "name": "regular_recognized_to_regex",
+        "kind": "Theorem",
+        "role": "вторая половина теоремы Клини: язык всякого конечного ДКА задаётся регулярным выражением"
+      },
+      {
+        "name": "regex_iff_regular_recognized",
+        "kind": "Theorem",
+        "role": "полная двусторонняя теорема Клини: язык задаётся регулярным выражением тогда и только тогда, когда он регулярен"
+      },
+      {
+        "name": "fin_context_free",
+        "kind": "Definition",
+        "role": "класс контекстно-свободных языков, порождаемых грамматикой с конечным списком правил"
+      },
+      {
+        "name": "fin_context_free_is_context_free",
+        "kind": "Lemma",
+        "role": "вложение конечно-порождённых КС-языков в предикатный класс context_free"
+      },
+      {
+        "name": "regular_is_fin_context_free",
+        "kind": "Lemma",
+        "role": "включение всякого регулярного языка в класс fin_context_free с конечным списком правил"
+      },
+      {
+        "name": "anbn_is_fin_context_free",
+        "kind": "Lemma",
+        "role": "принадлежность языка {a^n b^n} классу fin_context_free"
+      },
+      {
+        "name": "regular_strictly_inside_fin_context_free",
+        "kind": "Theorem",
+        "role": "строгое включение регулярных языков в класс конечно-порождённых КС-языков"
+      },
+      {
+        "name": "NatCFG",
+        "kind": "Record",
+        "role": "запись контекстно-свободной грамматики с пронумерованными нетерминалами 0..V-1 и конечным списком правил"
+      },
+      {
+        "name": "sym_ok",
+        "kind": "Definition",
+        "role": "проверка допустимости индексов нетерминалов в символе грамматики"
+      },
+      {
+        "name": "ncfg_to_grammar",
+        "kind": "Definition",
+        "role": "перевод конечной записи NatCFG в предикатную грамматику ContextFreeLanguages.Grammar"
+      },
+      {
+        "name": "ncfg_valid",
+        "kind": "Definition",
+        "role": "инвариант корректности стартового символа и всех правых частей правил NatCFG"
+      },
+      {
+        "name": "sym_vars",
+        "kind": "Definition",
+        "role": "извлечение индекса нетерминала из символа грамматики"
+      },
+      {
+        "name": "grammar_all_vars",
+        "kind": "Definition",
+        "role": "сбор конечного перечня всех нетерминалов, участвующих в правилах грамматики"
+      },
+      {
+        "name": "grammar_all_vars_start",
+        "kind": "Lemma",
+        "role": "присутствие стартового нетерминала в перечне grammar_all_vars"
+      },
+      {
+        "name": "not_in_remove_self",
+        "kind": "Lemma",
+        "role": "отсутствие удалённого элемента в результате List.remove"
+      },
+      {
+        "name": "grammar_all_vars_in",
+        "kind": "Lemma",
+        "role": "принадлежность любого нетерминала из правил грамматики перечню grammar_all_vars"
+      },
+      {
+        "name": "map_sym",
+        "kind": "Definition",
+        "role": "перенумерация нетерминалов символа по конечному списку переменных"
+      },
+      {
+        "name": "grammar_to_ncfg",
+        "kind": "Definition",
+        "role": "нормализация произвольного конечного списка КС-правил в компактную запись NatCFG"
+      },
+      {
+        "name": "grammar_to_ncfg_valid",
+        "kind": "Lemma",
+        "role": "корректность диапазона нетерминалов построенной грамматики grammar_to_ncfg"
+      },
+      {
+        "name": "gen_app_iff",
+        "kind": "Lemma",
+        "role": "разложение вывода конкатенации двух сентенциальных форм в КС-грамматике"
+      },
+      {
+        "name": "grammar_to_ncfg_spec",
+        "kind": "Lemma",
+        "role": "сохранение порождаемого языка при перенумерации правил в NatCFG"
+      },
+      {
+        "name": "sym_nullable",
+        "kind": "Definition",
+        "role": "булева проверка принадлежности нетерминала вычисленному списку обнуляемых символов"
+      },
+      {
+        "name": "nullable_cands",
+        "kind": "Definition",
+        "role": "одношаговый генератор новых обнуляемых нетерминалов КС-грамматики"
+      },
+      {
+        "name": "compute_nullables",
+        "kind": "Definition",
+        "role": "вычисление полного множества обнуляемых нетерминалов через fin_closure"
+      },
+      {
+        "name": "gen_nullable_rhs",
+        "kind": "Lemma",
+        "role": "выводимость пустого слова из правой части, составленной из обнуляемых нетерминалов"
+      },
+      {
+        "name": "compute_nullables_iff",
+        "kind": "Lemma",
+        "role": "точная эквивалентность принадлежности compute_nullables и выводимости пустого слова"
+      },
+      {
+        "name": "expand_nullable",
+        "kind": "Fixpoint",
+        "role": "генерация всех непустых подпоследовательностей правой части с вычёркиванием обнуляемых символов"
+      },
+      {
+        "name": "eps_elim_ncfg",
+        "kind": "Definition",
+        "role": "конструктивное устранение эпсилон-правил из контекстно-свободной грамматики"
+      },
+      {
+        "name": "expand_nullable_ok",
+        "kind": "Lemma",
+        "role": "сохранение корректности номеров нетерминалов и непустоты при раскрытии обнуляемых символов"
+      },
+      {
+        "name": "eps_elim_valid_nonempty",
+        "kind": "Lemma",
+        "role": "отсутствие пустых правых частей после элиминации эпсилон-правил"
+      },
+      {
+        "name": "eps_elim_spec",
+        "kind": "Lemma",
+        "role": "сохранение всех непустых слов языка при устранении эпсилон-правил eps_elim_ncfg"
+      },
+      {
+        "name": "lift_term_sym",
+        "kind": "Definition",
+        "role": "выделение выделенного нетерминала для терминала в смешанных правых частях длины >= 2"
+      },
+      {
+        "name": "lift_terms_rule",
+        "kind": "Definition",
+        "role": "замена терминалов вспомогательными нетерминалами в длинных правилах КС-грамматики"
+      },
+      {
+        "name": "lift_terms_ncfg",
+        "kind": "Definition",
+        "role": "фаза изоляции терминалов на пути к нормальной форме Хомского"
+      },
+      {
+        "name": "no_mixed_terms",
+        "kind": "Definition",
+        "role": "инвариант отсутствия терминалов в правых частях длины >= 2"
+      },
+      {
+        "name": "lift_terms_valid",
+        "kind": "Lemma",
+        "role": "корректность и выполнение no_mixed_terms после фазы lift_terms_ncfg"
+      },
+      {
+        "name": "lift_terms_spec",
+        "kind": "Lemma",
+        "role": "сохранение порождаемого языка на фазе изоляции терминалов lift_terms_ncfg"
+      },
+      {
+        "name": "split_first_long",
+        "kind": "Fixpoint",
+        "role": "поиск первого правила с правой частью длины >= 3 для шага бинаризации"
+      },
+      {
+        "name": "rules_excess",
+        "kind": "Fixpoint",
+        "role": "суммарный избыток длин правых частей правил над бинарным порогом 2"
+      },
+      {
+        "name": "split_first_long_decomp",
+        "kind": "Lemma",
+        "role": "разложение списка правил вокруг первого длинного правила с убыванием rules_excess"
+      },
+      {
+        "name": "split_first_long_none",
+        "kind": "Lemma",
+        "role": "ограниченность всех правых частей длиной <= 2 при отсутствии длинных правил"
+      },
+      {
+        "name": "rules_excess_app",
+        "kind": "Lemma",
+        "role": "аддитивность меры избытка длины правил на конкатенации списков правил"
+      },
+      {
+        "name": "split_step_ncfg",
+        "kind": "Definition",
+        "role": "элементарный шаг введения свежего нетерминала для сокращения правила длины >= 3"
+      },
+      {
+        "name": "sym_ok_mono",
+        "kind": "Lemma",
+        "role": "монотонность допустимости символов при расширении числа нетерминалов"
+      },
+      {
+        "name": "split_step_ncfg_spec",
+        "kind": "Lemma",
+        "role": "сохранение языка и строгое убывание меры rules_excess на шаге бинаризации"
+      },
+      {
+        "name": "split_all_loop",
+        "kind": "Fixpoint",
+        "role": "итеративная бинаризация всех длинных правил по запасу rules_excess"
+      },
+      {
+        "name": "binarize_all_ncfg",
+        "kind": "Definition",
+        "role": "полная бинаризация правых частей правил КС-грамматики до длины <= 2"
+      },
+      {
+        "name": "binarize_all_ncfg_spec",
+        "kind": "Lemma",
+        "role": "сохранение языка и достижение бинарного формата правил в binarize_all_ncfg"
+      },
+      {
+        "name": "unit_cands",
+        "kind": "Definition",
+        "role": "одношаговый поиск цепных переходов A -> B между нетерминалами"
+      },
+      {
+        "name": "unit_reach",
+        "kind": "Definition",
+        "role": "вычисление транзитивного замыкания цепных правил A =>* B через fin_closure"
+      },
+      {
+        "name": "unit_derives",
+        "kind": "Inductive",
+        "role": "индуктивное отношение вывода одного нетерминала из другого по цепным правилам"
+      },
+      {
+        "name": "unit_derives_prepend",
+        "kind": "Lemma",
+        "role": "присоединение одного цепного шага слева к выводу unit_derives"
+      },
+      {
+        "name": "unit_reach_iff",
+        "kind": "Lemma",
+        "role": "совпадение вычислимого списка unit_reach с отношением цепной выводимости unit_derives"
+      },
+      {
+        "name": "CNFGrammar",
+        "kind": "Record",
+        "role": "запись грамматики в нормальной форме Хомского (бинарные правила A -> B C и терминальные A -> a)"
+      },
+      {
+        "name": "build_cnf_from_bin",
+        "kind": "Definition",
+        "role": "элиминация цепных правил и сборка грамматики в нормальной форме Хомского CNFGrammar"
+      },
+      {
+        "name": "PTree",
+        "kind": "Inductive",
+        "role": "индуктивный тип бинарных деревьев разбора для грамматики в нормальной форме Хомского"
+      },
+      {
+        "name": "pt_root",
+        "kind": "Definition",
+        "role": "корневой нетерминал дерева разбора PTree"
+      },
+      {
+        "name": "pt_yield",
+        "kind": "Fixpoint",
+        "role": "крона (порождённое терминальное слово) дерева разбора PTree"
+      },
+      {
+        "name": "pt_height",
+        "kind": "Fixpoint",
+        "role": "высота бинарного дерева разбора в нормальной форме Хомского"
+      },
+      {
+        "name": "pt_valid",
+        "kind": "Fixpoint",
+        "role": "проверка соответствия всех узлов дерева разбора правилам CNFGrammar"
+      },
+      {
+        "name": "build_cnf_ptree_iff",
+        "kind": "Lemma",
+        "role": "теорема о нормальной форме Хомского: непустое слово выводимо тогда и только тогда, когда оно есть крона корректного дерева PTree"
+      },
+      {
+        "name": "ptree_yield_bounds",
+        "kind": "Lemma",
+        "role": "оценка длины кроны бинарного дерева разбора величиной 2^(высота - 1) и её непустота"
+      },
+      {
+        "name": "PTCtx",
+        "kind": "Inductive",
+        "role": "однодырочный контекст бинарного дерева разбора для хирургии вставки и итерации поддеревьев"
+      },
+      {
+        "name": "ctx_root",
+        "kind": "Definition",
+        "role": "корневой нетерминал древесного контекста PTCtx"
+      },
+      {
+        "name": "ctx_hole",
+        "kind": "Fixpoint",
+        "role": "нетерминал в дыре древесного контекста PTCtx"
+      },
+      {
+        "name": "ctx_plug",
+        "kind": "Fixpoint",
+        "role": "подстановка поддерева PTree в дыру контекста PTCtx"
+      },
+      {
+        "name": "ctx_left",
+        "kind": "Fixpoint",
+        "role": "левая боковая часть кроны древесного контекста вокруг дыры"
+      },
+      {
+        "name": "ctx_right",
+        "kind": "Fixpoint",
+        "role": "правая боковая часть кроны древесного контекста вокруг дыры"
+      },
+      {
+        "name": "ctx_valid",
+        "kind": "Fixpoint",
+        "role": "согласованность всех бинарных шагов контекста PTCtx с правилами CNFGrammar"
+      },
+      {
+        "name": "ctx_plug_root",
+        "kind": "Lemma",
+        "role": "сохранение корневого нетерминала контекста при подстановке поддерева в дыру"
+      },
+      {
+        "name": "ctx_plug_valid",
+        "kind": "Lemma",
+        "role": "сохранение корректности дерева разбора при подстановке согласованного поддерева в контекст"
+      },
+      {
+        "name": "ctx_plug_yield",
+        "kind": "Lemma",
+        "role": "разложение кроны собранного дерева на ctx_left ++ pt_yield t ++ ctx_right"
+      },
+      {
+        "name": "spine_cut_at_height",
+        "kind": "Lemma",
+        "role": "вырезание вдоль самого длинного пути дерева разбора поддерева заданной ограниченной высоты"
+      },
+      {
+        "name": "ctx_nonempty_step_L",
+        "kind": "Lemma",
+        "role": "непустота правого бокового слова при шаге контекста в левое поддерево CNF"
+      },
+      {
+        "name": "ctx_nonempty_step_R",
+        "kind": "Lemma",
+        "role": "непустота левого бокового слова при шаге контекста в правое поддерево CNF"
+      },
+      {
+        "name": "spine_roots",
+        "kind": "Fixpoint",
+        "role": "последовательность нетерминалов вдоль максимального по высоте хребта дерева разбора"
+      },
+      {
+        "name": "spine_roots_len",
+        "kind": "Lemma",
+        "role": "совпадение длины хребта нетерминалов с высотой дерева разбора"
+      },
+      {
+        "name": "nth_skipn_add",
+        "kind": "Lemma",
+        "role": "индексация элемента в суффиксе списка skipn"
+      },
+      {
+        "name": "spine_nth_split",
+        "kind": "Lemma",
+        "role": "разрезание дерева разбора в любой позиции хребта на внешний контекст и внутреннее поддерево"
+      },
+      {
+        "name": "spine_roots_bounded",
+        "kind": "Lemma",
+        "role": "ограниченность всех нетерминалов хребта числом нетерминалов CNF-грамматики"
+      },
+      {
+        "name": "list_pigeonhole_nat",
+        "kind": "Lemma",
+        "role": "конструктивный принцип Дирихле для списков натуральных чисел длины > V со значениями < V"
+      },
+      {
+        "name": "ctx_iter",
+        "kind": "Fixpoint",
+        "role": "k-кратная итерация самовложенного древесного контекста с одним и тем же нетерминалом в корне и дыре"
+      },
+      {
+        "name": "ctx_iter_spec",
+        "kind": "Lemma",
+        "role": "формула кроны u v^k x y^k z и корректность дерева разбора при любом числе накачек k"
+      },
+      {
+        "name": "cfl_pumping_lemma",
+        "kind": "Theorem",
+        "role": "лемма Бар-Хиллела о накачке (uvwxy) для всякого конечно-порождённого контекстно-свободного языка"
+      },
+      {
+        "name": "CSGrammar",
+        "kind": "Record",
+        "role": "запись неукорачивающей (контекстно-зависимой по длине) грамматики с правилами 1 <= |lhs| <= |rhs|"
+      },
+      {
+        "name": "csg_valid",
+        "kind": "Definition",
+        "role": "условие корректности символов и неукорачиваемости всех правил CSGrammar"
+      },
+      {
+        "name": "csg_step",
+        "kind": "Inductive",
+        "role": "одношаговая контекстная перезапись u ++ lhs ++ v => u ++ rhs ++ v в CSGrammar"
+      },
+      {
+        "name": "csg_derives",
+        "kind": "Inductive",
+        "role": "рефлексивно-транзитивное замыкание шагов вывода неукорачивающей грамматики"
+      },
+      {
+        "name": "csg_language",
+        "kind": "Definition",
+        "role": "язык терминальных слов, выводимых из стартового нетерминала CSGrammar (с отдельным флагом пустого слова)"
+      },
+      {
+        "name": "context_sensitive",
+        "kind": "Definition",
+        "role": "класс контекстно-зависимых языков, задаваемых корректной неукорачивающей грамматикой CSGrammar"
+      },
+      {
+        "name": "csg_derives_trans",
+        "kind": "Lemma",
+        "role": "транзитивность отношения вывода csg_derives"
+      },
+      {
+        "name": "csg_derives_cong",
+        "kind": "Lemma",
+        "role": "конгруэнтность вывода csg_derives относительно обрамления префиксом и суффиксом"
+      },
+      {
+        "name": "csg_step_monotone",
+        "kind": "Lemma",
+        "role": "неубывание длины сентенциальной формы на каждом шаге неукорачивающей грамматики"
+      },
+      {
+        "name": "csg_derives_monotone",
+        "kind": "Lemma",
+        "role": "монотонность длины сентенциальных форм вдоль любого вывода csg_derives"
+      },
+      {
+        "name": "fin_context_free_is_context_sensitive",
+        "kind": "Theorem",
+        "role": "включение всякого конечно-порождённого КС-языка в класс контекстно-зависимых (через эпсилон-свободную форму)"
+      },
+      {
+        "name": "sym_nat_eq_dec",
+        "kind": "Lemma",
+        "role": "разрешимость равенства символов алфавита и нетерминалов КЗ-грамматики"
+      },
+      {
+        "name": "str_eq_dec",
+        "kind": "Definition",
+        "role": "разрешимость равенства сентенциальных строк КЗ-грамматики"
+      },
+      {
+        "name": "sym_univ",
+        "kind": "Definition",
+        "role": "конечный алфавит всех допустимых терминалов и нетерминалов данной CSGrammar"
+      },
+      {
+        "name": "sym_univ_iff",
+        "kind": "Lemma",
+        "role": "полнота конечного перечня допустимых символов sym_univ"
+      },
+      {
+        "name": "all_strs_exact",
+        "kind": "Fixpoint",
+        "role": "перечисление всех сентенциальных форм фиксированной длины L над конечным алфавитом символов"
+      },
+      {
+        "name": "all_strs_exact_iff",
+        "kind": "Lemma",
+        "role": "полнота и точность перечисления сентенциальных форм фиксированной длины"
+      },
+      {
+        "name": "all_strs_le",
+        "kind": "Fixpoint",
+        "role": "конечное пространство всех сентенциальных форм длины <= N (конфигураций линейно ограниченного автомата)"
+      },
+      {
+        "name": "all_strs_le_iff",
+        "kind": "Lemma",
+        "role": "характеризация принадлежности конечному пространству конфигураций длины <= N"
+      },
+      {
+        "name": "splits_of",
+        "kind": "Fixpoint",
+        "role": "перечисление всех разбиений сентенциальной строки на префикс и суффикс"
+      },
+      {
+        "name": "splits_of_iff",
+        "kind": "Lemma",
+        "role": "полнота перечисления всех разбиений строки splits_of"
+      },
+      {
+        "name": "strip_prefix_sym",
+        "kind": "Fixpoint",
+        "role": "проверка и отсечение заданного префикса lhs от сентенциальной строки"
+      },
+      {
+        "name": "strip_prefix_sym_iff",
+        "kind": "Lemma",
+        "role": "корректность сопоставления левой части правила префиксу подстроки"
+      },
+      {
+        "name": "csg_step_bounded_list",
+        "kind": "Definition",
+        "role": "вычисление всех одношаговых потомков сентенциальной формы длины <= N"
+      },
+      {
+        "name": "csg_step_bounded_list_iff",
+        "kind": "Lemma",
+        "role": "совпадение списка одношаговых потомков с отношением csg_step в пределах длины N"
+      },
+      {
+        "name": "csg_reach_bounded",
+        "kind": "Definition",
+        "role": "конечный поиск в ширину (через fin_closure) всех выводимых форм длины <= |w|"
+      },
+      {
+        "name": "csg_reach_bounded_iff",
+        "kind": "Lemma",
+        "role": "эквивалентность выводимости терминального слова w и его достижимости в пространстве форм длины <= |w|"
+      },
+      {
+        "name": "csg_decide",
+        "kind": "Definition",
+        "role": "конструктивный булев решатель проблемы принадлежности слова контекстно-зависимому языку"
+      },
+      {
+        "name": "csg_decide_iff",
+        "kind": "Theorem",
+        "role": "полная корректность и полнота булева решателя csg_decide для любой корректной CSGrammar"
+      },
+      {
+        "name": "context_sensitive_element_drawn",
+        "kind": "Theorem",
+        "role": "Element-разрешимость всякого контекстно-зависимого языка (ввиду монотонности длины вывода)"
+      },
+      {
+        "name": "word_three_blocks",
+        "kind": "Definition",
+        "role": "слово вида 0^n 1 0^n 1 0^n с тремя синхронными блоками нулей"
+      },
+      {
+        "name": "L_three_blocks",
+        "kind": "Definition",
+        "role": "свидетельствующий язык {0^n 1 0^n 1 0^n | n >= 1}, разделяющий КС- и КЗ-ступени лестницы Хомского"
+      },
+      {
+        "name": "three_blocks_csg",
+        "kind": "Definition",
+        "role": "явная неукорачивающая грамматика с курьерскими нетерминалами R и Q для языка {0^n 1 0^n 1 0^n}"
+      },
+      {
+        "name": "three_blocks_csg_valid",
+        "kind": "Lemma",
+        "role": "проверка неукорачиваемости и допустимости символов грамматики three_blocks_csg"
+      },
+      {
+        "name": "pair_0R",
+        "kind": "Fixpoint",
+        "role": "хребет пар символов (0, R) на стадии генерации числа блоков в three_blocks_csg"
+      },
+      {
+        "name": "csg_one_rule",
+        "kind": "Lemma",
+        "role": "применение одиночного правила грамматики внутри произвольного контекста"
+      },
+      {
+        "name": "tb_gen_spine",
+        "kind": "Lemma",
+        "role": "порождение n пар (0, R) перед разделителями зон в грамматике three_blocks_csg"
+      },
+      {
+        "name": "tb_move_R_zeros",
+        "kind": "Lemma",
+        "role": "пронос курьера R вправо сквозь блок терминальных нулей первой зоны"
+      },
+      {
+        "name": "tb_move_Q_zeros",
+        "kind": "Lemma",
+        "role": "пронос курьера Q вправо сквозь блок терминальных нулей второй зоны"
+      },
+      {
+        "name": "tb_sweep_all_R",
+        "kind": "Lemma",
+        "role": "последовательная доставка всех n курьеров во вторую и третью зоны с удвоением нулей"
+      },
+      {
+        "name": "tb_forward",
+        "kind": "Lemma",
+        "role": "выводимость каждого слова 0^n 1 0^n 1 0^n (n >= 1) в грамматике three_blocks_csg"
+      },
+      {
+        "name": "sym_nat_eqb",
+        "kind": "Definition",
+        "role": "булево сравнение символов грамматики для подсчёта зональных инвариантов"
+      },
+      {
+        "name": "sym_nat_eqb_eq",
+        "kind": "Lemma",
+        "role": "отражение равенства символов булевой функцией sym_nat_eqb"
+      },
+      {
+        "name": "count_sym",
+        "kind": "Fixpoint",
+        "role": "подсчёт числа вхождений заданного символа в сентенциальную форму"
+      },
+      {
+        "name": "count_sym_app",
+        "kind": "Lemma",
+        "role": "аддитивность счётчика символов count_sym на конкатенации строк"
+      },
+      {
+        "name": "count_sym_zero_not_in",
+        "kind": "Lemma",
+        "role": "эквивалентность нулевого счёта символа его отсутствию в строке"
+      },
+      {
+        "name": "zone1_ok",
+        "kind": "Definition",
+        "role": "допустимые символы первой зоны сентенциальной формы three_blocks_csg"
+      },
+      {
+        "name": "zone2_ok",
+        "kind": "Definition",
+        "role": "допустимые символы второй зоны сентенциальной формы three_blocks_csg"
+      },
+      {
+        "name": "zone3_ok",
+        "kind": "Definition",
+        "role": "допустимые символы третьей зоны сентенциальной формы three_blocks_csg"
+      },
+      {
+        "name": "skip_prefix_not_in",
+        "kind": "Lemma",
+        "role": "локализация позиции переписываемого образца при отсутствии его маркера в префиксе"
+      },
+      {
+        "name": "match2_in_prefix",
+        "kind": "Lemma",
+        "role": "анализ пересечения двухсимвольной левой части правила с границей между зонами"
+      },
+      {
+        "name": "tb_inv",
+        "kind": "Definition",
+        "role": "трёхзонный числовой инвариант баланса нулей и курьеров для всех сентенциальных форм three_blocks_csg"
+      },
+      {
+        "name": "tb_inv_step",
+        "kind": "Lemma",
+        "role": "сохранение трёхзонного инварианта баланса каждым из восьми правил грамматики three_blocks_csg"
+      },
+      {
+        "name": "all_T_false_repeat",
+        "kind": "Lemma",
+        "role": "восстановление степени 0^k из чисто терминальной зоны без единиц"
+      },
+      {
+        "name": "map_T_inj",
+        "kind": "Lemma",
+        "role": "инъективность отображения булевых букв в терминальные символы грамматики"
+      },
+      {
+        "name": "three_blocks_is_context_sensitive",
+        "kind": "Theorem",
+        "role": "доказательство принадлежности языка {0^n 1 0^n 1 0^n} классу context_sensitive (в обе стороны)"
+      },
+      {
+        "name": "count_bool",
+        "kind": "Fixpoint",
+        "role": "подсчёт числа вхождений буквы b в двоичное слово"
+      },
+      {
+        "name": "count_bool_app",
+        "kind": "Lemma",
+        "role": "аддитивность счётчика букв на конкатенации двоичных слов"
+      },
+      {
+        "name": "count_bool_repeat",
+        "kind": "Lemma",
+        "role": "число букв в однородном блоке repeat b n"
+      },
+      {
+        "name": "count_bool_rev",
+        "kind": "Lemma",
+        "role": "сохранение числа букв при обращении слова rev"
+      },
+      {
+        "name": "leading_zeros",
+        "kind": "Fixpoint",
+        "role": "длина начального блока нулей двоичного слова до первой единицы"
+      },
+      {
+        "name": "leading_zeros_app_has_one",
+        "kind": "Lemma",
+        "role": "фиксация длины начального блока нулей при дописывании суффикса после единицы"
+      },
+      {
+        "name": "leading_zeros_three_blocks",
+        "kind": "Lemma",
+        "role": "равенство числа ведущих нулей слова 0^n 1 0^n 1 0^n параметру n"
+      },
+      {
+        "name": "rev_repeat",
+        "kind": "Lemma",
+        "role": "обращение однородного повтора символа repeat x n"
+      },
+      {
+        "name": "rev_three_blocks",
+        "kind": "Lemma",
+        "role": "симметрия слова 0^n 1 0^n 1 0^n относительно обращения rev"
+      },
+      {
+        "name": "three_blocks_counts",
+        "kind": "Lemma",
+        "role": "баланс ровно двух единиц и 3n нулей в каждом слове из L_three_blocks"
+      },
+      {
+        "name": "two_ones_distance_three_blocks",
+        "kind": "Lemma",
+        "role": "ограничение ширины подслова накачки: при длине <= p оно задевает не более двух из трёх блоков нулей"
+      },
+      {
+        "name": "three_blocks_not_fin_context_free",
+        "kind": "Theorem",
+        "role": "непринадлежность языка {0^n 1 0^n 1 0^n} классу fin_context_free по лемме Бар-Хиллела о накачке"
+      },
+      {
+        "name": "fin_context_free_strictly_inside_context_sensitive",
+        "kind": "Theorem",
+        "role": "вторая строгая ступень лестницы Хомского: fin_context_free строго содержится в context_sensitive"
+      },
+      {
+        "name": "enc_bool",
+        "kind": "Definition",
+        "role": "кодирование булева бита бинарным деревом data в WhileLanguage"
+      },
+      {
+        "name": "enc_list",
+        "kind": "Fixpoint",
+        "role": "кодирование списка элементов правоассоциативным списком-деревом в WhileLanguage"
+      },
+      {
+        "name": "enc_bits",
+        "kind": "Definition",
+        "role": "кодирование двоичного слова list bool в дерево входа программ WhileLanguage"
+      },
+      {
+        "name": "while_decidable_bool",
+        "kind": "Definition",
+        "role": "класс языков над {0,1}*, разрешимых тотальной булевой программой WhileLanguage"
+      },
+      {
+        "name": "re_bool_lang",
+        "kind": "Definition",
+        "role": "класс рекурсивно-перечислимых языков над {0,1}*, полуразрешимых остановкой программы WhileLanguage"
+      },
+      {
+        "name": "while_decidable_bool_implies_re",
+        "kind": "Lemma",
+        "role": "включение всякого While-разрешимого языка в класс рекурсивно-перечислимых языков re_bool_lang"
+      },
+      {
+        "name": "IfB",
+        "kind": "Definition",
+        "role": "ветвление по булеву дереву tt_ / ff_ в языке WhileLanguage"
+      },
+      {
+        "name": "ifB_spec",
+        "kind": "Lemma",
+        "role": "операционная спецификация булева ветвления IfB"
+      },
+      {
+        "name": "data_eqb",
+        "kind": "Fixpoint",
+        "role": "структурное булево равенство бинарных деревьев data"
+      },
+      {
+        "name": "data_eqb_eq",
+        "kind": "Lemma",
+        "role": "эквивалентность data_eqb u v = true и пропозиционального равенства деревьев u = v"
+      },
+      {
+        "name": "eq_p_u",
+        "kind": "Definition",
+        "role": "проектор первого сравниваемого дерева на вершине рабочего стека eq_tree"
+      },
+      {
+        "name": "eq_p_v",
+        "kind": "Definition",
+        "role": "проектор второго сравниваемого дерева на вершине рабочего стека eq_tree"
+      },
+      {
+        "name": "eq_p_rest",
+        "kind": "Definition",
+        "role": "проектор хвоста списка пар для сравнения в программе eq_tree"
+      },
+      {
+        "name": "eq_step",
+        "kind": "Definition",
+        "role": "итеративный шаг обхода пары деревьев в программе проверки равенства eq_tree"
+      },
+      {
+        "name": "eq_tree",
+        "kind": "Definition",
+        "role": "тотальная программа WhileLanguage, проверяющая равенство двух произвольных деревьев data"
+      },
+      {
+        "name": "eq_one_pair",
+        "kind": "Lemma",
+        "role": "инвариант одного шага разбора пары деревьев в рабочем стеке eq_tree"
+      },
+      {
+        "name": "eq_tree_exec",
+        "kind": "Lemma",
+        "role": "полная корректность программы eq_tree относительно булева равенства data_eqb"
+      },
+      {
+        "name": "mem_step",
+        "kind": "Definition",
+        "role": "шаг линейного поиска дерева в закодированном списке деревьев с помощью eq_tree"
+      },
+      {
+        "name": "mem_list",
+        "kind": "Definition",
+        "role": "программа проверки принадлежности дерева списку посещённых конфигураций"
+      },
+      {
+        "name": "mem_list_exec",
+        "kind": "Lemma",
+        "role": "корректность программы поиска в списке mem_list"
+      },
+      {
+        "name": "len_le_step",
+        "kind": "Definition",
+        "role": "шаг синхронного укорачивания двух закодированных списков для сравнения их длин"
+      },
+      {
+        "name": "len_le",
+        "kind": "Definition",
+        "role": "программа WhileLanguage, проверяющая неравенство длин двух закодированных строк |a| <= |b|"
+      },
+      {
+        "name": "len_le_exec",
+        "kind": "Lemma",
+        "role": "корректность программы сравнения длин списков len_le"
+      },
+      {
+        "name": "rev_step",
+        "kind": "Definition",
+        "role": "шаг перекладывания головы списка в аккумулятор обращения rev_app"
+      },
+      {
+        "name": "rev_app",
+        "kind": "Definition",
+        "role": "программа обращения с конкатенацией rev_append на закодированных списках"
+      },
+      {
+        "name": "rev_app_exec",
+        "kind": "Lemma",
+        "role": "корректность программы обращения списков rev_app"
+      },
+      {
+        "name": "enc_nat",
+        "kind": "Fixpoint",
+        "role": "унарное кодирование натурального числа деревом в WhileLanguage"
+      },
+      {
+        "name": "enc_nat_inj",
+        "kind": "Lemma",
+        "role": "инъективность унарного кодирования натуральных чисел enc_nat"
+      },
+      {
+        "name": "enc_sym",
+        "kind": "Definition",
+        "role": "кодирование терминалов и нетерминалов КЗ-грамматики деревьями data"
+      },
+      {
+        "name": "enc_sym_inj",
+        "kind": "Lemma",
+        "role": "инъективность кодирования символов грамматики enc_sym"
+      },
+      {
+        "name": "enc_str",
+        "kind": "Definition",
+        "role": "кодирование сентенциальной формы КЗ-грамматики списком-деревом в WhileLanguage"
+      },
+      {
+        "name": "enc_str_inj",
+        "kind": "Lemma",
+        "role": "инъективность кодирования сентенциальных строк enc_str"
+      },
+      {
+        "name": "existsb_enc_str",
+        "kind": "Lemma",
+        "role": "связь поиска закодированной строки по data_eqb с принадлежностью In списку строк"
+      },
+      {
+        "name": "map_T_step",
+        "kind": "Definition",
+        "role": "шаг перевода букв входного булева слова в закодированные терминалы грамматики"
+      },
+      {
+        "name": "map_T_prog",
+        "kind": "Definition",
+        "role": "программа WhileLanguage, переводящая enc_bits w в терминальную сентенциальную строку"
+      },
+      {
+        "name": "map_T_prog_exec",
+        "kind": "Lemma",
+        "role": "корректность входного транслятора терминальной строки map_T_prog"
+      },
+      {
+        "name": "prepend_rhs",
+        "kind": "Fixpoint",
+        "role": "программа приписывания фиксированной правой части правила перед суффиксом строки"
+      },
+      {
+        "name": "prepend_rhs_exec",
+        "kind": "Lemma",
+        "role": "корректность подстановки правой части правила программой prepend_rhs"
+      },
+      {
+        "name": "strip_lhs",
+        "kind": "Fixpoint",
+        "role": "программа сопоставления и снятия фиксированной левой части правила с начала подстроки"
+      },
+      {
+        "name": "strip_lhs_exec",
+        "kind": "Lemma",
+        "role": "корректность сопоставления левой части правила программой strip_lhs"
+      },
+      {
+        "name": "rule_cands_walk",
+        "kind": "Fixpoint",
+        "role": "функциональный эталон порождения всех одношаговых применений одного правила вдоль строки"
+      },
+      {
+        "name": "rule_cands_walk_iff",
+        "kind": "Lemma",
+        "role": "эквивалентность принадлежности списку rule_cands_walk и применения правила в некоторой позиции"
+      },
+      {
+        "name": "rc_rev_pre",
+        "kind": "Definition",
+        "role": "проектор обращённого пройденного префикса в цикле сканирования строки правилом"
+      },
+      {
+        "name": "rc_suf",
+        "kind": "Definition",
+        "role": "проектор непройденного суффикса строки в цикле сканирования правилом"
+      },
+      {
+        "name": "rc_out",
+        "kind": "Definition",
+        "role": "проектор накопленного списка одношаговых потомков правила"
+      },
+      {
+        "name": "rule_cands_step",
+        "kind": "Definition",
+        "role": "шаг сканирования сентенциальной строки вдоль всех позиций применения правила в WhileLanguage"
+      },
+      {
+        "name": "rule_cands_prog",
+        "kind": "Definition",
+        "role": "программа порождения всех одношаговых применений данного правила CSGrammar"
+      },
+      {
+        "name": "rule_cands_prog_exec",
+        "kind": "Lemma",
+        "role": "совпадение выхода программы rule_cands_prog с функциональным эталоном rule_cands_walk"
+      },
+      {
+        "name": "flag_data",
+        "kind": "Definition",
+        "role": "кодирование булева флага обнаружения новой достижимой строки в поиске в ширину"
+      },
+      {
+        "name": "add_bounded_coq",
+        "kind": "Fixpoint",
+        "role": "функциональная фильтрация новых кандидатов длины <= |w| с отсечением уже посещённых форм"
+      },
+      {
+        "name": "ab_c",
+        "kind": "Definition",
+        "role": "проектор текущего проверяемого кандидата в цикле фильтрации add_bounded_prog"
+      },
+      {
+        "name": "ab_rest",
+        "kind": "Definition",
+        "role": "проектор хвоста списка кандидатов в цикле фильтрации"
+      },
+      {
+        "name": "ab_target",
+        "kind": "Definition",
+        "role": "проектор целевой строки w (задающей верхнюю границу длины ЛБА)"
+      },
+      {
+        "name": "ab_flag",
+        "kind": "Definition",
+        "role": "проектор флага добавления нового узла на текущей фазе обхода"
+      },
+      {
+        "name": "ab_vis",
+        "kind": "Definition",
+        "role": "проектор текущего множества посещённых сентенциальных форм"
+      },
+      {
+        "name": "add_bounded_step",
+        "kind": "Definition",
+        "role": "шаг проверки ограничения длины <= |w| и новизны кандидата в WhileLanguage"
+      },
+      {
+        "name": "add_bounded_prog",
+        "kind": "Definition",
+        "role": "программа добавления новых допустимых сентенциальных форм в список посещённых"
+      },
+      {
+        "name": "add_bounded_prog_exec",
+        "kind": "Lemma",
+        "role": "совпадение выхода программы add_bounded_prog с эталоном add_bounded_coq"
+      },
+      {
+        "name": "expand_rules_coq",
+        "kind": "Fixpoint",
+        "role": "применение всех правил грамматики к одной сентенциальной форме с ограниченной фильтрацией"
+      },
+      {
+        "name": "expand_rules_prog",
+        "kind": "Fixpoint",
+        "role": "программа раскрытия одной сентенциальной формы по всем правилам CSGrammar"
+      },
+      {
+        "name": "expand_rules_prog_exec",
+        "kind": "Lemma",
+        "role": "корректность программы раскрытия правил expand_rules_prog"
+      },
+      {
+        "name": "expand_vis_coq",
+        "kind": "Fixpoint",
+        "role": "один полный раунд расширения фронта посещённых сентенциальных форм всеми правилами"
+      },
+      {
+        "name": "expand_vis_step",
+        "kind": "Definition",
+        "role": "шаг обхода списка посещённых форм в раунде поиска в ширину"
+      },
+      {
+        "name": "expand_vis_prog",
+        "kind": "Definition",
+        "role": "программа одного раунда расширения достижимых форм длины <= |w|"
+      },
+      {
+        "name": "expand_vis_prog_exec",
+        "kind": "Lemma",
+        "role": "совпадение раунда программы expand_vis_prog с эталоном expand_vis_coq"
+      },
+      {
+        "name": "add_bounded_coq_spec",
+        "kind": "Lemma",
+        "role": "инвариант сохранения NoDup, границы длины и флага строгого роста для add_bounded_coq"
+      },
+      {
+        "name": "expand_rules_coq_spec",
+        "kind": "Lemma",
+        "role": "инвариант полноты одношаговых переходов одного узла в expand_rules_coq"
+      },
+      {
+        "name": "expand_vis_coq_spec",
+        "kind": "Lemma",
+        "role": "инвариант раунда поиска в ширину: при сброшенном флаге достигнута замкнутая неподвижная точка"
+      },
+      {
+        "name": "csg_nonempty_prog",
+        "kind": "Definition",
+        "role": "программа WhileLanguage, решающая выводимость непустого слова w в CSGrammar поиском в ширину"
+      },
+      {
+        "name": "csg_decider_prog",
+        "kind": "Definition",
+        "role": "скомпилированная тотальная программа-решатель произвольной неукорачивающей грамматики в WhileLanguage"
+      },
+      {
+        "name": "csg_decider_prog_spec",
+        "kind": "Lemma",
+        "role": "полная корректность и тотальность скомпилированного решателя csg_decider_prog на всех словах w"
+      },
+      {
+        "name": "context_sensitive_is_while_decidable_bool",
+        "kind": "Theorem",
+        "role": "теорема компиляции ЛБА/КЗГ: всякий контекстно-зависимый язык разрешим программой WhileLanguage"
+      },
+      {
+        "name": "context_sensitive_is_re_bool",
+        "kind": "Corollary",
+        "role": "включение класса контекстно-зависимых языков в класс рекурсивно-перечислимых языков re_bool_lang"
+      },
+      {
+        "name": "ser_data",
+        "kind": "Fixpoint",
+        "role": "префиксная битовая сериализация произвольного дерева data в список булевых битов"
+      },
+      {
+        "name": "ser_step",
+        "kind": "Definition",
+        "role": "шаг стековой сериализации списка деревьев в поток битов внутри WhileLanguage"
+      },
+      {
+        "name": "ser_prog",
+        "kind": "Definition",
+        "role": "программа WhileLanguage, вычисляющая битовую сериализацию ser_data входного дерева"
+      },
+      {
+        "name": "ser_one_exec",
+        "kind": "Lemma",
+        "role": "инвариант сериализации одного дерева на вершине рабочего стека ser_prog"
+      },
+      {
+        "name": "ser_prog_exec",
+        "kind": "Lemma",
+        "role": "корректность программы сериализации деревьев ser_prog"
+      },
+      {
+        "name": "parse_bits",
+        "kind": "Fixpoint",
+        "role": "обратный десериализатор префиксного потока битов со стеком собранных поддеревьев"
+      },
+      {
+        "name": "parse_bits_ser",
+        "kind": "Lemma",
+        "role": "левая обратимость префиксной сериализации дерева функцией parse_bits"
+      },
+      {
+        "name": "parse_bits_roundtrip",
+        "kind": "Lemma",
+        "role": "однозначное восстановление дерева data из его битовой записи ser_data"
+      },
+      {
+        "name": "ps_bit",
+        "kind": "Definition",
+        "role": "проектор очередного входного бита в стековом парсере parse_prog"
+      },
+      {
+        "name": "ps_rest",
+        "kind": "Definition",
+        "role": "проектор остатка битового потока в парсере parse_prog"
+      },
+      {
+        "name": "ps_ok",
+        "kind": "Definition",
+        "role": "проектор флага синтаксической корректности префиксного кода в parse_prog"
+      },
+      {
+        "name": "ps_stk",
+        "kind": "Definition",
+        "role": "проектор стека частично собранных деревьев в parse_prog"
+      },
+      {
+        "name": "parse_step",
+        "kind": "Definition",
+        "role": "шаг стекового восстановления дерева из обращённого битового кода в WhileLanguage"
+      },
+      {
+        "name": "parse_prog",
+        "kind": "Definition",
+        "role": "тотальная программа-десериализатор битовых слов в деревья data внутри WhileLanguage"
+      },
+      {
+        "name": "parse_prog_exec",
+        "kind": "Lemma",
+        "role": "полная корректность программы десериализации parse_prog"
+      },
+      {
+        "name": "DiagHaltsBits",
+        "kind": "Definition",
+        "role": "битовая кодировка диагонального языка самоприменимой остановки программ WhileLanguage"
+      },
+      {
+        "name": "diag_halts_bits_is_re",
+        "kind": "Lemma",
+        "role": "принадлежность диагонального языка DiagHaltsBits классу re_bool_lang (через парсер и Univ)"
+      },
+      {
+        "name": "diag_halts_bits_not_while_decidable",
+        "kind": "Lemma",
+        "role": "неразрешимость языка DiagHaltsBits никакой программой WhileLanguage (сведение к no_program_decides_halting)"
+      },
+      {
+        "name": "context_sensitive_strictly_inside_re_bool",
+        "kind": "Theorem",
+        "role": "третья строгая ступень лестницы Хомского: context_sensitive строго содержится в re_bool_lang"
+      },
+      {
+        "name": "chomsky_four_rungs_strict",
+        "kind": "Theorem",
+        "role": "капстоун полной четырёхступенчатой строгой иерархии Хомского за 0 аксиом: Reg ⊊ CF ⊊ CS ⊊ RE"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "nfa_to_dfa_accepts",
+        "analysis": "Для правильно построенного недетерминированного автомата детерминированный автомат подмножеств принимает те же слова: dfa_accepts (nfa_to_dfa n) w = nfa_accepts n w.",
+        "tags": [
+          "automata",
+          "subset construction"
+        ]
+      },
+      {
+        "name": "regex_iff_regular_recognized",
+        "analysis": "Две стороны теоремы Клини одной конъюнкцией: язык каждого регулярного выражения распознаётся конечным автоматом, и для каждого распознаваемого языка есть регулярное выражение с тем же языком.",
+        "tags": [
+          "Kleene theorem",
+          "regular"
+        ]
+      },
+      {
+        "name": "cfl_pumping_lemma",
+        "analysis": "Для языка КС-грамматики с разрешимым равенством переменных есть порог p: всякое слово языка длины не меньше p разбивается на u v x y z с непустым vy и |vxy| <= p так, что все накачки остаются в языке.",
+        "tags": [
+          "pumping lemma",
+          "context-free"
+        ]
+      },
+      {
+        "name": "context_sensitive_is_while_decidable_bool",
+        "analysis": "Язык всякой неукорачивающей грамматики решает тотальная программа WhileLanguage на коде слова.",
+        "tags": [
+          "context-sensitive",
+          "decidability"
+        ]
+      },
+      {
+        "name": "chomsky_four_rungs_strict",
+        "analysis": "Три вложения и три свидетеля строгости: распознаваемые автоматом — в КС, КС — в неукорачивающие, неукорачивающие — в полуразрешимые программой WhileLanguage; последний свидетель — диагональный язык остановки.",
+        "tags": [
+          "Chomsky hierarchy",
+          "strictness"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: поверх существующих модулей Automata.v, RegularElementFloor.v, ContextFreeLanguages.v и WhileLanguage.v за 0 аксиом замкнуты конструкция подмножеств НКА <-> ДКА, двусторонняя теорема Клини для регулярных выражений, приведение к нормальной форме Хомского с леммой Бар-Хиллела о накачке, компиляция всякой неукорачивающей КЗ-грамматики в тотальную программу WhileLanguage и строгая четырёхступенчатая лестница Хомского Reg ⊊ CF ⊊ CS ⊊ RE.",
+      "caveat": "Каждая теорема классическая (Рабин — Скотт, Клини, Бар-Хиллел, Курода, Хомский). Ступени лестницы названы определениями файла, алфавит верхних ступеней — bool: КС — грамматики Grammar с разрешимым равенством переменных (fin_context_free); КЗ — неукорачивающие грамматики (csg_valid: левая часть правила не длиннее правой); верх — языки, полуразрешимые программой WhileLanguage на коде слова (re_bool_lang). Равносильность этих ступеней грамматикам типа 0, магазинным и линейно ограниченным автоматам не формализована. dfa_complement_accepts требует, чтобы прогон оставался внутри состояний; nfa_to_dfa_accepts — посылки nfa_well_formed. Все 314 объявлений замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "automata",
+      "subset construction",
+      "Kleene theorem",
+      "pumping lemma",
+      "Chomsky hierarchy",
+      "context-sensitive",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 314 объявлений Closed under the global context, coqchk пройден. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
+  },
+  {
+    "num": 2252,
+    "path": "src/cs/TuringWhileEquivalence.v",
+    "cluster": "cs",
+    "classical_counterpart": "Turing-equivalence of structured tree/register programs and single-tape deterministic Turing machines, the exponential gap between unit-cost pointer/tree sharing and bit-level cost, and the Cobham-Edmonds polynomial-time invariance thesis between single-tape Turing time and honest bit/allocation-cost program semantics (Turing 1936; Cobham 1965; Slot-van Emde Boas 1988) are classical computability and complexity theory. NEW: explicit bidirectional 0-axiom compilers with concrete polynomial bounds between single-tape Turing machines and cs/WhileLanguage.v.",
+    "title": "Single-tape Turing machines, pointer-sharing vs bit-cost diagnosis, bidirectional compilers TM <-> WhileLanguage, and polynomial-time invariance",
+    "topic": "Exponential tree growth under unit-cost Fork (fork_exponential_tree_growth, iter_dup_exponential_bitcost) motivating honest allocation-cost semantics runs_bitcost; compiler TM -> WhileLanguage in O(T+|w|) runs steps and O((T+|w|+1)^2) runs_bitcost steps (compile_tm_dec_runs_and_bc); structured single-tape compiler WhileLanguage -> TM over Polish prefix stacks running in O((|w|+tb)^5) TM steps with reverse soundness (compile_while_to_tm_forward_bc, compile_while_to_tm_reverse); equivalences re_tm_iff_while, decidable_tm_iff_while, in_P_tm_iff_while_bitcost, and inclusion in_P_tm_to_while_P.",
+    "role": "Answers the explicit horizon of cs/WhileComplexity.v and Part XV Chapters 15.6-15.7 (\"The agreement of this count with the time of a Turing machine is not formalized\") by separating pointer-DAG step count from bit-allocation cost and proving bidirectional polynomial-time equivalence with single-tape deterministic Turing machines for the bit-cost count, and a one-way inclusion for the unit-cost count runs.",
+    "qed": 156,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, List, Bool, Lia",
+      "ToS: cs.WhileLanguage, cs.WhileComplexity, cs.BoundaryDecidability",
+      "ToS: cs.UniversalWhileAndInvariance, cs.KleeneRegexChomskyFull"
+    ],
+    "err": {
+      "elements": "конфигурации одноленточной детерминированной машины Тьюринга (состояние, левый луч, головка, правый луч); деревья data и программы WhileLanguage; бесскобочные польские префиксные коды деревьев и кадров стека на ленте; структурированные ленточные программы TMProg.",
+      "roles": "таблица переходов машины Тьюринга; древесный счётчик элементарных операций WhileComplexity.runs (допускающий разделение указателей в Fork) против честного битово-аллокационного счётчика runs_bitcost; одноленточный стек продолжений.",
+      "rules": "линейная по runs и квадратичная по runs_bitcost симуляция МТ в WhileLanguage (compile_tm_dec); компиляция структурных ленточных программ tmp_to_tm и полиномиальная симуляция пятой степени WhileLanguage на одноленточной МТ (compile_while_to_tm).",
+      "p4": "связь между ценой прогона программ корпуса и тактами одноленточной машины Тьюринга установлена конструктивно с явными многочленными константами за 0 аксиом (все 262 объявления замкнуты по Print Assumptions), точно разделяя древесную модель разделения указателей и побитовую ленточную материализацию."
+    },
+    "lemmas": [
+      {
+        "name": "iter_dup",
+        "kind": "Fixpoint",
+        "role": "программа k-кратного дублирования дерева инструкцией Fork Id Id"
+      },
+      {
+        "name": "full_tree",
+        "kind": "Fixpoint",
+        "role": "полное сбалансированное бинарное дерево глубины k размера 2^(k+1) - 1"
+      },
+      {
+        "name": "sz_pos",
+        "kind": "Lemma",
+        "role": "строгая положительность размера любого дерева data"
+      },
+      {
+        "name": "sz_full_tree",
+        "kind": "Lemma",
+        "role": "формула размера полного бинарного дерева: sz (full_tree k) + 1 = 2^(k+1)"
+      },
+      {
+        "name": "fork_exponential_tree_growth",
+        "kind": "Theorem",
+        "role": "экспоненциальный разрыв древесной модели: iter_dup k делает 4k+1 шагов runs, порождая дерево размера 2^(k+1)-1"
+      },
+      {
+        "name": "runs_bitcost",
+        "kind": "Inductive",
+        "role": "операционная семантика WhileLanguage с честным битовым/аллокационным счётом стоимости материализации узлов"
+      },
+      {
+        "name": "runs_bitcost_pos",
+        "kind": "Lemma",
+        "role": "положительность битовой стоимости любого завершающегося вычисления runs_bitcost"
+      },
+      {
+        "name": "runs_bitcost_exec",
+        "kind": "Lemma",
+        "role": "звучность битово-стоимостного прогона runs_bitcost относительно стандартной семантики exec"
+      },
+      {
+        "name": "exec_runs_bitcost",
+        "kind": "Lemma",
+        "role": "полнота runs_bitcost: всякое завершающееся вычисление exec имеет конечную битовую цену"
+      },
+      {
+        "name": "runs_bitcost_det",
+        "kind": "Lemma",
+        "role": "детерминированность результата и битовой цены в семантике runs_bitcost"
+      },
+      {
+        "name": "runs_le_bitcost",
+        "kind": "Lemma",
+        "role": "мажорирование числа элементарных шагов WhileComplexity.runs битовой стоимостью runs_bitcost"
+      },
+      {
+        "name": "sz_hd_le",
+        "kind": "Lemma",
+        "role": "невозрастание размера дерева при взятии левого поддерева hd"
+      },
+      {
+        "name": "sz_tl_le",
+        "kind": "Lemma",
+        "role": "невозрастание размера дерева при взятии правого поддерева tl"
+      },
+      {
+        "name": "bitcost_bounds_output_size",
+        "kind": "Lemma",
+        "role": "линейная оценка размера выходного дерева суммой размера входа и битовой цены прогона"
+      },
+      {
+        "name": "iter_dup_exponential_bitcost",
+        "kind": "Corollary",
+        "role": "экспоненциальная нижняя оценка >= 2^(k+1) - 2 на битовую цену программы iter_dup k"
+      },
+      {
+        "name": "in_P_While_bitcost",
+        "kind": "Definition",
+        "role": "класс языков над {0,1}*, разрешимых в WhileLanguage за полиномиальную битовую стоимость runs_bitcost"
+      },
+      {
+        "name": "Dir",
+        "kind": "Inductive",
+        "role": "направление сдвига головки машины Тьюринга (влево, вправо, на месте)"
+      },
+      {
+        "name": "TM",
+        "kind": "Record",
+        "role": "запись детерминированной одноленточной машины Тьюринга с конечными состояниями и алфавитом"
+      },
+      {
+        "name": "tm_valid",
+        "kind": "Definition",
+        "role": "инвариант замкнутости таблицы переходов, алфавита и различимости состояний accept и reject машины Тьюринга"
+      },
+      {
+        "name": "TMConfig",
+        "kind": "Record",
+        "role": "мгновенная конфигурация одноленточной машины Тьюринга (состояние, обращённый левый луч, головка, правый луч)"
+      },
+      {
+        "name": "tape_move",
+        "kind": "Definition",
+        "role": "элементарный сдвиг головки по бесконечной в обе стороны ленте с подстановкой пустого символа 0"
+      },
+      {
+        "name": "tm_is_halted",
+        "kind": "Definition",
+        "role": "булев признак попадания машины Тьюринга в принимающее или отвергающее состояние"
+      },
+      {
+        "name": "tm_step",
+        "kind": "Definition",
+        "role": "один детерминированный такт работы машины Тьюринга (неподвижный на остановленных состояниях)"
+      },
+      {
+        "name": "tm_run",
+        "kind": "Fixpoint",
+        "role": "развёртка работы машины Тьюринга на конечный бюджет T тактов"
+      },
+      {
+        "name": "tm_run_add",
+        "kind": "Lemma",
+        "role": "аддитивность итерации шагов машины Тьюринга tm_run по сумме бюджетов времени"
+      },
+      {
+        "name": "tm_run_halted",
+        "kind": "Lemma",
+        "role": "поглощающее свойство остановленных конфигураций при дальнейшем прогоне tm_run"
+      },
+      {
+        "name": "bit_sym",
+        "kind": "Definition",
+        "role": "кодирование входного бита 0/1 непустыми ленточными символами 1 и 2 (0 зарезервирован под пустую клетку)"
+      },
+      {
+        "name": "tm_init",
+        "kind": "Definition",
+        "role": "начальная конфигурация машины Тьюринга на входном двоичном слове w"
+      },
+      {
+        "name": "tm_halts_in",
+        "kind": "Definition",
+        "role": "предикат принятия или отвержения слова w машиной Тьюринга за T шагов"
+      },
+      {
+        "name": "re_TM",
+        "kind": "Definition",
+        "role": "класс рекурсивно-перечислимых языков, принимаемых корректной одноленточной машиной Тьюринга"
+      },
+      {
+        "name": "decidable_TM",
+        "kind": "Definition",
+        "role": "класс разрешимых языков, распознаваемых тотальной одноленточной машиной Тьюринга"
+      },
+      {
+        "name": "in_P_TM",
+        "kind": "Definition",
+        "role": "стандартный класс P языков, разрешимых детерминированной одноленточной машиной Тьюринга за полиномиальное время"
+      },
+      {
+        "name": "tm_cfg_valid_step",
+        "kind": "Lemma",
+        "role": "сохранение границ состояний и ленточных символов на одном шаге корректной машины Тьюринга"
+      },
+      {
+        "name": "tm_init_valid",
+        "kind": "Lemma",
+        "role": "выполнение инвариантов допустимости и длины ленты для начальной конфигурации tm_init"
+      },
+      {
+        "name": "tm_run_valid_bounds",
+        "kind": "Lemma",
+        "role": "оценка сверху длины активной части ленты величиной T + |w| после T шагов машины Тьюринга"
+      },
+      {
+        "name": "prog_cost",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (prog_cost)"
+      },
+      {
+        "name": "prog_cost_pos",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (prog_cost_pos)"
+      },
+      {
+        "name": "guard_L_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора guard_L"
+      },
+      {
+        "name": "guard_nonL_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора guard_nonL"
+      },
+      {
+        "name": "ifL_bitcost_true",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_bitcost_true)"
+      },
+      {
+        "name": "ifL_bitcost_false",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_bitcost_false)"
+      },
+      {
+        "name": "enc_unat",
+        "kind": "Fixpoint",
+        "role": "кодирование структуры данных (enc_unat) на ленте или в дереве WhileLanguage"
+      },
+      {
+        "name": "enc_tmsym",
+        "kind": "Definition",
+        "role": "кодирование структуры данных (enc_tmsym) на ленте или в дереве WhileLanguage"
+      },
+      {
+        "name": "enc_tmtape",
+        "kind": "Definition",
+        "role": "кодирование структуры данных (enc_tmtape) на ленте или в дереве WhileLanguage"
+      },
+      {
+        "name": "enc_tmcfg",
+        "kind": "Definition",
+        "role": "кодирование структуры данных (enc_tmcfg) на ленте или в дереве WhileLanguage"
+      },
+      {
+        "name": "sz_enc_unat",
+        "kind": "Lemma",
+        "role": "верхняя оценка размера дерева кодирования (sz_enc_unat)"
+      },
+      {
+        "name": "sz_enc_tmsym",
+        "kind": "Lemma",
+        "role": "верхняя оценка размера дерева кодирования (sz_enc_tmsym)"
+      },
+      {
+        "name": "sz_enc_tmtape_bound",
+        "kind": "Lemma",
+        "role": "верхняя оценка размера дерева кодирования (sz_enc_tmtape_bound)"
+      },
+      {
+        "name": "sz_enc_tmcfg_bound",
+        "kind": "Lemma",
+        "role": "верхняя оценка размера дерева кодирования (sz_enc_tmcfg_bound)"
+      },
+      {
+        "name": "tmc_p_q",
+        "kind": "Definition",
+        "role": "проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_q)"
+      },
+      {
+        "name": "tmc_p_l",
+        "kind": "Definition",
+        "role": "проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_l)"
+      },
+      {
+        "name": "tmc_p_h",
+        "kind": "Definition",
+        "role": "проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_h)"
+      },
+      {
+        "name": "tmc_p_r",
+        "kind": "Definition",
+        "role": "проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_r)"
+      },
+      {
+        "name": "prog_tm_move",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (prog_tm_move)"
+      },
+      {
+        "name": "run_proj_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора run_proj"
+      },
+      {
+        "name": "prog_tm_move_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора prog_tm_move"
+      },
+      {
+        "name": "dispatch_unat",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (dispatch_unat)"
+      },
+      {
+        "name": "dispatch_unat_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора dispatch_unat"
+      },
+      {
+        "name": "guard_L_runs",
+        "kind": "Lemma",
+        "role": "оценка числа шагов древесной модели runs для программы guard_L"
+      },
+      {
+        "name": "guard_nonL_runs",
+        "kind": "Lemma",
+        "role": "оценка числа шагов древесной модели runs для программы guard_nonL"
+      },
+      {
+        "name": "ifL_runs_true",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_runs_true)"
+      },
+      {
+        "name": "ifL_runs_false",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_runs_false)"
+      },
+      {
+        "name": "prog_tm_move_runs_const",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (prog_tm_move_runs_const)"
+      },
+      {
+        "name": "dispatch_unat_runs_const",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (dispatch_unat_runs_const)"
+      },
+      {
+        "name": "compile_tm_step",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (compile_tm_step)"
+      },
+      {
+        "name": "compile_tm_step_runs_and_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора compile_tm_step_runs_and"
+      },
+      {
+        "name": "map_bitsym_step",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (map_bitsym_step)"
+      },
+      {
+        "name": "map_bitsym_prog",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (map_bitsym_prog)"
+      },
+      {
+        "name": "step_quad_bound_k",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (step_quad_bound_k)"
+      },
+      {
+        "name": "mul3_mono",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (mul3_mono)"
+      },
+      {
+        "name": "rev_app_runs_bc_20",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (rev_app_runs_bc_20)"
+      },
+      {
+        "name": "map_bitsym_runs_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора map_bitsym_runs"
+      },
+      {
+        "name": "compile_tm_init",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (compile_tm_init)"
+      },
+      {
+        "name": "compile_tm_init_runs_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора compile_tm_init_runs"
+      },
+      {
+        "name": "tm_first_halt_step",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (tm_first_halt_step)"
+      },
+      {
+        "name": "compile_tm_check_acc",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (compile_tm_check_acc)"
+      },
+      {
+        "name": "compile_tm_dec",
+        "kind": "Definition",
+        "role": "компилятор произвольной машины Тьюринга M в программу-решатель языка WhileLanguage"
+      },
+      {
+        "name": "compile_tm_semi",
+        "kind": "Definition",
+        "role": "компилятор машины Тьюринга M в полуразрешающую программу WhileLanguage (уходящую в цикл при reject)"
+      },
+      {
+        "name": "compile_tm_loop_runs_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора compile_tm_loop_runs"
+      },
+      {
+        "name": "compile_tm_dec_runs_and_bc",
+        "kind": "Theorem",
+        "role": "теорема симуляции МТ -> While: T тактов МТ симулируются за O(T+|w|) шагов runs и O((T+|w|+1)^2) битовой цены"
+      },
+      {
+        "name": "compile_tm_while_inv",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (compile_tm_while_inv)"
+      },
+      {
+        "name": "compile_tm_semi_iff",
+        "kind": "Theorem",
+        "role": "точная эквивалентность остановки полуразрешителя compile_tm_semi и принятия слова машиной Тьюринга"
+      },
+      {
+        "name": "nat_le_sq",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (nat_le_sq)"
+      },
+      {
+        "name": "pow_le_succ_pow",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (pow_le_succ_pow)"
+      },
+      {
+        "name": "pow_sq_eq",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (pow_sq_eq)"
+      },
+      {
+        "name": "poly_sq_bound",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (poly_sq_bound)"
+      },
+      {
+        "name": "in_P_tm_to_while_bitcost",
+        "kind": "Theorem",
+        "role": "вложение полиномиального времени машины Тьюринга in_P_TM в класс in_P_While_bitcost (с квадратичной оценкой)"
+      },
+      {
+        "name": "lift_bits_lang",
+        "kind": "Definition",
+        "role": "поднятие языка двоичных слов list bool -> Prop на деревья data -> Prop для стыковки с WhileComplexity.in_P"
+      },
+      {
+        "name": "is_bool_tree_b",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_bool_tree_b)"
+      },
+      {
+        "name": "is_bool_tree_prog",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_bool_tree_prog)"
+      },
+      {
+        "name": "is_bool_tree_prog_runs",
+        "kind": "Lemma",
+        "role": "оценка числа шагов древесной модели runs для программы is_bool_tree_prog"
+      },
+      {
+        "name": "is_enc_bits_b",
+        "kind": "Fixpoint",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_enc_bits_b)"
+      },
+      {
+        "name": "is_enc_bits_b_iff",
+        "kind": "Lemma",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_enc_bits_b_iff)"
+      },
+      {
+        "name": "check_bits_step",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_bits_step)"
+      },
+      {
+        "name": "check_bits_prog",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_bits_prog)"
+      },
+      {
+        "name": "check_bits_prog_runs",
+        "kind": "Lemma",
+        "role": "оценка числа шагов древесной модели runs для программы check_bits_prog"
+      },
+      {
+        "name": "length_le_sz_enc_bits",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (length_le_sz_enc_bits)"
+      },
+      {
+        "name": "in_P_while_bitcost_to_while_P",
+        "kind": "Theorem",
+        "role": "включение полиномиальной битовой сложности in_P_While_bitcost в древесный класс WhileComplexity.in_P"
+      },
+      {
+        "name": "in_P_tm_to_while_P",
+        "kind": "Corollary",
+        "role": "следствие: всякий язык из стандартного класса P машин Тьюринга лежит в WhileComplexity.in_P"
+      },
+      {
+        "name": "Tape",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (Tape)"
+      },
+      {
+        "name": "TMProg",
+        "kind": "Inductive",
+        "role": "структурный язык композиционных одноленточных программ машины Тьюринга с ветвлениями и циклами"
+      },
+      {
+        "name": "tmp_size",
+        "kind": "Fixpoint",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_size)"
+      },
+      {
+        "name": "tmp_size_pos",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_size_pos)"
+      },
+      {
+        "name": "tmp_wf_b",
+        "kind": "Fixpoint",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_wf_b)"
+      },
+      {
+        "name": "tmp_gen",
+        "kind": "Fixpoint",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_gen)"
+      },
+      {
+        "name": "tmp_gen_valid",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_gen_valid)"
+      },
+      {
+        "name": "tmp_runs",
+        "kind": "Inductive",
+        "role": "оценка числа шагов древесной модели runs для программы tmp"
+      },
+      {
+        "name": "tmp_runs_pos",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_pos)"
+      },
+      {
+        "name": "tmp_runs_to_tm_run",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_to_tm_run)"
+      },
+      {
+        "name": "tmp_to_tm",
+        "kind": "Definition",
+        "role": "компилятор структурной ленточной программы TMProg в конкретную таблицу переходов одноленточной МТ"
+      },
+      {
+        "name": "tmp_to_tm_valid",
+        "kind": "Lemma",
+        "role": "автоматическая корректность (tm_valid) всякой скомпилированной машины Тьюринга tmp_to_tm"
+      },
+      {
+        "name": "tmp_to_tm_agrees",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_agrees)"
+      },
+      {
+        "name": "tmp_switch",
+        "kind": "Fixpoint",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_switch)"
+      },
+      {
+        "name": "tmp_switch_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы tmp_switch"
+      },
+      {
+        "name": "tmp_switch_runs",
+        "kind": "Lemma",
+        "role": "оценка числа шагов древесной модели runs для программы tmp_switch"
+      },
+      {
+        "name": "tmp_move",
+        "kind": "Definition",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_move)"
+      },
+      {
+        "name": "tmp_move_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы tmp_move"
+      },
+      {
+        "name": "tmp_move_runs",
+        "kind": "Lemma",
+        "role": "оценка числа шагов древесной модели runs для программы tmp_move"
+      },
+      {
+        "name": "is_blanks",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_blanks)"
+      },
+      {
+        "name": "is_blanks_nil",
+        "kind": "Lemma",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_blanks_nil)"
+      },
+      {
+        "name": "is_blanks_cons0",
+        "kind": "Lemma",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_blanks_cons0)"
+      },
+      {
+        "name": "tape_represents",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (tape_represents)"
+      },
+      {
+        "name": "tape_represents_init",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (tape_represents_init)"
+      },
+      {
+        "name": "tape_represents_head",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (tape_represents_head)"
+      },
+      {
+        "name": "tmp_set_head_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры tmp_set_head"
+      },
+      {
+        "name": "tmp_step_R_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры tmp_step_R"
+      },
+      {
+        "name": "tmp_step_L_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры tmp_step_L"
+      },
+      {
+        "name": "push_head_1",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_head_1)"
+      },
+      {
+        "name": "push_head_1_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы push_head_1"
+      },
+      {
+        "name": "scan_right_to_0_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры scan_right_to_0"
+      },
+      {
+        "name": "push_head_1_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры push_head_1"
+      },
+      {
+        "name": "drop_head_1",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (drop_head_1)"
+      },
+      {
+        "name": "drop_head_1_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы drop_head_1"
+      },
+      {
+        "name": "drop_head_1_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры drop_head_1"
+      },
+      {
+        "name": "push_left_1",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_left_1)"
+      },
+      {
+        "name": "pop_left_1",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (pop_left_1)"
+      },
+      {
+        "name": "push_left_1_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы push_left_1"
+      },
+      {
+        "name": "pop_left_1_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы pop_left_1"
+      },
+      {
+        "name": "push_left_1_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры push_left_1"
+      },
+      {
+        "name": "pop_left_1_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры pop_left_1"
+      },
+      {
+        "name": "tmp_runs_le",
+        "kind": "Definition",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le)"
+      },
+      {
+        "name": "tmp_runs_le_weaken",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_weaken)"
+      },
+      {
+        "name": "tmp_runs_le_seq",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_seq)"
+      },
+      {
+        "name": "tmp_runs_le_if_true",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_if_true)"
+      },
+      {
+        "name": "tmp_runs_le_if_false",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_if_false)"
+      },
+      {
+        "name": "tmp_runs_le_switch",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_switch)"
+      },
+      {
+        "name": "prog_eqb",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (prog_eqb)"
+      },
+      {
+        "name": "prog_eqb_eq",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (prog_eqb_eq)"
+      },
+      {
+        "name": "subprogs",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (subprogs)"
+      },
+      {
+        "name": "subprogs_self",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (subprogs_self)"
+      },
+      {
+        "name": "subprogs_closed",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (subprogs_closed)"
+      },
+      {
+        "name": "find_prog",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (find_prog)"
+      },
+      {
+        "name": "find_prog_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры find_prog"
+      },
+      {
+        "name": "find_prog_head",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (find_prog_head)"
+      },
+      {
+        "name": "max_quote_sz",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (max_quote_sz)"
+      },
+      {
+        "name": "max_quote_sz_ge5",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (max_quote_sz_ge5)"
+      },
+      {
+        "name": "max_quote_sz_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры max_quote_sz"
+      },
+      {
+        "name": "Frame",
+        "kind": "Inductive",
+        "role": "индуктивное отношение или запись состояния симуляции МТ и WhileLanguage (Frame)"
+      },
+      {
+        "name": "MachState",
+        "kind": "Inductive",
+        "role": "индуктивное отношение или запись состояния симуляции МТ и WhileLanguage (MachState)"
+      },
+      {
+        "name": "ms_stack",
+        "kind": "Definition",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_stack)"
+      },
+      {
+        "name": "ms_curr_sz",
+        "kind": "Definition",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_curr_sz)"
+      },
+      {
+        "name": "frame_wf",
+        "kind": "Definition",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы frame"
+      },
+      {
+        "name": "ms_wf",
+        "kind": "Definition",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы ms"
+      },
+      {
+        "name": "ms_step",
+        "kind": "Definition",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_step)"
+      },
+      {
+        "name": "ms_step_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы ms_step"
+      },
+      {
+        "name": "ms_bsteps",
+        "kind": "Inductive",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_bsteps)"
+      },
+      {
+        "name": "ms_bsteps_mono",
+        "kind": "Lemma",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_bsteps_mono)"
+      },
+      {
+        "name": "ms_bsteps_trans",
+        "kind": "Lemma",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_bsteps_trans)"
+      },
+      {
+        "name": "ms_eval_runs_bc",
+        "kind": "Lemma",
+        "role": "оценка битовой стоимости runs_bitcost для комбинатора ms_eval_runs"
+      },
+      {
+        "name": "stack_exec",
+        "kind": "Inductive",
+        "role": "индуктивное отношение или запись состояния симуляции МТ и WhileLanguage (stack_exec)"
+      },
+      {
+        "name": "ms_denotes",
+        "kind": "Definition",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_denotes)"
+      },
+      {
+        "name": "ms_sound_step",
+        "kind": "Lemma",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_sound_step)"
+      },
+      {
+        "name": "pre_data",
+        "kind": "Fixpoint",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data)"
+      },
+      {
+        "name": "pre_data_len",
+        "kind": "Lemma",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_len)"
+      },
+      {
+        "name": "pre_data_syms",
+        "kind": "Lemma",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_syms)"
+      },
+      {
+        "name": "pre_data_nonempty",
+        "kind": "Lemma",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_nonempty)"
+      },
+      {
+        "name": "pre_data_prefix_inj",
+        "kind": "Lemma",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_prefix_inj)"
+      },
+      {
+        "name": "pre_data_inj",
+        "kind": "Lemma",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_inj)"
+      },
+      {
+        "name": "marked_pre",
+        "kind": "Definition",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (marked_pre)"
+      },
+      {
+        "name": "marked_pre_len",
+        "kind": "Lemma",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (marked_pre_len)"
+      },
+      {
+        "name": "marked_pre_syms",
+        "kind": "Lemma",
+        "role": "свойство бесскобочной польской префиксной записи дерева на ленте МТ (marked_pre_syms)"
+      },
+      {
+        "name": "push_R_pred",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_R_pred)"
+      },
+      {
+        "name": "push_R_pred_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы push_R_pred"
+      },
+      {
+        "name": "push_R_pred_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры push_R_pred"
+      },
+      {
+        "name": "pull_L_pred",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (pull_L_pred)"
+      },
+      {
+        "name": "pull_L_pred_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы pull_L_pred"
+      },
+      {
+        "name": "pull_L_pred_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры pull_L_pred"
+      },
+      {
+        "name": "drop_while_pred",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (drop_while_pred)"
+      },
+      {
+        "name": "drop_while_pred_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы drop_while_pred"
+      },
+      {
+        "name": "drop_while_pred_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры drop_while_pred"
+      },
+      {
+        "name": "clear_right",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (clear_right)"
+      },
+      {
+        "name": "clear_right_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы clear_right"
+      },
+      {
+        "name": "clear_right_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры clear_right"
+      },
+      {
+        "name": "push_word",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_word)"
+      },
+      {
+        "name": "push_word_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы push_word"
+      },
+      {
+        "name": "push_word_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры push_word"
+      },
+      {
+        "name": "is_12",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_12)"
+      },
+      {
+        "name": "is_34",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_34)"
+      },
+      {
+        "name": "is_10_11",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_10_11)"
+      },
+      {
+        "name": "is_8_10_11",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_8_10_11)"
+      },
+      {
+        "name": "is_34_10",
+        "kind": "Definition",
+        "role": "булев предикат классификации ленточных разделителей или битовых деревьев (is_34_10)"
+      },
+      {
+        "name": "init_enc_bits",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (init_enc_bits)"
+      },
+      {
+        "name": "init_enc_bits_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы init_enc_bits"
+      },
+      {
+        "name": "tmpr_seq_inv",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (tmpr_seq_inv)"
+      },
+      {
+        "name": "init_enc_bits_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры init_enc_bits"
+      },
+      {
+        "name": "mark_step_body",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (mark_step_body)"
+      },
+      {
+        "name": "mark_first_tree",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (mark_first_tree)"
+      },
+      {
+        "name": "mark_first_tree_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы mark_first_tree"
+      },
+      {
+        "name": "tmp_while_chain",
+        "kind": "Inductive",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_while_chain)"
+      },
+      {
+        "name": "tmp_while_chain_trans",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_while_chain_trans)"
+      },
+      {
+        "name": "tmp_while_chain_finish",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_while_chain_finish)"
+      },
+      {
+        "name": "mark_first_tree_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры mark_first_tree"
+      },
+      {
+        "name": "unmark_step_R",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (unmark_step_R)"
+      },
+      {
+        "name": "unmark_step_R_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы unmark_step_R"
+      },
+      {
+        "name": "unmark_step_R_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры unmark_step_R"
+      },
+      {
+        "name": "dup_step_body",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (dup_step_body)"
+      },
+      {
+        "name": "dup_to_left",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (dup_to_left)"
+      },
+      {
+        "name": "dup_to_left_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы dup_to_left"
+      },
+      {
+        "name": "dup_to_left_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры dup_to_left"
+      },
+      {
+        "name": "swap_xy_step",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (swap_xy_step)"
+      },
+      {
+        "name": "swap_xy_prog",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (swap_xy_prog)"
+      },
+      {
+        "name": "swap_xy_prog_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы swap_xy_prog"
+      },
+      {
+        "name": "swap_xy_prog_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры swap_xy_prog"
+      },
+      {
+        "name": "check_exact_word",
+        "kind": "Fixpoint",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_exact_word)"
+      },
+      {
+        "name": "check_tt_prog",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_tt_prog)"
+      },
+      {
+        "name": "check_tt_prog_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы check_tt_prog"
+      },
+      {
+        "name": "check_exact_word_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры check_exact_word"
+      },
+      {
+        "name": "check_tt_prog_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры check_tt_prog"
+      },
+      {
+        "name": "enc_frame",
+        "kind": "Definition",
+        "role": "кодирование кадра продолжения frame в бинарное дерево data"
+      },
+      {
+        "name": "enc_stack",
+        "kind": "Definition",
+        "role": "кодирование структуры данных (enc_stack) на ленте или в дереве WhileLanguage"
+      },
+      {
+        "name": "enc_stack_top_not_34",
+        "kind": "Lemma",
+        "role": "кодирование структуры данных (enc_stack_top_not_34) на ленте или в дереве WhileLanguage"
+      },
+      {
+        "name": "enc_stack_syms",
+        "kind": "Lemma",
+        "role": "кодирование структуры данных (enc_stack_syms) на ленте или в дереве WhileLanguage"
+      },
+      {
+        "name": "ms_step_stack_grow",
+        "kind": "Lemma",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_step_stack_grow)"
+      },
+      {
+        "name": "ms_right",
+        "kind": "Definition",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_right)"
+      },
+      {
+        "name": "ms_rep",
+        "kind": "Definition",
+        "role": "свойство абстрактной стековой машины вычисления WhileLanguage (ms_rep)"
+      },
+      {
+        "name": "eval_branch_prog",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (eval_branch_prog)"
+      },
+      {
+        "name": "ret_top_branch",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (ret_top_branch)"
+      },
+      {
+        "name": "interp_step",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (interp_step)"
+      },
+      {
+        "name": "interp_head_branch",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (interp_head_branch)"
+      },
+      {
+        "name": "interp_step_fast",
+        "kind": "Definition",
+        "role": "вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (interp_step_fast)"
+      },
+      {
+        "name": "even_2m",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (even_2m)"
+      },
+      {
+        "name": "odd_2m1",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (odd_2m1)"
+      },
+      {
+        "name": "eval_branch_prog_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы eval_branch_prog"
+      },
+      {
+        "name": "interp_step_fast_wf",
+        "kind": "Lemma",
+        "role": "доказательство структурной корректности алфавита ленточной подпрограммы interp_step_fast"
+      },
+      {
+        "name": "interp_step_nonterm_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры interp_step_nonterm"
+      },
+      {
+        "name": "interp_step_term_spec",
+        "kind": "Lemma",
+        "role": "функциональная и полиномиальная временная спецификация ленточной процедуры interp_step_term"
+      },
+      {
+        "name": "compile_while_prog",
+        "kind": "Definition",
+        "role": "полная одноленточная программа-интерпретатор фиксированной программы WhileLanguage над польской записью деревьев"
+      },
+      {
+        "name": "compile_while_to_tm",
+        "kind": "Definition",
+        "role": "компилятор произвольной программы WhileLanguage в корректную одноленточную машину Тьюринга"
+      },
+      {
+        "name": "compile_while_to_tm_valid",
+        "kind": "Theorem",
+        "role": "доказательство tm_valid для скомпилированной машины compile_while_to_tm p0"
+      },
+      {
+        "name": "tmp_to_tm_final_step",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_final_step)"
+      },
+      {
+        "name": "tmp_to_tm_seq_forward",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_seq_forward)"
+      },
+      {
+        "name": "tmp_to_tm_seq_while_agrees",
+        "kind": "Lemma",
+        "role": "лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_seq_while_agrees)"
+      },
+      {
+        "name": "compile_while_to_tm_forward_bc",
+        "kind": "Theorem",
+        "role": "прямая полиномиальная симуляция While -> МТ: прогон битовой цены tb исполняется на одноленточной МТ за O((|w|+tb)^5) тактов"
+      },
+      {
+        "name": "tm_not_halted_before_nonhalted",
+        "kind": "Lemma",
+        "role": "вспомогательная лемма корректности и полиномиальной оценки симуляции (tm_not_halted_before_nonhalted)"
+      },
+      {
+        "name": "compile_while_to_tm_reverse",
+        "kind": "Theorem",
+        "role": "обратная звучность компилятора While -> МТ: всякая остановка compile_while_to_tm p0 соответствует истинному выводу exec p0"
+      },
+      {
+        "name": "compile_while_to_tm_accept_iff",
+        "kind": "Theorem",
+        "role": "двусторонняя эквивалентность вычисления tt_ в WhileLanguage и принятия слова скомпилированной машиной Тьюринга"
+      },
+      {
+        "name": "compile_while_to_tm_reject_iff",
+        "kind": "Theorem",
+        "role": "двусторонняя эквивалентность возврата отличного от tt_ дерева и отвержения слова машиной Тьюринга"
+      },
+      {
+        "name": "re_tm_iff_while",
+        "kind": "Theorem",
+        "role": "эквивалентность Чёрча — Тьюринга для полуразрешимых языков: re_TM Lang <-> re_bool_lang Lang"
+      },
+      {
+        "name": "decidable_tm_iff_while",
+        "kind": "Theorem",
+        "role": "эквивалентность разрешимости на одноленточных машинах Тьюринга и в WhileLanguage"
+      },
+      {
+        "name": "poly_pow5_bound",
+        "kind": "Lemma",
+        "role": "замкнутость полиномиальных оценок при возведении линейной границы в пятую степень"
+      },
+      {
+        "name": "in_P_while_bitcost_to_tm",
+        "kind": "Theorem",
+        "role": "вложение класса in_P_While_bitcost в стандартный полиномиальный класс одноленточных машин Тьюринга in_P_TM"
+      },
+      {
+        "name": "in_P_tm_iff_while_bitcost",
+        "kind": "Theorem",
+        "role": "теорема полиномиальной инвариантности тезиса сложной вычислимости: in_P_TM Lang <-> in_P_While_bitcost Lang"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "fork_exponential_tree_growth",
+        "analysis": "Программа iter_dup k за 4k + 1 шагов счёта runs строит дерево, размер которого плюс один равен 2^(k+1): единичная цена Fork не платит за размер.",
+        "tags": [
+          "unit cost",
+          "sharing"
+        ]
+      },
+      {
+        "name": "compile_tm_dec_runs_and_bc",
+        "analysis": "Машина, останавливающаяся на слове w за T тактов, моделируется программой compile_tm_dec M с числом шагов runs, линейным по T + |w|, и ценой runs_bitcost, квадратичной по T + |w|; константы выписаны.",
+        "tags": [
+          "compiler",
+          "simulation"
+        ]
+      },
+      {
+        "name": "compile_while_to_tm_forward_bc",
+        "analysis": "Прогон программы p0 на коде слова w с ценой tb моделируется машиной compile_while_to_tm p0 за число тактов, ограниченное пятой степенью от |w| + tb с выписанной константой; ответ машины — равен ли результат tt_.",
+        "tags": [
+          "compiler",
+          "polynomial time"
+        ]
+      },
+      {
+        "name": "re_tm_iff_while",
+        "analysis": "Язык полуразрешим машиной Тьюринга тогда и только тогда, когда он полуразрешим программой WhileLanguage на коде слова. Рядом decidable_tm_iff_while — то же для разрешимости.",
+        "tags": [
+          "Turing machine",
+          "equivalence"
+        ]
+      },
+      {
+        "name": "in_P_tm_iff_while_bitcost",
+        "analysis": "Язык решается машиной за полиномиальное число тактов тогда и только тогда, когда он решается программой за полиномиальную цену runs_bitcost. Для счёта runs доказано одно вложение (in_P_tm_to_while_P).",
+        "tags": [
+          "polynomial time",
+          "bit cost"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: формализована калибровка счёта шагов WhileComplexity.v относительно одноленточных детерминированных машин Тьюринга — доказан экспоненциальный рост дерева за линейное число шагов Fork в модели разделения указателей runs, введена битово-аллокационная семантика runs_bitcost и построены двусторонние 0-аксиомные компиляторы МТ <-> WhileLanguage с доказательством эквивалентности классов RE, Decidable и полиномиального класса P (in_P_TM <-> in_P_While_bitcost, с вложением в WhileComplexity.in_P).",
+      "caveat": "Равносильность моделей классическая (Тьюринг; тезис Кобэма — Эдмондса). Двусторонняя полиномиальная равносильность доказана для счёта runs_bitcost, где создание дерева оплачивается его размером. Для счёта runs из WhileComplexity.v (цена Fork — единица) доказано одно вложение: in_P_TM Lang -> in_P (lift_bits_lang Lang); обратное вложение для runs не доказано — горизонт. Оценка компилятора из WhileLanguage в машину — пятая степень от длины слова и цены прогона. Машина одноленточная детерминированная, вход — слово из bool. Вопрос о P и NP остаётся открытой постановкой. Все 262 объявления замкнуты по Print Assumptions."
+    },
+    "tags": [
+      "Turing machine",
+      "compiler",
+      "bit cost",
+      "polynomial time",
+      "complexity",
+      "WhileLanguage",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 262 объявлений Closed under the global context, coqchk пройден. При приёмке в шапке файла сужено: вместо «closing the horizon» сказано, что доказано: равносильность для runs_bitcost и одно вложение для runs; обратное вложение для runs не доказано. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
   }
 ]

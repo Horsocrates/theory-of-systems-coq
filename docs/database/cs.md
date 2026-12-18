@@ -2,7 +2,7 @@
 
 _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**37 files / 389 Qed.** Score distribution: s5=3 / s4=13 / s3=11 / s2=8 / s1=2 / s0=0
+**41 files / 803 Qed.** Score distribution: s5=3 / s4=13 / s3=11 / s2=12 / s1=2 / s0=0
 
 ---
 
@@ -1453,4 +1453,881 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 
 **Uniqueness - score 3 (new-framing).** Две меры информации различены по процессу: погрешность энтропии известна, погрешность длины описания назвать нельзя.
 > _Caveat:_ Факты классические; независимость от языка не заявлена.
+
+---
+
+## #2249 - `src/cs/UniversalWhileAndInvariance.v` - score 2 (methods)
+
+**Explicit self-interpreter Univ, s-m-n theorem, Kleene's second recursion theorem, internal Tarski undefinability, Post's theorem, and Kolmogorov additive invariance in WhileLanguage**
+
+- **Topic.** Lazy branching IfL, explicit stack-machine self-interpreter Univ : prog (univ_universal : exec Univ (N (code p) x) y <-> exec p x y), total specializer smn : prog (smn_spec), Kleene's second recursion theorem (kleene_second_recursion_univ, kleene_second_recursion_code), an internal Tarski-style theorem with no premises about the language (while_tarski_no_total_truth_prog), RE <> co-RE and Post's theorem via lockstep interleaving (diag_halts_is_re, complement_diag_halts_not_re, post_theorem), and Kolmogorov additive invariance (kolmogorov_invariance_univ, kolmogorov_invariance_code, universal_decoders_bi_invariant).
+- **Role.** Closes the Kolmogorov machine-invariance horizon of Part XV Chapters 15.3 and 15.7 and internalizes self-interpretation, s-m-n, Kleene recursion, Tarski undefinability, and Post's theorem inside cs/WhileLanguage.v, with no premises about the language.
+- **Counts.** Qed 47 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, List, Lia, Wf_nat; ToS: cs.WhileLanguage
+- **E/R/R.** _Elements:_ бинарные деревья data; программы языка WhileLanguage и их коды code p; кадры продолжений FEval, FAfterLeft, FCons и конфигурации стека; пары (декодер, код описания). _Roles:_ универсальный интерпретатор Univ; специализатор кодов smn; неподвижная точка трансформации кода kleene_fix; положительный и отрицательный полуразрешители в чередующем решателе Поста; универсальный декодер описаний. _Rules:_ ленивое ветвление IfL; пошаговый переход стековой машины univ_step; поочерёдная развёртка двух полуразрешителей в post_decider; аддитивная граница длины описания sz c <= sz d + C при переводе на универсальный декодер. _P4:_ самоинтерпретация, теорема Поста, неподвижная точка Клини и инвариантность длины описания построены явными конечными комбинаторами prog над индуктивной операционной семантикой exec за 0 аксиом (все 104 объявления замкнуты по Print Assumptions).
+- **Classical counterpart.** Universal register/tree self-interpreters, Kleene's s-m-n parameterization theorem and second recursion theorem, Tarski's undefinability of truth inside a programming language, Post's theorem (decidable <-> RE and co-RE), and Solomonoff-Kolmogorov additive invariance across universal decoders (Kleene 1938/1952; Post 1944; Kolmogorov 1965) are classical computability theory. NEW: 0-axiom constructive formalization with no premises about the language, directly inside the 7-constructor binary-tree language of cs/WhileLanguage.v.
+- **Tags.** self-interpreter, s-m-n, Kleene recursion, Post theorem, description length, WhileLanguage, methods
+- **Notes.** Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 104 объявлений Closed under the global context, coqchk пройден. При приёмке в шапке файла сужено: строка о теореме Поста дополнена словами о поточечной определённости в её формулировке. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2).
+
+**Lemmas (104):**
+
+| name | kind | role |
+|---|---|---|
+| `Guard` | Definition | ленивый комбинатор охраны на паре (флаг, состояние) в WhileLanguage |
+| `guard_L` | Lemma | выполнение Guard без запуска тела при флаге L |
+| `tl_inv` | Lemma | лемма обращения выполнения инструкции Tl |
+| `guard_L_inv` | Lemma | обращение выполнения Guard при флаге L |
+| `guard_nonL` | Lemma | однократное выполнение тела под Guard при непустом флаге |
+| `guard_nonL_inv` | Lemma | обращение выполнения Guard при непустом флаге |
+| `IfL` | Definition | ленивое ветвление IfL без преждевременного вычисления невыбранной ветви |
+| `ifL_true` | Lemma | семантика IfL при истинном результате селектора (равном L) |
+| `ifL_false` | Lemma | семантика IfL при непустом результате селектора |
+| `ifL_inv` | Lemma | полное обращение вычисления ленивого ветвления IfL |
+| `total_prog` | Definition | предикат тотальности программы WhileLanguage на всех деревьях data |
+| `total_id` | Lemma | тотальность тождественной программы Id |
+| `total_hd` | Lemma | тотальность проекции головы Hd |
+| `total_tl` | Lemma | тотальность проекции хвоста Tl |
+| `total_quote` | Lemma | тотальность константной программы Quote d |
+| `total_fork` | Lemma | сохранение тотальности бинарным конструктором Fork |
+| `total_seq` | Lemma | сохранение тотальности последовательной композицией Seq |
+| `total_ifL` | Lemma | сохранение тотальности ленивым ветвлением IfL при тотальных компонентах |
+| `f_eval_d` | Definition | код тега кадра вычисления подпрограммы в стеке интерпретатора |
+| `f_after_left_d` | Definition | код тега кадра ожидания правой ветви Fork после вычисления левой |
+| `f_cons_d` | Definition | код тега кадра сборки пары N vL vR в стеке интерпретатора |
+| `p_ktop` | Definition | проектор верхнего кадра стека продолжений в состоянии Univ |
+| `p_krest` | Definition | проектор хвоста стека продолжений в состоянии Univ |
+| `p_vs` | Definition | проектор стека значений в состоянии Univ |
+| `p_v0` | Definition | проектор верхнего значения стека значений Univ |
+| `p_vrest` | Definition | проектор хвоста стека значений после снятия верхнего элемента |
+| `p_v1` | Definition | проектор второго сверху значения стека значений Univ |
+| `p_vrest2` | Definition | проектор остатка стека значений после снятия двух элементов |
+| `p_c` | Definition | проектор кода подпрограммы из верхнего кадра стека Univ |
+| `p_ctag` | Definition | проектор синтаксического тега инструкции из кода подпрограммы |
+| `p_cpay` | Definition | проектор полезной нагрузки инструкции из кода подпрограммы |
+| `mk_feval` | Definition | конструктор закодированного кадра вычисления FEval в языке WhileLanguage |
+| `mk_fafter` | Definition | конструктор закодированного кадра FAfterLeft в языке WhileLanguage |
+| `step_id` | Definition | микрошаг интерпретатора Univ для инструкции Id |
+| `step_hd` | Definition | микрошаг интерпретатора Univ для инструкции Hd |
+| `step_tl` | Definition | микрошаг интерпретатора Univ для инструкции Tl |
+| `step_quote` | Definition | микрошаг интерпретатора Univ для инструкции Quote |
+| `step_fork` | Definition | микрошаг интерпретатора Univ для разветвления Fork на два кадра стека |
+| `step_seq` | Definition | микрошаг интерпретатора Univ для последовательной композиции Seq |
+| `step_while` | Definition | микрошаг интерпретатора Univ для развёртки цикла While |
+| `step_eval_leaf` | Definition | обработка листовых инструкций (Id, Hd, Tl) в кадре FEval |
+| `p_r` | Definition | проектор второй подпрограммы из полезной нагрузки составной инструкции |
+| `step_eval_compound` | Definition | диспетчеризация составных инструкций (Quote, Fork, Seq, While) в кадре FEval |
+| `step_eval` | Definition | полный шаг диспетчеризации кадра вычисления FEval |
+| `step_after_left` | Definition | микрошаг перехода от вычисленной левой ветви Fork к правой ветви |
+| `step_cons` | Definition | микрошаг склейки результатов двух ветвей Fork в узел N |
+| `univ_step` | Definition | тотальная программа одного шага стековой виртуальной машины Univ |
+| `univ_init` | Definition | программа инициализации стековой конфигурации интерпретатора Univ по паре (code p, x) |
+| `Univ` | Definition | самоинтерпретатор WhileLanguage, исполняющий произвольный код программы на входе |
+| `univ_step_total` | Lemma | тотальность программы одного шага стековой машины univ_step |
+| `frame` | Inductive | индуктивный тип кадров стека продолжений (FEval, FAfterLeft, FCons) |
+| `enc_frame` | Definition | кодирование кадра продолжения frame в бинарное дерево data |
+| `enc_k` | Fixpoint | кодирование списка кадров стека продолжений и стека значений в конфигурацию data |
+| `univ_init_exec` | Lemma | корректность инициализации стековой конфигурации программой univ_init |
+| `univ_step_feval` | Lemma | совпадение шага univ_step на кадре FEval с операционной семантикой всех 7 конструкторов prog |
+| `univ_step_fafter` | Lemma | корректность шага univ_step на кадре FAfterLeft |
+| `univ_step_fcons` | Lemma | корректность шага univ_step на кадре FCons |
+| `exec_to_univ_loop` | Lemma | прямая симуляция любого вывода exec p x y конечной цепочкой шагов цикла While univ_step |
+| `loop_n` | Inductive | индексированное числом итераций отношение выполнения цикла While |
+| `while_iff_loop_n` | Lemma | эквивалентность завершения While p и существования конечного числа итераций loop_n |
+| `eval_frame_sound` | Lemma | обратная корректность стекового цикла Univ по индукции по числу шагов loop_n |
+| `univ_universal` | Theorem | теорема универсальности: exec Univ (N (code p) x) y <-> exec p x y для всех p, x, y |
+| `univ_halts_iff` | Corollary | эквивалентность остановки самоинтерпретатора Univ на (code p, x) и остановки p на x |
+| `halts_iff_univ_loop_n` | Lemma | характеризация остановки p на x через конечный номер итерации стека Univ |
+| `specialize` | Definition | синтаксическая специализация программы p фиксированным левым аргументом a |
+| `specialize_spec` | Lemma | семантическая корректность специализации: exec (specialize p a) x y <-> exec p (N a x) y |
+| `smn` | Definition | тотальная программа WhileLanguage, вычисляющая код специализированной программы (теорема s-m-n) |
+| `smn_spec` | Theorem | теорема s-m-n для WhileLanguage: тотальная программа smn строит code (specialize p a) |
+| `kleene_body` | Definition | вспомогательная программа самоподстановки для второй теоремы Клини о рекурсии |
+| `kleene_fix` | Definition | конструкция неподвижной точки программы трансформации кода f |
+| `kleene_second_recursion_univ` | Theorem | вторая теорема Клини о рекурсии в универсальной форме через Univ |
+| `kleene_second_recursion_code` | Theorem | вторая теорема Клини о рекурсии для любого тотального преобразователя кодов f |
+| `ProgTrue` | Definition | семантический предикат истинности кода программы (возврат значения tt_ на пустом входе L) |
+| `inst_prog` | Definition | подстановка кода программы в качестве собственного аргумента |
+| `self_inst_code` | Definition | тотальная программа построения кода самоприменённой программы |
+| `self_inst_code_spec` | Lemma | корректность вычисления code (inst_prog c) программой self_inst_code |
+| `is_total_pred_prog` | Definition | предикат тотальной булевой программы-классификатора в WhileLanguage |
+| `while_tarski_no_total_truth_prog` | Theorem | внутренняя теорема Тарского для WhileLanguage: ни одна тотальная программа не выражает ProgTrue |
+| `re_data` | Definition | определение рекурсивно-перечислимого предиката над деревьями data через остановку программы |
+| `decidable_data` | Definition | определение разрешимого предиката над деревьями data через тотальную булеву программу |
+| `DiagHalts` | Definition | диагональное множество кодов программ, останавливающихся на собственном входе |
+| `diag_halts_on_code` | Lemma | характеризация принадлежности code p диагональному множеству DiagHalts |
+| `diag_halts_is_re` | Theorem | рекурсивная перечислимость диагонального множества остановки DiagHalts (через Univ) |
+| `complement_diag_halts_not_re` | Theorem | дополнение к DiagHalts не является рекурсивно-перечислимым |
+| `re_neq_co_re` | Corollary | строгое отделение класса RE от co-RE внутри WhileLanguage |
+| `decidable_implies_re` | Lemma | всякий разрешимый предикат над data рекурсивно-перечислим |
+| `decidable_complement` | Lemma | замкнутость разрешимых предикатов над data относительно дополнения |
+| `decidable_strictly_inside_re` | Corollary | строгое включение класса разрешимых предикатов в класс рекурсивно-перечислимых |
+| `post_s1` | Definition | проектор первой полуразрешающей конфигурации в чередующем решателе Поста |
+| `post_s2` | Definition | проектор второй полуразрешающей конфигурации в чередующем решателе Поста |
+| `post_body` | Definition | тело цикла пошагового чередования двух стековых машин Univ для теоремы Поста |
+| `mk_init_for` | Definition | начальная упаковка кода полуразрешителя и входа в стековую конфигурацию Univ |
+| `post_decider` | Definition | программа-решатель Поста, чередующая шаги положительного и отрицательного полуразрешителей |
+| `mk_init_for_exec` | Lemma | корректность подготовки начальной конфигурации mk_init_for |
+| `post_loop_yes` | Lemma | завершение чередующего цикла Поста с ответом tt_ при остановке положительного полуразрешителя |
+| `post_loop_no` | Lemma | завершение чередующего цикла Поста с ответом ff_ при остановке отрицательного полуразрешителя |
+| `post_theorem` | Theorem | теорема Поста для WhileLanguage: предикат разрешим тогда и только тогда, когда он и его дополнение лежат в RE |
+| `desc_by` | Definition | отношение описания объекта x кодом d относительно программы-декодера D |
+| `kolmogorov_invariance_univ` | Theorem | аддитивная инвариантность колмогоровской длины описания относительно универсального декодера Univ |
+| `empty_input_desc` | Definition | преобразование пары (код программы, вход) в замкнутую программу без входа |
+| `kolmogorov_invariance_code` | Theorem | аддитивная инвариантность длины описания в модели программ на пустом входе L |
+| `is_universal_decoder` | Definition | определение универсального декодера, симулирующего любой другой декодер с аддитивной константой |
+| `univ_is_universal_decoder` | Theorem | доказательство универсальности самоинтерпретатора Univ как декодера описаний |
+| `universal_decoders_bi_invariant` | Theorem | двусторонняя аддитивная эквивалентность длин описаний между любыми двумя универсальными декодерами |
+
+**Key lemmas (deep):**
+
+- **`univ_universal`** - Одна программа Univ на паре (код p, вход x) выдаёт y тогда и только тогда, когда p на x выдаёт y: exec Univ (N (code p) x) y <-> exec p x y. Посылок нет. _(self-interpreter, universal)_
+- **`kleene_second_recursion_code`** - Если программа t каждый код программы переводит в код программы, то найдутся e и q: t переводит код e в код q, а e и q ведут себя одинаково (same e q). Форма Роджерса второй теоремы Клини. _(Kleene recursion, fixed point)_
+- **`post_theorem`** - Q разрешим тогда и только тогда, когда Q полуразрешим, отрицание Q полуразрешимо и для каждого x верно Q x или его отрицание. Поточечная определённость — часть формулировки. _(Post theorem, decidability)_
+- **`while_tarski_no_total_truth_prog`** - Нет тотальной программы-предиката Tr, которая на коде S выдаёт истину ровно тогда, когда S на пустом входе выдаёт истину. Посылок о языке нет. _(Tarski, diagonal)_
+- **`universal_decoders_bi_invariant`** - Для двух универсальных декодеров есть одна константа C: описание размера не больше k у одного даёт описание размера не больше k + C у другого, в обе стороны. Утверждение о верхних оценках длины описания. _(description length, invariance)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: построен явный самоинтерпретатор Univ (без посылок о языке) внутри семиконструкторного языка бинарных деревьев WhileLanguage.v и на нём за 0 аксиом доказаны теорема s-m-n, вторая теорема Клини о рекурсии, внутренняя неопределимость истины по Тарскому, теорема Поста (при поточечной определённости предиката) и аддитивная инвариантность длины описания между декодерами языка.
+> _Caveat:_ Всё содержание классическое (Клини, Пост, Тарский, Соломонов — Колмогоров). В формулировке post_theorem справа стоят три условия: полуразрешимость Q, полуразрешимость отрицания и поточечная определённость (forall x, Q x \/ ~ Q x); третье нужно, чтобы чередование двух полуразрешителей остановилось. while_tarski_no_total_truth_prog — диагональ для предиката ProgTrue S := exec S L tt_ («программа S на пустом входе выдаёт истину»); это вариант теоремы Тарского для программ языка, не теорема о формальной арифметике. Инвариантность доказана для верхних оценок длины описания desc_by D x k («есть описание размера не больше k»); сама наименьшая длина K как функция не определена. Декодеры — программы того же языка. Все 104 объявления замкнуты по Print Assumptions.
+
+---
+
+## #2250 - `src/cs/TypeInferenceDecidable.v` - score 2 (methods)
+
+**Church-style completeness, lambda-capable annotated pipeline termination, Robinson MGU unification, and decidable Curry-style typability and typing for ToS-Lang**
+
+- **Topic.** Bidirectional completeness of Church-style typecheck_ann (expr_has_type_iff_ann) and end-to-end termination of safe_eval_ann including lambdas (safe_eval_ann_terminates_to_finished); verified first-order Robinson unification with occurs-check (unify_sound, unify_mgu, unify_complete); constraint generation and Curry-style type inference and checking for unannotated Expr (infer_type_iff, check_type_iff, typability_decidable, curry_typability_element_drawn).
+- **Role.** Clarifies and completes Part XV Chapter 15.5 by bridging TypeChecker.typecheck (which returns None on bare ELam) and TypeChecker.typecheck_ann with decidable Curry-style type inference and checking over unannotated ToS-Lang expressions.
+- **Counts.** Qed 48 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, List, Bool, Lia; ToS: TheoryOfSystems_Core_ERR, UniversePolymorphism; ToS: Expressions, Reduction, Typing_Expr, SubjectReduction, Progress, TypeSafety, TypeChecker, Evaluator, TypedTermination; ToS: cs.BoundaryDecidability
+- **E/R/R.** _Elements:_ неаннотированные выражения Expr и аннотированные по Чёрчу выражения ExprAnn языка ToS-Lang; схемы типов STy с типовыми переменными; списки уравнений ограничений и подстановки Sub. _Roles:_ конкретный тип Ty как допустимая роль выражения; наиболее общий унификатор (MGU) системы ограничений; выведенный тип infer_type как канонический свидетель типизируемости. _Rules:_ аннотированная проверка typecheck_ann; структурная декомпозиция уравнений и элиминация переменных с проверкой occurs-check в алгоритме унификации unify; генерация ограничений infer_cs по синтаксису Expr. _P4:_ проверка и вывод типов сведены к конечным структурно-рекурсивным процедурам по числу конструкторов и числу активных переменных без аксиом (все 73 объявления замкнуты по Print Assumptions), превращая типизируемость по Чёрчу и по Карри в разрешимые ElementDrawn-критерии.
+- **Classical counterpart.** Bidirectional completeness of Church-annotated simply-typed lambda checking, Robinson's first-order unification algorithm with occurs-check and most general unifiers (Robinson 1965), and Hindley-Milner monomorphic principal-type inference deciding Curry-style typability (Hindley 1969) are classical type theory. NEW: 0-axiom constructive formalization over the full 12-constructor ToS-Lang (Expressions.v / Typing_Expr.v / TypeChecker.v / Evaluator.v), closing the bare-ELam limitation of TypeChecker.typecheck.
+- **Tags.** type inference, unification, Curry typing, Church typing, decidability, ToS-Lang, methods
+- **Notes.** Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 73 объявлений Closed under the global context, coqchk пройден. При приёмке в шапке файла сужено: слова «principal-type» в заголовке и в двух комментариях заменены на «typability» и «completeness»: теорема о главном типе не сформулирована. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2).
+
+**Lemmas (73):**
+
+| name | kind | role |
+|---|---|---|
+| `safe_eval_rejects_all_lambdas` | Lemma | фиксация ограничения базового safe_eval: всякая неаннотированная лямбда-абстракция отклоняется |
+| `typecheck_ann_complete` | Theorem | полнота аннотированной проверки типов по Чёрчу: всякий вывод expr_has_type поднимается до ExprAnn |
+| `expr_has_type_iff_ann` | Theorem | двусторонняя характеризация типизируемости Expr через стирание аннотаций и typecheck_ann |
+| `church_typability_element_drawn` | Theorem | Element-разрешимость типизируемости аннотированных термов по Чёрчу |
+| `safe_eval_ann_terminates_to_finished` | Theorem | полная завершаемость конвейера safe_eval_ann до значения или благонамеренного тупика (включая лямбда-термы) |
+| `STy` | Inductive | индуктивный тип схем типов с переменными унификации для вывода типов по Карри |
+| `sty_of_ty` | Fixpoint | вложение конкретных типов Ty в схемы типов STy без переменных |
+| `eval_sty` | Fixpoint | оценка схемы типа STy при заданной подстановке конкретных типов |
+| `eval_sty_of_ty` | Lemma | инвариантность вложенного конкретного типа sty_of_ty относительно оценки подстановкой |
+| `occurs` | Fixpoint | проверка вхождения типовой переменной в схему типа (occurs-check алгоритма Робинсона) |
+| `occurs_sty_of_ty` | Lemma | отсутствие типовых переменных во вложении конкретного типа sty_of_ty |
+| `occurs_size_bound` | Lemma | нижняя оценка размера конкретного типа при вхождении переменной в схему |
+| `occurs_strict_impossible` | Lemma | неразрешимость уравнения унификации при строгом собственном вхождении переменной (occurs-check) |
+| `apply_one` | Fixpoint | элементарная подстановка схемы типа вместо одной типовой переменной |
+| `Sub` | Definition | тип конечных последовательностей элементарных типовых подстановок |
+| `apply_sub` | Fixpoint | последовательное применение композиции подстановок Sub к схеме типа |
+| `eval_apply_one_comp` | Lemma | композиционный закон оценки схемы после элементарной подстановки apply_one |
+| `eval_sub_eq` | Lemma | существование эквивалентного означивания переменных после применения составной подстановки Sub |
+| `apply_one_cs` | Definition | применение элементарной подстановки ко всему списку уравнений ограничений |
+| `satisfies` | Definition | предикат выполнимости системы типовых уравнений на означивании переменных |
+| `eval_apply_one_eq` | Lemma | тождество оценки переменной и подставленной схемы при согласованном означивании |
+| `eval_upd_not_occurs` | Lemma | независимость оценки схемы от изменения переменной, не входящей в неё |
+| `eval_upd_apply_one` | Lemma | согласование точечного обновления означивания с подстановкой apply_one при отсутствии самовхождения |
+| `satisfies_apply_one_fwd` | Lemma | сохранение выполнимости ограничений при элиминации переменной подстановкой |
+| `satisfies_apply_one_bwd` | Lemma | восстановление решения исходной системы ограничений из решения после элиминации переменной |
+| `vars_sty` | Fixpoint | список всех типовых переменных, встречающихся в схеме STy |
+| `vars_cs` | Fixpoint | список всех типовых переменных системы уравнений ограничений |
+| `in_vars_iff_occurs` | Lemma | эквивалентность принадлежности списку vars_sty и булевой проверки occurs |
+| `vars_apply_one_subset` | Lemma | исключение элиминируемой переменной из множества переменных схемы после apply_one |
+| `vars_cs_apply_one_subset` | Lemma | строгое сужение множества активных переменных системы ограничений при шаге элиминации |
+| `sty_nodes` | Fixpoint | структурный размер схемы типа по числу конструкторов для меры завершения декомпозиции |
+| `decomp_measure` | Fixpoint | суммарный структурный вес списка ограничений для рекурсии декомпозиции |
+| `DecompRes` | Inductive | результат фазы структурной декомпозиции ограничений (успех, шаг элиминации переменной или конфликт) |
+| `decomp` | Fixpoint | терминирующая структурная декомпозиция конструкторов типов в системе уравнений |
+| `decomp_full` | Definition | полный запуск фазы декомпозиции ограничений с достаточным запасом по мере decomp_measure |
+| `is_nonvar_false` | Lemma | характеризация схем типов, являющихся чистыми типовыми переменными |
+| `decomp_spec` | Lemma | полная спецификация корректности и сохранения множества решений фазы декомпозиции decomp |
+| `unify_loop` | Fixpoint | итеративный цикл унификации первого порядка, убывающий по числу различных переменных |
+| `unify` | Definition | полный алгоритм унификации Робинсона первого порядка с проверкой occurs-check |
+| `remove_nodup_length_lt` | Lemma | строгое убывание длины списка без повторений при удалении присутствующего элемента |
+| `remove_NoDup` | Lemma | сохранение инварианта отсутствия дубликатов NoDup при удалении переменной |
+| `unify_loop_spec` | Lemma | инвариант корректности, полноты и наиболее общего унификатора для цикла unify_loop |
+| `unify_sound` | Theorem | корректность унификации: при unify cs = Some sub всякая оценка после apply_sub решает систему cs |
+| `unify_mgu` | Theorem | свойство наиболее общего унификатора (MGU): всякое решение cs факторизуется через найденную подстановку sub |
+| `unify_complete` | Theorem | полнота унификации: всякая выполнимая система ограничений cs успешно унифицируется |
+| `unify_iff_satisfiable` | Corollary | разрешающая эквивалентность успешности unify и существования решения системы ограничений |
+| `infer_cs` | Fixpoint | генератор типовых ограничений и свежих переменных по неаннотированному выражению Expr |
+| `satisfies_app` | Lemma | расщепление выполнимости конкатенации двух списков типовых ограничений |
+| `infer_cs_sound` | Lemma | корректность генерации ограничений: любое решение системы infer_cs даёт вывод expr_has_type |
+| `vars_below` | Definition | инвариант ограниченности индексов всех типовых переменных схемы порогом n |
+| `ctx_vars_below` | Definition | инвариант ограниченности индексов типовых переменных контекста порогом n |
+| `cs_vars_below` | Definition | инвариант ограниченности индексов переменных системы ограничений порогом n |
+| `eval_sty_ext_below` | Lemma | независимость оценки схемы типа от значений переменных выше порога n |
+| `satisfies_ext_below` | Lemma | независимость выполнимости ограничений от значений переменных выше порога n |
+| `forall_nth_error` | Lemma | перенос списочного инварианта Forall на выборку элемента по индексу nth_error |
+| `infer_cs_vars` | Lemma | монотонность счётчика свежих переменных и локализация индексов переменных в infer_cs |
+| `map_eval_ext_ctx` | Lemma | совпадение оценённых типовых контекстов на совпадающих ниже порога означиваниях |
+| `infer_cs_complete` | Lemma | полнота генерации ограничений: всякий вывод expr_has_type продолжается на свежие переменные infer_cs |
+| `default_val` | Definition | каноническое означивание оставшихся свободных типовых переменных базовым типом TyNat |
+| `infer_type` | Definition | алгоритм вывода главного (конкретизированного) типа неаннотированного терма Expr в контексте Gamma |
+| `check_type` | Definition | алгоритм разрешающей проверки суждения expr_has_type Gamma e T для заданного типа T |
+| `sty_of_ty_no_vars` | Lemma | нулевой порог типовых переменных для схемы конкретного типа sty_of_ty |
+| `ctx_sty_of_ty_below_0` | Lemma | нулевой порог типовых переменных для контекста из конкретных типов |
+| `map_eval_sty_of_ty` | Lemma | восстановление исходного контекста Gamma при оценке вложенных конкретных типов |
+| `infer_type_sound` | Theorem | корректность вывода типов: infer_type Gamma e = Some T влечёт expr_has_type Gamma e T |
+| `infer_type_iff` | Theorem | полная характеризация типизируемости неаннотированного терма через успех infer_type |
+| `check_type_iff` | Theorem | эквивалентность булевой проверки check_type Gamma e T = true и выводимости expr_has_type Gamma e T |
+| `typability_decidable` | Theorem | конструктивная разрешимость типизируемости произвольного неаннотированного выражения ToS-Lang |
+| `curry_typability_element_drawn` | Theorem | Element-нарисованность предиката типизируемости по Карри в смысле BoundaryDecidability |
+| `curry_typing_element_drawn` | Theorem | Element-нарисованность трёхместного отношения типизации expr_has_type Gamma e T |
+| `infer_unannotated_id` | Example | вычислительный пример: автоматический вывод типа для неаннотированного тождественного лямбда-терма |
+| `infer_self_apply_rejected` | Example | вычислительный пример: отбраковка самоприменения x x проверкой occurs-check |
+| `infer_omega_rejected` | Example | вычислительный пример: отбраковка расходящегося терма Омега алгоритмом вывода типов |
+
+**Key lemmas (deep):**
+
+- **`expr_has_type_iff_ann`** - Выражение e имеет тип T в контексте Gamma тогда и только тогда, когда есть аннотированное выражение, стирание которого даёт e и которое проверка typecheck_ann принимает с типом T. _(Church typing, completeness)_
+- **`safe_eval_ann_terminates_to_finished`** - Если typecheck_ann принимает замкнутое аннотированное выражение с типом T, то есть законченное значение r типа T и бюджет n, начиная с которого safe_eval_ann выдаёт r при любом большем бюджете. Лямбда-абстракции включены. _(termination, fuel)_
+- **`unify_mgu`** - Если unify вернул подстановку sub, то всякое решение g системы уравнений не меняет значение схемы после применения sub: всякое решение проходит через найденный унификатор. _(unification, MGU)_
+- **`infer_type_iff`** - Вывод типа успешен тогда и только тогда, когда у неаннотированного выражения есть тип. Это типизируемость, не теорема о главном типе. _(type inference, typability)_
+- **`check_type_iff`** - check_type Gamma e T = true тогда и только тогда, когда e имеет тип T в Gamma: решается каждое суждение о типе по Карри. _(Curry typing, decidability)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: для двенадцатиконструкторного языка ToS-Lang (включающего системные операторы ESystem, EElem, EObserve, EResolve, ELayerProject) доказана полнота аннотированной проверки по Чёрчу и построен верифицированный за 0 аксиом алгоритм унификации Робинсона и вывода типов по Карри, разрешающий expr_has_type на неаннотированных лямбда-термах.
+> _Caveat:_ Унификация Робинсона и вывод типов Хиндли классические. Теорема о главном типе («всякий тип терма — пример выведенной схемы») отдельным утверждением не сформулирована: доказано, что вывод успешен тогда и только тогда, когда терм типизируем (infer_type_iff), и что check_type решает каждое суждение Gamma |- e : T (check_type_iff). infer_type возвращает один конкретный тип: оставшиеся типовые переменные замещены типом TyNat. Типы простые, схем с кванторами нет. Все 73 объявления замкнуты по Print Assumptions.
+
+---
+
+## #2251 - `src/cs/KleeneRegexChomskyFull.v` - score 2 (methods)
+
+**Rabin-Scott subset construction, full Kleene theorem, CNF and Bar-Hillel CFL pumping lemma, decidability of noncontracting grammars and their compilation to WhileLanguage, and the strict four-rung Chomsky hierarchy**
+
+- **Topic.** Correctness of Automata.dfa_complement (dfa_complement_accepts) and NFA <-> DFA subset construction (nfa_to_dfa_accepts, nfa_iff_regular_recognized); bidirectional Kleene theorem (regex_iff_regular_recognized); epsilon/unit elimination, CNF parse trees, and Bar-Hillel pumping (cfl_pumping_lemma); noncontracting CSGs, ElementDrawn decidability (csg_decide_iff, context_sensitive_element_drawn), witness {0^n 1 0^n 1 0^n} separating CF from CS, compilation of every CSG into a total WhileLanguage decider (context_sensitive_is_while_decidable_bool), and strict 4-rung hierarchy (chomsky_four_rungs_strict).
+- **Role.** Closes the explicit formalization horizons of Part XV Chapter 15.2 (NFA semantics, Kleene equivalence RegExp <-> DFA, and the upper Chomsky rungs CF < CS < RE) as a single 0-axiom memory gradient ending at WhileLanguage halting.
+- **Counts.** Qed 163 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, List, Bool, Lia; ToS: stdlib.Automata; ToS: cs.BoundaryDecidability, cs.RegularElementFloor, cs.PumpingRoleLimit, cs.PumpingPigeonhole, cs.ChomskyHierarchy, cs.ContextFreeLanguages; ToS: cs.WhileLanguage, cs.UniversalWhileAndInvariance
+- **E/R/R.** _Elements:_ булевы векторы подмножеств BVec k; регулярные выражения RegExp; конечные КС-грамматики NatCFG и бинарные деревья разбора PTree в нормальной форме Хомского; неукорачивающие грамматики CSGrammar и сентенциальные формы длины <= \|w\|; битовые коды программ WhileLanguage. _Roles:_ конечная память 2^k в конструкции подмножеств; магазинная рекурсия дерева разбора CNF; линейно ограниченное пространство конфигураций длины <= \|w\| (Element-разрешимый КЗ-ярус); неограниченный поиск остановки в классе re_bool_lang (role-limit-верх лестницы). _Rules:_ детерминизация НКА nfa_to_dfa; динамическое программирование путей Мак-Нотона — Ямады kleene_re; нормализация КС-грамматик в CNF и хирургия древесных контекстов PTCtx; поиск в ширину по формам длины <= \|w\| и его компиляция в программу csg_decider_prog. _P4:_ все четыре ступени иерархии Хомского и три строгих разделения между ними доказаны конструктивно за 0 аксиом (все 314 объявлений замкнуты по Print Assumptions): первые три яруса финитизируемы конечной памятью, стеком и линейной границей длины, тогда как четвёртый отделён диагональным языком остановки DiagHaltsBits.
+- **Classical counterpart.** Rabin-Scott NFA-to-DFA subset construction (1959), Kleene's equivalence between regular expressions and finite automata via McNaughton-Yamada dynamic programming (Kleene 1956; McNaughton-Yamada 1960), Chomsky normal form and the Bar-Hillel uvwxy pumping lemma for context-free languages (1961), Kuroda/Chomsky decidability of noncontracting context-sensitive grammars, and the strict four-level Chomsky hierarchy Reg < CF < CS < RE (Chomsky 1959) are classical formal language theory. NEW: one 0-axiom constructive formalization connecting Automata.v, RegularElementFloor.v, ContextFreeLanguages.v, and WhileLanguage.v.
+- **Tags.** automata, subset construction, Kleene theorem, pumping lemma, Chomsky hierarchy, context-sensitive, methods
+- **Notes.** Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 314 объявлений Closed under the global context, coqchk пройден. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2).
+
+**Lemmas (314):**
+
+| name | kind | role |
+|---|---|---|
+| `in_bool` | Definition | булева проверка принадлежности элемента списку по разрешимому равенству |
+| `in_bool_iff` | Lemma | эквивалентность in_bool = true и предиката принадлежности In |
+| `add_unique_gen` | Definition | добавление новых кандидатов в список без создания дубликатов |
+| `add_unique_gen_spec` | Lemma | сохранение NoDup, объединения элементов и неубывания длины в add_unique_gen |
+| `fin_closure_loop` | Fixpoint | итеративный поиск наименьшей неподвижной точки в конечном универсуме по запасу мощности |
+| `fin_closure` | Definition | конструктивное транзитивное замыкание в конечном универсуме |
+| `fin_closure_spec` | Lemma | корректность, индуктивная замкнутость и стационарность конечного замыкания fin_closure |
+| `in_accept_iff` | Lemma | характеризация принимающих состояний конечного автомата |
+| `dfa_complement_accepts` | Theorem | корректность дополнения ДКА dfa_complement из Automata.v на всех достижимых в пределах границы словах |
+| `dfa_run_bounded` | Lemma | сохранение границы номеров состояний вдоль прогона корректного ДКА |
+| `BVec` | Fixpoint | тип булевых векторов фиксированной длины k (подмножеств {0..k-1}) |
+| `bvec_eq_dec` | Lemma | разрешимость равенства булевых векторов фиксированной длины |
+| `all_bvecs` | Fixpoint | полный перечень всех 2^k булевых векторов длины k |
+| `all_bvecs_complete` | Lemma | полнота перечисления all_bvecs для любого вектора из BVec k |
+| `subset_of_list` | Fixpoint | характеристический булев вектор подмножества состояний НКА по списку |
+| `list_of_subset` | Fixpoint | восстановление отсортированного списка состояний по булеву вектору BVec k |
+| `subset_to_in` | Lemma | корректность чтения бита характеристического вектора подмножества |
+| `in_to_subset` | Lemma | полнота записи элемента списка в характеристический булев вектор |
+| `subset_roundtrip_iff` | Lemma | эквивалентность принадлежности списку состояний и восстановленному подмножеству list_of_subset |
+| `index_bvec` | Fixpoint | биективное двоичное кодирование булева вектора BVec k натуральным числом < 2^k |
+| `bvec_of_nat` | Fixpoint | обратное декодирование натурального номера < 2^k в булев вектор BVec k |
+| `pow2_pos` | Lemma | строгая положительность степени двойки 2^k |
+| `index_bvec_lt` | Lemma | оценка кода булева вектора сверху величиной 2^k |
+| `bvec_of_index` | Lemma | левая обратимость двоичного кодирования булевых векторов |
+| `nfa_enum` | Definition | перечисление всех состояний НКА в диапазоне 0..k-1 |
+| `encode_nat_subset` | Definition | кодирование списка состояний НКА номером подмножества < 2^k |
+| `decode_nat_subset` | Definition | декодирование номера подмножества в список активных состояний НКА |
+| `decode_encode_nat_subset` | Lemma | сохранение множества состояний < k при кодировании и декодировании подмножества |
+| `decode_nat_subset_bounded` | Lemma | ограниченность всех декодированных состояний границей k |
+| `nfa_to_dfa` | Definition | конструкция подмножеств Рабина — Скотта, переводящая НКА с k состояниями в ДКА с 2^k состояниями |
+| `nfa_well_formed` | Definition | условие корректности переходов и стартовых состояний НКА внутри диапазона 0..k-1 |
+| `nfa_to_dfa_run_inv` | Lemma | инвариант совпадения состояния построенного ДКА с множеством достижимых состояний НКА вдоль слова |
+| `nfa_to_dfa_accepts` | Theorem | теорема Рабина — Скотта: построенный ДКА nfa_to_dfa принимает те и только те слова, что и исходный НКА |
+| `nfa_fold` | Definition | итеративный шаг перехода множества активных состояний абстрактного конечного НКА |
+| `nfa_fold_app` | Lemma | композиционность множества достижимых состояний НКА на конкатенации слов |
+| `nfa_recognized` | Definition | класс языков, распознаваемых недетерминированным конечным автоматом над конечным типом состояний |
+| `nfa_to_regular_recognized` | Lemma | включение языков конечных НКА в класс regular_recognized через конструкцию подмножеств |
+| `regular_to_nfa_recognized` | Lemma | вложение всякого ДКА-распознаваемого языка в класс языков конечных НКА |
+| `nfa_iff_regular_recognized` | Theorem | полная двусторонняя эквивалентность распознаваемости конечным НКА и ДКА (nfa_recognized <-> regular_recognized) |
+| `RegExp` | Inductive | индуктивный синтаксис регулярных выражений над произвольным алфавитом |
+| `re_matches` | Inductive | индуктивная семантика сопоставления слова регулярному выражению |
+| `unit_eq_dec` | Lemma | разрешимость равенства на одноэлементном типе unit |
+| `opt_eq_dec` | Lemma | перенос разрешимого равенства с типа Q на option Q |
+| `sum_eq_dec` | Lemma | перенос разрешимого равенства на дизъюнктную сумму типов Q1 + Q2 |
+| `regular_empty` | Lemma | регулярность пустого языка (конструкция ДКА для RE_Empty) |
+| `regular_eps` | Lemma | регулярность языка из пустого слова (конструкция ДКА для RE_Eps) |
+| `regular_char` | Lemma | регулярность однобуквенного языка (конструкция ДКА для RE_Char) |
+| `regular_concat` | Lemma | замкнутость regular_recognized относительно конкатенации языков (через НКА-склейку и подмножества) |
+| `star_pred` | Inductive | индуктивный предикат итерации Клини произвольного языкового предиката |
+| `star_pred_app` | Lemma | замкнутость итерации Клини star_pred относительно конкатенации слов |
+| `star_pred_last` | Lemma | разложение непустого слова из star_pred с выделением последнего непустого множителя |
+| `regular_star` | Lemma | замкнутость regular_recognized относительно звезды Клини |
+| `regular_ext` | Lemma | экстенсиональная инвариантность класса regular_recognized при поточечной эквивалентности языков |
+| `regex_to_regular_recognized` | Theorem | первая половина теоремы Клини: всякое регулярное выражение распознаётся конечным автоматом |
+| `kleene_path` | Fixpoint | предикат пути в ДКА с промежуточными состояниями, ограниченными индексом < k (динамическое программирование Мак-Нотона — Ямады) |
+| `kleene_path_mono` | Lemma | монотонность допустимых путей kleene_path по верхней границе промежуточных состояний |
+| `kleene_path_join` | Lemma | склейка двух путей ДКА через промежуточное состояние индекса k |
+| `kleene_path_star` | Lemma | сборка многократного цикла через вершину k в путь уровня S k |
+| `kleene_path_step_iff` | Lemma | рекуррентное разложение пути уровня S k на обход вершины k и циклы через вершину k |
+| `kleene_re` | Fixpoint | построение регулярного выражения Мак-Нотона — Ямады — Клини для переходов ДКА уровня k |
+| `re_matches_star_iff_pred` | Lemma | совпадение семантики конструктора RE_Star с предикатом итерации star_pred |
+| `kleene_re_spec` | Lemma | точное совпадение языка выражения kleene_re k i j с путями ДКА kleene_path k |
+| `kleene_path_full` | Lemma | исчерпание всех прогонов конечного ДКА путями уровня мощности списка состояний |
+| `re_union_list` | Fixpoint | свёртка конечного списка регулярных выражений операцией объединения RE_Union |
+| `re_union_list_spec` | Lemma | характеризация сопоставления объединению списка регулярных выражений |
+| `find_index` | Fixpoint | поиск позиции состояния в полном перечне состояний конечного ДКА |
+| `find_index_lt` | Lemma | строгая ограниченность индекса состояния длиной перечня состояний ДКА |
+| `nth_find_index` | Lemma | обратимость индексации состояния ДКА функцией nth по найденному номеру |
+| `regular_recognized_to_regex` | Theorem | вторая половина теоремы Клини: язык всякого конечного ДКА задаётся регулярным выражением |
+| `regex_iff_regular_recognized` | Theorem | полная двусторонняя теорема Клини: язык задаётся регулярным выражением тогда и только тогда, когда он регулярен |
+| `fin_context_free` | Definition | класс контекстно-свободных языков, порождаемых грамматикой с конечным списком правил |
+| `fin_context_free_is_context_free` | Lemma | вложение конечно-порождённых КС-языков в предикатный класс context_free |
+| `regular_is_fin_context_free` | Lemma | включение всякого регулярного языка в класс fin_context_free с конечным списком правил |
+| `anbn_is_fin_context_free` | Lemma | принадлежность языка {a^n b^n} классу fin_context_free |
+| `regular_strictly_inside_fin_context_free` | Theorem | строгое включение регулярных языков в класс конечно-порождённых КС-языков |
+| `NatCFG` | Record | запись контекстно-свободной грамматики с пронумерованными нетерминалами 0..V-1 и конечным списком правил |
+| `sym_ok` | Definition | проверка допустимости индексов нетерминалов в символе грамматики |
+| `ncfg_to_grammar` | Definition | перевод конечной записи NatCFG в предикатную грамматику ContextFreeLanguages.Grammar |
+| `ncfg_valid` | Definition | инвариант корректности стартового символа и всех правых частей правил NatCFG |
+| `sym_vars` | Definition | извлечение индекса нетерминала из символа грамматики |
+| `grammar_all_vars` | Definition | сбор конечного перечня всех нетерминалов, участвующих в правилах грамматики |
+| `grammar_all_vars_start` | Lemma | присутствие стартового нетерминала в перечне grammar_all_vars |
+| `not_in_remove_self` | Lemma | отсутствие удалённого элемента в результате List.remove |
+| `grammar_all_vars_in` | Lemma | принадлежность любого нетерминала из правил грамматики перечню grammar_all_vars |
+| `map_sym` | Definition | перенумерация нетерминалов символа по конечному списку переменных |
+| `grammar_to_ncfg` | Definition | нормализация произвольного конечного списка КС-правил в компактную запись NatCFG |
+| `grammar_to_ncfg_valid` | Lemma | корректность диапазона нетерминалов построенной грамматики grammar_to_ncfg |
+| `gen_app_iff` | Lemma | разложение вывода конкатенации двух сентенциальных форм в КС-грамматике |
+| `grammar_to_ncfg_spec` | Lemma | сохранение порождаемого языка при перенумерации правил в NatCFG |
+| `sym_nullable` | Definition | булева проверка принадлежности нетерминала вычисленному списку обнуляемых символов |
+| `nullable_cands` | Definition | одношаговый генератор новых обнуляемых нетерминалов КС-грамматики |
+| `compute_nullables` | Definition | вычисление полного множества обнуляемых нетерминалов через fin_closure |
+| `gen_nullable_rhs` | Lemma | выводимость пустого слова из правой части, составленной из обнуляемых нетерминалов |
+| `compute_nullables_iff` | Lemma | точная эквивалентность принадлежности compute_nullables и выводимости пустого слова |
+| `expand_nullable` | Fixpoint | генерация всех непустых подпоследовательностей правой части с вычёркиванием обнуляемых символов |
+| `eps_elim_ncfg` | Definition | конструктивное устранение эпсилон-правил из контекстно-свободной грамматики |
+| `expand_nullable_ok` | Lemma | сохранение корректности номеров нетерминалов и непустоты при раскрытии обнуляемых символов |
+| `eps_elim_valid_nonempty` | Lemma | отсутствие пустых правых частей после элиминации эпсилон-правил |
+| `eps_elim_spec` | Lemma | сохранение всех непустых слов языка при устранении эпсилон-правил eps_elim_ncfg |
+| `lift_term_sym` | Definition | выделение выделенного нетерминала для терминала в смешанных правых частях длины >= 2 |
+| `lift_terms_rule` | Definition | замена терминалов вспомогательными нетерминалами в длинных правилах КС-грамматики |
+| `lift_terms_ncfg` | Definition | фаза изоляции терминалов на пути к нормальной форме Хомского |
+| `no_mixed_terms` | Definition | инвариант отсутствия терминалов в правых частях длины >= 2 |
+| `lift_terms_valid` | Lemma | корректность и выполнение no_mixed_terms после фазы lift_terms_ncfg |
+| `lift_terms_spec` | Lemma | сохранение порождаемого языка на фазе изоляции терминалов lift_terms_ncfg |
+| `split_first_long` | Fixpoint | поиск первого правила с правой частью длины >= 3 для шага бинаризации |
+| `rules_excess` | Fixpoint | суммарный избыток длин правых частей правил над бинарным порогом 2 |
+| `split_first_long_decomp` | Lemma | разложение списка правил вокруг первого длинного правила с убыванием rules_excess |
+| `split_first_long_none` | Lemma | ограниченность всех правых частей длиной <= 2 при отсутствии длинных правил |
+| `rules_excess_app` | Lemma | аддитивность меры избытка длины правил на конкатенации списков правил |
+| `split_step_ncfg` | Definition | элементарный шаг введения свежего нетерминала для сокращения правила длины >= 3 |
+| `sym_ok_mono` | Lemma | монотонность допустимости символов при расширении числа нетерминалов |
+| `split_step_ncfg_spec` | Lemma | сохранение языка и строгое убывание меры rules_excess на шаге бинаризации |
+| `split_all_loop` | Fixpoint | итеративная бинаризация всех длинных правил по запасу rules_excess |
+| `binarize_all_ncfg` | Definition | полная бинаризация правых частей правил КС-грамматики до длины <= 2 |
+| `binarize_all_ncfg_spec` | Lemma | сохранение языка и достижение бинарного формата правил в binarize_all_ncfg |
+| `unit_cands` | Definition | одношаговый поиск цепных переходов A -> B между нетерминалами |
+| `unit_reach` | Definition | вычисление транзитивного замыкания цепных правил A =>* B через fin_closure |
+| `unit_derives` | Inductive | индуктивное отношение вывода одного нетерминала из другого по цепным правилам |
+| `unit_derives_prepend` | Lemma | присоединение одного цепного шага слева к выводу unit_derives |
+| `unit_reach_iff` | Lemma | совпадение вычислимого списка unit_reach с отношением цепной выводимости unit_derives |
+| `CNFGrammar` | Record | запись грамматики в нормальной форме Хомского (бинарные правила A -> B C и терминальные A -> a) |
+| `build_cnf_from_bin` | Definition | элиминация цепных правил и сборка грамматики в нормальной форме Хомского CNFGrammar |
+| `PTree` | Inductive | индуктивный тип бинарных деревьев разбора для грамматики в нормальной форме Хомского |
+| `pt_root` | Definition | корневой нетерминал дерева разбора PTree |
+| `pt_yield` | Fixpoint | крона (порождённое терминальное слово) дерева разбора PTree |
+| `pt_height` | Fixpoint | высота бинарного дерева разбора в нормальной форме Хомского |
+| `pt_valid` | Fixpoint | проверка соответствия всех узлов дерева разбора правилам CNFGrammar |
+| `build_cnf_ptree_iff` | Lemma | теорема о нормальной форме Хомского: непустое слово выводимо тогда и только тогда, когда оно есть крона корректного дерева PTree |
+| `ptree_yield_bounds` | Lemma | оценка длины кроны бинарного дерева разбора величиной 2^(высота - 1) и её непустота |
+| `PTCtx` | Inductive | однодырочный контекст бинарного дерева разбора для хирургии вставки и итерации поддеревьев |
+| `ctx_root` | Definition | корневой нетерминал древесного контекста PTCtx |
+| `ctx_hole` | Fixpoint | нетерминал в дыре древесного контекста PTCtx |
+| `ctx_plug` | Fixpoint | подстановка поддерева PTree в дыру контекста PTCtx |
+| `ctx_left` | Fixpoint | левая боковая часть кроны древесного контекста вокруг дыры |
+| `ctx_right` | Fixpoint | правая боковая часть кроны древесного контекста вокруг дыры |
+| `ctx_valid` | Fixpoint | согласованность всех бинарных шагов контекста PTCtx с правилами CNFGrammar |
+| `ctx_plug_root` | Lemma | сохранение корневого нетерминала контекста при подстановке поддерева в дыру |
+| `ctx_plug_valid` | Lemma | сохранение корректности дерева разбора при подстановке согласованного поддерева в контекст |
+| `ctx_plug_yield` | Lemma | разложение кроны собранного дерева на ctx_left ++ pt_yield t ++ ctx_right |
+| `spine_cut_at_height` | Lemma | вырезание вдоль самого длинного пути дерева разбора поддерева заданной ограниченной высоты |
+| `ctx_nonempty_step_L` | Lemma | непустота правого бокового слова при шаге контекста в левое поддерево CNF |
+| `ctx_nonempty_step_R` | Lemma | непустота левого бокового слова при шаге контекста в правое поддерево CNF |
+| `spine_roots` | Fixpoint | последовательность нетерминалов вдоль максимального по высоте хребта дерева разбора |
+| `spine_roots_len` | Lemma | совпадение длины хребта нетерминалов с высотой дерева разбора |
+| `nth_skipn_add` | Lemma | индексация элемента в суффиксе списка skipn |
+| `spine_nth_split` | Lemma | разрезание дерева разбора в любой позиции хребта на внешний контекст и внутреннее поддерево |
+| `spine_roots_bounded` | Lemma | ограниченность всех нетерминалов хребта числом нетерминалов CNF-грамматики |
+| `list_pigeonhole_nat` | Lemma | конструктивный принцип Дирихле для списков натуральных чисел длины > V со значениями < V |
+| `ctx_iter` | Fixpoint | k-кратная итерация самовложенного древесного контекста с одним и тем же нетерминалом в корне и дыре |
+| `ctx_iter_spec` | Lemma | формула кроны u v^k x y^k z и корректность дерева разбора при любом числе накачек k |
+| `cfl_pumping_lemma` | Theorem | лемма Бар-Хиллела о накачке (uvwxy) для всякого конечно-порождённого контекстно-свободного языка |
+| `CSGrammar` | Record | запись неукорачивающей (контекстно-зависимой по длине) грамматики с правилами 1 <= \|lhs\| <= \|rhs\| |
+| `csg_valid` | Definition | условие корректности символов и неукорачиваемости всех правил CSGrammar |
+| `csg_step` | Inductive | одношаговая контекстная перезапись u ++ lhs ++ v => u ++ rhs ++ v в CSGrammar |
+| `csg_derives` | Inductive | рефлексивно-транзитивное замыкание шагов вывода неукорачивающей грамматики |
+| `csg_language` | Definition | язык терминальных слов, выводимых из стартового нетерминала CSGrammar (с отдельным флагом пустого слова) |
+| `context_sensitive` | Definition | класс контекстно-зависимых языков, задаваемых корректной неукорачивающей грамматикой CSGrammar |
+| `csg_derives_trans` | Lemma | транзитивность отношения вывода csg_derives |
+| `csg_derives_cong` | Lemma | конгруэнтность вывода csg_derives относительно обрамления префиксом и суффиксом |
+| `csg_step_monotone` | Lemma | неубывание длины сентенциальной формы на каждом шаге неукорачивающей грамматики |
+| `csg_derives_monotone` | Lemma | монотонность длины сентенциальных форм вдоль любого вывода csg_derives |
+| `fin_context_free_is_context_sensitive` | Theorem | включение всякого конечно-порождённого КС-языка в класс контекстно-зависимых (через эпсилон-свободную форму) |
+| `sym_nat_eq_dec` | Lemma | разрешимость равенства символов алфавита и нетерминалов КЗ-грамматики |
+| `str_eq_dec` | Definition | разрешимость равенства сентенциальных строк КЗ-грамматики |
+| `sym_univ` | Definition | конечный алфавит всех допустимых терминалов и нетерминалов данной CSGrammar |
+| `sym_univ_iff` | Lemma | полнота конечного перечня допустимых символов sym_univ |
+| `all_strs_exact` | Fixpoint | перечисление всех сентенциальных форм фиксированной длины L над конечным алфавитом символов |
+| `all_strs_exact_iff` | Lemma | полнота и точность перечисления сентенциальных форм фиксированной длины |
+| `all_strs_le` | Fixpoint | конечное пространство всех сентенциальных форм длины <= N (конфигураций линейно ограниченного автомата) |
+| `all_strs_le_iff` | Lemma | характеризация принадлежности конечному пространству конфигураций длины <= N |
+| `splits_of` | Fixpoint | перечисление всех разбиений сентенциальной строки на префикс и суффикс |
+| `splits_of_iff` | Lemma | полнота перечисления всех разбиений строки splits_of |
+| `strip_prefix_sym` | Fixpoint | проверка и отсечение заданного префикса lhs от сентенциальной строки |
+| `strip_prefix_sym_iff` | Lemma | корректность сопоставления левой части правила префиксу подстроки |
+| `csg_step_bounded_list` | Definition | вычисление всех одношаговых потомков сентенциальной формы длины <= N |
+| `csg_step_bounded_list_iff` | Lemma | совпадение списка одношаговых потомков с отношением csg_step в пределах длины N |
+| `csg_reach_bounded` | Definition | конечный поиск в ширину (через fin_closure) всех выводимых форм длины <= \|w\| |
+| `csg_reach_bounded_iff` | Lemma | эквивалентность выводимости терминального слова w и его достижимости в пространстве форм длины <= \|w\| |
+| `csg_decide` | Definition | конструктивный булев решатель проблемы принадлежности слова контекстно-зависимому языку |
+| `csg_decide_iff` | Theorem | полная корректность и полнота булева решателя csg_decide для любой корректной CSGrammar |
+| `context_sensitive_element_drawn` | Theorem | Element-разрешимость всякого контекстно-зависимого языка (ввиду монотонности длины вывода) |
+| `word_three_blocks` | Definition | слово вида 0^n 1 0^n 1 0^n с тремя синхронными блоками нулей |
+| `L_three_blocks` | Definition | свидетельствующий язык {0^n 1 0^n 1 0^n \| n >= 1}, разделяющий КС- и КЗ-ступени лестницы Хомского |
+| `three_blocks_csg` | Definition | явная неукорачивающая грамматика с курьерскими нетерминалами R и Q для языка {0^n 1 0^n 1 0^n} |
+| `three_blocks_csg_valid` | Lemma | проверка неукорачиваемости и допустимости символов грамматики three_blocks_csg |
+| `pair_0R` | Fixpoint | хребет пар символов (0, R) на стадии генерации числа блоков в three_blocks_csg |
+| `csg_one_rule` | Lemma | применение одиночного правила грамматики внутри произвольного контекста |
+| `tb_gen_spine` | Lemma | порождение n пар (0, R) перед разделителями зон в грамматике three_blocks_csg |
+| `tb_move_R_zeros` | Lemma | пронос курьера R вправо сквозь блок терминальных нулей первой зоны |
+| `tb_move_Q_zeros` | Lemma | пронос курьера Q вправо сквозь блок терминальных нулей второй зоны |
+| `tb_sweep_all_R` | Lemma | последовательная доставка всех n курьеров во вторую и третью зоны с удвоением нулей |
+| `tb_forward` | Lemma | выводимость каждого слова 0^n 1 0^n 1 0^n (n >= 1) в грамматике three_blocks_csg |
+| `sym_nat_eqb` | Definition | булево сравнение символов грамматики для подсчёта зональных инвариантов |
+| `sym_nat_eqb_eq` | Lemma | отражение равенства символов булевой функцией sym_nat_eqb |
+| `count_sym` | Fixpoint | подсчёт числа вхождений заданного символа в сентенциальную форму |
+| `count_sym_app` | Lemma | аддитивность счётчика символов count_sym на конкатенации строк |
+| `count_sym_zero_not_in` | Lemma | эквивалентность нулевого счёта символа его отсутствию в строке |
+| `zone1_ok` | Definition | допустимые символы первой зоны сентенциальной формы three_blocks_csg |
+| `zone2_ok` | Definition | допустимые символы второй зоны сентенциальной формы three_blocks_csg |
+| `zone3_ok` | Definition | допустимые символы третьей зоны сентенциальной формы three_blocks_csg |
+| `skip_prefix_not_in` | Lemma | локализация позиции переписываемого образца при отсутствии его маркера в префиксе |
+| `match2_in_prefix` | Lemma | анализ пересечения двухсимвольной левой части правила с границей между зонами |
+| `tb_inv` | Definition | трёхзонный числовой инвариант баланса нулей и курьеров для всех сентенциальных форм three_blocks_csg |
+| `tb_inv_step` | Lemma | сохранение трёхзонного инварианта баланса каждым из восьми правил грамматики three_blocks_csg |
+| `all_T_false_repeat` | Lemma | восстановление степени 0^k из чисто терминальной зоны без единиц |
+| `map_T_inj` | Lemma | инъективность отображения булевых букв в терминальные символы грамматики |
+| `three_blocks_is_context_sensitive` | Theorem | доказательство принадлежности языка {0^n 1 0^n 1 0^n} классу context_sensitive (в обе стороны) |
+| `count_bool` | Fixpoint | подсчёт числа вхождений буквы b в двоичное слово |
+| `count_bool_app` | Lemma | аддитивность счётчика букв на конкатенации двоичных слов |
+| `count_bool_repeat` | Lemma | число букв в однородном блоке repeat b n |
+| `count_bool_rev` | Lemma | сохранение числа букв при обращении слова rev |
+| `leading_zeros` | Fixpoint | длина начального блока нулей двоичного слова до первой единицы |
+| `leading_zeros_app_has_one` | Lemma | фиксация длины начального блока нулей при дописывании суффикса после единицы |
+| `leading_zeros_three_blocks` | Lemma | равенство числа ведущих нулей слова 0^n 1 0^n 1 0^n параметру n |
+| `rev_repeat` | Lemma | обращение однородного повтора символа repeat x n |
+| `rev_three_blocks` | Lemma | симметрия слова 0^n 1 0^n 1 0^n относительно обращения rev |
+| `three_blocks_counts` | Lemma | баланс ровно двух единиц и 3n нулей в каждом слове из L_three_blocks |
+| `two_ones_distance_three_blocks` | Lemma | ограничение ширины подслова накачки: при длине <= p оно задевает не более двух из трёх блоков нулей |
+| `three_blocks_not_fin_context_free` | Theorem | непринадлежность языка {0^n 1 0^n 1 0^n} классу fin_context_free по лемме Бар-Хиллела о накачке |
+| `fin_context_free_strictly_inside_context_sensitive` | Theorem | вторая строгая ступень лестницы Хомского: fin_context_free строго содержится в context_sensitive |
+| `enc_bool` | Definition | кодирование булева бита бинарным деревом data в WhileLanguage |
+| `enc_list` | Fixpoint | кодирование списка элементов правоассоциативным списком-деревом в WhileLanguage |
+| `enc_bits` | Definition | кодирование двоичного слова list bool в дерево входа программ WhileLanguage |
+| `while_decidable_bool` | Definition | класс языков над {0,1}*, разрешимых тотальной булевой программой WhileLanguage |
+| `re_bool_lang` | Definition | класс рекурсивно-перечислимых языков над {0,1}*, полуразрешимых остановкой программы WhileLanguage |
+| `while_decidable_bool_implies_re` | Lemma | включение всякого While-разрешимого языка в класс рекурсивно-перечислимых языков re_bool_lang |
+| `IfB` | Definition | ветвление по булеву дереву tt_ / ff_ в языке WhileLanguage |
+| `ifB_spec` | Lemma | операционная спецификация булева ветвления IfB |
+| `data_eqb` | Fixpoint | структурное булево равенство бинарных деревьев data |
+| `data_eqb_eq` | Lemma | эквивалентность data_eqb u v = true и пропозиционального равенства деревьев u = v |
+| `eq_p_u` | Definition | проектор первого сравниваемого дерева на вершине рабочего стека eq_tree |
+| `eq_p_v` | Definition | проектор второго сравниваемого дерева на вершине рабочего стека eq_tree |
+| `eq_p_rest` | Definition | проектор хвоста списка пар для сравнения в программе eq_tree |
+| `eq_step` | Definition | итеративный шаг обхода пары деревьев в программе проверки равенства eq_tree |
+| `eq_tree` | Definition | тотальная программа WhileLanguage, проверяющая равенство двух произвольных деревьев data |
+| `eq_one_pair` | Lemma | инвариант одного шага разбора пары деревьев в рабочем стеке eq_tree |
+| `eq_tree_exec` | Lemma | полная корректность программы eq_tree относительно булева равенства data_eqb |
+| `mem_step` | Definition | шаг линейного поиска дерева в закодированном списке деревьев с помощью eq_tree |
+| `mem_list` | Definition | программа проверки принадлежности дерева списку посещённых конфигураций |
+| `mem_list_exec` | Lemma | корректность программы поиска в списке mem_list |
+| `len_le_step` | Definition | шаг синхронного укорачивания двух закодированных списков для сравнения их длин |
+| `len_le` | Definition | программа WhileLanguage, проверяющая неравенство длин двух закодированных строк \|a\| <= \|b\| |
+| `len_le_exec` | Lemma | корректность программы сравнения длин списков len_le |
+| `rev_step` | Definition | шаг перекладывания головы списка в аккумулятор обращения rev_app |
+| `rev_app` | Definition | программа обращения с конкатенацией rev_append на закодированных списках |
+| `rev_app_exec` | Lemma | корректность программы обращения списков rev_app |
+| `enc_nat` | Fixpoint | унарное кодирование натурального числа деревом в WhileLanguage |
+| `enc_nat_inj` | Lemma | инъективность унарного кодирования натуральных чисел enc_nat |
+| `enc_sym` | Definition | кодирование терминалов и нетерминалов КЗ-грамматики деревьями data |
+| `enc_sym_inj` | Lemma | инъективность кодирования символов грамматики enc_sym |
+| `enc_str` | Definition | кодирование сентенциальной формы КЗ-грамматики списком-деревом в WhileLanguage |
+| `enc_str_inj` | Lemma | инъективность кодирования сентенциальных строк enc_str |
+| `existsb_enc_str` | Lemma | связь поиска закодированной строки по data_eqb с принадлежностью In списку строк |
+| `map_T_step` | Definition | шаг перевода букв входного булева слова в закодированные терминалы грамматики |
+| `map_T_prog` | Definition | программа WhileLanguage, переводящая enc_bits w в терминальную сентенциальную строку |
+| `map_T_prog_exec` | Lemma | корректность входного транслятора терминальной строки map_T_prog |
+| `prepend_rhs` | Fixpoint | программа приписывания фиксированной правой части правила перед суффиксом строки |
+| `prepend_rhs_exec` | Lemma | корректность подстановки правой части правила программой prepend_rhs |
+| `strip_lhs` | Fixpoint | программа сопоставления и снятия фиксированной левой части правила с начала подстроки |
+| `strip_lhs_exec` | Lemma | корректность сопоставления левой части правила программой strip_lhs |
+| `rule_cands_walk` | Fixpoint | функциональный эталон порождения всех одношаговых применений одного правила вдоль строки |
+| `rule_cands_walk_iff` | Lemma | эквивалентность принадлежности списку rule_cands_walk и применения правила в некоторой позиции |
+| `rc_rev_pre` | Definition | проектор обращённого пройденного префикса в цикле сканирования строки правилом |
+| `rc_suf` | Definition | проектор непройденного суффикса строки в цикле сканирования правилом |
+| `rc_out` | Definition | проектор накопленного списка одношаговых потомков правила |
+| `rule_cands_step` | Definition | шаг сканирования сентенциальной строки вдоль всех позиций применения правила в WhileLanguage |
+| `rule_cands_prog` | Definition | программа порождения всех одношаговых применений данного правила CSGrammar |
+| `rule_cands_prog_exec` | Lemma | совпадение выхода программы rule_cands_prog с функциональным эталоном rule_cands_walk |
+| `flag_data` | Definition | кодирование булева флага обнаружения новой достижимой строки в поиске в ширину |
+| `add_bounded_coq` | Fixpoint | функциональная фильтрация новых кандидатов длины <= \|w\| с отсечением уже посещённых форм |
+| `ab_c` | Definition | проектор текущего проверяемого кандидата в цикле фильтрации add_bounded_prog |
+| `ab_rest` | Definition | проектор хвоста списка кандидатов в цикле фильтрации |
+| `ab_target` | Definition | проектор целевой строки w (задающей верхнюю границу длины ЛБА) |
+| `ab_flag` | Definition | проектор флага добавления нового узла на текущей фазе обхода |
+| `ab_vis` | Definition | проектор текущего множества посещённых сентенциальных форм |
+| `add_bounded_step` | Definition | шаг проверки ограничения длины <= \|w\| и новизны кандидата в WhileLanguage |
+| `add_bounded_prog` | Definition | программа добавления новых допустимых сентенциальных форм в список посещённых |
+| `add_bounded_prog_exec` | Lemma | совпадение выхода программы add_bounded_prog с эталоном add_bounded_coq |
+| `expand_rules_coq` | Fixpoint | применение всех правил грамматики к одной сентенциальной форме с ограниченной фильтрацией |
+| `expand_rules_prog` | Fixpoint | программа раскрытия одной сентенциальной формы по всем правилам CSGrammar |
+| `expand_rules_prog_exec` | Lemma | корректность программы раскрытия правил expand_rules_prog |
+| `expand_vis_coq` | Fixpoint | один полный раунд расширения фронта посещённых сентенциальных форм всеми правилами |
+| `expand_vis_step` | Definition | шаг обхода списка посещённых форм в раунде поиска в ширину |
+| `expand_vis_prog` | Definition | программа одного раунда расширения достижимых форм длины <= \|w\| |
+| `expand_vis_prog_exec` | Lemma | совпадение раунда программы expand_vis_prog с эталоном expand_vis_coq |
+| `add_bounded_coq_spec` | Lemma | инвариант сохранения NoDup, границы длины и флага строгого роста для add_bounded_coq |
+| `expand_rules_coq_spec` | Lemma | инвариант полноты одношаговых переходов одного узла в expand_rules_coq |
+| `expand_vis_coq_spec` | Lemma | инвариант раунда поиска в ширину: при сброшенном флаге достигнута замкнутая неподвижная точка |
+| `csg_nonempty_prog` | Definition | программа WhileLanguage, решающая выводимость непустого слова w в CSGrammar поиском в ширину |
+| `csg_decider_prog` | Definition | скомпилированная тотальная программа-решатель произвольной неукорачивающей грамматики в WhileLanguage |
+| `csg_decider_prog_spec` | Lemma | полная корректность и тотальность скомпилированного решателя csg_decider_prog на всех словах w |
+| `context_sensitive_is_while_decidable_bool` | Theorem | теорема компиляции ЛБА/КЗГ: всякий контекстно-зависимый язык разрешим программой WhileLanguage |
+| `context_sensitive_is_re_bool` | Corollary | включение класса контекстно-зависимых языков в класс рекурсивно-перечислимых языков re_bool_lang |
+| `ser_data` | Fixpoint | префиксная битовая сериализация произвольного дерева data в список булевых битов |
+| `ser_step` | Definition | шаг стековой сериализации списка деревьев в поток битов внутри WhileLanguage |
+| `ser_prog` | Definition | программа WhileLanguage, вычисляющая битовую сериализацию ser_data входного дерева |
+| `ser_one_exec` | Lemma | инвариант сериализации одного дерева на вершине рабочего стека ser_prog |
+| `ser_prog_exec` | Lemma | корректность программы сериализации деревьев ser_prog |
+| `parse_bits` | Fixpoint | обратный десериализатор префиксного потока битов со стеком собранных поддеревьев |
+| `parse_bits_ser` | Lemma | левая обратимость префиксной сериализации дерева функцией parse_bits |
+| `parse_bits_roundtrip` | Lemma | однозначное восстановление дерева data из его битовой записи ser_data |
+| `ps_bit` | Definition | проектор очередного входного бита в стековом парсере parse_prog |
+| `ps_rest` | Definition | проектор остатка битового потока в парсере parse_prog |
+| `ps_ok` | Definition | проектор флага синтаксической корректности префиксного кода в parse_prog |
+| `ps_stk` | Definition | проектор стека частично собранных деревьев в parse_prog |
+| `parse_step` | Definition | шаг стекового восстановления дерева из обращённого битового кода в WhileLanguage |
+| `parse_prog` | Definition | тотальная программа-десериализатор битовых слов в деревья data внутри WhileLanguage |
+| `parse_prog_exec` | Lemma | полная корректность программы десериализации parse_prog |
+| `DiagHaltsBits` | Definition | битовая кодировка диагонального языка самоприменимой остановки программ WhileLanguage |
+| `diag_halts_bits_is_re` | Lemma | принадлежность диагонального языка DiagHaltsBits классу re_bool_lang (через парсер и Univ) |
+| `diag_halts_bits_not_while_decidable` | Lemma | неразрешимость языка DiagHaltsBits никакой программой WhileLanguage (сведение к no_program_decides_halting) |
+| `context_sensitive_strictly_inside_re_bool` | Theorem | третья строгая ступень лестницы Хомского: context_sensitive строго содержится в re_bool_lang |
+| `chomsky_four_rungs_strict` | Theorem | капстоун полной четырёхступенчатой строгой иерархии Хомского за 0 аксиом: Reg ⊊ CF ⊊ CS ⊊ RE |
+
+**Key lemmas (deep):**
+
+- **`nfa_to_dfa_accepts`** - Для правильно построенного недетерминированного автомата детерминированный автомат подмножеств принимает те же слова: dfa_accepts (nfa_to_dfa n) w = nfa_accepts n w. _(automata, subset construction)_
+- **`regex_iff_regular_recognized`** - Две стороны теоремы Клини одной конъюнкцией: язык каждого регулярного выражения распознаётся конечным автоматом, и для каждого распознаваемого языка есть регулярное выражение с тем же языком. _(Kleene theorem, regular)_
+- **`cfl_pumping_lemma`** - Для языка КС-грамматики с разрешимым равенством переменных есть порог p: всякое слово языка длины не меньше p разбивается на u v x y z с непустым vy и \|vxy\| <= p так, что все накачки остаются в языке. _(pumping lemma, context-free)_
+- **`context_sensitive_is_while_decidable_bool`** - Язык всякой неукорачивающей грамматики решает тотальная программа WhileLanguage на коде слова. _(context-sensitive, decidability)_
+- **`chomsky_four_rungs_strict`** - Три вложения и три свидетеля строгости: распознаваемые автоматом — в КС, КС — в неукорачивающие, неукорачивающие — в полуразрешимые программой WhileLanguage; последний свидетель — диагональный язык остановки. _(Chomsky hierarchy, strictness)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: поверх существующих модулей Automata.v, RegularElementFloor.v, ContextFreeLanguages.v и WhileLanguage.v за 0 аксиом замкнуты конструкция подмножеств НКА <-> ДКА, двусторонняя теорема Клини для регулярных выражений, приведение к нормальной форме Хомского с леммой Бар-Хиллела о накачке, компиляция всякой неукорачивающей КЗ-грамматики в тотальную программу WhileLanguage и строгая четырёхступенчатая лестница Хомского Reg ⊊ CF ⊊ CS ⊊ RE.
+> _Caveat:_ Каждая теорема классическая (Рабин — Скотт, Клини, Бар-Хиллел, Курода, Хомский). Ступени лестницы названы определениями файла, алфавит верхних ступеней — bool: КС — грамматики Grammar с разрешимым равенством переменных (fin_context_free); КЗ — неукорачивающие грамматики (csg_valid: левая часть правила не длиннее правой); верх — языки, полуразрешимые программой WhileLanguage на коде слова (re_bool_lang). Равносильность этих ступеней грамматикам типа 0, магазинным и линейно ограниченным автоматам не формализована. dfa_complement_accepts требует, чтобы прогон оставался внутри состояний; nfa_to_dfa_accepts — посылки nfa_well_formed. Все 314 объявлений замкнуты по Print Assumptions.
+
+---
+
+## #2252 - `src/cs/TuringWhileEquivalence.v` - score 2 (methods)
+
+**Single-tape Turing machines, pointer-sharing vs bit-cost diagnosis, bidirectional compilers TM <-> WhileLanguage, and polynomial-time invariance**
+
+- **Topic.** Exponential tree growth under unit-cost Fork (fork_exponential_tree_growth, iter_dup_exponential_bitcost) motivating honest allocation-cost semantics runs_bitcost; compiler TM -> WhileLanguage in O(T+|w|) runs steps and O((T+|w|+1)^2) runs_bitcost steps (compile_tm_dec_runs_and_bc); structured single-tape compiler WhileLanguage -> TM over Polish prefix stacks running in O((|w|+tb)^5) TM steps with reverse soundness (compile_while_to_tm_forward_bc, compile_while_to_tm_reverse); equivalences re_tm_iff_while, decidable_tm_iff_while, in_P_tm_iff_while_bitcost, and inclusion in_P_tm_to_while_P.
+- **Role.** Answers the explicit horizon of cs/WhileComplexity.v and Part XV Chapters 15.6-15.7 ("The agreement of this count with the time of a Turing machine is not formalized") by separating pointer-DAG step count from bit-allocation cost and proving bidirectional polynomial-time equivalence with single-tape deterministic Turing machines for the bit-cost count, and a one-way inclusion for the unit-cost count runs.
+- **Counts.** Qed 156 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, List, Bool, Lia; ToS: cs.WhileLanguage, cs.WhileComplexity, cs.BoundaryDecidability; ToS: cs.UniversalWhileAndInvariance, cs.KleeneRegexChomskyFull
+- **E/R/R.** _Elements:_ конфигурации одноленточной детерминированной машины Тьюринга (состояние, левый луч, головка, правый луч); деревья data и программы WhileLanguage; бесскобочные польские префиксные коды деревьев и кадров стека на ленте; структурированные ленточные программы TMProg. _Roles:_ таблица переходов машины Тьюринга; древесный счётчик элементарных операций WhileComplexity.runs (допускающий разделение указателей в Fork) против честного битово-аллокационного счётчика runs_bitcost; одноленточный стек продолжений. _Rules:_ линейная по runs и квадратичная по runs_bitcost симуляция МТ в WhileLanguage (compile_tm_dec); компиляция структурных ленточных программ tmp_to_tm и полиномиальная симуляция пятой степени WhileLanguage на одноленточной МТ (compile_while_to_tm). _P4:_ связь между ценой прогона программ корпуса и тактами одноленточной машины Тьюринга установлена конструктивно с явными многочленными константами за 0 аксиом (все 262 объявления замкнуты по Print Assumptions), точно разделяя древесную модель разделения указателей и побитовую ленточную материализацию.
+- **Classical counterpart.** Turing-equivalence of structured tree/register programs and single-tape deterministic Turing machines, the exponential gap between unit-cost pointer/tree sharing and bit-level cost, and the Cobham-Edmonds polynomial-time invariance thesis between single-tape Turing time and honest bit/allocation-cost program semantics (Turing 1936; Cobham 1965; Slot-van Emde Boas 1988) are classical computability and complexity theory. NEW: explicit bidirectional 0-axiom compilers with concrete polynomial bounds between single-tape Turing machines and cs/WhileLanguage.v.
+- **Tags.** Turing machine, compiler, bit cost, polynomial time, complexity, WhileLanguage, methods
+- **Notes.** Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 262 объявлений Closed under the global context, coqchk пройден. При приёмке в шапке файла сужено: вместо «closing the horizon» сказано, что доказано: равносильность для runs_bitcost и одно вложение для runs; обратное вложение для runs не доказано. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2).
+
+**Lemmas (262):**
+
+| name | kind | role |
+|---|---|---|
+| `iter_dup` | Fixpoint | программа k-кратного дублирования дерева инструкцией Fork Id Id |
+| `full_tree` | Fixpoint | полное сбалансированное бинарное дерево глубины k размера 2^(k+1) - 1 |
+| `sz_pos` | Lemma | строгая положительность размера любого дерева data |
+| `sz_full_tree` | Lemma | формула размера полного бинарного дерева: sz (full_tree k) + 1 = 2^(k+1) |
+| `fork_exponential_tree_growth` | Theorem | экспоненциальный разрыв древесной модели: iter_dup k делает 4k+1 шагов runs, порождая дерево размера 2^(k+1)-1 |
+| `runs_bitcost` | Inductive | операционная семантика WhileLanguage с честным битовым/аллокационным счётом стоимости материализации узлов |
+| `runs_bitcost_pos` | Lemma | положительность битовой стоимости любого завершающегося вычисления runs_bitcost |
+| `runs_bitcost_exec` | Lemma | звучность битово-стоимостного прогона runs_bitcost относительно стандартной семантики exec |
+| `exec_runs_bitcost` | Lemma | полнота runs_bitcost: всякое завершающееся вычисление exec имеет конечную битовую цену |
+| `runs_bitcost_det` | Lemma | детерминированность результата и битовой цены в семантике runs_bitcost |
+| `runs_le_bitcost` | Lemma | мажорирование числа элементарных шагов WhileComplexity.runs битовой стоимостью runs_bitcost |
+| `sz_hd_le` | Lemma | невозрастание размера дерева при взятии левого поддерева hd |
+| `sz_tl_le` | Lemma | невозрастание размера дерева при взятии правого поддерева tl |
+| `bitcost_bounds_output_size` | Lemma | линейная оценка размера выходного дерева суммой размера входа и битовой цены прогона |
+| `iter_dup_exponential_bitcost` | Corollary | экспоненциальная нижняя оценка >= 2^(k+1) - 2 на битовую цену программы iter_dup k |
+| `in_P_While_bitcost` | Definition | класс языков над {0,1}*, разрешимых в WhileLanguage за полиномиальную битовую стоимость runs_bitcost |
+| `Dir` | Inductive | направление сдвига головки машины Тьюринга (влево, вправо, на месте) |
+| `TM` | Record | запись детерминированной одноленточной машины Тьюринга с конечными состояниями и алфавитом |
+| `tm_valid` | Definition | инвариант замкнутости таблицы переходов, алфавита и различимости состояний accept и reject машины Тьюринга |
+| `TMConfig` | Record | мгновенная конфигурация одноленточной машины Тьюринга (состояние, обращённый левый луч, головка, правый луч) |
+| `tape_move` | Definition | элементарный сдвиг головки по бесконечной в обе стороны ленте с подстановкой пустого символа 0 |
+| `tm_is_halted` | Definition | булев признак попадания машины Тьюринга в принимающее или отвергающее состояние |
+| `tm_step` | Definition | один детерминированный такт работы машины Тьюринга (неподвижный на остановленных состояниях) |
+| `tm_run` | Fixpoint | развёртка работы машины Тьюринга на конечный бюджет T тактов |
+| `tm_run_add` | Lemma | аддитивность итерации шагов машины Тьюринга tm_run по сумме бюджетов времени |
+| `tm_run_halted` | Lemma | поглощающее свойство остановленных конфигураций при дальнейшем прогоне tm_run |
+| `bit_sym` | Definition | кодирование входного бита 0/1 непустыми ленточными символами 1 и 2 (0 зарезервирован под пустую клетку) |
+| `tm_init` | Definition | начальная конфигурация машины Тьюринга на входном двоичном слове w |
+| `tm_halts_in` | Definition | предикат принятия или отвержения слова w машиной Тьюринга за T шагов |
+| `re_TM` | Definition | класс рекурсивно-перечислимых языков, принимаемых корректной одноленточной машиной Тьюринга |
+| `decidable_TM` | Definition | класс разрешимых языков, распознаваемых тотальной одноленточной машиной Тьюринга |
+| `in_P_TM` | Definition | стандартный класс P языков, разрешимых детерминированной одноленточной машиной Тьюринга за полиномиальное время |
+| `tm_cfg_valid_step` | Lemma | сохранение границ состояний и ленточных символов на одном шаге корректной машины Тьюринга |
+| `tm_init_valid` | Lemma | выполнение инвариантов допустимости и длины ленты для начальной конфигурации tm_init |
+| `tm_run_valid_bounds` | Lemma | оценка сверху длины активной части ленты величиной T + \|w\| после T шагов машины Тьюринга |
+| `prog_cost` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (prog_cost) |
+| `prog_cost_pos` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (prog_cost_pos) |
+| `guard_L_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора guard_L |
+| `guard_nonL_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора guard_nonL |
+| `ifL_bitcost_true` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_bitcost_true) |
+| `ifL_bitcost_false` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_bitcost_false) |
+| `enc_unat` | Fixpoint | кодирование структуры данных (enc_unat) на ленте или в дереве WhileLanguage |
+| `enc_tmsym` | Definition | кодирование структуры данных (enc_tmsym) на ленте или в дереве WhileLanguage |
+| `enc_tmtape` | Definition | кодирование структуры данных (enc_tmtape) на ленте или в дереве WhileLanguage |
+| `enc_tmcfg` | Definition | кодирование структуры данных (enc_tmcfg) на ленте или в дереве WhileLanguage |
+| `sz_enc_unat` | Lemma | верхняя оценка размера дерева кодирования (sz_enc_unat) |
+| `sz_enc_tmsym` | Lemma | верхняя оценка размера дерева кодирования (sz_enc_tmsym) |
+| `sz_enc_tmtape_bound` | Lemma | верхняя оценка размера дерева кодирования (sz_enc_tmtape_bound) |
+| `sz_enc_tmcfg_bound` | Lemma | верхняя оценка размера дерева кодирования (sz_enc_tmcfg_bound) |
+| `tmc_p_q` | Definition | проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_q) |
+| `tmc_p_l` | Definition | проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_l) |
+| `tmc_p_h` | Definition | проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_h) |
+| `tmc_p_r` | Definition | проектор компоненты закодированной конфигурации машины Тьюринга (tmc_p_r) |
+| `prog_tm_move` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (prog_tm_move) |
+| `run_proj_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора run_proj |
+| `prog_tm_move_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора prog_tm_move |
+| `dispatch_unat` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (dispatch_unat) |
+| `dispatch_unat_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора dispatch_unat |
+| `guard_L_runs` | Lemma | оценка числа шагов древесной модели runs для программы guard_L |
+| `guard_nonL_runs` | Lemma | оценка числа шагов древесной модели runs для программы guard_nonL |
+| `ifL_runs_true` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_runs_true) |
+| `ifL_runs_false` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (ifL_runs_false) |
+| `prog_tm_move_runs_const` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (prog_tm_move_runs_const) |
+| `dispatch_unat_runs_const` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (dispatch_unat_runs_const) |
+| `compile_tm_step` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (compile_tm_step) |
+| `compile_tm_step_runs_and_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора compile_tm_step_runs_and |
+| `map_bitsym_step` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (map_bitsym_step) |
+| `map_bitsym_prog` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (map_bitsym_prog) |
+| `step_quad_bound_k` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (step_quad_bound_k) |
+| `mul3_mono` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (mul3_mono) |
+| `rev_app_runs_bc_20` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (rev_app_runs_bc_20) |
+| `map_bitsym_runs_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора map_bitsym_runs |
+| `compile_tm_init` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (compile_tm_init) |
+| `compile_tm_init_runs_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора compile_tm_init_runs |
+| `tm_first_halt_step` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (tm_first_halt_step) |
+| `compile_tm_check_acc` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (compile_tm_check_acc) |
+| `compile_tm_dec` | Definition | компилятор произвольной машины Тьюринга M в программу-решатель языка WhileLanguage |
+| `compile_tm_semi` | Definition | компилятор машины Тьюринга M в полуразрешающую программу WhileLanguage (уходящую в цикл при reject) |
+| `compile_tm_loop_runs_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора compile_tm_loop_runs |
+| `compile_tm_dec_runs_and_bc` | Theorem | теорема симуляции МТ -> While: T тактов МТ симулируются за O(T+\|w\|) шагов runs и O((T+\|w\|+1)^2) битовой цены |
+| `compile_tm_while_inv` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (compile_tm_while_inv) |
+| `compile_tm_semi_iff` | Theorem | точная эквивалентность остановки полуразрешителя compile_tm_semi и принятия слова машиной Тьюринга |
+| `nat_le_sq` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (nat_le_sq) |
+| `pow_le_succ_pow` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (pow_le_succ_pow) |
+| `pow_sq_eq` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (pow_sq_eq) |
+| `poly_sq_bound` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (poly_sq_bound) |
+| `in_P_tm_to_while_bitcost` | Theorem | вложение полиномиального времени машины Тьюринга in_P_TM в класс in_P_While_bitcost (с квадратичной оценкой) |
+| `lift_bits_lang` | Definition | поднятие языка двоичных слов list bool -> Prop на деревья data -> Prop для стыковки с WhileComplexity.in_P |
+| `is_bool_tree_b` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_bool_tree_b) |
+| `is_bool_tree_prog` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_bool_tree_prog) |
+| `is_bool_tree_prog_runs` | Lemma | оценка числа шагов древесной модели runs для программы is_bool_tree_prog |
+| `is_enc_bits_b` | Fixpoint | булев предикат классификации ленточных разделителей или битовых деревьев (is_enc_bits_b) |
+| `is_enc_bits_b_iff` | Lemma | булев предикат классификации ленточных разделителей или битовых деревьев (is_enc_bits_b_iff) |
+| `check_bits_step` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_bits_step) |
+| `check_bits_prog` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_bits_prog) |
+| `check_bits_prog_runs` | Lemma | оценка числа шагов древесной модели runs для программы check_bits_prog |
+| `length_le_sz_enc_bits` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (length_le_sz_enc_bits) |
+| `in_P_while_bitcost_to_while_P` | Theorem | включение полиномиальной битовой сложности in_P_While_bitcost в древесный класс WhileComplexity.in_P |
+| `in_P_tm_to_while_P` | Corollary | следствие: всякий язык из стандартного класса P машин Тьюринга лежит в WhileComplexity.in_P |
+| `Tape` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (Tape) |
+| `TMProg` | Inductive | структурный язык композиционных одноленточных программ машины Тьюринга с ветвлениями и циклами |
+| `tmp_size` | Fixpoint | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_size) |
+| `tmp_size_pos` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_size_pos) |
+| `tmp_wf_b` | Fixpoint | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_wf_b) |
+| `tmp_gen` | Fixpoint | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_gen) |
+| `tmp_gen_valid` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_gen_valid) |
+| `tmp_runs` | Inductive | оценка числа шагов древесной модели runs для программы tmp |
+| `tmp_runs_pos` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_pos) |
+| `tmp_runs_to_tm_run` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_to_tm_run) |
+| `tmp_to_tm` | Definition | компилятор структурной ленточной программы TMProg в конкретную таблицу переходов одноленточной МТ |
+| `tmp_to_tm_valid` | Lemma | автоматическая корректность (tm_valid) всякой скомпилированной машины Тьюринга tmp_to_tm |
+| `tmp_to_tm_agrees` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_agrees) |
+| `tmp_switch` | Fixpoint | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_switch) |
+| `tmp_switch_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы tmp_switch |
+| `tmp_switch_runs` | Lemma | оценка числа шагов древесной модели runs для программы tmp_switch |
+| `tmp_move` | Definition | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_move) |
+| `tmp_move_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы tmp_move |
+| `tmp_move_runs` | Lemma | оценка числа шагов древесной модели runs для программы tmp_move |
+| `is_blanks` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_blanks) |
+| `is_blanks_nil` | Lemma | булев предикат классификации ленточных разделителей или битовых деревьев (is_blanks_nil) |
+| `is_blanks_cons0` | Lemma | булев предикат классификации ленточных разделителей или битовых деревьев (is_blanks_cons0) |
+| `tape_represents` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (tape_represents) |
+| `tape_represents_init` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (tape_represents_init) |
+| `tape_represents_head` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (tape_represents_head) |
+| `tmp_set_head_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры tmp_set_head |
+| `tmp_step_R_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры tmp_step_R |
+| `tmp_step_L_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры tmp_step_L |
+| `push_head_1` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_head_1) |
+| `push_head_1_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы push_head_1 |
+| `scan_right_to_0_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры scan_right_to_0 |
+| `push_head_1_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры push_head_1 |
+| `drop_head_1` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (drop_head_1) |
+| `drop_head_1_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы drop_head_1 |
+| `drop_head_1_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры drop_head_1 |
+| `push_left_1` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_left_1) |
+| `pop_left_1` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (pop_left_1) |
+| `push_left_1_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы push_left_1 |
+| `pop_left_1_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы pop_left_1 |
+| `push_left_1_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры push_left_1 |
+| `pop_left_1_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры pop_left_1 |
+| `tmp_runs_le` | Definition | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le) |
+| `tmp_runs_le_weaken` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_weaken) |
+| `tmp_runs_le_seq` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_seq) |
+| `tmp_runs_le_if_true` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_if_true) |
+| `tmp_runs_le_if_false` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_if_false) |
+| `tmp_runs_le_switch` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_runs_le_switch) |
+| `prog_eqb` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (prog_eqb) |
+| `prog_eqb_eq` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (prog_eqb_eq) |
+| `subprogs` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (subprogs) |
+| `subprogs_self` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (subprogs_self) |
+| `subprogs_closed` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (subprogs_closed) |
+| `find_prog` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (find_prog) |
+| `find_prog_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры find_prog |
+| `find_prog_head` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (find_prog_head) |
+| `max_quote_sz` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (max_quote_sz) |
+| `max_quote_sz_ge5` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (max_quote_sz_ge5) |
+| `max_quote_sz_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры max_quote_sz |
+| `Frame` | Inductive | индуктивное отношение или запись состояния симуляции МТ и WhileLanguage (Frame) |
+| `MachState` | Inductive | индуктивное отношение или запись состояния симуляции МТ и WhileLanguage (MachState) |
+| `ms_stack` | Definition | свойство абстрактной стековой машины вычисления WhileLanguage (ms_stack) |
+| `ms_curr_sz` | Definition | свойство абстрактной стековой машины вычисления WhileLanguage (ms_curr_sz) |
+| `frame_wf` | Definition | доказательство структурной корректности алфавита ленточной подпрограммы frame |
+| `ms_wf` | Definition | доказательство структурной корректности алфавита ленточной подпрограммы ms |
+| `ms_step` | Definition | свойство абстрактной стековой машины вычисления WhileLanguage (ms_step) |
+| `ms_step_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы ms_step |
+| `ms_bsteps` | Inductive | свойство абстрактной стековой машины вычисления WhileLanguage (ms_bsteps) |
+| `ms_bsteps_mono` | Lemma | свойство абстрактной стековой машины вычисления WhileLanguage (ms_bsteps_mono) |
+| `ms_bsteps_trans` | Lemma | свойство абстрактной стековой машины вычисления WhileLanguage (ms_bsteps_trans) |
+| `ms_eval_runs_bc` | Lemma | оценка битовой стоимости runs_bitcost для комбинатора ms_eval_runs |
+| `stack_exec` | Inductive | индуктивное отношение или запись состояния симуляции МТ и WhileLanguage (stack_exec) |
+| `ms_denotes` | Definition | свойство абстрактной стековой машины вычисления WhileLanguage (ms_denotes) |
+| `ms_sound_step` | Lemma | свойство абстрактной стековой машины вычисления WhileLanguage (ms_sound_step) |
+| `pre_data` | Fixpoint | свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data) |
+| `pre_data_len` | Lemma | свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_len) |
+| `pre_data_syms` | Lemma | свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_syms) |
+| `pre_data_nonempty` | Lemma | свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_nonempty) |
+| `pre_data_prefix_inj` | Lemma | свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_prefix_inj) |
+| `pre_data_inj` | Lemma | свойство бесскобочной польской префиксной записи дерева на ленте МТ (pre_data_inj) |
+| `marked_pre` | Definition | свойство бесскобочной польской префиксной записи дерева на ленте МТ (marked_pre) |
+| `marked_pre_len` | Lemma | свойство бесскобочной польской префиксной записи дерева на ленте МТ (marked_pre_len) |
+| `marked_pre_syms` | Lemma | свойство бесскобочной польской префиксной записи дерева на ленте МТ (marked_pre_syms) |
+| `push_R_pred` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_R_pred) |
+| `push_R_pred_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы push_R_pred |
+| `push_R_pred_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры push_R_pred |
+| `pull_L_pred` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (pull_L_pred) |
+| `pull_L_pred_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы pull_L_pred |
+| `pull_L_pred_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры pull_L_pred |
+| `drop_while_pred` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (drop_while_pred) |
+| `drop_while_pred_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы drop_while_pred |
+| `drop_while_pred_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры drop_while_pred |
+| `clear_right` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (clear_right) |
+| `clear_right_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы clear_right |
+| `clear_right_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры clear_right |
+| `push_word` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (push_word) |
+| `push_word_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы push_word |
+| `push_word_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры push_word |
+| `is_12` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_12) |
+| `is_34` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_34) |
+| `is_10_11` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_10_11) |
+| `is_8_10_11` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_8_10_11) |
+| `is_34_10` | Definition | булев предикат классификации ленточных разделителей или битовых деревьев (is_34_10) |
+| `init_enc_bits` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (init_enc_bits) |
+| `init_enc_bits_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы init_enc_bits |
+| `tmpr_seq_inv` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (tmpr_seq_inv) |
+| `init_enc_bits_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры init_enc_bits |
+| `mark_step_body` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (mark_step_body) |
+| `mark_first_tree` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (mark_first_tree) |
+| `mark_first_tree_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы mark_first_tree |
+| `tmp_while_chain` | Inductive | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_while_chain) |
+| `tmp_while_chain_trans` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_while_chain_trans) |
+| `tmp_while_chain_finish` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_while_chain_finish) |
+| `mark_first_tree_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры mark_first_tree |
+| `unmark_step_R` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (unmark_step_R) |
+| `unmark_step_R_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы unmark_step_R |
+| `unmark_step_R_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры unmark_step_R |
+| `dup_step_body` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (dup_step_body) |
+| `dup_to_left` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (dup_to_left) |
+| `dup_to_left_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы dup_to_left |
+| `dup_to_left_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры dup_to_left |
+| `swap_xy_step` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (swap_xy_step) |
+| `swap_xy_prog` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (swap_xy_prog) |
+| `swap_xy_prog_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы swap_xy_prog |
+| `swap_xy_prog_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры swap_xy_prog |
+| `check_exact_word` | Fixpoint | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_exact_word) |
+| `check_tt_prog` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (check_tt_prog) |
+| `check_tt_prog_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы check_tt_prog |
+| `check_exact_word_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры check_exact_word |
+| `check_tt_prog_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры check_tt_prog |
+| `enc_frame` | Definition | кодирование кадра продолжения frame в бинарное дерево data |
+| `enc_stack` | Definition | кодирование структуры данных (enc_stack) на ленте или в дереве WhileLanguage |
+| `enc_stack_top_not_34` | Lemma | кодирование структуры данных (enc_stack_top_not_34) на ленте или в дереве WhileLanguage |
+| `enc_stack_syms` | Lemma | кодирование структуры данных (enc_stack_syms) на ленте или в дереве WhileLanguage |
+| `ms_step_stack_grow` | Lemma | свойство абстрактной стековой машины вычисления WhileLanguage (ms_step_stack_grow) |
+| `ms_right` | Definition | свойство абстрактной стековой машины вычисления WhileLanguage (ms_right) |
+| `ms_rep` | Definition | свойство абстрактной стековой машины вычисления WhileLanguage (ms_rep) |
+| `eval_branch_prog` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (eval_branch_prog) |
+| `ret_top_branch` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (ret_top_branch) |
+| `interp_step` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (interp_step) |
+| `interp_head_branch` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (interp_head_branch) |
+| `interp_step_fast` | Definition | вспомогательная конструкция взаимной симуляции машин Тьюринга и WhileLanguage (interp_step_fast) |
+| `even_2m` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (even_2m) |
+| `odd_2m1` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (odd_2m1) |
+| `eval_branch_prog_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы eval_branch_prog |
+| `interp_step_fast_wf` | Lemma | доказательство структурной корректности алфавита ленточной подпрограммы interp_step_fast |
+| `interp_step_nonterm_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры interp_step_nonterm |
+| `interp_step_term_spec` | Lemma | функциональная и полиномиальная временная спецификация ленточной процедуры interp_step_term |
+| `compile_while_prog` | Definition | полная одноленточная программа-интерпретатор фиксированной программы WhileLanguage над польской записью деревьев |
+| `compile_while_to_tm` | Definition | компилятор произвольной программы WhileLanguage в корректную одноленточную машину Тьюринга |
+| `compile_while_to_tm_valid` | Theorem | доказательство tm_valid для скомпилированной машины compile_while_to_tm p0 |
+| `tmp_to_tm_final_step` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_final_step) |
+| `tmp_to_tm_seq_forward` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_seq_forward) |
+| `tmp_to_tm_seq_while_agrees` | Lemma | лемма операционной семантики и компиляции структурных программ машины Тьюринга (tmp_to_tm_seq_while_agrees) |
+| `compile_while_to_tm_forward_bc` | Theorem | прямая полиномиальная симуляция While -> МТ: прогон битовой цены tb исполняется на одноленточной МТ за O((\|w\|+tb)^5) тактов |
+| `tm_not_halted_before_nonhalted` | Lemma | вспомогательная лемма корректности и полиномиальной оценки симуляции (tm_not_halted_before_nonhalted) |
+| `compile_while_to_tm_reverse` | Theorem | обратная звучность компилятора While -> МТ: всякая остановка compile_while_to_tm p0 соответствует истинному выводу exec p0 |
+| `compile_while_to_tm_accept_iff` | Theorem | двусторонняя эквивалентность вычисления tt_ в WhileLanguage и принятия слова скомпилированной машиной Тьюринга |
+| `compile_while_to_tm_reject_iff` | Theorem | двусторонняя эквивалентность возврата отличного от tt_ дерева и отвержения слова машиной Тьюринга |
+| `re_tm_iff_while` | Theorem | эквивалентность Чёрча — Тьюринга для полуразрешимых языков: re_TM Lang <-> re_bool_lang Lang |
+| `decidable_tm_iff_while` | Theorem | эквивалентность разрешимости на одноленточных машинах Тьюринга и в WhileLanguage |
+| `poly_pow5_bound` | Lemma | замкнутость полиномиальных оценок при возведении линейной границы в пятую степень |
+| `in_P_while_bitcost_to_tm` | Theorem | вложение класса in_P_While_bitcost в стандартный полиномиальный класс одноленточных машин Тьюринга in_P_TM |
+| `in_P_tm_iff_while_bitcost` | Theorem | теорема полиномиальной инвариантности тезиса сложной вычислимости: in_P_TM Lang <-> in_P_While_bitcost Lang |
+
+**Key lemmas (deep):**
+
+- **`fork_exponential_tree_growth`** - Программа iter_dup k за 4k + 1 шагов счёта runs строит дерево, размер которого плюс один равен 2^(k+1): единичная цена Fork не платит за размер. _(unit cost, sharing)_
+- **`compile_tm_dec_runs_and_bc`** - Машина, останавливающаяся на слове w за T тактов, моделируется программой compile_tm_dec M с числом шагов runs, линейным по T + \|w\|, и ценой runs_bitcost, квадратичной по T + \|w\|; константы выписаны. _(compiler, simulation)_
+- **`compile_while_to_tm_forward_bc`** - Прогон программы p0 на коде слова w с ценой tb моделируется машиной compile_while_to_tm p0 за число тактов, ограниченное пятой степенью от \|w\| + tb с выписанной константой; ответ машины — равен ли результат tt_. _(compiler, polynomial time)_
+- **`re_tm_iff_while`** - Язык полуразрешим машиной Тьюринга тогда и только тогда, когда он полуразрешим программой WhileLanguage на коде слова. Рядом decidable_tm_iff_while — то же для разрешимости. _(Turing machine, equivalence)_
+- **`in_P_tm_iff_while_bitcost`** - Язык решается машиной за полиномиальное число тактов тогда и только тогда, когда он решается программой за полиномиальную цену runs_bitcost. Для счёта runs доказано одно вложение (in_P_tm_to_while_P). _(polynomial time, bit cost)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: формализована калибровка счёта шагов WhileComplexity.v относительно одноленточных детерминированных машин Тьюринга — доказан экспоненциальный рост дерева за линейное число шагов Fork в модели разделения указателей runs, введена битово-аллокационная семантика runs_bitcost и построены двусторонние 0-аксиомные компиляторы МТ <-> WhileLanguage с доказательством эквивалентности классов RE, Decidable и полиномиального класса P (in_P_TM <-> in_P_While_bitcost, с вложением в WhileComplexity.in_P).
+> _Caveat:_ Равносильность моделей классическая (Тьюринг; тезис Кобэма — Эдмондса). Двусторонняя полиномиальная равносильность доказана для счёта runs_bitcost, где создание дерева оплачивается его размером. Для счёта runs из WhileComplexity.v (цена Fork — единица) доказано одно вложение: in_P_TM Lang -> in_P (lift_bits_lang Lang); обратное вложение для runs не доказано — горизонт. Оценка компилятора из WhileLanguage в машину — пятая степень от длины слова и цены прогона. Машина одноленточная детерминированная, вход — слово из bool. Вопрос о P и NP остаётся открытой постановкой. Все 262 объявления замкнуты по Print Assumptions.
 

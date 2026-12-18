@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**434 files / 5935 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=232 / s1=50 / s0=0
+**435 files / 6049 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=233 / s1=50 / s0=0
 
 ---
 
@@ -15814,4 +15814,188 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Пересмотр при сомнении сведён к наименьшей индуктивной неподвижной точке над списком достаточных оснований с альтернативами. Полное совпадение с конечной проверкой за length gs кругов доказано конструктивно через счёт активных оснований без классической логики и без требования отсутствия повторов в gs. Через отображение table_grounds установлено соотношение с принятым хвостовым откатом go_back: на любой ацикличной таблице этапов хвостовой откат не пропускает ни одной единицы, потерявшей основание (tail_return_misses_nothing), а на восьмишаговой таблице рассуждения совпадает с возвратом по основаниям для шагов 1..7 (шесть доменов и ответ), но расходится при возврате к шагу 0, где домены 1..4 сохраняют основания.
 > _Caveat:_ Монотонная достижимость в конечных И-ИЛИ гиперграфах (Хорн-замыкание, монотонные JTMS) и стабилизация за число правил стандартны. «Не стоит» (~ stands doubt x) означает отсутствие действующего основания в записи, а не доказанную ложность вывода. Содержательная достаточность записанных оснований не проверяется: списки given и gs подаются на вход. Разбор случаев по дизъюнкции неявно не моделируется и требует отдельной записи основания. Файл не утверждает, что исполняемая программа выполняет возврат таким образом; функция go_back в принятых файлах ReasoningConstitution.v и StageProcess.v остаётся без изменений. GroundedReturn импортирует foundation.ReasoningConstitution и foundation.StageProcess. Все 54 объявления закрыты в глобальном контексте без аксиом.
+
+---
+
+## #2253 - `src/foundation/KroneckerCharPolyFactorization.v` - score 2 (methods)
+
+**Gauss's lemma for monic Z[x]/Q[x] polynomials, Kronecker's constructive factorization algorithm, and full Q-irreducible factorization of characteristic polynomials of n x n integer matrices**
+
+- **Topic.** Exact monic polynomial division in Z[x] (zpoly_div_monic_exact_iff), Euclid-Gauss prime-divisor lemma on polynomial products (zpoly_mul_prime_div), Gauss's lemma for monic polynomials (monic_reducible_Q_iff_Z), Newton falling-factorial interpolation (newton_interp_monic_complete), Kronecker reducibility/irreducibility decision procedure (kronecker_reducible_b_iff, kronecker_irreducible_b_iff, monic_irreducibility_Q_element_drawn), full recursive Q-irreducible factorization (kronecker_factorize_spec), symbolic characteristic polynomial det(xI - A) of any n x n integer matrix and its full Q-irreducible factorization (char_zpoly_eval, char_zpoly_monic, char_poly_full_Q_factorization) with degree-4 witnesses x^4 - 4 and x^4 + 1.
+- **Role.** Closes the explicit n >= 4 horizon of Part XV Chapters 15.4 and 15.7 ("complete factorization of the characteristic polynomial into factors — starting at n = 4 root-testing no longer suffices").
+- **Counts.** Qed 114 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Znumtheory, QArith, List, Bool, Lia, Lqa; ToS: algebra.FieldExtension, algebra.RationalRootTest, algebra.IrreducibilityQ; ToS: foundation.DeterminantModB, foundation.RationalSpectrumDecidable; ToS: cs.BoundaryDecidability
+- **E/R/R.** _Elements:_ целочисленные многочлены ZPoly = list Z; кортежи целых делителей значений f(0)..f(k-1); базис убывающих факториалов Ньютона; целочисленные матрицы n x n и характеристические матрицы xI - A над Z[x]. _Roles:_ приведённый многочлен степени d; простой делитель содержания масштабированного множителя в лемме Гаусса; интерполянт Ньютона как кандидат-делитель; неприводимый над Q множитель характеристического многочлена. _Rules:_ редукция приводимости над Q[x] к приведённому разложению над Z[x] (лемма Гаусса); конечный перебор кортежей делителей с восстановлением в базисе Ньютона и точным делением в Z[x] (алгоритм Кронекера); рекурсивное расщепление характеристического многочлена det(xI - A) по степени. _P4:_ бесконечное пространство кандидатов с рациональными коэффициентами в Q[x] сведено леммой Гаусса и интерполяцией Ньютона к конечному перебору целых делителей в точках 0..k-1 за 0 аксиом (все 153 объявления замкнуты по Print Assumptions), переводя неприводимость и полную факторизацию det(xI - A) при любом n >= 1 на разрешимую Element-сторону.
+- **Classical counterpart.** Gauss's content/primitivity lemma equating monic Q[x] and Z[x] reducibility (Gauss 1801), Kronecker's finite divisor-tuple and Newton interpolation factorization algorithm over Z[x] and Q[x] (Kronecker 1882), and complete irreducible factorization of the characteristic polynomial det(xI - A) of an arbitrary n x n integer matrix over Q are classical constructive algebra. NEW: 0-axiom constructive implementation and proof over the corpus polynomial and matrix layers (IrreducibilityQ.v, DeterminantModB.v, RationalSpectrumDecidable.v).
+- **Tags.** Gauss lemma, Kronecker algorithm, factorization, characteristic polynomial, irreducibility, decidability, methods
+- **Notes.** Создан Carbon (передача «часть-15-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 153 объявлений Closed under the global context, coqchk пройден. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2).
+
+**Lemmas (153):**
+
+| name | kind | role |
+|---|---|---|
+| `zpoly_eval` | Fixpoint | вычисление значения целочисленного многочлена Z[x] в целой точке по схеме Горнера |
+| `zpoly_add` | Fixpoint | покоэффициентное сложение целочисленных многочленов в Z[x] |
+| `zpoly_opp` | Definition | обращение знаков коэффициентов целочисленного многочлена |
+| `zpoly_sub` | Definition | вычитание целочисленных многочленов в Z[x] |
+| `zpoly_scale` | Definition | умножение целочисленного многочлена на скаляр из Z |
+| `zpoly_mul` | Fixpoint | свёрточное умножение целочисленных многочленов в Z[x] |
+| `zpoly_eval_add` | Lemma | гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_add) |
+| `zpoly_eval_opp` | Lemma | гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_opp) |
+| `zpoly_eval_sub` | Lemma | гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_sub) |
+| `zpoly_eval_scale` | Lemma | гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_scale) |
+| `zpoly_eval_mul` | Lemma | гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_mul) |
+| `zpoly_add_nil_r` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_add_nil_r) |
+| `zpoly_add_comm` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_add_comm) |
+| `zpoly_add_assoc` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_add_assoc) |
+| `length_zpoly_add` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_add) |
+| `length_zpoly_opp` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_opp) |
+| `length_zpoly_sub` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_sub) |
+| `length_zpoly_scale` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_scale) |
+| `length_zpoly_mul` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_mul) |
+| `last_cons_ne` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_cons_ne) |
+| `last_app` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_app) |
+| `last_map_ne` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_map_ne) |
+| `last_zpoly_scale` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_zpoly_scale) |
+| `last_zpoly_opp` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_zpoly_opp) |
+| `last_zpoly_add_lt_r` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_zpoly_add_lt_r) |
+| `last_zpoly_add_lt_l` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_zpoly_add_lt_l) |
+| `zpoly_mul_singleton_l` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_singleton_l) |
+| `last_zpoly_mul` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_zpoly_mul) |
+| `zpoly_scale_add` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_add) |
+| `zpoly_scale_comp` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_comp) |
+| `zpoly_scale_1` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_1) |
+| `zpoly_scale_inj` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_scale_inj) |
+| `zpoly_mul_scale_l` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_scale_l) |
+| `zpoly_mul_scale_r` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_scale_r) |
+| `zpoly_mul_opp_both` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_opp_both) |
+| `zpoly_mul_singleton_r` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_singleton_r) |
+| `zpoly_mul_cons_r` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_cons_r) |
+| `zpoly_mul_comm` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_comm) |
+| `zpoly_monic_deg` | Definition | предикат приведённого (старший коэффициент 1) целочисленного многочлена точной степени d |
+| `zpoly_monic_nonempty` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_monic_nonempty) |
+| `zpoly_mul_monic` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_monic) |
+| `zpoly_to_qpoly` | Definition | каноническое вложение коэффициентов многочлена из Z[x] в Q[x] |
+| `length_zpoly_to_qpoly` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_to_qpoly) |
+| `eval_zpoly_to_qpoly` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (eval_zpoly_to_qpoly) |
+| `zpoly_monic_lead_nz` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_monic_lead_nz) |
+| `Forall2_Qeq_refl` | Lemma | совместимость покоэффициентного равенства многочленов над Q (Forall2_Qeq_refl) |
+| `Forall2_Qeq_sym` | Lemma | совместимость покоэффициентного равенства многочленов над Q (Forall2_Qeq_sym) |
+| `Forall2_Qeq_trans` | Lemma | совместимость покоэффициентного равенства многочленов над Q (Forall2_Qeq_trans) |
+| `zpoly_to_qpoly_add` | Lemma | сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_add) |
+| `zpoly_to_qpoly_scale` | Lemma | сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_scale) |
+| `Forall2_poly_add_comp` | Lemma | совместимость покоэффициентного равенства многочленов над Q (Forall2_poly_add_comp) |
+| `Forall2_poly_scale_comp` | Lemma | совместимость покоэффициентного равенства многочленов над Q (Forall2_poly_scale_comp) |
+| `zpoly_to_qpoly_mul` | Lemma | сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_mul) |
+| `zpoly_to_qpoly_inj` | Lemma | сохранение алгебраических операций при вложении Z[x] в Q[x] (zpoly_to_qpoly_inj) |
+| `zpoly_quot_monic` | Fixpoint | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_quot_monic) |
+| `zpoly_div_monic` | Definition | алгоритм точного деления целочисленного многочлена на приведённый многочлен в Z[x] |
+| `length_zpoly_quot_monic` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_quot_monic) |
+| `list_snoc_decomp` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (list_snoc_decomp) |
+| `zpoly_mul_snoc` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_snoc) |
+| `removelast_zpoly_sub_cancel` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (removelast_zpoly_sub_cancel) |
+| `zpoly_quot_monic_complete` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_quot_monic_complete) |
+| `zpoly_div_monic_exact_iff` | Theorem | критерий точной делимости в Z[x]: zpoly_div_monic f g = Some q тогда и только тогда, когда f = g * q |
+| `smallest_prime_div` | Lemma | конструктивное выделение наименьшего простого делителя целого числа >= 2 за 0 аксиом |
+| `zpoly_all_div` | Definition | свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div) |
+| `zpoly_all_div_scale` | Lemma | свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_scale) |
+| `zpoly_all_div_add_inv_r` | Lemma | свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_add_inv_r) |
+| `zpoly_all_div_add` | Lemma | свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_add) |
+| `zpoly_all_div_sub_cancel_l` | Lemma | свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_sub_cancel_l) |
+| `zpoly_mul_0_cons_congr` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_0_cons_congr) |
+| `zpoly_all_div_sub_inv_r` | Lemma | свойство одновременной делимости всех коэффициентов многочлена на целое число (zpoly_all_div_sub_inv_r) |
+| `zpoly_mul_cons_r_div_step` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_cons_r_div_step) |
+| `zpoly_mul_prime_div` | Theorem | модулярная лемма Гаусса: если простое p делит все коэффициенты произведения u * v в Z[x], то p делит весь u или весь v |
+| `zpoly_unscale_prime` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_unscale_prime) |
+| `clear_qpoly` | Fixpoint | вспомогательная лемма целочисленной факторизации и леммы Гаусса (clear_qpoly) |
+| `clear_qpoly_spec` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (clear_qpoly_spec) |
+| `poly_scale_mul_both` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (poly_scale_mul_both) |
+| `gauss_cancel_scalar` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (gauss_cancel_scalar) |
+| `monic_reducible_Q_iff_Z` | Theorem | лемма Гаусса для приведённых многочленов: приводимость в Q[x] равносильна разложению на два приведённых множителя в Z[x] |
+| `zpoly_find_int_root` | Definition | конечный поиск целого корня приведённого многочлена среди делителей свободного члена |
+| `zpoly_find_int_root_iff` | Lemma | эквивалентность успеха zpoly_find_int_root и существования целого корня приведённого многочлена |
+| `last_zpoly_sub_eq_len` | Lemma | поведение старшего коэффициента целочисленного многочлена (last_zpoly_sub_eq_len) |
+| `zpoly_sub_removelast_reconstruct` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_sub_removelast_reconstruct) |
+| `zpoly_root_factor` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_root_factor) |
+| `z_divisors` | Definition | полный конечный список всех положительных и отрицательных целых делителей ненулевого числа |
+| `in_z_divisors` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (in_z_divisors) |
+| `list_tuple_prod` | Fixpoint | вспомогательная лемма целочисленной факторизации и леммы Гаусса (list_tuple_prod) |
+| `in_list_tuple_prod` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (in_list_tuple_prod) |
+| `falling_zpoly` | Fixpoint | приведённый базисный многочлен убывающего факториала x(x-1)...(x-m+1) в Z[x] |
+| `falling_zpoly_monic` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_zpoly_monic) |
+| `falling_zpoly_eval_lt` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_zpoly_eval_lt) |
+| `falling_zpoly_eval_ge_pos` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_zpoly_eval_ge_pos) |
+| `falling_diag` | Definition | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_diag) |
+| `falling_diag_pos` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (falling_diag_pos) |
+| `newton_lincomb` | Fixpoint | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb) |
+| `newton_monic` | Definition | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_monic) |
+| `length_newton_lincomb` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_newton_lincomb) |
+| `newton_monic_is_monic` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_monic_is_monic) |
+| `newton_lincomb_snoc` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb_snoc) |
+| `zpoly_decompose_falling` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_decompose_falling) |
+| `monic_decompose_newton` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (monic_decompose_newton) |
+| `newton_coeffs_step` | Fixpoint | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_coeffs_step) |
+| `newton_interp_monic` | Definition | восстановление приведённого кандидата степени k по кортежу значений в точках 0..k-1 через разделённые разности Ньютона |
+| `length_newton_coeffs_step` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_newton_coeffs_step) |
+| `newton_interp_monic_deg` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_interp_monic_deg) |
+| `newton_lincomb_eval_zero_above` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb_eval_zero_above) |
+| `newton_lincomb_split_eval` | Lemma | лемма базиса убывающих факториалов и интерполяции Ньютона в Z[x] (newton_lincomb_split_eval) |
+| `newton_interp_monic_complete` | Theorem | единственность и полнота интерполяции Ньютона для всякого приведённого многочлена в Z[x] |
+| `find_map` | Fixpoint | вспомогательная лемма целочисленной факторизации и леммы Гаусса (find_map) |
+| `find_map_some` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (find_map_some) |
+| `find_map_complete` | Lemma | вспомогательная лемма целочисленной факторизации и леммы Гаусса (find_map_complete) |
+| `kronecker_try_deg` | Definition | вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_try_deg) |
+| `kronecker_find_factor` | Definition | конструктивный шаг алгоритма Кронекера: поиск нетривиального приведённого делителя степени <= n/2 в Z[x] |
+| `kronecker_reducible_b` | Definition | булев решатель приводимости приведённого целочисленного многочлена над Q по методу Кронекера |
+| `kronecker_irreducible_b` | Definition | булев решатель неприводимости приведённого целочисленного многочлена над Q |
+| `kronecker_find_factor_sound` | Lemma | вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_find_factor_sound) |
+| `kronecker_find_factor_complete` | Lemma | вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_find_factor_complete) |
+| `kronecker_reducible_b_iff` | Theorem | полная корректность и полнота решателя Кронекера: kronecker_reducible_b f = true <-> reducible_Q (zpoly_to_qpoly f) |
+| `kronecker_irreducible_b_iff` | Theorem | критерий неприводимости над Q: kronecker_irreducible_b f = true <-> irreducible_Q (zpoly_to_qpoly f) |
+| `MonicZPoly` | Record | тип-носитель приведённых целочисленных многочленов степени >= 1 для разрешимой классификации |
+| `monic_irreducibility_Q_element_drawn` | Theorem | Element-разрешимость неприводимости над Q для приведённых многочленов произвольной степени |
+| `zpoly_mul_list` | Fixpoint | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_list) |
+| `kronecker_factorize_fuel` | Fixpoint | вспомогательная процедура или лемма алгоритма факторизации Кронекера (kronecker_factorize_fuel) |
+| `kronecker_factorize` | Definition | рекурсивная факторизация Кронекера приведённого многочлена на неприводимые над Q множители |
+| `zpoly_mul_assoc` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_assoc) |
+| `zpoly_mul_list_nonempty_item` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_list_nonempty_item) |
+| `zpoly_mul_list_app` | Lemma | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_mul_list_app) |
+| `zpoly_eval_mul_list` | Lemma | гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_mul_list) |
+| `kronecker_factorize_spec` | Theorem | теорема полной факторизации: всякий приведённый многочлен из Z[x] раскладывается в произведение приведённых неприводимых над Q множителей |
+| `minor_zpoly` | Definition | алгебра миноров и определителя матриц над Z[x] (minor_zpoly) |
+| `cof_zpoly` | Definition | алгебра миноров и определителя матриц над Z[x] (cof_zpoly) |
+| `zpoly_sum_list` | Fixpoint | алгебраическое тождество кольца целочисленных многочленов Z[x] (zpoly_sum_list) |
+| `det_zpoly` | Fixpoint | символический определитель матрицы над кольцом многочленов Z[x] разложением Лапласа по первой строке |
+| `charmat_zpoly` | Definition | характеристическая матрица xI - A над кольцом целочисленных многочленов Z[x] |
+| `char_zpoly` | Definition | характеристический многочлен det(xI - A) произвольной целочисленной матрицы размера n x n |
+| `zpoly_eval_sum_list` | Lemma | гомоморфность вычисления значения многочлена zpoly_eval относительно операции (zpoly_eval_sum_list) |
+| `det_zpoly_ext` | Lemma | алгебра миноров и определителя матриц над Z[x] (det_zpoly_ext) |
+| `det_zpoly_eval` | Lemma | алгебра миноров и определителя матриц над Z[x] (det_zpoly_eval) |
+| `char_zpoly_eval` | Theorem | совпадение значения характеристического многочлена char_zpoly A в каждой точке x с определителем det(xI - A) |
+| `length_zpoly_sum_list_bound` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_zpoly_sum_list_bound) |
+| `length_det_zpoly_deg1` | Lemma | оценка или формула списочной длины коэффициентов многочлена (length_det_zpoly_deg1) |
+| `char_zpoly_monic` | Theorem | приведённость и точная степень n характеристического многочлена char_zpoly A при любом размере n |
+| `char_poly_full_Q_factorization` | Theorem | капстоун Главы 15.4: конструктивное разложение характеристического многочлена любой целочисленной n x n матрицы на неприводимые над Q множители |
+| `quartic_x4_minus_4` | Definition | многочлен четвёртой степени x^4 - 4 без рациональных корней, приводимый над Q |
+| `quartic_x4_plus_1` | Definition | круговой многочлен четвёртой степени x^4 + 1, неприводимый над Q |
+| `quartic_x4_minus_4_no_int_root` | Example | вычислительная проверка отсутствия целых и рациональных корней у многочлена x^4 - 4 |
+| `quartic_x4_minus_4_reducible_b` | Example | вычислительное обнаружение приводимости x^4 - 4 над Q алгоритмом Кронекера |
+| `quartic_x4_minus_4_factors` | Example | явное разложение x^4 - 4 = (x^2 - 2)(x^2 + 2) на неприводимые над Q квадратичные множители |
+| `quartic_x4_plus_1_irreducible_b` | Example | вычислительная проверка неприводимости x^4 + 1 булевым решателем Кронекера |
+| `quartic_x4_plus_1_irreducible_Q` | Theorem | доказательство неприводимости многочлена x^4 + 1 над полем Q |
+| `companion_x4_minus_4` | Definition | сопровождающая целочисленная матрица 4 x 4 с характеристическим многочленом x^4 - 4 |
+| `companion_x4_minus_4_no_rational_eigenvalue` | Example | отсутствие рациональных собственных значений у матрицы 4 x 4 companion_x4_minus_4 |
+| `companion_x4_minus_4_char_poly` | Example | вычисление характеристического многочлена det(xI - A) = x^4 - 4 сопровождающей матрицы 4 x 4 |
+| `companion_x4_minus_4_factorization` | Example | полная факторизация характеристического многочлена матрицы 4 x 4 на неприводимые над Q квадратичные множители (x^2 - 2)(x^2 + 2) |
+
+**Key lemmas (deep):**
+
+- **`monic_reducible_Q_iff_Z`** - Приведённый целочисленный многочлен степени n >= 2 приводим над Q тогда и только тогда, когда он равен произведению двух приведённых целочисленных многочленов степеней d1, d2 >= 1 с d1 + d2 = n. _(Gauss lemma, reducibility)_
+- **`kronecker_irreducible_b_iff`** - Для приведённого целочисленного многочлена степени не меньше единицы булева проверка kronecker_irreducible_b истинна тогда и только тогда, когда многочлен неприводим над Q. _(Kronecker algorithm, decidability)_
+- **`monic_irreducibility_Q_element_drawn`** - Неприводимость над Q приведённого целочисленного многочлена проведена завершающимся критерием (ElementDrawn). _(ElementDrawn, irreducibility)_
+- **`kronecker_factorize_spec`** - Список kronecker_factorize f непуст, его произведение равно f, и каждый множитель приведён, степени не меньше единицы и неприводим над Q. Единственность не утверждается. _(factorization)_
+- **`char_poly_full_Q_factorization`** - Для целочисленной матрицы n x n при n >= 1 характеристический многочлен раскладывается в произведение приведённых неприводимых над Q множителей, и при каждом целом x определитель xI - A равен произведению значений множителей. _(characteristic polynomial, factorization)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: над существующими модулями IrreducibilityQ.v, DeterminantModB.v и RationalSpectrumDecidable.v за 0 аксиом формализованы лемма Гаусса для приведённых многочленов, конструктивный алгоритм факторизации Кронекера через базис убывающих факториалов Ньютона, символическое построение характеристического многочлена det(xI - A) матрицы размера n x n и его полное разложение на неприводимые над Q множители (с вычислительными примерами степени 4: x^4 - 4 = (x^2 - 2)(x^2 + 2) и неприводимым x^4 + 1).
+> _Caveat:_ Лемма Гаусса и алгоритм Кронекера классические. Лемма Гаусса доказана для приведённых многочленов степени не меньше двух (monic_reducible_Q_iff_Z). Единственность разложения не утверждается: доказано, что произведение множителей равно многочлену и каждый множитель приведён и неприводим над Q. Алгоритм — конечный перебор делителей значений; в худшем случае экспоненциален, решёточной редукции нет; на степени 4 проверен вычислением. Все 153 объявления замкнуты по Print Assumptions.
 

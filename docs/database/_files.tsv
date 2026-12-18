@@ -2203,3 +2203,8 @@ num	path
 2246	src/numbertheory/PellEveryNonSquare.v
 2247	src/foundation/StageProcess.v
 2248	src/foundation/GroundedReturn.v
+2249	src/cs/UniversalWhileAndInvariance.v
+2250	src/cs/TypeInferenceDecidable.v
+2251	src/cs/KleeneRegexChomskyFull.v
+2252	src/cs/TuringWhileEquivalence.v
+2253	src/foundation/KroneckerCharPolyFactorization.v
