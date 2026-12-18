@@ -30,9 +30,9 @@
 (*    "pick an element with property P" from a finite or process-finite    *)
 (*    domain can be reformalized via L5/μ. The Axiom of Infinity is        *)
 (*    replaced by P4 (processes indexed over ℕ as ELEMENT-side, not as a   *)
-(*    completed infinity). Thus the entire classical mathematical corpus   *)
-(*    over **decidable** structures is recoverable WITHOUT ZFC, using      *)
-(*    only L5 (smallest selection) + P4 (process finitude).                *)
+(*    completed infinity). Thus witness-selection theorems over ordered    *)
+(*    **decidable** structures are proved constructively WITHOUT ZFC,      *)
+(*    using only L5 (smallest selection) + P4 (process finitude).          *)
 (*                                                                          *)
 (*  WHAT THIS FILE PROVES:                                                  *)
 (*                                                                          *)
@@ -61,7 +61,7 @@
 (*    Process (P4):   unbounded μ as the family of bounded searches       *)
 (*                    indexed by N ∈ ℕ. Never a completed infinity.       *)
 (*                                                                          *)
-(*  PROOF CONTENT: 0 Admitted, 0 classical axioms, 0 AC, 0 Infinity.       *)
+(*  STATUS: 25 Qed, 0 Admitted, 0 axioms (0 classical, 0 AC, 0 Infinity).  *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

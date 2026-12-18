@@ -1,7 +1,7 @@
 (* ========================================================================= *)
 (*       THEORY OF SYSTEMS: EXPRESSION LANGUAGE (DEEP EMBEDDING)            *)
 (*                                                                           *)
-(*  Status: >=15 Qed, 0 Admitted | Author: Horsocrates | Date: 2026-03-06   *)
+(*  STATUS: 28 Qed, 1 Defined, 0 Admitted, 0 axioms | Author: Horsocrates   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

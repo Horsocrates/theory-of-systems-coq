@@ -23,6 +23,42 @@
    "note": "Имя аргумента, поля или переменной: имя аргумента eval_fuel (src/Reduction.v)."
   },
   {
+   "line": 80,
+   "theorem": "expr_has_type_iff_ann",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "ограммы тип?» тоже решается завершающейся процедурой — для термов с аннотациями по Чёрчу (`expr_has_type_iff_ann`) и для $\\lambda$-выражений без аннотаций, через унификацию (`infer_type_iff`, `typability_decidable`, `curry_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:71) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem expr_has_type_iff_ann : forall Gamma e T, expr_has_type Gamma e T <-> exists ea : ExprAnn, erase_ann ea = e /\\ typecheck_ann Gamma ea = Some T."
+  },
+  {
+   "line": 80,
+   "theorem": "infer_type_iff",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "ёрчу (`expr_has_type_iff_ann`) и для $\\lambda$-выражений без аннотаций, через унификацию (`infer_type_iff`, `typability_decidable`, `curry_typability_element_drawn`). Оба критерия — на",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:1294) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem infer_type_iff : forall Gamma e, (exists T, infer_type Gamma e = Some T) <-> (exists T, expr_has_type Gamma e T)."
+  },
+  {
+   "line": 80,
+   "theorem": "typability_decidable",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "pe_iff_ann`) и для $\\lambda$-выражений без аннотаций, через унификацию (`infer_type_iff`, `typability_decidable`, `curry_typability_element_drawn`). Оба критерия — на",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:1335) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem typability_decidable : forall Gamma e, {T : Ty | expr_has_type Gamma e T} + {forall T, ~ expr_has_type Gamma e T}."
+  },
+  {
+   "line": 80,
+   "theorem": "curry_typability_element_drawn",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "bda$-выражений без аннотаций, через унификацию (`infer_type_iff`, `typability_decidable`, `curry_typability_element_drawn`). Оба критерия — на",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:1346) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem curry_typability_element_drawn : ElementDrawn (fun e : Expr => exists T, expr_has_type [] e T)."
+  },
+  {
    "line": 123,
    "theorem": "step_deterministic",
    "file": "src/Reduction.v",
@@ -62,91 +98,100 @@
    "line": 125,
    "theorem": "P4_evaluation_terminates",
    "file": "src/TypeSafety.v",
-   "claim": "eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafety.v` — `type_safety` и `P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safety_implies_no_par",
+   "claim": "on` (`src/SubjectReduction.v`, 17 `Qed`); `src/TypeSafety.v` (13 `Qed`) — `type_safety` и `P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safety_implies_no_paradox` в том же файле — *м",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место П12 закрыто 15.12.2026 (слово автора 334-а…337-а): страница говорит: на каждой стадии разрешимо, значение ли результат. Формулировка сверена с файлом (TypeSafety.v:44): Theorem P4_evaluation_terminates : forall e fuel, is_value (eval_fuel fuel e) \\/ ~ is_value (eval_fuel fuel e)."
+   "note": "Место П12 закрыто 15.12.2026 (слово автора 334-а…337-а): страница говорит: на каждой стадии разрешимо, значение ли результат. Формулировка сверена с файлом (TypeSafety.v:44): Theorem P4_evaluation_terminates : forall e fuel, is_value (eval_fuel fuel e) \\/ ~ is_value (eval_fuel fuel e). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 125,
    "theorem": "eval_fuel_terminates",
    "file": "src/Reduction.v",
-   "claim": "[^3]: Машинно проверено, **0 аксиом**: `src/Reduction.v` — `eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafe",
+   "claim": "[^3]: Машинно проверено, **0 аксиом**: `src/Reduction.v` (25 `Qed`) — `eval_fuel`, `eval_fuel_terminates`; `SubjectReduction.eval_fuel_preservation` (`src/SubjectReduction.v`, 17 `Qed`); `src/TypeSafety.v` (13 `Qed`",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Reduction.v:287): Lemma eval_fuel_terminates : forall e fuel, is_value (eval_fuel fuel e) \\/ ~ is_value (eval_fuel fuel e). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Reduction.v:287): Lemma eval_fuel_terminates : forall e fuel, is_value (eval_fuel fuel e) \\/ ~ is_value (eval_fuel fuel e). По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 125,
    "theorem": "eval_fuel_preservation",
    "file": "src/SubjectReduction.v",
-   "claim": "аксиом**: `src/Reduction.v` — `eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafety.v` — `type_safety` и `P4_evaluation_termin",
+   "claim": "верено, **0 аксиом**: `src/Reduction.v` (25 `Qed`) — `eval_fuel`, `eval_fuel_terminates`; `SubjectReduction.eval_fuel_preservation` (`src/SubjectReduction.v`, 17 `Qed`); `src/TypeSafety.v` (13 `Qed`) — `type_safety` и `P4_evaluation_terminat",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (SubjectReduction.v:210): Lemma eval_fuel_preservation : forall fuel Gamma e T, expr_has_type Gamma e T -> expr_has_type Gamma (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (SubjectReduction.v:210): Lemma eval_fuel_preservation : forall fuel Gamma e T, expr_has_type Gamma e T -> expr_has_type Gamma (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 125,
    "theorem": "type_safety",
    "file": "src/TypeSafety.v",
-   "claim": "ubjectReduction.eval_fuel_preservation` (сохранение вдоль прогона); `src/TypeSafety.v` — `type_safety` и `P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safet",
+   "claim": "_fuel_preservation` (`src/SubjectReduction.v`, 17 `Qed`); `src/TypeSafety.v` (13 `Qed`) — `type_safety` и `P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safety_implies_no",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TypeSafety.v:27): Theorem type_safety : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TypeSafety.v:27): Theorem type_safety : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 125,
    "theorem": "safety_implies_no_paradox",
    "file": "src/TypeSafety.v",
-   "claim": "`P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safety_implies_no_paradox` в текущем файле — *мостовая формулировка сохранения типа* при `eval_fuel` (отдельны",
+   "claim": " `P4_evaluation_terminates` (на каждой стадии горючего разрешимо, значение ли результат); `safety_implies_no_paradox` в том же файле — *мостовая формулировка сохранения типа* при `eval_fuel` (отдельный предикат «нет парадокса» ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TypeSafety.v:167): Theorem safety_implies_no_paradox : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TypeSafety.v:167): Theorem safety_implies_no_paradox : forall e T fuel, expr_has_type [] e T -> expr_has_type [] (eval_fuel fuel e) T. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 125,
    "theorem": "safe_eval_sound",
    "file": "src/Evaluator.v",
-   "claim": "uel` (отдельный предикат «нет парадокса» не вводится); `src/Evaluator.v` — `safe_eval` / `safe_eval_sound` и сквозной `verified_pipeline` (типизация${}+{}$оценка).",
+   "claim": "рмов Чёрча `ExprAnn` работает `typecheck_ann`), `src/Evaluator.v` (20 `Qed`: `safe_eval`, `safe_eval_sound`, `safe_eval_ann`, `verified_pipeline`) и экстракция вычислимого конвейера `src/ToS_Lang_Extraction.v` (6 `Qed",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Evaluator.v:71): Theorem safe_eval_sound : forall fuel e v, safe_eval fuel e = Some v -> exists T, expr_has_type [] e T /\\ expr_has_type [] v T. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Evaluator.v:71): Theorem safe_eval_sound : forall fuel e v, safe_eval fuel e = Some v -> exists T, expr_has_type [] e T /\\ expr_has_type [] v T. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 125,
    "theorem": "verified_pipeline",
    "file": "src/Evaluator.v",
-   "claim": "парадокса» не вводится); `src/Evaluator.v` — `safe_eval` / `safe_eval_sound` и сквозной `verified_pipeline` (типизация${}+{}$оценка).",
+   "claim": "heck_ann`), `src/Evaluator.v` (20 `Qed`: `safe_eval`, `safe_eval_sound`, `safe_eval_ann`, `verified_pipeline`) и экстракция вычислимого конвейера `src/ToS_Lang_Extraction.v` (6 `Qed`).",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Evaluator.v:223): Theorem verified_pipeline : forall e T fuel, typecheck [] e = Some T -> let result := eval_fuel fuel e in expr_has_type [] result T /\\ progress_result result. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Evaluator.v:223): Theorem verified_pipeline : forall e T fuel, typecheck [] e = Some T -> let result := eval_fuel fuel e in expr_has_type [] result T /\\ progress_result result. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 125,
+   "theorem": "typecheck_lam_none",
+   "file": "src/TypeChecker.v",
+   "claim": "peChecker.v` (26 `Qed`: базовый `typecheck` отклоняет неаннотированные $\\lambda$-термы по `typecheck_lam_none`, тогда как для аннотированных термов Чёрча `ExprAnn` работает `typecheck_ann`), `src/Evaluator.v` (20 `Qed`: ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (TypeChecker.v:147) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Lemma typecheck_lam_none : forall Gamma body, typecheck Gamma (ELam body) = None."
   },
   {
    "line": 126,
    "theorem": "well_typed_terminates",
    "file": "src/TypedTermination.v",
-   "claim": "[^4]: Машинно проверено, **0 аксиом**: `src/TypedTermination.v` (22 Qed) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_ha",
+   "claim": "[^4]: Машинно проверено, **0 аксиом**: `src/TypedTermination.v` (22 `Qed`) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_has_no_type`, `self_appl",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место П12 закрыто 15.12.2026 (слово автора 334-а…337-а): типизированная программа завершается сама. Формулировка сверена с файлом (TypedTermination.v:318): Theorem well_typed_terminates : forall e T, expr_has_type [] e T -> exists r, finished r /\\ expr_has_type [] r T /\\ exists n, forall m, n <= m -> eval_fuel m e = r."
+   "note": "Место П12 закрыто 15.12.2026 (слово автора 334-а…337-а): типизированная программа завершается сама. Формулировка сверена с файлом (TypedTermination.v:318): Theorem well_typed_terminates : forall e T, expr_has_type [] e T -> exists r, finished r /\\ expr_has_type [] r T /\\ exists n, forall m, n <= m -> eval_fuel m e = r. Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 126,
    "theorem": "try_step_complete",
    "file": "src/TypedTermination.v",
-   "claim": "но проверено, **0 аксиом**: `src/TypedTermination.v` (22 Qed) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_has_no_type`, `self_apply_h",
+   "claim": "о проверено, **0 аксиом**: `src/TypedTermination.v` (22 `Qed`) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`. Двуст",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TypedTermination.v:236): Lemma try_step_complete : forall e e', step e e' -> try_step e = Some e'. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TypedTermination.v:236): Lemma try_step_complete : forall e e', step e e' -> try_step e = Some e'. По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 126,
    "theorem": "omega_runs_forever",
    "file": "src/TypedTermination.v",
-   "claim": "2 Qed) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`.",
+   "claim": " `Qed`) — `well_typed_terminates`, `try_step_complete` (функция шага находит всякий шаг), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`. Двусторонняя полнота аннотированной проверки Чёрча, завершаем",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TypedTermination.v:352): Theorem omega_runs_forever : forall m, eval_fuel m omega = omega /\\ ~ finished (eval_fuel m omega). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TypedTermination.v:352): Theorem omega_runs_forever : forall m, eval_fuel m omega = omega /\\ ~ finished (eval_fuel m omega). По компилятору: замкнуто (Closed under the global context). Текст места изменён 18.12.2026 (второй проход Части XV, слово автора «Все А»: 404-А … 409-А); запись сверена с новым текстом."
   },
   {
    "line": 126,
@@ -165,6 +210,69 @@
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (TypedTermination.v:340): Lemma self_apply_has_no_type : forall G T, ~ expr_has_type G self_apply T. По компилятору: замкнуто (Closed under the global context)."
+  },
+  {
+   "line": 126,
+   "theorem": "expr_has_type_iff_ann",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "анных термов `Expr` доказаны в `src/cs/TypeInferenceDecidable.v` (48 `Qed`, **0 аксиом**: `expr_has_type_iff_ann`, `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidab",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:71) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem expr_has_type_iff_ann : forall Gamma e T, expr_has_type Gamma e T <-> exists ea : ExprAnn, erase_ann ea = e /\\ typecheck_ann Gamma ea = Some T."
+  },
+  {
+   "line": 126,
+   "theorem": "infer_type_iff",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "0 аксиом**: `expr_has_type_iff_ann`, `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:1294) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem infer_type_iff : forall Gamma e, (exists T, infer_type Gamma e = Some T) <-> (exists T, expr_has_type Gamma e T)."
+  },
+  {
+   "line": 126,
+   "theorem": "typability_decidable",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": " `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:1335) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem typability_decidable : forall Gamma e, {T : Ty | expr_has_type Gamma e T} + {forall T, ~ expr_has_type Gamma e T}."
+  },
+  {
+   "line": 126,
+   "theorem": "curry_typability_element_drawn",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "es_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:1346) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem curry_typability_element_drawn : ElementDrawn (fun e : Expr => exists T, expr_has_type [] e T)."
+  },
+  {
+   "line": 126,
+   "theorem": "safe_eval_ann_terminates_to_finished",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "аны в `src/cs/TypeInferenceDecidable.v` (48 `Qed`, **0 аксиом**: `expr_has_type_iff_ann`, `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:90) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem safe_eval_ann_terminates_to_finished : forall ea T, typecheck_ann [] ea = Some T -> exists r, finished r /\\ expr_has_type [] r T /\\ exists n, forall m, n <= m -> safe_eval_ann m ea = Some r."
+  },
+  {
+   "line": 126,
+   "theorem": "unify_mgu",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "(48 `Qed`, **0 аксиом**: `expr_has_type_iff_ann`, `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:778) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem unify_mgu : forall cs sub g s, unify cs = Some sub -> satisfies g cs -> eval_sty g (apply_sub sub s) = eval_sty g s."
+  },
+  {
+   "line": 126,
+   "theorem": "check_type_iff",
+   "file": "src/cs/TypeInferenceDecidable.v",
+   "claim": "has_type_iff_ann`, `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/TypeInferenceDecidable.v:1309) при приёмке второго прохода Части XV, 18.12.2026 (404-А … 409-А): Theorem check_type_iff : forall Gamma e T, check_type Gamma e T = true <-> expr_has_type Gamma e T."
   }
  ]
 }

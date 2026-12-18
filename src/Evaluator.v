@@ -4,7 +4,7 @@
 (*  Wraps eval_fuel with type checking for safe evaluation.          *)
 (*  Proves that the complete pipeline preserves types and safety.    *)
 (*                                                                    *)
-(*  Status: >=15 Qed, 0 Admitted | Author: Horsocrates | 2026-03-06  *)
+(*  STATUS: 20 Qed, 0 Admitted, 0 axioms | Author: Horsocrates       *)
 (* ================================================================= *)
 
 From Stdlib Require Import Init.Nat.

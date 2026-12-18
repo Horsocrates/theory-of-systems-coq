@@ -1,6 +1,6 @@
 (* ======================================================================= *)
 (*  THEORY OF SYSTEMS: SUBJECT REDUCTION                                    *)
-(*  Status: >=12 Qed, 0 Admitted | Author: Horsocrates | Date: 2026-03-06  *)
+(*  STATUS: 17 Qed, 0 Admitted, 0 axioms | Author: Horsocrates             *)
 (* ======================================================================= *)
 
 From Stdlib Require Import Init.Nat.

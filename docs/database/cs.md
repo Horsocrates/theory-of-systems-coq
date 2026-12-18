@@ -1077,7 +1077,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **E/R/R.** _Elements:_ Natural-number configurations q : nat and finite step bounds N, y : nat. _Roles:_ Sticky boolean halt flag halted_at / T_pred separating active steps from frozen outputs U_fn. _Rules:_ Deterministic transition M : Step iterated with sticky halting and queried via smallest-witness mu_le. _P4:_ Unbounded search is modeled by the N-indexed family compute M q N stabilizing once halting occurs.
 - **Classical counterpart.** Kleene Normal Form f(x) = U(mu y. T(e,x,y)); here over abstract Step := nat -> nat * bool without Godel numbering, using bounded mu_le.
 - **Tags.** cs, computability, kleene-normal-form, bounded-minimization, 0-axioms
-- **Notes.** Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. В шапке (строки 33–42) упомянуты имена [iter_step_halted_stable], [T_predicate_monotone], [compute_correct], [recursion_theorem_abstract], которым в коде отвечают config_at_halted_stable, T_pred_monotone, compute_unique и эта-тождество recursion_theorem_identity. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
+- **Notes.** Фактический счёт: 22 Qed (0 Admitted, 0 собственных аксиом). По pa-all.tsv все 37 объявлений Closed under the global context. Шапка называет имена объявлений файла (приведена 18.12.2026, слово автора 410-А): config_at_halted_stable, T_pred_monotone, compute_unique, recursion_theorem_identity (эта-тождество); теорема Клини о рекурсии — в UniversalWhileAndInvariance.v. Карточка Carbon (этап 1, порция 09, сдача 04.12.2026), принята при сверке 04.12.2026: перечень объявлений, счётчики и цена сверены машинно с файлом и с таблицей компилятора; разборы ключевых теорем сверены выборочно.
 
 **Lemmas (37):**
 
@@ -1259,7 +1259,7 @@ _Generated from `cs.json` by `generate.ps1` - do not edit by hand; edit the JSON
 - **`NP_decidable`** - Без слова «многочленной» вопрос о P и NP решён: решатель у задачи из NP есть всегда. Содержание вопроса — в цене. _(NP, decidability)_
 
 **Uniqueness - score 2 (methods).** Вопрос P = NP выражен в корпусе точно: с числом шагов и размером сертификата.
-> _Caveat:_ Определения и теоремы классические. Совпадение счёта шагов с временем машины Тьюринга не формализовано; P = NP не доказано и не опровергнуто.
+> _Caveat:_ Определения и теоремы классические. Сравнение счёта шагов с одноленточной машиной Тьюринга — в TuringWhileEquivalence.v: для счёта с платой за размер создаваемого дерева класс «в P» совпадает в обе стороны, для самого счёта шагов доказано одно вложение, обратное — горизонт. P = NP не доказано и не опровергнуто.
 
 ---
 

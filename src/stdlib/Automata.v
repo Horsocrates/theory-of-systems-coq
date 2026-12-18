@@ -47,7 +47,9 @@ Definition in_accept (accept : list nat) (s : nat) : bool :=
 Definition dfa_accepts (d : DFA) (input : list nat) : bool :=
   in_accept (dfa_accept d) (dfa_run d (dfa_start d) input).
 
-(** DFA complement: invert acceptance *)
+(** DFA complement: invert acceptance.  That the complement accepts exactly the rejected
+    words is proved for runs that stay below [dfa_num_states d] (dfa_complement_accepts);
+    the subset construction (nfa_to_dfa_accepts) is in cs/KleeneRegexChomskyFull.v. *)
 Definition dfa_complement (d : DFA) : DFA :=
   mkDFA (dfa_num_states d) (dfa_start d)
     (filter (fun s => negb (in_accept (dfa_accept d) s))

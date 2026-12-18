@@ -1,3 +1,6 @@
+(* THEORY OF SYSTEMS: PROGRESS THEOREM FOR ToS-LANG *)
+(* STATUS: 17 Qed, 0 Admitted, 0 axioms  |  Author: Horsocrates *)
+
 From Stdlib Require Import Init.Nat.
 From Stdlib Require Import Lists.List.
 From Stdlib Require Import Arith.PeanoNat.
