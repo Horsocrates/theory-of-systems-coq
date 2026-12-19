@@ -446,20 +446,20 @@
     "num": 96,
     "path": "src/crown/CompressionIsPhysics.v",
     "cluster": "crown",
-    "classical_counterpart": "The analogy between data compression and physical mode truncation (same energy/spectrum) is a framing; here a small Q 'dictionary' tying compression to physics.",
-    "title": "Compression is physics over Q: a dictionary (framing)",
-    "topic": "A compression-physics dictionary, the dictionary complete, compression as a process, compression = physical process, physics energy = compression energy, physics spectrum = compression spectrum, sound and light same type, all four same N, and resolution levels.",
+    "classical_counterpart": "The analogy between data compression and physical mode truncation (same energy/spectrum) is a framing; here compression is taken as a PhysicalProcess over Q; the dictionary is a table of readings in the header.",
+    "title": "Compression as a physical process over Q: the dictionary as a reading (framing)",
+    "topic": "Compression as a process, compression = physical process, physics energy = compression energy, physics spectrum = compression spectrum, sound and light same type, all four same N, and resolution levels.",
     "role": "Leaf of the crown branch (the compression<->physics framing). Self-contained.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 7, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith"],
     "err": {
-      "elements": "словарь сжатие↔физика; энергия/спектр.",
+      "elements": "процесс сжатия как PhysicalProcess; энергия/спектр.",
       "roles": "сжатие = роль-процесс = физический процесс (отождествление).",
       "rules": "compression_is_pp; energy_is_energy; physics_spectrum=compression_spectrum.",
-      "p4": "конечные словарные соответствия над Q (Element); отождествление-переобрамление."
+      "p4": "конечные соответствия над Q (Element); отождествление-переобрамление."
     },
     "lemmas": [
-      {"name": "CPDictionary/the_dictionary/dictionary_complete/compression_process/compression_is_pp", "kind": "Definition/Theorem", "role": "★ словарь сжатие↔физика"},
+      {"name": "compression_process/compression_is_pp", "kind": "Definition/Theorem", "role": "★ сжатие как физический процесс"},
       {"name": "physics_energy/compression_energy/energy_is_energy/physics_spectrum/compression_spectrum/sound_and_light_same_type", "kind": "Theorem", "role": "энергия=энергия, спектр=спектр"},
       {"name": "all_four_same_N/resolution/half_resolution/full_resolution/compression_is_physics_synthesis", "kind": "Theorem", "role": "уровни разрешения"}
     ],
@@ -470,7 +470,7 @@
       "score": 1,
       "level": "exposition",
       "claim": "Словарь «сжатие = физика» над Q: энергия/спектр совпадают, звук и свет одного типа.",
-      "caveat": "Аналогия сжатие↔усечение мод — переобрамление, не вывод; иллюстративный словарь."
+      "caveat": "Аналогия сжатие↔усечение мод — переобрамление, не вывод; словарь — таблица чтения в шапке файла. Запись CPDictionary из шести полей True, определение the_dictionary и лемма dictionary_complete сняты 19.12.2026."
     },
     "tags": ["crown", "compression", "framing", "exposition"]
   },

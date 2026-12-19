@@ -2,7 +2,7 @@
 (* E/R/R: Elements = graph types with spectral richness ratios
          Roles = spectral_ratio measures eigenvalue spread / max eigenvalue
          Rules = chain richest, star poorest; ordering star < tree < complete < cycle < chain *)
-
+(* STATUS: 12 Qed, 0 Admitted, 0 axioms *)
 Require Import QArith.
 Require Import QArith.Qabs.
 Require Import Lia.

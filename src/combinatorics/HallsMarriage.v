@@ -17,7 +17,7 @@
 (*    that such an element always exists via pigeonhole.                  *)
 (*                                                                          *)
 (*  CLASSICAL Hall: requires augmenting paths or defect theorem.           *)
-(*  Future file: [HallFull.v] develops the general Hall via L5 + descent. *)
+(*  General Hall (both directions): HallMarriageGeneralAndRamsey34.v.     *)
 (*                                                                          *)
 (*  E/R/R DECOMPOSITION:                                                    *)
 (*    Elements (L1):  natural numbers (representatives).                  *)
@@ -27,7 +27,7 @@
 (*                    choice at each step.                                 *)
 (*    Process (P4):   greedy iteration through sets, bounded by length.   *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 14 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

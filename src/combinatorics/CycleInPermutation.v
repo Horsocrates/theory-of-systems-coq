@@ -30,7 +30,7 @@
 (*    NO: pigeonhole forces collision; injectivity forces collision to be   *)
 (*    AT zero; so cycle length is well-defined and unique-minimal via L5.   *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 19 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

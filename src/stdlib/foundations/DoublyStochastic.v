@@ -2,7 +2,7 @@
 (* Elements: T_distinction matrix, doubly stochastic kernel *)
 (* Roles: symmetric + row/column stochastic = doubly stochastic *)
 (* Rules: symmetry, row sums, column sums, concrete values *)
-
+(* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
 From Coq Require Import QArith Lia Lqa.
 
 Open Scope Q_scope.

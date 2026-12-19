@@ -1,0 +1,167 @@
+@@FILE src/Andre_reflection.v
+@@LINE 35
+@@OLD
+(*                                                                          *)
+@@NEW
+(*  STATUS: 20 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/Catalan_recurrence.v
+@@LINE 31
+@@OLD
+(*                                                                          *)
+@@NEW
+(*  STATUS: 51 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/Motzkin.v
+@@LINE 27
+@@OLD
+(*                                                                          *)
+@@NEW
+(*  STATUS: 36 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/combinatorics/ErdosSzekeres.v
+@@LINE 29
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 12 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/combinatorics/GreedyColoring.v
+@@LINE 39
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 19 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/combinatorics/CycleDecomposition.v
+@@LINE 28
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 11 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/combinatorics/CycleInPermutation.v
+@@LINE 33
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 19 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/combinatorics/OrbitMin.v
+@@LINE 21
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 10 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/combinatorics/PermutationFixedPoints.v
+@@LINE 23
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 7 Qed, 0 Admitted, 0 axioms.                                    *)
+@@END
+
+@@FILE src/combinatorics/PermutationInvolution.v
+@@LINE 19
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 5 Qed, 0 Admitted, 0 axioms.                                    *)
+@@END
+
+@@FILE src/combinatorics/PermutationOrder.v
+@@LINE 33
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 7 Qed, 0 Admitted, 0 axioms.                                    *)
+@@END
+
+@@FILE src/combinatorics/HallsMarriage.v
+@@LINE 30
+@@OLD
+(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+@@NEW
+(*  STATUS: 14 Qed, 0 Admitted, 0 axioms.                                   *)
+@@END
+
+@@FILE src/combinatorics/HallsMarriage.v
+@@LINE 20
+@@OLD
+(*  Future file: [HallFull.v] develops the general Hall via L5 + descent. *)
+@@NEW
+(*  General Hall (both directions): HallMarriageGeneralAndRamsey34.v.     *)
+@@END
+
+@@FILE src/stdlib/foundations/DoublyStochastic.v
+@@LINE 5
+@@OLD
+
+@@NEW
+(* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
+@@END
+
+@@FILE src/stdlib/foundations/MajorizationSchur.v
+@@LINE 5
+@@OLD
+
+@@NEW
+(* STATUS: 18 Qed, 0 Admitted, 0 axioms *)
+@@END
+
+@@FILE src/stdlib/foundations/SecondLaw.v
+@@LINE 6
+@@OLD
+
+@@NEW
+(* STATUS: 12 Qed, 0 Admitted, 0 axioms *)
+@@END
+
+@@FILE src/stdlib/graph/GraphPropagator.v
+@@LINE 5
+@@OLD
+
+@@NEW
+(* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
+@@END
+
+@@FILE src/stdlib/graph/SpectralEntropy.v
+@@LINE 5
+@@OLD
+
+@@NEW
+(* STATUS: 12 Qed, 0 Admitted, 0 axioms *)
+@@END
+
+@@FILE src/stdlib/graph/GraphZoo.v
+@@LINE 5
+@@OLD
+
+@@NEW
+(* STATUS: 16 Qed, 0 Admitted, 0 axioms *)
+@@END
+
+@@FILE src/stdlib/graph/GraphPhysicsSynthesis.v
+@@LINE 5
+@@OLD
+
+@@NEW
+(* STATUS: 7 Qed, 0 Admitted, 0 axioms *)
+@@END
+
+@@FILE src/stdlib/graph/AndersonModel.v
+@@LINE 5
+@@OLD
+
+@@NEW
+(* STATUS: 17 Qed, 0 Admitted, 0 axioms *)
+@@END

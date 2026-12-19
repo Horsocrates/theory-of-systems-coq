@@ -37,7 +37,7 @@
    "note": "Место П12. закрыто 15.12.2026 (слово автора 346-а…349-а): pade_entropy_does_not_fall, entropy_along_the_run."
   },
   {
-   "line": 76,
+   "line": 79,
    "theorem": null,
    "claim": "перехода $a$ и $b$, лежащими строго между нулём и единицей, первое состояние весит в равновесии",
    "page_price": "",
@@ -45,43 +45,79 @@
    "note": "Место П13. закрыто 15.12.2026 (слово автора 346-а…349-а): two_state_equilibrium, two_state_approach; условие на a и b названо."
   },
   {
-   "line": 114,
+   "line": 121,
    "theorem": "chapman_kolmogorov",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^1]: `chapman_kolmogorov` (в `foundations/MixingGeneral`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких $m$",
+   "claim": "[^1]: `chapman_kolmogorov` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ для матрицы любого размера и всяких ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:89): Theorem chapman_kolmogorov : forall T m n i j, (i < N)%nat -> steps T (m + n) i j == ssum N (fun k => steps T m i k * steps T n k j). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:89): Theorem chapman_kolmogorov : forall T m n i j, (i < N)%nat -> steps T (m + n) i j == ssum N (fun k => steps T m i k * steps T n k j). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 114,
+   "line": 121,
    "theorem": "chapman_kolmogorov_synthesis",
    "file": "src/stdlib/ChapmanKolmogorov.v",
-   "claim": "ицы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times2$ то же посчитано в `chapman_kolmogorov_synthesis` (`ChapmanKolmogorov`). Машинно проверено, 0 аксиом.",
+   "claim": "цы любого размера и всяких $m$, $n$; на конкретных матрицах $2\\times 2$ то же посчитано в `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ChapmanKolmogorov.v:119): Theorem chapman_kolmogorov_synthesis : (* CK holds for golden at K1=2,K2=3 *) green golden 0%nat 0%nat 5 == ck_sum golden 0%nat 0%nat 2 3 /\\ (* CK holds for golden at K1=3,K2=3 *) green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3 /\\ (* CK holds for full at K1=2,K2=2 *) green full_mat2 0%na По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ChapmanKolmogorov.v:119): Theorem chapman_kolmogorov_synthesis : (* CK holds for golden at K1=2,K2=3 *) green golden 0%nat 0%nat 5 == ck_sum golden 0%nat 0%nat 2 3 /\\ (* CK holds for golden at K1=3,K2=3 *) green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3 /\\ (* CK holds for full at K1=2,K2=2 *) green full_mat2 0%na По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 116,
+   "line": 122,
+   "theorem": "ck_golden_00_1_1",
+   "file": "src/stdlib/ChapmanKolmogorov.v",
+   "claim": "[^2]: `ck_golden_00_1_1`, `ck_golden_00_3_3`, `fibonacci_addition_2_3` и `fibonacci_addition_3_3` (в `src/stdlib/ChapmanKolmogorov.v`,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/ChapmanKolmogorov.v:31) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma ck_golden_00_1_1 : green golden 0%nat 0%nat 2 == ck_sum golden 0%nat 0%nat 1 1."
+  },
+  {
+   "line": 122,
+   "theorem": "ck_golden_00_3_3",
+   "file": "src/stdlib/ChapmanKolmogorov.v",
+   "claim": "[^2]: `ck_golden_00_1_1`, `ck_golden_00_3_3`, `fibonacci_addition_2_3` и `fibonacci_addition_3_3` (в `src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`): переходы",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/ChapmanKolmogorov.v:51) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma ck_golden_00_3_3 : green golden 0%nat 0%nat 6 == ck_sum golden 0%nat 0%nat 3 3."
+  },
+  {
+   "line": 122,
+   "theorem": "fibonacci_addition_2_3",
+   "file": "src/stdlib/ChapmanKolmogorov.v",
+   "claim": "[^2]: `ck_golden_00_1_1`, `ck_golden_00_3_3`, `fibonacci_addition_2_3` и `fibonacci_addition_3_3` (в `src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`): переходы золотой матрицы реализуют",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/ChapmanKolmogorov.v:68) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma fibonacci_addition_2_3 : green golden 0%nat 0%nat 5 == green golden 0%nat 0%nat 2 * green golden 0%nat 0%nat 3 + green golden 0%nat 1%nat 2 * green golden 1%nat 0%nat 3."
+  },
+  {
+   "line": 122,
+   "theorem": "fibonacci_addition_3_3",
+   "file": "src/stdlib/ChapmanKolmogorov.v",
+   "claim": "[^2]: `ck_golden_00_1_1`, `ck_golden_00_3_3`, `fibonacci_addition_2_3` и `fibonacci_addition_3_3` (в `src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`): переходы золотой матрицы реализуют тождества сложения Фибонач",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/ChapmanKolmogorov.v:61) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma fibonacci_addition_3_3 : green golden 0%nat 0%nat 6 == green golden 0%nat 0%nat 3 * green golden 0%nat 0%nat 3 + green golden 0%nat 1%nat 3 * green golden 1%nat 0%nat 3."
+  },
+  {
+   "line": 123,
    "theorem": "start_majorizes_the_step",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `foundations/MixingGeneral`): для любого числа с",
+   "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): для любого числа сост",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:254): Theorem start_majorizes_the_step : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> majorizes N p (move N T p). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:254): Theorem start_majorizes_the_step : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> majorizes N p (move N T p). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 116,
+   "line": 123,
    "theorem": "uniform_is_majorized_by_all",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `foundations/MixingGeneral`): для любого числа состояний исходное распределен",
+   "claim": "[^3]: `start_majorizes_the_step` и `uniform_is_majorized_by_all` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): для любого числа состояний исходное распределение маж",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:267): Theorem uniform_is_majorized_by_all : forall N p, (0 < N)%nat -> (forall i, (i < N)%nat -> 0 <= p i) -> ssum N p == 1 -> majorizes N p (fun _ => 1 / inject_Z (Z.of_nat N)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:267): Theorem uniform_is_majorized_by_all : forall N p, (0 < N)%nat -> (forall i, (i < N)%nat -> 0 <= p i) -> ssum N p == 1 -> majorizes N p (fun _ => 1 / inject_Z (Z.of_nat N)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 117,
+   "line": 124,
    "theorem": "mixing_lowers_convex_sums",
    "file": "src/stdlib/foundations/MixingGeneral.v",
    "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_",
@@ -90,76 +126,184 @@
    "note": "Формулировка сверена с файлом (MixingGeneral.v:198): Theorem mixing_lowers_convex_sums : forall f, convex f -> forall p, (forall i, (i < N)%nat -> 0 <= p i) -> ssum N (fun j => f (move N T p j)) <= ssum N (fun i => f (p i)). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 117,
+   "line": 124,
    "theorem": "pade_entropy_does_not_fall",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `foundations/MixingGe",
+   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:332): Theorem pade_entropy_does_not_fall : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> pade_entropy N p <= pade_entropy N (move N T p). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:332): Theorem pade_entropy_does_not_fall : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> pade_entropy N p <= pade_entropy N (move N T p). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 117,
+   "line": 124,
    "theorem": "entropy_along_the_run",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `foundations/MixingGeneral`). На двух состояниях —",
+   "claim": "[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:352): Theorem entropy_along_the_run : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> forall m n, (m <= n)%nat -> pade_entropy N (run N T p m) <= pade_entropy N (run N T p n). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:352): Theorem entropy_along_the_run : forall p, (forall i, (i < N)%nat -> 0 <= p i) -> forall m n, (m <= n)%nat -> pade_entropy N (run N T p m) <= pade_entropy N (run N T p n). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 117,
+   "line": 124,
    "theorem": "growth_from_the_uniform_iff",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `foundations/MixingGeneral`). На двух состояниях — `the_pade_entropy_does_not",
+   "claim": "^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run` и `growth_from_the_uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decre",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:363): Theorem growth_from_the_uniform_iff : forall N T, (0 < N)%nat -> rows_one N T -> let u := fun _ : nat => 1 / inject_Z (Z.of_nat N) in (ssum N (fun j => move N T u j * move N T u j) <= ssum N (fun i => u i * u i)) <-> columns_one N T. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:363): Theorem growth_from_the_uniform_iff : forall N T, (0 < N)%nat -> rows_one N T -> let u := fun _ : nat => 1 / inject_Z (Z.of_nat N) in (ssum N (fun j => move N T u j * move N T u j) <= ssum N (fun i => u i * u i)) <-> columns_one N T. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 117,
+   "line": 124,
    "theorem": "the_pade_entropy_does_not_decrease_under_mixing",
    "file": "src/foundation/DoublyStochasticForkBridge.v",
-   "claim": "un` и `growth_from_the_uniform_iff` (в `foundations/MixingGeneral`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `DoublyStochasticForkBridge`), максимум $S_2$ в равновеси",
+   "claim": "uniform_iff` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). На двух состояниях — `the_pade_entropy_does_not_decrease_under_mixing` (в `src/foundation/DoublyStochasticForkBridge.v`, 18 `Qed`), максимум $S_2$ в равновесии — `binary_entropy_ma",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (DoublyStochasticForkBridge.v:251): Theorem the_pade_entropy_does_not_decrease_under_mixing : forall t a : Q, 0 <= t -> t <= 1 -> 0 <= a -> a <= 1 -> S2 a <= S2 (apply_T t a). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (DoublyStochasticForkBridge.v:251): Theorem the_pade_entropy_does_not_decrease_under_mixing : forall t a : Q, 0 <= t -> t <= 1 -> 0 <= a -> a <= 1 -> S2 a <= S2 (apply_T t a). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 117,
+   "line": 124,
    "theorem": "binary_entropy_max",
    "file": "src/information/ChannelCapacity.v",
-   "claim": "ot_decrease_under_mixing` (в `DoublyStochasticForkBridge`), максимум $S_2$ в равновесии — `binary_entropy_max` (в `ChannelCapacity`); выборочные точки — `no_past_hypothesis_1..3` (в `foundations/Secon",
+   "claim": "в `src/foundation/DoublyStochasticForkBridge.v`, 18 `Qed`), максимум $S_2$ в равновесии — `binary_entropy_max` (в `src/information/ChannelCapacity.v`, 13 `Qed`); выборочные точки — `no_past_hypothesis_1`, `no_past_hypoth",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ChannelCapacity.v:109): Lemma binary_entropy_max : forall p, 0 <= p -> p <= 1 -> S2 p <= 2#3. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ChannelCapacity.v:109): Lemma binary_entropy_max : forall p, 0 <= p -> p <= 1 -> S2 p <= 2#3. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 119,
+   "line": 124,
+   "theorem": "no_past_hypothesis_1",
+   "file": "src/stdlib/foundations/SecondLaw.v",
+   "claim": "binary_entropy_max` (в `src/information/ChannelCapacity.v`, 13 `Qed`); выборочные точки — `no_past_hypothesis_1`, `no_past_hypothesis_2`, `no_past_hypothesis_3` (в `src/stdlib/foundations/SecondLaw.v`, 12 `Qed`). Для *само",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/foundations/SecondLaw.v:59) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_1 : S2 (3#4) <= S2 (apply_T (1#3) (3#4))."
+  },
+  {
+   "line": 124,
+   "theorem": "no_past_hypothesis_2",
+   "file": "src/stdlib/foundations/SecondLaw.v",
+   "claim": "src/information/ChannelCapacity.v`, 13 `Qed`); выборочные точки — `no_past_hypothesis_1`, `no_past_hypothesis_2`, `no_past_hypothesis_3` (в `src/stdlib/foundations/SecondLaw.v`, 12 `Qed`). Для *самой* энтропии Шеннона при ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/foundations/SecondLaw.v:62) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_2 : S2 (9#10) <= S2 (apply_T (1#4) (9#10))."
+  },
+  {
+   "line": 124,
+   "theorem": "no_past_hypothesis_3",
+   "file": "src/stdlib/foundations/SecondLaw.v",
+   "claim": "apacity.v`, 13 `Qed`); выборочные точки — `no_past_hypothesis_1`, `no_past_hypothesis_2`, `no_past_hypothesis_3` (в `src/stdlib/foundations/SecondLaw.v`, 12 `Qed`). Для *самой* энтропии Шеннона при любом числе состояний $N",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/foundations/SecondLaw.v:65) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma no_past_hypothesis_3 : S2 (7#10) <= S2 (apply_T (1#3) (7#10))."
+  },
+  {
+   "line": 124,
+   "theorem": "real_shannon_mixing_nondecreasing",
+   "file": "src/information/ShannonSecondLawAndProcessDistributions.v",
+   "claim": "along_the_run`); для вероятностей-процессов с положительной рациональной нижней границей (`real_shannon_mixing_nondecreasing`) — в `src/information/ShannonSecondLawAndProcessDistributions.v` (52 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (information/ShannonSecondLawAndProcessDistributions.v:1257) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem real_shannon_mixing_nondecreasing : forall {N : nat} (P Q_mixed : ProcessDist N) (T : ProcessDoublyStochastic N), (forall j, (j < N)%nat -> pd_prob N Q_mixed j ~~ csum N (fun i => cauchy_mul (pd_prob N P i) (pds_mat N T i j))) -> cauchy_le (real_shannon_ln P) (real_shannon_ln Q_mixed) /\\ cauchy_le (real_shannon_bits P) (real_shannon_bits Q_mixed)."
+  },
+  {
+   "line": 124,
+   "theorem": "shannon_entropy_along_the_run",
+   "file": "src/information/ShannonSecondLawAndProcessDistributions.v",
+   "claim": "hole_numbers`); для процесса энтропии, от любого начала (`shannon_entropy_does_not_fall`, `shannon_entropy_along_the_run`); для вероятностей-процессов с положительной рациональной нижней границей (`real_shannon_mixing_nondecreasing",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (information/ShannonSecondLawAndProcessDistributions.v:448) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem shannon_entropy_along_the_run : forall N M t a m n, (0 < M)%nat -> (0 < nsum a (seq 0 N))%nat -> int_rows_eq N M t -> int_cols_eq N M t -> (m <= n)%nat -> forall eps : Q, 0 < eps -> exists K : nat, forall k : nat, (K <= k)%nat -> shannon_vec N (int_run N t a m) k <= shannon_vec N (int_run N t a n) k + eps."
+  },
+  {
+   "line": 124,
+   "theorem": "shannon_entropy_does_not_fall",
+   "file": "src/information/ShannonSecondLawAndProcessDistributions.v",
+   "claim": "ыми элементами (`shannon_mixing_whole_numbers`); для процесса энтропии, от любого начала (`shannon_entropy_does_not_fall`, `shannon_entropy_along_the_run`); для вероятностей-процессов с положительной рациональной нижней границей (`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (information/ShannonSecondLawAndProcessDistributions.v:365) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem shannon_entropy_does_not_fall : forall N M t a, (0 < M)%nat -> (0 < nsum a (seq 0 N))%nat -> int_rows_eq N M t -> int_cols_eq N M t -> forall eps : Q, 0 < eps -> exists K : nat, forall k : nat, (K <= k)%nat -> shannon_vec N a k <= shannon_vec N (int_mix N t a) k + eps."
+  },
+  {
+   "line": 124,
+   "theorem": "shannon_mixing_whole_numbers",
+   "file": "src/information/ShannonSecondLawAndProcessDistributions.v",
+   "claim": "матрицей с равными суммами строк и столбцов, то есть матрицей с рациональными элементами (`shannon_mixing_whole_numbers`); для процесса энтропии, от любого начала (`shannon_entropy_does_not_fall`, `shannon_entropy_along_the_run`);",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (information/ShannonSecondLawAndProcessDistributions.v:160) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem shannon_mixing_whole_numbers : forall N M t a, int_rows_eq N M t -> int_cols_eq N M t -> nprod (fun j => int_mix N t a j ^ int_mix N t a j) (seq 0 N) <= nprod (fun i => (M * a i) ^ (M * a i)) (seq 0 N)."
+  },
+  {
+   "line": 126,
    "theorem": "two_state_equilibrium",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `foundations/MixingGeneral`). Машинно п",
+   "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любог",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:404): Theorem two_state_equilibrium : forall a b x, ~ a + b == 0 -> (two_step a b x == x <-> x == b / (a + b)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:404): Theorem two_state_equilibrium : forall a b x, ~ a + b == 0 -> (two_step a b x == x <-> x == b / (a + b)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 119,
+   "line": 126,
    "theorem": "two_state_distance",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `foundations/MixingGeneral`). Машинно проверено, 0 аксиом.",
+   "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:411): Theorem two_state_distance : forall a b x n, ~ a + b == 0 -> two_run a b x n - b / (a + b) == Qpow (1 - a - b) n * (x - b / (a + b)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:411): Theorem two_state_distance : forall a b x n, ~ a + b == 0 -> two_run a b x n - b / (a + b) == Qpow (1 - a - b) n * (x - b / (a + b)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 119,
+   "line": 126,
    "theorem": "two_state_approach",
    "file": "src/stdlib/foundations/MixingGeneral.v",
-   "claim": "[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `foundations/MixingGeneral`). Машинно проверено, 0 аксиом.",
+   "claim": "[^6]: На двух состояниях — `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (в `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). Для любого числа состояний $N$ при условии Дёблина `d",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (MixingGeneral.v:425): Theorem two_state_approach : forall a b x, 0 < a -> a < 1 -> 0 < b -> b < 1 -> 0 <= x -> x <= 1 -> forall eps, 0 < eps -> exists n0, forall n, (n0 <= n)%nat -> Qabs (two_run a b x n - b / (a + b)) < eps. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (MixingGeneral.v:425): Theorem two_state_approach : forall a b x, 0 < a -> a < 1 -> 0 < b -> b < 1 -> 0 <= x -> x <= 1 -> forall eps, 0 < eps -> exists n0, forall n, (n0 <= n)%nat -> Qabs (two_run a b x n - b / (a + b)) < eps. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 126,
+   "theorem": "dobrushin_l1_contraction",
+   "file": "src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v",
+   "claim": "расстояние $L^1$ между двумя ходами за шаг умножается не более чем на $1-N\\varepsilon_0$ (`dobrushin_l1_contraction`, `dobrushin_n_step_contraction`), вероятность каждого состояния — последовательность Коши (`general_markov_er",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/TrajectoryStrongLLNAndMarkovErgodic.v:726) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem dobrushin_l1_contraction : forall N T eps0 p q, (1 <= N)%nat -> rows_one N T -> doeblin_minorized N T eps0 -> ssum N p == ssum N q -> l1_dist N (move N T p) (move N T q) <= (1 - qn N * eps0) * l1_dist N p q."
+  },
+  {
+   "line": 126,
+   "theorem": "dobrushin_n_step_contraction",
+   "file": "src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v",
+   "claim": " ходами за шаг умножается не более чем на $1-N\\varepsilon_0$ (`dobrushin_l1_contraction`, `dobrushin_n_step_contraction`), вероятность каждого состояния — последовательность Коши (`general_markov_ergodic_cauchy`), предел не зависи",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/TrajectoryStrongLLNAndMarkovErgodic.v:765) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem dobrushin_n_step_contraction : forall N T eps0 p q n, (1 <= N)%nat -> rows_one N T -> doeblin_minorized N T eps0 -> ssum N p == ssum N q -> l1_dist N (run N T p n) (run N T q n) <= Qpow (1 - qn N * eps0) n * l1_dist N p q."
+  },
+  {
+   "line": 126,
+   "theorem": "doubly_stochastic_exponential_to_uniform",
+   "file": "src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v",
+   "claim": "ent_of_start`), а у дважды-стохастической цепи ход сходится к равномерному распределению (`doubly_stochastic_exponential_to_uniform`) — в `src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v` (43 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/TrajectoryStrongLLNAndMarkovErgodic.v:955) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem doubly_stochastic_exponential_to_uniform : forall N T eps0 p n, (1 <= N)%nat -> rows_one N T -> columns_one N T -> doeblin_minorized N T eps0 -> is_dist_N N p -> l1_dist N (run N T p n) (uniform_dist_N N) <= Qpow (1 - qn N * eps0) n * l1_dist N p (uniform_dist_N N)."
+  },
+  {
+   "line": 126,
+   "theorem": "ergodic_limit_independent_of_start",
+   "file": "src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v",
+   "claim": "— последовательность Коши (`general_markov_ergodic_cauchy`), предел не зависит от начала (`ergodic_limit_independent_of_start`), а у дважды-стохастической цепи ход сходится к равномерному распределению (`doubly_stochastic_exponential_to",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/TrajectoryStrongLLNAndMarkovErgodic.v:888) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem ergodic_limit_independent_of_start : forall N T eps0 p q j (HN : (1 <= N)%nat) (Hrows : rows_one N T) (Hdoeb : doeblin_minorized N T eps0) (Hp : is_dist_N N p) (Hq : is_dist_N N q) (Hj : (j < N)%nat), ergodic_state_process N T eps0 p j HN Hrows Hdoeb Hp Hj ~~ ergodic_state_process N T eps0 q j HN Hrows Hdoeb Hq Hj."
+  },
+  {
+   "line": 126,
+   "theorem": "general_markov_ergodic_cauchy",
+   "file": "src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v",
+   "claim": "`dobrushin_n_step_contraction`), вероятность каждого состояния — последовательность Коши (`general_markov_ergodic_cauchy`), предел не зависит от начала (`ergodic_limit_independent_of_start`), а у дважды-стохастической цепи ход сход",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/TrajectoryStrongLLNAndMarkovErgodic.v:829) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem general_markov_ergodic_cauchy : forall N T eps0 p j, (1 <= N)%nat -> rows_one N T -> doeblin_minorized N T eps0 -> is_dist_N N p -> (j < N)%nat -> is_cauchy (fun n => run N T p n j)."
   }
  ]
 }

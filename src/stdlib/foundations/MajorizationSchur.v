@@ -2,7 +2,7 @@
 (* Elements: apply_T mixing operator, ln_pade approximation, S2 entropy *)
 (* Roles: majorization (mixing moves toward uniform), Schur concavity *)
 (* Rules: concrete majorization, concrete entropy increase, max at 1/2 *)
-
+(* STATUS: 18 Qed, 0 Admitted, 0 axioms *)
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.DoublyStochastic.
 

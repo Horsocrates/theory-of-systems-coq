@@ -32,7 +32,7 @@
 (*    Both rely on L5 (Law of Order) to make a canonical choice.            *)
 (*    Their numerical equivalence is enforced by the algebraic              *)
 (*    identity (n+1) C(2n, n+1) = n C(2n, n), proved here.                  *)
-(*                                                                          *)
+(*  STATUS: 20 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

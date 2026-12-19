@@ -16,7 +16,7 @@
 (*    (2) involution_cycle_length_bound: cycle length <= 2.                 *)
 (*    (3) cycle_length_2_means_pair: sigma maps x to its cycle partner.    *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 5 Qed, 0 Admitted, 0 axioms.                                    *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

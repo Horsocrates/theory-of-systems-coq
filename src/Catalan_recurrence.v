@@ -28,7 +28,7 @@
 (*    decompose_compose_*      — decompose ∘ compose = id                  *)
 (*    dyck_compose_injective   — compose is injective on Dyck pairs        *)
 (*    dyck_list_perm_triple_list — the Permutation that yields cardinality *)
-(*                                                                          *)
+(*  STATUS: 51 Qed, 0 Admitted, 0 axioms.                                   *)
 (*  L5 (Order):  first_return picks the SMALLEST k > 0 with h(k) = 0.       *)
 (*  P4 (Finitude): finite triangle num_dyck 0, ..., num_dyck n.             *)
 (* ========================================================================= *)

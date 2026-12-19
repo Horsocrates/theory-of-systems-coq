@@ -2,7 +2,7 @@
 (* E/R/R: Elements = graph zoo + classification synthesis
          Roles = connect spectral gaps to phase classification
          Rules = hbar ordering determines gapped vs critical phase *)
-
+(* STATUS: 7 Qed, 0 Admitted, 0 axioms *)
 Require Import QArith.
 Require Import QArith.Qabs.
 Require Import Lia.

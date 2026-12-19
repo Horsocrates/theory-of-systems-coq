@@ -25,7 +25,7 @@
 (*    Order (L5):    cycle_length = smallest k >= 1 with sigma^k(x) = x.   *)
 (*    Process (P4):  bounded iteration; orbit length <= n.                  *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 11 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

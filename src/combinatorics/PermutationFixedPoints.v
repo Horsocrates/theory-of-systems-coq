@@ -20,7 +20,7 @@
 (*    SMALLEST positive period, so iter 1 x = x means sigma x = x. The     *)
 (*    minimality is the bidirectional link.                                 *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 7 Qed, 0 Admitted, 0 axioms.                                    *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

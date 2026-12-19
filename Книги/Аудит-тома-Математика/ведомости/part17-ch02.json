@@ -13,7 +13,7 @@
    "note": "Место П6. закрыто 15.12.2026 (слово автора 346-а…349-а): GraphReachability.is_reachable_correct, is_acyclic_correct."
   },
   {
-   "line": 46,
+   "line": 53,
    "theorem": null,
    "claim": "на одном бесконечном пути: ответ «придёт — не придёт» для всякого пути равносилен LPO[^7].",
    "page_price": "",
@@ -21,7 +21,7 @@
    "note": "Место П6. закрыто 15.12.2026 (слово автора 346-а…349-а): GraphReachability.reachability_on_infinite_paths_is_LPO."
   },
   {
-   "line": 57,
+   "line": 64,
    "theorem": null,
    "claim": "равна сумме квадратов разностей по рёбрам, поэтому она неотрицательна, и неотрицательно всякое",
    "page_price": "",
@@ -29,71 +29,161 @@
    "note": "Место П7. закрыто 15.12.2026 (слово автора 346-а…349-а): GraphLaplacianGeneral.laplacian_energy, connected_iff_only_constants."
   },
   {
-   "line": 118,
+   "line": 125,
    "theorem": "mkGraph",
    "external": true,
-   "claim": "[^1]: `Graph` как пара списков `mkGraph`; `has_node`, `has_edge` (булевы, разрешимы), `neighbors`, `out_degree`, `well_formed`. Машинно проверено, 0 аксиом.",
+   "claim": "[^1]: `Graph` как пара списков `mkGraph`; `has_node`, `has_edge` (булевы, разрешимы), `neighbors`, `out_degree`, `well_formed` (в `src/stdlib/Graph.v`",
    "page_price": "",
    "verdict": "ok",
    "assumptions": "не применимо",
-   "note": "Конструктор записи Graph из src/stdlib/Graph.v."
+   "note": "Конструктор записи Graph из src/stdlib/Graph.v. Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 119,
+   "line": 125,
+   "theorem": "greedy_proper_symmetric",
+   "file": "src/combinatorics/GreedyColoring.v",
+   "claim": "еньшими номерами, раскраска правильна и занимает цвета от $0$ до $K$ — `greedy_coloring`, `greedy_proper_symmetric`, `greedy_uses_at_most_K_plus_1_colors` (в `src/combinatorics/GreedyColoring.v`, 19 `Qed`). Машинно проверено,",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/GreedyColoring.v:374) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem greedy_proper_symmetric : forall adj K n, (forall x y, adj x y = adj y x) -> (forall x, adj x x = false) -> back_deg_bounded adj n K -> is_proper_coloring adj n (greedy_coloring adj K n)."
+  },
+  {
+   "line": 125,
+   "theorem": "greedy_uses_at_most_K_plus_1_colors",
+   "file": "src/combinatorics/GreedyColoring.v",
+   "claim": " правильна и занимает цвета от $0$ до $K$ — `greedy_coloring`, `greedy_proper_symmetric`, `greedy_uses_at_most_K_plus_1_colors` (в `src/combinatorics/GreedyColoring.v`, 19 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/GreedyColoring.v:391) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem greedy_uses_at_most_K_plus_1_colors : forall adj K n x, back_deg_bounded adj n K -> x < n -> greedy_coloring adj K n x <= K."
+  },
+  {
+   "line": 126,
    "theorem": "is_reachable_correct",
    "file": "src/stdlib/graph/GraphReachability.v",
-   "claim": "пливо $=$ число вершин). Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `graph/GraphReachability`); укорочение пути — `path_without_r",
+   "claim": "пливо $=$ число вершин). Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphReachability.v:129): Theorem is_reachable_correct : forall g u v, well_formed g -> (is_reachable g u v = true <-> path g u v). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphReachability.v:129): Theorem is_reachable_correct : forall g u v, well_formed g -> (is_reachable g u v = true <-> path g u v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 119,
+   "line": 126,
    "theorem": "is_acyclic_correct",
    "file": "src/stdlib/graph/GraphReachability.v",
-   "claim": "Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `graph/GraphReachability`); укорочение пути — `path_without_repetition`. Машинно прове",
+   "claim": "Их верность в обе стороны на всяком правильно записанном графе — `is_reachable_correct` и `is_acyclic_correct` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_repetition`. Для неорие",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphReachability.v:147): Theorem is_acyclic_correct : forall g, well_formed g -> (is_acyclic_bool g = true <-> forall v, ~ cycle_through g v). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphReachability.v:147): Theorem is_acyclic_correct : forall g, well_formed g -> (is_acyclic_bool g = true <-> forall v, ~ cycle_through g v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 119,
+   "line": 126,
    "theorem": "path_without_repetition",
    "file": "src/stdlib/graph/GraphReachability.v",
-   "claim": "eachable_correct` и `is_acyclic_correct` (в `graph/GraphReachability`); укорочение пути — `path_without_repetition`. Машинно проверено, 0 аксиом.",
+   "claim": "_acyclic_correct` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); укорочение пути — `path_without_repetition`. Для неориентированных графов: число связных компонент `num_components` и его шаг при добавлении ребра (`num_",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphReachability.v:84): Lemma path_without_repetition : forall g n p u v, length p <= n -> walk g u p v -> exists q, walk g u q v /\\ NoDup (u :: q) /\\ incl q p. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphReachability.v:84): Lemma path_without_repetition : forall g n p u v, length p <= n -> walk g u p v -> exists q, walk g u q v /\\ NoDup (u :: q) /\\ incl q p. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 126,
+   "theorem": "euler_components_edges_lower_bound",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": " его шаг при добавлении ребра (`num_components_add_edge`), неравенство $|V|\\le |E|+c(G)$ (`euler_components_edges_lower_bound`), характеристика леса равенством $|E|+c(G)=|V|$ (`undir_acyclic_iff_euler`; лес определён условием «каждое ре",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:1981) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem euler_components_edges_lower_bound : forall g : Graph, well_formed g -> NoDup (g_nodes g) -> num_nodes g <= num_edges g + num_components g."
+  },
+  {
+   "line": 126,
+   "theorem": "num_components_add_edge",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "рованных графов: число связных компонент `num_components` и его шаг при добавлении ребра (`num_components_add_edge`), неравенство $|V|\\le |E|+c(G)$ (`euler_components_edges_lower_bound`), характеристика леса равенством $|E|+c",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:1757) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem num_components_add_edge : forall g a b, well_formed g -> In a (g_nodes g) -> In b (g_nodes g) -> if undir_reachable g a b then num_components (add_edge a b g) = num_components g else num_components g = S (num_components (add_edge a b g))."
+  },
+  {
+   "line": 126,
+   "theorem": "tree_three_way_equivalence",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "; лес определён условием «каждое ребро — мост») и равносильность трёх определений дерева (`tree_three_way_equivalence`) — в `src/combinatorics/HallMarriageGeneralAndRamsey34.v` (57 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:2059) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem tree_three_way_equivalence : forall g : Graph, simple_undirected_graph g -> 1 <= num_nodes g -> ((undir_connected g /\\ undir_acyclic g) <-> (undir_connected g /\\ num_edges g + 1 = num_nodes g)) /\\ ((undir_connected g /\\ num_edges g + 1 = num_nodes g) <-> (undir_acyclic g /\\ num_edges g + 1 = num_nodes g)) /\\ ((undir_connected g /\\ undir_acyclic g) <-> (undir_acyclic g /\\ num_edges g + 1 = num_nodes g))."
+  },
+  {
+   "line": 126,
+   "theorem": "undir_acyclic_iff_euler",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": ")$ (`euler_components_edges_lower_bound`), характеристика леса равенством $|E|+c(G)=|V|$ (`undir_acyclic_iff_euler`; лес определён условием «каждое ребро — мост») и равносильность трёх определений дерева (`tree_three_way_equi",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:2002) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem undir_acyclic_iff_euler : forall g : Graph, well_formed g -> NoDup (g_nodes g) -> (undir_acyclic g <-> num_edges g + num_components g = num_nodes g)."
+  },
+  {
+   "line": 127,
    "theorem": "laplacian_is_degree_minus_adjacency",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `graph/GraphLaplacia",
+   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — д",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:52): Theorem laplacian_is_degree_minus_adjacency : forall g i j, laplacian g i j == (if Nat.eqb i j then degree g i else 0) - adjacency g i j. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:52): Theorem laplacian_is_degree_minus_adjacency : forall g i j, laplacian g i j == (if Nat.eqb i j then degree g i else 0) - adjacency g i j. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 127,
    "theorem": "laplacian_symmetric",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `graph/GraphLaplacianGeneral`) — для всякого конечного граф",
+   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного гр",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:66): Theorem laplacian_symmetric : forall g i j, laplacian g i j == laplacian g j i. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:66): Theorem laplacian_symmetric : forall g i j, laplacian g i j == laplacian g j i. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 120,
+   "line": 127,
    "theorem": "laplacian_row_sum_zero",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `graph/GraphLaplacianGeneral`) — для всякого конечного графа; на пути из трёх верш",
+   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из трёх верши",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:116): Theorem laplacian_row_sum_zero : forall i, lsum (fun j => laplacian g i j) (g_nodes g) == 0. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:116): Theorem laplacian_row_sum_zero : forall i, lsum (fun j => laplacian g i j) (g_nodes g) == 0. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 121,
+   "line": 127,
+   "theorem": "L_row_sum_0",
+   "file": "src/stdlib/GraphLaplacian.v",
+   "claim": " всякого конечного графа; на пути из трёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0",
+   "page_price": "0 аксиом",
+   "verdict": "wrong-number",
+   "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:59) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_0 : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору."
+  },
+  {
+   "line": 127,
+   "theorem": "L_row_sum_1",
+   "file": "src/stdlib/GraphLaplacian.v",
+   "claim": "ого графа; на пути из трёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:66) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_1 : graph_laplacian 3 1 0 + graph_laplacian 3 1 1 + graph_laplacian 3 1 2 + graph_laplacian 3 1 3 == 0."
+  },
+  {
+   "line": 127,
+   "theorem": "L_row_sum_2",
+   "file": "src/stdlib/GraphLaplacian.v",
+   "claim": "ути из трёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:73) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_2 : graph_laplacian 3 2 0 + graph_laplacian 3 2 1 + graph_laplacian 3 2 2 + graph_laplacian 3 2 3 == 0."
+  },
+  {
+   "line": 127,
+   "theorem": "L_row_sum_3",
+   "file": "src/stdlib/GraphLaplacian.v",
+   "claim": "шин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:80) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_3 : graph_laplacian 3 3 0 + graph_laplacian 3 3 1 + graph_laplacian 3 3 2 + graph_laplacian 3 3 3 == 0."
+  },
+  {
+   "line": 128,
    "theorem": "laplacian_energy",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
    "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_const",
@@ -102,65 +192,119 @@
    "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:135): Theorem laplacian_energy : forall x, energy x == lsum (fun e => (x (fst e) - x (snd e)) * (x (fst e) - x (snd e))) (g_edges g). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 121,
+   "line": 128,
    "theorem": "eigenvalues_are_nonnegative",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-   "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `graph/Gr",
+   "claim": "[^4]: `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/graph/GraphLaplacianGenera",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:153): Theorem eigenvalues_are_nonnegative : forall lam x, (forall i, In i (g_nodes g) -> apply_laplacian g x i == lam * x i) -> (exists i, In i (g_nodes g) /\\ ~ x i == 0) -> 0 <= lam. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:153): Theorem eigenvalues_are_nonnegative : forall lam x, (forall i, In i (g_nodes g) -> apply_laplacian g x i == lam * x i) -> (exists i, In i (g_nodes g) /\\ ~ x i == 0) -> 0 <= lam. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 121,
+   "line": 128,
    "theorem": "zero_energy_is_constant_on_parts",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-   "claim": "`laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `graph/GraphLaplacianGeneral`). Машинно",
+   "claim": " `laplacian_energy` (сумма квадратов разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`). Машинно проверено, ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:179): Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:179): Theorem zero_energy_is_constant_on_parts : forall x, energy x == 0 <-> forall u v, joined u v -> x u == x v. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 121,
+   "line": 128,
    "theorem": "connected_iff_only_constants",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-   "claim": "разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `graph/GraphLaplacianGeneral`). Машинно проверено, 0 аксиом.",
+   "claim": " разностей по рёбрам), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:238): Theorem connected_iff_only_constants : connected <-> (forall x, energy x == 0 -> forall u v, In u (g_nodes g) -> In v (g_nodes g) -> x u == x v). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:238): Theorem connected_iff_only_constants : connected <-> (forall x, energy x == 0 -> forall u v, In u (g_nodes g) -> In v (g_nodes g) -> x u == x v). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 122,
+   "line": 129,
    "theorem": "laplacian_mass_gap_connection",
    "file": "src/stdlib/GraphLaplacian.v",
-   "claim": "ntropy` и `graph/GraphPropagator`: таблицы значений для нескольких графов и их сравнение; `laplacian_mass_gap_connection`: элементы матрицы, из которых складывается щель на пути из трёх вершин. Чтение",
+   "claim": "aph/GraphPropagator.v` (14 `Qed`): таблицы значений для нескольких графов и их сравнение; `laplacian_mass_gap_connection` (в `src/stdlib/GraphLaplacian.v`, 12 `Qed`): элементы матрицы, из которых складывается щель на пути из трёх в",
+   "page_price": "0 аксиом",
+   "verdict": "wrong-number",
+   "note": "Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\\ graph_laplacian 3 1 1 == 2 /\\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору."
+  },
+  {
+   "line": 129,
+   "theorem": null,
+   "claim": "[^5]: `src/stdlib/graph/SpectralEntropy.v` (12 `Qed`) и `src/stdlib/graph/GraphPropagator.v` (14 `Qed`): таблицы значений для нескольких гра",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П8. закрыто 15.12.2026 (слово автора 346-а…349-а): таблицы названы таблицами. Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 130,
+   "theorem": null,
+   "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `src/physics/GraphCurvature.v`, 15 `Qed`); сумма дефект",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П8. закрыто 15.12.2026 (слово автора 346-а…349-а): файл о кривизне назван. Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 130,
+   "theorem": "cube_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "e.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\\ graph_laplacian 3 1 1 == 2 /\\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:56) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem cube_defect   : total_defect_pi 8 3 sq_angle   == 4."
   },
   {
-   "line": 122,
-   "theorem": null,
-   "claim": "[^5]: `graph/SpectralEntropy` и `graph/GraphPropagator`: таблицы значений для нескольких графов и их сравнение; `laplacian_mass_gap_connection`: элементы матрицы, из которых складывается щель на пути из трёх вершин. Чтение щели как массовой — мост к физике, а не теорема об общем графе. Машинно прове",
-   "page_price": "",
+   "line": 130,
+   "theorem": "dodeca_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "в углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`; в `src/geometry/DiscreteGaussB",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место П8. закрыто 15.12.2026 (слово автора 346-а…349-а): таблицы названы таблицами."
+   "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:64) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem dodeca_defect : total_defect_pi 20 3 pent_angle == 4."
   },
   {
-   "line": 123,
-   "theorem": null,
-   "claim": "[^6]: Дискретная кривизна Формана по рёбрам списка смежности — `forman_curvature` (в `physics/GraphCurvature`); сумма дефектов углов у платоновых тел — `geometry/DiscreteGaussBonnet`. Граф-зоопарк и графово-физический синтез (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, модель Андерсона) собираю",
-   "page_price": "",
+   "line": 130,
+   "theorem": "icosa_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "атоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`; в `src/geometry/DiscreteGaussBonnet.v`, 9 `Qed",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Место П8. закрыто 15.12.2026 (слово автора 346-а…349-а): файл о кривизне назван."
+   "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:68) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem icosa_defect  : total_defect_pi 12 5 tri_angle == 4."
   },
   {
-   "line": 124,
+   "line": 130,
+   "theorem": "octa_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "; сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`; в `src/geomet",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:60) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem octa_defect   : total_defect_pi 6 4 tri_angle  == 4."
+  },
+  {
+   "line": 130,
+   "theorem": "platonic_euler",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "cta_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`platonic_euler`; в `src/geometry/DiscreteGaussBonnet.v`, 9 `Qed`). Граф-зоопарк и графово-физический синтез (`src/stdlib/grap",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:72) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem platonic_euler : (euler 4 6 4 = 2)%Z  /\\ (euler 8 12 6 = 2)%Z /\\ (euler 6 12 8 = 2)%Z /\\ (euler 20 30 12 = 2)%Z /\\ (euler 12 30 20 = 2)%Z."
+  },
+  {
+   "line": 130,
+   "theorem": "tetra_defect",
+   "file": "src/geometry/DiscreteGaussBonnet.v",
+   "claim": "cs/GraphCurvature.v`, 15 `Qed`); сумма дефектов углов у пяти платоновых тел равна $4\\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), эйлерова характеристика каждого равна $2$ (`",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (geometry/DiscreteGaussBonnet.v:52) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem tetra_defect  : total_defect_pi 4 3 tri_angle  == 4."
+  },
+  {
+   "line": 131,
    "theorem": "reachability_on_infinite_paths_is_LPO",
    "file": "src/stdlib/graph/GraphReachability.v",
-   "claim": "[^7]: `reachability_on_infinite_paths_is_LPO` (в `graph/GraphReachability`). Машинно проверено, 0 аксиом: утверждает",
+   "claim": "[^7]: `reachability_on_infinite_paths_is_LPO` (в `src/stdlib/graph/GraphReachability.v`, 13 `Qed`). Машинно проверено, 0 аксиом: утверждается равносильност",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GraphReachability.v:199): Theorem reachability_on_infinite_paths_is_LPO : (forall g : nat -> bool, arrives g 0 \\/ ~ arrives g 0) <-> LPO. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GraphReachability.v:199): Theorem reachability_on_infinite_paths_is_LPO : (forall g : nat -> bool, arrives g 0 \\/ ~ arrives g 0) <-> LPO. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   }
  ]
 }
