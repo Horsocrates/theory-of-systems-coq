@@ -2304,3 +2304,7 @@ src/information/ShannonSecondLawAndProcessDistributions.v
 src/information/HuffmanOptimalityAndShannonKolmogorov.v
 src/combinatorics/HallMarriageGeneralAndRamsey34.v
 src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v
+src/foundation/TransfiniteTowerAndFloorWidth.v
+src/settheory/NashWilliamsStepPriceAndKleeneBrouwer.v
+src/settheory/ConstructiveHigmanAndBoundedKruskal.v
+src/foundation/FinitelyBranchingAndClosedGames.v

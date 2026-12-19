@@ -2,7 +2,7 @@
 
 _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**21 files / 363 Qed.** Score distribution: s5=0 / s4=4 / s3=7 / s2=6 / s1=4 / s0=0
+**23 files / 476 Qed.** Score distribution: s5=0 / s4=4 / s3=7 / s2=8 / s1=4 / s0=0
 
 ---
 
@@ -846,4 +846,212 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 **Uniqueness - score 3 (new-framing).** В методе Нэша — Уильямса правило отделено от вопроса, который оно задаёт, и цена вопроса измерена снизу.
 > _Caveat:_ Сам метод и приём наименьшего элемента известны; верхняя цена вопроса на шаге здесь не установлена.
+
+---
+
+## #2263 - `src/settheory/NashWilliamsStepPriceAndKleeneBrouwer.v` - score 2 (methods)
+
+**Price of the Nash-Williams step condition: equivalent to WLPO on finitely-branching candidate trees (under YesNoChoice), lower bounds LPO, LPO_omega and rung 3 for the unrestricted condition without choice, and two implications linking trees in the Kleene-Brouwer order with bad sequences**
+
+- **Topic.** goes_on_bad_cands and finite-horizon reachability bad_reach; deterministic_step_condition_iff_WLPO and finitely_branching_step_iff_WLPO; decidable quasi-orders col_lex_qo, thresh_fire_qo, col_no_hit_qo with empty_step_gives_LPO, empty_step_gives_LPO_omega, empty_step_gives_rung_3; the Kleene-Brouwer order kb_le, infinite_path_gives_kb_bad and barred_tree_has_no_kb_bad; yes_no_choice_and_LPO_give_every_rung.
+- **Role.** For Chapter 18.4: raises the lower bound on the price of the Nash-Williams step condition from WLPO (footnote [^11], H117) to LPO, LPO_omega and rung 3 without choice, and to every rung under YesNoChoice; shows that the restriction to finitely-branching candidate trees costs exactly WLPO under YesNoChoice. The exact price of the unrestricted condition stays open: no upper bound is proved.
+- **Counts.** Qed 61 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, Bool, List, Cantor, Wf_nat; ToS: foundation.RoleLimitLadder; ToS: foundation.QuantifierDepthLadder; ToS: foundation.TowerOfFloors; ToS: combinatorics.ErdosSzekeres; ToS: combinatorics.InfinitePigeonholePrice; ToS: cs.DecidableSelection; ToS: cs.CountableSelectionFree; ToS: cs.CountableDependentChoiceFree; ToS: settheory.WqoOverDecidable
+- **E/R/R.** _Elements:_ конечные начала последовательностей чисел; деревья кандидатов cands с конечным списком на шаге; разрешимые квазипорядки на числах (col_lex_qo, thresh_fire_qo, col_no_hit_qo); узлы префиксно-замкнутых деревьев в порядке Клини — Брауэра kb_le. _Roles:_ условие шага метода Нэша — Уильямса: «это начало продолжается плохой последовательностью» (goes_on_bad, goes_on_bad_cands); обход столбцов hit_walk — нить, по которой читается вопрос глубины 3; индуктивный бар Bar_tree — свидетель того, что у дерева нет ветви. _Rules:_ на конечно-ветвящемся дереве кандидатов «продолжается» равносильно «достижимо на каждой глубине» — общая граница Кёнига; три квазипорядка кодируют вопросы глубины 1, 2 и 3 в плохость пустого начала; ветвь дерева даёт плохую последовательность, бар её исключает. _P4:_ плохость конечного начала разрешима; вопрос «продолжается ли оно без конца» — вопрос о всех стадиях. Его цена на конечно-ветвящихся деревьях — WLPO; без ограничения доказаны оценки снизу, точная цена — горизонт.
+- **Classical counterpart.** Compactness of finitely branching trees (Konig 1927), the minimal bad sequence method (Nash-Williams 1963) and its reverse-mathematical analysis (Marcone 1996; Simpson, Subsystems of Second Order Arithmetic), and the Kleene-Brouwer ordering of sequence trees are classical. NEW in the corpus: 0-axiom formalization — the step condition restricted to finitely-branching candidate trees is equivalent to WLPO (under YesNoChoice; with no premise for the single-branch tree); for the unrestricted condition the lower bound WLPO of WqoOverDecidable.v is raised to LPO, LPO_omega and rung 3 with no choice premise; a path through a decidable tree gives a bad sequence for the Kleene-Brouwer quasi-order of the tree, and a barred prefix-closed tree has none.
+- **Tags.** well-quasi-order, Nash-Williams, bad sequence, Konig, WLPO, LPO, Kleene-Brouwer order, bar induction, Part XVIII, methods
+- **Notes.** Создан Carbon (передача «часть-18-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 84 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): равносильность WLPO — для конечно-ветвящихся деревьев кандидатов и при YesNoChoice; для условия шага без ограничения доказаны оценки снизу, точная цена не установлена; о порядке Клини — Брауэра доказаны две импликации. Тексты карточки — в редакции аудита.
+
+**Lemmas (84):**
+
+| name | kind | role |
+|---|---|---|
+| `prefix_is_bad_b` | Definition | булев предикат отсутствия хорошей пары r (nth i u 0) (nth j u 0) = true внутри конечного префикса u |
+| `prefix_is_bad_b_spec` | Lemma | эквивалентность булевой проверки prefix_is_bad_b и попарного условия плохого конечного начала |
+| `beginning_nth` | Lemma | извлечение k-го члена бесконечной последовательности из её конечного начала длины n > k |
+| `bad_iff_all_beginnings_bad` | Lemma | характеризация плохой бесконечной последовательности через булеву плохость всех её конечных начал |
+| `goes_on_bad_cands` | Definition | условие продолжимости префикса u до плохой последовательности с выбором каждого шага n из конечного списка cands n |
+| `bad_reach` | Fixpoint | конечная булева проверка продолжимости префикса u на k шагов вперёд вдоль конечных списков кандидатов cands |
+| `bad_reach_mono` | Lemma | монотонное убывание булевой достижимости bad_reach с ростом горизонта проверки k |
+| `goes_on_bad_cands_reaches_all` | Lemma | выполнение конечной достижимости bad_reach на всех горизонтах k для всякого действительно продолжимого префикса |
+| `deterministic_step_condition_iff_WLPO` | Theorem | для дерева с одним кандидатом на шаге cands u = [length u] (единственная ветвь 0, 1, 2, …): разрешимость вопроса «пустое начало продолжается плохой последовательностью» для всех разрешимых квазипорядков равносильна WLPO, без посылок |
+| `bad_cands_list_common_bound` | Lemma | лемма общего горизонта Кёнига для конечного списка кандидатов, ни один из которых не продолжается бесконечно |
+| `konig_bad_step` | Lemma | шаг компактности Кёнига: если bad_reach держится на всех горизонтах, то хотя бы один кандидат сохраняет это свойство |
+| `pick_bad_cand` | Definition | выбор первого кандидата из конечного списка cands, отмеченного оракулом бесконечной продолжимости ok |
+| `pick_bad_cand_spec` | Lemma | корректность выбора pick_bad_cand при наличии хотя бы одного допустимого продолжения в списке кандидатов |
+| `extend_prefix` | Fixpoint | итеративное достраивание конечного начала u на k шагов с помощью функции выбора pick_bad_cand |
+| `extend_prefix_ok` | Lemma | сохранение инварианта бесконечной продолжимости ok на всех шагах extend_prefix |
+| `built_bad_seq` | Definition | бесконечная последовательность, склеенная из префикса u и детерминированных шагов extend_prefix |
+| `beginning_built_bad_le` | Lemma | совпадение первых n координат построенной последовательности built_bad_seq с префиксом extend_prefix |
+| `extend_prefix_is_beginning` | Lemma | представление каждого конечного шага extend_prefix как начала бесконечной последовательности built_bad_seq |
+| `ok_iff_goes_on_bad_cands` | Lemma | эквивалентность отсутствия конечного зазора bad_reach и существования бесконечного плохого продолжения в конечно-ветвящемся режиме |
+| `code_list_body` | Fixpoint | взаимно-однозначное натуральное кодирование тела списка натуральных чисел степенями двойки |
+| `code_nat_list` | Definition | полный натуральный код конечного списка натуральных чисел, обратимый функцией TowerOfFloors.nats_of |
+| `read_list_code_body` | Lemma | обратимость кодирования code_list_body функцией декодирования TowerOfFloors.read_list |
+| `nats_of_code_nat_list` | Lemma | левая обратимость натурального кода списка: TowerOfFloors.nats_of (code_nat_list u) = u |
+| `code_nat_list_inj` | Lemma | инъективность натурального кодирования конечных списков code_nat_list |
+| `finitely_branching_step_iff_WLPO` | Theorem | при YesNoChoice: разрешимость условия шага для всех разрешимых квазипорядков, всех деревьев кандидатов с конечным списком на шаге и всех начал равносильна WLPO |
+| `StepDecided` | Definition | разрешимость вопроса шага Нэша — Уильямса goes_on_bad r u для всех разрешимых квазипорядков r и всех префиксов u |
+| `EmptyStepDecided` | Definition | разрешимость вопроса шага Нэша — Уильямса goes_on_bad r [] для пустого начала по всем разрешимым квазипорядкам r |
+| `step_decided_implies_empty` | Lemma | сведение общего условия шага StepDecided к вопросу о пустом начале EmptyStepDecided |
+| `col_lex_qo` | Definition | разрешимый квазипорядок на парах Кантора (номер свидетеля c, шаг t), кодирующий существование срабатывания булевой нити g |
+| `col_lex_is_quasi_order` | Lemma | рефлексивность и транзитивность разрешимого отношения col_lex_qo |
+| `col_lex_no_bad_when_silent` | Lemma | невозможность плохой последовательности в col_lex_qo при тождественном молчании булевой нити g |
+| `cantor_to_nat_inj` | Lemma | инъективность канторова спаривания cantor_to_nat на парах натуральных чисел |
+| `col_lex_goes_on_bad_iff_fires` | Lemma | для порядка col_lex_qo g пустое начало продолжается плохой последовательностью тогда и только тогда, когда g где-то срабатывает |
+| `empty_step_gives_LPO` | Theorem | из разрешимости вопроса о пустом начале (EmptyStepDecided) следует LPO, без YesNoChoice |
+| `step_condition_gives_LPO` | Corollary | из разрешимости условия шага (StepDecided) следует LPO |
+| `fired_window` | Definition | булева проверка срабатывания нити g хотя бы в одной точке конечного окна [a, a + len] |
+| `fired_window_spec` | Lemma | спецификация булевой проверки окна fired_window через существование свидетеля k в отрезке [a, a + len] |
+| `fired_window_mono` | Lemma | монотонность срабатывания окна fired_window при сужении начала и расширении правого края |
+| `thresh_fire_qo` | Definition | разрешимый квазипорядок пороговых окон, связывающий плохие последовательности с полным молчанием хвоста нити начиная с некоторого T |
+| `thresh_fire_is_quasi_order` | Lemma | рефлексивность и транзитивность разрешимого порогового отношения thresh_fire_qo |
+| `thresh_fire_bad_gives_silence` | Lemma | извлечение порога полного хвостового молчания булевой нити из любой плохой последовательности для thresh_fire_qo |
+| `thresh_fire_silence_gives_bad` | Lemma | построение канонической плохой последовательности для thresh_fire_qo по порогу хвостового молчания T |
+| `empty_step_decides_stream_tail` | Theorem | разрешение Sigma^0_2-альтернативы «хвост молчит с некоторого T или срабатывает сколь угодно поздно» из EmptyStepDecided без выбора |
+| `empty_step_gives_rung_2` | Theorem | из EmptyStepDecided следует рунг глубины 2 (rung 2), без YesNoChoice |
+| `empty_step_gives_LPO_omega` | Theorem | вывод каскадного принципа всеведения LPO_omega из EmptyStepDecided без YesNoChoice |
+| `step_condition_gives_LPO_omega` | Corollary | вывод каскадного принципа LPO_omega из разрешимости вопроса шага Нэша — Уильямса StepDecided |
+| `hit_walk` | Fixpoint | детерминированный обход пар (столбец y, кандидат z), продвигающий столбец y при каждом подтверждённом попадании hit y z = true |
+| `hit_fires` | Definition | булева нить моментов продвижения столбца y в детерминированном обходе hit_walk |
+| `hit_step_yes` | Lemma | шаг перехода hit_walk к следующему столбцу (S y, 0) при попадании hit y z = true |
+| `hit_step_no` | Lemma | шаг увеличения кандидата (y, S z) в том же столбце при промахе hit y z = false |
+| `hit_failed_below` | Lemma | инвариант обхода hit_walk: все кандидаты z0 < z в текущем столбце y дали промах false |
+| `hit_advances_on_firing` | Lemma | монотонная оценка достигнутого столбца fst (hit_walk t) снизу числом срабатываний вдоль возрастающего списка моментов |
+| `infinitely_many_hits_give_all_y` | Lemma | извлечение свидетеля z в каждом столбце y из бесконечного числа срабатываний нити hit_fires |
+| `hit_wait_reaches_least` | Lemma | достижение обходом hit_walk наименьшего свидетеля в текущем столбце за конечное число шагов |
+| `all_y_give_infinitely_many_hits` | Lemma | обратная лемма: если в каждом столбце y есть попадание, то нить hit_fires срабатывает сколь угодно поздно |
+| `no_hit_between` | Definition | булева проверка отсутствия срабатывания нити hit_fires_y на полуинтервале [a, b) |
+| `no_hit_between_spec` | Lemma | спецификация булевой проверки отсутствия попаданий no_hit_between на полуинтервале [a, b) |
+| `no_hit_between_trans` | Lemma | аддитивная склейка отсутствия срабатываний no_hit_between на смежных полуинтервалах [a, b) и [b, c) |
+| `col_no_hit_qo` | Definition | разрешимый квазипорядок для Sigma^0_3-формулы (exists x, forall y, exists z), кодирующий бесконечность попаданий во всех столбцах одного x |
+| `col_no_hit_is_quasi_order` | Lemma | рефлексивность и транзитивность разрешимого квазипорядка col_no_hit_qo |
+| `finite_columns_inf_or_uniform_stop` | Lemma | из EmptyStepDecided: среди первых K столбцов либо один срабатывает сколь угодно поздно, либо все молчат начиная с общего порога |
+| `empty_step_gives_rung_3` | Theorem | вывод рунга глубины 3 (rung 3) из разрешимости пустого шага EmptyStepDecided без YesNoChoice |
+| `step_condition_gives_rung_3` | Corollary | вывод рунга глубины 3 из разрешимости вопроса шага Нэша — Уильямса StepDecided без дополнительных посылок |
+| `kb_le` | Fixpoint | разрешимый линейный порядок Клини — Брауэра на конечных последовательностях натуральных чисел (продолжение строго меньше префикса) |
+| `kb_le_refl` | Lemma | рефлексивность булева порядка Клини — Брауэра kb_le |
+| `kb_le_antisym` | Lemma | антисимметричность булева порядка Клини — Брауэра kb_le на списках натуральных чисел |
+| `kb_le_total` | Lemma | линейность (тотальность) булева порядка Клини — Брауэра kb_le |
+| `kb_le_trans` | Lemma | транзитивность булева порядка Клини — Брауэра kb_le |
+| `kb_le_app_same_prefix` | Lemma | инвариантность сравнения Клини — Брауэра kb_le относительно дописывания общего левого префикса |
+| `kb_strict_descend_on_proper_ext` | Lemma | строгое убывание в порядке Клини — Брауэра при непустом продолжении конечного узла дерева |
+| `kb_valid_node` | Definition | принадлежность непустого узла префиксно-замкнутому булеву дереву T |
+| `kb_tree_qo` | Definition | разрешимый квазипорядок Клини — Брауэра на дереве T, отождествляющий узлы вне T в один поглощающий класс |
+| `kb_tree_is_quasi_order` | Lemma | рефлексивность и транзитивность разрешимого квазипорядка дерева Клини — Брауэра kb_tree_qo |
+| `beginning_proper_extension` | Lemma | представление более длинного начала бесконечной ветви через непустое продолжение более короткого начала |
+| `infinite_path_gives_kb_bad` | Theorem | бесконечная ветвь дерева T даёт плохую последовательность для kb_tree_qo T |
+| `is_prefix_closed_tree` | Definition | условие префиксной замкнутости булева дерева конечных последовательностей натуральных чисел |
+| `prefix_closed_app` | Lemma | сохранение принадлежности дереву при отбрасывании правого суффикса в префиксно-замкнутом дереве |
+| `Bar_tree` | Inductive | индуктивный бар на дереве: узел лежит вне T, либо бар стоит на всех его одношаговых продолжениях |
+| `cone_kb_lt` | Definition | строгий порядок Клини — Брауэра внутри конуса продолжений заданного узла дерева T |
+| `bar_tree_cone_acc` | Lemma | индуктивное доказательство фундированности Acc конуса продолжений Клини — Брауэра вдоль бара Bar_tree |
+| `barred_tree_has_no_kb_bad` | Theorem | у префиксно-замкнутого дерева с индуктивным баром Bar_tree T [] нет плохой последовательности для kb_tree_qo T |
+| `yes_no_choice_and_LPO_give_every_rung` | Theorem | из YesNoChoice и LPO следует rung d при каждом d |
+| `step_decided_with_choice_gives_every_rung` | Corollary | из YesNoChoice и EmptyStepDecided следует rung d при каждом d |
+| `nash_williams_step_calibration_capstone` | Theorem | свод: дерево с одним кандидатом ↔ WLPO; конечно-ветвящиеся деревья ↔ WLPO при YesNoChoice; вопрос о пустом начале без ограничения → LPO, LPO_omega, rung 3; две импликации о порядке Клини — Брауэра; YesNoChoice и LPO → все рунги |
+
+**Key lemmas (deep):**
+
+- **`finitely_branching_step_iff_WLPO`** - При YesNoChoice: «для всякого разрешимого квазипорядка r, всякого дерева кандидатов cands с конечным списком на шаге и всякого начала u решено, продолжается ли u плохой последовательностью по кандидатам» равносильно WLPO. Вверх: продолжимость равна достижимости bad_reach на каждой глубине; вниз: частный случай одной ветви. _(WLPO, Konig)_
+- **`deterministic_step_condition_iff_WLPO`** - Без посылок: для дерева cands u = [length u], у которого одна ветвь 0, 1, 2, …, разрешимость вопроса о пустом начале для всех разрешимых квазипорядков равносильна WLPO. _(WLPO)_
+- **`empty_step_gives_LPO`** - Из разрешимости вопроса «пустое начало продолжается плохой последовательностью» для всех разрешимых квазипорядков следует LPO. Порядок col_lex_qo g: плохая последовательность есть тогда и только тогда, когда g срабатывает. _(LPO, lower bound)_
+- **`empty_step_gives_LPO_omega`** - Из того же следует LPO_omega (и rung 2) — без YesNoChoice. Порядок thresh_fire_qo c: плохая последовательность есть тогда и только тогда, когда нить c молчит начиная с некоторого места. _(LPO_omega, lower bound)_
+- **`empty_step_gives_rung_3`** - Из того же следует rung 3 — без YesNoChoice. Вопрос глубины 3 читается по обходу столбцов hit_walk и порядку col_no_hit_qo. _(rung 3, lower bound)_
+- **`barred_tree_has_no_kb_bad`** - Для префиксно-замкнутого разрешимого дерева T с индуктивным баром в корне нет плохой последовательности для квазипорядка kb_tree_qo T. В другую сторону (infinite_path_gives_kb_bad) ветвь дерева даёт плохую последовательность. _(Kleene-Brouwer, bar)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом оценка снизу цены условия шага метода Нэша — Уильямса поднята с WLPO до LPO, LPO_omega и рунга 3 — без посылки выбора, а при YesNoChoice до каждого рунга; на конечно-ветвящихся деревьях кандидатов цена условия шага — в точности WLPO (при YesNoChoice; для дерева с одной ветвью без посылок); ветвь разрешимого дерева даёт плохую последовательность для его порядка Клини — Брауэра, а дерево с баром её не имеет.
+> _Caveat:_ Содержание классическое: компактность Кёнига, метод минимальной плохой последовательности (Нэш — Уильямс, 1963), порядок Клини — Брауэра. Точная цена условия шага без ограничения на ветвление не установлена: доказаны только оценки снизу, оценки сверху в файле нет. Равносильность WLPO — для ограничения на деревья кандидатов с конечным списком на шаге, и для всех таких деревьев она требует посылки YesNoChoice; теорема без посылок говорит об одном дереве, единственная ветвь которого — 0, 1, 2, …. «Выше WLPO» значит «влечёт LPO»: что LPO не следует из WLPO, известно из моделей и здесь не доказывается. О порядке Клини — Брауэра доказаны две импликации; обратные (нет плохой последовательности → бар) не доказаны.
+
+---
+
+## #2264 - `src/settheory/ConstructiveHigmanAndBoundedKruskal.v` - score 2 (methods)
+
+**Higman's lemma over any decidable alphabet with a bar for good pairs (finite or infinite), a boolean decision procedure for tree embedding, and Kruskal's tree theorem for every fixed bound on the depth - all with 0 axioms**
+
+- **Topic.** Almost-full predicates AF and AF_b with af_iff_bar_good and afb_iff_bar_good; intersection and product af_inter_bool, bar_good_inter_dec, bar_good_prod_dec, wqo_prod_dec; Higman's lemma afb_higman / bar_good_higman_dec / higman_decidable_wqo with instances higman_nat_le_words_0ax, higman_ntuple_words_0ax, higman_nested_words_0ax; the boolean test tree_embed_b (tree_embed_b_spec, tree_embed_dec); bounded-depth Kruskal bar_good_kruskal_bounded_depth / kruskal_bounded_depth_wqo.
+- **Role.** For Chapter 18.4: proves the item "bounded depth by Higman" that the header of KruskalFull.v listed as not proved, for every depth bound D and with 0 axioms; removes the finite-alphabet restriction of HigmanGeneralAlphabet.v for decidable relations with a bar. The theorem with no bound on the depth stays kruskal_full of KruskalTheorem.v, at the price classic.
+- **Counts.** Qed 52 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, Bool, List, PeanoNat; ToS: settheory.FiniteTreeEmbedding; ToS: settheory.KruskalTree; ToS: settheory.HigmanLemma; ToS: settheory.DicksonGeneral; ToS: settheory.HigmanGeneralAlphabet
+- **E/R/R.** _Elements:_ носители с разрешимым отношением; конечные слова над алфавитами (nat, ≤), кортежей и слов; конечные упорядоченные деревья FTree и их усечения clamp_depth D. _Roles:_ почти-полнота AF / AF_b — индуктивный свидетель того, что всякая последовательность имеет хорошую пару; split_at_ra — разрез слова на первой букве, большей данной; tree_embed_b — булева проверка вложения деревьев. _Rules:_ AF R равносильно Bar (Good R) []; почти-полнота сохраняется при пересечении с булевым почти-полным отношением, при произведении и при переходе к словам; теорема Крускала при границе глубины D получается индукцией по D из леммы Хигмана на списках потомков. _P4:_ свидетель — индуктивное дерево, по которому хорошая пара находится на конечном шаге; завершённая бесконечная последовательность в доказательстве не участвует. Без границы на глубину тот же ход не проходит: полная теорема стоит на classic.
+- **Classical counterpart.** Higman's lemma (Higman 1952) and its constructive proofs (Murthy and Russell 1990; Richman and Stolzenberg 1993; Coquand and Fridlender 1993; Veldman 2004), almost-full relations (Vytiniotis, Coquand and Wahlstedt 2012), and Kruskal's tree theorem (Kruskal 1960) are classical; a constructive mechanized proof of the full Kruskal theorem in Coq by almost-full relations is known (Larchey-Wendling, Coq-Kruskal). NEW in the corpus: 0-axiom formalization — AF R is equivalent to Bar (Good R) [] of HigmanGeneralAlphabet.v; Higman's lemma is carried from finite alphabets to every decidable relation with a bar; tree_embed of FiniteTreeEmbedding.v gets a boolean decision procedure; Kruskal's theorem is proved for trees of depth at most D, for every D.
+- **Tags.** Higman lemma, Kruskal tree theorem, almost-full relation, bar induction, well-quasi-order, tree embedding, Part XVIII, methods
+- **Notes.** Создан Carbon (передача «часть-18-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 60 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): лемма Хигмана — для отношений с решающей процедурой; деревья упорядоченные; теорема Крускала — при каждой заданной границе глубины, без границы она стоит на classic (KruskalTheorem.v). Тексты карточки — в редакции аудита.
+
+**Lemmas (60):**
+
+| name | kind | role |
+|---|---|---|
+| `AF` | Inductive | индуктивный предикат почти полного отношения (Витиниотис — Кокан — Вальстедт) со сдвигом R x y \/ R a x |
+| `af_mono` | Lemma | ковариантная монотонность индуктивного предиката AF при расширении бинарного отношения |
+| `af_pullback` | Lemma | перенос свойства AF вдоль любого отображения f прообразом отношения R (f x) (f y) |
+| `bar_good_to_af_aux` | Lemma | перевод бара Bar (Good R) xs в почти-полноту сдвинутого отношения |
+| `af_to_bar_good_aux` | Lemma | обратный индуктивный перевод свойства AF в бар хороших префиксов Bar (Good S) u |
+| `af_iff_bar_good` | Theorem | эквивалентность индуктивной почти-полноты AF R и бар-индуктивной вполне-квазиупорядоченности Bar (Good R) [] |
+| `af_partition_bool` | Lemma | лемма булева разбиения для AF при наличии разрешимого индикатора подмножества |
+| `AF_b` | Inductive | конструктивное индуктивное представление почти-полных булевых отношений q : A -> A -> bool |
+| `afb_mono` | Lemma | монотонность булева предиката почти-полноты AF_b относительно поточечной импликации булевых отношений |
+| `af_to_afb_gen` | Lemma | перевод пропозициональной почти-полноты AF в булеву форму AF_b для всякого булева отношения |
+| `afb_to_af` | Lemma | вложение булевой почти-полноты AF_b в пропозициональную форму AF |
+| `afb_iff_bar_good` | Theorem | булева почти-полнота AF_b q равносильна Bar (Good (fun x y => q x y = true)) [] |
+| `afb_partition_bool` | Lemma | вспомогательная лемма булева разбиения носителя для пересечения булевых отношений AF_b |
+| `af_inter_bool` | Theorem | пересечение почти полного отношения P с булевым почти полным q почти полно; транзитивность не нужна |
+| `afb_inter` | Corollary | следствие о почти-полноте пересечения двух разрешимых почти-полных отношений |
+| `afb_pullback` | Corollary | перенос булевой почти-полноты AF_b вдоль произвольного отображения f : A -> B |
+| `bar_good_inter_dec` | Theorem | пересечение отношения P с баром и разрешимого отношения Q с баром имеет бар |
+| `prod_rel` | Definition | покоординатное произведение двух бинарных отношений на декартовом произведении A * B |
+| `bar_good_prod_dec` | Theorem | произведение отношения RA с баром на разрешимое отношение RB с баром имеет бар, без аксиом |
+| `wqo_prod_dec` | Corollary | то же в форме последовательностей: is_wqo (prod_rel RA RB), когда RB разрешимо |
+| `list_le_b` | Fixpoint | вычислимая булева процедура проверки подсловного гомеоморфного вложения списков над булевым отношением q |
+| `list_le_b_spec` | Lemma | полная эквивалентность булева решателя list_le_b q и индуктивного вложения слов list_le из HigmanGeneralAlphabet.v |
+| `list_le_app_compat` | Lemma | монотонность подсловного вложения list_le относительно конкатенации префиксов и суффиксов |
+| `list_le_skip_prefix` | Lemma | вложение суффикса xs в конкатенацию pref ++ ys при наличии вложения xs в ys |
+| `list_le_full_by_length` | Lemma | тривиальное вложение более короткого слова в более длинное над тотально-истинным отношением |
+| `afb_nat_leb` | Lemma | конструктивная булева почти-полнота AF_b стандартного порядка Nat.leb на натуральных числах |
+| `split_at_ra` | Fixpoint | конструктивное разрезание слова в первой позиции x, удовлетворяющей q a x = true |
+| `split_at_ra_none` | Lemma | спецификация случая split_at_ra = None: ни одна буква слова не мажорирует букву a по отношению q |
+| `split_at_ra_some` | Lemma | спецификация случая split_at_ra = Some (pref, x, suff): точное разложение слова в первой мажорирующей позиции x |
+| `list_le_ra_without_a` | Lemma | ключевая лемма сдвига Коканда — Фридлунд для слов: разбор вложения или сдвига по результату split_at_ra |
+| `afb_higman` | Theorem | лемма Хигмана в форме AF_b: если булево отношение r почти полно, то почти полно и вложение слов list_le_b r |
+| `bar_good_higman_dec` | Theorem | конструктивная лемма Хигмана в бар-форме Bar (Good (list_le R)) [] для любого разрешимого отношения R с Bar (Good R) [] |
+| `higman_decidable_wqo` | Theorem | лемма Хигмана в форме последовательностей: is_wqo (list_le R) для всякого разрешимого R с Bar (Good R) [], без аксиом |
+| `bar_good_nat_le_0ax` | Lemma | бар-индуктивная вполне-квазиупорядоченность Bar (Good le) [] натурального ряда со стандартным порядком за 0 аксиом |
+| `bar_good_higman_nat_le` | Corollary | бар-форма леммы Хигмана Bar (Good (list_le le)) [] для слов над бесконечным алфавитом натуральных чисел |
+| `higman_nat_le_words_0ax` | Corollary | лемма Хигмана is_wqo (list_le le) для конечных слов над бесконечным алфавитом (nat, <=) за 0 аксиом |
+| `ntuple_le_b` | Fixpoint | булева проверка покоординатного порядка Диксона на кортежах ntuple d фиксированной размерности d |
+| `ntuple_le_b_spec` | Lemma | эквивалентность булевой проверки ntuple_le_b и покоординатного порядка ntuple_le из DicksonGeneral.v |
+| `ntuple_le_dec` | Lemma | разрешимость покоординатного порядка Диксона ntuple_le d для любой размерности d |
+| `bar_good_higman_ntuple` | Corollary | бар-форма леммы Хигмана для слов из d-мерных кортежей натуральных чисел |
+| `higman_ntuple_words_0ax` | Corollary | вполне-квазиупорядоченность слов над бесконечным алфавитом кортежей (ntuple d, ntuple_le d) за 0 аксиом |
+| `list_le_dec` | Lemma | наследование разрешимости подсловного вложения list_le R от разрешимости базового отношения R |
+| `bar_good_higman_nested_words` | Corollary | бар-форма леммы Хигмана для списков слов над (nat, ≤) |
+| `higman_nested_words_0ax` | Corollary | списки слов над (nat, ≤) вполне квазиупорядочены: is_wqo (list_le (list_le Nat.le)), без аксиом |
+| `FTree_ind_strong` | Lemma | принцип сильной структурной индукции по списку поддеревьев для конечных корневых деревьев FTree |
+| `tree_embed_b` | Fixpoint | тотальная вычислимая булева функция проверки гомеоморфного вложения конечных корневых деревьев FTree |
+| `list_embed_iff_list_le` | Lemma | совпадение гомеоморфного вложения лесов list_embed из FiniteTreeEmbedding.v и подсловного вложения list_le tree_embed |
+| `match_list_eq_list_le_b` | Lemma | эквивалентность локальной списочной свёртки внутри tree_embed_b и булева решателя list_le_b tree_embed_b |
+| `any_child_existsb` | Lemma | эквивалентность локального обхода поддеревьев внутри tree_embed_b и стандартного булева квантора existsb |
+| `tree_embed_b_spec` | Theorem | булева проверка верна: tree_embed_b t s = true равносильно tree_embed t s |
+| `tree_embed_dec` | Corollary | конструктивная разрешимость {tree_embed t s} + {~ tree_embed t s} гомеоморфного вложения конечных деревьев за 0 аксиом |
+| `clamp_depth` | Fixpoint | усечение корневого дерева FTree до заданной максимальной высоты D с заменой более глубоких узлов на FLeaf |
+| `fold_left_max_depth_le` | Lemma | верхняя оценка свёртки максимума глубин списка поддеревьев заданным порогом D |
+| `clamp_depth_id` | Lemma | неподвижность всякого дерева t высоты tree_depth t <= D под действием усечения clamp_depth D |
+| `list_le_clamped_gives_list_embed` | Lemma | перевод подсловного вложения усечённых поддеревьев в гомеоморфное вложение лесов list_embed |
+| `afb_kruskal_clamped` | Lemma | индуктивное по высоте D доказательство булевой почти-полноты AF_b вложения деревьев на образах clamp_depth D через afb_higman |
+| `bar_good_kruskal_bounded_depth` | Theorem | бар-форма теоремы Крускала ограниченной глубины D для всех конечных высот D за 0 аксиом |
+| `kruskal_clamped_wqo` | Theorem | секвенциальная вполне-квазиупорядоченность гомеоморфного вложения на деревьях, усечённых до высоты D |
+| `kruskal_bounded_depth_wqo` | Theorem | теорема Крускала при границе глубины: у всякой последовательности деревьев глубины не больше D есть пара i < j с вложением f i в f j, без аксиом |
+| `constructive_higman_and_bounded_kruskal_capstone` | Theorem | свод: AF ↔ Bar (Good R) []; произведение; лемма Хигмана над разрешимым отношением с баром; слова над (nat, ≤); разрешимость вложения деревьев; теорема Крускала при каждой границе глубины D |
+
+**Key lemmas (deep):**
+
+- **`af_iff_bar_good`** - Для всякого отношения R: индуктивная почти-полнота AF R равносильна Bar (Good R) [] — бару для списков с хорошей парой. Связывает запись Витиниотиса — Кокана — Вальстедта с записью HigmanGeneralAlphabet.v. _(almost-full, bar)_
+- **`af_inter_bool`** - Если P почти полно, а булево q почти полно, то почти полно их пересечение. Транзитивность не требуется. Отсюда произведение (bar_good_prod_dec). _(intersection)_
+- **`higman_decidable_wqo`** - Для всякого типа A и разрешимого R с Bar (Good R) [] слова над A вполне квазиупорядочены вложением list_le R. Алфавит может быть бесконечным: (nat, ≤), кортежи, слова. Доказательство — индукцией по свидетелю почти-полноты, без минимальной плохой последовательности. _(Higman)_
+- **`tree_embed_b_spec`** - Булева функция tree_embed_b решает вложение конечных упорядоченных деревьев: tree_embed_b t s = true равносильно tree_embed t s. _(decidability)_
+- **`kruskal_bounded_depth_wqo`** - Для всякого D и всякой последовательности деревьев глубины не больше D есть i < j, при которых f i вкладывается в f j. Число потомков вершины не ограничено. Индукция по D: вложение списков потомков — лемма Хигмана над деревьями меньшей глубины. _(Kruskal, bounded depth)_
+- **`bar_good_kruskal_bounded_depth`** - Та же теорема в бар-форме: Bar (Good ...) [] для вложения деревьев, усечённых до глубины D функцией clamp_depth D. _(Kruskal, bar)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказана теорема Крускала для деревьев глубины не больше D при каждом D — пункт, который шапка KruskalFull.v называла недоказанным; лемма Хигмана перенесена с конечных алфавитов на всякое разрешимое отношение с баром, в том числе на бесконечные алфавиты; у вложения деревьев есть булева проверка.
+> _Caveat:_ Содержание классическое и механизировано раньше: конструктивные доказательства леммы Хигмана (Мёрти — Рассел; Ричман — Стольценберг; Кокан — Фридлендер), почти полные отношения (Витиниотис — Кокан — Вальстедт, 2012), конструктивное доказательство полной теоремы Крускала в Coq (Ларше-Вендлинг). Лемма Хигмана здесь — для отношений с решающей процедурой ({R x y} + {~ R x y}); общая интуиционистская теорема о пересечении двух произвольных почти полных отношений не доказана — одно из них булево. Деревья — конечные упорядоченные (потомки образуют список), вложение — tree_embed из FiniteTreeEmbedding.v. Теорема Крускала доказана при каждой заданной границе глубины D; без границы на глубину теорема в корпусе — kruskal_full (KruskalTheorem.v) ценой classic, и конструктивного доказательства полной теоремы здесь нет.
 
