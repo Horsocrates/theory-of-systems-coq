@@ -2216,3 +2216,7 @@ num	path
 2259	src/information/HuffmanOptimalityAndShannonKolmogorov.v
 2260	src/combinatorics/HallMarriageGeneralAndRamsey34.v
 2261	src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v
+2262	src/foundation/TransfiniteTowerAndFloorWidth.v
+2263	src/settheory/NashWilliamsStepPriceAndKleeneBrouwer.v
+2264	src/settheory/ConstructiveHigmanAndBoundedKruskal.v
+2265	src/foundation/FinitelyBranchingAndClosedGames.v

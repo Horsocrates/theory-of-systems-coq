@@ -2,7 +2,7 @@
 
 _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**435 files / 6049 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=233 / s1=50 / s0=0
+**437 files / 6138 Qed.** Score distribution: s5=0 / s4=26 / s3=126 / s2=235 / s1=50 / s0=0
 
 ---
 
@@ -15998,4 +15998,201 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Uniqueness - score 2 (methods).** Новое в корпусе: над существующими модулями IrreducibilityQ.v, DeterminantModB.v и RationalSpectrumDecidable.v за 0 аксиом формализованы лемма Гаусса для приведённых многочленов, конструктивный алгоритм факторизации Кронекера через базис убывающих факториалов Ньютона, символическое построение характеристического многочлена det(xI - A) матрицы размера n x n и его полное разложение на неприводимые над Q множители (с вычислительными примерами степени 4: x^4 - 4 = (x^2 - 2)(x^2 + 2) и неприводимым x^4 + 1).
 > _Caveat:_ Лемма Гаусса и алгоритм Кронекера классические. Лемма Гаусса доказана для приведённых многочленов степени не меньше двух (monic_reducible_Q_iff_Z). Единственность разложения не утверждается: доказано, что произведение множителей равно многочлену и каждый множитель приведён и неприводим над Q. Алгоритм — конечный перебор делителей значений; в худшем случае экспоненциален, решёточной редукции нет; на степени 4 проверен вычислением. Все 153 объявления замкнуты по Print Assumptions.
+
+---
+
+## #2262 - `src/foundation/TransfiniteTowerAndFloorWidth.v` - score 2 (methods)
+
+**Tower of floors past the first limit: non-covering carried along limit stages up to a + omega, omega^omega and epsilon_0; the width of floor 2 against the witness-free rule WLPO_rule; the price of equality on floors 0-3 under the premise that decisions read beginnings**
+
+- **Topic.** Retractions FloorRetract and stage maps lim_stage_up / lim_stage_down; retract_of_succ_not_covered and no_floor_covers_along_lim_below; floor_does_not_cover_its_plus_omega, floor_omega_does_not_cover_omega_tower_1, no_finite_floor_covers_epsilon_0, floor_omega_does_not_cover_epsilon_0; non_covering_is_not_transitive_without_omniscience; WLPO_rule and decisions_read_beginnings_refutes_WLPO_rule; extensional_injection_level1_to_level2_gives_WLPO; eval_at_thread, equality_on_floor3_with_witness_iff_LPO and equality_on_floor3_without_witness_iff_WLPO.
+- **Role.** For Chapters 18.1-18.2: continues the ascent of TowerOfFloors.v from the first limit omega to the notations a + omega, omega^omega and epsilon_0 for pairs joined by stages of limits; sharpens the split "continuity versus omniscience" on floor 2 from the rule FindsOrRefutes to the witness-free WLPO_rule; gives the price of equality on floors 0-3 under DecisionsReadBeginnings.
+- **Counts.** Qed 49 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, Bool, List, Eqdep_dec, Relation_Operators; ToS: foundation.Ordinal; ToS: foundation.OrdinalOrders; ToS: foundation.RoleLimitLadder; ToS: foundation.ProcessHierarchyCore; ToS: foundation.HierarchyDepthLadder; ToS: foundation.TowerOfFloors
+- **E/R/R.** _Elements:_ точки этажей Floor a для ординалов-процессов a (omega, a + omega, omega_tower 1, epsilon_0); нити этажа 1; решения этажа 2 и строки таблицы table; экстенсиональные предикаты этажа 3. _Roles:_ ретракция FloorRetract — переносчик диагонали Кантора; цепочка ступеней пределов lim_below — путь, по которому ненакрываемость поднимается; правило WLPO_rule — ответ «нить молчит или нет» без свидетеля; eval_at_thread — нить, прочитанная как точка этажа 3. _Rules:_ если Floor (OSucc a) — ретракт Floor b, то Floor a не накрывает Floor b; ненакрываемость сохраняется при подъёме по ступеням пределов; посылка «решения читают начало» и правило WLPO_rule исключают друг друга; при этой посылке равенство на этаже 3 стоит LPO со свидетелем и WLPO без него. _P4:_ каждый этаж определён рекурсией по записи ординала-процесса, предельный этаж — сумма своих ступеней; ненакрываемость доказана диагональю на конечном шаге и перенесена ретракцией. Цена ширины и равенства — посылка или правило о всех местах нити: роль-предел.
+- **Classical counterpart.** Cantor's diagonal along a transfinite hierarchy of types, the incompatibility of Brouwer's continuity principle with weak omniscience (WLPO), and the complexity of extensional equality in finite types are classical results of higher-type recursion theory and constructive reverse mathematics (Kleene 1959; Troelstra and van Dalen 1988; Ishihara). NEW in the corpus: 0-axiom formalization over Ordinal.Ord and TowerOfFloors.Floor — non-covering is carried from a successor floor up along stages of limits (lim_below) and reaches a + omega, omega_tower 1 = omega^omega and epsilon_0; extensional non-covering of floor 2 by floor 0 is shown to depend on the premise taken; DecisionsReadBeginnings is refuted already by the witness-free rule WLPO_rule; under DecisionsReadBeginnings, extensional equality on floor 3 is equivalent to LPO with a witness and to WLPO without one.
+- **Tags.** tower of types, ordinal process, epsilon_0, retraction, diagonal, WLPO, LPO, continuity principle, Part XVIII, methods
+- **Notes.** Создан Carbon (передача «часть-18-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 64 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): ненакрываемость доказана для пар, соединённых ступенями пределов, а не для всякой пары a < b; части о ширине и равенстве — при посылке или правиле; биекции этажа 3 с нитями в файле нет; из комментариев убраны черновые заметки. Тексты карточки — в редакции аудита.
+
+**Lemmas (64):**
+
+| name | kind | role |
+|---|---|---|
+| `floor_default` | Fixpoint | канонический тождественно-ложный или нулевой элемент этажа Floor a для любого ординала-процесса a |
+| `floor_default_zero` | Lemma | вычисление канонического элемента нулевого этажа floor_default OZero = 0 |
+| `floor_default_succ` | Lemma | вычисление канонического элемента следующего этажа floor_default (OSucc a) как тождественно-ложного предиката |
+| `FloorRetract` | Record | запись ретракции этажа Floor a в этаж Floor b (вложение up и левая обратная down) |
+| `floor_retract_refl` | Lemma | тождественная ретракция любого ординального этажа Floor a на себя |
+| `floor_retract_comp` | Lemma | композиция ретракций ординальных этажей башни Floor |
+| `floor_retract_of_eq` | Lemma | построение ретракции этажей из пропозиционального равенства ординалов-индексов |
+| `floor_up_inj` | Lemma | инъективность восходящего отображения up всякой ретракции FloorRetract |
+| `lim_stage_up` | Definition | каноническое вложение n-й ступени Floor (seq n) в предельный этаж Floor (OLim seq) |
+| `lim_stage_down` | Definition | проекция предельного этажа Floor (OLim seq) на n-ю ступень с возвратом floor_default вне индекса n |
+| `lim_stage_down_up` | Lemma | левая обратимость вложения lim_stage_up под действием проекции lim_stage_down |
+| `floor_stage_into_lim_inj` | Lemma | инъективность вложения любой ступени Floor (seq n) в предельный этаж Floor (OLim seq) |
+| `floor_retract_lim_stage` | Lemma | ретракция ступени Floor (seq n) из предельного этажа Floor (OLim seq) |
+| `lim_sub` | Inductive | одношаговый подъём к предельному ординалу от одной из его порождающих ступеней seq n |
+| `lim_below` | Definition | рефлексивно-транзитивное замыкание предельных шагов lim_sub для переноса ретракций вверх по башне |
+| `lim_sub_ord_below` | Lemma | включение предельного шага lim_sub в структурное отношение ord_below |
+| `lim_below_implies_ole` | Lemma | монотонность цепочки предельных шагов lim_below относительно порядка Броуэра ole |
+| `retract_of_succ_not_covered` | Theorem | перенос канторовой диагонали через ретракцию: если Floor (OSucc a) ретрагируется в Floor b, то Floor a не накрывает Floor b |
+| `non_covering_lifts_lim_sub` | Lemma | сохранение ненакрываемости этажа при одном предельном шаге lim_sub |
+| `non_covering_lifts_lim_below` | Theorem | сохранение ненакрываемости этажа вдоль произвольной цепочки предельных переходов lim_below |
+| `no_floor_covers_along_lim_below` | Theorem | этаж Floor a не накрывает этаж Floor b, когда OSucc a достижим из b по ступеням пределов (lim_below (OSucc a) b) |
+| `ord_add_nat_stage_lim_below` | Lemma | вхождение конечного сдвига ord_add a (nat_to_ord n) в предел ord_add a omega по отношению lim_below |
+| `no_finite_offset_covers_add_omega` | Theorem | ненакрываемость этажа Floor (ord_add a omega) никаким конечным сдвигом Floor (ord_add a (nat_to_ord n)) |
+| `floor_does_not_cover_its_plus_omega` | Corollary | ненакрываемость этажа Floor (ord_add a omega) исходным этажом Floor a для любого ординала-процесса a |
+| `floor_omega_to_exp1` | Definition | перенос точек этажа Floor omega на этаж Floor (ord_exp omega (nat_to_ord 1)) |
+| `floor_exp1_to_omega` | Definition | обратный перенос точек этажа Floor (ord_exp omega (nat_to_ord 1)) на этаж Floor omega |
+| `eq_rect_roundtrip` | Lemma | вспомогательное тождество обратимости транспорта eq_rect вдоль обратного равенства eq_sym |
+| `floor_omega_exp1_roundtrip` | Lemma | обратимость переноса между Floor omega и Floor (ord_exp omega 1) на исходном этаже |
+| `floor_exp1_omega_roundtrip` | Lemma | обратимость переноса между Floor omega и Floor (ord_exp omega 1) на целевом этаже |
+| `add_zero_mul_one_numeral` | Lemma | арифметическое тождество ord_add OZero (ord_mul (nat_to_ord n) (nat_to_ord 1)) = nat_to_ord n |
+| `floor_omega_to_add0_exp1` | Definition | изоморфное вложение этажа Floor omega в этаж Floor (ord_add OZero (ord_exp omega 1)) |
+| `floor_add0_exp1_to_omega` | Definition | обратное отображение из Floor (ord_add OZero (ord_exp omega 1)) в Floor omega |
+| `floor_omega_add0_exp1_id` | Lemma | левое тождество изоморфизма между Floor omega и Floor (ord_add OZero (ord_exp omega 1)) |
+| `floor_add0_exp1_omega_id` | Lemma | правое тождество изоморфизма между Floor omega и Floor (ord_add OZero (ord_exp omega 1)) |
+| `succ_omega_copy_inside_omega_tower_1` | Lemma | ретракция этажа Floor (OSucc omega) внутрь экспоненциального этажа Floor (omega_tower 1) = Floor (omega^omega) |
+| `succ_omega_copy_inside_epsilon_0` | Lemma | ретракция этажа Floor (OSucc omega) внутрь неподвижной точки экспоненты Floor epsilon_0 |
+| `floor_omega_does_not_cover_omega_tower_1` | Theorem | этаж Floor omega не накрывает этаж Floor (omega_tower 1), где omega_tower 1 — запись omega^omega |
+| `no_finite_floor_covers_epsilon_0` | Theorem | ненакрываемость этажа Floor epsilon_0 никаким конечным этажом башни Floor (nat_to_ord n) |
+| `floor_omega_does_not_cover_epsilon_0` | Theorem | этаж Floor omega не накрывает этаж Floor epsilon_0 |
+| `the_ascent_passes_omega_tower_and_epsilon_0` | Theorem | свод: ни конечный этаж, ни Floor omega не накрывают Floor epsilon_0; над каждым omega_tower k и над epsilon_0 диагональ даёт следующий этаж; Floor epsilon_0 не накрывает Floor (epsilon_0 + omega) |
+| `level0_does_not_extensionally_cover_level1` | Lemma | отсутствие экстенсионального накрытия этажа 1 этажом 0 (канторова диагональ на булевых нитях) |
+| `level1_does_not_extensionally_cover_level2` | Lemma | отсутствие экстенсионального накрытия этажа 2 этажом 1 с точностью до поточечного равенства |
+| `non_covering_is_not_transitive_without_omniscience` | Theorem | экстенсионально этаж 0 не накрывает этаж 1, а этаж 1 — этаж 2, без посылок; накрывает ли этаж 0 этаж 2, решает посылка: при DecisionsReadBeginnings накрывает (table), при FindsOrRefutes — нет |
+| `WLPO_rule` | Definition | функциональное правило слабого всеведения, решающее для каждой булевой нити тождественное равенство false без выдачи свидетеля |
+| `finds_or_refutes_gives_WLPO_rule` | Lemma | построение функционального правила WLPO_rule из правила поиска свидетеля FindsOrRefutes |
+| `recognize_thread` | Definition | предикат этажа 2, узнающий с помощью WLPO_rule экстенсиональное совпадение входной нити с фиксированной нитью g |
+| `recognize_thread_spec` | Lemma | спецификация узнавателя нити: recognize_thread wlpo_r g h = true равносильно поточечному совпадению g и h |
+| `WLPO_rule_builds_non_beginning_decision` | Theorem | всякое функциональное правило WLPO_rule порождает решение этажа 2, не читающее никакое конечное начало нити |
+| `decisions_read_beginnings_refutes_WLPO_rule` | Theorem | посылка DecisionsReadBeginnings и правило WLPO_rule (без свидетеля) исключают друг друга |
+| `extensionally_injective_1_to_2` | Definition | определение экстенсионально-инъективного кодирования булевых нитей этажа 1 в решения этажа 2 |
+| `WLPO_rule_embeds_level1_into_level2` | Theorem | построение экстенсионального вложения этажа 1 в этаж 2 при наличии функционального правила WLPO_rule |
+| `extensional_injection_level1_to_level2_gives_WLPO` | Theorem | при DecisionsReadBeginnings существование экстенсионально инъективного отображения этажа 1 в этаж 2 влечёт WLPO |
+| `extensional_injection_with_MP_gives_LPO` | Corollary | при DecisionsReadBeginnings и принципе Маркова MP существование такого отображения влечёт LPO |
+| `bit_reading` | Definition | элементарное непрерывное решение этажа 2, читающее ровно n-й бит входной булевой нити |
+| `bit_reading_reads_a_beginning` | Lemma | доказательство того, что bit_reading n читает конечное начало длины n + 1 |
+| `bit_reading_separates_indices` | Lemma | разделение различных номеров битов на одноточечной булевой нити через bit_reading |
+| `eval_at_thread` | Definition | каноническое вложение булевой нити g этажа 1 в экстенсиональный предикат этажа 3 вычислением F g |
+| `eval_at_thread_respects_equality` | Lemma | экстенсиональность предиката этажа 3 eval_at_thread g относительно поточечного равенства решений этажа 2 |
+| `eval_at_thread_reads_bit` | Lemma | восстановление n-го бита нити g применением eval_at_thread g к пробному решению bit_reading n |
+| `eval_at_thread_ext_on_readings` | Lemma | совпадение нитей при совпадении их образов eval_at_thread на всех решениях, читающих конечное начало |
+| `eval_at_thread_injective_on_table` | Theorem | инъективность отображения eval_at_thread при ограничении на счётную таблицу непрерывных решений table |
+| `equality_on_floor3_with_witness_iff_LPO` | Theorem | при DecisionsReadBeginnings: «две экстенсиональные точки этажа 3 различены некоторым решением или равны на всех решениях» равносильно LPO |
+| `equality_on_floor3_without_witness_iff_WLPO` | Theorem | при DecisionsReadBeginnings: «две экстенсиональные точки этажа 3 равны на всех решениях или нет» равносильно WLPO |
+| `floor_equality_periodicity_0_to_3` | Theorem | свод по этажам 0–3 при DecisionsReadBeginnings: равенство на этажах 0 и 2 решается, на этажах 1 и 3 (со свидетелем) равносильно LPO |
+
+**Key lemmas (deep):**
+
+- **`retract_of_succ_not_covered`** - Если этаж Floor (OSucc a) — ретракт этажа Floor b (есть up и down с down (up x) = x), то для всякого F : Floor a → Floor b есть точка p этажа b вне образа F. Диагональ Кантора строится на Floor (OSucc a) и переносится в b отображением up. _(diagonal, retraction)_
+- **`no_floor_covers_along_lim_below`** - Если OSucc a достижим из b цепочкой «ступень предела» (lim_below (OSucc a) b), то Floor a не накрывает Floor b. Цепочка — утверждение (Prop), ретракции — данные (Type): подъём ненакрываемости доказан индукцией по цепочке. _(limit stages)_
+- **`the_ascent_passes_omega_tower_and_epsilon_0`** - Пять звеньев: всякий конечный этаж и этаж omega не накрывают Floor epsilon_0; над каждым omega_tower k и над epsilon_0 диагональ даёт следующий этаж; Floor epsilon_0 не накрывает Floor (epsilon_0 + omega). _(epsilon_0)_
+- **`non_covering_is_not_transitive_without_omniscience`** - Экстенсионально этаж 0 не накрывает этаж 1 и этаж 1 не накрывает этаж 2 — без посылок. Для пары 0 → 2 исход зависит от посылки: при DecisionsReadBeginnings table накрывает этаж 2, при FindsOrRefutes ни одно отображение не накрывает. _(width, premise)_
+- **`decisions_read_beginnings_refutes_WLPO_rule`** - Правило WLPO_rule (ответ «нить всюду молчит или нет» без свидетеля, в Type) строит решение этажа 2, которое не читает никакого конечного начала; поэтому посылка DecisionsReadBeginnings и это правило вместе дают противоречие. Прежняя теорема TowerOfFloors.v брала правило со свидетелем. _(WLPO, continuity)_
+- **`equality_on_floor3_with_witness_iff_LPO`** - При DecisionsReadBeginnings: для экстенсиональных P, Q этажа 3 альтернатива «есть решение F с P F ≠ Q F или P и Q равны на всех решениях» равносильна LPO. Без свидетеля — WLPO (equality_on_floor3_without_witness_iff_WLPO). _(equality, LPO)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом ненакрываемость этажей доведена от первого предела omega до записей a + omega, omega^omega и epsilon_0 — для пар, соединённых ступенями пределов; показано, что экстенсиональная ненакрываемость этажа 2 этажом 0 зависит от принятой посылки; посылка «решения читают начало» опровергается уже правилом WLPO_rule без свидетеля; при этой посылке равенство на этаже 3 равносильно LPO со свидетелем и WLPO без него.
+> _Caveat:_ Содержание классическое: диагональ Кантора в иерархии типов, несовместимость принципа непрерывности Брауэра с WLPO, сложность равенства в конечных типах. Ненакрываемость — в лейбницевом смысле (F x <> p) и доказана для пар (a, b), где OSucc a достижим из b по ступеням пределов, и для названных случаев; для всякой пары a < b она не доказана. Предельный этаж — сумма своих ступеней: это выбор модели. Части о ширине и о равенстве — утверждения при посылке DecisionsReadBeginnings или при правилах FindsOrRefutes / WLPO_rule; посылка и правила исключают друг друга, ни то, ни другое здесь не доказывается; совместимость посылки с системой без аксиом известна из моделей и здесь не доказывается. Цена равенства найдена для этажей 0–3; о следующих этажах теорем нет. Взаимной однозначности между экстенсиональными предикатами этажа 3 и нитями файл не доказывает: нити вложены вычислением eval_at_thread.
+
+---
+
+## #2265 - `src/foundation/FinitelyBranchingAndClosedGames.v` - score 2 (methods)
+
+**Open and closed games with a variable finite number of moves at a step: determinacy equivalent to LPO under YesNoChoice; games with a given horizon modulus determined with no premise; determinacy of open games with countably many moves at a step implies every rung**
+
+- **Topic.** Branching profiles valid_branching and plays fb_play; backward induction force_fb and fb_every_finite_horizon_is_free; fb_second_player_holds_under_WLPO and determinacy_of_fb_open_games_iff_LPO; closed games escape_fb, fb_closed_first_player_holds_under_WLPO, determinacy_of_fb_closed_games_iff_LPO; clopen_fb_game_determined_0ax for payoffs with a horizon modulus; W_rung_game and countably_branching_open_determinacy_gives_all_rungs.
+- **Role.** For Chapters 18.3 and 18.5: extends the price of open determinacy from two moves at a step to any finite number of moves that may vary with the step, adds closed games and games with a horizon modulus, and gives a lower bound for open games with countably many moves at a step: their determinacy implies every rung. Nothing is proved from above for countably many moves.
+- **Counts.** Qed 40 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: Arith, Lia, Bool, List; ToS: foundation.RoleLimitLadder; ToS: foundation.QuantifierDepthLadder; ToS: foundation.DeterminacyAscent; ToS: combinatorics.InfinitePigeonholePrice; ToS: cs.DecidableSelection; ToS: settheory.NashWilliamsStepPriceAndKleeneBrouwer
+- **E/R/R.** _Elements:_ позиции — списки ходов; профили ветвления b с b n ≥ 1; условия выигрыша W (открытое), Safe (замкнутое), Payoff с модулем горизонта N; открытые игры со счётным числом ходов на шаге. _Roles:_ force_fb — «первый игрок вынуждает выигрыш за k ходов», escape_fb — то же для второго в замкнутой игре; модуль горизонта N — игровой двойник «решение читает начало»; W_rung_game — открытая игра, в которую записан вопрос глубины d. _Rules:_ каждый конечный горизонт решается обратной индукцией без посылок; бесконечная стратегия защиты строится при YesNoChoice и WLPO по общей границе Кёнига; детерминированность открытых и замкнутых игр при конечном ветвлении равносильна LPO при YesNoChoice; при счётном ветвлении детерминированность даёт каждый рунг. _P4:_ исход на каждом конечном горизонте вычисляется; «никогда не вынужден» — утверждение о всех горизонтах, его цена — LPO. Счётный выбор на шаге — роль-предел: оценка снизу доказана, сверху — горизонт.
+- **Classical counterpart.** Determinacy of open and closed games (Gale and Stewart 1953) and the constructive reverse mathematics of open determinacy for finitely many moves at a step (Sato 2021: three classically equivalent formulations are equivalent to MP, LLPO and LPO) are known. NEW in the corpus: 0-axiom formalization — the theorem of OpenGameStrategies.v on two moves at a step is carried to every branching profile b with 1 <= b n; the dual statement for closed games is added; for payoffs with a given horizon modulus one of the players has a computed winning strategy with no premise; determinacy of open games with countably many moves at a step implies every rung of QuantifierDepthLadder.v with no premise.
+- **Tags.** Gale-Stewart, open game, closed game, determinacy, LPO, finite branching, quantifier depth, Part XVIII, methods
+- **Notes.** Создан Carbon (передача «часть-18-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 70 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): обе равносильности с LPO — при посылке YesNoChoice; теорема без посылок — для выигрыша с данным модулем горизонта; для счётного числа ходов доказана только оценка снизу. Тексты карточки — в редакции аудита.
+
+**Lemmas (70):**
+
+| name | kind | role |
+|---|---|---|
+| `FBPos` | Definition | тип конечной игровой позиции (истории ходов) как списка натуральных чисел list nat |
+| `FBStrat` | Definition | тип чистой стратегии игрока в игре с ветвлением по натуральным номерам ходов FBPos -> nat |
+| `valid_branching` | Definition | условие невырожденности переменного конечного профиля ветвления: 1 <= b n на каждом шаге n |
+| `clamp_move` | Definition | приведение хода игрока к допустимому конечному диапазону 0 .. b(\|p\|) - 1 в позиции p |
+| `clamp_move_lt` | Lemma | гарантия принадлежности приведённого хода clamp_move диапазону < b(\|p\|) при невырожденном ветвлении |
+| `clamp_move_id` | Lemma | неподвижность любого уже допустимого хода m < b(\|p\|) под действием clamp_move |
+| `fb_play` | Fixpoint | построение конечного префикса партии длины k по стратегиям обоих игроков при профиле ветвления b |
+| `fb_play_length` | Lemma | равенство длины разыгранного префикса fb_play b s t k числу сделанных полуходов k |
+| `fb_play_prefix` | Lemma | согласованность префиксов партии fb_play при переходе от меньшего числа ходов k к большему n |
+| `fb_first_wins` | Definition | условие выигрышной стратегии игрока I в открытой конечно-ветвящейся игре (достижение W = true на конечном шаге) |
+| `fb_second_wins` | Definition | условие выигрышной стратегии игрока II в открытой конечно-ветвящейся игре (удержание W = false на всех шагах) |
+| `fb_determined` | Definition | стратегическая детерминированность открытой игры с переменным конечным профилем ветвления b |
+| `fb_not_both_win` | Theorem | взаимная несовместимость выигрышных стратегий игрока I и игрока II в конечно-ветвящейся открытой игре |
+| `fb_open_condition` | Definition | условие открытости целевого множества W (устойчивость W p = true при любом продолжении позиции p ++ q) |
+| `force_fb` | Fixpoint | обратная индукция вынуждения выигрыша игроком I за <= k шагов при переменном конечном ветвлении b |
+| `force_fb_unfold` | Lemma | уравнение развёртки булевой функции обратной индукции force_fb по чётности позиции |
+| `force_fb_mono` | Lemma | монотонность вынуждения выигрыша force_fb при увеличении допустимого горизонта ходов k <= m |
+| `fb_strategy_I` | Definition | вычислимая выигрышная стратегия первого игрока при известном горизонте вынуждения n (через first_witness) |
+| `fb_forced_play` | Lemma | лемма инварианта обратной индукции вдоль партии под управлением вычислимой стратегии fb_strategy_I |
+| `fb_forced_won_in_n_moves` | Theorem | гарантия выигрыша игрока I не более чем за n ходов при force_fb b W n [] = true (0 аксиом) |
+| `fb_strategy_II_within` | Definition | вычислимая оборонительная стратегия игрока II на конечный горизонт n ходов при force_fb b W n [] = false |
+| `fb_unforced_held_for_n_moves` | Theorem | гарантия удержания игры игроком II в течение n ходов при отсутствии вынуждения на горизонте n |
+| `fb_every_finite_horizon_is_free` | Theorem | на каждом конечном горизонте n у одного из игроков есть стратегия — без посылок, при любом ветвлении b с b n ≥ 1 |
+| `force_fb_list_common_horizon` | Lemma | лемма общего горизонта Кёнига по конечному списку ходов для построения бесконечной защиты игрока II |
+| `fb_strategy_II` | Definition | оборонительная стратегия игрока II в бесконечной открытой игре, выбирающая первый безопасный ход по предикату safe |
+| `fb_never_forced_stays` | Lemma | сохранение невынужденности на всех горизонтах при каждом ответе противника в нечётной позиции |
+| `fb_safe_exists` | Lemma | существование безопасного ответа игрока II в списке допустимых ходов 0 .. b(\|p\|) - 1 по компактности Кёнига |
+| `fb_second_player_holds_under_WLPO` | Theorem | построение бесконечной удерживающей стратегии игрока II при отсутствии вынуждения ценой YesNoChoice и WLPO |
+| `fb_open_games_determined_under_LPO` | Theorem | при YesNoChoice и LPO всякая игра с ветвлением b, b n ≥ 1, детерминирована |
+| `determinacy_of_fb_open_games_gives_LPO` | Theorem | из детерминированности всех открытых игр с ветвлением b следует LPO, без посылок |
+| `determinacy_of_fb_open_games_iff_LPO` | Theorem | при YesNoChoice и b n ≥ 1: детерминированность всех открытых игр с ветвлением b равносильна LPO (ср. Сато, 2021) |
+| `fb_closed_first_wins` | Definition | условие выигрышной стратегии игрока I в замкнутой (Pi^0_1) игре: удержание Safe = true на всех конечных шагах |
+| `fb_closed_second_wins` | Definition | условие выигрышной стратегии игрока II в замкнутой (Pi^0_1) игре: вывод партии в Safe = false на конечном шаге |
+| `fb_closed_determined` | Definition | стратегическая детерминированность замкнутой (Pi^0_1) игры с переменным конечным ветвлением b |
+| `fb_closed_condition` | Definition | условие замкнутости дерева безопасности Safe (необратимость выхода Safe p = false при продолжении p ++ q) |
+| `escape_fb` | Fixpoint | двойственная обратная индукция вынуждения выхода Safe = false игроком II не более чем за k ходов |
+| `escape_fb_unfold` | Lemma | уравнение развёртки двойственной функции обратной индукции escape_fb |
+| `escape_fb_mono` | Lemma | монотонность вынуждения выхода escape_fb при увеличении горизонта k <= m |
+| `fb_closed_strategy_II` | Definition | вычислимая выигрышная стратегия игрока II в замкнутой игре при известном горизонте выхода n |
+| `fb_closed_escaped_in_n_moves` | Theorem | гарантия достижения Safe = false игроком II за <= n ходов при escape_fb b Safe n [] = true (0 аксиом) |
+| `escape_fb_list_common_horizon` | Lemma | двойственная лемма общего горизонта Кёнига для бесконечного удержания замкнутой игры игроком I |
+| `fb_closed_strategy_I` | Definition | стратегия бесконечного выживания игрока I в замкнутой игре по предикату безопасности safe |
+| `fb_closed_first_player_holds_under_WLPO` | Theorem | построение стратегии вечного удержания игрока I в замкнутой игре ценой YesNoChoice и WLPO |
+| `determinacy_of_fb_closed_games_iff_LPO` | Theorem | при YesNoChoice и b n ≥ 1: детерминированность всех замкнутых игр с ветвлением b равносильна LPO |
+| `fb_play_stream` | Definition | бесконечный поток ходов nat -> nat, порождённый стратегиями s и t при профиле ветвления b |
+| `fb_play_stream_at_horizon` | Lemma | совпадение первых N координат бесконечного потока fb_play_stream с конечным префиксом партии длины N |
+| `fb_has_horizon_modulus` | Definition | наличие конечного модуля непрерывности (горизонта N) у функции выигрыша Payoff на бесконечных потоках ходов |
+| `clopen_fb_game_determined_0ax` | Theorem | если выигрыш определён первыми N ходами (модуль горизонта N дан), у одного из игроков есть вычисленная выигрышная стратегия — без посылок |
+| `cb_play` | Fixpoint | разыгрывание первых k ходов в счётно-ветвящейся бесконечной игре со свободным выбором натуральных чисел на каждом шаге |
+| `cb_play_length` | Lemma | равенство длины позиции cb_play s t k числу сделанных ходов k |
+| `cb_first_wins` | Definition | условие выигрышной стратегии игрока I в счётно-ветвящейся открытой игре над всеми натуральными ходами |
+| `cb_second_wins` | Definition | условие выигрышной стратегии игрока II в счётно-ветвящейся открытой игре над всеми натуральными ходами |
+| `cb_determined` | Definition | стратегическая детерминированность счётно-ветвящейся открытой бесконечной игры |
+| `cb_play_from` | Fixpoint | продолжение партии счётно-ветвящейся игры на r ходов из произвольной накопленной истории h |
+| `cb_play_from_snoc` | Lemma | одношаговое разложение продолжения партии cb_play_from справа при добавлении r + 1-го хода |
+| `cb_play_eq_from_nil` | Lemma | совпадение полной партии cb_play s t k с продолжением cb_play_from [] s t k из пустой истории |
+| `cb_play_from_length` | Lemma | формула длины позиции cb_play_from h s t r = length h + r |
+| `cb_play_from_prefix` | Lemma | представление позиции cb_play_from h s t r в виде конкатенации начальной истории h и суффикса новых ходов |
+| `W_depth` | Definition | базовое открытое условие выигрыша по первым d ходам бесконечной счётно-ветвящейся партии |
+| `W_depth_is_open` | Lemma | доказательство открытости условия W_depth d g относительно продолжения позиции |
+| `firstn_app_exact` | Lemma | извлечение точного левого слагаемого l1 функцией firstn (length l1) (l1 ++ l2) |
+| `override_at` | Definition | локальное переопределение хода стратегии ровно в одной позиции h без изменения ходов в более длинных позициях |
+| `cb_play_from_override_longer` | Lemma | инвариантность продолжения партии cb_play_from из более длинной позиции h относительно override_at в короткой позиции h0 |
+| `W_rung_game` | Definition | открытое платёжное условие счётно-ветвящейся игры, согласованное по чётности Nat.even d с предикатом wins d g [] из QuantifierDepthLadder.v |
+| `W_rung_game_is_open` | Lemma | открытость платёжного условия W_rung_game d g для любой глубины d и булевой таблицы g |
+| `cb_strategy_I_extracts_wins` | Lemma | индуктивное извлечение чередующейся кванторной победы wins r g (rev h) из выигрышной стратегии игрока I в счётно-ветвящейся игре |
+| `cb_strategy_II_refutes_wins` | Lemma | индуктивное опровержение ~ wins r g (rev h) из выигрышной стратегии игрока II с помощью локальных подстановок override_at |
+| `countably_branching_open_determinacy_gives_all_rungs` | Theorem | оценка снизу: из детерминированности всех открытых игр со счётным числом ходов на шаге следует rung d при каждом d, без посылок |
+| `countably_branching_open_determinacy_gives_LPO_omega` | Corollary | следствие: из той же детерминированности следует LPO_omega |
+| `games_hierarchy_capstone` | Theorem | свод: конечные горизонты без посылок; открытые и замкнутые игры при конечном ветвлении ↔ LPO при YesNoChoice; игры с модулем горизонта без посылок; детерминированность открытых игр со счётным ветвлением → все рунги |
+
+**Key lemmas (deep):**
+
+- **`determinacy_of_fb_open_games_iff_LPO`** - Для всякого профиля b с b n ≥ 1, при YesNoChoice: «всякая открытая игра с ветвлением b детерминирована (у первого есть выигрышная стратегия или у второго)» равносильно LPO. Сторона «детерминированность → LPO» посылки не требует. _(open game, LPO)_
+- **`determinacy_of_fb_closed_games_iff_LPO`** - Двойственная теорема: при YesNoChoice детерминированность всех замкнутых игр с ветвлением b равносильна LPO. Роли меняются: стратегия побега второго игрока вычисляется при известном горизонте, стратегия удержания первого строится при YesNoChoice и WLPO. _(closed game, LPO)_
+- **`fb_every_finite_horizon_is_free`** - Без посылок: на каждом горизонте n либо у первого есть стратегия выигрыша не позже n-го хода, либо у второго — стратегия удержания на n ходов. Обе вычислены обратной индукцией force_fb. _(backward induction)_
+- **`clopen_fb_game_determined_0ax`** - Без посылок: если значение Payoff определено первыми N ходами партии, то либо у первого есть стратегия с Payoff = true против всякой стратегии второго, либо у второго — с Payoff = false против всякой стратегии первого. _(horizon modulus)_
+- **`countably_branching_open_determinacy_gives_all_rungs`** - Без посылок: если всякая открытая игра со счётным числом ходов на шаге детерминирована, то при каждом d верен rung d. Вопрос глубины d записан в открытую игру W_rung_game d g. _(countable branching, lower bound)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом цена открытой детерминированности перенесена с двух ходов на шаге на любое конечное число ходов, меняющееся от шага к шагу, — LPO при посылке YesNoChoice; то же доказано для замкнутых игр; игры, выигрыш которых определён данным числом первых ходов, детерминированы без посылок; детерминированность открытых игр со счётным числом ходов на шаге влечёт каждый рунг — без посылок.
+> _Caveat:_ Содержание классическое: теорема Гейла — Стюарта (1953); при конечном числе ходов на шаге три формулировки открытой детерминированности равносильны MP, LLPO и LPO (Сато, 2021). Здесь взята формулировка со стратегиями, и обе равносильности с LPO доказаны при посылке YesNoChoice: она нужна в сторону от LPO к детерминированности; от детерминированности открытых игр к LPO посылка не нужна. Теорема об играх «без посылок» — для выигрыша с данным модулем горизонта N. Для счётного числа ходов на шаге доказана только оценка снизу; оценки сверху и точной цены нет, борелевские игры — горизонт. Ход вне диапазона b n читается как ход 0.
 
