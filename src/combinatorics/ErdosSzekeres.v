@@ -26,7 +26,7 @@
 (*    Order (L5):     smallest position where a label exceeds its bound.  *)
 (*    Process (P4):   finite range, no completed infinity.                *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 12 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

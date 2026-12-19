@@ -21,7 +21,7 @@
    "note": "Место П2. закрыто 15.12.2026 (слово автора 346-а…349-а): сказано, что доказательства свои; совпадение находят ErdosSzekeres.first_collision_j_some, pigeonhole_via_L5."
   },
   {
-   "line": 95,
+   "line": 101,
    "theorem": null,
    "claim": "в кольце формальных рядов — равенство процессов коэффициентов, без вопроса о сходимости. И это",
    "page_price": "",
@@ -29,7 +29,7 @@
    "note": "Место П3. закрыто 15.12.2026 (слово автора 346-а…349-а): CatalanSeries.catalan_generating_equation, catalan_series_is_the_only_solution."
   },
   {
-   "line": 127,
+   "line": 138,
    "theorem": null,
    "claim": "измерена[^9]. Из неё следует бесконечный принцип Дирихле, а он стоит ровно LPO — ответа на",
    "page_price": "",
@@ -37,24 +37,87 @@
    "note": "Место П4. закрыто 15.12.2026 (слово автора 346-а…349-а): InfinitePigeonholePrice; общий конечный случай — FiniteRamsey.ramsey_search."
   },
   {
-   "line": 175,
+   "line": 186,
    "theorem": "pascal_identity",
    "file": "src/stdlib/Combinatorics.v",
-   "claim": "[^1]: `fact`, `binomial` и `pascal_identity` (в `stdlib/Combinatorics`): вычислимые функции с доказанными рекуррентными свойствами. Машин",
+   "claim": "[^1]: `fact`, `binomial` и `pascal_identity` (в `src/stdlib/Combinatorics.v`, 22 `Qed`): вычислимые функции с доказанными рекуррентными свойствами. Циклов",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Combinatorics.v:106): Lemma pascal_identity : forall n k, binomial (S n) (S k) = binomial n k + binomial n (S k). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Combinatorics.v:106): Lemma pascal_identity : forall n k, binomial (S n) (S k) = binomial n k + binomial n (S k). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 175,
+   "line": 186,
    "theorem": null,
-   "claim": "[^1]: `fact`, `binomial` и `pascal_identity` (в `stdlib/Combinatorics`): вычислимые функции с доказанными рекуррентными свойствами. Машинно проверено, 0 аксиом.",
+   "claim": "[^1]: `fact`, `binomial` и `pascal_identity` (в `src/stdlib/Combinatorics.v`, 22 `Qed`): вычислимые функции с доказанными рекуррентными свой",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имена и файл названы."
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имена и файл названы. Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 176,
+   "line": 186,
+   "theorem": "cycle_exists",
+   "file": "src/combinatorics/CycleInPermutation.v",
+   "claim": "тура перестановок через L5-поиск наименьшего периода и канонических представителей орбит: `cycle_exists`, `cycle_length_minimal` (`src/combinatorics/CycleInPermutation.v`, 19 `Qed`), `orbit_partition` (`src/combina",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/CycleInPermutation.v:360) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem cycle_exists : forall sigma n x, is_perm sigma n -> x < n -> exists k, 1 <= k /\\ k <= n /\\ iter_sigma sigma k x = x."
+  },
+  {
+   "line": 186,
+   "theorem": "cycle_length_minimal",
+   "file": "src/combinatorics/CycleInPermutation.v",
+   "claim": "к через L5-поиск наименьшего периода и канонических представителей орбит: `cycle_exists`, `cycle_length_minimal` (`src/combinatorics/CycleInPermutation.v`, 19 `Qed`), `orbit_partition` (`src/combinatorics/CycleDecompositio",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/CycleInPermutation.v:413) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem cycle_length_minimal : forall sigma n x k, cycle_length sigma n x = Some k -> forall k', 1 <= k' < k -> iter_sigma sigma k' x <> x."
+  },
+  {
+   "line": 186,
+   "theorem": "fixed_iff_cycle_length_1",
+   "file": "src/combinatorics/PermutationFixedPoints.v",
+   "claim": "Qed`), `orbit_min_smallest` (`src/combinatorics/OrbitMin.v`, 10 `Qed`), неподвижные точки `fixed_iff_cycle_length_1` (`src/combinatorics/PermutationFixedPoints.v`, 7 `Qed`), инволюции `involution_iff_cycle_12` (`src/combinator",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/PermutationFixedPoints.v:52) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem fixed_iff_cycle_length_1 : forall sigma n x, is_perm sigma n -> x < n -> 1 <= n -> (sigma x = x <-> cycle_length sigma n x = Some 1)."
+  },
+  {
+   "line": 186,
+   "theorem": "involution_iff_cycle_12",
+   "file": "src/combinatorics/PermutationInvolution.v",
+   "claim": "ed_iff_cycle_length_1` (`src/combinatorics/PermutationFixedPoints.v`, 7 `Qed`), инволюции `involution_iff_cycle_12` (`src/combinatorics/PermutationInvolution.v`, 5 `Qed`) и порядок перестановки `perm_identity_iff` (`src/combi",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/PermutationInvolution.v:61) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem involution_iff_cycle_12 : forall sigma n, is_perm sigma n -> ((forall x, x < n -> iter_sigma sigma 2 x = x) <-> (forall x, x < n -> forall k, cycle_length sigma n x = Some k -> k = 1 \\/ k = 2))."
+  },
+  {
+   "line": 186,
+   "theorem": "orbit_min_smallest",
+   "file": "src/combinatorics/OrbitMin.v",
+   "claim": "on.v`, 19 `Qed`), `orbit_partition` (`src/combinatorics/CycleDecomposition.v`, 11 `Qed`), `orbit_min_smallest` (`src/combinatorics/OrbitMin.v`, 10 `Qed`), неподвижные точки `fixed_iff_cycle_length_1` (`src/combinatorics/",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/OrbitMin.v:116) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem orbit_min_smallest : forall sigma n x y, is_perm sigma n -> x < n -> In y (orbit sigma n x) -> y <= n -> orbit_min sigma n x <= y."
+  },
+  {
+   "line": 186,
+   "theorem": "orbit_partition",
+   "file": "src/combinatorics/CycleDecomposition.v",
+   "claim": "cle_exists`, `cycle_length_minimal` (`src/combinatorics/CycleInPermutation.v`, 19 `Qed`), `orbit_partition` (`src/combinatorics/CycleDecomposition.v`, 11 `Qed`), `orbit_min_smallest` (`src/combinatorics/OrbitMin.v`, 1",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/CycleDecomposition.v:247) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem orbit_partition : forall sigma n x y, is_perm sigma n -> x < n -> y < n -> (forall z, In z (orbit sigma n x) <-> In z (orbit sigma n y)) \\/ (forall z, ~ (In z (orbit sigma n x) /\\ In z (orbit sigma n y)))."
+  },
+  {
+   "line": 186,
+   "theorem": "perm_identity_iff",
+   "file": "src/combinatorics/PermutationOrder.v",
+   "claim": "f_cycle_12` (`src/combinatorics/PermutationInvolution.v`, 5 `Qed`) и порядок перестановки `perm_identity_iff` (`src/combinatorics/PermutationOrder.v`, 7 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/PermutationOrder.v:123) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem perm_identity_iff : forall sigma n m, is_perm sigma n -> ((forall x, x < n -> iter_sigma sigma m x = x) <-> (forall x, x < n -> forall k, cycle_length sigma n x = Some k -> m mod k = 0))."
+  },
+  {
+   "line": 187,
    "theorem": "row_sum_pow2",
    "file": "src/stdlib/CombinatoricsExt.v",
    "claim": "[^2]: `row_sum_pow2`: сумма $n$-й строки треугольника Паскаля равна $2^n$; `binomial_sym`: $\\binom{n}{k}=\\binom{n}{n",
@@ -63,123 +126,231 @@
    "note": "Формулировка сверена с файлом (CombinatoricsExt.v:81): Theorem row_sum_pow2 : forall n, row_sum n = 2 ^ n. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 176,
+   "line": 187,
    "theorem": "binomial_sym",
    "file": "src/stdlib/CombinatoricsExt.v",
-   "claim": "[^2]: `row_sum_pow2`: сумма $n$-й строки треугольника Паскаля равна $2^n$; `binomial_sym`: $\\binom{n}{k}=\\binom{n}{n-k}$. Машинно проверено, 0 аксиом.",
+   "claim": "[^2]: `row_sum_pow2`: сумма $n$-й строки треугольника Паскаля равна $2^n$; `binomial_sym`: $\\binom{n}{k}=\\binom{n}{n-k}$ (в `src/stdlib/CombinatoricsExt.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:36): Theorem binomial_sym : forall n k, k <= n -> binomial n k = binomial n (n - k). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:36): Theorem binomial_sym : forall n k, k <= n -> binomial n k = binomial n (n - k). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 177,
+   "line": 188,
    "theorem": "finite_pigeonhole_engine",
    "file": "src/stdlib/CombinatoricsExt.v",
-   "claim": "[^3]: `finite_pigeonhole_engine` (в `CombinatoricsExt`): $n+1$ предмет нельзя разложить по $n$ ящикам без повторения",
+   "claim": "[^3]: `finite_pigeonhole_engine` (в `src/stdlib/CombinatoricsExt.v`, 12 `Qed`): $n+1$ предмет нельзя разложить по $n$ ящикам без повторения. С",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:120): Theorem finite_pigeonhole_engine : forall (l : list nat) (n : nat), length l > n -> (forall x, In x l -> x < n) -> NoDup l -> False. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (CombinatoricsExt.v:120): Theorem finite_pigeonhole_engine : forall (l : list nat) (n : nat), length l > n -> (forall x, In x l -> x < n) -> NoDup l -> False. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 177,
+   "line": 188,
    "theorem": "first_collision_j_some",
    "file": "src/combinatorics/ErdosSzekeres.v",
-   "claim": "t`): $n+1$ предмет нельзя разложить по $n$ ящикам без повторения. Само совпадение находят `first_collision_j_some` и `pigeonhole_via_L5` (в `combinatorics/ErdosSzekeres`): первую пару с одинаковым ящи",
+   "claim": "d`): $n+1$ предмет нельзя разложить по $n$ ящикам без повторения. Само совпадение находят `first_collision_j_some` и `pigeonhole_via_L5` (в `src/combinatorics/ErdosSzekeres.v`, 12 `Qed`): первую пару с одинаковым ящиком. Нак",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ErdosSzekeres.v:143): Theorem first_collision_j_some : forall n m (f : nat -> nat), (forall i, i < n -> f i < m) -> m < n -> exists j, first_collision_j f n = Some j /\\ j < n /\\ exists i, i < j /\\ f i = f j. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ErdosSzekeres.v:143): Theorem first_collision_j_some : forall n m (f : nat -> nat), (forall i, i < n -> f i < m) -> m < n -> exists j, first_collision_j f n = Some j /\\ j < n /\\ exists i, i < j /\\ f i = f j. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 177,
+   "line": 188,
    "theorem": "pigeonhole_via_L5",
    "file": "src/combinatorics/ErdosSzekeres.v",
-   "claim": "азложить по $n$ ящикам без повторения. Само совпадение находят `first_collision_j_some` и `pigeonhole_via_L5` (в `combinatorics/ErdosSzekeres`): первую пару с одинаковым ящиком. Накачка автоматов (Час",
+   "claim": "азложить по $n$ ящикам без повторения. Само совпадение находят `first_collision_j_some` и `pigeonhole_via_L5` (в `src/combinatorics/ErdosSzekeres.v`, 12 `Qed`): первую пару с одинаковым ящиком. Накачка автоматов (Часть ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ErdosSzekeres.v:182): Theorem pigeonhole_via_L5 : forall (n m : nat) (f : nat -> nat), (forall i, i < n -> f i < m) -> m < n -> exists i j, i < j /\\ j < n /\\ f i = f j. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ErdosSzekeres.v:182): Theorem pigeonhole_via_L5 : forall (n m : nat) (f : nat -> nat), (forall i, i < n -> f i < m) -> m < n -> exists i j, i < j /\\ j < n /\\ f i = f j. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 179,
+   "line": 188,
+   "theorem": "decide_sdr_or_hall_violator_spec",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "riage_iff` с конструктивным алгоритмом увеличивающих цепей `decide_sdr_or_hall_violator` (`decide_sdr_or_hall_violator_spec`, `src/combinatorics/HallMarriageGeneralAndRamsey34.v`, 57 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:637) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem decide_sdr_or_hall_violator_spec : forall sets : list (list nat), match decide_sdr_or_hall_violator sets with | inl rep => is_sdr sets rep | inr viol => NoDup viol /\\ (forall i, In i viol -> i < length sets) /\\ length (union_over sets viol) < length viol end."
+  },
+  {
+   "line": 188,
+   "theorem": "hall_marriage_iff",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "g_hall_sdr_exists` (`src/combinatorics/HallsMarriage.v`, 14 `Qed`) и общая равносильность `hall_marriage_iff` с конструктивным алгоритмом увеличивающих цепей `decide_sdr_or_hall_violator` (`decide_sdr_or_hall_violator_s",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:772) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem hall_marriage_iff : forall sets : list (list nat), (exists rep : list nat, is_sdr sets rep) <-> hall_condition sets."
+  },
+  {
+   "line": 188,
+   "theorem": "strong_hall_sdr_exists",
+   "file": "src/combinatorics/HallsMarriage.v",
+   "claim": " того же рода. Системы различных представителей и теорема Холла о свадьбах: жадный случай `strong_hall_sdr_exists` (`src/combinatorics/HallsMarriage.v`, 14 `Qed`) и общая равносильность `hall_marriage_iff` с конструктивным а",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallsMarriage.v:319) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem strong_hall_sdr_exists : forall sets, strong_hall sets -> exists rep, greedy_sdr sets = Some rep /\\ is_sdr sets rep."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_0",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^4]: `catalan` и конкретные значения `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ в `src/std",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/CombinatoricsExt.v:101) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma catalan_0 : catalan 0 = 1.   Proof. vm_compute. reflexivity. Qed."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_1",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^4]: `catalan` и конкретные значения `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ в `src/stdlib/Combinato",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/CombinatoricsExt.v:102) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma catalan_1 : catalan 1 = 1.   Proof. vm_compute. reflexivity. Qed."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_2",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^4]: `catalan` и конкретные значения `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ в `src/stdlib/CombinatoricsExt.v`, 1",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/CombinatoricsExt.v:103) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma catalan_2 : catalan 2 = 2.   Proof. vm_compute. reflexivity. Qed."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_3",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^4]: `catalan` и конкретные значения `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ в `src/stdlib/CombinatoricsExt.v`, 12 `Qed`), а т",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/CombinatoricsExt.v:104) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma catalan_3 : catalan 3 = 5.   Proof. vm_compute. reflexivity. Qed."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_4",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "[^4]: `catalan` и конкретные значения `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ в `src/stdlib/CombinatoricsExt.v`, 12 `Qed`), а также явный вы",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/CombinatoricsExt.v:105) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma catalan_4 : catalan 4 = 14.  Proof. vm_compute. reflexivity. Qed."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_5",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "n` и конкретные значения `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ в `src/stdlib/CombinatoricsExt.v`, 12 `Qed`), а также явный вывод через лем",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/CombinatoricsExt.v:106) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma catalan_5 : catalan 5 = 42.  Proof. vm_compute. reflexivity. Qed."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_6",
+   "file": "src/stdlib/CombinatoricsExt.v",
+   "claim": "ые значения `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ в `src/stdlib/CombinatoricsExt.v`, 12 `Qed`), а также явный вывод через лемму о цикле `c",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/CombinatoricsExt.v:107) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma catalan_6 : catalan 6 = 132. Proof. vm_compute. reflexivity. Qed."
+  },
+  {
+   "line": 189,
+   "theorem": "catalan_explicit_formula",
+   "file": "src/Catalan.v",
+   "claim": "32$ в `src/stdlib/CombinatoricsExt.v`, 12 `Qed`), а также явный вывод через лемму о цикле `catalan_explicit_formula` (в `src/Catalan.v`, 84 `Qed`); ноль-индексация — техническая условность Rocq. Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Catalan.v:1782) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem catalan_explicit_formula : forall n, (n + 1) * num_dyck n = binomial (2 * n) n."
+  },
+  {
+   "line": 190,
    "theorem": "catalan_recurrence",
    "file": "src/Catalan_recurrence.v",
-   "claim": "[^5]: `catalan_recurrence` (в `Catalan_recurrence`): рекуррентность $C_{n+1}=\\sum C_i C_{n-i}$ через биекцию «первог",
+   "claim": "[^5]: `catalan_recurrence` (в `src/Catalan_recurrence.v`, 51 `Qed`): рекуррентность $C_{n+1}=\\sum C_i C_{n-i}$ через биекцию «первого во",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Catalan_recurrence.v:1213): Theorem catalan_recurrence : forall n, num_dyck (S n) = catalan_conv n. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Catalan_recurrence.v:1213): Theorem catalan_recurrence : forall n, num_dyck (S n) = catalan_conv n. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 179,
+   "line": 190,
    "theorem": "catalan_andre_formula",
    "file": "src/Andre_reflection.v",
-   "claim": "\\sum C_i C_{n-i}$ через биекцию «первого возврата» на решётчатых путях; отражение Андре — `catalan_andre_formula` (в `Andre_reflection`) — даёт независимую проверку замкнутой формы. Машинно проверено,",
+   "claim": "\\sum C_i C_{n-i}$ через биекцию «первого возврата» на решётчатых путях; отражение Андре — `catalan_andre_formula` и `catalan_forms_consistent` (в `src/Andre_reflection.v`, 20 `Qed`) — даёт независимую проверку замкнутой фор",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Andre_reflection.v:128): Theorem catalan_andre_formula : forall n, num_dyck n = binomial (2 * n) n - binomial (2 * n) (n + 1). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Andre_reflection.v:128): Theorem catalan_andre_formula : forall n, num_dyck n = binomial (2 * n) n - binomial (2 * n) (n + 1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 179,
+   "line": 190,
    "theorem": null,
-   "claim": "[^5]: `catalan_recurrence` (в `Catalan_recurrence`): рекуррентность $C_{n+1}=\\sum C_i C_{n-i}$ через биекцию «первого возврата» на решётчатых путях; отражение Андре — `catalan_andre_formula` (в `Andre_reflection`) — даёт независимую проверку замкнутой формы. Машинно проверено, 0 аксиом.",
+   "claim": "[^5]: `catalan_recurrence` (в `src/Catalan_recurrence.v`, 51 `Qed`): рекуррентность $C_{n+1}=\\sum C_i C_{n-i}$ через биекцию «первого возвра",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имена и файл названы."
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имена и файл названы. Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 180,
+   "line": 190,
+   "theorem": "catalan_forms_consistent",
+   "file": "src/Andre_reflection.v",
+   "claim": "екцию «первого возврата» на решётчатых путях; отражение Андре — `catalan_andre_formula` и `catalan_forms_consistent` (в `src/Andre_reflection.v`, 20 `Qed`) — даёт независимую проверку замкнутой формы. Машинно проверено, 0 акси",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Andre_reflection.v:169) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem catalan_forms_consistent : forall n, (n + 1) * num_dyck n = binomial (2 * n) n <-> num_dyck n + binomial (2 * n) (n + 1) = binomial (2 * n) n."
+  },
+  {
+   "line": 191,
    "theorem": "num_motzkin_closed",
    "file": "src/Motzkin.v",
-   "claim": "[^6]: `num_motzkin_closed` (в `Motzkin`): $M_n=\\sum_k \\binom{n}{2k}C_k$ — извлечением коэффициента, биномиальным пре",
+   "claim": "[^6]: `num_motzkin_closed` (в `src/Motzkin.v`, 36 `Qed`): $M_n=\\sum_k \\binom{n}{2k}C_k$ — извлечением коэффициента, биномиальным преобра",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Motzkin.v:510): Theorem num_motzkin_closed : forall n, num_motzkin n = motzkin_closed n. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Motzkin.v:510): Theorem num_motzkin_closed : forall n, num_motzkin n = motzkin_closed n. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 180,
+   "line": 191,
    "theorem": null,
-   "claim": "[^6]: `num_motzkin_closed` (в `Motzkin`): $M_n=\\sum_k \\binom{n}{2k}C_k$ — извлечением коэффициента, биномиальным преобразованием и обращением нечётных членов в нуль. Машинно проверено, 0 аксиом.",
+   "claim": "[^6]: `num_motzkin_closed` (в `src/Motzkin.v`, 36 `Qed`): $M_n=\\sum_k \\binom{n}{2k}C_k$ — извлечением коэффициента, биномиальным преобразова",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имя и файл названы."
+   "note": "Место П5. закрыто 15.12.2026 (слово автора 346-а…349-а): имя и файл названы. Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 181,
+   "line": 192,
    "theorem": "enum_forces_triangle",
    "file": "src/cs/RamseyBoundary.v",
-   "claim": "[^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_comput",
+   "claim": "[^7]: `enum_forces_triangle`: проверка `mono15` по всем $2^{15}$ раскраскам `all_vectors` выполнена через `vm_compute`; отсюда `R33_upper`",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (RamseyBoundary.v:100): Lemma enum_forces_triangle : forallb mono15 (all_vectors 15) = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:100): Lemma enum_forces_triangle : forallb mono15 (all_vectors 15) = true. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 181,
+   "line": 192,
    "theorem": "R33_upper",
    "file": "src/cs/RamseyBoundary.v",
-   "claim": "b mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник. Чистая Element-операция: разрешимо конечным перебором, 0 аксиом",
+   "claim": "а `mono15` по всем $2^{15}$ раскраскам `all_vectors` выполнена через `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник (в `src/cs/RamseyBoundary.v`, 15 `Qed`). Чистая Element-операция: разрешимо",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (RamseyBoundary.v:105): Theorem R33_upper : forall c : nat -> nat -> bool, mono15 (edges6 c) = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:105): Theorem R33_upper : forall c : nat -> nat -> bool, mono15 (edges6 c) = true. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 181,
+   "line": 192,
    "theorem": "vm_compute",
    "external": true,
-   "claim": "[^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true` — все $2^{15}$ раскрасок проверены `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник. Чистая Element-операция: р",
+   "claim": "es_triangle`: проверка `mono15` по всем $2^{15}$ раскраскам `all_vectors` выполнена через `vm_compute`; отсюда `R33_upper`: любая раскраска даёт треугольник (в `src/cs/RamseyBoundary.v`, 15 `Qed`). Чистая Element",
    "page_price": "",
    "verdict": "ok",
    "assumptions": "не применимо",
-   "note": "Слово языка Rocq (способ вычисления), а не имя теоремы."
+   "note": "Слово языка Rocq (способ вычисления), а не имя теоремы. Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 182,
+   "line": 193,
    "theorem": "R33_lower",
    "file": "src/cs/RamseyBoundary.v",
-   "claim": "[^8]: `R33_lower`: `hasmono5 c5 = false` — явная раскраска $c_5$ пятиугольника без одноцветного треугольника; для ме",
+   "claim": "[^8]: `R33_lower` (`hasmono5` на явной раскраске пятиугольника `c5` даёт `false`, в `src/cs/RamseyBoundary.v`, 15 `Qed`): раскр",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (RamseyBoundary.v:129): Theorem R33_lower : hasmono5 c5 = false. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (RamseyBoundary.v:129): Theorem R33_lower : hasmono5 c5 = false. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 182,
+   "line": 193,
    "theorem": "ramsey_3_3",
    "file": "src/cs/RamseyBoundary.v",
    "claim": "ного треугольника; для меньшего числа вершин берётся её часть. Вместе с верхней границей: `ramsey_3_3` ($R(3,3)=6$) и `ramsey_decidable`.",
@@ -188,7 +359,7 @@
    "note": "Формулировка сверена с файлом (RamseyBoundary.v:133): Theorem ramsey_3_3 : (forall c, mono15 (edges6 c) = true) /\\ (exists c, hasmono5 c = false). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 182,
+   "line": 193,
    "theorem": "ramsey_decidable",
    "file": "src/cs/RamseyBoundary.v",
    "claim": "его числа вершин берётся её часть. Вместе с верхней границей: `ramsey_3_3` ($R(3,3)=6$) и `ramsey_decidable`.",
@@ -197,43 +368,43 @@
    "note": "Формулировка сверена с файлом (RamseyBoundary.v:138): Corollary ramsey_decidable : forall c, { mono15 (edges6 c) = true } + { mono15 (edges6 c) = false }. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 183,
+   "line": 194,
    "theorem": "pigeonhole_and_ramsey_across_the_boundary",
    "file": "src/combinatorics/InfinitePigeonholePrice.v",
-   "claim": "[^9]: `pigeonhole_and_ramsey_across_the_boundary` (в `combinatorics/InfinitePigeonholePrice`) собирает цены: на кажд",
+   "claim": "[^9]: `pigeonhole_and_ramsey_across_the_boundary` (в `src/combinatorics/InfinitePigeonholePrice.v`, 19 `Qed`) собирает цены: на каждой конечной стадии ящик с п",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:261): Theorem pigeonhole_and_ramsey_across_the_boundary : (forall c k, k < times c (leader c k) (2 * k + 1)) /\\ (InfinitePigeonhole -> LPO) /\\ (YesNoChoice -> LPO -> InfinitePigeonhole) /\\ (LPO_omega -> InfinitePigeonhole) /\\ (InfiniteRamsey -> InfinitePigeonhole) /\\ (LEM -> Witness -> InfiniteRamsey). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:261): Theorem pigeonhole_and_ramsey_across_the_boundary : (forall c k, k < times c (leader c k) (2 * k + 1)) /\\ (InfinitePigeonhole -> LPO) /\\ (YesNoChoice -> LPO -> InfinitePigeonhole) /\\ (LPO_omega -> InfinitePigeonhole) /\\ (InfiniteRamsey -> InfinitePigeonhole) /\\ (LEM -> Witness -> InfiniteRamsey). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 183,
+   "line": 194,
    "theorem": "finite_pigeonhole_two_colours",
    "file": "src/combinatorics/InfinitePigeonholePrice.v",
-   "claim": "ePigeonholePrice`) собирает цены: на каждой конечной стадии ящик с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дири",
+   "claim": "rice.v`, 19 `Qed`) собирает цены: на каждой конечной стадии ящик с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дирихле равносилен `LPO` при правил",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:51): Theorem finite_pigeonhole_two_colours : forall c k, k < times c (leader c k) (2 * k + 1). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:51): Theorem finite_pigeonhole_two_colours : forall c k, k < times c (leader c k) (2 * k + 1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 183,
+   "line": 194,
    "theorem": "infinite_ramsey_gives_LPO",
    "file": "src/combinatorics/InfinitePigeonholePrice.v",
-   "claim": "на каждой конечной стадии ящик с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дирихле равносилен LPO при правиле, ко",
+   "claim": "на каждой конечной стадии ящик с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дирихле равносилен `LPO` при правиле, которое записывает ответы «",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:167): Corollary infinite_ramsey_gives_LPO : InfiniteRamsey -> LPO. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:167): Corollary infinite_ramsey_gives_LPO : InfiniteRamsey -> LPO. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 183,
+   "line": 194,
    "theorem": "infinite_pigeonhole_is_LPO",
    "file": "src/combinatorics/InfinitePigeonholePrice.v",
-   "claim": "к с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дирихле равносилен LPO при правиле, которое записывает ответы «да —",
+   "claim": "к с перевесом вычисляется (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO` — бесконечный Дирихле равносилен `LPO` при правиле, которое записывает ответы «да — нет» в одну последователь",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:111): Theorem infinite_pigeonhole_is_LPO : YesNoChoice -> (InfinitePigeonhole <-> LPO). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:111): Theorem infinite_pigeonhole_is_LPO : YesNoChoice -> (InfinitePigeonhole <-> LPO). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 183,
+   "line": 194,
    "theorem": "infinite_ramsey_from_premises",
    "file": "src/combinatorics/InfinitePigeonholePrice.v",
    "claim": "бесконечный Рамсей следует из исключённого третьего вместе с правилом, указывающим номер (`infinite_ramsey_from_premises`). Предпосылки стоят в самих утверждениях. Машинно проверено, 0 аксиом.",
@@ -242,49 +413,85 @@
    "note": "Формулировка сверена с файлом (InfinitePigeonholePrice.v:256): Theorem infinite_ramsey_from_premises : LEM -> Witness -> InfiniteRamsey. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 184,
+   "line": 195,
    "theorem": "catalan_generating_equation",
    "file": "src/combinatorics/CatalanSeries.v",
-   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `combinatoric",
+   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `src/combinatorics/CatalanSeries.v`, 7 `Qe",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (CatalanSeries.v:58): Theorem catalan_generating_equation : fps_eq catalan_series (fps_add fps_one (fps_mul fps_X (fps_mul catalan_series catalan_series))). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (CatalanSeries.v:58): Theorem catalan_generating_equation : fps_eq catalan_series (fps_add fps_one (fps_mul fps_X (fps_mul catalan_series catalan_series))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 184,
+   "line": 195,
    "theorem": "catalan_series_is_the_only_solution",
    "file": "src/combinatorics/CatalanSeries.v",
-   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `combinatorics/CatalanSeries`): уравнение в",
+   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `src/combinatorics/CatalanSeries.v`, 7 `Qed`): уравнение в кольце формальных рядо",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (CatalanSeries.v:77): Theorem catalan_series_is_the_only_solution : forall F, fps_eq F (fps_add fps_one (fps_mul fps_X (fps_mul F F))) -> fps_eq F catalan_series. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (CatalanSeries.v:77): Theorem catalan_series_is_the_only_solution : forall F, fps_eq F (fps_add fps_one (fps_mul fps_X (fps_mul F F))) -> fps_eq F catalan_series. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 184,
+   "line": 195,
    "theorem": "catalan_discriminant",
    "file": "src/combinatorics/CatalanSeries.v",
-   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `combinatorics/CatalanSeries`): уравнение в кольце формальных рядов, единственность",
+   "claim": "[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution` и `catalan_discriminant` (в `src/combinatorics/CatalanSeries.v`, 7 `Qed`): уравнение в кольце формальных рядов, единственность его реш",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (CatalanSeries.v:94): Theorem catalan_discriminant : let D := fps_sub fps_one (fps_mul fps_two (fps_mul fps_X catalan_series)) in fps_eq (fps_mul D D) (fps_sub fps_one (fps_mul (fps_mul fps_two fps_two) fps_X)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (CatalanSeries.v:94): Theorem catalan_discriminant : let D := fps_sub fps_one (fps_mul fps_two (fps_mul fps_X catalan_series)) in fps_eq (fps_mul D D) (fps_sub fps_one (fps_mul (fps_mul fps_two fps_two) fps_X)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 185,
+   "line": 196,
    "theorem": "finite_ramsey",
    "file": "src/combinatorics/FiniteRamsey.v",
-   "claim": "[^11]: `finite_ramsey` и `ramsey_search` (в `combinatorics/FiniteRamsey`) с вычислимой границей `ramsey_bound` (`rams",
+   "claim": "[^11]: `finite_ramsey` и `ramsey_search` (в `src/combinatorics/FiniteRamsey.v`, 16 `Qed`) с вычислимой границей `ramsey_bound` (`ram",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FiniteRamsey.v:169): Theorem finite_ramsey : forall s t (l : list V), NoDup l -> ramsey_bound s t <= length l -> exists h, NoDup h /\\ (forall x, In x h -> In x l) /\\ ((length h = s /\\ one_colour V c true h) \\/ (length h = t /\\ one_colour V c false h)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FiniteRamsey.v:169): Theorem finite_ramsey : forall s t (l : list V), NoDup l -> ramsey_bound s t <= length l -> exists h, NoDup h /\\ (forall x, In x h -> In x l) /\\ ((length h = s /\\ one_colour V c true h) \\/ (length h = t /\\ one_colour V c false h)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
-   "line": 185,
+   "line": 196,
    "theorem": "ramsey_search",
    "file": "src/combinatorics/FiniteRamsey.v",
-   "claim": "[^11]: `finite_ramsey` и `ramsey_search` (в `combinatorics/FiniteRamsey`) с вычислимой границей `ramsey_bound` (`ramsey_bound 3 3 = 6`;",
+   "claim": "[^11]: `finite_ramsey` и `ramsey_search` (в `src/combinatorics/FiniteRamsey.v`, 16 `Qed`) с вычислимой границей `ramsey_bound` (`ramsey_bound` даёт $6",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (FiniteRamsey.v:132): Theorem ramsey_search : forall n s t, s + t <= n -> forall l : list V, ramsey_bound s t <= length l -> found s t l. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (FiniteRamsey.v:132): Theorem ramsey_search : forall n s t, s + t <= n -> forall l : list V, ramsey_bound s t <= length l -> found s t l. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 196,
+   "theorem": "handshaking_degree_sum_even",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "ое число Рамсея $R(3,4)=9$ доказано без перебора $2^{36}$ раскрасок: лемма о рукопожатиях `handshaking_degree_sum_even` (сумма $9\\times 3 = 27$ нечётна, поэтому у какой-то вершины $K_9$ не меньше четырёх красных или не меньше шес",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:808) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem handshaking_degree_sum_even : forall (n : nat) (E : nat -> nat -> bool), (forall u v, u < n -> v < n -> E u v = E v u) -> (forall u, u < n -> E u u = false) -> sum_nat_upto (deg_on n E) n = 2 * undirected_edge_count n E."
+  },
+  {
+   "line": 196,
+   "theorem": "R34_lower",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "восьми вершин по графу Вагнера `c8_wagner`, где нет ни красной тройки, ни синей четвёрки (`R34_lower`; свод — `ramsey_3_4_exact` в `src/combinatorics/HallMarriageGeneralAndRamsey34.v`, 57 `Qed`). Машинно провере",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:1349) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem R34_lower : ~ ((exists h : list nat, selected nat h (seq 0 8) /\\ length h = 3 /\\ one_colour nat c8_wagner true h) \\/ (exists h : list nat, selected nat h (seq 0 8) /\\ length h = 4 /\\ one_colour nat c8_wagner false h))."
+  },
+  {
+   "line": 196,
+   "theorem": "R34_upper",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "ёх красных или не меньше шести синих соседей), сведение шести синих соседей к $R(3,3)=6$ (`R34_upper`) и раскраска пар из восьми вершин по графу Вагнера `c8_wagner`, где нет ни красной тройки, ни синей четвёрки ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:1132) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem R34_upper : forall c : nat -> nat -> bool, (exists h : list nat, selected nat h (seq 0 9) /\\ length h = 3 /\\ one_colour nat c true h) \\/ (exists h : list nat, selected nat h (seq 0 9) /\\ length h = 4 /\\ one_colour nat c false h)."
+  },
+  {
+   "line": 196,
+   "theorem": "ramsey_3_4_exact",
+   "file": "src/combinatorics/HallMarriageGeneralAndRamsey34.v",
+   "claim": "фу Вагнера `c8_wagner`, где нет ни красной тройки, ни синей четвёрки (`R34_lower`; свод — `ramsey_3_4_exact` в `src/combinatorics/HallMarriageGeneralAndRamsey34.v`, 57 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (combinatorics/HallMarriageGeneralAndRamsey34.v:1366) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Theorem ramsey_3_4_exact : (forall c : nat -> nat -> bool, (exists h, selected nat h (seq 0 9) /\\ length h = 3 /\\ one_colour nat c true h) \\/ (exists h, selected nat h (seq 0 9) /\\ length h = 4 /\\ one_colour nat c false h)) /\\ (exists c : nat -> nat -> bool, ~ ((exists h, selected nat h (seq 0 8) /\\ length h = 3 /\\ one_colour nat c true h) \\/ (exists h, selected nat h (seq 0 8) /\\ length h = 4 /\\ one_colour nat c false h)))."
   }
  ]
 }

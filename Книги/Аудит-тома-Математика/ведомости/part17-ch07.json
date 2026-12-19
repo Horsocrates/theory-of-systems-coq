@@ -40,109 +40,127 @@
    "line": 135,
    "theorem": "cost_at_B8",
    "file": "src/stdlib/heisenberg/InformationUncertainty.v",
-   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (в `he",
+   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monoton",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InformationUncertainty.v:70): Lemma cost_at_B8 : cost_per_bit_16 8 == 1#2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InformationUncertainty.v:70): Lemma cost_at_B8 : cost_per_bit_16 8 == 1#2. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 135,
    "theorem": "cost_at_B4",
    "file": "src/stdlib/heisenberg/InformationUncertainty.v",
-   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (в `heisenberg/Infor",
+   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `s",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InformationUncertainty.v:64): Lemma cost_at_B4 : cost_per_bit_16 4 == 1#4. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InformationUncertainty.v:64): Lemma cost_at_B4 : cost_per_bit_16 4 == 1#4. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 135,
    "theorem": "cost_at_B2",
    "file": "src/stdlib/heisenberg/InformationUncertainty.v",
-   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (в `heisenberg/InformationUncertai",
+   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heis",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InformationUncertainty.v:58): Lemma cost_at_B2 : cost_per_bit_16 2 == 1#6. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InformationUncertainty.v:58): Lemma cost_at_B2 : cost_per_bit_16 2 == 1#6. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 135,
    "theorem": "cost_at_full",
    "file": "src/stdlib/heisenberg/InformationUncertainty.v",
-   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (в `heisenberg/InformationUncertainty`): неопред",
+   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/Informati",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InformationUncertainty.v:52): Lemma cost_at_full : cost_per_bit_16 1 == 49#200. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InformationUncertainty.v:52): Lemma cost_at_full : cost_per_bit_16 1 == 49#200. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 135,
    "theorem": "first_bit_most_expensive",
    "file": "src/stdlib/heisenberg/InformationUncertainty.v",
-   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (в `heisenberg/InformationUncertainty`): неопределённости блоков",
+   "claim": "[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (InformationUncertainty.v:84): Lemma first_bit_most_expensive : block_uncertainty_16 8 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 8. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (InformationUncertainty.v:84): Lemma first_bit_most_expensive : block_uncertainty_16 8 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 8. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 135,
+   "theorem": "cost_monotone_B4_B2",
+   "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+   "claim": "_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков на цепи $K{=}16$ задан",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/heisenberg/InformationUncertainty.v:102) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B4_B2 : block_uncertainty_16 4 * position_bits_16 2 > block_uncertainty_16 2 * position_bits_16 4."
+  },
+  {
+   "line": 135,
+   "theorem": "cost_monotone_B8_B4",
+   "file": "src/stdlib/heisenberg/InformationUncertainty.v",
+   "claim": "1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (в `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): неопределённости блоков",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/heisenberg/InformationUncertainty.v:93) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma cost_monotone_B8_B4 : block_uncertainty_16 8 * position_bits_16 4 > block_uncertainty_16 4 * position_bits_16 8."
   },
   {
    "line": 136,
    "theorem": "landauer_connection_synthesis",
    "file": "src/information/LandauerConnection.v",
-   "claim": "t{landauer\\_cost} T b=T\\cdot b$ (цена $\\propto T$, $\\propto$ числу битов, ноль при $T=0$; `landauer_connection_synthesis`); множитель $k\\ln 2$ поглощён в натуральные единицы. Структурный/символический",
+   "claim": ";b = T\\cdot b$ (цена $\\propto T$, $\\propto$ числу битов, ноль при $T=0$; `landauer_cost`, `landauer_connection_synthesis`); множитель $k\\ln 2$ поглощён в натуральные единицы. Структурный/символический закон связи информации и энерг",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LandauerConnection.v:90): Theorem landauer_connection_synthesis : (* Erasure costs energy *) 0 < landauer_cost (1#2) 1 /\\ (* Cost proportional to T *) landauer_cost 2 1 == 2 * landauer_cost 1 1 /\\ (* Zero T → zero cost *) landauer_cost 0 1 == 0 /\\ (* More entropy reduction → more cost *) erasure_energy 1 (1#2) 0 < erasure_en По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (LandauerConnection.v:90): Theorem landauer_connection_synthesis : (* Erasure costs energy *) 0 < landauer_cost (1#2) 1 /\\ (* Cost proportional to T *) landauer_cost 2 1 == 2 * landauer_cost 1 1 /\\ (* Zero T → zero cost *) landauer_cost 0 1 == 0 /\\ (* More entropy reduction → more cost *) erasure_energy 1 (1#2) 0 < erasure_en По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "walsh_donoho_stark_uncertainty",
    "file": "src/process/ProcessWalshUncertainty.v",
-   "claim": "[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (в `process/Pr",
+   "claim": "[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (в `src/process/ProcessWalshUncertainty.v`, 30",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessWalshUncertainty.v:296): Theorem walsh_donoho_stark_uncertainty : forall k (f : nat -> Q), 0 < seq_inner f f (pow2 k) -> (pow2 k <= support_count f (pow2 k) * support_count (walsh_transform k f) (pow2 k))%nat. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ProcessWalshUncertainty.v:296): Theorem walsh_donoho_stark_uncertainty : forall k (f : nat -> Q), 0 < seq_inner f f (pow2 k) -> (pow2 k <= support_count f (pow2 k) * support_count (walsh_transform k f) (pow2 k))%nat. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "walsh_uncertainty_sharp_dirac",
    "file": "src/process/ProcessWalshUncertainty.v",
-   "claim": "[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (в `process/ProcessWalshUncertainty`); в вопроса",
+   "claim": "[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (в `src/process/ProcessWalshUncertainty.v`, 30 `Qed`); в вопросах и битах — `qu",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessWalshUncertainty.v:441): Theorem walsh_uncertainty_sharp_dirac : forall k : nat, support_count (ket 0%nat) (pow2 k) = 1%nat /\\ support_count (walsh_transform k (ket 0%nat)) (pow2 k) = pow2 k /\\ (support_count (ket 0%nat) (pow2 k) * support_count (walsh_transform k (ket 0%nat)) (pow2 k) = pow2 k)%nat. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ProcessWalshUncertainty.v:441): Theorem walsh_uncertainty_sharp_dirac : forall k : nat, support_count (ket 0%nat) (pow2 k) = 1%nat /\\ support_count (walsh_transform k (ket 0%nat)) (pow2 k) = pow2 k /\\ (support_count (ket 0%nat) (pow2 k) * support_count (walsh_transform k (ket 0%nat)) (pow2 k) = pow2 k)%nat. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "walsh_uncertainty_sharp_dc",
    "file": "src/process/ProcessWalshUncertainty.v",
-   "claim": "[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (в `process/ProcessWalshUncertainty`); в вопросах и битах — `questions_for_place_",
+   "claim": "[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (в `src/process/ProcessWalshUncertainty.v`, 30 `Qed`); в вопросах и битах — `questions_for_place_and_frequenc",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ProcessWalshUncertainty.v:480): Theorem walsh_uncertainty_sharp_dc : forall k : nat, support_count dc_one (pow2 k) = pow2 k /\\ support_count (walsh_transform k dc_one) (pow2 k) = 1%nat /\\ (support_count dc_one (pow2 k) * support_count (walsh_transform k dc_one) (pow2 k) = pow2 k)%nat. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ProcessWalshUncertainty.v:480): Theorem walsh_uncertainty_sharp_dc : forall k : nat, support_count dc_one (pow2 k) = pow2 k /\\ support_count (walsh_transform k dc_one) (pow2 k) = 1%nat /\\ (support_count dc_one (pow2 k) * support_count (walsh_transform k dc_one) (pow2 k) = pow2 k)%nat. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "questions_for_place_and_frequency",
    "file": "src/information/BitsUncertainty.v",
-   "claim": "`walsh_uncertainty_sharp_dc` (в `process/ProcessWalshUncertainty`); в вопросах и битах — `questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (в `BitsUncertainty`",
+   "claim": "nty_sharp_dc` (в `src/process/ProcessWalshUncertainty.v`, 30 `Qed`); в вопросах и битах — `questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (в `src/information/BitsUncertainty.v`, 5 `Qed`). Машин",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (BitsUncertainty.v:51): Theorem questions_for_place_and_frequency : forall k f, 0 < seq_inner f f (pow2 k) -> (k <= Nat.log2_up (places k f) + Nat.log2_up (frequencies k f))%nat. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (BitsUncertainty.v:51): Theorem questions_for_place_and_frequency : forall k f, 0 < seq_inner f f (pow2 k) -> (k <= Nat.log2_up (places k f) + Nat.log2_up (frequencies k f))%nat. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "uncertainty_of_the_measure",
    "file": "src/information/BitsUncertainty.v",
-   "claim": "cess/ProcessWalshUncertainty`); в вопросах и битах — `questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (в `BitsUncertainty`). Машинно проверено, 0 аксиом.",
+   "claim": "WalshUncertainty.v`, 30 `Qed`); в вопросах и битах — `questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (в `src/information/BitsUncertainty.v`, 5 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (BitsUncertainty.v:61): Theorem uncertainty_of_the_measure : forall k f, 0 < seq_inner f f (pow2 k) -> forall n, qn k <= lg (places k f) n + lg (frequencies k f) n + 1 / qn (width n). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (BitsUncertainty.v:61): Theorem uncertainty_of_the_measure : forall k f, 0 < seq_inner f f (pow2 k) -> forall n, qn k <= lg (places k f) n + lg (frequencies k f) n + 1 / qn (width n). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "the_bound_is_reached",
    "file": "src/information/BitsUncertainty.v",
-   "claim": "; в вопросах и битах — `questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (в `BitsUncertainty`). Машинно проверено, 0 аксиом.",
+   "claim": "; в вопросах и битах — `questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (в `src/information/BitsUncertainty.v`, 5 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (BitsUncertainty.v:72): Theorem the_bound_is_reached : forall k, (Nat.log2_up (places k (ket 0)) = 0 /\\ Nat.log2_up (frequencies k (ket 0)) = k /\\ Nat.log2_up (places k dc_one) = k /\\ Nat.log2_up (frequencies k dc_one) = 0)%nat. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (BitsUncertainty.v:72): Theorem the_bound_is_reached : forall k, (Nat.log2_up (places k (ket 0)) = 0 /\\ Nat.log2_up (frequencies k (ket 0)) = k /\\ Nat.log2_up (places k dc_one) = k /\\ Nat.log2_up (frequencies k dc_one) = 0)%nat. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
   }
  ]
 }

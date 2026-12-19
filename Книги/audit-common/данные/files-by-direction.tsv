@@ -2185,7 +2185,7 @@ F12	2126	src/experimental/LithiumLattice.v	4		нет	7
 F12	2127	src/experimental/VacuumEnergy.v	4		нет	44
 F12	2129	src/information/ShannonUniqueness.v	4		нет	9
 F12	2136	src/crown/BornIsParseval.v	4		нет	13
-F12	2137	src/crown/CompressionIsPhysics.v	4		нет	8
+F12	2137	src/crown/CompressionIsPhysics.v	4		нет	7
 F12	2138	src/cs/BoundedHalting.v	4		нет	17
 F12	2139	src/cs/ChomskyHierarchy.v	4		нет	8
 F12	2140	src/cs/ComputationModel.v	4		нет	3

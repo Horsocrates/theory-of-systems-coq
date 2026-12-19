@@ -2,7 +2,7 @@
 (* E/R/R: Elements = graph types (chain, complete, star, cycle, ladder, Petersen)
          Roles = adjacency matrices, edge counts, spectral gaps
          Rules = ordering hbar_chain < hbar_cycle < ... < hbar_complete *)
-
+(* STATUS: 16 Qed, 0 Admitted, 0 axioms *)
 Require Import QArith.
 Require Import QArith.Qabs.
 Require Import Lia.

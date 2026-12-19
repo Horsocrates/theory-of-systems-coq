@@ -3,7 +3,7 @@
 (* Roles: entropy non-decrease under application of T *)
 (* Rules: concrete proofs for multiple initial states, iterated application *)
 (* Every start, every number of states, every stage: MixingGeneral.v (entropy_along_the_run) *)
-
+(* STATUS: 12 Qed, 0 Admitted, 0 axioms *)
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.DoublyStochastic.
 From ToS Require Import stdlib.foundations.MajorizationSchur.

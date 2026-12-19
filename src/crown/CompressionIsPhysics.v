@@ -1,11 +1,11 @@
 (** * CompressionIsPhysics.v — Compression pipeline = Physics simulator
-    Elements: CompressionPhysicsDictionary, pipeline steps identified
+    Elements: the compression pipeline as a PhysicalProcess; the table below is a reading
     Roles:    every compression step = physics step (same function)
     Rules:    graph determines physics; M determines resolution
-    STATUS:   8 Qed, 0 Admitted, 0 new axioms
+    STATUS:   7 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    THE IDENTIFICATION (not analogy):
+    THE DICTIONARY (a reading; the proved part is listed under SYNTHESIS):
 
     COMPRESSION:                    PHYSICS:
     signal f on graph G             field phi on lattice G
@@ -29,36 +29,6 @@ Import ListNotations.
 Open Scope Q_scope.
 
 From ToS Require Import foundation.PhysicalProcess.
-
-(* ================================================================ *)
-(*  THE DICTIONARY: COMPRESSION ↔ PHYSICS                            *)
-(* ================================================================ *)
-
-Record CPDictionary := mkCPD {
-  cpd_signal_is_field : Prop;
-  cpd_dft_is_modes : Prop;
-  cpd_truncation_is_measurement : Prop;
-  cpd_error_is_uncertainty : Prop;
-  cpd_graph_is_hamiltonian : Prop;
-  cpd_M_is_precision : Prop;
-}.
-
-Definition the_dictionary : CPDictionary := mkCPD
-  True   (* f ↔ phi: same type nat -> Q *)
-  True   (* DFT ↔ mode decomposition: same formula *)
-  True   (* keep M ↔ project: same operation *)
-  True   (* Parseval ↔ Born: proved in BornIsParseval.v *)
-  True   (* Laplacian ↔ Hamiltonian: same matrix *)
-  True.  (* M modes ↔ measurement resolution: same parameter *)
-
-Lemma dictionary_complete :
-  cpd_signal_is_field the_dictionary /\
-  cpd_dft_is_modes the_dictionary /\
-  cpd_truncation_is_measurement the_dictionary /\
-  cpd_error_is_uncertainty the_dictionary /\
-  cpd_graph_is_hamiltonian the_dictionary /\
-  cpd_M_is_precision the_dictionary.
-Proof. repeat split; exact I. Qed.
 
 (* ================================================================ *)
 (*  COMPRESSION AS PhysicalProcess                                   *)
@@ -162,8 +132,6 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================ *)
 
 Theorem compression_is_physics_synthesis :
-  (* Dictionary complete *)
-  cpd_signal_is_field the_dictionary /\
   (* Compression = PhysicalProcess *)
   pp_N compression_process = 4%nat /\
   (* Same energy function *)
@@ -174,12 +142,11 @@ Theorem compression_is_physics_synthesis :
   resolution 2 4 == 1 # 2 /\
   resolution 4 4 == 1.
 Proof.
-  split; [exact I |
   split; [exact compression_is_pp |
   split; [exact energy_is_energy |
   split; [reflexivity |
   split; [exact half_resolution |
-  exact full_resolution]]]]].
+  exact full_resolution]]]].
 Qed.
 
 (**

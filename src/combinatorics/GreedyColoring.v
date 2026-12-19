@@ -36,7 +36,7 @@
 (*    properness follows from the structure of color_ok, which is forced   *)
 (*    by the proper-coloring requirement.                                  *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 19 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

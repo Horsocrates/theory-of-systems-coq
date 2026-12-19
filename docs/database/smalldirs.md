@@ -2,7 +2,7 @@
 
 _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**49 files / 694 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=29 / s1=16 / s0=0
+**49 files / 693 Qed.** Score distribution: s5=0 / s4=0 / s3=4 / s2=29 / s1=16 / s0=0
 
 ---
 
@@ -239,21 +239,21 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 
 ## #96 - `src/crown/CompressionIsPhysics.v` - score 1 (exposition)
 
-**Compression is physics over Q: a dictionary (framing)**
+**Compression as a physical process over Q: the dictionary as a reading (framing)**
 
-- **Topic.** A compression-physics dictionary, the dictionary complete, compression as a process, compression = physical process, physics energy = compression energy, physics spectrum = compression spectrum, sound and light same type, all four same N, and resolution levels.
+- **Topic.** Compression as a process, compression = physical process, physics energy = compression energy, physics spectrum = compression spectrum, sound and light same type, all four same N, and resolution levels.
 - **Role.** Leaf of the crown branch (the compression<->physics framing). Self-contained.
-- **Counts.** Qed 8 / Admitted 0 / axioms 0
+- **Counts.** Qed 7 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith
-- **E/R/R.** _Elements:_ словарь сжатие↔физика; энергия/спектр. _Roles:_ сжатие = роль-процесс = физический процесс (отождествление). _Rules:_ compression_is_pp; energy_is_energy; physics_spectrum=compression_spectrum. _P4:_ конечные словарные соответствия над Q (Element); отождествление-переобрамление.
-- **Classical counterpart.** The analogy between data compression and physical mode truncation (same energy/spectrum) is a framing; here a small Q 'dictionary' tying compression to physics.
+- **E/R/R.** _Elements:_ процесс сжатия как PhysicalProcess; энергия/спектр. _Roles:_ сжатие = роль-процесс = физический процесс (отождествление). _Rules:_ compression_is_pp; energy_is_energy; physics_spectrum=compression_spectrum. _P4:_ конечные соответствия над Q (Element); отождествление-переобрамление.
+- **Classical counterpart.** The analogy between data compression and physical mode truncation (same energy/spectrum) is a framing; here compression is taken as a PhysicalProcess over Q; the dictionary is a table of readings in the header.
 - **Tags.** crown, compression, framing, exposition
 
 **Lemmas (3):**
 
 | name | kind | role |
 |---|---|---|
-| `CPDictionary/the_dictionary/dictionary_complete/compression_process/compression_is_pp` | Definition/Theorem | ★ словарь сжатие↔физика |
+| `compression_process/compression_is_pp` | Definition/Theorem | ★ сжатие как физический процесс |
 | `physics_energy/compression_energy/energy_is_energy/physics_spectrum/compression_spectrum/sound_and_light_same_type` | Theorem | энергия=энергия, спектр=спектр |
 | `all_four_same_N/resolution/half_resolution/full_resolution/compression_is_physics_synthesis` | Theorem | уровни разрешения |
 
@@ -262,7 +262,7 @@ _Generated from `smalldirs.json` by `generate.ps1` - do not edit by hand; edit t
 - **`compression_is_pp`** - Сжатие отождествлено с физическим процессом через словарь (энергия=энергия, спектр=спектр) — переобрамление-аналогия над Q, не вывод. Иллюстративно (связь с crown/BornIsParseval). _(compression, physics, framing)_
 
 **Uniqueness - score 1 (exposition).** Словарь «сжатие = физика» над Q: энергия/спектр совпадают, звук и свет одного типа.
-> _Caveat:_ Аналогия сжатие↔усечение мод — переобрамление, не вывод; иллюстративный словарь.
+> _Caveat:_ Аналогия сжатие↔усечение мод — переобрамление, не вывод; словарь — таблица чтения в шапке файла. Запись CPDictionary из шести полей True, определение the_dictionary и лемма dictionary_complete сняты 19.12.2026.
 
 ---
 

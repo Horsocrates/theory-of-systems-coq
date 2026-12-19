@@ -30,7 +30,7 @@
 (*    Order (L5):    smallest k via cycle_length is L5-canonical.           *)
 (*    Process (P4):  bounded; cycle lengths <= n, m freely.                 *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 7 Qed, 0 Admitted, 0 axioms.                                    *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

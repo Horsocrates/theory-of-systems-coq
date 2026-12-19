@@ -2,7 +2,7 @@
 (* E/R/R: Elements = disorder strength W, localization length, Anderson phases
          Roles = classify into Extended/Localized, compute localization length
          Rules = all 1D states localize for W > 0, length ~ 1/W^2 *)
-
+(* STATUS: 17 Qed, 0 Admitted, 0 axioms *)
 Require Import QArith.
 Require Import QArith.Qabs.
 Require Import Lia.

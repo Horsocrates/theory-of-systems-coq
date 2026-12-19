@@ -2,7 +2,7 @@
 (* E/R/R: Elements = path counts on chain graph, Catalan numbers
          Roles = propagator G(n,j) = number of walks of length n from 0 to j
          Rules = return probabilities are Catalan, paths grow combinatorially *)
-
+(* STATUS: 14 Qed, 0 Admitted, 0 axioms *)
 Require Import QArith.
 Require Import QArith.Qabs.
 Require Import Lia.

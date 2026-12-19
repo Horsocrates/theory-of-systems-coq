@@ -18,7 +18,7 @@
 (*    orbit_min := mu_le (membership-in-orbit predicate). This is the      *)
 (*    canonical L5-minimal extraction.                                     *)
 (*                                                                          *)
-(*  CONTENT: 0 Admitted, 0 axioms.                                          *)
+(*  STATUS: 10 Qed, 0 Admitted, 0 axioms.                                   *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

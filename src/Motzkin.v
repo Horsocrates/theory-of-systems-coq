@@ -24,7 +24,7 @@
 (*                                                                          *)
 (*  L5 (Order):  positions are ordered (sequence semantics).               *)
 (*  P4 (Finitude): num_motzkin n counts a finite set.                      *)
-(*                                                                          *)
+(*  STATUS: 36 Qed, 0 Admitted, 0 axioms.                                   *)
 (*  CURRENT STATE: ternary infrastructure + numerical examples + closed-   *)
 (*  form definition. The full bijection between Motzkin paths and          *)
 (*  (UD-position, Catalan-arrangement) pairs parallels rotation_count_     *)
