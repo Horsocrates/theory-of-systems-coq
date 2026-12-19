@@ -1,0 +1,24 @@
+Три уточнения, найденные при сверке ведомостей после ответа автора «Все А» (19.12.2026, вопрос 432). Меняются слова моей же редакции сносок: утверждение привязано к той теореме, которая его содержит. Смысл глав прежний.
+
+1. Глава 18.1, сноска [^11]: теорема-свод `the_ascent_passes_omega_tower_and_epsilon_0` содержит утверждения о $\varepsilon_0$ (и диагонали на этажах башни), а общего случая $\alpha+\omega$ и пары $\omega$, $\omega^\omega$ в ней нет — они в отдельных теоремах, названных в той же сноске.
+2. Глава 18.3, сноска [^8]: лемма `force_fb_list_common_horizon` даёт общую границу в форме двойного отрицания (`~ ~ (exists K, …)`).
+3. Глава 18.5, сноска [^1]: то же, что в пункте 1 — три результата приписаны теоремам, которые их содержат.
+
+@@FILE math/Том Математика/18 Процессная иерархия/01 Восходящая башня роль-типов.md
+@@OLD
+; свод — `the_ascent_passes_omega_tower_and_epsilon_0`
+@@NEW
+; свод о $\varepsilon_0$ — `the_ascent_passes_omega_tower_and_epsilon_0`
+@@END
+@@FILE math/Том Математика/18 Процессная иерархия/03 Детерминированность вверх по иерархии.md
+@@OLD
+общая граница для конечного списка ходов — `force_fb_list_common_horizon`
+@@NEW
+общая граница для конечного списка ходов — в форме двойного отрицания, `force_fb_list_common_horizon`
+@@END
+@@FILE math/Том Математика/18 Процессная иерархия/05 Синтез иерархия есть процесс.md
+@@OLD
+— для пар, соединённых ступенями пределов: `the_ascent_passes_omega_tower_and_epsilon_0` (`src/foundation/TransfiniteTowerAndFloorWidth.v`, 49 `Qed`).
+@@NEW
+— для пар, соединённых ступенями пределов (`floor_does_not_cover_its_plus_omega`, `floor_omega_does_not_cover_omega_tower_1`, `floor_omega_does_not_cover_epsilon_0`; свод о $\varepsilon_0$ — `the_ascent_passes_omega_tower_and_epsilon_0`; `src/foundation/TransfiniteTowerAndFloorWidth.v`, 49 `Qed`).
+@@END

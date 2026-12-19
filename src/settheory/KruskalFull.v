@@ -21,7 +21,7 @@
     property for FAMILIES is in KruskalTree.v: kruskal_chains, kruskal_forks
     (any sequence of chains / forks).  Here: depth1_wqo (any sequence of
     stars) and depth_le1_wqo (any sequence of trees of depth <= 1, leaves and
-    stars mixed).  Item 3 above ("bounded depth by Higman") is not proved.
+    stars mixed).  Item 3: ConstructiveHigmanAndBoundedKruskal.v (each bound D, 0 axioms).
 *)
 
 From Stdlib Require Import List Lia Bool PeanoNat.

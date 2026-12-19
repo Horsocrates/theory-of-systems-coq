@@ -292,7 +292,7 @@ Qed.
 (** ** Summary                                                         *)
 (** ================================================================= *)
 
-(** 15 Qed:
+(** 19 Qed: the 15 numbered below and the 4 listed after them.
     1. play_0               — play 0 rounds = []
     2. play_length           — length of play = K
     3. play_1               — play 1 round

@@ -289,8 +289,8 @@ Qed.
 
 (** REMARK: Full Kruskal's tree theorem states:
       kruskal_tree : is_wqo tree_embed
-    This is provable in Pi^1_1-CA_0 via Higman's lemma + Nash-Williams
-    minimal bad sequence argument. We do NOT add it as an axiom.
+    We do NOT add it as an axiom: KruskalTheorem.v proves it (kruskal_full, price classic);
+    ConstructiveHigmanAndBoundedKruskal.v proves it for each depth bound D with 0 axioms.
 
     The specific cases above (chains, forks, consecutive-embedding
     sequences) suffice for our application to L5 Resolution, where

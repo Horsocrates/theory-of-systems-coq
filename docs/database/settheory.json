@@ -44,7 +44,8 @@
       "claim": "Детерминированность игр расщеплена P4-разрезом: конечный горизонт аксиомо-свободно детерминирован (Element), полная борелевская — честный role-limit (Мартин, большие кардиналы), не подделана.",
       "caveat": "Конечные игры тривиально детерминированы; вклад — только обрамление Element/role-limit + честная граница. Локально пере-объявляет аксиому classic (одна из 4 текстовых копий в репо)."
     },
-    "tags": ["determinacy", "games", "finite-horizon", "role-limit", "P4"]
+    "tags": ["determinacy", "games", "finite-horizon", "role-limit", "P4"],
+    "notes": "19.12.2026 (слово автора «Все А»: 439-А): в итоговом комментарии счёт исправлен с 15 на 19 Qed; определение trivial_win и доказательства прежние."
   },
   {
     "num": 1059,
@@ -244,7 +245,8 @@
       "claim": "Конкретная машина конечных деревьев (вложение, размер, глубина, цепи/развилки) — комбинаторный фундамент под Kruskal/Higman.",
       "caveat": "Полностью стандартная комбинаторика деревьев; ценность инфраструктурная."
     },
-    "tags": ["finite-trees", "embedding", "wqo", "infrastructure"]
+    "tags": ["finite-trees", "embedding", "wqo", "infrastructure"],
+    "notes": "19.12.2026 (слово автора «Все А»: 438-А): в шапку добавлена строка STATUS (18 Qed, 0 Admitted, 0 axioms); код прежний."
   },
   {
     "num": 1064,
@@ -323,7 +325,7 @@
       "caveat": "Kruskal классична и проофтеоретически сильна; доказаны лишь ограниченные случаи, полное утверждение лишь сформулировано. Ценность — структурные случаи + L5-мост."
     },
     "tags": ["kruskal", "wqo", "trees", "L5", "new-framing"],
-    "notes": "06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged."
+    "notes": "06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged. 19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий в шапке — пункт о деревьях ограниченной глубины указывает на settheory/ConstructiveHigmanAndBoundedKruskal.v (при каждой границе глубины, 0 аксиом). Формулировки и доказательства прежние."
   },
   {
     "num": 1066,
@@ -362,7 +364,8 @@
       "claim": "Строительные блоки Краскала (монотонные подпоследовательности через детерминированный seq_min, отсутствие бесконечного спуска на nat) — Element-сторона wqo, перекликается с детерминированным выбором вены B.",
       "caveat": "Стандартная wqo-машина; ценность — конструктивное/детерминированное исполнение, не новый результат."
     },
-    "tags": ["kruskal", "wqo", "well-founded", "monotone-subsequence", "methods"]
+    "tags": ["kruskal", "wqo", "well-founded", "monotone-subsequence", "methods"],
+    "notes": "19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий о полной теореме — она доказана в KruskalTheorem.v (kruskal_full, цена classic), а при каждой границе глубины — в ConstructiveHigmanAndBoundedKruskal.v без аксиом. Формулировки и доказательства прежние."
   },
   {
     "num": 1067,
