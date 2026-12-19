@@ -17,6 +17,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **E/R/R.** _Elements:_ состояния игры GameState=list nat; стратегии I/II; конечные партии play K. _Roles:_ детерминированность как роль-исход; полная борелевская детерминированность = role-limit. _Rules:_ play играет K ходов; wins_I; determined = у кого-то выигрышная стратегия. _P4:_ конечный горизонт K разрешим (Element, weak_determinacy/decidable_play_outcome); безграничная борелевская детерминированность = role-limit (Мартин, сильные аксиомы) — не подделана.
 - **Classical counterpart.** Borel determinacy (Martin) is classical and consumes large cardinals / strong axioms; HERE only FINITE-HORIZON determinacy (length-K games) is proven, axiom-free, plus a decidable-outcome layer. NEW: only the finite/role-limit split — full Borel determinacy stays a cited role-limit. (Re-declares classic locally.)
 - **Tags.** determinacy, games, finite-horizon, role-limit, P4
+- **Notes.** 19.12.2026 (слово автора «Все А»: 439-А): в итоговом комментарии счёт исправлен с 15 на 19 Qed; определение trivial_win и доказательства прежние.
 
 **Lemmas (17):**
 
@@ -209,6 +210,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **E/R/R.** _Elements:_ конечные деревья FTree (FLeaf/FNode); конкретные деревья t_1/t_2/chain/fork. _Roles:_ tree_embed = роль-вложение (порядок на деревьях); size/depth как роли-меры. _Rules:_ FLeaf вкладывается во всё; рефлексивность; list_embed для детей. _P4:_ конечные деревья — полностью актуальные данные (Element); порядок вложения вычислим.
 - **Classical counterpart.** Homeomorphic/tree embedding and the embedding order on finite trees are standard combinatorics; NEW: nothing — concrete finite-tree machinery (embedding, size, depth, chains, forks) supporting the Kruskal/Higman files.
 - **Tags.** finite-trees, embedding, wqo, infrastructure
+- **Notes.** 19.12.2026 (слово автора «Все А»: 438-А): в шапку добавлена строка STATUS (18 Qed, 0 Admitted, 0 axioms); код прежний.
 
 **Lemmas (10):**
 
@@ -282,7 +284,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **E/R/R.** _Elements:_ последовательности конечных деревьев f: nat→FTree; структурные подсемейства. _Roles:_ wqo как роль «нет бесконечной антицепи»; Kruskal как подъём на деревья. _Rules:_ depth0/chain/growing/fork/depth1 — структурные wqo; L5_from_kruskal связывает с L5. _P4:_ структурированные случаи разрешимы (Element); полный Kruskal — сильная теорема (role-limit), заявлена как Prop.
 - **Classical counterpart.** Kruskal's tree theorem (finite trees are well-quasi-ordered by embedding) is classical and proof-theoretically strong; NEW: only restricted/structured cases (depth-0, chains, growing, forks, depth-1) proven directly, with the full statement stated and tied to L5. 
 - **Tags.** kruskal, wqo, trees, L5, new-framing
-- **Notes.** 06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged.
+- **Notes.** 06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged. 19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий в шапке — пункт о деревьях ограниченной глубины указывает на settheory/ConstructiveHigmanAndBoundedKruskal.v (при каждой границе глубины, 0 аксиом). Формулировки и доказательства прежние.
 
 **Lemmas (9):**
 
@@ -319,6 +321,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 - **E/R/R.** _Elements:_ последовательности; цепи/развилки; строго возрастающие отображения. _Roles:_ монотонная подпоследовательность как роль-свидетель wqo; seq_min как селектор минимума. _Rules:_ композиция строго возрастающих; нет бесконечного спуска на nat; wqo Nat.le. _P4:_ отсутствие бесконечного спуска на nat = Element (фундированность); монотонные подпоследовательности строятся детерминированно (seq_min).
 - **Classical counterpart.** Kruskal's tree theorem and the no-infinite-descent / monotone-subsequence machinery are classical; NEW: nothing beyond a direct constructive treatment of the building blocks (chains, forks, monotone subsequences, min-selection, no infinite descent on nat).
 - **Tags.** kruskal, wqo, well-founded, monotone-subsequence, methods
+- **Notes.** 19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий о полной теореме — она доказана в KruskalTheorem.v (kruskal_full, цена classic), а при каждой границе глубины — в ConstructiveHigmanAndBoundedKruskal.v без аксиом. Формулировки и доказательства прежние.
 
 **Lemmas (9):**
 

@@ -141,7 +141,7 @@
    "line": 127,
    "theorem": "laplacian_row_sum_zero",
    "file": "src/stdlib/graph/GraphLaplacianGeneral.v",
-   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из трёх верши",
+   "claim": "[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (в `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`) — для всякого конечного графа; на пути из четырёх верши",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (GraphLaplacianGeneral.v:116): Theorem laplacian_row_sum_zero : forall i, lsum (fun j => laplacian g i j) (g_nodes g) == 0. По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом."
@@ -150,16 +150,16 @@
    "line": 127,
    "theorem": "L_row_sum_0",
    "file": "src/stdlib/GraphLaplacian.v",
-   "claim": " всякого конечного графа; на пути из трёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0",
+   "claim": " всякого конечного графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0",
    "page_price": "0 аксиом",
-   "verdict": "wrong-number",
-   "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:59) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_0 : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:59) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_0 : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору. Исправлено 19.12.2026 по слову автора (431-А): на странице теперь «на пути из четырёх вершин»; вердикт возвращён."
   },
   {
    "line": 127,
    "theorem": "L_row_sum_1",
    "file": "src/stdlib/GraphLaplacian.v",
-   "claim": "ого графа; на пути из трёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
+   "claim": "ого графа; на пути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:66) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_1 : graph_laplacian 3 1 0 + graph_laplacian 3 1 1 + graph_laplacian 3 1 2 + graph_laplacian 3 1 3 == 0."
@@ -168,7 +168,7 @@
    "line": 127,
    "theorem": "L_row_sum_2",
    "file": "src/stdlib/GraphLaplacian.v",
-   "claim": "ути из трёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
+   "claim": "ути из четырёх вершин то же посчитано явно (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` в `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
    "note": "Формулировка сверена с файлом (stdlib/GraphLaplacian.v:73) при приёмке второго прохода Части XVII, 19.12.2026 (422-А … 426-А): Lemma L_row_sum_2 : graph_laplacian 3 2 0 + graph_laplacian 3 2 1 + graph_laplacian 3 2 2 + graph_laplacian 3 2 3 == 0."
@@ -222,10 +222,10 @@
    "line": 129,
    "theorem": "laplacian_mass_gap_connection",
    "file": "src/stdlib/GraphLaplacian.v",
-   "claim": "aph/GraphPropagator.v` (14 `Qed`): таблицы значений для нескольких графов и их сравнение; `laplacian_mass_gap_connection` (в `src/stdlib/GraphLaplacian.v`, 12 `Qed`): элементы матрицы, из которых складывается щель на пути из трёх в",
+   "claim": "aph/GraphPropagator.v` (14 `Qed`): таблицы значений для нескольких графов и их сравнение; `laplacian_mass_gap_connection` (в `src/stdlib/GraphLaplacian.v`, 12 `Qed`): элементы матрицы, из которых складывается щель на пути из четырёх в",
    "page_price": "0 аксиом",
-   "verdict": "wrong-number",
-   "note": "Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\\ graph_laplacian 3 1 1 == 2 /\\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору."
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (GraphLaplacian.v:111): Theorem laplacian_mass_gap_connection : graph_laplacian 3 0 0 + graph_laplacian 3 0 1 + graph_laplacian 3 0 2 + graph_laplacian 3 0 3 == 0 /\\ graph_laplacian 3 1 1 == 2 /\\ graph_laplacian 3 0 1 == -(1). По компилятору: замкнуто (Closed under the global context). Текст места изменён 19.12.2026 (второй проход Части XVII, слово автора «Все А»: 422-А … 426-А); запись сверена с новым текстом. В файле GraphLaplacian.v считается путь 0-1-2-3 — четыре вершины, три ребра (комментарий файла: «P₃ (path on 4 vertices: 0-1-2-3)»); на странице в той же сноске сказано «на пути из трёх вершин». Замечено 19.12.2026 при втором проходе; вопрос 431 автору. Исправлено 19.12.2026 по слову автора (431-А): на странице теперь «на пути из четырёх вершин»; вердикт возвращён."
   },
   {
    "line": 129,

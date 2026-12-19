@@ -1,5 +1,5 @@
-(** FiniteTreeEmbedding.v
-    Finite rooted trees and homeomorphic embedding.
+(** FiniteTreeEmbedding.v — Finite rooted trees and homeomorphic embedding.
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
 
     Theory of Systems — E/R/R framework:
     - Elements: FTree (finite rooted trees), tree_embed, list_embed
