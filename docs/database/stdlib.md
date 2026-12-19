@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**710 files / 8333 Qed.** Score distribution: s5=1 / s4=28 / s3=105 / s2=253 / s1=300 / s0=23
+**711 files / 8376 Qed.** Score distribution: s5=1 / s4=28 / s3=105 / s2=254 / s1=300 / s0=23
 
 ---
 
@@ -30497,4 +30497,91 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 3 (new-framing).** Два вопроса об одной матрице разведены, и каждый решён до конца.
 > _Caveat:_ Оба критерия известны; новое — независимость и сведение атласа к двум вопросам.
+
+---
+
+## #2261 - `src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v` - score 2 (methods)
+
+**Finite-horizon form of the strong law of large numbers via fourth central moments (one bound for the whole window [N0, M], uniform in M), LPO and LPO_omega in the vocabulary of trajectories, and the N-state Markov ergodic theorem under Doeblin minorization**
+
+- **Topic.** Exact third and fourth central moments sum_third_central_moment and sum_fourth_central_moment on IndependentTrials.trials, O(1/n^2) bound fourth_moment_deviation_bound, cylinder prefix invariance prob_n_firstn, telescoping tail bound reciprocal_squares_tail_bound, computable threshold strong_stage and uniform-horizon theorem trajectory_strong_law_uniform_horizon, constructive boundary equivalences completed_infinite_tail_event_iff_LPO and completed_almost_sure_stabilization_iff_LPO_omega, N-state Doeblin-Dobrushin L^1 contraction dobrushin_l1_contraction / dobrushin_n_step_contraction, Cauchy convergence general_markov_ergodic_cauchy, start-independence ergodic_limit_independent_of_start, and doubly_stochastic_exponential_to_uniform.
+- **Role.** For Chapters 17.3 and 17.4: beside the weak law of IndependentTrials.v (one stage n) gives one bound for the whole window [N0, M], uniform in M — the finite-horizon form of the strong law; records that deciding a tail event of an arbitrary decidable stage predicate on a completed infinite run is LPO; and carries the two-state convergence of MixingGeneral.v to N-state chains under Doeblin minorization.
+- **Counts.** Qed 43 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, ZArith, QArith, Qabs, Qround, Lqa, Lia, List, Bool, Setoid, Morphisms; ToS: CauchyReal; ToS: SeriesConvergence; ToS: stdlib.FiniteSums; ToS: stdlib.FiniteProbabilityModel; ToS: stdlib.ChebyshevLLN; ToS: stdlib.IndependentTrials; ToS: stdlib.foundations.MixingGeneral; ToS: foundation.RoleLimitLadder
+- **E/R/R.** _Elements:_ конечные списки траекторий длины M (trials M) с произведением рациональных весов; стохастические матрицы размера N x N и распределения на N состояниях над Q. _Roles:_ четвёртый центральный момент mu4 и константа C4_moment; одновременное сбойное событие на окне траектории trajectory_deviates_in_window; L^1-метрика полной вариации l1_dist и предельный процесс состояния ergodic_state_process. _Rules:_ биномиальная рекурсия 3-го и 4-го центральных моментов + телескопическая мажорация 1/k^2 <= 1/(k-1) - 1/k; калибровка хвостового решения на бесконечной траектории через LPO и LPO_omega; сжатие Добрушина — Дёблина в L^1 со сдвинутым ядром T_{ij} - eps0. _P4:_ устойчивость средних на сколь угодно длинных конечных окнах [N0, M] доказана с вычислимой ступенью strong_stage без меры на бесконечных последовательностях; решение хвостового события на завершённой траектории для произвольного разрешимого признака стадии равносильно LPO; предел вероятности состояния на N состояниях построен как процесс Коши; 0 аксиом (55 из 55 объявлений закрыты).
+- **Classical counterpart.** Cantelli fourth-moment strong law of large numbers via E[(S_n - n*mu)^4] = n*mu_4 + 3n(n-1)sigma^4 and telescoping sum 1/k^2 (Cantelli 1917; Billingsley, Probability and Measure, Sec. 6), constructive finite-horizon uniform window SLLN vs omniscience calibration of completed infinite trajectories, and Doeblin-Dobrushin L^1 ergodic contraction \|\|pT - qT\|\|_1 <= (1 - N*eps_0)\|\|p - q\|\|_1 for N-state Markov chains (Doeblin 1937; Dobrushin 1956) are classical probability and Markov chain theory. NEW in the corpus: 0-axiom formalization extending IndependentTrials.v and MixingGeneral.v — a bound for the whole window [N0, M], uniform in the horizon M, with a computable stage strong_stage; the tail decision for an arbitrary decidable stage predicate on a completed run stated as LPO / LPO_omega; and geometric convergence of Markov chains on N states under Doeblin minorization (all entries at least eps0 > 0), where the corpus had two states.
+- **Tags.** law of large numbers, fourth moment, finite horizon, LPO, Markov chain, Doeblin condition, Part XVII, methods
+- **Notes.** Создан Carbon (передача «часть-17-второй-проход», заморожена 18.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 55 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): усиленный закон — в конечной форме; равносильности с LPO — для произвольного разрешимого признака; условие Дёблина — все элементы матрицы положительны; стационарность предела — только для дважды-стохастических цепей. Тексты карточки — в редакции аудита.
+
+**Lemmas (55):**
+
+| name | kind | role |
+|---|---|---|
+| `Qmult_le_compat_l_local` | Lemma | сохранение неравенства <= над Q при умножении слева на неотрицательное число |
+| `qn_zero` | Lemma | обращение вложения натурального нуля qn 0 в рациональный нуль |
+| `qn_one` | Lemma | равенство вложения qn 1 рациональной единице |
+| `qn_le` | Lemma | монотонность канонического вложения натуральных чисел в Q |
+| `qn_add` | Lemma | аддитивность канонического вложения qn : nat -> Q |
+| `mu3` | Definition | третий центральный момент E[(X - mu)^3] случайной величины на конечной модели |
+| `mu4` | Definition | четвёртый центральный момент E[(X - mu)^4] случайной величины на конечной модели |
+| `C4_moment` | Definition | комбинированная константа четвёртого момента mu_4 + 3 * sigma^4 для квадратичной оценки отклонений |
+| `mu4_nonneg` | Lemma | неотрицательность четвёртого центрального момента mu4 >= 0 |
+| `C4_moment_nonneg` | Lemma | неотрицательность комбинированной моментной константы C4_moment >= 0 |
+| `sum_third_central_moment` | Theorem | точное тождество третьего центрального момента суммы n независимых испытаний: E[(S_n - n*mu)^3] = n * mu_3 |
+| `sum_fourth_central_moment` | Theorem | точное тождество четвёртого центрального момента суммы n независимых испытаний: E[(S_n - n*mu)^4] = n * mu_4 + 3*n*(n-1)*sigma^4 |
+| `fourth_moment_quadratic_upper` | Lemma | мажорация четвёртого центрального момента суммы величиной n^2 * (mu_4 + 3 * sigma^4) при n >= 1 |
+| `deviates_fourth_power_le` | Lemma | перевод события отклонения среднего \|S_n/n - mu\| >= eps в оценку четвёртой степени (n*eps)^4 <= (S_n - n*mu)^4 |
+| `fourth_moment_deviation_bound` | Theorem | квадратичная по числу испытаний оценка концентрации P(\|S_n/n - mu\| >= eps) <= C4_moment / (n^2 * eps^4) |
+| `prob_n_firstn` | Theorem | проекционная согласованность мер конечных траекторий: вероятность цилиндрического события от первых k <= M исходов на trials M равна его вероятности на trials k |
+| `prob_existsb_union_bound` | Lemma | конечная субаддитивность вероятности объединения событий existsb по произвольному списку индексов |
+| `seq_snoc_local` | Lemma | отщепление последнего элемента числового отрезка seq start (S len) |
+| `telescoping_reciprocals` | Lemma | точное телескопическое сворачивание суммы разностей 1/(k-1) - 1/k на окне [N0, N0+len-1] |
+| `reciprocal_square_le_telescope` | Lemma | алгебраическая мажорация 1/k^2 <= 1/(k-1) - 1/k при k >= 2 |
+| `reciprocal_squares_tail_bound` | Theorem | равномерная по длине окна верхняя оценка хвоста ряда обратных квадратов sum_{k=N0}^{M} 1/k^2 <= 1/(N0 - 1) |
+| `trajectory_deviates_in_window` | Definition | траекторное событие: хотя бы на одном промежуточном шаге k из окна [N0, M] среднее первых k испытаний отклонилось от mu не менее чем на eps |
+| `strong_stage` | Definition | явная вычислимая по eps и delta стартовая ступень N0 конструктивного траекторного усиленного закона больших чисел |
+| `strong_stage_ge_2` | Lemma | гарантия strong_stage eps delta >= 2 для применимости телескопической оценки хвоста |
+| `trajectory_window_deviation_bound` | Theorem | равномерная по всем горизонтам M >= N0 оценка вероятности отклонения траектории на всём окне [N0, M] |
+| `trajectory_strong_law_uniform_horizon` | Theorem | конечная форма усиленного закона больших чисел: для всех N0 >= strong_stage(eps, delta) и любых горизонтов M >= N0 вероятность уклонения хотя бы на одной стадии окна [N0, M] не превосходит delta |
+| `CompletedTailDecidable` | Definition | пропозициональный принцип разрешимости хвостового сбоя на одной завершённой бесконечной траектории omega : nat -> bool |
+| `completed_infinite_tail_event_iff_LPO` | Theorem | решение «признак сработает на стадии не раньше N0 или не сработает никогда» для произвольного разрешимого признака стадии и произвольной бесконечной двоичной траектории равносильно LPO (принцип LPO на языке траекторий) |
+| `CompletedAlmostSureStabilizationDecidable` | Definition | пропозициональный принцип разрешимости Pi^0_2-стабилизации («начиная с некоторого N0 сбоев больше нет» против «бесконечно многих сбоев») |
+| `completed_almost_sure_stabilization_iff_LPO_omega` | Theorem | решение «признак с некоторой стадии не срабатывает или срабатывает бесконечно часто» для произвольного разрешимого признака равносильно ступени LPO_omega лестницы RoleLimitLadder (тот же принцип на языке траекторий) |
+| `is_dist_N` | Definition | предикат вероятностного распределения (неотрицательные веса с суммой 1) на N состояниях |
+| `l1_dist` | Definition | полное вариационное L^1-расстояние sum_{j<N} \|p_j - q_j\| между двумя векторами на N состояниях |
+| `doeblin_minorized` | Definition | условие равномерной миноризации Дёблина T_{ij} >= eps0 > 0 для марковской матрицы на N состояниях |
+| `Qabs_lsum_le` | Lemma | неравенство треугольника модуля рационального числа для конечной суммы lsum |
+| `l1_dist_nonneg` | Lemma | неотрицательность L^1-расстояния между распределениями |
+| `l1_dist_component_le` | Lemma | оценка покоординатной разности \|p_j - q_j\| сверху полным L^1-расстоянием |
+| `l1_dist_le_two` | Lemma | универсальная верхняя граница l1_dist N p q <= 2 для любых двух распределений на N состояниях |
+| `doeblin_implies_nonneg` | Lemma | неотрицательность всех элементов матрицы переходов при выполнении миноризации Дёблина |
+| `ssum_const_qn` | Lemma | вычисление суммы константы по N состояниям: ssum N (fun _ => c) == N * c |
+| `doeblin_rate_bounds` | Lemma | оценка параметра перемешивания Дёблина: 0 < N * eps0 <= 1 (коэффициент сжатия rho = 1 - N*eps0 лежит в [0, 1)) |
+| `run_keeps_the_whole` | Lemma | сохранение суммы масс вектора вдоль n шагов марковской эволюции run |
+| `run_preserves_dist_N` | Lemma | инвариантность симплекса распределений is_dist_N вдоль траектории марковской цепи run |
+| `run_add` | Lemma | полугрупповое свойство траектории распределений run(a + b) = run(run(p, b), a) |
+| `move_diff_shifted` | Lemma | тождество сдвинутого ядра: вычитание eps0 из всех элементов T не меняет разность (pT - qT) при равных суммах p и q |
+| `dobrushin_l1_contraction` | Theorem | одношаговая теорема сжатия Добрушина — Дёблина в L^1 на N состояниях с коэффициентом (1 - N * eps0) |
+| `dobrushin_n_step_contraction` | Theorem | экспоненциальное сжатие L^1-расстояния между траекториями марковской цепи за n шагов со скоростью (1 - N * eps0)^n |
+| `Qpow_le_from_stage` | Lemma | монотонное убывание геометрической прогрессии r^n при n >= K для 0 <= r <= 1 |
+| `geometric_rate_eventually_small` | Lemma | конструктивное убывание C * rho^n < eps при 0 <= rho < 1 (включая мгновенное схлопывание при rho == 0) |
+| `general_markov_ergodic_cauchy` | Theorem | сходимость на N состояниях: при миноризации Дёблина (все элементы матрицы не меньше eps0 > 0) вероятность каждого состояния j < N есть последовательность Коши от любого начального распределения |
+| `ergodic_state_process` | Definition | предельный процесс Коши вероятности состояния j < N эргодической марковской цепи |
+| `ergodic_limit_independent_of_start` | Theorem | независимость предела от начала: процессы вероятностей состояний от любых двух начальных распределений p и q эквивалентны по Коши (~~) |
+| `uniform_dist_N` | Definition | равномерное распределение 1/N на N >= 1 состояниях |
+| `uniform_dist_N_is_dist` | Lemma | принадлежность равномерного вектора uniform_dist_N симплексу распределений is_dist_N |
+| `doubly_stochastic_fixes_uniform` | Lemma | стационарность равномерного распределения 1/N для всякой дважды-стохастической матрицы на N состояниях |
+| `doubly_stochastic_exponential_to_uniform` | Theorem | экспоненциальная сходимость в L^1 к равномерному равновесию 1/N со скоростью (1 - N * eps0)^n для дважды-стохастических цепей Дёблина на любом числе состояний N |
+
+**Key lemmas (deep):**
+
+- **`sum_fourth_central_moment`** - Для суммы n независимых испытаний: E[(S_n − n·mu)^4] = n·mu4 + 3·n·(n − 1)·sigma^4 — точное равенство над Q. Посылки: веса неотрицательны и в сумме дают 1. _(fourth moment, independent trials)_
+- **`fourth_moment_deviation_bound`** - P(\|S_n/n − mu\| ≥ eps) ≤ C4/(n²·eps⁴), где C4 = mu4 + 3·sigma⁴. Оценка через дисперсию (IndependentTrials.deviation_bound) имеет порядок 1/n; порядок 1/n² суммируем, отсюда оценка на окне. _(deviation bound, fourth moment)_
+- **`trajectory_strong_law_uniform_horizon`** - Для всяких eps, delta > 0, всякого N0 ≥ strong_stage eps delta и всякого M ≥ N0: вероятность того, что хотя бы на одной стадии k из [N0, M] среднее отклонится от mu не меньше чем на eps, не больше delta. Ступень вычисляется: 2 + ⌈C4/(delta·eps⁴)⌉. _(strong law, finite horizon)_
+- **`completed_infinite_tail_event_iff_LPO`** - Возможность для всякого разрешимого признака стадии и всякой бесконечной двоичной траектории решить, сработает ли признак на стадии не раньше N0, равносильна LPO. Доказательство — подстановка: это принцип LPO на языке траекторий. _(LPO, completed run)_
+- **`dobrushin_l1_contraction`** - Если строки матрицы в сумме дают 1 и все элементы не меньше eps0 > 0, то для векторов равной массы расстояние L¹ после шага не больше (1 − N·eps0), умноженного на расстояние до шага. _(contraction, Doeblin)_
+- **`general_markov_ergodic_cauchy`** - При тех же условиях вероятность каждого состояния вдоль цепи — последовательность Коши от всякого начального распределения; предел не зависит от начала (ergodic_limit_independent_of_start). _(ergodic, Cauchy)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказаны точные формулы третьего и четвёртого центральных моментов суммы независимых испытаний и конечная форма усиленного закона больших чисел — одна оценка вероятности уклонения сразу на всём окне [N0, M], равномерная по M, с вычислимой ступенью strong_stage; для цепей Маркова на N состояниях при условии Дёблина (все элементы матрицы не меньше eps0 > 0) доказаны сжатие расстояния L¹ с множителем 1 − N·eps0, сходимость вероятности каждого состояния по Коши и независимость предела от начального распределения.
+> _Caveat:_ Всё содержание классическое (Кантелли 1917; Дёблин 1937; Добрушин 1956). Усиленный закон доказан в конечной форме: мера на бесконечных последовательностях не строится, утверждение «почти наверное» не формулируется. Две равносильности с LPO и LPO_omega сформулированы для произвольного разрешимого признака стадии: это сами принципы LPO и LPO_omega, записанные на языке траекторий; о событии уклонения испытаний они не говорят. Условие Дёблина требует, чтобы все элементы матрицы были положительны; цепи с нулевыми переходами в теорему не входят. Стационарность предела доказана только для дважды-стохастических цепей (равномерное распределение).
 

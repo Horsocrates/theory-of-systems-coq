@@ -2212,3 +2212,7 @@ num	path
 2255	src/analysis/RealLogarithmAndExpSurjectivity.v
 2256	src/analysis/BishopFunctionAndWeierstrass.v
 2257	src/analysis/ProcessFunctionals.v
+2258	src/information/ShannonSecondLawAndProcessDistributions.v
+2259	src/information/HuffmanOptimalityAndShannonKolmogorov.v
+2260	src/combinatorics/HallMarriageGeneralAndRamsey34.v
+2261	src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v

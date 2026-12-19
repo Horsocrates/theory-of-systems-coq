@@ -784,6 +784,7 @@ F8		src/category/ProcessAndERRSynthesis.v	2		нет	26
 F8		src/category/SetoidToposCalibration.v	2		нет	26
 F8		src/combinatorics/CatalanSeries.v	2		нет	7
 F8		src/combinatorics/FiniteRamsey.v	2		нет	16
+F8		src/combinatorics/HallMarriageGeneralAndRamsey34.v	2		нет	57
 F8		src/combinatorics/InfinitePigeonholePrice.v	2		нет	19
 F8		src/nonstandard/DerivativeEveryInfinitesimal.v	2		нет	20
 F8		src/nonstandard/GermDichotomy.v	2		нет	22
@@ -1890,6 +1891,7 @@ F10		src/stdlib/foundations/MixingGeneral.v	2		нет	31
 F10		src/stdlib/graph/GraphLaplacianGeneral.v	2		нет	18
 F10		src/stdlib/graph/GraphReachability.v	2		нет	13
 F10		src/stdlib/IndependentTrials.v	2		нет	20
+F10		src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v	2		нет	43
 F10		src/stdlib/TwoGatesOfTheMatrix.v	2		нет	19
 F11	451	src/physics/BornRuleFromUnitarity.v	4		нет	13
 F11	456	src/gauge/CharacterTransfer.v	4		нет	21
@@ -2223,4 +2225,6 @@ F12		src/information/CodeTreeLimit.v	2		нет	8
 F12		src/information/EntropyExactness.v	2		нет	12
 F12		src/information/EntropyInequalities.v	2		нет	33
 F12		src/information/EntropyUniqueness.v	2		нет	19
+F12		src/information/HuffmanOptimalityAndShannonKolmogorov.v	2		нет	104
 F12		src/information/LogarithmProcess.v	2		нет	25
+F12		src/information/ShannonSecondLawAndProcessDistributions.v	2		нет	52

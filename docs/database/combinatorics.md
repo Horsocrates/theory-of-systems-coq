@@ -2,7 +2,7 @@
 
 _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**12 files / 146 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=8 / s1=2 / s0=0
+**13 files / 203 Qed.** Score distribution: s5=0 / s4=0 / s3=2 / s2=9 / s1=2 / s0=0
 
 ---
 
@@ -488,4 +488,126 @@ _Generated from `combinatorics.json` by `generate.ps1` - do not edit by hand; ed
 
 **Uniqueness - score 2 (methods).** Производящее уравнение и единственность решения — в кольце рядов корпуса, без аксиом.
 > _Caveat:_ Классический факт.
+
+---
+
+## #2260 - `src/combinatorics/HallMarriageGeneralAndRamsey34.v` - score 2 (methods)
+
+**General Hall marriage theorem with a decider returning representatives or a Hall violator, exact Ramsey number R(3, 4) = 9, the handshaking lemma, and the edge-component count for forests and trees**
+
+- **Topic.** Constructive augmenting-path decider decide_sdr_or_hall_violator and bidirectional theorem hall_marriage_iff, handshaking lemma handshaking_degree_sum_even and parity corollary no_odd_regular_on_odd_vertices, K_9 degree pivot K9_has_high_degree_pivot, upper bound R34_upper via R33_upper, 8-vertex Wagner witness c8_wagner and R34_lower, exact synthesis ramsey_3_4_exact, edge-addition reachability formula undir_reachable_add_edge, component step num_components_add_edge, Euler rank lower bound euler_components_edges_lower_bound, forest characterization undir_acyclic_iff_euler, and tree_three_way_equivalence.
+- **Role.** For Chapters 17.1 and 17.2: the general Hall theorem with a certified decider (representatives or a violating index set), the exact Ramsey number R(3, 4) = 9 beside R(3, 3) = 6 of RamseyBoundary.v, the handshaking lemma, the bound |V| <= |E| + c(G), the characterization of forests by equality, and the three equivalent definitions of a tree on stdlib.Graph.
+- **Counts.** Qed 57 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: PeanoNat, Arith, Lia, List, Bool, Sorting.Permutation; ToS: combinatorics.HallsMarriage; ToS: cs.RamseyBoundary; ToS: combinatorics.FiniteRamsey; ToS: stdlib.Graph; ToS: stdlib.graph.GraphReachability
+- **E/R/R.** _Elements:_ конечные семейства конечных списков множеств S_0..S_{n-1}; 2-раскраски полных графов K_8 (граф Вагнера) и K_9; конечные списочные графы stdlib.Graph. _Roles:_ система различных представителей is_sdr против узкого места Холла (\|U_{i in I} S_i\| < \|I\|); одноцветные клики (красный K_3 / синий K_4); число связных компонент num_components и мостовые рёбра леса undir_acyclic. _Rules:_ чередующееся расширение пула Бержа — Кёнига; чётность суммы степеней (9 * 3 = 27 нечётно) + сведение 6 синих соседей к R(3,3)=6; изменение числа компонент на 0 или -1 при добавлении одного ребра. _P4:_ всякая альтернатива на конечной стороне (трансверсаль или препятствие Холла, одноцветная клика в K_9, контрпример на K_8, число компонент связности) предъявляется конечным завершающимся алгоритмом за 0 аксиом без классического выбора (90/90 Closed).
+- **Classical counterpart.** Hall marriage theorem with Berge-Konig alternating-path witness/obstruction extraction (Hall 1935), Euler handshaking lemma sum deg(v) = 2\|E\|, exact Ramsey number R(3, 4) = 9 via degree-parity on K_9 + R(3, 3) = 6 and the 8-vertex 3-regular Wagner graph (Greenwood & Gleason 1955), and Euler cycle rank beta_1(G) = \|E\| + c(G) - \|V\| >= 0 with the three-way equivalence of finite tree definitions (Diestel, Graph Theory, Ch. 1-2) are classical combinatorics and graph theory. NEW in the corpus: 0-axiom formalization — the general Hall theorem with a decider (the file promised in HallsMarriage.v as [HallFull.v]), the exact value R(3, 4) = 9 in place of the bound FiniteRamsey.ramsey_bound 3 4 = 10, proved without enumerating the 2^36 colourings of K_9, and the count \|E\| + c(G) against \|V\| on stdlib.Graph with the three characterizations of a tree.
+- **Tags.** Hall marriage theorem, system of distinct representatives, Ramsey number, handshaking lemma, forest, tree, Part XVII, methods
+- **Notes.** Создан Carbon (передача «часть-17-второй-проход», заморожена 18.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 90 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): лес определён условием «каждое ребро — мост»; R(3, 4) = 9 — это пара «всякая раскраска K_9 и одна раскраска K_8». Тексты карточки — в редакции аудита.
+
+**Lemmas (90):**
+
+| name | kind | role |
+|---|---|---|
+| `nodup_nat` | Fixpoint | удаление дубликатов из списка натуральных чисел с сохранением множества элементов |
+| `nodup_nat_in` | Lemma | совпадение принадлежности элементов списку до и после удаления дубликатов nodup_nat |
+| `nodup_nat_NoDup` | Lemma | гарантия отсутствия повторений NoDup у результата nodup_nat |
+| `union_over` | Definition | объединение без повторений подсемейства множеств S_i по списку индексов I |
+| `union_over_in` | Lemma | характеризация принадлежности объединению union_over через существование индекса i из I |
+| `union_over_NoDup` | Lemma | отсутствие повторений в списке union_over для точного подсчёта мощности объединения |
+| `hall_condition` | Definition | общее условие Холла: для всякого списка различных индексов I мощность объединения S_i не меньше \|I\| |
+| `sdr_implies_hall` | Lemma | необходимость условия Холла для существования системы различных представителей is_sdr |
+| `set_nth` | Fixpoint | точечное обновление i-го элемента списка значением v |
+| `set_nth_length` | Lemma | сохранение длины списка при точечном обновлении set_nth |
+| `nth_set_nth_eq` | Lemma | чтение обновлённого значения в позиции i после set_nth |
+| `nth_set_nth_neq` | Lemma | неизменность всех позиций j <> i при обновлении set_nth |
+| `partial_sdr_except` | Definition | инвариант частичной трансверсали на первых m множествах с одной выделенной незаполненной позицией hole |
+| `complete_partial_sdr` | Lemma | замыкание частичной трансверсали свободным элементом в полную систему различных представителей на m+1 множествах |
+| `rotate_partial_sdr` | Lemma | сдвиг незаполненной позиции вдоль звена чередующейся цепи Бержа — Кёнига |
+| `find_owner_slot` | Fixpoint | поиск индекса множества, удерживающего данный элемент x в текущей частичной трансверсали |
+| `find_owner_slot_some` | Lemma | точное соответствие найденного владельца find_owner_slot занятому представителю |
+| `partial_sdr_hits_every_M` | Lemma | принадлежность всех занятых представителей частичной трансверсали множеству запрещённых элементов M |
+| `scan_elements_for_hole` | Fixpoint | просмотр элементов незаполненного множества S_hole: либо найден свободный представитель, либо добавляется новый узел чередующегося дерева |
+| `step_augment_pool` | Fixpoint | один шаг расширения достижимого чередующегося пула индексов или завершение увеличивающей цепи |
+| `run_augment_loop` | Fixpoint | ограниченный числом m цикл поиска увеличивающей цепи Холла — Кёнига |
+| `augment_sdr_or_violator` | Definition | конструктивное расширение СРП размера m до m+1 либо предъявление нарушающего условие Холла подмножества I |
+| `pool_valid` | Definition | полный инвариант чередующегося пула индексов, запрещённых представителей и частичных трансверсалей |
+| `scan_elements_for_hole_spec` | Lemma | лемма корректности просмотра S_hole: свободный элемент замыкает СРП, занятый элемент расширяет пул, исчерпание доказывает включение S_hole в M |
+| `step_augment_pool_spec` | Lemma | сохранение инварианта pool_valid либо остановка с готовой СРП или замкнутым препятствием Холла \|U_{i in I} S_i\| < \|I\| |
+| `augment_sdr_or_violator_spec` | Lemma | полная спецификация шага индукции m -> m+1 алгоритма увеличивающих цепей |
+| `decide_sdr_or_hall_violator` | Fixpoint | конструктивный разрешающий алгоритм Холла: возвращает либо явную СРП (inl rep), либо явное нарушающее подмножество индексов (inr I) |
+| `decide_sdr_or_hall_violator_spec` | Theorem | двусторонняя верификация выдачи decide_sdr_or_hall_violator (корректная СРП либо подмножество с \|U S_i\| < \|I\|) |
+| `hall_marriage_iff` | Theorem | общая теорема Холла о свадьбах (<->): система различных представителей существует тогда и только тогда, когда выполнено условие Холла |
+| `deg_on` | Definition | степень вершины u в неориентированном графе на вершинах 0..n-1 по булеву предикату смежности |
+| `sum_nat_upto` | Fixpoint | конечная сумма натуральнозначной функции по вершинам 0..n-1 |
+| `undirected_edge_count` | Fixpoint | число неориентированных рёбер {u < v} на n вершинах |
+| `handshaking_degree_sum_even` | Theorem | лемма Эйлера о рукопожатиях: сумма степеней всех вершин равна удвоенному числу неориентированных рёбер |
+| `no_odd_regular_on_odd_vertices` | Corollary | следствие чётности рукопожатий: не существует регулярного графа нечётной степени на нечётном числе вершин |
+| `sym_color` | Definition | каноническая симметризация 2-раскраски пар вершин по упорядоченным парам u < v |
+| `sym_color_lt` | Lemma | совпадение симметризованной раскраски sym_color с исходной на возрастающих парах u < v |
+| `sym_color_comm` | Lemma | симметричность функции раскраски рёбер sym_color |
+| `red_adj` | Definition | симметричное отношение красной смежности без петель для 2-раскраски полного графа |
+| `blue_adj` | Definition | симметричное отношение синей смежности без петель для 2-раскраски полного графа |
+| `red_plus_blue_deg_9` | Lemma | разбиение восьми соседей любой вершины K_9 на красную и синюю степени: deg_red + deg_blue = 8 |
+| `K9_has_high_degree_pivot` | Lemma | ключевая лемма чётности для R(3,4): в любой 2-раскраске K_9 найдётся вершина с >= 4 красными или >= 6 синими соседями (так как 9 * 3 = 27 нечётно) |
+| `StrictlyInc` | Inductive | индуктивный предикат строгого возрастания списка вершин |
+| `seq_strictly_inc` | Lemma | строгое возрастание стандартного списка вершин seq start len |
+| `filter_strictly_inc` | Lemma | сохранение строгого возрастания списка вершин при фильтрации соседей |
+| `strictly_inc_head_lt` | Lemma | строгое неравенство между головой и любым элементом хвоста строго возрастающего списка |
+| `strictly_inc_selected_seq` | Lemma | вложение любого строго возрастающего списка вершин < n как подсписка selected в seq 0 n |
+| `insert_inc` | Fixpoint | вставка новой вершины в строго возрастающий список с сохранением порядка |
+| `insert_inc_spec` | Lemma | сохранение строгого возрастания и увеличение длины на 1 при вставке неповторяющейся вершины insert_inc |
+| `strictly_inc_nth_lt` | Lemma | строгая монотонность индексации nth на строго возрастающем списке вершин |
+| `strictly_inc_all_pairs_one_colour` | Lemma | критерий одноцветности клики one_colour на строго возрастающем списке через симметризованный цвет пар |
+| `mono15_extract_triple` | Lemma | конструктивное извлечение индексов i < j < k < 6 одноцветного треугольника из свидетеля R33_upper |
+| `R34_upper` | Theorem | верхняя оценка Рамсея R(3, 4) <= 9: всякая 2-раскраска K_9 содержит красный треугольник K_3 либо синюю клику K_4 (строго точнее ramsey_bound 3 4 = 10) |
+| `c8_wagner` | Definition | 3-регулярная циркулянтная раскраска графа Вагнера на 8 вершинах (красные хорды расстояний 1, 4, 7 по модулю 8) |
+| `subsets_of_size` | Fixpoint | генератор всех возрастающих k-элементных подсписков заданного списка вершин |
+| `selected_in_subsets_of_size` | Lemma | полнота перечня subsets_of_size для всех выбранных подсписков selected длины k |
+| `all_pairs_color_b` | Fixpoint | булев проверяющий предикат одноцветности всех упорядоченных пар списка вершин |
+| `one_colour_to_bool` | Lemma | перевод пропозициональной одноцветности one_colour в булеву проверку all_pairs_color_b = true |
+| `has_red3_or_blue4_on_8` | Definition | разрешимая проверка наличия красного K_3 (56 троек) или синего K_4 (70 четвёрок) на K_8 |
+| `wagner_8_no_red3_or_blue4_bool` | Lemma | вычислительная проверка того, что раскраска Вагнера c8_wagner на 8 вершинах не содержит ни красного K_3, ни синего K_4 |
+| `R34_lower` | Theorem | нижняя оценка Рамсея R(3, 4) > 8 на явной раскраске пар из 8 вершин (граф Вагнера) |
+| `ramsey_3_4_exact` | Theorem | точное число Рамсея R(3, 4) = 9 (верхняя граница на 9 вершинах и контрпример на 8 вершинах, 0 аксиом) |
+| `canon_edge` | Definition | каноническое упорядочение концов неориентированного ребра (min, max) |
+| `canon_edge_eq_iff` | Lemma | совпадение канонических форм двух пар тогда и только тогда, когда они задают одно неориентированное ребро |
+| `simple_undirected_graph` | Definition | предикат простого неориентированного графа над stdlib.Graph (корректность вершин, NoDup узлов, отсутствие петель и кратных рёбер) |
+| `sym_graph` | Definition | симметризованный ориентированный граф для сведения неориентированной достижимости к GraphReachability.is_reachable |
+| `undir_reachable` | Definition | разрешимая неориентированная достижимость между двумя вершинами с ограничением по топливу |
+| `sym_graph_wf` | Lemma | сохранение корректности графа well_formed при симметризации рёбер sym_graph |
+| `sym_edge_rev` | Lemma | обратимость каждого ориентированного ребра в симметризованном графе sym_graph |
+| `walk_snoc_local` | Lemma | продолжение ориентированного маршрута walk одним ребром в конец пути |
+| `walk_app_local` | Lemma | склейка двух последовательных маршрутов walk в единый маршрут |
+| `sym_walk_rev` | Lemma | обращение любого маршрута в симметризованном графе sym_graph |
+| `undir_reachable_refl` | Lemma | рефлексивность неориентированной достижимости undir_reachable |
+| `undir_reachable_sym` | Lemma | симметричность неориентированной достижимости undir_reachable |
+| `undir_reachable_trans` | Lemma | транзитивность неориентированной достижимости undir_reachable |
+| `undir_reachable_perm_edges` | Lemma | инвариантность неориентированной достижимости относительно любой перестановки списка рёбер |
+| `undir_reachable_add_edge` | Theorem | точная булева формула пересчёта неориентированной достижимости при добавлении одного ребра (a, b) |
+| `comp_reps_acc` | Fixpoint | аккумулирующее выделение по одному представителю из каждой компоненты связности |
+| `comp_reps` | Definition | список канонических представителей всех связных компонент графа |
+| `num_components` | Definition | вычислимое число компонент связности c(G) конечного графа |
+| `comp_reps_acc_spec` | Lemma | полная спецификация трансверсали классов эквивалентности comp_reps_acc (инъективность классов и покрытие всех вершин) |
+| `equiv_transversal_unique_length` | Lemma | инвариантность числа представителей для любых двух полных трансверсалей одного разрешимого отношения эквивалентности |
+| `num_components_add_edge` | Theorem | ключевая теорема шага компонент: добавление ребра внутри компоненты сохраняет c(G), между разными компонентами уменьшает c(G) ровно на 1 |
+| `num_components_perm_edges` | Lemma | инвариантность числа компонент связности c(G) при перестановке списка рёбер |
+| `num_components_edgeless` | Lemma | равенство числа компонент связности пустого по рёбрам графа числу его различных вершин \|V\| |
+| `undir_connected` | Definition | предикат неориентированной связности графа на множестве его вершин |
+| `undir_acyclic` | Definition | предикат неориентированной ацикличности (леса): каждое ребро списка является мостом между своими концами |
+| `undir_connected_iff_one_component` | Lemma | равносильность связности непустого графа условию num_components g = 1 |
+| `euler_components_edges_lower_bound` | Theorem | неравенство \|V\| <= \|E\| + c(G) для всякого корректного графа без повторов вершин (цикломатическое число неотрицательно) |
+| `undir_acyclic_iff_euler` | Theorem | характеристика леса (<->): корректный граф без повторов вершин есть лес тогда и только тогда, когда \|E\| + c(G) = \|V\|; лес определён условием «каждое ребро — мост» |
+| `tree_three_way_equivalence` | Theorem | классическая тройная эквивалентность определений дерева на n >= 1 вершинах: любые два из условий (связность, ацикличность, \|E\| + 1 = \|V\|) равносильны паре с третьим |
+
+**Key lemmas (deep):**
+
+- **`decide_sdr_or_hall_violator_spec`** - Функция decide_sdr_or_hall_violator на всяком семействе выдаёт либо список представителей (is_sdr), либо список различных индексов I, у которого объединение множеств содержит меньше \|I\| элементов. Строится добавлением множеств по одному с чередующимся перебором. _(Hall, decider)_
+- **`hall_marriage_iff`** - Система различных представителей существует тогда и только тогда, когда для всякого списка различных индексов I объединение множеств содержит не меньше \|I\| элементов. Обратное направление — из решающей функции: при условии Холла нарушителя быть не может. _(Hall, equivalence)_
+- **`handshaking_degree_sum_even`** - Для симметричного отношения без петель на n вершинах сумма степеней равна удвоенному числу рёбер. Следствие: на нечётном числе вершин все степени не могут быть одним и тем же нечётным числом. _(handshaking, parity)_
+- **`ramsey_3_4_exact`** - Во всякой раскраске пар из 9 вершин есть красная тройка или синяя четвёрка; есть раскраска пар из 8 вершин, где нет ни той, ни другой. Верх: 9·3 нечётно, поэтому у какой-то вершины не меньше 4 красных или не меньше 6 синих соседей; дальше работает R(3, 3) = 6. _(Ramsey, R(3,4))_
+- **`undir_acyclic_iff_euler`** - Корректный граф без повторов вершин есть лес тогда и только тогда, когда \|E\| + c(G) = \|V\|. Опора — num_components_add_edge: ребро внутри компоненты сохраняет число компонент, ребро между компонентами уменьшает его на единицу. _(forest, components)_
+- **`tree_three_way_equivalence`** - Для простого графа с хотя бы одной вершиной пары «связен и лес», «связен и \|E\| + 1 = \|V\|», «лес и \|E\| + 1 = \|V\|» попарно равносильны. _(tree, equivalence)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказана общая теорема Холла для конечных семейств конечных множеств — вместе с алгоритмом, который выдаёт либо систему различных представителей, либо набор индексов, нарушающий условие Холла; доказано точное число Рамсея R(3, 4) = 9 — всякая раскраска K_9 и одна раскраска K_8, прежняя граница корпуса была 10; на графах stdlib.Graph доказаны неравенство |V| ≤ |E| + c(G), характеристика леса равенством и равносильность трёх определений дерева.
+> _Caveat:_ Всё содержание классическое (Холл 1935; Гринвуд — Глисон 1955; Дистель, главы 1–2). Множества — списки натуральных чисел. Лес определён так: после удаления любого ребра его концы не соединены («каждое ребро — мост»); определение через замкнутые маршруты и его равносильность этому здесь не доказаны. Граф в теоремах о компонентах — корректный, без повторов вершин; в теореме о дереве — простой (без петель и кратных рёбер). Верхняя оценка R(3, 4) опирается на RamseyBoundary.R33_upper; нижняя проверена вычислением на одной раскраске.
 
