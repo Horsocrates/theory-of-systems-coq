@@ -2,7 +2,7 @@
 
 _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**22 files / 337 Qed.** Score distribution: s5=0 / s4=3 / s3=16 / s2=3 / s1=0 / s0=0
+**26 files / 581 Qed.** Score distribution: s5=0 / s4=3 / s3=16 / s2=7 / s1=0 / s0=0
 
 ---
 
@@ -966,4 +966,476 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 
 **Uniqueness - score 3 (new-framing).** Удвоение орбиты без выбора и теорема о мере стоят рядом; выбор отделён от удвоения.
 > _Caveat:_ Удвоение свободной группы и её вложение в повороты известны; необходимость выбора для всего шара цитируется.
+
+---
+
+## #2266 - `src/nonstandard/FreeUltrafilterLadderAndSaturation.v` - score 2 (methods)
+
+**A free measure on the ladder of quantifier depth: every double-negated rung without premises, every rung under Markov's principle; a free two-valued measure on a countable subalgebra from a hits oracle; countable order saturation of Q^N/m**
+
+- **Topic.** is_wlpo_operator, free_wlpo_op and the iterated evaluator eval_depth_op; wlpo_operator_gives_every_dn_rung and free_measure_gives_every_dn_rung; free_measure_and_markov_give_every_rung with corollaries LPO_omega, ThreeAnswers, UnitOrZeroDivisor; HitsOracle, lindenbaum_chain, bform / beval / bval and countable_free_ultrafilter_from_hits_oracle; countable_saturation_pseudo_intersection_0ax; eta1_mid, eta1_countable_order_saturation and frechet_countable_order_saturation_0ax.
+- **Role.** For Chapters 19.4 and 19.7: gives a lower bound for a free measure on the ladder of Part XVIII (every rung under MP, every double-negated rung without it) and the countable order saturation of Q^N/m. A converse from the rungs to a free measure on all decidable sets is not proved.
+- **Counts.** Qed 53 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, ConstructiveEpsilon; ToS: foundation.RoleLimitLadder; ToS: foundation.QuantifierDepthLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.GermDichotomy; ToS: nonstandard.UltrafilterMeasure; ToS: nonstandard.GermFieldByMeasure
+- **E/R/R.** _Elements:_ разрешимые множества стадий S : nat -> bool; булевы термы bform над счётным семейством образующих F; две счётные последовательности ростков L_seq, R_seq : nat -> GProc. _Roles:_ свободная мера как правило (nat -> bool) -> bool, применённое к себе d раз (eval_depth_op), — вычислитель вопроса глубины d; оракул HitsOracle — ответ «попаданий бесконечно много или множество конечно»; жадная цепь lindenbaum_chain — выбор стороны для каждой образующей; середина eta1_mid — росток между двумя семействами. _Rules:_ свободная мера решает вопрос «последовательность вся из нулей»; повторённая d раз, она решает дважды отрицательную ступень rung_dn d, а при посылке MP — ступень rung d; оракул HitsOracle даёт двузначную свободную меру на термах над счётным семейством; если каждый L_seq i меньше каждого R_seq j по мере m, росток eta1_mid лежит строго между всеми. _P4:_ мера применяется конечное число раз — по глубине вопроса; свидетель счётной насыщенности вычисляется по стадиям (на стадии n берётся самый глубокий годный уровень k <= n), выбор не используется. Свободная мера и оракул HitsOracle — посылки теорем; обратного перехода от ступеней лестницы к свободной мере на всех разрешимых множествах в файле нет.
+- **Classical counterpart.** Non-principal ultrafilters as higher-type objects are studied in reverse mathematics (Kreuzer 2012; Towsner, "Ultrafilters in Reverse Mathematics"); the Lindenbaum-Tarski construction of an ultrafilter on a countable Boolean algebra; Hausdorff's pseudo-intersections and the eta_1 property of ultrapowers over a countable index set (Hausdorff 1914; Keisler) are classical. NEW in the corpus: 0-axiom formalization — a free measure m, iterated as the operator fun g => m (seen g), decides every double-negated rung rung_dn d and, with MP as a premise, every rung d of QuantifierDepthLadder.v; a functional HitsOracle gives a free two-valued measure on the Boolean terms over any countable family; an explicit stage-computed midpoint separates two countable families of germs.
+- **Tags.** free ultrafilter, WLPO, Markov principle, quantifier depth ladder, Lindenbaum-Tarski, countable saturation, eta_1, Part XIX, methods
+- **Notes.** Создан Carbon (передача «часть-19-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 77 объявлений Closed under the global context, coqchk пройден. При приёмке комментарии приведены к доказанному (код не менялся): в заголовке «exact rung of a free ultrafilter» заменено на «the rungs a free ultrafilter reaches» (доказана оценка снизу); MP и HitsOracle названы посылками; названо, что обратного перехода в файле нет. Тексты карточки — в редакции аудита.
+
+**Lemmas (77):**
+
+| name | kind | role |
+|---|---|---|
+| `is_wlpo_operator` | Definition | спецификация функционального булева оператора слабого всеведения (nat -> bool) -> bool, возвращающего false тогда и только тогда, когда нить всюду false |
+| `free_wlpo_op` | Definition | функциональный булев оператор WLPO fun g => m (seen g), индуцированный свободным ультрафильтром m |
+| `free_measure_gives_wlpo_operator` | Lemma | доказательство того, что всякая свободная булева мера m задаёт функциональный булев оператор is_wlpo_operator |
+| `wins_dn` | Fixpoint | безсвидетельный (двойно-отрицательный по Гёделю — Генцену) предикат победы в арифметической игре глубины d |
+| `rung_dn` | Definition | безсвидетельная ступень глубины d: разрешимость двойно-отрицательной победы wins_dn d g [] для всякой булевой таблицы g |
+| `eval_depth_op` | Fixpoint | d-кратная итерация булева оператора r на игровом дереве глубины d для вычисления чередующихся кванторов по N |
+| `eval_depth_op_spec_dn` | Lemma | для оператора WLPO r значение eval_depth_op r d g l равно true ровно тогда, когда верно wins_dn d g l, и false ровно тогда, когда оно ложно |
+| `wlpo_operator_gives_every_dn_rung` | Theorem | вывод всех безсвидетельных арифметических ступеней rung_dn d из функционального оператора is_wlpo_operator без MP |
+| `free_measure_gives_every_dn_rung` | Corollary | для свободной меры m без MP доказана всякая дважды отрицательная ступень rung_dn d |
+| `tail_has_hit` | Definition | булев индикатор непустоты хвоста множества стадий S начиная с порога N через свободную меру m |
+| `tail_has_hit_false_iff` | Lemma | эквивалентность обращения tail_has_hit m S N в false и полного обнуления S на всех стадиях n >= N |
+| `free_measure_decides_double_neg_finite` | Theorem | разрешимость двойного отрицания конечности (~ finite S \/ ~ ~ finite S) всякого разрешимого множества стадий под действием свободной меры без MP |
+| `free_measure_decides_double_neg_cofinite` | Theorem | разрешимость двойного отрицания коконечности (~ cofinite S \/ ~ ~ cofinite S) всякого разрешимого множества стадий под действием свободной меры без MP |
+| `eval_depth_op_spec_mp` | Lemma | извлечение истинной позитивной победы wins d g l со свидетелями на каждой глубине d из eval_depth_op при наличии принципа Маркова MP |
+| `wlpo_operator_and_markov_give_every_rung` | Theorem | подъём любого функционального булева оператора WLPO вместе с принципом Маркова MP на всю бесконечную лестницу рунгов rung d (без YesNoChoice и без LEM) |
+| `free_measure_and_markov_give_every_rung` | Theorem | для свободной меры m при посылке MP доказана всякая ступень rung d лестницы QuantifierDepthLadder.v (без выбора и без classic); оценка снизу, обратного перехода нет |
+| `free_measure_and_markov_give_LPO_omega` | Corollary | следствие для ступени глубины 2: свободный ультрафильтр вместе с принципом Маркова даёт каскадный рунг LPO_omega |
+| `free_measure_and_markov_give_three_answers` | Corollary | следствие для классификации множеств стадий: свободный ультрафильтр + MP дают трихотомию ThreeAnswers (коконечно / конечно / неразрешено) |
+| `free_measure_and_markov_give_unit_or_zero_divisor` | Corollary | следствие для кольца ростков: свободный ультрафильтр + MP дают дихотомию UnitOrZeroDivisor (обратимый росток или делитель нуля) |
+| `HitsOracle` | Record | запись функционального булева оракула кофинальности попаданий (возвращает true на кофинальных множествах и false на конечных) |
+| `hits_oracle_gives_LPO_omega` | Lemma | вывод пропозиционального каскадного рунга LPO_omega из функционального оракула кофинальности HitsOracle |
+| `cofinal_by_free_measure` | Definition | явная булева формула проверки кофинальности множества стадий S двукратным применением свободной меры m |
+| `free_measure_and_markov_build_hits_oracle` | Lemma | построение функционального оракула HitsOracle из свободного ультрафильтра m и принципа Маркова MP за 0 аксиом выбора |
+| `cofinal_join_of_finite_left` | Lemma | ключевая лемма расщепления кофинального объединения: если join A B кофинально и A конечно, то B кофинально |
+| `lindenbaum_chain` | Fixpoint | жадная убывающая цепь кофинальных пересечений Линденбаума — Тарского вдоль счётного семейства множеств F : nat -> (nat -> bool) |
+| `gen_bit` | Definition | булев выбор стороны на j-м шаге жадного построения Линденбаума — Тарского над счётным семейством образующих F |
+| `lindenbaum_chain_cofinal` | Lemma | инвариант кофинальности каждого звена жадной цепи Линденбаума — Тарского lindenbaum_chain O F k |
+| `lindenbaum_chain_step_subset` | Lemma | включение (k+1)-го звена жадной цепи Линденбаума — Тарского в k-е звено |
+| `lindenbaum_chain_antitone` | Lemma | антитонность жадной цепи Линденбаума — Тарского по номеру шага i <= k |
+| `lindenbaum_chain_decides_gen` | Lemma | подчинённость k-го звена цепи Линденбаума выбранной стороне F j или compl (F j) для всех образующих j < k |
+| `bform` | Inductive | индуктивный синтаксис булевых термов над счётным семейством образующих множеств F 0, F 1, F 2, ... |
+| `beval` | Fixpoint | интерпретация булева терма bform как разрешимого множества стадий nat -> bool над семейством образующих F |
+| `bdepth_gen` | Fixpoint | верхняя граница индексов образующих BGen i, встречающихся внутри булева терма A |
+| `bval` | Fixpoint | гомоморфная двузначная булева мера на булевой подалгебре, порождённой счётным семейством F, по выбору gen_bit |
+| `lindenbaum_chain_determines_bform` | Lemma | согласованность булевой оценки bval O F A с вложением кофинального звена цепи Линденбаума в beval F A или его дополнение |
+| `countable_subalgebra_mono` | Theorem | монотонность и корректность (независимость от синтаксической записи) меры bval относительно теоретико-множественного включения beval F A в beval F B |
+| `countable_subalgebra_ext` | Corollary | экстенсиональность двузначной меры bval на порождённой счётной подалгебре: поточечно равные множества получают одно и то же значение |
+| `countable_subalgebra_free` | Theorem | при оракуле HitsOracle всякий терм с конечным множеством стадий получает значение false |
+| `countable_subalgebra_cofinite` | Corollary | продолжение фильтра Фреше на счётной подалгебре: всякое коконечное множество из подалгебры получает меру true |
+| `countable_free_ultrafilter_from_hits_oracle` | Theorem | свод: при оракуле HitsOracle функция bval — двузначная свободная мера на булевых термах над счётным семейством F (верх, низ, экстенсиональность, монотонность, «и», «или», «не», конечные множества получают false) |
+| `prefix_meet` | Fixpoint | конечное пересечение первых k + 1 множеств счётного семейства A 0 /\ A 1 /\ ... /\ A k |
+| `prefix_meet_proj` | Lemma | проекция конечного пересечения prefix_meet A k на любой его сомножитель A j при j <= k |
+| `next_hit_sig` | Definition | конструктивный L5-поиск наименьшей стадии n >= bound, попадающей в кофинальное разрешимое множество S |
+| `diag_stage` | Fixpoint | строго возрастающая диагональная последовательность стадий, выбирающая очередную точку из prefix_meet A k |
+| `diag_stage_hit` | Lemma | принадлежность k-й диагональной стадии diag_stage A Hcof k конечному пересечению prefix_meet A k |
+| `diag_stage_strict_inc` | Lemma | строгое возрастание диагональной последовательности стадий diag_stage от шага j к шагу j + 1 |
+| `diag_stage_ge_index` | Lemma | оценка снизу k <= diag_stage A Hcof k для k-й диагональной стадии |
+| `diag_stage_mono_lt` | Lemma | строгая монотонность последовательности диагональных стадий diag_stage при i < k |
+| `diag_pseudo_set` | Definition | разрешимое булево характеристическое множество диагональной псевдопересекающей последовательности стадий |
+| `countable_saturation_pseudo_intersection_0ax` | Theorem | счётная насыщенность Хаусдорфа на множествах стадий за 0 аксиом (без LPO и без ультрафильтра): существование разрешимого кофинального псевдопересечения для всякого счётного семейства с кофинальными конечными пересечениями |
+| `qmax2` | Definition | вычислимый максимум двух рациональных чисел по булеву сравнению Qle_bool |
+| `qmin2` | Definition | вычислимый минимум двух рациональных чисел по булеву сравнению Qle_bool |
+| `qmax2_ge_l` | Lemma | оценка левого аргумента сверху максимумом qmax2 a b |
+| `qmax2_ge_r` | Lemma | оценка правого аргумента сверху максимумом qmax2 a b |
+| `qmax2_lub` | Lemma | свойство точной верхней грани: если a < c и b < c, то qmax2 a b < c |
+| `qmin2_le_l` | Lemma | оценка минимума qmin2 a b сверху левым аргументом |
+| `qmin2_le_r` | Lemma | оценка минимума qmin2 a b сверху правым аргументом |
+| `qmin2_glb` | Lemma | свойство точной нижней грани: если c < a и c < b, то c < qmin2 a b |
+| `prefix_qmax` | Fixpoint | поточечный максимум первых k + 1 левых ростковых границ L_seq 0 n .. L_seq k n на стадии n |
+| `prefix_qmin` | Fixpoint | поточечный минимум первых k + 1 правых ростковых границ R_seq 0 n .. R_seq k n на стадии n |
+| `prefix_qmax_ub` | Lemma | мажорирование i-й левой границы L_seq i n префиксным максимумом prefix_qmax L_seq k n при i <= k |
+| `prefix_qmin_lb` | Lemma | минорирование j-й правой границы R_seq j n префиксным минимумом prefix_qmin R_seq k n при j <= k |
+| `prefix_qmax_lt_bound` | Lemma | сохранение строгой верхней оценки < c при переходе к конечному префиксному максимуму prefix_qmax |
+| `prefix_qmin_gt_bound` | Lemma | сохранение строгой нижней оценки c < при переходе к конечному префиксному минимуму prefix_qmin |
+| `good_level` | Definition | булева проверка непустоты вложенного интервала prefix_qmax L_seq k n < prefix_qmin R_seq k n глубины k на стадии n |
+| `best_level` | Fixpoint | вычисление наибольшей допустимой глубины вложенности k <= bound на данной стадии n |
+| `best_level_ge_and_good` | Lemma | гарантия того, что выбранная глубина best_level не меньше любого корректного уровня K <= bound и сохраняет строгое неравенство концов |
+| `eta1_mid` | Definition | явный вычислимый процесс середины глубочайшего допустимого префиксного интервала для eta_1-насыщенности |
+| `prefix_qmin_gt_large` | Lemma | m-большинственность множества стадий, где L_seq i строго меньше префиксного минимума первых K + 1 правых границ |
+| `good_level_large` | Lemma | m-большинственность множества стадий, на которых корректно определён префиксный интервал глубины K |
+| `eta1_countable_order_saturation` | Theorem | для свободной меры m и двух счётных семейств с L_seq i <_m R_seq j при всех i, j росток eta1_mid лежит строго между всеми L_seq k и R_seq k |
+| `countable_positive_has_smaller_positive` | Corollary | следствие о глубине бесконечно малых: для всякого счётного семейства m-положительных ростков существует строго меньший их всех m-положительный росток |
+| `prefix_qmax_mono` | Lemma | монотонное возрастание префиксного максимума prefix_qmax при расширении числа учитываемых членов i <= k |
+| `prefix_qmin_antitone` | Lemma | антитонное убывание префиксного минимума prefix_qmin при расширении числа учитываемых членов i <= k |
+| `countable_family_has_upper_bound` | Corollary | следствие шкалы дю Буа-Реймона: всякое счётное семейство ростков в Q^N/m ограничено сверху строго большим ростком |
+| `frechet_countable_order_saturation_0ax` | Theorem | безультрафильтровая счётная порядковая насыщенность на уровне фильтра Фреше за 0 аксиом при попарном финальном разделении L_seq i и R_seq j |
+| `free_ultrafilter_ladder_and_saturation_capstone` | Theorem | свод четырёх звеньев: ступени rung_dn d без MP; ступени rung d при MP; конечные множества получают false у меры bval; росток eta1_mid между двумя счётными семействами |
+
+**Key lemmas (deep):**
+
+- **`free_measure_gives_wlpo_operator`** - Для свободной меры m правило g ↦ m (seen g) возвращает false ровно тогда, когда g всюду false, и true ровно тогда, когда это не так: ответ на вопрос WLPO дан значением типа bool, поэтому правило можно применять к себе. _(WLPO, operator)_
+- **`free_measure_and_markov_give_every_rung`** - Оператор eval_depth_op применяет правило d раз — по одному на каждый квантор; при MP его значение true даёт выигрыш wins d, а false — его отрицание. Отсюда всякая ступень rung d; следствия — LPO_omega, ThreeAnswers, UnitOrZeroDivisor. Без MP тем же путём получаются ступени rung_dn d. _(ladder, MP)_
+- **`countable_free_ultrafilter_from_hits_oracle`** - Цепь lindenbaum_chain на шаге j берёт пересечение с F j, если оно кофинально (отвечает оракул), иначе — с дополнением; bval читает выбранные стороны. Доказаны: значения на верхе и низе, экстенсиональность, монотонность, согласие с «и», «или», «не», false на конечных множествах. _(Lindenbaum, oracle)_
+- **`countable_saturation_pseudo_intersection_0ax`** - Если каждое конечное пересечение A 0 ∩ … ∩ A k кофинально, то есть разрешимое кофинальное D, которое с некоторого места лежит в каждом A j. Без аксиом, без меры и без LPO: D собрано из первых попаданий в пересечения, найденных поиском. _(pseudo-intersection)_
+- **`eta1_countable_order_saturation`** - На стадии n берётся самый глубокий уровень k <= n, на котором максимум первых левых членов меньше минимума первых правых, и середина между ними. При свободной мере m и L_seq i <_m R_seq j росток eta1_mid строго между всеми членами обоих семейств. На уровне фильтра Фреше то же верно «с некоторого места» (frechet_countable_order_saturation_0ax). _(saturation, eta_1)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом показано, что свободная мера, применённая к себе, решает всякую дважды отрицательную ступень лестницы глубины кванторов, а при посылке MP — всякую ступень rung d; при оракуле HitsOracle построена свободная двузначная мера на счётной подалгебре без выбора; для всякой свободной меры m явный росток eta1_mid разделяет два счётных семейства ростков (счётная порядковая насыщенность Q^N/m).
+> _Caveat:_ Содержание классическое: свободные ультрафильтры как объекты высшего типа изучены в обратной математике (Kreuzer 2012; Towsner, «Ultrafilters in Reverse Mathematics»), ультрафильтр на счётной булевой алгебре по Линденбауму — Тарскому, свойство eta_1 Хаусдорфа и насыщенность ультрастепеней (Keisler). Доказана оценка снизу: обратного перехода от ступеней к свободной мере на всех разрешимых множествах нет, поэтому место свободного ультрафильтра на лестнице сверху остаётся горизонтом. Свободная мера, MP и HitsOracle — посылки. Насыщенность доказана для порядка (два счётных семейства), а не для произвольных счётных наборов формул.
+
+---
+
+## #2267 - `src/nonstandard/QuantifiedLosAndLinearElimination.v` - score 2 (methods)
+
+**Fourier-Motzkin quantifier elimination over Q with explicit witnesses, the quantified Los equivalence and Transfer for ordered Q-linear arithmetic over Q^N/m, and the same for the field language from a stage-truth oracle**
+
+- **Topic.** vcons / gcons environments; lterm, decompose_var0; to_dnf, separate_clause, elim_one and fm_witness; fo_lform, fm_elim, fourier_motzkin_correct_Q, quantified_linear_decidable_Q; quantified_linear_los_iff, fourier_motzkin_correct_m, quantified_linear_transfer and four instances; field_fo, FieldStageOracle, choice_free_skolem_witness_Q, full_field_los_with_stage_oracle, full_field_transfer_with_stage_oracle; frechet_positive_existential_transfer_0ax and skolem_lift_qf_matrix_over_measure_0ax.
+- **Role.** For Chapters 19.4 and 19.7: lifts the quantifier-free transfer of GermFieldByMeasure.v to formulas with quantifiers — with no premise beyond the ultrafilter for ordered Q-linear arithmetic, and from a stage-truth oracle for the field language with multiplication.
+- **Counts.** Qed 55 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, ConstructiveEpsilon; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.GermDichotomy; ToS: nonstandard.UltrafilterMeasure; ToS: nonstandard.GermFieldByMeasure; ToS: nonstandard.DerivativeEveryInfinitesimal; ToS: nonstandard.FreeUltrafilterLadderAndSaturation
+- **E/R/R.** _Elements:_ формулы первого порядка fo_lform упорядоченной Q-линейной арифметики (константы, сложение, умножение на константу, =, <); формулы field_fo языка поля с умножением и делением; оценки на стадии at_stage e n и окружения ростков e : nat -> GProc. _Roles:_ fm_elim — устранитель кванторов; fm_witness — явное рациональное значение для переменной под квантором существования; choice_free_skolem_sig — поиск первого свидетеля по нумерации дробей; FieldStageOracle — посылка: булева функция, решающая истинность формул field_fo над Q. _Rules:_ всякая формула fo_lform равносильна над Q своей бескванторной форме fm_elim, поэтому её истинность на стадии решается; при всяком ультрафильтре m формула верна в Q^N/m ровно тогда, когда множество стадий истинности большое; отсюда перенос между Q и Q^N/m; для field_fo то же доказано при оракуле FieldStageOracle. _P4:_ квантор существования устраняется конечным перебором нижних и верхних границ с явной серединой; свидетель в Q^N/m собирается по стадиям. Для языка с умножением истинность на стадии — посылка-оракул: теория поля Q неразрешима (J. Robinson 1949), вычислимой такой функции нет.
+- **Classical counterpart.** Fourier-Motzkin elimination for linear rational arithmetic (Fourier 1827; Motzkin 1936), Los's theorem on ultraproducts (1955), and the undecidability of the first-order theory of the field Q (J. Robinson 1949) are classical; verified linear quantifier elimination exists in Isabelle/HOL (Nipkow 2008) and for real closed fields in Coq (Cohen and Mahboubi 2012). NEW in the corpus: 0-axiom formalization — every first-order formula of ordered Q-linear arithmetic is equivalent to a quantifier-free one over Q and, for any ultrafilter m, over Q^N/m, which gives the Los equivalence and Transfer with quantifiers for this language; for the field language with multiplication the same two statements are proved from a stage-truth oracle FieldStageOracle, the witness of an existential being found by search over the enumeration of Q.
+- **Tags.** Fourier-Motzkin, quantifier elimination, Los theorem, transfer, ultrapower, linear arithmetic, oracle premise, Part XIX, methods
+- **Notes.** Создан Carbon (передача «часть-19-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 92 объявлений Closed under the global context, coqchk пройден. При приёмке комментарии приведены к доказанному (код не менялся): для языка с умножением названа посылка FieldStageOracle и то, что теория поля Q неразрешима; в шапке имя несуществующего определения skolem_field_proc заменено на choice_free_skolem_sig; из тела доказательства убраны две черновые заметки («Wait: …», «Let us check: …»). Тексты карточки — в редакции аудита.
+
+**Lemmas (92):**
+
+| name | kind | role |
+|---|---|---|
+| `vcons` | Definition | расширение рациональной оценки переменных nat -> Q новым значением x для связанной переменной индекса де Брёйна 0 |
+| `gcons` | Definition | расширение росткового окружения nat -> GProc новым процессом x на месте связанной переменной индекса де Брёйна 0 |
+| `vcons_zero` | Lemma | извлечение нулевой переменной из расширенной рациональной оценки vcons x v 0 = x |
+| `vcons_succ` | Lemma | сдвиг свободных переменных в расширенной рациональной оценке vcons x v (S j) = v j |
+| `gcons_zero` | Lemma | извлечение нулевого процесса из расширенного росткового окружения gcons x e 0 = x |
+| `gcons_succ` | Lemma | сдвиг свободных процессов в расширенном ростковом окружении gcons x e (S j) = e j |
+| `at_stage_gcons` | Lemma | коммутирование взятия n-й стадии at_stage с расширением контекста де Брёйна gcons / vcons |
+| `qeq_negb_trichotomy` | Lemma | конструктивное булево разложение отрицания равенства рациональных чисел negb (Qeq_bool a b) = (a < b) \|\| (b < a) |
+| `qlt_negb_trichotomy` | Lemma | конструктивное булево разложение отрицания строгого неравенства negb (Qlt_bool a b) = (b < a) \|\| (a == b) |
+| `lterm` | Inductive | синтаксис линейных термов над Q с константами, переменными де Брёйна, сложением, противоположным элементом и рациональным масштабированием |
+| `lval` | Fixpoint | вычисление рационального значения линейного терма lterm в оценке переменных v : nat -> Q |
+| `lproc` | Definition | покоординатная интерпретация линейного терма lterm как росткового процесса GProc в окружении e |
+| `lproc_const` | Lemma | покоординатное значение константного линейного терма lproc e (LConst q) n = q |
+| `lproc_add` | Lemma | аддитивность ростковой интерпретации линейных термов lproc на каждой стадии n |
+| `lproc_opp` | Lemma | знакообращение ростковой интерпретации линейного терма LOpp на каждой стадии n |
+| `lproc_scale` | Lemma | однородность ростковой интерпретации линейного терма LScale c на каждой стадии n |
+| `lval_ext` | Lemma | экстенсиональность рационального значения линейного терма lval относительно Qeq-равенства оценок переменных |
+| `decompose_var0` | Fixpoint | разложение терма t(x, v) в вид c · x + остаток(v): коэффициент при переменной 0 и терм без неё |
+| `decompose_var0_spec` | Lemma | основное тождество линейного разложения: lval (vcons x v) t == c * x + lval v rest |
+| `qf_lform` | Inductive | синтаксис бескванторных формул упорядоченной Q-линейной арифметики |
+| `qf_lholds` | Fixpoint | булев вычислитель истинности бескванторной линейной формулы qf_lform над Q |
+| `qf_lholds_ext` | Lemma | инвариантность булевой истинности qf_lholds относительно Qeq-эквивалентных оценок переменных |
+| `qf_holds_m` | Fixpoint | истинность бескванторной линейной формулы в ультрастепени Q^N/m через meq и mlt |
+| `qf_linear_los_iff` | Lemma | бескванторная теорема Лося для линейных формул над Q^N/m при любом ультрафильтре m |
+| `pos_atom` | Inductive | тип позитивного линейного атома (равенство PAEq или строгое неравенство PALt) |
+| `pa_holds` | Definition | булева проверка истинности позитивного линейного атома pos_atom в рациональной оценке v |
+| `clause_holds` | Fixpoint | булева истинность конъюнктивного дизъюнкта (списка позитивных линейных атомов) |
+| `dnf_holds` | Fixpoint | булева истинность дизъюнктивной нормальной формы (списка конъюнктивных клауз) |
+| `clause_holds_app` | Lemma | мультипликативность булевой истинности клаузы clause_holds при конкатенации списков атомов |
+| `dnf_holds_app` | Lemma | аддитивность булевой истинности ДНФ dnf_holds при конкатенации списков клауз |
+| `dnf_and` | Fixpoint | попарное распределение конъюнкции двух ДНФ в одну дизъюнктивную нормальную форму |
+| `dnf_holds_map_prepend` | Lemma | дистрибутивность дописывания фиксированной клаузы c1 ко всем клаузам ДНФ d2 |
+| `dnf_holds_and` | Lemma | алгебраическая корректность конъюнкции ДНФ: dnf_holds v (dnf_and d1 d2) = dnf_holds v d1 && dnf_holds v d2 |
+| `to_dnf` | Fixpoint | структурное приведение бескванторной линейной формулы (и её отрицания по флагу pol) к эквивалентной позитивной ДНФ |
+| `to_dnf_spec` | Lemma | истинность ДНФ to_dnf pol A совпадает с истинностью A (при pol = true) или её отрицания (при pol = false) |
+| `qmul_eq_solve` | Lemma | разрешение линейного уравнения c * x == R при c != 0 делением на рациональный коэффициент c |
+| `qmul_lt_pos_solve` | Lemma | разрешение строгого неравенства c * x < R при c > 0 в виде верхней грани x < (/ c) * R |
+| `qmul_lt_neg_solve` | Lemma | разрешение строгого неравенства c * x < R при c < 0 в виде нижней грани (/ c) * R < x |
+| `sep_clause` | Record | запись разделённой относительно переменной 0 клаузы: свободные условия sc_sides, точные корни sc_eqs, нижние грани sc_lowers и верхние грани sc_uppers |
+| `empty_sep` | Definition | пустая разделённая клауза без ограничений на элиминируемую переменную x |
+| `sep_holds` | Definition | семантика разделённой клаузы sep_clause для значения x и оценки остальных переменных v |
+| `separate_atom` | Definition | классификация одного позитивного атома по знаку коэффициента c при переменной 0 с добавлением в соответствующее поле sep_clause |
+| `separate_clause` | Fixpoint | последовательное разделение всех атомов конъюнктивной клаузы относительно переменной 0 |
+| `separate_atom_spec` | Lemma | эквивалентность семантики separate_atom a sc и конъюнкции исходного атома pa_holds (vcons x v) a с sep_holds v x sc |
+| `separate_clause_spec` | Lemma | sep_holds v x (separate_clause c) равносильно истинности клаузы c при значении x переменной 0 |
+| `lmax_val` | Fixpoint | вычисление наибольшей рациональной нижней грани по непустому списку линейных термов l0 :: ls |
+| `umin_val` | Fixpoint | вычисление наименьшей рациональной верхней грани по непустому списку линейных термов u0 :: us |
+| `lmax_val_ge` | Lemma | мажорирование каждого члена списка нижних граней значением максимума lmax_val |
+| `lmax_val_in` | Lemma | достижимость максимума lmax_val на одном из термов списка l0 :: ls |
+| `umin_val_le` | Lemma | минорирование каждого члена списка верхних граней значением минимума umin_val |
+| `umin_val_in` | Lemma | достижимость минимума umin_val на одном из термов списка u0 :: us |
+| `atoms_to_qf` | Fixpoint | обратная сборка списка позитивных атомов в бескванторную формулу qf_lform |
+| `atoms_to_qf_spec` | Lemma | совпадение булевой оценки собранной формулы atoms_to_qf c с истинностью клаузы clause_holds v c |
+| `clause_holds_forall` | Lemma | характеризация истинности клаузы через истинность всех входящих в неё позитивных атомов |
+| `elim_sep_atoms` | Definition | шаг исключения переменной Фурье — Моцкина для одной разделённой клаузы (подстановка e0 при наличии равенства или попарные неравенства l < u) |
+| `witness_sep` | Definition | явное вычисление рационального свидетеля Фурье — Моцкина (корень e0, сдвиг на +-1 или середина между lmax_val и umin_val) |
+| `elim_sep_sound` | Lemma | необходимость условий Фурье — Моцкина elim_sep_atoms при существовании рационального решения x разделённой клаузы |
+| `witness_sep_spec` | Lemma | достаточность и явная верификация свидетеля witness_sep v sc при выполнении условий Фурье — Моцкина elim_sep_atoms |
+| `elim_dnf_to_qf` | Fixpoint | дизъюнкция результатов элиминации Фурье — Моцкина по всем клаузам ДНФ |
+| `witness_dnf` | Fixpoint | выбор рационального свидетеля первой выполнимой клаузы ДНФ |
+| `elim_one` | Definition | конструктивный оператор элиминации одного квантора существования exists x над бескванторной линейной формулой |
+| `fm_witness` | Definition | явная рациональная функция Сколема (nat -> Q) -> Q для одного элиминируемого квантора существования |
+| `elim_one_sound` | Lemma | звучность одношаговой элиминации квантора существования elim_one над Q |
+| `fm_witness_spec` | Lemma | корректность явной функции Сколема fm_witness: из истинности elim_one B следует истинность B на значении fm_witness B v |
+| `fo_lform` | Inductive | синтаксис формул первого порядка упорядоченной Q-линейной арифметики с произвольно вложенными кванторами FOLExists и FOLForall |
+| `fo_holds_Q` | Fixpoint | стандартная тарскиевская истинность первопорядковой линейной формулы fo_lform над полем рациональных чисел Q |
+| `fo_holds_m` | Fixpoint | тарскиевская истинность первопорядковой линейной формулы fo_lform в ультрастепени Q^N/m (кванторы пробегают все процессы GProc) |
+| `fm_elim` | Fixpoint | рекурсивная конструктивная процедура полной элиминации кванторов Фурье — Моцкина из fo_lform в qf_lform |
+| `fourier_motzkin_correct_Q` | Theorem | для всякой формулы A и оценки v: A верна над Q ровно тогда, когда булева проверка бескванторной формы fm_elim A возвращает true (0 аксиом, без classic и без выбора) |
+| `quantified_linear_decidable_Q` | Corollary | конструктивная разрешимость всякой первопорядковой формулы упорядоченной Q-линейной арифметики над Q |
+| `quantified_linear_los_iff` | Theorem | при всяком ультрафильтре m формула fo_lform с кванторами верна в Q^N/m ровно тогда, когда множество стадий, где верна её бескванторная форма fm_elim, большое (0 аксиом) |
+| `fourier_motzkin_correct_m` | Theorem | эквивалентность всякой кванторной линейной формулы и её бескванторной формы Фурье — Моцкина непосредственно в ультрастепени Q^N/m |
+| `quantified_linear_transfer` | Theorem | при всяком ультрафильтре m: формула fo_lform верна при всех оценках в Q ровно тогда, когда она верна при всех окружениях в Q^N/m |
+| `quantified_linear_sentence_transfer` | Corollary | следствие о переносе замкнутых предложений первого порядка упорядоченной линейной арифметики между Q и Q^N/m |
+| `transfer_midpoint_density_m` | Example | вывод плотного линейного порядка (forall x < y, exists z, x < z < y) в Q^N/m прямым применением кванторного принципа переноса |
+| `transfer_divisible_group_m` | Example | в Q^N/m для ненулевой рациональной константы c и ростка x есть росток y с c · y = x по мере m (через перенос) |
+| `transfer_no_endpoints_m` | Example | вывод отсутствия наибольшего и наименьшего элементов в Q^N/m через двукванторный принцип переноса |
+| `transfer_abs_decomp_m` | Example | вывод существования неотрицательного модуля (y >= 0 /\ (y = x \/ y = -x)) в Q^N/m через кванторный перенос |
+| `field_fo` | Inductive | синтаксис формул первого порядка полного нелинейного языка упорядоченного поля (+, *, -, /, =, <) с произвольными кванторами |
+| `value_ext_lem` | Fixpoint | экстенсиональность вычисления нелинейного полевого терма GermFieldByMeasure.term при поточечном равенстве оценок |
+| `holds_ext_eq` | Lemma | экстенсиональность булевой истинности бескванторной полевой формулы GermFieldByMeasure.formula |
+| `field_holds_Q` | Fixpoint | тарскиевская истинность первопорядковой формулы полного языка упорядоченного поля над Q |
+| `field_holds_m` | Fixpoint | тарскиевская истинность первопорядковой формулы полного языка упорядоченного поля над ультрастепенью Q^N/m |
+| `FieldStageOracle` | Record | запись булева стадийного оракула истинности формул первого порядка полного языка поля над Q |
+| `choice_free_skolem_sig` | Definition | поиск первого рационального свидетеля по нумерации дробей: из существования q с P q = true строится такое q (без выбора) |
+| `choice_free_skolem_witness_Q` | Lemma | при оракуле FieldStageOracle есть росток x, который на каждой стадии, где оракул подтверждает «существует», даёт свидетеля (поиск по нумерации дробей, без выбора) |
+| `full_field_los_with_stage_oracle` | Theorem | при оракуле FieldStageOracle и ультрафильтре m формула field_fo верна в Q^N/m ровно тогда, когда множество стадий, где оракул отвечает true, большое; выбор не используется |
+| `full_field_transfer_with_stage_oracle` | Theorem | при оракуле FieldStageOracle и ультрафильтре m формула field_fo верна при всех оценках в Q ровно тогда, когда она верна при всех окружениях в Q^N/m |
+| `frechet_positive_existential_transfer_0ax` | Theorem | если бескванторное условие B имеет рациональное решение на каждой стадии начиная с N, то есть росток x, для которого B верно с некоторого места (без меры, без оракула, без выбора) |
+| `frechet_reciprocal_of_one_plus_delta_0ax` | Example | конкретный нелинейный пример L5-подъёма на уровне Фреше: построение обратного процесса к 1 + delta без ультрафильтра |
+| `skolem_lift_qf_matrix_over_measure_0ax` | Theorem | если бескванторное условие B имеет рациональное решение на каждой стадии большого разрешимого множества S, то есть росток x, для которого B верно по мере m (поиск по нумерации дробей, без оракула и без выбора) |
+| `quantified_los_and_linear_elimination_capstone` | Theorem | свод пяти звеньев: устранение кванторов над Q; равносильность Лося для fo_lform; перенос для fo_lform; равносильность Лося для field_fo при оракуле; подъём решения бескванторного условия с хвоста стадий до ростка |
+
+**Key lemmas (deep):**
+
+- **`fourier_motzkin_correct_Q`** - Для всякой формулы A языка fo_lform и всякой оценки v: A верна над Q ровно тогда, когда булева проверка бескванторной формы fm_elim A возвращает true. Следствие — истинность A над Q решается (quantified_linear_decidable_Q). Шаг: приведение к ДНФ, разделение атомов на границы для переменной, середина между наибольшей нижней и наименьшей верхней. _(quantifier elimination)_
+- **`quantified_linear_los_iff`** - При всяком ультрафильтре m формула с любой вложенностью кванторов верна в Q^N/m ровно тогда, когда множество стадий истинности её бескванторной формы большое. Свидетель квантора существования в Q^N/m — росток, собранный из fm_witness по стадиям. _(Los theorem)_
+- **`quantified_linear_transfer`** - Формула fo_lform верна при всех оценках в Q ровно тогда, когда верна при всех окружениях в Q^N/m. Четыре примера: плотность, делимость на ненулевую константу, отсутствие концов, существование модуля. _(transfer)_
+- **`full_field_los_with_stage_oracle`** - То же для языка поля с умножением и делением — при посылке FieldStageOracle (булева функция, решающая истинность field_fo над Q). Свидетель для квантора существования находит поиск по нумерации дробей (choice_free_skolem_witness_Q); выбор не используется. _(oracle, Skolem)_
+- **`skolem_lift_qf_matrix_over_measure_0ax`** - Без оракула: если бескванторное условие поля решается в Q на каждой стадии большого разрешимого множества, то решение есть и в Q^N/m. На уровне Фреше — frechet_positive_existential_transfer_0ax; пример — обратный к 1 + delta. _(existential lifting)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом перенос Лося из GermFieldByMeasure.v, доказанный там для бескванторных формул, поднят на формулы с кванторами: для упорядоченной Q-линейной арифметики — при всяком ультрафильтре m, через устранение кванторов Фурье — Моцкина с явными рациональными свидетелями; для языка поля с умножением — при посылке-оракуле FieldStageOracle, со свидетелем, найденным поиском по нумерации дробей.
+> _Caveat:_ Содержание классическое: устранение кванторов Фурье — Моцкина, теорема Лося; проверенное устранение кванторов для линейной арифметики есть в Isabelle (Nipkow 2008), для вещественно замкнутых полей — в Coq (Cohen, Mahboubi 2012). Для языка с умножением теоремы стоят на посылке FieldStageOracle: теория поля Q неразрешима (J. Robinson 1949), поэтому такой оракул — невычислимая функция, и без него перенос доказан только для бескванторных условий (подъём решения до ростка). Ультрафильтр m — посылка. Перенос доказан для формул, верных при всех оценках свободных переменных; для замкнутого предложения — отдельное следствие с условием на бескванторную форму.
+
+---
+
+## #2268 - `src/nonstandard/InfinitesimalCalculusAndTranscendentals.v` - score 2 (methods)
+
+**Rules of differentiation directly on one_shadow, the converse to has_derivative without omniscience premises under a Lipschitz or monotone secant, LPO on a spike family, and the shadows of the series quotients of exp and ln**
+
+- **Topic.** converges_add / mul / inv; one_shadow_add, one_shadow_mul, one_shadow_inv, one_shadow_div, one_shadow_chain; locally_lipschitz_secant, lipschitz_secant_single_step_gives_derivative_0ax, polynomial_has_locally_lipschitz_secant; locally_convex_secant, convex_two_steps_give_derivative_0ax; MP_antitone_sigma1, mp_antitone_sigma1_gives_the_derivative; spike_fn, spike_derivative_iff_decided_stream, every_spike_differentiable_iff_LPO; exp_partial, ln1p_partial, exp_zero_hyperfinite_shadow, ln_one_hyperfinite_shadow, exp_partial_is_cauchy, exp_real, exp_true_quotient_shadow_is_exp_real.
+- **Role.** For Chapter 19.2: the rules of calculus stated on the shadow of the quotient itself; the premise LPO_omega of the converse in DerivativeEveryInfinitesimal.v is removed where the secant has a modulus and weakened for arbitrary f; the quotients of exp and ln are tied to the Cauchy processes of Part IV.
+- **Counts.** Qed 70 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List, ConstructiveEpsilon; ToS: CauchyReal; ToS: SeriesConvergence; ToS: Differentiation; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.DerivativeEveryInfinitesimal
+- **E/R/R.** _Elements:_ функции f : Q -> Q; ненулевые бесконечно малые шаги h : GProc (step h); частичные суммы рядов exp_partial n x и ln1p_partial n u; процессы Коши CauchySeq Части IV. _Roles:_ one_shadow f x L — тень разностного отношения вдоль всякого шага; locally_lipschitz_secant и locally_convex_secant — условия на секущую, при которых обратный переход идёт без посылок о всеведении; spike_fn g — семейство функций с одной «иглой» на месте первого попадания нити g; exp_real x — процесс Коши частичных сумм экспоненты. _Rules:_ правила суммы, произведения, обратной величины, частного и композиции доказаны прямо для one_shadow; при липшицевой секущей сходимость отношения вдоль одного шага delta даёт has_derivative, при монотонной секущей хватает шагов +delta и -delta; для произвольной f обратный переход доказан при посылке MP_antitone_sigma1, которая следует из LPO_omega; «всякая spike_fn g имеет производную 0 в нуле» равносильно LPO; отношения рядов экспоненты в нуле и логарифма в единице имеют тень 1. _P4:_ правила доказаны на самих ростках отношений, без перехода к определению через эпсилон и дельту; там, где у секущей есть модуль, посылка о всеведении не используется. Для экспоненты в точке x отношение на стадии n взято по частичной сумме номера n + 1; доказано, что его разность с n-м членом exp_real x стремится к нулю.
+- **Classical counterpart.** Differentiation by standard parts of infinitesimal quotients (Robinson 1966; Keisler 1976), Caratheodory's form of the chain rule, Brouwerian counterexamples calibrating LPO (Bridges and Richman 1987; Ishihara), and the series of exp and ln(1+u) are classical. NEW in the corpus: 0-axiom formalization — the sum, product, reciprocal, quotient and chain rules proved directly on one_shadow of DerivativeEveryInfinitesimal.v; the converse one_shadow -> has_derivative without LPO_omega for functions with a locally Lipschitz secant (from the single step delta) and with monotone secant slopes (from the two steps +delta and -delta); for arbitrary f the premise weakened to MP_antitone_sigma1; a spike family whose differentiability at 0 is equivalent to LPO; the stage-coupled quotients of exp and ln.
+- **Tags.** infinitesimal derivative, standard part, chain rule, LPO, Brouwerian counterexample, exponential, logarithm, Part XIX, methods
+- **Notes.** Создан Carbon (передача «часть-19-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 91 объявлений Closed under the global context, coqchk пройден. При приёмке комментарии приведены к доказанному (код не менялся): в заголовке сняты «zero-premise» и «sharp LPO barrier»: обратный переход без посылок доказан при условии на секущую, равносильность с LPO — для семейства spike_fn; «strictly weaker than LPO_omega» заменено на «следует из LPO_omega» (строгость не доказана); «all C^{1,1} functions» и «every smooth … process» сняты; об экспоненте в точке x сказано доказанное (близость к членам exp_real x), а не cauchy_equiv. Тексты карточки — в редакции аудита.
+
+**Lemmas (91):**
+
+| name | kind | role |
+|---|---|---|
+| `qmult_le_l_nonneg` | Lemma | монотонность умножения нестрогого рационального неравенства слева на неотрицательный множитель 0 <= z |
+| `converges_qabs_iff` | Lemma | эквивалентность двусторонней линейной сходимости StandardPart.converges и модульной записи \|x_n - L\| < eps |
+| `converges_ext` | Lemma | сохранение стандартной части StandardPart.converges при поточечной Qeq-замене процесса |
+| `converges_eq` | Lemma | совместимость стандартной части StandardPart.converges с Qeq-равенством предельного значения L1 == L2 |
+| `converges_to_zero_iff_infinitesimal` | Lemma | отождествление процессов с нулевой рациональной тенью и бесконечно малых ростков g_infinitesimal |
+| `converges_shift_zero` | Lemma | характеризация тени converges x L через бесконечную малость разности x_n - L |
+| `converges_is_finite` | Lemma | ограниченность (принадлежность кольцу конечных ростков g_finite) всякого процесса, имеющего рациональную тень |
+| `converges_add` | Lemma | аддитивность операции взятия тени st(x + y) = st(x) + st(y) на сходящихся процессах |
+| `converges_opp` | Lemma | знакообращение операции взятия тени st(-x) = -st(x) |
+| `converges_scale` | Lemma | однородность операции взятия тени st(c * x) = c * st(x) |
+| `converges_mul` | Lemma | мультипликативность операции взятия тени st(x * y) = st(x) * st(y) через идеал бесконечно малых в конечных ростках |
+| `converges_inv` | Lemma | тень обратного процесса st(1 / x) = 1 / st(x) при ненулевой тени st(x) != 0 |
+| `one_shadow_ext` | Lemma | инвариантность универсальной инфинитезимальной производной one_shadow относительно поточечного равенства функций |
+| `one_shadow_eq` | Lemma | инвариантность значения инфинитезимальной производной one_shadow относительно Qeq-равенства наклона |
+| `one_shadow_step_diff_infinitesimal` | Lemma | бесконечная малость приращения f(x + h_n) - f(x) вдоль любого бесконечно малого шага h при наличии one_shadow |
+| `one_shadow_step_continuity` | Lemma | инфинитезимальная непрерывность st(f(x + h)) = f(x) вдоль всякого шага h как прямое следствие one_shadow |
+| `one_shadow_const` | Theorem | инфинитезимальная производная константы one_shadow (fun _ => c) x 0 = 0 |
+| `one_shadow_id` | Theorem | инфинитезимальная производная тождественной функции one_shadow (fun w => w) x 1 = 1 |
+| `one_shadow_add` | Theorem | прямое инфинитезимальное правило суммы для универсальной производной one_shadow (без перехода к epsilon-delta) |
+| `one_shadow_scale` | Theorem | прямое инфинитезимальное правило вынесения постоянного множителя для one_shadow |
+| `one_shadow_opp` | Theorem | прямое инфинитезимальное правило смены знака для one_shadow |
+| `one_shadow_sub` | Theorem | прямое инфинитезимальное правило разности для one_shadow |
+| `one_shadow_mul` | Theorem | чисто инфинитезимальное правило произведения Лейбница для one_shadow через непрерывность f(x + h_n) -> f(x) |
+| `one_shadow_inv` | Theorem | чисто инфинитезимальное правило дифференцирования обратной величины 1 / g(w) при g(x) != 0 |
+| `one_shadow_div` | Theorem | чисто инфинитезимальное правило производной частного f(w) / g(w) для one_shadow |
+| `one_shadow_chain` | Theorem | правило композиции g(f(w)) для one_shadow при условии, что g уважает равенство дробей (0 аксиом, без LPO_omega) |
+| `locally_lipschitz_secant` | Definition | условие локальной липшицевости разностного отношения по шагу вокруг точки x |
+| `lipschitz_secant_single_step_gives_derivative_0ax` | Theorem | для функции с локально липшицевой секущей сходимость отношения вдоль одного шага delta даёт has_derivative (0 аксиом, без LPO_omega) |
+| `lipschitz_secant_one_shadow_iff_derivative_0ax` | Corollary | при локально липшицевой секущей one_shadow f x L равносильно has_derivative f x L (0 аксиом, без LPO_omega) |
+| `poly_secant` | Fixpoint | многочлен секущей: poly p (x + u) − poly p x = u · poly_secant p x u |
+| `poly_secant_identity` | Lemma | алгебраическое тождество poly p (x + h) - poly p x == h * poly_secant p x h для всех многочленов |
+| `poly_bound` | Fixpoint | вычислимая мажоранта модуля значений многочлена poly p на шаре радиуса B |
+| `poly_bound_nonneg` | Lemma | неотрицательность мажоранты poly_bound p B при B >= 0 |
+| `poly_abs_le_bound` | Lemma | оценка \|poly p w\| <= poly_bound p B для всех точек шара \|w\| <= B |
+| `poly_lip_const` | Fixpoint | вычислимая константа Липшица многочлена poly p на шаре радиуса B |
+| `poly_lip_const_nonneg` | Lemma | неотрицательность константы Липшица poly_lip_const p B при B >= 0 |
+| `poly_lipschitz_on_ball` | Lemma | оценка Липшица \|poly p w1 - poly p w2\| <= poly_lip_const p B * \|w1 - w2\| на шаре радиуса B |
+| `poly_secant_lip` | Fixpoint | вычислимая константа Липшица разделённой разности poly_secant p x на окрестности точки x |
+| `poly_secant_lip_nonneg` | Lemma | неотрицательность константы Липшица секущей poly_secant_lip p B |
+| `polynomial_has_locally_lipschitz_secant` | Theorem | доказательство принадлежности всякого многочлена с рациональными коэффициентами классу locally_lipschitz_secant в каждой точке x |
+| `locally_convex_secant` | Definition | локальная монотонность наклонов секущих (лемма о трёх хордах выпуклой функции вокруг точки x) |
+| `convex_two_steps_give_derivative_0ax` | Theorem | для функции с монотонной секущей вокруг x (locally_convex_secant; таково свойство выпуклых функций) совпадение теней вдоль шагов +delta и -delta даёт has_derivative, без LPO_omega |
+| `MP_antitone_sigma1` | Definition | принцип типа Маркова для убывающих по k семейств разрешимых предикатов: если неверно, что при каждом k есть попадание, то при некотором N попаданий нет; следует из LPO_omega (обратное не доказано) |
+| `lpo_omega_implies_mp_antitone_sigma1` | Lemma | вывод монотонного принципа MP_antitone_sigma1 из каскадного принципа LPO_omega |
+| `delta_antitone_succ` | Lemma | убывание базового бесконечно малого шага delta (S k) <= delta k |
+| `mp_antitone_sigma1_gives_the_derivative` | Theorem | для произвольной f : Q -> Q переход one_shadow -> has_derivative доказан при посылке MP_antitone_sigma1 (она следует из LPO_omega; обратное следование не доказано) |
+| `first_hit` | Definition | булев индикатор момента первого срабатывания булевой нити g |
+| `first_hit_true_gives_hit` | Lemma | истинность исходной нити g n = true в точке её первого срабатывания first_hit g n = true |
+| `first_hit_unique` | Lemma | единственность момента первого срабатывания first_hit g i = true (не более одного импульса на всей оси N) |
+| `exists_hit_has_first_hit` | Lemma | извлечение наименьшего момента первого срабатывания k <= n из любого попадания g n = true вполне-фундированной индукцией |
+| `candidate_delta_idx` | Definition | номер k, вычисленный из дроби q по целой части 1/q: для q = delta k он равен k |
+| `candidate_delta_idx_of_eq_delta` | Lemma | если q равно delta k как дробь, то candidate_delta_idx q = k |
+| `spike_fn` | Definition | Qeq-экстенсиональное семейство брауэровых игольчатых функций spike_fn g, ставящее зубец высоты delta k в точке delta k ровно в момент первого срабатывания g |
+| `spike_fn_qeq_ext` | Theorem | spike_fn g уважает равенство дробей: равным дробям отвечают равные значения |
+| `spike_fn_zero` | Lemma | равенство нулю игольчатой функции spike_fn g в начале координат 0 |
+| `delta_strict_antitone` | Lemma | строгое убывание последовательности бесконечно малых delta k < delta j при j < k |
+| `spike_derivative_iff_decided_stream` | Theorem | функция spike_fn g имеет производную 0 в нуле ровно тогда, когда о нити g решено: в ней есть попадание или она вся из нулей |
+| `every_spike_differentiable_iff_LPO` | Corollary | «всякая функция spike_fn g имеет производную 0 в нуле» равносильно LPO |
+| `fact_Q` | Fixpoint | рациональный факториал k! для членов степенного ряда экспоненты |
+| `fact_Q_pos` | Lemma | строгая положительность рационального факториала 0 < fact_Q k |
+| `fact_Q_ge_pow2` | Lemma | оценка снизу факториала степенью двойки 2^j <= (j + 1)! для мажорирования хвоста экспоненты |
+| `exp_partial` | Fixpoint | частичная сумма степенного ряда Тейлора экспоненты sum_{m=0}^N x^m / m! |
+| `geom_sum_pos` | Fixpoint | конечная геометрическая сумма r + r^2 + ... + r^N для оценки остатка степенных рядов |
+| `qpow_nonneg` | Lemma | неотрицательность степени Qpow r k при r >= 0 |
+| `qpow_pos` | Lemma | строгая положительность степени Qpow r k при r > 0 |
+| `qabs_qpow` | Lemma | мультипликативность модуля на натуральных степенях \|u^k\| == \|u\|^k |
+| `geom_sum_pos_bound_half` | Lemma | равномерная оценка геометрической суммы r + ... + r^N <= 2 * r при 0 <= r <= 1/2 |
+| `exp_zero_quotient` | Definition | гиперконечное разностное отношение экспоненты в нуле (exp_partial (S n) (h n) - 1) / h n вдоль бесконечно малого шага h |
+| `exp_zero_quotient_error_le` | Lemma | явная линейная оценка остатка \|(exp_{N+1}(u) - 1)/u - 1\| <= \|u\| для всех ненулевых \|u\| <= 1 |
+| `exp_zero_hyperfinite_shadow` | Theorem | для всякого ненулевого бесконечно малого шага h отношение (exp_{n+1}(h_n) − 1) / h_n сходится к 1 (0 аксиом) |
+| `alt_sign` | Fixpoint | знакочередующийся множитель (-1)^k для ряда Меркатора натурального логарифма |
+| `qabs_alt_sign` | Lemma | единичный модуль знакочередующегося множителя \|(-1)^k\| == 1 |
+| `ln1p_partial` | Fixpoint | частичная сумма ряда Меркатора ln(1 + u) = u - u^2/2 + ... + (-1)^{N-1} u^N / N |
+| `ln_one_quotient` | Definition | гиперконечное разностное отношение логарифма в единице ln1p_partial (S n) (h n) / h n |
+| `ln_one_quotient_error_le` | Lemma | явная оценка остатка \|ln_{N+1}(1 + u)/u - 1\| <= 2 * \|u\| при 0 < \|u\| <= 1/2 |
+| `ln_one_hyperfinite_shadow` | Theorem | для всякого ненулевого бесконечно малого шага h отношение ln_{n+1}(1 + h_n) / h_n сходится к 1 (0 аксиом) |
+| `qceil_nat` | Definition | строгая натуральная верхняя грань модуля рационального числа \|q\| < qceil_nat q |
+| `qabs_lt_qceil_nat` | Lemma | доказательство неравенства Архимеда \|q\| < qceil_nat q через целочисленное деление с остатком |
+| `exp_term_ratio_half` | Lemma | убывание соседних членов ряда экспоненты не менее чем вдвое начиная с номера k >= 2 * qceil_nat x |
+| `exp_term_geometric_decay` | Lemma | геометрическое затухание членов ряда экспоненты со скоростью (1/2)^d после порога K >= 2 * qceil_nat x |
+| `half_power_sum` | Fixpoint | конечная сумма диадических долей 1/2 + 1/4 + ... + 1/2^d |
+| `half_power_sum_le_1` | Lemma | оценка сверху суммы диадических долей half_power_sum d <= 1 |
+| `exp_tail_bound` | Lemma | оценка хвоста частичных сумм экспоненты \|exp_{m+d}(x) - exp_m(x)\| <= \|x^m / m!\| при m >= 2 * qceil_nat x |
+| `exp_partial_is_cauchy` | Theorem | фундаментальность последовательности частичных сумм экспоненты exp_partial n x для всякого рационального x |
+| `exp_real` | Definition | вещественное число Части IV CauchySeq, задаваемое процессом частичных сумм экспоненты exp(x) |
+| `pow_secant` | Fixpoint | рекуррентная разделённая разность ((x + u)^m - x^m) / u степени m |
+| `pow_secant_identity` | Lemma | тождество (x + u)^m − x^m = u · pow_secant m x u |
+| `pow_secant_linear_error` | Lemma | равномерная оценка отклонения степенной секущей от производной \|pow_secant m x u - m x^{m-1}\| <= \|u\| * (2B)^m на шаре радиуса B >= 1 |
+| `exp_series_uniform_bound` | Lemma | равномерная по степени усечения N верхняя оценка частичных сумм exp_partial N R при R >= 0 |
+| `exp_true_quotient_shadow_is_exp_real` | Theorem | для всякого рационального x и всякого шага h разность между отношением (exp_{n+1}(x + h_n) − exp_{n+1}(x)) / h_n и n-м членом процесса exp_real x стремится к нулю (0 аксиом) |
+| `infinitesimal_calculus_and_transcendentals_capstone` | Theorem | свод пяти звеньев: правило произведения и правило композиции для one_shadow; обратный переход по одному шагу delta при липшицевой секущей; равносильность с LPO на семействе spike_fn; тени 1 у отношений экспоненты в нуле и логарифма в единице |
+
+**Key lemmas (deep):**
+
+- **`one_shadow_chain`** - Если one_shadow f x Lf и one_shadow g (f x) Lg, а g уважает равенство дробей, то one_shadow (g ∘ f) x (Lg · Lf). Трудное место — стадии, где f(x + h_n) = f(x): шаг для g подменяется ненулевым возмущённым шагом, и тень от этого не меняется. _(chain rule)_
+- **`lipschitz_secant_single_step_gives_derivative_0ax`** - Если секущая f вокруг x липшицева по шагу и отношение вдоль одного шага delta сходится к L, то has_derivative f x L. Посылка LPO_omega не используется; все многочлены имеют такую секущую (polynomial_has_locally_lipschitz_secant). _(converse, modulus)_
+- **`convex_two_steps_give_derivative_0ax`** - Если секущая вокруг x монотонна по шагу (как у выпуклых функций) и отношения вдоль +delta и −delta сходятся к одному L, то has_derivative f x L. _(converse, convexity)_
+- **`every_spike_differentiable_iff_LPO`** - spike_fn g равна q в точке q = delta k, где k — первое попадание нити g, и нулю в остальных точках; она уважает равенство дробей. Её производная в нуле равна 0 ровно тогда, когда о нити решено «есть попадание или нет»; для всех g сразу — это LPO. _(LPO, spike)_
+- **`exp_true_quotient_shadow_is_exp_real`** - Частичные суммы exp_partial n x — процесс Коши exp_real x. Для всякого шага h отношение (exp_{n+1}(x + h_n) − exp_{n+1}(x)) / h_n отличается от n-го члена exp_real x на величину, стремящуюся к нулю. В нуле и для логарифма в единице тень равна 1 (exp_zero_hyperfinite_shadow, ln_one_hyperfinite_shadow). _(exponential, Part IV)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом правила дифференцирования (сумма, произведение, обратная величина, частное, композиция) доказаны прямо для тени разностного отношения one_shadow; обратный переход к has_derivative доказан без посылки LPO_omega для функций с липшицевой секущей (по одному шагу delta; все многочлены таковы) и с монотонной секущей (по двум шагам); на семействе spike_fn дифференцируемость в нуле равносильна LPO; отношения рядов экспоненты и логарифма связаны с процессами Коши Части IV.
+> _Caveat:_ Содержание классическое: исчисление через стандартную часть (Robinson, Keisler), форма Каратеодори для правила композиции, брауэровы контрпримеры с LPO. Равносильность с LPO доказана для утверждения «всякая spike_fn g дифференцируема в нуле», а не как нижняя оценка цены обратного перехода one_shadow -> has_derivative: для произвольной f он доказан при MP_antitone_sigma1, и то, что эта посылка строго слабее LPO_omega, не доказано. Для экспоненты и логарифма взяты отношения частичных сумм, связанных со стадией (номер суммы n + 1 на стадии n); для экспоненты в точке x доказана близость к членам exp_real x, производная функции со значениями в CauchySeq не определяется. Логарифм — только в единице.
+
+---
+
+## #2269 - `src/nonstandard/LoebMeasureVitaliAndAmenability.v` - score 2 (methods)
+
+**Hyperfinite counting probability and its shadow: density 1/2 of the even numbers and the length of a grid interval without an ultrafilter, a finitely additive CauchySeq shadow under any ultrafilter, Folner averages on Z against doubling by translations, and anchors for Vitali and Hamel**
+
+- **Topic.** count_up_to, hyperfinite_prob, loeb_premeasure with complement, disjoint additivity and singletons; evens_loeb_density_half, evens_undecided_by_frechet_yet_loeb_half, loeb_interval_is_length; is_loeb_shadow_m with loeb_measure_m_exists / unique / disjoint_additive / agrees_with_premeasure; zsum_window, folner_Z, folner_Z_shift_infinitesimal, no_paradoxical_doubling_on_Z_0ax; same_Q_coset, vitali_shifts_disjoint, no_vitali_transversal_sigma_measurable, cauchy_zero_decision_gives_WLPO, q_additive_is_linear_on_Q, no_continuous_hamel_projection_0ax.
+- **Role.** For Chapters 19.4-19.6: proves the density 1/2 of the even numbers named in Chapters 19.4 and 19.5; gives the shadow of the hyperfinite counting measure on internal sets; sets the translations of Z against the two rotations of ParadoxicalDoubling.v; gives machine anchors for the Vitali and Hamel entries of Chapter 19.6.
+- **Counts.** Qed 66 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: QArith, Qabs, Lqa, ZArith, Lia, Arith, Bool, List; ToS: CauchyReal; ToS: foundation.RoleLimitLadder; ToS: nonstandard.GermInfinitesimal; ToS: nonstandard.GermRing; ToS: nonstandard.GermDichotomy; ToS: nonstandard.UltrafilterMeasure; ToS: nonstandard.GermFieldByMeasure; ToS: nonstandard.DerivativeEveryInfinitesimal; ToS: nonstandard.InfinitesimalCalculusAndTranscendentals
+- **E/R/R.** _Elements:_ внутренние множества A : nat -> nat -> bool на сетках {0, …, n}; разрешимые множества целых E : Z -> bool и окна [-n, n]; процессы Коши CauchySeq; аддитивные отображения Q -> Q и CauchySeq -> CauchySeq. _Roles:_ hyperfinite_prob A — доля точек сетки стадии n, попавших в A; loeb_premeasure A L — рациональная тень этой доли, когда доля сходится; is_loeb_shadow_m m A P — тень-процесс Коши при ультрафильтре m; folner_Z E — среднее по окну [-n, n]. _Rules:_ доля чётных сходится к 1/2, доля сеточного промежутка [a, b) — к b − a, без ультрафильтра; при всяком ультрафильтре m у каждого внутреннего множества есть тень-процесс Коши, единственная с точностью до cauchy_equiv и конечно-аддитивная, а при свободной мере она согласна с рациональной тенью; среднее по окну меняется при сдвиге на бесконечно малую, поэтому конечный набор непересекающихся разрешимых кусков Z сдвигами не удваивается. _P4:_ где доля на сетке сходится, тень дана самим процессом, без ультрафильтра (промежутки, чётные числа); где доля колеблется, сторону выбирает ультрафильтр — посылка теорем. Тень конечно-аддитивна; счётно-аддитивное продолжение Лёба в файле не строится. Сдвиги Z сохраняют среднее по окну; у двух вращений из ParadoxicalDoubling.v сохраняемой меры нет.
+- **Classical counterpart.** The Loeb construction from a hyperfinite counting measure (Loeb 1975), Folner sequences and the amenability of Z, which excludes paradoxical decompositions by translations (von Neumann 1929; Folner 1955; Tarski), the Vitali set (1905), and Cauchy's functional equation with Hamel bases (Cauchy 1821; Hamel 1905) are classical. NEW in the corpus: 0-axiom formalization — the counting ratio on the grids {0..n} converges to 1/2 for the even numbers and to b - a for a grid interval, with no ultrafilter; under any ultrafilter every internal set has a CauchySeq shadow of its counting ratio, unique and finitely additive; Folner averages on Z are shift-invariant up to an infinitesimal, so Z has no doubling of decidable pieces by translations; the arithmetic core of the Vitali argument, WLPO from deciding equality to zero, and the vanishing of an additive functional continuous at 0 that vanishes at 1.
+- **Tags.** Loeb measure, hyperfinite counting, asymptotic density, Folner, amenability, Vitali, Cauchy functional equation, Part XIX, methods
+- **Notes.** Создан Carbon (передача «часть-19-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 88 объявлений Closed under the global context, coqchk пройден. При приёмке комментарии приведены к доказанному (код не менялся): в заголовке и шапке «Loeb measure» заменено на «тень считающей меры» с пометкой, что счётно-аддитивное продолжение не строится; «Lebesgue length … on [a, b]» — на длину сеточного промежутка [a, b) в [0, 1]; о доводе Витали сказано, что доказано его арифметическое ядро; «forced to be c * x» заменено на доказанное (равно нулю на единице — равно нулю всюду). Тексты карточки — в редакции аудита.
+
+**Lemmas (88):**
+
+| name | kind | role |
+|---|---|---|
+| `bweight` | Definition | индикаторный натуральный вес булева значения (1 для true, 0 для false) |
+| `count_up_to` | Fixpoint | число точек k из конечной сетки {0, ..., n}, удовлетворяющих булеву предикату P |
+| `count_up_to_le` | Lemma | верхняя оценка счётчика попаданий count_up_to P n <= n + 1 |
+| `count_up_to_all` | Lemma | значение счётчика на тождественно-истинном предикате count_up_to (fun _ => true) n = n + 1 |
+| `count_up_to_none` | Lemma | значение счётчика на пустом предикате count_up_to (fun _ => false) n = 0 |
+| `count_up_to_compl` | Lemma | аддитивное разложение размера сетки n + 1 на число точек в P и в его дополнении negb P |
+| `count_up_to_mono` | Lemma | монотонность счётчика count_up_to при поточечном включении предикатов на сетке {0, ..., n} |
+| `count_up_to_disjoint_add` | Lemma | конечная аддитивность счётчика count_up_to на непересекающихся булевых предикатах |
+| `count_up_to_zero_of_false` | Lemma | обнуление счётчика count_up_to при ложности предиката на всех узлах k <= n |
+| `count_up_to_singleton_le_1` | Lemma | оценка числа попаданий одноточечного предиката k = k0 на сетке {0, ..., n} не более чем единицей |
+| `hyperfinite_prob` | Definition | гиперконечная считающая вероятность внутреннего множества A на стадии n: \|{k <= n : A n k}\| / (n + 1) |
+| `hyperfinite_prob_bounds` | Lemma | нормированность гиперконечной считающей вероятности 0 <= hyperfinite_prob A n <= 1 на каждой стадии n |
+| `hyperfinite_prob_abs_le_1` | Lemma | ограниченность модуля гиперконечной вероятности единицей для применения теоремы о существовании m-тени |
+| `hyperfinite_prob_all` | Lemma | единичная гиперконечная вероятность полной сетки hyperfinite_prob (fun _ _ => true) n == 1 |
+| `hyperfinite_prob_none` | Lemma | нулевая гиперконечная вероятность пустого множества hyperfinite_prob (fun _ _ => false) n == 0 |
+| `hyperfinite_prob_compl` | Lemma | закон вероятности дополнения hyperfinite_prob (negb A) n == 1 - hyperfinite_prob A n на каждой стадии |
+| `hyperfinite_prob_mono` | Lemma | монотонность гиперконечной считающей вероятности по включению внутренних подмножеств |
+| `hyperfinite_prob_disjoint_add` | Lemma | конечная аддитивность гиперконечной считающей вероятности на дизъюнктных внутренних множествах |
+| `loeb_premeasure` | Definition | конструктивная рациональная предмера Лёба как стандартная часть st(hyperfinite_prob A) без привлечения ультрафильтра |
+| `loeb_premeasure_unique` | Lemma | единственность конструктивной предмеры Лёба по детерминизму стандартной части shadow_unique |
+| `loeb_premeasure_bounds` | Lemma | неотрицательность и нормированность конструктивной предмеры Лёба 0 <= L <= 1 |
+| `loeb_premeasure_compl` | Theorem | формула предмеры Лёба дополнения loeb_premeasure (negb A) (1 - L) |
+| `loeb_premeasure_disjoint_add` | Theorem | конечная аддитивность конструктивной предмеры Лёба на дизъюнктных внутренних подмножествах |
+| `loeb_premeasure_singleton_zero` | Theorem | одноточечное множество имеет рациональную тень 0 |
+| `count_evens_formula` | Lemma | формула числа чётных среди {0, …, n}: 2 · count = (n + 1) + [n чётно] |
+| `evens_loeb_density_half` | Theorem | доля чётных чисел среди {0, …, n} сходится к 1/2 (0 аксиом, без ультрафильтра) |
+| `odds_loeb_density_half` | Corollary | предмера Лёба 1/2 для множества нечётных чисел как дополнения чётных |
+| `evens_undecided_by_frechet_yet_loeb_half` | Corollary | множество чётных стадий не решено фильтром Фреше, и доля чётных сходится к 1/2 |
+| `downward_closed_count_spec` | Lemma | комбинаторная лемма счёта для начальных отрезков сетки: значение count_up_to P n точно локализует порог смены true на false |
+| `grid_prefix` | Definition | внутреннее гиперконечное подмножество узлов k/(n+1) < b на равномерной сетке отрезка [0, 1] |
+| `grid_interval` | Definition | внутренний гиперконечный полуинтервал a <= k/(n+1) < b на равномерной сетке отрезка [0, 1] |
+| `loeb_grid_prefix_is_endpoint` | Lemma | совпадение предмеры Лёба начального сеточного луча grid_prefix b с его длиной b при 0 <= b <= 1 |
+| `loeb_interval_is_length` | Theorem | для 0 <= a <= b <= 1 доля точек сетки k/(n+1), попавших в промежуток [a, b), сходится к b − a (0 аксиом, без ультрафильтра) |
+| `is_loeb_shadow_m` | Definition | отношение «процесс Коши P есть тень доли внутреннего множества A по мере m» |
+| `loeb_measure_m_exists` | Theorem | при всяком ультрафильтре m у каждого внутреннего множества A есть процесс Коши P — тень его доли по мере m |
+| `loeb_measure_m_unique` | Theorem | тень по мере m единственна с точностью до cauchy_equiv |
+| `loeb_measure_m_disjoint_additive` | Theorem | тень по мере m объединения двух непересекающихся внутренних множеств есть сумма теней (конечная аддитивность) |
+| `loeb_measure_m_agrees_with_premeasure` | Theorem | если доля сходится к L, то при всякой свободной мере m тень по мере равна L, и другой тени нет |
+| `zweight` | Definition | целочисленный индикаторный вес булева условия (1%Z или 0%Z) для сумм Фёльнера на Z |
+| `zsum_window` | Fixpoint | число точек подмножества E : Z -> bool в целочисленном окне длины len, начинающемся в start |
+| `zsum_window_bounds` | Lemma | двусторонняя оценка оконной суммы Фёльнера 0 <= zsum_window E start len <= len |
+| `zsum_window_all` | Lemma | значение оконной суммы Фёльнера на всём множестве целых чисел Z равно длине окна len |
+| `zsum_window_shift1_diff` | Lemma | телескопическая оценка аменабельности Z: сдвиг множества на +1 меняет сумму в любом окне не более чем на 1 |
+| `zsum_window_ext` | Lemma | экстенсиональность оконной суммы zsum_window при поточечном совпадении булевых подмножеств Z |
+| `zsum_window_shift_nat_diff` | Lemma | оценка изменения оконной суммы при неотрицательном сдвиге d величиной d |
+| `shift_Z` | Definition | сдвиг подмножества целых чисел E : Z -> bool на произвольный целый вектор t : Z |
+| `zsum_window_shift_Z_diff` | Lemma | общая оценка аменабельности окна: сдвиг на любое целое t меняет сумму в окне не более чем на \|t\| |
+| `folner_Z` | Definition | симметричное среднее Фёльнера — Лёба подмножества E на окне [-n, n] из 2n + 1 целых точек |
+| `folner_den_pos` | Lemma | строгая положительность размера окна Фёльнера 2n + 1 > 0 |
+| `folner_Z_all` | Lemma | нормированность среднего Фёльнера всего множества Z единицей на каждой стадии n |
+| `folner_Z_shift_infinitesimal` | Theorem | сдвиговая инвариантность средних Фёльнера — Лёба на Z с точностью до бесконечно малого ростка (0 аксиом) |
+| `pieces_weight_at` | Fixpoint | суммарная кратность покрытия целой точки z конечным списком кусков Ps : list (Z -> bool) |
+| `folner_sum_pieces` | Fixpoint | сумма средних Фёльнера конечного списка кусков Ps на стадии n |
+| `apply_shifts` | Fixpoint | поэлементный сдвиг списка кусков Ps на соответствующий список целых векторов ts |
+| `folner_sum_pieces_app` | Lemma | аддитивность суммы средних Фёльнера при конкатенации двух списков кусков Ps1 ++ Ps2 |
+| `window_pieces_sum` | Fixpoint | сумма кратностей покрытия pieces_weight_at вдоль целочисленного окна длины len |
+| `zsum_window_sum_pieces` | Lemma | перестановка суммирования по точкам окна и по конечному списку кусков Ps |
+| `folner_sum_pieces_pointwise_le` | Lemma | монотонность суммы средних Фёльнера относительно поточечного неравенства кратностей покрытия на Z |
+| `folner_apply_shifts_diff_infinitesimal` | Lemma | бесконечная малость изменения суммарного среднего Фёльнера при произвольных целых сдвигах конечного списка кусков |
+| `no_paradoxical_doubling_on_Z_0ax` | Theorem | нет двух конечных наборов разрешимых кусков Z, попарно не пересекающихся, сдвиги каждого из которых покрывают всё Z (0 аксиом) |
+| `cauchy_const_q_is_cauchy` | Lemma | фундаментальность стационарной рациональной последовательности fun _ => q |
+| `cauchy_const_q` | Definition | вложение рационального числа q в тип вещественных процессов Части IV CauchySeq |
+| `cauchy_nat_scale_is_cauchy` | Lemma | сохранение фундаментальности CauchySeq при умножении на натуральный скаляр k |
+| `cauchy_nat_scale` | Definition | умножение вещественного процесса CauchySeq на натуральное число k |
+| `same_Q_coset` | Definition | отношение принадлежности двух вещественных процессов CauchySeq одному смежному классу по Q (x - y in Q, отношение Витали) |
+| `same_Q_coset_refl` | Lemma | рефлексивность отношения смежности Витали same_Q_coset |
+| `same_Q_coset_sym` | Lemma | симметричность отношения смежности Витали same_Q_coset |
+| `same_Q_coset_trans` | Lemma | транзитивность отношения смежности Витали same_Q_coset |
+| `vitali_shifts_disjoint` | Theorem | попарная непересекаемость различных рациональных сдвигов любой трансверсали Витали (не более одного представителя из каждого Q-класса) |
+| `const_partial_sum` | Fixpoint | частичная сумма n + 1 одинаковых мер c + c + ... + c сдвигов множества Витали |
+| `const_partial_sum_closed` | Lemma | закрытая форма частичной суммы одинаковых мер const_partial_sum c n == (n + 1) * c |
+| `no_vitali_transversal_sigma_measurable` | Theorem | арифметическое ядро довода Витали: неотрицательная постоянная c не может иметь суммы (n + 1) · c, ограниченные двойкой и сходящиеся к числу, не меньшему единицы; меры и сдвигов в формулировке нет |
+| `jump_at_first_hit` | Fixpoint | последовательность Коши со скачком высоты 1/2^k в момент первого срабатывания булевой нити g |
+| `jump_at_first_hit_zero_of_unseen` | Lemma | нулевое значение последовательности jump_at_first_hit до первого срабатывания нити g |
+| `jump_at_first_hit_const_after_seen` | Lemma | стабилизация последовательности jump_at_first_hit после первого срабатывания нити g |
+| `jump_at_first_hit_bound_after_unseen` | Lemma | оценка возможного будущего скачка сверху диадической долей 1/2^k при отсутствии срабатываний до шага k |
+| `jump_at_first_hit_is_cauchy` | Lemma | фундаментальность диадической скачковой последовательности jump_at_first_hit g для любой булевой нити g |
+| `jump_cauchy` | Definition | вещественный процесс CauchySeq, кодирующий вопрос о тождественном молчании булевой нити g |
+| `cauchy_zero_decision_gives_WLPO` | Theorem | если о всяком процессе Коши решено, равен ли он нулю, то верно WLPO |
+| `is_Q_additive` | Definition | определение Qeq-экстенсионального аддитивного отображения f : Q -> Q (функциональное уравнение Коши) |
+| `q_additive_zero` | Lemma | зануление всякого аддитивного отображения в нуле f(0) == 0 |
+| `q_additive_opp` | Lemma | нечётность всякого аддитивного отображения f(-x) == -f(x) |
+| `q_additive_nat_mul` | Lemma | вынесение натурального множителя f(n * x) == n * f(x) из аддитивного отображения |
+| `q_additive_Z_mul` | Lemma | вынесение целого множителя f(z * x) == z * f(x) из аддитивного отображения |
+| `q_additive_is_linear_on_Q` | Theorem | рациональная жёсткость Коши за 0 аксиом: всякая аддитивная функция f : Q -> Q линейна и равна f(1) * q |
+| `cauchy_additive_vanishes_on_Q` | Lemma | обращение в нуль на всех рациональных константах всякого аддитивного функционала F : CauchySeq -> CauchySeq с F(1) ~~ 0 |
+| `no_continuous_hamel_projection_0ax` | Theorem | аддитивное отображение F : CauchySeq -> CauchySeq, уважающее cauchy_equiv, непрерывное в нуле и равное нулю на единице, равно нулю на всяком процессе Коши |
+| `loeb_measure_vitali_and_amenability_capstone` | Theorem | свод пяти звеньев: доля чётных 1/2; длина сеточного промежутка; существование тени при ультрафильтре; запрет удвоения Z сдвигами; линейность аддитивного отображения Q -> Q |
+
+**Key lemmas (deep):**
+
+- **`evens_loeb_density_half`** - Число чётных среди {0, …, n} равно (n + 1 + [n чётно]) / 2, поэтому доля сходится к 1/2. Вместе с undecided Nat.even: множество чётных стадий фильтром Фреше не решено, а доля его точек сходится. _(density)_
+- **`loeb_interval_is_length`** - Для 0 <= a <= b <= 1 доля точек k/(n+1) в промежутке [a, b) сходится к b − a: счёт сведён к начальному отрезку сетки, замкнутому вниз. _(length)_
+- **`loeb_measure_m_exists`** - При всяком ультрафильтре m у каждого внутреннего множества есть процесс Коши P, к членам которого доля близка на больших множествах стадий. Тень единственна с точностью до cauchy_equiv, конечно-аддитивна и при свободной мере согласна с пределом доли, когда он есть. _(ultrafilter, shadow)_
+- **`no_paradoxical_doubling_on_Z_0ax`** - Среднее по окну [-n, n] при сдвиге на t меняется не больше чем на \|t\| / (2n + 1). Если бы сдвиги кусков первого набора и сдвиги кусков второго набора покрывали Z, сумма средних была бы не меньше 2 с точностью до бесконечно малой, а у непересекающихся кусков она не больше 1. _(Folner, translations)_
+- **`no_continuous_hamel_projection_0ax`** - Аддитивное отображение Q -> Q линейно: f(q) = f(1) · q. Для отображения процессов Коши, аддитивного, уважающего cauchy_equiv и непрерывного в нуле: если оно равно нулю на единице, то равно нулю всюду. _(additivity, rigidity)_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказано, что доля чётных чисел на сетках {0, …, n} сходится к 1/2, а доля сеточного промежутка — к его длине, без ультрафильтра; при всяком ультрафильтре у каждого внутреннего множества есть тень-процесс Коши, единственная и конечно-аддитивная; средние Фёльнера на Z сохраняются сдвигами с точностью до бесконечно малой, и удвоение Z сдвигами разрешимых кусков невозможно — рядом с удвоением двумя вращениями из ParadoxicalDoubling.v; даны арифметическое ядро довода Витали и жёсткость аддитивного отображения.
+> _Caveat:_ Содержание классическое: мера Лёба (1975), средние Фёльнера и аменабельность Z, множество Витали, уравнение Коши и базис Гамеля. В файле — тень считающей меры на внутренних множествах (предмера Лёба), конечно-аддитивная; счётно-аддитивное продолжение на сигма-алгебру Лёба не строится, и слово «мера Лёба» в именах теорем шире доказанного. Длина — у сеточного промежутка [a, b) внутри [0, 1], а не мера Лебега произвольного множества. Запрет удвоения — для конечных наборов разрешимых кусков и сдвигов. Теорема no_vitali_transversal_sigma_measurable по имени шире формулировки: в ней только арифметика постоянного ряда. Жёсткость доказана в форме «равно нулю на единице — равно нулю всюду»; общая формула F(x) = F(1) · x для процессов Коши не доказана. Ультрафильтр — посылка.
 
