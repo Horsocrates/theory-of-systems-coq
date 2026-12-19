@@ -2308,3 +2308,7 @@ src/foundation/TransfiniteTowerAndFloorWidth.v
 src/settheory/NashWilliamsStepPriceAndKleeneBrouwer.v
 src/settheory/ConstructiveHigmanAndBoundedKruskal.v
 src/foundation/FinitelyBranchingAndClosedGames.v
+src/nonstandard/FreeUltrafilterLadderAndSaturation.v
+src/nonstandard/QuantifiedLosAndLinearElimination.v
+src/nonstandard/InfinitesimalCalculusAndTranscendentals.v
+src/nonstandard/LoebMeasureVitaliAndAmenability.v

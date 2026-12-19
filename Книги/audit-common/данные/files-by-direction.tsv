@@ -789,12 +789,16 @@ F8		src/combinatorics/FiniteRamsey.v	2		нет	16
 F8		src/combinatorics/HallMarriageGeneralAndRamsey34.v	2		нет	57
 F8		src/combinatorics/InfinitePigeonholePrice.v	2		нет	19
 F8		src/nonstandard/DerivativeEveryInfinitesimal.v	2		нет	20
+F8		src/nonstandard/FreeUltrafilterLadderAndSaturation.v	2		нет	53
 F8		src/nonstandard/GermDichotomy.v	2		нет	22
 F8		src/nonstandard/GermFieldByMeasure.v	2		нет	29
 F8		src/nonstandard/GermRing.v	2		нет	31
+F8		src/nonstandard/InfinitesimalCalculusAndTranscendentals.v	2		нет	70
 F8		src/nonstandard/IntegralPowerShadow.v	2		нет	18
+F8		src/nonstandard/LoebMeasureVitaliAndAmenability.v	2		нет	66
 F8		src/nonstandard/OneSeedFourFaces.v	2		нет	8
 F8		src/nonstandard/ParadoxicalDoubling.v	2		нет	33
+F8		src/nonstandard/QuantifiedLosAndLinearElimination.v	2		нет	55
 F8		src/nonstandard/UltrafilterMeasure.v	2		нет	25
 F8		src/numbertheory/PellEveryNonSquare.v	2		нет	27
 F8		src/settheory/ConstructiveHigmanAndBoundedKruskal.v	2		нет	52

@@ -2220,3 +2220,7 @@ num	path
 2263	src/settheory/NashWilliamsStepPriceAndKleeneBrouwer.v
 2264	src/settheory/ConstructiveHigmanAndBoundedKruskal.v
 2265	src/foundation/FinitelyBranchingAndClosedGames.v
+2266	src/nonstandard/FreeUltrafilterLadderAndSaturation.v
+2267	src/nonstandard/QuantifiedLosAndLinearElimination.v
+2268	src/nonstandard/InfinitesimalCalculusAndTranscendentals.v
+2269	src/nonstandard/LoebMeasureVitaliAndAmenability.v
