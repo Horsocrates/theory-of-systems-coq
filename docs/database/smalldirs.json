@@ -3415,5 +3415,1378 @@
       "information"
     ],
     "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVII, 346-а). Все объявления Closed under the global context."
+  },
+  {
+    "num": 2258,
+    "path": "src/information/ShannonSecondLawAndProcessDistributions.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Non-decrease of true Shannon entropy H(p) = -sum p_i log_2 p_i under doubly-stochastic mixing (Schur concavity of Shannon entropy via Birkhoff-von Neumann / Karamata / log-sum inequality), the Markov data-processing inequality I(X; Z) <= I(X; Y), and Kullback-Leibler divergence D_KL(P || Q) >= 0 for real-valued probability distributions (Cover & Thomas, Elements of Information Theory, Ch. 2 & 4) are classical information theory. NEW in the corpus: 0-axiom formalization — the mixing second law for Shannon entropy itself (MixingGeneral.v had it for convex sums and the sum of squares) in whole numbers, for integer matrices with equal row and column sums, and over the EntropyUniqueness.shannon process; finite distributions, Shannon entropy, the Gibbs inequality and mixing monotonicity for probabilities given as Cauchy processes bounded below by a positive rational (record ProcessDist).",
+    "title": "Second law for Shannon entropy itself under N-state mixing by integer matrices with equal row and column sums, the data-processing inequality in whole numbers, and entropy / Kullback-Leibler divergence for distributions whose probabilities are Cauchy processes bounded below",
+    "topic": "Exact whole-number Schur-concavity inequality shannon_mixing_whole_numbers, Markov data-processing inequality data_processing_inequality_whole, process-level monotonicity shannon_entropy_does_not_fall and shannon_entropy_along_the_run with no condition on the start, constructive real inequality exp_R_ge_one_plus, surprisal process surprisal_R on (0, 1] with mul_exp_R_surprisal and prob_gibbs_term_le, ProcessDist record of CauchySeq probabilities, real_shannon_ln / real_shannon_bits / real_kl_ln / real_kl_bits, real_gibbs_kl_nonneg, and real_shannon_mixing_nondecreasing.",
+    "role": "For Chapters 17.4-17.5: brings the second law to Shannon entropy itself for mixing by integer matrices with equal row and column sums, proves the data-processing inequality in whole-number product form, and carries entropy, the Gibbs inequality and mixing monotonicity to distributions whose probabilities are Cauchy processes bounded below by a positive rational.",
+    "qed": 52,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, ZArith, QArith, Qabs, Lqa, Lia, List, Bool, Setoid, Morphisms",
+      "ToS: CauchyReal",
+      "ToS: RealField",
+      "ToS: Completeness",
+      "ToS: SeriesConvergence",
+      "ToS: PowerSeries",
+      "ToS: ExpFunctionalEquation",
+      "ToS: ProcessExp",
+      "ToS: zeta.LogZeta",
+      "ToS: Log2Process",
+      "ToS: FormalPowerSeries",
+      "ToS: FPSEval",
+      "ToS: LnMulReduction",
+      "ToS: LnMulClosed",
+      "ToS: stdlib.FiniteSums",
+      "ToS: stdlib.compression.CompressionLimit",
+      "ToS: information.ShannonUniqueness",
+      "ToS: information.LogarithmProcess",
+      "ToS: information.EntropyUniqueness",
+      "ToS: information.EntropyInequalities"
+    ],
+    "err": {
+      "elements": "целочисленные матрицы дважды-стохастического перемешивания и векторы частот длины N; вероятности состояний как процессы Коши с положительной рациональной нижней границей в записи ProcessDist.",
+      "roles": "произведение самостепеней частот как целочисленный носитель энтропии; собственная информация surprisal_R (-ln P); вещественная энтропия Шеннона real_shannon_ln и расхождение real_kl_ln.",
+      "rules": "столбцовая оценка Гиббса при перемешивании; неравенство обработки данных на цепи X -> Y -> Z; фундаментальная оценка exp_R(U) >= 1 + U и почленное неравенство Гиббса для процессов Коши.",
+      "p4": "неубывание энтропии Шеннона доказано на каждом конечном шаге траектории без условия на начальное распределение; вероятности-числа взяты как процессы Коши с рациональной нижней границей; 0 аксиом (69 из 69 объявлений закрыты)."
+    },
+    "lemmas": [
+      {
+        "name": "nsum_scale_r",
+        "kind": "Lemma",
+        "role": "вынесение правого натурального множителя из конечной суммы nsum"
+      },
+      {
+        "name": "nprod_pow_base_sum",
+        "kind": "Lemma",
+        "role": "свёртка произведения степеней с общим основанием в степень суммы показателей"
+      },
+      {
+        "name": "nprod_le_mono",
+        "kind": "Lemma",
+        "role": "почленная монотонность конечного произведения натуральных чисел nprod"
+      },
+      {
+        "name": "pow_mul_right_pos",
+        "kind": "Lemma",
+        "role": "строгая положительность степени с положительным основанием"
+      },
+      {
+        "name": "int_rows_eq",
+        "kind": "Definition",
+        "role": "условие равных строчных сумм целочисленного дважды-стохастического ядра"
+      },
+      {
+        "name": "int_cols_eq",
+        "kind": "Definition",
+        "role": "условие равных столбцовых сумм целочисленного дважды-стохастического ядра"
+      },
+      {
+        "name": "int_mix",
+        "kind": "Definition",
+        "role": "один шаг целочисленного перемешивания вектора частот матрицей переходов"
+      },
+      {
+        "name": "int_run",
+        "kind": "Fixpoint",
+        "role": "итерированная траектория целочисленного перемешивания за n шагов"
+      },
+      {
+        "name": "int_mix_total",
+        "kind": "Lemma",
+        "role": "умножение суммарного веса частот на строчный вес M при одном шаге int_mix"
+      },
+      {
+        "name": "column_gibbs_bound",
+        "kind": "Lemma",
+        "role": "столбцовая оценка Гиббса для одной компоненты перемешанного распределения"
+      },
+      {
+        "name": "shannon_mixing_whole_numbers",
+        "kind": "Theorem",
+        "role": "целочисленный второй закон для энтропии Шеннона: произведение самостепеней перемешанных частот не превосходит исходного"
+      },
+      {
+        "name": "pos_filter",
+        "kind": "Definition",
+        "role": "удаление нулевых частот из списка для передачи в EntropyUniqueness.shannon"
+      },
+      {
+        "name": "whole_pos_filter",
+        "kind": "Lemma",
+        "role": "инвариантность суммы частот whole при фильтрации нулей pos_filter"
+      },
+      {
+        "name": "self_powers_pos_filter",
+        "kind": "Lemma",
+        "role": "инвариантность произведения самостепеней self_powers при фильтрации нулей"
+      },
+      {
+        "name": "pos_filter_counts",
+        "kind": "Lemma",
+        "role": "строгая положительность всех оставленных частот после pos_filter"
+      },
+      {
+        "name": "pos_filter_scale",
+        "kind": "Lemma",
+        "role": "однородность фильтрации положительных частот при умножении на положительное M"
+      },
+      {
+        "name": "vec_list",
+        "kind": "Definition",
+        "role": "сборка списка первых N координат вектора частот"
+      },
+      {
+        "name": "nsum_eq_whole_vec",
+        "kind": "Lemma",
+        "role": "согласование суммы nsum и функции EntropyInequalities.whole на vec_list"
+      },
+      {
+        "name": "nprod_self_eq_self_powers_vec",
+        "kind": "Lemma",
+        "role": "согласование произведения самостепеней nprod и EntropyInequalities.self_powers на vec_list"
+      },
+      {
+        "name": "shannon_vec",
+        "kind": "Definition",
+        "role": "процесс энтропии Шеннона на векторе неотрицательных целых частот длины N"
+      },
+      {
+        "name": "data_processing_inequality_whole",
+        "kind": "Theorem",
+        "role": "неравенство обработки данных в целочисленной форме произведений для таблицы счётов cXY и канала t с равными суммами строк M; чтение «I(X; Z) <= I(X; Y)» — комментарий"
+      },
+      {
+        "name": "shannon_entropy_does_not_fall",
+        "kind": "Theorem",
+        "role": "неубывание процесса энтропии Шеннона при шаге целочисленной матрицей с равными суммами строк и столбцов M на N состояниях (с точностью eps на поздних стадиях)"
+      },
+      {
+        "name": "int_run_total_pos",
+        "kind": "Lemma",
+        "role": "сохранение положительной полной массы вдоль всей траектории int_run"
+      },
+      {
+        "name": "shannon_entropy_along_the_run",
+        "kind": "Theorem",
+        "role": "неубывание энтропии Шеннона вдоль всей траектории перемешивания от любых начальных счётов с положительной суммой (с точностью eps на поздних стадиях)"
+      },
+      {
+        "name": "cauchy_le_trans_0ax",
+        "kind": "Lemma",
+        "role": "безаксиомная транзитивность порядка cauchy_le на процессах Коши"
+      },
+      {
+        "name": "cauchy_le_compat_0ax",
+        "kind": "Lemma",
+        "role": "устойчивость порядка cauchy_le относительно эквивалентности процессов Коши"
+      },
+      {
+        "name": "cauchy_le_add_0ax",
+        "kind": "Lemma",
+        "role": "монотонность сложения процессов Коши относительно порядка cauchy_le"
+      },
+      {
+        "name": "cauchy_le_mul_nonneg_l",
+        "kind": "Lemma",
+        "role": "сохранение порядка cauchy_le при умножении слева на неотрицательный процесс Коши"
+      },
+      {
+        "name": "Qfact_ge_1_local",
+        "kind": "Lemma",
+        "role": "нижняя оценка факториала Qfact k >= 1 над Q"
+      },
+      {
+        "name": "Qmult_le_compat_l",
+        "kind": "Lemma",
+        "role": "сохранение нестрогого неравенства над Q при умножении слева на неотрицательное число"
+      },
+      {
+        "name": "exp_term_le_Qpow_nonneg",
+        "kind": "Lemma",
+        "role": "мажорация членов ряда экспоненты геометрической прогрессией на неотрицательных рациональных"
+      },
+      {
+        "name": "geom_partial_identity",
+        "kind": "Lemma",
+        "role": "замкнутое тождество конечной геометрической суммы над Q"
+      },
+      {
+        "name": "exp_limit_nonneg_stage_pos",
+        "kind": "Lemma",
+        "role": "положительность рационального предела экспоненты exp_limit при неотрицательном аргументе"
+      },
+      {
+        "name": "exp_limit_ge_one_plus",
+        "kind": "Theorem",
+        "role": "фундаментальное рациональное неравенство Гиббса exp(q) >= 1 + q для всех q из Q"
+      },
+      {
+        "name": "exp_R_ge_one_plus",
+        "kind": "Theorem",
+        "role": "процессное вещественное неравенство exp_R(U) >= 1 + U для всякого процесса Коши U"
+      },
+      {
+        "name": "clamp_prob",
+        "kind": "Definition",
+        "role": "срезка рациональных приближений вероятности на отрезок [0, 1]"
+      },
+      {
+        "name": "clamp_prob_bounds",
+        "kind": "Lemma",
+        "role": "гарантия принадлежности срезанного приближения clamp_prob отрезку [0, 1]"
+      },
+      {
+        "name": "clamp_prob_id",
+        "kind": "Lemma",
+        "role": "тождественность срезки clamp_prob для точек внутри [0, 1]"
+      },
+      {
+        "name": "clamp_prob_lipschitz",
+        "kind": "Lemma",
+        "role": "нерастягивающее свойство Липшица срезки clamp_prob"
+      },
+      {
+        "name": "comp_in_unit_for_prob",
+        "kind": "Lemma",
+        "role": "принадлежность дополнения 1 - clamp_prob отрезку [0, 1]"
+      },
+      {
+        "name": "log_partial_lipschitz_unit",
+        "kind": "Lemma",
+        "role": "оценка Липшица частичной суммы ряда -ln(1 - x) на компактном подотрезке [0, 1 - c]"
+      },
+      {
+        "name": "partial_sum_geom_bound",
+        "kind": "Lemma",
+        "role": "оценка хвоста геометрической суммы для ряда логарифма"
+      },
+      {
+        "name": "log_partial_tail_unit",
+        "kind": "Lemma",
+        "role": "равномерная оценка остатка ряда собственной информации на [c, 1]"
+      },
+      {
+        "name": "surprisal_meta_cauchy",
+        "kind": "Lemma",
+        "role": "двойное условие Коши диагональной последовательности собственной информации -ln(P)"
+      },
+      {
+        "name": "surprisal_R",
+        "kind": "Definition",
+        "role": "конструктивный процесс Коши собственной информации -ln(P) для вероятности-процесса P из (0, 1]"
+      },
+      {
+        "name": "surprisal_R_nonneg",
+        "kind": "Lemma",
+        "role": "неотрицательность собственной информации -ln(P) >= 0 на вероятностях из (0, 1]"
+      },
+      {
+        "name": "mul_exp_R_surprisal",
+        "kind": "Theorem",
+        "role": "тождество P * exp_R(-ln(P)) ~~ 1 для процесса P, стадии которого с некоторого номера лежат в [q, 1] при рациональном q > 0"
+      },
+      {
+        "name": "exp_R_neg_surprisal",
+        "kind": "Corollary",
+        "role": "восстановление вероятности-процесса P из собственной информации: exp_R(-(-ln(P))) ~~ P"
+      },
+      {
+        "name": "prob_mul_exp_surprisal_diff",
+        "kind": "Lemma",
+        "role": "представление отношения Q/P в виде exp_R(surprisal(P) - surprisal(Q))"
+      },
+      {
+        "name": "prob_gibbs_term_le",
+        "kind": "Lemma",
+        "role": "почленное вещественное неравенство Гиббса P - Q <= P * (surprisal(Q) - surprisal(P))"
+      },
+      {
+        "name": "csum",
+        "kind": "Fixpoint",
+        "role": "конечная сумма семейства процессов Коши по N состояниям"
+      },
+      {
+        "name": "csum_ext",
+        "kind": "Lemma",
+        "role": "экстенсиональность конечной суммы процессов Коши csum относительно эквивалентности ~~"
+      },
+      {
+        "name": "csum_add",
+        "kind": "Lemma",
+        "role": "аддитивность конечной суммы процессов Коши csum"
+      },
+      {
+        "name": "csum_neg",
+        "kind": "Lemma",
+        "role": "коммутирование конечной суммы процессов Коши csum со сменой знака"
+      },
+      {
+        "name": "csum_scale_l",
+        "kind": "Lemma",
+        "role": "вынесение общего левого множителя-процесса из суммы csum"
+      },
+      {
+        "name": "csum_scale_r",
+        "kind": "Lemma",
+        "role": "вынесение общего правого множителя-процесса из суммы csum"
+      },
+      {
+        "name": "csum_le",
+        "kind": "Lemma",
+        "role": "почленная монотонность суммы процессов Коши csum относительно cauchy_le"
+      },
+      {
+        "name": "csum_swap",
+        "kind": "Lemma",
+        "role": "перестановка порядка двух конечных сумм процессов Коши (конечная теорема Фубини)"
+      },
+      {
+        "name": "ProcessDist",
+        "kind": "Record",
+        "role": "запись конечного распределения: вероятности состояний — процессы Коши, с некоторой стадии лежащие в [pd_floor, 1] при рациональном pd_floor > 0, с суммой ~~ 1"
+      },
+      {
+        "name": "pd_surprisal",
+        "kind": "Definition",
+        "role": "собственная информация i-го состояния распределения ProcessDist"
+      },
+      {
+        "name": "real_shannon_ln",
+        "kind": "Definition",
+        "role": "вещественная энтропия Шеннона H_ln(P) в натах для распределения с вероятностями-процессами Коши"
+      },
+      {
+        "name": "real_shannon_bits",
+        "kind": "Definition",
+        "role": "вещественная энтропия Шеннона H_2(P) в битах для распределения ProcessDist"
+      },
+      {
+        "name": "real_kl_ln",
+        "kind": "Definition",
+        "role": "вещественное расхождение Кульбака — Лейблера D_KL(P || Q) в натах над процессами Коши"
+      },
+      {
+        "name": "real_kl_bits",
+        "kind": "Definition",
+        "role": "вещественное расхождение Кульбака — Лейблера D_KL(P || Q) в битах над процессами Коши"
+      },
+      {
+        "name": "real_shannon_ln_nonneg",
+        "kind": "Theorem",
+        "role": "неотрицательность вещественной энтропии Шеннона H_ln(P) >= 0"
+      },
+      {
+        "name": "real_gibbs_kl_nonneg",
+        "kind": "Theorem",
+        "role": "неравенство Гиббса D_KL(P || Q) >= 0 для двух распределений записи ProcessDist"
+      },
+      {
+        "name": "real_gibbs_bits_nonneg",
+        "kind": "Theorem",
+        "role": "неотрицательность вещественного расхождения Кульбака — Лейблера в битах"
+      },
+      {
+        "name": "ProcessDoublyStochastic",
+        "kind": "Record",
+        "role": "запись дважды-стохастической матрицы переходов с элементами — процессами Коши"
+      },
+      {
+        "name": "real_shannon_mixing_nondecreasing",
+        "kind": "Theorem",
+        "role": "второй закон для вероятностей-процессов: H(P) <= H(Q_mixed) в натуральных единицах и в битах, когда перемешанное распределение само дано записью ProcessDist"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "shannon_mixing_whole_numbers",
+        "analysis": "Для целочисленной матрицы t с суммами строк и столбцов M и целых счётов a: произведение самостепеней перемешанных счётов не больше произведения самостепеней чисел M·a_i. Это второй закон для энтропии Шеннона в целых числах, логарифм не нужен.",
+        "tags": [
+          "second law",
+          "whole numbers"
+        ]
+      },
+      {
+        "name": "data_processing_inequality_whole",
+        "analysis": "Для таблицы счётов cXY и канала t с суммой каждой строки M доказано неравенство произведений самостепеней; после логарифма оно читается как I(X;Z) ≤ I(X;Y) для цепи X → Y → Z.",
+        "tags": [
+          "data processing",
+          "whole numbers"
+        ]
+      },
+      {
+        "name": "shannon_entropy_along_the_run",
+        "analysis": "Вдоль траектории перемешивания int_run для стадий m ≤ n: процесс энтропии на стадии m не больше процесса энтропии на стадии n плюс eps, начиная с некоторого номера k. На начальные счёты условие одно — положительная сумма.",
+        "tags": [
+          "second law",
+          "process"
+        ]
+      },
+      {
+        "name": "real_gibbs_kl_nonneg",
+        "analysis": "Для двух распределений записи ProcessDist расхождение Кульбака — Лейблера неотрицательно (cauchy_le 0 …). Опора — неравенство exp_R(U) ≥ 1 + U (exp_R_ge_one_plus).",
+        "tags": [
+          "Gibbs inequality",
+          "Kullback-Leibler"
+        ]
+      },
+      {
+        "name": "real_shannon_mixing_nondecreasing",
+        "analysis": "Если Q_mixed — запись ProcessDist и её вероятности эквивалентны суммам P_i·T_ij для матрицы записи ProcessDoublyStochastic, то энтропия P не больше энтропии Q_mixed — в натуральных единицах и в битах.",
+        "tags": [
+          "second law",
+          "Cauchy process"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом второй закон доказан для самой энтропии Шеннона при любом числе состояний N — в целых числах для целочисленных матриц с равными суммами строк и столбцов и для процесса энтропии с точностью eps на поздних стадиях; доказано неравенство обработки данных в целочисленной форме; энтропия, неравенство Гиббса и неубывание при перемешивании перенесены на распределения, вероятности которых — процессы Коши с положительной рациональной нижней границей (запись ProcessDist).",
+      "caveat": "Всё содержание классическое (Шеннон 1948; Ковер — Томас, главы 2 и 4). В целочисленной части матрица перемешивания — целочисленная с равными суммами строк и столбцов M, то есть рациональная дважды-стохастическая; матрицы с элементами-процессами — только в последней теореме, через запись ProcessDoublyStochastic. Неравенство обработки данных доказано как неравенство произведений целых чисел; чтение «I(X;Z) ≤ I(X;Y)» — комментарий, взаимная информация как величина в файле не определена. В записи ProcessDist каждая вероятность с некоторой стадии лежит в [pd_floor, 1] при рациональном pd_floor > 0: нулевые вероятности и вероятности, стремящиеся к нулю, в запись не входят; перемешанное распределение должно быть само дано такой записью."
+    },
+    "tags": [
+      "Shannon entropy",
+      "second law",
+      "doubly stochastic",
+      "data processing inequality",
+      "Kullback-Leibler",
+      "Cauchy process",
+      "Part XVII",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-17-второй-проход», заморожена 18.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 69 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): целочисленные матрицы, форма неравенства обработки данных, нижняя граница вероятностей в записи ProcessDist. Тексты карточки — в редакции аудита."
+  },
+  {
+    "num": 2259,
+    "path": "src/information/HuffmanOptimalityAndShannonKolmogorov.v",
+    "cluster": "smalldirs",
+    "classical_counterpart": "Kraft inequality tightening and constructive tree realization, Shannon-Fano noiseless source coding theorem H(p) <= L < H(p) + 1 (Shannon 1948), Huffman algorithm and global optimality over all prefix trees via sibling exchange + merge induction (Huffman 1952), convergence of the expected Kolmogorov complexity rate (1/m) E[K(X^m)] to Shannon entropy H(p) (Cover & Thomas, Ch. 5 & 14), and Parseval best M-term orthogonal Walsh compression error identity are classical coding and algorithmic information theory. NEW in the corpus: 0-axiom formalization over VerifiedHuffman.CodeTree, CodeTreeLimit, EntropyUniqueness.shannon and ProcessWalshReconstruction — a code tree within one bit of entropy, optimality of the Huffman tree among all code trees with the same leaves, whole-number lower bounds for any list of descriptions, the block-rate sandwich with a header parameter, and a record VerifiedCPBridge whose fields are proved statements.",
+    "title": "Source coding within one bit of Shannon entropy (Shannon-Fano tree), optimality of the Huffman tree among all code trees with the same leaves, whole-number lower bounds for description lists and the O(1/m) rate of block codes, and Walsh-Parseval compression with the best K modes",
+    "topic": "Exact Kraft tree builder build_kraft_tree_exact and slack eliminator tighten_kraft_exact, constructive Shannon-Fano full tree shannon_fano_tree with H(p) <= L < H(p) + 1 (shannon_fano_tree_within_one_bit_whole and shannon_fano_tree_within_one_bit_process), constructive Huffman builder huffman_tree and global optimality huffman_optimal_every_tree / huffman_within_one_bit_of_entropy, prefix-free Kraft lower bound prefix_free_kraft_whole and Elias self-delimiting injection self_delimit_prefix_free, i.i.d. block entropy additivity iid_self_powers_closed and O(1/m) sandwich shannon_kolmogorov_block_rate_sandwich, and Walsh-Parseval M-mode optimality walsh_mask_parseval_identity / best_k_walsh_optimal / walsh_verified_cp_bridge.",
+    "role": "For Chapter 17.6: builds a code tree whose average length is within one bit of Shannon entropy, builds the Huffman tree and proves it optimal among all code trees with the same leaves, gives whole-number lower bounds on the weighted length of any description list and the two-sided O(1/m) rate of block Huffman codes with a header parameter, and gives a record of proved Walsh-Parseval statements beside CompressionIsPhysics.CPDictionary.",
+    "qed": 104,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: PeanoNat, Arith, ZArith, QArith, Qabs, Lqa, Lia, List, Bool, Sorting.Permutation, Setoid, Morphisms",
+      "ToS: stdlib.FiniteSums",
+      "ToS: stdlib.compression.VerifiedHuffman",
+      "ToS: stdlib.compression.CompressionLimit",
+      "ToS: information.ShannonUniqueness",
+      "ToS: information.LogarithmProcess",
+      "ToS: information.EntropyUniqueness",
+      "ToS: information.EntropyInequalities",
+      "ToS: information.CodeTreeLimit",
+      "ToS: cs.DescriptionLength",
+      "ToS: process.ProcessCore",
+      "ToS: process.ProcessArithmetic",
+      "ToS: process.ProcessMCT",
+      "ToS: process.ProcessFubiniGeneral",
+      "ToS: process.ProcessCompactSpectral",
+      "ToS: process.ProcessSelfAdjointSpectral",
+      "ToS: process.ProcessL2CauchySchwarz",
+      "ToS: process.ProcessL2BesselGeneral",
+      "ToS: process.ProcessWalshHadamard",
+      "ToS: process.ProcessOrthogonalWalsh",
+      "ToS: process.ProcessFourierON",
+      "ToS: process.ProcessFourierCompression",
+      "ToS: process.ProcessWalshReconstruction"
+    ],
+    "err": {
+      "elements": "полные бинарные кодовые деревья CodeTree, списки целочисленных частот и их кронекеровы степени p^{otimes m}, беспрефиксные и саморазграничивающиеся битовые коды, булевы маски спектральных мод Уолша на 2^k точках.",
+      "roles": "полное дерево Шеннона — Фано shannon_fano_tree; оптимальное дерево Хаффмана huffman_tree; удельная длина описания блока block_expected_rate; оптимальная M-модовая маска top_k_mask и мост VerifiedCPBridge.",
+      "rules": "сжатие избытка Крафта tighten_kraft_exact; обмен двух наименьших весов в глубочайшую вилку листьев-братьев и индукция по стягиванию вилки; аддитивность энтропии на кронекеровых степенях и неравенство Крафта — Гиббса; равенство Парсеваля между ошибкой реконструкции и отброшенной энергией мод.",
+      "p4": "коды Шеннона — Фано и Хаффмана строятся конечными алгоритмами над целыми счётами без логарифма; нижние границы длины описаний и оценка скорости блочного кода — неравенства над nat и Q на каждом конечном размере блока m; запись VerifiedCPBridge состоит из доказанных утверждений; 0 аксиом (163 из 163 объявлений закрыты)."
+    },
+    "lemmas": [
+      {
+        "name": "leaf_sym_depths",
+        "kind": "Fixpoint",
+        "role": "извлечение списка пар (символ, глубина листа) из бинарного кодового дерева CodeTree"
+      },
+      {
+        "name": "leaf_syms",
+        "kind": "Definition",
+        "role": "проекция списка символов листьев кодового дерева CodeTree"
+      },
+      {
+        "name": "leaf_sym_depths_snd",
+        "kind": "Lemma",
+        "role": "совпадение проекции глубин leaf_sym_depths со списком leaf_depths из VerifiedHuffman.v"
+      },
+      {
+        "name": "leaf_sym_depths_shift",
+        "kind": "Lemma",
+        "role": "сдвиг всех глубин листьев на константу при погружении поддерева"
+      },
+      {
+        "name": "leaf_syms_nonempty",
+        "kind": "Lemma",
+        "role": "непустота списка листьев любого кодового дерева CodeTree"
+      },
+      {
+        "name": "insert_sd",
+        "kind": "Fixpoint",
+        "role": "упорядоченная по неубыванию глубины вставка пары (символ, глубина)"
+      },
+      {
+        "name": "sort_sd",
+        "kind": "Fixpoint",
+        "role": "сортировка вставками списка пар (символ, глубина) по глубине"
+      },
+      {
+        "name": "SortedSD",
+        "kind": "Inductive",
+        "role": "индуктивный предикат отсортированности списка пар (символ, глубина) по неубыванию глубины"
+      },
+      {
+        "name": "insert_sd_perm",
+        "kind": "Lemma",
+        "role": "сохранение мультимножества элементов при вставке insert_sd"
+      },
+      {
+        "name": "sort_sd_perm",
+        "kind": "Lemma",
+        "role": "перестановочная эквивалентность отсортированного списка sort_sd исходному"
+      },
+      {
+        "name": "insert_sd_sorted",
+        "kind": "Lemma",
+        "role": "сохранение инварианта SortedSD при вставке insert_sd"
+      },
+      {
+        "name": "sort_sd_sorted",
+        "kind": "Lemma",
+        "role": "отсортированность результата sort_sd по глубинам"
+      },
+      {
+        "name": "sorted_sd_head_le",
+        "kind": "Lemma",
+        "role": "минимальность глубины головного элемента в отсортированном списке SortedSD"
+      },
+      {
+        "name": "sorted_sd_tail",
+        "kind": "Lemma",
+        "role": "наследование отсортированности SortedSD хвостом списка"
+      },
+      {
+        "name": "kraft_weight_sd",
+        "kind": "Definition",
+        "role": "целочисленный вес Крафта списка листьев на масштабе 2^D"
+      },
+      {
+        "name": "kraft_weight_sd_nil",
+        "kind": "Lemma",
+        "role": "обращение целочисленного веса Крафта пустого списка в нуль"
+      },
+      {
+        "name": "kraft_weight_sd_cons",
+        "kind": "Lemma",
+        "role": "шаг разложения целочисленного веса Крафта на головной лист и хвост"
+      },
+      {
+        "name": "pow2_pos_nat",
+        "kind": "Lemma",
+        "role": "строгая положительность степени двойки 2^n в nat"
+      },
+      {
+        "name": "pow2_dvd_diff",
+        "kind": "Lemma",
+        "role": "делимость старшей степени двойки 2^b на младшую 2^a при a <= b"
+      },
+      {
+        "name": "perm_nsum",
+        "kind": "Lemma",
+        "role": "инвариантность конечной суммы натуральных чисел nsum относительно перестановки списка"
+      },
+      {
+        "name": "perm_nprod",
+        "kind": "Lemma",
+        "role": "инвариантность конечного произведения nprod относительно перестановки списка"
+      },
+      {
+        "name": "split_half_kraft",
+        "kind": "Fixpoint",
+        "role": "разбиение отсортированного набора глубин Крафта с суммой 2^D на две половины веса 2^(D-1)"
+      },
+      {
+        "name": "split_half_kraft_spec",
+        "kind": "Lemma",
+        "role": "корректность двоичного разбиения Крафта по делимости хвоста на степени двойки"
+      },
+      {
+        "name": "sorted_sd_app_l",
+        "kind": "Lemma",
+        "role": "сохранение отсортированности левой части при разбиении отсортированного списка"
+      },
+      {
+        "name": "sorted_sd_app_r",
+        "kind": "Lemma",
+        "role": "сохранение отсортированности правой части при разбиении отсортированного списка"
+      },
+      {
+        "name": "dec_depths",
+        "kind": "Definition",
+        "role": "уменьшение всех глубин в списке пар (символ, глубина) на единицу"
+      },
+      {
+        "name": "dec_depths_sorted",
+        "kind": "Lemma",
+        "role": "сохранение порядка SortedSD при уменьшении положительных глубин на единицу"
+      },
+      {
+        "name": "dec_depths_kraft",
+        "kind": "Lemma",
+        "role": "удвоение масштабированного веса Крафта при переходе на уровень ниже"
+      },
+      {
+        "name": "build_kraft_tree",
+        "kind": "Fixpoint",
+        "role": "конструктивное построение полного дерева CodeTree по набору глубин с точным равенством Крафта"
+      },
+      {
+        "name": "build_kraft_tree_exact",
+        "kind": "Theorem",
+        "role": "теорема существования и полноты дерева Крафта с сохранением назначенных глубин всех символов"
+      },
+      {
+        "name": "max_depth_sd",
+        "kind": "Fixpoint",
+        "role": "максимальная глубина листа в списке пар (символ, глубина)"
+      },
+      {
+        "name": "max_depth_sd_ge",
+        "kind": "Lemma",
+        "role": "мажорация всех глубин списка величиной max_depth_sd"
+      },
+      {
+        "name": "max_depth_sd_in",
+        "kind": "Lemma",
+        "role": "достижимость максимальной глубины max_depth_sd на непустом списке"
+      },
+      {
+        "name": "dec_first_at_depth",
+        "kind": "Fixpoint",
+        "role": "уменьшение глубины на 1 у первого листа заданного уровня для устранения зазора Крафта"
+      },
+      {
+        "name": "dec_first_at_depth_props",
+        "kind": "Lemma",
+        "role": "точная прибавка веса Крафта и невозрастание длин при шаге сжатия dec_first_at_depth"
+      },
+      {
+        "name": "kraft_gap_at_max_depth",
+        "kind": "Lemma",
+        "role": "оценка минимального положительного зазора неравенства Крафта снизу единицей масштаба 2^D"
+      },
+      {
+        "name": "tighten_kraft_loop",
+        "kind": "Fixpoint",
+        "role": "итеративное укорочение кодовых глубин от неравенства Крафта <= 1 к точному равенству == 1"
+      },
+      {
+        "name": "tighten_kraft",
+        "kind": "Definition",
+        "role": "преобразование любого допустимого набора глубин Крафта в полный набор без увеличения ни одной длины"
+      },
+      {
+        "name": "tighten_kraft_exact",
+        "kind": "Theorem",
+        "role": "теорема сжатия Крафта: всякое решение неравенства Крафта мажорирует решение с точным равенством"
+      },
+      {
+        "name": "ceil_dyadic_len_aux",
+        "kind": "Fixpoint",
+        "role": "поиск наименьшей степени двойки, перекрывающей отношение N / c_i"
+      },
+      {
+        "name": "ceil_dyadic_len",
+        "kind": "Definition",
+        "role": "вычисление длины кода Шеннона — Фано ceil(log_2(N / c_i)) без вещественных чисел"
+      },
+      {
+        "name": "pow2_gt_n",
+        "kind": "Lemma",
+        "role": "элементарная оценка n < 2^n для завершения двоичного поиска длины"
+      },
+      {
+        "name": "ceil_dyadic_len_spec",
+        "kind": "Lemma",
+        "role": "двусторонняя целочисленная спецификация длины Шеннона — Фано: N <= c * 2^l < 2 * N"
+      },
+      {
+        "name": "indexed_counts",
+        "kind": "Definition",
+        "role": "нумерация положительных частот источника парами (индекс символа, частота)"
+      },
+      {
+        "name": "initial_sf_items",
+        "kind": "Definition",
+        "role": "исходный набор пар (символ, длина Шеннона — Фано) для списка частот"
+      },
+      {
+        "name": "shannon_fano_items",
+        "kind": "Definition",
+        "role": "сжатый до точного равенства Крафта набор длин Шеннона — Фано"
+      },
+      {
+        "name": "shannon_fano_tree",
+        "kind": "Definition",
+        "role": "конструктивное полное префиксное дерево Шеннона — Фано для произвольного рационального распределения"
+      },
+      {
+        "name": "list_sum_map_le_in",
+        "kind": "Lemma",
+        "role": "оценка каждого слагаемого конечной суммы суммой всего списка"
+      },
+      {
+        "name": "map_snd_combine_seq",
+        "kind": "Lemma",
+        "role": "восстановление списка частот при проекции пронумерованного списка combine"
+      },
+      {
+        "name": "map_fst_combine_seq",
+        "kind": "Lemma",
+        "role": "восстановление списка индексов 0..k-1 при первой проекции combine"
+      },
+      {
+        "name": "initial_sf_kraft_le",
+        "kind": "Lemma",
+        "role": "выполнение неравенства Крафта для длин Шеннона — Фано ceil(log_2(N / c_i))"
+      },
+      {
+        "name": "nth_indexed_counts_weight",
+        "kind": "Lemma",
+        "role": "извлечение исходной частоты по индексу символа из indexed_counts"
+      },
+      {
+        "name": "nprod_strict_lt",
+        "kind": "Lemma",
+        "role": "строгое неравенство конечных произведений натуральных чисел при строгом неравенстве на каждом множителе"
+      },
+      {
+        "name": "tree_counts",
+        "kind": "Definition",
+        "role": "переупорядоченный по обходу листьев дерева список частот символов источника"
+      },
+      {
+        "name": "perm_nth_seq",
+        "kind": "Lemma",
+        "role": "перестановочное совпадение частот вдоль любой биекции индексов 0..k-1"
+      },
+      {
+        "name": "shannon_fano_tree_within_one_bit_whole",
+        "kind": "Theorem",
+        "role": "теорема Шеннона о кодировании источника в целых числах: N^N <= 2^L * prod c_i^{c_i} < 2^N * N^N"
+      },
+      {
+        "name": "nat_pow_le_base",
+        "kind": "Lemma",
+        "role": "монотонность возведения в натуральную степень по основанию"
+      },
+      {
+        "name": "strict_lt_pow_gap",
+        "kind": "Lemma",
+        "role": "экспоненциальное расхождение степеней a^m и b^m при строгом неравенстве a < b"
+      },
+      {
+        "name": "lg_pow2_limit",
+        "kind": "Lemma",
+        "role": "точное значение логарифмического процесса lg(2^m) = m на всех стадиях"
+      },
+      {
+        "name": "lg_strict_gap_at_stage",
+        "kind": "Lemma",
+        "role": "отделение строгого неравенства логарифмических процессов на конечной стадии приближения"
+      },
+      {
+        "name": "whole_sandwich_to_shannon_process",
+        "kind": "Theorem",
+        "role": "перевод целочисленной вилки кодирования в двустороннюю оценку для процесса EntropyUniqueness.shannon"
+      },
+      {
+        "name": "shannon_fano_tree_within_one_bit_process",
+        "kind": "Corollary",
+        "role": "конструктивная теорема Шеннона для процесса энтропии: H(p) <= L_bar(shannon_fano_tree) < H(p) + 1"
+      },
+      {
+        "name": "weighted_leaf_cost",
+        "kind": "Definition",
+        "role": "взвешенная суммарная длина путей от корня до листьев кодового дерева"
+      },
+      {
+        "name": "subtree_weight",
+        "kind": "Fixpoint",
+        "role": "суммарный вес листьев поддерева CodeTree"
+      },
+      {
+        "name": "internal_weight_sum",
+        "kind": "Fixpoint",
+        "role": "сумма весов всех внутренних узлов кодового дерева"
+      },
+      {
+        "name": "weighted_leaf_cost_shifted",
+        "kind": "Lemma",
+        "role": "формула сдвига глубины для взвешенной стоимости листьев поддерева"
+      },
+      {
+        "name": "weighted_leaf_cost_eq_internal",
+        "kind": "Lemma",
+        "role": "классическое тождество стоимости дерева: взвешенная длина листьев равна сумме весов внутренних узлов"
+      },
+      {
+        "name": "weighted_leaf_cost_is_record_length",
+        "kind": "Lemma",
+        "role": "совпадение weighted_leaf_cost с функцией record_length из CodeTreeLimit.v"
+      },
+      {
+        "name": "insert_sym",
+        "kind": "Fixpoint",
+        "role": "вставка взвешенного символа в список по неубыванию частоты"
+      },
+      {
+        "name": "sort_syms",
+        "kind": "Fixpoint",
+        "role": "сортировка списка символов источника по неубыванию частот для алгоритма Хаффмана"
+      },
+      {
+        "name": "insert_sym_perm",
+        "kind": "Lemma",
+        "role": "перестановочная инвариантность вставки insert_sym"
+      },
+      {
+        "name": "sort_syms_perm",
+        "kind": "Lemma",
+        "role": "перестановочная инвариантность сортировки частот sort_syms"
+      },
+      {
+        "name": "SortedSyms",
+        "kind": "Inductive",
+        "role": "индуктивный предикат отсортированности списка взвешенных символов по неубыванию веса"
+      },
+      {
+        "name": "insert_sym_sorted",
+        "kind": "Lemma",
+        "role": "сохранение отсортированности весов при вставке insert_sym"
+      },
+      {
+        "name": "sort_syms_sorted",
+        "kind": "Lemma",
+        "role": "отсортированность результата sort_syms по неубыванию частот"
+      },
+      {
+        "name": "sorted_syms_head_le",
+        "kind": "Lemma",
+        "role": "минимальность веса первого символа в отсортированном списке SortedSyms"
+      },
+      {
+        "name": "list_max_nat",
+        "kind": "Fixpoint",
+        "role": "максимум конечного списка натуральных чисел (для генерации свежего идентификатора объединённого узла)"
+      },
+      {
+        "name": "list_max_nat_ge",
+        "kind": "Lemma",
+        "role": "мажорация всех элементов списка величиной list_max_nat"
+      },
+      {
+        "name": "expand_leaf",
+        "kind": "Fixpoint",
+        "role": "развёртка объединённого листа в бинарную вилку двух исходных символов на обратном ходе Хаффмана"
+      },
+      {
+        "name": "huffman_build_rec",
+        "kind": "Fixpoint",
+        "role": "рекурсивное слияние двух наименьших весов и обратная развёртка дерева Хаффмана"
+      },
+      {
+        "name": "huffman_tree",
+        "kind": "Definition",
+        "role": "конструктивный построитель оптимального префиксного дерева Хаффмана для любого списка символов с весами >= 2"
+      },
+      {
+        "name": "expand_leaf_not_in",
+        "kind": "Lemma",
+        "role": "неизменность дерева при развёртке отсутствующего идентификатора листа"
+      },
+      {
+        "name": "leaf_syms_node",
+        "kind": "Lemma",
+        "role": "разложение списка символов листьев бинарного узла в конкатенацию поддеревьев"
+      },
+      {
+        "name": "nodup_app_disjoint",
+        "kind": "Lemma",
+        "role": "непересекаемость списков листьев левого и правого поддеревьев при условии NoDup"
+      },
+      {
+        "name": "expand_leaf_perm_and_cost",
+        "kind": "Lemma",
+        "role": "ключевое тождество шага Хаффмана: развёртка объединённого листа увеличивает стоимость дерева ровно на w_1 + w_2"
+      },
+      {
+        "name": "huffman_tree_valid",
+        "kind": "Theorem",
+        "role": "корректность построенного дерева Хаффмана: биекция листьев исходному алфавиту и отсутствие дубликатов"
+      },
+      {
+        "name": "swap_syms",
+        "kind": "Fixpoint",
+        "role": "транспозиция двух символов в листьях фиксированного кодового дерева CodeTree"
+      },
+      {
+        "name": "swap_id",
+        "kind": "Definition",
+        "role": "элементарная транспозиция двух идентификаторов символов"
+      },
+      {
+        "name": "swap_id_invol",
+        "kind": "Lemma",
+        "role": "инволютивность транспозиции swap_id"
+      },
+      {
+        "name": "leaf_sym_depths_swap",
+        "kind": "Lemma",
+        "role": "действие транспозиции символов swap_syms на список пар (символ, глубина)"
+      },
+      {
+        "name": "swap_syms_perm",
+        "kind": "Lemma",
+        "role": "сохранение множества листьев и отсутствие дубликатов при обмене двух символов в дереве"
+      },
+      {
+        "name": "swap_syms_cost_le",
+        "kind": "Lemma",
+        "role": "лемма об обмене Хаффмана: перемещение меньшего веса на большую глубину не увеличивает стоимость дерева"
+      },
+      {
+        "name": "is_leaf_sym",
+        "kind": "Definition",
+        "role": "проверка того, является ли поддерево одиночным листом и возвращает его символ"
+      },
+      {
+        "name": "has_sibling_at_depth",
+        "kind": "Fixpoint",
+        "role": "поиск пары листьев-братьев на заданной глубине d в кодовом дереве"
+      },
+      {
+        "name": "has_sibling_pair",
+        "kind": "Fixpoint",
+        "role": "поиск пары листьев-братьев на максимальной глубине height(t) кодового дерева"
+      },
+      {
+        "name": "max_depth_sibling_exists",
+        "kind": "Lemma",
+        "role": "существование пары листьев-братьев на максимальной глубине во всяком бинарном дереве высоты >= 1"
+      },
+      {
+        "name": "sibling_at_depth_in_leaves",
+        "kind": "Lemma",
+        "role": "принадлежность найденных листьев-братьев списку листьев на глубине d"
+      },
+      {
+        "name": "leaf_sym_depths_le_height",
+        "kind": "Lemma",
+        "role": "ограниченность глубины любого листа высотой кодового дерева height(t)"
+      },
+      {
+        "name": "has_sibling_pair_swap",
+        "kind": "Lemma",
+        "role": "сохранение структуры пары листьев-братьев на максимальной глубине при перестановке меток символов"
+      },
+      {
+        "name": "in_leaf_syms_depth",
+        "kind": "Lemma",
+        "role": "извлечение глубины произвольного символа из списка листьев дерева"
+      },
+      {
+        "name": "sibling_pair_distinct",
+        "kind": "Lemma",
+        "role": "различность символов у пары листьев-братьев в дереве без повторяющихся меток"
+      },
+      {
+        "name": "exchange_min_pair_to_siblings",
+        "kind": "Lemma",
+        "role": "перестройка произвольного дерева в дерево не большей стоимости, где два наименьших веса стоят листьями-братьями на максимальной глубине"
+      },
+      {
+        "name": "contract_pair",
+        "kind": "Fixpoint",
+        "role": "стягивание выбранной вилки листьев-братьев в один объединённый лист суммарного веса"
+      },
+      {
+        "name": "contract_pair_not_has",
+        "kind": "Lemma",
+        "role": "тождественность операции стягивания на поддереве, не содержащем обоих листьев пары"
+      },
+      {
+        "name": "has_sibling_in_leaves",
+        "kind": "Lemma",
+        "role": "принадлежность обоих символов вилки списку листьев содержащего их поддерева"
+      },
+      {
+        "name": "contract_pair_spec",
+        "kind": "Lemma",
+        "role": "обратимость стягивания вилки листьев-братьев операцией expand_leaf с точным балансом стоимостей"
+      },
+      {
+        "name": "huffman_build_rec_irrel",
+        "kind": "Lemma",
+        "role": "независимость алгоритма Хаффмана от избыточного запаса шагов топлива"
+      },
+      {
+        "name": "huffman_optimal_every_tree",
+        "kind": "Theorem",
+        "role": "оптимальность Хаффмана: стоимость huffman_tree не превосходит стоимости любого кодового дерева CodeTree, листья которого — перестановка алфавита"
+      },
+      {
+        "name": "huffman_tree_for_counts",
+        "kind": "Definition",
+        "role": "специализация дерева Хаффмана на список положительных целочисленных частот источника"
+      },
+      {
+        "name": "huffman_within_one_bit_of_entropy",
+        "kind": "Theorem",
+        "role": "двусторонняя оценка кода Хаффмана относительно энтропии Шеннона: N^N <= 2^L * prod c_i^{c_i} < 2^N * N^N и H(p) <= L_bar(Huffman) < H(p) + 1 для процесса энтропии"
+      },
+      {
+        "name": "is_prefix_bits",
+        "kind": "Fixpoint",
+        "role": "булев предикат префиксности одной битовой строки относительно другой"
+      },
+      {
+        "name": "is_prefix_bits_spec",
+        "kind": "Lemma",
+        "role": "эквивалентность is_prefix_bits существованию суффикса конкатенации"
+      },
+      {
+        "name": "prefix_free_list",
+        "kind": "Definition",
+        "role": "индуктивный предикат беспрефиксности конечного списка битовых кодовых слов"
+      },
+      {
+        "name": "prefix_free_kraft_whole",
+        "kind": "Theorem",
+        "role": "обобщённое неравенство Крафта для любого беспрефиксного списка битовых строк"
+      },
+      {
+        "name": "pos_to_bits",
+        "kind": "Fixpoint",
+        "role": "биективное двоичное представление положительных чисел positive"
+      },
+      {
+        "name": "nat_to_bits",
+        "kind": "Definition",
+        "role": "каноническое инъективное битовое кодирование натуральных чисел"
+      },
+      {
+        "name": "bitlen",
+        "kind": "Definition",
+        "role": "длина канонического битового кода натурального числа"
+      },
+      {
+        "name": "pos_to_bits_inj",
+        "kind": "Lemma",
+        "role": "инъективность битового представления положительных чисел pos_to_bits"
+      },
+      {
+        "name": "nat_to_bits_inj",
+        "kind": "Lemma",
+        "role": "инъективность битового кодирования натуральных чисел nat_to_bits"
+      },
+      {
+        "name": "bitlen_mono",
+        "kind": "Lemma",
+        "role": "монотонность битовой длины bitlen по величине натурального числа"
+      },
+      {
+        "name": "bit_double",
+        "kind": "Fixpoint",
+        "role": "побитовое удвоение символов строки (0 -> 00, 1 -> 11) для саморазграничивающегося префикса"
+      },
+      {
+        "name": "self_delimit",
+        "kind": "Definition",
+        "role": "саморазграничивающийся код для произвольной битовой строки: удвоенные биты длины, разделитель 01, затем сама строка"
+      },
+      {
+        "name": "self_delimit_length",
+        "kind": "Lemma",
+        "role": "точная формула длины саморазграничивающегося кода: |x| + 2 * bitlen(|x|) + 2"
+      },
+      {
+        "name": "bit_double_delim_inj",
+        "kind": "Lemma",
+        "role": "однозначность выделения удвоенного заголовка до разделителя 01"
+      },
+      {
+        "name": "self_delimit_prefix_free",
+        "kind": "Theorem",
+        "role": "беспрефиксность образов self_delimit на любом семействе различных битовых строк"
+      },
+      {
+        "name": "kron_counts",
+        "kind": "Definition",
+        "role": "кронекерово произведение двух списков частот для совместного распределения независимых символов"
+      },
+      {
+        "name": "iid_counts",
+        "kind": "Fixpoint",
+        "role": "m-кратная кронекерова степень списка частот p^{otimes m} для блоков длины m"
+      },
+      {
+        "name": "kron_counts_whole",
+        "kind": "Lemma",
+        "role": "мультипликативность полной суммы весов при кронекеровом произведении частот"
+      },
+      {
+        "name": "iid_counts_whole",
+        "kind": "Lemma",
+        "role": "равенство полной суммы весов блочного распределения iid_counts величине N^m"
+      },
+      {
+        "name": "iid_counts_valid",
+        "kind": "Lemma",
+        "role": "сохранение непустоты и строгой положительности всех частот при переходе к блокам длины m"
+      },
+      {
+        "name": "kron_self_powers",
+        "kind": "Lemma",
+        "role": "точное тождество произведения самостепеней кронекерова произведения частот"
+      },
+      {
+        "name": "iid_self_powers_closed",
+        "kind": "Lemma",
+        "role": "аддитивность энтропии на блоках в целых числах: self_powers(p^{otimes m}) = (prod c_i^{c_i})^{m * N^{m-1}}"
+      },
+      {
+        "name": "prefix_kolmogorov_expected_lower_whole",
+        "kind": "Theorem",
+        "role": "целочисленная нижняя граница для любого беспрефиксного списка описаний без повторов и любых весов: (sum w)^(sum w) <= 2^(sum w*|p|) * prod w^w"
+      },
+      {
+        "name": "plain_kolmogorov_expected_lower_whole",
+        "kind": "Theorem",
+        "role": "та же нижняя граница для любых описаний при функциональном чтении D, с добавкой 2 * bitlen(B) + 2 на описание (саморазграничение)"
+      },
+      {
+        "name": "block_expected_rate",
+        "kind": "Definition",
+        "role": "удельная ожидаемая длина описания на символ при блочном кодировании длины m"
+      },
+      {
+        "name": "shannon_kolmogorov_block_rate_sandwich",
+        "kind": "Theorem",
+        "role": "двусторонняя оценка удельной длины блочного кода Хаффмана с добавкой c_hdr на блок: H + c_hdr/m <= rate < H + (1 + c_hdr)/m (с точностью eps на поздних стадиях)"
+      },
+      {
+        "name": "spec_mask",
+        "kind": "Definition",
+        "role": "спектральное усечение коэффициентов Уолша произвольной булевой маской сохраняемых мод"
+      },
+      {
+        "name": "walsh_rec_mask",
+        "kind": "Definition",
+        "role": "реконструкция сигнала на 2^k точках по подмножеству мод Уолша, заданному маской"
+      },
+      {
+        "name": "mask_captured",
+        "kind": "Definition",
+        "role": "захваченная спектральная энергия сигнала на выбранном подмножестве мод Уолша"
+      },
+      {
+        "name": "mask_dropped",
+        "kind": "Definition",
+        "role": "отброшенная хвостовая спектральная энергия сигнала вне маски мод Уолша"
+      },
+      {
+        "name": "mask_count",
+        "kind": "Fixpoint",
+        "role": "число сохранённых мод (разрешение сжатия / измерения) для булевой маски"
+      },
+      {
+        "name": "mask_energy_split",
+        "kind": "Lemma",
+        "role": "аддитивное разбиение полной спектральной энергии сигнала на захваченную и отброшенную части"
+      },
+      {
+        "name": "walsh_mask_parseval_identity",
+        "kind": "Theorem",
+        "role": "тождество Парсеваля для маски мод: энергия ошибки восстановления, умноженная на 2^k, равна отброшенной спектральной энергии"
+      },
+      {
+        "name": "insert_idx_desc",
+        "kind": "Fixpoint",
+        "role": "вставка индекса моды по невозрастанию квадрата её спектрального коэффициента"
+      },
+      {
+        "name": "sort_idx_desc",
+        "kind": "Fixpoint",
+        "role": "сортировка всех 2^k мод Уолша по убыванию спектральной энергии"
+      },
+      {
+        "name": "SortedDescQ",
+        "kind": "Inductive",
+        "role": "индуктивный предикат отсортированности списка индексов по невозрастанию рационального веса"
+      },
+      {
+        "name": "insert_idx_desc_perm",
+        "kind": "Lemma",
+        "role": "сохранение перестановки индексов мод при вставке insert_idx_desc"
+      },
+      {
+        "name": "sort_idx_desc_perm",
+        "kind": "Lemma",
+        "role": "перестановочность отсортированного спектра мод sort_idx_desc полному списку 0..2^k-1"
+      },
+      {
+        "name": "insert_idx_desc_sorted",
+        "kind": "Lemma",
+        "role": "сохранение убывающего порядка энергий мод при вставке insert_idx_desc"
+      },
+      {
+        "name": "sort_idx_desc_sorted",
+        "kind": "Lemma",
+        "role": "упорядоченность результата sort_idx_desc по невозрастанию энергий мод"
+      },
+      {
+        "name": "sorted_desc_head_ge",
+        "kind": "Lemma",
+        "role": "максимальность энергии первой моды в списке SortedDescQ"
+      },
+      {
+        "name": "sorted_desc_firstn_dominates",
+        "kind": "Lemma",
+        "role": "мажорация любого k-элементного подмножества суммой первых k элементов отсортированного по убыванию списка"
+      },
+      {
+        "name": "top_k_indices",
+        "kind": "Definition",
+        "role": "список индексов M наиболее энергетических мод Уолша сигнала"
+      },
+      {
+        "name": "top_k_mask",
+        "kind": "Definition",
+        "role": "оптимальная булева маска нелинейной M-членной аппроксимации сигнала в базисе Уолша"
+      },
+      {
+        "name": "q_sum_mask_eq_lsum_filter",
+        "kind": "Lemma",
+        "role": "перевод взвешенной суммы по булевой маске в конечную сумму lsum по отфильтрованному списку индексов"
+      },
+      {
+        "name": "in_firstn_in",
+        "kind": "Lemma",
+        "role": "включение префикса firstn в исходный список"
+      },
+      {
+        "name": "nodup_firstn",
+        "kind": "Lemma",
+        "role": "сохранение отсутствия повторений NoDup при взятии префикса firstn"
+      },
+      {
+        "name": "filter_existsb_perm",
+        "kind": "Lemma",
+        "role": "совпадение размера отфильтрованного по списку подмножества с длиной списка без повторений"
+      },
+      {
+        "name": "lsum_perm",
+        "kind": "Lemma",
+        "role": "инвариантность рациональной суммы lsum относительно перестановки списка"
+      },
+      {
+        "name": "best_k_walsh_optimal",
+        "kind": "Theorem",
+        "role": "оптимальность K старших мод Уолша: наименьшая ошибка восстановления среди всех масок из не более чем K мод"
+      },
+      {
+        "name": "VerifiedCPBridge",
+        "kind": "Record",
+        "role": "запись из пяти доказанных утверждений: сохранение энергии преобразованием Уолша, ошибка восстановления как отброшенная энергия, оптимальность K старших мод, точное восстановление при всех модах, код Хаффмана в пределах бита от энтропии"
+      },
+      {
+        "name": "walsh_full_resolution_lossless",
+        "kind": "Lemma",
+        "role": "нулевая ошибка восстановления при сохранении всех 2^k мод"
+      },
+      {
+        "name": "walsh_verified_cp_bridge",
+        "kind": "Definition",
+        "role": "экземпляр записи VerifiedCPBridge для преобразования Уолша — Адамара порядка 2^k"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "shannon_fano_tree_within_one_bit_process",
+        "analysis": "Для всякого непустого списка положительных счётов дерево shannon_fano_tree даёт среднюю длину avg_len с H ≤ avg_len + eps и avg_len < H + 1 на поздних стадиях процесса энтропии. Целочисленная форма — shannon_fano_tree_within_one_bit_whole: N^N ≤ 2^L·∏c_i^{c_i} < 2^N·N^N.",
+        "tags": [
+          "source coding",
+          "one bit"
+        ]
+      },
+      {
+        "name": "huffman_optimal_every_tree",
+        "analysis": "Для непустого алфавита без повторов и любых весов взвешенная стоимость дерева huffman_tree не больше стоимости любого дерева CodeTree, листья которого — перестановка алфавита. Доказательство — обмен двух наименьших весов в глубочайшую пару листьев-братьев и индукция по стягиванию пары.",
+        "tags": [
+          "Huffman",
+          "optimality"
+        ]
+      },
+      {
+        "name": "huffman_within_one_bit_of_entropy",
+        "analysis": "Длина записи деревом Хаффмана L_h удовлетворяет N^N ≤ 2^{L_h}·∏c_i^{c_i} < 2^N·N^N, и для процесса энтропии: H ≤ L_h/N + eps и L_h/N < H + 1 на поздних стадиях.",
+        "tags": [
+          "Huffman",
+          "entropy"
+        ]
+      },
+      {
+        "name": "plain_kolmogorov_expected_lower_whole",
+        "analysis": "Для любого функционального чтения D (одно описание — один объект), различных объектов, их описаний длины не больше B и любых весов w: (Σw)^{Σw} ≤ 2^{Σ w·|p| + Σw·(2·bitlen B + 2)}·∏w^w. Описания делаются беспрефиксными через self_delimit, затем применяется неравенство Крафта.",
+        "tags": [
+          "description length",
+          "lower bound"
+        ]
+      },
+      {
+        "name": "shannon_kolmogorov_block_rate_sandwich",
+        "analysis": "Для блоков длины m ≥ 1 и постоянной c_hdr: H + c_hdr/m ≤ rate + eps и rate < H + (1 + c_hdr)/m + eps на поздних стадиях, где rate — длина блочного кода Хаффмана плюс c_hdr на блок, делённая на m.",
+        "tags": [
+          "block coding",
+          "rate"
+        ]
+      },
+      {
+        "name": "best_k_walsh_optimal",
+        "analysis": "Маска top_k_mask оставляет ровно K мод, захватывает не меньше энергии, чем любая маска из не более чем K мод, и даёт не большую ошибку восстановления. Опора — walsh_mask_parseval_identity: ошибка восстановления, умноженная на 2^k, равна отброшенной энергии мод.",
+        "tags": [
+          "Walsh",
+          "best K-term"
+        ]
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом построено кодовое дерево со средней длиной в пределах одного бита от энтропии Шеннона; построено дерево Хаффмана и доказано, что его стоимость не больше стоимости любого кодового дерева с теми же листьями; доказаны целочисленные нижние границы взвешенной длины для любого списка описаний (беспрефиксного — без добавки, произвольного — с добавкой 2·bitlen(B) + 2 на описание) и двусторонняя оценка удельной длины блочного кода Хаффмана со скоростью 1/m; доказано, что K старших мод Уолша дают наименьшую ошибку восстановления среди масок из не более чем K мод.",
+      "caveat": "Всё содержание классическое (Шеннон 1948; Хаффман 1952; Ковер — Томас, главы 5 и 14). Оптимальность Хаффмана доказана среди деревьев CodeTree — двоичных деревьев, где у каждого внутреннего узла два потомка, — листья которых суть перестановка алфавита. Нижние границы — неравенства для любого списка описаний и любых весов; функция «длина кратчайшего описания» K_D в формулировки не входит, блоки длины m появляются только в верхней оценке. Верхняя оценка — длина блочного кода Хаффмана плюс постоянная c_hdr на блок; c_hdr — параметр, программа-декодер такого размера на языке DescriptionLength.v здесь не построена: связь с колмогоровской сложностью в этой части — чтение. Запись VerifiedCPBridge — пять доказанных утверждений; прежняя запись CompressionIsPhysics.CPDictionary этим файлом не изменена."
+    },
+    "tags": [
+      "source coding",
+      "Huffman",
+      "Kraft inequality",
+      "description length",
+      "Walsh",
+      "best K-term",
+      "Part XVII",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-17-второй-проход», заморожена 18.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 163 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): нижние границы — для любых списков описаний, верхняя — длина блочного кода Хаффмана с параметром c_hdr; функция K_D в формулировки не входит. Тексты карточки — в редакции аудита."
   }
 ]

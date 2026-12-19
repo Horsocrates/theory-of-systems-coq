@@ -2300,3 +2300,7 @@ src/algebra/FormalSeriesStrictHierarchyAndInversion.v
 src/analysis/RealLogarithmAndExpSurjectivity.v
 src/analysis/BishopFunctionAndWeierstrass.v
 src/analysis/ProcessFunctionals.v
+src/information/ShannonSecondLawAndProcessDistributions.v
+src/information/HuffmanOptimalityAndShannonKolmogorov.v
+src/combinatorics/HallMarriageGeneralAndRamsey34.v
+src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v
