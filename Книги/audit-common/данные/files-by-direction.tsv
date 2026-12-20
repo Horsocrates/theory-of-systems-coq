@@ -436,6 +436,7 @@ F6		src/foundation/FinitelyBranchingAndClosedGames.v	2		нет	40
 F6		src/foundation/OneDoseOfOmniscience.v	2		нет	4
 F6		src/foundation/OpenGameStrategies.v	2		нет	18
 F6		src/foundation/QuantifierDepthLadder.v	2		нет	25
+F6		src/foundation/QuestionPriceHierarchyAndCantorBendixson.v	2		нет	47
 F6		src/foundation/QuestionsAboutANumber.v	2		нет	35
 F6		src/foundation/RationalSpectrumDecidable.v	2		нет	6
 F6		src/foundation/StageProcess.v	2	да	нет	51
@@ -775,6 +776,7 @@ F8		src/algebra/FormalSeriesLayers.v	2		нет	42
 F8		src/algebra/FormalSeriesRing.v	2		нет	49
 F8		src/algebra/FormalSeriesStrictHierarchyAndInversion.v	2		нет	57
 F8		src/analysis/BishopFunctionAndWeierstrass.v	2		нет	57
+F8		src/analysis/ConstructiveBaireHahnBanachAndTychonoff.v	2		нет	66
 F8		src/analysis/ElementByEquality.v	2		нет	12
 F8		src/analysis/ExponentialPositive.v	2		нет	8
 F8		src/analysis/ProcessFunctionals.v	2		нет	40
@@ -800,6 +802,7 @@ F8		src/nonstandard/OneSeedFourFaces.v	2		нет	8
 F8		src/nonstandard/ParadoxicalDoubling.v	2		нет	33
 F8		src/nonstandard/QuantifiedLosAndLinearElimination.v	2		нет	55
 F8		src/nonstandard/UltrafilterMeasure.v	2		нет	25
+F8		src/numbertheory/ContinuedFractionTerminationAndLagrange.v	2		нет	47
 F8		src/numbertheory/PellEveryNonSquare.v	2		нет	27
 F8		src/settheory/ConstructiveHigmanAndBoundedKruskal.v	2		нет	52
 F8		src/settheory/NashWilliamsStepPriceAndKleeneBrouwer.v	2		нет	61
@@ -1899,6 +1902,7 @@ F10		src/stdlib/foundations/MixingGeneral.v	2		нет	31
 F10		src/stdlib/graph/GraphLaplacianGeneral.v	2		нет	18
 F10		src/stdlib/graph/GraphReachability.v	2		нет	13
 F10		src/stdlib/IndependentTrials.v	2		нет	20
+F10		src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v	2		нет	53
 F10		src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v	2		нет	43
 F10		src/stdlib/TwoGatesOfTheMatrix.v	2		нет	19
 F11	451	src/physics/BornRuleFromUnitarity.v	4		нет	13

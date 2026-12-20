@@ -2681,5 +2681,657 @@
       "methods"
     ],
     "notes": "Создан Carbon (передача «часть-16-второй-проход», заморожена 18.12.2026); принят аудитом 18.12.2026: прочитаны все определения и формулировки, файл пересобран в принятой сборке, все 55 объявлений Closed under the global context, coqchk пройден. При приёмке в комментариях файла сужено: у почленного интегрирования названо условие — сумма ряда рациональна в рациональных точках (экспонента вне условия); слово «FULL» снято. Код не менялся. Поля caveat, tags и разборы главных теорем написаны при приёмке (Claude Fable 5.2)."
+  },
+  {
+    "num": 2270,
+    "path": "src/analysis/ConstructiveBaireHahnBanachAndTychonoff.v",
+    "cluster": "analysis",
+    "classical_counterpart": "Baire category theorem (Baire 1899); Hahn-Banach extension (Hahn 1927, Banach 1929), in the separable case by induction along a countable basis without Zorn's lemma; Tychonoff compactness and the fan theorem for finitely branching trees; total boundedness of the Hilbert cube. Constructive forms of the Baire theorem and of the separable Hahn-Banach theorem are standard in Bishop-style analysis (Bishop and Bridges, Constructive Analysis, 1985); that the Bolzano-Weierstrass property of 0/1-sequences needs LPO is a standard fact of constructive reverse mathematics.",
+    "title": "Baire category with explicit density witnesses on Cantor space and on a rational interval; Hahn-Banach on c00(Q) given a gap-selection rule, with explicit norm-attaining functionals; compactness of countable products of finite sets for inductive bars; nets of the Hilbert cube; a constant subsequence of every monotone 0/1-sequence is equivalent to LPO",
+    "topic": "has_prefix, DenseOpenCantorFamily and baire_cantor_space_0ax; BaireIntervalFamily, baire_real_interval_0ax and baire_reals_not_countable_singletons_0ax; c00_Q, is_sublinear_c00, banach_one_step_gap_0ax, banach_one_step_extension_0ax, hb_stage and separable_hahn_banach_c00_0ax; l1_norm_attaining_hahn_banach_0ax and linf_norm_attaining_hahn_banach_0ax; shift_invariant_functional_sends_alt_to_zero_0ax, cesaro_mean_alt_converges_zero_0ax, multiplicative_linf_extension_costs_WLPO; ProductBar and countable_tychonoff_finite_product_bar_compact_0ax; hilbert_cube_totally_bounded_0ax; monotone_bool_subsequence_iff_LPO; ultrafilter_tychonoff_box_shadow.",
+    "role": "For Chapter 20.6: first theorems on the countable and separable road that the chapter names as horizon (Baire, Hahn-Banach, Tychonoff). The density witness, the gap-selection rule and the inductive bar are data or premises of the theorems.",
+    "qed": 66,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, List, Bool",
+      "ToS: CauchyReal",
+      "ToS: ProcessTypes",
+      "ToS: foundation.RoleLimitLadder",
+      "ToS: foundation.QuestionsAboutANumber",
+      "ToS: nonstandard.StandardPart",
+      "ToS: nonstandard.UltrafilterMeasure",
+      "ToS: nonstandard.GermFieldByMeasure"
+    ],
+    "err": {
+      "elements": "конечные двоичные приставки list bool; рациональные вложенные отрезки [a_n, b_n]; рациональные векторы с конечным носителем c00_Q = list Q; конечные кортежи list nat над конечными множителями.",
+      "roles": "правило дописывания приставки doc_ext — свидетель плотности открытого множества — и правило выбора подотрезка bif_lo / bif_hi; сублинейный функционал p и точка зазора Банаха step_alpha; индуктивный бар ProductBar и конечная сеть.",
+      "rules": "по правилам дописывания строится двоичный процесс (или процесс Коши на отрезке), лежащий во всех множествах семейства; по правилу выбора точки зазора линейный функционал продолжается на все координаты c00(Q) с сохранением оценки p; из индуктивного бара извлекается конечное подпокрытие; для всякого eps строится конечная сеть гильбертова куба.",
+      "p4": "каждая ступень работает с конечной приставкой, рациональным отрезком или конечным кортежем; бесконечное произведение читается через конечные начала; точка пересечения — процесс."
+    },
+    "lemmas": [
+      {
+        "name": "has_prefix",
+        "kind": "Definition",
+        "role": "предикат совпадения начального участка двоичного процесса BinProcess с конечным булевым префиксом sigma"
+      },
+      {
+        "name": "has_prefix_nil",
+        "kind": "Lemma",
+        "role": "тривиальная принадлежность всякого двоичного процесса цилиндру пустого префикса []"
+      },
+      {
+        "name": "bp_prefix_matches_has_prefix",
+        "kind": "Lemma",
+        "role": "восстановление префикса bp_prefix p (length sigma) = sigma по условию has_prefix sigma p"
+      },
+      {
+        "name": "DenseOpenCantorFamily",
+        "kind": "Record",
+        "role": "запись счётного семейства открытых всюду плотных множеств на канторовом пространстве 2^N с L5-правилом дописывания префикса doc_ext"
+      },
+      {
+        "name": "baire_cantor_chain",
+        "kind": "Fixpoint",
+        "role": "рекурсивная возрастающая цепь конечных булевых префиксов, поочерёдно входящих в открытые плотные множества D_m"
+      },
+      {
+        "name": "baire_cantor_chain_step_prefix",
+        "kind": "Lemma",
+        "role": "согласованность соседних префиксов цепи Бэра baire_cantor_chain на всех позициях предыдущего шага"
+      },
+      {
+        "name": "baire_cantor_chain_len_mono",
+        "kind": "Lemma",
+        "role": "строгое возрастание длины булева префикса baire_cantor_chain на каждом шаге итерации"
+      },
+      {
+        "name": "baire_cantor_chain_len_ge",
+        "kind": "Lemma",
+        "role": "линейная оценка снизу length sigma0 + k <= length (baire_cantor_chain F sigma0 k)"
+      },
+      {
+        "name": "baire_cantor_chain_coherent",
+        "kind": "Lemma",
+        "role": "устойчивость i-го бита цепи Бэра baire_cantor_chain между любыми двумя шагами k <= m"
+      },
+      {
+        "name": "baire_cantor_witness",
+        "kind": "Definition",
+        "role": "диагональный двоичный процесс: на месте i стоит i-й знак приставки baire_cantor_chain F sigma0 (S i)"
+      },
+      {
+        "name": "baire_cantor_witness_extends_chain",
+        "kind": "Lemma",
+        "role": "продолжение каждого конечного префикса цепи Бэра построенным диагональным процессом baire_cantor_witness"
+      },
+      {
+        "name": "baire_cantor_space_0ax",
+        "kind": "Theorem",
+        "role": "теорема Бэра на канторовом пространстве 2^N (0 аксиом): для счётного семейства открытых плотных множеств, данных с правилом дописывания приставки, во всяком цилиндре есть процесс, лежащий во всех множествах"
+      },
+      {
+        "name": "cantor_not_meager_closed_trees_0ax",
+        "kind": "Corollary",
+        "role": "следствие: если для каждого дерева T n дано правило escape, выводящее всякую приставку из дерева, то во всяком цилиндре есть процесс, не являющийся путём ни одного из деревьев"
+      },
+      {
+        "name": "in_closed_qinterval",
+        "kind": "Definition",
+        "role": "принадлежность вещественного процесса CauchySeq замкнутому рациональному отрезку [a, b] с произвольным допуском eps > 0"
+      },
+      {
+        "name": "BaireIntervalFamily",
+        "kind": "Record",
+        "role": "запись счётного семейства открытых плотных подмножеств вещественного отрезка с L5-правилом выбора сжимающегося рационального подынтервала"
+      },
+      {
+        "name": "baire_qivl",
+        "kind": "Fixpoint",
+        "role": "рекурсивная последовательность вложенных рациональных отрезков Бэра с геометрическим сжатием длины вдвое на каждом шаге"
+      },
+      {
+        "name": "baire_qivl_valid",
+        "kind": "Lemma",
+        "role": "невырожденность левого и правого концов отрезка Бэра baire_qivl и оценка его ширины через (b0 - a0) * 2^{-k}"
+      },
+      {
+        "name": "baire_qivl_step_nested",
+        "kind": "Lemma",
+        "role": "вложенность (k+1)-го рационального отрезка Бэра baire_qivl в k-й отрезок"
+      },
+      {
+        "name": "baire_qivl_nested",
+        "kind": "Lemma",
+        "role": "транзитивная вложенность рациональных отрезков Бэра baire_qivl при любых индексах k <= m"
+      },
+      {
+        "name": "baire_qivl_left_is_cauchy",
+        "kind": "Lemma",
+        "role": "фундаментальность по Коши последовательности левых концов вложенных отрезков Бэра baire_qivl"
+      },
+      {
+        "name": "baire_real_witness",
+        "kind": "Definition",
+        "role": "вещественный процесс Коши CauchySeq, порождённый левыми концами вложенных отрезков Бэра"
+      },
+      {
+        "name": "baire_real_witness_in_stage",
+        "kind": "Lemma",
+        "role": "принадлежность вещественного свидетеля baire_real_witness каждому k-му рациональному отрезку цепи Бэра"
+      },
+      {
+        "name": "baire_real_interval_0ax",
+        "kind": "Theorem",
+        "role": "теорема Бэра на рациональном отрезке [a0, b0] (0 аксиом): для семейства множеств, данных с правилом выбора подотрезка, есть процесс Коши на отрезке, лежащий во всех множествах"
+      },
+      {
+        "name": "avoid_stage",
+        "kind": "Definition",
+        "role": "вычислимый номер шага приближения для гарантированного обхода n-го регулярного вещественного процесса на четверти отрезка"
+      },
+      {
+        "name": "avoid_stage_small",
+        "kind": "Lemma",
+        "role": "оценка погрешности half (avoid_stage a b) <= (b - a) / 12 на выбранном шаге избегания"
+      },
+      {
+        "name": "avoid_lo",
+        "kind": "Definition",
+        "role": "левый конец L5-выбранной четверти отрезка [a, b], отстоящей от значения регулярного процесса f_n"
+      },
+      {
+        "name": "avoid_hi",
+        "kind": "Definition",
+        "role": "правый конец L5-выбранной четверти отрезка [a, b], отстоящей от значения регулярного процесса f_n"
+      },
+      {
+        "name": "baire_reals_not_countable_singletons_0ax",
+        "kind": "Theorem",
+        "role": "вывод несчётности отрезка [a0, b0] для регулярных процессов непосредственно из конструктивной теоремы Бэра о категориях за 0 аксиом"
+      },
+      {
+        "name": "c00_Q",
+        "kind": "Definition",
+        "role": "пространство финитных рациональных последовательностей list Q с конечным носителем"
+      },
+      {
+        "name": "c00_at",
+        "kind": "Definition",
+        "role": "извлечение i-й координаты финитного вектора c00_Q с продолжением нулём за пределами длины списка"
+      },
+      {
+        "name": "c00_add",
+        "kind": "Fixpoint",
+        "role": "покоординатное сложение финитных рациональных векторов в пространстве c00_Q"
+      },
+      {
+        "name": "c00_scale",
+        "kind": "Definition",
+        "role": "умножение финитного рационального вектора из c00_Q на скаляр c : Q"
+      },
+      {
+        "name": "c00_opp",
+        "kind": "Definition",
+        "role": "противоположный вектор в пространстве финитных последовательностей c00_Q"
+      },
+      {
+        "name": "c00_sub",
+        "kind": "Definition",
+        "role": "покоординатная разность двух финитных векторов в пространстве c00_Q"
+      },
+      {
+        "name": "c00_basis",
+        "kind": "Definition",
+        "role": "k-й базисный вектор e_k = [0; ...; 0; 1] пространства c00_Q"
+      },
+      {
+        "name": "c00_eq",
+        "kind": "Definition",
+        "role": "покоординатное рациональное равенство двух представителей финитных векторов в c00_Q"
+      },
+      {
+        "name": "nth_nil_q0",
+        "kind": "Lemma",
+        "role": "вспомогательное тождество обращения i-го элемента пустого списка Q в нуль"
+      },
+      {
+        "name": "c00_at_add",
+        "kind": "Lemma",
+        "role": "покоординатная аддитивность операции сложения c00_add"
+      },
+      {
+        "name": "c00_at_scale",
+        "kind": "Lemma",
+        "role": "покоординатная однородность операции масштабирования c00_scale"
+      },
+      {
+        "name": "c00_at_opp",
+        "kind": "Lemma",
+        "role": "покоординатное знакообращение операции c00_opp"
+      },
+      {
+        "name": "c00_at_sub",
+        "kind": "Lemma",
+        "role": "покоординатная формула разности c00_sub"
+      },
+      {
+        "name": "c00_at_basis_same",
+        "kind": "Lemma",
+        "role": "единичное значение k-й координаты базисного вектора c00_basis k"
+      },
+      {
+        "name": "c00_at_basis_diff",
+        "kind": "Lemma",
+        "role": "обнуление всех координат i != k базисного вектора c00_basis k"
+      },
+      {
+        "name": "supported_below",
+        "kind": "Definition",
+        "role": "принадлежность финитного вектора конечномерному подпространству W_k векторов с носителем на индексах < k"
+      },
+      {
+        "name": "c00_supported_length",
+        "kind": "Lemma",
+        "role": "сосредоточенность всякого вектора x : c00_Q на первых length x координатах"
+      },
+      {
+        "name": "is_sublinear_c00",
+        "kind": "Definition",
+        "role": "предикат сублинейного функционала (полунормы / калибра Минковского) на пространстве c00_Q"
+      },
+      {
+        "name": "is_linear_on_subspace",
+        "kind": "Definition",
+        "role": "предикат Q-линейного функционала, заданного и экстенсионального на подпространстве W_k"
+      },
+      {
+        "name": "is_linear_c00",
+        "kind": "Definition",
+        "role": "предикат глобального экстенсионального Q-линейного функционала на всём пространстве c00_Q"
+      },
+      {
+        "name": "supported_below_add",
+        "kind": "Lemma",
+        "role": "замкнутость конечномерного подпространства W_k относительно сложения векторов"
+      },
+      {
+        "name": "supported_below_scale",
+        "kind": "Lemma",
+        "role": "замкнутость конечномерного подпространства W_k относительно умножения на скаляр"
+      },
+      {
+        "name": "supported_below_mono",
+        "kind": "Lemma",
+        "role": "монотонное вложение конечномерных подпространств W_k в W_m при k <= m"
+      },
+      {
+        "name": "banach_one_step_gap_0ax",
+        "kind": "Theorem",
+        "role": "ключевое одношаговое неравенство зазора Банаха f(w1) - p(w1 - v) <= p(w2 + v) - f(w2) без леммы Цорна"
+      },
+      {
+        "name": "banach_one_step_extension_0ax",
+        "kind": "Theorem",
+        "role": "одношаговая лемма продолжения Хана — Банаха: всякий выбор alpha из зазора Банаха сохраняет мажорирование сублинейным функционалом p на W_k + Q*v"
+      },
+      {
+        "name": "c00_trunc",
+        "kind": "Definition",
+        "role": "проекция усечения вектора из c00_Q на первые k координат"
+      },
+      {
+        "name": "c00_at_trunc_lt",
+        "kind": "Lemma",
+        "role": "сохранение координат i < k при усечении вектора оператором c00_trunc k"
+      },
+      {
+        "name": "c00_at_trunc_ge",
+        "kind": "Lemma",
+        "role": "обнуление координат i >= k при усечении вектора оператором c00_trunc k"
+      },
+      {
+        "name": "c00_trunc_supported",
+        "kind": "Lemma",
+        "role": "принадлежность усечённого вектора c00_trunc k x подпространству W_k"
+      },
+      {
+        "name": "c00_decomp_step",
+        "kind": "Lemma",
+        "role": "разложение вектора из W_{k+1} в сумму его проекции на W_k и скалярного кратного базисного вектора e_k"
+      },
+      {
+        "name": "hb_stage",
+        "kind": "Fixpoint",
+        "role": "индуктивное покоординатное продолжение линейного функционала с W_{k0} на W_{k0 + d} по правилу выбора step_alpha"
+      },
+      {
+        "name": "hb_stage_ext_below",
+        "kind": "Lemma",
+        "role": "зависимость d-го шага продолжения Хана — Банаха hb_stage только от первых k0 + d координат вектора"
+      },
+      {
+        "name": "hb_stage_agrees_on_subspace",
+        "kind": "Lemma",
+        "role": "согласованность всех последующих шагов продолжения hb_stage d2 с шагом hb_stage d1 на подпространстве W_{k0 + d1}"
+      },
+      {
+        "name": "hb_stage_linear",
+        "kind": "Lemma",
+        "role": "глобальная Q-линейность каждого промежуточного функционала hb_stage на c00_Q"
+      },
+      {
+        "name": "hb_global",
+        "kind": "Definition",
+        "role": "глобальное продолжение Хана — Банаха на всём сепарабельном ядре c00_Q без леммы Цорна"
+      },
+      {
+        "name": "hb_global_eq_stage",
+        "kind": "Lemma",
+        "role": "совпадение глобального функционала hb_global с конечным шагом hb_stage d на всём подпространстве W_{k0 + d}"
+      },
+      {
+        "name": "separable_hahn_banach_c00_0ax",
+        "kind": "Theorem",
+        "role": "продолжение Хана — Банаха на c00_Q без леммы Цорна (0 аксиом) при посылке — правиле step_alpha, дающем точку зазора Банаха на каждом шаге: линейный функционал, совпадающий с исходным на первых k0 координатах, с оценкой -p(-x) <= F(x) <= p(x)"
+      },
+      {
+        "name": "l1_norm_c00",
+        "kind": "Fixpoint",
+        "role": "рациональная l^1-норма вектора с конечным носителем в пространстве c00_Q"
+      },
+      {
+        "name": "qsign",
+        "kind": "Definition",
+        "role": "рациональный знак: +1 при a >= 0 и -1 при a < 0"
+      },
+      {
+        "name": "qsign_mul_self",
+        "kind": "Lemma",
+        "role": "тождество qsign a * a == Qabs a для всякого рационального числа a"
+      },
+      {
+        "name": "qsign_abs_bound",
+        "kind": "Lemma",
+        "role": "оценка модуля произведения |qsign a * b| <= |b|"
+      },
+      {
+        "name": "l1_dual_of",
+        "kind": "Fixpoint",
+        "role": "явный нормодостигающий сопряжённый функционал к вектору u на (c00_Q, ||.||_1)"
+      },
+      {
+        "name": "l1_dual_nil_sum",
+        "kind": "Lemma",
+        "role": "оценка модуля сопряжённого функционала при пустом образце через l^1-норму"
+      },
+      {
+        "name": "l1_norm_attaining_hahn_banach_0ax",
+        "kind": "Theorem",
+        "role": "безусловное существование нормодостигающего функционала Хана — Банаха для каждого вектора u в (c00_Q, ||.||_1) за 0 аксиом"
+      },
+      {
+        "name": "linf_norm_c00",
+        "kind": "Fixpoint",
+        "role": "рациональная sup-норма ||x||_infty вектора с конечным носителем в пространстве c00_Q"
+      },
+      {
+        "name": "linf_norm_nonneg",
+        "kind": "Lemma",
+        "role": "неотрицательность sup-нормы linf_norm_c00 на пространстве c00_Q"
+      },
+      {
+        "name": "linf_norm_ge_at",
+        "kind": "Lemma",
+        "role": "мажорирование модуля каждой координаты |x_i| sup-нормой linf_norm_c00 x"
+      },
+      {
+        "name": "linf_argmax",
+        "kind": "Fixpoint",
+        "role": "L5-выбор первого индекса координаты, на которой достигается максимум модуля вектора u"
+      },
+      {
+        "name": "linf_argmax_attains",
+        "kind": "Lemma",
+        "role": "sup-норма linf_norm_c00 u достигается на координате с номером linf_argmax u"
+      },
+      {
+        "name": "linf_dual_of",
+        "kind": "Definition",
+        "role": "линейный функционал на (c00_Q, ||.||_infty), достигающий нормы на векторе u (берётся первая наибольшая по модулю координата)"
+      },
+      {
+        "name": "linf_norm_attaining_hahn_banach_0ax",
+        "kind": "Theorem",
+        "role": "безусловная теорема о нормодостигающем функционале Хана — Банаха на (c00_Q, ||.||_infty) через L5-выбор первой максимальной координаты за 0 аксиом"
+      },
+      {
+        "name": "seq_shift",
+        "kind": "Definition",
+        "role": "оператор левого сдвига бесконечной рациональной последовательности x(n) |-> x(n+1)"
+      },
+      {
+        "name": "alt_plus_shift_zero",
+        "kind": "Lemma",
+        "role": "поточечное взаимное сокращение осциллятора StandardPart.alt и его сдвига seq_shift alt"
+      },
+      {
+        "name": "shift_invariant_functional_sends_alt_to_zero_0ax",
+        "kind": "Theorem",
+        "role": "всякий функционал на рациональных последовательностях, уважающий поточечное равенство, аддитивный и не меняющийся при сдвиге, даёт на осцилляторе alt значение 0"
+      },
+      {
+        "name": "prefix_sum_q",
+        "kind": "Fixpoint",
+        "role": "конечная частичная сумма первых n + 1 членов рациональной последовательности"
+      },
+      {
+        "name": "cesaro_mean",
+        "kind": "Definition",
+        "role": "среднее Чезаро первых n + 1 членов рациональной последовательности"
+      },
+      {
+        "name": "prefix_sum_alt_zero_or_one",
+        "kind": "Lemma",
+        "role": "чередование частичных сумм осциллятора alt между значениями 1 и 0"
+      },
+      {
+        "name": "cesaro_mean_alt_converges_zero_0ax",
+        "kind": "Theorem",
+        "role": "средние Чезаро осциллятора alt сходятся к 0 (0 аксиом)"
+      },
+      {
+        "name": "multiplicative_linf_extension_costs_WLPO",
+        "kind": "Theorem",
+        "role": "из функционала со значениями 0 и 1 на всех 0/1-последовательностях, равного 0 на последовательностях, ложных с некоторого места, и уважающего дополнение, следует WLPO (оценка снизу; мультипликативность в посылки не входит)"
+      },
+      {
+        "name": "valid_branch_profile",
+        "kind": "Definition",
+        "role": "условие непустоты всех конечных сомножителей счётного произведения b(k) >= 1"
+      },
+      {
+        "name": "in_finite_product",
+        "kind": "Definition",
+        "role": "принадлежность бесконечной траектории alpha счётному произведению конечных множеств prod_k {0, ..., b(k)-1}"
+      },
+      {
+        "name": "tuple_prefix",
+        "kind": "Definition",
+        "role": "срез первых n координат траектории alpha в виде конечного кортежа list nat"
+      },
+      {
+        "name": "ProductBar",
+        "kind": "Inductive",
+        "role": "индуктивное бар-покрытие счётного произведения конечных множеств цилиндрическими окрестностями"
+      },
+      {
+        "name": "tuple_prefix_snoc",
+        "kind": "Lemma",
+        "role": "дописывание n-й координаты alpha n при переходе от префикса длины n к длине n + 1"
+      },
+      {
+        "name": "product_bar_subcover_from",
+        "kind": "Lemma",
+        "role": "извлечение явного конечного подпокрытия из индуктивного бар-покрытия над произвольным узлом u"
+      },
+      {
+        "name": "countable_tychonoff_finite_product_bar_compact_0ax",
+        "kind": "Theorem",
+        "role": "конечное подпокрытие счётного произведения конечных множеств для покрытий, данных индуктивным баром ProductBar (0 аксиом); что всякое поточечное покрытие есть такой бар, не доказывается"
+      },
+      {
+        "name": "in_hilbert_cube",
+        "kind": "Definition",
+        "role": "принадлежность бесконечной рациональной последовательности гильбертову кубу [0, 1]^N"
+      },
+      {
+        "name": "hilbert_prefix_dist",
+        "kind": "Fixpoint",
+        "role": "взвешенная сумма покоординатных расстояний с весами 2^{-(k+1)} на первых K координатах гильбертова куба"
+      },
+      {
+        "name": "half_sum",
+        "kind": "Fixpoint",
+        "role": "конечная геометрическая сумма весов 1/2 + 1/4 + ... + 1/2^K"
+      },
+      {
+        "name": "half_sum_identity",
+        "kind": "Lemma",
+        "role": "замкнутая формула суммы весов half_sum K == 1 - 2^{-K}"
+      },
+      {
+        "name": "hilbert_prefix_dist_le_uniform",
+        "kind": "Lemma",
+        "role": "оценка префиксного расстояния hilbert_prefix_dist через равномерную покоординатную погрешность delta"
+      },
+      {
+        "name": "dyadic_midpoints",
+        "kind": "Fixpoint",
+        "role": "конечная двоично-рациональная сетка середин глубины r на отрезке [lo, hi]"
+      },
+      {
+        "name": "dyadic_midpoints_in_unit",
+        "kind": "Lemma",
+        "role": "принадлежность всех узлов двоичной сетки dyadic_midpoints единичному отрезку [0, 1]"
+      },
+      {
+        "name": "dyadic_midpoints_cover",
+        "kind": "Lemma",
+        "role": "аппроксимация любой точки отрезка [lo, hi] узлом сетки dyadic_midpoints с точностью (hi - lo) * 2^{-(r+1)}"
+      },
+      {
+        "name": "cartesian_grids",
+        "kind": "Fixpoint",
+        "role": "конечное K-мерное декартово произведение двоичных сеток для аппроксимации гильбертова куба"
+      },
+      {
+        "name": "pad_grid_point",
+        "kind": "Definition",
+        "role": "вложение конечного K-мерного узла сетки в гильбертов куб [0, 1]^N продолжением нулями"
+      },
+      {
+        "name": "cartesian_grids_in_cube",
+        "kind": "Lemma",
+        "role": "принадлежность всех продолженных узлов декартовой сетки cartesian_grids гильбертову кубу [0, 1]^N"
+      },
+      {
+        "name": "cartesian_grids_approx",
+        "kind": "Lemma",
+        "role": "покоординатная аппроксимация любой точки гильбертова куба узлом конечной сетки на первых K координатах"
+      },
+      {
+        "name": "hilbert_cube_totally_bounded_0ax",
+        "kind": "Theorem",
+        "role": "вполне ограниченность (предкомпактность) гильбертова куба [0, 1]^N в тихоновской метрике произведения за 0 аксиом"
+      },
+      {
+        "name": "is_monotone_bool",
+        "kind": "Definition",
+        "role": "предикат монотонной булевой последовательности (после первого true остаётся true)"
+      },
+      {
+        "name": "has_constant_subseq",
+        "kind": "Definition",
+        "role": "существование бесконечной постоянной подпоследовательности у булевой последовательности"
+      },
+      {
+        "name": "monotone_bool_stays_true",
+        "kind": "Lemma",
+        "role": "сохранение значения true монотонной булевой последовательностью на всех последующих номерах"
+      },
+      {
+        "name": "monotone_bool_subsequence_iff_LPO",
+        "kind": "Theorem",
+        "role": "утверждение «у всякой монотонной 0/1-последовательности одно из значений принимается на сколь угодно далёких местах» равносильно LPO"
+      },
+      {
+        "name": "ultrafilter_tychonoff_box_shadow",
+        "kind": "Theorem",
+        "role": "при посылке — ультрафильтре m — у всякой последовательности точек счётного параллелепипеда prod_k [a_k, b_k] каждая координата имеет тень по m: процесс Коши y_k, к которому она сколь угодно близка на множествах меры m"
+      },
+      {
+        "name": "constructive_functional_analysis_trio_capstone",
+        "kind": "Theorem",
+        "role": "свод модуля: теорема Бэра на 2^N и на [a0, b0]; функционалы, достигающие норм l^1 и l^infty; сходимость средних Чезаро осциллятора alt к 0; конечное подпокрытие для индуктивного бара; конечные сети гильбертова куба; равносильность LPO для монотонных 0/1-последовательностей. Продолжение с правилом выбора точки зазора в свод не входит"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "baire_cantor_space_0ax",
+        "analysis": "По правилу doc_ext приставка sigma0 дописывается шаг за шагом: на шаге n — так, что всякий процесс с новой приставкой лежит в D n. Процесс, читающий эту цепь приставок, начинается с sigma0 и лежит во всех D n."
+      },
+      {
+        "name": "baire_real_interval_0ax",
+        "analysis": "По правилам bif_lo / bif_hi отрезок сужается не меньше чем вдвое на каждом шаге, и всякая точка нового отрезка лежит в U n; концы образуют процесс Коши, лежащий в исходном отрезке и во всех U n."
+      },
+      {
+        "name": "baire_reals_not_countable_singletons_0ax",
+        "analysis": "Для всякой последовательности нормированных процессов f n и отрезка [a0, b0] есть процесс Коши x на этом отрезке, не равный ни одному из f n: дополнение точки дано с явным правилом выбора подотрезка."
+      },
+      {
+        "name": "separable_hahn_banach_c00_0ax",
+        "analysis": "Дано: сублинейный p, линейный f0 на первых k0 координатах с f0 <= p и правило step_alpha, которое для всякого линейного f <= p на первых k координатах даёт число в зазоре Банаха для вектора e_k. Тогда hb_global линеен на всём c00(Q), совпадает с f0 на первых k0 координатах и лежит между −p(−x) и p(x)."
+      },
+      {
+        "name": "l1_norm_attaining_hahn_banach_0ax",
+        "analysis": "Для всякого u функционал l1_dual_of u аддитивен, однороден, по модулю не больше нормы l^1 и на самом u равен его норме. Без посылок. Для нормы l^∞ — linf_norm_attaining_hahn_banach_0ax."
+      },
+      {
+        "name": "shift_invariant_functional_sends_alt_to_zero_0ax",
+        "analysis": "Всякий функционал на рациональных последовательностях, уважающий поточечное равенство, аддитивный и не меняющийся при сдвиге, даёт на осцилляторе alt значение 0: alt и его сдвиг в сумме дают нуль."
+      },
+      {
+        "name": "countable_tychonoff_finite_product_bar_compact_0ax",
+        "analysis": "Если множество кортежей P — индуктивный бар (ProductBar b P []), то есть конечный список кортежей из P, начала которых встречаются у всякой точки произведения. Индукция по построению бара."
+      },
+      {
+        "name": "hilbert_cube_totally_bounded_0ax",
+        "analysis": "Для всякого eps > 0 есть горизонт K и конечный список точек куба, такой что всякая точка куба ближе eps к одной из них в весовой метрике с хвостом 2^{-K}."
+      },
+      {
+        "name": "monotone_bool_subsequence_iff_LPO",
+        "analysis": "Утверждение «у всякой монотонной 0/1-последовательности есть значение, принимаемое бесконечно часто» равносильно LPO."
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом доказаны теорема Бэра для счётных семейств открытых плотных множеств, данных вместе с явным свидетелем плотности, — на канторовом пространстве и на рациональном отрезке, и отсюда несчётность отрезка для нормированных процессов; продолжение Хана — Банаха на c00(Q) при посылке — правиле, выбирающем точку зазора Банаха на каждом шаге, — и явные функционалы, достигающие нормы, для норм l^1 и l^∞ без посылок; компактность счётного произведения конечных множеств для покрытий, данных индуктивным баром; конечные сети гильбертова куба; равносильность LPO и выбора постоянной подпоследовательности у всякой монотонной 0/1-последовательности.",
+      "caveat": "Содержание классическое (Бэр, Хан, Банах, Тихонов; конструктивные формы есть у Бишопа и Бриджеса). Свидетель плотности — часть данных: для произвольного открытого плотного множества теоремы нет. Правило выбора точки зазора — посылка: над Q зазор может не содержать рациональной точки. Компактность доказана для индуктивных баров; что всякое поточечное покрытие есть такой бар — теорема о веере, она не доказана. Функционал на 0/1-последовательностях даёт WLPO — оценка снизу; ультрафильтр всюду стоит посылкой. Пространства — c00(Q) и рациональные последовательности; банаховых пространств в файле нет."
+    },
+    "tags": [
+      "Baire category",
+      "Hahn-Banach",
+      "Tychonoff",
+      "fan theorem",
+      "Hilbert cube",
+      "LPO",
+      "WLPO",
+      "c00(Q)",
+      "Part XX",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-20-второй-проход», заморожена 19.12.2026); принят аудитом 20.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 113 объявлений Closed under the global context, coqchk пройден. Комментарии приведены к доказанному, код не менялся: в заголовке «closing the countable/separable road» заменено на «first theorems on the … road» и добавлен раздел HONEST SCOPE: свидетель плотности — часть данных, правило выбора точки зазора — посылка, компактность — для индуктивных баров (теорема о веере не доказана); у теоремы о функционале на 0/1-последовательностях снято слово «multiplicative» (в посылках его нет) и сказано «a lower bound»; у теоремы о компактности названо, что покрытие дано индуктивным баром. Подписи объявлений — Carbon; поля карточки и подписи главных теорем — приёмка (Claude Fable 5.2)."
   }
 ]

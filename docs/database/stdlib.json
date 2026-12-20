@@ -36390,5 +36390,452 @@
       "methods"
     ],
     "notes": "Создан Carbon (передача «часть-17-второй-проход», заморожена 18.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 55 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): усиленный закон — в конечной форме; равносильности с LPO — для произвольного разрешимого признака; условие Дёблина — все элементы матрицы положительны; стационарность предела — только для дважды-стохастических цепей. Тексты карточки — в редакции аудита."
+  },
+  {
+    "num": 2273,
+    "path": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+    "cluster": "stdlib",
+    "classical_counterpart": "Minkowski (1887): the kernel of GL(n, Z) -> GL(n, Z/3Z) is torsion-free; the crystallographic restriction: the finite orders in GL(2, Z) are 1, 2, 3, 4, 6. Smaller bounds for the orders of finite subgroups of GL(n, Z) are known (Minkowski's bound).",
+    "title": "Orders of integer 2x2 matrices: return iff A^12 = I, with a computable order in {1, 2, 3, 4, 6}; Minkowski's theorem: an integer n x n matrix of finite order congruent to I mod 3 is I; return of an n x n integer matrix is decided within 3^(n^2) steps; a closing conjunction of the results of Part XX",
+    "topic": "exact_order_2x2, gl2z_returns_iff_pow12_0ax, exact_order_2x2_spec_0ax; mat_pow_nxn, mat_eq_nxn, mat_congr_nxn and minkowski_glnz_torsion_free_mod3_0ax; minkowski_order_bound, returns_nxn, return_gate_nxn_bounded_0ax, return_gate_nxn_element_drawn_0ax, both_matrix_gates_nxn_element_drawn_0ax; volume_matematika_final_synthesis_0ax.",
+    "role": "For Chapters 20.1 and 20.3: lifts the return gate of TwoGatesOfTheMatrix.v from 2 x 2 to every size n (a finite certificate of at most 3^(n^2) steps) and gathers results of the four modules of the second pass of Part XX in one conjunction.",
+    "qed": 53,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: ZArith, Lia, Znumtheory, QArith, Qabs, List, Arith, Bool",
+      "ToS: CauchyReal",
+      "ToS: ProcessTypes",
+      "ToS: cs.BoundaryDecidability",
+      "ToS: stdlib.CrystallographicOrders",
+      "ToS: stdlib.TwoGatesOfTheMatrix",
+      "ToS: foundation.DeterminantModB",
+      "ToS: foundation.RationalSpectrumDecidable",
+      "ToS: foundation.RoleLimitLadder",
+      "ToS: foundation.QuantifierDepthLadder",
+      "ToS: foundation.Ordinal",
+      "ToS: foundation.QuestionsAboutANumber",
+      "ToS: foundation.DichotomyOfCollections",
+      "ToS: settheory.CantorBendixsonFull",
+      "ToS: analysis.ElementByEquality",
+      "ToS: numbertheory.PellEveryNonSquare",
+      "ToS: nonstandard.OneSeedFourFaces",
+      "ToS: nonstandard.StandardPart",
+      "ToS: analysis.ConstructiveBaireHahnBanachAndTychonoff",
+      "ToS: foundation.QuestionPriceHierarchyAndCantorBendixson",
+      "ToS: numbertheory.ContinuedFractionTerminationAndLagrange"
+    ],
+    "err": {
+      "elements": "целые матрицы 2×2 (M2Z) и n×n (ZMatrix = (n, A)); коды матриц по модулю 3 — числа меньше 3^(n^2).",
+      "roles": "порядок матрицы — наименьшая положительная степень, равная единичной; сравнение с единичной по модулю 3 — ядро приведения; два вентиля: рациональное собственное значение и возврат степеней.",
+      "rules": "матрица 2×2 возвращается ровно тогда, когда её двенадцатая степень единична, и порядок вычисляется; матрица n×n конечного порядка, сравнимая с единичной по модулю 3, единична (подъём по степеням тройки); поэтому возврат матрицы n×n, если он есть, случается не позже шага 3^(n^2), и вопрос о возврате решается конечным перебором.",
+      "p4": "бесконечная орбита степеней не пробегается: возврат решён конечным свидетельством не длиннее 3^(n^2)."
+    },
+    "lemmas": [
+      {
+        "name": "M_pow_id_2x2",
+        "kind": "Lemma",
+        "role": "инвариантность единичной матрицы 2x2 M_id при возведении в любую натуральную степень k"
+      },
+      {
+        "name": "M_pow_mult_id_2x2",
+        "kind": "Lemma",
+        "role": "сохранение равенства M_pow A d = M_id при переходе к любому кратному показателю степени q * d"
+      },
+      {
+        "name": "gl2z_returns_iff_pow12_0ax",
+        "kind": "Theorem",
+        "role": "целая матрица 2x2 возвращается к единичной при положительной степени ровно тогда, когда A^12 = I"
+      },
+      {
+        "name": "exact_order_2x2",
+        "kind": "Definition",
+        "role": "вычислимый классификатор точного минимального порядка целочисленной матрицы 2x2 со значениями Some 1, 2, 3, 4, 6 или None"
+      },
+      {
+        "name": "same_matrix_false_iff",
+        "kind": "Lemma",
+        "role": "эквивалентность обращения булева сравнения матриц same_matrix A B в false и неравенства A <> B"
+      },
+      {
+        "name": "exact_order_2x2_spec_0ax",
+        "kind": "Theorem",
+        "role": "спецификация exact_order_2x2: None ровно при невозврате; Some d — наименьший положительный порядок, d из {1, 2, 3, 4, 6}"
+      },
+      {
+        "name": "sum_z",
+        "kind": "Fixpoint",
+        "role": "конечная целочисленная сумма f(0) + f(1) + ... + f(n - 1) длины n"
+      },
+      {
+        "name": "sum_z_ext",
+        "kind": "Lemma",
+        "role": "экстенсиональность конечной суммы sum_z на индексах k < n"
+      },
+      {
+        "name": "sum_z_zero",
+        "kind": "Lemma",
+        "role": "обращение конечной суммы нулевых слагаемых sum_z n (fun _ => 0) в нуль"
+      },
+      {
+        "name": "sum_z_add",
+        "kind": "Lemma",
+        "role": "аддитивность конечной целочисленной суммы sum_z по слагаемым"
+      },
+      {
+        "name": "sum_z_scale_l",
+        "kind": "Lemma",
+        "role": "вынесение левого целочисленного множителя c за знак конечной суммы sum_z"
+      },
+      {
+        "name": "sum_z_scale_r",
+        "kind": "Lemma",
+        "role": "вынесение правого целочисленного множителя c за знак конечной суммы sum_z"
+      },
+      {
+        "name": "sum_z_swap",
+        "kind": "Lemma",
+        "role": "перемена порядка суммирования в двойной конечной целочисленной сумме sum_z"
+      },
+      {
+        "name": "sum_z_delta_l",
+        "kind": "Lemma",
+        "role": "свёртка конечной суммы с левым символом Кронекера Nat.eqb i k при i < n"
+      },
+      {
+        "name": "sum_z_delta_r",
+        "kind": "Lemma",
+        "role": "свёртка конечной суммы с правым символом Кронекера Nat.eqb k j при j < n"
+      },
+      {
+        "name": "mat_zero_nxn",
+        "kind": "Definition",
+        "role": "нулевая целочисленная матрица произвольного размера"
+      },
+      {
+        "name": "mat_id_nxn",
+        "kind": "Definition",
+        "role": "единичная целочисленная матрица произвольного размера (символ Кронекера)"
+      },
+      {
+        "name": "mat_add_nxn",
+        "kind": "Definition",
+        "role": "поэлементное сложение целочисленных матриц размера n x n"
+      },
+      {
+        "name": "mat_sub_nxn",
+        "kind": "Definition",
+        "role": "поэлементное вычитание целочисленных матриц размера n x n"
+      },
+      {
+        "name": "mat_scale_nxn",
+        "kind": "Definition",
+        "role": "умножение целочисленной матрицы размера n x n на целое число c"
+      },
+      {
+        "name": "mat_mul_nxn",
+        "kind": "Definition",
+        "role": "умножение квадратных целочисленных матриц произвольного размера n x n"
+      },
+      {
+        "name": "mat_pow_nxn",
+        "kind": "Fixpoint",
+        "role": "возведение целочисленной матрицы размера n x n в натуральную степень k"
+      },
+      {
+        "name": "mat_eq_nxn",
+        "kind": "Definition",
+        "role": "поэлементное равенство двух целочисленных матриц на блоке индексов i, j < n"
+      },
+      {
+        "name": "mat_eq_nxn_refl",
+        "kind": "Lemma",
+        "role": "рефлексивность равенства матриц mat_eq_nxn размера n x n"
+      },
+      {
+        "name": "mat_eq_nxn_sym",
+        "kind": "Lemma",
+        "role": "симметричность равенства матриц mat_eq_nxn размера n x n"
+      },
+      {
+        "name": "mat_eq_nxn_trans",
+        "kind": "Lemma",
+        "role": "транзитивность равенства матриц mat_eq_nxn размера n x n"
+      },
+      {
+        "name": "mat_mul_nxn_ext",
+        "kind": "Lemma",
+        "role": "совместимость матричного умножения mat_mul_nxn с равенством матриц на блоке n x n"
+      },
+      {
+        "name": "mat_pow_nxn_ext",
+        "kind": "Lemma",
+        "role": "совместимость возведения матрицы в степень mat_pow_nxn с равенством на блоке n x n"
+      },
+      {
+        "name": "mat_mul_id_l_nxn",
+        "kind": "Lemma",
+        "role": "левая единичность матрицы mat_id_nxn относительно умножения mat_mul_nxn"
+      },
+      {
+        "name": "mat_mul_id_r_nxn",
+        "kind": "Lemma",
+        "role": "правая единичность матрицы mat_id_nxn относительно умножения mat_mul_nxn"
+      },
+      {
+        "name": "mat_mul_assoc_nxn",
+        "kind": "Lemma",
+        "role": "ассоциативность умножения квадратных целочисленных матриц mat_mul_nxn любого размера n"
+      },
+      {
+        "name": "mat_mul_add_l_nxn",
+        "kind": "Lemma",
+        "role": "правая дистрибутивность матричного умножения mat_mul_nxn относительно сложения матриц"
+      },
+      {
+        "name": "mat_mul_add_r_nxn",
+        "kind": "Lemma",
+        "role": "левая дистрибутивность матричного умножения mat_mul_nxn относительно сложения матриц"
+      },
+      {
+        "name": "mat_mul_scale_l_nxn",
+        "kind": "Lemma",
+        "role": "вынесение скалярного множителя из левого сомножителя матричного произведения mat_mul_nxn"
+      },
+      {
+        "name": "mat_mul_scale_r_nxn",
+        "kind": "Lemma",
+        "role": "вынесение скалярного множителя из правого сомножителя матричного произведения mat_mul_nxn"
+      },
+      {
+        "name": "mat_pow_id_nxn",
+        "kind": "Lemma",
+        "role": "равенство любой степени единичной матрицы mat_pow_nxn n mat_id_nxn k самой единичной матрице"
+      },
+      {
+        "name": "mat_pow_add_nxn",
+        "kind": "Lemma",
+        "role": "закон сложения показателей степени A^{a + b} = A^a * A^b для матриц размера n x n"
+      },
+      {
+        "name": "mat_pow_mul_nxn",
+        "kind": "Lemma",
+        "role": "закон умножения показателей степени A^{a * b} = (A^a)^b для матриц размера n x n"
+      },
+      {
+        "name": "mat_div_all",
+        "kind": "Definition",
+        "role": "поэлементная делимость всех входов блока n x n целочисленной матрицы на модуль m"
+      },
+      {
+        "name": "mat_congr_nxn",
+        "kind": "Definition",
+        "role": "сравнимость двух целочисленных матриц размера n x n по модулю m"
+      },
+      {
+        "name": "sum_z_div",
+        "kind": "Lemma",
+        "role": "сохранение делимости на m при конечном суммировании sum_z"
+      },
+      {
+        "name": "mat_congr_refl_nxn",
+        "kind": "Lemma",
+        "role": "рефлексивность сравнимости матриц mat_congr_nxn по модулю m"
+      },
+      {
+        "name": "mat_congr_sym_nxn",
+        "kind": "Lemma",
+        "role": "симметричность сравнимости матриц mat_congr_nxn по модулю m"
+      },
+      {
+        "name": "mat_congr_trans_nxn",
+        "kind": "Lemma",
+        "role": "транзитивность сравнимости матриц mat_congr_nxn по модулю m"
+      },
+      {
+        "name": "mat_congr_of_eq_nxn",
+        "kind": "Lemma",
+        "role": "следование сравнимости по модулю m из поэлементного равенства матриц mat_eq_nxn"
+      },
+      {
+        "name": "mat_congr_mul_nxn",
+        "kind": "Lemma",
+        "role": "сохранение сравнимости матриц по модулю m при матричном умножении mat_mul_nxn"
+      },
+      {
+        "name": "mat_congr_pow_nxn",
+        "kind": "Lemma",
+        "role": "сохранение сравнимости матриц по модулю m при возведении в любую натуральную степень k"
+      },
+      {
+        "name": "one_plus_scaled_pow_expansion",
+        "kind": "Lemma",
+        "role": "линеаризация (I + P*C)^t = I + t*P*C + P^2 * R_t по модулю P^2 без биномиальных коэффициентов"
+      },
+      {
+        "name": "one_plus_scaled_cube_expansion",
+        "kind": "Lemma",
+        "role": "кубическое разложение (I + P*C)^3 = I + 3*P*C + 3*P^2*C^2 + P^3*C^3 для матриц размера n x n"
+      },
+      {
+        "name": "pow3_pos_ge",
+        "kind": "Lemma",
+        "role": "положительность степеней тройки 3^r >= 1 и строгая экспоненциальная оценка r < 3^{r+1}"
+      },
+      {
+        "name": "minkowski_3adic_lift",
+        "kind": "Lemma",
+        "role": "ключевой шаг 3-адического подъёма Минковского: делимость B - I на 3^{r+1} при B^t = I (3 не делит t или t = 3) влечёт делимость на 3^{r+2}"
+      },
+      {
+        "name": "minkowski_base_case_3adic",
+        "kind": "Lemma",
+        "role": "3-адическое обнуление B = I для матриц с B == I (mod 3) в базовых случаях 3 не делит t и t = 3"
+      },
+      {
+        "name": "minkowski_glnz_torsion_free_mod3_0ax",
+        "kind": "Theorem",
+        "role": "теорема Минковского об отсутствии кручения в конгруэнц-подгруппе ker(GL(n, Z) -> GL(n, Z/3Z)) для произвольной размерности n за 0 аксиом"
+      },
+      {
+        "name": "returns_nxn",
+        "kind": "Definition",
+        "role": "второй вентиль для целочисленной матрицы произвольного размера n x n: существование k >= 1 со свойством A^k = I"
+      },
+      {
+        "name": "entry_mod3",
+        "kind": "Definition",
+        "role": "остаток целого числа по модулю 3 как натуральное число из {0, 1, 2}"
+      },
+      {
+        "name": "entry_mod3_lt3",
+        "kind": "Lemma",
+        "role": "строгая верхняя граница entry_mod3 x < 3 для любого целого числа x"
+      },
+      {
+        "name": "entry_mod3_eq_congr",
+        "kind": "Lemma",
+        "role": "вывод делимости разности x - y на 3 из совпадения остатков entry_mod3 x = entry_mod3 y"
+      },
+      {
+        "name": "encode_row_mod3",
+        "kind": "Fixpoint",
+        "role": "троичный код строки длины cols целочисленной матрицы по модулю 3"
+      },
+      {
+        "name": "encode_row_mod3_bound",
+        "kind": "Lemma",
+        "role": "строгая оценка троичного кода строки encode_row_mod3 A i cols < 3^cols"
+      },
+      {
+        "name": "encode_row_mod3_inj",
+        "kind": "Lemma",
+        "role": "поэлементная инъективность троичного кода строки encode_row_mod3 по модулю 3"
+      },
+      {
+        "name": "encode_mat_mod3",
+        "kind": "Fixpoint",
+        "role": "двумерный троичный код блока rows x cols целочисленной матрицы по модулю 3"
+      },
+      {
+        "name": "encode_mat_mod3_bound",
+        "kind": "Lemma",
+        "role": "строгая оценка троичного кода матрицы encode_mat_mod3 A rows cols < (3^cols)^rows"
+      },
+      {
+        "name": "encode_mat_mod3_inj_congr",
+        "kind": "Lemma",
+        "role": "вывод сравнимости матриц по модулю 3 на блоке n x n из совпадения их троичных кодов encode_mat_mod3"
+      },
+      {
+        "name": "minkowski_order_bound",
+        "kind": "Definition",
+        "role": "граница (3^n)^n = 3^{n^2} для шага возврата в GL(n, Z): число матриц n x n по модулю 3 (завышена)"
+      },
+      {
+        "name": "minkowski_order_bound_pos",
+        "kind": "Lemma",
+        "role": "положительность границы Минковского 1 <= minkowski_order_bound n при любом размере n"
+      },
+      {
+        "name": "return_gate_nxn_bounded_0ax",
+        "kind": "Theorem",
+        "role": "эффективная оценка возврата в GL(n, Z): всякая возвращающаяся матрица размера n x n возвращается к I не позднее шага 3^{n^2}"
+      },
+      {
+        "name": "mat_eqb_nxn",
+        "kind": "Definition",
+        "role": "вычислимая булева проверка равенства двух целочисленных матриц на блоке n x n"
+      },
+      {
+        "name": "mat_eqb_nxn_spec",
+        "kind": "Lemma",
+        "role": "эквивалентность булевой проверки mat_eqb_nxn n A B = true и равенства матриц mat_eq_nxn n A B"
+      },
+      {
+        "name": "returns_nxn_dec",
+        "kind": "Definition",
+        "role": "булева процедура, решающая второй вентиль returns_nxn перебором степеней 1 .. 3^{n^2}"
+      },
+      {
+        "name": "return_gate_nxn_element_drawn_0ax",
+        "kind": "Theorem",
+        "role": "конструктивная разрешимость (ElementDrawn) второго матричного вентиля returns_nxn в каждой размерности n x n за 0 аксиом"
+      },
+      {
+        "name": "both_matrix_gates_nxn_element_drawn_0ax",
+        "kind": "Theorem",
+        "role": "подъём теоремы о двух вентилях с размера 2x2 на произвольный размер n x n: оба вентиля (рациональный спектр и возврат степеней) ElementDrawn за 0 аксиом"
+      },
+      {
+        "name": "volume_matematika_final_synthesis_0ax",
+        "kind": "Theorem",
+        "role": "свод-конъюнкция результатов второго прохода Части XX (0 аксиом): запись дроби останавливающимся и неостанавливающимся процессом, конечные цепные дроби, оба вентиля n x n, цены вопросов о процессе, оценка снизу для дихотомии деревьев, сохранение совершенных подмножеств, три чтения отрицания, иррациональность периодических дробей, теорема Бэра на отрезке, функционал, достигающий sup-нормы, компактность для индуктивных баров; других Частей тома не охватывает"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "gl2z_returns_iff_pow12_0ax",
+        "analysis": "Целая матрица 2×2 возвращается к единичной при какой-нибудь положительной степени ровно тогда, когда её двенадцатая степень единична."
+      },
+      {
+        "name": "exact_order_2x2_spec_0ax",
+        "analysis": "exact_order_2x2 A = None ровно тогда, когда матрица не возвращается; если Some d, то d — одно из 1, 2, 3, 4, 6, степень d единична, а меньшие положительные степени — нет."
+      },
+      {
+        "name": "minkowski_glnz_torsion_free_mod3_0ax",
+        "analysis": "При всяком n: если B^k = I при k >= 1 и B сравнима с I по модулю 3, то B = I. Шаг подъёма: если B − I делится на 3^(r+1) и B^t = I при t, не кратном 3, или B^3 = I, то B − I делится на 3^(r+2)."
+      },
+      {
+        "name": "return_gate_nxn_bounded_0ax",
+        "analysis": "Матрица n×n возвращается ровно тогда, когда она возвращается на шаге m с 1 <= m <= 3^(n^2): среди первых степеней две совпадают по модулю 3, и теорема Минковского даёт возврат."
+      },
+      {
+        "name": "both_matrix_gates_nxn_element_drawn_0ax",
+        "analysis": "Оба вопроса о целой матрице n×n — есть ли рациональное собственное значение и возвращаются ли степени — решаются по конечным данным (ElementDrawn) при всяком n; первый — из RationalSpectrumDecidable.v."
+      },
+      {
+        "name": "volume_matematika_final_synthesis_0ax",
+        "analysis": "Конъюнкция четырнадцати утверждений: всякая дробь задаётся и останавливающимся, и неостанавливающимся процессом; всякая дробь — конечная цепная дробь; оба вентиля разрешимы при всяком n; критерий двенадцатой степени; цены слабого сравнения, равенства и «равен или отделён»; оценка снизу для дихотомии деревьев; сохранение совершенных подмножеств; три чтения отрицания (one_seed); иррациональность периодических дробей; теорема Бэра на отрезке; функционал, достигающий нормы l^∞; компактность для индуктивных баров."
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом доказаны — критерий возврата для целых матриц 2×2 (двенадцатая степень единична) с вычислимым порядком из {1, 2, 3, 4, 6}; теорема Минковского для всякого размера n: целая матрица конечного порядка, сравнимая с единичной по модулю 3, единична; граница возврата 3^(n^2) для целых матриц n×n и отсюда разрешимость вопроса о возврате по конечным данным при всяком n — вместе с разрешимостью вопроса о рациональном собственном значении из RationalSpectrumDecidable.v; свод-конъюнкция результатов четырёх модулей второго прохода Части XX.",
+      "caveat": "Содержание классическое (Минковский, 1887; кристаллографическое ограничение). Граница 3^(n^2) завышена: известны меньшие границы порядков. Теорема volume_matematika_final_synthesis_0ax — конъюнкция четырнадцати утверждений этих четырёх модулей и прежних файлов Части XX; других Частей тома она не охватывает, имя шире формулировки. Что ступени лестницы различны, в ней не утверждается."
+    },
+    "tags": [
+      "Minkowski theorem",
+      "GL(n, Z)",
+      "torsion",
+      "crystallographic restriction",
+      "matrix order",
+      "decidability",
+      "matrix gates",
+      "Part XX",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-20-второй-проход», заморожена 19.12.2026); принят аудитом 20.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 72 объявлений Closed under the global context, coqchk пройден. Комментарии приведены к доказанному, код не менялся: в заголовке «the 20-part Grand Synthesis of Volume \"Matematika\"» заменено на «a closing conjunction of the results of Part XX» и сказано, что свод не охватывает других Частей; у границы возврата снято слово «Exact» и названо, что она завышена; в комментарии свода знаки «<» между ступенями лестницы заменены перечислением и словами «strictness of the steps is not proved here». Подписи объявлений — Carbon; поля карточки и подписи главных теорем — приёмка (Claude Fable 5.2)."
   }
 ]

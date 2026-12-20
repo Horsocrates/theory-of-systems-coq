@@ -2,7 +2,7 @@
 
 _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**17 files / 440 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=9 / s1=7 / s0=0
+**18 files / 487 Qed.** Score distribution: s5=0 / s4=0 / s3=1 / s2=10 / s1=7 / s0=0
 
 ---
 
@@ -858,4 +858,98 @@ _Generated from `numbertheory.json` by `generate.ps1` - do not edit by hand; edi
 
 **Uniqueness - score 3 (new-framing).** Уравнение Пелля прочитано как признак: корень из D — предел-роль ровно тогда, когда решения есть.
 > _Caveat:_ Теорема Лагранжа известна и формализована; новое — прочтение и доказательство без аксиом в этом корпусе.
+
+---
+
+## #2272 - `src/numbertheory/ContinuedFractionTerminationAndLagrange.v` - score 2 (methods)
+
+**Every rational is a terminating continued fraction; every infinite positive continued fraction is a Cauchy process that differs from each of its convergents; every eventually periodic one is irrational, and a purely periodic one is a root of the quadratic equation of its period matrix**
+
+- **Topic.** cf_convergents_rel_prime_0ax, eval_finite_cf_eq_convergent_0ax, rational_iff_terminating_cf_0ax; pos_partial_quotients, cf_real, cf_error_sandwich_0ax, cf_beats_square_denominator_0ax, cf_never_equals_its_convergent_0ax; cf_list_mat, periodic_cf_closes_both_matrix_gates_0ax, periodic_cf_satisfies_quadratic_0ax, periodic_cf_is_irrational_0ax, eventually_periodic_cf_is_irrational_0ax; nonsquare_surd_has_pell_matrix_closing_both_gates_0ax; continued_fraction_lagrange_synthesis_0ax.
+- **Role.** For Chapters 20.2 and 20.3: the general form of the single examples of ContinuedFractions.v and LagrangeTheorem.v — termination for every rational, no termination for every infinite positive expansion, both matrix gates of TwoGatesOfTheMatrix.v closed for every period matrix.
+- **Counts.** Qed 47 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Lia, QArith, Qabs, Lqa, Znumtheory, List, Arith, Bool; ToS: CauchyReal; ToS: RealField; ToS: stdlib.ContinuedFractions; ToS: stdlib.GeneralSqrt; ToS: stdlib.CrystallographicOrders; ToS: stdlib.TwoGatesOfTheMatrix; ToS: numbertheory.PellEveryNonSquare
+- **E/R/R.** _Elements:_ конечные списки целых неполных частных (a0, [a1; …; ak]); бесконечные последовательности a : nat -> Z с положительным хвостом; целые матрицы 2×2. _Roles:_ конечное разложение — запись рационального числа; бесконечный поток подходящих дробей — процесс Коши; матрица периода — оператор, задающий квадратное уравнение. _Rules:_ всякая дробь разлагается алгоритмом Евклида в конечную цепную дробь с положительным хвостом; всякая бесконечная положительная цепная дробь сходится как процесс Коши и не равна ни одной своей подходящей дроби; у матрицы всякого непустого положительного периода дискриминант не меньше 5 и не квадрат, рационального собственного значения нет, степени не возвращаются к единичной; чисто периодическая дробь — корень квадратного уравнения своей матрицы; всякая периодическая с некоторого места — иррациональна. _P4:_ подходящие дроби — конечные взаимно простые отношения h_n / k_n; знаменатели растут, погрешность меньше 1/k_n^2; предел есть процесс, а не завершённое число.
+- **Classical counterpart.** Euclid's algorithm and finite continued fractions; the Euler-Wallis recurrence and the error bound 1/(k_n k_{n+1}); Euler (1737): a periodic continued fraction is a quadratic irrational; Lagrange (1770): the converse; Galois (1828) on purely periodic expansions; Pell's equation.
+- **Tags.** continued fractions, Euclid algorithm, convergents, periodic continued fraction, quadratic irrational, Pell equation, matrix gates, Part XX, methods
+- **Notes.** Создан Carbon (передача «часть-20-второй-проход», заморожена 19.12.2026); принят аудитом 20.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 61 объявлений Closed under the global context, coqchk пройден. Комментарии приведены к доказанному, код не менялся: в заголовке слова об «irrational real root of a quadratic equation» разделены: квадратное уравнение — для чисто периодических дробей, иррациональность — для периодических с некоторого места; добавлен раздел HONEST SCOPE: теорема Лагранжа в сторону «квадратичная иррациональность — периодическое разложение» не доказана; у оценки погрешности снято имя «Dirichlet-Hurwitz»; у теоремы о матрице Пелля сказано, что неподвижность корня из D в формулировку не входит. Подписи объявлений — Carbon; поля карточки и подписи главных теорем — приёмка (Claude Fable 5.2).
+
+**Lemmas (61):**
+
+| name | kind | role |
+|---|---|---|
+| `cf_mat` | Definition | элементарная целочисленная матрица шага цепной дроби [[b, 1], [1, 0]] в M2Z |
+| `cf_list_mat` | Fixpoint | произведение элементарных матриц Эйлера — Валлиса вдоль конечного списка неполных частных |
+| `cf_list_mat_app` | Lemma | мультипликативность матричного произведения cf_list_mat при конкатенации списков неполных частных |
+| `cf_mat_det` | Lemma | определитель элементарной матрицы шага цепной дроби det [[b, 1], [1, 0]] = -1 |
+| `cf_list_mat_det` | Lemma | знакочередующийся определитель произведения матриц цепной дроби det (cf_list_mat l) = (-1)^{length l} |
+| `cf_list_mat_convergents` | Lemma | матричное тождество Эйлера — Валлиса: произведение первых n + 1 матриц равно [[h_n, h_{n-1}], [k_n, k_{n-1}]] |
+| `cf_convergents_rel_prime_0ax` | Theorem | взаимная простота числителя h_n и знаменателя k_n каждой подходящей дроби по соотношению Безу из cf_det = +-1 |
+| `pos_cf_tail` | Definition | условие положительности (b >= 1) всех неполных частных хвоста конечной или периодической цепной дроби |
+| `eval_finite_cf` | Fixpoint | прямое рекурсивное вычисление рационального значения конечной цепной дроби [a0; a1, ..., ak] над Q |
+| `eval_finite_cf_ge_1` | Lemma | оценка снизу 1 <= eval_finite_cf b tail для всякой конечной цепной дроби с положительными частными (гарантия необращения знаменателей в нуль) |
+| `cf_list_mat_pos_col1` | Lemma | положительность элементов первого столбца матричного произведения cf_list_mat при положительных неполных частных |
+| `eval_finite_cf_matrix_ratio` | Lemma | представление значения конечной цепной дроби eval_finite_cf в виде отношения элементов первого столбца матрицы cf_list_mat |
+| `cf_seq_of_list` | Definition | продолжение конечного списка неполных частных (a0, tail) до последовательности nat -> Z |
+| `map_cf_seq_of_list` | Lemma | восстановление списка a0 :: tail на первых length tail + 1 членах последовательности cf_seq_of_list |
+| `eval_finite_cf_eq_convergent_0ax` | Theorem | совпадение значения конечной цепной дроби eval_finite_cf a0 tail с подходящей дробью cf_value на шаге length tail |
+| `euclid_cf_fuel` | Fixpoint | алгоритм Евклида разложения рационального отношения p / q (q > 0) в конечную цепную дробь с явным запасом шагов |
+| `euclid_cf_fuel_correct` | Lemma | корректность алгоритма Евклида euclid_cf_fuel: хвост положителен, значение разложения равно дроби p / q |
+| `rational_iff_terminating_cf_0ax` | Theorem | общая двусторонняя теорема об обрыве цепных дробей за 0 аксиом: рациональные числа Q в точности совпадают со значениями конечных цепных дробей с положительным хвостом |
+| `pos_partial_quotients` | Definition | условие положительности всех неполных частных бесконечной цепной дроби начиная с индекса 1 (a_{n+1} >= 1) |
+| `cfk_pos_from_tail` | Lemma | положительность всех знаменателей подходящих дробей k_n >= 1 при любом целом a_0 и положительном хвосте |
+| `cfk_strict_step_from_1` | Lemma | строгое возрастание знаменателей подходящих дробей k_n < k_{n+1} начиная с n >= 1 |
+| `cfk_ge_index` | Lemma | неограниченный линейный рост знаменателей подходящих дробей k_n >= n |
+| `cf_adjacent_diff` | Lemma | формула разности соседних подходящих дробей r_{n+1} - r_n = (-1)^{n+2} / (k_n * k_{n+1}) |
+| `cf_two_step_diff` | Lemma | формула двухшаговой разности подходящих дробей одинаковой чётности r_{n+2} - r_n = a_{n+2} * (-1)^{n+2} / (k_n * k_{n+2}) |
+| `ivl_lo` | Definition | левый конец знаменательного отрезка вилки между соседними подходящими дробями r_n и r_{n+1} |
+| `ivl_hi` | Definition | правый конец знаменательного отрезка вилки между соседними подходящими дробями r_n и r_{n+1} |
+| `ivl_width` | Lemma | ширина отрезка между соседними подходящими дробями: 1 / (k_n * k_{n+1}) > 0 |
+| `ivl_step_nested` | Lemma | вложенность соседних отрезков вилки подходящих дробей [ivl_lo_{n+1}, ivl_hi_{n+1}] <= [ivl_lo_n, ivl_hi_n] |
+| `ivl_nested_le` | Lemma | транзитивная вложенность отрезков вилки подходящих дробей при всех n <= m |
+| `cf_value_in_own_ivl` | Lemma | принадлежность n-й подходящей дроби r_n собственному отрезку вилки [ivl_lo_n, ivl_hi_n] |
+| `cf_value_in_earlier_ivl` | Lemma | заключение всех последующих подходящих дробей r_m (m >= n) внутри n-го отрезка вилки |
+| `cf_error_sandwich_0ax` | Theorem | оценка погрешности подходящих дробей: \|r_m - r_n\| <= 1 / (k_n * k_{n+1}) при n <= m (0 аксиом) |
+| `cf_beats_square_denominator_0ax` | Theorem | 1 / (k_n * k_{n+1}) < 1 / k_n^2 при n >= 1: погрешность меньше обратного квадрата знаменателя |
+| `cf_is_cauchy` | Lemma | фундаментальность по Коши последовательности подходящих дробей всякой бесконечной положительной цепной дроби |
+| `cf_real` | Definition | вещественный предел-процесс CauchySeq бесконечной положительной цепной дроби без обрезания |
+| `cf_tail_away_from_convergent` | Lemma | равномерная положительная отделённость всех подходящих дробей r_m (m >= n + 2) от n-й подходящей дроби r_n на величину >= 1 / (k_n * k_{n+2}) |
+| `cf_never_equals_its_convergent_0ax` | Theorem | процесс cf_real бесконечной положительной цепной дроби не равен ни одной своей подходящей дроби |
+| `cf_list_mat_len2_entries` | Lemma | оценки элементов и следа tr >= 3 матричного произведения периода длины >= 2 с положительными частными |
+| `cf_period_mat_pos_entries` | Lemma | структурные инварианты матрицы любого непустого положительного периода (det = +-1, tr >= 1 при det = -1 и tr >= 3 при det = 1) |
+| `periodic_cf_closes_both_matrix_gates_0ax` | Theorem | теорема о двух вентилях для матрицы любого непустого периода цепной дроби: Delta >= 5, неквадратность Delta, отсутствие рациональных собственных значений и невозврат степеней |
+| `periodic_cf_seq` | Definition | чисто периодическая последовательность неполных частных, повторяющая непустой положительный список per |
+| `periodic_cf_seq_ge_1` | Lemma | положительность всех членов чисто периодической последовательности periodic_cf_seq per |
+| `periodic_cf_pos_partial_quotients` | Lemma | выполнение условия pos_partial_quotients для всякой чисто периодической положительной последовательности |
+| `map_periodic_one_block` | Lemma | совпадение каждого очередного блока длины length per последовательности periodic_cf_seq с исходным периодом per |
+| `cf_list_mat_periodic_blocks` | Lemma | возведение матрицы периода в степень k на префиксе из k полных периодов чисто периодической цепной дроби |
+| `cauchy_subseq_is_cauchy` | Lemma | сохранение фундаментальности по Коши при переходе к подпоследовательности с индексом idx k >= k |
+| `cauchy_subseq` | Definition | конструкция подпоследовательности CauchySeq вдоль растущего индекса idx k >= k |
+| `cauchy_subseq_equiv` | Lemma | эквивалентность Коши cauchy_equiv между процессом x и любой его подпоследовательностью с idx k >= k |
+| `cauchy_pointwise_zero_equiv` | Lemma | эквивалентность Коши с нулевой константой для процесса с поточечно нулевыми рациональными членами |
+| `cauchy_const_zero_only` | Lemma | обращение рациональной константы q в нуль из эквивалентности cauchy_const q ~~ cauchy_const 0 |
+| `period_block_end` | Definition | индекс конца (k+1)-го полного периода (k+1)*L - 1 в разложении периодической цепной дроби |
+| `period_block_end_succ` | Lemma | тождество S (period_block_end per k) = (k + 1) * length per для непустого периода |
+| `period_block_end_ge` | Lemma | оценка роста k <= period_block_end per k индекса концов периода |
+| `periodic_block_mobius_step` | Lemma | дробно-линейная связь между подходящими дробями в концах k-го и (k+1)-го полных периодов |
+| `periodic_cf_satisfies_quadratic_0ax` | Theorem | квадратное уравнение C * x^2 + (D - A) * x - B ~~ 0 с целыми коэффициентами (C >= 1) для предела любой чисто периодической цепной дроби за 0 аксиом |
+| `periodic_cf_is_irrational_0ax` | Theorem | иррациональность предела всякой чисто периодической положительной цепной дроби произвольной длины периода L >= 1 за 0 аксиом |
+| `preperiod_mobius_step` | Lemma | дробно-линейное преобразование с определителем +-1 при добавлении конечного предпериода длины K |
+| `eventually_periodic_cf_is_irrational_0ax` | Theorem | иррациональность предела всякой предпериодической (финально периодической) положительной цепной дроби за 0 аксиом |
+| `pell_unit_mat` | Definition | унимодулярная целочисленная матрица Пелля [[x, D*y], [y, x]] в SL(2, Z), отвечающая решению x^2 - D*y^2 = 1 |
+| `nonsquare_surd_has_pell_matrix_closing_both_gates_0ax` | Theorem | для всякого положительного неквадратного D есть решение уравнения Пелля и матрица pell_unit_mat D x y с определителем 1 и следом >= 4, у которой нет рационального собственного значения и степени не возвращаются к единичной |
+| `continued_fraction_lagrange_synthesis_0ax` | Theorem | свод модуля: всякая дробь — конечная цепная дробь; бесконечная положительная цепная дробь не равна ни одной своей подходящей дроби; у матрицы всякого периода нет рационального собственного значения и степени не возвращаются; всякая периодическая с некоторого места дробь иррациональна; для всякого неквадратного D есть матрица Пелля с теми же двумя свойствами. Теорема Лагранжа в сторону «квадратичная иррациональность — периодическое разложение» в свод не входит |
+
+**Key lemmas (deep):**
+
+- **`rational_iff_terminating_cf_0ax`** - Для всякой дроби x есть целое a0 и конечный список положительных неполных частных, значение которых равно x и совпадает с подходящей дробью cf_value; обратно, значение всякой такой конечной цепной дроби — дробь. _()_
+- **`cf_error_sandwich_0ax`** - Для положительных неполных частных и n <= m: \|r_m − r_n\| <= 1/(k_n k_{n+1}); при n >= 1 это меньше 1/k_n^2 (cf_beats_square_denominator_0ax). _()_
+- **`cf_never_equals_its_convergent_0ax`** - Процесс Коши cf_real a не равен постоянному процессу ни одной своей подходящей дроби. _()_
+- **`periodic_cf_closes_both_matrix_gates_0ax`** - Для всякого непустого положительного периода матрица M = cf_list_mat per имеет дискриминант не меньше 5 и не квадрат, не имеет рационального собственного значения, и её степени не возвращаются к единичной. _()_
+- **`periodic_cf_satisfies_quadratic_0ax`** - Чисто периодическая дробь x с матрицей периода M удовлетворяет в процессах Коши уравнению m21·x² + (m22 − m11)·x − m12 ≈ 0, причём m21 >= 1. _()_
+- **`eventually_periodic_cf_is_irrational_0ax`** - Если с места K последовательность неполных частных периодична с непустым положительным периодом, то cf_real a не равен никакому рациональному числу; для чисто периодической — periodic_cf_is_irrational_0ax. _()_
+- **`nonsquare_surd_has_pell_matrix_closing_both_gates_0ax`** - Для всякого положительного неквадратного D есть x >= 2, y >= 1 с x² − D y² = 1; матрица pell_unit_mat D x y имеет определитель 1, след не меньше 4, дискриминант 4 D y², не имеет рационального собственного значения, и её степени не возвращаются к единичной. _()_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказаны общие формы прежних примеров — всякое рациональное число есть конечная цепная дробь с положительным хвостом, и обратно; всякая бесконечная положительная цепная дробь есть процесс Коши, не равный ни одной своей подходящей дроби; у матрицы всякого непустого положительного периода нет рационального собственного значения, и её степени не возвращаются к единичной (оба вентиля файла TwoGatesOfTheMatrix.v закрыты); чисто периодическая дробь удовлетворяет квадратному уравнению своей матрицы; всякая дробь, периодическая с некоторого места, не равна никакому рациональному числу; для всякого положительного неквадратного D есть матрица Пелля с определителем 1, у которой закрыты оба вентиля.
+> _Caveat:_ Содержание классическое (Евклид, Эйлер, Лагранж, Галуа). Доказано направление «периодическая дробь — квадратичная иррациональность»; теорема Лагранжа — всякая квадратичная иррациональность имеет периодическое с некоторого места разложение — в файле не доказана. Для дробей, периодических с некоторого места, доказана иррациональность; квадратное уравнение доказано для чисто периодических. О матрице Пелля доказаны определитель, след, дискриминант и оба вентиля; что её дробно-линейное действие оставляет на месте корень из D, в формулировку не входит.
 

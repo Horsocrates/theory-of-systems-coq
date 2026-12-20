@@ -2312,3 +2312,7 @@ src/nonstandard/FreeUltrafilterLadderAndSaturation.v
 src/nonstandard/QuantifiedLosAndLinearElimination.v
 src/nonstandard/InfinitesimalCalculusAndTranscendentals.v
 src/nonstandard/LoebMeasureVitaliAndAmenability.v
+src/analysis/ConstructiveBaireHahnBanachAndTychonoff.v
+src/foundation/QuestionPriceHierarchyAndCantorBendixson.v
+src/numbertheory/ContinuedFractionTerminationAndLagrange.v
+src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v
