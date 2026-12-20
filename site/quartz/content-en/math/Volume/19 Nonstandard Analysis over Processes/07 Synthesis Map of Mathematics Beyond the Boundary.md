@@ -2,7 +2,7 @@
 title: "Chapter 7. Synthesis: A Map of Mathematics beyond the Boundary"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/07 Синтез карта математики за границей.md"
-sourceBlob: 3ebc36501e2482d6cbdb65e5dfdfb2f6e0f0b585
+sourceBlob: 4ffa261554e97b14dec043319e2dd9b9d54a05c4
 translated: 2026-12-16
 status: draft
 ---
@@ -53,7 +53,7 @@ The map would be dishonest without an explicit boundary of scope. ToS does **not
 
 **Claimed (and backed by machine).** (a) The Element core is built: the germ ring over processes, $\delta$, the shadow $\mathrm{st}$, the derivative and the integral of every polynomial—0 axioms (Chapters 1–3). (b) The role-limit is honestly marked (the free ultrafilter, Chapter 4). It is proved that where the shadow is given by the process itself, it changes nothing, and that the transfer of quantifier-free formulas by it holds. *Conservativity*—the general form of removability—is *cited* (Nelson over ZFC; Hrbacek and Katz over ZF, without choice), not reproved. (c) The illusory is named, with one anchor theorem (Banach–Tarski, Chapter 6).
 
-**The horizon (mathematically, not as unfinished work).** Three topics named here before have been begun (Chapter 4). The Łoś transfer for formulas with quantifiers is proved in linear arithmetic, and for a language with multiplication under the premise of a deciding function. Saturation is proved for countable families of germs. From Loeb’s construction the finitely additive part is taken—the shadow of the counting measure. Outside this part there remain saturation for uncountable families, the countably additive Loeb measure, and choice-requiring functional analysis (Hahn–Banach, Tychonoff, Baire). This is an honest horizon: their Element cores (separable, countable, sequential cases) are real and processual, but are not built here; the first theorems about them are in Chapter 20.6.
+**The horizon (mathematically, not as unfinished work).** Three topics have been begun (Chapter 4). The Łoś transfer for formulas with quantifiers is proved in linear arithmetic, and for a language with multiplication under the premise of a deciding function. Saturation is proved for countable families of germs. From Loeb’s construction the finitely additive part is taken—the shadow of the counting measure. Outside this part there remain saturation for uncountable families, the countably additive Loeb measure, and choice-requiring functional analysis (Hahn–Banach, Tychonoff, Baire). This is an honest horizon: their Element cores (separable, countable, sequential cases) are real and processual, but are not built here; the first theorems about them are in Chapter 20.6.
 
 *And about the unification—honestly. The single root (§ “The Single Root: One Distinction—Three Forms”), the invertibility of the decided, and $\mathrm{negb}=$ the shadow of P1 (Chapter 5) are a **synthesis**: the components are classical (Lawvere, Cantor, Russell, Stone’s two-valued measure, $\det\pm1$). What is genuine is their reduction to one root, by machine, not new theorems.*
 

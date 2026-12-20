@@ -1,0 +1,42 @@
+@@FILE math/Volume/16 Function as Process/01 Finitization Boundary at the Level of Functions.md
+@@OLD
+the value of the series and the integral at a point $x_0\ne 0$ |
+@@NEW
+the value of the series and the integral at a point $x_0$, $0<\lvert x_0\rvert<1$ |
+@@END
+@@FILE math/Volume/16 Function as Process/06 Reification Ladder Number Function Functional.md
+@@OLD
+*The boundary on functionals.* A functional on series is an Element when
+@@NEW
+*The boundary on functionals.* A functional on series with coefficients $|a_n|\le 1$ is an Element when
+@@END
+@@FILE math/Volume/20 Final Synthesis/01 Finitization Boundary.md
+@@OLD
+about every closed collection, no less than LPO. The first is a map by instances
+@@NEW
+about every closed collection, no less than $\text{LPO}_\omega$. The first is a map by instances
+@@END
+@@FILE math/Volume/20 Final Synthesis/06 What Is Proven What Is Observation What Is Horizon.md
+@@OLD
+about every closed collection—no less than LPO[^6].
+@@NEW
+about every closed collection—no less than $\text{LPO}_\omega$[^6].
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/06 Illusory Constructions of Zfc.md
+@@OLD
+Among the illusory there is one with a proved theorem. The Banach–Tarski paradox *claims*
+@@NEW
+Among the illusory there is one for which both sides are proved: the doubling and the exclusion of a measure. The Banach–Tarski paradox *claims*
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/06 Illusory Constructions of Zfc.md
+@@OLD
+*The registry is a synthesis, not new theorems (except for the Banach–Tarski anchor).
+@@NEW
+*The registry is a synthesis, not new theorems (except for the Banach–Tarski anchor and the arithmetic cores of the arguments of Vitali and Hamel).
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/07 Synthesis Map of Mathematics Beyond the Boundary.md
+@@OLD
+Three topics named here before have been begun (Chapter 4).
+@@NEW
+Three topics have been begun (Chapter 4).
+@@END

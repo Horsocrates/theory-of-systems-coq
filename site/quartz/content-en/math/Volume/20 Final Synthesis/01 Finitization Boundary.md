@@ -2,7 +2,7 @@
 title: "Chapter 1. The Finitization Boundary"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/01 Граница финитизации.md"
-sourceBlob: 0a3b0732b8926fbc6e04b1a78ad7f40f3b63e213
+sourceBlob: 74c45aca11815d3232e044c780cf04ec8ea0dbe7
 translated: 2026-12-16
 status: draft
 ---
@@ -15,7 +15,7 @@ The present chapter closes this line with one observation. Everywhere we asked o
 
 *The finitization boundary is one question asked in different areas: is the process equal to a finite datum. The price of the answer is set by what the question is asked about: about a given process, about every process, or about a whole collection.*
 
-The thesis of the chapter is twofold. First, the scattered demarcations of the present volume and its applications are *one* question, not a list of independent results. Second—and this is the main point—this question has an *axiom price*, and the price is known. About a given process both sides are proved without axioms. About every process at once the question costs WLPO; about every closed collection, no less than LPO. The first is a map by instances; the second is theorems.
+The thesis of the chapter is twofold. First, the scattered demarcations of the present volume and its applications are *one* question, not a list of independent results. Second—and this is the main point—this question has an *axiom price*, and the price is known. About a given process both sides are proved without axioms. About every process at once the question costs WLPO; about every closed collection, no less than $\text{LPO}_\omega$. The first is a map by instances; the second is theorems.
 
 ## What the Chapter Establishes and What It Does Not
 

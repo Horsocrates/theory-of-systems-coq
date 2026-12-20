@@ -2,7 +2,7 @@
 title: "Chapter 6. Illusory Constructions of ZFC"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/06 Иллюзорные конструкции ZFC.md"
-sourceBlob: cc2b58f12d31fb3f03d116afd38340667a23ec82
+sourceBlob: 31acd80300efc77293001b9f7828855d3c3f1960
 translated: 2026-12-16
 status: draft
 ---
@@ -27,7 +27,7 @@ Every construction “beyond the boundary” receives exactly one of three statu
 
 ## The Flagship: Banach–Tarski—What Is Given and Where Choice Enters
 
-Among the illusory there is one with a proved theorem. The Banach–Tarski paradox *claims*: the unit ball (measure $\mu$) is cut into finitely many pieces that are reassembled by rigid motions into *two* unit balls (measure $2\mu$). Let us sort out what is given here and what is not.
+Among the illusory there is one for which both sides are proved: the doubling and the exclusion of a measure. The Banach–Tarski paradox *claims*: the unit ball (measure $\mu$) is cut into finitely many pieces that are reassembled by rigid motions into *two* unit balls (measure $2\mu$). Let us sort out what is given here and what is not.
 
 *The doubling is given.* Take words in the letters $a$, $b$ and their inverses, without cancellations. The words beginning with $a$, together with the words beginning with $a^{-1}$ multiplied by $a$, give *all* words; the words beginning with $b$, together with the words beginning with $b^{-1}$ multiplied by $b$, give the same. Four disjoint pieces, two motions—and two copies of the whole. Each piece is decidable; there is no choice here. For the letters one can take rotations of the sphere: $a$ about the third axis, $b$ about the first, both with cosine $3/5$ and sine $4/5$. Different words send the point $(0,1,0)$ to different points. Hence what is doubled is the orbit of this point—an infinite set of points of the sphere with rational coordinates[^6].
 
@@ -43,7 +43,7 @@ The Vitali set (non-measurable), the Hamel basis, a well-ordering of $ℝ$—the
 
 To name a phantom is not to “refute an axiom.” Free choice is consistent and independent. To name a phantom means this: the Element-describable sets of this block have a constructive measurability status, while non-measurability is *optional*—it arises only where an object is introduced by pure choice without such a process. In the Solovay model (ZF$+$DC), under the metatheoretic assumption that an inaccessible cardinal exists, all sets of *real numbers* are Lebesgue measurable—hence non-measurability is not an Element necessity but a consequence of added choice. A phantom is exactly what choice alone adds, without an Element referent; ToS holds to the Element side and honestly marks the rest as an artifact of the formal system.
 
-*The registry is a synthesis, not new theorems (except for the Banach–Tarski anchor). Its value is honesty: every construction “beyond the boundary” receives an explicit status, and the boundary “real / removable scaffolding / phantom” is written down as an explicit table.*
+*The registry is a synthesis, not new theorems (except for the Banach–Tarski anchor and the arithmetic cores of the arguments of Vitali and Hamel). Its value is honesty: every construction “beyond the boundary” receives an explicit status, and the boundary “real / removable scaffolding / phantom” is written down as an explicit table.*
 
 ## E/R/R Analysis: The Verdict Registry as a System
 

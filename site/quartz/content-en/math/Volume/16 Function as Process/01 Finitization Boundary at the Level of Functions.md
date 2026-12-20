@@ -2,7 +2,7 @@
 title: "Chapter 1. The Finitization Boundary at the Level of Functions"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/01 Граница финитизации на уровне функций.md"
-sourceBlob: dd9d1cceaa3998471eff1c036b8bc0756d0f4741
+sourceBlob: 187c7872ceca29ecc5ac2061847beead66ae31cc
 translated: 2026-12-16
 status: draft
 ---
@@ -89,7 +89,7 @@ What has been done in this chapter takes its place in a common series. The proce
 |---|---|---|
 | number | rational | irrational |
 | function | polynomial | nonpolynomial series |
-| functional | a finite weighted sum of coefficients: the value at zero, the $k$-th coefficient | the value of the series and the integral at a point $x_0\ne 0$ |
+| functional | a finite weighted sum of coefficients: the value at zero, the $k$-th coefficient | the value of the series and the integral at a point $x_0$, $0<\lvert x_0\rvert<1$ |
 
 The first row is Part IV (and, in algorithmic form, Part XV). The second is this part; and within its role-limit layer the series are further divided into layers strictly nested one inside another: the geometric series is rational and is not a polynomial, the series of the Catalan numbers is algebraic and is not rational, and beyond the algebraic stand the transcendental—the exponential and the logarithm.[^8] The third is functionals on series: maps that take a series and return a number. The boundary runs here too, along the same question—whether the functional is equal to a finite datum, that is, to a finite weighted sum of coefficients. The value at zero and the $k$-th coefficient are equal to one; the value of the series and the integral at a point $x_0$ with $0<|x_0|<1$ are equal to no such sum (Chapter 16.6). Functionals on functions of general form are a *horizon*.
 

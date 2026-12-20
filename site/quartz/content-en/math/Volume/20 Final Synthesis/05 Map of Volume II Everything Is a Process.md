@@ -62,9 +62,9 @@ Beside this ontology stand two more unities of the volume.
 
 **One boundary.** In each classified instance of the map we either present a terminus-Element, or prove the impossibility of a given terminus (a role-limit), or mark the question as a horizon; a general decider for all processes has a price, and that price has been named (Chapter 1). The question of the boundary is posed in every row of the map: a rational number versus $\sqrt2$, a polynomial versus the exponential, rotations of orders $1,2,3,4,6$ versus a rotation of order five.
 
-**One seed.** Four prohibitions—a zero divisor among germs, the two-valuedness of an ultrafilter, uncountability, [[Russells Paradox|Russell’s paradox]]—rest on one condition: the map of the two answers leaves neither of them in place. Each prohibition holds exactly under this condition, and there is only one such map—negation; in it the shadow of P1 is seen (Chapter 19.5). For $\sqrt2$ the ground is different: the number $2$ is not a perfect square. The role-limit is thus wider than the seed.
+**One seed.** Four exclusions—a zero divisor among germs, the two-valuedness of an ultrafilter, uncountability, [[Russells Paradox|Russell’s paradox]]—rest on one condition: the map of the two answers leaves neither of them in place. Each exclusion holds exactly under this condition, and there is only one such map—negation; in it the shadow of P1 is seen (Chapter 19.5). For $\sqrt2$ the ground is different: the number $2$ is not a perfect square. The role-limit is thus wider than the seed.
 
-*Three unities of the volume: one ontology—the object is a process; one question of the boundary—is the process equal to a finite datum; one seed of four prohibitions—negation. These are three different statements, and each stands on its own ground.*
+*Three unities of the volume: one ontology—the object is a process; one question of the boundary—is the process equal to a finite datum; one seed of four exclusions—negation. These are three different statements, and each stands on its own ground.*
 
 This is the level of synthesis: each of the three unities is backed by machine, but that they converge in one map is an *observation* that organizes the volume. That is what we will call it.
 
@@ -80,7 +80,7 @@ The map itself is a *system* in the sense of ToS; let us analyze it by E/R/R in 
 
 **Well-formedness check.** Every object falls into the role of a process; the completed thing is not actualized as an Element—hence there is no double assignment. Self-application, which P1 rules out, does not arise: the rule of the map is not applied to itself as an object of the same level.
 
-**What the analysis yields.** It shows what the different parts have in common: one move (object $\to$ process), one question of the boundary, one seed of the prohibitions. The volume is not an encyclopedia of separate topics but a single ontology of process, unfolded across domains.
+**What the analysis yields.** It shows what the different parts have in common: one move (object $\to$ process), one question of the boundary, one seed of the exclusions. The volume is not an encyclopedia of separate topics but a single ontology of process, unfolded across domains.
 
 The positive map has been drawn. One last thing remains—an honest summary: what of all that has been said is *proved*, what is an *observation*, and what is an open *horizon*. With this the concluding chapter closes the volume.
 
