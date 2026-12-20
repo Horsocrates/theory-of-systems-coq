@@ -2,7 +2,7 @@
 title: "Chapter 3. A Ring, Not a Field: One Gap, Three Forms"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/03 Кольцо, а не поле один зазор — три формы.md"
-sourceBlob: 179d4ec0f3b30585d37bd74e42488411bd0ecf73
+sourceBlob: f9ae04570fbcf41a435e5156f310f39f6e274843
 translated: 2026-12-16
 status: draft
 ---
@@ -61,15 +61,15 @@ The ring will become a field only at the price of an external, noncanonical choi
 
 ---
 
-[^1]: `germ_ring_not_field` (in `UltrafilterRoleLimit`): $\exists$ a nonzero non-invertible element ($E$); supporting lemmas `even_ind_not_zero`, `even_ind_not_invertible`. Proved for the quotient by the Fréchet filter. Another quotient, without choice, can be a field: equality at a single given stage gives $ℚ$ itself (`a_look_gives_the_rationals`, in `GermFieldByMeasure`). Machine-checked, 0 axioms.
-[^2]: `unit_iff_eventually_nonzero` and `zero_divisor_iff_cofinal_z` (in `UnitZeroDivisorBoundary`); constructively (an explicit $1/x$, positive cofinality, `Qmult_integral`). Machine-checked, 0 axioms.
-[^3]: `delta_is_unit`, `even_ind_is_zero_divisor` (in `UnitZeroDivisorBoundary`). Machine-checked, 0 axioms.
-[^4]: `undecided` ($S$ and $\neg S$ are cofinal, positively), and `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the summary theorem `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis`). Machine-checked, 11 Qed, 0 axioms—and WITHOUT `classic`.
-[^5]: `bool_pred_decidable` (in `UndecidedHierarchy`): every set given by a predicate $ℕ\to\mathrm{bool}$ is decidable elementwise. Machine-checked, 0 axioms.
-[^6]: `undecided_evens`, `singleton_finite`, the summary theorem `undecided_hierarchy` (in `UndecidedHierarchy`). Machine-checked, 0 axioms.
-[^7]: `the_oscillator_has_no_shadow` (in `GermDichotomy`); `undecided_no_shadow` says less—that the oscillator is constant from no stage on. Machine-checked, 0 axioms.
-[^8]: `undecided_iff_two_zero_divisors` and `three_readings_of_a_decided_set` (in `GermDichotomy`). Machine-checked, 0 axioms.
-[^9]: `three_answers_are_LPO_omega` and `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy`); the free answers about given sets are `given_sets_have_free_answers`. Machine-checked, 0 axioms.
+[^1]: `germ_ring_not_field` (in `UltrafilterRoleLimit.v`, 8 `Qed`): $\exists$ a nonzero non-invertible element ($E$); supporting lemmas `even_ind_not_zero`, `even_ind_not_invertible`. Proved for the quotient by the Fréchet filter. Another quotient, without choice, can be a field: equality at a single given stage gives $ℚ$ itself (`a_look_gives_the_rationals`, in `GermFieldByMeasure.v`, 29 `Qed`). Machine-checked, 0 axioms.
+[^2]: `unit_iff_eventually_nonzero` and `zero_divisor_iff_cofinal_z` (in `UnitZeroDivisorBoundary.v`, 11 `Qed`); constructively (an explicit $1/x$, positive cofinality, and the integral-domain property of multiplication in $ℚ$). Machine-checked, 0 axioms.
+[^3]: `delta_is_unit`, `even_ind_is_zero_divisor` (in `UnitZeroDivisorBoundary.v`). Machine-checked, 0 axioms.
+[^4]: `undecided` ($S$ and $\neg S$ are cofinal, positively), and `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the summary theorem `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis.v`, 11 `Qed`). Machine-checked, 0 axioms—and WITHOUT `classic`.
+[^5]: `bool_pred_decidable` (in `UndecidedHierarchy.v`, 6 `Qed`): every set given by a predicate $ℕ\to\mathrm{bool}$ is decidable elementwise. Machine-checked, 0 axioms.
+[^6]: `undecided_evens`, `singleton_finite`, the summary theorem `undecided_hierarchy` (in `UndecidedHierarchy.v`, 6 `Qed`). Machine-checked, 0 axioms.
+[^7]: `the_oscillator_has_no_shadow` (in `GermDichotomy.v`, 22 `Qed`); `undecided_no_shadow` (in `NonstandardOverProcessesSynthesis.v`) says less—that the oscillator is constant from no stage on. Machine-checked, 0 axioms.
+[^8]: `undecided_iff_two_zero_divisors` and `three_readings_of_a_decided_set` (in `GermDichotomy.v`). Machine-checked, 0 axioms.
+[^9]: `three_answers_are_LPO_omega` and `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy.v`, 22 `Qed`); the free answers about given sets are `given_sets_have_free_answers`. From a free two-valued measure and Markov’s principle `MP` there follows every rung of the ladder (`free_measure_and_markov_give_every_rung`), including `LPO_omega` (`free_measure_and_markov_give_LPO_omega`), the three answers about a germ (`free_measure_and_markov_give_three_answers`), and “invertible or a zero divisor” (`free_measure_and_markov_give_unit_or_zero_divisor`; `src/nonstandard/FreeUltrafilterLadderAndSaturation.v`, 53 `Qed`). The measure and `MP` are premises here: the existence of a free measure is not asserted. Machine-checked, 0 axioms.
 
 ---
 

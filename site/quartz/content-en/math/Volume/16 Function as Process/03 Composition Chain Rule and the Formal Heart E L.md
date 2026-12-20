@@ -2,7 +2,7 @@
 title: "Chapter 3. Composition, the Chain Rule, and the Formal Heart E∘L"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/03 Композиция, цепное правило и формальное сердце E∘ L.md"
-sourceBlob: fbf61fbf9fb958e6e1d13a318ca65a279676658a
+sourceBlob: c96d18e7be7d4a9cee6dccc5ffb2d6fccd6cc118
 translated: 2026-12-16
 status: draft
 ---
@@ -125,7 +125,7 @@ This is the meaning of this result for our program. The inversion identity—the
 
 **P4 diagnostics.** Before reification the inversion identity was a *second-order* statement about the function *as a whole*—across the entire domain, and therefore invisible to the pointwise, process machinery. Having *reified* the function as a coefficient process, we turn it into a *family of first-order* equalities of coefficients—the recurrence $c_n=1$, finite at every step (Element). The series $e^{-\ln(1-x)}$ itself remains a role-limit: its coefficients go on without end. What belongs to the Element side is the *check*: the question about the function as a whole is reduced to finite questions about its coefficients, one per stage. The transfer to number-processes is the task of the following chapters.
 
-**What is new, and the honest boundary.** The composition of series, the chain rule, the uniqueness of the solution of the ODE, and the identity $e^{-\ln(1-x)}=1/(1-x)$ are classical mathematics of formal series. What is new is the *framing*: the obstacle that previously stood before the program “the function is a process” is read as an unfinished object and *removed* by reification, and the whole chain up to the concrete inverse-function identity is machine-checked, without axioms.[^9] The honest boundary: this heart is *formal*, at the level of coefficients. That the computed series $e^{-\ln(1-x)}$ equals the geometric function *as a number-process* at every point $|x|<1$ is a separate, analytic statement; Chapter 16.5 builds it through the evaluation bridge, and it requires the *process exponential* of a real argument.
+**What is new, and the honest boundary.** The composition of series, the chain rule, the uniqueness of the solution of the ODE, and the identity $e^{-\ln(1-x)}=1/(1-x)$ are classical mathematics of formal series. What is new is the *framing*: the obstacle that previously stood before the program “the function is a process” is read as an unfinished object and *removed* by reification, and the whole chain up to the concrete inverse-function identity is machine-checked, without axioms.[^9] The honest boundary: this heart is *formal*, at the level of coefficients. That the computed series $e^{-\ln(1-x)}$ equals the geometric function *as a number-process* at every point $|x|<1$ is a separate, analytic statement; Chapter 16.5 builds it through the evaluation bridge—first for $0\le x<1$, then on the whole interval $|x|<1$—and it requires the *process exponential* of a real argument.
 
 **What the chapter prepares.** The formal heart has been obtained on coefficients. To transfer it into an equality of *number*-processes, we need an exponential able to take as its argument a whole process rather than a rational number—the real $\exp_{ℝ}$. Chapter 16.4 builds it: from Mertens’ theorem on the product of series to the addition theorem, the group homomorphism $(ℚ,+)\to(ℝ^{+},\times)$, and injectivity.
 
@@ -135,13 +135,13 @@ This is the meaning of this result for our program. The inversion identity—the
 [^2]: Ibid.: `fps_compose_zero`. Machine-checked, 0 axioms.
 [^3]: `src/FormalPowerSeries.v`: `fps_chain_rule` (under $g(0)=0$). Machine-checked, 0 axioms.
 [^4]: Ibid.: `conv_compose_swap`—the basis of the chain rule (`partial_sum_swap` ${+}$ `fps_pow_low_order`). Machine-checked, 0 axioms.
-[^5]: `src/FormalPowerSeries.v`: `geom_satisfies_ode`—$\texttt{fps\_deriv} \texttt{geom} = \texttt{fps\_mul} \texttt{geom} \texttt{geom}$. Machine-checked, 0 axioms.
-[^6]: Ibid.: `ode_geom_unique`. Machine-checked, 0 axioms.
-[^7]: Ibid.: `conv_ones`—$\texttt{conv} a \texttt{geom} n = \texttt{partial\_sum} a n$.
+[^5]: `src/FormalPowerSeries.v` (37 `Qed`): `geom_satisfies_ode`—$\texttt{fps\_deriv}\;\texttt{geom\_fps} = \texttt{fps\_mul}\;\texttt{geom\_fps}\;\texttt{geom\_fps}$. Machine-checked, 0 axioms.
+[^6]: Ibid.: `ode_geom_unique`. The existence and uniqueness of the solution of the formal Cauchy problem $h'=\Phi(h)$, $h(0)=c_0$ for a causal operator $\Phi$—one for which the $n$-th coefficient of $\Phi(h)$ depends only on the coefficients of $h$ with indices up to $n$; the linear operators $A\cdot h+B$ and the polynomial ones $\sum_{k\le K} P_k h^k$ are causal—are proved in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 axioms**: `fps_causal`, `fps_ode_solve`, `fps_ode_solve_spec`, `fps_ode_unique`, `linear_ode_causal`, `polynomial_ode_causal`).
+[^7]: Ibid., `src/FormalPowerSeries.v`: `conv_ones`—$\texttt{conv}\;a\;\texttt{geom\_fps}\;n = \texttt{partial\_sum}\;a\;n$.
 [^8]: `src/FormalPowerSeries.v`: `compose_exp_log1m_is_geom`—$\texttt{fps\_compose}\ \texttt{exp\_fps}\ \texttt{log1m\_fps} = \texttt{geom\_fps}$. Machine-checked, **0 axioms**.
 [^9]: The basis of the chapter is `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 axioms**; `Print Assumptions` = “Closed under the global context” for the key lemmas, including `compose_exp_log1m_is_geom`).
-[^10]: `fps_compose_mul` in `src/algebra/FormalSeriesRing.v` (for $g(0)=0$). Machine-checked, 0 axioms.
-[^11]: `log_of_exp` and `exp_of_log` in `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 axioms**).
+[^10]: `fps_compose_mul` in `src/algebra/FormalSeriesRing.v` (49 `Qed`, for $g(0)=0$) and the associativity of formal composition $(f\circ g)\circ h = f\circ(g\circ h)$ for $g(0)=h(0)=0$ (`fps_compose_assoc` in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v`, 57 `Qed`). Machine-checked, **0 axioms**.
+[^11]: `log_of_exp` and `exp_of_log` in `src/algebra/FormalSeriesRing.v` (49 `Qed`, 0 `Admitted`, **0 axioms**). The formal inverse function theorem (a series $g$ with $g(0)=0$ is invertible under substitution on both sides if and only if $g'(0)\neq 0$), the rule for the derivative of the inverse function $(g^{\langle -1\rangle})' = 1/(g'\circ g^{\langle -1\rangle})$, and the pair $-\ln(1-X)$, $1-e^{-X}$ as a particular case of the operator `fps_comp_inv` are in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 axioms**: `fps_comp_inv`, `fps_comp_inv_right`, `fps_comp_inv_left`, `fps_comp_invertible_iff`, `fps_comp_inv_unique`, `fps_comp_inv_deriv`, `comp_inv_of_log1m_is_one_minus_expneg`). The Lagrange–Bürmann formula for the coefficients of the inverse series is not formalized.
 
 ---
 

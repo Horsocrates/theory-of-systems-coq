@@ -1,0 +1,422 @@
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/01 Infinitesimal as Process.md
+@@OLD
+[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\delta\not\sim 0$ as a germ), `delta_infinitesimal` (the role of the $\infty$-small: $\forall\varepsilon>0\;\exists N\;\forall n\ge N\;|\delta_n|<\varepsilon$), the definition `g_infinitesimal` (in `GermInfinitesimal`). Machine-checked, 0 axioms.
+@@NEW
+[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\delta\not\sim 0$ as a germ), `delta_infinitesimal` (the role of the $\infty$-small: $\forall\varepsilon>0\;\exists N\;\forall n\ge N\;|\delta_n|<\varepsilon$), the definition `g_infinitesimal` (in `GermInfinitesimal.v`, 19 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `omega` $=n{+}1$, `omega_infinite` (the role of the $\infty$-large), `omega_delta_one` ($\omega\cdot\delta\sim 1$ as germs). Machine-checked, 0 axioms.
+@@NEW
+[^2]: `omega` $=n{+}1$, `omega_infinite` (the role of the $\infty$-large), `omega_delta_one` ($\omega\cdot\delta\sim 1$ as germs; in `GermInfinitesimal.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `even_ind`, `odd_ind`, `zero_divisors_exist`: $E\not\sim 0$, $O\not\sim 0$, but $E\cdot O\sim 0$. Machine-checked, 0 axioms.
+@@NEW
+[^3]: `even_ind`, `odd_ind`, `zero_divisors_exist` (in `GermInfinitesimal.v`): $E\not\sim 0$, $O\not\sim 0$, but $E\cdot O\sim 0$. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `infinitesimal_add` (closure under addition) and `finite_times_infinitesimal` (finite $\times \infty$-small $=\infty$-small), with the definitions `g_finite`/`g_infinitesimal` (in `GermInfinitesimal`). Machine-checked, 0 axioms.
+@@NEW
+[^4]: `infinitesimal_add` (closure under addition) and `finite_times_infinitesimal` (finite $\times \infty$-small $=\infty$-small), with the definitions `g_finite` and `g_infinitesimal` (in `GermInfinitesimal.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `germ_ring_infinitesimal_summary` (in `GermInfinitesimal`): the summary theorem of the Element core. Machine-checked, 19 Qed, 0 axioms.
+@@NEW
+[^5]: `germ_ring_infinitesimal_summary` (in `GermInfinitesimal.v`, 19 `Qed`): the summary theorem of the Element core. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `germs_are_a_ring` and `rationals_stand_in_the_ring` (in `GermRing`). Machine-checked, 0 axioms.
+@@NEW
+[^6]: `germs_are_a_ring` and `rationals_stand_in_the_ring` (in `GermRing.v`, 31 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `equal_numbers_iff_infinitesimal_difference`; the finite germs are a ring with unit, and the infinitesimals are its ideal: `infinitesimals_are_an_ideal_of_the_finite_germs`; without the word “finite” this is false: `infinitesimals_are_not_an_ideal_of_all_germs` (in `GermRing`). Machine-checked, 0 axioms.
+@@NEW
+[^7]: `equal_numbers_iff_infinitesimal_difference`; the finite germs are a ring with unit, and the infinitesimals are its ideal: `infinitesimals_are_an_ideal_of_the_finite_germs`; without the word “finite” this is false: `infinitesimals_are_not_an_ideal_of_all_germs` (in `GermRing.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^8]: `the_three_roles_do_not_exhaust_the_germs` (in `GermRing`). An infinitely large germ is invertible, and its inverse is infinitesimal: `an_infinite_germ_has_an_infinitesimal_inverse`. Machine-checked, 0 axioms.
+@@NEW
+[^8]: `the_three_roles_do_not_exhaust_the_germs` (in `GermRing.v`). An infinitely large germ is invertible, and its inverse is infinitesimal: `an_infinite_germ_has_an_infinitesimal_inverse` (in `GermRing.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^9]: `zero_or_not_is_LPO_omega` (in `GermDichotomy`). Machine-checked, 0 axioms.
+@@NEW
+[^9]: `zero_or_not_is_LPO_omega` (in `GermDichotomy.v`, 22 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/02 Shadow Derivative Integral Calculus as One Operation St.md
+@@OLD
+The derivative is the shadow of the difference quotient, *one and the same* for every infinitesimal increment that is nonzero at every step. A single increment is not enough: for the absolute value at zero, the quotient along $\delta$ has the shadow $1$, along $-\delta$ the shadow $-1$, and there is no derivative there. The ordinary derivative, through $\varepsilon$ and a bound for $h$, gives a single shadow along every increment. The converse is proved at a price no greater than $\mathrm{LPO}_\omega$ and without the axiom of choice: a bad increment, if there is one, is found by a search through fractions[^13].
+@@NEW
+The derivative is the shadow of the difference quotient, *one and the same* for every infinitesimal increment that is nonzero at every step. A single increment is not enough: for the absolute value at zero, the quotient along $\delta$ has the shadow $1$, along $-\delta$ the shadow $-1$, and there is no derivative there. The ordinary derivative, through $\varepsilon$ and a bound for $h$, gives a single shadow along every increment. The converse is proved at a price no greater than $\mathrm{LPO}_\omega$ and without the axiom of choice: a bad increment, if there is one, is found by a search through fractions. When the secant slopes near the point are Lipschitz—as they are for every polynomial—or monotone, as for a convex function, the converse is proved without this premise: in the first case a single increment suffices, in the second two, $+\delta$ and $-\delta$. The rules of differentiation—the sum, the product, the quotient, the composite function—are proved directly for the single shadow[^13].
+@@END
+@@OLD
+The same device carries the cube through as well: from the identity $(f(x+\delta)-f(x))/\delta = 3x^2+3x\delta+\delta^2$ the remainder $3x\delta+\delta^2$ is bounded by $(3|x|+1) \delta$ and vanishes in the shadow, so that $f'(x^3)=3x^2$ **exactly**[^7]. And the finitization boundary: the limits $2x$ and $3x^2$ are *rational* for rational $x$, and the processes $2x+\delta_n$ and $3x^2+3x\delta_n+\delta_n^2$ converge INSIDE the Element side. So it is for *every polynomial*: along any infinitesimal increment the quotient has a single shadow—the value of the derivative polynomial, also with rational coefficients; for $x^{n+1}$ this is $(n+1)x^n$[^14]. Transcendental functions take their values among the numbers of Part IV and are not considered here.
+@@NEW
+The same device carries the cube through as well: from the identity $(f(x+\delta)-f(x))/\delta = 3x^2+3x\delta+\delta^2$ the remainder $3x\delta+\delta^2$ is bounded by $(3|x|+1) \delta$ and vanishes in the shadow, so that $f'(x^3)=3x^2$ **exactly**[^7]. And the finitization boundary: the limits $2x$ and $3x^2$ are *rational* for rational $x$, and the processes $2x+\delta_n$ and $3x^2+3x\delta_n+\delta_n^2$ converge INSIDE the Element side. So it is for *every polynomial*: along any infinitesimal increment the quotient has a single shadow—the value of the derivative polynomial, also with rational coefficients; for $x^{n+1}$ this is $(n+1)x^n$. Transcendental functions take their values among the numbers of Part IV. For them the first steps have been made: for the quotient of the partial sums of the exponential series at zero and of the logarithmic series at the number one the shadow equals $1$; at a rational point $x$ the quotient for the exponential series and the process of Part IV—the exponential at the point $x$—draw together: their difference tends to zero[^14].
+@@END
+@@OLD
+[^1]: `shadow_unique`: `converges` $x L_1$ and `converges` $x L_2$ imply $L_1=L_2$; convergence is taken two-sidedly ($-\varepsilon<x_n-L<\varepsilon$), purely linearly. Constants converge to themselves and have a shadow (`const_has_shadow`). In `StandardPart`. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `shadow_unique`: `converges` $x\;L_1$ and `converges` $x\;L_2$ imply $L_1=L_2$; convergence is taken two-sidedly ($-\varepsilon<x_n-L<\varepsilon$), purely linearly. Constants converge to themselves and have a shadow (`const_has_shadow`). In `StandardPart.v` (12 `Qed`); the algebra of the standard part under addition, multiplication, and the inversion of a nonzero shadow (`converges_add`, `converges_mul`, `converges_inv`) is in `src/nonstandard/InfinitesimalCalculusAndTranscendentals.v` (70 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\mathrm{alt}$ is bounded ($|\cdot|\le 1$), but neighboring terms differ by $2$, and a supposed shadow $L$ would have to lie near $+1$ and near $-1$ at once—a contradiction. In `StandardPart`. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `alt_bounded`, `alt_not_cauchy`, `no_shadow_for_alt`: $\mathrm{alt}$ is bounded ($|\cdot|\le 1$), but neighboring terms differ by $2$, and a supposed shadow $L$ would have to lie near $+1$ and near $-1$ at once—a contradiction. In `StandardPart.v`. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `alt_shadow_mod_evens` (shadow $=1$) and `alt_shadow_mod_odds` (shadow $=-1$). In `StandardPart`. Machine-checked, 0 axioms.
+@@NEW
+[^3]: `alt_shadow_mod_evens` (shadow $=1$) and `alt_shadow_mod_odds` (shadow $=-1$). In `StandardPart.v`. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `alt_decomp`: $\mathrm{alt}_n=E_n-O_n$. In `StandardPart`. Machine-checked, 0 axioms.
+@@NEW
+[^4]: `alt_decomp`: $\mathrm{alt}_n=E_n-O_n$. In `StandardPart.v`. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `dq_sq`: $\mathrm{diffquot} f_{\mathrm{sq}} x n = 2x+\delta_n$, given $\delta_n\neq 0$ (`delta_nonzero`). In `DerivativeViaInfinitesimal`. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `dq_sq`: $\operatorname{diffquot}\;f_{\mathrm{sq}}\;x\;n = 2x+\delta_n$, given $\delta_n\neq 0$ (`delta_nonzero`). In `DerivativeViaInfinitesimal.v` (15 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `deriv_sq` (the flagship): `converges`$(\mathrm{diffquot} f_{\mathrm{sq}} x) (2x)$; plus $f'(x)=1$ (`deriv_id`) and $f'(c)=0$ (`deriv_const`). The summary theorem `derivative_summary`. Machine-checked, 15 Qed, 0 axioms.
+@@NEW
+[^6]: `deriv_sq` (the flagship): `converges` $(\operatorname{diffquot}\;f_{\mathrm{sq}}\;x)\;(2x)$; plus $f'(x)=1$ (`deriv_id`) and $f'(c)=0$ (`deriv_const`). The summary theorem `derivative_summary` (in `DerivativeViaInfinitesimal.v`, 15 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `dq_cube` (the exact identity) and `deriv_cube`: $f'(x^3)=3x^2$ through the shadow, the remainder estimated through $Q_{\mathrm{abs}}$. In `DerivativeViaInfinitesimal`. Machine-checked, 0 axioms.
+@@NEW
+[^7]: `dq_cube` (the exact identity) and `deriv_cube`: $f'(x^3)=3x^2$ through the shadow, the remainder estimated through the absolute value of the difference. In `DerivativeViaInfinitesimal.v`. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^8]: `rsumlin_closed` (the termwise sum in closed form, not a substituted formula) and `sumk_closed_Q` ($2\sum k=n(n-1)$). In `HyperfiniteSum`. Machine-checked, 0 axioms.
+@@NEW
+[^8]: `rsumlin_closed` (the termwise sum in closed form, not a substituted formula) and `sumk_closed_Q` ($2\sum k=n(n-1)$). In `HyperfiniteSum.v` (16 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^9]: `integral_x_closed` ($=\tfrac12-\tfrac12\cdot\tfrac1n$) and `integral_x_converges` ($\int_0^1 x=\tfrac12$). The summary theorem `hyperfinite_sum_summary`. Machine-checked, 16 Qed, 0 axioms.
+@@NEW
+[^9]: `integral_x_closed` ($=\tfrac12-\tfrac12\cdot\tfrac1n$) and `integral_x_converges` ($\int_0^1 x=\tfrac12$). The summary theorem `hyperfinite_sum_summary` (in `HyperfiniteSum.v`, 16 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (in `HyperfiniteSum`). Machine-checked, 0 axioms.
+@@NEW
+[^10]: `rsumquad_closed`, `sumk2_closed_Q`, `integral_xsq_converges` (in `HyperfiniteSum.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^11]: `shadow_is_an_infinitesimal_difference` (in `GermRing`). Machine-checked, 0 axioms.
+@@NEW
+[^11]: `shadow_is_an_infinitesimal_difference` (in `GermRing.v`, 31 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^12]: `a_cauchy_process_without_a_rational_shadow`, `shadow_is_rational_iff_number_is_an_element`; summary `three_cases_of_the_shadow` (in `GermRing`). Machine-checked, 0 axioms.
+@@NEW
+[^12]: `a_cauchy_process_without_a_rational_shadow`, `shadow_is_rational_iff_number_is_an_element`; summary `three_cases_of_the_shadow` (in `GermRing.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^13]: `one_step_does_not_define_the_derivative`, `derivative_is_the_shadow_along_every_step`, `one_shadow_gives_the_derivative` (in `DerivativeEveryInfinitesimal`). Machine-checked, 0 axioms; $\mathrm{LPO}_\omega$ stands as a premise of the last theorem.
+@@NEW
+[^13]: `one_step_does_not_define_the_derivative`, `derivative_is_the_shadow_along_every_step`, `one_shadow_gives_the_derivative` (in `DerivativeEveryInfinitesimal.v`, 20 `Qed`, where `LPO_omega` stands as a premise of the last theorem). In `src/nonstandard/InfinitesimalCalculusAndTranscendentals.v` (70 `Qed`) the rules of differentiation are proved directly for the single shadow: the sum, the product, the reciprocal, the quotient (`one_shadow_add`, `one_shadow_mul`, `one_shadow_inv`, `one_shadow_div`), and the chain rule (`one_shadow_chain`; the outer function takes equal fractions to equal ones). The converse passage to the ordinary derivative is proved without `LPO_omega` under a condition on the secants: if the secant slopes near the point are Lipschitz, the single increment `delta` suffices (`lipschitz_secant_single_step_gives_derivative_0ax`, the equivalence `lipschitz_secant_one_shadow_iff_derivative_0ax`; for every polynomial the secant slopes are Lipschitz—`polynomial_has_locally_lipschitz_secant`); if the secant slopes near the point are monotone, as for a convex function, two increments suffice, $+\delta$ and $-\delta$ (`convex_two_steps_give_derivative_0ax`). For every function the premise `MP_antitone_sigma1` is sufficient; it follows from `LPO_omega`, and whether it is weaker is not proved (`lpo_omega_implies_mp_antitone_sigma1`, `mp_antitone_sigma1_gives_the_derivative`). On the family of spike functions `spike_fn` the statement “every function of the family has at zero the derivative $0$” is equivalent to `LPO` (`every_spike_differentiable_iff_LPO`).
+@@END
+@@OLD
+[^14]: `polynomial_has_one_shadow`, `power_has_one_shadow` (in `DerivativeEveryInfinitesimal`). Machine-checked, 0 axioms.
+@@NEW
+[^14]: `polynomial_has_one_shadow`, `power_has_one_shadow` (in `DerivativeEveryInfinitesimal.v`, 20 `Qed`) and the local Lipschitz property of the secants of every polynomial `polynomial_has_locally_lipschitz_secant` (in `src/nonstandard/InfinitesimalCalculusAndTranscendentals.v`, 70 `Qed`). The exponential and logarithmic series are there too. Along every infinitesimal increment $h$ that is nonzero at every step, the quotient $(E_{n+1}(h_n)-1)/h_n$, where $E_k$ is the partial sum of the exponential series, has the shadow $1$ (`exp_zero_hyperfinite_shadow`); the quotient of the partial sum of the series $\ln(1+u)$ at the point $h_n$ by $h_n$ has the shadow $1$ (`ln_one_hyperfinite_shadow`). The partial sums of the exponential series at a rational point $x$ form the Cauchy process `exp_real` (`exp_partial_is_cauchy`), and the difference between the quotient $(E_{n+1}(x+h_n)-E_{n+1}(x))/h_n$ and the $n$-th term of this process tends to zero (`exp_true_quotient_shadow_is_exp_real`). For the logarithm the case of the point $1$ is proved. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^15]: `integral_of_a_polynomial`, `integral_of_a_power`, `the_integral_and_the_derivative` (in `IntegralPowerShadow`). Machine-checked, 0 axioms.
+@@NEW
+[^15]: `integral_of_a_polynomial`, `integral_of_a_power`, `the_integral_and_the_derivative` (in `IntegralPowerShadow.v`, 18 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^16]: `the_integral_is_a_number` (in `IntegralPowerShadow`) is a reading of the theorem `ucont_riemann_integrable` (in `ProcessRiemannComplete`). Machine-checked, 0 axioms.
+@@NEW
+[^16]: `the_integral_is_a_number` (in `IntegralPowerShadow.v`, 18 `Qed`) is a reading of the theorem `ucont_riemann_integrable` (in `src/process/ProcessRiemannComplete.v`, 40 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/03 A Ring Not a Field One Gap Three Forms.md
+@@OLD
+[^1]: `germ_ring_not_field` (in `UltrafilterRoleLimit`): $\exists$ a nonzero non-invertible element ($E$); supporting lemmas `even_ind_not_zero`, `even_ind_not_invertible`. Proved for the quotient by the Fréchet filter. Another quotient, without choice, can be a field: equality at a single given stage gives $ℚ$ itself (`a_look_gives_the_rationals`, in `GermFieldByMeasure`). Machine-checked, 0 axioms.
+@@NEW
+[^1]: `germ_ring_not_field` (in `UltrafilterRoleLimit.v`, 8 `Qed`): $\exists$ a nonzero non-invertible element ($E$); supporting lemmas `even_ind_not_zero`, `even_ind_not_invertible`. Proved for the quotient by the Fréchet filter. Another quotient, without choice, can be a field: equality at a single given stage gives $ℚ$ itself (`a_look_gives_the_rationals`, in `GermFieldByMeasure.v`, 29 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `unit_iff_eventually_nonzero` and `zero_divisor_iff_cofinal_z` (in `UnitZeroDivisorBoundary`); constructively (an explicit $1/x$, positive cofinality, `Qmult_integral`). Machine-checked, 0 axioms.
+@@NEW
+[^2]: `unit_iff_eventually_nonzero` and `zero_divisor_iff_cofinal_z` (in `UnitZeroDivisorBoundary.v`, 11 `Qed`); constructively (an explicit $1/x$, positive cofinality, and the integral-domain property of multiplication in $ℚ$). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `delta_is_unit`, `even_ind_is_zero_divisor` (in `UnitZeroDivisorBoundary`). Machine-checked, 0 axioms.
+@@NEW
+[^3]: `delta_is_unit`, `even_ind_is_zero_divisor` (in `UnitZeroDivisorBoundary.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `undecided` ($S$ and $\neg S$ are cofinal, positively), and `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the summary theorem `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis`). Machine-checked, 11 Qed, 0 axioms—and WITHOUT `classic`.
+@@NEW
+[^4]: `undecided` ($S$ and $\neg S$ are cofinal, positively), and `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the summary theorem `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis.v`, 11 `Qed`). Machine-checked, 0 axioms—and WITHOUT `classic`.
+@@END
+@@OLD
+[^5]: `bool_pred_decidable` (in `UndecidedHierarchy`): every set given by a predicate $ℕ\to\mathrm{bool}$ is decidable elementwise. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `bool_pred_decidable` (in `UndecidedHierarchy.v`, 6 `Qed`): every set given by a predicate $ℕ\to\mathrm{bool}$ is decidable elementwise. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `undecided_evens`, `singleton_finite`, the summary theorem `undecided_hierarchy` (in `UndecidedHierarchy`). Machine-checked, 0 axioms.
+@@NEW
+[^6]: `undecided_evens`, `singleton_finite`, the summary theorem `undecided_hierarchy` (in `UndecidedHierarchy.v`, 6 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `the_oscillator_has_no_shadow` (in `GermDichotomy`); `undecided_no_shadow` says less—that the oscillator is constant from no stage on. Machine-checked, 0 axioms.
+@@NEW
+[^7]: `the_oscillator_has_no_shadow` (in `GermDichotomy.v`, 22 `Qed`); `undecided_no_shadow` (in `NonstandardOverProcessesSynthesis.v`) says less—that the oscillator is constant from no stage on. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^8]: `undecided_iff_two_zero_divisors` and `three_readings_of_a_decided_set` (in `GermDichotomy`). Machine-checked, 0 axioms.
+@@NEW
+[^8]: `undecided_iff_two_zero_divisors` and `three_readings_of_a_decided_set` (in `GermDichotomy.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^9]: `three_answers_are_LPO_omega` and `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy`); the free answers about given sets are `given_sets_have_free_answers`. Machine-checked, 0 axioms.
+@@NEW
+[^9]: `three_answers_are_LPO_omega` and `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy.v`, 22 `Qed`); the free answers about given sets are `given_sets_have_free_answers`. From a free two-valued measure and Markov’s principle `MP` there follows every rung of the ladder (`free_measure_and_markov_give_every_rung`), including `LPO_omega` (`free_measure_and_markov_give_LPO_omega`), the three answers about a germ (`free_measure_and_markov_give_three_answers`), and “invertible or a zero divisor” (`free_measure_and_markov_give_unit_or_zero_divisor`; `src/nonstandard/FreeUltrafilterLadderAndSaturation.v`, 53 `Qed`). The measure and `MP` are premises here: the existence of a free measure is not asserted. Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/04 Ultrafilter as Role Limit Engine.md
+@@OLD
+Filter, measure, and algebra are one object in three guises. In the Stone reading an ultrafilter on $ℕ$ is equivalent to a *2-valued Boolean measure* on $\mathcal P(ℕ)$, finitely additive on disjoint unions: to each set $0$ or $1$, $ℕ$ itself receives $1$. This equivalence is proved[^1]. Additivity is necessary in it: “the complement is respected ($m \neg S=\neg m S$), and the measure is monotone” is less than an ultrafilter. Voting by three stages (“large is what two of the three vote for”) satisfies both conditions, yet for it the intersection of two large sets can fail to be large[^7].
+@@NEW
+Filter, measure, and algebra are one object in three guises. In the Stone reading an ultrafilter on $ℕ$ is equivalent to a *2-valued Boolean measure* on $\mathcal P(ℕ)$, finitely additive on disjoint unions: to each set $0$ or $1$, $ℕ$ itself receives $1$. This equivalence is proved[^1]. Additivity is necessary in it: “the complement is respected ($m(\neg S)=\neg\,m(S)$), and the measure is monotone” is less than an ultrafilter. Voting by three stages (“large is what two of the three vote for”) satisfies both conditions, yet for it the intersection of two large sets can fail to be large[^7].
+@@END
+@@OLD
+*Honestly: the tempting bridge “undecided $=$ non-measurable” is **false**—the set of evens has density $1/2$; it is perfectly measurable by a real-valued measure. Nor does the role-limit lie in being two-valued: a principal measure is two-valued and given. It lies in the conjunction of two demands—**two-valued and free**: to assign a side to every set while reading no finite beginning of it.*
+@@NEW
+*Honestly: the tempting bridge “undecided $=$ non-measurable” is **false**—the set of evens has density $1/2$: the share of the evens among the numbers up to $n$ converges to $1/2$[^14]. It is perfectly measurable by a real-valued measure. Nor does the role-limit lie in being two-valued: a principal measure is two-valued and given. It lies in the conjunction of two demands—**two-valued and free**: to assign a side to every set while reading no finite beginning of it.*
+@@END
+@@OLD
+The price of a free ultrafilter is measured from below. To a given thread assign the set of stages by which it has already fired: if the thread fires, this set is cofinite; if not, it is empty. A free ultrafilter, asked about it, decides whether the thread is always silent: this is $\mathrm{WLPO}$, and together with Markov’s principle, $\mathrm{LPO}$. And noncanonicity is a theorem here: from every free ultrafilter, swapping neighboring stages yields another, with the opposite answer about the evens[^9].
+@@NEW
+The price of a free ultrafilter is measured from below. To a given thread assign the set of stages by which it has already fired: if the thread fires, this set is cofinite; if not, it is empty. A free ultrafilter, asked about it, decides whether the thread is always silent: this is $\mathrm{WLPO}$. Asked about its own answers, it rises higher: together with Markov’s principle every rung of the ladder follows from it—a question with arbitrarily many alternating “there exists” and “for all”—including $\mathrm{LPO}_\omega$. The converse, from the rungs of the ladder to a free ultrafilter, is not proved: the bound remains a lower bound. And noncanonicity is a theorem here: from every free ultrafilter, swapping neighboring stages yields another, with the opposite answer about the evens[^9].
+@@END
+@@OLD
+What it adds is this. By it every process is equal to zero or invertible, any two processes are comparable, and every quantifier-free formula of an ordered field holds of processes exactly when the set of stages at which it holds is large (Łoś’s theorem in its quantifier-free part)[^10]. The Fréchet filter does half of this: “from some stage on” passes through “and,” but stops at “or.” At every stage $E$ equals $0$ or $1$, yet from no stage on does it equal $0$, nor from any stage on does it equal $1$[^11]. The ultrafilter is needed where “or” and “not” stand in the formula. And it gives a shadow to every bounded process: the measure itself guides the bisection of the segment[^12].
+@@NEW
+What it adds is this. By it every process is equal to zero or invertible, any two processes are comparable, and every quantifier-free formula of an ordered field holds of processes exactly when the set of stages at which it holds is large (Łoś’s theorem in its quantifier-free part)[^10]. The Fréchet filter does half of this: “from some stage on” passes through “and,” but stops at “or.” At every stage $E$ equals $0$ or $1$, yet from no stage on does it equal $0$, nor from any stage on does it equal $1$[^11]. The ultrafilter is needed where “or” and “not” stand in the formula. With quantifiers transfer is proved for linear arithmetic—addition, multiplication by a fraction, order: there every formula is equivalent to a quantifier-free one. For a language in which processes are multiplied by one another it is proved under the premise that a function deciding the truth of formulas over $ℚ$ is given; there is no computable such function[^15]. And the ultrafilter gives a shadow to every bounded process: the measure itself guides the bisection of the segment. A share receives a shadow too—what part of the numbers up to $n$ lies in the $n$-th set of a given sequence of sets; this shadow is finitely additive and equals the limit of the shares where there is one[^12].
+@@END
+@@OLD
+[^1]: `ultrafilter_iff_two_valued_measure` (in `UltrafilterMeasure`): a filter that decides every set and a two-valued finitely additive measure are the same rules. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `ultrafilter_iff_two_valued_measure` (in `UltrafilterMeasure.v`, 25 `Qed`): a filter that decides every set and a two-valued finitely additive measure are the same rules. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `undecided_premeasure_undetermined`: `undecided` $S$ implies ${\sim}$`cofinite` $S$ and ${\sim}$`finite` $S$; the anchor `evens_premeasure_undetermined`. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `undecided_premeasure_undetermined`: `undecided` $S$ implies ${\sim}$`cofinite` $S$ and ${\sim}$`finite` $S$; the anchor `evens_premeasure_undetermined` (in `SeedMeasureBridge.v`, 10 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; the summary theorem `seed_measure_bridge`. Machine-checked, 10 Qed, 0 axioms.
+@@NEW
+[^3]: `uf_measure_prime` and `uf_measure_resolves_undecided`; the summary theorem `seed_measure_bridge` (in `SeedMeasureBridge.v`, 10 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `germ_ring_not_field` (in `UltrafilterRoleLimit`). Machine-checked, 0 axioms.
+@@NEW
+[^4]: `germ_ring_not_field` (in `UltrafilterRoleLimit.v`, 8 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `ultrafilter_decision_required`: $E$ is invertible mod Evens and zero mod Odds; the summary theorem `ultrafilter_role_limit_summary`. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `ultrafilter_decision_required`: $E$ is invertible mod Evens and zero mod Odds; the summary theorem `ultrafilter_role_limit_summary` (in `UltrafilterRoleLimit.v`, 8 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `majority_respects_complement_and_is_not_an_ultrafilter` (in `UltrafilterMeasure`). The definition `is_uf_measure` (in `SeedMeasureBridge`) requires only the whole, the complement, and monotonicity; primeness is already derived from them. Machine-checked, 0 axioms.
+[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (in `UltrafilterMeasure`); `a_look_gives_the_rationals` (in `GermFieldByMeasure`). Machine-checked, 0 axioms.
+[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (in `UltrafilterMeasure`). This is a lower bound: the exact price on the ladder is not established. Machine-checked, 0 axioms; the free ultrafilter stands as a premise throughout.
+[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (in `GermFieldByMeasure`). Machine-checked, 0 axioms.
+[^11]: `eventually_passes_and` and `eventually_stops_at_or` (in `GermFieldByMeasure`). Machine-checked, 0 axioms.
+[^12]: `a_bounded_process_gets_a_shadow` (in `GermFieldByMeasure`): the shadow is a Cauchy process. Machine-checked, 0 axioms.
+[^13]: `the_shadow_does_not_depend_on_the_measure` and `the_shadow_of_the_oscillator_is_the_measure_s_own` (in `GermFieldByMeasure`). Machine-checked, 0 axioms.
+@@NEW
+[^7]: `majority_respects_complement_and_is_not_an_ultrafilter` (in `UltrafilterMeasure.v`, 25 `Qed`). The definition `is_uf_measure` (in `SeedMeasureBridge.v`, 10 `Qed`) requires only the whole, the complement, and monotonicity; primeness is already derived from them. Machine-checked, 0 axioms.
+[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (in `UltrafilterMeasure.v`); `a_look_gives_the_rationals` (in `GermFieldByMeasure.v`, 29 `Qed`). Machine-checked, 0 axioms.
+[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (in `UltrafilterMeasure.v`, 25 `Qed`). The lower bound is raised to the whole ladder in `src/nonstandard/FreeUltrafilterLadderAndSaturation.v` (53 `Qed`): a free measure, with no premises, gives the rule `WLPO` (`free_measure_gives_wlpo_operator`) and every rung in a weakened form, where “there exists” is replaced by “it is not true that for all” (`free_measure_gives_every_dn_rung`), and with Markov’s principle `MP`—every rung `rung d`, including `LPO_omega` (`free_measure_and_markov_give_every_rung`, `free_measure_and_markov_give_LPO_omega`). These are lower bounds: there is no converse—from the rungs of the ladder to a free measure on all decidable sets. In the same file: under the oracle premise `HitsOracle`, which answers about every set whether it is infinite or finite, a free two-valued measure is built on the countable subalgebra generated by a given sequence of sets (`countable_free_ultrafilter_from_hits_oracle`); a sequence of sets in which the intersection of every finite beginning is infinite has an infinite set that from some place on lies in each of them—with no premises (`countable_saturation_pseudo_intersection_0ax`); between two countable families of germs, where each germ of the first is from some stage on less than each germ of the second, there lies an explicit germ—without an ultrafilter (`frechet_countable_order_saturation_0ax`) and by every free measure (`eta1_countable_order_saturation`). Machine-checked, 0 axioms; the free ultrafilter stands as a premise throughout.
+[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (in `GermFieldByMeasure.v`, 29 `Qed`). Machine-checked, 0 axioms.
+[^11]: `eventually_passes_and` and `eventually_stops_at_or` (in `GermFieldByMeasure.v`). Machine-checked, 0 axioms.
+[^12]: `a_bounded_process_gets_a_shadow` (in `GermFieldByMeasure.v`, 29 `Qed`): the shadow is a Cauchy process. Applied to shares—the share of the numbers up to $n$ that lie in the $n$-th set of a given sequence of sets (`hyperfinite_prob`)—this operation gives every such sequence a shadow that is a Cauchy process, under every ultrafilter (`loeb_measure_m_exists`); the shadow of a union of disjoint sets is the sum of the shadows (`loeb_measure_m_disjoint_additive`); where the shares converge by themselves, the shadow by a free measure equals their limit (`loeb_measure_m_agrees_with_premeasure`); the share of the points of the grid in the interval $[a,b)$ of the segment $[0,1]$ converges to $b-a$ (`loeb_interval_is_length`; `src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). This is the finitely additive part of Loeb’s construction; the countably additive extension is not built. Machine-checked, 0 axioms.
+[^13]: `the_shadow_does_not_depend_on_the_measure` and `the_shadow_of_the_oscillator_is_the_measure_s_own` (in `GermFieldByMeasure.v`). Machine-checked, 0 axioms.
+[^14]: The share of the evens among the numbers up to $n$ converges to $1/2$ (`evens_loeb_density_half`), while the Fréchet filter does not decide about the evens (`evens_undecided_by_frechet_yet_loeb_half`; `src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). Machine-checked, 0 axioms.
+[^15]: Formulas with quantifiers are in `src/nonstandard/QuantifiedLosAndLinearElimination.v` (55 `Qed`). For linear arithmetic over $ℚ$ (addition, multiplication by a fraction, equality, order, all the connectives, and both quantifiers) every formula is equivalent to a quantifier-free one: the Fourier–Motzkin quantifier elimination with an explicit witness (`fourier_motzkin_correct_Q`); hence the Łoś equivalence and transfer under every ultrafilter (`quantified_linear_los_iff`, `quantified_linear_transfer`). For the language of a field with multiplication the same is proved under a premise: a function `FieldStageOracle` is given that decides the truth of first-order formulas over the field $ℚ$ (`full_field_los_with_stage_oracle`, `full_field_transfer_with_stage_oracle`); the witness of a quantifier is found by a search through fractions, without the Axiom of Choice (`choice_free_skolem_witness_Q`). There is no computable such function: the theory of the field $ℚ$ is undecidable (J. Robinson, 1949). With no premises: if from some stage on a quantifier-free formula has a rational witness at every stage, there is also a witness-process (`frechet_positive_existential_transfer_0ax`; by a measure—`skolem_lift_qf_matrix_over_measure_0ax`). Machine-checked, 0 axioms; the ultrafilter and the deciding function stand as premises.
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/05 The Boundary Is Invertibility One Seed Negb.md
+@@OLD
+- **measure**—the primeness of the ultrafilter: $m S\neq m \neg S$ is *derived* from $\negbb b\neq b$ (Chapter 4)[^6];
+@@NEW
+- **measure**—the primeness of the ultrafilter: $m(S)\neq m(\neg S)$ is *derived* from $\negbb b\neq b$ (Chapter 4)[^6];
+@@END
+@@OLD
+[^1]: `delta_is_unit` (in `UnitZeroDivisorBoundary`): $\delta$ is nonzero everywhere, the inverse is $n\mapsto n+1$. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `delta_is_unit` (in `UnitZeroDivisorBoundary.v`, 11 `Qed`): $\delta$ is nonzero everywhere, the inverse is $n\mapsto n+1$. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `even_ind_is_zero_divisor`. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `even_ind_is_zero_divisor` (in `UnitZeroDivisorBoundary.v`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `det_pm1_iff_invertible` (in `BoundaryIsInvertibility`): $\det$ is multiplicative, the inverse is $\mathrm{adj}$ for $\det=1$ and $-\mathrm{adj}$ for $\det=-1$. Anchors: the unimodular $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ is invertible, while $\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$ ($\det 2$) is not, over $ℤ$ (but it is invertible over $ℚ$—invertibility is relative to the arena). Machine-checked, 0 axioms.
+@@NEW
+[^3]: `det_pm1_iff_invertible` (in `BoundaryIsInvertibility.v`, 13 `Qed`): $\det$ is multiplicative, the inverse is $\mathrm{adj}$ for $\det=1$ and $-\mathrm{adj}$ for $\det=-1$. Anchors: the unimodular $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ is invertible, while $\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$ ($\det 2$) is not, over $ℤ$ (but it is invertible over $ℚ$—invertibility is relative to the arena). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `two_atlases_one_invertibility` (the summary theorem, 13 Qed): units on both arenas (matrices with $\det\pm1$; constant germs $q\neq0$) and non-units (in the germ arena, zero divisors; in the matrix arena, $\det\neq\pm1$, not zero divisors). Machine-checked, 0 axioms. The link with all five engines of the atlas is a citation.
+@@NEW
+[^4]: `two_atlases_one_invertibility` (in `BoundaryIsInvertibility.v`, 13 `Qed`): units on both arenas (matrices with $\det\pm1$; constant germs $q\neq0$) and non-units (in the germ arena, zero divisors; in the matrix arena, $\det\neq\pm1$, not zero divisors). Machine-checked, 0 axioms. The link with all five engines of the atlas is a citation.
+@@END
+@@OLD
+[^5]: `negb_no_fixpoint`. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `negb_no_fixpoint` (in `SeedDiagonalBridge.v`, 6 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: The naive bridge “undecided $=$ non-measurable” is *false*: the evens are undecided by the Fréchet filter but measurable with density $1/2$. The correct bridge: an ultrafilter is a *two-valued* measure, and the undecided is exactly what the two-valued Fréchet premeasure assigns neither $0$ nor $1$ (`undecided_premeasure_undetermined`). Machine-checked, 0 axioms.
+@@NEW
+[^6]: The naive bridge “undecided $=$ non-measurable” is *false*: the evens are undecided by the Fréchet filter but measurable with density $1/2$ (`evens_loeb_density_half`, `evens_undecided_by_frechet_yet_loeb_half` in `src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). The correct bridge: an ultrafilter is a *two-valued* measure, and the undecided is exactly what the two-valued Fréchet premeasure assigns neither $0$ nor $1$ (`undecided_premeasure_undetermined` in `SeedMeasureBridge.v`, 10 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `seed_diagonal_bridge` (in `SeedDiagonalBridge`, 6 Qed): $\negbb b\neq b$ implies Cantor (`cantor_no_surjection`), primeness (`uf_complement_distinct`), and the divisor (`complement_product_zero`). Machine-checked, 0 axioms.
+@@NEW
+[^7]: `seed_diagonal_bridge` (in `SeedDiagonalBridge.v`, 6 `Qed`): $\negbb b\neq b$ implies Cantor (`cantor_no_surjection`), primeness (`uf_complement_distinct`), and the divisor (`complement_product_zero`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^8]: `lawvere` (in `RoleLimitIsP1Shadow`): the diagonal $h=\lambda y. f(g y y)$ is realized by some $x$. Machine-checked, 0 axioms.
+@@NEW
+[^8]: `lawvere` (in `RoleLimitIsP1Shadow.v`, 6 `Qed`): the diagonal $h=\lambda y. f(g y y)$ is realized by some $x$. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^9]: `cantor_uncountable` and `russell_no_comprehension`; the summary theorem `rolelimit_is_p1_shadow` (6 Qed). Machine-checked, 0 axioms.
+@@NEW
+[^9]: `cantor_uncountable` and `russell_no_comprehension`; the summary theorem `rolelimit_is_p1_shadow` (in `RoleLimitIsP1Shadow.v`, 6 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^10]: `only_unit_is_element` is a reading of the table `pole_of`, written by hand; the summary theorem `finitization_boundary_generating_structure` (in `FinitizationBoundaryGeneratingStructure`, 11 Qed) gathers the statements of the chapter. Machine-checked, 0 axioms.
+@@NEW
+[^10]: `only_unit_is_element` is a reading of the table `pole_of`, written by hand; the summary theorem `finitization_boundary_generating_structure` (in `FinitizationBoundaryGeneratingStructure.v`, 11 `Qed`) gathers the statements of the chapter. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^11]: `invertible_and_finitely_given_are_two_questions` (in `GermRing`). Machine-checked, 0 axioms.
+@@NEW
+[^11]: `invertible_and_finitely_given_are_two_questions` (in `GermRing.v`, 31 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^12]: `three_readings_of_a_decided_set` and `undecided_iff_two_zero_divisors` (in `GermDichotomy`). Machine-checked, 0 axioms.
+@@NEW
+[^12]: `three_readings_of_a_decided_set` and `undecided_iff_two_zero_divisors` (in `GermDichotomy.v`, 22 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^13]: `invertibility_depends_on_the_ring` (in `GermRing`): a finite inverse exists exactly for those germs that, from some stage on, stand away from zero by no less than a given rational number. Machine-checked, 0 axioms.
+@@NEW
+[^13]: `invertibility_depends_on_the_ring` (in `GermRing.v`): a finite inverse exists exactly for those germs that, from some stage on, stand away from zero by no less than a given rational number. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^14]: `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy`). Machine-checked, 0 axioms.
+@@NEW
+[^14]: `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy.v`, 22 `Qed`); from a free two-valued measure and Markov’s principle `MP` this dichotomy follows (`free_measure_and_markov_give_unit_or_zero_divisor` in `src/nonstandard/FreeUltrafilterLadderAndSaturation.v`, 53 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^15]: `one_seed` (in `OneSeedFourFaces`): five readings of a single condition—membership, counting, algebra, measure, and a sequence of answers that stops at none of them; `the_only_such_map_is_negation`. Machine-checked, 0 axioms.
+@@NEW
+[^15]: `one_seed` (in `OneSeedFourFaces.v`, 8 `Qed`): five readings of a single condition—membership, counting, algebra, measure, and a sequence of answers that stops at none of them; `the_only_such_map_is_negation`. Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/06 Illusory Constructions of Zfc.md
+@@OLD
+*A measure does not form.* If the pieces of a set, without overlapping, fill it twice after the motions, then every nonnegative finitely additive measure that these motions preserve is zero on it: from $\mu=\mu+\mu$ follows $\mu=0$[^5]. There is no measure under which all the words together have weight $1$ and which multiplication by the letters preserves.
+@@NEW
+*A measure does not form.* If the pieces of a set, without overlapping, fill it twice after the motions, then every nonnegative finitely additive measure that these motions preserve is zero on it: from $\mu=\mu+\mu$ follows $\mu=0$. There is no measure under which all the words together have weight $1$ and which multiplication by the letters preserves. On the line it is otherwise: for the integers the averages over growing windows change under a shift by an infinitesimal, and $ℤ$ cannot be doubled by shifts[^5].
+@@END
+@@OLD
+The Vitali set (non-measurable), the Hamel basis, a well-ordering of $ℝ$—the same story: each requires full choice and has no definable witness (the classical AC-dependence is cited, not reproved). But their phantomness is *of different types*: for Vitali and Banach–Tarski, through a break with measure; for the Hamel basis, through the absence of a canonical process witness; for a well-ordering of $ℝ$, through the absence of an Element order of this type. ToS names them phantoms—but carefully.
+@@NEW
+The Vitali set (non-measurable), the Hamel basis, a well-ordering of $ℝ$—the same story: each requires full choice and has no definable witness (the classical AC-dependence is cited, not reproved). But their phantomness is *of different types*: for Vitali and Banach–Tarski, through a break with measure; for the Hamel basis, through the absence of a canonical process witness; for a well-ordering of $ℝ$, through the absence of an Element order of this type. ToS names them phantoms—but carefully. The arithmetic cores of the two arguments are proved. For Vitali: distinct rational shifts of a set that has taken no more than one representative from each class do not intersect, and a countable number of equal summands does not add up to a number from $1$ to $2$. For Hamel: an additive map of number-processes that is continuous at zero and equal to zero at the number one is equal to zero everywhere—a coordinate in a Hamel basis would be such a map, and it cannot be continuous[^7].
+@@END
+@@OLD
+[^1]: `verdict` (in `IllusoryConstructions`) on the enumeration `Construction`; totality `verdict_total`, mutual exclusivity `element_not_illusory`. Machine-checked, 0 axioms.
+[^2]: `element_core_props`: ElementCore implies $\neg$`needs_AC` and `has_element_witness`; the witnesses are `GermInfinitesimal`, `StandardPart`, `deriv_sq`. Machine-checked, 0 axioms.
+[^3]: `role_limit_scaffold`: RoleLimitTool implies `is_conservative_scaffold` and `needs_AC`; the noncanonicity of the ultrafilter is proved in `UltrafilterRoleLimit` (Chapter 4). Machine-checked, 0 axioms.
+[^4]: `illusory_hallmark`: Illusory implies `needs_AC`, $\neg$`has_element_witness`, $\neg$`is_conservative_scaffold`. Machine-checked, 0 axioms.
+[^5]: `a_doubled_set_has_measure_zero` (for any pieces and motions) and `no_measure_is_kept_by_the_letters` (in `ParadoxicalDoubling`). The arithmetic core is `banach_tarski_contradicts_measure`: $\mu=p_1+p_2$, $p_1=\mu$, $p_2=\mu$ imply $\mu=0$; the summary theorem `illusory_constructions_summary` (in `IllusoryConstructions`, 7 Qed). Machine-checked, 0 axioms.
+[^6]: `the_words_are_doubled`, `turns_are_motions_of_the_sphere`, `the_word_moves_the_point`, `different_words_give_different_points`; the summary theorem `the_doubling_without_choice` (in `ParadoxicalDoubling`). That two such rotations generate a free group has long been known; here it is proved by counting remainders modulo $5$. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `verdict` (in `IllusoryConstructions.v`, 7 `Qed`) on the enumeration `Construction`; totality `verdict_total`, mutual exclusivity `element_not_illusory`. Machine-checked, 0 axioms.
+[^2]: `element_core_props` (in `IllusoryConstructions.v`): `ElementCore` implies $\neg$`needs_AC` and `has_element_witness`; the witnesses are `GermInfinitesimal.v` (19 `Qed`), `StandardPart.v` (12 `Qed`), `deriv_sq` (in `DerivativeViaInfinitesimal.v`, 15 `Qed`). Machine-checked, 0 axioms.
+[^3]: `role_limit_scaffold` (in `IllusoryConstructions.v`): `RoleLimitTool` implies `is_conservative_scaffold` and `needs_AC`; the noncanonicity of the ultrafilter is proved in `UltrafilterRoleLimit.v` (8 `Qed`, Chapter 4). Machine-checked, 0 axioms.
+[^4]: `illusory_hallmark` (in `IllusoryConstructions.v`): `Illusory` implies `needs_AC`, $\neg$`has_element_witness`, $\neg$`is_conservative_scaffold`. Machine-checked, 0 axioms.
+[^5]: `a_doubled_set_has_measure_zero` (for any pieces and motions) and `no_measure_is_kept_by_the_letters` (in `ParadoxicalDoubling.v`, 33 `Qed`). The arithmetic core is `banach_tarski_contradicts_measure`: $\mu=p_1+p_2$, $p_1=\mu$, $p_2=\mu$ imply $\mu=0$; the summary theorem `illusory_constructions_summary` (in `IllusoryConstructions.v`, 7 `Qed`). On the line it is otherwise (`src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`): for the integers the averages over the windows $[-n,n]$ (`folner_Z`) change under a shift by an infinitesimal (`folner_Z_shift_infinitesimal`), and $ℤ$ is not doubled by shifts: there is no finite collection of pairwise disjoint decidable pieces from which two coverings of $ℤ$ are assembled by shifts (`no_paradoxical_doubling_on_Z_0ax`). Machine-checked, 0 axioms.
+[^6]: `the_words_are_doubled`, `turns_are_motions_of_the_sphere`, `the_word_moves_the_point`, `different_words_give_different_points`; the summary theorem `the_doubling_without_choice` (in `ParadoxicalDoubling.v`, 33 `Qed`). That two such rotations generate a free group has long been known; here it is proved by counting remainders modulo $5$. Machine-checked, 0 axioms.
+[^7]: The arithmetic cores of the two arguments are in `src/nonstandard/LoebMeasureVitaliAndAmenability.v` (66 `Qed`). For Vitali’s argument: if a set contains no more than one representative of each class under rational shifts, two distinct rational shifts of it do not intersect (`vitali_shifts_disjoint`); for a countable number of equal nonnegative summands the partial sums cannot all be at most $2$ while the sum is at least $1$ (`no_vitali_transversal_sigma_measurable`: the statement contains only this arithmetic claim); a decision, about every Cauchy process, whether it is equal to zero gives `WLPO` (`cauchy_zero_decision_gives_WLPO`). For the Hamel basis: an additive function on $ℚ$ is multiplication by its value at the number one (`q_additive_is_linear_on_Q`); an additive map of Cauchy processes that respects equality, is continuous at zero, and is equal to zero at the number one is equal to zero everywhere (`no_continuous_hamel_projection_0ax`). The Vitali set and the Hamel basis themselves are not built in the file and do not enter the statements of the theorems. Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/07 Synthesis Map of Mathematics Beyond the Boundary.md
+@@OLD
+*The flagship of the part: the **calculational content** of this block is processual: the Element core plus *removable* role-limit scaffolding; the boundary runs at exactly one point—**the extension of the Fréchet filter to a free ultrafilter**; and the ZFC phantoms (in the ontology of ToS) stand *to the side* of Element mathematics, not *above* it. The machine heart of the map is the single root: one undecided distinction $\mathrm{undecided} S$ generates all three algebraic forms of the role-limit gap.*
+@@NEW
+*The flagship of the part: the **calculational content** of this block is processual: the Element core plus *removable* role-limit scaffolding; the boundary runs at exactly one point—**the extension of the Fréchet filter to a free ultrafilter**; and the ZFC phantoms (in the ontology of ToS) stand *to the side* of Element mathematics, not *above* it. The machine heart of the map is the single root: one undecided distinction $\operatorname{undecided} S$ generates all three algebraic forms of the role-limit gap.*
+@@END
+@@OLD
+The whole role-limit side of the part grows from one place. The *undecided distinction* $\mathrm{undecided} S$ is given by a subset $S\subseteqℕ$ for which both $S$ and its complement hold *infinitely often*: the Fréchet filter (the cofinite one) does not decide “which of them is large.” This is a **positive** property (both occur arbitrarily far out—but not “cofinitely”), not a double negation.
+@@NEW
+The whole role-limit side of the part grows from one place. The *undecided distinction* $\operatorname{undecided} S$ is given by a subset $S\subseteqℕ$ for which both $S$ and its complement hold *infinitely often*: the Fréchet filter (the cofinite one) does not decide “which of them is large.” This is a **positive** property (both occur arbitrarily far out—but not “cofinitely”), not a double negation.
+@@END
+@@OLD
+- **($\times$) zero divisor:** $\mathrm{ind} S\cdot\mathrm{ind} \neg S\sim 0$ (pointwise zero), but neither factor is $\sim 0$—both take the value $1$ infinitely often;
+@@NEW
+- **($\times$) zero divisor:** $\ind S\cdot\ind\neg S\sim 0$ (pointwise zero), but neither factor is $\sim 0$—both take the value $1$ infinitely often;
+@@END
+@@OLD
+- **($+$) oscillator without a shadow:** $\mathrm{osc} S$ (values $\pm1$) has no shadow—the limit does not exist[^4];
+@@NEW
+- **($+$) oscillator without a shadow:** $\osc S$ (values $\pm1$) has no shadow—the limit does not exist[^4];
+@@END
+@@OLD
+- **(ring) non-invertibility:** $\mathrm{ind} S$ has no inverse—it would vanish on the cofinal complement.
+@@NEW
+- **(ring) non-invertibility:** $\ind S$ has no inverse—it would vanish on the cofinal complement.
+@@END
+@@OLD
+The same root is also visible algebro-logically (Chapter 5): the anti-fixed point $\mathrm{negb} b\neq b$—Lawvere’s seed—generates the zero divisor, the prime resolution of the ultrafilter measure, uncountability ($ℕ\to 2^ℕ$), and Russell; and on the ToS core this is the shadow of P1 (no self-membership). One seed—many refractions.
+@@NEW
+The same root is also visible algebro-logically (Chapter 5): the anti-fixed point $\negbb b\neq b$—Lawvere’s seed—generates the zero divisor, the prime resolution of the ultrafilter measure, uncountability ($ℕ\to 2^ℕ$), and Russell; and on the ToS core this is the shadow of P1 (no self-membership). One seed—many refractions.
+@@END
+@@OLD
+**The horizon (mathematically, not as unfinished work).** The Łoś transfer for formulas with quantifiers, Loeb measure, saturation, choice-requiring functional analysis (Hahn–Banach, Tychonoff, Baire)—remain outside this part. This is an honest horizon: their Element cores (separable, countable, sequential cases) are real and processual, but are not built here.
+@@NEW
+**The horizon (mathematically, not as unfinished work).** Three topics named here before have been begun (Chapter 4). The Łoś transfer for formulas with quantifiers is proved in linear arithmetic, and for a language with multiplication under the premise of a deciding function. Saturation is proved for countable families of germs. From Loeb’s construction the finitely additive part is taken—the shadow of the counting measure. Outside this part there remain saturation for uncountable families, the countably additive Loeb measure, and choice-requiring functional analysis (Hahn–Banach, Tychonoff, Baire). This is an honest horizon: their Element cores (separable, countable, sequential cases) are real and processual, but are not built here; the first theorems about them are in Chapter 20.6.
+@@END
+@@OLD
+**Rules (L5).** The holding rule of the part is the three-valued verdict {Element / role-limit / illusory}, bound together by the single root: $\mathrm{undecided} S$ generates the zero divisor, the oscillator, and non-invertibility, and its *resolution* for all $S$ at once is a free ultrafilter (a role-limit). The recurring rule is the invertibility of the germ ring: the indicator of a decided set is zero or invertible.
+@@NEW
+**Rules (L5).** The holding rule of the part is the three-valued verdict {Element / role-limit / illusory}, bound together by the single root: $\operatorname{undecided} S$ generates the zero divisor, the oscillator, and non-invertibility, and its *resolution* for all $S$ at once is a free ultrafilter (a role-limit). The recurring rule is the invertibility of the germ ring: the indicator of a decided set is zero or invertible.
+@@END
+@@OLD
+[^1]: `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis`, 11 Qed): from $\mathrm{undecided} S$ follow `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the canonical case is `undecided_evens`. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `nonstandard_synthesis` (in `NonstandardOverProcessesSynthesis.v`, 11 `Qed`): from $\operatorname{undecided} S$ follow `undecided_zero_divisor`, `undecided_no_shadow`, `undecided_non_unit`; the canonical case is `undecided_evens`. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: The ladder is `RoleLimitLadder` (14 Qed): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`. Machine-checked, 0 axioms.
+@@NEW
+[^2]: The ladder is `RoleLimitLadder.v` (14 `Qed`): `lpo_wlpo`, `wlpo_llpo`, `lpo_omega_lpo`, and the countable hierarchy of quantifier depth `QuantifierDepthLadder.v` (25 `Qed`). Four modules of December 2026: on the place of a free measure on the ladder and on countable saturation (`src/nonstandard/FreeUltrafilterLadderAndSaturation.v`, 53 `Qed`), on the Łoś transfer with quantifiers (`src/nonstandard/QuantifiedLosAndLinearElimination.v`, 55 `Qed`), on the calculus of a single shadow and on the exponential and logarithmic series (`src/nonstandard/InfinitesimalCalculusAndTranscendentals.v`, 70 `Qed`), on the shadow of the counting measure, shifts on $ℤ$, and the arguments of Vitali and Hamel (`src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `zfc_axiom_ledger` (in `ZFCAxiomLedger`, 9 Qed): in the table of the registry the value role-limit stands at the power set and only at it (`only_powerset_is_role_limit`); choice is recorded as replaced by the law L5. The registry is a table written by hand: what is checked is the reading of its cells, 0 axioms.
+@@NEW
+[^3]: `zfc_axiom_ledger` (in `ZFCAxiomLedger.v`, 9 `Qed`): in the table of the registry the value role-limit stands at the power set and only at it (`only_powerset_is_role_limit`); choice is recorded as replaced by the law L5. The registry is a table written by hand: what is checked is the reading of its cells, 0 axioms.
+@@END
+@@OLD
+[^4]: `the_oscillator_has_no_shadow` (in `GermDichotomy`). Machine-checked, 0 axioms.
+@@NEW
+[^4]: `the_oscillator_has_no_shadow` (in `GermDichotomy.v`, 22 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `three_answers_are_LPO_omega` (in `GermDichotomy`); `a_free_measure_gives_WLPO` (in `UltrafilterMeasure`) is a lower bound. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `three_answers_are_LPO_omega` (in `GermDichotomy.v`, 22 `Qed`); `a_free_measure_gives_WLPO` (in `UltrafilterMeasure.v`, 25 `Qed`) is a lower bound; with Markov’s principle `MP` every rung of the ladder follows from a free measure (`free_measure_and_markov_give_every_rung` in `src/nonstandard/FreeUltrafilterLadderAndSaturation.v`, 53 `Qed`)—also a lower bound. Machine-checked, 0 axioms.
+@@END

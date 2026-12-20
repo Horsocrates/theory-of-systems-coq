@@ -1,0 +1,311 @@
+@@FILE math/Volume/17 Discrete Mathematics Probability Information/01 Combinatorics Process Counting.md
+@@OLD
+The same principle works in the pumping of automata and in the Chinese remainder theorem: one finite combinatorial principle manifesting itself in different domains. Its infinite relative (if infinitely many objects are distributed among two boxes, some box holds infinitely many of them) lives already on the role-limit side—we will return to it in the flagship of the chapter.
+@@NEW
+The same principle works in the pumping of automata and in the Chinese remainder theorem: one finite combinatorial principle manifesting itself in different domains. Its infinite relative (if infinitely many objects are distributed among two boxes, some box holds infinitely many of them) lives already on the role-limit side—we will return to it in the flagship of the chapter.
+
+Beside it stands Hall’s marriage theorem—on when every set of a finite family can be given a representative of its own. The pigeonhole principle is the easy half of it: if the representatives are distinct, then in every collection of the sets there are no fewer elements than sets. The hard half is proved by an algorithm: from the family it outputs either the representatives themselves or a collection of sets whose union has fewer elements than there are sets in the collection[^3].
+@@END
+@@OLD
+The general case is arranged in the same way. For any $s$ and $t$ there is a computable number of vertices at which in every two-coloring one *finds* either $s$ vertices pairwise joined by the first color or $t$ by the second. Finds in the direct sense: the proof is a search that returns the set of vertices itself[^11].
+@@NEW
+The general case is arranged in the same way. For any $s$ and $t$ there is a computable number of vertices at which in every two-coloring one *finds* either $s$ vertices pairwise joined by the first color or $t$ by the second. Finds in the direct sense: the proof is a search that returns the set of vertices itself. The computable bound is above the exact number: for a triple and a quadruple it gives ten vertices, while the exact number here is nine. It is proved by reasoning, without a search through the colorings: if each of the nine vertices had exactly three edges of the first color, the sum of the degrees would be odd; hence some vertex has at least four of them or at least six edges of the second color. In the first case the answer is seen among the four neighbors, in the second $R(3,3)=6$ works. And on eight vertices there is a coloring without a triple of the first color and without a quadruple of the second[^11].
+@@END
+@@OLD
+[^1]: `fact`, `binomial`, and `pascal_identity` (in `stdlib/Combinatorics`): computable functions with proved recurrence properties. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `fact`, `binomial`, and `pascal_identity` (in `src/stdlib/Combinatorics.v`, 22 `Qed`): computable functions with proved recurrence properties. The cycle structure of permutations through the L5 search for the least period and the canonical representatives of orbits: `cycle_exists`, `cycle_length_minimal` (`src/combinatorics/CycleInPermutation.v`, 19 `Qed`), `orbit_partition` (`src/combinatorics/CycleDecomposition.v`, 11 `Qed`), `orbit_min_smallest` (`src/combinatorics/OrbitMin.v`, 10 `Qed`), the fixed points `fixed_iff_cycle_length_1` (`src/combinatorics/PermutationFixedPoints.v`, 7 `Qed`), the involutions `involution_iff_cycle_12` (`src/combinatorics/PermutationInvolution.v`, 5 `Qed`), and the order of a permutation `perm_identity_iff` (`src/combinatorics/PermutationOrder.v`, 7 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `row_sum_pow2`: the sum of the $n$-th row of Pascal’s triangle equals $2^n$; `binomial_sym`: $\binom{n}{k}=\binom{n}{n-k}$. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `row_sum_pow2`: the sum of the $n$-th row of Pascal’s triangle equals $2^n$; `binomial_sym`: $\binom{n}{k}=\binom{n}{n-k}$ (in `src/stdlib/CombinatoricsExt.v`, 12 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `finite_pigeonhole_engine` (in `CombinatoricsExt`): $n+1$ objects cannot be distributed among $n$ boxes without a repetition. The coincidence itself is found by `first_collision_j_some` and `pigeonhole_via_L5` (in `combinatorics/ErdosSzekeres`): the first pair with the same box. The pumping of automata (Part XV, `PumpingPigeonhole`) and the Chinese remainder theorem (Part XIII, `ChineseRemainder`) are each proved by their own reasoning of the same kind. Machine-checked, 0 axioms.
+@@NEW
+[^3]: `finite_pigeonhole_engine` (in `src/stdlib/CombinatoricsExt.v`, 12 `Qed`): $n+1$ objects cannot be distributed among $n$ boxes without a repetition. The coincidence itself is found by `first_collision_j_some` and `pigeonhole_via_L5` (in `src/combinatorics/ErdosSzekeres.v`, 12 `Qed`): the first pair with the same box. The pumping of automata (Part XV, `src/cs/PumpingPigeonhole.v`, 4 `Qed`) and the Chinese remainder theorem (Part XIII, `src/numbertheory/ChineseRemainder.v`, 17 `Qed`) are each proved by their own reasoning of the same kind. Systems of distinct representatives and Hall’s marriage theorem: the greedy case `strong_hall_sdr_exists` (`src/combinatorics/HallsMarriage.v`, 14 `Qed`) and the general equivalence `hall_marriage_iff` with the constructive algorithm of augmenting chains `decide_sdr_or_hall_violator` (`decide_sdr_or_hall_violator_spec`, `src/combinatorics/HallMarriageGeneralAndRamsey34.v`, 57 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `catalan` (in `CombinatoricsExt`) with the concrete values `catalan_0..6` ($1,1,2,5,14,42,132$); zero-indexing is a technical convention of Rocq. Machine-checked, 0 axioms.
+@@NEW
+[^4]: `catalan` and the concrete values `catalan_0`, `catalan_1`, `catalan_2`, `catalan_3`, `catalan_4`, `catalan_5`, `catalan_6` ($1,1,2,5,14,42,132$ in `src/stdlib/CombinatoricsExt.v`, 12 `Qed`), and also the explicit derivation through the cycle lemma `catalan_explicit_formula` (in `src/Catalan.v`, 84 `Qed`); zero-indexing is a technical convention of Rocq. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `catalan_recurrence` (in `Catalan_recurrence`): the recurrence $C_{n+1}=\sum C_i C_{n-i}$ via the “first-return” bijection on lattice paths; André’s reflection—`catalan_andre_formula` (in `Andre_reflection`)—gives an independent check of the closed form. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `catalan_recurrence` (in `src/Catalan_recurrence.v`, 51 `Qed`): the recurrence $C_{n+1}=\sum C_i C_{n-i}$ via the “first-return” bijection on lattice paths; André’s reflection—`catalan_andre_formula` and `catalan_forms_consistent` (in `src/Andre_reflection.v`, 20 `Qed`)—gives an independent check of the closed form. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `num_motzkin_closed` (in `Motzkin`): $M_n=\sum_k \binom{n}{2k}C_k$—by extraction of a coefficient, a binomial transform, and the turning of the odd terms into zero. Machine-checked, 0 axioms.
+@@NEW
+[^6]: `num_motzkin_closed` (in `src/Motzkin.v`, 36 `Qed`): $M_n=\sum_k \binom{n}{2k}C_k$—by extraction of a coefficient, a binomial transform, and the turning of the odd terms into zero. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `enum_forces_triangle`: `forallb mono15 (all_vectors 15) = true`—all $2^{15}$ colorings are checked by `vm_compute`; hence `R33_upper`: every coloring yields a triangle. A pure Element operation: decidable by finite exhaustive search, 0 axioms.
+@@NEW
+[^7]: `enum_forces_triangle`: the check `mono15` over all $2^{15}$ colorings `all_vectors` is carried out by `vm_compute`; hence `R33_upper`: every coloring yields a triangle (in `src/cs/RamseyBoundary.v`, 15 `Qed`). A pure Element operation: decidable by finite exhaustive search, 0 axioms.
+@@END
+@@OLD
+[^8]: `R33_lower`: `hasmono5 c5 = false`—an explicit coloring $c_5$ of the pentagon without a monochromatic triangle; for a smaller number of vertices a part of it is taken. Together with the upper bound: `ramsey_3_3` ($R(3,3)=6$) and `ramsey_decidable`.
+@@NEW
+[^8]: `R33_lower` (`hasmono5` on the explicit coloring of the pentagon `c5` gives `false`, in `src/cs/RamseyBoundary.v`, 15 `Qed`): a coloring of the five-vertex cycle without a monochromatic triangle; for a smaller number of vertices a part of it is taken. Together with the upper bound: `ramsey_3_3` ($R(3,3)=6$) and `ramsey_decidable`.
+@@END
+@@OLD
+[^9]: `pigeonhole_and_ramsey_across_the_boundary` (in `combinatorics/InfinitePigeonholePrice`) assembles the prices: at every finite stage the box with the surplus is computed (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO`—the infinite pigeonhole principle is equivalent to LPO under a rule that writes the answers “yes—no” into one sequence; infinite Ramsey follows from excluded middle together with the rule that points to a number (`infinite_ramsey_from_premises`). The premises stand in the statements themselves. Machine-checked, 0 axioms.
+@@NEW
+[^9]: `pigeonhole_and_ramsey_across_the_boundary` (in `src/combinatorics/InfinitePigeonholePrice.v`, 19 `Qed`) assembles the prices: at every finite stage the box with the surplus is computed (`finite_pigeonhole_two_colours`); `infinite_ramsey_gives_LPO`; `infinite_pigeonhole_is_LPO`—the infinite pigeonhole principle is equivalent to `LPO` under a rule that writes the answers “yes—no” into one sequence; infinite Ramsey follows from excluded middle together with the rule that points to a number (`infinite_ramsey_from_premises`). The premises stand in the statements themselves. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution`, and `catalan_discriminant` (in `combinatorics/CatalanSeries`): the equation in the ring of formal series, the uniqueness of its solution, and the equality $(1-2xC)^2=1-4x$. Machine-checked, 0 axioms.
+@@NEW
+[^10]: `catalan_generating_equation`, `catalan_series_is_the_only_solution`, and `catalan_discriminant` (in `src/combinatorics/CatalanSeries.v`, 7 `Qed`): the equation in the ring of formal series, the uniqueness of its solution, and the equality $(1-2xC)^2=1-4x$. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^11]: `finite_ramsey` and `ramsey_search` (in `combinatorics/FiniteRamsey`) with the computable bound `ramsey_bound` (`ramsey_bound 3 3 = 6`; for larger $s$, $t$ it is above the exact Ramsey number). Machine-checked, 0 axioms.
+@@NEW
+[^11]: `finite_ramsey` and `ramsey_search` (in `src/combinatorics/FiniteRamsey.v`, 16 `Qed`) with the computable bound `ramsey_bound` (`ramsey_bound` gives $6$ for $(3,3)$ and $10$ for $(3,4)$). The exact Ramsey number $R(3,4)=9$ is proved without a search through the $2^{36}$ colorings: the handshaking lemma `handshaking_degree_sum_even` (the sum $9\times 3 = 27$ is odd, so some vertex of $K_9$ has at least four red or at least six blue neighbors), the reduction of six blue neighbors to $R(3,3)=6$ (`R34_upper`), and the coloring of the pairs of eight vertices by the Wagner graph `c8_wagner`, where there is neither a red triple nor a blue quadruple (`R34_lower`; the summary is `ramsey_3_4_exact` in `src/combinatorics/HallMarriageGeneralAndRamsey34.v`, 57 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/17 Discrete Mathematics Probability Information/02 Graph Theory Connectivity Cycles Curvature.md
+@@OLD
+*The fuel bound is finitization itself: a search over a finite graph must stop, and reachability becomes an Element predicate.*
+@@NEW
+*The fuel bound is finitization itself: a search over a finite graph must stop, and reachability becomes an Element predicate.*
+
+On a finite graph the connected components are counted as well. A new edge either joins two components, and their number drops by one, or lies within a single component, and their number stays the same. Hence the count: there are no more vertices than edges and components together; equality is the mark of a forest, that is, of a graph in which the removal of any edge disconnects its ends; and the three definitions of a tree—“connected and without cycles,” “connected and with one edge fewer than vertices,” “without cycles and with one edge fewer than vertices”—are equivalent[^2].
+@@END
+@@OLD
+[^1]: `Graph` as a pair of lists `mkGraph`; `has_node`, `has_edge` (Boolean, decidable), `neighbors`, `out_degree`, `well_formed`. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `Graph` as a pair of lists `mkGraph`; `has_node`, `has_edge` (Boolean, decidable), `neighbors`, `out_degree`, `well_formed` (in `src/stdlib/Graph.v`, 30 `Qed`). A greedy coloring of the vertices with the choice of the least free color: if every vertex has no more than $K$ neighbors with smaller numbers, the coloring is proper and uses colors from $0$ to $K$—`greedy_coloring`, `greedy_proper_symmetric`, `greedy_uses_at_most_K_plus_1_colors` (in `src/combinatorics/GreedyColoring.v`, 19 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `is_reachable` and `is_acyclic_bool` are Boolean functions computed by fuel-bounded search (fuel $=$ the number of vertices). Their correctness in both directions on every correctly written graph is `is_reachable_correct` and `is_acyclic_correct` (in `graph/GraphReachability`); the shortening of a path is `path_without_repetition`. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `is_reachable` and `is_acyclic_bool` (in `src/stdlib/Graph.v`, 30 `Qed`) are Boolean functions computed by fuel-bounded search (fuel $=$ the number of vertices). Their correctness in both directions on every correctly written graph is `is_reachable_correct` and `is_acyclic_correct` (in `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); the shortening of a path is `path_without_repetition`. For undirected graphs: the number of connected components `num_components` and its step on the addition of an edge (`num_components_add_edge`), the inequality $|V|\le |E|+c(G)$ (`euler_components_edges_lower_bound`), the characterization of a forest by the equality $|E|+c(G)=|V|$ (`undir_acyclic_iff_euler`; a forest is defined by the condition “every edge is a bridge”), and the equivalence of the three definitions of a tree (`tree_three_way_equivalence`) are in `src/combinatorics/HallMarriageGeneralAndRamsey34.v` (57 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (in `graph/GraphLaplacianGeneral`)—for every finite graph; on the path of four vertices the same is computed explicitly (`graph_laplacian`, `L_row_sum_*`). Machine-checked, 0 axioms.
+@@NEW
+[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (in `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`)—for every finite graph; on the path of four vertices the same is computed explicitly (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` in `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `laplacian_energy` (the sum of the squares of the differences along the edges), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (in `graph/GraphLaplacianGeneral`). Machine-checked, 0 axioms.
+@@NEW
+[^4]: `laplacian_energy` (the sum of the squares of the differences along the edges), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (in `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `graph/SpectralEntropy` and `graph/GraphPropagator`: tables of values for several graphs and their comparison; `laplacian_mass_gap_connection`: the matrix entries from which the gap is composed on the path of four vertices. Reading the gap as a mass gap is a bridge to physics, not a theorem about a general graph. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `src/stdlib/graph/SpectralEntropy.v` (12 `Qed`) and `src/stdlib/graph/GraphPropagator.v` (14 `Qed`): tables of values for several graphs and their comparison; `laplacian_mass_gap_connection` (in `src/stdlib/GraphLaplacian.v`, 12 `Qed`): the matrix entries from which the gap is composed on the path of four vertices. Reading the gap as a mass gap is a bridge to physics, not a theorem about a general graph. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: The discrete Forman curvature along the edges of an adjacency list is `forman_curvature` (in `physics/GraphCurvature`); the sum of the angle defects of the Platonic solids is `geometry/DiscreteGaussBonnet`. The graph zoo and the graph–physics synthesis (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, the Anderson model) gather the bridges to physics on chosen graphs. Machine-checked, 0 axioms.
+@@NEW
+[^6]: The discrete Forman curvature along the edges of an adjacency list is `forman_curvature` (in `src/physics/GraphCurvature.v`, 15 `Qed`); the sum of the angle defects of the five Platonic solids equals $4\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), and the Euler characteristic of each equals $2$ (`platonic_euler`; in `src/geometry/DiscreteGaussBonnet.v`, 9 `Qed`). The graph zoo and the graph–physics synthesis (`src/stdlib/graph/GraphZoo.v`, 16 `Qed`; `src/stdlib/graph/GraphPhysicsSynthesis.v`, 7 `Qed`; the Anderson model `src/stdlib/graph/AndersonModel.v`, 17 `Qed`) gather the bridges to physics on chosen graphs. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `reachability_on_infinite_paths_is_LPO` (in `graph/GraphReachability`). Machine-checked, 0 axioms: the equivalence is asserted; LPO itself is not assumed.
+@@NEW
+[^7]: `reachability_on_infinite_paths_is_LPO` (in `src/stdlib/graph/GraphReachability.v`, 13 `Qed`). Machine-checked, 0 axioms: the equivalence with `LPO` is asserted; `LPO` itself is not assumed.
+@@END
+@@FILE math/Volume/17 Discrete Mathematics Probability Information/03 Probability as an Operational Theory.md
+@@OLD
+On the other side of the boundary lies the strong law: it speaks of *one completed* infinite sequence of outcomes—“the mean converges with probability one.” Such a sequence is a role-limit, and this law is not derived here.
+@@NEW
+The strong law stands on both sides of the boundary. Its finite form is proved: from a computable stage $N_0$ on, the probability that the mean deviates from the expectation by $\varepsilon$ or more at even one step from $N_0$ to $M$ is at most $\delta$—and the estimate is the same for all $M$. The weak law estimated a single step; here the whole window is estimated at once[^6]. On the other side is the classical form: it speaks of *one completed* infinite sequence of outcomes, “the mean converges with probability one.” Such a sequence is a role-limit, and in this form the law is not derived here. Beside it the price of a single question about such a sequence is named: to decide, for an arbitrary decidable predicate, whether it will fire after a given stage is exactly LPO[^6].
+@@END
+@@OLD
+[^1]: `bayes_rule` (in `ConditionalProbability`): $P(H\mid E) P(E) = P(E\mid H) P(H)$ over ℚ; on a finite model—`bayes_in_the_model` and `conditioning_is_a_model`: a conditional distribution is again a distribution (in `FiniteProbabilityModel`). Machine-checked, 0 axioms.
+@@NEW
+[^1]: `bayes_rule` (in `src/Probability.v`, 12 `Qed`) and `bayes_simple` (in `src/stdlib/ConditionalProbability.v`, 26 `Qed`): $P(H\mid E) P(E) = P(E\mid H) P(H)$ over ℚ; on a finite model—`bayes_in_the_model` and `conditioning_is_a_model`: a conditional distribution is again a distribution (in `src/stdlib/FiniteProbabilityModel.v`, 25 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `conjunction_rule` and `conjunction_is_strict_iff` (in `FiniteProbabilityModel`): $P(A\wedge B)\le P(A)$ and the condition of strictness. In `Probability` the same inequality stands as a rule of the section (`conjunction_fallacy_detected`), and `conjunction_fallacy_absurd` derives a contradiction from the opposite. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `conjunction_rule` and `conjunction_is_strict_iff` (in `src/stdlib/FiniteProbabilityModel.v`, 25 `Qed`): $P(A\wedge B)\le P(A)$ and the condition of strictness. In `src/Probability.v` (12 `Qed`) the same inequality stands as a rule of the section (`conjunction_fallacy_detected`), and `conjunction_fallacy_absurd` derives a contradiction from the opposite. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `base_rate_fallacy_detected` and `bayes_asymmetry`: for $P(H),P(E),P(H\wedge E)\neq 0$, $P(H\mid E)=P(E\mid H)$ implies $P(H)=P(E)$; Bayes’ asymmetry as the contrapositive; on the model—`base_rate_in_the_model`. Machine-checked, 0 axioms.
+@@NEW
+[^3]: `base_rate_fallacy_detected` and `bayes_asymmetry` (in `src/Probability.v`, 12 `Qed`): for $P(H),P(E),P(H\wedge E)\neq 0$, $P(H\mid E)=P(E\mid H)$ implies $P(H)=P(E)$; Bayes’ asymmetry as the contrapositive; on a finite model—`base_rate_in_the_model` (in `src/stdlib/FiniteProbabilityModel.v`, 25 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `trials_are_independent` and `past_does_not_matter` (in `IndependentTrials`): for a series of identical trials the weight of a series is the product of the weights, and the probability of the next outcome for any past equals its probability. `gamblers_fallacy_detected`/`gamblers_fallacy_absurd` are the same when independence is given as a premise. Machine-checked, 0 axioms.
+@@NEW
+[^4]: `trials_are_independent` and `past_does_not_matter` (in `src/stdlib/IndependentTrials.v`, 20 `Qed`): for a series of identical trials the weight of a series is the product of the weights, and the probability of the next outcome for any past equals its probability. `gamblers_fallacy_detected` and `gamblers_fallacy_absurd` (in `src/Probability.v`, 12 `Qed`) are the same when independence is given as a premise. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `markov` ($P(X\ge a)\le \mathbb{E}[X]/a$ for $X\ge 0$) and `chebyshev` (through the variance), over ℚ on a finite distribution (`dist` $=$ a list of value–weight pairs). Machine-checked, 0 axioms.
+@@NEW
+[^5]: `markov` ($P(X\ge a)\le \mathbb{E}[X]/a$ for $X\ge 0$) and `chebyshev` (through the variance), over ℚ on a finite distribution (`dist` $=$ a list of value–weight pairs in `src/stdlib/ChebyshevLLN.v`, 7 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `weak_law_of_large_numbers` (in `IndependentTrials`): for $n \ge$ `enough` $\varepsilon\,\delta$ the probability of a deviation is at most $\delta$; the support is `sum_variance` (the variance of the sum equals $n\sigma^2$) and `deviation_bound`. `chebyshev_lln_boundary` (in `ChebyshevLLN`) assembles the Markov and Chebyshev inequalities and the nonnegativity of the remainder. Machine-checked, 0 axioms.
+@@NEW
+[^6]: `weak_law_of_large_numbers` (in `src/stdlib/IndependentTrials.v`, 20 `Qed`): for $n \ge$ `enough` $\varepsilon\,\delta$ the probability of a deviation is at most $\delta$; the support is `sum_variance` (the variance of the sum equals $n\sigma^2$) and `deviation_bound`. `chebyshev_lln_boundary` (in `src/stdlib/ChebyshevLLN.v`, 7 `Qed`) assembles the Markov and Chebyshev inequalities and the nonnegativity of the remainder. The fourth central moment of the sum (`sum_fourth_central_moment`) gives an estimate of order $1/n^2$ (`fourth_moment_deviation_bound`), and from it comes the finite-horizon form of the strong law: for $N_0 \ge$ `strong_stage` $\varepsilon\,\delta$ the probability of a deviation at even one step of the window $[N_0,M]$ is at most $\delta$ for every $M\ge N_0$ (`trajectory_strong_law_uniform_horizon`). There too are two equivalences: to decide, for an arbitrary decidable predicate, whether it will fire on an infinite sequence after the stage $N_0$ is `LPO` (`completed_infinite_tail_event_iff_LPO`), and to decide whether it will cease to fire is `LPO_omega` (`completed_almost_sure_stabilization_iff_LPO_omega`); both are these principles themselves, written in the language of sequences of outcomes. All of this is in `src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v` (43 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `FiniteProbabilityModel`: `conjunction_rule`, `inclusion_exclusion`, `complement_in_the_model`, `total_probability_in_the_model`—from nonnegative weights whose sum is the number one; equiprobable outcomes are `uniform_model`. Machine-checked, 0 axioms.
+@@NEW
+[^7]: `src/stdlib/FiniteProbabilityModel.v` (25 `Qed`): `conjunction_rule`, `inclusion_exclusion`, `complement_in_the_model`, `total_probability_in_the_model`—from nonnegative weights whose sum is the number one; equiprobable outcomes are `uniform_model`. Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/17 Discrete Mathematics Probability Information/04 Random Processes and Markov Chains.md
+@@OLD
+The rational measure of mixedness $S_2$—an entropy in which the logarithm is replaced by a Padé fraction (Shannon entropy proper is in Chapter 5)—*does not decrease* under doubly stochastic mixing: $S_2(p) \le S_2(p T)$. This is proved for any number of states, for *every* distribution, and for each stage of the run—*without any Past Hypothesis*, without a postulate of a special low-entropy beginning[^4].
+@@NEW
+The rational measure of mixedness $S_2$—an entropy in which the logarithm is replaced by a Padé fraction (Shannon entropy proper is in Chapter 5)—*does not decrease* under doubly stochastic mixing: $S_2(p) \le S_2(p T)$. This is proved for any number of states, for *every* distribution, and for each stage of the run—*without any Past Hypothesis*, without a postulate of a special low-entropy beginning[^4]. The same is proved for Shannon entropy *itself*: in whole numbers—under mixing by a matrix with rational entries; for the process of entropy—along the whole run, from any beginning; and for distributions whose probabilities are processes with a positive rational lower bound[^4].
+@@END
+@@OLD
+The concrete processes are random walks. The walks on a *finite discrete line* (a segment) and on a circle are formalized as Markov chains on a finite carrier; in concrete discrete geometry the walk is linked to *approximations* of $\pi$[^5]. At every finite stage the walk is an Element. So is the equilibrium of a chain with rational transitions: for a chain on two states with transition probabilities $a$ and $b$ lying strictly between zero and one, the first state has weight $b/(a+b)$ in equilibrium—this is found from a single equation. The role-limit side is the *approach* to it: the distance to equilibrium is multiplied by $1-a-b$ at every step, becomes smaller than any given number, but at a finite step is, in general, not equal to zero[^6].
+@@NEW
+The concrete processes are random walks. The walks on a *finite discrete line* (a segment) and on a circle are formalized as Markov chains on a finite carrier; in concrete discrete geometry the walk is linked to *approximations* of $\pi$[^5]. At every finite stage the walk is an Element. So is the equilibrium of a chain with rational transitions: for a chain on two states with transition probabilities $a$ and $b$ lying strictly between zero and one, the first state has weight $b/(a+b)$ in equilibrium—this is found from a single equation. The role-limit side is the *approach* to it: the distance to equilibrium is multiplied by $1-a-b$ at every step, becomes smaller than any given number, but at a finite step is, in general, not equal to zero. On any number of states $N$ the same approach is proved under the Doeblin condition—when all the transition probabilities are no less than some one positive number $\varepsilon_0$: the distance between two runs is multiplied at every step by at most $1-N\varepsilon_0$, the probability of each state is a Cauchy process, and its limit does not depend on the beginning[^6].
+@@END
+@@OLD
+[^1]: `chapman_kolmogorov` (in `foundations/MixingGeneral`): $T^{m+n}=T^mT^n$ for a matrix of any size and all $m$, $n$; on concrete $2\times2$ matrices the same is computed in `chapman_kolmogorov_synthesis` (`ChapmanKolmogorov`). Machine-checked, 0 axioms.
+@@NEW
+[^1]: `chapman_kolmogorov` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ for a matrix of any size and all $m$, $n$; on concrete $2\times 2$ matrices the same is computed in `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `ck_golden_*` and `fibonacci_addition_*`: the transitions of the golden matrix realize the Fibonacci addition identities. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `ck_golden_00_1_1`, `ck_golden_00_3_3`, `fibonacci_addition_2_3`, and `fibonacci_addition_3_3` (in `src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`): the transitions of the golden matrix realize the Fibonacci addition identities. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `start_majorizes_the_step` and `uniform_is_majorized_by_all` (in `foundations/MixingGeneral`): for any number of states the initial distribution majorizes the mixed one, and every distribution majorizes the uniform one. Examples on two states are `foundations/DoublyStochastic` and `foundations/MajorizationSchur`. Machine-checked, 0 axioms.
+@@NEW
+[^3]: `start_majorizes_the_step` and `uniform_is_majorized_by_all` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): for any number of states the initial distribution majorizes the mixed one, and every distribution majorizes the uniform one. Examples on two states are in `src/stdlib/foundations/DoublyStochastic.v` (14 `Qed`) and `src/stdlib/foundations/MajorizationSchur.v` (18 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run`, and `growth_from_the_uniform_iff` (in `foundations/MixingGeneral`). On two states: `the_pade_entropy_does_not_decrease_under_mixing` (in `DoublyStochasticForkBridge`); the maximum of $S_2$ at equilibrium is `binary_entropy_max` (in `ChannelCapacity`); sample points are `no_past_hypothesis_1..3` (in `foundations/SecondLaw`). Machine-checked, 0 axioms.
+@@NEW
+[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run`, and `growth_from_the_uniform_iff` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). On two states: `the_pade_entropy_does_not_decrease_under_mixing` (in `src/foundation/DoublyStochasticForkBridge.v`, 18 `Qed`); the maximum of $S_2$ at equilibrium is `binary_entropy_max` (in `src/information/ChannelCapacity.v`, 13 `Qed`); sample points are `no_past_hypothesis_1`, `no_past_hypothesis_2`, `no_past_hypothesis_3` (in `src/stdlib/foundations/SecondLaw.v`, 12 `Qed`). For Shannon entropy *itself*, on any number of states $N$, it is proved that it does not decrease: in whole numbers—under mixing by an integer matrix with equal row and column sums, that is, by a matrix with rational entries (`shannon_mixing_whole_numbers`); for the process of entropy, from any beginning (`shannon_entropy_does_not_fall`, `shannon_entropy_along_the_run`); for probabilities-as-processes with a positive rational lower bound (`real_shannon_mixing_nondecreasing`)—in `src/information/ShannonSecondLawAndProcessDistributions.v` (52 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: Random walks on a finite line and on a circle (`RandomWalkLine`/`RandomWalkCycle`) and the link to approximations of $\pi$ (`PiRandomWalk`, the first three stages); finite Markov chains, exact ℚ-arithmetic. Machine-checked, 0 axioms.
+@@NEW
+[^5]: Random walks on a finite line and on a circle (`src/stdlib/RandomWalkLine.v`, 12 `Qed`; `src/stdlib/RandomWalkCycle.v`, 9 `Qed`) and the link to approximations of $\pi$ (`src/stdlib/PiRandomWalk.v`, 11 `Qed`, the first three stages); finite Markov chains, exact ℚ-arithmetic. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (in `foundations/MixingGeneral`). Machine-checked, 0 axioms.
+@@NEW
+[^6]: On two states—`two_state_equilibrium`, `two_state_distance`, `two_state_approach` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). For any number of states $N$ under the Doeblin condition `doeblin_minorized` (all $T_{ij}\ge \varepsilon_0>0$): the $L^1$ distance between two runs is multiplied per step by at most $1-N\varepsilon_0$ (`dobrushin_l1_contraction`, `dobrushin_n_step_contraction`), the probability of each state is a Cauchy sequence (`general_markov_ergodic_cauchy`), the limit does not depend on the beginning (`ergodic_limit_independent_of_start`), and for a doubly stochastic chain the run converges to the uniform distribution (`doubly_stochastic_exponential_to_uniform`)—in `src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v` (43 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/17 Discrete Mathematics Probability Information/05 Shannon Entropy.md
+@@OLD
+**Elements (L1 + P4).** The bearers are finite distributions over ℚ, concrete numbers of configurations $2^n$, dyadic lengths. Under P4 it is they that are actual; the true $\log_2$ of the non-dyadic (the trit) and the full real-valued measure are role-limits, not completed objects.
+@@NEW
+**Elements (L1 + P4).** The bearers are finite distributions over ℚ, concrete numbers of configurations $2^n$, dyadic lengths. Under P4 it is they that are actual; the true $\log_2$ of the non-dyadic (the trit) and the full real-valued measure are role-limits, not completed objects. A distribution whose probabilities are themselves processes with a positive rational lower bound stands on the role-limit side: its entropy and the Kullback–Leibler divergence are processes, and Gibbs’ inequality is proved for them[^8].
+@@END
+@@OLD
+[^1]: `entropy_count_is_definitional` (in `EntropyCountDefinitional`): `config_count` $n = 2^n$, `entropy_bits` $n = n$, and $2^{ \mathtt{entropy\_bits} n}=\mathtt{config\_count} n$—entropy is the $\log_2$ of the number of configurations *by the definition of counting*. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `entropy_count_is_definitional` (in `src/foundation/EntropyCountDefinitional.v`, 5 `Qed`): `config_count` ($n \mapsto 2^n$), `entropy_bits` ($n \mapsto n$), and $2^{\mathtt{entropy\_bits}\;n}=\mathtt{config\_count}\;n$—entropy is the $\log_2$ of the number of configurations *by the definition of counting*. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `W_multiplicative` and `entropy_additive`: the number of configurations is multiplicative, entropy is additive under independent union. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `W_multiplicative` and `entropy_additive` (in `src/foundation/EntropyCountDefinitional.v`, 5 `Qed`): the number of configurations is multiplicative, entropy is additive under independent union. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `info_content` $p=-\log p$ (defined for $p>0$); `info_content_certain`: $-\log 1 = 0$. Zero probability is a boundary, excluded case (the content is unbounded), not a finite Element content. Machine-checked, 0 axioms.
+@@NEW
+[^3]: `info_content` ($p \mapsto -\log p$ for $p>0$) and `info_content_certain` ($-\log 1 = 0$, in `src/stdlib/InformationTheory.v`, 20 `Qed`). Zero probability is a boundary, excluded case (the content is unbounded), not a finite Element content. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `mutual_info` ($=H_x+H_y-H_{xy}$, `mutual_info_symmetric`), `kl_divergence` (`kl_divergence_self_zero`—precisely the *self*-zero $D_{KL}(p\|p)=0$), `cross_entropy` (`cross_entropy_self_eq_entropy`), `chain_rule_entropy`, `mutual_info_via_cond` (in `InformationTheory`). Machine-checked, 0 axioms.
+@@NEW
+[^4]: `mutual_info` ($=H_x+H_y-H_{xy}$, `mutual_info_symmetric`), `kl_divergence` (`kl_divergence_self_zero`—precisely the *self*-zero $D_{KL}(p\|p)=0$), `cross_entropy` (`cross_entropy_self_eq_entropy`), `chain_rule_entropy`, `mutual_info_via_cond` (in `src/stdlib/InformationTheory.v`, 20 `Qed`), and on three sample states of four modes the linear entropy grows from the pure state to the uniform one—`information_from_modes_synthesis` (in `src/information/InformationFromModes.v`, 11 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `f_two_pow` ($f(2^k)=k$), `f_pow_self` ($f(b^k)=k f(b)$), `uniqueness_dyadic` (any two additive normalized measures coincide on $2^k$)—in `ShannonUniqueness`. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `f_two_pow` ($f(2^k)=k$), `f_pow_self` ($f(b^k)=k f(b)$), `uniqueness_dyadic` (any two additive normalized measures coincide on $2^k$)—in `src/information/ShannonUniqueness.v` (9 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `ShannonSynthesis`: the dyadic ($2^k$) is an Element (an exact length of $k$ bits), the trit case ($\log_2 3$) is a role-limit (irrational); it relies on `DyadicBits` (`log2_3_irrational`); that no fraction is the limit of the process is `no_rational_fills_log_three` (in `LogarithmProcess`). For the rational measure $S_2$ of Chapter 4 the maximum at $\tfrac12$ is proved on the whole segment: `binary_entropy_max`, strictly—`binary_entropy_strict_below` (in `ChannelCapacity`). Machine-checked, 0 axioms.
+@@NEW
+[^6]: `src/stdlib/ShannonSynthesis.v` (6 `Qed`): the dyadic ($2^k$) is an Element (an exact length of $k$ bits), the trit case ($\log_2 3$) is a role-limit (irrational); it relies on `src/stdlib/DyadicBits.v` (6 `Qed`, `log2_3_irrational`); that no fraction is the limit of the process is `no_rational_fills_log_three` (in `src/information/LogarithmProcess.v`, 25 `Qed`). For the rational measure $S_2$ of Chapter 4 the maximum at $\tfrac12$ is proved on the whole segment: `binary_entropy_max`, strictly—`binary_entropy_strict_below` (in `src/information/ChannelCapacity.v`, 13 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^7]: `LandauerConnection`: what is machine-closed is the *proportionality structure* of the erasure cost—$\mathtt{landauer\_cost} T b=T\cdot b$ (the cost is $\propto T$, $\propto$ the number of bits, zero at $T=0$; `landauer_connection_synthesis`); the factor $k\ln 2$ is absorbed into natural units. This is a structural/symbolic law linking information and energy, not a full thermodynamic model—a bridge to physics. Machine-checked, 0 axioms.
+@@NEW
+[^7]: `src/information/LandauerConnection.v` (8 `Qed`): what is machine-closed is the *proportionality structure* of the erasure cost—$\mathtt{landauer\_cost}\;T\;b = T\cdot b$ (the cost is $\propto T$, $\propto$ the number of bits, zero at $T=0$; `landauer_cost`, `landauer_connection_synthesis`); the factor $k\ln 2$ is absorbed into natural units. This is a structural/symbolic law linking information and energy, not a full thermodynamic model—a bridge to physics. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^8]: `gibbs`, `gibbs_equality`, `uniform_is_greatest`, `uniform_is_the_only_greatest`, `mutual_information_nonneg`, `mutual_information_zero_iff`, `joint_at_most_the_sum` (in `EntropyInequalities`)—in integers; for the entropy-process—`entropy_is_one_comparison` and `entropy_at_most_even`. Machine-checked, 0 axioms.
+@@NEW
+[^8]: `gibbs`, `gibbs_equality`, `uniform_is_greatest`, `uniform_is_the_only_greatest`, `mutual_information_nonneg`, `mutual_information_zero_iff`, `joint_at_most_the_sum` (in `src/information/EntropyInequalities.v`, 33 `Qed`)—in integers; for the entropy-process—`entropy_is_one_comparison` and `entropy_at_most_even`. The data-processing inequality is proved in whole-number form (`data_processing_inequality_whole`; after the logarithm it reads as $I(X;Z)\le I(X;Y)$), and Shannon entropy and Gibbs’ inequality $D_{KL}(P\|Q)\ge 0$ are carried over to distributions whose probabilities are Cauchy processes with a positive rational lower bound (`ProcessDist`, `real_shannon_ln`, `real_shannon_bits`, `real_kl_ln`, `real_gibbs_kl_nonneg`, `real_gibbs_bits_nonneg`)—in `src/information/ShannonSecondLawAndProcessDistributions.v` (52 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^9]: `LogarithmProcess`: `additivity_leaves_three_free`, `no_rational_measure`, the process `lg` with the error `lg_settles`, `lg_is_a_measure`, the uniqueness `measure_is_unique`, the comparison with a fraction `lg_compared_with_a_fraction`. The clamp $1<f(3)<2$ in `ShannonUniqueness` (`mono_traps_three`) concerns a measure with all three rules, and there is no rational such measure; it is read as a statement about the process. Machine-checked, 0 axioms.
+@@NEW
+[^9]: `src/information/LogarithmProcess.v` (25 `Qed`): `additivity_leaves_three_free`, `no_rational_measure`, the process `lg` with the error `lg_settles`, `lg_is_a_measure`, the uniqueness `measure_is_unique`, the comparison with a fraction `lg_compared_with_a_fraction`. The clamp $1<f(3)<2$ in `src/information/ShannonUniqueness.v` (9 `Qed`, `mono_traps_three`) concerns a measure with all three rules, and there is no rational such measure; it is read as a statement about the process. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^10]: `EntropyUniqueness`: `entropy_is_unique`, `shannon_is_an_entropy`, `shannon_is_the_only_one`; the error of a stage is `shannon_settles`, the dependence on probabilities alone is `shannon_by_frequencies`. Machine-checked, 0 axioms.
+@@NEW
+[^10]: `src/information/EntropyUniqueness.v` (19 `Qed`): `entropy_is_unique`, `shannon_is_an_entropy`, `shannon_is_the_only_one`; the error of a stage is `shannon_settles`, the dependence on probabilities alone is `shannon_by_frequencies`. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^11]: `EntropyExactness`: `entropy_is_an_element_iff` and `exactness_is_decided`—the criterion and its computation, `entropy_value`—the value itself; examples are `entropy_of_9_8_6_1` and `entropy_of_three_is_no_element`. Machine-checked, 0 axioms.
+@@NEW
+[^11]: `src/information/EntropyExactness.v` (12 `Qed`): `entropy_is_an_element_iff` and `exactness_is_decided`—the criterion and its computation, `entropy_value`—the value itself; examples are `entropy_of_9_8_6_1` and `entropy_of_three_is_no_element`. Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/17 Discrete Mathematics Probability Information/06 Kolmogorov Complexity and Algorithmic Information.md
+@@OLD
+The upper approximation is also given by every concrete code. Here the Element side is at work: for *every* code tree the Kraft sum $\sum 2^{-l_i}$ equals one, and for any frequencies of the symbols the record is no shorter than the entropy. The bound is attained when the frequencies are powers of two: for $\{\tfrac12,\tfrac14,\tfrac18,\tfrac18\}$ the average length is $\tfrac74$ bits—exactly the entropy[^2]. Compression also receives a *physical reading*: the observer is modeled as a compressor, and compression itself fits into the same type of process (modes, spectrum, energy) as physical processes do[^3].
+@@NEW
+The upper approximation is also given by every concrete code. Here the Element side is at work: for *every* code tree the Kraft sum $\sum 2^{-l_i}$ equals one, and for any frequencies of the symbols the record is no shorter than the entropy. The bound is attained when the frequencies are powers of two: for $\{\tfrac12,\tfrac14,\tfrac18,\tfrac18\}$ the average length is $\tfrac74$ bits—exactly the entropy. For any frequencies there is a tree whose average length is less than the entropy plus one bit: it is built explicitly, and the Huffman tree is no longer than any other tree with the same symbols[^2]. Compression also receives a *physical reading*: the observer is modeled as a compressor, and compression itself fits into the same type of process (modes, spectrum, energy) as physical processes do. The proved side of this reading is Parseval’s equality: the error of reconstruction equals the energy of the discarded modes up to normalization, and for a given number of modes the least error is given by the modes with the largest coefficients[^3].
+@@END
+@@OLD
+The two measures are linked: for a computable distribution the expected Kolmogorov complexity coincides with the Shannon entropy up to a constant (the classical coding theorem; here it is background, not derived): statistical and algorithmic information converge. But the finitization boundary runs *between* them, along decidability.
+@@NEW
+The two measures are linked: for a computable distribution the expected Kolmogorov complexity coincides with the Shannon entropy up to a constant (the classical coding theorem; in this general form it is background here, not derived): statistical and algorithmic information converge. Two estimates on which the theorem rests are proved. From below: whatever descriptions are given to the outcomes, their average length is no less than the entropy—exactly for prefix-free descriptions, with a correction for writing down the length for arbitrary ones. From above: the Huffman block code spends per symbol less than the entropy plus $(1+c)/m$ and an arbitrarily small addition, where $m$ is the length of the block and $c$ is the number of bits allotted to the decoder header[^2]. But the finitization boundary runs *between* them, along decidability.
+@@END
+@@OLD
+[^1]: `not_every_string_is_shortened` and `few_strings_save_c_bits` (in `cs/DescriptionLength`)—for every way of reading descriptions; if the reading always halts, an incompressible string is *found* by search (`some_string_is_not_shortened`). The general case of a budget is `incompressible_exists` (in `cs/KolmogorovRoleLimit`). Machine-checked, 0 axioms.
+@@NEW
+[^1]: `not_every_string_is_shortened` and `few_strings_save_c_bits` (in `src/cs/DescriptionLength.v`, 32 `Qed`)—for every way of reading descriptions; if the reading always halts, an incompressible string is *found* by search (`some_string_is_not_shortened`). The general case of a budget is `incompressible_exists` (in `src/cs/KolmogorovRoleLimit.v`, 5 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `CodeTreeLimit`: `kraft_equality_every_tree`, `tree_is_not_shorter_than_entropy`, `tree_reaches_entropy`; the example of four symbols is `VerifiedHuffman` (`tree_4_optimal`, `huffman_synthesis`). That the Huffman tree is better than all others is not asserted here. Informativeness as a measure of the reduction in search cost is `complexity/Informativeness`. Machine-checked, 0 axioms.
+@@NEW
+[^2]: The lower bound and its attainment in the dyadic case are in `src/information/CodeTreeLimit.v` (8 `Qed`: `kraft_equality_every_tree`, `tree_is_not_shorter_than_entropy`, `tree_reaches_entropy`); the example of four symbols is in `src/stdlib/compression/VerifiedHuffman.v` (10 `Qed`: `tree_4_optimal`, `huffman_synthesis`). A code within one bit of the entropy, $H(p)\le \bar{L}<H(p)+1$: the tree `shannon_fano_tree` (`tighten_kraft_exact`, `shannon_fano_tree_within_one_bit_whole`, `shannon_fano_tree_within_one_bit_process`). The Huffman tree `huffman_tree` is no longer than any code tree with the same leaves (`huffman_optimal_every_tree`) and also lies within one bit (`huffman_within_one_bit_of_entropy`). The lower bounds on the weighted length for any list of descriptions—prefix-free and arbitrary (`prefix_kolmogorov_expected_lower_whole`, `plain_kolmogorov_expected_lower_whole`)—and the two-sided estimate of the per-symbol length of the Huffman block code with the rate $1/m$ (`shannon_kolmogorov_block_rate_sandwich`); the length of the shortest description as a function does not enter these estimates, and the length of the decoder header is a parameter. All of this is in `src/information/HuffmanOptimalityAndShannonKolmogorov.v` (104 `Qed`). Informativeness as a measure of the reduction in search cost is in `src/stdlib/complexity/Informativeness.v` (15 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `ObserverCompressor` (`observer_compressor_synthesis`: measurement/collapse as maximal compression) and `crown/CompressionIsPhysics` (`compression_is_physics_synthesis`: compression as a process of the same type—$N$ modes, spectrum, energy—as sound/light/QM). A structural reading and a bridge to Landauer (Chapter 5) and to physics, not a full thermodynamic model of compression. Machine-checked, 0 axioms.
+@@NEW
+[^3]: The observer as a compressor is `src/foundation/ObserverCompressor.v` (13 `Qed`, `observer_compressor_synthesis`: measurement/collapse as maximal compression); compression as a process of the same type—$N$ modes, spectrum, energy—as sound, light, and quantum mechanics is `compression_is_physics_synthesis` (in `src/crown/CompressionIsPhysics.v`, 7 `Qed`). The proved side: the error of reconstruction from the first $K$ Walsh modes equals the discarded energy (`walsh_compression_error_energy`, `walsh_lossless_iff` in `src/process/ProcessWalshReconstruction.v`, 16 `Qed`; `truncation_error_eq` in `src/process/ProcessFourierCompression.v`, 6 `Qed`); the same holds for an arbitrary set of modes, and the $K$ modes with the largest coefficients give the least error among sets of at most $K$ modes (`walsh_mask_parseval_identity`, `best_k_walsh_optimal`, the record `VerifiedCPBridge` in `src/information/HuffmanOptimalityAndShannonKolmogorov.v`, 104 `Qed`). A structural reading and a bridge to Landauer (Chapter 5) and to physics, not a full thermodynamic model of compression. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^4]: `no_program_decides_complexity` and `no_program_outputs_complex` (in `cs/WhileLanguage`): statements about the programs of the language defined there, without premises about the language and without a claim to the invariance of $K$ across languages. The general form with the diagonal as a premise is `kolmogorov_role_limit_drawn` (in `cs/KolmogorovRoleLimit`). Machine-checked, 0 axioms.
+@@NEW
+[^4]: `no_program_decides_complexity` and `no_program_outputs_complex` (in `src/cs/WhileLanguage.v`, 33 `Qed`): statements about the programs of the language defined there, without premises about the language. Within this language the length of a description does not depend on the decoder up to a constant: for every decoder program there is a constant by which the description through the universal interpreter `Univ` is longer (`kolmogorov_invariance_univ`), and two universal decoders differ by at most a constant (`universal_decoders_bi_invariant`, in `src/cs/UniversalWhileAndInvariance.v`, 47 `Qed`); these theorems say nothing about other languages. The general form with the diagonal as a premise is `kolmogorov_role_limit_drawn` (in `src/cs/KolmogorovRoleLimit.v`, 5 `Qed`). Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^5]: `one_boundary_four_faces` (in `cs/KolmogorovRoleLimit`) assembles both sides: the discriminant the decidable one; halting, Cantor, and $K$ the undecidable one. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `one_boundary_four_faces` (in `src/cs/KolmogorovRoleLimit.v`, 5 `Qed`) assembles both sides: the discriminant the decidable one; halting, Cantor, and $K$ the undecidable one. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: `stage_is_a_description`, `stage_does_not_grow`, `stage_reaches_every_description`, `complex_iff_every_stage`, the summary `description_length_is_a_role_limit`; the rule that names the last stage is `a_bound_for_settling_decides` (in `cs/DescriptionLength`). To say “the last stage exists,” LPO is needed (`shortest_description_settles`); without premises it is proved only that it cannot fail to exist (`shortest_description_not_not`). Machine-checked, 0 axioms.
+@@NEW
+[^6]: `stage_is_a_description`, `stage_does_not_grow`, `stage_reaches_every_description`, `complex_iff_every_stage`, the summary `description_length_is_a_role_limit`; the rule that names the last stage is `a_bound_for_settling_decides` (in `src/cs/DescriptionLength.v`, 32 `Qed`). To say “the last stage exists,” `LPO` is needed (`shortest_description_settles`); without premises it is proved only that it cannot fail to exist (`shortest_description_not_not`). Machine-checked, 0 axioms.
+@@END
+@@FILE math/Volume/17 Discrete Mathematics Probability Information/07 Uncertainty Principle in Information.md
+@@OLD
+[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (in `heisenberg/InformationUncertainty`): the uncertainties of the blocks on the chain $K{=}16$ are given by a table, and the prices of a bit are computed from it. This is a *concrete computable ladder over ℚ*, not a general monotonicity theorem. Machine-checked, 0 axioms.
+@@NEW
+[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (in `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): the uncertainties of the blocks on the chain $K{=}16$ are given by a table, and the prices of a bit are computed from it. This is a *concrete computable ladder over ℚ*, not a general monotonicity theorem. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^2]: `information/LandauerConnection`: what is machine-closed is the *proportionality structure* of the erasure cost—$\mathtt{landauer\_cost} T b=T\cdot b$ (the cost is $\propto T$, $\propto$ the number of bits, zero at $T=0$; `landauer_connection_synthesis`); the factor $k\ln 2$ is absorbed into natural units. A structural/symbolic law linking information and energy, a bridge to the second law (Chapter 4) and to thermodynamics, not a full thermodynamic model. Machine-checked, 0 axioms.
+@@NEW
+[^2]: `src/information/LandauerConnection.v` (8 `Qed`): what is machine-closed is the *proportionality structure* of the erasure cost—$\mathtt{landauer\_cost}\;T\;b = T\cdot b$ (the cost is $\propto T$, $\propto$ the number of bits, zero at $T=0$; `landauer_cost`, `landauer_connection_synthesis`); the factor $k\ln 2$ is absorbed into natural units. A structural/symbolic law linking information and energy, a bridge to the second law (Chapter 4) and to thermodynamics, not a full thermodynamic model. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (in `process/ProcessWalshUncertainty`); in questions and bits—`questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (in `BitsUncertainty`). Machine-checked, 0 axioms.
+@@NEW
+[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (in `src/process/ProcessWalshUncertainty.v`, 30 `Qed`); in questions and bits—`questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (in `src/information/BitsUncertainty.v`, 5 `Qed`). Machine-checked, 0 axioms.
+@@END

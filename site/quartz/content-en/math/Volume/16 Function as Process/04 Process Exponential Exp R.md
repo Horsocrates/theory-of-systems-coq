@@ -2,7 +2,7 @@
 title: "Chapter 4. The Process Exponential exp_ℝ"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/04 Процессная экспонента exp_ℝ.md"
-sourceBlob: 84236b34f2c439c55d112c9cd60523fff8fac0b1
+sourceBlob: 94d6a4a19f16e01d3c1796c09cba81d3eddcb7d4
 translated: 2026-12-16
 status: draft
 ---
@@ -24,7 +24,7 @@ $$
 \Bigl(\sum_i a_i\Bigr)\Bigl(\sum_j b_j\Bigr) = \sum_n \Bigl(\sum_{i+j=n} a_i b_j\Bigr).
 $$
 
-In the formalization we prove a form *sufficient* for our purpose rather than its most general form: a specialized rational version in which *both* series converge absolutely—the sums of their moduli form Cauchy processes—which is exactly the case of exponential series. This version suffices for all the multiplicativity that follows.
+For the exponential series in the formalization a version suffices in which *both* series converge absolutely—the sums of their moduli form Cauchy processes; all the multiplicativity that follows rests on it. The general form of the principle is proved as well: one series converges absolutely, and for the second it is the partial sums themselves that form a Cauchy process.
 
 In our system it is built *constructively over $ℚ$*—without recourse to the Rocq library type of real numbers, as an equality of processes. “Constructively over $ℚ$” here means that the estimates and the finite algebraic identities are carried out over rational thresholds and partial sums, and the equality of Cauchy processes is obtained from them by an explicit threshold—without axioms. The substantive step is a difference identity that turns the unmanageable off-diagonal part $A_n B_n - C_n$ into a block sum that can be estimated by Cauchy tails; the capstone is an $\varepsilon/2$ argument over two thresholds. Before this chapter the library *did not have* such an engine.[^1]
 
@@ -45,7 +45,7 @@ $$
 \exp(u+v)\sim\exp(u)\cdot\exp(v),\quad \exp(0)\sim 1,\quad \exp(u)\cdot\exp(-u)\sim 1,
 $$
 
-say that the exponential behaves as a *homomorphism* from the additive group of the rationals $(ℚ,+,0,-)$ into the *multiplicative group of positive Cauchy processes* $ℝ^{+}$—addition passes into multiplication, zero into one, negation into inversion. This is the very canonical homomorphism that Part XI (algebra) knows abstractly; here it is built explicitly, over processes—as a set of proved group identities (we do not introduce a separate carrier $ℝ^{+}$ for this). Positivity is proved at once for the exponential of a process (§ 16.4.4): each of its values is positive, and each positive rational number is one of its values.[^9] That every positive process also serves as a value is a horizon.
+say that the exponential behaves as a *homomorphism* from the additive group of the rationals $(ℚ,+,0,-)$ into the *multiplicative group of positive Cauchy processes* $ℝ^{+}$—addition passes into multiplication, zero into one, negation into inversion. This is the very canonical homomorphism that Part XI (algebra) knows abstractly; here it is built explicitly, over processes—as a set of proved group identities (we do not introduce a separate carrier $ℝ^{+}$ for this). Positivity is proved at once for the exponential of a process (§ 16.4.4): each of its values is positive, and each positive process is one of its values—at the point of its own logarithm. The logarithm of a positive process is built from a positivity witness—a rational lower bound holding from some step on—and does not depend on the choice of the witness; it is inverse to the exponential on both sides, turns a product into a sum, and preserves strict order.[^9]
 
 ## The Exponential of a Process: $\exp_{ℝ}$
 
@@ -100,15 +100,15 @@ Injectivity is the last lever toward Chapter 16.5: it is precisely what will all
 
 ---
 
-[^1]: `src/CauchyProduct.v` (23 Qed, 0 Admitted): `mertens_cauchy_abs`—the product of two series whose sums of moduli are Cauchy processes; **0 axioms**. The more general `mertens_cauchy_product` asks only for the boundedness of the sums of moduli and therefore stands on L3. Machine-checked.
-[^2]: `src/ExpFunctionalEquation.v` (18 Qed, 0 Admitted, **0 axioms**): `exp_add` (the addition theorem) via `exp_conv_rec` (the recurrence $(n+1)c_{n+1} = (u+v)c_n$). Machine-checked.
-[^3]: Ibid.: `exp_limit_zero` ($\exp 0 \sim 1$), `exp_neg` ($\exp(u)\cdot \exp(-u)\sim 1$). 0 axioms.
-[^4]: `src/ProcessExp.v` (21 Qed, 0 Admitted, **0 axioms**): `Qpow_diff_bound` (the Lipschitz bound for powers), `exp_partial_lipschitz`, `exp_partial_tail_bound`; the assembly `exp_meta_cauchy` and `exp_R` itself. Machine-checked.
+[^1]: The basic convergence of the geometric series and the comparison test are in `src/SeriesConvergence.v` (22 `Qed`: `geometric_series_cauchy`, `comparison_test`, `absolute_convergence`; **0 axioms**). The Cauchy product is `src/CauchyProduct.v` (23 `Qed`, 0 `Admitted`): `mertens_cauchy_abs`—the product of two series whose sums of moduli are Cauchy processes (**0 axioms**; the variant `mertens_cauchy_product` asks only for the boundedness of the sums of moduli and therefore stands on `classic`). The general form of Mertens’ theorem—the sums of moduli of the first series form a Cauchy process, and for the second series the partial sums themselves form a Cauchy process—is proved without axioms in `src/analysis/RealLogarithmAndExpSurjectivity.v` (44 `Qed`: `mertens_asymmetric_conv_cauchy`, `mertens_asymmetric_0ax`).
+[^2]: The convergence of the exponential series at every rational point is in `src/PowerSeries.v` (20 `Qed`, 0 `Admitted`, **0 axioms**: `exp_series_cauchy`, `exp_limit`; the parallel process line of Taylor and the Euler limit $(1+t/n)^n$, with their equivalence, are in `src/process/ProcessTaylor.v`, 13 `Qed`, `src/process/ProcessExpProcess.v`, 12 `Qed`, and `src/process/ProcessEulerCayleyUnification.v`, 62 `Qed`, **0 axioms**: `expt_eq_taylor_process`). The addition theorem is `src/ExpFunctionalEquation.v` (18 `Qed`, 0 `Admitted`, **0 axioms**): `exp_add` via `exp_conv_rec` (the recurrence $(n+1)c_{n+1} = (u+v)c_n$).
+[^3]: Ibid., `src/ExpFunctionalEquation.v` (18 `Qed`): `exp_limit_zero` ($\exp 0 \sim 1$), `exp_neg` ($\exp(u)\cdot \exp(-u)\sim 1$). **0 axioms**.
+[^4]: The diagonal completeness of the space of Cauchy processes is in `src/Completeness.v` (24 `Qed`, 0 `Admitted`, **0 axioms**: `meta_cauchy`, `diagonal_limit`, `diagonal_converges`). The real exponential is `src/ProcessExp.v` (21 `Qed`, 0 `Admitted`, **0 axioms**): `Qpow_diff_bound` (the Lipschitz bound for powers), `exp_partial_lipschitz`, `exp_partial_tail_bound`; the assembly `exp_meta_cauchy` and `exp_R` itself. Machine-checked.
 [^5]: `src/ProcessExp.v`: `exp_R_add` (the diagonal Mertens), `exp_R_zero`, `exp_R_neg`, `exp_R_wd` (well-definedness on classes). 0 axioms.
 [^6]: Ibid.: `exp_R_inj` via `exp_R_inj_kernel` ($\exp_{ℝ}(D)\sim 1\Rightarrow D\sim 0$) and the monotone bound `exp_lower_bound`. 0 axioms.
 [^7]: Machine-checked: `Print Assumptions` for `mertens_cauchy_abs`, `exp_add`, `exp_R`, `exp_R_add`, `exp_R_zero`, `exp_R_neg`, `exp_R_inj` gives “Closed under the global context.”
 [^8]: `q_inc_bounded_cauchy` in `src/MonotoneConvergence.v`; on it also stand `partial_sum_nonneg_bound` (`src/SeriesConvergence.v`) and `mertens_cauchy_product`. There is a single axiom: `Classical_Prop.classic` (L3).
-[^9]: `src/analysis/ExponentialPositive.v` (8 Qed, 0 Admitted, **0 axioms**): `exp_R_positive`—a value is the square of the value at half the argument, and inversion keeps it away from zero; `exp_R_onto_positive_rationals`—for every rational $q>0$ there is a process $P$ with $\exp_{ℝ}(P)\sim q$.
+[^9]: `src/analysis/ExponentialPositive.v` (8 `Qed`, 0 `Admitted`, **0 axioms**): `exp_R_positive`—a value is the square of the value at half the argument, and inversion keeps it away from zero; `exp_R_onto_positive_rationals`—for every rational $q>0$ there is a process $P$ with $\exp_{ℝ}(P)\sim q$. The logarithm of a positive process `ln_R_pos` is built from a positivity witness—a rational lower bound holding from some step on—and does not depend on the choice of the witness (`ln_R_pos_wd`). Every positive process is a value of $\exp_{ℝ}$, and such an argument is unique up to the equality of processes (`exp_R_ln_R_pos`, `exp_R_onto_positive_processes`, `exp_R_bijection_onto_pos`, `ln_R_pos_exp_R`); the logarithm turns a product into a sum, $\ln(P\cdot R)\sim\ln P+\ln R$ (`ln_R_pos_mul`); strict order is preserved in both directions (`exp_R_strict_mono_iff`, `ln_R_pos_strict_mono_iff`). All of this is without axioms, in `src/analysis/RealLogarithmAndExpSurjectivity.v` (44 `Qed`; the support is `ln_Q`, `ln_Q_lipschitz_compact`).
 
 ---
 

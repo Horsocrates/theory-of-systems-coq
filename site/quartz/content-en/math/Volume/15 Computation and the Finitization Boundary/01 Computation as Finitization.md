@@ -2,7 +2,7 @@
 title: "Chapter 1. Computation as Finitization"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/01 Вычисление как финитизация.md"
-sourceBlob: 3d8182c033437a45a42696fbaf463c88840d0235
+sourceBlob: 1a5be6813e4ef6b2e345de50d6db1d3682e3773e
 translated: 2026-12-16
 status: draft
 ---
@@ -102,10 +102,10 @@ Next comes Chapter 15.2: *finite memory and the Chomsky ladder*, where the Eleme
 
 ---
 
-[^1]: `src/cs/HaltingRoleLimit.v` (13 Qed, 0 Admitted, **0 axioms**): `run`, `run_absorb` (absorption), `halts_in_mono` (monotonicity in the budget), `halts_not_diverges` (the mutual exclusion of halting and divergence).
-[^2]: `src/cs/ComputationModel.v` (3 Qed, **0 axioms**): `Record CompModel` (configurations ${}+{}$ step ${}+{}$ status), `cm_halts_in`, `cm_halts`; a concrete inhabitant of the arena is the countdown machine (`countdown`).
-[^3]: `HaltingRoleLimit.v`: `bounded_halting_decidable`, the decidability $\{\mathrm{halts\_in} n c\}+\{\neg \mathrm{halts\_in} n c\}$; the same decidability on the arena is `ComputationModel.cm_bounded_decidable`.
-[^4]: `ComputationModel.computation_is_finitization_boundary`: the conjunction of (1) bounded halting is decidable on any machine; (2) one diagonal in four faces; (3) the root is `lawvere_fixed_point`. The faces of the diagonal stand there under a premise about a self-negating witness. The same result without premises, for the programs of a language with a loop defined in the file, is `src/cs/ComputationBoundary.computation_boundary`. **0 axioms**. Here it serves as an *orienting* synthesis; it is unfolded in detail in the finale, 15.7.
+[^1]: `src/cs/HaltingRoleLimit.v` (13 `Qed`, 0 `Admitted`, **0 axioms**): `run`, `run_absorb` (absorption), `halts_in_mono` (monotonicity in the budget), `halts_not_diverges` (the mutual exclusion of halting and divergence). A parallel line of L5-minimization and Kleene normal form over deterministic machines is `src/cs/MuRecursion.v` (25 `Qed`, **0 axioms**: `mu_le`, `mu_le_some_iff`, `mu_le_process_stabilizes`, `mu_le_strong_induction`) and `src/cs/KleeneNF.v` (22 `Qed`, **0 axioms**: `T_pred`, `U_fn`, `kleene_NF`, `computation_observable`).
+[^2]: `src/cs/ComputationModel.v` (3 `Qed`, **0 axioms**): the record `CompModel` (configurations ${}+{}$ step ${}+{}$ status), `cm_halts_in`, `cm_halts`; a concrete inhabitant of the arena is the countdown machine (`countdown`).
+[^3]: `src/cs/HaltingRoleLimit.v` (13 `Qed`): `bounded_halting_decidable`, the decidability $\{\mathrm{halts\_in} n c\}+\{\neg \mathrm{halts\_in} n c\}$; the same decidability on the arena is `ComputationModel.cm_bounded_decidable`. Through the bounded least-witness operator `mu_le`, the first halting step is singled out in `src/cs/BoundedHalting.v` (17 `Qed`, **0 axioms**: `halts_within_decidable`, `first_halt_step_some_iff`, `first_halt_step_monotone`, `bounded_halting_observable`).
+[^4]: `ComputationModel.computation_is_finitization_boundary`: the conjunction of (1) bounded halting is decidable on any machine; (2) one diagonal in four faces; (3) the root is `lawvere_fixed_point`. The faces of the diagonal stand there under a premise about a self-negating witness (the check that the premises are nonempty and where their limits lie is `src/cs/PremiseCheck.v`, 11 `Qed`, **0 axioms**: `premise_check_capstone`). The same result without premises, for the programs of a language with a loop defined in the file, is `src/cs/ComputationBoundary.v` (2 `Qed`, `computation_boundary`), and the reduction of the undecidability of halting to the unboundedness of a monotone rational scale flow is `src/cs/ScaleFlowUndecidable.v` (17 `Qed`, **0 axioms**: `flow_role_limit_iff_diverges`, `scale_flow_role_limit_undecidable`). *The price of the layer:* `src/cs/` (41 files, 803 `Qed`) has been checked by the compiler declaration by declaration—`Print Assumptions` gives “Closed under the global context” (**0 axioms**). Here it serves as an *orienting* synthesis; it is unfolded in detail in the finale, 15.7.
 
 ---
 

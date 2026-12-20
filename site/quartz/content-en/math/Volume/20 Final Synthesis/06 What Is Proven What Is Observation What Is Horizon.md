@@ -2,7 +2,7 @@
 title: "Chapter 6. What Is Proved, What Is an Observation, What Is a Horizon"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md"
-sourceBlob: 66305ec52fdb6ca737d2be37ba8bc01b78b32b46
+sourceBlob: 9b841317d97e2fcbdabf57a87f35ac8668fb7212
 translated: 2026-12-16
 status: draft
 ---
@@ -11,7 +11,7 @@ status: draft
 
 The boundary is drawn, the verdict delivered, the map charted. What remains is that without which the synthesis would be not a summary but self-praise—an *honest accounting*: what of all that has been said in the volume is **proved** by machine, what is an **observation** on top of the proved, and what is an open **horizon**, not yet reached.
 
-*The flagship: three registers of honesty. **Proved**—the machine core of the volume ([[Formalization]]): not a single open gap, on two supporting axioms. **Observation**—the syntheses (the boundary, the atlas, the seed, “everything is a process”): backed by instances, but their universality is a matter of interpretation, not a theorem. **Horizon**—the honestly named open edges: the analytic content of zeta, the transfer of formulas with quantifiers, Navier–Stokes regularity.*
+*The flagship: three registers of honesty. **Proved**—the machine core of the volume ([[Formalization]]): not a single open gap, on two supporting axioms. **Observation**—the syntheses (the boundary, the atlas, the seed, “everything is a process”): backed by instances, but their universality is a matter of interpretation, not a theorem. **Horizon**—the honestly named open edges: the analytic content of zeta, the transfer of formulas with quantifiers for a language with multiplication, Navier–Stokes regularity.*
 
 This chapter hides nothing. The strength of the volume lies precisely in keeping the three registers apart: not passing off an observation as a theorem, and not keeping silent about the horizon.
 
@@ -50,11 +50,11 @@ And finally, the honestly named horizons—content that the volume *names* but d
 
 **The analytic zeta.** The Riemann Hypothesis is read *structurally*—as the symmetry of the reflection of the critical strip; the *analytic* content of the zeros of zeta—the proof of statements about the location of the nontrivial zeros—remains beyond the horizon and is honestly marked as unbuilt.
 
-**The transfer of formulas with quantifiers and Loeb measure.** Nonstandard analysis gave an Element core (germs, the shadow, the derivative, the integral) and an honestly marked role-limit packaging (the ultrafilter); the transfer of formulas *without quantifiers* is proved. The Łoś transfer for formulas with quantifiers, saturation, and Loeb measure are the horizon.
+**The transfer of formulas with quantifiers and Loeb measure.** Nonstandard analysis gave an Element core (germs, the shadow, the derivative, the integral) and an honestly marked role-limit packaging (the ultrafilter); the transfer of formulas *without quantifiers* is proved. Three topics have been begun (Chapter 19.4): the Łoś transfer with quantifiers is proved in linear arithmetic, and for a language with multiplication under the premise of a deciding function; saturation is proved for countable families of germs; from Loeb’s construction the finitely additive part is taken. The horizon is transfer for a language with multiplication without such a premise, saturation for uncountable families, and the countably additive Loeb measure.
 
 **Navier–Stokes regularity.** It stands conditionally—on the load-bearing estimate (§ “What Is Proved: The Machine Core”); removing the condition is an open edge, not a proved result.
 
-**Choice-requiring functional analysis.** The theorems of Hahn–Banach, Tychonoff, and Baire have not yet been built in the volume. It is known that in the separable and countable case they do not need full choice; the road begins with this case.
+**Choice-requiring functional analysis.** In the separable and countable case the theorems of Hahn–Banach, Tychonoff, and Baire do not need full choice, and the first steps on this road have been taken[^6]: Baire’s theorem—for open dense sets given together with a density witness; the Hahn–Banach extension on the space of finite rational vectors—given a rule that at each step chooses a gap point; the compactness of a countable product of finite sets—for coverings given by an inductive bar. The horizon is the same theorems without these conditions, and the nonseparable case.
 
 *The horizon is neither a wall nor a failure. It is the edge of the constructed, named honestly: mathematically, as the uncompleted, not as the hushed-up.*
 
@@ -73,12 +73,12 @@ And—the final word. The volume has gone from number-as-process to the concludi
 
 ---
 
-[^1]: The axiom picture is narrow and auditable. The Element fragments are closed *without axioms* on a mass scale (“Closed under the global context”); the classical layers show their dependence explicitly—above all `classic` (L3, the Law of Excluded Middle: $\forall P,\ P\vee\neg P$) and `L4_witness` (connected with $L4$—Sufficient Reason, but *not* identical to the whole law). There are no other axioms or abstract parameters in the formalization: more than ninety-nine of every hundred statements are closed without assumptions, and the rest stand on these two. This is not a hidden ZFC base but an explicit list of assumptions.
-[^2]: The bound on the coupling of the nonlinear term (Navier–Stokes; the field `B_raw_antisym_bounded` of the record of premises `NSCoupling`, which is also the lemma `B_coeff_bounded`): regularity is *conditional* on this estimate. This is not an axiom of the project but an explicitly named premise of the theorems of the section.
-[^3]: `finitization_principle` (`stdlib/FinitizationPrinciple`): the summary theorem of the Element arenas; “Closed under the global context.” Machine-checked, 0 axioms. The level is synthesis $+$ observation, not a universal theorem.
-[^4]: `reduction_atlas_synthesis` (`stdlib/ReductionAtlasSynthesis`); the two gates—`one_matrix_two_gates` (`stdlib/TwoGatesOfTheMatrix`). Machine-checked, 0 axioms. The compression is a structural synthesis, not a metatheorem.
-[^5]: `one_seed` (`nonstandard/OneSeedFourFaces`); the link with P1—`rolelimit_is_p1_shadow` (`nonstandard/RoleLimitIsP1Shadow`). Machine-checked, 0 axioms. A unification of the classical Lawvere/Cantor/Russell, not new theorems.
-[^6]: `what_decides_a_question` (`foundation/WhatDecidesAQuestion`), see Chapter 1. Machine-checked, 0 axioms.
+[^1]: The axiom picture is narrow and auditable. The Element fragments are closed *without axioms* on a mass scale (“Closed under the global context”); the classical layers show their dependence explicitly—above all `classic` (L3, the Law of Excluded Middle: $\forall P,\ P\vee\neg P$) and `L4_witness` (in `src/ToS_Axioms.v`; connected with $L4$—Sufficient Reason, but *not* identical to the whole law). There are no other axioms or abstract parameters in the formalization: more than ninety-nine of every hundred statements are closed without assumptions, and the rest stand on these two. This is not a hidden ZFC base but an explicit list of assumptions.
+[^2]: The bound on the coupling of the nonlinear term (Navier–Stokes; the field `B_raw_antisym_bounded` of the record of premises `NSCoupling` in `src/navier_stokes/GalerkinSystem.v`, 31 `Qed`, which is also the lemma `B_coeff_bounded` in `src/navier_stokes/TriadicInteraction.v`, 37 `Qed`): regularity is *conditional* on this estimate. This is not an axiom of the project but an explicitly named premise of the theorems of the section.
+[^3]: `finitization_principle` (`src/stdlib/FinitizationPrinciple.v`, 2 `Qed`) and the conjunction of the results of the Final Synthesis `volume_matematika_final_synthesis_0ax` (`src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v`, 53 `Qed`): the summary theorems of the Element arenas and of the prices of questions; “Closed under the global context.” Machine-checked, 0 axioms. The level is synthesis $+$ observation, not a universal theorem.
+[^4]: `reduction_atlas_synthesis` (`src/stdlib/ReductionAtlasSynthesis.v`, 9 `Qed`); the two gates at size $2\times2$—`one_matrix_two_gates` (`src/stdlib/TwoGatesOfTheMatrix.v`, 19 `Qed`), and for integer matrices of every size $n\times n$ both questions are decided from finite data—`both_matrix_gates_nxn_element_drawn_0ax` (`src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v`, 53 `Qed`). Machine-checked, 0 axioms. The compression is a structural synthesis, not a metatheorem.
+[^5]: `one_seed` (`src/nonstandard/OneSeedFourFaces.v`, 8 `Qed`); the link with P1—`rolelimit_is_p1_shadow` (`src/nonstandard/RoleLimitIsP1Shadow.v`, 6 `Qed`). Machine-checked, 0 axioms. A unification of the classical Lawvere/Cantor/Russell, not new theorems.
+[^6]: `what_decides_a_question` (`src/foundation/WhatDecidesAQuestion.v`, 5 `Qed`) and the table of prices of questions `six_tier_question_price_hierarchy_0ax` (`src/foundation/QuestionPriceHierarchyAndCantorBendixson.v`, 47 `Qed`), see Chapter 1; the first theorems on the countable and separable road from the section “What Is a Horizon: The Open Edges”—Baire’s theorem for sets with an explicit density witness, functionals that attain their norm, compactness for coverings given by an inductive bar—are gathered in `constructive_functional_analysis_trio_capstone` (`src/analysis/ConstructiveBaireHahnBanachAndTychonoff.v`, 66 `Qed`; 0 axioms); the Hahn–Banach extension given a rule choosing a gap point is `separable_hahn_banach_c00_0ax` (in the same file).
 
 ---
 

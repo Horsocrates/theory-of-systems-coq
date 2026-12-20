@@ -2,7 +2,7 @@
 title: "Chapter 4. Random Processes and Markov Chains"
 lang: en
 translationOf: "math/Том Математика/17 Дискретная математика, вероятность, информация/04 Случайные процессы и марковские цепи.md"
-sourceBlob: 861f9b6ddaaa3ec02d996f174708997e9f721079
+sourceBlob: 100d243c7dd14c65effcdffd48cbd8714719ee34
 translated: 2026-12-16
 status: draft
 ---
@@ -29,7 +29,7 @@ A special class is the *doubly stochastic* matrices (both the rows and the colum
 
 Hence the summit of the chapter and one of the machine summits of the whole volume.
 
-The rational measure of mixedness $S_2$—an entropy in which the logarithm is replaced by a Padé fraction (Shannon entropy proper is in Chapter 5)—*does not decrease* under doubly stochastic mixing: $S_2(p) \le S_2(p T)$. This is proved for any number of states, for *every* distribution, and for each stage of the run—*without any Past Hypothesis*, without a postulate of a special low-entropy beginning[^4].
+The rational measure of mixedness $S_2$—an entropy in which the logarithm is replaced by a Padé fraction (Shannon entropy proper is in Chapter 5)—*does not decrease* under doubly stochastic mixing: $S_2(p) \le S_2(p T)$. This is proved for any number of states, for *every* distribution, and for each stage of the run—*without any Past Hypothesis*, without a postulate of a special low-entropy beginning[^4]. The same is proved for Shannon entropy *itself*: in whole numbers—under mixing by a matrix with rational entries; for the process of entropy—along the whole run, from any beginning; and for distributions whose probabilities are processes with a positive rational lower bound[^4].
 
 *In the class of doubly stochastic (mixing) steps, the arrow of time comes from the **structure of order** (majorization, L5) rather than from a special initial condition: the model second law is a consequence of the rule of mixing, not a postulate about the past.*
 
@@ -37,7 +37,7 @@ This is a strong ToS claim—and it is important to outline it honestly. In the 
 
 ## Random Walks
 
-The concrete processes are random walks. The walks on a *finite discrete line* (a segment) and on a circle are formalized as Markov chains on a finite carrier; in concrete discrete geometry the walk is linked to *approximations* of $\pi$[^5]. At every finite stage the walk is an Element. So is the equilibrium of a chain with rational transitions: for a chain on two states with transition probabilities $a$ and $b$ lying strictly between zero and one, the first state has weight $b/(a+b)$ in equilibrium—this is found from a single equation. The role-limit side is the *approach* to it: the distance to equilibrium is multiplied by $1-a-b$ at every step, becomes smaller than any given number, but at a finite step is, in general, not equal to zero[^6].
+The concrete processes are random walks. The walks on a *finite discrete line* (a segment) and on a circle are formalized as Markov chains on a finite carrier; in concrete discrete geometry the walk is linked to *approximations* of $\pi$[^5]. At every finite stage the walk is an Element. So is the equilibrium of a chain with rational transitions: for a chain on two states with transition probabilities $a$ and $b$ lying strictly between zero and one, the first state has weight $b/(a+b)$ in equilibrium—this is found from a single equation. The role-limit side is the *approach* to it: the distance to equilibrium is multiplied by $1-a-b$ at every step, becomes smaller than any given number, but at a finite step is, in general, not equal to zero. On any number of states $N$ the same approach is proved under the Doeblin condition—when all the transition probabilities are no less than some one positive number $\varepsilon_0$: the distance between two runs is multiplied at every step by at most $1-N\varepsilon_0$, the probability of each state is a Cauchy process, and its limit does not depend on the beginning[^6].
 
 ## E/R/R Analysis: The Markov Process as a System
 
@@ -57,12 +57,12 @@ Motion and its irreversibility are built; in the next chapter the measure of irr
 
 ---
 
-[^1]: `chapman_kolmogorov` (in `foundations/MixingGeneral`): $T^{m+n}=T^mT^n$ for a matrix of any size and all $m$, $n$; on concrete $2\times2$ matrices the same is computed in `chapman_kolmogorov_synthesis` (`ChapmanKolmogorov`). Machine-checked, 0 axioms.
-[^2]: `ck_golden_*` and `fibonacci_addition_*`: the transitions of the golden matrix realize the Fibonacci addition identities. Machine-checked, 0 axioms.
-[^3]: `start_majorizes_the_step` and `uniform_is_majorized_by_all` (in `foundations/MixingGeneral`): for any number of states the initial distribution majorizes the mixed one, and every distribution majorizes the uniform one. Examples on two states are `foundations/DoublyStochastic` and `foundations/MajorizationSchur`. Machine-checked, 0 axioms.
-[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run`, and `growth_from_the_uniform_iff` (in `foundations/MixingGeneral`). On two states: `the_pade_entropy_does_not_decrease_under_mixing` (in `DoublyStochasticForkBridge`); the maximum of $S_2$ at equilibrium is `binary_entropy_max` (in `ChannelCapacity`); sample points are `no_past_hypothesis_1..3` (in `foundations/SecondLaw`). Machine-checked, 0 axioms.
-[^5]: Random walks on a finite line and on a circle (`RandomWalkLine`/`RandomWalkCycle`) and the link to approximations of $\pi$ (`PiRandomWalk`, the first three stages); finite Markov chains, exact ℚ-arithmetic. Machine-checked, 0 axioms.
-[^6]: `two_state_equilibrium`, `two_state_distance`, `two_state_approach` (in `foundations/MixingGeneral`). Machine-checked, 0 axioms.
+[^1]: `chapman_kolmogorov` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): $T^{m+n}=T^mT^n$ for a matrix of any size and all $m$, $n$; on concrete $2\times 2$ matrices the same is computed in `chapman_kolmogorov_synthesis` (`src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`). Machine-checked, 0 axioms.
+[^2]: `ck_golden_00_1_1`, `ck_golden_00_3_3`, `fibonacci_addition_2_3`, and `fibonacci_addition_3_3` (in `src/stdlib/ChapmanKolmogorov.v`, 15 `Qed`): the transitions of the golden matrix realize the Fibonacci addition identities. Machine-checked, 0 axioms.
+[^3]: `start_majorizes_the_step` and `uniform_is_majorized_by_all` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`): for any number of states the initial distribution majorizes the mixed one, and every distribution majorizes the uniform one. Examples on two states are in `src/stdlib/foundations/DoublyStochastic.v` (14 `Qed`) and `src/stdlib/foundations/MajorizationSchur.v` (18 `Qed`). Machine-checked, 0 axioms.
+[^4]: `mixing_lowers_convex_sums`, `pade_entropy_does_not_fall`, `entropy_along_the_run`, and `growth_from_the_uniform_iff` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). On two states: `the_pade_entropy_does_not_decrease_under_mixing` (in `src/foundation/DoublyStochasticForkBridge.v`, 18 `Qed`); the maximum of $S_2$ at equilibrium is `binary_entropy_max` (in `src/information/ChannelCapacity.v`, 13 `Qed`); sample points are `no_past_hypothesis_1`, `no_past_hypothesis_2`, `no_past_hypothesis_3` (in `src/stdlib/foundations/SecondLaw.v`, 12 `Qed`). For Shannon entropy *itself*, on any number of states $N$, it is proved that it does not decrease: in whole numbers—under mixing by an integer matrix with equal row and column sums, that is, by a matrix with rational entries (`shannon_mixing_whole_numbers`); for the process of entropy, from any beginning (`shannon_entropy_does_not_fall`, `shannon_entropy_along_the_run`); for probabilities-as-processes with a positive rational lower bound (`real_shannon_mixing_nondecreasing`)—in `src/information/ShannonSecondLawAndProcessDistributions.v` (52 `Qed`). Machine-checked, 0 axioms.
+[^5]: Random walks on a finite line and on a circle (`src/stdlib/RandomWalkLine.v`, 12 `Qed`; `src/stdlib/RandomWalkCycle.v`, 9 `Qed`) and the link to approximations of $\pi$ (`src/stdlib/PiRandomWalk.v`, 11 `Qed`, the first three stages); finite Markov chains, exact ℚ-arithmetic. Machine-checked, 0 axioms.
+[^6]: On two states—`two_state_equilibrium`, `two_state_distance`, `two_state_approach` (in `src/stdlib/foundations/MixingGeneral.v`, 31 `Qed`). For any number of states $N$ under the Doeblin condition `doeblin_minorized` (all $T_{ij}\ge \varepsilon_0>0$): the $L^1$ distance between two runs is multiplied per step by at most $1-N\varepsilon_0$ (`dobrushin_l1_contraction`, `dobrushin_n_step_contraction`), the probability of each state is a Cauchy sequence (`general_markov_ergodic_cauchy`), the limit does not depend on the beginning (`ergodic_limit_independent_of_start`), and for a doubly stochastic chain the run converges to the uniform distribution (`doubly_stochastic_exponential_to_uniform`)—in `src/stdlib/TrajectoryStrongLLNAndMarkovErgodic.v` (43 `Qed`). Machine-checked, 0 axioms.
 
 ---
 

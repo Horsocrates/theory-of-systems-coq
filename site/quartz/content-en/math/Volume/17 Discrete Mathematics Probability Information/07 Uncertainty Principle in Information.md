@@ -2,7 +2,7 @@
 title: "Chapter 7. The Uncertainty Principle in Information"
 lang: en
 translationOf: "math/Том Математика/17 Дискретная математика, вероятность, информация/07 Принцип неопределённости в информации.md"
-sourceBlob: 70237fc36c41d73fba1154a72bd59bd5af055f9f
+sourceBlob: 9e28b58ae49084db8303103ca86191fcdbdcb9c8
 translated: 2026-12-16
 status: draft
 ---
@@ -67,9 +67,9 @@ The applied triad of the volume is complete. Information, as the number and as t
 
 ---
 
-[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_*` (in `heisenberg/InformationUncertainty`): the uncertainties of the blocks on the chain $K{=}16$ are given by a table, and the prices of a bit are computed from it. This is a *concrete computable ladder over ℚ*, not a general monotonicity theorem. Machine-checked, 0 axioms.
-[^2]: `information/LandauerConnection`: what is machine-closed is the *proportionality structure* of the erasure cost—$\mathtt{landauer\_cost} T b=T\cdot b$ (the cost is $\propto T$, $\propto$ the number of bits, zero at $T=0$; `landauer_connection_synthesis`); the factor $k\ln 2$ is absorbed into natural units. A structural/symbolic law linking information and energy, a bridge to the second law (Chapter 4) and to thermodynamics, not a full thermodynamic model. Machine-checked, 0 axioms.
-[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (in `process/ProcessWalshUncertainty`); in questions and bits—`questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (in `BitsUncertainty`). Machine-checked, 0 axioms.
+[^1]: `cost_at_B8`, `cost_at_B4`, `cost_at_B2`, `cost_at_full`, `first_bit_most_expensive`, `cost_monotone_B8_B4`, `cost_monotone_B4_B2` (in `src/stdlib/heisenberg/InformationUncertainty.v`, 9 `Qed`): the uncertainties of the blocks on the chain $K{=}16$ are given by a table, and the prices of a bit are computed from it. This is a *concrete computable ladder over ℚ*, not a general monotonicity theorem. Machine-checked, 0 axioms.
+[^2]: `src/information/LandauerConnection.v` (8 `Qed`): what is machine-closed is the *proportionality structure* of the erasure cost—$\mathtt{landauer\_cost}\;T\;b = T\cdot b$ (the cost is $\propto T$, $\propto$ the number of bits, zero at $T=0$; `landauer_cost`, `landauer_connection_synthesis`); the factor $k\ln 2$ is absorbed into natural units. A structural/symbolic law linking information and energy, a bridge to the second law (Chapter 4) and to thermodynamics, not a full thermodynamic model. Machine-checked, 0 axioms.
+[^3]: `walsh_donoho_stark_uncertainty`, `walsh_uncertainty_sharp_dirac`, `walsh_uncertainty_sharp_dc` (in `src/process/ProcessWalshUncertainty.v`, 30 `Qed`); in questions and bits—`questions_for_place_and_frequency`, `uncertainty_of_the_measure`, `the_bound_is_reached` (in `src/information/BitsUncertainty.v`, 5 `Qed`). Machine-checked, 0 axioms.
 
 ---
 
