@@ -2,7 +2,7 @@
 title: "Chapter 2. Depth = Rung of Omniscience"
 lang: en
 translationOf: "math/Том Математика/18 Процессная иерархия/02 Глубина = рунг всеведения.md"
-sourceBlob: 63296338e4c4b71bd489e172429a0de7bd9f3692
+sourceBlob: 31b69432555814d6a48b99514ea0ca1387b8d3c7
 translated: 2026-12-16
 status: draft
 ---
@@ -46,7 +46,7 @@ Here the ontology of the finitization boundary is visible in miniature. “Fires
 
 ## Higher Does Not Mean Deeper
 
-A continuation suggests itself: the higher the storey, the harder its question. This is not so. Take a decision about a thread—a point of storey 2—and ask the same about it: *is there a thread on which the decision says “yes,” or does it say “no” on every one?* A decision that reads a finite beginning distinguishes threads only by this beginning, and the beginnings of a given length are finitely many. The search ends, and the answer is obtained without any omniscience; the equality of two such decisions is decided in the same way[^9]. Storey 2 behaves here like the zeroth.
+A continuation suggests itself: the higher the storey, the harder its question. This is not so. Take a decision about a thread—a point of storey 2—and ask the same about it: *is there a thread on which the decision says “yes,” or does it say “no” on every one?* A decision that reads a finite beginning distinguishes threads only by this beginning, and the beginnings of a given length are finitely many. The search ends, and the answer is obtained without any omniscience; the equality of two such decisions is decided in the same way[^9]. Storey 2 behaves here like the zeroth. One storey higher the price returns: when all decisions read a finite beginning, the equality of two points of storey 3—those that do not distinguish equal decisions—costs as much as the equality of two threads: LPO if the decision on which the points diverge has to be indicated, and WLPO without it. This is proved for the storeys from the zeroth through the third; about the following ones there is no theorem.
 
 *The height of a storey does not set the depth. The depth is set by the question.*
 
@@ -100,18 +100,18 @@ Chapter 1 gave the ascent; this chapter has given its *scale of depth*. In the n
 
 ---
 
-[^1]: The files `HierarchyDepthLadder`, `RoleLimitLadder`, and `QuantifierDepthLadder`; machine-checked, 0 axioms. The principles of omniscience are *hypothesis-propositions* (Prop) here, not axioms: none of them is declared true; what is proved is only the implications between them and their collapse under the Law of Excluded Middle.
+[^1]: The files `src/foundation/HierarchyDepthLadder.v` (7 `Qed`), `src/foundation/RoleLimitLadder.v` (14 `Qed`), and `src/foundation/QuantifierDepthLadder.v` (25 `Qed`); machine-checked, 0 axioms. The principles of omniscience are *hypothesis-propositions* (`Prop`) here, not axioms: none of them is declared true; what is proved is only the implications between them and their collapse under the Law of Excluded Middle.
 [^2]: The irreversibility of the implications cannot be asserted without a model; invoking the Law of Excluded Middle, on the contrary, would *flatten* the ladder. Therefore the strictness of the rungs is cited as a known result rather than proved.
-[^3]: `level0_decidable`: equality on the zeroth storey is decidable. 0 axioms.
-[^4]: `the_level1_question_is_the_LPO_formula`: the question “fires or never” on the storey of predicates and LPO are the same formula; in the summary it stands as `level1_decision_is_LPO`. Machine-checked, 0 axioms.
-[^5]: The summary theorem `role_limit_ladder`: $\text{LPO}_\omega\to\text{LPO}\to\text{WLPO}\to\text{LLPO}$ (and $\text{LPO}\to$ Markov’s principle). Machine-checked, 0 axioms.
-[^6]: `lpo_omega_lpo`: the ability to decide “finitely or infinitely many firings” implies the ability to decide “does a single thread fire.” 0 axioms.
-[^7]: `lem_decides_level1`: the Law of Excluded Middle implies the decidability of the question of storey 1 (that is, LPO); `lem_lpo_omega` is the same for $\text{LPO}_\omega$, `excluded_middle_gives_every_rung` for every depth. 0 axioms.
-[^8]: `equality_on_level1_with_a_witness_is_LPO`, `equality_on_level1_without_a_witness_is_WLPO`. File `HierarchyDepthLadder`, 0 axioms.
-[^9]: `the_question_about_a_reading_is_decided`, `equality_of_readings_is_decided`: for decisions that read a finite beginning of a thread. File `TowerOfFloors`, 0 axioms.
-[^10]: `games_of_d_moves_are_determined_iff_rung`: for each $d$. Win and loss are given by the words “there is a move” and “for every move” (`outcome`), without negations. File `QuantifierDepthLadder`, 0 axioms.
-[^11]: `depth_0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; the summary is `depth_is_the_length_of_the_game`. File `QuantifierDepthLadder`, 0 axioms. That the rungs are distinct is not proved: that requires a model.
-[^12]: `bounded_games_are_determined_freely`: the winner is computed (`winner_below`). File `QuantifierDepthLadder`, 0 axioms.
+[^3]: `level0_decidable` (in `src/foundation/HierarchyDepthLadder.v`, 7 `Qed`): equality on the zeroth storey is decidable. 0 axioms.
+[^4]: `the_level1_question_is_the_LPO_formula` and `level1_decision_is_LPO` (in `src/foundation/HierarchyDepthLadder.v`, 7 `Qed`, the summary `hierarchy_depth_is_omniscience_grading`): the question “fires or never” on the storey of predicates and `LPO` are the same formula. Machine-checked, 0 axioms.
+[^5]: The summary theorem `role_limit_ladder` (in `src/foundation/RoleLimitLadder.v`, 14 `Qed`): `LPO_omega` $\to$ `LPO` $\to$ `WLPO` $\to$ `LLPO` (and `LPO` $\to$ Markov’s principle `MP`, `lpo_mp`). Machine-checked, 0 axioms.
+[^6]: `lpo_omega_lpo` (in `src/foundation/RoleLimitLadder.v`, 14 `Qed`): the ability to decide “finitely or infinitely many firings” implies the ability to decide “does a single thread fire.” 0 axioms.
+[^7]: `lem_decides_level1` (in `src/foundation/HierarchyDepthLadder.v`, 7 `Qed`): the Law of Excluded Middle implies the decidability of the question of storey 1 (that is, `LPO`); `lem_lpo_omega` (in `src/foundation/RoleLimitLadder.v`, 14 `Qed`) is the same for `LPO_omega`, `excluded_middle_gives_every_rung` (in `src/foundation/QuantifierDepthLadder.v`, 25 `Qed`) for every depth. Every rung is also given by two premises together—`YesNoChoice` and `LPO`: `yes_no_choice_and_LPO_give_every_rung` (in `src/settheory/NashWilliamsStepPriceAndKleeneBrouwer.v`, 61 `Qed`). Machine-checked, 0 axioms.
+[^8]: `equality_on_level1_with_a_witness_is_LPO`, `equality_on_level1_without_a_witness_is_WLPO` (in `src/foundation/HierarchyDepthLadder.v`, 7 `Qed`). 0 axioms.
+[^9]: `the_question_about_a_reading_is_decided`, `equality_of_readings_is_decided`: for decisions that read a finite beginning of a thread (`src/foundation/TowerOfFloors.v`, 24 `Qed`). One storey higher, under the premise `DecisionsReadBeginnings`: a thread is read as a point of storey 3 (`eval_at_thread`), and two threads are equal if and only if their points coincide on all the rows of the table of decisions `table` (`eval_at_thread_injective_on_table`). For points of storey 3 that do not distinguish equal decisions, the alternative “there is a decision on which they diverge, or they are equal on all decisions” is equivalent to `LPO` (`equality_on_floor3_with_witness_iff_LPO`), and without indicating the decision—to `WLPO` (`equality_on_floor3_without_witness_iff_WLPO`); the summary for storeys 0–3 is `floor_equality_periodicity_0_to_3` (`src/foundation/TransfiniteTowerAndFloorWidth.v`, 49 `Qed`). About the following storeys there are no theorems. Machine-checked, 0 axioms.
+[^10]: `games_of_d_moves_are_determined_iff_rung`: for each $d$. Win and loss are given by the words “there is a move” and “for every move” (`outcome`), without negations (in `src/foundation/QuantifierDepthLadder.v`, 25 `Qed`). 0 axioms.
+[^11]: `depth_0_is_free`, `depth_1_is_LPO`, `depth_2_is_LPO_omega`, `rung_gives_the_lower_one`; the summary is `depth_is_the_length_of_the_game` (in `src/foundation/QuantifierDepthLadder.v`, 25 `Qed`). 0 axioms. That the rungs are distinct is not proved: that requires a model.
+[^12]: `bounded_games_are_determined_freely`: the winner is computed (`winner_below`, in `src/foundation/QuantifierDepthLadder.v`, 25 `Qed`). 0 axioms.
 
 ---
 

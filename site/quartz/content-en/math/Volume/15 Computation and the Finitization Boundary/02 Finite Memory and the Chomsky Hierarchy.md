@@ -2,7 +2,7 @@
 title: "Chapter 2. Finite Memory and the Chomsky Ladder"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/02 Конечная память и лестница Хомского.md"
-sourceBlob: d0d2d1079df592e5d75de3af47e4a81d4ef083a7
+sourceBlob: 3cf0a51d9a342f4eddf93e7d240edfed698d15d4
 translated: 2026-12-16
 status: draft
 ---
@@ -16,7 +16,7 @@ Our system reads this as follows:
 > *how much memory a computation is entitled to occupy is exactly the measure of how far it stands from
 > the Element floor.*
 
-Fixed finite memory is the floor itself: everything it recognizes is decidable. Each added memory resource—a stack, a bounded tape, an unbounded tape—is a rung up, toward the role-limit top (halting, 15.3). This chapter lays the floor (the finite automaton), finds its *ceiling* (the pigeonhole wall), takes one step up *concretely* (the language $a^nb^n$ and the grammar that generates it), and then reads the whole Chomsky hierarchy as *one Element / role-limit gradient*, marked out by memory—formalizing the *lowest* rung and reading the whole ladder as a gradient.
+Fixed finite memory is the floor itself: everything it recognizes is decidable. Each added memory resource—a stack, a bounded tape, an unbounded tape—is a rung up, toward the role-limit top (halting, 15.3). This chapter lays the floor (the finite automaton and the regular expressions, by Kleene’s theorem), finds its *ceiling* (the pigeonhole wall), climbs the rungs *concretely* (the language $a^nb^n$ for the stack and the language $0^n 1 0^n 1 0^n$ for the bounded tape, up to the diagonal halting language at the top), and reads the whole four-rung Chomsky hierarchy as *one machine-checked Element / role-limit gradient*, marked out by memory.
 
 ## The Finite Automaton: The Element Floor
 
@@ -60,15 +60,14 @@ Putting the rungs together, we obtain a ladder in which each rung *adds memory*:
 
 | **Class** | **Memory** | **Place in the gradient** |
 |---|---|---|
-| regular | finite control | the Element floor: membership is decidable |
-| $\subsetneq$ context-free | ${}+{}$ stack | a *proved* rung (via $a^nb^n$) |
-| $\subsetneq$ context-sensitive | ${}+{}$ bounded tape | a tier higher (LBA; not formalized) |
-| $\subsetneq$ recursively enumerable | full tape | the top: membership reduces to halting (semi-decidable; 15.3) |
+| regular | finite control | the Element floor: membership is decidable (`membership_decidable`, Kleene’s theorem `regex_iff_regular_recognized`) |
+| $\subsetneq$ context-free | ${}+{}$ stack | a *proved* rung (via $a^nb^n$, `regular_strictly_inside_fin_context_free`) |
+| $\subsetneq$ context-sensitive | ${}+{}$ bounded tape | a *proved* decidable rung (`context_sensitive_element_drawn`, the separation via $0^n 1 0^n 1 0^n$) |
+| $\subsetneq$ recursively enumerable | full tape | the *proved* top (`DiagHaltsBits`, `chomsky_four_rungs_strict`; the diagonal of 15.3) |
 
 In ordinary textbooks the Chomsky hierarchy is a *taxonomy of grammar formats*. In our system it is **one graded Element / role-limit gradient**, and the parameter of the grading is memory. The bottom is the decidable Element floor; the top is the halting role-limit; each rung adds a memory resource and climbs the gradient. “*How undecidable for a given class of memory*” $={}$“*how far above the floor*.” The hierarchy turns out to be the *fine structure* of the central cut of 15.1: between “boundedly decidable” and “unboundedly a role-limit” there lies a *graded ladder*, not a wall.
 
-**An honest boundary of tier.**  The *lower* tier is machine-checked (0 axioms): the decidability of the floor (`membership_decidable`), its closure, the pigeonhole wall, the DFA nonregularity of $a^nb^n$, and the first strict rung $\text{regular}\subsetneq\text{context-free}$. The rest of the ladder (context-free ${}\subsetneq{}$ context-sensitive ${}\subsetneq{}$ recursively enumerable), the Kleene equivalence (regular expressions${}\leftrightarrow{}$DFA),
-and the characterization of context-free languages by pushdown automata are a standard mathematical reading, *not* formalized separately; the undecidability of the top (RE${}={}$halting) is the diagonal of 15.3.
+**An honest boundary of tier.** The whole four-rung strict ladder is machine-checked at **0 axioms** (`KleeneRegexChomskyFull.v`, 163 `Qed`): the subset construction NFA${}\leftrightarrow{}$DFA (`nfa_iff_regular_recognized`), Kleene’s theorem in both directions (`regex_iff_regular_recognized`), the Chomsky normal form and the Bar-Hillel pumping lemma (`cfl_pumping_lemma`), the separation of the context-free languages from the languages of noncontracting context-sensitive grammars by the witness $\{0^n 1 0^n 1 0^n\}$ (`fin_context_free_strictly_inside_context_sensitive`), the Element decidability of every context-sensitive language and its compilation into a total program of `WhileLanguage.v` (`context_sensitive_element_drawn`, `context_sensitive_is_while_decidable_bool`), and the strict separation of the top by the diagonal halting language (`context_sensitive_strictly_inside_re_bool`, `chomsky_four_rungs_strict`). The rungs are given as follows: the context-free and the context-sensitive ones by grammars (the context-sensitive ones by noncontracting grammars), the top by semi-decidability by a program of `WhileLanguage.v`. Their automaton characterizations—the pushdown automaton and the linear bounded automaton—and the grammars of general form for the top remain a standard reading.
 
 ## E/R/R Analysis: The Ladder as a Gradient of Roles
 
@@ -88,16 +87,16 @@ and the characterization of context-free languages by pushdown automata are a st
 
 ## What the Chapter Has Prepared
 
-The floor has been laid (finite memory: decidable membership), the ceiling found (pigeonhole / pumping), the first rung climbed *concretely* ($a^nb^n$ is generated by the grammar $S\to\varepsilon\mid aSb$ but recognized by no DFA—hence $\text{regular}\subsetneq\text{context-free}$), and the whole Chomsky hierarchy has been read as *one Element / role-limit gradient*, marked out by memory. The whole proved layer of the chapter is 0-axiom and machine-checked: DFA / NFA, the regular Element floor, pumping / pigeonhole, the nonregularity of $a^nb^n$, and the first strict rung. The upper tiers are honestly named as a standard reading, not passed off as checked.
+The floor has been laid (finite memory: decidable membership), the ceiling found (pigeonhole / pumping), the first rung climbed *concretely* ($a^nb^n$ is generated by the grammar $S\to\varepsilon\mid aSb$ but recognized by no DFA—hence $\text{regular}\subsetneq\text{context-free}$), and the whole Chomsky hierarchy has been read as *one Element / role-limit gradient*, marked out by memory. The whole proved layer of the chapter is 0-axiom and machine-checked: DFA / NFA with the subset construction and Kleene’s theorem, the regular Element floor, both pumping lemmas (the regular one and Bar-Hillel’s), the witnesses $a^nb^n$, $0^n 1 0^n 1 0^n$, `DiagHaltsBits`, and the whole four-rung strict ladder `chomsky_four_rungs_strict` (the automaton characterizations of the rungs remain a reading).
 
 The very top of the ladder—membership in a recursively enumerable language—is semi-decidable and reduces to halting ($\mathrm{halts}$): this is exactly the role-limit whose engine is the *fixed-point diagonal*. Chapter 15.3 opens this engine: one diagonal driving halting, Rice, Cantor, and Kolmogorov.
 
 ---
 
-[^1]: The mechanics of finite automata is in `src/stdlib/Automata.v` (DFA/NFA). The Element floor is `src/cs/RegularElementFloor.v` (9 Qed, **0 axioms**): `run` (the run of the automaton over a word), `accepts` (acceptance), `membership_decidable` (the decidability of membership), `complement_spec`; closure under intersection and union is via the product of automata (`dprod`, `run_prod`, `intersection_spec`, `union_spec`). The closure of the class itself, with the finiteness of the number of states, is in `src/cs/ContextFreeLanguages.v`: `regular_complement`, `regular_intersection`, `regular_union`.
+[^1]: The mechanics of finite automata is in `src/stdlib/Automata.v` (20 `Qed`, `DFA` and `NFA`). The Element floor is `src/cs/RegularElementFloor.v` (9 `Qed`, **0 axioms**): `run` (the run of the automaton over a word), `accepts` (acceptance), `membership_decidable` (the decidability of membership), `complement_spec`; closure under intersection and union is via the product of automata (`dprod`, `run_prod`, `intersection_spec`, `union_spec`). The closure of the class itself, with the finiteness of the number of states, is in `src/cs/ContextFreeLanguages.v` (15 `Qed`): `regular_complement`, `regular_intersection`, `regular_union`. The semantics of the complement `dfa_complement` from `Automata.v`, the Rabin–Scott subset construction `nfa_to_dfa`, and Kleene’s theorem in both directions for regular expressions are proved in `src/cs/KleeneRegexChomskyFull.v` (163 `Qed`, **0 axioms**): `dfa_complement_accepts`, `nfa_to_dfa_accepts`, `nfa_iff_regular_recognized`, `RegExp`, `regex_iff_regular_recognized`.
 [^2]: `src/cs/PumpingRoleLimit.v` (11 Qed, **0 axioms**): a revisited state is a loop (`loop_pump`), pumping preserves the final state (`pump_preserves`); the language $a^nb^n$ is `word_a`, `word_b`, `In_L`; the letter counters `cF`/`cT` and the balance `anbn_balanced` (if $a^j b^i\in L$, then $i=j$). The pumping lemma for any word of a regular language is `ContextFreeLanguages.pumping_lemma`.
 [^3]: The unconditional absence of a DFA is `src/cs/PumpingPigeonhole.v` (4 Qed, **0 axioms**): the pigeonhole on prefix states (`gpref`, `gpref_collision`) gives `no_dfa_for_anbn_unconditional`.
-[^4]: `src/cs/ChomskyHierarchy.v` (8 Qed, **0 axioms**): `CFG_anbn` (the rules $S\to\varepsilon\mid aSb$), `CFG_anbn_iff_In_L` (the grammar generates EXACTLY $a^nb^n$), `regular_recognized` (formally: “some DFA recognizes”), `regular_subsetneq_context_free` ($a^nb^n$ is generated by a grammar and is not regular). The class and the strict inclusion are in `src/cs/ContextFreeLanguages.v` (15 Qed, **0 axioms**): `Grammar`, `context_free`, `regular_is_context_free`, `regular_strictly_inside_context_free`.
+[^4]: `src/cs/ChomskyHierarchy.v` (8 `Qed`, **0 axioms**): `CFG_anbn` (the rules $S\to\varepsilon\mid aSb$), `CFG_anbn_iff_In_L` (the grammar generates EXACTLY $a^nb^n$), `regular_recognized` (formally: “some DFA recognizes”), `regular_subsetneq_context_free` ($a^nb^n$ is generated by a grammar and is not regular). The class and the strict inclusion are in `src/cs/ContextFreeLanguages.v` (15 `Qed`, **0 axioms**): `Grammar`, `context_free`, `regular_is_context_free`, `regular_strictly_inside_context_free`. The Chomsky normal form, the Bar-Hillel pumping lemma for finitely generated context-free grammars, noncontracting context-sensitive grammars with the decidability of membership, the witness $\{0^n 1 0^n 1 0^n\}$, the compilation of every context-sensitive grammar into a total program of `WhileLanguage.v`, and the strict four-rung Chomsky ladder (the top rung is the languages semi-decidable by a program of `WhileLanguage.v`) are set out in `src/cs/KleeneRegexChomskyFull.v` (163 `Qed`, **0 axioms**): `cfl_pumping_lemma`, `context_sensitive_element_drawn`, `fin_context_free_strictly_inside_context_sensitive`, `context_sensitive_is_while_decidable_bool`, `context_sensitive_strictly_inside_re_bool`, `chomsky_four_rungs_strict`.
 
 ---
 

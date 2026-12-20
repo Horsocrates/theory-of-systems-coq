@@ -2,7 +2,7 @@
 title: "Chapter 2. Graph Theory: Connectivity, Cycles, Curvature"
 lang: en
 translationOf: "math/Том Математика/17 Дискретная математика, вероятность, информация/02 Теория графов — связность, циклы, кривизна.md"
-sourceBlob: 66c272d3beac016abf582c860c30011b9b4520ab
+sourceBlob: 1887f7d2574dfa750c49eeaeed1772e309fc1123
 translated: 2026-12-16
 status: draft
 ---
@@ -25,6 +25,8 @@ A graph is built from the empty one by adding vertices and edges; the membership
 The main questions about a graph—whether one vertex is *reachable* from another and whether there is a *cycle*—are settled by depth-first search. And the key P4 point: this search *terminates*, because the graph is finite, and the depth of the search is bounded by the number of vertices itself. The bound loses nothing: from every path the repetitions can be removed, and a path without repetitions is no longer than the list of vertices. Therefore the answer of the search is correct in both directions: “yes” when a path exists, “no” when it does not[^2].
 
 *The fuel bound is finitization itself: a search over a finite graph must stop, and reachability becomes an Element predicate.*
+
+On a finite graph the connected components are counted as well. A new edge either joins two components, and their number drops by one, or lies within a single component, and their number stays the same. Hence the count: there are no more vertices than edges and components together; equality is the mark of a forest, that is, of a graph in which the removal of any edge disconnects its ends; and the three definitions of a tree—“connected and without cycles,” “connected and with one edge fewer than vertices,” “without cycles and with one edge fewer than vertices”—are equivalent[^2].
 
 The comparison with the finitization boundary is direct. Reachability in a finite graph is a terminating process (Element). Reachability in an *infinite* graph is already the role-limit side: the search may not terminate. The price has been measured on the simplest such graph, a single infinite path: the answer “arrives—does not arrive” for every path is equivalent to LPO[^7]. Discreteness keeps us on the finite side precisely because the fuel is finite.
 
@@ -58,13 +60,13 @@ The structure and its spectrum are built; in the next chapter a measure is laid 
 
 ---
 
-[^1]: `Graph` as a pair of lists `mkGraph`; `has_node`, `has_edge` (Boolean, decidable), `neighbors`, `out_degree`, `well_formed`. Machine-checked, 0 axioms.
-[^2]: `is_reachable` and `is_acyclic_bool` are Boolean functions computed by fuel-bounded search (fuel $=$ the number of vertices). Their correctness in both directions on every correctly written graph is `is_reachable_correct` and `is_acyclic_correct` (in `graph/GraphReachability`); the shortening of a path is `path_without_repetition`. Machine-checked, 0 axioms.
-[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (in `graph/GraphLaplacianGeneral`)—for every finite graph; on the path of four vertices the same is computed explicitly (`graph_laplacian`, `L_row_sum_*`). Machine-checked, 0 axioms.
-[^4]: `laplacian_energy` (the sum of the squares of the differences along the edges), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (in `graph/GraphLaplacianGeneral`). Machine-checked, 0 axioms.
-[^5]: `graph/SpectralEntropy` and `graph/GraphPropagator`: tables of values for several graphs and their comparison; `laplacian_mass_gap_connection`: the matrix entries from which the gap is composed on the path of four vertices. Reading the gap as a mass gap is a bridge to physics, not a theorem about a general graph. Machine-checked, 0 axioms.
-[^6]: The discrete Forman curvature along the edges of an adjacency list is `forman_curvature` (in `physics/GraphCurvature`); the sum of the angle defects of the Platonic solids is `geometry/DiscreteGaussBonnet`. The graph zoo and the graph–physics synthesis (`graph/GraphZoo`, `graph/GraphPhysicsSynthesis`, the Anderson model) gather the bridges to physics on chosen graphs. Machine-checked, 0 axioms.
-[^7]: `reachability_on_infinite_paths_is_LPO` (in `graph/GraphReachability`). Machine-checked, 0 axioms: the equivalence is asserted; LPO itself is not assumed.
+[^1]: `Graph` as a pair of lists `mkGraph`; `has_node`, `has_edge` (Boolean, decidable), `neighbors`, `out_degree`, `well_formed` (in `src/stdlib/Graph.v`, 30 `Qed`). A greedy coloring of the vertices with the choice of the least free color: if every vertex has no more than $K$ neighbors with smaller numbers, the coloring is proper and uses colors from $0$ to $K$—`greedy_coloring`, `greedy_proper_symmetric`, `greedy_uses_at_most_K_plus_1_colors` (in `src/combinatorics/GreedyColoring.v`, 19 `Qed`). Machine-checked, 0 axioms.
+[^2]: `is_reachable` and `is_acyclic_bool` (in `src/stdlib/Graph.v`, 30 `Qed`) are Boolean functions computed by fuel-bounded search (fuel $=$ the number of vertices). Their correctness in both directions on every correctly written graph is `is_reachable_correct` and `is_acyclic_correct` (in `src/stdlib/graph/GraphReachability.v`, 13 `Qed`); the shortening of a path is `path_without_repetition`. For undirected graphs: the number of connected components `num_components` and its step on the addition of an edge (`num_components_add_edge`), the inequality $|V|\le |E|+c(G)$ (`euler_components_edges_lower_bound`), the characterization of a forest by the equality $|E|+c(G)=|V|$ (`undir_acyclic_iff_euler`; a forest is defined by the condition “every edge is a bridge”), and the equivalence of the three definitions of a tree (`tree_three_way_equivalence`) are in `src/combinatorics/HallMarriageGeneralAndRamsey34.v` (57 `Qed`). Machine-checked, 0 axioms.
+[^3]: `laplacian_is_degree_minus_adjacency`, `laplacian_symmetric`, `laplacian_row_sum_zero` (in `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`)—for every finite graph; on the path of four vertices the same is computed explicitly (`graph_laplacian`, `L_row_sum_0`, `L_row_sum_1`, `L_row_sum_2`, `L_row_sum_3` in `src/stdlib/GraphLaplacian.v`, 12 `Qed`). Machine-checked, 0 axioms.
+[^4]: `laplacian_energy` (the sum of the squares of the differences along the edges), `eigenvalues_are_nonnegative`, `zero_energy_is_constant_on_parts`, `connected_iff_only_constants` (in `src/stdlib/graph/GraphLaplacianGeneral.v`, 18 `Qed`). Machine-checked, 0 axioms.
+[^5]: `src/stdlib/graph/SpectralEntropy.v` (12 `Qed`) and `src/stdlib/graph/GraphPropagator.v` (14 `Qed`): tables of values for several graphs and their comparison; `laplacian_mass_gap_connection` (in `src/stdlib/GraphLaplacian.v`, 12 `Qed`): the matrix entries from which the gap is composed on the path of four vertices. Reading the gap as a mass gap is a bridge to physics, not a theorem about a general graph. Machine-checked, 0 axioms.
+[^6]: The discrete Forman curvature along the edges of an adjacency list is `forman_curvature` (in `src/physics/GraphCurvature.v`, 15 `Qed`); the sum of the angle defects of the five Platonic solids equals $4\pi$ (`tetra_defect`, `cube_defect`, `octa_defect`, `dodeca_defect`, `icosa_defect`), and the Euler characteristic of each equals $2$ (`platonic_euler`; in `src/geometry/DiscreteGaussBonnet.v`, 9 `Qed`). The graph zoo and the graph–physics synthesis (`src/stdlib/graph/GraphZoo.v`, 16 `Qed`; `src/stdlib/graph/GraphPhysicsSynthesis.v`, 7 `Qed`; the Anderson model `src/stdlib/graph/AndersonModel.v`, 17 `Qed`) gather the bridges to physics on chosen graphs. Machine-checked, 0 axioms.
+[^7]: `reachability_on_infinite_paths_is_LPO` (in `src/stdlib/graph/GraphReachability.v`, 13 `Qed`). Machine-checked, 0 axioms: the equivalence with `LPO` is asserted; `LPO` itself is not assumed.
 
 ---
 

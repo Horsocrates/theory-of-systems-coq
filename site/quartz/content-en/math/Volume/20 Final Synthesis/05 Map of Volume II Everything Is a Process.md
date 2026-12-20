@@ -2,7 +2,7 @@
 title: "Chapter 5. The Map of the Volume: Everything Is a Process"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/05 Карта Тома II всё — процесс.md"
-sourceBlob: 5c73ded8274d96ec469fd9f73a09c3a9b0545834
+sourceBlob: 9745265b8d4d09c4420d59c6cd2acc5317145b7d
 translated: 2026-12-16
 status: draft
 ---
@@ -87,7 +87,7 @@ The positive map has been drawn. One last thing remains—an honest summary: wha
 ---
 
 [^1]: The anchors are checked against their own chapters (the references are gathered in § “The Map of the Volume”); not every item is a full classical theorem in the traditional sense. The level is “a new framing of the known”: a classical result plus its process reading.
-[^2]: The anchors are checked against the corresponding chapters: $\sqrt2$—`no_rational_sqrt2`; Galois—`galois_group_four_distinct`; the Riemann Hypothesis—`RH_forms_equivalent` (a *structural* anchor, not a proof of RH); computation—`cs/HaltingRoleLimit`; the $\infty$-small—`nonstandard_synthesis`; the seed—`one_seed` (in `OneSeedFourFaces`); the price of the general question—`what_decides_a_question` (Chapter 1); $ℝ$ as a Cauchy process, equations, the manifold, function, probability—by the files of their parts. The Element fragments presented are, as a rule, 0-axiom (Chapter 1).
+[^2]: The anchors are checked against the corresponding chapters: $\sqrt2$—`no_rational_sqrt2` (`src/analysis/Sqrt2Irrational.v`, 14 `Qed`); finite and periodic continued fractions—`continued_fraction_lagrange_synthesis_0ax` (`src/numbertheory/ContinuedFractionTerminationAndLagrange.v`, 47 `Qed`); Galois—`galois_group_four_distinct` (`src/algebra/GaloisDegreeQ23.v`, 7 `Qed`); the Riemann Hypothesis—`RH_forms_equivalent` (`src/zeta/RH_Forms.v`, 26 `Qed`; a *structural* anchor, not a proof of RH); computation—`src/cs/HaltingRoleLimit.v` (13 `Qed`); the $\infty$-small—`nonstandard_synthesis` (`src/nonstandard/NonstandardOverProcessesSynthesis.v`, 11 `Qed`); the seed—`one_seed` (in `src/nonstandard/OneSeedFourFaces.v`, 8 `Qed`); the price of the general question—`what_decides_a_question` (`src/foundation/WhatDecidesAQuestion.v`, 5 `Qed`) and the table of prices of questions `six_tier_question_price_hierarchy_0ax` (`src/foundation/QuestionPriceHierarchyAndCantorBendixson.v`, 47 `Qed`; Chapter 1); a conjunction of the results of the Final Synthesis—`volume_matematika_final_synthesis_0ax` (`src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v`, 53 `Qed`); $\mathbb{R}$ as a Cauchy process (`src/CauchyReal.v`, 21 `Qed`), equations, the manifold, function, probability—by the files of their parts. The Element fragments presented are, as a rule, 0-axiom (Chapter 1).
 
 ---
 

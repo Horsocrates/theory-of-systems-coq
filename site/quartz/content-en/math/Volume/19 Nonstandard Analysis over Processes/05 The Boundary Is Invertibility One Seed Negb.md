@@ -2,7 +2,7 @@
 title: "Chapter 5. The Boundary and Invertibility; One Seed negb"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/05 Граница — это обратимость; одно семя negb.md"
-sourceBlob: 638cedc631078fba30fc05d891f694c35b58827a
+sourceBlob: 1797e973eaa9accf31fb141fd1800294d568b664
 translated: 2026-12-16
 status: draft
 ---
@@ -30,7 +30,7 @@ And this invertibility is one and the same on two arenas. On integer $2\times2$ 
 What do the four exclusions of the far side have in common? One anti-fixed point. The complement flip $\negbb$ has no fixed point: $\negbb b\neq b$[^5]. Put in place of $\negbb$ any map $f$ of the two answers into themselves. Each of the four exclusions holds for $f$ *exactly when* $f$ leaves no answer in place, and such a map is unique—negation itself[^15]. In this sense the seed is single, and this is a theorem, not a list:
 
 - **algebra**—the zero divisor: the indicators of the split give $\ind S\cdot\ind\neg S\sim 0$ and $\ind S+\ind\neg S\sim 1$;
-- **measure**—the primeness of the ultrafilter: $m S\neq m \neg S$ is *derived* from $\negbb b\neq b$ (Chapter 4)[^6];
+- **measure**—the primeness of the ultrafilter: $m(S)\neq m(\neg S)$ is *derived* from $\negbb b\neq b$ (Chapter 4)[^6];
 - **counting**—uncountability: there is no surjection $ℕ\to 2^{ℕ}$ (the diagonal $d=\lambda k. \negbb(e_k k)$, Cantor);
 - **membership**—Russell: there is no naive comprehension.
 
@@ -66,21 +66,21 @@ It remains to apply the verdict to the constructions “beyond the boundary” t
 
 ---
 
-[^1]: `delta_is_unit` (in `UnitZeroDivisorBoundary`): $\delta$ is nonzero everywhere, the inverse is $n\mapsto n+1$. Machine-checked, 0 axioms.
-[^2]: `even_ind_is_zero_divisor`. Machine-checked, 0 axioms.
-[^3]: `det_pm1_iff_invertible` (in `BoundaryIsInvertibility`): $\det$ is multiplicative, the inverse is $\mathrm{adj}$ for $\det=1$ and $-\mathrm{adj}$ for $\det=-1$. Anchors: the unimodular $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ is invertible, while $\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$ ($\det 2$) is not, over $ℤ$ (but it is invertible over $ℚ$—invertibility is relative to the arena). Machine-checked, 0 axioms.
-[^4]: `two_atlases_one_invertibility` (the summary theorem, 13 Qed): units on both arenas (matrices with $\det\pm1$; constant germs $q\neq0$) and non-units (in the germ arena, zero divisors; in the matrix arena, $\det\neq\pm1$, not zero divisors). Machine-checked, 0 axioms. The link with all five engines of the atlas is a citation.
-[^5]: `negb_no_fixpoint`. Machine-checked, 0 axioms.
-[^6]: The naive bridge “undecided $=$ non-measurable” is *false*: the evens are undecided by the Fréchet filter but measurable with density $1/2$. The correct bridge: an ultrafilter is a *two-valued* measure, and the undecided is exactly what the two-valued Fréchet premeasure assigns neither $0$ nor $1$ (`undecided_premeasure_undetermined`). Machine-checked, 0 axioms.
-[^7]: `seed_diagonal_bridge` (in `SeedDiagonalBridge`, 6 Qed): $\negbb b\neq b$ implies Cantor (`cantor_no_surjection`), primeness (`uf_complement_distinct`), and the divisor (`complement_product_zero`). Machine-checked, 0 axioms.
-[^8]: `lawvere` (in `RoleLimitIsP1Shadow`): the diagonal $h=\lambda y. f(g y y)$ is realized by some $x$. Machine-checked, 0 axioms.
-[^9]: `cantor_uncountable` and `russell_no_comprehension`; the summary theorem `rolelimit_is_p1_shadow` (6 Qed). Machine-checked, 0 axioms.
-[^10]: `only_unit_is_element` is a reading of the table `pole_of`, written by hand; the summary theorem `finitization_boundary_generating_structure` (in `FinitizationBoundaryGeneratingStructure`, 11 Qed) gathers the statements of the chapter. Machine-checked, 0 axioms.
-[^11]: `invertible_and_finitely_given_are_two_questions` (in `GermRing`). Machine-checked, 0 axioms.
-[^12]: `three_readings_of_a_decided_set` and `undecided_iff_two_zero_divisors` (in `GermDichotomy`). Machine-checked, 0 axioms.
-[^13]: `invertibility_depends_on_the_ring` (in `GermRing`): a finite inverse exists exactly for those germs that, from some stage on, stand away from zero by no less than a given rational number. Machine-checked, 0 axioms.
-[^14]: `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy`). Machine-checked, 0 axioms.
-[^15]: `one_seed` (in `OneSeedFourFaces`): five readings of a single condition—membership, counting, algebra, measure, and a sequence of answers that stops at none of them; `the_only_such_map_is_negation`. Machine-checked, 0 axioms.
+[^1]: `delta_is_unit` (in `UnitZeroDivisorBoundary.v`, 11 `Qed`): $\delta$ is nonzero everywhere, the inverse is $n\mapsto n+1$. Machine-checked, 0 axioms.
+[^2]: `even_ind_is_zero_divisor` (in `UnitZeroDivisorBoundary.v`). Machine-checked, 0 axioms.
+[^3]: `det_pm1_iff_invertible` (in `BoundaryIsInvertibility.v`, 13 `Qed`): $\det$ is multiplicative, the inverse is $\mathrm{adj}$ for $\det=1$ and $-\mathrm{adj}$ for $\det=-1$. Anchors: the unimodular $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ is invertible, while $\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$ ($\det 2$) is not, over $ℤ$ (but it is invertible over $ℚ$—invertibility is relative to the arena). Machine-checked, 0 axioms.
+[^4]: `two_atlases_one_invertibility` (in `BoundaryIsInvertibility.v`, 13 `Qed`): units on both arenas (matrices with $\det\pm1$; constant germs $q\neq0$) and non-units (in the germ arena, zero divisors; in the matrix arena, $\det\neq\pm1$, not zero divisors). Machine-checked, 0 axioms. The link with all five engines of the atlas is a citation.
+[^5]: `negb_no_fixpoint` (in `SeedDiagonalBridge.v`, 6 `Qed`). Machine-checked, 0 axioms.
+[^6]: The naive bridge “undecided $=$ non-measurable” is *false*: the evens are undecided by the Fréchet filter but measurable with density $1/2$ (`evens_loeb_density_half`, `evens_undecided_by_frechet_yet_loeb_half` in `src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). The correct bridge: an ultrafilter is a *two-valued* measure, and the undecided is exactly what the two-valued Fréchet premeasure assigns neither $0$ nor $1$ (`undecided_premeasure_undetermined` in `SeedMeasureBridge.v`, 10 `Qed`). Machine-checked, 0 axioms.
+[^7]: `seed_diagonal_bridge` (in `SeedDiagonalBridge.v`, 6 `Qed`): $\negbb b\neq b$ implies Cantor (`cantor_no_surjection`), primeness (`uf_complement_distinct`), and the divisor (`complement_product_zero`). Machine-checked, 0 axioms.
+[^8]: `lawvere` (in `RoleLimitIsP1Shadow.v`, 6 `Qed`): the diagonal $h=\lambda y. f(g y y)$ is realized by some $x$. Machine-checked, 0 axioms.
+[^9]: `cantor_uncountable` and `russell_no_comprehension`; the summary theorem `rolelimit_is_p1_shadow` (in `RoleLimitIsP1Shadow.v`, 6 `Qed`). Machine-checked, 0 axioms.
+[^10]: `only_unit_is_element` is a reading of the table `pole_of`, written by hand; the summary theorem `finitization_boundary_generating_structure` (in `FinitizationBoundaryGeneratingStructure.v`, 11 `Qed`) gathers the statements of the chapter. Machine-checked, 0 axioms.
+[^11]: `invertible_and_finitely_given_are_two_questions` (in `GermRing.v`, 31 `Qed`). Machine-checked, 0 axioms.
+[^12]: `three_readings_of_a_decided_set` and `undecided_iff_two_zero_divisors` (in `GermDichotomy.v`, 22 `Qed`). Machine-checked, 0 axioms.
+[^13]: `invertibility_depends_on_the_ring` (in `GermRing.v`): a finite inverse exists exactly for those germs that, from some stage on, stand away from zero by no less than a given rational number. Machine-checked, 0 axioms.
+[^14]: `unit_or_zero_divisor_is_LPO_omega` (in `GermDichotomy.v`, 22 `Qed`); from a free two-valued measure and Markov’s principle `MP` this dichotomy follows (`free_measure_and_markov_give_unit_or_zero_divisor` in `src/nonstandard/FreeUltrafilterLadderAndSaturation.v`, 53 `Qed`). Machine-checked, 0 axioms.
+[^15]: `one_seed` (in `OneSeedFourFaces.v`, 8 `Qed`): five readings of a single condition—membership, counting, algebra, measure, and a sequence of answers that stops at none of them; `the_only_such_map_is_negation`. Machine-checked, 0 axioms.
 
 ---
 

@@ -2,7 +2,7 @@
 title: "Chapter 1. The Infinitesimal as a Process"
 lang: en
 translationOf: "math/Том Математика/19 Нестандартный анализ над процессами/01 Бесконечно малое как процесс.md"
-sourceBlob: 7a278c2f077e4157e5a00a1067c3180c2711f3a5
+sourceBlob: cfd3192b070d2e5dfda3063de705abee5ec45050
 translated: 2026-12-16
 status: draft
 ---
@@ -57,15 +57,15 @@ The infinitesimal has been built as a process. The next chapter brings the *shad
 
 ---
 
-[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\delta\not\sim 0$ as a germ), `delta_infinitesimal` (the role of the $\infty$-small: $\forall\varepsilon>0\;\exists N\;\forall n\ge N\;|\delta_n|<\varepsilon$), the definition `g_infinitesimal` (in `GermInfinitesimal`). Machine-checked, 0 axioms.
-[^2]: `omega` $=n{+}1$, `omega_infinite` (the role of the $\infty$-large), `omega_delta_one` ($\omega\cdot\delta\sim 1$ as germs). Machine-checked, 0 axioms.
-[^3]: `even_ind`, `odd_ind`, `zero_divisors_exist`: $E\not\sim 0$, $O\not\sim 0$, but $E\cdot O\sim 0$. Machine-checked, 0 axioms.
-[^4]: `infinitesimal_add` (closure under addition) and `finite_times_infinitesimal` (finite $\times \infty$-small $=\infty$-small), with the definitions `g_finite`/`g_infinitesimal` (in `GermInfinitesimal`). Machine-checked, 0 axioms.
-[^5]: `germ_ring_infinitesimal_summary` (in `GermInfinitesimal`): the summary theorem of the Element core. Machine-checked, 19 Qed, 0 axioms.
-[^6]: `germs_are_a_ring` and `rationals_stand_in_the_ring` (in `GermRing`). Machine-checked, 0 axioms.
-[^7]: `equal_numbers_iff_infinitesimal_difference`; the finite germs are a ring with unit, and the infinitesimals are its ideal: `infinitesimals_are_an_ideal_of_the_finite_germs`; without the word “finite” this is false: `infinitesimals_are_not_an_ideal_of_all_germs` (in `GermRing`). Machine-checked, 0 axioms.
-[^8]: `the_three_roles_do_not_exhaust_the_germs` (in `GermRing`). An infinitely large germ is invertible, and its inverse is infinitesimal: `an_infinite_germ_has_an_infinitesimal_inverse`. Machine-checked, 0 axioms.
-[^9]: `zero_or_not_is_LPO_omega` (in `GermDichotomy`). Machine-checked, 0 axioms.
+[^1]: `delta` $=1/(n{+}1)$, `delta_nonzero` ($\delta\not\sim 0$ as a germ), `delta_infinitesimal` (the role of the $\infty$-small: $\forall\varepsilon>0\;\exists N\;\forall n\ge N\;|\delta_n|<\varepsilon$), the definition `g_infinitesimal` (in `GermInfinitesimal.v`, 19 `Qed`). Machine-checked, 0 axioms.
+[^2]: `omega` $=n{+}1$, `omega_infinite` (the role of the $\infty$-large), `omega_delta_one` ($\omega\cdot\delta\sim 1$ as germs; in `GermInfinitesimal.v`). Machine-checked, 0 axioms.
+[^3]: `even_ind`, `odd_ind`, `zero_divisors_exist` (in `GermInfinitesimal.v`): $E\not\sim 0$, $O\not\sim 0$, but $E\cdot O\sim 0$. Machine-checked, 0 axioms.
+[^4]: `infinitesimal_add` (closure under addition) and `finite_times_infinitesimal` (finite $\times \infty$-small $=\infty$-small), with the definitions `g_finite` and `g_infinitesimal` (in `GermInfinitesimal.v`). Machine-checked, 0 axioms.
+[^5]: `germ_ring_infinitesimal_summary` (in `GermInfinitesimal.v`, 19 `Qed`): the summary theorem of the Element core. Machine-checked, 0 axioms.
+[^6]: `germs_are_a_ring` and `rationals_stand_in_the_ring` (in `GermRing.v`, 31 `Qed`). Machine-checked, 0 axioms.
+[^7]: `equal_numbers_iff_infinitesimal_difference`; the finite germs are a ring with unit, and the infinitesimals are its ideal: `infinitesimals_are_an_ideal_of_the_finite_germs`; without the word “finite” this is false: `infinitesimals_are_not_an_ideal_of_all_germs` (in `GermRing.v`). Machine-checked, 0 axioms.
+[^8]: `the_three_roles_do_not_exhaust_the_germs` (in `GermRing.v`). An infinitely large germ is invertible, and its inverse is infinitesimal: `an_infinite_germ_has_an_infinitesimal_inverse` (in `GermRing.v`). Machine-checked, 0 axioms.
+[^9]: `zero_or_not_is_LPO_omega` (in `GermDichotomy.v`, 22 `Qed`). Machine-checked, 0 axioms.
 
 ---
 

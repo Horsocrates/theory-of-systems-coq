@@ -2,7 +2,7 @@
 title: "Chapter 5. Type Safety as Fuel Finitization"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/05 Типобезопасность как fuel-финитизация.md"
-sourceBlob: 24d33b16e0229589a229c7948dd70c97f266ecbe
+sourceBlob: 1e65b4e87a323deee666e4ef3294185372670d7d
 translated: 2026-12-16
 status: draft
 ---
@@ -54,7 +54,7 @@ Termination stands here in two forms. A run with fuel is always finite, by const
 
 ## The Mirror of the Discriminant
 
-Type safety is the same positive move as the discriminant (15.4): *to reduce a role-limit question to a terminating procedure*. The discriminant reduces “is the spectrum rational?” to the perfect-square test; type checking reduces “will the reduction break off?” to a finite analysis of the program text itself. Both criteria are on the *positive* side of the boundary. The analogy is exact with a caveat: the discriminant *decides* the question in both directions, and the type in one: a typed program terminates, while an untyped one may terminate or may not.
+Type safety is the same positive move as the discriminant (15.4): *to reduce a role-limit question to a terminating procedure*. The discriminant reduces “is the spectrum rational?” to the perfect-square test; type checking reduces “will the reduction break off?” to a finite analysis of the program text itself. The question “does the program have a type?” is itself also decided by a terminating procedure—for terms with Church annotations (`expr_has_type_iff_ann`) and for $\lambda$-expressions without annotations, through unification (`infer_type_iff`, `typability_decidable`, `curry_typability_element_drawn`). Both criteria are on the *positive* side of the boundary. The analogy is exact with a caveat: the discriminant *decides* the question in both directions, and the type in one: a typed program terminates, while an untyped one may terminate or may not.
 
 It matters what the chapter does *not* claim. The diagonal (15.3) rules out a decider of termination for a language with self-application, and the type system does *not* get around this exclusion—it singles out a class of programs where termination is ensured by construction: fuel makes every run finite (P4), and the type makes every typed program finite. This is the honest sense of “computation is the finitization boundary”: where there is no total answer, there is a *finite procedure with a guarantee*.
 
@@ -80,8 +80,8 @@ It matters what the chapter does *not* claim. The diagonal (15.3) rules out a de
 
 [^1]: Machine-checked, **0 axioms**: `src/Expressions.v` (the type `Expr`), `src/Typing_Expr.v` (the typing judgment `expr_has_type`), `src/Reduction.v` (the relation `step`, its determinism `step_deterministic`, and `multi_step`).
 [^2]: Machine-checked, **0 axioms**: `src/SubjectReduction.subject_reduction` (preservation of the type under a step); `src/Progress.progress` (a value or a step) with `is_benign_stuck` (benign stuck states) and `no_unexpected_stuck`.
-[^3]: Machine-checked, **0 axioms**: `src/Reduction.v`—`eval_fuel`, `eval_fuel_terminates`; `src/SubjectReduction.eval_fuel_preservation` (preservation along a run); `src/TypeSafety.v`—`type_safety` and `P4_evaluation_terminates` (at every stage of fuel it is decidable whether the result is a value); `safety_implies_no_paradox` in the current file is a *bridging formulation of type preservation* under `eval_fuel` (a separate “no paradox” predicate is not introduced); `src/Evaluator.v`—`safe_eval` / `safe_eval_sound` and the end-to-end `verified_pipeline` (typing ${}+{}$ evaluation).
-[^4]: Machine-checked, **0 axioms**: `src/TypedTermination.v` (22 Qed)—`well_typed_terminates`, `try_step_complete` (the step function finds every step), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`.
+[^3]: Machine-checked, **0 axioms**: `src/Reduction.v` (25 `Qed`)—`eval_fuel`, `eval_fuel_terminates`; `SubjectReduction.eval_fuel_preservation` (`src/SubjectReduction.v`, 17 `Qed`); `src/TypeSafety.v` (13 `Qed`)—`type_safety` and `P4_evaluation_terminates` (at every stage of fuel it is decidable whether the result is a value); `safety_implies_no_paradox` in the same file is a *bridging formulation of type preservation* under `eval_fuel` (a separate “no paradox” predicate is not introduced); `src/TypeChecker.v` (26 `Qed`: the basic `typecheck` rejects unannotated $\lambda$-terms by `typecheck_lam_none`, whereas for the Church-annotated terms `ExprAnn` it is `typecheck_ann` that works), `src/Evaluator.v` (20 `Qed`: `safe_eval`, `safe_eval_sound`, `safe_eval_ann`, `verified_pipeline`), and the extraction of the computable pipeline `src/ToS_Lang_Extraction.v` (6 `Qed`).
+[^4]: Machine-checked, **0 axioms**: `src/TypedTermination.v` (22 `Qed`)—`well_typed_terminates`, `try_step_complete` (the step function finds every step), `omega_runs_forever`, `omega_has_no_type`, `self_apply_has_no_type`. The two-sided completeness of annotated Church checking, the termination of `safe_eval_ann` (including $\lambda$-abstractions), Robinson’s unification algorithm with a most general unifier, and decidable Curry type inference for the unannotated terms `Expr` are proved in `src/cs/TypeInferenceDecidable.v` (48 `Qed`, **0 axioms**: `expr_has_type_iff_ann`, `safe_eval_ann_terminates_to_finished`, `unify_mgu`, `infer_type_iff`, `check_type_iff`, `typability_decidable`, `curry_typability_element_drawn`).
 
 ---
 

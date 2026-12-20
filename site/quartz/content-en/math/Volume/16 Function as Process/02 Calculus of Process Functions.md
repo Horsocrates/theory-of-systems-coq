@@ -2,7 +2,7 @@
 title: "Chapter 2. The Calculus of Process Functions"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/02 Исчисление функций-процессов.md"
-sourceBlob: ea7a74d45e0d54f0e451d30bacbeacf83598432a
+sourceBlob: 9a18287e8ac9d22c2ce5db3cc2c7e7b3c69b7d4f
 translated: 2026-12-16
 status: draft
 ---
@@ -119,8 +119,8 @@ These two rules are the last piece of the calculus before composition. Having th
 [^3]: `src/FormalPowerSeries.v`: `conv_comm` (reindexing $i \mapsto n-i$). Machine-checked, 0 axioms.
 [^4]: Ibid.: `conv_one_l`, `conv_one_r`. Machine-checked, 0 axioms.
 [^5]: Ibid.: `conv_assoc` via `partial_sum_triangle_swap` (regrouping of a triangular double sum). Machine-checked, 0 axioms.
-[^6]: `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 axioms**): `fps_ring_theory`—all the laws of a commutative ring for `fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`. The laws of the convolution taken separately are `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` in `src/FormalPowerSeries.v`. Machine-checked.
-[^7]: `src/FormalPowerSeries.v`: `exp_fps_deriv` ($\texttt{fps\_deriv} \texttt{exp\_fps} = \texttt{exp\_fps}$) and `log1m_deriv` ($\texttt{fps\_deriv} \texttt{log1m\_fps} = \texttt{geom\_fps}$). Machine-checked, 0 axioms.
+[^6]: `src/algebra/FormalSeriesRing.v` (49 `Qed`, 0 `Admitted`, **0 axioms**): `fps_ring_theory`—all the laws of a commutative ring for `fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`. The laws of the convolution taken separately are `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` in `src/FormalPowerSeries.v` (37 `Qed`). The criterion for a series to be invertible under multiplication ($f$ is invertible if and only if $f_0\neq 0$) and the inversion operator are in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 axioms**: `fps_inv`, `fps_mul_inv_r`, `fps_mul_inv_l`, `fps_invertible_iff`, `fps_inv_unique`).
+[^7]: `src/FormalPowerSeries.v` (37 `Qed`): `exp_fps_deriv` ($\texttt{fps\_deriv}\;\texttt{exp\_fps} = \texttt{exp\_fps}$) and `log1m_deriv` ($\texttt{fps\_deriv}\;\texttt{log1m\_fps} = \texttt{geom\_fps}$). The rule for the derivative of the inverse series $(1/f)' = -f'/f^2$ (`fps_inv_deriv` in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v`, 57 `Qed`) and the formal antiderivative, inverse to the derivative up to the constant term (`fps_integ`, `fps_deriv_integ`, `fps_integ_deriv`, `fps_integ_geom_is_log1m`, `fps_integ_exp_is_expm1` in `src/analysis/ProcessFunctionals.v`, 40 `Qed`), are also machine-checked at **0 axioms**.
 [^8]: `src/FormalPowerSeries.v`: `fps_deriv_mul`—the Leibniz rule on coefficients. Machine-checked, 0 axioms.
 [^9]: Ibid.: `fps_pow` (the power of a series), `fps_pow_deriv`, and `fps_pow_deriv_eq`—the power rule. Machine-checked, 0 axioms.
 [^10]: The basis of the chapter is `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 axioms**; `Print Assumptions` = “Closed under the global context” for the key lemmas).

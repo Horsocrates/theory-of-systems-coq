@@ -2,7 +2,7 @@
 title: "Chapter 7. Synthesis: One Diagonal, One Discriminant"
 lang: en
 translationOf: "math/Том Математика/15 Вычисления и граница финитизации/07 Синтез одна диагональ, один дискриминант.md"
-sourceBlob: 225ed5f954b927a20e5d3b2b4182fac428432e0c
+sourceBlob: 2c6b9cf31d770796d46d5d52ab5153e5df07d53d
 translated: 2026-12-16
 status: draft
 ---
@@ -34,13 +34,13 @@ This is the thesis of the part: *computation is the finitization boundary made a
 
 Where exactly the honest tiers run—just as in the finales of the previous parts.
 
-**0 axioms (dominant).** The diagonal side (halting, Rice, Cantor over Boolean predicates, Kolmogorov ${}+{}$ the Lawvere root); Element decidability (bounded halting, regular languages, the discriminant atlas, the rational spectrum of any size, choice without AC); type safety, termination of typed programs, and fuel; the complexity framework. Everything is machine-checked and 0-axiom.
+**0 axioms (dominant).** The diagonal side (halting, Rice, Cantor over Boolean predicates, Kolmogorov with the invariance of description length between decoders of the language, the self-interpreter, Kleene recursion, Post’s theorem ${}+{}$ the Lawvere root); Element decidability (bounded halting, the regular languages with Kleene’s theorem, the languages of noncontracting grammars, the discriminant atlas, the rational spectrum and the full factorization of the characteristic polynomial by Kronecker at any size, choice without AC); the strict four-rung Chomsky ladder; type safety, decidable Curry type inference, termination of typed programs, and fuel; the complexity framework and the polynomial equivalence of `WhileLanguage.v` with bit cost to single-tape Turing machines. Everything is machine-checked and 0-axiom.
 
 **classic (L3)${}+{}$L4 — only one face.**  *The dichotomy of the completed continuum*—“at most countable or contains a perfect subset” (a separate, stronger layer; cf. Part IV). The contrast is the point: halting, Cantor-over-predicates, and the uncountability of the interval itself do *not* require classic—the Element side is constructive.
 
 **Zero domain axioms.**  As in Part XIV: not a single subject-matter axiom. The logical price appears only in the layer of the completed continuum (Part IV), not in the computational core of XV.
 
-**Honest non-results and horizons.** $\mathrm{P}$ vs $\mathrm{NP}$ is a posing, not a solution. Halting / Rice: *un*decidability is proved for the programs of a language with a loop defined in the system; for an arbitrary language it stands under the premise of self-applicability. The full factorization of the characteristic polynomial is a horizon. Kolmogorov’s $K$ is model-relative (invariance under the machine is not claimed). Complexity theory is an applied metric and is not retold.
+**Honest non-results and horizons.** $\mathrm{P}$ vs $\mathrm{NP}$ is a posing, not a solution. Halting / Rice: *un*decidability is proved without premises for the programs of `WhileLanguage.v`; the classes of decidable and semi-decidable languages coincide for these programs and for single-tape Turing machines (`re_tm_iff_while`, `decidable_tm_iff_while`); for an arbitrary language undecidability stands under the premise of self-applicability. For the step count `runs` a single inclusion is proved—from the Turing machine to programs; the reverse one is a horizon. The invariance of description length is proved between decoders of the language; the transfer to other machines is a horizon. In the Chomsky ladder the automaton characterizations of the rungs remain a reading. The factorization of the characteristic polynomial goes by Kronecker’s method, by a finite search; a fast algorithm is not claimed. Complexity theory is an applied metric and is not retold.
 
 ## E/R/R Analysis of the Whole Part
 
@@ -48,7 +48,7 @@ Where exactly the honest tiers run—just as in the finales of the previous part
 
 **Roles (L4).**  Element / role-limit are roles of computations (decidable / undecidable); the decider versus the diagonalizer; memory (control / stack / tape) is the role of a tier; the type is a role; price is a metric of the positive side.
 
-**Elements (L1${}+{}$P4).** Finite computations, fuel runs, DFA runs, concrete programs / matrices / certificates. *Not* an element (role-limit): a total halting oracle, a model-relative $K$-oracle, a completed infinite reduction, an unbounded search. *Not yet* an element of the current formalization (a horizon, not an ontological exclusion): the full factorization of the characteristic polynomial.
+**Elements (L1${}+{}$P4).** Finite computations, fuel runs, DFA runs and finite runs of a single-tape Turing machine, inferred types, Kronecker factorizations of characteristic polynomials, concrete programs / matrices / certificates. *Not* an element (role-limit): a total halting oracle, a $K$-oracle of complexity, a completed infinite reduction, an unbounded search.
 
 | **Component** | **What it determines** | **E/R/R category** |
 |---|---|---|
@@ -77,11 +77,11 @@ And the flagship of the part, worth taking away:
 > **undecidability is one diagonal; decidability is one terminating criterion; and these are two sides
 > of one finitization boundary.**
 
-What is not proved is named honestly ($\mathrm{P}$ vs $\mathrm{NP}$, the factorization of polynomials, the invariance of $K$). The part is closed; next come Part XVI (function as process) and Part XVII, where the same boundary arises in the discrete, the probabilistic, and the informational.
+What is not proved is named honestly ($\mathrm{P}$ vs $\mathrm{NP}$, the reverse inclusion for the step count, the automaton characterizations of the rungs, the transfer of description length to other machines). The part is closed; next come Part XVI (function as process) and Part XVII, where the same boundary arises in the discrete, the probabilistic, and the informational.
 
 ---
 
-[^1]: Machine-checked, **0 axioms**: `src/cs/ComputationBoundary.computation_boundary`, the conjunction of (1) `bounded_run_element_drawn` and `rational_spectrum_element_drawn`; (2) `halts_iff_by`; (3) `no_program_decides_halting`, `no_program_decides_semantics`, `no_program_decides_complexity`; (4) `negated_diagonal_is_not_a_row`. The general form, where the self-negating witness stands as a premise, is `src/cs/ComputationModel.computation_is_finitization_boundary`.
+[^1]: Machine-checked, **0 axioms**: `src/cs/ComputationBoundary.v` (2 `Qed`, `computation_boundary`)—the conjunction of (1) `bounded_run_element_drawn` and `rational_spectrum_element_drawn`; (2) `halts_iff_by`; (3) `no_program_decides_halting`, `no_program_decides_semantics`, `no_program_decides_complexity`; (4) `negated_diagonal_is_not_a_row`. The general form, where the self-negating witness stands as a premise, is `ComputationModel.computation_is_finitization_boundary`. In the second pass of the part the layer was supplemented with five axiom-free modules (528 `Qed`, 906 declarations, all closed by `Print Assumptions`): `src/cs/UniversalWhileAndInvariance.v` (47 `Qed`: the self-interpreter `Univ`, `smn_spec`, Kleene recursion, Post’s theorem, and the invariance of description length), `src/cs/TypeInferenceDecidable.v` (48 `Qed`: the completeness of Church checking and decidable Curry type inference for `ToS-Lang`), `src/cs/KleeneRegexChomskyFull.v` (163 `Qed`: the subset construction, Kleene’s theorem, and the strict four-rung Chomsky ladder), `src/cs/TuringWhileEquivalence.v` (156 `Qed`: the two-way polynomial equivalence of single-tape Turing machines and the bit-cost `WhileLanguage.v`), and `src/foundation/KroneckerCharPolyFactorization.v` (114 `Qed`: Gauss’s lemma, Kronecker’s algorithm, and the full factorization of the characteristic polynomial $\det(xI-A)$ over $ℚ$).
 
 ---
 

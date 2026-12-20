@@ -1,0 +1,237 @@
+@@FILE math/Volume/16 Function as Process/01 Finitization Boundary at the Level of Functions.md
+@@OLD
+| level of the object | Element (equal to a finite datum) | role-limit (not equal to a finite datum) |
+|---|---|---|
+| number | rational | irrational |
+| function | polynomial | nonpolynomial series |
+| functional | *(finitary)* | *(general)—horizon* |
+@@NEW
+| level of the object | Element (equal to a finite datum) | role-limit (not equal to a finite datum) |
+|---|---|---|
+| number | rational | irrational |
+| function | polynomial | nonpolynomial series |
+| functional | a finite weighted sum of coefficients: the value at zero, the $k$-th coefficient | the value of the series and the integral at a point $x_0\ne 0$ |
+@@END
+@@OLD
+The first row is Part IV (and, in algorithmic form, Part XV). The second is this part; and within its role-limit layer the series are further divided into layers nested one inside another: the polynomials lie among the rational series, the rational among the algebraic, and beyond the algebraic stand the transcendental—the exponential and the logarithm.[^8] The third is the *horizon*: functionals (maps of functions to numbers or to functions) await their reification just as functions awaited it before this part. Individual functionals exist in the system—the integral of Part V and the evaluation of a value in Chapter 16.5; the general rung has not yet been built, and we honestly hold it as a direction, not as a ready storey.
+@@NEW
+The first row is Part IV (and, in algorithmic form, Part XV). The second is this part; and within its role-limit layer the series are further divided into layers strictly nested one inside another: the geometric series is rational and is not a polynomial, the series of the Catalan numbers is algebraic and is not rational, and beyond the algebraic stand the transcendental—the exponential and the logarithm.[^8] The third is functionals on series: maps that take a series and return a number. The boundary runs here too, along the same question—whether the functional is equal to a finite datum, that is, to a finite weighted sum of coefficients. The value at zero and the $k$-th coefficient are equal to one; the value of the series and the integral at a point $x_0$ with $0<|x_0|<1$ are equal to no such sum (Chapter 16.6). Functionals on functions of general form are a *horizon*.
+@@END
+@@OLD
+[^6]: The whole carrier and the boundary of the chapter come from `src/FormalPowerSeries.v` (37 Qed, 0 Admitted, **0 axioms**, `Print Assumptions` = “Closed under the global context” for the key lemmas).
+@@NEW
+[^6]: The carrier and the boundary of the chapter come from `src/FormalPowerSeries.v` (37 `Qed`, 0 `Admitted`, **0 axioms**, `Print Assumptions` = “Closed under the global context” for all 54 declarations). The same boundary for functionals on series is drawn in `src/analysis/ProcessFunctionals.v` (40 `Qed`, **0 axioms**): `is_element_functional`—the functional is equal to a finite weighted sum of coefficients; such are the value at zero and the $k$-th coefficient (`delta0_is_element_functional`, `coeff_functional_is_element`), while the value of the series and the integral at a point $x_0$ with $|x_0|<1$ are such only for $x_0=0$ (`eval_functional_element_iff_zero`, `integ_functional_element_iff_zero`).
+@@END
+@@OLD
+[^7]: `src/analysis/ElementByEquality.v` (12 Qed, 0 Admitted, **0 axioms**): `both_records` (every rational number has a record that stops and the record $q+1/2^n$, which does not stop), `number_element_by_equality` (equality with a fraction carries over to every record of the same number), `square_two_is_not_element` (a process with square $2$ is equal to no fraction), `square_root_of_two_exists`, `polynomial_is_finitely_given` (a polynomial is exactly a series equal to a finite list), `polynomial_by_equality` (equal series break off together). The result is `element_by_equality`.
+@@NEW
+[^7]: `src/analysis/ElementByEquality.v` (12 `Qed`, 0 `Admitted`, **0 axioms**): `both_records` (every rational number has a record that stops and the record $q+1/2^n$, which does not stop), `number_element_by_equality` (equality with a fraction carries over to every record of the same number), `square_two_is_not_element` (a process with square $2$ is equal to no fraction), `square_root_of_two_exists`, `polynomial_is_finitely_given` (a polynomial is exactly a series equal to a finite list), `polynomial_by_equality` (equal series break off together). The result is `element_by_equality`.
+@@END
+@@OLD
+[^8]: `src/algebra/FormalSeriesLayers.v` (42 Qed, 0 Admitted, **0 axioms**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` and `log1m_not_algebraic`—the series of the exponential and the series of the logarithm satisfy no equation $P_0+P_1f+…+P_Kf^K=0$ with polynomials $P_k$ among which there is a nonzero one. The result is `layers_capstone`.
+@@NEW
+[^8]: `src/algebra/FormalSeriesLayers.v` (42 `Qed`, 0 `Admitted`, **0 axioms**): `polynomial_is_rational`, `rational_is_algebraic`, `geom_is_rational`; `exp_not_algebraic` and `log1m_not_algebraic`—the series of the exponential and the series of the logarithm satisfy no equation $P_0+P_1f+…+P_Kf^K=0$ with polynomials $P_k$ among which there is a nonzero one; the result is `layers_capstone`. The strictness of the middle inclusion $\mathrm{Rat}\subsetneq\mathrm{Alg}$ is proved on the generating series of the Catalan numbers from `src/combinatorics/CatalanSeries.v` (7 `Qed`, **0 axioms**: `catalan_series`, `catalan_generating_equation`, `catalan_discriminant`) in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 axioms**): `catalan_is_algebraic`, `catalan_not_rational` (the odd degree of $(1-4X)q^2$ against the even degree of $(q-2Xp)^2$), `sqrt_1m4X_is_algebraic`, `sqrt_1m4X_not_rational`, and the summary `four_layers_strict_hierarchy`: for each rung of the ladder $\mathrm{Poly}\subsetneq\mathrm{Rat}\subsetneq\mathrm{Alg}\subsetneq\mathrm{FPS}$ a witness is named.
+@@END
+@@FILE math/Volume/16 Function as Process/02 Calculus of Process Functions.md
+@@OLD
+[^6]: `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 axioms**): `fps_ring_theory`—all the laws of a commutative ring for `fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`. The laws of the convolution taken separately are `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` in `src/FormalPowerSeries.v`. Machine-checked.
+@@NEW
+[^6]: `src/algebra/FormalSeriesRing.v` (49 `Qed`, 0 `Admitted`, **0 axioms**): `fps_ring_theory`—all the laws of a commutative ring for `fps_add`, `fps_neg`, `fps_mul`, `fps_zero`, `fps_one`. The laws of the convolution taken separately are `fps_mul_comm`, `fps_mul_assoc`, `fps_mul_one_l`, `fps_mul_one_r` in `src/FormalPowerSeries.v` (37 `Qed`). The criterion for a series to be invertible under multiplication ($f$ is invertible if and only if $f_0\neq 0$) and the inversion operator are in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 axioms**: `fps_inv`, `fps_mul_inv_r`, `fps_mul_inv_l`, `fps_invertible_iff`, `fps_inv_unique`).
+@@END
+@@OLD
+[^7]: `src/FormalPowerSeries.v`: `exp_fps_deriv` ($\texttt{fps\_deriv} \texttt{exp\_fps} = \texttt{exp\_fps}$) and `log1m_deriv` ($\texttt{fps\_deriv} \texttt{log1m\_fps} = \texttt{geom\_fps}$). Machine-checked, 0 axioms.
+@@NEW
+[^7]: `src/FormalPowerSeries.v` (37 `Qed`): `exp_fps_deriv` ($\texttt{fps\_deriv}\;\texttt{exp\_fps} = \texttt{exp\_fps}$) and `log1m_deriv` ($\texttt{fps\_deriv}\;\texttt{log1m\_fps} = \texttt{geom\_fps}$). The rule for the derivative of the inverse series $(1/f)' = -f'/f^2$ (`fps_inv_deriv` in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v`, 57 `Qed`) and the formal antiderivative, inverse to the derivative up to the constant term (`fps_integ`, `fps_deriv_integ`, `fps_integ_deriv`, `fps_integ_geom_is_log1m`, `fps_integ_exp_is_expm1` in `src/analysis/ProcessFunctionals.v`, 40 `Qed`), are also machine-checked at **0 axioms**.
+@@END
+@@FILE math/Volume/16 Function as Process/03 Composition Chain Rule and the Formal Heart E L.md
+@@OLD
+**What is new, and the honest boundary.** The composition of series, the chain rule, the uniqueness of the solution of the ODE, and the identity $e^{-\ln(1-x)}=1/(1-x)$ are classical mathematics of formal series. What is new is the *framing*: the obstacle that previously stood before the program “the function is a process” is read as an unfinished object and *removed* by reification, and the whole chain up to the concrete inverse-function identity is machine-checked, without axioms.[^9] The honest boundary: this heart is *formal*, at the level of coefficients. That the computed series $e^{-\ln(1-x)}$ equals the geometric function *as a number-process* at every point $|x|<1$ is a separate, analytic statement; Chapter 16.5 builds it through the evaluation bridge, and it requires the *process exponential* of a real argument.
+@@NEW
+**What is new, and the honest boundary.** The composition of series, the chain rule, the uniqueness of the solution of the ODE, and the identity $e^{-\ln(1-x)}=1/(1-x)$ are classical mathematics of formal series. What is new is the *framing*: the obstacle that previously stood before the program “the function is a process” is read as an unfinished object and *removed* by reification, and the whole chain up to the concrete inverse-function identity is machine-checked, without axioms.[^9] The honest boundary: this heart is *formal*, at the level of coefficients. That the computed series $e^{-\ln(1-x)}$ equals the geometric function *as a number-process* at every point $|x|<1$ is a separate, analytic statement; Chapter 16.5 builds it through the evaluation bridge—first for $0\le x<1$, then on the whole interval $|x|<1$—and it requires the *process exponential* of a real argument.
+@@END
+@@OLD
+[^5]: `src/FormalPowerSeries.v`: `geom_satisfies_ode`—$\texttt{fps\_deriv} \texttt{geom} = \texttt{fps\_mul} \texttt{geom} \texttt{geom}$. Machine-checked, 0 axioms.
+@@NEW
+[^5]: `src/FormalPowerSeries.v` (37 `Qed`): `geom_satisfies_ode`—$\texttt{fps\_deriv}\;\texttt{geom\_fps} = \texttt{fps\_mul}\;\texttt{geom\_fps}\;\texttt{geom\_fps}$. Machine-checked, 0 axioms.
+@@END
+@@OLD
+[^6]: Ibid.: `ode_geom_unique`. Machine-checked, 0 axioms.
+@@NEW
+[^6]: Ibid.: `ode_geom_unique`. The existence and uniqueness of the solution of the formal Cauchy problem $h'=\Phi(h)$, $h(0)=c_0$ for a causal operator $\Phi$—one for which the $n$-th coefficient of $\Phi(h)$ depends only on the coefficients of $h$ with indices up to $n$; the linear operators $A\cdot h+B$ and the polynomial ones $\sum_{k\le K} P_k h^k$ are causal—are proved in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 axioms**: `fps_causal`, `fps_ode_solve`, `fps_ode_solve_spec`, `fps_ode_unique`, `linear_ode_causal`, `polynomial_ode_causal`).
+@@END
+@@OLD
+[^7]: Ibid.: `conv_ones`—$\texttt{conv} a \texttt{geom} n = \texttt{partial\_sum} a n$.
+@@NEW
+[^7]: Ibid., `src/FormalPowerSeries.v`: `conv_ones`—$\texttt{conv}\;a\;\texttt{geom\_fps}\;n = \texttt{partial\_sum}\;a\;n$.
+@@END
+@@OLD
+[^10]: `fps_compose_mul` in `src/algebra/FormalSeriesRing.v` (for $g(0)=0$). Machine-checked, 0 axioms.
+@@NEW
+[^10]: `fps_compose_mul` in `src/algebra/FormalSeriesRing.v` (49 `Qed`, for $g(0)=0$) and the associativity of formal composition $(f\circ g)\circ h = f\circ(g\circ h)$ for $g(0)=h(0)=0$ (`fps_compose_assoc` in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v`, 57 `Qed`). Machine-checked, **0 axioms**.
+@@END
+@@OLD
+[^11]: `log_of_exp` and `exp_of_log` in `src/algebra/FormalSeriesRing.v` (49 Qed, 0 Admitted, **0 axioms**).
+@@NEW
+[^11]: `log_of_exp` and `exp_of_log` in `src/algebra/FormalSeriesRing.v` (49 `Qed`, 0 `Admitted`, **0 axioms**). The formal inverse function theorem (a series $g$ with $g(0)=0$ is invertible under substitution on both sides if and only if $g'(0)\neq 0$), the rule for the derivative of the inverse function $(g^{\langle -1\rangle})' = 1/(g'\circ g^{\langle -1\rangle})$, and the pair $-\ln(1-X)$, $1-e^{-X}$ as a particular case of the operator `fps_comp_inv` are in `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`, **0 axioms**: `fps_comp_inv`, `fps_comp_inv_right`, `fps_comp_inv_left`, `fps_comp_invertible_iff`, `fps_comp_inv_unique`, `fps_comp_inv_deriv`, `comp_inv_of_log1m_is_one_minus_expneg`). The Lagrange–Bürmann formula for the coefficients of the inverse series is not formalized.
+@@END
+@@FILE math/Volume/16 Function as Process/04 Process Exponential Exp R.md
+@@OLD
+In the formalization we prove a form *sufficient* for our purpose rather than its most general form: a specialized rational version in which *both* series converge absolutely—the sums of their moduli form Cauchy processes—which is exactly the case of exponential series. This version suffices for all the multiplicativity that follows.
+@@NEW
+For the exponential series in the formalization a version suffices in which *both* series converge absolutely—the sums of their moduli form Cauchy processes; all the multiplicativity that follows rests on it. The general form of the principle is proved as well: one series converges absolutely, and for the second it is the partial sums themselves that form a Cauchy process.
+@@END
+@@OLD
+say that the exponential behaves as a *homomorphism* from the additive group of the rationals $(ℚ,+,0,-)$ into the *multiplicative group of positive Cauchy processes* $ℝ^{+}$—addition passes into multiplication, zero into one, negation into inversion. This is the very canonical homomorphism that Part XI (algebra) knows abstractly; here it is built explicitly, over processes—as a set of proved group identities (we do not introduce a separate carrier $ℝ^{+}$ for this). Positivity is proved at once for the exponential of a process (§ 16.4.4): each of its values is positive, and each positive rational number is one of its values.[^9] That every positive process also serves as a value is a horizon.
+@@NEW
+say that the exponential behaves as a *homomorphism* from the additive group of the rationals $(ℚ,+,0,-)$ into the *multiplicative group of positive Cauchy processes* $ℝ^{+}$—addition passes into multiplication, zero into one, negation into inversion. This is the very canonical homomorphism that Part XI (algebra) knows abstractly; here it is built explicitly, over processes—as a set of proved group identities (we do not introduce a separate carrier $ℝ^{+}$ for this). Positivity is proved at once for the exponential of a process (§ 16.4.4): each of its values is positive, and each positive process is one of its values—at the point of its own logarithm. The logarithm of a positive process is built from a positivity witness—a rational lower bound holding from some step on—and does not depend on the choice of the witness; it is inverse to the exponential on both sides, turns a product into a sum, and preserves strict order.[^9]
+@@END
+@@OLD
+[^1]: `src/CauchyProduct.v` (23 Qed, 0 Admitted): `mertens_cauchy_abs`—the product of two series whose sums of moduli are Cauchy processes; **0 axioms**. The more general `mertens_cauchy_product` asks only for the boundedness of the sums of moduli and therefore stands on L3. Machine-checked.
+@@NEW
+[^1]: The basic convergence of the geometric series and the comparison test are in `src/SeriesConvergence.v` (22 `Qed`: `geometric_series_cauchy`, `comparison_test`, `absolute_convergence`; **0 axioms**). The Cauchy product is `src/CauchyProduct.v` (23 `Qed`, 0 `Admitted`): `mertens_cauchy_abs`—the product of two series whose sums of moduli are Cauchy processes (**0 axioms**; the variant `mertens_cauchy_product` asks only for the boundedness of the sums of moduli and therefore stands on `classic`). The general form of Mertens’ theorem—the sums of moduli of the first series form a Cauchy process, and for the second series the partial sums themselves form a Cauchy process—is proved without axioms in `src/analysis/RealLogarithmAndExpSurjectivity.v` (44 `Qed`: `mertens_asymmetric_conv_cauchy`, `mertens_asymmetric_0ax`).
+@@END
+@@OLD
+[^2]: `src/ExpFunctionalEquation.v` (18 Qed, 0 Admitted, **0 axioms**): `exp_add` (the addition theorem) via `exp_conv_rec` (the recurrence $(n+1)c_{n+1} = (u+v)c_n$). Machine-checked.
+@@NEW
+[^2]: The convergence of the exponential series at every rational point is in `src/PowerSeries.v` (20 `Qed`, 0 `Admitted`, **0 axioms**: `exp_series_cauchy`, `exp_limit`; the parallel process line of Taylor and the Euler limit $(1+t/n)^n$, with their equivalence, are in `src/process/ProcessTaylor.v`, 13 `Qed`, `src/process/ProcessExpProcess.v`, 12 `Qed`, and `src/process/ProcessEulerCayleyUnification.v`, 62 `Qed`, **0 axioms**: `expt_eq_taylor_process`). The addition theorem is `src/ExpFunctionalEquation.v` (18 `Qed`, 0 `Admitted`, **0 axioms**): `exp_add` via `exp_conv_rec` (the recurrence $(n+1)c_{n+1} = (u+v)c_n$).
+@@END
+@@OLD
+[^3]: Ibid.: `exp_limit_zero` ($\exp 0 \sim 1$), `exp_neg` ($\exp(u)\cdot \exp(-u)\sim 1$). 0 axioms.
+@@NEW
+[^3]: Ibid., `src/ExpFunctionalEquation.v` (18 `Qed`): `exp_limit_zero` ($\exp 0 \sim 1$), `exp_neg` ($\exp(u)\cdot \exp(-u)\sim 1$). **0 axioms**.
+@@END
+@@OLD
+[^4]: `src/ProcessExp.v` (21 Qed, 0 Admitted, **0 axioms**): `Qpow_diff_bound` (the Lipschitz bound for powers), `exp_partial_lipschitz`, `exp_partial_tail_bound`; the assembly `exp_meta_cauchy` and `exp_R` itself. Machine-checked.
+@@NEW
+[^4]: The diagonal completeness of the space of Cauchy processes is in `src/Completeness.v` (24 `Qed`, 0 `Admitted`, **0 axioms**: `meta_cauchy`, `diagonal_limit`, `diagonal_converges`). The real exponential is `src/ProcessExp.v` (21 `Qed`, 0 `Admitted`, **0 axioms**): `Qpow_diff_bound` (the Lipschitz bound for powers), `exp_partial_lipschitz`, `exp_partial_tail_bound`; the assembly `exp_meta_cauchy` and `exp_R` itself. Machine-checked.
+@@END
+@@OLD
+[^9]: `src/analysis/ExponentialPositive.v` (8 Qed, 0 Admitted, **0 axioms**): `exp_R_positive`—a value is the square of the value at half the argument, and inversion keeps it away from zero; `exp_R_onto_positive_rationals`—for every rational $q>0$ there is a process $P$ with $\exp_{ℝ}(P)\sim q$.
+@@NEW
+[^9]: `src/analysis/ExponentialPositive.v` (8 `Qed`, 0 `Admitted`, **0 axioms**): `exp_R_positive`—a value is the square of the value at half the argument, and inversion keeps it away from zero; `exp_R_onto_positive_rationals`—for every rational $q>0$ there is a process $P$ with $\exp_{ℝ}(P)\sim q$. The logarithm of a positive process `ln_R_pos` is built from a positivity witness—a rational lower bound holding from some step on—and does not depend on the choice of the witness (`ln_R_pos_wd`). Every positive process is a value of $\exp_{ℝ}$, and such an argument is unique up to the equality of processes (`exp_R_ln_R_pos`, `exp_R_onto_positive_processes`, `exp_R_bijection_onto_pos`, `ln_R_pos_exp_R`); the logarithm turns a product into a sum, $\ln(P\cdot R)\sim\ln P+\ln R$ (`ln_R_pos_mul`); strict order is preserved in both directions (`exp_R_strict_mono_iff`, `ln_R_pos_strict_mono_iff`). All of this is without axioms, in `src/analysis/RealLogarithmAndExpSurjectivity.v` (44 `Qed`; the support is `ln_Q`, `ln_Q_lipschitz_compact`).
+@@END
+@@FILE math/Volume/16 Function as Process/05 Analytic Bridge Eval and Tannery Theorem Closing the Logarithm Equation.md
+@@OLD
+$$
+\mathrm{eval} a x \;:=\; \operatorname{series\_limit}\Bigl(\textstyle\sum_n a_n x^n\Bigr).
+$$
+@@NEW
+$$
+\mathrm{eval}\;a\;x \;:=\; \operatorname{series\_limit}\Bigl(\textstyle\sum_n a_n x^n\Bigr).
+$$
+@@END
+@@OLD
+A formal series is always given; a value exists where the coefficients grow not too fast. Under the bound $|a_n|\le B R^n$ the value exists at every point with $|x|R<1$: for the logarithm this is $|x|<1$, and the series of the exponential has a value everywhere. The series $\sum n! x^n$ has a value at no point except zero.[^5] Where the values exist, they determine the series: if two series with such a bound take equal values on a small interval around zero, their coefficients are equal.[^6] A function and its coefficient process carry the same thing. In this chapter we take $0\le x<1$.
+@@NEW
+A formal series is always given; a value exists where the coefficients grow not too fast. Under the bound $|a_n|\le B R^n$ the value exists at every point with $|x|R<1$: for the logarithm this is $|x|<1$, and the series of the exponential has a value everywhere. The series $\sum n! x^n$ has a value at no point except zero.[^5] Where the values exist, they determine the series: if two series with such a bound take equal values on a small interval around zero, their coefficients are equal.[^6] A function and its coefficient process carry the same thing. In this chapter we take $0\le x<1$; the key and the equation are carried over to the whole interval $|x|<1$ at its end.
+@@END
+@@OLD
+$$
+\mathrm{eval}(a + b) x \sim \mathrm{eval} a x + \mathrm{eval} b x, \quad
+  \mathrm{eval}(a \cdot b) x \sim \mathrm{eval} a x \cdot \mathrm{eval} b x, \quad
+  \mathrm{eval}(a^{k}) x \sim (\mathrm{eval} a x)^{k},
+$$
+@@NEW
+$$
+\mathrm{eval}(a + b)\;x \sim \mathrm{eval}\;a\;x + \mathrm{eval}\;b\;x, \quad
+  \mathrm{eval}(a \cdot b)\;x \sim \mathrm{eval}\;a\;x \cdot \mathrm{eval}\;b\;x, \quad
+  \mathrm{eval}(a^{k})\;x \sim (\mathrm{eval}\;a\;x)^{k},
+$$
+@@END
+@@OLD
+$$
+\mathrm{eval} \texttt{exp\_fps} t \sim \exp(t), \quad
+  \mathrm{eval} \texttt{log1m\_fps} x \sim L(x).
+$$
+@@NEW
+$$
+\mathrm{eval}\;\texttt{exp\_fps}\;t \sim \exp(t), \quad
+  \mathrm{eval}\;\texttt{log1m\_fps}\;x \sim L(x).
+$$
+@@END
+@@OLD
+$$
+\mathrm{eval} (\texttt{exp\_fps} \circ \texttt{log1m\_fps}) x \;\sim\; \frac{1}{1-x}.
+$$
+@@NEW
+$$
+\mathrm{eval}(\texttt{exp\_fps} \circ \texttt{log1m\_fps})\;x \;\sim\; \frac{1}{1-x}.
+$$
+@@END
+@@OLD
+$$
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval} (E\circ L) z.
+$$
+@@NEW
+$$
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval}(E\circ L)\;z.
+$$
+@@END
+@@OLD
+$$
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval} (E\circ L) z \;\sim\; \frac{1}{1-z}.
+$$
+@@NEW
+$$
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval}(E\circ L)\;z \;\sim\; \frac{1}{1-z}.
+$$
+@@END
+@@OLD
+This is exactly `ln_mul_closed`. A statement that the system previously carried only as a *horizon*—written out as a Prop and deliberately *not* faked via Admitted—is now a proved theorem.[^4]
+@@NEW
+This is exactly `ln_mul_closed`. A statement that the system previously carried only as a *horizon*—written out as a Prop and deliberately *not* faked via Admitted—is now a proved theorem. It is carried over to the whole interval separately: for $|x|<1$, $|y|<1$, and $|x\oplus y|<1$ the same equality holds; for $y=-x/(1-x)$, $|y|<1$, it gives $L(x)+L(y)\sim 0$.[^4]
+@@END
+@@OLD
+[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 axioms**): `eval_add`, `eval_mul` and `eval_mul_abs`, `eval_pow`, `eval_exp` ($\mathrm{eval} \texttt{exp\_fps} t \sim \texttt{exp\_limit} t$), `eval_log1m` ($\mathrm{eval} \texttt{log1m\_fps} x \sim \texttt{ln\_proc} x$). Machine-checked.
+@@NEW
+[^1]: `src/FPSEval.v` (35 `Qed`, 0 `Admitted`, **0 axioms**): `eval_add`, `eval_mul` and `eval_mul_abs`, `eval_pow`, `eval_exp` ($\mathrm{eval}\;\texttt{exp\_fps}\;t \sim \texttt{exp\_limit}\;t$), `eval_log1m` ($\mathrm{eval}\;\texttt{log1m\_fps}\;x \sim \texttt{ln\_proc}\;x$). The logarithm process itself, `ln_proc`, the quotient `log2_of`, and the basic collapse `log2_two` are defined in `src/Log2Process.v` (8 `Qed`, 0 `Admitted`, **0 axioms**: `ln_series_cauchy`, `ln_proc`, `ln2_process`, `log2_of`, `log2_two`).
+@@END
+@@OLD
+[^2]: `src/FPSEval.v`: `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L) x \sim \texttt{geometric\_limit} x$); its support is `eval_compose_swap` (the finite Fubini under $g(0)=0$). 0 axioms.
+@@NEW
+[^2]: `src/FPSEval.v` (35 `Qed`): `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L)\;x \sim \texttt{geometric\_limit}\;x$); its support is `eval_compose_swap` (the finite Fubini under $g(0)=0$). **0 axioms**.
+@@END
+@@OLD
+[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery`. The junction is `boss`, the dominating sequence is `lnmul_MT` (`src/LnMulClosed.v`). 0 axioms. Machine-checked.
+@@NEW
+[^3]: `src/Tannery.v` (4 `Qed`, 0 `Admitted`, **0 axioms**): `tannery`. The domination of the compositional powers of the logarithmic series by a geometric progression is in `src/LnMulComposition.v` (5 `Qed`, **0 axioms**: `sigma_bound`, `P_le_sigma_pow`); the junction `boss` and the exponential dominating sequence are in `src/LnMulClosed.v` (11 `Qed`, **0 axioms**).
+@@END
+@@OLD
+[^4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (the $\oplus$ law), `ln_mul_from_key` (“key $\Rightarrow$ equation”). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (the key), `ln_mul_closed` (the closure). 0 axioms. The Prop formulation itself, `ln_mul_functional_equation`, lives in `src/Log2FunctionalEq.v` (13 Qed, 0 Admitted) as a horizon—here that horizon is removed. Machine-checked.
+@@NEW
+[^4]: `src/LnMulReduction.v` (9 `Qed`, 0 `Admitted`, **0 axioms**): `geom_inv`, `geom_mul` (the $\oplus$ law), `ln_mul_from_key` (“key $\Rightarrow$ equation”). `src/LnMulClosed.v` (11 `Qed`, 0 `Admitted`, **0 axioms**): `exp_R_ln_proc_is_geom` (the key for $0\le z<1$), `ln_mul_closed` (the closure for $0\le x,y<1$). The formulation itself, `ln_mul_functional_equation`, is written out in `src/Log2FunctionalEq.v` (13 `Qed`, 0 `Admitted`, **0 axioms**: `log2_pow2_eq`). To the whole interval $|z|<1$ the key and the equation are carried over without axioms in `src/analysis/RealLogarithmAndExpSurjectivity.v` (44 `Qed`): `ln_signed` (the series $L(z)$ for $|z|<1$), `exp_R_ln_signed_is_inv_1mz` (the key), `ln_mul_two_sided` (the equation for $|x|<1$, $|y|<1$, $|x\oplus y|<1$), `ln_signed_dual_cancel` ($L(x)+L(-x/(1-x))\sim 0$).
+@@END
+@@OLD
+[^5]: `src/analysis/SeriesEvaluation.v` (36 Qed, 0 Admitted, **0 axioms**): `geom_bounded_converges` (a growth bound gives a value) and `factorial_series_diverges` (for $\sum n! x^n$ the partial sums form no Cauchy process for any $x\ne0$). The value of the series of the exponential at any rational point is `exp_limit` in `src/PowerSeries.v`.
+@@NEW
+[^5]: `src/analysis/SeriesEvaluation.v` (36 `Qed`, 0 `Admitted`, **0 axioms**): `geom_bounded_converges` (a growth bound gives a value) and `factorial_series_diverges` (for $\sum n! x^n$ the partial sums form no Cauchy process for any $x\ne0$); the decay of the polynomially weighted geometric tail $n r^n \to 0$ for $0\le r<1$ is in `src/PolyTimesGeom.v` (2 `Qed`, **0 axioms**: `geom_decay`, `n_times_pow_limit`). The value of the series of the exponential at any rational point is `exp_limit` in `src/PowerSeries.v` (20 `Qed`, **0 axioms**).
+@@END
+@@FILE math/Volume/16 Function as Process/06 Reification Ladder Number Function Functional.md
+@@OLD
+Each rung rests on the previous one; together they form a single ascent from the reification of the function to a genuine functional equation over number-processes. A caveat about the word: in this part “function” means above all a function reified as a formal power series (a coefficient process); a general function in Bishop’s sense—approximations with a modulus of continuity—is outlined below as a horizon.
+@@NEW
+Each rung rests on the previous one; together they form a single ascent from the reification of the function to a genuine functional equation over number-processes. A caveat about the word: in this part “function” means above all a function reified as a formal power series (a coefficient process). Beyond series a first step has been made—uniformly continuous functions with rational values at rational points (below, “The Third Rung”); a general function in Bishop’s sense—approximations with a modulus of continuity—remains a horizon.
+@@END
+@@OLD
+The general rung is a *horizon*, mathematically: the next step of the hierarchy, and nothing more. A general theory of functionals-as-processes; the *Bishop* form of an arbitrary function (a sequence of approximations with a modulus of continuity) as a process form beyond the analytic / FPS case; a calculus of such functionals. They are named here as the next ascent of the system—not as something done.
+@@NEW
+On this rung the first steps have been made.[^4]
+
+*The boundary on functionals.* A functional on series is an Element when it is equal to a finite weighted sum of coefficients. Such are the value at zero and the $k$-th coefficient. The value of a series at a point $x_0$ and the integral from zero to $x_0$ with $0<|x_0|<1$ are equal to no such sum: the boundary runs along the same question as for numbers and functions.
+
+*Functions beyond series.* A record of a function uniformly continuous on an interval, with a modulus of continuity, has been introduced. Its values at rational points are rational; the exponential and the root therefore do not fall under it. The function $|x-\tfrac12|$ falls under it, and on $[0,1]$ it is not the sum of a power series with the bound $|a_n|\le BR^n$, $R<1$. Every function of this record on $[0,1]$ is approximated by the Bernstein polynomials uniformly at rational points—the Weierstrass theorem in Bernstein’s proof.
+
+*Functionals on such functions.* For linear bounded functionals the sum, the value at a point, and the integral over $[0,1]$ are defined; the values of a functional on the Bernstein polynomials converge to its value on the function. The integral of the sum of a power series over $[0,x]$ equals the value of its formal antiderivative—for series whose sum at rational points is rational.
+
+The general rung remains a *horizon*: the Bishop form of an arbitrary function—a sequence of approximations with a modulus of continuity, which takes in the exponential and the root; functionals on such functions and their calculus. They are named here as the next ascent of the system—not as something done.
+@@END
+@@OLD
+[^1]: `src/FormalPowerSeries.v`: `geom_not_polynomial`, `exp_fps_not_polynomial` (direct witnesses of the role-limit), `is_polynomial` (breaking-off tail $=$ Element). `src/algebra/FormalSeriesLayers.v`: `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/analysis/ElementByEquality.v`: `element_by_equality`. All are “Closed under the global context,” 0 axioms. Machine-checked.
+[^2]: In summary, machine-checked across Chapters 16.1–16.5: the formal layer (`FormalPowerSeries.v`, `FormalSeriesRing.v`, `FormalSeriesLayers.v`) and the analytic layer (`exp_R`, `eval`, `ln_mul_closed`)—`Print Assumptions` gives “Closed under the global context.” On `Classical_Prop.classic` stand `q_inc_bounded_cauchy` and what is derived from it.
+[^3]: `ucont_riemann_integrable` in `src/process/ProcessRiemannComplete.v` (Chapter 5.5): for a function uniformly continuous on $[a,b]$ the Riemann sums form a Cauchy process. 0 axioms.
+@@NEW
+[^1]: `src/FormalPowerSeries.v` (37 `Qed`): `geom_not_polynomial`, `exp_fps_not_polynomial` (direct witnesses of the role-limit), `is_polynomial` (breaking-off tail $=$ Element). `src/algebra/FormalSeriesLayers.v` (42 `Qed`): `log1m_never_ends`, `geom_is_rational`, `exp_not_algebraic`, `log1m_not_algebraic`. `src/algebra/FormalSeriesStrictHierarchyAndInversion.v` (57 `Qed`): `catalan_is_algebraic`, `catalan_not_rational`, `four_layers_strict_hierarchy` ($\mathrm{Poly}\subsetneq\mathrm{Rat}\subsetneq\mathrm{Alg}\subsetneq\mathrm{FPS}$). `src/analysis/ElementByEquality.v` (12 `Qed`): `element_by_equality`. All are “Closed under the global context,” **0 axioms**.
+[^2]: In summary, machine-checked across Chapters 16.1–16.6: the formal layer (`FormalPowerSeries.v` 37 `Qed`, `FormalSeriesRing.v` 49 `Qed`, `FormalSeriesLayers.v` 42 `Qed`, `FormalSeriesStrictHierarchyAndInversion.v` 57 `Qed`) and the analytic layer (`ProcessExp.v` 21 `Qed`, `FPSEval.v` 35 `Qed`, `Tannery.v` 4 `Qed`, `LnMulComposition.v` 5 `Qed`, `LnMulReduction.v` 9 `Qed`, `LnMulClosed.v` 11 `Qed`, `SeriesEvaluation.v` 36 `Qed`, `ExponentialPositive.v` 8 `Qed`, `RealLogarithmAndExpSurjectivity.v` 44 `Qed`, `BishopFunctionAndWeierstrass.v` 57 `Qed`, `ProcessFunctionals.v` 40 `Qed`)—`Print Assumptions` gives “Closed under the global context” (**0 axioms**). On `classic` stand `q_inc_bounded_cauchy` from `src/MonotoneConvergence.v` (15 `Qed`) and what is derived from it; in the files of the Part these are `partial_sum_nonneg_bound`, `conv_cauchy`, `partial_sum_abs_cauchy`, and `mertens_cauchy_product`.
+[^3]: `ucont_riemann_integrable` in `src/process/ProcessRiemannComplete.v` (40 `Qed`, Chapter 5.5): for a function uniformly continuous on $[a,b]$ the Riemann sums form a Cauchy process (**0 axioms**).
+[^4]: `src/analysis/ProcessFunctionals.v` (40 `Qed`, **0 axioms**): `is_element_functional`, `delta0_is_element_functional`, `coeff_functional_is_element`, `eval_functional_element_iff_zero`, `integ_functional_element_iff_zero`—the boundary on functionals over series with $|a_n|\le 1$; the record `ProcessFunctional`, `pf_plus`, `pf_eval_at`, `pf_riemann_01`, `pf_bernstein_convergence_0ax`, `riemann_bernstein_quadrature_convergence_0ax`—functionals on the functions of the record `BishopFun`; `termwise_integration_power_series_0ax`—the integral of the sum of a series under the bound $|a_n|\le BR^n$, $Rx<1$, and with a rational sum at the rational points of the interval $[0,x]$. `src/analysis/BishopFunctionAndWeierstrass.v` (57 `Qed`, **0 axioms**): the record `BishopFun`—a function $ℚ\toℚ$ with a modulus of continuity on an interval, `bf_eval` (the value on a process), `bf_bounded`; `abs_half_not_differentiable_at_half`, `abs_half_not_power_series_on_unit_interval`; `bernstein_partition_of_unity_all`, `bernstein_first_moment_all`, `bernstein_variance_identity_all`, `bernstein_fps_is_polynomial`, `bernstein_weierstrass_uniform_0ax`. Earlier the Bernstein identities were proved in `src/analysis/StoneWeierstrass.v` (24 `Qed`) for degrees 1 and 2.
+@@END

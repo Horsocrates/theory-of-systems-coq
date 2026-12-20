@@ -2,7 +2,7 @@
 title: "Chapter 5. The Analytic Bridge eval and Tannery’s Theorem: Closing the Logarithm Equation"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/05 Аналитический мост eval и теорема Таннери замыкание уравнения логарифма.md"
-sourceBlob: 533f7d684acfa8bf5b25ce78a8d15141dcdf8c4b
+sourceBlob: bdc43bb45687014a7e99e8aa56597ea980850edb
 translated: 2026-12-16
 status: draft
 ---
@@ -26,24 +26,24 @@ The tier, as in Chapter 16.4, is *analytic*: limits are at work here. Its price 
 A formal series is a coefficient process (Chapter 16.1). Fix a point $x$. If the partial sums $\sum a_n x^n$ form a Cauchy process, this process is the *value* of the series at the point:
 
 $$
-\mathrm{eval} a x \;:=\; \operatorname{series\_limit}\Bigl(\textstyle\sum_n a_n x^n\Bigr).
+\mathrm{eval}\;a\;x \;:=\; \operatorname{series\_limit}\Bigl(\textstyle\sum_n a_n x^n\Bigr).
 $$
 
-A formal series is always given; a value exists where the coefficients grow not too fast. Under the bound $|a_n|\le B R^n$ the value exists at every point with $|x|R<1$: for the logarithm this is $|x|<1$, and the series of the exponential has a value everywhere. The series $\sum n! x^n$ has a value at no point except zero.[^5] Where the values exist, they determine the series: if two series with such a bound take equal values on a small interval around zero, their coefficients are equal.[^6] A function and its coefficient process carry the same thing. In this chapter we take $0\le x<1$.
+A formal series is always given; a value exists where the coefficients grow not too fast. Under the bound $|a_n|\le B R^n$ the value exists at every point with $|x|R<1$: for the logarithm this is $|x|<1$, and the series of the exponential has a value everywhere. The series $\sum n! x^n$ has a value at no point except zero.[^5] Where the values exist, they determine the series: if two series with such a bound take equal values on a small interval around zero, their coefficients are equal.[^6] A function and its coefficient process carry the same thing. In this chapter we take $0\le x<1$; the key and the equation are carried over to the whole interval $|x|<1$ at its end.
 
 Evaluation is a *homomorphism* from the formal calculus of Chapter 16.2 into number-processes:
 
 $$
-\mathrm{eval}(a + b) x \sim \mathrm{eval} a x + \mathrm{eval} b x, \quad
-  \mathrm{eval}(a \cdot b) x \sim \mathrm{eval} a x \cdot \mathrm{eval} b x, \quad
-  \mathrm{eval}(a^{k}) x \sim (\mathrm{eval} a x)^{k},
+\mathrm{eval}(a + b)\;x \sim \mathrm{eval}\;a\;x + \mathrm{eval}\;b\;x, \quad
+  \mathrm{eval}(a \cdot b)\;x \sim \mathrm{eval}\;a\;x \cdot \mathrm{eval}\;b\;x, \quad
+  \mathrm{eval}(a^{k})\;x \sim (\mathrm{eval}\;a\;x)^{k},
 $$
 
 where on the left $\cdot$ is the convolution of series and on the right the product of processes, and the series $a$ and $b$ converge absolutely at the point $x$. And it *identifies* the named series with their classical values:
 
 $$
-\mathrm{eval} \texttt{exp\_fps} t \sim \exp(t), \quad
-  \mathrm{eval} \texttt{log1m\_fps} x \sim L(x).
+\mathrm{eval}\;\texttt{exp\_fps}\;t \sim \exp(t), \quad
+  \mathrm{eval}\;\texttt{log1m\_fps}\;x \sim L(x).
 $$
 
 Here $L$ is, throughout the chapter, the *positive* logarithm process $L(x) = -\ln(1-x) = \sum_{n\ge1}
@@ -54,7 +54,7 @@ x^n/n$; accordingly, `log1m_fps` is read as the series for $-\ln(1-x)$, *not* fo
 The formal heart of Chapter 16.3 was the equality of series $E\circ L = \texttt{geom}$. Let us apply $\mathrm{eval}$ at the point $x$:
 
 $$
-\mathrm{eval} (\texttt{exp\_fps} \circ \texttt{log1m\_fps}) x \;\sim\; \frac{1}{1-x}.
+\mathrm{eval}(\texttt{exp\_fps} \circ \texttt{log1m\_fps})\;x \;\sim\; \frac{1}{1-x}.
 $$
 
 The identity that lived on coefficients now holds as an equality of *number*-processes—at every point $0\le x<1$. Under the hood, the evaluation of the composition requires a finite Fubini interchange—at stage $n$, swapping the order of summation in $\mathrm{eval}(f\circ g)$—which is legitimate when $g(0)=0$ and is itself *axiom-free*. Thus the bridge carries the formal heart over to the other side—at a finite price.[^2]
@@ -77,7 +77,7 @@ We use precisely this *specialized tail* form of Tannery—the vanishing of the 
 The result is the key junction lemma:
 
 $$
-\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval} (E\circ L) z.
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval}(E\circ L)\;z.
 $$
 
 The diagonal exponential of the logarithm process equals the one-step evaluation of the formal composition.[^3]
@@ -87,7 +87,7 @@ The diagonal exponential of the logarithm process equals the one-step evaluation
 Let us chain the junction with the evaluated heart:
 
 $$
-\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval} (E\circ L) z \;\sim\; \frac{1}{1-z}.
+\exp_{ℝ}(L(z)) \;\sim\; \mathrm{eval}(E\circ L)\;z \;\sim\; \frac{1}{1-z}.
 $$
 
 This is the *key*: the real exponential of the logarithm process *is* the geometric process representing $1/(1-z)$. The formal heart of Chapter 16.3, raised by the exponential of Chapter 16.4 and the bridge of Chapter 16.5, becomes a statement about genuine real numbers.
@@ -118,7 +118,7 @@ $$
 L(x) + L(y) \;\sim\; L(x\oplus y), \quad\text{that is}\quad L(x)+L(y)\sim L(x+y-xy).
 $$
 
-This is exactly `ln_mul_closed`. A statement that the system previously carried only as a *horizon*—written out as a Prop and deliberately *not* faked via Admitted—is now a proved theorem.[^4]
+This is exactly `ln_mul_closed`. A statement that the system previously carried only as a *horizon*—written out as a Prop and deliberately *not* faked via Admitted—is now a proved theorem. It is carried over to the whole interval separately: for $|x|<1$, $|y|<1$, and $|x\oplus y|<1$ the same equality holds; for $y=-x/(1-x)$, $|y|<1$, it gives $L(x)+L(y)\sim 0$.[^4]
 
 ## E/R/R Analysis, the Tier, and What the Chapter Has Achieved
 
@@ -144,11 +144,11 @@ This is exactly `ln_mul_closed`. A statement that the system previously carried 
 
 ---
 
-[^1]: `src/FPSEval.v` (35 Qed, 0 Admitted, **0 axioms**): `eval_add`, `eval_mul` and `eval_mul_abs`, `eval_pow`, `eval_exp` ($\mathrm{eval} \texttt{exp\_fps} t \sim \texttt{exp\_limit} t$), `eval_log1m` ($\mathrm{eval} \texttt{log1m\_fps} x \sim \texttt{ln\_proc} x$). Machine-checked.
-[^2]: `src/FPSEval.v`: `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L) x \sim \texttt{geometric\_limit} x$); its support is `eval_compose_swap` (the finite Fubini under $g(0)=0$). 0 axioms.
-[^3]: `src/Tannery.v` (4 Qed, 0 Admitted): `tannery`. The junction is `boss`, the dominating sequence is `lnmul_MT` (`src/LnMulClosed.v`). 0 axioms. Machine-checked.
-[^4]: `src/LnMulReduction.v` (9 Qed, 0 Admitted): `geom_inv`, `geom_mul` (the $\oplus$ law), `ln_mul_from_key` (“key $\Rightarrow$ equation”). `src/LnMulClosed.v` (11 Qed, 0 Admitted): `exp_R_ln_proc_is_geom` (the key), `ln_mul_closed` (the closure). 0 axioms. The Prop formulation itself, `ln_mul_functional_equation`, lives in `src/Log2FunctionalEq.v` (13 Qed, 0 Admitted) as a horizon—here that horizon is removed. Machine-checked.
-[^5]: `src/analysis/SeriesEvaluation.v` (36 Qed, 0 Admitted, **0 axioms**): `geom_bounded_converges` (a growth bound gives a value) and `factorial_series_diverges` (for $\sum n! x^n$ the partial sums form no Cauchy process for any $x\ne0$). The value of the series of the exponential at any rational point is `exp_limit` in `src/PowerSeries.v`.
+[^1]: `src/FPSEval.v` (35 `Qed`, 0 `Admitted`, **0 axioms**): `eval_add`, `eval_mul` and `eval_mul_abs`, `eval_pow`, `eval_exp` ($\mathrm{eval}\;\texttt{exp\_fps}\;t \sim \texttt{exp\_limit}\;t$), `eval_log1m` ($\mathrm{eval}\;\texttt{log1m\_fps}\;x \sim \texttt{ln\_proc}\;x$). The logarithm process itself, `ln_proc`, the quotient `log2_of`, and the basic collapse `log2_two` are defined in `src/Log2Process.v` (8 `Qed`, 0 `Admitted`, **0 axioms**: `ln_series_cauchy`, `ln_proc`, `ln2_process`, `log2_of`, `log2_two`).
+[^2]: `src/FPSEval.v` (35 `Qed`): `eval_compose_exp_log1m_geom` ($\mathrm{eval}(E\circ L)\;x \sim \texttt{geometric\_limit}\;x$); its support is `eval_compose_swap` (the finite Fubini under $g(0)=0$). **0 axioms**.
+[^3]: `src/Tannery.v` (4 `Qed`, 0 `Admitted`, **0 axioms**): `tannery`. The domination of the compositional powers of the logarithmic series by a geometric progression is in `src/LnMulComposition.v` (5 `Qed`, **0 axioms**: `sigma_bound`, `P_le_sigma_pow`); the junction `boss` and the exponential dominating sequence are in `src/LnMulClosed.v` (11 `Qed`, **0 axioms**).
+[^4]: `src/LnMulReduction.v` (9 `Qed`, 0 `Admitted`, **0 axioms**): `geom_inv`, `geom_mul` (the $\oplus$ law), `ln_mul_from_key` (“key $\Rightarrow$ equation”). `src/LnMulClosed.v` (11 `Qed`, 0 `Admitted`, **0 axioms**): `exp_R_ln_proc_is_geom` (the key for $0\le z<1$), `ln_mul_closed` (the closure for $0\le x,y<1$). The formulation itself, `ln_mul_functional_equation`, is written out in `src/Log2FunctionalEq.v` (13 `Qed`, 0 `Admitted`, **0 axioms**: `log2_pow2_eq`). To the whole interval $|z|<1$ the key and the equation are carried over without axioms in `src/analysis/RealLogarithmAndExpSurjectivity.v` (44 `Qed`): `ln_signed` (the series $L(z)$ for $|z|<1$), `exp_R_ln_signed_is_inv_1mz` (the key), `ln_mul_two_sided` (the equation for $|x|<1$, $|y|<1$, $|x\oplus y|<1$), `ln_signed_dual_cancel` ($L(x)+L(-x/(1-x))\sim 0$).
+[^5]: `src/analysis/SeriesEvaluation.v` (36 `Qed`, 0 `Admitted`, **0 axioms**): `geom_bounded_converges` (a growth bound gives a value) and `factorial_series_diverges` (for $\sum n! x^n$ the partial sums form no Cauchy process for any $x\ne0$); the decay of the polynomially weighted geometric tail $n r^n \to 0$ for $0\le r<1$ is in `src/PolyTimesGeom.v` (2 `Qed`, **0 axioms**: `geom_decay`, `n_times_pow_limit`). The value of the series of the exponential at any rational point is `exp_limit` in `src/PowerSeries.v` (20 `Qed`, **0 axioms**).
 [^6]: Ibid.: `function_fixes_coefficients`.
 
 ---
