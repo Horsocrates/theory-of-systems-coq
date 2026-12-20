@@ -37,12 +37,12 @@
                  аппроксимация ∫; Rules — n↦1/2−1/(2n) Element (частичная сумма рациональна, сетка ненулева); тень
                  1/2 НЕ член (R(n)<1/2 всегда), но РАЦИОНАЛЬНА ⟹ сходимость ВНУТРЬ Element; та же структура, что
                  DQ(x²)=2x+δ у производной — оба к Element-пределу.
-   ДИАГНОСТИКА (P4): всё конечно-глубинно (Element); δ→0=Архимед; ∫ полинома=Element. ЧЕСТНО: ∫x доказан;
-                 ∫x² (Σk²) — цитата; общий ∫ = RiemannIntegration (цитата).
+   ДИАГНОСТИКА (P4): всё конечно-глубинно (Element); δ→0=Архимед; ∫ полинома=Element. ∫x и ∫x² доказаны здесь
+                 (integral_x_converges, integral_xsq_converges); общий ∫ = RiemannIntegration (цитата).
 
    ДОПОЛНЕНИЕ (декабрь 2026).  Интеграл всякого многочлена по всякому отрезку — IntegralPowerShadow.v
    (integral_of_a_polynomial, integral_of_a_power); сходимость сумм для всякой равномерно непрерывной функции —
-   process/ProcessRiemannComplete.v (ucont_riemann_integrable).
+   process/ProcessRiemannComplete.v (ucont_riemann_integrable); тень долей — LoebMeasureVitaliAndAmenability.v.
 
    STATUS: 16 Qed, 0 Admitted, 0 axioms
    Author: Horsocrates | Date: June 2026

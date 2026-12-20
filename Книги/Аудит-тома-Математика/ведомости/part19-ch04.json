@@ -29,7 +29,7 @@
    "note": "Место П12. закрыто 15.12.2026 (слово автора 356-а…360-а): слова «одним объектом» сняты."
   },
   {
-   "line": 44,
+   "line": 45,
    "theorem": null,
    "claim": "двузначна и дана. Он в соединении двух требований — **двузначная и свободная**: назначить сторону каждому множеству и",
    "page_price": "",
@@ -37,7 +37,7 @@
    "note": "Место П12. закрыто 15.12.2026 (слово автора 356-а…360-а): two_valued_measures_are_given, a_free_measure_reads_no_beginning."
   },
   {
-   "line": 51,
+   "line": 52,
    "theorem": null,
    "claim": "видно уже на одном неразрешённом множестве — Evens. Объяви «Evens велико» (фактор по равенству на",
    "page_price": "",
@@ -45,7 +45,7 @@
    "note": "Место П13. закрыто 15.12.2026 (слово автора 356-а…360-а): формулировка совпадает с ultrafilter_role_limit_summary."
   },
   {
-   "line": 57,
+   "line": 58,
    "theorem": null,
    "claim": "Цена свободного ультрафильтра измерена снизу. Данной нити сопоставим множество ступеней, к которым она уже сработала: если",
    "page_price": "",
@@ -53,7 +53,7 @@
    "note": "Место П11. закрыто 15.12.2026 (слово автора 356-а…360-а): a_free_measure_gives_WLPO, a_free_measure_and_markov_give_LPO, another_free_measure_disagrees."
   },
   {
-   "line": 71,
+   "line": 75,
    "theorem": null,
    "claim": "Добавляет он вот что. По нему всякий процесс равен нулю или обратим, любые два процесса сравнимы, и всякая формула",
    "page_price": "",
@@ -61,7 +61,7 @@
    "note": "Место П13. закрыто 15.12.2026 (слово автора 356-а…360-а): with_a_measure_the_germs_are_a_field, with_a_measure_the_order_is_total, truth_is_read_stage_by_stage, a_bounded_process_gets_a_shadow."
   },
   {
-   "line": 78,
+   "line": 86,
    "theorem": null,
    "claim": "А вот чего он не меняет. Всё исчисление Главы 2 — производная, интеграл, тень — жило на *кольце* ростков,",
    "page_price": "",
@@ -69,7 +69,7 @@
    "note": "Место П13. закрыто 15.12.2026 (слово автора 356-а…360-а): the_shadow_does_not_depend_on_the_measure, the_shadow_of_the_oscillator_is_the_measure_s_own."
   },
   {
-   "line": 83,
+   "line": 91,
    "theorem": null,
    "claim": "В общем виде устранимость — мета-теорема о *консервативности*, и брать её надо точно. Теорема Нельсона говорит о теории над ZFC;",
    "page_price": "",
@@ -77,16 +77,16 @@
    "note": "Место П14. закрыто 15.12.2026 (слово автора 356-а…360-а): основание каждой мета-теоремы названо; обе цитируются."
   },
   {
-   "line": 125,
+   "line": 133,
    "theorem": "ultrafilter_iff_two_valued_measure",
    "file": "src/nonstandard/UltrafilterMeasure.v",
-   "claim": "[^1]: `ultrafilter_iff_two_valued_measure` (в `UltrafilterMeasure`): фильтр, решающий каждое множество, и двузначная",
+   "claim": "[^1]: `ultrafilter_iff_two_valued_measure` (в `UltrafilterMeasure.v`, 25 `Qed`): фильтр, решающий каждое множество, и двузначная конечно-аддитивная мера",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:143): Theorem ultrafilter_iff_two_valued_measure : forall m, ultrafilter m <-> two_valued_measure m. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:143): Theorem ultrafilter_iff_two_valued_measure : forall m, ultrafilter m <-> two_valued_measure m. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 126,
+   "line": 134,
    "theorem": "undecided_premeasure_undetermined",
    "file": "src/nonstandard/SeedMeasureBridge.v",
    "claim": "[^2]: `undecided_premeasure_undetermined`: `undecided` $S$ влечёт ${\\sim}$`cofinite` $S$ и ${\\sim}$`finite` $S$; анке",
@@ -95,52 +95,52 @@
    "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:120): Lemma undecided_premeasure_undetermined : forall S, undecided S -> ~ cofinite S /\\ ~ finite S. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 126,
+   "line": 134,
    "theorem": "evens_premeasure_undetermined",
    "file": "src/nonstandard/SeedMeasureBridge.v",
-   "claim": "determined`: `undecided` $S$ влечёт ${\\sim}$`cofinite` $S$ и ${\\sim}$`finite` $S$; анкер `evens_premeasure_undetermined`. Машинно проверено, 0 аксиом.",
+   "claim": "ndetermined`: `undecided` $S$ влечёт ${\\sim}$`cofinite` $S$ и ${\\sim}$`finite` $S$; анкер `evens_premeasure_undetermined` (в `SeedMeasureBridge.v`, 10 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:127): Lemma evens_premeasure_undetermined : ~ cofinite evens /\\ ~ finite evens. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:127): Lemma evens_premeasure_undetermined : ~ cofinite evens /\\ ~ finite evens. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 127,
+   "line": 135,
    "theorem": "uf_measure_prime",
    "file": "src/nonstandard/SeedMeasureBridge.v",
-   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0",
+   "claim": "[^3]: `uf_measure_prime` и `uf_measure_resolves_undecided`; свод `seed_measure_bridge` (в `SeedMeasureBridge.v`, 10 `Qed`). Машинно пр",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:135): Lemma uf_measure_prime : forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:135): Lemma uf_measure_prime : forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 127,
+   "line": 135,
    "theorem": "uf_measure_resolves_undecided",
    "file": "src/nonstandard/SeedMeasureBridge.v",
-   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0 аксиом.",
+   "claim": "[^3]: `uf_measure_prime` и `uf_measure_resolves_undecided`; свод `seed_measure_bridge` (в `SeedMeasureBridge.v`, 10 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:144): Theorem uf_measure_resolves_undecided : forall m S, is_uf_measure m -> undecided S -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:144): Theorem uf_measure_resolves_undecided : forall m S, is_uf_measure m -> undecided S -> m S = true \\/ m (fun n => negb (S n)) = true. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 127,
+   "line": 135,
    "theorem": "seed_measure_bridge",
    "file": "src/nonstandard/SeedMeasureBridge.v",
-   "claim": "[^3]: `uf_measure_prime` / `uf_measure_resolves_undecided`; свод `seed_measure_bridge`. Машинно проверено, 10 Qed, 0 аксиом.",
+   "claim": "[^3]: `uf_measure_prime` и `uf_measure_resolves_undecided`; свод `seed_measure_bridge` (в `SeedMeasureBridge.v`, 10 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:160): Theorem seed_measure_bridge : (forall S, undecided S -> ~ cofinite S /\\ ~ finite S) /\\ (~ cofinite evens /\\ ~ finite evens) /\\ (forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true) /\\ undecided evens. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (SeedMeasureBridge.v:160): Theorem seed_measure_bridge : (forall S, undecided S -> ~ cofinite S /\\ ~ finite S) /\\ (~ cofinite evens /\\ ~ finite evens) /\\ (forall m S, is_uf_measure m -> m S = true \\/ m (fun n => negb (S n)) = true) /\\ undecided evens. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 128,
+   "line": 136,
    "theorem": "germ_ring_not_field",
    "file": "src/nonstandard/UltrafilterRoleLimit.v",
-   "claim": "[^4]: `germ_ring_not_field` (в `UltrafilterRoleLimit`). Машинно проверено, 0 аксиом.",
+   "claim": "[^4]: `germ_ring_not_field` (в `UltrafilterRoleLimit.v`, 8 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:148): Theorem germ_ring_not_field : exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:148): Theorem germ_ring_not_field : exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 129,
+   "line": 137,
    "theorem": "ultrafilter_decision_required",
    "file": "src/nonstandard/UltrafilterRoleLimit.v",
    "claim": "[^5]: `ultrafilter_decision_required`: $E$ обратим mod Evens и нулевой mod Odds; свод `ultrafilter_role_limit_summary",
@@ -149,52 +149,52 @@
    "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:184): Theorem ultrafilter_decision_required : (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 129,
+   "line": 137,
    "theorem": "ultrafilter_role_limit_summary",
    "file": "src/nonstandard/UltrafilterRoleLimit.v",
-   "claim": "[^5]: `ultrafilter_decision_required`: $E$ обратим mod Evens и нулевой mod Odds; свод `ultrafilter_role_limit_summary`. Машинно проверено, 0 аксиом.",
+   "claim": "[^5]: `ultrafilter_decision_required`: $E$ обратим mod Evens и нулевой mod Odds; свод `ultrafilter_role_limit_summary` (в `UltrafilterRoleLimit.v`, 8 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:205): Theorem ultrafilter_role_limit_summary : (exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x) /\\ (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterRoleLimit.v:205): Theorem ultrafilter_role_limit_summary : (exists x, ~ geq x (gconst 0) /\\ ~ g_invertible x) /\\ (exists y, geq_on_evens (gmul even_ind y) (gconst 1)) /\\ geq_on_odds even_ind (gconst 0). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 131,
+   "line": 139,
    "theorem": "majority_respects_complement_and_is_not_an_ultrafilter",
    "file": "src/nonstandard/UltrafilterMeasure.v",
-   "claim": "[^7]: `majority_respects_complement_and_is_not_an_ultrafilter` (в `UltrafilterMeasure`). Определение `is_uf_measure`",
+   "claim": "[^7]: `majority_respects_complement_and_is_not_an_ultrafilter` (в `UltrafilterMeasure.v`, 25 `Qed`). Определение `is_uf_measure` (в `SeedMeasureBridge.v`, 10 `Qed`) требует",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:153): Theorem majority_respects_complement_and_is_not_an_ultrafilter : SeedMeasureBridge.is_uf_measure majority /\\ ~ ultrafilter majority. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:153): Theorem majority_respects_complement_and_is_not_an_ultrafilter : SeedMeasureBridge.is_uf_measure majority /\\ ~ ultrafilter majority. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 132,
+   "line": 140,
    "theorem": "every_look_is_an_ultrafilter",
    "file": "src/nonstandard/UltrafilterMeasure.v",
-   "claim": "[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure`); `a_look_gives_the_rat",
+   "claim": "[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure.v`); `a_look_gives_the_rationals` (в `GermFieldByMeas",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:178): Theorem every_look_is_an_ultrafilter : forall k, ultrafilter (look k) /\\ ~ free (look k). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:178): Theorem every_look_is_an_ultrafilter : forall k, ultrafilter (look k) /\\ ~ free (look k). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 132,
+   "line": 140,
    "theorem": "two_valued_measures_are_given",
    "file": "src/nonstandard/UltrafilterMeasure.v",
-   "claim": "[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure`); `a_look_gives_the_rationals` (в `GermFieldByMeasure`)",
+   "claim": "[^8]: `every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure.v`); `a_look_gives_the_rationals` (в `GermFieldByMeasure.v`, 29 `Qed`). Машинно провер",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:193): Theorem two_valued_measures_are_given : exists m : rule, two_valued_measure m /\\ reads_a_beginning m /\\ (forall S, m S = true \\/ m (compl S) = true). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:193): Theorem two_valued_measures_are_given : exists m : rule, two_valued_measure m /\\ reads_a_beginning m /\\ (forall S, m S = true \\/ m (compl S) = true). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 132,
+   "line": 140,
    "theorem": "a_look_gives_the_rationals",
    "file": "src/nonstandard/GermFieldByMeasure.v",
-   "claim": "every_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure`); `a_look_gives_the_rationals` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "claim": "very_look_is_an_ultrafilter`, `two_valued_measures_are_given` (в `UltrafilterMeasure.v`); `a_look_gives_the_rationals` (в `GermFieldByMeasure.v`, 29 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:413): Theorem a_look_gives_the_rationals : forall k, (forall x y, meq (look k) x y <-> x k == y k) /\\ (forall x, meq (look k) x (gconst (x k))). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:413): Theorem a_look_gives_the_rationals : forall k, (forall x y, meq (look k) x y <-> x k == y k) /\\ (forall x, meq (look k) x (gconst (x k))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 133,
+   "line": 141,
    "theorem": "a_free_measure_gives_WLPO",
    "file": "src/nonstandard/UltrafilterMeasure.v",
    "claim": "[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `anothe",
@@ -203,7 +203,7 @@
    "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:243): Theorem a_free_measure_gives_WLPO : WLPO. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 133,
+   "line": 141,
    "theorem": "a_free_measure_and_markov_give_LPO",
    "file": "src/nonstandard/UltrafilterMeasure.v",
    "claim": "[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в",
@@ -212,25 +212,133 @@
    "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:255): Corollary a_free_measure_and_markov_give_LPO : MP -> LPO. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 133,
+   "line": 141,
    "theorem": "a_free_measure_reads_no_beginning",
    "file": "src/nonstandard/UltrafilterMeasure.v",
-   "claim": "[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в `UltrafilterMeasure`). Это оценка сниз",
+   "claim": "[^9]: `a_free_measure_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в `UltrafilterMeasure.v`, 25 `Qed`). Оценка снизу поднята на всю лестницу ",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:259): Theorem a_free_measure_reads_no_beginning : ~ reads_a_beginning m. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:259): Theorem a_free_measure_reads_no_beginning : ~ reads_a_beginning m. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 133,
+   "line": 141,
    "theorem": "another_free_measure_disagrees",
    "file": "src/nonstandard/UltrafilterMeasure.v",
-   "claim": "_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в `UltrafilterMeasure`). Это оценка снизу: точная цена в лестнице не установл",
+   "claim": "e_gives_WLPO`, `a_free_measure_and_markov_give_LPO`, `a_free_measure_reads_no_beginning`, `another_free_measure_disagrees` (в `UltrafilterMeasure.v`, 25 `Qed`). Оценка снизу поднята на всю лестницу в `src/nonstandard/FreeUltrafilter",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:284): Theorem another_free_measure_disagrees : ultrafilter swapped /\\ free swapped /\\ swapped Nat.even = negb (m Nat.even). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (UltrafilterMeasure.v:284): Theorem another_free_measure_disagrees : ultrafilter swapped /\\ free swapped /\\ swapped Nat.even = negb (m Nat.even). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 134,
+   "line": 141,
+   "theorem": "WLPO",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "FreeUltrafilterLadderAndSaturation.v` (53 `Qed`): свободная мера без посылок даёт правило `WLPO` (`free_measure_gives_wlpo_operator`) и каждый рунг в ослабленной форме, где «существует» заменено на «неверно",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/RoleLimitLadder.v:87) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Definition WLPO : Prop := forall g : nat -> bool, (forall n, g n = false) \\/ ~ (forall n, g n = false)."
+  },
+  {
+   "line": 141,
+   "theorem": "free_measure_gives_wlpo_operator",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": "afilterLadderAndSaturation.v` (53 `Qed`): свободная мера без посылок даёт правило `WLPO` (`free_measure_gives_wlpo_operator`) и каждый рунг в ослабленной форме, где «существует» заменено на «неверно, что для всех» (`free_measure_gives",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:45) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Lemma free_measure_gives_wlpo_operator : forall m, ultrafilter m -> free m -> is_wlpo_operator (free_wlpo_op m)."
+  },
+  {
+   "line": 141,
+   "theorem": "free_measure_gives_every_dn_rung",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": " и каждый рунг в ослабленной форме, где «существует» заменено на «неверно, что для всех» (`free_measure_gives_every_dn_rung`), а с принципом Маркова `MP` — каждый рунг `rung d`, включая `LPO_omega` (`free_measure_and_markov_give_every",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:120) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Corollary free_measure_gives_every_dn_rung : forall m, ultrafilter m -> free m -> forall d, rung_dn d."
+  },
+  {
+   "line": 141,
+   "theorem": "MP",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "но на «неверно, что для всех» (`free_measure_gives_every_dn_rung`), а с принципом Маркова `MP` — каждый рунг `rung d`, включая `LPO_omega` (`free_measure_and_markov_give_every_rung`, `free_measure_and_mar",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/RoleLimitLadder.v:97) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Definition MP : Prop := forall g : nat -> bool, ~ (forall n, g n = false) -> exists n, g n = true."
+  },
+  {
+   "line": 141,
+   "theorem": "LPO_omega",
+   "file": "src/foundation/RoleLimitLadder.v",
+   "claim": "measure_gives_every_dn_rung`), а с принципом Маркова `MP` — каждый рунг `rung d`, включая `LPO_omega` (`free_measure_and_markov_give_every_rung`, `free_measure_and_markov_give_LPO_omega`). Это оценки снизу: обра",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/RoleLimitLadder.v:105) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Definition LPO_omega : Prop := forall a : nat -> nat -> bool, (exists N, forall k, N <= k -> ~ fires a k) \\/ (forall N, exists k, N <= k /\\ fires a k)."
+  },
+  {
+   "line": 141,
+   "theorem": "free_measure_and_markov_give_every_rung",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": "_every_dn_rung`), а с принципом Маркова `MP` — каждый рунг `rung d`, включая `LPO_omega` (`free_measure_and_markov_give_every_rung`, `free_measure_and_markov_give_LPO_omega`). Это оценки снизу: обратного перехода — от рунгов лестницы к свобо",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:202) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem free_measure_and_markov_give_every_rung : forall m, ultrafilter m -> free m -> MP -> forall d, rung d."
+  },
+  {
+   "line": 141,
+   "theorem": "free_measure_and_markov_give_LPO_omega",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": "` — каждый рунг `rung d`, включая `LPO_omega` (`free_measure_and_markov_give_every_rung`, `free_measure_and_markov_give_LPO_omega`). Это оценки снизу: обратного перехода — от рунгов лестницы к свободной мере на всех разрешимых множествах — ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:211) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Corollary free_measure_and_markov_give_LPO_omega : forall m, ultrafilter m -> free m -> MP -> LPO_omega."
+  },
+  {
+   "line": 141,
+   "theorem": "HitsOracle",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": "естницы к свободной мере на всех разрешимых множествах — нет. Там же: при посылке-оракуле `HitsOracle`, который о каждом множестве отвечает, бесконечно оно или конечно, построена свободная двузначная мера на счёт",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:237) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Record HitsOracle : Type := mkHitsOracle { hits_cofinal : (nat -> bool) -> bool; hits_true_cofinal : forall S, hits_cofinal S = true -> cofinal S; hits_false_finite : forall S, hits_cofinal S = false -> finite S }."
+  },
+  {
+   "line": 141,
+   "theorem": "countable_free_ultrafilter_from_hits_oracle",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": "я двузначная мера на счётной подалгебре, порождённой данной последовательностью множеств (`countable_free_ultrafilter_from_hits_oracle`); у последовательности множеств, в которой бесконечно пересечение всякого конечного начала, есть бесконечное ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:464) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem countable_free_ultrafilter_from_hits_oracle : forall (O : HitsOracle) (F : nat -> (nat -> bool)), bval O F BTop = true /\\ bval O F BBot = false /\\ (forall A B, (forall n, beval F A n = beval F B n) -> bval O F A = bval O F B) /\\ (forall A B, subset (beval F A) (beval F B) -> bval O F A = true -> bval O F B = true) /\\ (forall A B, bval O F (BAnd A B) = bval O F A && bval O F B) /\\ (forall A B, bval O F (BOr A B) = bval O F A || bval O F B) /\\ (forall A, bval O F (BNot A) = negb (bval O F A)) /\\ (forall A, finite (beval F A) -> bval O F A = false)."
+  },
+  {
+   "line": 141,
+   "theorem": "countable_saturation_pseudo_intersection_0ax",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": "а, есть бесконечное множество, с некоторого места лежащее в каждом из них, — без посылок (`countable_saturation_pseudo_intersection_0ax`); между двумя счётными семействами ростков, где каждый росток первого с некоторой ступени меньше каждого рост",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:564) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem countable_saturation_pseudo_intersection_0ax : forall (A : nat -> (nat -> bool)) (Hcof : forall k, cofinal (prefix_meet A k)), exists D : nat -> bool, cofinal D /\\ forall j : nat, exists N : nat, forall n : nat, N <= n -> D n = true -> A j n = true."
+  },
+  {
+   "line": 141,
+   "theorem": "frechet_countable_order_saturation_0ax",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": " некоторой ступени меньше каждого ростка второго, лежит явный росток — без ультрафильтра (`frechet_countable_order_saturation_0ax`) и по всякой свободной мере (`eta1_countable_order_saturation`). Машинно проверено, 0 аксиом; свободный ультр",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:825) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem frechet_countable_order_saturation_0ax : forall (L_seq R_seq : nat -> GProc), (forall i j : nat, eventually (fun n => Qlt_bool (L_seq i n) (R_seq j n))) -> forall k : nat, eventually (fun n => Qlt_bool (L_seq k n) (eta1_mid L_seq R_seq n)) /\\ eventually (fun n => Qlt_bool (eta1_mid L_seq R_seq n) (R_seq k n))."
+  },
+  {
+   "line": 141,
+   "theorem": "eta1_countable_order_saturation",
+   "file": "src/nonstandard/FreeUltrafilterLadderAndSaturation.v",
+   "claim": " без ультрафильтра (`frechet_countable_order_saturation_0ax`) и по всякой свободной мере (`eta1_countable_order_saturation`). Машинно проверено, 0 аксиом; свободный ультрафильтр всюду стоит посылкой.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/FreeUltrafilterLadderAndSaturation.v:748) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem eta1_countable_order_saturation : forall m (L_seq R_seq : nat -> GProc), ultrafilter m -> free m -> (forall i j : nat, mlt m (L_seq i) (R_seq j)) -> forall k : nat, mlt m (L_seq k) (eta1_mid L_seq R_seq) /\\ mlt m (eta1_mid L_seq R_seq) (R_seq k)."
+  },
+  {
+   "line": 142,
    "theorem": "with_a_measure_the_germs_are_a_field",
    "file": "src/nonstandard/GermFieldByMeasure.v",
    "claim": "[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `t",
@@ -239,7 +347,7 @@
    "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:156): Theorem with_a_measure_the_germs_are_a_field : ~ meq (gconst 1) (gconst 0) /\\ forall x, meq x (gconst 0) \\/ meq (gmul x (fun n => / x n)) (gconst 1). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 134,
+   "line": 142,
    "theorem": "with_a_measure_the_order_is_total",
    "file": "src/nonstandard/GermFieldByMeasure.v",
    "claim": "[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFie",
@@ -248,52 +356,97 @@
    "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:170): Theorem with_a_measure_the_order_is_total : forall x y, (mlt x y \\/ meq x y \\/ mlt y x) /\\ ~ (mlt x y /\\ meq x y) /\\ ~ (mlt y x /\\ meq x y) /\\ ~ (mlt x y /\\ mlt y x). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 134,
+   "line": 142,
    "theorem": "truth_is_read_stage_by_stage",
    "file": "src/nonstandard/GermFieldByMeasure.v",
-   "claim": "[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFieldByMeasure`). Машинно проверено, 0 а",
+   "claim": "[^10]: `with_a_measure_the_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFieldByMeasure.v`, 29 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:204): Theorem truth_is_read_stage_by_stage : forall e A, true_of e A <-> m (stages e A) = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:204): Theorem truth_is_read_stage_by_stage : forall e A, true_of e A <-> m (stages e A) = true. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 134,
+   "line": 142,
    "theorem": "transfer_without_quantifiers",
    "file": "src/nonstandard/GermFieldByMeasure.v",
-   "claim": "germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "claim": "_germs_are_a_field`, `with_a_measure_the_order_is_total`, `truth_is_read_stage_by_stage`, `transfer_without_quantifiers` (в `GermFieldByMeasure.v`, 29 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:220): Theorem transfer_without_quantifiers : forall A, (forall v, holds v A = true) <-> (forall e, true_of e A). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:220): Theorem transfer_without_quantifiers : forall A, (forall v, holds v A = true) <-> (forall e, true_of e A). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 135,
+   "line": 143,
    "theorem": "eventually_passes_and",
    "file": "src/nonstandard/GermFieldByMeasure.v",
-   "claim": "[^11]: `eventually_passes_and` и `eventually_stops_at_or` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "claim": "[^11]: `eventually_passes_and` и `eventually_stops_at_or` (в `GermFieldByMeasure.v`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:70): Theorem eventually_passes_and : forall e A B, eventually (stages e (And A B)) <-> (eventually (stages e A) /\\ eventually (stages e B)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:70): Theorem eventually_passes_and : forall e A B, eventually (stages e (And A B)) <-> (eventually (stages e A) /\\ eventually (stages e B)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 135,
+   "line": 143,
    "theorem": "eventually_stops_at_or",
    "file": "src/nonstandard/GermFieldByMeasure.v",
-   "claim": "[^11]: `eventually_passes_and` и `eventually_stops_at_or` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "claim": "[^11]: `eventually_passes_and` и `eventually_stops_at_or` (в `GermFieldByMeasure.v`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:90): Theorem eventually_stops_at_or : (forall n, stages even_stage (Or even_is_zero even_is_one) n = true) /\\ ~ eventually (stages even_stage even_is_zero) /\\ ~ eventually (stages even_stage even_is_one) /\\ ~ eventually (stages even_stage (Not even_is_zero)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:90): Theorem eventually_stops_at_or : (forall n, stages even_stage (Or even_is_zero even_is_one) n = true) /\\ ~ eventually (stages even_stage even_is_zero) /\\ ~ eventually (stages even_stage even_is_one) /\\ ~ eventually (stages even_stage (Not even_is_zero)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 136,
+   "line": 144,
    "theorem": "a_bounded_process_gets_a_shadow",
    "file": "src/nonstandard/GermFieldByMeasure.v",
-   "claim": "[^12]: `a_bounded_process_gets_a_shadow` (в `GermFieldByMeasure`): тень — процесс Коши. Машинно проверено, 0 аксиом.",
+   "claim": "[^12]: `a_bounded_process_gets_a_shadow` (в `GermFieldByMeasure.v`, 29 `Qed`): тень — процесс Коши. Применённая к долям — доле чисел до $n$, лежащих в",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:351): Theorem a_bounded_process_gets_a_shadow : exists P : CauchySeq, forall eps, 0 < eps -> exists K, forall k, (K <= k)%nat -> m (near x (cs_seq P k) eps) = true. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:351): Theorem a_bounded_process_gets_a_shadow : exists P : CauchySeq, forall eps, 0 < eps -> exists K, forall k, (K <= k)%nat -> m (near x (cs_seq P k) eps) = true. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
   },
   {
-   "line": 137,
+   "line": 144,
+   "theorem": "hyperfinite_prob",
+   "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
+   "claim": " долям — доле чисел до $n$, лежащих в $n$-м множестве данной последовательности множеств (`hyperfinite_prob`), — эта операция даёт всякой такой последовательности тень-процесс Коши при всяком ультрафильтре (`loeb_measu",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:126) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Definition hyperfinite_prob (A : nat -> nat -> bool) : GProc := fun n => inject_Z (Z.of_nat (count_up_to (A n) n)) / Qsn n."
+  },
+  {
+   "line": 144,
+   "theorem": "loeb_measure_m_exists",
+   "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
+   "claim": "операция даёт всякой такой последовательности тень-процесс Коши при всяком ультрафильтре (`loeb_measure_m_exists`); тень объединения непересекающихся есть сумма теней (`loeb_measure_m_disjoint_additive`); где доли сходятся ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:470) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem loeb_measure_m_exists : forall (m : rule) (A : nat -> nat -> bool), ultrafilter m -> exists P : CauchySeq, is_loeb_shadow_m m A P."
+  },
+  {
+   "line": 144,
+   "theorem": "loeb_measure_m_disjoint_additive",
+   "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
+   "claim": "трафильтре (`loeb_measure_m_exists`); тень объединения непересекающихся есть сумма теней (`loeb_measure_m_disjoint_additive`); где доли сходятся сами, тень по свободной мере равна их пределу (`loeb_measure_m_agrees_with_premeasure`); ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:504) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem loeb_measure_m_disjoint_additive : forall m A B (P R : CauchySeq), ultrafilter m -> (forall n k, (k <= n)%nat -> A n k && B n k = false) -> is_loeb_shadow_m m A P -> is_loeb_shadow_m m B R -> is_loeb_shadow_m m (fun p k => A p k || B p k) (cauchy_add P R)."
+  },
+  {
+   "line": 144,
+   "theorem": "loeb_measure_m_agrees_with_premeasure",
+   "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
+   "claim": "e_m_disjoint_additive`); где доли сходятся сами, тень по свободной мере равна их пределу (`loeb_measure_m_agrees_with_premeasure`); доля точек сетки в промежутке $[a,b)$ отрезка $[0,1]$ сходится к $b-a$ (`loeb_interval_is_length`; `src/non",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:531) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem loeb_measure_m_agrees_with_premeasure : forall m A L, ultrafilter m -> free m -> loeb_premeasure A L -> GermFieldByMeasure.mshadow m (hyperfinite_prob A) L /\\ (forall M, GermFieldByMeasure.mshadow m (hyperfinite_prob A) M -> M == L)."
+  },
+  {
+   "line": 144,
+   "theorem": "loeb_interval_is_length",
+   "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
+   "claim": "ith_premeasure`); доля точек сетки в промежутке $[a,b)$ отрезка $[0,1]$ сходится к $b-a$ (`loeb_interval_is_length`; `src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). Это конечно-аддитивная часть построения Лёба",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:420) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem loeb_interval_is_length : forall a b : Q, 0 <= a -> a <= b -> b <= 1 -> loeb_premeasure (grid_interval a b) (b - a)."
+  },
+  {
+   "line": 145,
    "theorem": "the_shadow_does_not_depend_on_the_measure",
    "file": "src/nonstandard/GermFieldByMeasure.v",
    "claim": "[^13]: `the_shadow_does_not_depend_on_the_measure` и `the_shadow_of_the_oscillator_is_the_measure_s_own` (в `GermField",
@@ -302,13 +455,112 @@
    "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:368): Theorem the_shadow_does_not_depend_on_the_measure : forall x L, StandardPart.converges x L -> forall m, ultrafilter m -> free m -> mshadow m x L /\\ forall M, mshadow m x M -> M == L. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 137,
+   "line": 145,
    "theorem": "the_shadow_of_the_oscillator_is_the_measure_s_own",
    "file": "src/nonstandard/GermFieldByMeasure.v",
-   "claim": "[^13]: `the_shadow_does_not_depend_on_the_measure` и `the_shadow_of_the_oscillator_is_the_measure_s_own` (в `GermFieldByMeasure`). Машинно проверено, 0 аксиом.",
+   "claim": "[^13]: `the_shadow_does_not_depend_on_the_measure` и `the_shadow_of_the_oscillator_is_the_measure_s_own` (в `GermFieldByMeasure.v`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:423): Theorem the_shadow_of_the_oscillator_is_the_measure_s_own : forall m, ultrafilter m -> free m -> exists m1 m2, (ultrafilter m1 /\\ free m1 /\\ mshadow m1 StandardPart.alt 1) /\\ (ultrafilter m2 /\\ free m2 /\\ mshadow m2 StandardPart.alt (- (1))). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GermFieldByMeasure.v:423): Theorem the_shadow_of_the_oscillator_is_the_measure_s_own : forall m, ultrafilter m -> free m -> exists m1 m2, (ultrafilter m1 /\\ free m1 /\\ mshadow m1 StandardPart.alt 1) /\\ (ultrafilter m2 /\\ free m2 /\\ mshadow m2 StandardPart.alt (- (1))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 146,
+   "theorem": "evens_loeb_density_half",
+   "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
+   "claim": "[^14]: Доля чётных среди чисел до $n$ сходится к $1/2$ (`evens_loeb_density_half`), а фильтр Фреше о чётных не решает (`evens_undecided_by_frechet_yet_loeb_half`; `src/nonstandard/LoebMeasure",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:286) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem evens_loeb_density_half : loeb_premeasure (fun _ k => Nat.even k) (1 # 2)."
+  },
+  {
+   "line": 146,
+   "theorem": "evens_undecided_by_frechet_yet_loeb_half",
+   "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
+   "claim": "л до $n$ сходится к $1/2$ (`evens_loeb_density_half`), а фильтр Фреше о чётных не решает (`evens_undecided_by_frechet_yet_loeb_half`; `src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:333) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Corollary evens_undecided_by_frechet_yet_loeb_half : undecided Nat.even /\\ loeb_premeasure (fun _ k => Nat.even k) (1 # 2)."
+  },
+  {
+   "line": 147,
+   "theorem": "fourier_motzkin_correct_Q",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "рмула равносильна бескванторной: устранение кванторов Фурье — Моцкина с явным свидетелем (`fourier_motzkin_correct_Q`); отсюда равносильность Лося и перенос при всяком ультрафильтре (`quantified_linear_los_iff`, `quantified_lin",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:796) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem fourier_motzkin_correct_Q : forall A v, fo_holds_Q v A <-> qf_lholds v (fm_elim A) = true."
+  },
+  {
+   "line": 147,
+   "theorem": "quantified_linear_los_iff",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "urier_motzkin_correct_Q`); отсюда равносильность Лося и перенос при всяком ультрафильтре (`quantified_linear_los_iff`, `quantified_linear_transfer`). Для языка поля с умножением то же доказано при посылке: дана функция `FieldSt",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:833) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem quantified_linear_los_iff : forall m A e, ultrafilter m -> (fo_holds_m m e A <-> m (fun n => qf_lholds (at_stage e n) (fm_elim A)) = true)."
+  },
+  {
+   "line": 147,
+   "theorem": "quantified_linear_transfer",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "сюда равносильность Лося и перенос при всяком ультрафильтре (`quantified_linear_los_iff`, `quantified_linear_transfer`). Для языка поля с умножением то же доказано при посылке: дана функция `FieldStageOracle`, решающая истинност",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:910) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem quantified_linear_transfer : forall m A, ultrafilter m -> ((forall v, fo_holds_Q v A) <-> (forall e, fo_holds_m m e A))."
+  },
+  {
+   "line": 147,
+   "theorem": "FieldStageOracle",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "d_linear_transfer`). Для языка поля с умножением то же доказано при посылке: дана функция `FieldStageOracle`, решающая истинность формул первого порядка над полем $ℚ$ (`full_field_los_with_stage_oracle`, `full_field_tr",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:1074) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Record FieldStageOracle : Type := mkFieldStageOracle { fso_eval : (nat -> Q) -> field_fo -> bool; fso_ext  : forall v1 v2 A, (forall i, v1 i = v2 i) -> fso_eval v1 A = fso_eval v2 A; fso_spec : forall v A, fso_eval v A = true <-> field_holds_Q v A }."
+  },
+  {
+   "line": 147,
+   "theorem": "full_field_los_with_stage_oracle",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "ана функция `FieldStageOracle`, решающая истинность формул первого порядка над полем $ℚ$ (`full_field_los_with_stage_oracle`, `full_field_transfer_with_stage_oracle`); свидетель квантора находится перебором дробей, без аксиомы выбора ",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:1119) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem full_field_los_with_stage_oracle : forall (T : FieldStageOracle) m A e, ultrafilter m -> (field_holds_m m e A <-> m (fun n => fso_eval T (at_stage e n) A) = true)."
+  },
+  {
+   "line": 147,
+   "theorem": "full_field_transfer_with_stage_oracle",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "ющая истинность формул первого порядка над полем $ℚ$ (`full_field_los_with_stage_oracle`, `full_field_transfer_with_stage_oracle`); свидетель квантора находится перебором дробей, без аксиомы выбора (`choice_free_skolem_witness_Q`). Вычисли",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:1213) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem full_field_transfer_with_stage_oracle : forall (T : FieldStageOracle) m A, ultrafilter m -> ((forall v, field_holds_Q v A) <-> (forall e, field_holds_m m e A))."
+  },
+  {
+   "line": 147,
+   "theorem": "choice_free_skolem_witness_Q",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "r_with_stage_oracle`); свидетель квантора находится перебором дробей, без аксиомы выбора (`choice_free_skolem_witness_Q`). Вычислимой такой функции нет: теория поля $ℚ$ неразрешима (Дж. Робинсон, 1949). Без посылок: если с некотор",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:1092) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Lemma choice_free_skolem_witness_Q : forall (T : FieldStageOracle) (e : nat -> GProc) (A : field_fo), exists x : GProc, forall n : nat, fso_eval T (at_stage e n) (FFExists A) = true -> fso_eval T (at_stage (gcons x e) n) A = true."
+  },
+  {
+   "line": 147,
+   "theorem": "frechet_positive_existential_transfer_0ax",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "ой ступени у бескванторной формулы есть рациональный свидетель, есть и процесс-свидетель (`frechet_positive_existential_transfer_0ax`; по мере — `skolem_lift_qf_matrix_over_measure_0ax`). Машинно проверено, 0 аксиом; ультрафильтр и решающая фу",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:1236) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem frechet_positive_existential_transfer_0ax : forall (e : nat -> GProc) (B : formula) (N : nat), (forall n, (N <= n)%nat -> exists q : Q, holds (vcons q (at_stage e n)) B = true) -> exists x : GProc, eventually (stages (gcons x e) B)."
+  },
+  {
+   "line": 147,
+   "theorem": "skolem_lift_qf_matrix_over_measure_0ax",
+   "file": "src/nonstandard/QuantifiedLosAndLinearElimination.v",
+   "claim": "идетель, есть и процесс-свидетель (`frechet_positive_existential_transfer_0ax`; по мере — `skolem_lift_qf_matrix_over_measure_0ax`). Машинно проверено, 0 аксиом; ультрафильтр и решающая функция стоят посылками.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (nonstandard/QuantifiedLosAndLinearElimination.v:1268) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem skolem_lift_qf_matrix_over_measure_0ax : forall m (e : nat -> GProc) (B : formula) (S : nat -> bool), ultrafilter m -> m S = true -> (forall n, S n = true -> exists q : Q, holds (vcons q (at_stage e n)) B = true) -> exists x : GProc, true_of m (gcons x e) B."
   }
  ]
 }
