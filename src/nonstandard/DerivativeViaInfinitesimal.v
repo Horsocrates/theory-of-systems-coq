@@ -32,8 +32,8 @@
 
    HONEST SCOPE.  Машинно-закрыто, 0 аксиом.  st-шаг куба ТЕПЕРЬ доказан (`deriv_cube`): остаток
    3xδ+δ² ограничен (3|x|+1)·δ через Qabs и исчезает (δ→0).  `converges` для x²/x³/x/const доказан
-   полностью.  Общий xⁿ (биномиальное разложение (x+δ)ⁿ) — горизонт.  δ→0 — Архимед (стандартный
-   QArith).  st-производная как ОБЩАЯ операция на гладких процессах — арена будущего файла (цитата).
+   полностью.  Общий xⁿ — в DerivativeEveryInfinitesimal.v (`power_has_one_shadow`).  δ→0 — Архимед (стандартный
+   QArith).  Правила st-производной (`one_shadow_add` и следующие) — InfinitesimalCalculusAndTranscendentals.v.
 
    Elements: GProc=nat→Q; delta=1/(n+1); diffquot; f_sq/f_cube/f_id/f_const; converges (двустор., lra).
    Roles:    δ=роль-приращение (∞-малое, ненулевое); diffquot=роль-наклон-секущей; st=роль-тень; f'=касательная.

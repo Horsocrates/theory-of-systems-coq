@@ -29,7 +29,15 @@
    "note": "Место П18. закрыто 16.12.2026 (слово автора 362-а…366-а): номер Части назван."
   },
   {
-   "line": 90,
+   "line": 88,
+   "theorem": null,
+   "claim": "Флагман — конструкция, у которой доказаны обе стороны: удвоение и запрет меры;",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Новое место (20.12.2026, второй проход Части XX, 455-А). Прежде стояло «единственная иллюзорная конструкция с доказанной теоремой». Удвоение и запрет меры — сноски [^10] и [^9] этой главы; арифметические ядра доводов Витали и Гамеля — vitali_shifts_disjoint и соседние теоремы nonstandard/LoebMeasureVitaliAndAmenability.v (Глава 19.6, сноска 7)."
+  },
+  {
+   "line": 91,
    "theorem": null,
    "claim": "три вещи. *Удвоение дано*: два поворота сферы с косинусом $\\tfrac35$ удваивают орбиту точки с рациональными",
    "page_price": "",
@@ -37,7 +45,7 @@
    "note": "Место П14. закрыто 16.12.2026 (слово автора 362-а…366-а): the_doubling_without_choice."
   },
   {
-   "line": 92,
+   "line": 93,
    "theorem": null,
    "claim": "конечно-аддитивная мера, которую сохраняли бы движения, дала бы на удвоенном множестве $\\mu=\\mu+\\mu$, откуда",
    "page_price": "",
@@ -45,7 +53,7 @@
    "note": "Место П14. закрыто 16.12.2026 (слово автора 362-а…366-а): a_doubled_set_has_measure_zero."
   },
   {
-   "line": 119,
+   "line": 120,
    "theorem": null,
    "claim": "Банах–Тарский как система: куски одной орбиты (Elements) даны, движения — правила, а роль меры, которую движения",
    "page_price": "",
@@ -53,137 +61,137 @@
    "note": "Место П14. закрыто 16.12.2026 (слово автора 362-а…366-а): то же; слово «растворение» снято."
   },
   {
-   "line": 133,
+   "line": 134,
    "theorem": "illusory_constructions_summary",
    "file": "src/nonstandard/IllusoryConstructions.v",
-   "claim": "[^2]: Трёхзначный вердикт — функция на перечислении конструкций (`illusory_constructions_summary`, 7 Qed): иллюзорное $\\Rightarrow$ нужен выбор, нет свидетеля, не леса; Element",
+   "claim": "[^2]: Трёхзначный вердикт — функция на перечислении конструкций (`illusory_constructions_summary` в `src/nonstandard/IllusoryConstructions.v`, 7 `Qed`): иллюзорное $\\Rightarrow$ нужен выбор, нет свидетеля, н",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:172): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\\ has_element_witness c = false /\\ is_conservative_scaffold c = false) /\\ (forall c, verdict c = ElementCore -> needs_AC c = false /\\ has_element_witness c = true) /\\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:172): Theorem illusory_constructions_summary : (forall c, verdict c = Illusory -> needs_AC c = true /\\ has_element_witness c = false /\\ is_conservative_scaffold c = false) /\\ (forall c, verdict c = ElementCore -> needs_AC c = false /\\ has_element_witness c = true) /\\ (forall c, verdict c = RoleLimitTool - По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 133,
+   "line": 134,
    "theorem": null,
-   "claim": "[^2]: Трёхзначный вердикт — функция на перечислении конструкций (`illusory_constructions_summary`, 7 Qed): иллюзорное $\\Rightarrow$ нужен выбор, нет свидетеля, не леса; Element-ядро $\\Rightarrow$ 0 выбора, есть свидетель; role-limit $\\Rightarrow$ устранимые леса. Статусы и признаки конструкций — таб",
+   "claim": "[^2]: Трёхзначный вердикт — функция на перечислении конструкций (`illusory_constructions_summary` в `src/nonstandard/IllusoryConstructions.v",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П16. закрыто 16.12.2026 (слово автора 362-а…366-а): счёт 7; таблица записана рукой — сказано."
-  },
-  {
-   "line": 134,
-   "theorem": "zfc_axiom_ledger",
-   "file": "src/foundation/ZFCAxiomLedger.v",
-   "claim": "[^3]: `zfc_axiom_ledger` (в `ZFCAxiomLedger`, 9 Qed): в таблице реестра значение role-limit стоит у степенного множес",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:169): Theorem zfc_axiom_ledger : (forall n, length (bitvectors n) = 2 ^ n) /\\ (forall a, tos_verdict a = RoleLimit <-> a = Powerset) /\\ (forall a, a <> Powerset -> tos_verdict a <> RoleLimit) /\\ tos_verdict Infinity = ReplacedBy P4 /\\ tos_verdict Choice = ReplacedBy L5 /\\ tos_verdict Foundation = Replaced По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 134,
-   "theorem": "only_powerset_is_role_limit",
-   "file": "src/foundation/ZFCAxiomLedger.v",
-   "claim": "ed): в таблице реестра значение role-limit стоит у степенного множества и только у него (`only_powerset_is_role_limit`); выбор записан как заменённый законом L5. Реестр — таблица, записанная рукой: пр",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:132): Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Место П16. закрыто 16.12.2026 (слово автора 362-а…366-а): счёт 7; таблица записана рукой — сказано. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 135,
-   "theorem": "no_rational_sqrt2",
-   "file": "src/analysis/Sqrt2Irrational.v",
-   "claim": "[^4]: $\\sqrt2$ не достигает рационального значения — `no_rational_sqrt2` (`analysis/Sqrt2Irrational`). Это доказательство *незавершаемости*, конструктивное; Element",
-   "page_price": "",
+   "theorem": "zfc_axiom_ledger",
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "claim": "[^3]: `zfc_axiom_ledger` (в `src/foundation/ZFCAxiomLedger.v`, 9 `Qed`): в таблице реестра значение role-limit стоит у степенного множ",
+   "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:169): Theorem zfc_axiom_ledger : (forall n, length (bitvectors n) = 2 ^ n) /\\ (forall a, tos_verdict a = RoleLimit <-> a = Powerset) /\\ (forall a, a <> Powerset -> tos_verdict a <> RoleLimit) /\\ tos_verdict Infinity = ReplacedBy P4 /\\ tos_verdict Choice = ReplacedBy L5 /\\ tos_verdict Foundation = Replaced По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 135,
+   "theorem": "only_powerset_is_role_limit",
+   "file": "src/foundation/ZFCAxiomLedger.v",
+   "claim": "ed`): в таблице реестра значение role-limit стоит у степенного множества и только у него (`only_powerset_is_role_limit`); выбор записан как заменённый законом L5. Реестр — таблица, записанная рукой: проверено чтение её ячеек, 0 а",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ZFCAxiomLedger.v:132): Lemma only_powerset_is_role_limit : forall a, tos_verdict a = RoleLimit <-> a = Powerset. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 136,
+   "theorem": "no_rational_sqrt2",
+   "file": "src/analysis/Sqrt2Irrational.v",
+   "claim": "[^4]: $\\sqrt2$ не достигает рационального значения — `no_rational_sqrt2` (в `src/analysis/Sqrt2Irrational.v`, 14 `Qed`). Это доказательство *незавершаемости*, конструктивное; Element",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 137,
    "theorem": "galois_group_four_distinct",
    "file": "src/algebra/GaloisDegreeQ23.v",
-   "claim": "[^5]: `galois_group_four_distinct` (`algebra/`): $V_4$ как четыре различных автоморфизма; $\\overline{ℚ}$ дана как вос",
+   "claim": "[^5]: `galois_group_four_distinct` (в `src/algebra/GaloisDegreeQ23.v`, 7 `Qed`): $V_4$ как четыре различных автоморфизма; $\\overline{\\mathbb{Q}}",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\\ (~ Eeq (a_tau r3) r3) /\\ (~ Eeq (a_st r2) r2) /\\ (~ Eeq (a_sig r2) (a_tau r2)) /\\ (~ Eeq (a_sig r3) (a_st r3)) /\\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\\ (~ Eeq (a_tau r3) r3) /\\ (~ Eeq (a_st r2) r2) /\\ (~ Eeq (a_sig r2) (a_tau r2)) /\\ (~ Eeq (a_sig r3) (a_st r3)) /\\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 137,
+   "line": 138,
    "theorem": "RH_forms_equivalent",
    "file": "src/zeta/RH_Forms.v",
-   "claim": "[^6]: `RH_forms_equivalent` (`zeta/RH_Forms`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_f",
+   "claim": "[^6]: `RH_forms_equivalent` (в `src/zeta/RH_Forms.v`, 26 `Qed`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_fix",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 137,
+   "line": 138,
    "theorem": "reflect_line_fixed_iff",
    "file": "src/zeta/LineReflection.v",
-   "claim": "ms_equivalent` (`zeta/RH_Forms`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (`zeta/LineReflecti",
+   "claim": " `src/zeta/RH_Forms.v`, 26 `Qed`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (в `src/zeta/LineReflection.v`, 45 `Qed`):",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LineReflection.v:121): Theorem reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == (1#2). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (LineReflection.v:121): Theorem reflect_line_fixed_iff : forall s, tc_eq (reflect_line s) s <-> tc_re s == (1#2). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 137,
+   "line": 138,
    "theorem": "reflect_line_isometry",
    "file": "src/zeta/LineReflection.v",
-   "claim": "orms`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (`zeta/LineReflection`): критическая прямая —",
+   "claim": " `Qed`): формы гипотезы эквивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (в `src/zeta/LineReflection.v`, 45 `Qed`): критическая прямая — неп",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LineReflection.v:260): Theorem reflect_line_isometry : forall s t, euclidean_dist (reflect_line s) (reflect_line t) == euclidean_dist s t. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (LineReflection.v:260): Theorem reflect_line_isometry : forall s t, euclidean_dist (reflect_line s) (reflect_line t) == euclidean_dist s t. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 137,
+   "line": 138,
    "theorem": "reflect_line_not_contraction_euclidean",
    "file": "src/zeta/LineReflection.v",
-   "claim": "вивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (`zeta/LineReflection`): критическая прямая — неподвижное множество от",
+   "claim": "квивалентны при всяком предикате нуля. `reflect_line_fixed_iff`, `reflect_line_isometry`, `reflect_line_not_contraction_euclidean` (в `src/zeta/LineReflection.v`, 45 `Qed`): критическая прямая — неподвижное множество отражения $s\\mapsto 1-\\",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (LineReflection.v:289): Theorem reflect_line_not_contraction_euclidean : ~ exists c, c < 1 /\\ forall s t, euclidean_dist (reflect_line s) (reflect_line t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (LineReflection.v:289): Theorem reflect_line_not_contraction_euclidean : ~ exists c, c < 1 /\\ forall s t, euclidean_dist (reflect_line s) (reflect_line t) <= c * euclidean_dist s t. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 139,
+   "line": 140,
    "theorem": "nonstandard_synthesis",
    "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
-   "claim": "[^8]: `nonstandard_synthesis` (`nonstandard/`, 11 Qed). Машинно проверено, 0 аксиом.",
+   "claim": "[^8]: `nonstandard_synthesis` (в `src/nonstandard/NonstandardOverProcessesSynthesis.v`, 11 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 139,
+   "line": 140,
    "theorem": null,
-   "claim": "[^8]: `nonstandard_synthesis` (`nonstandard/`, 11 Qed). Машинно проверено, 0 аксиом.",
+   "claim": "[^8]: `nonstandard_synthesis` (в `src/nonstandard/NonstandardOverProcessesSynthesis.v`, 11 `Qed`). Машинно проверено, 0 аксиом.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Место П17. закрыто 16.12.2026 (слово автора 362-а…366-а): счёт совпадает с файлом."
-  },
-  {
-   "line": 140,
-   "theorem": "a_doubled_set_has_measure_zero",
-   "file": "src/nonstandard/ParadoxicalDoubling.v",
-   "claim": "[^9]: `a_doubled_set_has_measure_zero` — для любых кусков и движений (в `ParadoxicalDoubling`); арифметическое ядро —",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:95): Theorem a_doubled_set_has_measure_zero : forall P L1 L2 R1 R2, inside (L1 ++ L2) P -> Forall2 moves L1 R1 -> Forall2 moves L2 R2 -> fill R1 P -> fill R2 P -> mu P == 0. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 140,
-   "theorem": "banach_tarski_contradicts_measure",
-   "file": "src/nonstandard/IllusoryConstructions.v",
-   "claim": "ure_zero` — для любых кусков и движений (в `ParadoxicalDoubling`); арифметическое ядро — `banach_tarski_contradicts_measure`: $\\mu=p_1+p_2$, $p_1=\\mu$, $p_2=\\mu$ влекут $\\mu=0$. Машинно проверено, 0 а",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:152): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Место П17. закрыто 16.12.2026 (слово автора 362-а…366-а): счёт совпадает с файлом. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 141,
+   "theorem": "a_doubled_set_has_measure_zero",
+   "file": "src/nonstandard/ParadoxicalDoubling.v",
+   "claim": "[^9]: `a_doubled_set_has_measure_zero` — для любых кусков и движений (в `src/nonstandard/ParadoxicalDoubling.v`, 33 `Qed`); арифметическое ядро — `b",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:95): Theorem a_doubled_set_has_measure_zero : forall P L1 L2 R1 R2, inside (L1 ++ L2) P -> Forall2 moves L1 R1 -> Forall2 moves L2 R2 -> fill R1 P -> fill R2 P -> mu P == 0. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 141,
+   "theorem": "banach_tarski_contradicts_measure",
+   "file": "src/nonstandard/IllusoryConstructions.v",
+   "claim": "в и движений (в `src/nonstandard/ParadoxicalDoubling.v`, 33 `Qed`); арифметическое ядро — `banach_tarski_contradicts_measure` (в `src/nonstandard/IllusoryConstructions.v`, 7 `Qed`): $\\mu=p_1+p_2$, $p_1=\\mu$, $p_2=\\mu$ влекут $\\mu=0$. М",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (IllusoryConstructions.v:152): Lemma banach_tarski_contradicts_measure : forall mu p1 p2 : Q, mu == p1 + p2 -> (* конечная аддитивность: целое = сумма групп кусков *) p1 == mu -> (* движение-инвариантность: группа 1 собирается в целое *) p2 == mu -> (* группа 2 собирается в целое *) mu == 0. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 142,
    "theorem": "the_doubling_without_choice",
    "file": "src/nonstandard/ParadoxicalDoubling.v",
-   "claim": "[^10]: `the_doubling_without_choice` (в `ParadoxicalDoubling`); см. Главу 19.6. Что перенос удвоения на весь шар требу",
+   "claim": "[^10]: `the_doubling_without_choice` (в `src/nonstandard/ParadoxicalDoubling.v`, 33 `Qed`); см. Главу 19.6. Что перенос удвоения на весь шар требу",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:403): Theorem the_doubling_without_choice : (forall w, dot (place w) (place w) == 1) /\\ (forall w u, reduced w = true -> reduced u = true -> peq (place w) (place u) -> w = u) /\\ (forall s w, peq (place (mul s w)) (turn s (place w))) /\\ (let D := fun w => reduced w = true in inside word D ([piece a; piece  По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ParadoxicalDoubling.v:403): Theorem the_doubling_without_choice : (forall w, dot (place w) (place w) == 1) /\\ (forall w u, reduced w = true -> reduced u = true -> peq (place w) (place u) -> w = u) /\\ (forall s w, peq (place (mul s w)) (turn s (place w))) /\\ (let D := fun w => reduced w = true in inside word D ([piece a; piece  По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   }
  ]
 }

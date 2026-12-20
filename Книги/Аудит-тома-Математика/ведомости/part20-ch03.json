@@ -61,7 +61,23 @@
    "note": "Место П10. закрыто 16.12.2026 (слово автора 362-а…366-а): every_root_has_its_matrix; the_four_indices_have_no_rational_eigenvalue."
   },
   {
-   "line": 189,
+   "line": 187,
+   "theorem": null,
+   "claim": "порядком. У матрицы $2\\times2$ степени возвращаются ровно тогда, когда единична двенадцатая[^11].",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Новое место (20.12.2026, второй проход Части XX, 454-А). gl2z_returns_iff_pow12_0ax (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v); на той же строке: у матрицы периода цепной дроби закрыты оба вентиля — periodic_cf_closes_both_matrix_gates_0ax (numbertheory/ContinuedFractionTerminationAndLagrange.v)."
+  },
+  {
+   "line": 188,
+   "theorem": null,
+   "claim": "цепной дроби закрыты оба вентиля сразу[^12]. И оба вентиля работают не только в размере $2\\times2$:",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Новое место (20.12.2026, второй проход Части XX, 454-А). both_matrix_gates_nxn_element_drawn_0ax (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:973): ElementDrawn rational_eigenvalue /\\ ElementDrawn returns_nxn — для целой матрицы всякого размера."
+  },
+  {
+   "line": 191,
    "theorem": null,
    "claim": "*Десятки доменных фактов — пять движков — одна матрица с двумя вентилями.*",
    "page_price": "",
@@ -69,7 +85,7 @@
    "note": "Место П10. закрыто 16.12.2026 (слово автора 362-а…366-а): то же."
   },
   {
-   "line": 229,
+   "line": 231,
    "theorem": null,
    "claim": "**Что даёт разбор.** Во-первых, он показывает общее у геометрии, динамики, теории чисел и теории информации:",
    "page_price": "",
@@ -77,140 +93,158 @@
    "note": "Место П9. закрыто 16.12.2026 (слово автора 362-а…366-а): вопросов два."
   },
   {
-   "line": 242,
+   "line": 244,
    "theorem": "reduction_atlas_synthesis",
    "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": "файлов составляют этот атлас: по одному на каждый движок и один синтезирующий. Синтез — `reduction_atlas_synthesis`; ниже мы ссылаемся на отдельные движки по их синтез-теоремам. Все утверждения прове",
+   "claim": "Niven.v`, 10 `Qed`; `src/stdlib/ReductionAtlasParity.v`, 10 `Qed`) и один синтезирующий — `reduction_atlas_synthesis` (в `src/stdlib/ReductionAtlasSynthesis.v`, 9 `Qed`). Ниже мы ссылаемся на отдельные движки по их синтез-теоре",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:160): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\\ det2 1 1 1 0 = -1 /\\ (tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3) /\\ (de По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 243,
-   "theorem": "the_eigenvalue_gate",
-   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
-   "claim": "Закона Исключённого Третьего и без дополнительных свидетельных аксиом. Связующая петля — `the_eigenvalue_gate` (в `TwoGatesOfTheMatrix`); её прямая половина — `eigenvalue_forces_square_disc`, опирающа",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:85): Theorem the_eigenvalue_gate : forall A, (rational_eigenvalue A <-> square (Delta A)) /\\ (rational_eigenvalue A <-> integer_eigenvalue A). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 243,
-   "theorem": "eigenvalue_forces_square_disc",
-   "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": "Связующая петля — `the_eigenvalue_gate` (в `TwoGatesOfTheMatrix`); её прямая половина — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:99): Lemma eigenvalue_forces_square_disc : forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 243,
-   "theorem": "char_poly_complete_square",
-   "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": "Matrix`); её прямая половина — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square`.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:90): Lemma char_poly_complete_square : forall x t e : Z, 4 * (x * x - t * x + e) = (2 * x - t) * (2 * x - t) - (t * t - 4 * e). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 244,
-   "theorem": "surd_atlas",
-   "file": "src/stdlib/ReductionAtlasSurd.v",
-   "claim": "[^3]: Синтез движка — `surd_atlas`. Один и тот же вопрос «полон ли квадрат?» к разным $D$ объясняет, почему нет равностороннего треуг",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSurd.v:131): Theorem surd_atlas : (forall n m k : Z, (forall j : Z, j * j <> n) -> 0 < k -> m * m <> n * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 2 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 3 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 5 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 8 * (k * По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:160): Theorem reduction_atlas_synthesis : (forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d) /\\ (forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c)) /\\ det2 1 1 1 0 = -1 /\\ (tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3) /\\ (de По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 245,
-   "theorem": "unimodular_atlas",
-   "file": "src/stdlib/ReductionAtlasUnimodular.v",
-   "claim": "[^4]: Синтез — `unimodular_atlas`. Медианта, касание Форда, низшие члены, площадь Пика — одно тождество о столбцах и один инва",
+   "theorem": "the_eigenvalue_gate",
+   "file": "src/stdlib/TwoGatesOfTheMatrix.v",
+   "claim": " Закона Исключённого Третьего и без дополнительных свидетельных аксиом. Связующая петля — `the_eigenvalue_gate` (в `src/stdlib/TwoGatesOfTheMatrix.v`, 19 `Qed`); её прямая половина — `eigenvalue_forces_square_disc`, опира",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasUnimodular.v:122): Theorem unimodular_atlas : (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d) /\\ (forall x : Z, (x = 1 \\/ x = -1) <-> x * x = 1) /\\ (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d /\\ det2 (a + c) (b + d) c d = det2 a b c d) /\\ (forall a b u v : Z, u * a + v * b = det2 a b (-  По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:85): Theorem the_eigenvalue_gate : forall A, (rational_eigenvalue A <-> square (Delta A)) /\\ (rational_eigenvalue A <-> integer_eigenvalue A). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 245,
+   "theorem": "eigenvalue_forces_square_disc",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "e_eigenvalue_gate` (в `src/stdlib/TwoGatesOfTheMatrix.v`, 19 `Qed`); её прямая половина — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square` (обе в `src/stdlib/ReductionAtlasSynthesis.v`, 9 `Qed`)",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:99): Lemma eigenvalue_forces_square_disc : forall x a b c d : Z, x * x - tr2 a d * x + det2 a b c d = 0 -> exists m : Z, m * m = disc a b c d. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 245,
+   "theorem": "char_poly_complete_square",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "19 `Qed`); её прямая половина — `eigenvalue_forces_square_disc`, опирающаяся на тождество `char_poly_complete_square` (обе в `src/stdlib/ReductionAtlasSynthesis.v`, 9 `Qed`).",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:90): Lemma char_poly_complete_square : forall x t e : Z, 4 * (x * x - t * x + e) = (2 * x - t) * (2 * x - t) - (t * t - 4 * e). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 246,
+   "theorem": "surd_atlas",
+   "file": "src/stdlib/ReductionAtlasSurd.v",
+   "claim": "[^3]: Синтез движка — `surd_atlas` (в `src/stdlib/ReductionAtlasSurd.v`, 11 `Qed`). Один и тот же вопрос «полон ли квадрат?» к разным $D$ объясн",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSurd.v:131): Theorem surd_atlas : (forall n m k : Z, (forall j : Z, j * j <> n) -> 0 < k -> m * m <> n * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 2 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 3 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 5 * (k * k)) /\\ (forall m k : Z, 0 < k -> m * m <> 8 * (k * По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 247,
+   "theorem": "unimodular_atlas",
+   "file": "src/stdlib/ReductionAtlasUnimodular.v",
+   "claim": "[^4]: Синтез — `unimodular_atlas` (в `src/stdlib/ReductionAtlasUnimodular.v`, 9 `Qed`). Медианта, касание Форда, низшие члены, площадь Пика — о",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasUnimodular.v:122): Theorem unimodular_atlas : (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d) /\\ (forall x : Z, (x = 1 \\/ x = -1) <-> x * x = 1) /\\ (forall a b c d : Z, det2 a b (a + c) (b + d) = det2 a b c d /\\ det2 (a + c) (b + d) c d = det2 a b c d) /\\ (forall a b u v : Z, u * a + v * b = det2 a b (-  По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 248,
    "theorem": "pell_atlas",
    "file": "src/stdlib/ReductionAtlasPell.v",
-   "claim": "[^5]: Синтез — `pell_atlas`. Норма есть определитель регулярного представления числа $x+y\\sqrt D$ — что прямо связывает движок",
+   "claim": "[^5]: Синтез — `pell_atlas` (в `src/stdlib/ReductionAtlasPell.v`, 12 `Qed`). Норма есть определитель регулярного представления числа $x+y",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasPell.v:155): Theorem pell_atlas : (forall D x1 y1 x2 y2 : Z, norm2 D x1 y1 * norm2 D x2 y2 = norm2 D (x1 * x2 + D * y1 * y2) (x1 * y2 + y1 * x2)) /\\ (forall D u v x y : Z, norm2 D u v = 1 -> norm2 D (u * x + D * v * y) (u * y + v * x) = norm2 D x y) /\\ (forall D p q : Z, (forall m : Z, m * m <> D) -> 0 < q -> 1  По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ReductionAtlasPell.v:155): Theorem pell_atlas : (forall D x1 y1 x2 y2 : Z, norm2 D x1 y1 * norm2 D x2 y2 = norm2 D (x1 * x2 + D * y1 * y2) (x1 * y2 + y1 * x2)) /\\ (forall D u v x y : Z, norm2 D u v = 1 -> norm2 D (u * x + D * v * y) (u * y + v * x) = norm2 D x y) /\\ (forall D p q : Z, (forall m : Z, m * m <> D) -> 0 < q -> 1  По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 247,
+   "line": 249,
    "theorem": "niven_trace_atlas",
    "file": "src/stdlib/ReductionAtlasNiven.v",
-   "claim": "[^6]: Синтез — `niven_trace_atlas`; все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_o",
+   "claim": "[^6]: Синтез — `niven_trace_atlas` (в `src/stdlib/ReductionAtlasNiven.v`, 10 `Qed`); все рациональные следы, которые возвращаются, — `closing_tr",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasNiven.v:194): Theorem niven_trace_atlas : (forall m : Z, m * 0 - (-1) * 1 = 1) /\\ (forall m : Z, 3 <= m -> forall k, (1 <= k)%nat -> tr m k <> 2) /\\ (tr 2 1 = 2 /\\ tr (-2) 2 = 2 /\\ tr (-1) 3 = 2 /\\ tr 0 4 = 2 /\\ tr 1 6 = 2) /\\ (forall k, ~ (5 | dseq k)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ReductionAtlasNiven.v:194): Theorem niven_trace_atlas : (forall m : Z, m * 0 - (-1) * 1 = 1) /\\ (forall m : Z, 3 <= m -> forall k, (1 <= k)%nat -> tr m k <> 2) /\\ (tr 2 1 = 2 /\\ tr (-2) 2 = 2 /\\ tr (-1) 3 = 2 /\\ tr 0 4 = 2 /\\ tr 1 6 = 2) /\\ (forall k, ~ (5 | dseq k)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 247,
+   "line": 249,
    "theorem": "closing_trace_values",
    "file": "src/stdlib/CrystallographicOrders.v",
-   "claim": "[^6]: Синтез — `niven_trace_atlas`; все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_orders_exactly` (в `CrystallographicOrders`). След есть второй инвариа",
+   "claim": "stdlib/ReductionAtlasNiven.v`, 10 `Qed`); все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_orders_exactly` (обе в `src/stdlib/CrystallographicOrders.v`, 49 `Qed`). След есть второй и",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:158): Theorem closing_trace_values : forall x : Q, (exists n, (1 <= n)%nat /\\ tau x n == 2) -> x == -2 \\/ x == -1 \\/ x == 0 \\/ x == 1 \\/ x == 2. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:158): Theorem closing_trace_values : forall x : Q, (exists n, (1 <= n)%nat /\\ tau x n == 2) -> x == -2 \\/ x == -1 \\/ x == 0 \\/ x == 1 \\/ x == 2. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 247,
+   "line": 249,
    "theorem": "trace_orders_exactly",
    "file": "src/stdlib/CrystallographicOrders.v",
-   "claim": "tlas`; все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_orders_exactly` (в `CrystallographicOrders`). След есть второй инвариант матрицы $2\\times2$ — родной бра",
+   "claim": "`Qed`); все рациональные следы, которые возвращаются, — `closing_trace_values`, порядки — `trace_orders_exactly` (обе в `src/stdlib/CrystallographicOrders.v`, 49 `Qed`). След есть второй инвариант матрицы $2\\times2$ — родн",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:239): Theorem trace_orders_exactly : forall n : nat, (exists x : Q, trace_order x n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6)%nat. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 248,
-   "theorem": "parity_atlas",
-   "file": "src/stdlib/ReductionAtlasParity.v",
-   "claim": "[^7]: Синтез — `parity_atlas`; ортогональность построения при любом числе битов — `walsh_orthogonality` (в `WalshOrthogonality",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasParity.v:159): Theorem parity_atlas : (forall p q, chi (p + q)%nat = chi p * chi q) /\\ (forall p, chi p * chi p = 1) /\\ (w1 0 0 * w1 0 0 + w1 0 1 * w1 0 1 = 2 /\\ w1 1 0 * w1 1 0 + w1 1 1 * w1 1 1 = 2 /\\ w1 0 0 * w1 1 0 + w1 0 1 * w1 1 1 = 0) /\\ (w1 0 0 * w1 1 1 - w1 0 1 * w1 1 0 = -2). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 248,
-   "theorem": "walsh_orthogonality",
-   "file": "src/stdlib/WalshOrthogonality.v",
-   "claim": "[^7]: Синтез — `parity_atlas`; ортогональность построения при любом числе битов — `walsh_orthogonality` (в `WalshOrthogonality`). На этом характере держится вся элементная сторона построений Уо",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (WalshOrthogonality.v:151): Theorem walsh_orthogonality : forall n i k, (i < Nat.pow 2 n)%nat -> (k < Nat.pow 2 n)%nat -> idot n i k = if Nat.eqb i k then Z.of_nat (Nat.pow 2 n) else 0. По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 248,
-   "theorem": null,
-   "claim": "[^7]: Синтез — `parity_atlas`; ортогональность построения при любом числе битов — `walsh_orthogonality` (в `WalshOrthogonality`). На этом характере держится вся элементная сторона построений Уолша; единственный её контакт с пределом-ролью — множитель нормировки $\\sqrt2$.",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Место П13. закрыто 16.12.2026 (слово автора 362-а…366-а): walsh_orthogonality названа."
-  },
-  {
-   "line": 249,
-   "theorem": "disc_eq",
-   "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": "та совпадает, потому что $\\Delta=t^2-4e$. Тождество дискриминанта $\\Delta=(a-d)^2+4bc$ — `disc_eq`. Машинно проверено, 0 аксиом.",
-   "page_price": "0 аксиом",
-   "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:80): Lemma disc_eq : forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c). По компилятору: замкнуто (Closed under the global context)."
-  },
-  {
-   "line": 249,
-   "theorem": null,
-   "claim": "[^8]: `the_eigenvalue_gate` (в `TwoGatesOfTheMatrix`): рациональное собственное значение есть $\\Leftrightarrow$ $\\Delta$ — полный квадрат $\\Leftrightarrow$ есть целое собственное значение. Чётность следа и дискриминанта совпадает, потому что $\\Delta=t^2-4e$. Тождество дискриминанта $\\Delta=(a-d)^2+4",
-   "page_price": "",
-   "verdict": "ok",
-   "note": "Место П11. закрыто 16.12.2026 (слово автора 362-а…366-а): обе стороны; чётность выполнена сама."
+   "note": "Формулировка сверена с файлом (CrystallographicOrders.v:239): Theorem trace_orders_exactly : forall n : nat, (exists x : Q, trace_order x n) <-> (n = 1 \\/ n = 2 \\/ n = 3 \\/ n = 4 \\/ n = 6)%nat. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 250,
+   "theorem": "parity_atlas",
+   "file": "src/stdlib/ReductionAtlasParity.v",
+   "claim": "[^7]: Синтез — `parity_atlas` (в `src/stdlib/ReductionAtlasParity.v`, 10 `Qed`); ортогональность построения при любом числе битов — `walsh_",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasParity.v:159): Theorem parity_atlas : (forall p q, chi (p + q)%nat = chi p * chi q) /\\ (forall p, chi p * chi p = 1) /\\ (w1 0 0 * w1 0 0 + w1 0 1 * w1 0 1 = 2 /\\ w1 1 0 * w1 1 0 + w1 1 1 * w1 1 1 = 2 /\\ w1 0 0 * w1 1 0 + w1 0 1 * w1 1 1 = 0) /\\ (w1 0 0 * w1 1 1 - w1 0 1 * w1 1 0 = -2). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 250,
+   "theorem": "walsh_orthogonality",
+   "file": "src/stdlib/WalshOrthogonality.v",
+   "claim": "ib/ReductionAtlasParity.v`, 10 `Qed`); ортогональность построения при любом числе битов — `walsh_orthogonality` (в `src/stdlib/WalshOrthogonality.v`, 14 `Qed`). На этом характере держится вся элементная сторона построений",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (WalshOrthogonality.v:151): Theorem walsh_orthogonality : forall n i k, (i < Nat.pow 2 n)%nat -> (k < Nat.pow 2 n)%nat -> idot n i k = if Nat.eqb i k then Z.of_nat (Nat.pow 2 n) else 0. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 250,
+   "theorem": null,
+   "claim": "[^7]: Синтез — `parity_atlas` (в `src/stdlib/ReductionAtlasParity.v`, 10 `Qed`); ортогональность построения при любом числе битов — `walsh_o",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П13. закрыто 16.12.2026 (слово автора 362-а…366-а): walsh_orthogonality названа. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 251,
+   "theorem": "disc_eq",
+   "file": "src/stdlib/ReductionAtlasSynthesis.v",
+   "claim": "нта совпадает, потому что $\\Delta=t^2-4e$. Тождество дискриминанта $\\Delta=(a-d)^2+4bc$ — `disc_eq` (в `src/stdlib/ReductionAtlasSynthesis.v`, 9 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:80): Lemma disc_eq : forall a b c d : Z, disc a b c d = (a - d) * (a - d) + 4 * (b * c). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 251,
+   "theorem": null,
+   "claim": "[^8]: `the_eigenvalue_gate` (в `src/stdlib/TwoGatesOfTheMatrix.v`, 19 `Qed`): рациональное собственное значение есть $\\Leftrightarrow$ $\\Del",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Место П11. закрыто 16.12.2026 (слово автора 362-а…366-а): обе стороны; чётность выполнена сама. Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 251,
+   "theorem": "rational_iff_integer",
+   "file": "src/foundation/RationalSpectrumDecidable.v",
+   "claim": "енное значение есть ровно тогда, когда есть целое, и вопрос решается по конечным данным — `rational_iff_integer`, `rational_spectrum_element_drawn` в `src/foundation/RationalSpectrumDecidable.v`, 6 `Qed`, над `src/foundati",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/RationalSpectrumDecidable.v:29) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Lemma rational_iff_integer : forall M, rational_eigenvalue M <-> exists x, integer_eigenvalue M x."
+  },
+  {
+   "line": 251,
+   "theorem": "rational_spectrum_element_drawn",
+   "file": "src/foundation/RationalSpectrumDecidable.v",
+   "claim": "о тогда, когда есть целое, и вопрос решается по конечным данным — `rational_iff_integer`, `rational_spectrum_element_drawn` в `src/foundation/RationalSpectrumDecidable.v`, 6 `Qed`, над `src/foundation/DeterminantModB.v`, 10 `Qed`). Ч",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/RationalSpectrumDecidable.v:66) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem rational_spectrum_element_drawn : ElementDrawn rational_eigenvalue."
+  },
+  {
+   "line": 252,
    "theorem": "instance_unimodular",
    "file": "src/stdlib/ReductionAtlasSynthesis.v",
    "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `",
@@ -219,61 +253,133 @@
    "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:114): Lemma instance_unimodular : det2 1 1 1 0 = -1. По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 250,
+   "line": 252,
    "theorem": "instance_finite_order",
    "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8` (все в `src/stdlib/ReductionAtla",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:119): Lemma instance_finite_order : tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:119): Lemma instance_finite_order : tr2 1 0 = 1 /\\ det2 1 (-1) 1 0 = 1 /\\ disc 1 (-1) 1 0 = -3. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 250,
+   "line": 252,
    "theorem": "instance_pell",
    "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8` (все в `src/stdlib/ReductionAtlasSynthesis.v`, 9 ",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:125): Lemma instance_pell : det2 3 4 2 3 = 1 /\\ disc 3 4 2 3 = 32. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:125): Lemma instance_pell : det2 3 4 2 3 = 1 /\\ disc 3 4 2 3 = 32. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 250,
+   "line": 252,
    "theorem": "instance_hadamard",
    "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": "^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "claim": "[^9]: Четыре свидетеля — `instance_unimodular`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8` (все в `src/stdlib/ReductionAtlasSynthesis.v`, 9 `Qed`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:130): Lemma instance_hadamard : det2 1 1 1 (-1) = -2 /\\ disc 1 1 1 (-1) = 8. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:130): Lemma instance_hadamard : det2 1 1 1 (-1) = -2 /\\ disc 1 1 1 (-1) = 8. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 250,
+   "line": 252,
    "theorem": "no_square_8",
    "file": "src/stdlib/ReductionAtlasSynthesis.v",
-   "claim": ", `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8`.",
+   "claim": "`, `instance_finite_order`, `instance_pell`, `instance_hadamard`; невозможность $m^2=8$ — `no_square_8` (все в `src/stdlib/ReductionAtlasSynthesis.v`, 9 `Qed`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:136): Lemma no_square_8 : forall m : Z, m * m <> 8. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (ReductionAtlasSynthesis.v:136): Lemma no_square_8 : forall m : Z, m * m <> 8. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 252,
+   "line": 254,
    "theorem": "the_return_gate",
    "file": "src/stdlib/TwoGatesOfTheMatrix.v",
-   "claim": "[^11]: `the_return_gate`; что вопрос решается для всякой матрицы, — `the_return_gate_is_decided` (в `TwoGatesOfTheMatr",
+   "claim": "[^11]: `the_return_gate`; что вопрос решается для всякой матрицы $2\\times2$, — `the_return_gate_is_decided` (обе в `src/stdlib/TwoGate",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:142): Theorem the_return_gate : forall A, returns A <-> (M_det A = 1 /\\ (-1 <= M_tr A <= 1 \\/ A = M_id \\/ A = R2)) \\/ (M_det A = -1 /\\ M_tr A = 0). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:142): Theorem the_return_gate : forall A, returns A <-> (M_det A = 1 /\\ (-1 <= M_tr A <= 1 \\/ A = M_id \\/ A = R2)) \\/ (M_det A = -1 /\\ M_tr A = 0). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 252,
+   "line": 254,
    "theorem": "the_return_gate_is_decided",
    "file": "src/stdlib/TwoGatesOfTheMatrix.v",
-   "claim": "[^11]: `the_return_gate`; что вопрос решается для всякой матрицы, — `the_return_gate_is_decided` (в `TwoGatesOfTheMatrix`). Машинно проверено, 0 аксиом.",
+   "claim": "[^11]: `the_return_gate`; что вопрос решается для всякой матрицы $2\\times2$, — `the_return_gate_is_decided` (обе в `src/stdlib/TwoGatesOfTheMatrix.v`, 19 `Qed`), причём в размере $2\\times2$ возврат равносилен $M^{12}=",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:182): Theorem the_return_gate_is_decided : ElementDrawn returns. По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:182): Theorem the_return_gate_is_decided : ElementDrawn returns. По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 253,
+   "line": 254,
+   "theorem": "gl2z_returns_iff_pow12_0ax",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": "atesOfTheMatrix.v`, 19 `Qed`), причём в размере $2\\times2$ возврат равносилен $M^{12}=I$ (`gl2z_returns_iff_pow12_0ax`), а минимальный порядок вычисляется процедурой `exact_order_2x2` (`exact_order_2x2_spec_0ax`). Для произвольн",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:83) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem gl2z_returns_iff_pow12_0ax : forall A : M2Z, returns A <-> M_pow A 12 = M_id."
+  },
+  {
+   "line": 254,
+   "theorem": "exact_order_2x2",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": "н $M^{12}=I$ (`gl2z_returns_iff_pow12_0ax`), а минимальный порядок вычисляется процедурой `exact_order_2x2` (`exact_order_2x2_spec_0ax`). Для произвольного размера $n\\times n$ теорема Минковского об отсутствии кручени",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:109) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Definition exact_order_2x2 (A : M2Z) : option nat := if same_matrix A M_id then Some 1%nat else if same_matrix (M_pow A 2) M_id then Some 2%nat else if same_matrix (M_pow A 3) M_id then Some 3%nat else if same_matrix (M_pow A 4) M_id then Some 4%nat else if same_matrix (M_pow A 6) M_id then Some 6%nat else None."
+  },
+  {
+   "line": 254,
+   "theorem": "exact_order_2x2_spec_0ax",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": "_returns_iff_pow12_0ax`), а минимальный порядок вычисляется процедурой `exact_order_2x2` (`exact_order_2x2_spec_0ax`). Для произвольного размера $n\\times n$ теорема Минковского об отсутствии кручения в конгруэнц-подгруппе по м",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:127) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem exact_order_2x2_spec_0ax : forall A : M2Z, (exact_order_2x2 A = None <-> ~ returns A) /\\ (forall d : nat, exact_order_2x2 A = Some d -> (d = 1%nat \\/ d = 2%nat \\/ d = 3%nat \\/ d = 4%nat \\/ d = 6%nat) /\\ M_pow A d = M_id /\\ forall k : nat, (1 <= k)%nat -> (k < d)%nat -> M_pow A k <> M_id)."
+  },
+  {
+   "line": 254,
+   "theorem": "minkowski_glnz_torsion_free_mod3_0ax",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": "$n\\times n$ теорема Минковского об отсутствии кручения в конгруэнц-подгруппе по модулю 3 (`minkowski_glnz_torsion_free_mod3_0ax`) даёт границу: матрица, которая возвращается, возвращается не позже шага $3^{n^2}$ (`return_gate_nxn_bounded_",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:722) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem minkowski_glnz_torsion_free_mod3_0ax : forall (n : nat) (B : nat -> nat -> Z) (k : nat), (1 <= k)%nat -> mat_eq_nxn n (mat_pow_nxn n B k) mat_id_nxn -> mat_congr_nxn n 3 B mat_id_nxn -> mat_eq_nxn n B mat_id_nxn."
+  },
+  {
+   "line": 254,
+   "theorem": "return_gate_nxn_bounded_0ax",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": "_0ax`) даёт границу: матрица, которая возвращается, возвращается не позже шага $3^{n^2}$ (`return_gate_nxn_bounded_0ax`; граница завышена), так что второй вентиль — и тем самым оба — решается по конечным данным (`ElementDrawn`) п",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:871) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem return_gate_nxn_bounded_0ax : forall (n : nat) (A : nat -> nat -> Z), returns_nxn (n, A) <-> exists m : nat, (1 <= m)%nat /\\ (m <= minkowski_order_bound n)%nat /\\ mat_eq_nxn n (mat_pow_nxn n A m) mat_id_nxn."
+  },
+  {
+   "line": 254,
+   "theorem": "return_gate_nxn_element_drawn_0ax",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": " самым оба — решается по конечным данным (`ElementDrawn`) при всяком размере $n\\times n$ (`return_gate_nxn_element_drawn_0ax`, `both_matrix_gates_nxn_element_drawn_0ax` в `src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v`, 53 `Qed`)",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:954) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem return_gate_nxn_element_drawn_0ax : ElementDrawn returns_nxn."
+  },
+  {
+   "line": 254,
+   "theorem": "both_matrix_gates_nxn_element_drawn_0ax",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": "ным (`ElementDrawn`) при всяком размере $n\\times n$ (`return_gate_nxn_element_drawn_0ax`, `both_matrix_gates_nxn_element_drawn_0ax` в `src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v`, 53 `Qed`). Машинно проверено, 0 аксиом.",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:973) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem both_matrix_gates_nxn_element_drawn_0ax : ElementDrawn RationalSpectrumDecidable.rational_eigenvalue /\\ ElementDrawn returns_nxn."
+  },
+  {
+   "line": 254,
+   "theorem": "ElementDrawn",
+   "file": "src/cs/BoundaryDecidability.v",
+   "claim": "раница завышена), так что второй вентиль — и тем самым оба — решается по конечным данным (`ElementDrawn`) при всяком размере $n\\times n$ (`return_gate_nxn_element_drawn_0ax`, `both_matrix_gates_nxn_element_drawn_0a",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (cs/BoundaryDecidability.v:69) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Definition ElementDrawn {Dom : Type} (Side : Dom -> Prop) : Prop := exists dec : Dom -> bool, forall x, dec x = true <-> Side x."
+  },
+  {
+   "line": 255,
    "theorem": "the_two_gates_are_independent",
    "file": "src/stdlib/TwoGatesOfTheMatrix.v",
    "claim": "[^12]: `the_two_gates_are_independent`. Оба вентиля открыты сразу, при $\\det M=\\pm1$, только у $\\pm I$ и у матриц с оп",
@@ -282,31 +388,49 @@
    "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:226): Theorem the_two_gates_are_independent : (rational_eigenvalue M_id /\\ returns M_id) /\\ (rational_eigenvalue shear /\\ ~ returns shear) /\\ (~ rational_eigenvalue sixth /\\ returns sixth) /\\ (~ rational_eigenvalue fibonacci /\\ ~ returns fibonacci). По компилятору: замкнуто (Closed under the global context)."
   },
   {
-   "line": 253,
+   "line": 255,
    "theorem": "both_gates_open",
    "file": "src/stdlib/TwoGatesOfTheMatrix.v",
-   "claim": "разу, при $\\det M=\\pm1$, только у $\\pm I$ и у матриц с определителем $-1$ и следом $0$ — `both_gates_open`.",
+   "claim": "сразу, при $\\det M=\\pm1$, только у $\\pm I$ и у матриц с определителем $-1$ и следом $0$ — `both_gates_open` (обе в `src/stdlib/TwoGatesOfTheMatrix.v`, 19 `Qed`). Напротив, у матрицы всякого непустого положительного пе",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:252): Corollary both_gates_open : forall A, M_det A = 1 \\/ M_det A = -1 -> ((rational_eigenvalue A /\\ returns A) <-> (A = M_id \\/ A = R2 \\/ (M_det A = -1 /\\ M_tr A = 0))). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:252): Corollary both_gates_open : forall A, M_det A = 1 \\/ M_det A = -1 -> ((rational_eigenvalue A /\\ returns A) <-> (A = M_id \\/ A = R2 \\/ (M_det A = -1 /\\ M_tr A = 0))). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 254,
+   "line": 255,
+   "theorem": "periodic_cf_closes_both_matrix_gates_0ax",
+   "file": "src/numbertheory/ContinuedFractionTerminationAndLagrange.v",
+   "claim": "я закрыты сразу, и для всякого неквадратного $D>0$ есть матрица Пелля с тем же свойством (`periodic_cf_closes_both_matrix_gates_0ax`, `nonsquare_surd_has_pell_matrix_closing_both_gates_0ax` в `src/numbertheory/ContinuedFractionTerminationAndL",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/ContinuedFractionTerminationAndLagrange.v:684) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem periodic_cf_closes_both_matrix_gates_0ax : forall per : list Z, per <> [] -> pos_cf_tail per -> let M := cf_list_mat per in 5 <= Delta M /\\ ~ square (Delta M) /\\ ~ rational_eigenvalue M /\\ ~ returns M."
+  },
+  {
+   "line": 255,
+   "theorem": "nonsquare_surd_has_pell_matrix_closing_both_gates_0ax",
+   "file": "src/numbertheory/ContinuedFractionTerminationAndLagrange.v",
+   "claim": " $D>0$ есть матрица Пелля с тем же свойством (`periodic_cf_closes_both_matrix_gates_0ax`, `nonsquare_surd_has_pell_matrix_closing_both_gates_0ax` в `src/numbertheory/ContinuedFractionTerminationAndLagrange.v`, 47 `Qed`; отдельные примеры — в `src/stdlib/L",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/ContinuedFractionTerminationAndLagrange.v:1217) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem nonsquare_surd_has_pell_matrix_closing_both_gates_0ax : forall D : Z, 0 < D -> (forall m : Z, m * m <> D) -> exists x y : Z, 2 <= x /\\ 1 <= y /\\ x * x - D * (y * y) = 1 /\\ let M := pell_unit_mat D x y in M_det M = 1 /\\ 4 <= M_tr M /\\ Delta M = 4 * D * (y * y) /\\ ~ rational_eigenvalue M /\\ ~ returns M."
+  },
+  {
+   "line": 256,
    "theorem": "every_root_has_its_matrix",
    "file": "src/stdlib/TwoGatesOfTheMatrix.v",
-   "claim": "[^13]: `every_root_has_its_matrix`; для $D=2,3,5,8$ — `the_four_indices_have_no_rational_eigenvalue`.",
+   "claim": "[^13]: `every_root_has_its_matrix`; для $D=2,3,5,8$ — `the_four_indices_have_no_rational_eigenvalue` (обе в `src/stdlib/TwoGatesOfTheMatrix.v`, ",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:276): Theorem every_root_has_its_matrix : forall D : Z, Delta (root_matrix D) = 4 * D /\\ (rational_eigenvalue (root_matrix D) <-> exists r : Q, (r * r == inject_Z D)%Q) /\\ (square (Delta (root_matrix D)) <-> square D). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:276): Theorem every_root_has_its_matrix : forall D : Z, Delta (root_matrix D) = 4 * D /\\ (rational_eigenvalue (root_matrix D) <-> exists r : Q, (r * r == inject_Z D)%Q) /\\ (square (Delta (root_matrix D)) <-> square D). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
-   "line": 254,
+   "line": 256,
    "theorem": "the_four_indices_have_no_rational_eigenvalue",
    "file": "src/stdlib/TwoGatesOfTheMatrix.v",
-   "claim": "[^13]: `every_root_has_its_matrix`; для $D=2,3,5,8$ — `the_four_indices_have_no_rational_eigenvalue`.",
+   "claim": "[^13]: `every_root_has_its_matrix`; для $D=2,3,5,8$ — `the_four_indices_have_no_rational_eigenvalue` (обе в `src/stdlib/TwoGatesOfTheMatrix.v`, 19 `Qed`).",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:297): Corollary the_four_indices_have_no_rational_eigenvalue : ~ rational_eigenvalue (root_matrix 2) /\\ ~ rational_eigenvalue (root_matrix 3) /\\ ~ rational_eigenvalue (root_matrix 5) /\\ ~ rational_eigenvalue (root_matrix 8). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (TwoGatesOfTheMatrix.v:297): Corollary the_four_indices_have_no_rational_eigenvalue : ~ rational_eigenvalue (root_matrix 2) /\\ ~ rational_eigenvalue (root_matrix 3) /\\ ~ rational_eigenvalue (root_matrix 5) /\\ ~ rational_eigenvalue (root_matrix 8). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   }
  ]
 }

@@ -1,4 +1,4 @@
-(* ProcessCompactness.v — Compact process spaces *)
+(* ProcessCompactness.v — bounded processes and a prefix Cauchy predicate (5 Qed, 0 axioms); compactness: analysis/ConstructiveBaireHahnBanachAndTychonoff.v *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import QArith.Qabs.
 From Stdlib Require Import Lqa.

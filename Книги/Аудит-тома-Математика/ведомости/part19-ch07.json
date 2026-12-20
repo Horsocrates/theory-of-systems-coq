@@ -53,6 +53,14 @@
    "note": "Место П21. закрыто 15.12.2026 (слово автора 356-а…360-а): transfer_without_quantifiers доказан; горизонт — кванторы. Текст места изменён 20.12.2026 (второй проход Части XIX, слово автора: 441-А … 446-А); запись сверена с новым текстом. С 20.12.2026 абзац говорит: перенос с кванторами доказан для линейной арифметики (QuantifiedLosAndLinearElimination.quantified_linear_transfer), для языка с умножением — при посылке FieldStageOracle; насыщенность — для счётных семейств (FreeUltrafilterLadderAndSaturation.frechet_countable_order_saturation_0ax); из построения Лёба — конечно-аддитивная тень долей (LoebMeasureVitaliAndAmenability.loeb_measure_m_exists); за пределами — несчётная насыщенность, счётно-аддитивная мера Лёба, выбор-требующий анализ."
   },
   {
+   "line": 89,
+   "theorem": null,
+   "claim": "секвенциальные случаи) реальны и процессны, но здесь не построены; первые теоремы о них — в Главе 20.6.",
+   "page_price": "",
+   "verdict": "ok",
+   "note": "Новое место (20.12.2026, второй проход Части XX, 456-А). Первые теоремы: constructive_functional_analysis_trio_capstone и separable_hahn_banach_c00_0ax (analysis/ConstructiveBaireHahnBanachAndTychonoff.v) — с условиями, названными в Главе 20.6: свидетель плотности, правило выбора точки зазора, индуктивный бар."
+  },
+  {
    "line": 130,
    "theorem": "nonstandard_synthesis",
    "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",

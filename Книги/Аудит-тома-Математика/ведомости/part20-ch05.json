@@ -48,55 +48,82 @@
    "line": 137,
    "theorem": "no_rational_sqrt2",
    "file": "src/analysis/Sqrt2Irrational.v",
-   "claim": "[^2]: Якоря сверяются по соответствующим главам: $\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурны",
+   "claim": "[^2]: Якоря сверяются по соответствующим главам: $\\sqrt2$ — `no_rational_sqrt2` (`src/analysis/Sqrt2Irrational.v`, 14 `Qed`); конечные и периодические цепные дроби — `continued_fraction_lag",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (Sqrt2Irrational.v:200): Theorem no_rational_sqrt2 : forall r : Q, ~ (r * r == 2). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "galois_group_four_distinct",
    "file": "src/algebra/GaloisDegreeQ23.v",
-   "claim": "[^2]: Якоря сверяются по соответствующим главам: $\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурный* якорь, не доказательство R",
+   "claim": "is_0ax` (`src/numbertheory/ContinuedFractionTerminationAndLagrange.v`, 47 `Qed`); Галуа — `galois_group_four_distinct` (`src/algebra/GaloisDegreeQ23.v`, 7 `Qed`); гипотеза Римана — `RH_forms_equivalent` (`src/zeta/RH_Forms.v`, 2",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\\ (~ Eeq (a_tau r3) r3) /\\ (~ Eeq (a_st r2) r2) /\\ (~ Eeq (a_sig r2) (a_tau r2)) /\\ (~ Eeq (a_sig r3) (a_st r3)) /\\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (GaloisDegreeQ23.v:46): Theorem galois_group_four_distinct : (~ Eeq (a_sig r2) r2) /\\ (~ Eeq (a_tau r3) r3) /\\ (~ Eeq (a_st r2) r2) /\\ (~ Eeq (a_sig r2) (a_tau r2)) /\\ (~ Eeq (a_sig r3) (a_st r3)) /\\ (~ Eeq (a_tau r2) (a_st r2)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "RH_forms_equivalent",
    "file": "src/zeta/RH_Forms.v",
-   "claim": "$\\sqrt2$ — `no_rational_sqrt2`; Галуа — `galois_group_four_distinct`; гипотеза Римана — `RH_forms_equivalent` (*структурный* якорь, не доказательство RH); вычисление — `cs/HaltingRoleLimit`; $\\infty$",
+   "claim": "galois_group_four_distinct` (`src/algebra/GaloisDegreeQ23.v`, 7 `Qed`); гипотеза Римана — `RH_forms_equivalent` (`src/zeta/RH_Forms.v`, 26 `Qed`; *структурный* якорь, не доказательство RH); вычисление — `src/cs/HaltingRol",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (RH_Forms.v:111): Theorem RH_forms_equivalent : (RH_zeros_of <-> RH_process_of) /\\ (RH_process_of <-> RH_fixed_of) /\\ (RH_zeros_of <-> RH_fixed_of). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "nonstandard_synthesis",
    "file": "src/nonstandard/NonstandardOverProcessesSynthesis.v",
-   "claim": "рный* якорь, не доказательство RH); вычисление — `cs/HaltingRoleLimit`; $\\infty$-малое — `nonstandard_synthesis`; семя — `one_seed` (в `OneSeedFourFaces`); цена общего вопроса — `what_decides_a_questi",
+   "claim": "доказательство RH); вычисление — `src/cs/HaltingRoleLimit.v` (13 `Qed`); $\\infty$-малое — `nonstandard_synthesis` (`src/nonstandard/NonstandardOverProcessesSynthesis.v`, 11 `Qed`); семя — `one_seed` (в `src/nonstandard/OneS",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (NonstandardOverProcessesSynthesis.v:186): Theorem nonstandard_synthesis : undecided evens /\\ (forall S, undecided S -> geq (gmul (ind S) (ind (fun n => negb (S n)))) (gconst 0) /\\ ~ geq (ind S) (gconst 0)) /\\ (forall S, undecided S -> ~ exists L, geq (osc S) (gconst L)) /\\ (forall S, undecided S -> ~ g_invertible (ind S)). По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "one_seed",
    "file": "src/nonstandard/OneSeedFourFaces.v",
-   "claim": "H); вычисление — `cs/HaltingRoleLimit`; $\\infty$-малое — `nonstandard_synthesis`; семя — `one_seed` (в `OneSeedFourFaces`); цена общего вопроса — `what_decides_a_question` (Глава 1); $ℝ$ как процесс К",
+   "claim": "dard_synthesis` (`src/nonstandard/NonstandardOverProcessesSynthesis.v`, 11 `Qed`); семя — `one_seed` (в `src/nonstandard/OneSeedFourFaces.v`, 8 `Qed`); цена общего вопроса — `what_decides_a_question` (`src/foun",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (OneSeedFourFaces.v:124): Theorem one_seed : forall f : bool -> bool, (turns_every_answer f <-> forall x, f x = negb x) /\\ (diagonal_is_no_row f <-> turns_every_answer f) /\\ (no_list_has_the_turned_diagonal f <-> turns_every_answer f) /\\ (indicators_split_the_unit f <-> turns_every_answer f) /\\ (measure_separates f <-> turns По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (OneSeedFourFaces.v:124): Theorem one_seed : forall f : bool -> bool, (turns_every_answer f <-> forall x, f x = negb x) /\\ (diagonal_is_no_row f <-> turns_every_answer f) /\\ (no_list_has_the_turned_diagonal f <-> turns_every_answer f) /\\ (indicators_split_the_unit f <-> turns_every_answer f) /\\ (measure_separates f <-> turns По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
   },
   {
    "line": 137,
    "theorem": "what_decides_a_question",
    "file": "src/foundation/WhatDecidesAQuestion.v",
-   "claim": "`nonstandard_synthesis`; семя — `one_seed` (в `OneSeedFourFaces`); цена общего вопроса — `what_decides_a_question` (Глава 1); $ℝ$ как процесс Коши, уравнения, многообразие, функция, вероятность — файл",
+   "claim": "емя — `one_seed` (в `src/nonstandard/OneSeedFourFaces.v`, 8 `Qed`); цена общего вопроса — `what_decides_a_question` (`src/foundation/WhatDecidesAQuestion.v`, 5 `Qed`) и свод цен вопросов `six_tier_question_price_hierarchy_0ax",
    "page_price": "",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (WhatDecidesAQuestion.v:63): Theorem what_decides_a_question : (ElementDrawn TwoGatesOfTheMatrix.rational_eigenvalue /\\ ElementDrawn returns) /\\ (forall P : CauchySeq -> Prop, belongs_to_the_thing cauchy_equiv P -> ElementDrawn P -> WLPO) /\\ (dichotomy_of_trees -> LPO) /\\ (forall P : prog -> Prop, belongs_to_the_thing same P -> По компилятору: замкнуто (Closed under the global context)."
+   "note": "Формулировка сверена с файлом (WhatDecidesAQuestion.v:63): Theorem what_decides_a_question : (ElementDrawn TwoGatesOfTheMatrix.rational_eigenvalue /\\ ElementDrawn returns) /\\ (forall P : CauchySeq -> Prop, belongs_to_the_thing cauchy_equiv P -> ElementDrawn P -> WLPO) /\\ (dichotomy_of_trees -> LPO) /\\ (forall P : prog -> Prop, belongs_to_the_thing same P -> По компилятору: замкнуто (Closed under the global context). Текст места изменён 20.12.2026 (второй проход Части XX, слово автора: 452-А … 456-А); запись сверена с новым текстом."
+  },
+  {
+   "line": 137,
+   "theorem": "continued_fraction_lagrange_synthesis_0ax",
+   "file": "src/numbertheory/ContinuedFractionTerminationAndLagrange.v",
+   "claim": "t2` (`src/analysis/Sqrt2Irrational.v`, 14 `Qed`); конечные и периодические цепные дроби — `continued_fraction_lagrange_synthesis_0ax` (`src/numbertheory/ContinuedFractionTerminationAndLagrange.v`, 47 `Qed`); Галуа — `galois_group_four_distinct",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (numbertheory/ContinuedFractionTerminationAndLagrange.v:1265) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem continued_fraction_lagrange_synthesis_0ax : (* 1. Rational <-> terminating positive-tail continued fraction (Element side) *) (forall x : Q, exists (a0 : Z) (tail : list Z), pos_cf_tail tail /\\ x == eval_finite_cf a0 tail /\\ x == cf_value (cf_seq_of_list a0 tail) (length tail)) /\\ (* 2. Infinite positive CF never terminates on any convergent (role-limit side) *) (forall (a : nat -> Z) (Ha : pos_partial_quotients a) (n : nat), ~ cauchy_equiv (cf_real a Ha) (cauchy_const (cf_value a n))) /\\ (* 3. Every non-empty positive period matrix closes both matrix gates *) (forall per : list Z, per <> [] -> pos_cf_tail per -> ~ rational_eigenvalue (cf_list_mat per) /\\ ~ returns (cf_list_mat per)) /\\ (* 4. Every eventually periodic positi"
+  },
+  {
+   "line": 137,
+   "theorem": "six_tier_question_price_hierarchy_0ax",
+   "file": "src/foundation/QuestionPriceHierarchyAndCantorBendixson.v",
+   "claim": "ecides_a_question` (`src/foundation/WhatDecidesAQuestion.v`, 5 `Qed`) и свод цен вопросов `six_tier_question_price_hierarchy_0ax` (`src/foundation/QuestionPriceHierarchyAndCantorBendixson.v`, 47 `Qed`; Глава 1); свод-конъюнкция результатов",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (foundation/QuestionPriceHierarchyAndCantorBendixson.v:920) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem six_tier_question_price_hierarchy_0ax : (* Tier 0: Free / finite-margin decidability *) rung 0 /\\ (* Tier 1: Relational weak comparison of rated reals <-> LLPO *) ((forall (x : nat -> Q) (q : Q), rated x -> rated_le x q \\/ rated_ge x q) <-> LLPO) /\\ (* Tier 2: Equality of modulated reals <-> WLPO, and apartness-from-not-zero <-> MP *) ((forall (x : ModulatedCauchy) (q : Q), goes_to (mc_seq x) q \\/ ~ goes_to (mc_seq x) q) <-> WLPO) /\\ ((forall x : nat -> Q, rated x -> ~ goes_to x 0 -> rated_apart x 0) <-> MP) /\\ (* Tier 3: Zero-or-apartness of rated reals <-> LPO <-> rung 1 *) ((forall (x : nat -> Q) (q : Q), rated x -> goes_to x q \\/ rated_apart x q) <-> LPO) /\\ (rung 1 <-> LPO) /\\ (* Tier 4: Dichotomy of closed collections / "
+  },
+  {
+   "line": 137,
+   "theorem": "volume_matematika_final_synthesis_0ax",
+   "file": "src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v",
+   "claim": "Bendixson.v`, 47 `Qed`; Глава 1); свод-конъюнкция результатов «Заключительного синтеза» — `volume_matematika_final_synthesis_0ax` (`src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v`, 53 `Qed`); $\\mathbb{R}$ как процесс Коши (`src/Cauchy",
+   "page_price": "0 аксиом",
+   "verdict": "ok",
+   "note": "Формулировка сверена с файлом (stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v:989) при приёмке второго прохода Части XX, 20.12.2026 (452-А … 456-А): Theorem volume_matematika_final_synthesis_0ax : (* Pillar 1 (Process Ontology & Euclidean Termination, Ch. XX.2 & XX.5): Element is defined by Cauchy equality, not record termination, while rational numbers coincide with terminating positive-tail continued fractions *) (forall q : Q, (exists P : CauchySeq, P ~~ cauchy_const q /\\ stops P) /\\ (exists P : CauchySeq, P ~~ cauchy_const q /\\ ~ stops P)) /\\ (forall x : Q, exists (a0 : Z) (tail : list Z), pos_cf_tail tail /\\ x == eval_finite_cf a0 tail /\\ x == ContinuedFractions.cf_value (cf_seq_of_list a0 tail) (length tail)) /\\ (* Pillar 2 (Both Matrix Gates at Every Dimension n x n & GL(2,Z) Exponent 12, Ch. XX.1 & XX.3): finite integer data decide both rational eigenvalues and multiplicative re"
   }
  ]
 }

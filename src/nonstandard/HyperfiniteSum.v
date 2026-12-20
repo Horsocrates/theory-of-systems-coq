@@ -17,7 +17,7 @@
    HONEST SCOPE.  Машинно-закрыто, 0 аксиом.  Доказаны ЗАКРЫТЫЕ ФОРМЫ обеих римановых сумм
    (`rsumlin_closed`: Σ = Qof(Σk)·h²; `rsumquad_closed`: Σ = Qof(Σk²)·h³ — НАСТОЯЩИЕ термwise суммы) и
    ОБА флагмана: ∫x=1/2 (`integral_x_converges`) и ∫x²=1/3 (`integral_xsq_converges`, через
-   6·Σk²=n(n−1)(2n−1)).  Общий ∫xⁿ=1/(n+1) (суммы Фаульхабера/Бернулли) = горизонт; общий ∫ гладкой
+   6·Σk²=n(n−1)(2n−1)).  Общий ∫xᵏ и ∫ многочлена — в IntegralPowerShadow.v (`integral_of_a_power`); общий ∫ гладкой
    функции = арена `RiemannIntegration.v` (цитата).  δ→0 — Архимед (стандартный QArith).
 
    Elements: GProc; rsumlin (термwise рим. сумма); sumk (Гаусс Σk над ℕ); Qof (ℕ→ℚ); delta; converges.
