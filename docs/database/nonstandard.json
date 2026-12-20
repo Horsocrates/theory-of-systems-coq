@@ -364,7 +364,7 @@
                  "finitization-boundary",
                  "P4"
              ],
-    "notes":  "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».] 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): производная вдоль всякого приращения и все многочлены — `DerivativeEveryInfinitesimal.v`."
+    "notes": "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».] 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): производная вдоль всякого приращения и все многочлены — `DerivativeEveryInfinitesimal.v`. 20.12.2026 (аудит тома, второй проход Части XX, 450-А; только шапка): снята оговорка «общий xⁿ — горизонт»: общий xⁿ — `DerivativeEveryInfinitesimal.v` (`power_has_one_shadow`), правила st-производной — `InfinitesimalCalculusAndTranscendentals.v`."
 },
 {
     "num":  1897,
@@ -955,7 +955,7 @@
                  "element-side",
                  "finitization-boundary"
              ],
-    "notes":  "Qed соответствует STATUS-шапке (10). 0 Admitted, 0 собственных Axiom/Parameter. δ/converges/Архимед — по образцу DerivativeViaInfinitesimal (парный файл, цитата); общий ∫ — RiemannIntegration (цитата). 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): интеграл всякого многочлена — `IntegralPowerShadow.v`."
+    "notes": "Qed соответствует STATUS-шапке (10). 0 Admitted, 0 собственных Axiom/Parameter. δ/converges/Архимед — по образцу DerivativeViaInfinitesimal (парный файл, цитата); общий ∫ — RiemannIntegration (цитата). 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): интеграл всякого многочлена — `IntegralPowerShadow.v`. 20.12.2026 (аудит тома, второй проход Части XX, 450-А; только шапка): снята оговорка «общий ∫xⁿ — горизонт»: `IntegralPowerShadow.v` (`integral_of_a_power`, `integral_of_a_polynomial`)."
 },
 {
     "num":  1900,

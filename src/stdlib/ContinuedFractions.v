@@ -1,7 +1,7 @@
 (** * ContinuedFractions.v — continued fractions as the CANONICAL process for
       role-limits.  A continued fraction is literally a process nat→ℚ (the sequence of
-      convergents); it TERMINATES ⟺ the number is rational (Element), and is periodic-
-      but-NON-terminating ⟺ the number is a quadratic irrational (role-limit).  The
+      convergents); it TERMINATES ⟺ the number is rational (Element); a periodic one is a
+      quadratic irrational (role-limit) — here by examples; Lagrange's converse is cited.  The
       fundamental determinant invariant hₙkₙ₋₁ − hₙ₋₁kₙ = (−1)ⁿ⁺¹ (always ±1, NEVER 0)
       is the machine-checked witness of non-termination, and it specialises to Cassini
       (for [1;1,1,…] = φ, whose convergents are the Fibonacci ratios) — one invariant,
@@ -15,7 +15,7 @@
               the determinant (−1)ⁿ⁺¹ (never 0) = the formal witness of non-termination
     Rules:    the Euclidean "subtract the floor, invert the remainder" process; the two-
               step convergent recurrence hₙ=aₙhₙ₋₁+hₙ₋₂, kₙ=aₙkₙ₋₁+kₙ₋₂; the determinant
-              identity; Lagrange (periodic ⟺ quadratic irrational, finite ⟺ rational)
+              identity; finite ⟺ rational, periodic ⟹ quadratic irrational: ContinuedFractionTerminationAndLagrange.v
 
     THE DEEP POINT — a continued fraction IS the process realisation of the cluster's
     central metaphor "irrational = non-terminating process."  The convergents hₙ/kₙ are
