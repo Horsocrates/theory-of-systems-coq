@@ -2,7 +2,7 @@
 
 _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**711 files / 8376 Qed.** Score distribution: s5=1 / s4=28 / s3=105 / s2=254 / s1=300 / s0=23
+**712 files / 8429 Qed.** Score distribution: s5=1 / s4=28 / s3=105 / s2=255 / s1=300 / s0=23
 
 ---
 
@@ -30584,4 +30584,108 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказаны точные формулы третьего и четвёртого центральных моментов суммы независимых испытаний и конечная форма усиленного закона больших чисел — одна оценка вероятности уклонения сразу на всём окне [N0, M], равномерная по M, с вычислимой ступенью strong_stage; для цепей Маркова на N состояниях при условии Дёблина (все элементы матрицы не меньше eps0 > 0) доказаны сжатие расстояния L¹ с множителем 1 − N·eps0, сходимость вероятности каждого состояния по Коши и независимость предела от начального распределения.
 > _Caveat:_ Всё содержание классическое (Кантелли 1917; Дёблин 1937; Добрушин 1956). Усиленный закон доказан в конечной форме: мера на бесконечных последовательностях не строится, утверждение «почти наверное» не формулируется. Две равносильности с LPO и LPO_omega сформулированы для произвольного разрешимого признака стадии: это сами принципы LPO и LPO_omega, записанные на языке траекторий; о событии уклонения испытаний они не говорят. Условие Дёблина требует, чтобы все элементы матрицы были положительны; цепи с нулевыми переходами в теорему не входят. Стационарность предела доказана только для дважды-стохастических цепей (равномерное распределение).
+
+---
+
+## #2273 - `src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v` - score 2 (methods)
+
+**Orders of integer 2x2 matrices: return iff A^12 = I, with a computable order in {1, 2, 3, 4, 6}; Minkowski's theorem: an integer n x n matrix of finite order congruent to I mod 3 is I; return of an n x n integer matrix is decided within 3^(n^2) steps; a closing conjunction of the results of Part XX**
+
+- **Topic.** exact_order_2x2, gl2z_returns_iff_pow12_0ax, exact_order_2x2_spec_0ax; mat_pow_nxn, mat_eq_nxn, mat_congr_nxn and minkowski_glnz_torsion_free_mod3_0ax; minkowski_order_bound, returns_nxn, return_gate_nxn_bounded_0ax, return_gate_nxn_element_drawn_0ax, both_matrix_gates_nxn_element_drawn_0ax; volume_matematika_final_synthesis_0ax.
+- **Role.** For Chapters 20.1 and 20.3: lifts the return gate of TwoGatesOfTheMatrix.v from 2 x 2 to every size n (a finite certificate of at most 3^(n^2) steps) and gathers results of the four modules of the second pass of Part XX in one conjunction.
+- **Counts.** Qed 53 / Admitted 0 / axioms 0
+- **Imports.** Stdlib: ZArith, Lia, Znumtheory, QArith, Qabs, List, Arith, Bool; ToS: CauchyReal; ToS: ProcessTypes; ToS: cs.BoundaryDecidability; ToS: stdlib.CrystallographicOrders; ToS: stdlib.TwoGatesOfTheMatrix; ToS: foundation.DeterminantModB; ToS: foundation.RationalSpectrumDecidable; ToS: foundation.RoleLimitLadder; ToS: foundation.QuantifierDepthLadder; ToS: foundation.Ordinal; ToS: foundation.QuestionsAboutANumber; ToS: foundation.DichotomyOfCollections; ToS: settheory.CantorBendixsonFull; ToS: analysis.ElementByEquality; ToS: numbertheory.PellEveryNonSquare; ToS: nonstandard.OneSeedFourFaces; ToS: nonstandard.StandardPart; ToS: analysis.ConstructiveBaireHahnBanachAndTychonoff; ToS: foundation.QuestionPriceHierarchyAndCantorBendixson; ToS: numbertheory.ContinuedFractionTerminationAndLagrange
+- **E/R/R.** _Elements:_ целые матрицы 2×2 (M2Z) и n×n (ZMatrix = (n, A)); коды матриц по модулю 3 — числа меньше 3^(n^2). _Roles:_ порядок матрицы — наименьшая положительная степень, равная единичной; сравнение с единичной по модулю 3 — ядро приведения; два вентиля: рациональное собственное значение и возврат степеней. _Rules:_ матрица 2×2 возвращается ровно тогда, когда её двенадцатая степень единична, и порядок вычисляется; матрица n×n конечного порядка, сравнимая с единичной по модулю 3, единична (подъём по степеням тройки); поэтому возврат матрицы n×n, если он есть, случается не позже шага 3^(n^2), и вопрос о возврате решается конечным перебором. _P4:_ бесконечная орбита степеней не пробегается: возврат решён конечным свидетельством не длиннее 3^(n^2).
+- **Classical counterpart.** Minkowski (1887): the kernel of GL(n, Z) -> GL(n, Z/3Z) is torsion-free; the crystallographic restriction: the finite orders in GL(2, Z) are 1, 2, 3, 4, 6. Smaller bounds for the orders of finite subgroups of GL(n, Z) are known (Minkowski's bound).
+- **Tags.** Minkowski theorem, GL(n, Z), torsion, crystallographic restriction, matrix order, decidability, matrix gates, Part XX, methods
+- **Notes.** Создан Carbon (передача «часть-20-второй-проход», заморожена 19.12.2026); принят аудитом 20.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 72 объявлений Closed under the global context, coqchk пройден. Комментарии приведены к доказанному, код не менялся: в заголовке «the 20-part Grand Synthesis of Volume "Matematika"» заменено на «a closing conjunction of the results of Part XX» и сказано, что свод не охватывает других Частей; у границы возврата снято слово «Exact» и названо, что она завышена; в комментарии свода знаки «<» между ступенями лестницы заменены перечислением и словами «strictness of the steps is not proved here». Подписи объявлений — Carbon; поля карточки и подписи главных теорем — приёмка (Claude Fable 5.2).
+
+**Lemmas (72):**
+
+| name | kind | role |
+|---|---|---|
+| `M_pow_id_2x2` | Lemma | инвариантность единичной матрицы 2x2 M_id при возведении в любую натуральную степень k |
+| `M_pow_mult_id_2x2` | Lemma | сохранение равенства M_pow A d = M_id при переходе к любому кратному показателю степени q * d |
+| `gl2z_returns_iff_pow12_0ax` | Theorem | целая матрица 2x2 возвращается к единичной при положительной степени ровно тогда, когда A^12 = I |
+| `exact_order_2x2` | Definition | вычислимый классификатор точного минимального порядка целочисленной матрицы 2x2 со значениями Some 1, 2, 3, 4, 6 или None |
+| `same_matrix_false_iff` | Lemma | эквивалентность обращения булева сравнения матриц same_matrix A B в false и неравенства A <> B |
+| `exact_order_2x2_spec_0ax` | Theorem | спецификация exact_order_2x2: None ровно при невозврате; Some d — наименьший положительный порядок, d из {1, 2, 3, 4, 6} |
+| `sum_z` | Fixpoint | конечная целочисленная сумма f(0) + f(1) + ... + f(n - 1) длины n |
+| `sum_z_ext` | Lemma | экстенсиональность конечной суммы sum_z на индексах k < n |
+| `sum_z_zero` | Lemma | обращение конечной суммы нулевых слагаемых sum_z n (fun _ => 0) в нуль |
+| `sum_z_add` | Lemma | аддитивность конечной целочисленной суммы sum_z по слагаемым |
+| `sum_z_scale_l` | Lemma | вынесение левого целочисленного множителя c за знак конечной суммы sum_z |
+| `sum_z_scale_r` | Lemma | вынесение правого целочисленного множителя c за знак конечной суммы sum_z |
+| `sum_z_swap` | Lemma | перемена порядка суммирования в двойной конечной целочисленной сумме sum_z |
+| `sum_z_delta_l` | Lemma | свёртка конечной суммы с левым символом Кронекера Nat.eqb i k при i < n |
+| `sum_z_delta_r` | Lemma | свёртка конечной суммы с правым символом Кронекера Nat.eqb k j при j < n |
+| `mat_zero_nxn` | Definition | нулевая целочисленная матрица произвольного размера |
+| `mat_id_nxn` | Definition | единичная целочисленная матрица произвольного размера (символ Кронекера) |
+| `mat_add_nxn` | Definition | поэлементное сложение целочисленных матриц размера n x n |
+| `mat_sub_nxn` | Definition | поэлементное вычитание целочисленных матриц размера n x n |
+| `mat_scale_nxn` | Definition | умножение целочисленной матрицы размера n x n на целое число c |
+| `mat_mul_nxn` | Definition | умножение квадратных целочисленных матриц произвольного размера n x n |
+| `mat_pow_nxn` | Fixpoint | возведение целочисленной матрицы размера n x n в натуральную степень k |
+| `mat_eq_nxn` | Definition | поэлементное равенство двух целочисленных матриц на блоке индексов i, j < n |
+| `mat_eq_nxn_refl` | Lemma | рефлексивность равенства матриц mat_eq_nxn размера n x n |
+| `mat_eq_nxn_sym` | Lemma | симметричность равенства матриц mat_eq_nxn размера n x n |
+| `mat_eq_nxn_trans` | Lemma | транзитивность равенства матриц mat_eq_nxn размера n x n |
+| `mat_mul_nxn_ext` | Lemma | совместимость матричного умножения mat_mul_nxn с равенством матриц на блоке n x n |
+| `mat_pow_nxn_ext` | Lemma | совместимость возведения матрицы в степень mat_pow_nxn с равенством на блоке n x n |
+| `mat_mul_id_l_nxn` | Lemma | левая единичность матрицы mat_id_nxn относительно умножения mat_mul_nxn |
+| `mat_mul_id_r_nxn` | Lemma | правая единичность матрицы mat_id_nxn относительно умножения mat_mul_nxn |
+| `mat_mul_assoc_nxn` | Lemma | ассоциативность умножения квадратных целочисленных матриц mat_mul_nxn любого размера n |
+| `mat_mul_add_l_nxn` | Lemma | правая дистрибутивность матричного умножения mat_mul_nxn относительно сложения матриц |
+| `mat_mul_add_r_nxn` | Lemma | левая дистрибутивность матричного умножения mat_mul_nxn относительно сложения матриц |
+| `mat_mul_scale_l_nxn` | Lemma | вынесение скалярного множителя из левого сомножителя матричного произведения mat_mul_nxn |
+| `mat_mul_scale_r_nxn` | Lemma | вынесение скалярного множителя из правого сомножителя матричного произведения mat_mul_nxn |
+| `mat_pow_id_nxn` | Lemma | равенство любой степени единичной матрицы mat_pow_nxn n mat_id_nxn k самой единичной матрице |
+| `mat_pow_add_nxn` | Lemma | закон сложения показателей степени A^{a + b} = A^a * A^b для матриц размера n x n |
+| `mat_pow_mul_nxn` | Lemma | закон умножения показателей степени A^{a * b} = (A^a)^b для матриц размера n x n |
+| `mat_div_all` | Definition | поэлементная делимость всех входов блока n x n целочисленной матрицы на модуль m |
+| `mat_congr_nxn` | Definition | сравнимость двух целочисленных матриц размера n x n по модулю m |
+| `sum_z_div` | Lemma | сохранение делимости на m при конечном суммировании sum_z |
+| `mat_congr_refl_nxn` | Lemma | рефлексивность сравнимости матриц mat_congr_nxn по модулю m |
+| `mat_congr_sym_nxn` | Lemma | симметричность сравнимости матриц mat_congr_nxn по модулю m |
+| `mat_congr_trans_nxn` | Lemma | транзитивность сравнимости матриц mat_congr_nxn по модулю m |
+| `mat_congr_of_eq_nxn` | Lemma | следование сравнимости по модулю m из поэлементного равенства матриц mat_eq_nxn |
+| `mat_congr_mul_nxn` | Lemma | сохранение сравнимости матриц по модулю m при матричном умножении mat_mul_nxn |
+| `mat_congr_pow_nxn` | Lemma | сохранение сравнимости матриц по модулю m при возведении в любую натуральную степень k |
+| `one_plus_scaled_pow_expansion` | Lemma | линеаризация (I + P*C)^t = I + t*P*C + P^2 * R_t по модулю P^2 без биномиальных коэффициентов |
+| `one_plus_scaled_cube_expansion` | Lemma | кубическое разложение (I + P*C)^3 = I + 3*P*C + 3*P^2*C^2 + P^3*C^3 для матриц размера n x n |
+| `pow3_pos_ge` | Lemma | положительность степеней тройки 3^r >= 1 и строгая экспоненциальная оценка r < 3^{r+1} |
+| `minkowski_3adic_lift` | Lemma | ключевой шаг 3-адического подъёма Минковского: делимость B - I на 3^{r+1} при B^t = I (3 не делит t или t = 3) влечёт делимость на 3^{r+2} |
+| `minkowski_base_case_3adic` | Lemma | 3-адическое обнуление B = I для матриц с B == I (mod 3) в базовых случаях 3 не делит t и t = 3 |
+| `minkowski_glnz_torsion_free_mod3_0ax` | Theorem | теорема Минковского об отсутствии кручения в конгруэнц-подгруппе ker(GL(n, Z) -> GL(n, Z/3Z)) для произвольной размерности n за 0 аксиом |
+| `returns_nxn` | Definition | второй вентиль для целочисленной матрицы произвольного размера n x n: существование k >= 1 со свойством A^k = I |
+| `entry_mod3` | Definition | остаток целого числа по модулю 3 как натуральное число из {0, 1, 2} |
+| `entry_mod3_lt3` | Lemma | строгая верхняя граница entry_mod3 x < 3 для любого целого числа x |
+| `entry_mod3_eq_congr` | Lemma | вывод делимости разности x - y на 3 из совпадения остатков entry_mod3 x = entry_mod3 y |
+| `encode_row_mod3` | Fixpoint | троичный код строки длины cols целочисленной матрицы по модулю 3 |
+| `encode_row_mod3_bound` | Lemma | строгая оценка троичного кода строки encode_row_mod3 A i cols < 3^cols |
+| `encode_row_mod3_inj` | Lemma | поэлементная инъективность троичного кода строки encode_row_mod3 по модулю 3 |
+| `encode_mat_mod3` | Fixpoint | двумерный троичный код блока rows x cols целочисленной матрицы по модулю 3 |
+| `encode_mat_mod3_bound` | Lemma | строгая оценка троичного кода матрицы encode_mat_mod3 A rows cols < (3^cols)^rows |
+| `encode_mat_mod3_inj_congr` | Lemma | вывод сравнимости матриц по модулю 3 на блоке n x n из совпадения их троичных кодов encode_mat_mod3 |
+| `minkowski_order_bound` | Definition | граница (3^n)^n = 3^{n^2} для шага возврата в GL(n, Z): число матриц n x n по модулю 3 (завышена) |
+| `minkowski_order_bound_pos` | Lemma | положительность границы Минковского 1 <= minkowski_order_bound n при любом размере n |
+| `return_gate_nxn_bounded_0ax` | Theorem | эффективная оценка возврата в GL(n, Z): всякая возвращающаяся матрица размера n x n возвращается к I не позднее шага 3^{n^2} |
+| `mat_eqb_nxn` | Definition | вычислимая булева проверка равенства двух целочисленных матриц на блоке n x n |
+| `mat_eqb_nxn_spec` | Lemma | эквивалентность булевой проверки mat_eqb_nxn n A B = true и равенства матриц mat_eq_nxn n A B |
+| `returns_nxn_dec` | Definition | булева процедура, решающая второй вентиль returns_nxn перебором степеней 1 .. 3^{n^2} |
+| `return_gate_nxn_element_drawn_0ax` | Theorem | конструктивная разрешимость (ElementDrawn) второго матричного вентиля returns_nxn в каждой размерности n x n за 0 аксиом |
+| `both_matrix_gates_nxn_element_drawn_0ax` | Theorem | подъём теоремы о двух вентилях с размера 2x2 на произвольный размер n x n: оба вентиля (рациональный спектр и возврат степеней) ElementDrawn за 0 аксиом |
+| `volume_matematika_final_synthesis_0ax` | Theorem | свод-конъюнкция результатов второго прохода Части XX (0 аксиом): запись дроби останавливающимся и неостанавливающимся процессом, конечные цепные дроби, оба вентиля n x n, цены вопросов о процессе, оценка снизу для дихотомии деревьев, сохранение совершенных подмножеств, три чтения отрицания, иррациональность периодических дробей, теорема Бэра на отрезке, функционал, достигающий sup-нормы, компактность для индуктивных баров; других Частей тома не охватывает |
+
+**Key lemmas (deep):**
+
+- **`gl2z_returns_iff_pow12_0ax`** - Целая матрица 2×2 возвращается к единичной при какой-нибудь положительной степени ровно тогда, когда её двенадцатая степень единична. _()_
+- **`exact_order_2x2_spec_0ax`** - exact_order_2x2 A = None ровно тогда, когда матрица не возвращается; если Some d, то d — одно из 1, 2, 3, 4, 6, степень d единична, а меньшие положительные степени — нет. _()_
+- **`minkowski_glnz_torsion_free_mod3_0ax`** - При всяком n: если B^k = I при k >= 1 и B сравнима с I по модулю 3, то B = I. Шаг подъёма: если B − I делится на 3^(r+1) и B^t = I при t, не кратном 3, или B^3 = I, то B − I делится на 3^(r+2). _()_
+- **`return_gate_nxn_bounded_0ax`** - Матрица n×n возвращается ровно тогда, когда она возвращается на шаге m с 1 <= m <= 3^(n^2): среди первых степеней две совпадают по модулю 3, и теорема Минковского даёт возврат. _()_
+- **`both_matrix_gates_nxn_element_drawn_0ax`** - Оба вопроса о целой матрице n×n — есть ли рациональное собственное значение и возвращаются ли степени — решаются по конечным данным (ElementDrawn) при всяком n; первый — из RationalSpectrumDecidable.v. _()_
+- **`volume_matematika_final_synthesis_0ax`** - Конъюнкция четырнадцати утверждений: всякая дробь задаётся и останавливающимся, и неостанавливающимся процессом; всякая дробь — конечная цепная дробь; оба вентиля разрешимы при всяком n; критерий двенадцатой степени; цены слабого сравнения, равенства и «равен или отделён»; оценка снизу для дихотомии деревьев; сохранение совершенных подмножеств; три чтения отрицания (one_seed); иррациональность периодических дробей; теорема Бэра на отрезке; функционал, достигающий нормы l^∞; компактность для индуктивных баров. _()_
+
+**Uniqueness - score 2 (methods).** Новое в корпусе: без аксиом доказаны — критерий возврата для целых матриц 2×2 (двенадцатая степень единична) с вычислимым порядком из {1, 2, 3, 4, 6}; теорема Минковского для всякого размера n: целая матрица конечного порядка, сравнимая с единичной по модулю 3, единична; граница возврата 3^(n^2) для целых матриц n×n и отсюда разрешимость вопроса о возврате по конечным данным при всяком n — вместе с разрешимостью вопроса о рациональном собственном значении из RationalSpectrumDecidable.v; свод-конъюнкция результатов четырёх модулей второго прохода Части XX.
+> _Caveat:_ Содержание классическое (Минковский, 1887; кристаллографическое ограничение). Граница 3^(n^2) завышена: известны меньшие границы порядков. Теорема volume_matematika_final_synthesis_0ax — конъюнкция четырнадцати утверждений этих четырёх модулей и прежних файлов Части XX; других Частей тома она не охватывает, имя шире формулировки. Что ступени лестницы различны, в ней не утверждается.
 

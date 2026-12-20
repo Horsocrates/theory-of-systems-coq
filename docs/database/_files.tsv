@@ -2224,3 +2224,7 @@ num	path
 2267	src/nonstandard/QuantifiedLosAndLinearElimination.v
 2268	src/nonstandard/InfinitesimalCalculusAndTranscendentals.v
 2269	src/nonstandard/LoebMeasureVitaliAndAmenability.v
+2270	src/analysis/ConstructiveBaireHahnBanachAndTychonoff.v
+2271	src/foundation/QuestionPriceHierarchyAndCantorBendixson.v
+2272	src/numbertheory/ContinuedFractionTerminationAndLagrange.v
+2273	src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v

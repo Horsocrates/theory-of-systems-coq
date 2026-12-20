@@ -35397,5 +35397,399 @@
       "methods"
     ],
     "notes": "Создан Carbon (передача «часть-18-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, файл пересобран в принятой сборке, все 70 объявлений Closed under the global context, coqchk пройден. При приёмке в шапку дописана область действия теорем (комментарий, код не менялся): обе равносильности с LPO — при посылке YesNoChoice; теорема без посылок — для выигрыша с данным модулем горизонта; для счётного числа ходов доказана только оценка снизу. Тексты карточки — в редакции аудита."
+  },
+  {
+    "num": 2271,
+    "path": "src/foundation/QuestionPriceHierarchyAndCantorBendixson.v",
+    "cluster": "foundation",
+    "classical_counterpart": "Constructive reverse mathematics of the real line (Bishop; Bridges and Richman; Ishihara): x <= q or q <= x is LLPO, x = q or not is WLPO, apartness from non-equality is MP, equality-or-apartness is LPO. The Cantor-Bendixson derivative and its transfinite iteration (Cantor 1883, Bendixson 1883); the perfect set theorem for trees is equivalent to ATR_0 (Simpson, Subsystems of Second Order Arithmetic, V.5.5).",
+    "title": "Prices of questions about a real process: weak comparison is LLPO, equality is WLPO, apartness from non-equality is MP, equality-or-apartness is LPO; the tree dichotomy implies LPO_omega; the Cantor-Bendixson derivative along ordinal notations",
+    "topic": "rated_le, rated_ge, rated_apart; weak_comparison_of_rated_reals_iff_LLPO; equality_of_modulated_reals_iff_WLPO; apartness_from_not_zero_iff_MP; zero_or_apartness_of_rated_reals_iff_LPO; dichotomy_of_trees_costs_LPO_omega, dichotomy_of_trees_reaches_rung_2, cascade_sides_mutually_exclusive_0ax; CB_ord, CB_ord_ord_add_0ax, perfect_survives_all_ordinals_0ax, transfinite_stable_stage_is_perfect_kernel_0ax, S_rank2_exact_rank_two_0ax, singleton_limit_stabilizes_at_succ_0ax, omega_singleton_stabilizes_at_omega_plus_1_0ax; six_tier_question_price_hierarchy_0ax.",
+    "role": "For Chapters 20.1 and 20.6: places four questions about a rated real on the ladder (LLPO, WLPO, MP, LPO), raises the lower bound of the tree dichotomy of DichotomyOfCollections.v from LPO to LPO_omega, and continues the Cantor-Bendixson iteration of CantorBendixsonFull.v along ordinal notations.",
+    "qed": 47,
+    "admitted": 0,
+    "axioms": 0,
+    "imports": [
+      "Stdlib: QArith, Qabs, Lqa, Lia, ZArith, Arith, List, Bool",
+      "ToS: CauchyReal",
+      "ToS: ProcessTypes",
+      "ToS: foundation.RoleLimitLadder",
+      "ToS: foundation.QuantifierDepthLadder",
+      "ToS: foundation.Ordinal",
+      "ToS: foundation.QuestionsAboutANumber",
+      "ToS: foundation.DichotomyOfCollections",
+      "ToS: settheory.CantorBendixsonFull"
+    ],
+    "err": {
+      "elements": "нормированные рациональные приближения x : nat -> Q (rated) и записи ModulatedCauchy; вычислимые обрезанные деревья на конечных двоичных приставках; ординальные обозначения alpha : Ord и множества рациональных точек PointSet.",
+      "roles": "слабое сравнение — вопрос с двумя годными ответами; равенство — вопрос с одним ответом; свидетель отделённости rated_apart — ступень k, на которой |x_k − q| больше погрешности; дерево-каскад cascade_tree — носитель матрицы поисков; CB_ord — производная Кантора — Бендиксона по обозначению.",
+      "rules": "слабое сравнение всякого нормированного процесса с дробью равносильно LLPO; «сходится к q или нет» для всякого модулированного процесса — WLPO; переход от «не сходится к 0» к свидетелю отделённости — MP; «сходится к q или отделён» — LPO; дихотомия «перечислимо или есть совершенное поддерево» для всех обрезанных деревьев влечёт LPO_omega; CB_ord сохраняет всякое совершенное подмножество, а на стадии стабилизации даёт совершенное ядро.",
+      "p4": "каждый вопрос читает конечные начала и рациональные запасы; цена вопроса названа принципом лестницы, а не свойством объекта; на предельном обозначении производная — пересечение по ступеням фундаментальной последовательности."
+    },
+    "lemmas": [
+      {
+        "name": "rated_le",
+        "kind": "Definition",
+        "role": "конструктивное нестрогое неравенство x <= q для регулярного процесса с известной скоростью сближения half n"
+      },
+      {
+        "name": "rated_ge",
+        "kind": "Definition",
+        "role": "конструктивное нестрогое неравенство q <= x для регулярного процесса с известной скоростью сближения half n"
+      },
+      {
+        "name": "rated_le_iff_eps",
+        "kind": "Lemma",
+        "role": "эквивалентность покоординатной оценки rated_le x q и стандартного epsilon-неравенства для регулярных процессов"
+      },
+      {
+        "name": "rated_ge_iff_eps",
+        "kind": "Lemma",
+        "role": "эквивалентность покоординатной оценки rated_ge x q и стандартного epsilon-неравенства q <= x для регулярных процессов"
+      },
+      {
+        "name": "rated_le_and_ge_iff_goes_to",
+        "kind": "Lemma",
+        "role": "совпадение двустороннего неравенства rated_le x q /\\ rated_ge x q со сходимостью goes_to x q"
+      },
+      {
+        "name": "zig_signal",
+        "kind": "Definition",
+        "role": "знакопеременный тестовый процесс первого срабатывания двух конкурирующих булевых поисков a и b"
+      },
+      {
+        "name": "zig_signal_abs_after_none",
+        "kind": "Lemma",
+        "role": "оценка модуля процесса zig_signal через half (S k) после молчания обоих поисков до шага k"
+      },
+      {
+        "name": "zig_signal_rated",
+        "kind": "Lemma",
+        "role": "доказательство регулярности скорости сближения rated (zig_signal a b) для любых булевых потоков a и b"
+      },
+      {
+        "name": "zig_signal_le_zero_silences_a",
+        "kind": "Lemma",
+        "role": "обращение первого поиска a в тождественный false при zig_signal a b <= 0 и взаимном исключении a и b"
+      },
+      {
+        "name": "zig_signal_ge_zero_silences_b",
+        "kind": "Lemma",
+        "role": "обращение второго поиска b в тождественный false при 0 <= zig_signal a b и взаимном исключении a и b"
+      },
+      {
+        "name": "weak_comparison_of_rated_reals_iff_LLPO",
+        "kind": "Theorem",
+        "role": "слабое сравнение нормированного процесса с дробью (rated_le x q или rated_ge x q) для всех процессов равносильно LLPO"
+      },
+      {
+        "name": "ModulatedCauchy",
+        "kind": "Record",
+        "role": "запись произвольного процесса Коши, снабжённого явным модулем сходимости mc_mod : nat -> nat"
+      },
+      {
+        "name": "mc_cumul_mod",
+        "kind": "Fixpoint",
+        "role": "монотонизированный накопительный модуль сходимости, строго возрастающий по номеру шага"
+      },
+      {
+        "name": "mc_cumul_mod_ge_raw",
+        "kind": "Lemma",
+        "role": "мажорирование исходного модуля mc_mod x k монотонизированным модулем mc_cumul_mod x k"
+      },
+      {
+        "name": "mc_cumul_mod_ge_index",
+        "kind": "Lemma",
+        "role": "оценка снизу k <= mc_cumul_mod x k для индекса перенумерации"
+      },
+      {
+        "name": "mc_cumul_mod_mono",
+        "kind": "Lemma",
+        "role": "монотонность накопительного модуля mc_cumul_mod по номеру шага k <= m"
+      },
+      {
+        "name": "mc_reindex",
+        "kind": "Definition",
+        "role": "перенумерация модулированного процесса Коши в нормированный процесс скорости half k"
+      },
+      {
+        "name": "mc_reindex_is_rated",
+        "kind": "Lemma",
+        "role": "доказательство регулярности скорости сближения rated (mc_reindex x) после перенумерации"
+      },
+      {
+        "name": "mc_goes_to_iff_reindex",
+        "kind": "Lemma",
+        "role": "эквивалентность сходимости исходного модулированного процесса Коши к q и сходимости его регулярной перенумерации mc_reindex"
+      },
+      {
+        "name": "rated_as_modulated",
+        "kind": "Definition",
+        "role": "вложение регулярных процессов rated в класс ModulatedCauchy с тождественным модулем fun k => k"
+      },
+      {
+        "name": "equality_of_modulated_reals_iff_WLPO",
+        "kind": "Theorem",
+        "role": "равносильность разрешимости равенства рациональному числу на всех модулированных процессах Коши и принципа WLPO"
+      },
+      {
+        "name": "rated_apart",
+        "kind": "Definition",
+        "role": "позитивная отделимость |x - q| > 0 регулярного процесса от рационального числа q на конечном шаге k"
+      },
+      {
+        "name": "rated_apart_iff_uniform_gap",
+        "kind": "Lemma",
+        "role": "эквивалентность одношагового свидетеля rated_apart и равномерного положительного зазора на всём хвосте процесса"
+      },
+      {
+        "name": "rated_apart_excludes_goes_to",
+        "kind": "Lemma",
+        "role": "несовместимость позитивной отделимости rated_apart x q и сходимости goes_to x q"
+      },
+      {
+        "name": "apartness_from_not_zero_iff_MP",
+        "kind": "Theorem",
+        "role": "переход от «не сходится к 0» к свидетелю отделённости от 0 для всех нормированных процессов равносилен принципу Маркова MP"
+      },
+      {
+        "name": "zero_or_apartness_of_rated_reals_iff_LPO",
+        "kind": "Theorem",
+        "role": "утверждение «сходится к q или отделён от q свидетелем» для всех нормированных процессов равносильно LPO (ступень rung 1)"
+      },
+      {
+        "name": "row_fired_by",
+        "kind": "Definition",
+        "role": "булев индикатор срабатывания k-й строки таблицы поисков a на первых t + 1 столбцах"
+      },
+      {
+        "name": "any_row_fired_in",
+        "kind": "Definition",
+        "role": "булева проверка срабатывания хотя бы одной строки с номером N <= k <= t к моменту t"
+      },
+      {
+        "name": "cascade_threshold",
+        "kind": "Fixpoint",
+        "role": "вычислимый счётчик числа преодолённых порогов каскадного срабатывания таблицы поисков a к шагу t"
+      },
+      {
+        "name": "cascade_allow_one",
+        "kind": "Definition",
+        "role": "булево условие разрешения ветвления в единицу на глубине t каскадного дерева"
+      },
+      {
+        "name": "cascade_tree",
+        "kind": "Definition",
+        "role": "вычислимое подрезанное дерево PrunedTree, ветвящееся ровно на шагах подъёма каскадного порога cascade_threshold"
+      },
+      {
+        "name": "cascade_tree_spec",
+        "kind": "Lemma",
+        "role": "покоординатная характеризация узлов каскадного дерева cascade_tree через условие cascade_allow_one"
+      },
+      {
+        "name": "cascade_tree_is_tree",
+        "kind": "Lemma",
+        "role": "замкнутость каскадного дерева cascade_tree относительно отбрасывания последнего символа префикса"
+      },
+      {
+        "name": "cascade_path_spec",
+        "kind": "Lemma",
+        "role": "характеризация бесконечных путей каскадного дерева cascade_tree"
+      },
+      {
+        "name": "cascade_threshold_mono",
+        "kind": "Lemma",
+        "role": "монотонное неубывание каскадного порога cascade_threshold по времени s <= t"
+      },
+      {
+        "name": "cascade_enumerable_implies_finitely_many",
+        "kind": "Lemma",
+        "role": "конструктивная диагонализация без выбора: перечислимость путей cascade_tree a влечёт конечность числа срабатывающих строк таблицы a"
+      },
+      {
+        "name": "cascade_perfect_implies_infinitely_many",
+        "kind": "Lemma",
+        "role": "конструктивное извлечение без выбора: наличие совершенного поддерева в cascade_tree a влечёт срабатывание бесконечно многих строк таблицы a"
+      },
+      {
+        "name": "dichotomy_of_trees_costs_LPO_omega",
+        "kind": "Theorem",
+        "role": "оценка снизу, усиливающая DichotomyOfCollections.v: из дихотомии обрезанных деревьев следует LPO_omega (0 аксиом)"
+      },
+      {
+        "name": "dichotomy_of_trees_reaches_rung_2",
+        "kind": "Corollary",
+        "role": "следствие на лестнице кванторной глубины: дихотомия деревьев влечёт второй рунг rung 2"
+      },
+      {
+        "name": "cascade_sides_mutually_exclusive_0ax",
+        "kind": "Theorem",
+        "role": "для всякого дерева-каскада перечислимость путей и наличие совершенного поддерева несовместны (0 аксиом)"
+      },
+      {
+        "name": "CB_ord",
+        "kind": "Fixpoint",
+        "role": "итерация производной Кантора — Бендиксона вдоль ординальных обозначений alpha : Ord — продолжение, названное в разделе HONEST SCOPE файла CantorBendixsonFull.v"
+      },
+      {
+        "name": "CB_deriv_monotone",
+        "kind": "Lemma",
+        "role": "монотонность одношаговой производной Кантора — Бендиксона CB_deriv относительно включения точечных множеств"
+      },
+      {
+        "name": "CB_deriv_ext",
+        "kind": "Lemma",
+        "role": "инвариантность производной Кантора — Бендиксона CB_deriv относительно эквивалентности предикатов множеств"
+      },
+      {
+        "name": "CB_ord_agrees_with_iter",
+        "kind": "Lemma",
+        "role": "совпадение трансфинитной итерации CB_ord на конечных ординалах nat_to_ord n с конечной итерацией CB_iter"
+      },
+      {
+        "name": "CB_ord_omega_agrees",
+        "kind": "Lemma",
+        "role": "совпадение трансфинитной производной CB_ord S omega на первом предельном ординале с пересечением CB_omega S"
+      },
+      {
+        "name": "CB_ord_subset",
+        "kind": "Lemma",
+        "role": "вложенность любой трансфинитной производной CB_ord S alpha в исходное множество S"
+      },
+      {
+        "name": "CB_ord_succ_subset",
+        "kind": "Lemma",
+        "role": "убывание трансфинитной производной при переходе от ординала alpha к следующему ординалу OSucc alpha"
+      },
+      {
+        "name": "CB_ord_respects_ord_eq",
+        "kind": "Lemma",
+        "role": "инвариантность трансфинитной производной CB_ord относительно стадийного равенства ординалов ord_eq (без функциональной экстенсиональности)"
+      },
+      {
+        "name": "CB_ord_ord_add_0ax",
+        "kind": "Theorem",
+        "role": "закон трансфинитной композиции: производная порядка alpha + beta совпадает с beta-й производной от alpha-й производной"
+      },
+      {
+        "name": "CB_ord_add_monotone_0ax",
+        "kind": "Corollary",
+        "role": "антитонность трансфинитной производной Кантора — Бендиксона вдоль сложения ординалов ord_add alpha beta"
+      },
+      {
+        "name": "perfect_survives_all_ordinals_0ax",
+        "kind": "Theorem",
+        "role": "сохранение всякого совершенного подмножества P <= S во всех трансфинитных производных CB_ord S alpha (включая omega и epsilon_0) за 0 аксиом"
+      },
+      {
+        "name": "transfinite_stable_stage_is_perfect_kernel_0ax",
+        "kind": "Theorem",
+        "role": "если стадия alpha стабильна (не теряет точек на следующем шаге), то CB_ord S alpha совершенно, не меняется при прибавлении любого beta и содержит всякое совершенное подмножество S; существование стабильной стадии не доказывается"
+      },
+      {
+        "name": "S_rank2",
+        "kind": "Definition",
+        "role": "явное рациональное точечное множество {0} U {1/2^n : n in N} точного ранга Кантора — Бендиксона 2"
+      },
+      {
+        "name": "S_rank2_zero_acc",
+        "kind": "Lemma",
+        "role": "принадлежность точки 0 первой производной Кантора — Бендиксона множества S_rank2"
+      },
+      {
+        "name": "half_double_succ",
+        "kind": "Lemma",
+        "role": "тождество удвоения степени двойки half n == 2 * half (S n)"
+      },
+      {
+        "name": "S_rank2_half_isolated",
+        "kind": "Lemma",
+        "role": "изолированность каждой точки 1/2^n в точечном множестве S_rank2 с окрестностью радиуса 1/2^{n+1}"
+      },
+      {
+        "name": "S_rank2_first_deriv_is_singleton_zero",
+        "kind": "Lemma",
+        "role": "первая производная множества S_rank2 — одноточечное множество {0}"
+      },
+      {
+        "name": "singleton_qeq_deriv_empty",
+        "kind": "Lemma",
+        "role": "пустота производной Кантора — Бендиксона любого одноточечного рационального множества {q}"
+      },
+      {
+        "name": "S_rank2_exact_rank_two_0ax",
+        "kind": "Theorem",
+        "role": "у S_rank2 первая производная — {0}, вторая пуста: ранг равен 2"
+      },
+      {
+        "name": "singleton_limit_stabilizes_at_succ_0ax",
+        "kind": "Theorem",
+        "role": "если стадия alpha одноточечна, то она не совершенна, а стадия OSucc alpha пуста и остаётся пустой дальше"
+      },
+      {
+        "name": "omega_singleton_stabilizes_at_omega_plus_1_0ax",
+        "kind": "Corollary",
+        "role": "частный случай alpha = omega: одноточечная стадия omega не совершенна, стадия OSucc omega пуста и остаётся пустой дальше"
+      },
+      {
+        "name": "six_tier_question_price_hierarchy_0ax",
+        "kind": "Theorem",
+        "role": "свод модуля: ступень rung 0; равносильности слабого сравнения с LLPO, равенства с WLPO, отделённости с MP, «равен или отделён» с LPO; rung 1 <-> LPO и rung 2 <-> LPO_omega; дихотомия деревьев влечёт LPO_omega; стрелки LPO_omega -> LPO -> WLPO -> LLPO (что ступени различны, не доказывается); сохранение совершенных подмножеств во всех CB_ord S alpha"
+      }
+    ],
+    "key_lemmas": [
+      {
+        "name": "weak_comparison_of_rated_reals_iff_LLPO",
+        "analysis": "Утверждение «для всякого нормированного процесса x и дроби q верно rated_le x q или rated_ge x q» равносильно LLPO. Из двух конкурирующих поисков строится процесс, уходящий вверх или вниз при первом срабатывании; ответ сравнения с нулём называет поиск, который не сработал первым."
+      },
+      {
+        "name": "equality_of_modulated_reals_iff_WLPO",
+        "analysis": "«Для всякого модулированного процесса и дроби q: сходится к q или не сходится» равносильно WLPO. Модулированный процесс переиндексируется в нормированный."
+      },
+      {
+        "name": "apartness_from_not_zero_iff_MP",
+        "analysis": "«Из того, что нормированный процесс не сходится к 0, следует свидетель отделённости от 0» равносильно MP."
+      },
+      {
+        "name": "zero_or_apartness_of_rated_reals_iff_LPO",
+        "analysis": "«Нормированный процесс сходится к q или отделён от q свидетелем» равносильно LPO."
+      },
+      {
+        "name": "dichotomy_of_trees_costs_LPO_omega",
+        "analysis": "Из дихотомии «пути дерева перечислимы или есть совершенное поддерево» для всех обрезанных деревьев следует LPO_omega: для матрицы поисков строится дерево-каскад, на котором две стороны дихотомии несовместны (cascade_sides_mutually_exclusive_0ax). Оценка снизу."
+      },
+      {
+        "name": "perfect_survives_all_ordinals_0ax",
+        "analysis": "Всякое совершенное подмножество S лежит в CB_ord S alpha при всяком обозначении alpha."
+      },
+      {
+        "name": "transfinite_stable_stage_is_perfect_kernel_0ax",
+        "analysis": "Если стадия alpha не теряет точек на следующем шаге, то CB_ord S alpha совершенно, не меняется при прибавлении любого beta и содержит всякое совершенное подмножество S."
+      },
+      {
+        "name": "singleton_limit_stabilizes_at_succ_0ax",
+        "analysis": "Если стадия alpha — одна точка q, то она непуста и не совершенна, следующая стадия пуста и остаётся пустой при всяком прибавлении; частный случай alpha = omega — omega_singleton_stabilizes_at_omega_plus_1_0ax."
+      }
+    ],
+    "uniqueness": {
+      "score": 2,
+      "level": "methods",
+      "claim": "Новое в корпусе: без аксиом доказаны четыре равносильности о нормированных и модулированных процессах — слабое сравнение с дробью равносильно LLPO, равенство дроби — WLPO, свидетель отделённости из неравенства нулю — MP, «равен или отделён» — LPO; оценка снизу для дихотомии деревьев поднята с LPO до LPO_omega через дерево-каскад; производная Кантора — Бендиксона продолжена по ординальным обозначениям: закон сложения, сохранение всякого совершенного подмножества, совершенное ядро на стадии стабилизации, пример ранга 2 и исчезновение одноточечной стадии на следующем шаге.",
+      "caveat": "Равносильности для вещественных чисел известны в конструктивной обратной математике (Бишоп, Бриджес, Ришман, Исихара). Что ступени LLPO, WLPO, LPO, LPO_omega различны — известные метатеоремы; в файле доказаны только стрелки LPO_omega -> LPO -> WLPO -> LLPO. Для дихотомии деревьев доказана оценка снизу; её известная сила — ATR_0. Ядро получено при посылке: стадия стабилизировалась; что такая стадия найдётся для данного множества, не доказано. Множества — подмножества Q."
+    },
+    "tags": [
+      "LLPO",
+      "WLPO",
+      "Markov principle",
+      "LPO",
+      "LPO_omega",
+      "rated reals",
+      "Cantor-Bendixson",
+      "ordinal notations",
+      "Part XX",
+      "methods"
+    ],
+    "notes": "Создан Carbon (передача «часть-20-второй-проход», заморожена 19.12.2026); принят аудитом 20.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 62 объявлений Closed under the global context, coqchk пройден. Комментарии приведены к доказанному, код не менялся: в заголовке «separating multi-valued order from the WLPO barrier» заменено: доказаны стрелки, а что ступени различны — известная метатеорема; «closing the HONEST SCOPE of CantorBendixsonFull.v» заменено на «the continuation named in the HONEST SCOPE …» с оговоркой, что существование стадии стабилизации не доказано; в комментарии к теореме о ядре снята ссылка на номер строки. Подписи объявлений — Carbon; поля карточки и подписи главных теорем — приёмка (Claude Fable 5.2)."
   }
 ]
