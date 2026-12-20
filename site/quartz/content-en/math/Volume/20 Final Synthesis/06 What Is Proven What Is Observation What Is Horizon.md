@@ -2,7 +2,7 @@
 title: "Chapter 6. What Is Proved, What Is an Observation, What Is a Horizon"
 lang: en
 translationOf: "math/Том Математика/20 Заключительный синтез/06 Что доказано, что наблюдение, что горизонт.md"
-sourceBlob: 9b841317d97e2fcbdabf57a87f35ac8668fb7212
+sourceBlob: 52e5dfa3709a68e1f40e4b1befca31b13e792994
 translated: 2026-12-16
 status: draft
 ---
@@ -29,7 +29,7 @@ Every key statement of our final registry stands in exactly one of the three reg
 
 The solid floor of the volume is its machine core ([[Formalization]]): *not a single* open gap (0 `Admitted`), and all of it on a surprisingly narrow axiom picture[^1].
 
-**Where the classical layer appears.** An answer about a given process is proved without axioms on both sides of the boundary: both “equal to a finite datum” and “equal to none”; the uncountability of the interval is also proved without axioms—for enumerations with a known rate of convergence (Chapter 10.2). The price enters with the question about all at once: about every number—WLPO; about every closed collection—no less than LPO[^6]. The Law of Excluded Middle ($L3$) covers these prices at once; on it stand above all the theorems about the structure of the continuum and about a perfect subset. The declaration `L4_witness` (connected with $L4$—Sufficient Reason) turns proved existence into a presentable object.
+**Where the classical layer appears.** An answer about a given process is proved without axioms on both sides of the boundary: both “equal to a finite datum” and “equal to none”; the uncountability of the interval is also proved without axioms—for enumerations with a known rate of convergence (Chapter 10.2). The price enters with the question about all at once: about every number—WLPO; about every closed collection—no less than $\text{LPO}_\omega$[^6]. The Law of Excluded Middle ($L3$) covers these prices at once; on it stand above all the theorems about the structure of the continuum and about a perfect subset. The declaration `L4_witness` (connected with $L4$—Sufficient Reason) turns proved existence into a presentable object.
 
 **Named premises.** Some theorems stand under a premise, and the premise is visible in the statement. The premises are of two kinds. Some are *prices*: WLPO, LPO, Markov’s principle, the Law of Excluded Middle; such theorems say exactly what the question costs. Others are *substantive estimates*; the main one is in the Navier–Stokes problem, where regularity stands *conditionally*—on the bound on the triadic interaction, which is honestly named load-bearing[^2].
 
@@ -39,7 +39,7 @@ Above the solid floor stand the syntheses—and their status must be named exact
 
 - **The finitization boundary** (Chapter 1). Rotations, roots, orders, and operators ask about one thing: is the process equal to a finite datum[^3]. Each answer is proved; that their question is one is an observation.
 - **The reduction atlas** (Chapter 3). Dozens of domain facts are read off one $2\times2$ matrix[^4]. That the matrix answers two independent questions and both are decidable is a theorem; that the atlas is assembled around it is an observation.
-- **One seed** (Chapter 19.5). Four prohibitions hold exactly when the map of the two answers leaves neither of them in place—this is a theorem[^5]; that the shadow of P1 is seen in the seed is an observation.
+- **One seed** (Chapter 19.5). Four exclusions hold exactly when the map of the two answers leaves neither of them in place—this is a theorem[^5]; that the shadow of P1 is seen in the seed is an observation.
 - **Everything is a process** (Chapter 5): every object of the volume is relocated onto a process—an organizing ontology, checked in instances, one by observation.
 
 *These four are not theorems about the world but **observations** on top of the proved: forms that are solid by machine in each case and one by interpretation. To call them theorems would be an overstatement; to call them empty would be unjust to the checked instances.*

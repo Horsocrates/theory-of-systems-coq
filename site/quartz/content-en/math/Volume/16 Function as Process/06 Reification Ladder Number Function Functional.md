@@ -2,7 +2,7 @@
 title: "Chapter 6. The Reification Ladder: Number → Function → Functional"
 lang: en
 translationOf: "math/Том Математика/16 Функция как процесс/06 Лестница реификации число → функция → функционал.md"
-sourceBlob: 5215b73126e68b4d090b707f2231d0f9f223f19c
+sourceBlob: 872e9bc880849fc1237d7f0d9a397bc188ae45f6
 translated: 2026-12-16
 status: draft
 ---
@@ -58,7 +58,7 @@ where each rung reifies the next object as a process (or as a process-respecting
 
 On this rung the first steps have been made.[^4]
 
-*The boundary on functionals.* A functional on series is an Element when it is equal to a finite weighted sum of coefficients. Such are the value at zero and the $k$-th coefficient. The value of a series at a point $x_0$ and the integral from zero to $x_0$ with $0<|x_0|<1$ are equal to no such sum: the boundary runs along the same question as for numbers and functions.
+*The boundary on functionals.* A functional on series with coefficients $|a_n|\le 1$ is an Element when it is equal to a finite weighted sum of coefficients. Such are the value at zero and the $k$-th coefficient. The value of a series at a point $x_0$ and the integral from zero to $x_0$ with $0<|x_0|<1$ are equal to no such sum: the boundary runs along the same question as for numbers and functions.
 
 *Functions beyond series.* A record of a function uniformly continuous on an interval, with a modulus of continuity, has been introduced. Its values at rational points are rational; the exponential and the root therefore do not fall under it. The function $|x-\tfrac12|$ falls under it, and on $[0,1]$ it is not the sum of a power series with the bound $|a_n|\le BR^n$, $R<1$. Every function of this record on $[0,1]$ is approximated by the Bernstein polynomials uniformly at rational points—the Weierstrass theorem in Bernstein’s proof.
 
