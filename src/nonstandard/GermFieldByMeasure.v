@@ -11,7 +11,7 @@
               every free measure gives the same one: the calculus does not see the measure.
 
     The measure stands as a premise in every theorem; the existence of a free one is not asserted.
-    Formulas with quantifiers are outside: their stages of truth are not a decidable set.
+    Formulas with quantifiers are outside this file; the Q-linear ones: QuantifiedLosAndLinearElimination.v.
 
     STATUS: 29 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: December 2026

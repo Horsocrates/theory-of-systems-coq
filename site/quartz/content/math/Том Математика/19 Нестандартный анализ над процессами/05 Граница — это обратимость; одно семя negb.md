@@ -55,7 +55,7 @@ $\det=\pm1$: обратимость над $ℤ$ равносильна $\det\pm
 отрицание[^15]. В этом смысле семя одно, и это теорема, а не список:
 
 - **алгебра** — делитель нуля: индикаторы раскола дают $\ind S\cdot\ind\neg S\sim 0$ и $\ind S+\ind\neg S\sim 1$;
-- **мера** — праймовость ультрафильтра: $m S\neq m \neg S$ *выведено* из $\negbb b\neq b$ (Глава 4)[^6];
+- **мера** — праймовость ультрафильтра: $m(S)\neq m(\neg S)$ *выведено* из $\negbb b\neq b$ (Глава 4)[^6];
 - **счёт** — несчётность: нет сюръекции $ℕ\to 2^{ℕ}$ (диагональ $d=\lambda k. \negbb(e_k k)$, Кантор);
 - **членство** — Рассел: наивной компрегензии нет.
 
@@ -118,21 +118,21 @@ ZFC: трёхчастный вердикт {Element / role-limit / иллюзо�
 
 ---
 
-[^1]: `delta_is_unit` (в `UnitZeroDivisorBoundary`): $\delta$ всюду ненулева, обратное — $n\mapsto n+1$. Машинно проверено, 0 аксиом.
-[^2]: `even_ind_is_zero_divisor`. Машинно проверено, 0 аксиом.
-[^3]: `det_pm1_iff_invertible` (в `BoundaryIsInvertibility`): $\det$ мультипликативна, обратный — $\mathrm{adj}$ при $\det=1$ и $-\mathrm{adj}$ при $\det=-1$. Анкеры: унимодулярный $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ обратим, а $\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$ ($\det 2$) — нет над $ℤ$ (но обратима над $ℚ$ — обратимость относительна арене). Машинно проверено, 0 аксиом.
-[^4]: `two_atlases_one_invertibility` (свод, 13 Qed): единицы на обеих аренах (матрицы $\det\pm1$; ростки-константы $q\neq0$) и не-единицы (в germ-арене — делители нуля; в матричной $\det\neq\pm1$ — не делители нуля). Машинно проверено, 0 аксиом. Связь со всеми пятью движками атласа — цитата.
-[^5]: `negb_no_fixpoint`. Машинно проверено, 0 аксиом.
-[^6]: Наивный мост «неразрешённое $=$ неизмеримое» *ложен*: чётные неразрешены фильтром Фреше, но измеримы плотностью $1/2$. Верный мост: ультрафильтр есть *двузначная* мера, и неразрешённое — ровно то, чему двузначная пред-мера Фреше не присваивает ни $0$, ни $1$ (`undecided_premeasure_undetermined`). Машинно проверено, 0 аксиом.
-[^7]: `seed_diagonal_bridge` (в `SeedDiagonalBridge`, 6 Qed): $\negbb b\neq b$ влечёт Кантор (`cantor_no_surjection`), прайм (`uf_complement_distinct`) и делитель (`complement_product_zero`). Машинно проверено, 0 аксиом.
-[^8]: `lawvere` (в `RoleLimitIsP1Shadow`): диагональ $h=\lambda y. f(g y y)$ реализуется некоторым $x$. Машинно проверено, 0 аксиом.
-[^9]: `cantor_uncountable` и `russell_no_comprehension`; свод `rolelimit_is_p1_shadow` (6 Qed). Машинно проверено, 0 аксиом.
-[^10]: `only_unit_is_element` — чтение таблицы `pole_of`, записанной рукой; свод `finitization_boundary_generating_structure` (в `FinitizationBoundaryGeneratingStructure`, 11 Qed) собирает утверждения главы. Машинно проверено, 0 аксиом.
-[^11]: `invertible_and_finitely_given_are_two_questions` (в `GermRing`). Машинно проверено, 0 аксиом.
-[^12]: `three_readings_of_a_decided_set` и `undecided_iff_two_zero_divisors` (в `GermDichotomy`). Машинно проверено, 0 аксиом.
-[^13]: `invertibility_depends_on_the_ring` (в `GermRing`): конечный обратный есть ровно у тех ростков, которые с некоторой ступени отстоят от нуля не меньше, чем на данное рациональное число. Машинно проверено, 0 аксиом.
-[^14]: `unit_or_zero_divisor_is_LPO_omega` (в `GermDichotomy`). Машинно проверено, 0 аксиом.
-[^15]: `one_seed` (в `OneSeedFourFaces`): пять чтений одного условия — членство, счёт, алгебра, мера и последовательность ответов, которая ни на одном не останавливается; `the_only_such_map_is_negation`. Машинно проверено, 0 аксиом.
+[^1]: `delta_is_unit` (в `UnitZeroDivisorBoundary.v`, 11 `Qed`): $\delta$ всюду ненулева, обратное — $n\mapsto n+1$. Машинно проверено, 0 аксиом.
+[^2]: `even_ind_is_zero_divisor` (в `UnitZeroDivisorBoundary.v`). Машинно проверено, 0 аксиом.
+[^3]: `det_pm1_iff_invertible` (в `BoundaryIsInvertibility.v`, 13 `Qed`): $\det$ мультипликативна, обратный — $\mathrm{adj}$ при $\det=1$ и $-\mathrm{adj}$ при $\det=-1$. Анкеры: унимодулярный $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ обратим, а $\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$ ($\det 2$) — нет над $ℤ$ (но обратима над $ℚ$ — обратимость относительна арене). Машинно проверено, 0 аксиом.
+[^4]: `two_atlases_one_invertibility` (в `BoundaryIsInvertibility.v`, 13 `Qed`): единицы на обеих аренах (матрицы $\det\pm1$; ростки-константы $q\neq0$) и не-единицы (в germ-арене — делители нуля; в матричной $\det\neq\pm1$ — не делители нуля). Машинно проверено, 0 аксиом. Связь со всеми пятью движками атласа — цитата.
+[^5]: `negb_no_fixpoint` (в `SeedDiagonalBridge.v`, 6 `Qed`). Машинно проверено, 0 аксиом.
+[^6]: Наивный мост «неразрешённое $=$ неизмеримое» *ложен*: чётные неразрешены фильтром Фреше, но измеримы плотностью $1/2$ (`evens_loeb_density_half`, `evens_undecided_by_frechet_yet_loeb_half` в `src/nonstandard/LoebMeasureVitaliAndAmenability.v`, 66 `Qed`). Верный мост: ультрафильтр есть *двузначная* мера, и неразрешённое — ровно то, чему двузначная пред-мера Фреше не присваивает ни $0$, ни $1$ (`undecided_premeasure_undetermined` в `SeedMeasureBridge.v`, 10 `Qed`). Машинно проверено, 0 аксиом.
+[^7]: `seed_diagonal_bridge` (в `SeedDiagonalBridge.v`, 6 `Qed`): $\negbb b\neq b$ влечёт Кантор (`cantor_no_surjection`), прайм (`uf_complement_distinct`) и делитель (`complement_product_zero`). Машинно проверено, 0 аксиом.
+[^8]: `lawvere` (в `RoleLimitIsP1Shadow.v`, 6 `Qed`): диагональ $h=\lambda y. f(g y y)$ реализуется некоторым $x$. Машинно проверено, 0 аксиом.
+[^9]: `cantor_uncountable` и `russell_no_comprehension`; свод `rolelimit_is_p1_shadow` (в `RoleLimitIsP1Shadow.v`, 6 `Qed`). Машинно проверено, 0 аксиом.
+[^10]: `only_unit_is_element` — чтение таблицы `pole_of`, записанной рукой; свод `finitization_boundary_generating_structure` (в `FinitizationBoundaryGeneratingStructure.v`, 11 `Qed`) собирает утверждения главы. Машинно проверено, 0 аксиом.
+[^11]: `invertible_and_finitely_given_are_two_questions` (в `GermRing.v`, 31 `Qed`). Машинно проверено, 0 аксиом.
+[^12]: `three_readings_of_a_decided_set` и `undecided_iff_two_zero_divisors` (в `GermDichotomy.v`, 22 `Qed`). Машинно проверено, 0 аксиом.
+[^13]: `invertibility_depends_on_the_ring` (в `GermRing.v`): конечный обратный есть ровно у тех ростков, которые с некоторой ступени отстоят от нуля не меньше, чем на данное рациональное число. Машинно проверено, 0 аксиом.
+[^14]: `unit_or_zero_divisor_is_LPO_omega` (в `GermDichotomy.v`, 22 `Qed`); из свободной двузначной меры и принципа Маркова `MP` эта дихотомия следует (`free_measure_and_markov_give_unit_or_zero_divisor` в `src/nonstandard/FreeUltrafilterLadderAndSaturation.v`, 53 `Qed`). Машинно проверено, 0 аксиом.
+[^15]: `one_seed` (в `OneSeedFourFaces.v`, 8 `Qed`): пять чтений одного условия — членство, счёт, алгебра, мера и последовательность ответов, которая ни на одном не останавливается; `the_only_such_map_is_negation`. Машинно проверено, 0 аксиом.
 
 ---
 
