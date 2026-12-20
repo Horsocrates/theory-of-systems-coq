@@ -413,7 +413,7 @@
    "line": 949,
    "theorem": "sqrt2_quality",
    "file": "src/stdlib/RefinementSqrt.v",
-   "claim": "| качество `sqrt2_quality` $= |x \\cdot x - 2|$ | роль составляющей | Role |",
+   "claim": "| качество `sqrt2_quality` $= \\lvert x \\cdot x - 2\\rvert$ | роль составляющей | Role |",
    "page_price": "",
    "verdict": "ok",
    "note": "Definition sqrt2_quality (x : Q) : Q := Qabs (x * x - 2) (:87)."

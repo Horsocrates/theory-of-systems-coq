@@ -2,7 +2,7 @@
 title: "Chapter 4. Convergence Theorems: Monotone and Dominated"
 lang: en
 translationOf: "math/Том Математика/06 Меры и интегрирование/04 Теоремы сходимости монотонная и мажорированная.md"
-sourceBlob: 13787b4d6623e51fa4f8d4549a24c509415a299d
+sourceBlob: d3082a4f314619c21442fad2ab3d23a36b1e162a
 translated: 2026-12-16
 status: draft
 ---
@@ -108,7 +108,7 @@ every stage: the values of the integrals $\int f_n$, the values of the dominatin
 |---|---|---|
 | interchange $\int\lim=\lim\int$; engine; envelope; “monotone-bounded converges” | HOW the passage of the limit under the integral is organized | Rules ($L5$) |
 | integral of the limit; envelope dominating function; residual | WHAT FOR the bearers are significant: roles of the interchange | Roles ($L4$) |
-| $\int f_n$; values of $g$; $\int|f_n-f|$ | WHAT exists at each stage (finite, P4) | Elements ($L1$, P4) |
+| $\int f_n$; values of $g$; $\int\lvert f_n-f\rvert$ | WHAT exists at each stage (finite, P4) | Elements ($L1$, P4) |
 
 ### What the Analysis Yields
 

@@ -2,7 +2,7 @@
 title: "Chapter 2. The Act of Distinction: The Distinction Record"
 lang: en
 translationOf: "math/Том Математика/01 Перво-различие и законы логики/02 Акт различия запись Distinction.md"
-sourceBlob: f08d30d7b365e988ad10db72ada9af6cfe3434ac
+sourceBlob: 17298f7e9f6b36e6b58b16e633b46f48314fccd1
 translated: 2026-12-16
 status: draft
 ---
@@ -639,8 +639,7 @@ Definition trivial_both : Distinction_NoExcl :=
   mkDistinction_NoExcl True True (or_introl I).
 ```
 
-Here `positive := True`, `negative := True`; the field `exhaustive` is trivially satisfied (`True $\vee$
-True`—even one of the sides gives the whole condition). We obtain a “record” in which both sides are at once *true*—which is a direct violation of the very nature of division.
+Here `positive := True`, `negative := True`; the field `exhaustive` is trivially satisfied (`True \/ True`—even one of the sides gives the whole condition). We obtain a “record” in which both sides are at once *true*—which is a direct violation of the very nature of division.
 
 **What this means structurally.**  Without the field `exclusive`, *mutual exclusion* as part of the structure is lost. The Law of Non-Contradiction $L2$ ceases to be built into the record itself—it works “from outside,” and one would have to check separately each time that the concrete `positive` and `negative` are in fact incompatible.
 

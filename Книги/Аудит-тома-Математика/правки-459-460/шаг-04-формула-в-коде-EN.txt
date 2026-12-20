@@ -1,0 +1,7 @@
+@@FILE math/Volume/01 First Distinction and Laws of Logic/02 Act of Distinction and Its Record.md
+@@OLD
+(`True $\vee$
+True`—even one of the sides
+@@NEW
+(`True \/ True`—even one of the sides
+@@END

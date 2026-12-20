@@ -2,7 +2,7 @@
 title: "Chapter 1. Metric on Processes"
 lang: en
 translationOf: "math/Том Математика/05 Топология и анализ процессов/01 Метрика на процессах.md"
-sourceBlob: 5df1e23703c76f178eb730a71a47f2e355db2068
+sourceBlob: adef3e166d67c85de34709a18a56fdb358f38776
 translated: 2026-12-16
 status: draft
 ---
@@ -235,7 +235,7 @@ Let us gather the three constructions of distance on processes into a table; it 
 
 | Construction | Type | What it measures |
 |---|---|---|
-| $n \mapsto |P(n)-Q(n)|$ | process over $ℚ$ | pointwise discrepancy at each level (a notion of the chapter; in the seven supporting files it has no name, outside them it is `rp_dist`, § 1.8.2) |
+| $n \mapsto \lvert P(n)-Q(n)\rvert$ | process over $ℚ$ | pointwise discrepancy at each level (a notion of the chapter; in the seven supporting files it has no name, outside them it is `rp_dist`, § 1.8.2) |
 | `process_dist` $P Q N$ | $ℚ$, for fixed $N$ | weighted sum of discrepancies up to horizon $N$ |
 | $N \mapsto \texttt{process\_dist} P Q N$ | process over $ℚ$ | accumulated finite-horizon distances |
 

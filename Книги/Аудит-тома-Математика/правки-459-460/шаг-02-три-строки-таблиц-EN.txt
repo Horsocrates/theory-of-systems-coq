@@ -1,0 +1,20 @@
+@@FILE math/Volume/03 From Naturals to Rationals/04 From Position to Process.md
+@@OLD
+| quality `sqrt2_quality` $= |x \cdot x - 2|$ |
+@@NEW
+| quality `sqrt2_quality` $= \lvert x \cdot x - 2\rvert$ |
+@@END
+
+@@FILE math/Volume/05 Topology and Analysis of Processes/01 Metric on Processes.md
+@@OLD
+| $n \mapsto |P(n)-Q(n)|$ | process over $ℚ$ |
+@@NEW
+| $n \mapsto \lvert P(n)-Q(n)\rvert$ | process over $ℚ$ |
+@@END
+
+@@FILE math/Volume/06 Measure and Integration/04 Convergence Theorems Monotone and Dominated.md
+@@OLD
+| $\int f_n$; values of $g$; $\int|f_n-f|$ |
+@@NEW
+| $\int f_n$; values of $g$; $\int\lvert f_n-f\rvert$ |
+@@END
