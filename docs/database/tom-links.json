@@ -121171,7 +121171,7 @@
   "batch": "audit-part-03",
   "chapter": "03 От натуральных к рациональным/04 От позиции к процессу.md",
   "line": 949,
-  "claim": "| качество `sqrt2_quality` $= |x \\cdot x - 2|$ | роль составляющей | Role |",
+  "claim": "| качество `sqrt2_quality` $= \\lvert x \\cdot x - 2\\rvert$ | роль составляющей | Role |",
   "theorem": "sqrt2_quality",
   "file": "src/stdlib/RefinementSqrt.v",
   "file_line": 87,

@@ -2,7 +2,7 @@
 title: "Chapter 4. From Position to Process"
 lang: en
 translationOf: "math/Том Математика/03 От натуральных к рациональным/04 От позиции к процессу.md"
-sourceBlob: 8f11df4fbc4eb40ed8516b6632b8933f91dc789b
+sourceBlob: 0a3508a522ceca2d277efbe86e4431697b964f50
 translated: 2026-12-16
 status: draft
 ---
@@ -993,7 +993,7 @@ it (§ 4.4–4.5).
 | the rule of generation and the rule of convergence | the constitution of the system | Rule |
 | unity of the processes: `process_equiv` (weak) | criterion of identity | Rule |
 | Archimedean attainability; Cauchy process | conditions of convergence | Rule |
-| quality `sqrt2_quality` $= |x \cdot x - 2|$ | the role of a component | Role |
+| quality `sqrt2_quality` $= \lvert x \cdot x - 2\rvert$ | the role of a component | Role |
 | rational approximations $1, 3/2, 17/12, …$ | bearers (finite, $P4$) | Element |
 | laws $L1$–$L5$ (here $L3$ for the limit; not applied in the theorems of this chapter) | universal layer | Rule (univ.) |
 
