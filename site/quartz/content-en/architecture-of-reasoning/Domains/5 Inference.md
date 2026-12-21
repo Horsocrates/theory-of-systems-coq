@@ -4,7 +4,7 @@ aliases:
   - Inference
 lang: en
 translationOf: "architecture-of-reasoning/Домены/5. Вывод.md"
-sourceBlob: 06f7988646523b4c78d6ac8efd16d6172740baad
+sourceBlob: 8f38451d2124df53383f7903ee23a6284f731e3f
 translated: 2026-10-17
 status: draft
 ---
@@ -91,13 +91,13 @@ Returns are built into the process itself—a regular move of the architecture (
 
 ## Fallacies of the Domain of Inference
 
-When the Principle of Rationalism is not observed, the conclusion claims more than the ground has given—and the danger is that it *seems* to follow: the feeling of following is easily taken for following itself. Violations are of two kinds: *formal* ones break the very structure of the transition; *material* ones keep the form but conclude more than is given. In the [[Fallacy Catalog|catalog]] the failures of the fifth domain are assigned the group [[2.5 Domain 5 Inference|2.5 “Domain 5: Inference”]]—**20 fallacies**: the conclusion exceeds its ground. Within it are four mechanisms: [[2.5 Domain 5 Inference#Logical Gap|logical gap]] (1), [[2.5 Domain 5 Inference#Causal Error|causal error]] (7), [[2.5 Domain 5 Inference#Chain Error|chain error]] (2), and [[2.5 Domain 5 Inference#Scale Error|scale error]] (10). Analyzed below are two formal fallacies—by mechanism these are a logical gap, and they do not yet have records in the catalog—and three material ones: one each from the causal, chain, and scale mechanisms.
+When the Principle of Rationalism is not observed, the conclusion claims more than the ground has given—and the danger is that it *seems* to follow: the feeling of following is easily taken for following itself. Violations are of two kinds: *formal* ones break the very structure of the transition; *material* ones keep the form but conclude more than is given. In the [[Fallacy Catalog|catalog]] the failures of the fifth domain are assigned the group [[2.5 Domain 5 Inference|2.5 “Domain 5: Inference”]]—**19 fallacies**: the conclusion exceeds its ground. Within it are four mechanisms: [[2.5 Domain 5 Inference#Logical Gap|logical gap]] (3), [[2.5 Domain 5 Inference#Causal Error|causal error]] (6), [[2.5 Domain 5 Inference#Chain Error|chain error]] (2), and [[2.5 Domain 5 Inference#Scale Error|scale error]] (8). Analyzed below are two formal fallacies—by mechanism these are a logical gap—and three material ones: one each from the causal, chain, and scale mechanisms.
 
 The two formal fallacies mirror each other and are rooted in one thing—confusing a sufficient condition with a necessary one. The statement “if *A*, then *B*” says that *A* is sufficient for *B*, but not that *A* is necessary for *B*: *B* may have other sufficient conditions as well.
 
-**Affirming the Consequent**—from “if *A*, then *B*” and “*B*,” one infers “*A*.” “If it is raining, the streets are wet; the streets are wet—so it is raining”: but streets are wet from a sprinkler truck, too, and from a burst pipe. Check: does this consequence have other possible causes?
+**[[Affirming the Consequent]]**—from “if *A*, then *B*” and “*B*,” one infers “*A*.” “If it is raining, the streets are wet; the streets are wet—so it is raining”: but streets are wet from a sprinkler truck, too, and from a burst pipe. Check: does this consequence have other possible causes?
 
-**Denying the Antecedent**—from “if *A*, then *B*” and “not-*A*,” one infers “not-*B*.” “No diploma—so incompetent”: a diploma is sufficient but not necessary for competence. Only the move from denying the consequent to denying the condition is correct—modus tollens: “if *A*, then *B*; not-*B*; therefore not-*A*.” Check: are there other ways to reach this consequence?
+**[[Denying the Antecedent]]**—from “if *A*, then *B*” and “not-*A*,” one infers “not-*B*.” “No diploma—so incompetent”: a diploma is sufficient but not necessary for competence. Only the move from denying the consequent to denying the condition is correct—modus tollens: “if *A*, then *B*; not-*B*; therefore not-*A*.” Check: are there other ways to reach this consequence?
 
 **[[Post Hoc Ergo Propter Hoc]]**—a temporal sequence is taken for a causal one. “After the policy was introduced, the economy grew—the policy caused the growth”: but the growth may have come from global trends, the actions of others, the delayed effect of earlier decisions. Causality needs more than “after”: a mechanism of connection, the exclusion of alternatives, reproducibility. Check: what mechanism connects *A* and *B*, and have other explanations been excluded?
 
@@ -136,7 +136,7 @@ The transition—by the [[#Grounds for Transition|grounds for transition]]: the 
 3. **The Principle of Rationalism:** a conclusion is earned by the preceding work; the mark of its strength is set by its grounds; no more and no less than what has been earned. The grounding law is Sufficient Reason; with it, Order (from grounds to consequence) and the Excluded Middle (follows or does not follow).
 4. **The degrees of certainty are necessary, probabilistic, evaluative;** the denial test tells them apart. The types of inference are deduction, induction, abduction, each with its own limiting strength.
 5. **The outcome is held by two checks**—are there enough grounds, and is there enough strength to designate the conclusion; if either is lacking—suspension of judgment with the lack named, and the lack indicates where to return to supply it.
-6. **The fallacies of the domain—group 2.5 of the catalog, 20 records:** logical gap, causal error, chain error, scale error; affirming the consequent and denying the antecedent are also a logical gap and do not yet have records.
+6. **The fallacies of the domain—group 2.5 of the catalog, 19 records:** logical gap, causal error, chain error, scale error; affirming the consequent and denying the antecedent are also a logical gap.
 7. **One passes to reflection when the consequence is recorded and marked—or suspension of judgment is recorded;** returns for a missing ground are a regular move.
 
 ---
