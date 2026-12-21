@@ -4,7 +4,7 @@ aliases:
   - Comparison
 lang: en
 translationOf: "architecture-of-reasoning/Домены/4. Сравнение.md"
-sourceBlob: d80853ccb9b1ee68fd7f44db752cfc0fe4d6cdd2
+sourceBlob: cdba20fc238188fc894d4789378f8aade16dab11
 translated: 2026-10-19
 status: draft
 ---
@@ -85,7 +85,7 @@ Returns are built into the process itself—a regular move of the architecture (
 
 ## Fallacies of the Domain of Comparison
 
-When the discipline of the domain is not observed, comparison breaks down while remaining convincing in appearance. Aristotle already noted in the *Topics* that the question of which of two things is preferable is posed about things that are close, not far apart from each other, and showed incomparability where a predicate is said in different senses: a “sharp” flavor and a “sharp” sound can be called neither equally sharp nor one sharper than the other[^3]. Below are five ways of violating the discipline of the domain. In the [[Fallacy Catalog|catalog]] the failures of the fourth domain are assigned the group [[2.4 Domain 4 Comparison|2.4 “Domain 4: Comparison”]]—**8 fallacies**: a defective application of the framework to the material. Within it are three mechanisms: [[2.4 Domain 4 Comparison#False Equation|false equation]] (4), [[2.4 Domain 4 Comparison#Unstable Criteria|unstable criteria]] (3), and [[2.4 Domain 4 Comparison#Comparison with Nonexistent|comparison with the nonexistent]] (1). Two of the five forms are not in the group: comparing the incomparable is, by its address, a failure of the framework ([[2.3 Domain 3 Framework Selection#Category Mismatch|category mismatch]]), and incomplete comparison does not yet have a record in the catalog.
+When the discipline of the domain is not observed, comparison breaks down while remaining convincing in appearance. Aristotle already noted in the *Topics* that the question of which of two things is preferable is posed about things that are close, not far apart from each other, and showed incomparability where a predicate is said in different senses: a “sharp” flavor and a “sharp” sound can be called neither equally sharp nor one sharper than the other[^3]. Below are five ways of violating the discipline of the domain. In the [[Fallacy Catalog|catalog]] the failures of the fourth domain are assigned the group [[2.4 Domain 4 Comparison|2.4 “Domain 4: Comparison”]]—**7 fallacies**: a defective application of the framework to the material. Within it are four mechanisms: [[2.4 Domain 4 Comparison#False Equation|false equation]] (2), [[2.4 Domain 4 Comparison#Unstable Criteria|unstable criteria]] (3), [[2.4 Domain 4 Comparison#Incompleteness of Comparison|incompleteness of comparison]] (1), and [[2.4 Domain 4 Comparison#Comparison with Nonexistent|comparison with the nonexistent]] (1). One of the five forms is not in the group: comparing the incomparable is, by its address, a failure of the framework ([[2.3 Domain 3 Framework Selection#Category Mismatch|category mismatch]]).
 
 **[[2.4 Domain 4 Comparison#False Equation|False Equivalence]]**—essentially different things are declared equivalent on the strength of a superficial similarity in one respect. “He was five minutes late, she was an hour late—both broke the agreement”: formally true, but equating five minutes and an hour erases an essential difference in degree. Check: in what exactly are the objects equal, in what are they different—and is the difference essential to the question?
 
@@ -93,7 +93,7 @@ When the discipline of the domain is not observed, comparison breaks down while 
 
 **[[Moving the Goalposts]]**—[[2.4 Domain 4 Comparison#Unstable Criteria|the criterion changes]] in the course of the comparison, and it is never completed. “Prove that you are competent.”—“Here is my diploma.”—“A diploma means nothing; where is the experience?”—“Here are my projects.”—“They were team projects; where is your personal result?” Each time a condition is met, a new one is put forward; behind this there is usually an unwillingness to accept an undesirable conclusion. Check: were the criteria set in advance—and do they shift every time a “wrong” answer approaches?
 
-**Incomplete Comparison**—the criteria are stable but insufficient: the comparison proceeds by convenient attributes, bypassing relevant ones. “Our product is cheaper”—in price, yes, but in quality, durability, service? Check: has the comparison been carried out by all relevant criteria—which parameters are not mentioned, and why?
+**[[Incomplete Comparison]]**—the criteria are stable but insufficient: the comparison proceeds by convenient attributes, bypassing relevant ones. “Our product is cheaper”—in price, yes, but in quality, durability, service? Check: has the comparison been carried out by all relevant criteria—which parameters are not mentioned, and why?
 
 **[[2.4 Domain 4 Comparison#Comparison with Nonexistent|Utopia Fallacy]]**—the real is compared with a nonexistent ideal and therefore loses in advance. “This marriage is imperfect. True love would have no conflicts”: real relationships are compared with a romantic ideal, but the ideal is not present as an option—only other real relationships are present, with imperfections of their own. Comparison with an ideal is legitimate for *orientation* (“what are we striving for?”); the error arises when the ideal serves to *condemn* what exists, since the real is always worse than the ideal by definition. Check: does what I am comparing with exist—and what does the comparison serve, direction or rejection?
 
@@ -129,7 +129,7 @@ The transition—by the [[#Grounds for Transition|grounds for transition]]: the 
 3. **The ladder of levels of data is the order of the operation:** data, information, qualities, characteristics; comparability is checked before the measure is applied, beginning from the highest level.
 4. **The nodal domain—Presence, Objectivity, and the Root together;** the grounding laws are Identity, Non-Contradiction, Sufficient Reason, and Order.
 5. **The result depends on scale and sample;** in joint thinking the condition of comparison is a common criterion, named aloud.
-6. **The fallacies of the domain—group 2.4 of the catalog, 8 records:** false equation, unstable criteria, comparison with the nonexistent; alongside them, comparing the incomparable (by address—framework selection) and incomplete comparison.
+6. **The fallacies of the domain—group 2.4 of the catalog, 7 records:** false equation, unstable criteria, incompleteness of comparison, comparison with the nonexistent; alongside them, comparing the incomparable (by address—framework selection).
 7. **One passes to inference when the comparison list is filled:** the measure has been applied to all the assigned material; returns to recognition, clarification, and framework selection are a regular move.
 
 ---

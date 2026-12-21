@@ -5,7 +5,7 @@ aliases:
   - Navigation
 lang: en
 translationOf: "architecture-of-reasoning/index.md"
-sourceBlob: 5dc71bd180c0f870a3481907c5d5a553cd06fcdd
+sourceBlob: d05f0ec44bb930b116f52f5494feaca0bfebecd6
 translated: 2026-10-20
 status: draft
 ---
@@ -97,7 +97,7 @@ The order of reasoning has its own failures: they undermine the structure in whi
 - *Stalling*—there is a ground for the transition, and there is no transition.
 - *Blocked return*—a defect has been found, and the return to it is rejected.
 
-All eight look like reasoning: an eye that seeks the error in the content of the steps does not find it. The defect is structural—it lies in the order of the steps and in the transitions between them. In the [[Fallacy Catalog|catalog]], failures of order are given type [[03 Sequence Violations|3 “Violations of Sequence”]]; it has records for reverse movement (rationalization, the vicious circle) and for burden inversion (shifting the burden of proof).
+All eight look like reasoning: an eye that seeks the error in the content of the steps does not find it. The defect is structural—it lies in the order of the steps and in the transitions between them. In the [[Fallacy Catalog|catalog]], failures of order are given type [[03 Sequence Violations|3 “Violations of Sequence”]]; it has records for premature transition (hasty generalization), for reverse movement (rationalization, the vicious circle), and for burden inversion (shifting the burden of proof).
 
 **Returns** are a regular move of the architecture; they are not counted among the failures. Reflection, having found a defect, consciously returns thought to the domain where the failure occurred. Returns are of three kinds: *corrective*—an error has been found, and the return removes it; *deepening*—there is no error, but the understanding is too little for the task; *expanding*—an aspect has opened that was not visible before. Complex problems are solved by iterations: pass, check, return, refine, pass again—this is a spiral into depth. There is one danger—endless return, that is, stalling: a return is justified where a concrete defect or a concrete possibility of going deeper has been found.
 
@@ -117,17 +117,17 @@ To recognize a signal and to check what has come are different matters. A signal
 
 ## Fallacies of Reasoning
 
-The same architecture also explains how thought goes astray. A logical [[Fallacies|fallacy]] is a failure in the architecture of reasoning, and every failure has an address: the conditions of reasoning, a domain, order, or the process as a whole. The primary address is one—the place where the violation begins; in other domains the same error is called a mechanism of that domain. Hence every error has an address, a mechanism, and a diagnostic question. The [[Fallacy Catalog|catalog]] has one hundred fifty-two records in five types—according to what exactly they violate:
+The same architecture also explains how thought goes astray. A logical [[Fallacies|fallacy]] is a failure in the architecture of reasoning, and every failure has an address: the conditions of reasoning, a domain, order, or the process as a whole. The primary address is one—the place where the violation begins; in other domains the same error is called a mechanism of that domain. Hence every error has an address, a mechanism, and a diagnostic question. The [[Fallacy Catalog|catalog]] has one hundred sixty-nine records in five types—according to what exactly they violate:
 
-1. **[[01 Violations of Conditions|Violations of Conditions]]—38: reasoning does not begin.** Its place is taken by manipulation, coercion, or a defective question. Two groups: [[1.A Question Framing Errors|errors of question-setting]] (the loaded question, merged questions, the taboo, the [[Impossible Goal|impossible goal]], the [[Venue Fallacy|venue fallacy]]) and substitutes for reasoning—force, pity, emotion, gain, false authority, disinformation, or pressure in place of an argument.
+1. **[[01 Violations of Conditions|Violations of Conditions]]—39: reasoning does not begin.** Its place is taken by manipulation, coercion, or a defective question. Two groups: [[1.A Question Framing Errors|errors of question-setting]] (the loaded question, merged questions, the taboo, the [[Impossible Goal|impossible goal]], the [[Venue Fallacy|venue fallacy]]) and substitutes for reasoning—force, pity, emotion, gain, false authority, disinformation, or pressure in place of an argument.
 
-2. **[[02 Domain Violations|Domain Violations]]—105: failure within a domain.** Reasoning proceeds, but one of the six functions is performed defectively; this is the largest type of the catalog—one group per domain: [[2.1 Domain 1 Recognition|Recognition (26)]], [[2.2 Domain 2 Clarification|Clarification (13)]], [[2.3 Domain 3 Framework Selection|Framework Selection (16)]], [[2.4 Domain 4 Comparison|Comparison (8)]], [[2.5 Domain 5 Inference|Inference (20)]], [[2.6 Domain 6 Reflection|Reflection (22)]]. Here live the classical fallacies—from projection and selective blindness at the entrance to equivocation and inference beyond the grounds.
+2. **[[02 Domain Violations|Domain Violations]]—120: failure within a domain.** Reasoning proceeds, but one of the six functions is performed defectively; this is the largest type of the catalog—one group per domain: [[2.1 Domain 1 Recognition|Recognition (28)]], [[2.2 Domain 2 Clarification|Clarification (14)]], [[2.3 Domain 3 Framework Selection|Framework Selection (25)]], [[2.4 Domain 4 Comparison|Comparison (7)]], [[2.5 Domain 5 Inference|Inference (19)]], [[2.6 Domain 6 Reflection|Reflection (27)]]. Here live the classical fallacies—from projection and selective blindness at the entrance to equivocation and inference beyond the grounds.
 
-3. **[[03 Sequence Violations|Violations of Sequence]]—3: the order of reasoning is broken.** Two forms of order failure have records: reverse movement—rationalization and the vicious circle—and burden inversion—shifting the burden of proof. All eight forms are treated above, in “Movement through the Domains.”
+3. **[[03 Sequence Violations|Violations of Sequence]]—4: the order of reasoning is broken.** Three forms of order failure have records: premature transition—hasty generalization; reverse movement—rationalization and the vicious circle; and burden inversion—shifting the burden of proof. All eight forms are treated above, in “Movement through the Domains.”
 
 4. **[[04 Syndromes|Syndromes]]—6: a systemic distortion of the whole process.** Pervasive, self-reinforcing, and invisible to the one affected: confirmation bias (the will serves comfort, not truth), motivated reasoning (the whole course is led by the desired conclusion), groupthink. Their address is the process as a whole.
 
-5. **[[05 Context Methods|Context-Dependent Methods]]—6: two-faced.** Valid under their conditions and erroneous outside them: [[Trust Your Gut|trust in intuition]], [[Affective Fallacy|affective evaluation]], [[Appeal to Tradition|the appeal to tradition]] and [[Appeal to Nature|to nature]], [[Argumentum Ex Silentio|the argument from silence]] and [[Argument from Consequences|from consequences]]. The task of the type is the discernment of conditions. Each of the six methods has a twin among the domain violations: it is one record with two faces—an error with an address in a domain and a method with conditions of validity. That is why the five types count one hundred fifty-eight faces and one hundred fifty-two records.
+5. **[[05 Context Methods|Context-Dependent Methods]]—6: two-faced.** Valid under their conditions and erroneous outside them: [[Trust Your Gut|trust in intuition]], [[Affective Fallacy|affective evaluation]], [[Appeal to Tradition|the appeal to tradition]] and [[Appeal to Nature|to nature]], [[Argumentum Ex Silentio|the argument from silence]] and [[Argument from Consequences|from consequences]]. The task of the type is the discernment of conditions. Each of the six methods has a twin among the domain violations: it is one record with two faces—an error with an address in a domain and a method with conditions of validity. That is why the five types count one hundred seventy-five faces and one hundred sixty-nine records.
 
 The pages of the types treat the most frequent representatives—those on which the mechanism is seen most clearly.
 
@@ -152,7 +152,7 @@ The cards of the [[Paradox Catalog|catalog]] analyze the mechanism; structural a
 3. **Six domains**—recognition, clarification, framework selection, comparison, inference, reflection; each has a guiding question and a principle. Reflection is a special role: the position of observation above the slice, present at all domains.
 4. **Dependence is ordered, transitions are free.** There are eight forms of order failure; returns are a regular move; the error is sought in the earliest violated domain.
 5. **Intuition begins, discursive thought checks:** the sign says that intuition has come; whether what has come is understood rightly, checking decides.
-6. **An error has an address:** conditions, a domain, order, or the process as a whole; the catalog has one hundred fifty-two records in five types.
+6. **An error has an address:** conditions, a domain, order, or the process as a whole; the catalog has one hundred sixty-nine records in five types.
 7. **A well-formed statement makes a paradox impossible;** in reality there are no paradoxes.
 
 ---
