@@ -1,4 +1,4 @@
-(** * OneSeedFourFaces.v — four prohibitions, each equivalent to "no fixed point"
+(** * OneSeedFourFaces.v — four exclusions, each equivalent to "no fixed point"
 
     Elements: a map f of the two answers; a table of answers g x y; a decidable set; a rule that answers
               "large" or "not large"
