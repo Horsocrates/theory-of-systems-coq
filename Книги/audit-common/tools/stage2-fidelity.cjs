@@ -1,0 +1,16 @@
+// Этап 2: каждый блок страницы темы равен своему блоку главы тома — слова подряд; номера сносок, адреса ссылок и строка
+// «Формализация подтемы» сборщика не в счёт. Только читает.   node "Книги/audit-common/tools/stage2-fidelity.cjs" [ru|en]
+// Выход 0 — все блоки совпали, 1 — есть расхождения (печатаются первые двенадцать).
+const fs=require('fs');const path=require('path');const R=path.resolve(__dirname,'..','..','..').split(path.sep).join('/')+'/';const LANG=process.argv[2]||'ru';
+const M=R+(LANG==='ru'?'site/quartz/content/math/':'site/quartz/content-en/math/');const TOMDIR=LANG==='ru'?'Том Математика':'Volume';
+const rd=(p)=>fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'').replace(/\r/g,'');
+const slug=(h)=>h.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').trim().replace(/\s/g,'-');const clean=(h)=>h.replace(/\s+/g,' ').trim();
+const toks=(t)=>(t.replace(/\[\^[^\]]+\]/g,' ').replace(/\]\(<[^>]*>\)/g,'] ').replace(/\]\([^)]*\)/g,'] ').match(/[\p{L}\p{N}]+/gu)||[]);
+const chap=new Map();const load=(rel)=>{if(chap.has(rel))return chap.get(rel);const L=rd(M+TOMDIR+'/'+rel).split('\n');let b=0;if(L[0]==='---')b=L.indexOf('---',1)+1;const f=L.findIndex((l)=>/^\[\^[^\]]+\]:/.test(l));const end=f<0?L.length:f;const H=[];const seen=new Map();let fence=false;L.forEach((l,i)=>{if(/^(```|~~~)/.test(l))fence=!fence;const m=fence?null:/^(#{1,6})\s+(.*)$/.exec(l);if(!m||i<b||i>=end)return;const s=slug(clean(m[2]));const n=seen.get(s)||0;seen.set(s,n+1);if(m[1].length===2||m[1].length===3)H.push({i,lv:m[1].length,a:n?s+'-'+n:s});});const o={L,end,H};chap.set(rel,o);return o;};
+let blocks=0,same=0,diff=[];const re=LANG==='ru'?/^\*Из тома — \[[^\]]*\]\(<math\/Том Математика\/([^>#]+)(?:#([^>]*))?>\)/:/^\*[^\[]*\[[^\]]*\]\(<math\/Volume\/([^>#]+)(?:#([^>]*))?>\)/;
+for(const d of fs.readdirSync(M,{withFileTypes:true}).filter((e)=>e.isDirectory()&&e.name!==TOMDIR))for(const f of fs.readdirSync(M+d.name).filter((x)=>x.endsWith('.md')&&x!=='index.md')){const L=rd(M+d.name+'/'+f).split('\n');const cuts=[];L.forEach((l,i)=>{const m=re.exec(l);if(m)cuts.push({i,rel:m[1],a:m[2]||''});});
+  cuts.forEach((c,k)=>{let stop=L.length;for(let i=c.i+1;i<L.length;i++){if(/^##\s/.test(L[i])||/^\[\^[^\]]+\]:/.test(L[i])||/^\*\*(Формализация подтемы|Formalization of the subtopic):\*\*/.test(L[i])){stop=i;break;}if(k+1<cuts.length&&i===cuts[k+1].i-2){stop=i;break;}}
+    const ch=load(c.rel);const hi=ch.H.findIndex((h)=>h.a===c.a);if(hi<0){diff.push(d.name+'/'+f+' #'+c.a+': нет раздела');blocks++;return;}const h=ch.H[hi];let e=ch.end;for(let j=hi+1;j<ch.H.length;j++)if(ch.H[j].lv<=h.lv){e=ch.H[j].i;break;}
+    const A=toks(L.slice(c.i+1,stop).join('\n')),B=toks(ch.L.slice(h.i+1,e).join('\n'));blocks++;let p=0;while(p<A.length&&p<B.length&&A[p]===B[p])p++;if(p===A.length&&p===B.length)same++;else diff.push(d.name+'/'+f.replace('.md','')+' ← '+c.rel.slice(0,2)+'/'+c.rel.split('/').pop().slice(0,2)+' #'+c.a.slice(0,30)+': тема '+A.length+' слов, глава '+B.length+', расходятся с '+p+': «'+A.slice(p,p+4).join(' ')+'» / «'+B.slice(p,p+4).join(' ')+'»');});}
+console.log(LANG+': блоков '+blocks+'; совпали слово в слово '+same+'; расходятся '+diff.length);diff.slice(0,12).forEach((x)=>console.log('  '+x));
+if(diff.length)process.exitCode=1;
