@@ -76,7 +76,7 @@ Proof. unfold euler. repeat split; reflexivity. Qed.
 
 (* ===================== discrete Gauss–Bonnet: total defect = 2π·χ ========= *)
 (* general bridge: if Σδ/π = 4 and χ = 2, then Σδ/π = 2·χ *)
-Theorem gauss_bonnet_general : forall (Vn m : nat) (a : Q) (V E F : Z),
+Theorem gauss_bonnet_from_defect_and_euler : forall (Vn m : nat) (a : Q) (V E F : Z),
   total_defect_pi Vn m a == 4 -> (euler V E F = 2)%Z ->
   total_defect_pi Vn m a == 2 * inject_Z (euler V E F).
 Proof.
@@ -86,7 +86,7 @@ Qed.
 (* capstone for the tetrahedron: Σ(angular defect)/π = 2·χ *)
 Theorem gauss_bonnet_tetra :
   total_defect_pi 4 3 tri_angle == 2 * inject_Z (euler 4 6 4).
-Proof. apply gauss_bonnet_general; [ apply tetra_defect | reflexivity ]. Qed.
+Proof. apply gauss_bonnet_from_defect_and_euler; [ apply tetra_defect | reflexivity ]. Qed.
 
 (* the curvature content is Element-side: defect/π is rational and the SUM is the
    integer invariant 2χ — independent of the (role-limit) value of π itself. *)

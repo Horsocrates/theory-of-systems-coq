@@ -32505,7 +32505,7 @@
     "num": 2230,
     "path": "src/foundation/OpenGameStrategies.v",
     "cluster": "foundation",
-    "classical_counterpart": "Gale-Stewart theorem (1953); its equivalence with LPO for finitely many moves at a step — Sato (2021).",
+    "classical_counterpart": "Gale-Stewart theorem (1953); for finitely many moves at a step, three classically equivalent formulations of open determinacy are equivalent to MP, LLPO and LPO — Sato (2021).",
     "title": "Open games without a last move: a strategy for one of the two players, and its price",
     "topic": "Two moves at each step, player I aims to reach a decidable condition, player II keeps out of it. Backward induction computes the strategy of I when the win is forced within k moves; the strategy of II keeps the positions that are never forced and costs WLPO. Determinacy of all such games is equivalent to LPO, given the rule that writes yes/no answers into one sequence.",
     "role": "Gives Chapter 18.3 the strategies themselves instead of the dichotomy of outcomes.",
@@ -32593,7 +32593,7 @@
       "LPO",
       "WLPO"
     ],
-    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context."
+    "notes": "Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context. 21.12.2026 (аудит тома, вопрос 474): ссылка на Сато (2021) уточнена: три формулировки открытой детерминированности и три принципа; файл не менялся."
   },
   {
     "num": 2232,

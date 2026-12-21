@@ -377,18 +377,18 @@
   },
   {
    "line": 181,
-   "theorem": "gauss_bonnet_general",
+   "theorem": "gauss_bonnet_from_defect_and_euler",
    "file": "src/geometry/DiscreteGaussBonnet.v",
-   "claim": "`gauss_bonnet_general` (если $\\sum\\delta/\\pi=4$ и $\\chi=2$, то $\\sum\\delta/\\pi=2\\chi$) и `gauss_bonnet_tetra`.",
+   "claim": "`gauss_bonnet_from_defect_and_euler` (если $\\sum\\delta/\\pi=4$ и $\\chi=2$, то $\\sum\\delta/\\pi=2\\chi$) и `gauss_bonnet_tetra`.",
    "page_price": "",
    "verdict": "ok",
-   "note": "Страница пересказывает утверждение точно (:79). Заключение получается подстановкой посылок (4 = 2 * 2); переменные (Vn, m, a) и (V, E, F) между собой не связаны — пробный файл, gauss_bonnet_general_unrelated: «дефект тетраэдра равен 2χ» при V = E = 1000, F = 2. Closed under the global context."
+   "note": "Страница пересказывает утверждение точно (:79). Заключение получается подстановкой посылок (4 = 2 * 2); переменные (Vn, m, a) и (V, E, F) между собой не связаны — пробный файл, gauss_bonnet_from_defect_and_euler_unrelated: «дефект тетраэдра равен 2χ» при V = E = 1000, F = 2. Closed under the global context."
   },
   {
    "line": 181,
    "theorem": "gauss_bonnet_tetra",
    "file": "src/geometry/DiscreteGaussBonnet.v",
-   "claim": "`gauss_bonnet_general` (если $\\sum\\delta/\\pi=4$ и $\\chi=2$, то $\\sum\\delta/\\pi=2\\chi$) и `gauss_bonnet_tetra`.",
+   "claim": "`gauss_bonnet_from_defect_and_euler` (если $\\sum\\delta/\\pi=4$ и $\\chi=2$, то $\\sum\\delta/\\pi=2\\chi$) и `gauss_bonnet_tetra`.",
    "page_price": "",
    "verdict": "ok",
    "note": "Theorem gauss_bonnet_tetra : total_defect_pi 4 3 tri_angle == 2 * inject_Z (euler 4 6 4) (:87). Одноимённое объявление с другим утверждением (π как 22/7) — process/ProcessLatticeTopology.v:105; глава называет DiscreteGaussBonnet.v. Closed under the global context."

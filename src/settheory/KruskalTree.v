@@ -293,11 +293,11 @@ Qed.
     ConstructiveHigmanAndBoundedKruskal.v proves it for each depth bound D with 0 axioms.
 
     The specific cases above (chains, forks, consecutive-embedding
-    sequences) suffice for our application to L5 Resolution, where
-    distinction histories form naturally growing tree sequences.
+    sequences) are the ones used in the reading of L5 Resolution, where
+    distinction histories are taken as growing tree sequences.
 
-    Key insight: In ToS, every distinction process produces trees
-    that grow monotonically (each step refines the previous), so
-    consecutive embedding is guaranteed by construction. Full Kruskal
-    is stronger than needed.
+    Reading (not a theorem of this file): if each step of a distinction
+    process refines the previous tree, the sequence is consecutively
+    embedding and the cases above apply.  That every distinction process
+    is of this kind is not proved here.
 *)

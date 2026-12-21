@@ -6690,16 +6690,16 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ## #1226 - `src/stdlib/FinitizationBoundary.v` - score 4 (synthesis+observation)
 
-**Demarcation theorem: QM = ℚ-finite-actual core ⊕ provably-non-finite role-limits (flagship ①)**
+**Demarcation theorem: QM = ℚ-core equal to finite data ⊕ characterized remainder (flagship ①)**
 
-- **Topic.** Bundles the ℚ-kinematics cluster into ONE demarcation: every kinematic object is a ℚ-process that either CLOSES (an Element — quarter-turn Z₄) or PROVABLY never closes (a role-limit — canonical commutator forcing c=0, the aperiodic 3-4-5 rotation, the dense Pell→45° process), with nothing between.
+- **Topic.** Bundles the ℚ-kinematics cluster into ONE conjunction of four facts: an Element (the quarter turn of order 4, a ℚ-process equal to a finite datum) and three role-limits (the canonical commutator forcing c=0, the 3-4-5 rotation that never returns, the dense Pell→45° process). A dichotomy for every kinematic object is not stated in the file. The question of the boundary is whether a process equals a finite datum; stopping belongs to the record (analysis/ElementByEquality.v).
 - **Role.** Flagship synthesis ① of the ℚ-kinematics finitization cluster (task #5). Imports PythagoreanTriples, PythagoreanDensity, NivenGeneral; consolidates their named results into one theorem. Foil/companion to FinitizationPrinciple (③) which lifts the same idea across more arenas.
 - **Counts.** Qed 3 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs ZArith Lia Lqa; stdlib.PythagoreanTriples; stdlib.PythagoreanDensity; stdlib.NivenGeneral
-- **E/R/R.** _Elements:_ рациональные приближения, которые ГЕНЕРИРУЕТ процесс: Z₄-повороты, 2×2 рац. матрицы, Пелль-аппроксиманты (L1+P4). _Roles:_ «конечно-актуальный» = терминус завершающегося процесса (Element); «role-limit» = процесс, доказуемо НИКОГДА не замыкающийся (континуум/иррациональное). _Rules:_ L5-критерий: процесс замыкается в конечное число шагов ⟹ Element; не замыкается ⟹ role-limit; между ними пусто. Коммутатор [A,B]=c·I ⟹ c=0 (след=0); поворот замыкается ⟺ исключение Z₄ (Нивен); континуум = role-limit плотного ℚ-процесса. _P4:_ ВСЁ — процесс; Element НЕ отдельная категория, а ТЕРМИНУС завершения. «Бесконечно/иррационально ли X» — не-вопрос: X ЕСТЬ процесс, он либо терминирует, либо нет. QM = завершающееся ℚ-ядро ⊕ охарактеризованный незавершающийся остаток.
+- **E/R/R.** _Elements:_ рациональные приближения, которые ГЕНЕРИРУЕТ процесс: Z₄-повороты, 2×2 рац. матрицы, Пелль-аппроксиманты (L1+P4). _Roles:_ «конечно-актуальный» = терминус завершающегося процесса (Element); «role-limit» = процесс, доказуемо НИКОГДА не замыкающийся (континуум/иррациональное). _Rules:_ Вопрос границы: равен ли процесс конечному данному (Element); остановка принадлежит записи. Коммутатор [A,B]=c·I ⟹ c=0 (след=0); поворот замыкается ⟺ исключение Z₄ (Нивен); континуум = role-limit плотного ℚ-процесса. _P4:_ ВСЁ — процесс; Element НЕ отдельная категория, а ТЕРМИНУС завершения. «Бесконечно/иррационально ли X» — не-вопрос: X ЕСТЬ процесс. QM = ℚ-ядро, равное конечным данным, ⊕ охарактеризованный остаток.
 - **Classical counterpart.** Каждый кирпич классичен: коммутатор без конечного следа ⟹ канонические соотношения нереализуемы в конечной размерности (стандартный аргумент следа, ср. Wintner-Wielandt); теорема Нивена о рациональных косинусах (конечный порядок рац. поворота ⟺ Z₄-исключение); плотность рациональных пифагоровых точек на окружности. НОВО только сведение их в одну ось Element/role-limit (P4-онтология «актуальное = терминирующий процесс») как единую демаркацию.
 - **Tags.** finitization, demarcation, role-limit, Z4, Niven, Pell, commutator, vein-H1, synthesis, P4
-- **Notes.** 20.12.2026 (аудит тома, второй проход Части XX, 457-А; только шапка): вопрос границы — равен ли процесс конечному данному; остановка принадлежит записи (`analysis/ElementByEquality.v`, `both_records`).
+- **Notes.** 20.12.2026 (аудит тома, второй проход Части XX, 457-А; только шапка): вопрос границы — равен ли процесс конечному данному; остановка принадлежит записи (`analysis/ElementByEquality.v`, `both_records`). 21.12.2026 (аудит тома, вопрос 475): название, описание и заявление карточки приведены к шапке файла; файл не менялся.
 
 **Lemmas (4):**
 
@@ -6715,7 +6715,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`finitization_boundary`** - Капстоун-конъюнкция, делегирующая четырём импортированным результатам (canonical_commutator_2x2, quarter_turn_closes, rotation_345_aperiodic, pell_e_sq_step). Содержательная ценность — НЕ в новых доказательствах (все четыре кирпича уже доказаны в зависимостях или тут же тривиально), а в ПОСТАНОВКЕ их как одной оси Element/role-limit без промежутка. Это файл-витрина вены H1 (граница финитизации) применительно к кинематике. _(synthesis, demarcation, vein-H1, no-intermediate)_
 - **`canonical_commutator_2x2`** - 2×2-представитель no_finite_ccr (process/ProcessCanonicalCommutator.v): два диагональных входа коммутатора противоположны (след 0), потому [A,B]=c·I влечёт c+c=0 ⟹ c=0. Доказательство — одна строка lra. Честно: это локальный частный случай общего N-мерного факта, цитируемого, но не импортируемого; ценность файла — встроить его в демаркацию рядом с кинематикой, а не само утверждение. _(commutator, role-limit, trace, 2x2-instance)_
 
-**Uniqueness - score 4 (synthesis+observation).** Флагман-демаркация кинематической вены H1: одна теорема связывает операторный role-limit, Z₄-Element, Нивен-аперодичность и контрактирующий Пелль-процесс в дихотомию «терминирует/не терминирует, без промежутка».
+**Uniqueness - score 4 (synthesis+observation).** Флагман-демаркация кинематической вены H1: одна теорема-конъюнкция ставит на одну ось операторный role-limit, Z₄-Element, Нивен-апериодичность и контрактирующий Пелль-процесс; дихотомия для всякого кинематического объекта в файле не заявлена.
 > _Caveat:_ 0 НОВЫХ теорем — чистая консолидация уже доказанных импортов; 2×2-коммутатор есть частный случай общего no_finite_ccr (цитируется, не импортируется). Все компоненты (Нивен, след-коммутатор, плотность пифагоровых точек) классичны. Ценность — обрамление-ось, не результат.
 
 ---
@@ -6724,14 +6724,14 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Finitization ≠ physical cutoff: CHSH/Tsirelson Pell tower, gap 4/q² with no positive floor**
 
-- **Topic.** Via CHSH/Tsirelson over ℚ, formalizes that ToS-finitization (potential infinity: unbounded processes) predicts NO measurable deviation from continuum QM — rational configurations climb the Pell tower toward 2√2 with gap exactly 4/qₖ² and q unbounded (no floor) — whereas a GRANULAR theory (resolution q≤Q) predicts a fixed falsifiable gap ≥4/Q².
+- **Topic.** Via CHSH/Tsirelson over ℚ: rational configurations climb the Pell tower toward 2√2 with gap exactly 4/qₖ² and q unbounded, so the gap passes below every floor 4/Q² of a bounded resolution q≤Q. A theorem about numbers: it becomes an empirical difference together with a model that names the observable and the number Q (as in FinitizationVerdict.v).
 - **Role.** Pillar 1 of the physics-reckoning sub-thread (task #68); inputs to the capstone FinitizationVerdict.v (#1229), which reuses pp/qq/pell_inv/q_unbounded/tsirelson_role_limit. Imports analysis.Sqrt2Irrational for the role-limit (√8∉ℚ).
 - **Counts.** Qed 17 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: ZArith Lia QArith; analysis.Sqrt2Irrational
 - **E/R/R.** _Elements:_ Пелль-конфигурации (pₖ,qₖ); рациональные CHSH-значения S=2,14/5,82/29; зазоры 4,4/25,4/841 (L1+P4). _Roles:_ Element-сторона = каждая конечно-актуальная конфигурация (рац. S, S²<8 строго); role-limit = 2√2=√8 (неограниченный процесс, не актуализируется). _Rules:_ L5: Пелль-башня pstep (3+2√2) сохраняет pₖ²−2qₖ²=−1; поднимается от классической границы 2 к Цирельсону; S²=8−4/qₖ², зазор=4/qₖ²; q неограничено ⟹ зазор→0 без положительного дна. _P4:_ «S=2√2 точно?» — не-вопрос (2√2 = role-limit). Конечная актуальность (P4) ≠ конечный субстрат: «амплитуды суть процессы» НЕ влечёт «субстрат гранулярен» — для этого нужна доп. аксиома обрезания, отвергаемая ToS. ToS = эмпирически КМ, отделена от гранулярных программ.
 - **Classical counterpart.** Граница Цирельсона S≤2√2 для CHSH (Tsirelson 1980) и иррациональность √2 классичны; уравнение Пелля x²−2y²=±1 и его рекуррентная башня (Брахмагупта/(3+2√2)-единица) — стандартная теория чисел. НОВО: переформулировка «приближение к 2√2» как Element/role-limit-процесса и количественный no-go «потенциальная бесконечность (q неогр.) ⟹ нет физического обрезания ⟹ предсказания = КМ», машинно отделяющий ToS от гранулярных программ ('t Hooft/Carroll/Palmer). Конкретная башня 2→14/5→82/29 — иллюстрация, не новая физика.
 - **Tags.** finitization, no-cutoff, chsh, tsirelson, pell, role-limit, Gisin, potential-infinity, physics-honesty, P4
-- **Notes.** 20.12.2026 (аудит тома, второй проход Части XX, 457-А; только шапка): теорема — о числах; опытным различием она станет вместе с моделью, которая назовёт наблюдаемую величину и число Q (как в `FinitizationVerdict.v`).
+- **Notes.** 20.12.2026 (аудит тома, второй проход Части XX, 457-А; только шапка): теорема — о числах; опытным различием она станет вместе с моделью, которая назовёт наблюдаемую величину и число Q (как в `FinitizationVerdict.v`). 21.12.2026 (аудит тома, вопрос 475): описание и заявление карточки приведены к шапке файла; файл не менялся.
 
 **Lemmas (23):**
 
@@ -6767,8 +6767,8 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`q_unbounded`** - qₖ≥1+k (индукция) — формальный носитель «потенциальной, а не актуальной бесконечности»: разрешение растёт без предела, поэтому зазор 4/qₖ²→0 без положительного дна. Контраст с гранулярной теорией (q≤Q фиксировано), у которой зазор ≥4/Q²>0. Именно этот разрыв делает две онтологии эмпирически различимыми — load-bearing для вердикта в #1229. _(unbounded, potential-infinity, no-cutoff, load-bearing)_
 - **`finitization_no_cutoff_synthesis`** - Капстоун-конъюнкция, собирающая пять результатов в честный физический вердикт: (a) Цирельсон — role-limit, (b) S²<8 на каждой конфигурации, (c) зазор=4/q², (d) q неограничено, (e) зазор сжимается на конкретной башне. Прозрачно разделяет ЧТО установлено (=КМ, отделена от гранулярных) и ЧТО нет (новой физики не предсказано) — образцовая честность для прикладного файла. _(synthesis, verdict, honesty, chsh)_
 
-**Uniqueness - score 4 (synthesis+observation).** Машинно-проверенная честная демаркация: рациональная Пелль-башня CHSH с зазором 4/q² (q неогр., без дна) формально отделяет ToS-финитизацию (=КМ, без отклонения) от гранулярных теорий (фикс. зазор ≥4/Q², фальсифицируемо). No-go: P4-актуальность ≠ конечный субстрат.
-> _Caveat:_ Граница Цирельсона, √2∉ℚ и уравнение Пелля классичны. Это НЕ предсказание новой физики, а онтологическое разграничение: устанавливает, что ToS совпадает с КМ эмпирически. Конфигурации только рациональные/конечные; «гранулярная теория» моделируется как ограничение q≤Q, а не выводится из чьей-то конкретной программы.
+**Uniqueness - score 4 (synthesis+observation).** Машинно-проверенное разграничение: у рациональной Пелль-башни CHSH зазор 4/q² (q неогр.) проходит ниже всякого пола 4/Q² ограниченного разрешения q≤Q. Теорема — о числах; опытным различием она станет вместе с моделью, которая назовёт наблюдаемую величину и число Q. No-go: P4-актуальность ≠ конечный субстрат.
+> _Caveat:_ Граница Цирельсона, √2∉ℚ и уравнение Пелля классичны. Это НЕ предсказание новой физики: теорема о числах; совпадение с КМ на опыте в файле не доказывается. Конфигурации только рациональные/конечные; «гранулярная теория» моделируется как ограничение q≤Q, а не выводится из чьей-то конкретной программы.
 
 ---
 
@@ -9702,9 +9702,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные симплициальные комплексы заданы тройками (V,E,F) натуральных чисел; числа Бетти (b0,b1,b2). _Roles:_ euler_char -> аналитический/топологический инвариант (роль индекса); genus_from_euler -> род поверхности; euler_betti -> чередующаяся сумма. _Rules:_ chi = V - E + F (целочисленно); chi = 2 - 2g (род); chi = b0 - b1 + b2 (Бетти) — три эквивалентных правила-подсчёта одного инварианта. _P4:_ чистый Element-объект: эйлерова характеристика — конечная знакочередующаяся сумма по конечному комплексу, всё считается vm_compute; никакого role-limit здесь нет — это арифметика над Z, не предел.
 - **Classical counterpart.** Эйлерова характеристика как чередующаяся сумма (Эйлер V-E+F=2 для выпуклых многогранников), формула рода chi=2-2g для замкнутых ориентируемых поверхностей, равенство chi=sum(-1)^i b_i (числа Бетти) и теорема об индексе Атьи-Зингера ind(D)=chi(M) для оператора Дирака. ОТЛИЧИЕ здесь: всё взято на конкретных малых триангуляциях через vm_compute, а равенство индекс=Эйлер ПОЛОЖЕНО определением (index_from_chain := euler_char), не доказано из ядра/коядра.
 - **Tags.** topology, euler-characteristic, index-theorem, genus, betti, exposition, header-drift
-- **Notes.** Header says 15 Qed, actual 12 (Grep). Расхождение из-за маркера index_theorem_count:=15%nat, считающего объявления, а не Qed. 0 собственных Axiom/Parameter.
+- **Notes.** Header says 15 Qed, actual 12 (Grep). Расхождение из-за маркера index_theorem_count:=15%nat, считающего объявления, а не Qed. 0 собственных Axiom/Parameter. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `index_theorem_count := 15` убрано — число не равнялось числу доказанных утверждений файла (12); на его месте комментарий.
 
-**Lemmas (17):**
+**Lemmas (16):**
 
 | name | kind | role |
 |---|---|---|
@@ -9724,7 +9724,6 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `betti_S2` | Lemma | S^2: b=(1,0,1) => chi=2 |
 | `betti_T2` | Lemma | тор: b=(1,2,1) => chi=0 |
 | `index_theorem_framework` | Theorem | конъюнкция-каркас: 5 фактов (Эйлер+род+Бетти) вместе |
-| `index_theorem_count` | Definition | счётчик-маркер := 15 (не лемма; расходится с реальными 12 Qed) |
 
 **Key lemmas (deep):**
 

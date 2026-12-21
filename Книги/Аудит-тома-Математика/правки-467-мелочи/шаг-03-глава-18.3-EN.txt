@@ -1,0 +1,6 @@
+@@FILE math/Volume/18 Process Hierarchy/03 Determinacy Up the Hierarchy.md
+@@OLD
+The theorem on open games itself belongs to Gale and Stewart (1953); the equivalence of open determinacy and LPO with finitely many moves at a step is known in constructive reverse mathematics (Sato, 2021). Our contribution
+@@NEW
+The theorem on open games itself belongs to Gale and Stewart (1953). In constructive reverse mathematics it is known that, with finitely many moves at a step, three formulations of open determinacy that are classically equivalent correspond to three different principles—Markov’s principle, LLPO and LPO (Sato, 2021). Our contribution
+@@END

@@ -44,13 +44,14 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 
 **Discrete Gauss-Bonnet: total angular defect = 4 (= 2*chi) for all Platonic solids, exactly over Q**
 
-- **Topic.** Vertex angular defects (in pi units) for the five Platonic solids all sum to exactly 4 = 2*chi, the Euler characteristic V-E+F=2, the general discrete Gauss-Bonnet relation, and the defect sum is exactly rational.
+- **Topic.** Vertex angular defects (in pi units) for the five Platonic solids all sum to exactly 4 = 2*chi, the Euler characteristic V-E+F=2, a conditional bridge (if the defect sum over pi is 4 and chi = 2, the sum is 2*chi; the general theorem is geometry/DescartesGaussBonnet.v), and the defect sum is exactly rational.
 - **Role.** Vein D-flavour: chi as a protected integer; exact rational curvature. Self-contained (QArith/ZArith).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith ZArith
 - **E/R/R.** _Elements:_ углы граней (рациональные доли pi); вершины/рёбра/грани (V,E,F). _Roles:_ дефект вершины = дискретная кривизна; эйлерова характеристика chi как защищённое целое. _Rules:_ total_defect = V·(2 − m·a); сумма дефектов = 2·chi; euler = V−E+F. _P4:_ суммарный дефект ТОЧНО рационален (=4) для каждого платонова тела (Element); chi — защищённое целое, не приближение.
 - **Classical counterpart.** Descartes' angular-defect theorem / discrete Gauss-Bonnet (total defect = 2*pi*chi) and the Platonic Euler characteristic chi=2 are classical; NEW is only the exact RATIONAL formalization (defects in units of pi sum to 4 = 2*chi for every Platonic solid) with chi a protected integer.
 - **Tags.** gauss-bonnet, euler-characteristic, platonic-solids, rational-curvature, new-framing
+- **Notes.** 21.12.2026 (аудит тома, вопрос 468): теорема `gauss_bonnet_general` переименована в `gauss_bonnet_from_defect_and_euler` — условный мост; формулировка и доказательство прежние; общая теорема — `geometry/DescartesGaussBonnet.v`.
 
 **Lemmas (7):**
 
@@ -60,13 +61,13 @@ _Generated from `geometry.json` by `generate.ps1` - do not edit by hand; edit th
 | `vertex_defect_pi/total_defect_pi/euler` | Definition | дефект вершины, суммарный дефект, V−E+F |
 | `tetra_defect/cube_defect/octa_defect/dodeca_defect/icosa_defect` | Theorem | ★ суммарный дефект = 4 для всех 5 тел |
 | `platonic_euler` | Theorem | chi=2 для платоновых тел |
-| `gauss_bonnet_general` | Theorem | ★ общее дискретное Гаусса-Бонне (дефект ↔ chi) |
+| `gauss_bonnet_from_defect_and_euler` | Theorem | мост: если Σδ/π = 4 и χ = 2, то Σδ/π = 2χ (условное утверждение; общая теорема — geometry/DescartesGaussBonnet.v) |
 | `gauss_bonnet_tetra` | Theorem | Гаусс-Бонне для тетраэдра |
 | `defect_sum_is_rational` | Theorem | суммарный дефект = 4/1 (точно рационален) |
 
 **Key lemmas (deep):**
 
-- **`gauss_bonnet_general`** - Дискретная теорема Гаусса-Бонне: суммарный угловой дефект = 2·chi, точно над Q. Кривизна сосредоточена в вершинах как РАЦИОНАЛЬНЫЙ дефект, а эйлерова характеристика — защищённое целое (топологический инвариант). Element-сторона кривизны без вещественной геометрии. _(gauss-bonnet, euler-characteristic, rational-curvature)_
+- **`gauss_bonnet_from_defect_and_euler`** - Условный мост: если суммарный угловой дефект, делённый на π, равен 4 и chi = 2, то он равен 2·chi, точно над Q; общая теорема — geometry/DescartesGaussBonnet.v. Кривизна сосредоточена в вершинах как РАЦИОНАЛЬНЫЙ дефект, а эйлерова характеристика — защищённое целое (топологический инвариант). Element-сторона кривизны без вещественной геометрии. _(gauss-bonnet, euler-characteristic, rational-curvature)_
 - **`dodeca_defect`** - Додекаэдр: 20 вершин × дефект(3 пятиугольника) = 4 точно — даже для пятиугольных граней (угол 3/5·pi) сумма рациональна и равна 2·chi. Демонстрирует, что топологический инвариант не зависит от иррациональностей конкретных углов. _(dodecahedron, exact, defect)_
 
 **Uniqueness - score 3 (new-framing).** Дискретная Гаусса-Бонне точно над Q: суммарный угловой дефект = 4 = 2·chi для всех платоновых тел, chi — защищённое целое; кривизна как рациональный вершинный дефект.

@@ -151,4 +151,4 @@ Proof.
   exact TensorGapBound.tensor_gap_3d_positive.
 Qed.
 
-Definition g5_theorem_count := 25%nat.
+(* 21.12.2026: the counter g5_theorem_count := 25 was removed: it did not equal the number of statements proved in this file (1). *)

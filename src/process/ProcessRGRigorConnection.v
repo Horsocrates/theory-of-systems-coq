@@ -218,4 +218,4 @@ Proof.
   exact PerturbationRG.gap_robust.
 Qed.
 
-Definition g1_theorem_count := 35%nat.
+(* 21.12.2026: the counter g1_theorem_count := 35 was removed: it did not equal the number of statements proved in this file (4). *)

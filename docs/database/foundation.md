@@ -15476,9 +15476,9 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: Arith, Lia, Bool, List, PArith; ToS: foundation.RoleLimitLadder foundation.FiniteGameDeterminacy; ToS: foundation.DeterminacyAscent combinatorics.InfinitePigeonholePrice
 - **E/R/R.** _Elements:_ позиция; разрешимое условие на позициях; стратегия — правило от позиций к ходам _Roles:_ игрок I добивается условия, игрок II удерживает игру вне его; «вынуждает за k ходов» — мера позиции _Rules:_ обратная индукция вычисляет меру; вынужденная позиция удерживается, никогда не вынужденная — тоже _P4:_ последнего хода нет, и «II не проигрывает никогда» — утверждение обо всех ступенях
-- **Classical counterpart.** Gale-Stewart theorem (1953); its equivalence with LPO for finitely many moves at a step — Sato (2021).
+- **Classical counterpart.** Gale-Stewart theorem (1953); for finitely many moves at a step, three classically equivalent formulations of open determinacy are equivalent to MP, LLPO and LPO — Sato (2021).
 - **Tags.** open games, Gale-Stewart, determinacy, LPO, WLPO
-- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context.
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XVIII, 351-а). Все объявления Closed under the global context. 21.12.2026 (аудит тома, вопрос 474): ссылка на Сато (2021) уточнена: три формулировки открытой детерминированности и три принципа; файл не менялся.
 
 **Lemmas (9):**
 

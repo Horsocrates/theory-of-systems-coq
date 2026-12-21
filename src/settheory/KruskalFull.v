@@ -1,7 +1,7 @@
-(** * KruskalFull.v — Full Kruskal from Higman + tree embedding
-    Elements: tree WQO, bounded-depth Kruskal, growing sequences
-    Roles:    Higman → Kruskal → L5 strengthened
-    Rules:    finite trees form WQO under homeomorphic embedding
+(** * KruskalFull.v — Kruskal's tree theorem: special sequences and trees of depth <= 1
+    Elements: finite trees; one fixed chain and one fixed fork sequence; stars and leaves
+    Roles:    tree_embed gives a good pair (i < j with f i embedded in f j)
+    Rules:    full Kruskal is only STATED here (kruskal_full_statement); proof: KruskalTheorem.v
     STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: March 2026
 
@@ -9,7 +9,7 @@
     We prove it for:
     1. Growing sequences (trivial: consecutive embeddings)
     2. Chains (by transitivity of chain embedding)
-    3. Bounded-depth trees (by Higman on child lists)
+    3. Bounded-depth trees: here depth <= 1 only; each bound D — see below
     Full Kruskal for arbitrary sequences is stated here
     (kruskal_full_statement) and proved in settheory/KruskalTheorem.v
     (kruskal_full, 2026-12-06) by the minimal bad sequence argument with

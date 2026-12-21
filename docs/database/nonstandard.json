@@ -203,9 +203,9 @@
     "path":  "src/nonstandard/DerivativeViaInfinitesimal.v",
     "cluster":  "nonstandard",
     "classical_counterpart":  "The nonstandard-analysis definition of the derivative f'(x)=st((f(x+δ)−f(x))/δ) and its resolution of Berkeley's 'ghosts of departed quantities' are due to Robinson (1960s); the polynomial difference-quotient identities (x² → 2x+δ etc.) are elementary algebra. NEW is only the ToS re-grounding: δ as a concrete process 1/(n+1) (nowhere zero, vanishing only in the shadow st via Archimedes), and the boundary observation that a polynomial derivative converges INSIDE the Element side (rational limit) — contrast with √2-processes that converge to role-limit.",
-    "title":  "derivative as the shadow of a difference quotient: Berkeley dissolved (δ≠0 nowhere), polynomial f' stays Element (0 axioms)",
-    "topic":  "Defines the derivative over processes as f'(x)=st((f(x+δ)−f(x))/δ) with δ=1/(n+1): proves exact difference-quotient identities (x²→2x+δ, x³→3x²+3xδ+δ², x→1, c→0) where δ≠0 makes division legal, then takes the shadow (st via δ→0 Archimedes) to get f'(x²)=2x, f'(x)=1, f'(c)=0 — with the limit rational, so polynomial differentiation stays inside the finitization boundary.",
-    "role":  "nonstandard-analysis file, climax of Part-XVIII Batch A. Self-contained (QArith/Lqa); replicates δ from GermInfinitesimal and converges from StandardPart (cited), uses QArith Archimedean. Application/capstone of the infinitesimal arc; the general smooth-process st-derivative is deferred to a future file (cited).",
+    "title":  "derivative as the shadow of a difference quotient: Berkeley's objection does not arise (δ is nonzero at every step), polynomial f' stays Element (0 axioms)",
+    "topic":  "Defines the derivative over processes as f'(x)=st((f(x+δ)−f(x))/δ) with δ=1/(n+1): proves exact difference-quotient identities (x²→2x+δ, x³→3x²+3xδ+δ², x→1, c→0) where δ≠0 makes division legal, then takes the shadow (st via δ→0 Archimedes) to get f'(x²)=2x, f'(x³)=3x², f'(x)=1, f'(c)=0 — with the limit rational, so polynomial differentiation stays inside the finitization boundary.",
+    "role":  "nonstandard-analysis file, climax of Part-XVIII Batch A. Self-contained (QArith/Lqa); replicates δ from GermInfinitesimal and converges from StandardPart (cited), uses QArith Archimedean. Application/capstone of the infinitesimal arc; the derivative along every infinitesimal and of every polynomial: DerivativeEveryInfinitesimal.v; the rules of the st-derivative: InfinitesimalCalculusAndTranscendentals.v.",
     "err":  {
                 "elements":  "GProc=nat→Q; delta=1/(n+1); diffquot; f_sq/f_cube/f_id/f_const; converges (двусторонняя, lra).",
                 "roles":  "δ = роль-приращение (∞-малое, ненулевое); diffquot = роль-наклон-секущей; st = роль-тень; f' = касательная.",
@@ -351,8 +351,8 @@
     "uniqueness":  {
                        "score":  3,
                        "level":  "new-framing",
-                       "claim":  "Производная над процессами как тень разностного отношения f'(x)=st((f(x+δ)−f(x))/δ) с конкретным δ=1/(n+1): парадокс Беркли растворён (δ≠0 на каждом шаге, исчезает лишь в тени), а наблюдение «производная полинома = Element» (рациональный предел) ставит дифференцирование внутрь границы финитизации.",
-                       "caveat":  "NSA-определение производной и растворение «призраков исчезнувших величин» — Робинсон (1960-е); полиномиальные тождества разностного отношения элементарны. Ново лишь ToS-обоснование (δ как конкретный процесс, граница Element/role-limit). Для x³ st-шаг ОПУЩЕН (честно), доказано лишь точное тождество; converges есть только для x²/x/const. Общая st-производная гладких процессов — будущий файл (цитата). Header заявляет 12 Qed — фактически 6."
+                       "claim":  "Производная над процессами как тень разностного отношения f'(x)=st((f(x+δ)−f(x))/δ) с конкретным δ=1/(n+1): возражение Беркли не возникает (δ≠0 на каждом шаге, исчезает лишь в тени), а наблюдение «производная полинома = Element» (рациональный предел) ставит дифференцирование внутрь границы финитизации.",
+                       "caveat":  "NSA-определение производной и ответ на «призраки исчезнувших величин» — Робинсон (1960-е); полиномиальные тождества разностного отношения элементарны. Ново лишь ToS-обоснование (δ как конкретный процесс, граница Element/role-limit). В файле — x², x³, x и константа; производная вдоль всякого приращения и все многочлены — `DerivativeEveryInfinitesimal.v`, правила st-производной — `InfinitesimalCalculusAndTranscendentals.v`."
                    },
     "tags":  [
                  "nonstandard",
@@ -364,7 +364,7 @@
                  "finitization-boundary",
                  "P4"
              ],
-    "notes": "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».] 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): производная вдоль всякого приращения и все многочлены — `DerivativeEveryInfinitesimal.v`. 20.12.2026 (аудит тома, второй проход Части XX, 450-А; только шапка): снята оговорка «общий xⁿ — горизонт»: общий xⁿ — `DerivativeEveryInfinitesimal.v` (`power_has_one_shadow`), правила st-производной — `InfinitesimalCalculusAndTranscendentals.v`."
+    "notes": "STATUS header says '12 Qed' but actual Qed. count is 6 (drift). cluster derived from path src/nonstandard/ → 'nonstandard'. Cube st-step honestly omitted (only exact identity dq_cube proved). 0 own axioms; δ→0 via standard QArith Archimedean. [15.12.2026: число Qed в карточке было 6, в файле 15 — найдено при сверке счётчиков страницы «Формализация».] 15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): производная вдоль всякого приращения и все многочлены — `DerivativeEveryInfinitesimal.v`. 20.12.2026 (аудит тома, второй проход Части XX, 450-А; только шапка): снята оговорка «общий xⁿ — горизонт»: общий xⁿ — `DerivativeEveryInfinitesimal.v` (`power_has_one_shadow`), правила st-производной — `InfinitesimalCalculusAndTranscendentals.v`. 21.12.2026 (аудит тома, вопрос 475): название, описание и оговорки карточки приведены к шапке файла; файл не менялся."
 },
 {
     "num":  1897,
@@ -1999,7 +1999,7 @@
                  "vein-C",
                  "synthesis"
              ],
-    "notes": "15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): цена свободного ультрафильтра снизу — WLPO (`UltrafilterMeasure.v`); «строго выше лестницы» не доказано."
+    "notes": "15.12.2026 (аудит тома, Часть XIX, 357-а; только шапка): цена свободного ультрафильтра снизу — WLPO (`UltrafilterMeasure.v`); «строго выше лестницы» не доказано. 21.12.2026 (аудит тома, вопрос 473): только шапка — «выше лестницы LLPO, WLPO, LPO» названо сведением из литературы; в файле доказаны оценки снизу."
 },
 {
     "num":  1907,
@@ -4710,7 +4710,7 @@
     "cluster": "nonstandard",
     "classical_counterpart": "The Loeb construction from a hyperfinite counting measure (Loeb 1975), Folner sequences and the amenability of Z, which excludes paradoxical decompositions by translations (von Neumann 1929; Folner 1955; Tarski), the Vitali set (1905), and Cauchy's functional equation with Hamel bases (Cauchy 1821; Hamel 1905) are classical. NEW in the corpus: 0-axiom formalization — the counting ratio on the grids {0..n} converges to 1/2 for the even numbers and to b - a for a grid interval, with no ultrafilter; under any ultrafilter every internal set has a CauchySeq shadow of its counting ratio, unique and finitely additive; Folner averages on Z are shift-invariant up to an infinitesimal, so Z has no doubling of decidable pieces by translations; the arithmetic core of the Vitali argument, WLPO from deciding equality to zero, and the vanishing of an additive functional continuous at 0 that vanishes at 1.",
     "title": "Hyperfinite counting probability and its shadow: density 1/2 of the even numbers and the length of a grid interval without an ultrafilter, a finitely additive CauchySeq shadow under any ultrafilter, Folner averages on Z against doubling by translations, and anchors for Vitali and Hamel",
-    "topic": "count_up_to, hyperfinite_prob, loeb_premeasure with complement, disjoint additivity and singletons; evens_loeb_density_half, evens_undecided_by_frechet_yet_loeb_half, loeb_interval_is_length; is_loeb_shadow_m with loeb_measure_m_exists / unique / disjoint_additive / agrees_with_premeasure; zsum_window, folner_Z, folner_Z_shift_infinitesimal, no_paradoxical_doubling_on_Z_0ax; same_Q_coset, vitali_shifts_disjoint, no_vitali_transversal_sigma_measurable, cauchy_zero_decision_gives_WLPO, q_additive_is_linear_on_Q, no_continuous_hamel_projection_0ax.",
+    "topic": "count_up_to, hyperfinite_prob, loeb_premeasure with complement, disjoint additivity and singletons; evens_loeb_density_half, evens_undecided_by_frechet_yet_loeb_half, loeb_interval_is_length; is_loeb_shadow_m with loeb_measure_m_exists / unique / disjoint_additive / agrees_with_premeasure; zsum_window, folner_Z, folner_Z_shift_infinitesimal, no_paradoxical_doubling_on_Z_0ax; same_Q_coset, vitali_shifts_disjoint, vitali_arithmetic_core, cauchy_zero_decision_gives_WLPO, q_additive_is_linear_on_Q, no_continuous_hamel_projection_0ax.",
     "role": "For Chapters 19.4-19.6: proves the density 1/2 of the even numbers named in Chapters 19.4 and 19.5; gives the shadow of the hyperfinite counting measure on internal sets; sets the translations of Z against the two rotations of ParadoxicalDoubling.v; gives machine anchors for the Vitali and Hamel entries of Chapter 19.6.",
     "qed": 66,
     "admitted": 0,
@@ -5090,7 +5090,7 @@
             "role": "закрытая форма частичной суммы одинаковых мер const_partial_sum c n == (n + 1) * c"
         },
         {
-            "name": "no_vitali_transversal_sigma_measurable",
+            "name": "vitali_arithmetic_core",
             "kind": "Theorem",
             "role": "арифметическое ядро довода Витали: неотрицательная постоянная c не может иметь суммы (n + 1) · c, ограниченные двойкой и сходящиеся к числу, не меньшему единицы; меры и сдвигов в формулировке нет"
         },
@@ -5219,7 +5219,7 @@
         "score": 2,
         "level": "methods",
         "claim": "Новое в корпусе: без аксиом доказано, что доля чётных чисел на сетках {0, …, n} сходится к 1/2, а доля сеточного промежутка — к его длине, без ультрафильтра; при всяком ультрафильтре у каждого внутреннего множества есть тень-процесс Коши, единственная и конечно-аддитивная; средние Фёльнера на Z сохраняются сдвигами с точностью до бесконечно малой, и удвоение Z сдвигами разрешимых кусков невозможно — рядом с удвоением двумя вращениями из ParadoxicalDoubling.v; даны арифметическое ядро довода Витали и жёсткость аддитивного отображения.",
-        "caveat": "Содержание классическое: мера Лёба (1975), средние Фёльнера и аменабельность Z, множество Витали, уравнение Коши и базис Гамеля. В файле — тень считающей меры на внутренних множествах (предмера Лёба), конечно-аддитивная; счётно-аддитивное продолжение на сигма-алгебру Лёба не строится, и слово «мера Лёба» в именах теорем шире доказанного. Длина — у сеточного промежутка [a, b) внутри [0, 1], а не мера Лебега произвольного множества. Запрет удвоения — для конечных наборов разрешимых кусков и сдвигов. Теорема no_vitali_transversal_sigma_measurable по имени шире формулировки: в ней только арифметика постоянного ряда. Жёсткость доказана в форме «равно нулю на единице — равно нулю всюду»; общая формула F(x) = F(1) · x для процессов Коши не доказана. Ультрафильтр — посылка."
+        "caveat": "Содержание классическое: мера Лёба (1975), средние Фёльнера и аменабельность Z, множество Витали, уравнение Коши и базис Гамеля. В файле — тень считающей меры на внутренних множествах (предмера Лёба), конечно-аддитивная; счётно-аддитивное продолжение на сигма-алгебру Лёба не строится, и слово «мера Лёба» в именах теорем шире доказанного. Длина — у сеточного промежутка [a, b) внутри [0, 1], а не мера Лебега произвольного множества. Запрет удвоения — для конечных наборов разрешимых кусков и сдвигов. Теорема vitali_arithmetic_core (до 21.12.2026 — no_vitali_transversal_sigma_measurable): арифметика постоянного ряда; множество Витали в файле не строится. Жёсткость доказана в форме «равно нулю на единице — равно нулю всюду»; общая формула F(x) = F(1) · x для процессов Коши не доказана. Ультрафильтр — посылка."
     },
     "tags": [
         "Loeb measure",
@@ -5232,6 +5232,6 @@
         "Part XIX",
         "methods"
     ],
-    "notes": "Создан Carbon (передача «часть-19-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 88 объявлений Closed under the global context, coqchk пройден. При приёмке комментарии приведены к доказанному (код не менялся): в заголовке и шапке «Loeb measure» заменено на «тень считающей меры» с пометкой, что счётно-аддитивное продолжение не строится; «Lebesgue length … on [a, b]» — на длину сеточного промежутка [a, b) в [0, 1]; о доводе Витали сказано, что доказано его арифметическое ядро; «forced to be c * x» заменено на доказанное (равно нулю на единице — равно нулю всюду). Тексты карточки — в редакции аудита."
+    "notes": "Создан Carbon (передача «часть-19-второй-проход», заморожена 19.12.2026); принят аудитом 19.12.2026: прочитаны формулировки всех теорем и определения, на которых они стоят, прочитаны все комментарии, файл пересобран в принятой сборке, все 88 объявлений Closed under the global context, coqchk пройден. При приёмке комментарии приведены к доказанному (код не менялся): в заголовке и шапке «Loeb measure» заменено на «тень считающей меры» с пометкой, что счётно-аддитивное продолжение не строится; «Lebesgue length … on [a, b]» — на длину сеточного промежутка [a, b) в [0, 1]; о доводе Витали сказано, что доказано его арифметическое ядро; «forced to be c * x» заменено на доказанное (равно нулю на единице — равно нулю всюду). Тексты карточки — в редакции аудита. 21.12.2026 (аудит тома, вопрос 468): теорема `no_vitali_transversal_sigma_measurable` переименована в `vitali_arithmetic_core`; формулировка и доказательство прежние."
 }
 ]

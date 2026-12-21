@@ -137,4 +137,4 @@ Proof.
   - exact u_b4_M3.
 Qed.
 
-Definition v5_theorem_count := 16%nat.
+(* 21.12.2026: the counter v5_theorem_count := 16 was removed: it did not equal the number of statements proved in this file (11). *)

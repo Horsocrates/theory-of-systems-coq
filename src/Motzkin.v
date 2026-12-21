@@ -25,10 +25,10 @@
 (*  L5 (Order):  positions are ordered (sequence semantics).               *)
 (*  P4 (Finitude): num_motzkin n counts a finite set.                      *)
 (*  STATUS: 36 Qed, 0 Admitted, 0 axioms.                                   *)
-(*  CURRENT STATE: ternary infrastructure + numerical examples + closed-   *)
-(*  form definition. The full bijection between Motzkin paths and          *)
-(*  (UD-position, Catalan-arrangement) pairs parallels rotation_count_     *)
-(*  relation in Catalan.v and is identified as future work.                 *)
+(*  CURRENT STATE: the closed form is PROVED for every n                   *)
+(*  (num_motzkin_closed: num_motzkin n = motzkin_closed n), by counting    *)
+(*  Motzkin paths over their Dyck skeleton (Mextract).  The recurrence     *)
+(*  above is quoted; it is not proved in this file.                         *)
 (* ========================================================================= *)
 
 From Stdlib Require Import Init.Nat.

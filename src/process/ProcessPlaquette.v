@@ -123,4 +123,4 @@ Proof.
   - exact plaquette_b2_M2_lt_1.
 Qed.
 
-Definition v1_theorem_count := 18%nat.
+(* 21.12.2026: the counter v1_theorem_count := 18 was removed: it did not equal the number of statements proved in this file (16). *)

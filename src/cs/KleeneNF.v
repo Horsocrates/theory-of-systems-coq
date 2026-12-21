@@ -287,9 +287,9 @@ Qed.
     The ABSTRACT VERSION: for any "machine transformer" f : Step → Step,
     THERE EXISTS a machine M such that f(M) computes the same function as M.
 
-    This is trivially TRUE for the IDENTITY transformer (M = M), and
-    captures the LOGICAL CONTENT of the recursion theorem: machines have
-    "self-references" intrinsically. *)
+    Below only the IDENTITY transformer is treated (M = M): the statement
+    holds by definition and carries no content of Kleene's theorem.  The
+    recursion theorem itself: cs/UniversalWhileAndInvariance.v. *)
 Theorem recursion_theorem_identity : forall (M : Step),
   forall q v, computes_to M q v <-> computes_to (fun n => M n) q v.
 Proof. intros. reflexivity. Qed.

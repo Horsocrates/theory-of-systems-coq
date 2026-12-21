@@ -141,4 +141,4 @@ Proof.
   - exact LatticeOS3_Covariance.os3_on_lattice.
 Qed.
 
-Definition g4_theorem_count := 25%nat.
+(* 21.12.2026: the counter g4_theorem_count := 25 was removed: it did not equal the number of statements proved in this file (1). *)

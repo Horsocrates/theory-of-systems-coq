@@ -225,12 +225,12 @@
   },
   {
    "line": 126,
-   "theorem": "no_vitali_transversal_sigma_measurable",
+   "theorem": "vitali_arithmetic_core",
    "file": "src/nonstandard/LoebMeasureVitaliAndAmenability.v",
-   "claim": "ельных слагаемых частичные суммы не могут все быть не больше $2$ при сумме не меньше $1$ (`no_vitali_transversal_sigma_measurable`: в формулировке только это арифметическое утверждение); решение о всяком процессе Коши, равен ли он нулю, даё",
+   "claim": "ельных слагаемых частичные суммы не могут все быть не больше $2$ при сумме не меньше $1$ (`vitali_arithmetic_core`: в формулировке только это арифметическое утверждение); решение о всяком процессе Коши, равен ли он нулю, даё",
    "page_price": "0 аксиом",
    "verdict": "ok",
-   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:994) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem no_vitali_transversal_sigma_measurable : forall (c total : Q), 0 <= c -> 1 <= total -> (forall n : nat, const_partial_sum c n <= 2) -> StandardPart.converges (const_partial_sum c) total -> False."
+   "note": "Формулировка сверена с файлом (nonstandard/LoebMeasureVitaliAndAmenability.v:994) при приёмке второго прохода Части XIX, 20.12.2026 (441-А … 446-А): Theorem vitali_arithmetic_core : forall (c total : Q), 0 <= c -> 1 <= total -> (forall n : nat, const_partial_sum c n <= 2) -> StandardPart.converges (const_partial_sum c) total -> False."
   },
   {
    "line": 126,
