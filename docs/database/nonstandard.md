@@ -901,7 +901,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 
 ## #2239 - `src/nonstandard/OneSeedFourFaces.v` - score 3 (new-framing)
 
-**Four prohibitions, each equivalent to 'no fixed point'**
+**Four exclusions, each equivalent to 'no fixed point'**
 
 - **Topic.** For a map f of the two answers: the turned diagonal is no row of a table; no list of sequences contains its turned diagonal; the indicators of a set and of the turned set are complementary; a two-valued measure separates them; the sequence of turned answers never settles. Each holds exactly when f leaves no answer in its place, and the only such map is the negation.
 - **Role.** Core of Chapter 19.5: 'one seed' as an equivalence.
@@ -910,7 +910,7 @@ _Generated from `nonstandard.json` by `generate.ps1` - do not edit by hand; edit
 - **E/R/R.** _Elements:_ отображение двух ответов; таблица ответов; разрешимое множество; мера _Roles:_ поворот ответа; повёрнутая диагональ; повёрнутое множество _Rules:_ каждый запрет верен для f тогда и только тогда, когда f ни одного ответа не оставляет на месте _P4:_ одно условие на отображение двух ответов прочитано в четырёх местах
 - **Classical counterpart.** Cantor, Russell, Lawvere's fixed-point theorem (1969).
 - **Tags.** negation, fixed point, Lawvere, Cantor, Russell
-- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context.
+- **Notes.** Создан 15.12.2026 (аудит тома «Математика», Часть XIX, 356-а). Все объявления Closed under the global context. 21.12.2026 (слово автора, продолжение решения 466): в первой строке заголовка файла «four prohibitions» заменено на «four exclusions»; название карточки, которое цитирует эту строку, приведено к ней. Код не менялся.
 
 **Lemmas (7):**
 
