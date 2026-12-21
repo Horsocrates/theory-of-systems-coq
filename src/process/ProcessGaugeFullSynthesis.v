@@ -125,5 +125,5 @@ Proof.
   - exact SU2TransferMatrix.su2_mass_gap_positive.
 Qed.
 
-Definition g8_theorem_count := 10%nat.
+(* 21.12.2026: the counter g8_theorem_count := 10 was removed: it did not equal the number of statements proved in this file (2). *)
 Definition total_gauge_connection_count := 210%nat.

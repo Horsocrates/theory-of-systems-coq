@@ -103,4 +103,4 @@ Proof.
   - apply error_M5_small.
 Qed.
 
-Definition v1_theorem_count := 10%nat.
+(* 21.12.2026: the counter v1_theorem_count := 10 was removed: it did not equal the number of statements proved in this file (9). *)

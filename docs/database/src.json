@@ -3572,7 +3572,7 @@
                  "constructive",
                  "nat"
              ],
-    "notes":  "Header (Part VIII + Part 'CURRENT STATE') УСТАРЕЛ: называет 'num_motzkin n = motzkin_closed n' как 'FUTURE WORK' и состояние как 'closed-form definition', но теорема num_motzkin_closed фактически доказана Qed (Part IX-X), и файл оканчивается 'Print Assumptions num_motzkin_closed'. Qed actual = 36, 0 Admitted, 0 axioms (Print Assumptions подтверждает)."
+    "notes":  "Header (Part VIII + Part 'CURRENT STATE') УСТАРЕЛ: называет 'num_motzkin n = motzkin_closed n' как 'FUTURE WORK' и состояние как 'closed-form definition', но теорема num_motzkin_closed фактически доказана Qed (Part IX-X), и файл оканчивается 'Print Assumptions num_motzkin_closed'. Qed actual = 36, 0 Admitted, 0 axioms (Print Assumptions подтверждает). 21.12.2026 (аудит тома, вопрос 472): только шапка — замкнутая формула доказана для всякого n (`num_motzkin_closed`); рекуррентность цитируется."
 },
 {
     "num":  1867,

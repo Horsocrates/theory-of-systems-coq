@@ -325,7 +325,7 @@
       "caveat": "Kruskal классична и проофтеоретически сильна; доказаны лишь ограниченные случаи, полное утверждение лишь сформулировано. Ценность — структурные случаи + L5-мост."
     },
     "tags": ["kruskal", "wqo", "trees", "L5", "new-framing"],
-    "notes": "06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged. 19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий в шапке — пункт о деревьях ограниченной глубины указывает на settheory/ConstructiveHigmanAndBoundedKruskal.v (при каждой границе глубины, 0 аксиом). Формулировки и доказательства прежние."
+    "notes": "06.12.2026 (author's decision 107-a): comments only — the header and the comment before kruskal_full_statement now say that the full theorem is proved in settheory/KruskalTheorem.v (kruskal_full; price: classic). Statements and proofs unchanged. 19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий в шапке — пункт о деревьях ограниченной глубины указывает на settheory/ConstructiveHigmanAndBoundedKruskal.v (при каждой границе глубины, 0 аксиом). Формулировки и доказательства прежние. 21.12.2026 (аудит тома, вопрос 471): только комментарии — заголовок: особые последовательности и деревья глубины не больше 1; полная теорема здесь сформулирована (`kruskal_full_statement`), доказана в `KruskalTheorem.v`."
   },
   {
     "num": 1066,
@@ -365,7 +365,7 @@
       "caveat": "Стандартная wqo-машина; ценность — конструктивное/детерминированное исполнение, не новый результат."
     },
     "tags": ["kruskal", "wqo", "well-founded", "monotone-subsequence", "methods"],
-    "notes": "19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий о полной теореме — она доказана в KruskalTheorem.v (kruskal_full, цена classic), а при каждой границе глубины — в ConstructiveHigmanAndBoundedKruskal.v без аксиом. Формулировки и доказательства прежние."
+    "notes": "19.12.2026 (слово автора «Все А»: 438-А): правлен только комментарий о полной теореме — она доказана в KruskalTheorem.v (kruskal_full, цена classic), а при каждой границе глубины — в ConstructiveHigmanAndBoundedKruskal.v без аксиом. Формулировки и доказательства прежние. 21.12.2026 (аудит тома, вопрос 471): только комментарий — замечание в конце названо чтением: что всякий процесс различения даёт последовательно вложимые деревья, в файле не доказано."
   },
   {
     "num": 1067,

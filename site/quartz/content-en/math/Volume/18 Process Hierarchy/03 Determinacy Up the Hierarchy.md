@@ -2,7 +2,7 @@
 title: "Chapter 3. Determinacy Up the Hierarchy"
 lang: en
 translationOf: "math/Том Математика/18 Процессная иерархия/03 Детерминированность вверх по иерархии.md"
-sourceBlob: f10107d848dd0b2b8a45b6bce6b94f8fd2771e80
+sourceBlob: 7722f641bd21951384b7368aac19ee654584462f
 translated: 2026-12-16
 status: draft
 ---
@@ -21,7 +21,7 @@ The thesis of the chapter is a P4 rollback: the wall turns out to be an *ascent*
 
 *Proved exactly and without axioms*: on a finite game tree the winner is *computable* by backward induction; an open game without a last move, with a finite number of moves at every step—two or any other, even one that changes from step to step—is determined, that is, one of the players has a winning *strategy*, exactly at the price of LPO; a closed game has the same price; a game decided by a given number of first moves is determined without any price; and under the Law of Excluded Middle this rung collapses[^1].
 
-*Not proved here (the horizon)*: the determinacy of open games with an *infinite choice* at every step, and still less Martin’s full Borel determinacy. They remain a *horizon-ascent*—honestly localized, but not fully built. For the former a lower bound is proved: their determinacy gives the rung of every depth from Chapter 2. The theorem on open games itself belongs to Gale and Stewart (1953); the equivalence of open determinacy and LPO with finitely many moves at a step is known in constructive reverse mathematics (Sato, 2021). Our contribution is to *place* this step on the ascent, to build both strategies by machine, and to name the price of each.
+*Not proved here (the horizon)*: the determinacy of open games with an *infinite choice* at every step, and still less Martin’s full Borel determinacy. They remain a *horizon-ascent*—honestly localized, but not fully built. For the former a lower bound is proved: their determinacy gives the rung of every depth from Chapter 2. The theorem on open games itself belongs to Gale and Stewart (1953). In constructive reverse mathematics it is known that, with finitely many moves at a step, three formulations of open determinacy that are classically equivalent correspond to three different principles—Markov’s principle, LLPO and LPO (Sato, 2021). Our contribution is to *place* this step on the ascent, to build both strategies by machine, and to name the price of each.
 
 ## The Lowest Rung: Backward Induction without an Oracle
 

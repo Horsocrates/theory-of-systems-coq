@@ -157,4 +157,4 @@ Theorem su2_detail_complete :
     0 < SU2TransferMatrix.su2_mass_gap beta.
 Proof. exact SU2TransferMatrix.su2_mass_gap_positive. Qed.
 
-Definition g7_theorem_count := 25%nat.
+(* 21.12.2026: the counter g7_theorem_count := 25 was removed: it did not equal the number of statements proved in this file (1). *)

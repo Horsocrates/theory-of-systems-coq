@@ -129,4 +129,4 @@ Proof.
   - apply correction_positive_shift.
 Qed.
 
-Definition v1_theorem_count := 15%nat.
+(* 21.12.2026: the counter v1_theorem_count := 15 was removed: it did not equal the number of statements proved in this file (14). *)

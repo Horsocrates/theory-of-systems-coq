@@ -1039,7 +1039,7 @@ Qed.
 (** A {0,1}-valued functional on ALL 0/1-sequences that vanishes on eventually-false
     sequences and respects complement gives WLPO (a lower bound; multiplicativity is not
     among the premises). *)
-Theorem multiplicative_linf_extension_costs_WLPO :
+Theorem zero_one_complement_functional_gives_WLPO :
   forall L : (nat -> bool) -> Q,
     (forall S, (exists N, forall n, (N <= n)%nat -> S n = false) -> L S == 0) ->
     (forall S, L (fun n => negb (S n)) == 1 - L S) ->

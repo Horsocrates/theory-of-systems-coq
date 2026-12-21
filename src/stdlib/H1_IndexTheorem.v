@@ -114,4 +114,4 @@ Proof.
   - exact betti_S2.
 Qed.
 
-Definition index_theorem_count := 15%nat.
+(* 21.12.2026: the counter index_theorem_count := 15 was removed: it did not equal the number of statements proved in this file (12). *)

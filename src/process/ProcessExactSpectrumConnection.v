@@ -124,4 +124,4 @@ Theorem exact_spectrum_complete :
   0 < 5 # 18.
 Proof. exact KDependence.t3_gap_at_8_positive. Qed.
 
-Definition g6_theorem_count := 25%nat.
+(* 21.12.2026: the counter g6_theorem_count := 25 was removed: it did not equal the number of statements proved in this file (1). *)

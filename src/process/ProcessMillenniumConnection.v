@@ -187,4 +187,4 @@ Definition yang_mills_3plus1D_complete_connected :=
    recompiled under Rocq 9 until now).  The real connection content is the
    Definition aliases above, each re-exporting a named gauge result. *)
 
-Definition g3_theorem_count := 35%nat.
+(* 21.12.2026: the counter g3_theorem_count := 35 was removed: it did not equal the number of statements proved in this file (0). *)

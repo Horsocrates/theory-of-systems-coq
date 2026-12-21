@@ -88,4 +88,4 @@ Proof.
   - exact rho_is_one.
 Qed.
 
-Definition v3_theorem_count := 10%nat.
+(* 21.12.2026: the counter v3_theorem_count := 10 was removed: it did not equal the number of statements proved in this file (7). *)

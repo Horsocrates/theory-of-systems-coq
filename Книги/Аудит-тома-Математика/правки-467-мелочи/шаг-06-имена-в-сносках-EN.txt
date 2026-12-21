@@ -1,0 +1,12 @@
+@@FILE math/Volume/12 Geometry Manifolds Lie Groups/02 Curvature as Angular Defect Manifold as Process.md
+@@OLD
+`gauss_bonnet_general`
+@@NEW
+`gauss_bonnet_from_defect_and_euler`
+@@END
+@@FILE math/Volume/19 Nonstandard Analysis over Processes/06 Illusory Constructions of Zfc.md
+@@OLD
+`no_vitali_transversal_sigma_measurable`
+@@NEW
+`vitali_arithmetic_core`
+@@END

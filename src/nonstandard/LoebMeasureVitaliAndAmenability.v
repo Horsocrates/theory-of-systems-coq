@@ -991,7 +991,7 @@ Proof.
     rewrite inject_Z_plus. change (inject_Z 1) with 1. ring.
 Qed.
 
-Theorem no_vitali_transversal_sigma_measurable : forall (c total : Q),
+Theorem vitali_arithmetic_core : forall (c total : Q),
   0 <= c ->
   1 <= total ->
   (forall n : nat, const_partial_sum c n <= 2) ->

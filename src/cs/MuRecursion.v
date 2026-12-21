@@ -24,15 +24,15 @@
 (*    indexed by a growing search bound. Halting of the process IS         *)
 (*    the existence of a witness; non-halting is role-limit (no element). *)
 (*                                                                          *)
-(*  CONSEQUENCE (P4 + L5 = Math without ZFC):                              *)
+(*  READING (P4 + L5; a programme, not a theorem of this file):            *)
 (*                                                                          *)
-(*    Every classical theorem invoking the Axiom of Choice or LEM to       *)
-(*    "pick an element with property P" from a finite or process-finite    *)
-(*    domain can be reformalized via L5/μ. The Axiom of Infinity is        *)
-(*    replaced by P4 (processes indexed over ℕ as ELEMENT-side, not as a   *)
-(*    completed infinity). Thus witness-selection theorems over ordered    *)
-(*    **decidable** structures are proved constructively WITHOUT ZFC,      *)
-(*    using only L5 (smallest selection) + P4 (process finitude).          *)
+(*    Where a classical proof uses Choice or LEM only to "pick an element  *)
+(*    with property P" from a bounded range with DECIDABLE P, the least    *)
+(*    such element is computed by L5/μ: that is what this file proves.     *)
+(*    Processes are indexed over ℕ as ELEMENT-side (P4), not as a          *)
+(*    completed infinity. The reading is shown on the cases listed         *)
+(*    below; a claim about "every classical theorem" is not made here,     *)
+(*    and no comparison with ZFC is proved.                                *)
 (*                                                                          *)
 (*  WHAT THIS FILE PROVES:                                                  *)
 (*                                                                          *)
@@ -495,7 +495,7 @@ Qed.
 (* ========================================================================= *)
 
 (**
-  PHILOSOPHICAL SUMMARY: P4 + L5 = MATH WITHOUT ZFC.
+  READING (a programme, not a theorem of this file): P4 + L5 IN PLACE OF CHOICE.
 
   Classical mathematics rests on three pillars usually formalized in ZFC:
     (a) Axiom of Infinity: the set ℕ exists as a completed totality.
@@ -504,19 +504,19 @@ Qed.
 
   This file (with the L5 patterns in Catalan.v, Andre_reflection.v,
   Catalan_recurrence.v, and the HaltingRoleLimit.v in the CS branch)
-  demonstrates that for ANY result over DECIDABLE structures, ZFC
-  can be REPLACED by:
+  shows on its cases how, in a search over a bounded range with a DECIDABLE
+  predicate, a choice principle is replaced by:
 
     (P4) Process Finitude: bounded ranges, indexed families instead of
                           completed infinities.
     (L5) Smallest Selection: deterministic choice via μ-search instead
                             of AC or ε-Hilbert.
 
-  The MOST radical consequence: every classical theorem of constructive
-  mathematics — including the entire corpus of computable analysis,
+  The reading (not proved here): results of constructive mathematics whose
+  existence steps are bounded searches over decidable predicates — in
   finite combinatorics, finite group theory, Galois theory over
   effectively presented fields, polynomial root-finding, computability
-  theory — is recoverable in this framework.
+  theory — are expected to be recoverable so; no general theorem is formalized.
 
   WHERE THIS FAILS (honest demarcation):
 
@@ -528,11 +528,11 @@ Qed.
   - The Continuum Hypothesis and statements about transfinite cardinals
     above ℵ₀: meaningless under P4 (no completed Cantor hierarchy).
 
-  These are precisely the FAILURE BOUNDARY for the constructive corpus.
-  This boundary IS the project's central thesis (H1: finitization
-  boundary = constructivity boundary). Outside the boundary lies
-  "role-limit" (ideal mathematics, useful as scaffolding but not
-  P4-realizable).
+  These cases mark where bounded search stops.  The boundary of
+  finitization and the boundary of constructivity are TWO lines (chapter
+  "Finitization boundary"; foundation/QuestionsAboutANumber.v).  Outside lies
+  "role-limit": the rule is given, and no finite datum equals the
+  process.
 
   WHAT THIS FILE ADDS TO THE PROJECT:
 

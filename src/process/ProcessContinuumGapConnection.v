@@ -170,4 +170,4 @@ Theorem continuum_gap_complete :
   0 < TensorGapBound.tensor_gap_3d.
 Proof. exact Continuum3DSynthesis.all_gaps_positive. Qed.
 
-Definition g2_theorem_count := 30%nat.
+(* 21.12.2026: the counter g2_theorem_count := 30 was removed: it did not equal the number of statements proved in this file (1). *)

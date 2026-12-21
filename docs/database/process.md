@@ -270,9 +270,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные рациональные значения Бесселя I0_partial 2 3 = 41/18, I1_partial 2 3 = 229/144; отношения и разности ошибок. _Roles:_ M (порядок усечения) = роль-параметр глубины процесса; отношение I1/I0 = плакетка-наблюдаемая; «точность» = роль сравнения соседних усечений. _Rules:_ vm_compute точных Q + lia/lra на числителях: I1/I0 при M=3 = 229/328, ошибка \|ratio_M3 - ratio_M2\| < 1/100, ratio убывает с M. _P4:_ усечённый ряд Бесселя при конечном M = Element-сторона (конкретное достижимое рациональное), полный ряд I0/I1 = role-limit-предел; рост M = шаг по процессу к недостижимому пределу, каждое значение финитно-актуально и проверяемо vm_compute.
 - **Classical counterpart.** Ряд для модифицированных функций Бесселя I0, I1 и их асимптотика/сходимость частичных сумм — классический матанализ; решёточная плакетка <P> = I1(beta)/I0(beta) — стандартная сильно-связная решёточная КХД (характерное разложение Вильсона). НОВО здесь только: рациональное (точное Q) усечение при конкретном M как Element-снимок и обрамление «рост M = шаг процесса к role-limit».
 - **Tags.** bessel, plaquette, lattice-gauge, exact-Q, convergence, process, P4
-- **Notes.** Дрейф: заголовок STATUS заявляет 10 Qed, фактически 9 Qed (десятая декларация — Definition v1_theorem_count := 10, без Qed). 0 собственных axiom/Parameter.
+- **Notes.** Дрейф: заголовок STATUS заявляет 10 Qed, фактически 9 Qed (десятая декларация — Definition v1_theorem_count := 10, без Qed). 0 собственных axiom/Parameter. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v1_theorem_count := 10` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий.
 
-**Lemmas (10):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
@@ -285,7 +285,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `M3_ratio_lt_M2` | Lemma | ratio_M3 < ratio_M2 (монотонное убывание отношения с M) |
 | `plaquette_b2_M2_recall` | Lemma | plaquette 2 2 == 19/27 (реэкспорт plaquette_b2_M2) |
 | `accuracy_push_summary` | Theorem | ★ свод: I0=41/18 /\ I1=229/144 /\ ошибка < 1/100 |
-| `v1_theorem_count` | Definition | счётчик-метка := 10 (НЕ Qed; источник дрейфа заголовка) |
 
 **Key lemmas (deep):**
 
@@ -938,9 +937,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные рациональные значения I0_partial 4 3=97/9, I1_partial 4 3=86/9, plaquette 4 3=86/97, sigma=11/97 (L1, P4-вычислимые). _Roles:_ I₀/I₁ = роли-нормировки характерного разложения; plaquette=I₁/I₀ — роль-наблюдаемая порядка; sigma_phys=−ln⟨P⟩ — роль струнного натяжения; β = роль-связь. _Rules:_ I₀=Σ(β/2)^{2m}/(m!)², I₁=Σ(β/2)^{1+2m}/(m!(1+m)!) при M=3; ⟨P⟩=I₁/I₀; σ=neg_ln_taylor(1−⟨P⟩); монотонность ⟨P⟩(β) по прогрессии. _P4:_ точное вычисление при КОНЕЧНОМ обрезании M=3 — P4-актуальный рациональный объект (vm_compute/lia). Точные функции Бесселя (M→∞) и истинный непрерывный предел — role-limit; ошибка 0.3–3% честно измеряет зазор Element(M=3) ↔ role-limit(∞).
 - **Classical counterpart.** Решёточная калибровочная теория: разложение сильной связи (strong-coupling/character expansion) для среднего плакета ⟨P⟩=I₁(β)/I₀(β) через модифицированные функции Бесселя Iₙ, и струнное натяжение σ=−ln⟨P⟩. β=4 — типичная рабочая связь решёточных физиков. Здесь Iₙ обрезаны частичной суммой M=3 над ℚ (точные значения Бесселя — role-limit); результаты сверены с «точными» числами с погрешностью 0.3–3%.
 - **Tags.** lattice-gauge, plaquette, string-tension, bessel, strong-coupling, rational, beta, confinement, truncation
-- **Notes.** Нет стандартной STATUS-шапки. ДРЕЙФ: финальная метка `v2_theorem_count := 12` НЕ соответствует фактическому числу Qed (9) и числу теорем-лемм файла (9 доказанных + 1 def-метка). 0 собственных Axiom/Parameter. Точные сравнения с 'exact' значениями (0.890, 0.1170) даны в комментариях, не доказаны.
+- **Notes.** Нет стандартной STATUS-шапки. ДРЕЙФ: финальная метка `v2_theorem_count := 12` НЕ соответствует фактическому числу Qed (9) и числу теорем-лемм файла (9 доказанных + 1 def-метка). 0 собственных Axiom/Parameter. Точные сравнения с 'exact' значениями (0.890, 0.1170) даны в комментариях, не доказаны. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v2_theorem_count := 12` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий.
 
-**Lemmas (10):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
@@ -953,7 +952,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `plaquette_increases_b2_b4` | Lemma | ⟨P⟩(β=2)<⟨P⟩(β=4) (рост по β) |
 | `plaquette_progression` | Lemma | ★ ⟨P⟩(1)<⟨P⟩(2)<⟨P⟩(4) (монотонность) |
 | `beta4_results` | Theorem | итог: ⟨P⟩=86/97 ∧ 0<⟨P⟩<1 |
-| `v2_theorem_count` | Definition | счётчик-метка теорем фазы = 12 (НЕ совпадает с фактом) |
 
 **Key lemmas (deep):**
 
@@ -1856,9 +1854,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные континуумные щели/следы/ранги из gauge-модулей (mass_gap_2d_at_8, cont_matrix_trace, ...); каждый — уже доказанный объект. _Roles:_ роль файла = МОСТ-витрина: каждый alloc-алиас X_connected переносит роль gauge-леммы в пространство имён process; сам файл новых ролей не вводит. _Rules:_ правило одно — переименование (Definition X_connected := Module.X); финальная теорема = конъюнкция четырёх положительностей щели, делегированная Continuum3DSynthesis.all_gaps_positive. _P4:_ P4-содержание заимствовано: 'щель выживает при a->0' = конечный процесс решёток с убывающим шагом не теряет щель; здесь это лишь ЦИТИРУЕТСЯ, не выводится. Финитная актуальность живёт в gauge/Continuum*, не тут.
 - **Classical counterpart.** The continuum (a->0) limit of a lattice gauge theory and the survival of the Yang-Mills mass gap are the deep classical/physics objects; here NOTHING new is proved — the file only RE-EXPORTS, under process-namespaced aliases, 30-odd already-proved results from eight gauge/Continuum*.v modules, with a single thin conjunction theorem at the end.
 - **Tags.** process, re-export, bridge, mass-gap, continuum-limit, infrastructure, gauge-connection
-- **Notes.** Header has no STATUS Qed claim; file ends with g2_theorem_count := 30 which counts CONNECTED gauge results, not local Qed. Actual Qed = 1 (only continuum_gap_complete). 33 of the 35 named declarations are Definition-aliases; 1 is a counter Definition. Drift: advertised 30 vs actual 1 Qed.
+- **Notes.** Header has no STATUS Qed claim; file ends with g2_theorem_count := 30 which counts CONNECTED gauge results, not local Qed. Actual Qed = 1 (only continuum_gap_complete). 33 of the 35 named declarations are Definition-aliases; 1 is a counter Definition. Drift: advertised 30 vs actual 1 Qed. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g2_theorem_count := 30` убрано — число не равнялось числу доказанных утверждений файла (1); на его месте комментарий.
 
-**Lemmas (36):**
+**Lemmas (35):**
 
 | name | kind | role |
 |---|---|---|
@@ -1897,7 +1895,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `all_gaps_positive_connected` | Definition | алиас Continuum3DSynthesis.all_gaps_positive |
 | `continuum_3d_main_connected` | Definition | алиас Continuum3DSynthesis.continuum_3d_main |
 | `continuum_gap_complete` | Theorem | ★ единственная Qed: конъюнкция 0<1/8 и положительности щели в 2D/3D + тензорной щели — делегирована all_gaps_positive |
-| `g2_theorem_count` | Definition | счётчик := 30 (число подключённых модульных результатов; НЕ число Qed в файле) |
 
 **Key lemmas (deep):**
 
@@ -3066,9 +3063,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ числовые массы m_top=173 и m_top/3^L; рациональные значения реликта и сечения по уровням L. _Roles:_ ТМ-масса m_DM(L) = роль-наблюдаемая, привязанная к уровню L решётки 3^L; реликтовая плотность и сечение = производные роли той же Роли. _Rules:_ Qpow-вычисление m_top/Qpow 3 L; реликт = 1/(kappa^2*m); сечение = kappa^2*m^2; доказательства vm_compute + знак Qlt. _P4:_ каждая величина при конкретном L конечно вычислима (vm_compute) — Element-сторона; лестница 3^L = потенциальный (нетерминирующий) процесс уровней, но проверяются лишь L=0,1,2; никакой предел не берётся.
 - **Classical counterpart.** WIMP thermal relic abundance (Omega ~ 1/<sigma v>, the Lee-Weinberg / freeze-out relation) and direct-detection cross-section scaling are standard dark-matter cosmology; here they are reduced to monotonicity of three closed-form Q expressions in the level L of the m_top/3^L mass ladder — NO Boltzmann equation, NO freeze-out.
 - **Tags.** dark-matter, phenomenology, relic-abundance, Qpow, ladder, BSM, P4, leaf
-- **Notes.** Header drift: STATUS says '10 Qed', actual Qed = 9 (internal Definition v1_theorem_count := 10 repeats the off-by-one overcount; it is a hand-tally of declarations, not Qed-terminated proofs). Own axioms/Parameters: 0.
+- **Notes.** Header drift: STATUS says '10 Qed', actual Qed = 9 (internal Definition v1_theorem_count := 10 repeats the off-by-one overcount; it is a hand-tally of declarations, not Qed-terminated proofs). Own axioms/Parameters: 0. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v1_theorem_count := 10` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий.
 
-**Lemmas (15):**
+**Lemmas (14):**
 
 | name | kind | role |
 |---|---|---|
@@ -3086,7 +3083,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `dm_cross_section` | Definition | сечение = kappa^2 * m_DM(L)^2 |
 | `cross_section_L1` | Lemma | сечение(1) = 29929/90000 |
 | `dm_phenomenology_summary` | Theorem | ★ сводка: масса убывает ∧ реликт растёт ∧ m_DM(1)>0 |
-| `v1_theorem_count` | Definition | внутренний счётчик = 10 (не Qed; завышен на 1) |
 
 **Key lemmas (deep):**
 
@@ -3912,9 +3908,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные спектральные значения: t3_gap=5/18 при K=8, det=-8/135, щель полосы 3/4 при beta=8. _Roles:_ псевдонимы '..._connected' = роль-проводник результатов gauge в процессное пространство имён; никакой новой роли не вводится. _Rules:_ связывание (Definition alias := Module.lemma); единственная теорема просто переэкспортирует 0 < 5/18; счётчик g6_theorem_count = 25. _P4:_ слой инфраструктуры: спектры/щели конкретны и конечны (актуальные рациональные значения на малых решётках), но сам файл их не выводит — лишь переименовывает; P4-содержание полностью в gauge-источниках.
 - **Classical counterpart.** Нет прямого классического аналога: файл — инфраструктурный re-export (как модульный barrel/index). Связываемые результаты gauge касаются точных собственных значений трансфер-матрицы, спектральной щели полосы и универсальности континуального предела (статфизика решёток), но сам файл математики не содержит и классику не зеркалит.
 - **Tags.** connector, aliasing, infrastructure, spectrum, universality, strip-lattice, over-branding, no-new-content
-- **Notes.** No STATUS Qed header in file. Actual Qed. count = 1 (the only theorem, exact_spectrum_complete, proves 0 < 5/18). 27 'Definition's of which 26 are pure aliases of gauge lemmas + 1 is g6_theorem_count:=25 (a self-reported tally, NOT a Qed). 0 Admitted, 0 own axioms. Pure namespace barrel/index file.
+- **Notes.** No STATUS Qed header in file. Actual Qed. count = 1 (the only theorem, exact_spectrum_complete, proves 0 < 5/18). 27 'Definition's of which 26 are pure aliases of gauge lemmas + 1 is g6_theorem_count:=25 (a self-reported tally, NOT a Qed). 0 Admitted, 0 own axioms. Pure namespace barrel/index file. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g6_theorem_count := 25` убрано — число не равнялось числу доказанных утверждений файла (1); на его месте комментарий.
 
-**Lemmas (28):**
+**Lemmas (27):**
 
 | name | kind | role |
 |---|---|---|
@@ -3945,7 +3941,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `continuum_limit_well_defined_connected` | Definition | alias: континуальный предел корректно определён |
 | `universality_summary_connected` | Definition | alias UniversalityClass.universality_summary |
 | `exact_spectrum_complete` | Theorem | ★ единственный Qed: тривиально 0 < 5/18 (delegate t3_gap_at_8_positive) |
-| `g6_theorem_count` | Definition | самозаявленный счётчик = 25 (число связанных результатов, не Qed) |
 
 **Key lemmas (deep):**
 
@@ -5131,8 +5126,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ семь connection-сводок g1_summary..g7_summary (каждая = переэкспорт *_complete из своего файла); конкретные rg_gap 1/2 и su2_mass_gap β. _Roles:_ каждая gK_summary — роль-указатель на отдельный кластер доказательств; gauge_fully_connected — роль-'печать связности'; gauge_mass_gap_chain — роль-агрегатор положительности щели. _Rules:_ связность = одновременная доступность всех семи сводок из одного файла; цепочка щели = конъюнкция rg_gap_positive_1/2 и su2_mass_gap_positive для всех β∈(0,8). _P4:_ финитный фасад: единый файл агрегирует конечный список уже-доказанных кластеров; 'связность' выражена счётной заглушкой (83>0), а не самой структурой — Element-сторона (перечисление), не содержательная теорема.
 - **Classical counterpart.** Нет классического математического аналога самого файла — это инфраструктурный фасад (re-export hub) над решёточной калибровочной теорией и реконструкцией Остервальдера-Шрадера. Содержательные результаты, на которые он указывает (Banach fixed point для RG, OS-аксиомы, положительность щели), живут в импортируемых файлах, а не здесь.
 - **Tags.** infrastructure, facade, re-export, gauge, mass-gap, over-branding, honesty-flag
+- **Notes.** 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g8_theorem_count := 10` убрано — число не равнялось числу доказанных утверждений файла (2); на его месте комментарий.
 
-**Lemmas (11):**
+**Lemmas (10):**
 
 | name | kind | role |
 |---|---|---|
@@ -5145,7 +5141,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `g7_summary` | Definition | переэкспорт su2_detail_complete (кватернионы, характеры, поправки) |
 | `gauge_fully_connected` | Theorem | ★ скрепляющая 'печать': (83>0)%nat доказана lia (заглушка-маркер связности 83+ модулей) |
 | `gauge_mass_gap_chain` | Theorem | ★ реальная конъюнкция: 0<rg_gap 1, 0<rg_gap 2, и ∀β∈(0,8) 0<su2_mass_gap β |
-| `g8_theorem_count` | Definition | счётчик-метка := 10 (не теорема) |
 | `total_gauge_connection_count` | Definition | счётчик-метка := 210 (не теорема) |
 
 **Key lemmas (deep):**
@@ -5703,9 +5698,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ 30 импортированных результатов о щели масс (собственные значения, string tension, gap-границы) из 9 gauge-модулей; одно собственное значение tensor_gap_3d. _Roles:_ коннектор = роль моста: переименовать gauge-результаты в process-пространство имён (*_connected); синтез-теорема = роль витрины (одно положительное утверждение). _Rules:_ каждое '*_connected := Module.thing' (тождественный алиас); global_gap_complete := delegation к tensor_gap_3d_positive (0 < tensor_gap_3d). _P4:_ P4-релевантность лишь номинальная: щель масс как процесс (gauge-проективная система) живёт в импортируемых модулях; здесь — только проводка имён, никакого собственного финитно-актуального содержания.
 - **Classical counterpart.** Yang-Mills mass gap (Clay Millennium problem) — открытая проблема. Этот файл НИЧЕГО о ней не доказывает: он лишь переименовывает уже существующие в gauge/ результаты (конечно-решёточные Q-вычисления, оценки щели снизу 1/8 и т.п.) и делегирует одну положительность. Отличие от классики: не теорема, а namespace-проводка; honest-счёт показывает qed=1.
 - **Tags.** process, infrastructure, connector, mass-gap, gauge, re-export, over-branding-flag
-- **Notes.** No STATUS header. Actual Qed = 1 (one Theorem global_gap_complete, delegated). 32 named decls: 31 Definition (30 module aliases + g5_theorem_count) + 1 Theorem. 0 Admitted, 0 own axioms. g5_theorem_count:=25 is a self-declared count, NOT a Qed total. Over-branding flagged: 'complete'/'universal gap' claims exceed the single delegated positivity proof.
+- **Notes.** No STATUS header. Actual Qed = 1 (one Theorem global_gap_complete, delegated). 32 named decls: 31 Definition (30 module aliases + g5_theorem_count) + 1 Theorem. 0 Admitted, 0 own axioms. g5_theorem_count:=25 is a self-declared count, NOT a Qed total. Over-branding flagged: 'complete'/'universal gap' claims exceed the single delegated positivity proof. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g5_theorem_count := 25` убрано — число не равнялось числу доказанных утверждений файла (1); на его месте комментарий.
 
-**Lemmas (32):**
+**Lemmas (31):**
 
 | name | kind | role |
 |---|---|---|
@@ -5740,7 +5735,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `gap_positive_all_regimes_connected` | Definition | алиас TridiagonalGap.gap_positive_all_regimes |
 | `tridiagonal_gap_summary_connected` | Definition | алиас TridiagonalGap.tridiagonal_gap_summary |
 | `global_gap_complete` | Theorem | ★ (единственная теорема) 0 < tensor_gap_3d — делегация к tensor_gap_3d_positive |
-| `g5_theorem_count` | Definition | самозаявленный счётчик := 25 (число подключённых результатов, не Qed) |
 
 **Key lemmas (deep):**
 
@@ -8740,9 +8734,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ имена-алиасы '_connected' — каждый указывает на уже доказанную теорему gauge-модуля; собственного содержания нет. _Roles:_ файл играет роль моста/реэкспорта: переносит gauge-теоремы (щель масс, OS-аксиомы, закрытие зазоров) в пространство имён process. _Rules:_ правило одно — Definition X_connected := Module.X; финальная лемма лишь констатирует 13>0 (число связанных модулей). _P4:_ P4-нагрузки нет: это сантехника пространства имён; ‘процессность’ только декларируется в комментариях, ни одного нового nat->Q объекта или конечно-актуального построения файл не вводит.
 - **Classical counterpart.** The Clay Yang-Mills mass-gap problem and the Osterwalder-Schrader axioms are the classical referents; this file proves nothing about them. It is a re-export shim: every '_connected' name is a Definition aliasing a theorem already proved in the gauge/ modules.
 - **Tags.** process, gauge-bridge, yang-mills, mass-gap, re-export, infrastructure, over-branding
-- **Notes.** Нет STATUS-заголовка с заявленным Qed. Фактически: 1 Qed (millennium_fully_connected = 13>0), 0 Admitted, 0 собственных axiom/parameter. 42 Definition-алиаса + 1 Theorem + 1 счётная Definition (g3_theorem_count:=35) — 44 деклараций; число 35 в константе не совпадает с числом алиасов (~40).
+- **Notes.** Нет STATUS-заголовка с заявленным Qed. Фактически: 1 Qed (millennium_fully_connected = 13>0), 0 Admitted, 0 собственных axiom/parameter. 42 Definition-алиаса + 1 Theorem + 1 счётная Definition (g3_theorem_count:=35) — 44 деклараций; число 35 в константе не совпадает с числом алиасов (~40). 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g3_theorem_count := 35` убрано — число не равнялось числу доказанных утверждений файла (0); на его месте комментарий.
 
-**Lemmas (43):**
+**Lemmas (42):**
 
 | name | kind | role |
 |---|---|---|
@@ -8788,7 +8782,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `breach_main_connected` | Definition | алиас breach_main |
 | `yang_mills_3plus1D_complete_connected` | Definition | алиас yang_mills_3plus1D_complete |
 | `millennium_fully_connected` | Theorem | ★ единственная лемма: тривиальное 13>0 (13 связанных gauge-модулей) |
-| `g3_theorem_count` | Definition | счётная константа := 35 |
 
 **Key lemmas (deep):**
 
@@ -9578,9 +9571,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ имена-алиасы конкретных OS-результатов (аналитичность/темперированность/ковариантность) из gauge-файлов — переэкспортируемые Element-свидетели. _Roles:_ файл = роль-коннектор (индекс/мост): связывает OS1-3 решёточные + формальные + гильбертову реконструкцию под одним модулем для повторного использования. _Rules:_ каждый Definition X_connected := Origin.X (чистое переименование); единственное правило-синтез os123_complete = конъюнкция трёх OS на решётке. _P4:_ OS-аксиомы тривиальны на КОНЕЧНОЙ решётке (всякая наблюдаемая — конечный многочлен над ℚ ⟹ аналитична/темперирована автоматически); файл лишь собирает эти конечные Element-факты, не порождая новых.
 - **Classical counterpart.** The Osterwalder-Schrader axioms (OS0-OS5: analyticity, regularity/temperedness, Euclidean covariance) and the OS→Wightman reconstruction theorem of constructive/Euclidean QFT. NEW here: nothing — this file proves no OS result itself; it only re-exports lattice/formal instances proved in the gauge/ files and conjoins three of them. The honest content is that on a FINITE lattice OS1-3 are near-trivial (finite Q-polynomials), which is the P4 framing carried by the imported files, not by this connector.
 - **Tags.** osterwalder-schrader, re-export, connector, lattice-qft, wightman, infrastructure, process, plumbing
-- **Notes.** DRIFT: actual Qed. count = 1 (only os123_complete); the trailing Definition g4_theorem_count := 25 is a cosmetic label and does NOT match any proof count. 28 of 29 declarations are name-aliasing Definitions re-exporting gauge/ results (no own proof). 0 own Axiom/Parameter.
+- **Notes.** DRIFT: actual Qed. count = 1 (only os123_complete); the trailing Definition g4_theorem_count := 25 is a cosmetic label and does NOT match any proof count. 28 of 29 declarations are name-aliasing Definitions re-exporting gauge/ results (no own proof). 0 own Axiom/Parameter. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g4_theorem_count := 25` убрано — число не равнялось числу доказанных утверждений файла (1); на его месте комментарий.
 
-**Lemmas (29):**
+**Lemmas (28):**
 
 | name | kind | role |
 |---|---|---|
@@ -9612,7 +9605,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `so4_summary_connected` | Definition | алиас сводки SO(4)-инвариантности |
 | `correlation_SO4_connected` | Definition | алиас: SO(4)-инвариантность корреляций |
 | `os123_complete` | Theorem | ★ синтез: OS1∧OS2∧OS3 держатся на решётке (из *_on_lattice) |
-| `g4_theorem_count` | Definition | косметический счётчик := 25 (НЕ соответствует 1 фактическому Qed) |
 
 **Key lemmas (deep):**
 
@@ -10342,7 +10334,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ значения плакета <P>(beta,M) как точные рациональные (1/2, 9/20, 3/4, 19/27); частичные суммы Бесселя I0,I1; порядок усечения M (L1+P4). _Roles:_ <P> = роль-наблюдаемая (самая базовая решёточная); beta = роль-режим (связь); отношение I1/I0 = роль-определение порядка. _Rules:_ <P>(beta,M)=I1_partial(beta,M)/I0_partial(beta,M); 0<<P><1; <P> растёт с beta (сильнее связь -> упорядоченнее); sigma=-ln(1-(1-<P>)). _P4:_ плакет — конечно-вычислимое отношение усечённых рядов: при каждом M это точное рациональное (Element); полный беск. ряд Бесселя / континуальный предел = role-limit (здесь только конечные M).
 - **Classical counterpart.** The Wilson plaquette expectation <P>=I1(beta)/I0(beta) in 1+1D SU(2) lattice gauge theory (an exactly solvable textbook result; strong-coupling/character expansion). WHAT DIFFERS: here it is evaluated only at small truncation orders M as exact RATIONALS (partial Bessel sums over Q), with pointwise (not general) bounds and monotonicity; the continuum/M->infinity limit and the full beta-dependence are role-limits not proved. The file is explicitly a labelling exercise, not a derivation.
 - **Tags.** process, physics, lattice-gauge, su2, plaquette, bessel, rational, methods, order-parameter, labelling
-- **Notes.** No STATUS header block (file uses an old short comment header + a trailing `Definition v1_theorem_count := 18%nat`); actual Qed. count = 16 (the 18 marker counts theorems differently / over-counts). 17 named declarations; 0 Admitted, 0 own axioms. Self-described 'labelling' file: 'every lattice paper reports it. We just need to LABEL it'.
+- **Notes.** No STATUS header block (file uses an old short comment header + a trailing `Definition v1_theorem_count := 18%nat`); actual Qed. count = 16 (the 18 marker counts theorems differently / over-counts). 17 named declarations; 0 Admitted, 0 own axioms. Self-described 'labelling' file: 'every lattice paper reports it. We just need to LABEL it'. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v1_theorem_count := 18` убрано — число не равнялось числу доказанных утверждений файла (16); на его месте комментарий.
 
 **Lemmas (17):**
 
@@ -11716,9 +11708,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ решёточные связи β и артефакты на шагах RG; масс-щель rg_gap n; конкретные значения коэффициентов — все ОТТУДА (gauge/), здесь лишь переименованы. _Roles:_ RG-отображение = роль-поток (контракция к UV-неподвижной точке); каждый `*_connected` = псевдоним-роль, переносящая чужую лемму в process-имя. _Rules:_ βr растёт / артефакты убывают (двойная контракция); коррекции β⁴,β⁶ геометрически затухают; щель сохраняется под всеми возмущениями — правила доказаны в gauge/, импортированы как термы. _P4:_ RG как P4-процесс: наблюдение на каждом масштабе = конечная актуальность; континуальный предел = нетерминирующий процесс, не завершённая бесконечность. Но ЭТОТ файл — только фасад: он ничего из P4 не реализует, лишь даёт единое имя.
 - **Classical counterpart.** Wilsonian renormalisation-group flow, the Banach fixed-point theorem applied to an RG map, relevant/irrelevant-operator classification and asymptotic freedom are all standard QFT/lattice results; here NOTHING new is proved — the file is a thin re-export layer aliasing 38 already-proved gauge/ lemmas under the process namespace plus 4 trivial conjunction-theorems.
 - **Tags.** process, RG, re-export, plumbing, gauge-bridge, mass-gap, wilson, infrastructure
-- **Notes.** Header не указывает Qed-счёт; фактически 4 Qed (4 синтез-теоремы) + 38 Definition-псевдонимов + 1 счётчик-Definition. g1_theorem_count:=35%nat — нотариальная метка, не отражает 4 фактических Qed.
+- **Notes.** Header не указывает Qed-счёт; фактически 4 Qed (4 синтез-теоремы) + 38 Definition-псевдонимов + 1 счётчик-Definition. g1_theorem_count:=35%nat — нотариальная метка, не отражает 4 фактических Qed. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g1_theorem_count := 35` убрано — число не равнялось числу доказанных утверждений файла (4); на его месте комментарий.
 
-**Lemmas (43):**
+**Lemmas (42):**
 
 | name | kind | role |
 |---|---|---|
@@ -11764,7 +11756,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `rg_contraction_and_convergence` | Theorem | конъюнкция: асимптотическая свобода /\ артефакты строго убывают |
 | `rg_higher_order_bounded` | Theorem | конъюнкция: \|линейн−секстик\| ≤ 1/10 на [2,4] /\ артефакт-размерность > 4 |
 | `rg_perturbation_stable` | Theorem | su2_mass_gap β* > 0 на [2,4] (один exact gap_robust) |
-| `g1_theorem_count` | Definition | счётчик-метка := 35%nat (документация, не теорема) |
 
 **Key lemmas (deep):**
 
@@ -13247,9 +13238,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные Q-значения: sin2_weinberg r_physical = 3#13, plaquette 2 2 = 19#27, deficit_angle 5/6, error_bound_M5; счётчики step5/6/7_count. _Roles:_ роль файла — РЕЗЮМЕ: леммы *_recall переэкспортируют по одному факту; кросс-доменные леммы конъюнктно связывают пары (Вайнберг+плакетка, Regge+точность). _Rules:_ правило сборки — apply ранее доказанного; split по конъюнкции; единственное собственное вычисление — plaquette_beta_comparison (rewrite на известные значения + lia на Qlt). _P4:_ P4-грань: все значения — конечные точные Q-вычисления (угол Вайнберга из r, плакетка из Bessel, Regge-дефицит из триангуляции) = Element-свидетели. error_bound_M5 < 1/100000 демонстрирует, что конечный порядок M5 уже даёт высокую точность (процесс не достроен до предела, но Element-приближение тесное).
 - **Classical counterpart.** Угол Вайнберга и плакетка <P>=I1/I0 — стандарт СМ и решёточной КТП; Regge-исчисление (дефицит-угол как дискретная кривизна, плоскость при валентности 6 на правильной триангуляции) — Regge 1961. ОТЛИЧИЕ: всё — ТОЧНАЯ Q-арифметика конечного порядка M (без R/континуум-предела); sin^2θ_W=3/13 опирается на ПОСТУЛИРОВАННОЕ r=3/10 (фит, см. WeinbergAudit). Файл сам ничего не доказывает сверх одной тривиальной монотонности — сводит готовые Q-значения.
 - **Tags.** process, synthesis, cross-domain, weinberg, regge, plaquette, over-branded, leaf
-- **Notes.** ДРИФТ: заголовок STATUS говорит '10 Qed', фактически 9 Qed. (8 Lemma + 1 Theorem = 9 проверок; ещё 4 Definition без Qed: step5/6/7_count, v1_theorem_count), 0 Admitted, 0 axioms.
+- **Notes.** ДРИФТ: заголовок STATUS говорит '10 Qed', фактически 9 Qed. (8 Lemma + 1 Theorem = 9 проверок; ещё 4 Definition без Qed: step5/6/7_count, v1_theorem_count), 0 Admitted, 0 axioms. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v1_theorem_count := 10` убрано — число не равнялось числу доказанных утверждений файла (9); на его месте комментарий.
 
-**Lemmas (13):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -13265,7 +13256,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `step7_count` | Definition | счётчик: step7_count := 10 (ProcessDMPhenomenology и др.) |
 | `total_step5_7` | Lemma | сумма счётчиков >= 40 (lia) |
 | `step5_7_final_synthesis` | Theorem | ★ КАПСТОУН: sin2θ_W=3#13 ∧ plaquette 2 2=19#27 ∧ deficit 6=0 ∧ error_M5<1#100000 |
-| `v1_theorem_count` | Definition | счётчик: v1_theorem_count := 10 |
 
 **Key lemmas (deep):**
 
@@ -13484,9 +13474,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ имена-алиасы X_connected := Module.X — переэкспортированные сущности (характеры Чебышёва, кватернионы, mass_gap, инстантоны). _Roles:_ файл = роль-индекс: связывает десять модулей SU(2) в одно пространство имён process; каждый алиас = роль-указатель на оригинал. _Rules:_ Definition x_connected := M.x (тождественная ре-привязка); единственная теорема делегирует SU2TransferMatrix.su2_mass_gap_positive. _P4:_ P4 здесь не задействован содержательно: это плумбинг. Element/role-limit-граница живёт в импортируемых модулях (масс-щель, инстантоны), а не в самом коннекторе.
 - **Classical counterpart.** Содержание, на которое он указывает — решёточная теория SU(2) Янга-Миллса, кватернионная реализация SU(2), характеры (полиномы Чебышёва U_n), трансфер-матрица и масс-щель — целиком в импортируемых модулях. Сам файл классических аналогов не имеет, т.к. не содержит математики: это namespace-мост (как Coq-модуль Export). 'PROVED'/'complete' в именах алиасов наследуют любой оверклейм оригиналов, но здесь не добавляют ничего.
 - **Tags.** process, re-export, infrastructure, SU2, gauge-bridge, plumbing
-- **Notes.** No STATUS header. Actual 1 Qed (su2_detail_complete). 31 '_connected' Definitions are identity aliases of gauge/ originals; g7_theorem_count is a bookkeeping nat. 0 own axioms.
+- **Notes.** No STATUS header. Actual 1 Qed (su2_detail_complete). 31 '_connected' Definitions are identity aliases of gauge/ originals; g7_theorem_count is a bookkeeping nat. 0 own axioms. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `g7_theorem_count := 25` убрано — число не равнялось числу доказанных утверждений файла (1); на его месте комментарий.
 
-**Lemmas (33):**
+**Lemmas (32):**
 
 | name | kind | role |
 |---|---|---|
@@ -13522,7 +13512,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `lattice_gauge_main_connected` | Definition | алиас главной решёточно-калибровочной теоремы |
 | `mass_gap_eigenvector_theorem_connected` | Definition | алиас теоремы о собственном векторе масс-щели |
 | `su2_detail_complete` | Theorem | ★ единственная Qed: 0<beta<8 ⟹ 0<su2_mass_gap beta (делегирует su2_mass_gap_positive) |
-| `g7_theorem_count` | Definition | учётная константа := 25 (число 'связанных' теорем) |
 
 **Key lemmas (deep):**
 
@@ -13983,9 +13972,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ рациональные значения наблюдаемых: plaquette (9/20,19/27,86/97), internal_energy (9/20,38/27,344/97), sin^2θ_W=3/13 и т.д. — конкретные дроби. _Roles:_ internal_energy = роль 'средняя действие/плакет * beta'; таблица из 19 строк = роль реестра проверенных чисел; монотонность по beta = роль 'больше энергии при сильной связи'. _Rules:_ правило u(beta)=beta*<P>(beta); сравнения через unfold Qlt; simpl; lia; своды через серию exact на восходящие леммы. _P4:_ финитная актуальность во всю силу: каждое 'наблюдаемое' = ОДНА конкретная рациональная дробь на конечной решётке (M=0..3), machine-checked vm_compute — Element-сторона; ни одна величина не апеллирует к завершённому пределу.
 - **Classical counterpart.** Lattice gauge strong-coupling expansion (plaquette expectation <P> = I_1/I_0 Bessel ratios, internal energy u = beta*<P>, Wilson loops, Weinberg-angle/mass-ratio relations) is standard lattice QFT; here it is INSTANTIATED at small finite order M=0..3 with explicit rational values over Q (no Bessel limit taken) and consolidated into a table. The headline numbers sin^2θ_W=3/13 and gap=289/384 are the project's own fit-laden values, audited as such elsewhere.
 - **Tags.** process, physics, lattice, internal-energy, plaquette, electroweak, verified-numbers, table, overbranding-watch
-- **Notes.** No STATUS-header Qed claim; actual Qed = 11. The in-file constants v5_theorem_count:=16 and the table caption '19 VERIFIED OBSERVABLES' are documentation labels, NOT the Qed count. Numbers (3/13, 10/13, 289/384) are fit-laden project values flagged for overbranding.
+- **Notes.** No STATUS-header Qed claim; actual Qed = 11. The in-file constants v5_theorem_count:=16 and the table caption '19 VERIFIED OBSERVABLES' are documentation labels, NOT the Qed count. Numbers (3/13, 10/13, 289/384) are fit-laden project values flagged for overbranding. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v5_theorem_count := 16` убрано — число не равнялось числу доказанных утверждений файла (11); на его месте комментарий.
 
-**Lemmas (13):**
+**Lemmas (12):**
 
 | name | kind | role |
 |---|---|---|
@@ -14001,7 +13990,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `energy_progression` | Theorem | монотонный рост энергии u(1,1)<u(2,2)<u(4,3) |
 | `plaquette_full_progression` | Theorem | монотонный рост плакета по beta |
 | `verified_numbers_complete` | Theorem | ★ свод: плакеты ∧ электрослабые (3/13,10/13,rho=1) ∧ энергии |
-| `v5_theorem_count` | Definition | числовая метка-константа := 16 (НЕ счёт Qed) |
 
 **Key lemmas (deep):**
 
@@ -14449,9 +14437,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ рациональные константы alpha_em=1/137, four_pi_approx=88/7, beta_12=19/6, log_scale=1/6; их произведение delta. _Roles:_ delta_one_loop = роль-поправка; sin2_corrected = роль-исправленное-значение; 4pi/beta12/ln = роли-коэффициенты бегущей константы. _Rules:_ delta = alpha/(4pi)·beta12·ln(mu); древесный уровень 3/13 + delta; сравнение с экспериментом 289/1250; все операции над Q. _P4:_ поправка вычислена как ОДНО конкретное рациональное число (vm_compute даёт 133/434016) — актуально-конечный объект; полная пертурбативная сумма (все петли) была бы нетерминирующим процессом / роль-пределом.
 - **Classical counterpart.** Однопетлевые радиативные поправки к слабому углу смешивания через бегущие константы SU(2)xU(1) (бета-коэффициент 19/6, формула delta~alpha/4pi·beta·ln(mu)) — стандартная теория электрослабого ренормгруппового бега. Отличие здесь — НЕ новая физика: точная рациональная арифметика и привязка к ToS-ветке sin2=3/13; все коэффициенты (alpha,4pi,beta12,ln) — подобранные рациональные входы, не производные.
 - **Tags.** weinberg-angle, radiative-correction, one-loop, sin2-theta-W, over-Q, fitted-inputs, methods, over-branding-name
-- **Notes.** Header STATUS '15 Qed' but actual Qed. count = 14; the trailing 'Definition v1_theorem_count := 15%nat' is a literal label, not a proof — record drift. Despite filename 'TwoLoop', file contains only a single one-loop correction (no two-loop term) — flagged. 0 own axioms.
+- **Notes.** Header STATUS '15 Qed' but actual Qed. count = 14; the trailing 'Definition v1_theorem_count := 15%nat' is a literal label, not a proof — record drift. Despite filename 'TwoLoop', file contains only a single one-loop correction (no two-loop term) — flagged. 0 own axioms. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v1_theorem_count := 15` убрано — число не равнялось числу доказанных утверждений файла (14); на его месте комментарий.
 
-**Lemmas (22):**
+**Lemmas (21):**
 
 | name | kind | role |
 |---|---|---|
@@ -14476,7 +14464,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `correction_positive_shift` | Lemma | ★ исправленное > древесного (delta>0 сдвигает вверх к эксперименту) |
 | `tree_vs_corrected_diff` | Lemma | разность исправленное-древесное == delta |
 | `two_loop_weinberg_summary` | Theorem | ★ свод: 3/13 ∧ delta>0 ∧ delta<1/1000 ∧ сдвиг вверх |
-| `v1_theorem_count` | Definition | литерал 15%nat (счётчик-метка, НЕ доказательство) |
 
 **Key lemmas (deep):**
 
@@ -15307,9 +15294,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ плакетка plaquette beta M; стороны петли R,T∈nat; конкретные значения 9/20, 19/27. _Roles:_ wilson_loop = роль-наблюдаемая конфайнмента; площадь R·T = роль-показатель степени; критерий 0<⟨P⟩<1 = роль-условие распада. _Rules:_ W(R,T)=Qpow(plaquette)(R*T); W(1,1)=plaquette; W(0,0)=1; распад W(2,2)<W(1,1) (площадь 4>1); конфайнмент ⇔ 0<plaquette<1. _P4:_ Каждая петля W(R,T) на конечной решётке = Element (точное Q-число). Закон площади W→0 при площади→∞ и линейный V(R)=σR — это утверждение о role-limit-пределе бесконечной площади; файл проверяет лишь конечные R,T=2, предел не берётся (V(R)=σR только в комментарии).
 - **Classical counterpart.** Закон площади петли Вильсона W(R,T)=⟨P⟩^{R·T} и конфайнмент = линейный потенциал V(R)=σR (Вильсон 1974), точно решаемый в 1+1D. Здесь — не новая теорема, а конкретные Q-вычисления W(2,2) на малой решётке + критерий конфайнмента 0<⟨P⟩<1.
 - **Tags.** wilson-loop, area-law, confinement, lattice-qft, exact-Q, methods, over-branding-risk
-- **Notes.** Нет STATUS-строки заголовка с числом Qed — фактически 8 Qed (Grep), 0 Admitted, 0 axioms. Завершающее v4_theorem_count := 14 — метка-Definition, НЕ количество Qed (фактических Qed восемь); не путать.
+- **Notes.** Нет STATUS-строки заголовка с числом Qed — фактически 8 Qed (Grep), 0 Admitted, 0 axioms. Завершающее v4_theorem_count := 14 — метка-Definition, НЕ количество Qed (фактических Qed восемь); не путать. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v4_theorem_count := 14` убрано — число не равнялось числу доказанных утверждений файла (8); на его месте комментарий.
 
-**Lemmas (10):**
+**Lemmas (9):**
 
 | name | kind | role |
 |---|---|---|
@@ -15322,7 +15309,6 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `confinement_from_plaquette` | Theorem | ★ критерий конфайнмента: 0<plaquette<1 при β=1,2 (⇒ W→0) |
 | `stronger_coupling_faster_decay` | Lemma | W при β=1 < W при β=2 — сильнее связь, быстрее распад |
 | `phase_V4_complete` | Theorem | свод фазы V4: распад площади + 0<plaquette<1 |
-| `v4_theorem_count` | Definition | счётчик-метка = 14 (nat, не теорема) |
 
 **Key lemmas (deep):**
 
@@ -15346,7 +15332,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ отношение связей r_physical=3/10; величины cos2_weinberg, sin2_weinberg, rho_parameter; рац. приближение 78/89. _Roles:_ r = роль-единственный-вход; sin²θ_W, m_W²/m_Z² = роли-предсказания; ρ = роль-проверка согласованности (=1). _Rules:_ m_W²/m_Z²=cos2_weinberg r=1/(1+r); при r=3/10 ⇒ 10/13; sin²θ_W=3/13; sin²+cos²==1; rho==1; (78/89)²≈10/13. _P4:_ ОДИН Element-вход r (рациональное 3/10) детерминирует ДВА предсказания — угол и отношение масс — точной Q-арифметикой. √(10/13)=m_W/m_Z иррационально — role-limit; файл даёт рац. приближение (78/89)² (Element-сторона границы), точное значение — не достигаемый предел.
 - **Classical counterpart.** Соотношение масс электрослабых бозонов m_W²/m_Z²=cos²θ_W и ρ-параметр =1 на древесном уровне (Стандартная модель). Здесь не новая физика, а арифметическое следствие выбранного отношения связей r=g'²/g²=3/10 (импортируемого из ProcessWeinbergAngle): одно r ⇒ sin²θ_W=3/13 и m_W²/m_Z²=10/13.
 - **Tags.** weinberg, mass-ratio, electroweak, rho-parameter, tree-level, fit-derived, new-framing
-- **Notes.** Нет STATUS-строки заголовка — фактически 7 Qed (Grep), 0 Admitted, 0 axioms. Финальное v3_theorem_count := 10 — метка-Definition, НЕ количество Qed (их семь). Связь с честностным аудитом: sin²θ_W=3/13 помечено в memory как over-branded, а r=3/10 — fitted (WeinbergAudit); запись отражает это в caveat.
+- **Notes.** Нет STATUS-строки заголовка — фактически 7 Qed (Grep), 0 Admitted, 0 axioms. Финальное v3_theorem_count := 10 — метка-Definition, НЕ количество Qed (их семь). Связь с честностным аудитом: sin²θ_W=3/13 помечено в memory как over-branded, а r=3/10 — fitted (WeinbergAudit); запись отражает это в caveat. 21.12.2026 (аудит тома, вопрос 477): определение-счётчик `v3_theorem_count := 10` убрано — число не равнялось числу доказанных утверждений файла (7); на его месте комментарий.
 
 **Lemmas (8):**
 

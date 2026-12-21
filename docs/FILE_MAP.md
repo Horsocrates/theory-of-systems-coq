@@ -1,6 +1,8 @@
 # File Map
 Auto-generated: 2026-03-28
 
+Снимок на 28.03.2026. Нынешний перечень файлов — `docs/database/INDEX.md`.
+
 **Total: 1283 files, 19148 Qed, 0 Admitted**
 
 ## Architecture_of_Reasoning (6 files, 117 Qed)
@@ -85,7 +87,6 @@ Auto-generated: 2026-03-28
 | SystemMorphism.v | 17 |  |
 | TaylorSeries.v | 18 |  |
 | TernaryRepresentation_ERR.v | 54 |  |
-| TestNode.v | 0 |  |
 | TheoryOfSystems_Core_ERR.v | 36 |  |
 | ToS_Axioms.v | 2 |  |
 | ToS_Lang_Extraction.v | 8 |  |
