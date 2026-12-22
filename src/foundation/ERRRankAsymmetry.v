@@ -23,12 +23,12 @@
       ★ ELEMENTS UNDERDETERMINE ROLES — a domain admits distinct relations
         (elements_underdetermine_roles): the lower link of the chain.
 
-    Together: each lower tier underdetermines the tier above, and each upper tier filters the lower —
-    the rank asymmetry Rules → Roles → Elements, machine-checked.
+    Together, by example: the lower tier does not fix the tier above, and Rules filter the pair
+    (Elements, Roles) — the rank asymmetry Rules → Roles → Elements, machine-checked in this sense.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
-      (1) a Rule is a NON-VACUOUS filter on (Roles over Elements) — it can reject a pair;
+      (1) Rules are a NON-VACUOUS filter on (Roles over Elements) — some Rule rejects some pair;
       (2) (Elements, Roles) do NOT fix the Rules — one pair passes >=2 distinct Rules (two systems);
       (3) a Rule is the GATE (L4): a system exists only if its Rules hold on its (Elements, Roles);
       (4) Elements do NOT fix the Roles — a domain admits distinct relations.
@@ -167,8 +167,8 @@ Qed.
       (under-Rules)   one (Elements, Roles) carries two distinct Rules — lower does not fix upper;
       (gate, L4)      any system's Rules hold on its own (Elements, Roles);
       (under-Roles)   a domain admits distinct relations — Elements do not fix Roles.
-    Each lower tier underdetermines the upper; each upper tier filters the lower.  The paper's prose
-    "Rules > Roles > Elements" is now a theorem (structural asymmetry; consequences proved). *)
+    By example the lower tier does not fix the upper, and Rules filter the pair below.  The paper's
+    prose "Rules > Roles > Elements" is a theorem in this sense (four consequences proved). *)
 Theorem err_rank_asymmetry :
   (exists (C : Constitution) (D : Type) (R : D -> D -> Prop), ~ C D R)
   /\ (get_Elements BoolEqTrivial = get_Elements BoolEqEquiv

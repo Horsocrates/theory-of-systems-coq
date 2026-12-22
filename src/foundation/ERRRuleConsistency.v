@@ -56,11 +56,11 @@
         list of cases and a finite list of candidate runs with decidable rules, and it is
         equivalent to the criterion inside these bounds ([wf5_check_correct]).
 
-    Link to the appointment.  [CheckedProject] keeps in one record a plan of role slots, the
-    rules of the same project and the proof of WF5.  [checked_fill] is [ConcreteRoles.fill] on
-    the plan of that record.  For rules that cannot be obeyed together no such record exists
-    ([no_project_for_inconsistent_rules]).  Boundary of the guarantee: [ConcreteRoles.fill]
-    called directly on a bare [Plan] stays available and carries no proof about the rules.
+    Link to the appointment.  [CheckedProject] keeps in one record a plan of role slots, a
+    specification of rules, their labels by role and the proof of WF5; the fit of the
+    specification to the plan is justified separately.  [checked_fill] is [ConcreteRoles.fill]
+    on that plan.  For rules that cannot be obeyed together no such record exists
+    ([no_project_for_inconsistent_rules]).  A direct [ConcreteRoles.fill] carries no such proof.
 
     Relation to the four structural conditions.  [ERR_WellFormed_Full] (Roles.v, [mkWF4]) holds
     components, fillings and dependencies and has no data about runs.  [ERR_WellFormed_5] adds
@@ -629,9 +629,9 @@ Module BerryFinite.
   Lemma versions_differ : added old 2 2 /\ ~ old 2.
   Proof. unfold added, old. lia. Qed.
 
-  (** Control: the whole list is kept, and the least NAMED number is sought.  Whatever the
-      third line names, the answer is 1, given by the first line.  A reference to the whole
-      list does not by itself give a contradiction. *)
+  (** Control: the whole list is kept, and the least positive NAMED number is sought.  Whatever
+      the third line names, even zero, the answer is 1, given by the first line.  A reference to
+      the whole list does not by itself give a contradiction. *)
   Theorem positive_control : forall v k, least_named (added old v) k <-> k = 1.
   Proof.
     intros v k. split.
@@ -857,9 +857,9 @@ Qed.
 Section Admission.
   Context {L : Level} {Sys : System L}.
 
-  (** A checked project: the plan of role slots, the rules of the same project, the function
-      (role) each rule belongs to — [None] for a rule that links functions or sets a common
-      limit — and the proof that the whole list can be obeyed together. *)
+  (** A checked project: a plan of role slots, a specification of rules, the function (role)
+      each rule is labelled with — [None] is meant for a rule that links functions or sets a
+      common limit, and the record accepts any labels — and the proof of WF5 for the list. *)
   Record CheckedProject : Type := mkCheckedProject {
     cp_plan : ConcreteRoles.Plan Sys;
     cp_spec : ProjectSpec;
