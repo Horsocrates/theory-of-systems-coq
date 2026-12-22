@@ -5,14 +5,14 @@
     An operator acts on a system.  ToS distinguishes two kinds by the SOURCE of the action:
 
       ★ InsideOperator S  := ERRMorphism S S — an ENDO-action: a Roles-preserving map of S's own
-        Elements onto themselves.  Inside-operators form a MONOID (identity err_id, associative
+        Elements into themselves.  Inside-operators form a MONOID (identity err_id, associative
         composition err_comp) — the endomorphism monoid of S.  (Conceptual sibling: Core_ERR's
         system_update, an inside change of a StructuredSystem's own state.)
 
       ★ OutsideOperator S := { S' : FunctionalSystem L & ERRMorphism S' S } — an action on S coming
-        from ANOTHER system S' (the interacting one) via a coupling S' -> S.  The operator that lives
-        INSIDE S' (an InsideOperator S' = g), pushed through the coupling c : S' -> S, yields the
-        outside action err_comp g c : S' -> S (outside_via).  This is exactly "оператор внутри другой
+        from a SOURCE system S' (the interacting one; it may be S itself) via a coupling S' -> S.  The
+        operator INSIDE S' (an InsideOperator S' = g), pushed through the coupling c : S' -> S, yields
+        the outside action err_comp g c : S' -> S (outside_via).  This models "оператор внутри другой
         системы, которая производит взаимодействие".
 
     The two are related: INSIDE = the SELF-SOURCED special case of OUTSIDE (embed_inside: an endo is
@@ -23,7 +23,7 @@
     Rules (the generative rule first):
       (1) an operator acts on a system; two kinds by the SOURCE of the action;
       (2) INSIDE = endo S -> S (the system transforms its own state, preserving Roles) — a monoid;
-      (3) OUTSIDE = the action comes from another system S' via a coupling S' -> S (an operator inside
+      (3) OUTSIDE = the action comes from a source system S' via a coupling S' -> S (an operator inside
           S' pushed through the interaction); INSIDE = the self-sourced special case; genuine
           interaction injects from a different carrier.
     Roles (L4): InsideOperator = ERRMorphism S S (endo); OutsideOperator = source system + morphism
@@ -37,10 +37,10 @@
       genuine interaction has source /= target.
     Honesty wall:
       operators here = E/R/R-morphisms (Roles-preserving Element-maps); inside = endo (monoid), outside
-      = a morphism from another system (the interaction).  This is the STRUCTURAL operator of the E/R/R
-      triad — distinct from the ANALYTIC operators (ProcessOperator / CompactOperator / transfer
-      matrices) that act on the amplitude/process-Hilbert tier; do not conflate.  Built on
-      ERRComposition (the morphism category, Кирпич 2).  0 axioms.
+      = a morphism from a given source system (the source may be the target itself).  Both systems are
+      DATA of the type: how an operator draws a boundary, and a prior state of the target, are not
+      modelled.  Distinct from the ANALYTIC operators (ProcessOperator / CompactOperator / transfer
+      matrices) of the process-Hilbert tier.  Built on ERRComposition (Кирпич 2).  0 axioms.
 
     STATUS: 5 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -80,8 +80,8 @@ Definition oo_action {L} {S : FunctionalSystem L} (oo : OutsideOperator S)
 Definition embed_inside {L} {S : FunctionalSystem L} (op : InsideOperator S) : OutsideOperator S :=
   existT (fun S' : FunctionalSystem L => ERRMorphism S' S) S op.
 
-(** The OUTSIDE operator produced by an operator g INSIDE another system S', through a coupling c:
-    "оператор внутри другой системы, которая производит взаимодействие" = err_comp g c. *)
+(** The OUTSIDE operator produced by an operator g INSIDE a source system S', through a coupling c:
+    "оператор внутри другой системы, которая производит взаимодействие" = err_comp g c (g, then c). *)
 Definition outside_via {L} {S : FunctionalSystem L} (S' : FunctionalSystem L)
   (c : ERRMorphism S' S) (g : InsideOperator S') : OutsideOperator S :=
   existT (fun S'0 : FunctionalSystem L => ERRMorphism S'0 S) S' (err_comp g c).
@@ -112,7 +112,7 @@ Lemma inside_is_self_outside : forall {L} (S : FunctionalSystem L) (op : InsideO
 Proof. intros L S op. reflexivity. Qed.
 
 (** ★ An operator g inside another system S', through a coupling c, is the outside action err_comp g c
-    on S — the interaction realized. *)
+    on S — the model of the interaction. *)
 Lemma outside_via_action : forall {L} (S S' : FunctionalSystem L)
   (c : ERRMorphism S' S) (g : InsideOperator S'),
   oo_action (outside_via S' c g) = err_comp g c.
@@ -143,8 +143,8 @@ Defined.
 Definition morUB : ERRMorphism SysU SysB :=
   @mkERRMorphism L2 SysU SysB (fun _ => true) (fun x y _ => I).
 
-(** ★★ GENUINE INTERACTION: an outside-operator whose SOURCE has a different carrier than the TARGET
-    (unit /= bool) — the action genuinely comes from elsewhere, not an endo. *)
+(** ★★ An EXAMPLE of an other-sourced operator: the SOURCE has a different carrier than the TARGET
+    (unit /= bool) — this action comes from elsewhere, it is not an endo. *)
 Lemma outside_source_can_differ :
   exists oo : OutsideOperator SysB, get_Elements (oo_source oo) <> get_Elements SysB.
 Proof.
@@ -162,8 +162,8 @@ Qed.
       (inside monoid)  inside-operators (endo S -> S) form a monoid;
       (inside⊂outside) every inside-operator is an outside-operator sourced at S itself;
       (interaction)    an operator inside another system, through a coupling, is an outside action;
-      (genuine)        an outside-operator's source can have a different carrier than the target.
-    INSIDE = self-sourced (endo), OUTSIDE = other-sourced (interaction); inside is one source among
+      (example)        an outside-operator's source can have a different carrier than the target.
+    INSIDE = self-sourced (endo), OUTSIDE = sourced at a given system; inside is one source among
     many.  Built on the E/R/R morphism category. *)
 Theorem err_operator :
   (forall (L : Level) (S : FunctionalSystem L) (f g h : InsideOperator S),
@@ -193,10 +193,10 @@ Print Assumptions err_operator.
 (*  oo_action.  embed_inside / inside_is_self_outside (INSIDE = self-sourced    *)
 (*  OUTSIDE); outside_via / outside_via_action (an operator g INSIDE another    *)
 (*  system, through coupling c, = the outside action err_comp g c — the         *)
-(*  interaction).  outside_source_can_differ (genuine interaction: source       *)
+(*  interaction).  outside_source_can_differ (an example: source                *)
 (*  carrier unit /= target carrier bool).  Capstone err_operator.  HONEST:      *)
 (*  structural operator = E/R/R-morphism (inside = endo, outside = morphism     *)
-(*  from another system); distinct from analytic operators (ProcessOperator/    *)
+(*  from a given source, maybe S itself); not the analytic (ProcessOperator/    *)
 (*  CompactOperator/transfer) on the process-Hilbert tier.  Built on            *)
 (*  ERRComposition (Кирпич 2).                                                 *)
 (* ========================================================================= *)

@@ -1,7 +1,7 @@
 (** * ERRProcessConstitution.v — Task #127: the Rule tier reformulated onto the PROCESS ontology.  In
       ToS the RELATING (Roles) is a PROCESS, not a static relation R; so a Constitution (a Rule) is a
       condition on a relating-PROCESS, not on a finished relation.  The static Constitution is the
-      completed special case (a role-limit); genuine process-Rules speak of the unfolding.
+      completed special case (read as a role-limit); process-Rules speak of the unfolding.
 
     Core_ERR has `Constitution := forall (D:Type)(R:D->D->Prop), Prop` — a condition on a STATIC
     relation R, and FunctionalSystem.fs_relations : D->D->Prop is a static relation.  But ToS's
@@ -16,22 +16,22 @@
       ★ ProcConstitution — a Rule on the relating-PROCESS: forall D, ProcRel D -> Prop.
       ★ stagewise C     — lift a static Rule: it holds of the relation AT EACH STAGE.
       ★ stagewise_const — the static Constitution is RECOVERED: stagewise C on a finished relating <=>
-                          the static C.  So this is a STRICT GENERALIZATION (nothing lost).
-      ★ stagewise_preserves_refinement — the Constitution lattice (cstronger, ERRCombinationCalculus)
+                          the static C.  So this is a GENERALIZATION (nothing lost).
+      ★ stagewise_preserves_refinement — the refinement order (cstronger, ERRCombinationCalculus)
                           lifts monotonically to process-Constitutions.
-      ★ monotone_settling — a GENUINELY process-level Rule (the relating only grows; R5 / irreversible
-                          settling): not captured by stagewise of ANY static Rule
-                          (monotone_is_process_level).
-      ★ relating_genuinely_unfolds — relating is a process that SETTLES over time (a pair unrelated at
-                          stage 0, related at stage 1) — not a finished static fact.
+      ★ monotone_settling — a process-level Rule (the relating only grows; R5 / irreversible
+                          settling): it separates two processes that both pass the trivial stagewise
+                          test (monotone_is_process_level).
+      ★ relating_genuinely_unfolds — an EXAMPLE of a monotone process: a pair unrelated at
+                          stage 0, related at stage 1.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
       (1) a Rule (Constitution) is a condition on the RELATING, and relating is a PROCESS — so the Rule
           is a condition on a process-relation nat->D->D->Prop, not on a static R;
       (2) the static Constitution is the SPECIAL CASE of an already-completed (constant) relating;
-      (3) genuine process-Rules (monotone settling) speak of the unfolding and have no static analog;
-          the static "completed Rule" is the role-limit (actualizing it = the #126 wall).
+      (3) process-Rules (monotone settling) speak of consecutive stages; the file separates one of them
+          from the trivial stagewise test.  The static "completed Rule" is READ as the role-limit.
     Roles (L4): ProcRel (relating as process); stagewise (lift a static Rule to "holds at each stage");
       const_rel (finished relating = constant process); monotone_settling (a process-level Rule).
     Elements (L1+P4): the carrier D; the stages; the relations-at-each-stage.
@@ -39,21 +39,21 @@
       relating is NOT given as a finished static fact — it is observed at finite stages (P4); the
       static relation R is the completed object (role-limit).  A Rule holding stagewise is Element-side;
       the "Rule of the limit relation" demands the completed relating = actualization.  So the static
-      Constitution forall (D)(R:D->D->Prop) is the role-limit of the process-Constitution; the honest
-      primitive is the process version.
+      Constitution forall (D)(R:D->D->Prop) is READ as the role-limit of the process-Constitution; the
+      process version is taken as the primitive.
     Honesty wall:
       a reformulation of the Rule tier onto the process ontology (consistent with ERRHilbertProcess and
       ProcessGeneral).  The static Constitution is RECOVERED as the completed special case
-      (stagewise_const) — nothing lost, a strict generalization.  Genuinely new = process-level Rules
-      (monotone_settling) + relating-as-settling (relating_genuinely_unfolds).  Does NOT re-derive the
-      process tier (GenProcess lives in ProcessGeneral); it builds the Rule-on-process.  0 axioms.
+      (stagewise_const) — nothing lost.  New here = a process-level Rule (monotone_settling), separated
+      from the TRIVIAL stagewise test only, and an example of settling (relating_genuinely_unfolds).
+      No notion of limit or convergence is defined in this file: "role-limit" is the frame.  0 axioms.
 
     STATUS: 5 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
 *)
 
 From ToS Require Import TheoryOfSystems_Core_ERR.        (* Constitution, TrivialConstitution *)
-From ToS Require Import foundation.ERRCombinationCalculus. (* cstronger — the Constitution lattice order *)
+From ToS Require Import foundation.ERRCombinationCalculus. (* cstronger — the refinement order of rules *)
 
 (* ===================================================================== *)
 (*  ROLES AS A PROCESS, RULES AS CONDITIONS ON IT                         *)
@@ -72,8 +72,8 @@ Definition ProcConstitution : Type := forall (D : Type), ProcRel D -> Prop.
 Definition stagewise (C : Constitution) : ProcConstitution :=
   fun D Rp => forall n, C D (Rp n).
 
-(** A GENUINELY process-level Rule: the relating only GROWS — once related, stays related (R5 /
-    irreversible settling).  This speaks of CONSECUTIVE stages — no static relation can express it. *)
+(** A process-level Rule: the relating only GROWS — once related, stays related (R5 /
+    irreversible settling).  This speaks of CONSECUTIVE stages; a stagewise Rule checks each stage alone. *)
 Definition monotone_settling : ProcConstitution :=
   fun D Rp => forall n x y, Rp n x y -> Rp (S n) x y.
 
@@ -82,7 +82,7 @@ Definition monotone_settling : ProcConstitution :=
 (* ===================================================================== *)
 
 (** ★★ The static Constitution is RECOVERED: on an already-finished relating (a constant process),
-    the process-Rule equals the static Rule.  Process-Constitution is a STRICT GENERALIZATION. *)
+    the process-Rule equals the static Rule.  Process-Constitution GENERALIZES the static one. *)
 Lemma stagewise_const : forall (C : Constitution) (D : Type) (R : D -> D -> Prop),
   stagewise C D (const_rel R) <-> C D R.
 Proof.
@@ -91,7 +91,7 @@ Proof.
   - intros H n. exact H.
 Qed.
 
-(** ★ The Constitution lattice (cstronger, ERRCombinationCalculus) lifts MONOTONICALLY to
+(** ★ The refinement order (cstronger, ERRCombinationCalculus) lifts MONOTONICALLY to
     process-Constitutions: a stronger Rule, held stagewise, implies the weaker one held stagewise. *)
 Lemma stagewise_preserves_refinement : forall (C1 C2 : Constitution),
   cstronger C1 C2 -> forall (D : Type) (Rp : ProcRel D), stagewise C1 D Rp -> stagewise C2 D Rp.
@@ -103,10 +103,10 @@ Qed.
 (*  GENUINELY PROCESS-LEVEL CONTENT                                        *)
 (* ===================================================================== *)
 
-(** ★★ monotone_settling carries information BEYOND stagewise of any static Rule: two relating-
+(** ★★ monotone_settling carries information BEYOND the trivial stagewise test: two relating-
     processes both pass stagewise-Trivial (every stage accepted), yet one settles monotonically and
-    the other un-settles.  A static Constitution constrains each stage in isolation; this links
-    consecutive stages — it is irreducibly process-level. *)
+    the other un-settles.  A stagewise Rule constrains each stage in isolation; this links
+    consecutive stages.  The same separation for EVERY static Rule is not proved in this file. *)
 Lemma monotone_is_process_level :
   exists (D : Type) (Rp1 Rp2 : ProcRel D),
     stagewise TrivialConstitution D Rp1 /\ stagewise TrivialConstitution D Rp2
@@ -121,9 +121,9 @@ Proof.
   - intro H. exact (H 0 tt tt I).
 Qed.
 
-(** ★★ Relating is a process that SETTLES over time: a pair UNRELATED at stage 0 becomes RELATED at
-    stage 1 (monotonically).  Relating is not a finished static fact — it is observed/settled across
-    finite stages (P4); the static relation is its completed limit. *)
+(** ★★ An EXAMPLE of settling: in one monotone process a pair UNRELATED at stage 0 is RELATED at
+    stage 1.  The reading — relating is observed/settled across finite stages (P4), the static
+    relation being its completed limit — is the frame of the file; no limit is defined here. *)
 Lemma relating_genuinely_unfolds :
   exists (D : Type) (Rp : ProcRel D) (x y : D),
     monotone_settling D Rp /\ ~ Rp 0 x y /\ Rp 1 x y.
@@ -141,11 +141,11 @@ Qed.
 
 (** ★★★ THE RULE TIER ON THE PROCESS ONTOLOGY:
       (recovery)        the static Constitution = the completed (constant) special case;
-      (lattice lifts)   the refinement order lifts monotonically to process-Constitutions;
-      (process-level)   monotone settling is a Rule beyond stagewise of any static Rule;
-      (relating settles) relating is a process (unrelated then related) — not a finished static fact.
+      (order lifts)     the refinement order lifts monotonically to process-Constitutions;
+      (process-level)   monotone settling separates two processes that pass the trivial stagewise test;
+      (relating settles) an example: a pair unrelated at stage 0 and related at stage 1.
     So a Rule is a condition on the relating-PROCESS; the static `forall (D)(R:D->D->Prop)` is its
-    completed special case (a role-limit), recovered exactly — nothing lost. *)
+    completed special case, recovered exactly — nothing lost.  The role-limit reading is the frame. *)
 Theorem err_process_constitution :
   (forall (C : Constitution) (D : Type) (R : D -> D -> Prop),
      stagewise C D (const_rel R) <-> C D R)
@@ -171,13 +171,13 @@ Print Assumptions err_process_constitution.
 (*  (relating as a process nat->D->D->Prop = GenProcess), ProcConstitution     *)
 (*  (Rule on it), stagewise (lift a static Rule to hold at each stage),        *)
 (*  const_rel (finished relating = constant process).  stagewise_const: the    *)
-(*  static Constitution is RECOVERED as the completed special case (strict      *)
+(*  static Constitution is RECOVERED as the completed special case (a           *)
 (*  generalization, nothing lost); stagewise_preserves_refinement: the         *)
-(*  Constitution lattice lifts monotonically.  monotone_settling: a GENUINELY  *)
-(*  process-level Rule (links consecutive stages), beyond stagewise of any     *)
-(*  static Rule (monotone_is_process_level); relating_genuinely_unfolds:       *)
-(*  relating SETTLES over time (unrelated -> related), not a finished static    *)
-(*  fact.  Capstone err_process_constitution.  HONEST: reformulation onto the  *)
-(*  process ontology (ProcessGeneral / ERRHilbertProcess); static R is the     *)
-(*  role-limit; process version is the honest primitive.                      *)
+(*  refinement order lifts monotonically.  monotone_settling: a                *)
+(*  process-level Rule (links consecutive stages), beyond the trivial          *)
+(*  stagewise test (monotone_is_process_level); relating_genuinely_unfolds:    *)
+(*  an example of settling (unrelated at stage 0, related at stage 1).          *)
+(*  Capstone err_process_constitution.  HONEST: reformulation onto the         *)
+(*  process ontology (ProcessGeneral / ERRHilbertProcess); static R as the     *)
+(*  role-limit is a reading: no limit is defined in this file.                *)
 (* ========================================================================= *)

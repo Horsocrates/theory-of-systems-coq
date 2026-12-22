@@ -12,34 +12,34 @@
         morphisms only preserve Roles, so the kernel-by-equality aligns with the Roles only for
         Roles-collapsing f.
       ★ For a Roles-collapsing f (into an equivalence-target), the FIRST ISO FRAGMENT holds 0-axiom:
-        f factors as an EPI (the ④ kernel-quotient) followed by the mediator (first_iso_factor +
+        f factors as a SURJECTION (the ④ kernel-quotient) followed by the mediator (first_iso_factor +
         first_iso_epi) — no quotient-type, no proof irrelevance.
-      ★ The RESIDUE is exactly obstacle (a): the mediator is injective (so "≅ im f" would hold) IFF f
-        is injective on the CARRIER (mediator_inj_iff_f_inj).  The coarsen-Roles quotient keeps the
-        carrier, so it buys NO injectivity — the iso-onto-image step still needs carrier-merge (a).
+      ★ The RESIDUE on the carrier is obstacle (a): the mediator is injective IFF f is injective on
+        the CARRIER (mediator_inj_iff_f_inj).  The coarsen-Roles quotient keeps the carrier, so it
+        buys NO injectivity.  Injectivity is necessary for "≅ im f"; it is not shown sufficient.
       ★ Witness fconst (constant on a discrete source): Roles-collapsing, so it FACTORS, yet its
         mediator is NOT injective (fconst_factors_but_not_iso) — the residue is real.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
       ker f is always an equivalence; it is a CONGRUENCE iff f is Roles-collapsing; for such f, f
-      factors as epi (the kernel-quotient) ∘ mediator (the surviving first-iso fragment, 0-axiom); the
-      "iso onto the image" step holds iff the mediator is injective, which equals f being injective on
-      the CARRIER — exactly the residual obstacle (a).
+      factors as surjection (the kernel-quotient) then mediator (the first-iso fragment, 0-axiom); the
+      "iso onto the image" step NEEDS the mediator injective, which equals f being injective on
+      the CARRIER — obstacle (a); the inverse must also preserve Roles (not treated here).
     Roles (L4): kernel; roles_collapsing; the factorization (first_iso_factor / _epi); the residue
       (mediator_inj_iff_f_inj); the witness fconst.
     Elements (L1+P4): the morphism f; the carriers; the witness fconst.
     P4 diagnostic (could it be otherwise?):
       (c) dissolves EXACTLY when f collapses Roles to equality (roles_collapsing) — a forced condition
-      on f, not an axiom.  What then remains (iso onto the image) is the UNFORCED carrier-merge (a),
-      here proved to be precisely carrier-injectivity of f.
+      on f, not an axiom.  What then remains on the carrier is the UNFORCED carrier-merge (a): the
+      mediator is injective precisely when f is.  Sufficiency for an iso is a further question.
     Honesty wall:
       this is the FRAGMENT of the first iso theorem that holds 0-axiom in this category — factorization
       through the kernel-quotient (the ④ coarsen-Roles quotient) for Roles-collapsing f; the FULL
-      S/ker f ≅ im f (iso onto the image) still needs carrier-merge = (a), and we PROVE the residue is
-      exactly carrier-injectivity.  Needs the target to be an equivalence-system (for the mediator's
-      Roles-preservation: Roles-related images are equal, hence T-related by reflexivity).  Reuses
-      ERRComposition + ERRQuotient + ERRIso.  0 axioms.
+      S/ker f ≅ im f (iso onto the image) still needs carrier-merge = (a), and an inverse that preserves
+      Roles; PROVED here: mediator injective iff f injective.  Needs the target to be an equivalence-
+      system (for the mediator's Roles-preservation: Roles-related images are equal, hence T-related by
+      reflexivity).  Reuses ERRComposition + ERRQuotient + ERRIso.  0 axioms.
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -131,19 +131,19 @@ Lemma first_iso_factor : forall {L} {S T : FunctionalSystem L} (f : ERRMorphism 
   err_morph_eq (err_comp (fs_quot S (kernel f) (kernel_cong f Hrc)) (first_iso_mediator f Hrc HT)) f.
 Proof. intros L S T f Hrc HT x. reflexivity. Qed.
 
-(** ★★ The kernel-quotient map is an EPI. *)
+(** ★★ The kernel-quotient map is SURJECTIVE on Elements. *)
 Lemma first_iso_epi : forall {L} {S T : FunctionalSystem L} (f : ERRMorphism S T)
   (Hrc : roles_collapsing f),
   surjective (err_map (fs_quot S (kernel f) (kernel_cong f Hrc))).
 Proof. intros. apply fs_quot_surjective. Qed.
 
 (* ===================================================================== *)
-(*  THE RESIDUE — the "iso onto the image" step is exactly obstacle (a)    *)
+(*  THE RESIDUE — injectivity of the mediator is obstacle (a)              *)
 (* ===================================================================== *)
 
-(** ★★ The mediator is injective (so "≅ im f" would hold) IFF f is injective on the CARRIER.  The
-    coarsen-Roles quotient kept the carrier, so it bought NO injectivity — the iso-onto-image step
-    still needs carrier-merge, exactly obstacle (a). *)
+(** ★★ The mediator is injective IFF f is injective on the CARRIER.  The coarsen-Roles quotient kept
+    the carrier, so it bought NO injectivity — the iso-onto-image step still needs carrier-merge,
+    obstacle (a).  Injectivity is necessary for "≅ im f"; an inverse must also preserve Roles. *)
 Lemma mediator_inj_iff_f_inj : forall {L} {S T : FunctionalSystem L} (f : ERRMorphism S T)
   (Hrc : roles_collapsing f) (HT : fs_constitution T = EquivalenceConstitution),
   injective_map (err_map (first_iso_mediator f Hrc HT)) <-> injective_map (err_map f).
@@ -188,12 +188,12 @@ Qed.
 (** ★★★ THE FIRST ISO THEOREM, located in this category:
       (always)     ker f is an equivalence;
       ((c) exact)  ker f is a congruence iff f is Roles-collapsing;
-      (fragment)   a Roles-collapsing f factors as epi (kernel-quotient) ∘ mediator (0-axiom);
+      (fragment)   a Roles-collapsing f factors as surjection (kernel-quotient), then mediator;
       (residue=a)  the mediator is injective iff f is injective on the carrier — the iso-onto-image
-                   step is exactly the carrier-merge obstacle (a).
+                   step needs the carrier-merge obstacle (a) removed.
     Obstacle (c) dissolves precisely for Roles-collapsing morphisms (the factorization holds with no
-    quotient-type and no proof irrelevance); the only remaining gap to S/ker f ≅ im f is the unforced
-    carrier-merge (a). *)
+    quotient-type and no proof irrelevance); what remains for S/ker f ≅ im f is the carrier-merge (a)
+    and an inverse that preserves Roles. *)
 Theorem err_first_iso :
   (forall (L : Level) (S T : FunctionalSystem L) (f : ERRMorphism S T),
      EquivalenceConstitution (get_Elements S) (kernel f))
@@ -231,6 +231,6 @@ Print Assumptions err_first_iso.
 (*  quotient kept the carrier, so iso-onto-image still needs carrier-merge).   *)
 (*  WITNESS fconst (constant on discrete SDisc): fconst_collapsing +           *)
 (*  fconst_not_injective => fconst_factors_but_not_iso.  Capstone err_first_iso.*)
-(*  HONEST: the FRAGMENT that holds 0-axiom; full S/ker≅im needs (a); we PROVE *)
-(*  the residue is exactly carrier-injectivity.  Target must be an equiv-system.*)
+(*  HONEST: the FRAGMENT that holds 0-axiom; full S/ker≅im needs (a) and an    *)
+(*  inverse preserving Roles; injectivity is necessary.  Target: equiv-system.  *)
 (* ========================================================================= *)

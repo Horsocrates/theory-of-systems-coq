@@ -1,29 +1,29 @@
-(** * ERRIso.v — deepening ④: ISOMORPHISM of systems + the QUOTIENT SPECTRUM.  The honest, 0-axiom
-      replacement for the classical first isomorphism theorem.
+(** * ERRIso.v — deepening ④: ISOMORPHISM of systems + the QUOTIENT SPECTRUM.  A 0-axiom stand-in
+      for the classical first isomorphism theorem (continued in ERRFirstIso.v, ERRFiniteQuotient.v).
 
     An ISO is a morphism with a two-sided inverse morphism.  It is an equivalence on objects
-    (refl/sym/trans) and is BOTH mono (injective) and epi (surjective).  The quotient (④) gives a
-    SPECTRUM: quotient by the FINEST congruence (the Roles themselves) is an ISO — nothing forgotten;
-    coarser congruences give epis that FORGET (ERRQuotient.quotient_collapses).
+    (refl/sym/trans) and is BOTH injective and surjective on Elements; the converse is not claimed
+    (the inverse map must also preserve the Roles).  Quotient by the FINEST congruence (the Roles
+    themselves) is an ISO; a coarser congruence relates more (ERRQuotient.quotient_collapses).
 
       ★ iso m / SystemIso S1 S2 — a morphism with a two-sided inverse / objects so related.
       ★ iso_refl / iso_sym / iso_trans — SystemIso is an equivalence on objects.
-      ★ iso_injective (mono) / iso_surjective (epi) — an iso is both.
+      ★ iso_injective / iso_surjective — an iso is both, on the Elements map.
       ★ quotient_by_roles_iso — the quotient by the Roles-congruence is ISO to S (the trivial,
-        nothing-forgotten quotient); coarser congruences forget (④).
+        nothing-forgotten quotient) when the constitution is EquivalenceConstitution.
 
-    Why NOT the classical first iso theorem (S/ker f ≅ im f): it needs (a) carrier quotient TYPES (a
-    quotient axiom), (b) proof irrelevance to handle the image as a sub-type, and (c) the kernel pair
-    of f to be a CONGRUENCE — but in this Roles-PRESERVING category the kernel (f x = f y) need not
-    contain the Roles, so it is not a congruence in general.  All three break 0-axiom or fail here.  We
-    give instead what DOES hold: iso = equivalence + mono + epi, and the quotient spectrum.
+    Why NOT the classical first iso theorem (S/ker f ≅ im f) in general: it needs (a) carrier quotient
+    TYPES (a quotient axiom), (b) proof irrelevance to handle the image as a sub-type, and (c) the kernel
+    pair of f to be a CONGRUENCE — but in this Roles-PRESERVING category the kernel (f x = f y) need not
+    contain the Roles, so it is not a congruence in general.  This file gives what holds without these:
+    SystemIso is an equivalence, an iso is injective and surjective, the quotient by the Roles is an iso.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
       an ISO is an invertible morphism; SystemIso is an equivalence on objects and every iso is BOTH
-      mono and epi; the QUOTIENT SPECTRUM runs from the finest congruence (the Roles — an ISO, nothing
-      forgotten) to coarser ones (forgetful epis).
-    Roles (L4): iso / SystemIso; iso_injective / iso_surjective (mono / epi); quotient_by_roles_iso
+      injective and surjective; the QUOTIENT SPECTRUM is read from its proved end: the finest
+      congruence (the Roles) gives an ISO; coarser ones relate more (one example in ERRQuotient).
+    Roles (L4): iso / SystemIso; iso_injective / iso_surjective (on Elements); quotient_by_roles_iso
       (the trivial quotient).
     Elements (L1+P4): the systems; the morphisms; the congruences.
     P4 diagnostic (could it be otherwise?):
@@ -31,10 +31,10 @@
       (Roles, iso, nothing forgotten) to coarsest (full, maximal collapse): how much is forgotten is a
       free choice.
     Honesty wall:
-      NOT the classical first iso theorem (carrier quotient types + proof irrelevance + kernel-as-
-      congruence all fail 0-axiom / this category); we give iso-as-equivalence + mono+epi + the
-      quotient spectrum (quotient by the Roles = iso).  Ties ④ (ERRQuotient) and the mono/epi (sub/
-      quotient) language.  Reuses ERRComposition + ERRQuotient.  0 axioms.
+      NOT the classical first iso theorem (in general it needs carrier quotient types, proof
+      irrelevance and a kernel that is a congruence); proved here: iso-as-equivalence, injective +
+      surjective, quotient by the Roles = iso.  An iso compares carriers and Roles only: constitutions,
+      element levels and goals are outside the morphism test.  Reuses ERRQuotient.  0 axioms.
 
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -88,13 +88,13 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  AN ISO IS BOTH MONO AND EPI                                            *)
+(*  AN ISO IS INJECTIVE AND SURJECTIVE ON ELEMENTS                         *)
 (* ===================================================================== *)
 
 (** Injectivity of the underlying map (a mono witness). *)
 Definition injective_map {A B : Type} (f : A -> B) : Prop := forall x y, f x = f y -> x = y.
 
-(** ★★ An iso is MONO (injective). *)
+(** ★★ An iso is INJECTIVE on Elements. *)
 Lemma iso_injective : forall {L} {S1 S2 : FunctionalSystem L} (m : ERRMorphism S1 S2),
   iso m -> injective_map (err_map m).
 Proof.
@@ -104,7 +104,7 @@ Proof.
   - rewrite H. exact (Hmm y).
 Qed.
 
-(** ★★ An iso is EPI (surjective). *)
+(** ★★ An iso is SURJECTIVE on Elements. *)
 Lemma iso_surjective : forall {L} {S1 S2 : FunctionalSystem L} (m : ERRMorphism S1 S2),
   iso m -> surjective (err_map m).
 Proof. intros L S1 S2 m [mi [_ Hmi]] y. exists (err_map mi y). exact (Hmi y). Qed.
@@ -148,10 +148,10 @@ Qed.
 
 (** ★★★ ISOMORPHISM & the QUOTIENT SPECTRUM:
       (equivalence) SystemIso is reflexive, symmetric, transitive;
-      (mono+epi)    every iso is both injective and surjective;
+      (bijective)   every iso is both injective and surjective on Elements;
       (spectrum)    the quotient by the finest congruence (the Roles) is an iso — nothing forgotten.
-    Iso is an equivalence on objects and is both mono and epi; the quotient runs a spectrum from iso
-    (finest) to maximal collapse (coarsest). *)
+    The converse of (bijective) is not claimed: an inverse must also preserve the Roles.  The coarse
+    end of the spectrum is the example ERRQuotient.quotient_collapses. *)
 Theorem err_iso :
   (forall (L : Level) (S : FunctionalSystem L), SystemIso S S)
   /\ (forall (L : Level) (S1 S2 : FunctionalSystem L), SystemIso S1 S2 -> SystemIso S2 S1)
@@ -178,11 +178,11 @@ Print Assumptions err_iso.
 (*  8 Qed, 0 Admitted, 0 axioms.                                             *)
 (*  Deepens ④: ISOMORPHISM + the QUOTIENT SPECTRUM (honest 0-axiom stand-in    *)
 (*  for the first iso theorem).  iso / SystemIso; iso_refl/_sym/_trans         *)
-(*  (equivalence on objects); iso_injective (mono) / iso_surjective (epi);     *)
+(*  (equivalence on objects); iso_injective / iso_surjective (on Elements);    *)
 (*  roles_congruence + fs_quot_inv + quotient_by_roles_iso (quotient by the    *)
 (*  finest congruence = the Roles is an ISO — nothing forgotten; coarser       *)
 (*  congruences forget, cf. ERRQuotient.quotient_collapses).  Capstone err_iso.*)
-(*  HONEST: NOT S/ker f =~ im f — that needs carrier quotient types (a         *)
-(*  quotient axiom) + proof irrelevance + kernel-as-congruence, all of which   *)
-(*  fail 0-axiom / this Roles-preserving category.                            *)
+(*  HONEST: NOT S/ker f =~ im f in general (see ERRFirstIso.v); a bijective    *)
+(*  morphism is not claimed to be an iso — the inverse must preserve Roles;    *)
+(*  constitutions and element levels are outside the morphism test.           *)
 (* ========================================================================= *)

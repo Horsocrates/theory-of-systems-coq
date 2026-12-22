@@ -1,22 +1,22 @@
-(** * ERRQuotient.v — thread ④: QUOTIENT systems, the DUAL of sub-systems.  A sub-system REFINES (a
-      subset, embedded by a mono — ERRDynamicsInvariant.restrict); a quotient COARSENS the Roles by a
-      congruence (an equivalence ⊇ the Roles), forgetting distinctions, and is surjected onto by an epi.
+(** * ERRQuotient.v — thread ④: QUOTIENT systems, the COUNTERPART of sub-systems.  A sub-system REFINES
+      (a subset, embedded — ERRDynamicsInvariant.restrict); a quotient COARSENS the Roles by a congruence
+      (an equivalence ⊇ the Roles) on the SAME carrier; the quotient map is the identity on Elements.
 
       ★ congruence S E — an equivalence E on the Elements that CONTAINS the Roles (so the quotient map
         is a morphism).  fs_quotient S E — same carrier, Roles COARSENED to E, Rules = Equivalence.
-      ★ The quotient morphism fs_quot : S → S/E is SURJECTIVE (an epi) — fs_quot_surjective.
-      ★ CO-UNIVERSAL PROPERTY (dual to the product/coproduct mediator): any g : S → T that RESPECTS the
-        congruence (E-related ↦ T-related) factors UNIQUELY through the quotient (fs_quot_factor,
-        fs_quot_factor_unique).
-      ★ A quotient FORGETS distinctions: two P4-distinct elements (true ≠ false) become related in the
-        quotient (quotient_collapses) — the dual of a sub-system, which adds distinctions/constraints.
+      ★ The quotient morphism fs_quot : S → S/E is SURJECTIVE on Elements — fs_quot_surjective.
+      ★ FACTORIZATION (compare the product/coproduct mediator): any g : S → T that RESPECTS the
+        congruence (E-related ↦ T-related) factors through the quotient, UNIQUELY up to pointwise
+        equality of maps (fs_quot_factor, fs_quot_factor_unique).
+      ★ A quotient RELATES more: two distinct elements (true ≠ false) become related in the quotient
+        (quotient_collapses); the elements stay distinct, and a sub-system works the other way.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
-      a QUOTIENT coarsens the Roles by a congruence (equivalence ⊇ Roles); the quotient map is an EPI
-      (surjective); a congruence-respecting morphism factors UNIQUELY through it (co-universal); this is
-      the DUAL of a sub-system (a mono that refines).
-    Roles (L4): congruence (the coarsening relation); fs_quotient; fs_quot (the epi); fs_quot_mediator
+      a QUOTIENT coarsens the Roles by a congruence (equivalence ⊇ Roles); the quotient map is
+      surjective; a congruence-respecting morphism factors through it, uniquely up to pointwise
+      equality; a sub-system (an embedding that refines) is its counterpart.
+    Roles (L4): congruence (the coarsening relation); fs_quotient; fs_quot (the map); fs_quot_mediator
       (the co-mediator).
     Elements (L1+P4): the states (the carrier is UNCHANGED); the congruence; the systems.
     P4 diagnostic (could it be otherwise?):
@@ -25,9 +25,9 @@
     Honesty wall:
       QUOTIENT here = coarsening the Roles (SAME carrier), NOT a carrier quotient-TYPE (those need a
       quotient axiom — avoided to stay 0-axiom); the congruence must CONTAIN the Roles (so the quotient
-      map is a morphism) and be an equivalence (so S/E is a FunctionalSystem); the co-universal property
-      is at the Elements-map level (dual to ERRProductUniversal / ERRCoproduct).  The dual sub-system is
-      ERRDynamicsInvariant.restrict.  Reuses ERRComposition.  0 axioms.
+      map is a morphism) and be an equivalence (so S/E is a FunctionalSystem); the factorization is at
+      the Elements-map level, unique up to pointwise equality (compare ERRProductUniversal / ERRCoproduct).
+      A duality with the sub-system (ERRDynamicsInvariant.restrict) is not proved here.  0 axioms.
 
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -90,7 +90,7 @@ Proof.
   intros x y H. exact (proj2 HE x y H).
 Defined.
 
-(** ★★ The quotient morphism is SURJECTIVE (an epi). *)
+(** ★★ The quotient morphism is SURJECTIVE on Elements. *)
 Lemma fs_quot_surjective : forall {L} (S : FunctionalSystem L) E HE,
   surjective (err_map (fs_quot S E HE)).
 Proof. intros L S E HE y. exists y. reflexivity. Qed.
@@ -116,7 +116,7 @@ Lemma fs_quot_factor : forall {L} {S T : FunctionalSystem L} E HE
   err_morph_eq (err_comp (fs_quot S E HE) (fs_quot_mediator E HE g Hresp)) g.
 Proof. intros L S T E HE g Hresp x. reflexivity. Qed.
 
-(** ★★ UNIQUENESS of the co-mediator: any h with h ∘ quot = g equals the mediator. *)
+(** ★★ UNIQUENESS of the co-mediator: any h with h ∘ quot = g equals the mediator pointwise. *)
 Lemma fs_quot_factor_unique : forall {L} {S T : FunctionalSystem L} E HE
   (g : ERRMorphism S T) Hresp (h : ERRMorphism (fs_quotient S E HE) T),
   err_morph_eq (err_comp (fs_quot S E HE) h) g ->
@@ -124,7 +124,7 @@ Lemma fs_quot_factor_unique : forall {L} {S T : FunctionalSystem L} E HE
 Proof. intros L S T E HE g Hresp h Hh x. exact (Hh x). Qed.
 
 (* ===================================================================== *)
-(*  A QUOTIENT FORGETS DISTINCTIONS (the dual of a sub-system)             *)
+(*  A QUOTIENT RELATES DISTINCT ELEMENTS (they stay distinct)              *)
 (* ===================================================================== *)
 
 (** A discrete bool-system (Roles = equality). *)
@@ -158,13 +158,13 @@ Proof. split; [ discriminate | exact I ]. Qed.
 (*  CAPSTONE                                                               *)
 (* ===================================================================== *)
 
-(** ★★★ THE QUOTIENT (dual of the sub-system):
-      (epi)          the quotient morphism S → S/E is surjective;
+(** ★★★ THE QUOTIENT (counterpart of the sub-system):
+      (surjective)   the quotient morphism S → S/E is surjective on Elements;
       (triad)        the carrier is kept, the Roles coarsened to the congruence E;
-      (co-universal) a congruence-respecting g factors UNIQUELY through the quotient;
-      (forgets)      a quotient collapses distinctions (true ≠ false become related).
-    A quotient coarsens the Roles by a congruence and is surjected onto by an epi — the exact dual of a
-    sub-system, which refines via a mono. *)
+      (factorization) a congruence-respecting g factors through the quotient, uniquely pointwise;
+      (relates)      distinct elements become related (true ≠ false), and stay distinct.
+    A quotient coarsens the Roles by a congruence on the same carrier — the counterpart of a
+    sub-system, which refines via an embedding.  The duality itself is not proved. *)
 Theorem err_quotient :
   (forall (L : Level) (S : FunctionalSystem L) E HE, surjective (err_map (fs_quot S E HE)))
   /\ (forall (L : Level) (S : FunctionalSystem L) E HE,
@@ -190,14 +190,14 @@ Print Assumptions err_quotient.
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
 (*  8 Qed, 0 Admitted, 0 axioms.                                             *)
-(*  Thread ④: QUOTIENT systems = dual of sub-systems.  congruence (equivalence *)
+(*  Thread ④: QUOTIENT systems (cf. sub-systems).  congruence (equivalence     *)
 (*  ⊇ Roles); fs_quotient (same carrier, Roles coarsened to E, Rules = Equiv): *)
 (*  fs_quotient_elements/roles.  fs_quot (the quotient morphism) +             *)
-(*  fs_quot_surjective (an EPI).  CO-UNIVERSAL: fs_quot_mediator +             *)
-(*  fs_quot_factor (mediator ∘ quot = g) + fs_quot_factor_unique.  FORGETS:    *)
-(*  SDisc/Efull collapses true≠false into a related pair (quotient_collapses) — *)
-(*  dual of a sub-system, which adds distinctions.  Capstone err_quotient.     *)
+(*  fs_quot_surjective.  FACTORIZATION: fs_quot_mediator +                     *)
+(*  fs_quot_factor (mediator ∘ quot = g) + fs_quot_factor_unique.  RELATES:    *)
+(*  SDisc/Efull makes true≠false a related pair (quotient_collapses);           *)
+(*  the elements stay distinct.  Capstone err_quotient.                        *)
 (*  HONEST: coarsen-Roles, NOT a carrier quotient-type (avoids the quotient    *)
-(*  axiom); congruence ⊇ Roles + equivalence; co-universal at the map level;   *)
-(*  dual sub-system = ERRDynamicsInvariant.restrict.                          *)
+(*  axiom); congruence ⊇ Roles + equivalence; uniqueness is pointwise;         *)
+(*  a duality with ERRDynamicsInvariant.restrict is not proved.               *)
 (* ========================================================================= *)
