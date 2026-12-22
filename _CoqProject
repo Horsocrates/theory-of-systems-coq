@@ -2316,3 +2316,4 @@ src/analysis/ConstructiveBaireHahnBanachAndTychonoff.v
 src/foundation/QuestionPriceHierarchyAndCantorBendixson.v
 src/numbertheory/ContinuedFractionTerminationAndLagrange.v
 src/stdlib/MinkowskiMatrixGatesAndVolumeSynthesis.v
+src/foundation/ERRRuleConsistency.v
