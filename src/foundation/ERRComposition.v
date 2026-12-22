@@ -19,8 +19,8 @@
 
     (B) PRODUCT — the whole built from two parts.  Elements compose as the product type; Roles as the
         product relation prod_rel; and the triad of the whole is the composition of the triads of the
-        parts (fs_product_elements/roles/rules).  But the RULES compose ONLY when the constitution is
-        product-closed:
+        parts (fs_product_elements/roles/rules).  The RULES are guaranteed to compose for every pair
+        when the constitution is product-closed (a single pair can still be checked directly):
           - equiv_product_closed : EquivalenceConstitution composes (product of equivalences);
           - trivial_product_closed : TrivialConstitution composes;
           - connex_not_product_closed : ConnexConstitution does NOT (a concrete counterexample) —
@@ -33,25 +33,25 @@
       (1) an E/R/R-morphism is a map on Elements that PRESERVES Roles; Rules are the frame, not
           transported — morphisms form a category;
       (2) a product composes Elements (pairs) and Roles (prod_rel) generically;
-      (3) the product's Rules compose ONLY if the constitution is product-closed — Rules gate
-          composability (equivalence yes, connex no);
+      (3) the product's Rules compose for every pair if the constitution is product-closed — Rules
+          gate composability (equivalence yes, connex no);
       (4) the projections fst/snd are genuine E/R/R-morphisms.
     Roles (L4): err_map = the Elements map; err_pres = Roles preservation; fs_product = the assembly;
       product_closed = the condition on Rules; fs_proj1/fs_proj2 = projection morphisms.
     Elements (L1+P4): the systems S1, S2; the pairs; prod_rel; the constitutions
       Equivalence/Trivial/Connex.
     P4 diagnostic (could it be otherwise?):
-      Composition is NOT free.  Elements and Roles compose generically; Rules compose only when
-      product-closed (the connex witness shows some Rules fail).  This is exactly the Кирпич-1
+      Composition is NOT free.  Elements and Roles compose generically; Rules compose for every pair
+      when product-closed (the connex witness shows some Rules fail).  This is exactly the Кирпич-1
       asymmetry — Rules are the hard tier; a morphism acts on the lower two, Rules are the frame.
     Honesty wall:
       a morphism does NOT transport Rules (a Constitution is a property of the whole, not pointwise) —
-      this is honest and IS the E/R/R structure.  The product is given for systems of the SAME
-      constitution (the same "kind") and demonstrated for equivalence; the general arbitrary-
-      constitution case is open (needs product_closed).  The product's UNIVERSAL PROPERTY
-      (uniqueness of the mediating morphism) is NOT proved — projections are given (genuine product
-      structure), not completeness (that is a later brick).  Built on FunctionalSystem (canonical
-      E/R/R object).  0 axioms (classic sits in Core_ERR's context, untouched — Print Assumptions).
+      this is honest and IS the E/R/R structure.  fs_product is given for two systems with the
+      equivalence constitution; it keeps the level L and gives each pair the level of its first
+      component.  Any shared product-closed constitution: ERRProductGeneral.v.  The product's
+      UNIVERSAL PROPERTY (uniqueness of the mediating morphism): ERRProductUniversal.v — here only
+      the projections are given.  Built on FunctionalSystem (canonical E/R/R object).
+      0 axioms (classic sits in Core_ERR's context, untouched — Print Assumptions).
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -235,7 +235,7 @@ Defined.
                   associative (Rules are the frame, not transported);
       (product)   the whole's triad is the composition of the parts' triads (Elements = pairs,
                   Roles = prod_rel, Rules = the shared constitution);
-      (Rules gate) the Rules compose iff product-closed — equivalence YES, connex NO.
+      (Rules gate) the Rules compose for every pair iff product-closed — equivalence YES, connex NO.
     Composition acts freely on Elements and Roles; Rules gate it — the Кирпич-1 asymmetry, now at
     the composition level. *)
 Theorem err_composition_capstone :
@@ -269,7 +269,7 @@ Print Assumptions err_composition_capstone.
 (*  genuine projections fs_proj1/fs_proj2 as morphisms.  Capstone               *)
 (*  err_composition_capstone.  HONEST: morphisms do not transport Rules        *)
 (*  (Constitution is whole-level); product shown for shared-constitution       *)
-(*  (equivalence), general case needs product_closed; universal property       *)
-(*  (uniqueness of mediator) NOT proved — next brick.  Ties Кирпич 1: Rules    *)
-(*  are the hard tier; composition free on E & R, gated on Rules.             *)
+(*  (equivalence); the general product-closed case: ERRProductGeneral.v; the   *)
+(*  universal property: ERRProductUniversal.v.  Ties Кирпич 1: Rules are the   *)
+(*  hard tier; composition free on E & R, gated on Rules.                     *)
 (* ========================================================================= *)

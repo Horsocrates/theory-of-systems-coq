@@ -37,8 +37,8 @@ Import ListNotations.
   a storey of the tower: no criterion and no system has the level L1, because nothing
   stands below L1 (L1_criterion_absurd, SystemCategory.v).
 
-  The elements of a system of level n+1 are systems of level n: a piece, a game,
-  a tournament.  So an element stands closer to the foundation than its system.
+  The elements of a system are systems, each one or more levels below the whole:
+  a piece, a game, a tournament.  So an element stands closer to the foundation.
 
   NOTATION: l1 << l2 means "l1 is closer to the foundation than l2",
             i.e. l1 is more fundamental, l2 is more derived.
@@ -278,7 +278,7 @@ Qed.
 (*                   PART V: INTENSIONAL IDENTITY (P3)                      *)
 (* ========================================================================= *)
 
-(** Two systems are intensionally equal iff their criteria match *)
+(** Intensional equality: the criterion, the position bound and the uniqueness policy match *)
 Definition systems_intensionally_equal {L : Level} 
   (S1 S2 : System L) : Prop :=
   sys_criterion L S1 = sys_criterion L S2 /\
@@ -616,8 +616,8 @@ End L5_Positionality.
     - Role assignment (E/R/R): L5 assigns each role to its determinate position
 
   FORMAL STATEMENT:
-    For any finite non-empty set S of Positions, L5 assigns the role
-    to min(S) — the first position in L5's constitutive order.
+    L5_resolve returns the least of the candidate positions and the default.
+    When some candidate is at most the default, the result is min(S), a candidate.
 
   CONTRAST WITH AC:
     AC asserts existence of a choice function on UNORDERED sets.
@@ -629,7 +629,7 @@ End L5_Positionality.
 
 Section L5_Resolution.
 
-(** L5 status assignment: the role belongs to the first position in L5 order *)
+(** L5 status assignment: the least of the candidate positions and the default *)
 Definition L5_resolve (candidates : list Position) (default : Position) : Position :=
   fold_right Nat.min default candidates.
 
@@ -1522,8 +1522,8 @@ End RealProcessConnection.
     A = A is the Law of Identity.  Essence: rules and necessary roles.
 
   LEVELS
-    Logic is the foundation (L1).  Systems begin at L2.  The elements of a system of
-    level n+1 are systems of level n.  There is no last level.
+    Logic is the foundation (L1).  System records begin at L2.  Every element stands
+    one or more levels below its whole.  There is no last level.
 
   THE LAWS OF LOGIC AND WHERE THIS FILE USES THEM
     L1  Identity               systems_intensionally_equal

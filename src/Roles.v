@@ -511,10 +511,10 @@ Section Construction.
      Boundary of the guarantee: fill checks the vacancy and eligibility.
      Whether the rules of the project can be obeyed together (WF5) is
      settled before any appointment in foundation/ERRRuleConsistency.v:
-     CheckedProject keeps a Plan, the rules of the same project and the
-     proof of WF5 in one record, and checked_fill is this fill on the
-     plan of that record. Called directly on a bare Plan, fill carries
-     no proof about the rules. *)
+     CheckedProject keeps a Plan, a specification of rules, their labels
+     by role and the proof of WF5 in one record; that the specification
+     fits the plan is justified separately. checked_fill is this fill on
+     that plan. Called directly on a bare Plan, fill has no such proof. *)
   Definition fill (s : State) (r : Key plan) (e : ElemOf L S)
       (free : occupant s r = None) (ok : eligible r e) : State.
   Proof.

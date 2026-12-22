@@ -1,32 +1,32 @@
-(** * ERRIrreducible.v — остаток: the E/R/R triad is IRREDUCIBLE — three independent degrees of
-      freedom; no aspect is determined by the other two (formalizes the paper's "three aspects, none
-      omittable").
+(** * ERRIrreducible.v — остаток: the E/R/R triad in three comparisons — each aspect varies while
+      the data that can be held fixed stay fixed (the formal shadow of the paper's "three aspects,
+      none omittable").
 
     The E/R/R paper claims the three aspects are inseparable ("one cannot have a distinction without
-    all three").  The formal shadow of "none omittable" is INDEPENDENCE: each aspect can vary while
-    the other two are held fixed, so no aspect is a function of the other two — the triad has three
-    genuine degrees of freedom and cannot be reduced to two.
+    all three").  The formal shadow of "none omittable" given here is VARIATION: Rules vary with
+    Elements and Roles fixed; Roles vary with Elements and Rules fixed; Elements vary with Rules
+    fixed.  A relation is typed over its domain, so Roles cannot be held fixed across two domains.
 
       ★ rules_independent    : Elements & Roles fixed, Rules differ (reuses Кирпич 1's BoolEq systems);
       ★ roles_independent    : Elements & Rules fixed, Roles differ (eq vs the full relation);
       ★ elements_independent : Rules fixed, Elements differ (unit vs bool — a different TYPE).
 
-    Together: the three vary independently, so the triad is irreducible.
+    Together: Rules are not fixed by (Elements, Roles), Roles by (Elements, Rules), Elements by Rules.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
       (1) Rules vary with Elements & Roles fixed; (2) Roles vary with Elements & Rules fixed;
-      (3) Elements vary with Rules fixed; (4) hence the triad has 3 independent DOF — irreducible.
-    Roles (L4): three witness-pairs of systems, each fixing two aspects and varying the third.
+      (3) Elements vary with Rules fixed; (4) hence no aspect is fixed by the data held fixed above.
+    Roles (L4): three witness-pairs of systems, each varying one aspect.
     Elements (L1+P4): the domains bool / unit; the relations eq / the full relation; the
       constitutions Trivial / Equivalence.
     P4 diagnostic (could it be otherwise?):
-      "none omittable" is formalized as independence: each aspect varies under the other two fixed, so
-      none is determined by the others.  Elements-variation is shown by a CHANGE OF TYPE (unit /= bool).
+      "none omittable" is formalized as variation: Rules and Roles each vary under the other two fixed;
+      Elements vary under Rules fixed, shown by a CHANGE OF TYPE (unit /= bool), equality on each side.
     Honesty wall:
-      "irreducible" here = three independent degrees of freedom, NOT the philosophical "a distinction
-      logically requires all three".  The witnesses are concrete (so the types align); a generic
-      existential over abstract systems would be heterogeneous (get_Roles depends on get_Elements).
+      "irreducible" here = these three variations, NOT the philosophical "a distinction logically
+      requires all three".  The witnesses are concrete (so the types align); the third comparison
+      fixes the constitution only, since get_Roles depends on get_Elements.
       0 axioms.
 
     STATUS: 4 Qed, 0 Admitted, 0 axioms
@@ -86,8 +86,8 @@ Proof.
   cbn in E. assert (Hft : false = true) by (rewrite E; exact I). discriminate Hft.
 Qed.
 
-(** ★ ELEMENTS vary independently: Rules (Trivial) fixed, Elements differ — unit vs bool, a different
-    TYPE (unit is a subsingleton, bool is not). *)
+(** ★ ELEMENTS vary: Rules (Trivial) fixed, Elements differ — unit vs bool, a different TYPE (unit is
+    a subsingleton, bool is not).  Roles are equality on each side, typed over its own domain. *)
 Lemma elements_independent :
   fs_constitution S_unit = fs_constitution BoolEqTrivial
   /\ get_Elements S_unit <> get_Elements BoolEqTrivial.
@@ -104,12 +104,12 @@ Qed.
 (*  CAPSTONE                                                               *)
 (* ===================================================================== *)
 
-(** ★★★ The E/R/R triad is IRREDUCIBLE: each aspect varies while the other two are fixed —
+(** ★★★ The E/R/R triad in three comparisons: each aspect varies —
       (Rules)    Elements & Roles fixed, Rules differ;
       (Roles)    Elements & Rules fixed, Roles differ;
       (Elements) Rules fixed, Elements differ (a different type).
-    Three independent degrees of freedom; no aspect is determined by the other two; "none omittable"
-    made precise. *)
+    Rules and Roles are each not determined by the other two; Elements are not determined by Rules;
+    "none omittable" is made precise in this sense. *)
 Theorem err_triad_irreducible :
   (get_Elements BoolEqTrivial = get_Elements BoolEqEquiv
      /\ get_Roles BoolEqTrivial = get_Roles BoolEqEquiv
@@ -129,11 +129,11 @@ Print Assumptions err_triad_irreducible.
 (* ========================================================================= *)
 (*  SUMMARY                                                                    *)
 (*  4 Qed, 0 Admitted, 0 axioms.                                             *)
-(*  The E/R/R triad is IRREDUCIBLE — three independent degrees of freedom:    *)
-(*  rules_independent (Кирпич 1 BoolEq systems), roles_independent (eq vs full        *)
-(*  relation), elements_independent (unit vs bool, a different type).  Each    *)
-(*  aspect varies with the other two fixed, so none is a function of the       *)
-(*  others.  Capstone err_triad_irreducible.  Formalizes the paper claim three *)
-(*  aspects none omittable as independence (3 DOF).  HONEST: independence,     *)
-(*  not logical necessity; concrete witnesses (types aligned).                *)
+(*  The E/R/R triad in three comparisons: rules_independent (Кирпич 1 BoolEq  *)
+(*  systems), roles_independent (eq vs full relation), elements_independent           *)
+(*  (unit vs bool, a different type).  Rules and Roles each vary with the      *)
+(*  other two fixed; Elements vary with Rules fixed (Roles are typed over      *)
+(*  Elements).  Capstone err_triad_irreducible.  Formalizes the paper claim    *)
+(*  three aspects none omittable as variation.  HONEST: variation, not         *)
+(*  logical necessity; concrete witnesses (types aligned).                    *)
 (* ========================================================================= *)

@@ -15465,7 +15465,7 @@
   "lines": [
    1204
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -16228,7 +16228,7 @@
    1694,
    1694
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -18570,7 +18570,7 @@
    1694,
    1694
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -19449,7 +19449,7 @@
    152,
    2219
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -19738,7 +19738,7 @@
    195
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -20782,7 +20782,7 @@
    815,
    2219
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -20805,7 +20805,7 @@
    815,
    2219
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -20846,7 +20846,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "Требование — поле crit_level_valid : crit_level_witness << L записи Criterion (:167). В главе (стр. 118–144) и в TheoryOfSystems_Core_ERR.v (P2_valid, :171) оно названо P2; в Judgments.v и FormationRules.v — P1 (has_type_implies_P1, p1_check). Это одно и то же условие под двумя именами.",
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -20878,7 +20878,7 @@
    2042,
    2222
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -20900,7 +20900,7 @@
    1103,
    1108
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -20923,7 +20923,7 @@
    815,
    2219
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -20942,7 +20942,7 @@
   "checked": "2026-11-13",
   "note": "Поле `fs_level_valid : forall e, fs_element_level e << L` записи `FunctionalSystem` (:1698) — требование, встроенное в запись, а не теорема; уровень элемента назначается полем `fs_element_level` (пробный файл: element_label_is_assigned). В записи `System L` метка одна на критерий (`crit_level_witness`, `crit_level_valid`, :163) и с областью критерия не связана; мост двух записей — `bridge_grading_valid` (foundation/ERRSystemBridge.v:107).",
   "lines": [],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -21058,7 +21058,7 @@
    2042,
    2222
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -26949,7 +26949,7 @@
    155,
    160
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -28339,7 +28339,7 @@
    1940,
    1943
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -29577,7 +29577,7 @@
    1517,
    1943
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -30446,7 +30446,7 @@
    1943
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -30776,7 +30776,7 @@
    1940,
    1943
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -30969,7 +30969,7 @@
    1943
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -30992,7 +30992,7 @@
    1517,
    1943
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31014,7 +31014,7 @@
    1518,
    1943
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31038,7 +31038,7 @@
    1940,
    1943
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31415,7 +31415,7 @@
   "lines": [
    340
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31437,7 +31437,7 @@
    340
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31459,7 +31459,7 @@
    342,
    745
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31833,7 +31833,7 @@
   "lines": [
    685
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31872,7 +31872,7 @@
   "lines": [
    685
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31918,7 +31918,7 @@
   "lines": [
    687
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31936,7 +31936,7 @@
   "verdict": "ok",
   "checked": "2026-11-13",
   "note": "исправлено 13.11 (Часть I, шаг 10, слово автора): было `Core_ERR.v` — файла с таким именем нет. Исправлено 13.11 (Часть I, шаг 10): на странице теперь полное имя файла.",
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -31957,7 +31957,7 @@
   "lines": [
    687
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -32086,7 +32086,7 @@
    745,
    745
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -32469,7 +32469,7 @@
    745,
    745
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -32493,7 +32493,7 @@
    745,
    745
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -37069,7 +37069,7 @@
   "lines": [
    303
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-05",
@@ -39758,7 +39758,7 @@
    216
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-05",
@@ -42525,7 +42525,7 @@
   "lines": [
    140
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-05",
@@ -49809,7 +49809,7 @@
   "lines": [
    206
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-08",
@@ -55703,7 +55703,7 @@
    1191,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -55724,7 +55724,7 @@
   "lines": [
    301
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -55743,7 +55743,7 @@
   "checked": "2026-11-13",
   "note": "level_lt_trans : forall l1 l2 l3, l1 << l2 -> l2 << l3 -> l1 << l3 (TheoryOfSystems_Core_ERR.v:104). Closed under the global context.",
   "lines": [],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -55762,7 +55762,7 @@
   "checked": "2026-11-13",
   "note": "Fixpoint level_lt (TheoryOfSystems_Core_ERR.v:68), запись `l1 << l2` (:74); иррефлексивность (:96) и транзитивность (:104) — леммы. В формализации L5 записан теоремой о заранее объявленном типе Level (L5_hierarchy, LawsFromDistinction.v:125); тип из закона не получен.",
   "lines": [],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -55809,7 +55809,7 @@
    1112,
    1126
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -55886,7 +55886,7 @@
    1194,
    1194
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -55974,7 +55974,7 @@
    300,
    1190
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -56002,7 +56002,7 @@
    1195
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -56074,7 +56074,7 @@
    1125,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -56172,7 +56172,7 @@
    1191,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -56274,7 +56274,7 @@
    1125,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -56448,7 +56448,7 @@
    1125,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -56799,7 +56799,7 @@
    1125,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -56955,7 +56955,7 @@
    1191,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -57257,7 +57257,7 @@
    1125,
    1192
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -57363,7 +57363,7 @@
    300,
    1190
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -58342,7 +58342,7 @@
    385
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59509,7 +59509,7 @@
   "claim": "Его заполнение в данный момент равно $0$, если оно свободно, и $1$, если занято.",
   "theorem": "fill_at",
   "file": "src/Roles.v",
-  "file_line": 520,
+  "file_line": 527,
   "file_num": 1054,
   "kind": "Lemma",
   "statement": "Lemma fill_at : forall s r e free ok, occupant (fill s r e free ok) r = Some e.",
@@ -59519,7 +59519,7 @@
   "checked": "2026-12-15",
   "note": "count по определению: 0 при None, 1 при Some; переходы — fill_at, release_at (назначенный стоит на месте, после освобождения место свободно). Closed under the global context. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026).",
   "lines": [],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -59538,7 +59538,7 @@
   "checked": "2026-12-15",
   "note": "Для списка назначений: при L4_grounded и политике UniquePerRole у двух строк с одним номером роли носитель один (grounded_unique_bearer). В ConcreteRoles это даёт сам тип места (slot_zero_or_one). Closed under the global context. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026).",
   "lines": [],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -59565,7 +59565,7 @@
    1045,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59593,7 +59593,7 @@
    1048,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59621,7 +59621,7 @@
    1048,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59723,7 +59723,7 @@
   "checked": "2026-12-15",
   "note": "ConcreteRoles: ключ роли — место; occupant возвращает option элемента; slot_zero_or_one — count = 0 и никого либо count = 1 и ровно один носитель. Состав ролей задаёт составитель плана (Plan). Пригодность носителя — поле qualified. Closed under the global context. Текст по словам автора 322-а, 325-а, 326-а (15.12.2026).",
   "lines": [],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -59749,7 +59749,7 @@
    1045,
    1045
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59776,7 +59776,7 @@
    1045,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59803,7 +59803,7 @@
    1045,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59824,7 +59824,7 @@
   "lines": [
    313
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59873,7 +59873,7 @@
    1048,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59942,7 +59942,7 @@
    1045,
    1045
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -59967,7 +59967,7 @@
    1048,
    1048
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60034,7 +60034,7 @@
    1049,
    1050
   ],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -60083,7 +60083,7 @@
    1048,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60240,7 +60240,7 @@
    1048,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60287,7 +60287,7 @@
    1048,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60305,7 +60305,7 @@
   "verdict": "ok",
   "checked": "2026-12-15",
   "note": "Шапка Roles.v:9–12: Elements ← L1, Roles ← L4, Rules ← L5; шапка ERRProcess.v:15: «Rules → determine → Roles → distinguish → Elements». Оба места — комментарии; страница называет их заголовками файлов.",
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -60354,7 +60354,7 @@
    1048,
    1048
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60432,7 +60432,7 @@
    1045,
    1045
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60585,7 +60585,7 @@
    1048,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60611,7 +60611,7 @@
    1045,
    1045
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60637,7 +60637,7 @@
    1045,
    1045
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60662,7 +60662,7 @@
    1048,
    1048
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60689,7 +60689,7 @@
    1045,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60716,7 +60716,7 @@
    1045,
    1051
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -60861,7 +60861,7 @@
   "checked": "2026-12-15",
   "note": "Верно: в TheoryOfSystems_Core_ERR.v есть position_occupied (:587); новые предикаты определены через него в src/foundation/StructuralPath.v, основной файл не менялся.",
   "lines": [],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -61010,7 +61010,7 @@
    1048,
    1048
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -61268,7 +61268,7 @@
   "lines": [
    1049
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -61398,7 +61398,7 @@
    1049,
    1050
   ],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -61420,7 +61420,7 @@
    1049,
    1050
   ],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -61568,7 +61568,7 @@
    1049,
    1050
   ],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -61590,7 +61590,7 @@
    1049,
    1050
   ],
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-02",
@@ -61608,7 +61608,7 @@
   "verdict": "ok",
   "checked": "2026-12-15",
   "note": "Roles.v:9–12 и ERRProcess.v:15–16 — комментарии шапок; StructuredSystem (:567) и Position (:564) объявлены в TheoryOfSystems_Core_ERR.v.",
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-04",
@@ -65278,7 +65278,7 @@
   "lines": [
    783
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-04",
@@ -66835,7 +66835,7 @@
    750
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-04",
@@ -67791,7 +67791,7 @@
   "lines": [
    293
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-06",
@@ -72996,7 +72996,7 @@
   "lines": [
    326
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-07",
@@ -74788,7 +74788,7 @@
   "lines": [
    245
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-07",
@@ -78993,7 +78993,7 @@
   "lines": [
    221
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-07",
@@ -80706,7 +80706,7 @@
   "lines": [
    149
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-07",
@@ -83116,7 +83116,7 @@
   "lines": [
    193
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-09",
@@ -101728,7 +101728,7 @@
    745,
    898
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-02",
@@ -104109,7 +104109,7 @@
   "lines": [
    255
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-06",
@@ -113390,7 +113390,7 @@
   "lines": [
    242
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-08",
@@ -121142,7 +121142,7 @@
   "lines": [
    939
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-03",
@@ -123044,7 +123044,7 @@
    244
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-05",
@@ -126199,7 +126199,7 @@
    252
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-05",
@@ -132740,7 +132740,7 @@
    1329,
    1356
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -134150,7 +134150,7 @@
    1329,
    1356
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -134174,7 +134174,7 @@
    1368
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -134195,7 +134195,7 @@
   "lines": [
    987
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -134214,7 +134214,7 @@
   "checked": "2026-11-13",
   "note": "`Fixpoint level_depth (l : Level) : nat` (:78): `L1` — 1, `LS l'` — `S (level_depth l')`.",
   "lines": [],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-01",
@@ -135155,7 +135155,7 @@
   "lines": [
    1368
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135176,7 +135176,7 @@
   "lines": [
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135200,7 +135200,7 @@
    139,
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135329,7 +135329,7 @@
   "lines": [
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135353,7 +135353,7 @@
    139,
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135377,7 +135377,7 @@
    139,
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135398,7 +135398,7 @@
   "lines": [
    184
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135419,7 +135419,7 @@
   "lines": [
    184
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135440,7 +135440,7 @@
   "lines": [
    184
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135492,7 +135492,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "P2 в Rocq — поле crit_level_valid записи Criterion (Core_ERR.v:167); P2_valid и P2_always_holds (Core_ERR.v:171, 174): условие выполнено у всякого критерия по построению. Отдельного свойства «корректна», равносильного P2, нет; имя ERR_WellFormed (Roles.v:290) занято другим условием — заметки, сомнительное место 4.",
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135513,7 +135513,7 @@
   "lines": [
    185
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135607,7 +135607,7 @@
   "lines": [
    188
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135665,7 +135665,7 @@
    139,
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135700,7 +135700,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "Равносильность — по определению, теоремы за ней нет: P2 — поле записи Criterion, P2_always_holds (Core_ERR.v:174) — forall L (C : Criterion L), P2_valid L C. Заметки, сомнительное место 4.",
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -135966,7 +135966,7 @@
   "lines": [
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -136115,7 +136115,7 @@
   "lines": [
    183
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -136136,7 +136136,7 @@
   "lines": [
    184
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -136157,7 +136157,7 @@
   "lines": [
    184
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -136178,7 +136178,7 @@
   "lines": [
    184
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -136450,7 +136450,7 @@
   "lines": [
    188
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -141367,7 +141367,7 @@
    174
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-10",
@@ -167180,7 +167180,7 @@
    249
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-14",
@@ -168798,7 +168798,7 @@
    220
   ],
   "auto": true,
-  "file_sha": "6f3b0f2fe7e3b8b6e9b9fd6b5185cc31a0fecbb8"
+  "file_sha": "329204e24b0c2b08ac24545077a2ba8b37fc2537"
  },
  {
   "batch": "audit-part-14",
@@ -169032,7 +169032,7 @@
    249
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-14",
@@ -169074,7 +169074,7 @@
   "lines": [
    249
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-14",
@@ -169116,7 +169116,7 @@
   "lines": [
    249
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-14",
@@ -169138,7 +169138,7 @@
    249
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-14",
@@ -178285,7 +178285,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-14",
@@ -178395,7 +178395,7 @@
    217
   ],
   "auto": true,
-  "file_sha": "e0dac2886be911b96f113b03dd2f9f9c5fac0f5c"
+  "file_sha": "697cf630a86c3cbb4a4e0a75d43008ec759524cf"
  },
  {
   "batch": "audit-part-14",
@@ -211851,7 +211851,7 @@
   "lines": [
    77
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-19",
@@ -224028,7 +224028,7 @@
    137,
    142
   ],
-  "file_sha": "73bcac4411413a61fe17c92ed592825582d5ba37"
+  "file_sha": "f1b0aa47d8c974ba382c5d7e08b1024c9f417bd1"
  },
  {
   "batch": "audit-part-00",
