@@ -1,40 +1,40 @@
 (** * ERRCombinationCalculus.v — the COMBINATION CALCULUS of the three tiers: when systems combine to
-      form a new system, each tier combines by a DIFFERENT operation, and the operations are ordered
-      by INCREASING CONSTRAINT — Elements (free product), Roles (meet-baseline, emergence-capable, plus
-      sequential composition), Rules (gated meet in the Constitution lattice).
+      form a new system, each tier combines by a DIFFERENT operation; read together, the operations
+      grow MORE CONSTRAINED — Elements (free product), Roles (product baseline that a relation on pairs
+      can exceed, plus sequential composition), Rules (gated meet in the refinement order).
 
-    This deepens the rank asymmetry (ERRRankAsymmetry.v: "Rules gate") into a full calculus: the
-    asymmetry is not just that Rules gate composability — it is that the THREE TIERS each combine by an
-    operation of a DIFFERENT character, and the character gets MORE CONSTRAINED as you go up:
+    This continues the rank asymmetry (ERRRankAsymmetry.v: "Rules gate") as a list of operations: the
+    asymmetry is not just that Rules gate composability — the THREE TIERS each combine by an
+    operation of a DIFFERENT character.  Read from the bottom up, the character is more constrained:
       Elements:  product (x)        — UNCONDITIONAL (every pair of elements exists);
-      Roles:     prod_rel (meet)    — a BASELINE the composite can STRICTLY EXCEED (emergence);
+      Roles:     prod_rel (product) — a BASELINE that a relation on pairs can STRICTLY EXCEED;
                  rcomp (sequential) — Roles also have an algebra (associative, unital);
-      Rules:     cmeet (lattice)    — GATED by product_closed: some Rules do NOT combine (connex).
+      Rules:     cmeet (meet)       — GATED by product_closed: connex is not product-closed.
 
     Anatomy of each constituent (the orders/algebras), then the combination law per tier.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
-      (1) on combining systems, each tier combines by a DIFFERENT operation, with constraint INCREASING
-          up the tiers;
+      (1) on combining systems, each tier combines by a DIFFERENT operation; the growth of constraint
+          up the tiers is a reading of the list below;
       (2) Elements combine by the product, UNCONDITIONALLY (every pair exists);
-      (3) Roles combine by the prod_rel meet-baseline, which the composite can STRICTLY EXCEED
-          (emergence); Roles also compose SEQUENTIALLY (rcomp: associative, unital);
-      (4) Rules combine by the lattice meet cmeet, GATED by product_closed (connex does NOT combine).
-    Roles (L4): cstronger/cmeet (the Rules lattice); rsub/rcomp (the Roles order + algebra); the
+      (3) Roles combine by the prod_rel baseline, which a relation on pairs can STRICTLY EXCEED
+          (the example is the full relation); Roles also compose SEQUENTIALLY (rcomp: associative, unital);
+      (4) Rules combine by the meet cmeet, GATED by product_closed (connex is not product-closed).
+    Roles (L4): cstronger/cmeet (the Rules order + meet); rsub/rcomp (the Roles order + algebra); the
       product type (Elements).
     Elements (L1+P4): Constitutions; relations; carriers; the concrete witnesses bool / eq / the full
       relation / equivalence / connex.
     P4 diagnostic (could it be otherwise?):
-      the answer DIFFERS per tier and GROWS: Elements no (the product is forced — every pair exists),
-      Roles yes-above-the-baseline (emergence is the freedom over prod_rel), Rules constrained (the
-      gate forbids connex).  That gradient IS the rank asymmetry realized as a combination calculus.
+      the answer DIFFERS per tier: Elements no (the product is forced — every pair exists),
+      Roles yes-above-the-baseline (a larger relation on pairs exists), Rules constrained (connex
+      is not product-closed).  The three tiers have no common measure here: the gradient is a reading.
     Honesty wall:
-      this is the abstract tier (orders, meets, the gate), deepening ERRRankAsymmetry from "Rules gate"
-      to "each tier combines by an operation of increasing constraint".  NOT a full lattice-theoretic
-      classification (no completeness of the Constitution lattice, no general emergence taxonomy);
-      witnesses are concrete.  cmeet is the lattice meet, NOT a claim that every composite's Rule IS
-      the meet (that needs both parts to satisfy both constitutions — flagged).  0 axioms.
+      this is the abstract tier (orders, meets, the gate), continuing ERRRankAsymmetry from "Rules gate"
+      to "each tier combines by its own operation".  The file proves a meet and a top of the refinement
+      order; no join is built, and the product-closed Rules are shown closed under meet only.  cmeet is
+      the meet, NOT a claim that every composite's Rule IS the meet.  product_closed is one condition on
+      both factors; whether a list of rules can be obeyed together is a separate question.  0 axioms.
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -116,7 +116,7 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  RULES — the top tier: the Constitution LATTICE, with a combination GATE *)
+(*  RULES — the top tier: a refinement ORDER with a MEET, and a GATE        *)
 (* ===================================================================== *)
 
 (** The Rules order: a Constitution refines another if everything it accepts, the other accepts. *)
@@ -139,12 +139,12 @@ Lemma cmeet_glb : forall (C C1 C2 : Constitution),
   cstronger C C1 -> cstronger C C2 -> cstronger C (cmeet C1 C2).
 Proof. intros C C1 C2 H1 H2 D R HC. split; [ apply H1 | apply H2 ]; exact HC. Qed.
 
-(** ★ TrivialConstitution is the TOP of the lattice (everything refines it). *)
+(** ★ TrivialConstitution is the TOP of the refinement order (everything refines it). *)
 Lemma trivial_top : forall C, cstronger C TrivialConstitution.
 Proof. intros C D R _. exact I. Qed.
 
-(** ★★ The COMBINABLE Rules (the product-closed ones) are themselves closed under meet — they form a
-    SUB-LATTICE.  So the gate is structured: combinability is preserved by meet. *)
+(** ★★ The COMBINABLE Rules (the product-closed ones) are themselves closed under meet.  Closure under
+    a join is not claimed.  So the gate is structured: combinability is preserved by meet. *)
 Lemma cmeet_product_closed : forall C1 C2,
   product_closed C1 -> product_closed C2 -> product_closed (cmeet C1 C2).
 Proof.
@@ -158,14 +158,14 @@ Qed.
 (* ===================================================================== *)
 
 (** ★★★ THE COMBINATION CALCULUS: when systems combine to form a new system, each tier combines by a
-    different operation, of INCREASING CONSTRAINT:
+    different operation:
       (Elements, FREE)   every pair of elements exists — the product is unconditional;
-      (Roles, EMERGENT)  the product is a meet-baseline the composite can STRICTLY EXCEED;
-      (Roles, ALGEBRA)   Roles also compose sequentially, with the identity a unit;
-      (Rules, LATTICE)   Constitutions form a lattice (meet = greatest lower bound) ...
-      (Rules, SUBLATTICE) ... the combinable (product-closed) Rules are closed under meet ...
-      (Rules, GATED)     ... but combination is GATED: equivalence combines, connex does NOT.
-    Elements free < Roles meet-with-emergence < Rules gated meet — the rank asymmetry as a calculus. *)
+      (Roles, BASELINE)  a relation on pairs can STRICTLY EXCEED the componentwise product;
+      (Roles, ALGEBRA)   Roles also compose sequentially, with the identity a left unit;
+      (Rules, MEET)      under refinement, cmeet is the greatest lower bound ...
+      (Rules, CLOSURE)   ... the combinable (product-closed) Rules are closed under meet ...
+      (Rules, GATED)     ... and the gate is real: equivalence is product-closed, connex is not.
+    Elements free, Roles baseline-with-excess, Rules gated meet — the growth of constraint is a reading. *)
 Theorem err_combination_calculus :
   (forall (A B : Type) (a : A) (b : B), exists p : A * B, fst p = a /\ snd p = b)
   /\ (exists (m1 m2 : bool -> bool -> Prop) (R : (bool * bool) -> (bool * bool) -> Prop),
@@ -193,12 +193,12 @@ Print Assumptions err_combination_calculus.
 (*  pair exists, unconditional).  ROLES — rsub (order: rsub_refl/trans),       *)
 (*  rcomp (sequential algebra: rcomp_assoc/id_l/id_r), roles_super_additive    *)
 (*  (EMERGENCE: composite Roles strictly exceed the prod_rel baseline).  RULES *)
-(*  — cstronger/cmeet (Constitution lattice: cmeet_refines_l/r, cmeet_glb,     *)
-(*  trivial_top), cmeet_product_closed (combinable Rules = a sub-lattice), and *)
+(*  — cstronger/cmeet (refinement order: cmeet_refines_l/r, cmeet_glb,         *)
+(*  trivial_top), cmeet_product_closed (combinable Rules: closed by meet), and *)
 (*  the GATE (equiv_product_closed YES, connex_not_product_closed NO).         *)
-(*  Capstone err_combination_calculus.  Deepens ERRRankAsymmetry "Rules gate"  *)
-(*  into a full calculus: Elements free < Roles meet+emergence < Rules gated.  *)
-(*  HONEST: abstract tier; concrete witnesses; no lattice-completeness / no    *)
-(*  general emergence taxonomy; cmeet is the meet, not the claim that every     *)
+(*  Capstone err_combination_calculus.  Extends ERRRankAsymmetry "Rules gate"  *)
+(*  as a list: Elements free, Roles baseline+excess, Rules gated (a reading).  *)
+(*  HONEST: abstract tier; concrete witnesses; no join is built, closure of    *)
+(*  the combinable Rules is under meet only; cmeet is not the claim that every  *)
 (*  composite Rule IS the meet.                                               *)
 (* ========================================================================= *)

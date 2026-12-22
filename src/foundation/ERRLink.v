@@ -6,21 +6,21 @@
     systems stand side by side; boundaries are taken by the operator; one
     element can occupy roles of many systems (the simul); record-systems
     stand on top of the STATUSES of other systems (the table over results).
-    This file gives the canon its named machine carrier, closing the three
-    correspondence gaps of the audit (TS-11): (a) the link by name, (b) the
-    shared element, (c) the record-system over statuses.
+    This file gives the canon named models for three audit points (TS-11):
+    (a) the link by name, (b) the shared element, (c) the record-system over
+    statuses.  The new system's goal and the choice of boundary are outside.
 
     Elements: carriers of two systems; the sum and pair carriers; boards of
               a simul; games with interiors; results (statuses); points.
     Roles:    links_across = the LINK (relates across the boundary);
               the shared element (one master on many boards); the table as
               the record-system reading statuses.
-    Rules:    the no-link poles are theorems (the sum never relates across;
-              the separable pair is exactly a product); a link EXCEEDS both
-              poles — a linked composite is not any sum, the parity-linked
-              pair is not any product; a linked whole IS a system
-              (equivalence): interaction births a system; the table is a
-              function of statuses alone and conserves total points.
+    Rules:    the no-link pole is a theorem (the sum never relates across;
+              separable means: a product, by definition); a link EXCEEDS both
+              poles — a linked composite is not any sum (general), the parity
+              pair is not any product (one example); one linked whole is an
+              equivalence (the universal relation on two points); the table is
+              a function of statuses alone and conserves total points.
     Status:   all proved; self-contained (sum_rel/separability replicated
               locally per the stale-.vo house convention; canonical twins:
               ERRCoproduct.sum_rel, ERREntanglement.separable).
@@ -70,9 +70,9 @@ Proof.
   - exact (proj1 (HR _ _) H).
 Qed.
 
-(** Interaction births a system: a linked whole that IS an equivalence —
-    rule-governed through and through, hence a system, and reducible to
-    no sum of its sides. *)
+(** An example for "interaction births a system": the universal relation on
+    two points is a linked whole that IS an equivalence, and it is reducible
+    to no sum of its sides.  The goal of the new system is not modelled. *)
 Definition whole : unit + unit -> unit + unit -> Prop := fun _ _ => True.
 
 Theorem whole_is_system :
@@ -146,8 +146,8 @@ Theorem one_element_many_boards : forall k1 k2,
   board_operator k1 = board_operator k2.
 Proof. intros k1 k2. reflexivity. Qed.
 
-(** The boards stay distinct systems: states differ, the filler is
-    shared — systems intersect by an element without merging. *)
+(** In the model two board indices have different states and one operator:
+    systems intersect by an element without merging (time is not modelled). *)
 Definition board_state (k : nat) : nat := k.
 
 Theorem boards_not_merged : exists k1 k2,
@@ -210,7 +210,7 @@ Proof. intros A B f l. induction l; simpl; [reflexivity | rewrite IHl; reflexivi
 Lemma points_sum : forall rs, pointsA rs + pointsB rs = 2 * length rs.
 Proof. induction rs as [| r t IH]; [reflexivity | destruct r; simpl; lia]. Qed.
 
-(** The table is a lawful system of its own: every game distributes
+(** The table obeys a law of its own: every game distributes
     exactly two points — the total is conserved. *)
 Theorem points_conserved : forall gs,
   fst (table gs) + snd (table gs) = 2 * length gs.
@@ -219,7 +219,7 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(** ** 5. Capstone: the canon of interaction in one statement        *)
+(** ** 5. Capstone: four model statements for the canon              *)
 (* ================================================================ *)
 
 Theorem interaction_canon :
