@@ -1,9 +1,0 @@
-# Находки: `src/foundation/DistinctionCoDefinition.v`
-
-| место | находка | вес |
-|---|---|---|
-| карточка базы № 1965, поля «заголовок», «тема», «что ново», «классический аналог» | «трихотомия актуальное / потенциальное / отсутствующее» шире формул: `potential_on` равносилен со-определению сторон и содержит случай `actual_on` (`actual_is_potential`, строка 426), а `~ actual_on` равносильно `~ potential_on` (`absent_iff_no_potential`, строка 445); трёх взаимно исключающих случаев формулы не задают. Заключительная заметка файла (п. 5) это уже оговаривает, поля базы — нет | умеренно |
-| строки 34–40 | ведомость «Given / derived» шапки: L4 стоит в строке «derived from the two fields», а `exclusive` — в строке «given by the record»; по `L4_form_iff_L2_form` (строка 202) это одно утверждение, и читает оно одно поле — так говорит и заключительная заметка (п. 3: «this half itself comes from the field exclusive») | мелко |
-| строки 10–12 | в блоке E/R/R строка «Roles» перечисляет правила и сама называет их правилами («the two rules GIVEN as fields», «the single rule»); в шапке `Distinction.v` `exclusive` и `exhaustive` стоят в «Rules», а «Roles» — `positive` и `negative` | мелко |
-| карточка базы № 1965, поля «что ново», «оговорка», err.p4, «заметки аудита» | счёт прежней версии: «40 Qed», «остальные 41 декларация», «36 constructive declarations»; сейчас 45 утверждений и 51 объявление, без допущений 46. В заметках «four statements» объяснено тем, что лемма посчитана вместе со следствием; заключительная заметка файла называет четыре утверждения поимённо (лемма среди них), пятое объявление на `classic` — определение `distinction_of_by_steps` | мелко |
-| ведомость тома, глава I.2 | у `distinction_determined_by_sides` и `distinction_of_by_steps_eq` цена записана как `Distinction.classic`; по компилятору сейчас `Classical_Prop.classic` | мелко |
