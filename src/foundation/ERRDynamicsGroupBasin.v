@@ -1,43 +1,43 @@
 (** * ERRDynamicsGroupBasin.v — deepening the dynamics (thread ②, further): the TWO TEMPORAL
-      DIRECTIONS of a dynamics — BACKWARD (reversibility = a group action) and FORWARD (the basin of
+      DIRECTIONS of a dynamics — BACKWARD (reversibility: every power undone) and FORWARD (the basin of
       an attractor).
 
     ERRDynamicsArrow gave the two ARROWS (state vs time) and the attractor as a role-limit.  This file
     asks the two temporal questions of a dynamics:
 
-      ★ BACKWARD — can we undo it?  A REVERSIBLE dynamics makes every power invertible: g^n is a
-        two-sided inverse of f^n (reversible_iterate_inverse), so the powers form a GROUP action
-        (reversible_power_invertible).  The orbit is then FINITE (periodic — flip, the Element side,
-        a finite cyclic group) or an INFINITE ℤ-orbit (aperiodic — shift on ℤ, the role-limit side:
+      ★ BACKWARD — can we undo it?  A REVERSIBLE dynamics makes every power undoable: g^n undoes
+        f^n (reversible_iterate_inverse), so every n-step map has a left inverse
+        (reversible_power_invertible).  Two witnesses: a FINITE orbit (periodic — flip, the Element
+        side, returns in 2) and an INFINITE ℤ-orbit (aperiodic — shift on ℤ, the role-limit side:
         shift_aperiodic, the orbit never returns).  Reversibility undoes the STATE; the L5 time-arrow
         (ERRDynamicsArrow) still forbids stage-return.
 
       ★ FORWARD — where do orbits end up?  The BASIN of an attractor.  A COLLAPSE has a TOTAL arrival
-        basin: every state reaches `true` (collapse_basin_total).  A CONTRACTION (halve) shows the P4
-        gem: its attractor 0 is APPROACHED by convergence (bounded, Species I) but ARRIVED at by
-        nothing — (1/2)^n · x0 == 0 iff x0 == 0 (halve_arrival_only_zero).  The attractor is a
-        role-limit: actualized only at the fixed point itself (halve_one_approaches_never_arrives).
+        basin: every state reaches `true` (collapse_basin_total).  A CONTRACTION (halve) from 1 stays
+        bounded and takes the value 0 at no step (halve_one_approaches_never_arrives); a value 0 at
+        some step forces x0 == 0 (halve_arrival_only_zero).  That the orbit from 1 TENDS to 0 is
+        proved in ERRDynamicsArrow (the_halving_orbit_tends_to_zero); boundedness alone is weaker.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
-      a reversible dynamics' powers form a GROUP (every f^n invertible); its orbit RETURNS (finite —
-      Element) or NEVER returns (infinite ℤ-orbit — role-limit); a contraction's attractor is
-      APPROACHED (convergence, all starts) but ARRIVED at by nothing but the fixed point.
+      every power of a reversible dynamics can be undone (f^n has a left inverse); an orbit may RETURN
+      (finite — Element: flip) or NEVER return (infinite ℤ-orbit — role-limit: shift); halving from 1
+      APPROACHES 0 (ERRDynamicsArrow) and takes the value 0 at no step; only a zero start gives 0.
     Roles (L4): reversible / the iterate-inverse (the group); reaches / the basin (forward);
       shift / flip / collapse / halve (the witness dynamics).
     Elements (L1+P4): stages (nat); states (bool / ℤ / ℚ); the operators.
     P4 diagnostic (could it be otherwise?):
       the state-orbit could be finite (flip returns) OR infinite (shift never returns) — both real;
-      the contraction's attractor 0 could be ARRIVED at only FROM 0 — every other start merely
-      converges (a role-limit, never actual in finite time).  So "reaching" the attractor is, for a
-      contraction, a role-limit, not an Element-side event.
+      the value 0 could be ARRIVED at only FROM 0 — from any other start no finite step gives it
+      (from the start 1 the orbit tends to 0: a role-limit of this trajectory, never actual in finite
+      time).  So "reaching" 0 is, for halving from 1, a role-limit, not an Element-side event.
     Honesty wall:
-      discrete dynamics; reversibility = a two-sided inverse OPERATOR; the group is the iterate-inverse
-      (g^n ∘ f^n = id, reversible_power_invertible), NOT a full ℤ-indexed group object; convergence is
-      shown as boundedness (Species I, reusing halve_orbit_bounded), arrival as Qeq-exactness; the
-      EXHAUSTIVE periodic-or-aperiodic split is not claimed (two witnesses, not a dichotomy theorem).
-      Reuses ERRDynamics + ERRDynamicsArrow (flip / halve / bounded_orbit) + RoleLimitSpecies
-      (halfpow).  0 axioms.
+      discrete dynamics; reversibility = a two-sided inverse OPERATOR; what is proved for powers is the
+      iterate-inverse (g^n ∘ f^n = id, reversible_power_invertible), NOT a ℤ-indexed group object; this
+      file shows boundedness (Species I, reusing halve_orbit_bounded), NOT convergence — a bounded
+      orbit may oscillate; arrival is Qeq-exactness; the EXHAUSTIVE periodic-or-aperiodic split is not
+      claimed (two witnesses).  Reuses ERRDynamics + ERRDynamicsArrow (flip / halve / bounded_orbit)
+      + RoleLimitSpecies (halfpow).  0 axioms.
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -58,7 +58,7 @@ Arguments fs_element_level {L}.
 Arguments fs_level_valid {L}.
 
 (* ===================================================================== *)
-(*  BACKWARD — reversibility is a GROUP action (every power invertible)    *)
+(*  BACKWARD — reversibility: every power can be undone                    *)
 (* ===================================================================== *)
 
 (** Iteration commutes one step: f^(S k) x = f^k (f x). *)
@@ -73,7 +73,7 @@ Proof.
 Qed.
 
 (** ★★ The iterate-inverse: if g undoes f one step, then g^n undoes f^n — every POWER of a reversible
-    dynamics is invertible (the group law). *)
+    dynamics can be undone (g^n after f^n is the identity). *)
 Lemma reversible_iterate_inverse : forall {L} {Sys : FunctionalSystem L}
   (f g : InsideOperator Sys),
   (forall x, err_map g (err_map f x) = x) ->
@@ -87,7 +87,7 @@ Proof.
     rewrite IH. apply Hinv.
 Qed.
 
-(** ★★★ A REVERSIBLE dynamics is a GROUP action: the n-step map f^n is invertible for every n. *)
+(** ★★★ A REVERSIBLE dynamics can be undone at every length: each n-step map f^n has a left inverse. *)
 Lemma reversible_power_invertible : forall {L} (Sys : FunctionalSystem L) (f : InsideOperator Sys),
   reversible f -> forall n, exists h, forall x, h (evolve f x n) = x.
 Proof.
@@ -156,7 +156,7 @@ Qed.
 Close Scope Z_scope.
 
 (* ===================================================================== *)
-(*  The CONTRACTION's attractor — approached, never arrived (the P4 gem)   *)
+(*  The CONTRACTION and the value 0 — bounded, never arrived from 1        *)
 (* ===================================================================== *)
 
 Open Scope Q_scope.
@@ -179,8 +179,8 @@ Proof.
     rewrite IH. change (halfpow (S k)) with ((1#2) * halfpow k). ring.
 Qed.
 
-(** ★★ The contraction ARRIVES at its attractor 0 ONLY from 0 itself: (1/2)^n * x0 == 0 forces
-    x0 == 0.  Every other start merely CONVERGES (a role-limit, never actual in finite time). *)
+(** ★★ The contraction ARRIVES at the value 0 ONLY from 0 itself: (1/2)^n * x0 == 0 forces
+    x0 == 0.  From any other start no finite step gives 0 (the test is Qeq at one chosen step). *)
 Lemma halve_arrival_only_zero : forall (x0 : Q) n, evolve halve x0 n == 0 -> x0 == 0.
 Proof.
   intros x0 n H. rewrite evolve_halve_val in H.
@@ -189,9 +189,9 @@ Proof.
   - exact Hx.
 Qed.
 
-(** ★★★ The P4 gem: from x0 = 1 the orbit is BOUNDED (Species I — it converges to the attractor 0)
-    yet NEVER equals 0 (it only approaches).  The attractor is a role-limit: approached, never
-    arrived. *)
+(** ★★★ The P4 gem: from x0 = 1 the orbit is BOUNDED (Species I) and NEVER equals 0.  That it
+    tends to 0 is ERRDynamicsArrow.the_halving_orbit_tends_to_zero; together: 0 is a role-limit of
+    this trajectory — approached, never arrived. *)
 Lemma halve_one_approaches_never_arrives :
   (forall n, ~ (evolve halve 1 n == 0)) /\ bounded_orbit halve 1 (fun q => q).
 Proof.
@@ -206,13 +206,13 @@ Qed.
 (* ===================================================================== *)
 
 (** ★★★ DYNAMICS — the two temporal directions:
-      (group)        a reversible dynamics' powers are all invertible (a group action);
+      (undoing)      every power of a reversible dynamics has a left inverse;
       (finite orbit) flip is reversible and periodic (returns in 2 — the Element side);
       (infinite orbit) shift is reversible and aperiodic (never returns — the role-limit side);
       (total basin)  collapse's arrival basin is total (everything reaches `true`);
-      (role-limit attractor) the contraction approaches 0 but never arrives (approached, not actual).
-    Backward: reversibility is a group, orbit finite-or-infinite.  Forward: the basin — a collapse
-    arrives, a contraction only converges. *)
+      (no arrival)   halving from 1 is bounded and takes the value 0 at no step.
+    Backward: every power undone; two witnesses, finite and infinite.  Forward: the basin — a
+    collapse arrives, halving from 1 does not (its convergence to 0: ERRDynamicsArrow). *)
 Theorem err_dynamics_group_basin :
   (forall (L : Level) (Sys : FunctionalSystem L) (f : InsideOperator Sys),
      reversible f -> forall n, exists h, forall x, h (evolve f x n) = x)
@@ -233,16 +233,16 @@ Print Assumptions err_dynamics_group_basin.
 (*  SUMMARY                                                                    *)
 (*  12 Qed, 0 Admitted, 0 axioms.                                            *)
 (*  Deepens ERRDynamicsArrow (thread ②) along its two temporal directions.    *)
-(*  BACKWARD (group): iterate_commute + reversible_iterate_inverse (g^n undoes *)
-(*  f^n) => reversible_power_invertible (every power invertible = a group      *)
-(*  action).  Orbit finite (flip periodic, Element) vs infinite (shift on ℤ:   *)
+(*  BACKWARD: iterate_commute + reversible_iterate_inverse (g^n undoes         *)
+(*  f^n) => reversible_power_invertible (every power has a left                *)
+(*  inverse).  Orbit finite (flip periodic, Element) vs infinite (shift on ℤ:  *)
 (*  evolve_shift_val, shift_reversible, shift_aperiodic = never returns,       *)
 (*  role-limit).  FORWARD (basin): reaches; collapse_basin_total (collapse's   *)
-(*  arrival basin is total); the contraction's attractor is a role-limit —     *)
+(*  arrival basin is total); halving and the value 0 —                         *)
 (*  evolve_halve_val (closed form (1/2)^n*x0), halve_arrival_only_zero (0      *)
 (*  reached only from 0), halve_one_approaches_never_arrives (from 1: bounded  *)
-(*  Species I but never equals 0 — approached, not arrived).  Capstone         *)
-(*  err_dynamics_group_basin.  HONEST: discrete; group = iterate-inverse (not  *)
-(*  a ℤ-indexed group object); convergence = boundedness; arrival = Qeq; two   *)
+(*  Species I, never equals 0; convergence: ERRDynamicsArrow).  Capstone       *)
+(*  err_dynamics_group_basin.  HONEST: discrete; iterate-inverse (not          *)
+(*  a ℤ-indexed group object); bounded, not convergent; arrival = Qeq; two     *)
 (*  orbit witnesses (not a periodic-or-aperiodic dichotomy theorem).           *)
 (* ========================================================================= *)

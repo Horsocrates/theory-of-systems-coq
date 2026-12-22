@@ -1,5 +1,5 @@
 (** * ERRDynamicsAction.v — deepening the dynamics (thread ②, synthesis): TIME acts on a system as the
-      monoid (nat, +, 0); a point's RETURN-TIMES form a SUBMONOID that classifies its dynamics.
+      monoid (nat, +, 0); a point's RETURN-TIMES form a SUBMONOID; three witnesses differ by it.
 
     ERRDynamics/Arrow/GroupBasin/Conjugacy developed evolution, arrows, reversibility, conjugacy.  This
     file gives evolution its proper algebraic home and a new invariant:
@@ -11,12 +11,12 @@
         SUBMONOID of (nat, +): it contains 0 (return_times_zero) and is closed under + (closed).  Hence
         every multiple of a period is a return-time (return_times_multiples).
 
-      ★ IT CLASSIFIES THE POINT.  equilibrium <=> the FULL submonoid (every time returns,
+      ★ WHAT IT TELLS ABOUT THE POINT.  equilibrium <=> the FULL submonoid (every time returns,
         equilibrium_all_return; return at time 1 already forces equilibrium, return_one_equilibrium).
-        The three strata are realized:
+        Three witnesses differ by their return-times:
           shift (aperiodic) — return-times = {0} only (shift_return_only_zero);
-          flip (period 2)   — return-times contain 2*nat but NOT 1 (proper, nontrivial);
-          collapse (equilibrium) — return-times = ALL of nat.
+          flip at true (period 2) — return-times contain 2*nat but NOT 1 (proper, nontrivial);
+          collapse at true (equilibrium) — return-times = ALL of nat.
 
       ★ NATURAL.  The action is equivariant under conjugacy (conjugacy_evolve, reused): a relabeling
         intertwines the whole action.
@@ -24,20 +24,20 @@
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
       evolution is a MONOID ACTION of time (nat,+,0); the return-times of a point form a SUBMONOID
-      (contain 0, closed under +); WHICH submonoid classifies the point — {0} (aperiodic) < p*nat
-      (period p) < nat (equilibrium); the action is NATURAL (equivariant under conjugacy).
+      (contain 0, closed under +); the full submonoid = a fixed point; three witnesses — {0} (shift),
+      ⊇ 2*nat without 1 (flip), nat (collapse); the action is NATURAL (equivariant under conjugacy).
     Roles (L4): evolve (the action); return_times (the submonoid); shift/flip/collapse (the three
       strata); conjugacy_evolve (naturality).
     Elements (L1+P4): time (nat); the states; the operator.
     P4 diagnostic (could it be otherwise?):
       the submonoid laws (0 + closure) are FORCED by the action laws; but WHICH submonoid a point has
-      is contingent on its dynamics — {0}, p*nat, and nat are ALL realized (shift/flip/collapse), so
-      the classification is genuine, not collapsed to one.
+      is contingent on its dynamics — {0}, one with 2*nat and without 1, and nat are ALL realized
+      (shift/flip/collapse), so the three cases really differ.
     Honesty wall:
       the action is the discrete MONOID (nat,+) — NOT a group (no negative time unless reversible, cf.
-      ERRDynamicsGroupBasin); return-times is a SUBMONOID (0 + closure); for flip we show it contains
-      2*nat and excludes 1 (proper, nontrivial) WITHOUT claiming it equals 2*nat exactly; naturality =
-      conjugacy_evolve (reused).  Synthesizes thread ②.  0 axioms.
+      ERRDynamicsGroupBasin); return-times is a SUBMONOID (0 + closure) of ONE chosen point — what
+      happens away from that point it does not record; for flip: contains 2*nat and excludes 1 (exact:
+      flip_return_iff_even in ERRTierIIResidue); naturality = conjugacy_evolve (reused).  0 axioms.
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -114,7 +114,7 @@ Proof.
 Qed.
 
 (* ===================================================================== *)
-(*  THE SUBMONOID CLASSIFIES THE POINT                                     *)
+(*  THE SUBMONOID AND THE FIXED POINT; THREE WITNESSES                     *)
 (* ===================================================================== *)
 
 (** ★ Return at time 1 already forces an equilibrium. *)
@@ -158,10 +158,10 @@ Proof. apply equilibrium_all_return. exact collapse_has_fixed_point. Qed.
 (** ★★★ THE TIME-MONOID ACTION:
       (action)      evolution is a monoid action of (nat,+,0): evolve_zero + evolve respects +;
       (submonoid)   return-times contain 0 and are closed under + (a submonoid of (nat,+));
-      (classifies)  shift = {0} (aperiodic), flip ⊇ 2*nat but ∌ 1 (period 2), collapse = nat (equil.);
+      (witnesses)   shift = {0} (aperiodic), flip ⊇ 2*nat but ∌ 1 (period 2), collapse = nat (equil.);
       (natural)     the action is equivariant under conjugacy.
-    Time acts as a monoid; the return-time submonoid of a point classifies its dynamics; the action is
-    natural. *)
+    Time acts as a monoid; the return-times of a point form a submonoid and tell the three witnesses
+    apart; the action is natural. *)
 Theorem err_dynamics_action :
   (forall (L : Level) (S : FunctionalSystem L) (f : InsideOperator S) (x : get_Elements S),
      evolve f x 0 = x)
@@ -199,7 +199,7 @@ Print Assumptions err_dynamics_action.
 (*  evolve_add / action_zero / action_compose (the monoid action laws).        *)
 (*  return_times (the return-time set), return_times_zero + return_times_closed *)
 (*  (it is a SUBMONOID), return_times_multiples (every multiple of a period).   *)
-(*  CLASSIFICATION: return_one_equilibrium + equilibrium_all_return (equilibrium *)
+(*  THE POINT: return_one_equilibrium + equilibrium_all_return (equilibrium      *)
 (*  = full submonoid); shift_return_only_zero ({0}, aperiodic), flip_return_even *)
 (*  + flip_not_return_one (⊇2*nat, ∌1; period 2), collapse_return_all (nat;      *)
 (*  equilibrium).  Naturality = conjugacy_evolve (reused).  Capstone             *)

@@ -1,5 +1,5 @@
 (** * ERRDynamicsLyapunov.v — deepening the dynamics (thread ②, further): a LYAPUNOV function (a
-      ℚ-valued energy that never increases) certifies the bounded/attractor regime; STRICT descent
+      ℚ-valued energy that never increases) bounds the observed energy from above; STRICT descent
       rules out spurious recurrence.
 
     A Lyapunov function is the classical certificate of stability: a quantity that the dynamics never
@@ -7,8 +7,8 @@
 
       ★ Lyapunov f V — V does not increase under the step (V (f x) <= V x).  Then along the orbit V is
         MONOTONE non-increasing (lyapunov_nonincreasing) and BOUNDED by the start (lyapunov_bounded).
-      ★ Lyapunov certifies the BOUNDED regime — the V-sequence is a RegularLimit (Species I of the
-        finitization boundary H1): lyapunov_regular.  This is the attractor regime.
+      ★ The V-sequence is a RegularLimit (Species I of the finitization boundary H1): bounded ABOVE,
+        lyapunov_regular.  A bound on the observed energy; a lower bound is a separate premise.
       ★ StrictLyapunov f V — additionally V strictly DECREASES off equilibria.  Then a non-equilibrium
         point NEVER returns (not_equilibrium_no_return): strict descent forbids spurious cycles.
       ★ Witness: collapse with the indicator energy Vcol descends to its attractor `true`; the
@@ -16,17 +16,17 @@
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
-      an ENERGY non-increasing under the step certifies monotone DESCENT + BOUNDEDNESS (the attractor
-      regime, Species I of H1); STRICT descent off equilibria forbids non-equilibrium RECURRENCE.
+      an ENERGY non-increasing under the step certifies monotone DESCENT + an UPPER BOUND on the energy
+      (Species I of H1); STRICT descent off equilibria forbids non-equilibrium RECURRENCE.
     Roles (L4): Lyapunov / StrictLyapunov (the certificate); lyapunov_nonincreasing / _bounded /
       _regular (descent + bound + Species I); not_equilibrium_no_return; the collapse witness.
     Elements (L1+P4): the states; the ℚ-energy V; the operator.
     P4 diagnostic (could it be otherwise?):
-      the energy is a CONTINGENT certificate; when one exists, the dynamics is confined to the bounded
-      regime (Species I) — each V (evolve n) is finite/actual (P4), the infimum a role-limit.
+      the energy is a CONTINGENT certificate; when one exists, the observed energy stays under its
+      start (Species I) — each V (evolve n) is finite/actual (P4); a lower bound is not given by it.
     Honesty wall:
-      "attractor" = BOUNDEDNESS (RegularLimit, Species I) + monotone descent, NOT a proof of
-      convergence to a specific point (that needs metric completeness = the role-limit); strict ⟹
+      what is certified = an UPPER bound on the energy (RegularLimit) + monotone descent, NOT
+      convergence of the states to a point and NOT a lower bound (the energy may fall forever); strict ⟹
       no-return is the CONSTRUCTIVE contrapositive (a non-equilibrium never returns), avoiding LEM;
       witness = collapse (bool carrier, so no lra/Qabs friction).  Reuses ERRDynamics (evolve /
       equilibrium / collapse) + RoleLimitSpecies (RegularLimit, classic-free use).  0 axioms.
@@ -84,8 +84,8 @@ Proof.
   - apply Qle_trans with (V (evolve f x n)); [ apply lyapunov_step; assumption | exact IH ].
 Qed.
 
-(** ★★★ A Lyapunov function certifies the BOUNDED regime: the energy sequence is a RegularLimit
-    (Species I of the finitization boundary H1) — the attractor regime. *)
+(** ★★★ A Lyapunov function bounds the energy from ABOVE: the energy sequence is a RegularLimit
+    (Species I of the finitization boundary H1).  The bound concerns the energy, not the states. *)
 Lemma lyapunov_regular : forall {L} {S : FunctionalSystem L} (f : InsideOperator S)
   (V : get_Elements S -> Q),
   Lyapunov f V -> forall x, RegularLimit (fun n => V (evolve f x n)).
@@ -157,10 +157,10 @@ Qed.
 (** ★★★ LYAPUNOV STABILITY:
       (descent)     a Lyapunov energy is monotone non-increasing along the orbit;
       (bounded)     it is bounded by its starting value;
-      (attractor)   it certifies the bounded regime — a RegularLimit (Species I, H1);
+      (regular)     the energy sequence is a RegularLimit — bounded above (Species I, H1);
       (no cycles)   a strict Lyapunov energy forbids non-equilibrium recurrence;
       (witness)     collapse descends to its attractor `true`; `false` never returns.
-    A non-increasing energy certifies descent and confinement to the bounded (attractor) regime; strict
+    A non-increasing energy certifies descent of the energy and an upper bound on it; strict
     descent forbids spurious recurrence. *)
 Theorem err_dynamics_lyapunov :
   (forall (L : Level) (S : FunctionalSystem L) (f : InsideOperator S) (V : get_Elements S -> Q),
@@ -191,12 +191,12 @@ Print Assumptions err_dynamics_lyapunov.
 (*  Deepens thread ②: LYAPUNOV stability.  Lyapunov f V (energy non-increasing *)
 (*  under the step); lyapunov_step / _bounded / _nonincreasing (monotone        *)
 (*  descent + bound by start); lyapunov_regular (the energy sequence is a       *)
-(*  RegularLimit — Species I of H1, the attractor regime).  StrictLyapunov      *)
+(*  RegularLimit — Species I of H1, bounded above).  StrictLyapunov             *)
 (*  (strict off equilibria) => not_equilibrium_no_return (non-equilibria never  *)
 (*  recur, constructive contrapositive — no LEM).  WITNESS: Vcol indicator,     *)
 (*  collapse_lyapunov + collapse_strict + collapse_false_never_returns (collapse *)
 (*  descends to attractor `true`, `false` never returns).  Capstone             *)
-(*  err_dynamics_lyapunov.  HONEST: attractor = boundedness (RegularLimit) +    *)
-(*  descent, not point-convergence (needs completeness = role-limit); bool      *)
+(*  err_dynamics_lyapunov.  HONEST: upper bound on energy (RegularLimit) +      *)
+(*  descent, not point-convergence and not a lower bound; bool                  *)
 (*  witness avoids lra/Qabs friction.                                          *)
 (* ========================================================================= *)

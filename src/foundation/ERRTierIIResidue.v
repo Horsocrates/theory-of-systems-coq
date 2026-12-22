@@ -4,7 +4,7 @@
 
       ★ WALL 1 (ERRDynamicsConjugacy: "set-conjugacy, Roles-preservation not required").  Strengthen to
         a ROLES-PRESERVING iso-conjugacy (the relabeling is an ERRMorphism iso).  iso_conjugate_is_
-        conjugate: this is STRONGER — it implies the plain set-conjugacy.  Inhabited (flip).
+        conjugate: it implies the plain set-conjugacy (one direction).  Inhabited (flip).
 
       ★ WALL 2 (ERRDynamicsAction: "flip's return-submonoid ⊇ 2*nat, not exactly").  Pin it EXACTLY:
         return_times flip true n <-> Nat.Even n.
@@ -16,7 +16,7 @@
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
-      sameness-of-dynamics can be carried by a Roles-PRESERVING iso (stronger than a set-bijection);
+      sameness-of-dynamics can be carried by a Roles-PRESERVING iso (it yields a set-conjugacy);
       flip's return-time submonoid is EXACTLY the evens; a sub-OBJECT is a genuine constituted system
       whenever the constitution survives restriction to a subset.
     Roles (L4): IsoConjugate (Roles-preserving conjugacy); return_times/Nat.Even (the exact submonoid);
@@ -26,11 +26,11 @@
       all three were UNFORCED lightnesses (set-vs-iso, ⊇-vs-exact, map-vs-system) — none is a role-limit,
       so each dissolves with more work; the constitutive H1 wall is untouched.
     Honesty wall:
-      iso-conjugacy IMPLIES set-conjugacy (strictly stronger; not conversely without the Roles data);
+      iso-conjugacy IMPLIES set-conjugacy (that the converse fails is NOT proved in this file);
       the inclusion's mono-ness (injectivity) is the separate proof-irrelevance / decidability question
       (handled finitely in ERRFiniteQuotient) — here we give the sub-system OBJECT + the inclusion
-      morphism; restriction_stable is shown for Equivalence and Trivial.  Reuses ERRDynamics*,
-      ERRDynamicsConjugacy, ERRIso, ERRComposition.  0 axioms.
+      morphism for ANY subset; the step restricted to it (for an invariant subset) is not built here;
+      restriction_stable is shown for Equivalence and Trivial.  Reuses ERRDynamics*, ERRIso.  0 axioms.
 
     STATUS: 9 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -62,8 +62,8 @@ Definition IsoConjugate {L} {S S' : FunctionalSystem L} (f : InsideOperator S) (
   exists phi : ERRMorphism S S',
     iso phi /\ (forall x, err_map phi (err_map f x) = err_map f' (err_map phi x)).
 
-(** ★★ A Roles-preserving iso-conjugacy IMPLIES the (weaker) set-conjugacy — so it is strictly
-    stronger: the wall ("Roles-preservation not required") dissolves by requiring it. *)
+(** ★★ A Roles-preserving iso-conjugacy IMPLIES the set-conjugacy (the converse is not treated
+    here): the wall ("Roles-preservation not required") dissolves by requiring it. *)
 Lemma iso_conjugate_is_conjugate : forall {L} {S S' : FunctionalSystem L}
   (f : InsideOperator S) (f' : InsideOperator S'),
   IsoConjugate f f' -> Conjugate f f'.
@@ -161,7 +161,7 @@ Proof. intros. split; [ reflexivity | split; reflexivity ]. Qed.
 (* ===================================================================== *)
 
 (** ★★★ THE THREE RESIDUAL TIER-II WALLS DISSOLVED:
-      (conjugacy)   a Roles-preserving iso-conjugacy implies set-conjugacy (stronger), and is inhabited;
+      (conjugacy)   a Roles-preserving iso-conjugacy implies set-conjugacy, and is inhabited;
       (flip exact)  flip's return-time submonoid is EXACTLY the evens;
       (sub-system)  a restriction-stable constitution gives a genuine sub-FunctionalSystem.
     Each was an unforced lightness, not a role-limit; the constitutive H1 wall is untouched. *)
@@ -194,7 +194,7 @@ Print Assumptions err_tier2_residue.
 (*  = exactly the evens, via Nat.even_spec).  WALL 3: restriction_stable +     *)
 (*  equiv/trivial_restriction_stable + fs_subsystem (a genuine sub-Functional  *)
 (*  System) + fs_incl (inclusion morphism) + fs_subsystem_triad.  Capstone     *)
-(*  err_tier2_residue.  HONEST: iso-conjugacy is strictly stronger; the        *)
+(*  err_tier2_residue.  HONEST: iso-conjugacy implies set-conjugacy; the       *)
 (*  inclusion's injectivity (mono) is the separate PI/decidability question    *)
 (*  (ERRFiniteQuotient) — here the sub-system OBJECT + inclusion are given.    *)
 (*  None of the three is a role-limit; the H1 wall (Tier III) is untouched.    *)

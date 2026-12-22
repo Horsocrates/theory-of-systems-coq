@@ -1,4 +1,4 @@
-(** * MandelbrotERR.v -- Mandelbrot set as universal classifier in Q^2
+(** * MandelbrotERR.v -- Mandelbrot iteration in Q^2: exact orbits at chosen parameters
 
     STATUS: 35 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: May 2026
@@ -11,9 +11,9 @@
                           stays bounded }.
     Treated as a "set" in C.
 
-    E/R/R view: M is not a set-like Element. M is a CLASSIFIER --
-    a partial function `behaviour : C -> {bounded, escape, period-k}`
-    obtained by running an R-rule for each c.
+    E/R/R view: M is not a set-like Element. M is read as a CLASSIFIER --
+    behaviour per parameter c (bounded, escape, period-k), obtained by running
+    the rule for that c. The file computes orbits; the classifier is not defined.
 
     Three formulas:
 
@@ -23,30 +23,30 @@
         - mod_sq |z|^2 in Q
         - "the set M itself" is NOT an Element (P4)
 
-      R-formula (Roles, L4) -- spectrum of behaviours:
-        - period-1 fixed (e.g. c = 0)
-        - period-2 cycle (e.g. c = -1)
-        - pre-periodic (e.g. c = -2, c = i)
-        - escape to infinity (e.g. c = 1)
-        - bounded non-periodic (rare, on the boundary)
+      R-formula (Roles, L4) -- behaviours seen in the computed examples:
+        - fixed at zero for all n (c = 0)
+        - values 0 and -1 alternate at steps 1-4 (c = -1)
+        - a repeated value after a first stretch (c = -2, c = i)
+        - outside the radius 2 at a computed step (c = 1, c = 3)
+        - bounded non-periodic orbits are not treated in this file
 
       R-formula (Rules, L5):
         z_{n+1} = z_n^2 + c, z_0 = 0
         ONE rule, parametrised by c, generating all complexity.
 
     ===================================================================
-    KEY DECIDABLE FACTS in Q
+    WHAT A FINITE COMPUTATION IN Q GIVES
     ===================================================================
 
     For ANY rational c = (a, b):
-    - Each iterate z_n = (a_n, b_n) is exactly computable in Q x Q.
-    - "z_n escaped" (|z|^2 > 4) is decidable for any specific n.
-    - "Orbit is exactly periodic with period k from step m onwards"
-      is decidable: check z_{m+k} =c= z_m.
+    - Each iterate z_n = (a_n, b_n) is an exact pair of rationals.
+    - "z_n escaped" (|z|^2 > 4) is a comparison of rationals at a specific n.
+    - A repeat z_{m+k} =c= z_m is a comparison at two steps; the recurrence
+      then carries it to all later steps (remarks; not lemmas of this file).
 
-    What is NOT decidable in finite time for arbitrary c:
-    - "c is in M" -- requires checking all n.
-    - This is precisely the P4 obstruction.
+    What the per-step computations do not settle for arbitrary c:
+    - "c is in M" -- a statement about all n (for c = 0: proved by induction).
+    - No claim about decidability of membership is made here.
 *)
 
 From Stdlib Require Import QArith Qabs ZArith List PeanoNat Lia.
@@ -178,7 +178,7 @@ Proof.
 Qed.
 
 (* ============================================================== *)
-(*  c = -2: PRE-PERIOD-1 (becomes constant 2)                      *)
+(*  c = -2: value 2 at steps 2, 3, 4 (constant tail)               *)
 (* ============================================================== *)
 
 Definition c_neg2 : C := (-(2), 0).
@@ -196,7 +196,7 @@ Proof. unfold c_eq. split; vm_compute; reflexivity. Qed.
 Theorem orbit_neg2_at_4 : mandelbrot_iter c_neg2 4 =c= c_two.
 Proof. unfold c_eq. split; vm_compute; reflexivity. Qed.
 
-(** Modulus stays bounded by 2 = boundary. *)
+(** At step 3 the squared modulus equals 4: on the boundary. *)
 Theorem c_neg2_mod_at_3 : mod_sq (mandelbrot_iter c_neg2 3) == 4.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -204,7 +204,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  c = i: PRE-PERIOD-2                                             *)
 (* ============================================================== *)
 (*  Orbit: 0 -> i -> -1+i -> -i -> -1+i -> -i -> -1+i -> ...        *)
-(*  Pre-periodic: from step 2 onwards, periodic with period 2.      *)
+(*  Computed to step 5: z_4 = z_2 and z_5 = z_3 (period-2 tail).    *)
 
 Definition c_minus1_plus_i : C := (-(1), 1).
 Definition c_neg_i : C := (0, -(1)).
@@ -224,7 +224,7 @@ Proof. unfold c_eq. split; vm_compute; reflexivity. Qed.
 Theorem orbit_i_at_5 : mandelbrot_iter c_i 5 =c= c_neg_i.
 Proof. unfold c_eq. split; vm_compute; reflexivity. Qed.
 
-(** From step 2 onwards: alternates -1+i and -i (period-2 tail). *)
+(** Steps 4 and 5 repeat steps 2 and 3: the values -1+i and -i alternate there. *)
 Theorem c_i_pre_period_2 :
   mandelbrot_iter c_i 4 =c= mandelbrot_iter c_i 2 /\
   mandelbrot_iter c_i 5 =c= mandelbrot_iter c_i 3.
@@ -233,10 +233,10 @@ Proof.
 Qed.
 
 (* ============================================================== *)
-(*  c = 1: ESCAPES at step 4                                       *)
+(*  c = 1: OUTSIDE the radius at step 4 (first at step 3)          *)
 (* ============================================================== *)
 (*  Orbit: 0 -> 1 -> 2 -> 5 -> 26                                  *)
-(*  At step 4: |z_4|^2 = 26^2 = 676 > 4 -- escaped.                *)
+(*  |z_3|^2 = 25 > 4 already; at step 4: |z_4|^2 = 676 > 4.        *)
 
 Definition c_pos1 : C := (1, 0).
 
@@ -256,7 +256,7 @@ Theorem mod_sq_pos1_at_4 :
   mod_sq (mandelbrot_iter c_pos1 4) == 676.
 Proof. vm_compute. reflexivity. Qed.
 
-(** c = 1 ESCAPED at step 4 (provable in Q). *)
+(** c = 1 is outside the radius at step 4 (z_3 = 5 is outside already). *)
 Theorem c_pos1_escapes_at_4 : escaped (mandelbrot_iter c_pos1 4).
 Proof.
   unfold escaped. rewrite mod_sq_pos1_at_4. lra.
@@ -327,12 +327,12 @@ Theorem mandelbrot_facts :
   (* c = -1 has period-2 cycle 0 <-> -1 *)
   mandelbrot_iter c_neg1 2 =c= c_zero /\
   mandelbrot_iter c_neg1 3 =c= c_neg1 /\
-  (* c = -2 pre-period-1 (becomes constant 2) *)
+  (* c = -2: value 2 at steps 2 and 3 *)
   mandelbrot_iter c_neg2 2 =c= c_two /\
   mandelbrot_iter c_neg2 3 =c= c_two /\
   (* c = i pre-period-2 *)
   mandelbrot_iter c_i 4 =c= mandelbrot_iter c_i 2 /\
-  (* c = 1 escapes at step 4 *)
+  (* c = 1 is outside the radius at step 4 *)
   escaped (mandelbrot_iter c_pos1 4) /\
   mod_sq (mandelbrot_iter c_pos1 4) == 676 /\
   (* Escape radius: |c|^2 > 4 means immediate escape *)
@@ -362,31 +362,31 @@ Qed.
        for any rational c. Specific orbits at c = 0, -1, -2, i, 1
        are exactly verified -- no real numbers needed.
 
-   (2) THE ROLE-SPECTRUM IS DECIDABLE per finite n.
-       For each n we can decidably determine: has the orbit
-       escaped at step n? is z_n equal to z_m for some m < n
-       (periodicity)? These are pure Q-arithmetic predicates.
+   (2) PER-STEP QUESTIONS ARE Q-ARITHMETIC.
+       For each n the questions "is the orbit outside the radius
+       at step n?" and "is z_n equal to z_m for some m < n?" are
+       comparisons of rationals (no decision lemma is stated here).
 
-   (3) "c IS IN M" IS NOT AN ELEMENT.
-       Membership requires checking ALL n in N. This is the
-       canonical P4 obstruction: a question that has no Element
-       form, only an R-process answer.
+   (3) "c IS IN M" QUANTIFIES OVER ALL n.
+       For c = 0 it is proved by induction. For arbitrary c the
+       per-step computations do not settle it; a claim about
+       decidability of membership is not made in this file.
 
-   (4) ESCAPE RADIUS THEOREM in Q.
-       For any c with |c|^2 > 4, the orbit escapes at step 1
-       (since iter 1 = c). This gives a decidable upper bound
-       on the M region: M is contained in the disk |c|^2 <= 4.
+   (4) ESCAPE RADIUS at step 1, in Q.
+       For any c with |c|^2 > 4, the orbit is outside the radius
+       at step 1 (since iter 1 = c). That such an orbit never comes
+       back -- hence M inside |c|^2 <= 4 -- is not proved here.
 
-   (5) RICH ORBITAL STRUCTURE.
-       - c = 0:    period-1 forever (eternal)
-       - c = -1:   period-2 cycle 0 <-> -1 (provable for ALL n by mod 2)
-       - c = -2:   pre-period-1 (becomes constant 2 -- on boundary |z|^2 = 4)
-       - c = i:    pre-period-2 (cycle -1+i <-> -i)
-       - c = 1:    escape at step 4 (mod_sq = 676)
-       - c = 3:    escape at step 1 (mod_sq = 9)
+   (5) THE COMPUTED ORBITS.
+       - c = 0:    zero at every step (proved for all n)
+       - c = -1:   0 and -1 alternate (steps 1-4 computed)
+       - c = -2:   value 2 at steps 2, 3, 4 -- on the boundary |z|^2 = 4
+       - c = i:    z_4 = z_2, z_5 = z_3 (tail -1+i <-> -i)
+       - c = 1:    outside the radius at step 4 (mod_sq = 676); z_3 = 5
+       - c = 3:    outside the radius at step 1 (mod_sq = 9)
 
    ==================================================================
-   COMPARISON: WHY MANDELBROT IS A PERFECT P4 EXAMPLE
+   COMPARISON: MANDELBROT AS A P4 EXAMPLE
    ==================================================================
 
    Property                   | Apery zeta(3) | Feigenbaum delta | Mandelbrot M
@@ -398,9 +398,9 @@ Qed.
    Universality role          | (single)      | unimodal class   | full param plane
    Structural complexity      | a real number | a real number    | a fractal SET
 
-   Mandelbrot is the most ambitious case: not a single number, but
-   an entire SET (uncountable in classical view!) that nevertheless
-   admits perfect P4 treatment as "an R-process per c".
+   Mandelbrot is the widest of the three cases: not a single number,
+   but an entire SET in the classical view; here it is read as
+   "an R-process per c", and only chosen parameters are computed.
 
    ==================================================================
    POSSIBLE EXTENSIONS
@@ -409,8 +409,8 @@ Qed.
    - JuliaSetERR.v: Julia sets J_c at fixed c, parametrised over
      starting points z. Same iteration, different parametrisation.
    - PeriodK_Mandelbrot.v: rational c giving exact period-k cycles.
-     For period-2 these are c = -1 (proven here); for period-3 the
-     rational solutions are sparse.
+     For period-2 this is c = -1 (steps 1-4 computed here); for
+     period-3 no rational parameter is given in this file.
    - SelfSimilarity_Mini.v: "mini-Mandelbrots" inside M -- formal
      statement of the renormalisation invariance.
    - Cardioid_Q.v: rational parametrisation of the main cardioid

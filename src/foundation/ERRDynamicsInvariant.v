@@ -8,7 +8,7 @@
       ★ Invariant sets form a LATTICE: the whole space (invariant_full) and the empty set
         (invariant_empty) are invariant, and invariance is closed under ∩ (invariant_inter) and ∪
         (invariant_union) — a sublattice of the powerset.
-      ★ A fixed point gives the minimal invariant SINGLETON (equilibrium_invariant_singleton).
+      ★ A fixed point gives an invariant SINGLETON {x*} (equilibrium_invariant_singleton).
       ★ The forward-REACHABLE set {y : exists n, evolve f x n = y} is invariant (reachable_invariant),
         contains the start (reachable_contains_start), and is the SMALLEST invariant set containing the
         start (reachable_smallest) — the forward orbit.
@@ -24,9 +24,9 @@
       orbit); the lattice operations (∩/∪/⊤/⊥).
     Elements (L1+P4): the states; subsets (predicates); the operator.
     P4 diagnostic (could it be otherwise?):
-      many invariant sets exist (⊤, ⊥, singletons, reachable sets) — the orbit is CONFINED to whichever
-      one holds the start; the smallest is the reachable set, the actual forward orbit (each stage
-      finite/actual, P4).
+      many invariant sets exist (⊤, ⊥, singletons of fixed points, reachable sets) — the orbit is
+      CONFINED to every one that holds the start; the smallest of THOSE is the reachable set, the
+      actual forward orbit (each stage finite/actual, P4).
     Honesty wall:
       subsets = predicates (Prop); invariance = FORWARD closure f(A)⊆A (not two-sided); the sub-dynamics
       is the restricted MAP on the subtype {x | A x} — NOT a full sub-FunctionalSystem (the constitution
@@ -95,7 +95,7 @@ Qed.
 (*  CONCRETE INVARIANT SETS                                                *)
 (* ===================================================================== *)
 
-(** ★★ A fixed point gives the minimal invariant SINGLETON {x*}. *)
+(** ★★ A fixed point gives an invariant SINGLETON {x*} (the empty set is invariant too). *)
 Lemma equilibrium_invariant_singleton : forall {L} {S : FunctionalSystem L} (f : InsideOperator S)
   (xstar : get_Elements S),
   equilibrium f xstar -> invariant f (fun y => y = xstar).
@@ -155,7 +155,7 @@ Proof. intros. reflexivity. Qed.
       (reachable)    the forward orbit is the smallest invariant set containing the start;
       (sub-dynamics) f restricted to an invariant set projects down to f.
     A subset closed under the step is a sub-dynamics; the orbit is confined to it; invariant sets form
-    a lattice; the reachable set is the least one; restriction is f confined. *)
+    a lattice; the reachable set is the least one holding the start; restriction is f confined. *)
 Theorem err_dynamics_invariant :
   (forall (L : Level) (S : FunctionalSystem L) (f : InsideOperator S) (A : get_Elements S -> Prop),
      invariant f A -> forall x, A x -> forall n, A (evolve f x n))
