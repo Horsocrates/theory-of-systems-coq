@@ -240,8 +240,8 @@ icosahedron); the only regular polygon on ℤ² is the square; the surd–Pell t
 and 2√2 (Tsirelson); stabilizer QM protocols are Element-side over ℤ with √2 only in the
 normalization; √n is rational ⟺ n is a perfect square (one engine subsuming √2/√3/√5, new √6/√7/√8/√10);
 the Calkin–Wilf tree is an explicit bijection ℕ⁺↔ℚ⁺ and Zeckendorf's theorem makes the golden ratio φ
-the base in which every integer has a unique finite representation. See `Книги/HIGHLIGHTS.md` for the
-honest novelty bar per result (H1–H10).
+the base in which every integer has a unique finite representation. See
+[Selected Results](https://library.regulus.club/en/library/branches/mathematics/#selected-results).
 
 ### E/R/R Three Formulas Re-derivation (14 files, 304 Qed, April 2026)
 
