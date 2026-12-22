@@ -25,7 +25,8 @@ Verified data structures, algorithms, and mathematical libraries for Theory of S
 > quantum (`CliffordCeiling/Field`, `GaussianMUB`, `EisensteinMUB`, `BellTsirelson`,
 > `GHZParadox`, `MerminSquare`, `SuperdenseCoding`, `QuantumErrorCorrection`,
 > `DyadicBits`, `MusicTemperament`, `MetallicRatios`), with grand syntheses
-> `FinitizationBoundary` / `FinitizationPrinciple` / `FinitistQM`. See `Книги/HIGHLIGHTS.md`.
+> `FinitizationBoundary` / `FinitizationPrinciple` / `FinitistQM`. See
+> [Selected Results](https://library.regulus.club/en/library/branches/mathematics/#selected-results).
 
 ---
 

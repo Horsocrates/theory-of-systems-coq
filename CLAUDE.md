@@ -8,6 +8,8 @@
 - **Compiler:** Rocq 9.0.1 (Coq rebrand)
 - **Build:** `make` (uses `_CoqProject`)
 
+**Two repositories.** `site/`, `Книги/` and `cabinet/` belong to a separate private repository. Commit them from inside the folder: `git -C site add …`, `git -C site commit`, `git -C site push`. In the root, never run `git reset --hard` or `git checkout -f` on commits made before the switch (2026-12-22): they overwrite files in these folders.
+
 ## Latest: Том II Parts X & XI — Set Theory w/o AC + Algebra/Galois (June 2026)
 
 Book Том II «Математика» prose advanced through Part XI; each part backed by new
