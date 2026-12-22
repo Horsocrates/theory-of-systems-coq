@@ -135,8 +135,13 @@ Separate Extraction
   4. GenProcess A = nat -> A is a function type alias.
      prefix builds a list by iterating.
 
-  5. reachable_in is a fuel-bounded graph search.
-     Extracting it gives an executable cycle checker.
+  5. reachable_in is a proposition (zero or more horizontal steps within
+     the fuel), so extraction erases it to an empty type. The executable
+     check of the order of determination is check_rank in Roles.v (with
+     check_rank_spec); it is not in the list above.
+     ERR_WellFormed_Full keeps three lists: components, dependencies and
+     fillings (since 21.12.2026); its conditions are propositions and are
+     erased.
 
   6. Section variables become explicit parameters:
      - role_candidates L S decide positions  (L added)

@@ -12,7 +12,7 @@
 (*    Rules    (HOW)      ← L5 (Order)                                     *)
 (*                                                                          *)
 (*  Construct with ConcreteRoles. Parts I and VI check existing records.    *)
-(*  STATUS: 40 Qed, 3 Defined, 0 Admitted, 0 axioms                         *)
+(*  STATUS: 50 Qed, 3 Defined, 0 Admitted, 0 axioms                         *)
 (*  Author: Horsocrates | Date: March 2026                                  *)
 (* ========================================================================= *)
 
@@ -507,7 +507,14 @@ Section Construction.
   Defined.
 
   (* The slot must already be declared and vacant. Any change to an
-     occupied slot requires an explicit release before a new assignment. *)
+     occupied slot requires an explicit release before a new assignment.
+     Boundary of the guarantee: fill checks the vacancy and eligibility.
+     Whether the rules of the project can be obeyed together (WF5) is
+     settled before any appointment in foundation/ERRRuleConsistency.v:
+     CheckedProject keeps a Plan, the rules of the same project and the
+     proof of WF5 in one record, and checked_fill is this fill on the
+     plan of that record. Called directly on a bare Plan, fill carries
+     no proof about the rules. *)
   Definition fill (s : State) (r : Key plan) (e : ElemOf L S)
       (free : occupant s r = None) (ok : eligible r e) : State.
   Proof.
@@ -591,6 +598,46 @@ Proof.
   repeat split; discriminate.
 Qed.
 
+(** A FILLING: a system of some level fills a role in a containing system.
+    The level of the filler changes from one filling to another, so each
+    filling carries its own level. *)
+Definition RoleFilling : Type := {L : Level & RoleInstance L}.
+
+(** The filling respects the order of levels (P1): the containing system
+    stands above the filler by one or more steps of this hierarchy. The
+    test compares levels; which system contains the filler is established
+    by the appointment, not by this test. *)
+Definition filling_valid (f : RoleFilling) : Prop :=
+  role_level_valid (projT1 f) (projT2 f).
+
+Definition fillings_respect_levels (fs : list RoleFilling) : Prop :=
+  forall f, In f fs -> filling_valid f.
+
+(** The containing system never stands on the level of the filler. *)
+Lemma filling_parent_differs : forall f, filling_valid f ->
+  ri_parent_level (projT1 f) (projT2 f) <> projT1 f.
+Proof.
+  intros [L ri] H E. unfold filling_valid, role_level_valid in H.
+  cbn in H, E. rewrite E in H. exact (level_lt_irrefl L H).
+Qed.
+
+(** Three strictly rising levels: the criterion of the filler, the filler,
+    the containing system. *)
+Lemma filling_three_levels : forall f, filling_valid f ->
+  crit_level_witness (projT1 f)
+    (sys_criterion (projT1 f) (ri_system (projT1 f) (projT2 f)))
+    << projT1 f /\
+  projT1 f << ri_parent_level (projT1 f) (projT2 f) /\
+  crit_level_witness (projT1 f)
+    (sys_criterion (projT1 f) (ri_system (projT1 f) (projT2 f)))
+    << ri_parent_level (projT1 f) (projT2 f).
+Proof.
+  intros [L ri] H. unfold filling_valid, role_level_valid in H. cbn in H. cbn.
+  split; [exact (role_instance_respects_P2 L ri)|].
+  split; [exact H|].
+  exact (level_lt_trans _ _ _ (role_instance_respects_P2 L ri) H).
+Qed.
+
 (* ========================================================================= *)
 (*                   PART IX: STATUS ≠ ROLE (ERR Paper §2.4.1)             *)
 (* ========================================================================= *)
@@ -666,16 +713,24 @@ Qed.
 (* ========================================================================= *)
 
 (**
-  DEPENDENCIES: THE WEB OF RELATIONS
-  ====================================
+  DEPENDENCIES: THE ORDER OF CONSTRUCTION
+  =========================================
 
-  Dependencies connect elements and systems at three scales:
+  A dependency is a deterministic dependence of construction: the item
+  at [dep_from] is determined through the item at [dep_to] (author's word
+  of 21.12.2026). The direction names the scale of the dependence:
     - Vertical: between levels (L1 → L2 → L3)
-    - Horizontal: within same level (element ↔ element)
-    - External: subsystem ↔ containing system
+    - Horizontal: within the same level
+    - External: to the containing system
 
-  Well-formedness condition 4: Dependencies must be ACYCLIC.
-  Circular dependency = paradox generator.
+  Mutual influence in time is no circle of this kind. The state at a
+  later step is determined through the state at an earlier step, and the
+  two states are different items.
+
+  Well-formedness condition 4: there is an order of determination, and
+  every item is determined after what it depends on. A circle in this
+  order is the place where a paradox is written down: a status that
+  would have to be determined through itself.
 *)
 
 Inductive DepDirection : Type :=
@@ -690,15 +745,81 @@ Record Dependency := mkDep {
   dep_direction : DepDirection;
 }.
 
-(** A dependency list is acyclic if no index reaches itself through the chain.
-    We model this via well-foundedness: every chain must strictly decrease
-    in some measure. *)
-Definition deps_acyclic (deps : list Dependency) : Prop :=
+(** The weak check: no item depends directly on itself within a level.
+    Until 21.12.2026 this was the body of [deps_acyclic]. A return in two
+    or more steps passes it. *)
+Definition no_direct_loop (deps : list Dependency) : Prop :=
   ~ exists idx, In (mkDep idx idx Dep_Horizontal) deps.
-  (* Simplified: no direct self-loops. Full transitivity would need
-     reachability, but self-loops capture the paradox pattern. *)
 
-(** Stronger acyclicity: no element reaches itself through any chain *)
+(** A numbering respects the dependencies: every item is determined after
+    what it depends on. *)
+Definition ranked_by (rank : nat -> nat) (deps : list Dependency) : Prop :=
+  forall d, In d deps -> (rank (dep_to d) < rank (dep_from d))%nat.
+
+(** Condition 4: there is an order of determination. This is the
+    well-foundedness of the dependencies, written as a measure that
+    strictly decreases along every one of them. *)
+Definition deps_acyclic (deps : list Dependency) : Prop :=
+  exists rank : nat -> nat, ranked_by rank deps.
+
+(** A proposed numbering is checked by computation. *)
+Definition check_rank (rank : nat -> nat) (deps : list Dependency) : bool :=
+  forallb (fun d => Nat.ltb (rank (dep_to d)) (rank (dep_from d))) deps.
+
+Lemma check_rank_spec : forall rank deps,
+  check_rank rank deps = true <-> ranked_by rank deps.
+Proof.
+  intros rank deps. unfold check_rank, ranked_by. rewrite forallb_forall.
+  split; intros H d Hd; apply Nat.ltb_lt; exact (H d Hd).
+Qed.
+
+Lemma check_rank_sound : forall rank deps,
+  check_rank rank deps = true -> deps_acyclic deps.
+Proof.
+  intros rank deps H. exists rank. exact (proj1 (check_rank_spec rank deps) H).
+Qed.
+
+(** One or more steps along the dependencies, in any direction. *)
+Inductive dep_path (deps : list Dependency) : nat -> nat -> Prop :=
+  | dp_one : forall d, In d deps -> dep_path deps (dep_from d) (dep_to d)
+  | dp_more : forall d c, In d deps -> dep_path deps (dep_to d) c ->
+      dep_path deps (dep_from d) c.
+
+(** No item is reached from itself in one or more steps. *)
+Definition deps_no_return (deps : list Dependency) : Prop :=
+  forall a, ~ dep_path deps a a.
+
+Lemma path_lowers_rank : forall rank deps, ranked_by rank deps ->
+  forall a b, dep_path deps a b -> (rank b < rank a)%nat.
+Proof.
+  intros rank deps H a b P. induction P as [d Hd | d c Hd P IH].
+  - exact (H d Hd).
+  - specialize (H d Hd). lia.
+Qed.
+
+(** With an order of determination nothing returns to itself, whatever the
+    number of steps. *)
+Theorem acyclic_no_return : forall deps, deps_acyclic deps -> deps_no_return deps.
+Proof.
+  intros deps [rank H] a P. pose proof (path_lowers_rank rank deps H a a P). lia.
+Qed.
+
+Lemma no_return_no_loop : forall deps, deps_no_return deps ->
+  forall idx dir, ~ In (mkDep idx idx dir) deps.
+Proof.
+  intros deps H idx dir Hin. apply (H idx).
+  exact (dp_one deps (mkDep idx idx dir) Hin).
+Qed.
+
+(** The order of determination gives the former weak check. *)
+Lemma acyclic_no_direct_loop : forall deps, deps_acyclic deps -> no_direct_loop deps.
+Proof.
+  intros deps H [idx Hin].
+  exact (no_return_no_loop deps (acyclic_no_return deps H) idx Dep_Horizontal Hin).
+Qed.
+
+(** Zero or more horizontal steps within the fuel: with any fuel left,
+    every item reaches itself. A proposition; extraction erases it. *)
 Fixpoint reachable_in (deps : list Dependency) (from to : nat) (fuel : nat) : Prop :=
   match fuel with
   | O => False
@@ -706,9 +827,6 @@ Fixpoint reachable_in (deps : list Dependency) (from to : nat) (fuel : nat) : Pr
     from = to \/
     exists mid, In (mkDep from mid Dep_Horizontal) deps /\ reachable_in deps mid to f
   end.
-
-Definition strongly_acyclic (deps : list Dependency) : Prop :=
-  forall idx fuel, ~ reachable_in deps idx idx (S fuel).
 
 (** Vertical dependencies are acyclic by level_lt_irrefl (P1) *)
 Lemma vertical_deps_acyclic :
@@ -732,30 +850,50 @@ Qed.
   A construction is well-formed if and only if:
     1. Every component occupies exactly one E/R/R category
     2. No component references itself in a different category
-    3. No object occupies roles belonging to different hierarchical levels
-    4. No Status depends circularly on itself (Dependencies are acyclic)
+    3. The filling respects the order of levels: whatever fills a role is
+       itself a system, and its level is below the level of the containing
+       system by one step or more
+    4. There is an order of determination: every item is determined after
+       what it depends on, so no Status depends circularly on itself
 
   These are DERIVED from the conditions of determinate existence,
   not imposed externally.
+
+  How the record holds them (revised 21.12.2026).
+    Condition 1 is a field. Condition 2 follows from it and is a theorem
+    (wf4_implies_category_separation).
+    Condition 3 is a field over the fillings of the construction. Until
+    21.12.2026 the field had the type True. The former wording, "no
+    object occupies roles belonging to different hierarchical levels",
+    is replaced by what the field checks: the order of levels in every
+    filling. Example (author's word of 21.12.2026): the system "game"
+    takes from the pool "referee" of the system "tournament". The place
+    in the pool and the place in the game are two fillings, and each of
+    them respects the order of levels (RefereePool in
+    foundation/ERRRuleConsistency.v).
+    Condition 4 is a field with the order of determination. Until
+    21.12.2026 it excluded only a direct loop.
+
+  The four conditions concern components, fillings and dependencies.
+  This record has no data about the admissible performances of the
+  functions, so it cannot say whether the rules can be obeyed together.
+  That fifth condition (WF5) is stated in foundation/ERRRuleConsistency.v,
+  where ERR_WellFormed_5 keeps this record as its first field.
 *)
 
 Record ERR_WellFormed_Full := mkWF4 {
   wf4_components : list CategorizedComponent;
   wf4_deps : list Dependency;
+  wf4_fillings : list RoleFilling;
   (* Condition 1: E/R/R category exclusivity *)
   wf4_cond1 : categories_exclusive wf4_components;
-  (* Condition 2: No cross-category self-reference *)
-  wf4_cond2 : forall c,
-    In c wf4_components ->
-    cc_category c = Cat_Element ->
-    ~ exists c', In c' wf4_components /\ cc_id c' = cc_id c /\ cc_category c' = Cat_Rule;
-  (* Condition 3: No cross-level roles — positions are level-bound *)
-  wf4_cond3 : True;  (* Enforced by type system: RoleInstance L has level L *)
-  (* Condition 4: No circular dependencies *)
+  (* Condition 3: every filling respects the order of levels *)
+  wf4_cond3 : fillings_respect_levels wf4_fillings;
+  (* Condition 4: there is an order of determination *)
   wf4_cond4 : deps_acyclic wf4_deps;
 }.
 
-(** Well-formedness condition 1+2 implies no element is its own rule *)
+(** Condition 2, from condition 1: no element is its own rule *)
 Theorem wf4_implies_category_separation :
   forall (wf : ERR_WellFormed_Full) c,
     In c (wf4_components wf) ->
@@ -763,7 +901,25 @@ Theorem wf4_implies_category_separation :
     ~ exists c', In c' (wf4_components wf) /\
                  cc_id c' = cc_id c /\ cc_category c' = Cat_Rule.
 Proof.
-  intros wf. exact (wf4_cond2 wf).
+  intros wf c. exact (err_element_not_rule (wf4_components wf) c (wf4_cond1 wf)).
+Qed.
+
+(** Condition 3: the containing system stands above the filler *)
+Theorem wf4_filling_below_parent :
+  forall (wf : ERR_WellFormed_Full) f,
+    In f (wf4_fillings wf) ->
+    projT1 f << ri_parent_level (projT1 f) (projT2 f).
+Proof.
+  intros wf f Hin. exact (wf4_cond3 wf f Hin).
+Qed.
+
+(** Condition 3: no system fills a role in a system of its own level *)
+Theorem wf4_no_filling_in_own_level :
+  forall (wf : ERR_WellFormed_Full) f,
+    In f (wf4_fillings wf) ->
+    ri_parent_level (projT1 f) (projT2 f) <> projT1 f.
+Proof.
+  intros wf f Hin. exact (filling_parent_differs f (wf4_cond3 wf f Hin)).
 Qed.
 
 (** Well-formedness condition 4 implies no self-dependency *)
@@ -771,8 +927,16 @@ Theorem wf4_no_self_dep :
   forall (wf : ERR_WellFormed_Full) idx,
     ~ In (mkDep idx idx Dep_Horizontal) (wf4_deps wf).
 Proof.
-  intros wf idx Hin.
-  apply (wf4_cond4 wf). exists idx. exact Hin.
+  intros wf idx.
+  exact (no_return_no_loop (wf4_deps wf)
+           (acyclic_no_return (wf4_deps wf) (wf4_cond4 wf)) idx Dep_Horizontal).
+Qed.
+
+(** Condition 4: nothing is determined through itself, in any number of steps *)
+Theorem wf4_no_return :
+  forall (wf : ERR_WellFormed_Full) a, ~ dep_path (wf4_deps wf) a a.
+Proof.
+  intros wf. exact (acyclic_no_return (wf4_deps wf) (wf4_cond4 wf)).
 Qed.
 
 (* ========================================================================= *)
@@ -841,17 +1005,17 @@ Proof.
   intros []; discriminate.
 Qed.
 
-(** Corollary: well-formed systems cannot have circular status *)
-Corollary well_formed_no_paradox :
-  forall (wf : ERR_WellFormed_Full),
-    deps_acyclic (wf4_deps wf) ->
-    True.  (* Acyclicity is already a condition of wf — this is trivially true.
-              The real content is: IF your system is well-formed (conditions 1-4),
-              THEN circular_dep_is_paradox guarantees no contradiction can arise
-              from self-referential status. *)
-Proof.
-  intros. exact I.
-Qed.
+(** What a well-formed construction gives against the circle of status.
+    Until 21.12.2026 a corollary well_formed_no_paradox stood here with
+    the conclusion True. Its place is taken by statements with content,
+    proved in foundation/ERRRuleConsistency.v:
+      - wf4_statuses_determined: over the dependencies of a well-formed
+        construction every status is determined, and in exactly one way;
+      - liar_no_status, pair_no_status: a circle through negation has no
+        status, and truth_teller_two_statuses: a circle through identity
+        has two;
+      - well_formed_no_contradiction: the list of rules of a well-formed
+        construction entails no statement together with its negation. *)
 
 (* ========================================================================= *)
 (*                   SUMMARY                                                *)
@@ -884,29 +1048,33 @@ Qed.
     nat_role_coverage, nat_roles_disjoint
 
   Part VIII — Cross-level:
-    role_instances_per_level, err_category_exhaustive, err_categories_distinct
+    role_instances_per_level, err_category_exhaustive, err_categories_distinct,
+    filling_parent_differs, filling_three_levels
 
   Part IX  — Status ≠ Role (ERR paper §2.4.1):
     math_status_eq_dec, ep_status_eq_dec, status_assignment_deterministic
 
   Part X   — Dependencies (ERR paper §2.4.2):
-    vertical_deps_acyclic
+    check_rank_spec, check_rank_sound, path_lowers_rank, acyclic_no_return,
+    no_return_no_loop, acyclic_no_direct_loop, vertical_deps_acyclic
 
   Part XI  — 4-condition well-formedness (ERR paper §7):
-    wf4_implies_category_separation, wf4_no_self_dep
+    wf4_implies_category_separation, wf4_filling_below_parent,
+    wf4_no_filling_in_own_level, wf4_no_self_dep, wf4_no_return
 
   Part XII — Circular dependency = paradox (KEY):
     circular_dep_is_paradox, russell_is_circular_status,
     liar_is_circular_status, no_fixpoint_no_status,
-    negb_no_fixpoint, well_formed_no_paradox
+    negb_no_fixpoint
 
   KEY INSIGHTS (v3):
   1. Roles (L4) = WHY. Status = WHAT BECAME. min/max are statuses, not roles.
-  2. Dependencies must be acyclic — condition 4 of well-formedness
+  2. Dependencies have an order of determination — condition 4 of well-formedness
   3. ALL paradoxes are circular status dependencies: s = f(s) where f has no fixpoint
   4. Russell, Liar, Grelling are structurally identical — same bool negation pattern
-  5. Well-formedness = 4 conditions: category exclusivity + no self-reference +
-     no cross-level roles + acyclic dependencies
+  5. Well-formedness = 4 conditions: category exclusivity + no self-reference
+     (a consequence of the first) + every filling respects the order of levels +
+     an order of determination
 
   AXIOMS: none (0 axioms; Classical_Pred_Type is imported unused)
 *)
@@ -915,3 +1083,7 @@ Print Assumptions circular_dep_is_paradox.
 Print Assumptions no_fixpoint_no_status.
 Print Assumptions wf4_no_self_dep.
 Print Assumptions vertical_deps_acyclic.
+Print Assumptions wf4_no_return.
+Print Assumptions wf4_no_filling_in_own_level.
+Print Assumptions filling_three_levels.
+Print Assumptions check_rank_spec.
