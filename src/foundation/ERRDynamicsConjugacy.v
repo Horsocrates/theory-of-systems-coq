@@ -8,31 +8,31 @@
       ★ conjugacy φ ψ f f' — a state-bijection (φ with inverse ψ) that INTERTWINES the step:
         φ (f x) = f' (φ x).  Conjugate f f' = such a relabeling exists.
       ★ Conjugacy is an EQUIVALENCE RELATION (Conjugate_refl / _sym / _trans) — "sameness of dynamics".
-      ★ It PRESERVES orbit structure: the whole evolution intertwines (conjugacy_evolve), equilibria
-        map to equilibria (conjugacy_preserves_equilibrium), periods are preserved
-        (conjugacy_preserves_period).  These are conjugacy INVARIANTS.
+      ★ It carries the trajectory over: slices at equal step numbers correspond (conjugacy_evolve),
+        equilibria map to equilibria (conjugacy_preserves_equilibrium), a return after p steps is
+        preserved (conjugacy_preserves_period).  These are conjugacy INVARIANTS.
       ★ NOT all dynamics are conjugate — flip (no fixed point) is NOT conjugate to collapse (which has
-        the fixed point `true`): a genuine invariant ("has an equilibrium") separates them
-        (flip_not_conjugate_collapse).  So "sameness" is a real, non-trivial classification.
+        the fixed point `true`): the invariant "has an equilibrium" separates them
+        (flip_not_conjugate_collapse).  So the relation is not trivial: one pair is separated.
 
     ============================== E/R/R разбор ==============================
     Rules (the generative rule first):
-      two dynamics are THE SAME iff a bijective state-relabeling INTERTWINES their step; this sameness
-      is an EQUIVALENCE relation and preserves all orbit structure (equilibria, periods, evolution);
-      distinct invariants ⇒ NON-conjugate.
+      two dynamics are CONJUGATE iff a bijective state-relabeling INTERTWINES their step; conjugacy
+      is an EQUIVALENCE relation and preserves the proved invariants (slices at equal step numbers,
+      equilibria, returns after p steps); a differing invariant ⇒ NON-conjugate.
     Roles (L4): conjugacy (the relabeling + intertwining); Conjugate (the relation); the invariant-
       preservation lemmas; flip_not_conjugate_collapse (the separation).
     Elements (L1+P4): the states; the relabeling maps φ/ψ; the dynamics.
     P4 diagnostic (could it be otherwise?):
       the relabeling is a CONTINGENT bijection; whether two dynamics are conjugate is DECIDED by their
       invariants — flip and collapse CANNOT be relabeled into each other (collapse has a fixed point,
-      flip has none).  So sameness is a genuine classification, not "everything is the same".
+      flip has none).  So the relation is not trivial: not "everything is the same".
     Honesty wall:
       SET-conjugacy = a state-bijection intertwining the step (NOT topological — no continuity; and NOT
-      the full E/R/R-iso — Roles-preservation is the natural enrichment, deliberately not required so
-      that sym/trans stay light).  Invariants shown = equilibria / periods (the orbit structure);
-      the separation uses "has a fixed point"; ONE concrete non-conjugate pair (not a classification
-      theorem).  Reuses ERRDynamics (evolve/equilibrium/collapse) + ERRDynamicsArrow (flip).  0 axioms.
+      the full E/R/R-iso — Roles-preservation is not required, so that sym/trans stay light).  Shown:
+      equilibria / returns after p steps; a rule of completion (an end status) is carried over only
+      under a separate hypothesis.  The separation uses "has a fixed point"; ONE concrete pair (not a
+      classification theorem).  Reuses ERRDynamics (evolve/equilibrium/collapse) + flip.  0 axioms.
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: June 2026
@@ -139,7 +139,7 @@ Qed.
 (*  A SEPARATION — not all dynamics are conjugate                          *)
 (* ===================================================================== *)
 
-(** flip has NO fixed point (an involution fixes nothing on bool). *)
+(** flip has NO fixed point (boolean negation swaps true and false). *)
 Lemma flip_no_fixed_point : forall x, ~ equilibrium flip x.
 Proof.
   intros x H. unfold equilibrium in H. cbn [err_map] in H. destruct x; discriminate H.
@@ -150,7 +150,7 @@ Lemma collapse_has_fixed_point : equilibrium collapse true.
 Proof. unfold equilibrium. reflexivity. Qed.
 
 (** ★★★ flip is NOT conjugate to collapse: "has an equilibrium" is a conjugacy invariant, and collapse
-    has one while flip has none.  Sameness of dynamics is a genuine, non-trivial classification. *)
+    has one while flip has none.  The relation is not trivial: this pair is separated. *)
 Lemma flip_not_conjugate_collapse : ~ Conjugate flip collapse.
 Proof.
   intro H. apply Conjugate_sym in H. destruct H as [phi [psi Hc]].
@@ -164,10 +164,10 @@ Qed.
 
 (** ★★★ CONJUGACY — sameness of dynamics:
       (equivalence)  Conjugate is reflexive, symmetric, transitive;
-      (invariant)    a conjugacy carries equilibria to equilibria (orbit structure preserved);
-      (separation)   flip is NOT conjugate to collapse — a genuine invariant tells them apart.
-    "Same dynamics up to a relabeling" is an equivalence that preserves orbit structure and genuinely
-    classifies (not everything is the same). *)
+      (invariant)    a conjugacy carries equilibria to equilibria;
+      (separation)   flip is NOT conjugate to collapse — the invariant tells them apart.
+    "Same dynamics up to a relabeling" is an equivalence that preserves equilibria and separates at
+    least one pair (not everything is the same). *)
 Theorem err_dynamics_conjugacy :
   (forall (L : Level) (S : FunctionalSystem L) (f : InsideOperator S), Conjugate f f)
   /\ (forall (L : Level) (S S' : FunctionalSystem L) (f : InsideOperator S) (f' : InsideOperator S'),
@@ -198,9 +198,9 @@ Print Assumptions err_dynamics_conjugacy.
 (*  INVARIANTS: conjugacy_evolve (whole evolution intertwines),                *)
 (*  conjugacy_preserves_equilibrium, conjugacy_preserves_period.  SEPARATION:  *)
 (*  flip_no_fixed_point + collapse_has_fixed_point => flip_not_conjugate_      *)
-(*  collapse (a genuine invariant tells them apart).  Capstone                 *)
+(*  collapse (the invariant tells them apart).  Capstone                       *)
 (*  err_dynamics_conjugacy.  HONEST: set-conjugacy (state bijection + step-    *)
 (*  intertwine), not topological (no continuity) nor full E/R/R-iso (Roles-    *)
-(*  preservation = the natural enrichment, omitted to keep sym/trans light);   *)
-(*  invariants = orbit structure; one concrete non-conjugate pair.            *)
+(*  preservation is not required); an end status is not carried over           *)
+(*  without a separate hypothesis; one concrete non-conjugate pair.           *)
 (* ========================================================================= *)
