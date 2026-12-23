@@ -218,7 +218,7 @@
    1143,
    1149
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -535,7 +535,7 @@
   "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): было «экстремум — с исключённым третьим»; после правки формализации 12.11 (x_between_grid_points доказана вычислением; местная Axiom classic из EVT_idx.v снята) Print Assumptions для EVT_strong_process (EVT_idx.v), EVT_complete (EVT_ERR.v) и всей цепочки — Closed under the global context",
   "root": "math",
   "lines": [],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -886,7 +886,7 @@
    106,
    137
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "sverka-2026-11-12",
@@ -41070,7 +41070,7 @@
   "lines": [
    792
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -41896,7 +41896,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): было «в EVT_idx.v аксиома classic объявлена локально»; объявление снято; после правки формализации 12.11 (x_between_grid_points доказана вычислением; местная Axiom classic из EVT_idx.v снята) Print Assumptions для EVT_strong_process (EVT_idx.v), EVT_complete (EVT_ERR.v) и всей цепочки — Closed under the global context",
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -44356,7 +44356,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "исправлено 12.11 (Часть V, шаг 1, слово автора): было «EVT_idx.v (с локальным classic, из § 5.3)»; EVT_idx.v подключает ToS_Axioms.v, местное объявление аксиомы снято, все его теоремы — Closed under the global context",
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -125720,7 +125720,7 @@
    1149,
    1155
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -125768,7 +125768,7 @@
    847
   ],
   "auto": true,
-  "file_sha": "58ba2fd2ef157f9c3415fd83589c11cb6374afdd"
+  "file_sha": "4669d5134434f27f0a5161524d36c60300ef5982"
  },
  {
   "batch": "audit-part-05",
@@ -127648,7 +127648,7 @@
    1010,
    1160
   ],
-  "file_sha": "58ba2fd2ef157f9c3415fd83589c11cb6374afdd"
+  "file_sha": "4669d5134434f27f0a5161524d36c60300ef5982"
  },
  {
   "batch": "audit-part-05",
@@ -127890,7 +127890,7 @@
   "checked": "2026-11-12",
   "note": "EVT_idx.v:93; блок кода совпадает. Параметр default в теле не используется.",
   "lines": [],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -127912,7 +127912,7 @@
    820,
    953
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -127933,7 +127933,7 @@
   "lines": [
    956
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -127972,7 +127972,7 @@
   "verdict": "ok",
   "checked": "2026-11-12",
   "note": "Комментарий EVT_idx.v:59–81 «L5 STATUS ASSIGNMENT FOR ARGMAX» — содержание пересказано верно; это комментарий, не теорема.",
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -127994,7 +127994,7 @@
    952,
    988
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -128059,7 +128059,7 @@
    1149,
    1155
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -128080,7 +128080,7 @@
   "lines": [
    1006
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -128104,7 +128104,7 @@
    1149,
    1155
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -128127,7 +128127,7 @@
    1010,
    1160
   ],
-  "file_sha": "58ba2fd2ef157f9c3415fd83589c11cb6374afdd"
+  "file_sha": "4669d5134434f27f0a5161524d36c60300ef5982"
  },
  {
   "batch": "audit-part-05",
@@ -128289,7 +128289,7 @@
   "lines": [
    1042
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -128604,7 +128604,7 @@
    1149,
    1155
   ],
-  "file_sha": "808f7130375613727032f413d60bcb258530beae"
+  "file_sha": "51078fc30c174e38cae48e7f06addd7e3a40a4f5"
  },
  {
   "batch": "audit-part-05",
@@ -128715,7 +128715,7 @@
    1010,
    1160
   ],
-  "file_sha": "58ba2fd2ef157f9c3415fd83589c11cb6374afdd"
+  "file_sha": "4669d5134434f27f0a5161524d36c60300ef5982"
  },
  {
   "batch": "audit-part-05",

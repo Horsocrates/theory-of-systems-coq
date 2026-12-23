@@ -43,7 +43,7 @@ Definition grid_point (a b : Q) (n k : nat) : Q :=
 Fixpoint grid_list_aux (a b : Q) (n k : nat) : list Q :=
   match k with
   | O => [grid_point a b n O]
-  | S k' => grid_point a b n k :: grid_list_aux a b n k'
+  | S k' => grid_list_aux a b n k' ++ [grid_point a b n k]
   end.
 
 Definition grid_list (a b : Q) (n : nat) : list Q :=
@@ -76,8 +76,8 @@ Definition grid_list (a b : Q) (n : nat) : list Q :=
   - Well-ordering of nat guarantees uniqueness
   - No external information added — L5 itself provides structure
 
-  The Qle_bool with <= (not <) means: when f(x) = best_val, update to current.
-  Since we traverse in L5 order, FIRST occurrence carries argmax status.
+  The test keeps the earlier position on a tie: the current position replaces
+  the best one only when f(x) > best_val.  FIRST occurrence carries the status.
 *)
 
 (* Accumulator-based argmax returning INDEX with L5 status assignment *)
@@ -85,9 +85,9 @@ Fixpoint find_max_idx_acc (f : Q -> Q) (l : list Q) (curr_idx best_idx : nat) (b
   match l with
   | [] => best_idx
   | x :: xs =>
-      if Qle_bool best_val (f x)
-      then find_max_idx_acc f xs (S curr_idx) curr_idx (f x)
-      else find_max_idx_acc f xs (S curr_idx) best_idx best_val
+      if Qle_bool (f x) best_val
+      then find_max_idx_acc f xs (S curr_idx) best_idx best_val
+      else find_max_idx_acc f xs (S curr_idx) curr_idx (f x)
   end.
 
 Definition argmax_idx (f : Q -> Q) (l : list Q) (default : Q) : nat :=
@@ -127,8 +127,24 @@ Proof.
     intros k Hk. rewrite Hval in Hall. apply Hall. lia.
   - intros curr_idx best_idx best_val d Hbest Hlen Hnth Hval Hall.
     simpl find_max_idx_acc.
-    destruct (Qle_bool best_val (f x)) eqn:Hcmp.
+    destruct (Qle_bool (f x) best_val) eqn:Hcmp.
     + apply Qle_bool_iff in Hcmp.
+      assert (Hbest' : (best_idx < S curr_idx)%nat) by lia.
+      assert (Hlen' : (S curr_idx + length xs = length full_list)%nat) by (simpl in Hlen; lia).
+      assert (Hnth' : forall k, (k < length xs)%nat -> nth (S curr_idx + k) full_list d = nth k xs d).
+      { intros k Hk. specialize (Hnth (S k) ltac:(simpl; lia)).
+        replace (curr_idx + S k)%nat with (S curr_idx + k)%nat in Hnth by lia.
+        simpl in Hnth. exact Hnth. }
+      assert (Hall' : forall k, (k < S curr_idx)%nat -> f (nth k full_list d) <= best_val).
+      { intros k Hk. destruct (Nat.eq_dec k curr_idx) as [Heq | Hneq].
+        + subst. specialize (Hnth O ltac:(simpl; lia)). simpl in Hnth.
+          replace (curr_idx + O)%nat with curr_idx in Hnth by lia.
+          rewrite Hnth. exact Hcmp.
+        + apply Hall. lia. }
+      apply (IH (S curr_idx) best_idx best_val d Hbest' Hlen' Hnth' Hval Hall').
+    + assert (Hnle : ~ f x <= best_val).
+      { intro H. apply Qle_bool_iff in H. rewrite H in Hcmp. discriminate. }
+      apply Qnot_le_lt in Hnle.
       assert (Hcurr : (curr_idx < S curr_idx)%nat) by lia.
       assert (Hlen' : (S curr_idx + length xs = length full_list)%nat) by (simpl in Hlen; lia).
       assert (Hnth' : forall k, (k < length xs)%nat -> nth (S curr_idx + k) full_list d = nth k xs d).
@@ -141,24 +157,8 @@ Proof.
       assert (Hall' : forall k, (k < S curr_idx)%nat -> f (nth k full_list d) <= f x).
       { intros k Hk. destruct (Nat.eq_dec k curr_idx) as [Heq | Hneq].
         + subst. rewrite <- Hval'. apply Qle_refl.
-        + apply Qle_trans with best_val; [apply Hall; lia | exact Hcmp]. }
+        + apply Qle_trans with best_val; [apply Hall; lia | apply Qlt_le_weak; exact Hnle]. }
       apply (IH (S curr_idx) curr_idx (f x) d Hcurr Hlen' Hnth' Hval' Hall').
-    + assert (Hnle : ~ best_val <= f x).
-      { intro H. apply Qle_bool_iff in H. rewrite H in Hcmp. discriminate. }
-      apply Qnot_le_lt in Hnle.
-      assert (Hbest' : (best_idx < S curr_idx)%nat) by lia.
-      assert (Hlen' : (S curr_idx + length xs = length full_list)%nat) by (simpl in Hlen; lia).
-      assert (Hnth' : forall k, (k < length xs)%nat -> nth (S curr_idx + k) full_list d = nth k xs d).
-      { intros k Hk. specialize (Hnth (S k) ltac:(simpl; lia)).
-        replace (curr_idx + S k)%nat with (S curr_idx + k)%nat in Hnth by lia.
-        simpl in Hnth. exact Hnth. }
-      assert (Hall' : forall k, (k < S curr_idx)%nat -> f (nth k full_list d) <= best_val).
-      { intros k Hk. destruct (Nat.eq_dec k curr_idx) as [Heq | Hneq].
-        + subst. specialize (Hnth O ltac:(simpl; lia)). simpl in Hnth.
-          replace (curr_idx + O)%nat with curr_idx in Hnth by lia.
-          rewrite Hnth. apply Qlt_le_weak. exact Hnle.
-        + apply Hall. lia. }
-      apply (IH (S curr_idx) best_idx best_val d Hbest' Hlen' Hnth' Hval Hall').
 Qed.
 
 Lemma find_max_idx_acc_bound : forall f l curr_idx best_idx best_val,
@@ -168,9 +168,9 @@ Proof.
   intros f l. induction l as [|x xs IH].
   - intros. simpl. lia.
   - intros curr_idx best_idx best_val Hbest. simpl.
-    destruct (Qle_bool best_val (f x)) eqn:Hcmp.
-    + specialize (IH (S curr_idx) curr_idx (f x) ltac:(lia)). lia.
+    destruct (Qle_bool (f x) best_val) eqn:Hcmp.
     + specialize (IH (S curr_idx) best_idx best_val ltac:(lia)). lia.
+    + specialize (IH (S curr_idx) curr_idx (f x) ltac:(lia)). lia.
 Qed.
 
 Lemma argmax_idx_bound : forall f l d,
@@ -217,7 +217,7 @@ Proof.
   set (l := grid_list a b n).
   set (idx := argmax_idx f l a).
   assert (Hne : l <> []).
-  { unfold l, grid_list. destruct n; [lia | discriminate]. }
+  { unfold l, grid_list. destruct n; [lia | cbn [grid_list_aux]; intro E; apply app_eq_nil in E; destruct E; discriminate]. }
   assert (Hidx : (idx < length l)%nat).
   { apply argmax_idx_bound. exact Hne. }
   exists (nth idx l a).
@@ -238,7 +238,7 @@ Proof.
   unfold max_on_grid.
   set (l := grid_list a b n).
   assert (Hne : l <> []).
-  { unfold l, grid_list. destruct n; [lia | discriminate]. }
+  { unfold l, grid_list. destruct n; [lia | cbn [grid_list_aux]; intro E; apply app_eq_nil in E; destruct E; discriminate]. }
   apply In_nth with (d := a) in Hy.
   destruct Hy as [k [Hk Heq]].
   rewrite <- Heq.
@@ -296,9 +296,9 @@ Proof.
   intros a b n k j Hjk.
   induction k.
   - assert (j = O)%nat by lia. subst. simpl. left. reflexivity.
-  - simpl. destruct (Nat.eq_dec j (S k)) as [Heq | Hneq].
-    + left. subst. reflexivity.
-    + right. apply IHk. lia.
+  - simpl. apply in_or_app. destruct (Nat.eq_dec j (S k)) as [Heq | Hneq].
+    + right. left. subst. reflexivity.
+    + left. apply IHk. lia.
 Qed.
 
 Lemma grid_point_in_list : forall a b n k,
@@ -317,9 +317,9 @@ Proof.
   induction k.
   - simpl in Hin. destruct Hin as [Heq | []].
     subst x. apply grid_point_in_interval; [exact Hab | lia | exact Hn].
-  - simpl in Hin. destruct Hin as [Heq | Hin'].
-    + subst x. apply grid_point_in_interval; [exact Hab | lia | exact Hn].
+  - simpl in Hin. apply in_app_or in Hin. destruct Hin as [Hin' | [Heq | []]].
     + apply IHk; [lia | exact Hin'].
+    + subst x. apply grid_point_in_interval; [exact Hab | lia | exact Hn].
 Qed.
 
 Lemma grid_list_in_interval : forall a b n x,
@@ -611,7 +611,7 @@ Proof.
   set (l := grid_list a b n).
   set (idx := argmax_idx f l a).
   assert (Hne : l <> []).
-  { unfold l, grid_list. destruct n; [lia | discriminate]. }
+  { unfold l, grid_list. destruct n; [lia | cbn [grid_list_aux]; intro E; apply app_eq_nil in E; destruct E; discriminate]. }
   assert (Hidx : (idx < length l)%nat).
   { apply argmax_idx_bound. exact Hne. }
   assert (Hin : In (nth idx l a) l).
@@ -709,3 +709,180 @@ Qed.
 *)
 
 Print Assumptions EVT_strong_process.
+
+(* ========================================================================= *)
+(*        ARGMAX IS THE FIRST POSITION OF THE GREATEST VALUE                 *)
+(* ========================================================================= *)
+
+(** Every position before the one returned holds a strictly smaller value. *)
+Lemma find_max_idx_acc_first : forall f full_list l curr_idx best_idx best_val d,
+  (best_idx < curr_idx)%nat ->
+  (curr_idx + length l = length full_list)%nat ->
+  (forall k, (k < length l)%nat -> nth (curr_idx + k) full_list d = nth k l d) ->
+  best_val = f (nth best_idx full_list d) ->
+  (forall k, (k < curr_idx)%nat -> f (nth k full_list d) <= best_val) ->
+  (forall k, (k < best_idx)%nat -> f (nth k full_list d) < best_val) ->
+  forall k, (k < find_max_idx_acc f l curr_idx best_idx best_val)%nat ->
+    f (nth k full_list d) <
+    f (nth (find_max_idx_acc f l curr_idx best_idx best_val) full_list d).
+Proof.
+  intros f full_list l. induction l as [|x xs IH];
+    intros curr_idx best_idx best_val d Hbest Hlen Hnth Hval Hall Hfirst.
+  - simpl. intros k Hk. rewrite <- Hval. apply Hfirst. exact Hk.
+  - simpl find_max_idx_acc.
+    assert (Hlen' : (S curr_idx + length xs = length full_list)%nat) by (simpl in Hlen; lia).
+    assert (Hnth' : forall k, (k < length xs)%nat -> nth (S curr_idx + k) full_list d = nth k xs d).
+    { intros k Hk. specialize (Hnth (S k) ltac:(simpl; lia)).
+      replace (curr_idx + S k)%nat with (S curr_idx + k)%nat in Hnth by lia.
+      simpl in Hnth. exact Hnth. }
+    assert (Hx : nth curr_idx full_list d = x).
+    { specialize (Hnth O ltac:(simpl; lia)). simpl in Hnth.
+      replace (curr_idx + O)%nat with curr_idx in Hnth by lia. exact Hnth. }
+    destruct (Qle_bool (f x) best_val) eqn:Hcmp.
+    + apply Qle_bool_iff in Hcmp.
+      assert (Hall' : forall k, (k < S curr_idx)%nat -> f (nth k full_list d) <= best_val).
+      { intros k Hk. destruct (Nat.eq_dec k curr_idx) as [Heq | Hneq].
+        - rewrite Heq, Hx. exact Hcmp.
+        - apply Hall. lia. }
+      exact (IH (S curr_idx) best_idx best_val d ltac:(lia) Hlen' Hnth' Hval Hall' Hfirst).
+    + assert (Hlt : best_val < f x).
+      { apply Qnot_le_lt. intro H. apply Qle_bool_iff in H. rewrite H in Hcmp. discriminate. }
+      assert (Hval' : f x = f (nth curr_idx full_list d)) by (rewrite Hx; reflexivity).
+      assert (Hall' : forall k, (k < S curr_idx)%nat -> f (nth k full_list d) <= f x).
+      { intros k Hk. destruct (Nat.eq_dec k curr_idx) as [Heq | Hneq].
+        - rewrite Heq, Hx. apply Qle_refl.
+        - apply Qle_trans with best_val; [apply Hall; lia | apply Qlt_le_weak; exact Hlt]. }
+      assert (Hfirst' : forall k, (k < curr_idx)%nat -> f (nth k full_list d) < f x).
+      { intros k Hk. apply Qle_lt_trans with best_val; [apply Hall; exact Hk | exact Hlt]. }
+      exact (IH (S curr_idx) curr_idx (f x) d ltac:(lia) Hlen' Hnth' Hval' Hall' Hfirst').
+Qed.
+
+(** The position returned is the FIRST one holding the greatest value:
+    every earlier position holds a strictly smaller value. *)
+Theorem argmax_idx_first : forall f l d k,
+  (k < argmax_idx f l d)%nat ->
+  f (nth k l d) < f (nth (argmax_idx f l d) l d).
+Proof.
+  intros f l d k Hk.
+  destruct l as [|x xs]; [simpl in Hk; lia |].
+  destruct xs as [|y ys]; [simpl in Hk; lia |].
+  unfold argmax_idx in *.
+  apply (find_max_idx_acc_first f (x :: y :: ys) (y :: ys) 1%nat O (f x) d).
+  - lia.
+  - reflexivity.
+  - intros j Hj. reflexivity.
+  - reflexivity.
+  - intros j Hj. assert (j = O)%nat by lia. subst. simpl. apply Qle_refl.
+  - intros j Hj. lia.
+  - exact Hk.
+Qed.
+
+(** The same in the other direction: a position that holds a greatest value
+    never stands before the one returned. *)
+Theorem argmax_idx_is_first_max : forall f l d k,
+  (k < length l)%nat ->
+  (forall j, (j < length l)%nat -> f (nth j l d) <= f (nth k l d)) ->
+  (argmax_idx f l d <= k)%nat.
+Proof.
+  intros f l d k Hk Hmax.
+  destruct (Nat.le_gt_cases (argmax_idx f l d) k) as [Hle | Hgt]; [exact Hle |].
+  exfalso.
+  pose proof (argmax_idx_first f l d k Hgt) as Hlt.
+  assert (Hne : l <> []) by (intro E; subst; simpl in Hk; lia).
+  pose proof (Hmax (argmax_idx f l d) (argmax_idx_bound f l d Hne)) as Hle.
+  exact (Qlt_not_le _ _ Hlt Hle).
+Qed.
+
+(** With all values equal the first position is returned. *)
+Corollary argmax_idx_const : forall (c : Q) l d, argmax_idx (fun _ => c) l d = O.
+Proof.
+  intros c l d. destruct l as [|x xs]; [reflexivity |].
+  assert (H : (argmax_idx (fun _ => c) (x :: xs) d <= 0)%nat).
+  { apply argmax_idx_is_first_max; [simpl; lia | intros j Hj; apply Qle_refl]. }
+  lia.
+Qed.
+
+(** Three computed cases: equal values, two separated peaks, a plateau. *)
+Example argmax_first_of_equal : argmax_idx (fun _ => 1) [0; 1; 2] 0 = O.
+Proof. reflexivity. Qed.
+
+Example argmax_first_of_two_peaks : argmax_idx (fun x => x) [5; 1; 5; 2] 0 = O.
+Proof. reflexivity. Qed.
+
+Example argmax_first_of_plateau : argmax_idx (fun x => x) [0; 2; 2; 0] 0 = 1%nat.
+Proof. reflexivity. Qed.
+
+(** The grid is stored from a to b: position k of the list is grid point k. *)
+Lemma grid_list_aux_length : forall a b n k,
+  length (grid_list_aux a b n k) = S k.
+Proof.
+  intros a b n k. induction k as [|k IH]; [reflexivity |].
+  cbn [grid_list_aux]. rewrite length_app, IH. simpl. lia.
+Qed.
+
+Lemma grid_list_aux_nth : forall a b n m k d,
+  (k <= m)%nat -> nth k (grid_list_aux a b n m) d = grid_point a b n k.
+Proof.
+  intros a b n m. induction m as [|m IH]; intros k d Hk.
+  - assert (k = O) by lia. subst. reflexivity.
+  - cbn [grid_list_aux]. destruct (Nat.eq_dec k (S m)) as [Heq | Hneq].
+    + subst. rewrite app_nth2; rewrite grid_list_aux_length; [| lia].
+      replace (S m - S m)%nat with O by lia. reflexivity.
+    + rewrite app_nth1; [apply IH; lia | rewrite grid_list_aux_length; lia].
+Qed.
+
+Lemma grid_list_length : forall a b n,
+  (n > 0)%nat -> length (grid_list a b n) = S n.
+Proof.
+  intros a b n Hn. unfold grid_list. destruct n; [lia |].
+  apply grid_list_aux_length.
+Qed.
+
+Lemma grid_list_nth : forall a b n k d,
+  (n > 0)%nat -> (k <= n)%nat -> nth k (grid_list a b n) d = grid_point a b n k.
+Proof.
+  intros a b n k d Hn Hk. unfold grid_list. destruct n; [lia |].
+  apply grid_list_aux_nth. exact Hk.
+Qed.
+
+Lemma argmax_idx_grid_bound : forall f a b n,
+  (n > 0)%nat -> (argmax_idx f (grid_list a b n) a <= n)%nat.
+Proof.
+  intros f a b n Hn.
+  assert (Hne : grid_list a b n <> []).
+  { intro E. pose proof (grid_list_length a b n Hn) as HL. rewrite E in HL. discriminate. }
+  pose proof (argmax_idx_bound f (grid_list a b n) a Hne) as H.
+  rewrite grid_list_length in H by exact Hn. lia.
+Qed.
+
+(** The position returned on the grid is a grid number, counted from a. *)
+Theorem argmax_on_grid_is_grid_point : forall f a b n, (n > 0)%nat ->
+  argmax_on_grid f a b n = grid_point a b n (argmax_idx f (grid_list a b n) a).
+Proof.
+  intros f a b n Hn. unfold argmax_on_grid. cbv zeta.
+  apply grid_list_nth; [exact Hn | apply argmax_idx_grid_bound; exact Hn].
+Qed.
+
+(** On the grid the maximum is taken at the FIRST grid point, counted from a,
+    that holds the greatest value: every grid point before it holds less. *)
+Theorem argmax_on_grid_first : forall f a b n k, (n > 0)%nat ->
+  (k < argmax_idx f (grid_list a b n) a)%nat ->
+  f (grid_point a b n k) < max_on_grid f a b n.
+Proof.
+  intros f a b n k Hn Hk.
+  pose proof (argmax_idx_first f (grid_list a b n) a k Hk) as H.
+  pose proof (argmax_idx_grid_bound f a b n Hn) as Hb.
+  rewrite (grid_list_nth a b n k a Hn ltac:(lia)) in H.
+  unfold max_on_grid. cbv zeta. exact H.
+Qed.
+
+(** A constant function takes its maximum at the first grid point, a. *)
+Corollary argmax_on_grid_const : forall (c : Q) a b n, (n > 0)%nat ->
+  argmax_on_grid (fun _ => c) a b n == a.
+Proof.
+  intros c a b n Hn. rewrite argmax_on_grid_is_grid_point by exact Hn.
+  rewrite argmax_idx_const. apply grid_point_0. exact Hn.
+Qed.
+
+Print Assumptions argmax_idx_first.
+Print Assumptions argmax_on_grid_first.
