@@ -28435,7 +28435,7 @@
       {"name": "bundle_rp", "kind": "Theorem", "role": "отражательная позитивность: weighted_sum_sq >= 0 при неотриц. весах"},
       {"name": "bundle_sigma", "kind": "Theorem", "role": "натяжение струны I1/I0 = 9/20 (beta=1, M=1)"},
       {"name": "bundle_weinberg", "kind": "Theorem", "role": "sin^2(theta_W) при r_physical = 3/13"},
-      {"name": "bundle_err_derived", "kind": "Theorem", "role": "E/R/R выводимость: nsites/nroles из принципов (=err_is_derived)"},
+      {"name": "bundle_err_derived", "kind": "Theorem", "role": "E/R/R выводимость: nsites/nroles из принципов (=assembled_err_counts)"},
       {"name": "bundle_pauli", "kind": "Theorem", "role": "Паули: для фермионной системы err_rule sys i i = 0"},
       {"name": "bundle_decomposition", "kind": "Theorem", "role": "разложение правила на симметричную + антисимметричную части"},
       {"name": "bundle_deficit_flat", "kind": "Theorem", "role": "гравитация: deficit_angle 6 = 0 (плоскость)"},
@@ -28456,7 +28456,7 @@
       "caveat": "Ноль нового содержания — каждая теорема доказана 'exact' оригиналом; это плумбинг/реэкспорт. Каталожный флаг: bundle_gap_* = КОНЕЧНО-решёточные Q-значения, НЕ континуумная масс-щель; bundle_weinberg = над-брендированное 3/13. Витрина их только переименовывает."
     },
     "tags": ["re-export", "facade", "infrastructure", "aggregation", "mass-gap", "weinberg", "over-branding-marker", "stdlib"],
-    "notes": "14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes spacetime_asymmetry is 'True — OPEN' upstream and deliberately not bundled. Imports note (hand-written, moved from the imports field 2026-12-23): ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity) | ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity)."
+    "notes": "14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes successor_never_zero is 'True — OPEN' upstream and deliberately not bundled. Imports note (hand-written, moved from the imports field 2026-12-23): ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity) | ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity)."
   },
   {
     "num": 1690,

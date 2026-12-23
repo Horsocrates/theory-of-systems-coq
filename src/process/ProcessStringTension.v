@@ -525,7 +525,7 @@ Definition sigma_at_beta (beta : Q) (order : nat) : Q :=
   string_tension beta order.
 
 (** At β = 1, M = 0 the partial sums of order ≥ 1 are positive (reading: confinement) *)
-Theorem confinement_beta_1 : forall N,
+Theorem string_tension_beta_1_pos : forall N,
   (1 <= N)%nat ->
   0 < string_tension 1 N.
 Proof.

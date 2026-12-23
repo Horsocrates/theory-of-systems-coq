@@ -109,7 +109,7 @@ Proof. intros. unfold vacuum_energy, quantization_strength. apply defect_unit_GF
 (** ★ Stated: the quantization strength is nonnegative.
     Its value is a rational number for each geometry (type Q); no bound
     from above is stated. Reading under P4: the lattice IS the physics. *)
-Theorem no_uv_divergence : forall (G : QGeometry),
+Theorem quantization_strength_nonneg : forall (G : QGeometry),
   0 <= quantization_strength G.
 Proof. intros. apply quantization_nonneg. Qed.
 

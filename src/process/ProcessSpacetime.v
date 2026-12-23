@@ -104,7 +104,7 @@ Definition time_irreversible (L : SpacetimeLattice) : Prop :=
       ste_tgt e' = ste_src e.
 
 (** The arithmetic fact behind the asymmetry: a successor is never zero *)
-Theorem spacetime_asymmetry :
+Theorem successor_never_zero :
   (* Stated: S n <> 0 for every n; edges do not occur in the statement *)
   (* Reading (P4): space edges go both ways, *)
   (* time edges follow the constructor S, forward only *)
@@ -193,7 +193,7 @@ Proof.
 Qed.
 
 (** The four-vertex example has both properties *)
-Theorem p4_produces_spacetime :
+Theorem simple_spacetime_edge_properties :
   (* Stated for simple_spacetime: 4 vertices, 2 space and 2 time edges *)
   (* Its space edges are reversible, its time edges irreversible *)
   (* P4 is a reading of the example, not a premise of the theorem *)

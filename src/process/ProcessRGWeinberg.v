@@ -247,7 +247,7 @@ Proof.
 Qed.
 
 (** ★ r falls on the first step: 3/5 (GUT) → 12/25 *)
-Theorem weinberg_from_rg :
+Theorem sin2_gut_and_first_step :
   (* At GUT scale: sin²θ = 3/8 (SU(5) prediction) *)
   sin2_weinberg (3#5) == 3 # 8 /\
   (* After RG running: ratio decreases *)

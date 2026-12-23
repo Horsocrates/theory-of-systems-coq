@@ -15,7 +15,7 @@ From ToS Require Import process.ProcessWeinbergAngle.
 From ToS Require Import process.ProcessPhysicalSigma.
 
 (** Step3 Phase 18: E/R/R → gauge *)
-(** Concrete: err_is_derived gives (2 <= nroles) *)
+(** Concrete: assembled_err_counts gives (2 <= nroles) *)
 Theorem synth3_err : forall hp hi ha,
   let sys := err_from_principles hp hi ha in
   (0 < err_nsites sys)%nat /\ (2 <= err_nroles sys)%nat.

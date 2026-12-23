@@ -134,7 +134,7 @@ Proof.
 Qed.
 
 (** D-dependence interpretation *)
-Theorem gravity_gap_D_dependence :
+Theorem gravity_gap_D_at_K0_nonneg :
   (* By definition the gap is κ·L^D/(K+1)^D: ∝ 1/(K+1) for D=1, *)
   (* ∝ 1/(K+1)² for D=2, ∝ 1/(K+1)³ for D=3 *)
   (* Stated here: at K=0 the gap is nonnegative *)
@@ -165,7 +165,7 @@ Proof.
 Qed.
 
 (** The key asymmetry *)
-Theorem gauge_gravity_asymmetry :
+Theorem gauge_gap_any_D_ignores_D :
   (* Gauge gap: gauge_gap_any_D ignores D by definition *)
   (* Gravity gap κℓ^D depends on D; it does not occur in the statement *)
   forall beta D1 D2 K,

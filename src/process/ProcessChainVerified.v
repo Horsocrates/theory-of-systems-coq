@@ -54,7 +54,7 @@ Theorem link_1_principles :
 Proof. exact four_principles_complete. Qed.
 
 (** Link 2: P1+P2 -> E/R/R *)
-(** Reference: ProcessERRDerived.v: err_is_derived *)
+(** Reference: ProcessERRDerived.v: assembled_err_counts *)
 Theorem link_2_err :
   forall hp hi ha,
     let sys := err_from_principles hp hi ha in
@@ -62,7 +62,7 @@ Theorem link_2_err :
     err_nroles sys = ha_naspects hp ha /\
     (0 < err_nsites sys)%nat /\
     (2 <= err_nroles sys)%nat.
-Proof. exact err_is_derived. Qed.
+Proof. exact assembled_err_counts. Qed.
 
 (** Link 3, gauge invariance: the 2x2 trace is kept under conjugation by conc_G *)
 (** Reference: ProcessNonAbelianERR.v: trace_gauge_invariant_concrete *)

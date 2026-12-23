@@ -189,7 +189,7 @@ Proof. unfold field_information. simpl. reflexivity. Qed.
 (** You cannot losslessly go: geometry → quantum fields → geometry.
     Something is always lost in the round trip.
     This is not a limitation — it IS the difficulty of quantum gravity. *)
-Theorem obstruction_is_physical :
+Theorem non_half_geometry_exists :
   exists G, ~ unit_requires_half G.
 Proof. exact exists_non_half_geometry. Qed.
 

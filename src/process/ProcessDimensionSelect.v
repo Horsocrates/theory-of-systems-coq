@@ -126,7 +126,7 @@ Qed.
 (* ================================================================== *)
 
 (** D=3 is PREFERRED, not UNIQUE *)
-Theorem dimension_preference :
+Theorem three_plus_one_is_4 :
   (* 1. D < 3: not viable (no propagating gravity) *)
   (* 2. D = 3: viable with maximum stability among viable D *)
   (* 3. D = 4, 5, 6: viable, larger threshold; D >= 7: not viable *)
@@ -135,7 +135,7 @@ Theorem dimension_preference :
 Proof. reflexivity. Qed.
 
 (** Honest caveat *)
-Theorem dimension_caveat :
+Theorem dimension_ge_3_tautology :
   (* Our argument shows D=3 is PREFERRED, not UNIQUE *)
   (* D=4,5,6 are also viable, with a larger threshold; D>=7 is not *)
   (* Additional constraints might select D=3 uniquely *)

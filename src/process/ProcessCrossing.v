@@ -204,7 +204,7 @@ Proof. intros. apply crossing_neg_gauge. auto. Qed.
 
 (** ★ Same structure as eigenvalue crossing, same method.
     Process transitions are universal in ToS. *)
-Theorem crossing_universal :
+Theorem crossing_point_gravity_ge_gauge :
   forall beta kappa L K,
     is_crossing_point beta kappa L K ->
     gravity_gap_at_K kappa L K >= gauge_gap_at_K beta K.
@@ -243,7 +243,7 @@ Qed.
 
 (** The combined gap is nonnegative.
     Continuity through the crossing is not stated. *)
-Theorem gap_continuity :
+Theorem combined_gap_nonneg_any :
   forall beta kappa ell,
     0 <= combined_gap beta kappa ell.
 Proof. exact combined_gap_nonneg. Qed.

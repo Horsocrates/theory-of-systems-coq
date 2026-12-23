@@ -136,12 +136,12 @@ Lemma det_product_test :
 Proof. vm_compute. reflexivity. Qed.
 
 (** One of the two SU(3) conditions: det(U) = 1; unitarity is not required here *)
-Definition is_su3 (U : QMatrix 3) : Prop :=
+Definition has_det_one_3 (U : QMatrix 3) : Prop :=
   mat_det_3 U == 1.
 
 (** Identity is in SU(3) *)
-Lemma id_is_su3 : is_su3 mat_id_3.
-Proof. unfold is_su3. exact det_id_3. Qed.
+Lemma id_is_su3 : has_det_one_3 mat_id_3.
+Proof. unfold has_det_one_3. exact det_id_3. Qed.
 
 (** Cyclic permutation matrix (0->1->2->0) *)
 Definition perm_cycle : QMatrix 3 := fun i j =>
@@ -150,9 +150,9 @@ Definition perm_cycle : QMatrix 3 := fun i j =>
   end.
 
 (** Permutation is in SU(3) *)
-Lemma perm_is_su3 : is_su3 perm_cycle.
+Lemma perm_is_su3 : has_det_one_3 perm_cycle.
 Proof.
-  unfold is_su3. vm_compute. reflexivity.
+  unfold has_det_one_3. vm_compute. reflexivity.
 Qed.
 
 (** det multiplicativity check: det(A)*det(B) = 7*4 = 28 *)

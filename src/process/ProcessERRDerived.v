@@ -130,7 +130,7 @@ Definition err_from_principles (hp : HasParts) (hi : HasInteractions hp)
     (ha_valid hp ha).
 
 (** The assembled system keeps the counts: nodes = parts, roles = aspects *)
-Theorem err_is_derived :
+Theorem assembled_err_counts :
   forall (hp : HasParts) (hi : HasInteractions hp) (ha : HasAspects hp),
     let sys := err_from_principles hp hi ha in
     err_nsites sys = hp_nparts hp /\
@@ -181,7 +181,7 @@ Proof.
 Qed.
 
 (** Towards P3: a nonempty list of ERRSystems gives a record HasParts *)
-Theorem err_is_recursive :
+Theorem err_list_has_parts :
   (* Stated: its number of parts is the length of the list *)
   (* Roles and Rules of the next level are not built here *)
   (* Reading: the P3 hierarchy applied to E/R/R *)
@@ -207,7 +207,7 @@ Qed.
 (* ================================================================== *)
 
 (** The rule of the assembled system takes a nonzero value *)
-Theorem err_from_A_equals_exists :
+Theorem assembled_err_rule_nonzero :
   (* Stated: some pair of nodes has err_rule <> 0 *)
   (* It is the field hi_nontrivial of the premise hi *)
   (*                                                    *)
@@ -239,19 +239,19 @@ Theorem principle_to_err_map :
   err_nroles sys = ha_naspects hp ha /\
   (0 < err_nsites sys)%nat /\
   (2 <= err_nroles sys)%nat.
-Proof. intros. apply err_is_derived. Qed.
+Proof. intros. apply assembled_err_counts. Qed.
 
 (** Summary: three properties of the assembled system *)
 (** nodes > 0, roles >= 2, a nonzero value of the rule. *)
 (** Each one is a field of a premise: hp, ha or hi. *)
-Theorem foundation_closed :
+Theorem assembled_err_summary :
   (* Related statements of the file: *)
-  (* err_is_derived: the counts of nodes and roles *)
-  (* err_is_recursive: a HasParts record for a list of systems *)
+  (* assembled_err_counts: the counts of nodes and roles *)
+  (* err_list_has_parts: a HasParts record for a list of systems *)
   (* err_is_finite_process: nodes > 0 and roles >= 2 *)
   (*                                              *)
   (* Related statements of other files: *)
-  (* gauge_from_first_principles, fermions_from_first_principles, *)
+  (* six_layer_facts, fermions_from_first_principles, *)
   (* lorentzian_from_first_principles, *)
   (* sm_anomaly_cancels *)
   (*                                              *)

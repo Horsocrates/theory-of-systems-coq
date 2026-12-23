@@ -132,7 +132,7 @@ Qed.
     Stated: both defect processes are Cauchy.
     Reading: geometry and gauge fields are ASPECTS of a whole;
     the whole is a role-limit of the process. *)
-Theorem P1_for_physics :
+Theorem defect_processes_cauchy :
   forall G gc,
     ProcessCore.is_Cauchy (unit_defect_process G) /\
     ProcessCore.is_Cauchy (counit_defect_process gc).
@@ -145,7 +145,7 @@ Qed.
 (** ★ P4 (Process) for physics. Stated: a record ProcessAdjunction exists.
     Reading: the process adjunction takes the place of the adjunction,
     the defect at each stage is the quantum correction. *)
-Theorem P4_for_physics :
+Theorem process_adjunction_inhabited :
   exists (PA : ProcessAdjunction), True.
 Proof.
   exists geom_gauge_process_adjunction. exact I.

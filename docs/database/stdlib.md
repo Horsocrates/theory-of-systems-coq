@@ -26418,7 +26418,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ сами импортированные теоремы как готовые объекты; конкретные Q-значения (289/384, 3/13, 9/20). _Roles:_ bundle_* — роль витрины/реэкспорта; каждый bundle лишь делегирует exact оригиналу. _Rules:_ правило агрегации: один импорт открывает доступ ко всем ключевым результатам; bundle_count = 14 фиксирует размер витрины. _P4:_ файл не порождает новых сущностей — он финитный список ссылок; вся актуальность унаследована от импортируемых модулей, здесь только переименование.
 - **Classical counterpart.** No classical counterpart of its own — it is an index/facade module. The bundled statements mirror their source modules (lattice mass gap, reflection positivity / Osterwalder-Schrader, Weinberg angle, Pauli exclusion antisymmetry, Regge gravity deficit angle). WHAT differs from those sources: nothing — every proof is 'exact <original>'. The file's only function is name aggregation.
 - **Tags.** re-export, facade, infrastructure, aggregation, mass-gap, weinberg, over-branding-marker, stdlib
-- **Notes.** 14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes spacetime_asymmetry is 'True — OPEN' upstream and deliberately not bundled. Imports note (hand-written, moved from the imports field 2026-12-23): ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity) | ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity).
+- **Notes.** 14 Qed (= bundle_count), matches. 0 Admitted, 0 axioms in THIS file (imported modules may carry the project's domain axioms, but none are declared here). Comment at line 105 notes successor_never_zero is 'True — OPEN' upstream and deliberately not bundled. Imports note (hand-written, moved from the imports field 2026-12-23): ToS gauge.* (CharacterTransfer, ExactMassGap, GapRatio, TransferMatrixProof, ProofClosure, ReflectionPositivity) | ToS process.* (ProcessPhysicalSigma, ProcessWeinbergAngle, ProcessERRSymmetry, ProcessERRDerived, ProcessERRFermion, ProcessPauliExclusion, ProcessRegge, ProcessSpacetime, ProcessP3Gravity).
 
 **Lemmas (15):**
 
@@ -26431,7 +26431,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `bundle_rp` | Theorem | отражательная позитивность: weighted_sum_sq >= 0 при неотриц. весах |
 | `bundle_sigma` | Theorem | натяжение струны I1/I0 = 9/20 (beta=1, M=1) |
 | `bundle_weinberg` | Theorem | sin^2(theta_W) при r_physical = 3/13 |
-| `bundle_err_derived` | Theorem | E/R/R выводимость: nsites/nroles из принципов (=err_is_derived) |
+| `bundle_err_derived` | Theorem | E/R/R выводимость: nsites/nroles из принципов (=assembled_err_counts) |
 | `bundle_pauli` | Theorem | Паули: для фермионной системы err_rule sys i i = 0 |
 | `bundle_decomposition` | Theorem | разложение правила на симметричную + антисимметричную части |
 | `bundle_deficit_flat` | Theorem | гравитация: deficit_angle 6 = 0 (плоскость) |
