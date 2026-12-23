@@ -118,7 +118,7 @@ Proof.
   exact H.
 Qed.
 
-(** Rho parameter = 1 for any coupling ratio *)
+(** Rho parameter = 1 when 0 < 1 + r: mW2_over_mZ2 is defined as cos2_weinberg *)
 Theorem rho_verified : forall r, 0 < 1 + r ->
   rho_parameter r == 1.
 Proof.

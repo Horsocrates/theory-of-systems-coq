@@ -254,7 +254,7 @@ Proof.
   apply const_over_n_cauchy. apply defect_counit_nonneg.
 Qed.
 
-(** The defect processes converge to 0 *)
+(** The values are >= 0; convergence of the defect processes to 0: not proved here *)
 Lemma unit_defect_to_zero : forall G n,
   0 <= unit_defect_process G n.
 Proof.

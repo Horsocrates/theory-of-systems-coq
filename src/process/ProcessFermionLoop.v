@@ -54,7 +54,7 @@ Qed.
 
 (** Log factor: on lattice with K sites *)
 (** ln(Lambda^2 / m_t^2) approx ln(K^2) for our normalization *)
-(** Over Q: approximate ln(K^2) by rational *)
+(** Over Q: rough values of ln(K^2) up to K=8, then the linear formula 4 + (K-8)/4 *)
 
 Definition log_factor (K : nat) : Q :=
   match K with
@@ -63,7 +63,7 @@ Definition log_factor (K : nat) : Q :=
   | 5%nat => 3 | 6%nat => 4 | 7%nat => 4
   | 8%nat => 4  (* ln(64) approx 4.16 *)
   | _ => 4 + inject_Z (Z.of_nat (K - 8)) / 4
-    (* Rough: grows slowly beyond K=8 *)
+    (* Rough: beyond K=8 the growth is linear in K *)
   end.
 
 Lemma log_factor_K2 : log_factor 2 == 1.

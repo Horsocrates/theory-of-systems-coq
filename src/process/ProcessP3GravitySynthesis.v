@@ -63,7 +63,7 @@ Proof.
           exact flat_vacuum_satisfies]]]]].
 Qed.
 
-(** Layer 1 concrete: graph distance is a metric *)
+(** Layer 1 concrete: the distance from a point to itself is 0 *)
 Theorem layer1_metric : forall (F : FiniteOrder) i,
   graph_distance F i i == 0.
 Proof. intros. apply graph_dist_zero. Qed.
@@ -121,7 +121,7 @@ Qed.
 
 (** ★ Phase 19 complete *)
 Theorem phase_19_complete :
-  (* Phase 19 concrete: graph distance is a metric AND geometry is consistent *)
+  (* d(i,i) = 0; edge lengths are positive; the number of edges is >= 0 *)
   (forall (F : FiniteOrder) i, graph_distance F i i == 0) /\
   (forall (F : FiniteOrder), metrically_consistent (order_to_geometry F)) /\
   (forall G, 0 <= total_curvature G).

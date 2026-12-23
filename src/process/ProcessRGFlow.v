@@ -220,7 +220,7 @@ Proof. split; [apply rg_step_zero | apply rg_fixed_point_4]. Qed.
 Theorem rg_is_P4_process :
   (* rg_iterate: u₀ → u₁ → u₂ → ... *)
   (* Each step is a rational map: computable over Q *)
-  (* The process converges to the fixed point *)
+  (* Stated: started at 0 it stays 0, at 4 it stays 4; convergence is not stated *)
   (* No continuum limit needed — the process IS the physics *)
   forall n, rg_iterate 0 n == 0 /\ rg_iterate 4 n == 4.
 Proof. intros n. split; [apply rg_from_0 | apply rg_from_4]. Qed.

@@ -1,7 +1,7 @@
-(** * FourierGeneralN.v — DFT for general N: abstract properties over Q
-    Elements: dft_matrix, parseval_general, convolution_general
+(** * FourierGeneralN.v — DFT over Q: definitions for any N, proofs for N = 2
+    Elements: dft_N, idft_N, time_energy, freq_energy, had_basis
     Roles:    DFT as orthogonal transform on Q^N with graph eigenvalues
-    Rules:    Parseval = orthogonality, convolution = pointwise in freq domain
+    Rules:    Parseval and DFT(A·f) = λ·DFT(f), both proved for N = 2
     STATUS:   12 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
@@ -14,13 +14,13 @@
     For cycle C_N: eigenvectors ARE Fourier modes.
     For general graphs: "DFT" = diagonalization of A.
 
-    ABSTRACT PROPERTIES:
+    ABSTRACT PROPERTIES (general N: not proved here; below (1), (2) for N = 2):
     If {φ_k} is an orthogonal eigenbasis of A, then:
     (1) Parseval: Σ_k ‖φ_k‖² |f̂_k|² = Σ_j |f_j|²
     (2) Convolution: DFT(A·f)_k = λ_k · f̂_k
     (3) Inverse: f_j = Σ_k f̂_k · φ_k(j)
 
-    These hold for ANY orthogonal basis, not just Fourier.
+    (1) and (3) use only an orthogonal basis, (2) uses eigenvectors of A.
     The "Fourier" part is that C_N gives equally-spaced eigenvalues.
 *)
 
@@ -102,7 +102,7 @@ Definition freq_energy (f : Signal) : Q :=
     end
   in sum_k N.
 
-(** PARSEVAL: Σ ‖φ_k‖² |f̂_k|² = Σ |f_j|²
+(** PARSEVAL for general N, Σ ‖φ_k‖² |f̂_k|² = Σ |f_j|²: not proved here.
 
     PROOF STRATEGY:
     Expand f = Σ f̂_k · φ_k. Then:
@@ -110,7 +110,7 @@ Definition freq_energy (f : Signal) : Q :=
            = Σ_k Σ_l f̂_k f̂_l ⟨φ_k, φ_l⟩
            = Σ_k f̂_k² ‖φ_k‖²     (by orthogonality)
 
-    This is the GENERAL argument. For concrete N, vm_compute suffices. *)
+    This is a sketch only. The proved case is N = 2 (parseval_N2 below). *)
 
 End OrthogonalBasis.
 
@@ -171,8 +171,8 @@ Qed.
 (*  CONVOLUTION AS EIGENVALUE MULTIPLICATION                         *)
 (* ================================================================ *)
 
-(** For adjacency A with eigenbasis {φ_k} and eigenvalues {λ_k}:
-    DFT(A·f)_k = λ_k · DFT(f)_k
+(** General N, not proved here: for adjacency A with eigenbasis {φ_k} and
+    eigenvalues {λ_k}, DFT(A·f)_k = λ_k · DFT(f)_k
 
     This is the SPECTRAL form of convolution. *)
 

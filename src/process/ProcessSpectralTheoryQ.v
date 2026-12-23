@@ -87,8 +87,8 @@ Proof. unfold char_poly_3x3, cofactor_sum_3. ring. Qed.
 (* ================================================================== *)
 
 (** Over Q: eigenvalues may be irrational *)
-(** But: can ISOLATE them in rational intervals *)
-(** Method: evaluate char_poly at Q points, find sign changes *)
+(** Below: opposite signs at two rational points (a definition); *)
+(** that a root lies between them is not proved in this file *)
 
 Definition poly_has_root_between (p : Q -> Q) (a b : Q) : Prop :=
   (p a < 0 /\ 0 < p b) \/ (0 < p a /\ p b < 0).
@@ -126,7 +126,7 @@ Qed.
 (*  Part IV: Gershgorin Circles over Q                                *)
 (* ================================================================== *)
 
-(** Gershgorin: every eigenvalue lies in union of discs *)
+(** Not proved here (Gershgorin): every eigenvalue lies in union of discs *)
 (** D(a_ii, R_i) where R_i = Sum_{j!=i} |a_ij| *)
 
 Definition gershgorin_radius_2 (a01 : Q) : Q := Qabs a01.
@@ -146,16 +146,16 @@ Proof.
   simpl. unfold Qeq; simpl; lia.
 Qed.
 
-(** ★ Gershgorin gives RATIONAL bounds on eigenvalue location *)
-(** No completed reals needed — pure Q arithmetic *)
+(** ★ The radii are rational numbers — pure Q arithmetic, no completed reals; *)
+(** the location of eigenvalues is not stated in this file *)
 
 (* ================================================================== *)
-(*  Part V: First-Order Perturbation over Q                           *)
+(*  Part V: Rayleigh Quotient over Q                                  *)
 (* ================================================================== *)
 
-(** For A' = A + eps*B: eigenvalue shift *)
+(** Not proved here: for A' = A + eps*B the eigenvalue shift is *)
 (** delta_lambda = eps * v^T B v / v^T v (Rayleigh quotient) *)
-(** Over Q: this is a RATIONAL expression *)
+(** Over Q the quotient is a RATIONAL expression (definition below) *)
 
 Definition rayleigh_2x2 (b00 b01 b10 b11 v0 v1 : Q) : Q :=
   (v0 * (b00 * v0 + b01 * v1) + v1 * (b10 * v0 + b11 * v1)) /

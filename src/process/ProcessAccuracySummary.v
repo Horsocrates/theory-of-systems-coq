@@ -1,4 +1,4 @@
-(* ProcessAccuracySummary.v — Complete accuracy table *)
+(* ProcessAccuracySummary.v — Values from other files, with an accuracy table in a comment *)
 From Stdlib Require Import QArith QArith_base Lia. From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore. From ToS Require Import process.ProcessPlaquette.
 From ToS Require Import process.ProcessPlaquetteCurve. From ToS Require Import process.ProcessBeta4.
@@ -6,7 +6,7 @@ From ToS Require Import process.ProcessWeinbergAngle. From ToS Require Import pr
 From ToS Require Import process.ProcessNeutrinoRatio. From ToS Require Import process.ProcessSpectralIndex.
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
-(** ★★★ COMPLETE ACCURACY TABLE ★★★
+(** ACCURACY TABLE: theorems below state values; EXACT/LIT, ERROR, CLASS are not formalized
 OBSERVABLE              VALUE           EXACT/LIT       ERROR    CLASS
 ⟨P⟩(β=1,M=2)          217/486=0.4465   0.4466          0.02%   DERIVED
 ⟨P⟩(β=2,M=2)          19/27=0.704      0.6978          0.8%    DERIVED

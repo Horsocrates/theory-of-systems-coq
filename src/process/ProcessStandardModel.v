@@ -60,10 +60,10 @@ Proof. unfold sm_role_count, sm_color_roles, sm_weak_roles, sm_hypercharge_roles
 Theorem sm_matter_consistent : is_anomaly_free sm_generation_chiral.
 Proof. exact sm_anomaly_cancels. Qed.
 
-(** 3 generations are also anomaly-free *)
+(** One generation: the cubic and the linear sums are zero *)
 Theorem sm_three_gen_consistent :
-  (* If one generation is anomaly-free, N generations are too *)
-  (* Because anomaly scales by N_gen, and 0 * N_gen = 0 *)
+  (* Not proved here: if one generation is anomaly-free, N generations are too *)
+  (* (because anomaly scales by N_gen, and 0 * N_gen = 0) *)
   cubic_anomaly sm_generation_chiral == 0 /\
   linear_anomaly sm_generation_chiral == 0.
 Proof. split; [exact sm_cubic_anomaly | exact sm_linear_anomaly]. Qed.

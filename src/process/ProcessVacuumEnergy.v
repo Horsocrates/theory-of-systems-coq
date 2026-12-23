@@ -170,7 +170,7 @@ Proof.
   rewrite H. ring.
 Qed.
 
-(** ★ Total bounded by K × e — the key finiteness result *)
+(** ★ Total at most K × e (the total is this product by definition) *)
 Lemma total_bounded : forall K e,
   0 <= e ->
   total_fluctuation K e <= inject_Z (Z.of_nat K) * e.

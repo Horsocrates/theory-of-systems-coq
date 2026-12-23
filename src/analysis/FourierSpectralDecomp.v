@@ -1,16 +1,16 @@
 (** * FourierSpectralDecomp.v — Spectral decomposition M = F⁻¹·D·F
-    Elements: spectral_component, spectral_reconstruction, transfer_spectral
-    Roles:    f = Σ_k f̂_k·φ_k (reconstruction), T^K via eigenvalue powers
-    Rules:    verified on C_4 with concrete signals and matrix powers
+    Elements: spectral_comp, spectral_recon, transfer_spectral
+    Roles:    f = Σ_k f̂_k·φ_k (reconstruction), sums of eigenvalue powers
+    Rules:    checked on C_4 for one signal and for single values at K = 0 and K = 1
     STATUS:   9 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
     SPECTRAL DECOMPOSITION:
-    Any signal f on C_4 decomposes as: f(j) = Σ_k f̂_k · φ_k(j).
-    Matrix power: T^K(0,j) = Σ_k [Cayley(λ_k)]^K · φ_k(j) / ‖φ_k‖².
-    Green function: G_K(0,j) = spectral sum.
+    Checked for the signal (1, 2, 3, 4): f(j) = Σ_k f̂_k · φ_k(j).
+    Definition: transfer_spectral K j = Σ_k [Cayley(λ_k)]^K · φ_k(0) · φ_k(j) / ‖φ_k‖².
+    green_spectral_4 is the same sum. A matrix T and its powers are not defined here.
 
-    This is the COMPLETE computational engine:
+    The scheme behind the definitions:
     — DFT transforms to frequency domain
     — Eigenvalue arithmetic in frequency domain
     — IDFT transforms back to position domain
@@ -90,15 +90,15 @@ Qed.
 (*  TRANSFER MATRIX VIA EIGENVALUE POWERS                            *)
 (* ================================================================ *)
 
-(** Transfer matrix element via spectral sum:
-    T^K(0,j) = Σ_k Cayley(λ_k)^K · φ_k(0) · φ_k(j) / ‖φ_k‖² *)
+(** Spectral sum (a definition; equality with a power of a matrix is not stated):
+    Σ_k Cayley(λ_k)^K · φ_k(0) · φ_k(j) / ‖φ_k‖² *)
 Definition transfer_spectral (K j : nat) : Q :=
   qpow_conn (cayley_eigenvalue (cycle_eigenvalue_4 0)) K * phi_0 0%nat * phi_0 j / 4 +
   qpow_conn (cayley_eigenvalue (cycle_eigenvalue_4 1)) K * phi_1 0%nat * phi_1 j / 2 +
   qpow_conn (cayley_eigenvalue (cycle_eigenvalue_4 2)) K * phi_2 0%nat * phi_2 j / 4 +
   qpow_conn (cayley_eigenvalue (cycle_eigenvalue_4 3)) K * phi_3 0%nat * phi_3 j / 2.
 
-(** At K=0: T⁰ = identity → transfer_spectral(0,j) = δ(0,j) *)
+(** At K=0 the value is 1 for j=0 and 0 for j=1 (j=2 and j=3 are not checked) *)
 Lemma transfer_K0_diag : transfer_spectral 0 0%nat == 1.
 Proof.
   unfold transfer_spectral, qpow_conn, cayley_eigenvalue,
@@ -135,7 +135,7 @@ Qed.
 Theorem fourier_spectral_synthesis :
   (* Reconstruction works *)
   (forall j, (j < 4)%nat -> spectral_recon test_sig j == test_sig j) /\
-  (* Transfer K=0 is identity *)
+  (* K=0: value 1 at j=0, value 0 at j=1 *)
   transfer_spectral 0 0%nat == 1 /\
   transfer_spectral 0 1%nat == 0 /\
   (* Green function at K=1 *)

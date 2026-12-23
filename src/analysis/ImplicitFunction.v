@@ -493,7 +493,7 @@ Qed.
 (* SECTION 5: OPTIMAL PARAMETERS (3 lemmas)                                  *)
 (* ========================================================================= *)
 
-(** 17. Optimal lambda: 1 - (2/(m+M))*m = (M-m)/(m+M) *)
+(** 17. Identity for lambda = 2/(m+M): 1 - lambda * m = (M-m)/(m+M) *)
 Lemma optimal_lambda_factor : forall m M,
   0 < m -> m <= M ->
   1 - (2 / (m + M)) * m == (M - m) / (m + M).
@@ -502,7 +502,7 @@ Proof.
   field. lra.
 Qed.
 
-(** 18. Optimal factor < 1 *)
+(** 18. This factor is < 1; that it is the least possible is not stated *)
 Lemma optimal_factor_lt_1 : forall m M,
   0 < m -> m <= M ->
   (M - m) / (m + M) < 1.

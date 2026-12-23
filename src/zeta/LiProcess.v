@@ -1,7 +1,7 @@
 (** * LiProcess.v — Li Coefficients at Each Galerkin Level
-    Elements: λ_n^{(K)} at each level, process over zeros
-    Roles:    finite sum over zeros of ζ_K, computable at each level
-    Rules:    on-line zeros → λ ≥ 0, P4 process version of Li criterion
+    Elements: finite lists of rational pairs (β, γ), sums over such a list
+    Roles:    a pair contributes 1 − |1−1/ρ|^{2n}, where ρ = β + iγ
+    Rules:    if every β = 1/2, the sum is ≥ 0; zeros of ζ_K are not formalized
     Status:   complete
     STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -46,8 +46,8 @@ Open Scope Q_scope.
 (*  Part I: Process Definition  (~12 lemmas)                          *)
 (* ================================================================== *)
 
-(** At level K: m_K zeros, each with known β, γ *)
-(** λ_n^{(K)} = Σ_{j=1}^{m_K} li_contribution_bound n β_j γ_j *)
+(** Sum over an arbitrary finite list of pairs (β_j, γ_j): *)
+(** li_process n = Σ_j li_contribution_bound n β_j γ_j *)
 
 Definition li_process (n : nat) (zeros : list (Q * Q)) : Q :=
   fold_left (fun acc bg =>
@@ -167,9 +167,9 @@ Proof.
   intros n zeros Hall. unfold rh_check. apply li_nonneg_if_on_line. exact Hall.
 Qed.
 
-(** Both checks are decidable at each level (June 2026: was the dressed-up
+(** The partial sums of 1/n² are positive (June 2026: was the dressed-up
     `exists q, _ == q /\ 0 < q`, which is just positivity wrapped in a vacuous
-    witness — unwrapped to the real statement). *)
+    witness). Decidability and rh_check do not occur in the statement. *)
 Lemma ym_decidable : forall K,
   0 < zeta_partial 2 K.
 Proof.
@@ -200,7 +200,7 @@ Proof.
   intros k N Hk. apply zeta_partial_bounded. exact Hk.
 Qed.
 
-(** At each level: zero count is bounded *)
+(** crude_zero_count K is defined as K, so the statement is K ≤ K *)
 Lemma process_zero_count : forall K,
   (crude_zero_count K <= K)%nat.
 Proof.
@@ -242,7 +242,7 @@ Qed.
     Each check is FINITE and COMPUTABLE
     Under P4: if the process is non-negative, RH holds *)
 
-(** Each level check is computable *)
+(** Partial sums of the zeta series are fractions; li_process does not occur *)
 Theorem p4_li_computable : forall n K,
   (1 <= n)%nat -> (1 <= K)%nat ->
   exists (num : Z) (den : BinNums.positive), zeta_partial n K = num # den.
@@ -279,13 +279,13 @@ Theorem li_process_summary :
   (* On-line zeros give nonneg Li *)
   (forall n zeros, Forall (fun bg => fst bg == (1#2)) zeros ->
     0 <= li_process n zeros) /\
-  (* YM check always passes *)
+  (* Partial sums of 1/n² are positive *)
   (forall K, 0 < zeta_partial 2 K) /\
   (* Process is Cauchy for k ≥ 2 *)
   (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\
   (* P4 Li criterion *)
   p4_li_holds /\
-  (* Zero count bounded *)
+  (* K ≤ K, since crude_zero_count K is K *)
   (forall K, (crude_zero_count K <= K)%nat).
 Proof.
   split; [|split; [|split; [|split; [|split]]]].

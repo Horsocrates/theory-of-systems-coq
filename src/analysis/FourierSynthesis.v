@@ -5,10 +5,10 @@
     STATUS:   9 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: March 2026
 
-    KEY INSIGHT: DFT diagonalizes circulant transfer matrices.
-    T = circular convolution → T = F⁻¹ D F where D = eigenvalues.
-    Our G_{ij}(K) = (T^K)_{ij} = (F⁻¹ D^K F)_{ij}.
-    Fourier = spectral decomposition = our transfer matrix framework.
+    BACKGROUND (not stated below): the DFT diagonalizes circulant matrices,
+    T = F⁻¹ D F, where D holds the eigenvalues of T.
+    Not proved here: green_circ2 equals an entry of a matrix power, (T^K)_{00}.
+    Proved: two row products for [[a,b],[b,a]], values of green_circ2 at K = 0, 1, 2.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.
@@ -41,12 +41,12 @@ Proof. intros. unfold circ2. simpl. ring. Qed.
 (** These eigenvectors = DFT₂ columns: [1,1] and [1,-1] *)
 
 (* ================================================================== *)
-(*  DFT DIAGONALIZES CIRCULANT                                         *)
+(*  HALF-SUM OF THE POWERS OF a+b AND a-b                              *)
 (* ================================================================== *)
 
 (** G_{00}(K) for circulant with eigenvalues λ₀,λ₁:
     G_{00}(K) = (λ₀^K + λ₁^K) / 2.
-    This is the spectral decomposition applied to (0,0) entry. *)
+    A definition; equality with the (0,0) entry of T^K is not proved here. *)
 
 Fixpoint qpow (x : Q) (n : nat) : Q :=
   match n with O => 1 | S m => x * qpow x m end.

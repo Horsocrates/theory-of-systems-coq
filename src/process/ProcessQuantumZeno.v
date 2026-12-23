@@ -68,10 +68,10 @@ Qed.
 (*  Part II: Zeno Effect (~7 Qed)                                     *)
 (* ================================================================== *)
 
-(** N-step survival: P^N *)
-(** For small dt/τ: (1−ε²)^N ≈ 1 when Nε² → 0 *)
+(** N-step survival: P^N (not defined in this file) *)
+(** Not proved here: for small dt/τ, (1−ε²)^N ≈ 1 when Nε² → 0 *)
 
-(** Zeno process: survival at each step *)
+(** Constant sequence: the one-step value at every step number *)
 Definition zeno_process (dt : Q) : RealProcess :=
   fun _ => survival_prob dt.
 
@@ -121,7 +121,7 @@ Proof.
   simpl. lia.
 Qed.
 
-(** Corresponding survival increases for n≥1 *)
+(** Corresponding survival is positive for n≥1 *)
 Lemma zeno_gets_stronger : forall n,
   (1 <= n)%nat ->
   survival_prob (measurement_interval n) > 0.

@@ -9,8 +9,8 @@
     Elements: LinOp (matrix), vectors (list Q), eigenvalues, trace
     Roles:    apply_op -> linear map, is_self_adjoint -> symmetry,
               is_eigenpair -> spectral data, mat_trace -> scalar invariant
-    Rules:    eigenvalue orthogonality for distinct eigenvalues of
-              self-adjoint operators (L5: verified concretely)
+    Rules:    orthogonality of two pairs of concrete vectors,
+              [1;0], [0;1] and [1;1], [1;-1] (L5: verified concretely)
     Status:   verified | concrete_checked
 
     STATUS: 20 Qed, 0 Admitted, 0 axioms
@@ -101,7 +101,7 @@ Definition det_2x2 (M : LinOp) : Q :=
 Definition is_self_adjoint (M : LinOp) : Prop :=
   forall i j, mat_entry M i j == mat_entry M j i.
 
-(** Eigenvalue: ⟨row_i, v⟩ = λ · v_i for all i *)
+(** Equation ⟨row_i, v⟩ = λ · v_i for all i; the vector v = 0 is not excluded *)
 Definition is_eigenpair_q (M : LinOp) (lam : Q) (v : list Q) : Prop :=
   forall i, nth i (apply_op M v) 0 == lam * nth i v 0.
 
@@ -174,7 +174,7 @@ Proof.
   rewrite Hn. ring.
 Qed.
 
-(* 8: Eigenvectors of diagonal with distinct eigenvalues are orthogonal *)
+(* 8: The vectors [1;0] and [0;1] are orthogonal                        *)
 Lemma eigenvectors_orthogonal_diagonal :
   l2_inner [1;0] [0;1] == 0.
 Proof. vm_compute. reflexivity. Qed.

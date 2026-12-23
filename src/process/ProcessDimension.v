@@ -135,9 +135,9 @@ Qed.
 
 (** D-dependence interpretation *)
 Theorem gravity_gap_D_dependence :
-  (* D=1: gap ∝ 1/K (slow decrease) *)
-  (* D=2: gap ∝ 1/K² (moderate decrease) *)
-  (* D=3: gap ∝ 1/K³ (fast decrease) *)
+  (* By definition the gap is κ·L^D/(K+1)^D: ∝ 1/(K+1) for D=1, *)
+  (* ∝ 1/(K+1)² for D=2, ∝ 1/(K+1)³ for D=3 *)
+  (* Stated here: at K=0 the gap is nonnegative *)
   forall kappa L D, 0 <= kappa -> 0 <= L ->
   0 <= gravity_gap_D_at_K kappa L D 0%nat.
 Proof. intros. apply gravity_gap_D_at_K_nonneg; auto. Qed.

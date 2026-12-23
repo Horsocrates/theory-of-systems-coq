@@ -6,8 +6,8 @@
 (*  ε-zeros: approximate zero collections parametrized by tolerance.         *)
 (*  Main results:                                                            *)
 (*    - ε-zero tree: decidable tree of approximate zeros                     *)
-(*    - PCH dichotomy: enumerable or has perfect subset                      *)
-(*    - approx_zeros_enumerable (until 2026-12-05: RH_epsilon)             *)
+(*    - PCH dichotomy for ε-zero paths: not proved here                      *)
+(*    - approx_zeros_enumerable: a definition, not proved (was RH_epsilon) *)
 (*    - Concrete bounds for k >= 2                                           *)
 (*                                                                           *)
 (*  E/R/R: Elements = ε-zero paths, Roles = discrete/continuum,              *)
@@ -70,8 +70,8 @@ Definition is_approx_zero (k : nat) (eps : Q) : Prop :=
     exists N, forall M, (N <= M)%nat ->
       Qabs (zeta_partial k M) < eps + delta.
 
-(** ε-zero tree: for each binary string sigma, check if the zeta value
-    at the corresponding depth stays within epsilon *)
+(** ε-zero tree: the check uses only the length of the string sigma (the
+    depth), so all strings of one length are in the tree or none of them is *)
 Definition approx_zero_tree (eps : Q) (k : nat) : PrunedTree :=
   fun sigma =>
     let N := (length sigma * 2)%nat in
@@ -251,7 +251,7 @@ Definition approx_zeros_enumerable : Prop :=
   forall eps, 0 < eps ->
   is_enumerable (approx_zero_collection eps k).
 
-(** approx_zeros_enumerable is equivalent to saying zeros are "isolated". Renamed 2026-12-05 from RH_epsilon_structural. *)
+(** approx_zeros_enumerable implies its own unfolding (one direction). Renamed 2026-12-05 from RH_epsilon_structural. *)
 Lemma approx_zeros_enumerable_structural : approx_zeros_enumerable ->
   forall k, (2 <= k)%nat ->
   forall eps, 0 < eps ->
@@ -351,7 +351,7 @@ Lemma critical_epsilon_concept :
   forall k, zeta_partial k 0%nat == 1.
 Proof. exact zeta_partial_0. Qed.
 
-(** If both enumerable and perfect exist, critical epsilon is bracketed *)
+(** There is a number between eps_lo and eps_hi; that it is critical is not stated *)
 Lemma critical_epsilon_bracketed : forall k eps_lo eps_hi,
   0 < eps_lo -> eps_lo < eps_hi ->
   is_enumerable (approx_zero_collection eps_lo k) ->
@@ -512,7 +512,7 @@ Proof.
   rewrite Qabs_pos in HN by lra. lra.
 Qed.
 
-(** Zeta at k=0 is the constant sequence n+1 *)
+(** Zeta at k=0: the partial sum at stage N equals N + 1 *)
 Lemma zeta_partial_k0_grows : forall N,
   zeta_partial 0%nat N == inject_Z (Z.of_nat (S N)).
 Proof.

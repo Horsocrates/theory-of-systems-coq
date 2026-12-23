@@ -1,7 +1,7 @@
 (** * ProcessPMGEssential.v — Essential Spectral Gap as PMG
     Elements: discrete vs essential spectrum eigenvalues
     Roles:    isolated ground state vs bulk/continuous spectrum
-    Rules:    PMG satisfied ↔ isolated ground state
+    Rules:    isolated ground + Cauchy rate + decreasing → PMG (one direction)
     Status:   complete
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -10,9 +10,9 @@
 (* ========================================================================= *)
 (*        PMG ESSENTIAL — Essential Spectral Gap as PMG                        *)
 (*                                                                           *)
-(*  For operators with both discrete and essential spectrum:                *)
-(*  essential gap = inf σ_ess(A) − inf σ(A)                               *)
-(*  If A_n = truncation: discrete eigenvalues approximate both parts.      *)
+(*  essential_gap eigenvals n = eigenvals (n+1) − eigenvals 0 for any         *)
+(*  sequence eigenvals : nat -> Q. The essential spectrum of an operator     *)
+(*  and the lower bound inf σ_ess(A) are not defined in this file.           *)
 (*                                                                           *)
 (*  STATUS: 8 Qed, 0 Admitted                                             *)
 (*  AXIOMS: none                                                             *)
@@ -108,7 +108,7 @@ Proof.
   intros n. apply isolated_implies_gap_bound. split; auto.
 Qed.
 
-(** Constant-gap model: eigenvals k = k * delta *)
+(** Equal-spacing model: eigenvals k = k * delta, the gap is (n+1) * delta *)
 Definition uniform_spectrum (delta : Q) : nat -> Q :=
   fun k => delta * (Z.of_nat k # 1).
 
@@ -123,7 +123,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Accumulating Spectrum → No PMG  (~4 lemmas)            *)
+(*  Part III: The Sequence 1/(n+2) Has No PMG  (~4 lemmas)            *)
 (* ================================================================== *)
 
 (** Direct model: gap process that explicitly goes to 0 *)

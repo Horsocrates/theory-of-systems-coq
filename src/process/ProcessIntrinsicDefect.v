@@ -158,9 +158,9 @@ Proof.
   rewrite effective_length_one in Helf. exact Helf.
 Qed.
 
-(** Round trip total length: all edges are 1/2, so total = sum of (1/2)s *)
-(** We state this as: round trip edges sum to the same as original *)
-(** edges where each original edge is replaced by 1/2 *)
+(** Every edge of the round trip has length 1/2 *)
+(** (a statement about each edge; the sum over the edges *)
+(** is not stated here) *)
 Lemma round_trip_edges_half : forall G e,
   In e (geom_edges (round_trip_geom G)) ->
   edge_length e == 1 # 2.

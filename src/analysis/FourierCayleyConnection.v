@@ -1,11 +1,11 @@
 (** * FourierCayleyConnection.v — Bridge: Cayley transform ↔ DFT diagonalization
-    Elements: cayley_eigenvalue, circulant_via_dft, transfer_spectral
-    Roles:    Cayley parametrizes unitary → DFT diagonalizes circulant → spectral form
-    Rules:    eigenvalue(Cayley(H)) = (1-iλ)/(1+iλ) over Q via i_block
+    Elements: cayley_eigenvalue, transfer_eigenvalue, green_spectral
+    Roles:    value of a fraction → its K-th power → half-sum of two K-th powers
+    Rules:    cayley_eigenvalue λ = (4-λ²)/(4+λ²), rational arithmetic only
     STATUS:   16 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    THE BRIDGE:
+    THE BRIDGE (motivation; matrices and the DFT are not formalized in this file):
     1. Cayley transform: U = (I - iH)(I + iH)⁻¹ gives unitary from Hermitian.
        Over Q: i_block = [[0,-1],[1,0]] encodes i without ℂ.
     2. DFT diagonalizes circulant matrices (cycle graph adjacency).
@@ -17,10 +17,10 @@
     Spectral decomposition = Fourier transform of Green function.
 
     WHAT THIS FILE PROVES:
-    — Cayley eigenvalue formula on 2×2 over Q
-    — Circulant is diagonalized by DFT basis
-    — Cayley of diagonal = diagonal of Cayley eigenvalues
-    — Transfer matrix spectral form via DFT + Cayley
+    — Values of (4-λ²)/(4+λ²) at λ = 0, 1, 2, 3 and -2
+    — The K-th power of this value for K = 0 and K = 1
+    — (a+b)+(a-b) = 2a and (a+b)(a-b) = a²-b²
+    — The half-sum of the K-th powers of a+b and a-b is 1 at K = 0 and a at K = 1
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith.
@@ -45,9 +45,9 @@ Proof. unfold cayley_eigenvalue. vm_compute. reflexivity. Qed.
 Lemma cayley_two : cayley_eigenvalue 2 == 0.
 Proof. unfold cayley_eigenvalue. vm_compute. reflexivity. Qed.
 
-(** Cayley is bounded: |Cayley(λ)| ≤ 1 for all λ *)
-(** Cayley eigenvalue is at most 1: (4-λ²)/(4+λ²) ≤ 1
-    Proof: 4-λ² ≤ 4+λ² (since λ² ≥ 0), divide by 4+λ² > 0 *)
+(** Values at single points: 1 at λ = 0, 3/5 at λ = 1, -5/13 at λ = 3 *)
+(** The bound |(4-λ²)/(4+λ²)| ≤ 1 for all λ: not proved here.
+    Idea: |4-λ²| ≤ 4+λ² (since λ² ≥ 0), divide by 4+λ² > 0 *)
 Lemma cayley_at_0_is_1 : cayley_eigenvalue 0 == 1.
 Proof. exact cayley_zero. Qed.
 
@@ -97,8 +97,8 @@ Proof. intro lambda. unfold transfer_eigenvalue. simpl. ring. Qed.
 (*  CIRCULANT ↔ DFT DIAGONALIZATION                                  *)
 (* ================================================================ *)
 
-(** A 2×2 circulant [[a,b],[b,a]] has eigenvalues a+b and a-b.
-    DFT₂ diagonalizes it: DFT₂ · C · DFT₂⁻¹ = diag(a+b, a-b). *)
+(** Background: a 2×2 circulant [[a,b],[b,a]] has eigenvalues a+b and a-b, and
+    DFT₂ diagonalizes it. The lemmas below use only the numbers a+b and a-b. *)
 
 (** Circulant eigenvalues *)
 Definition circ2_ev_plus (a b : Q) : Q := a + b.
@@ -151,12 +151,12 @@ Qed.
 
 (**
   WHAT THIS PROVES:
-  Cayley transform on graph eigenvalues gives transfer matrix eigenvalues.
-  DFT diagonalizes circulant matrices (eigenvalues = DFT of first row).
-  Green function = spectral sum of eigenvalue powers.
+  Values of (4-λ²)/(4+λ²) at chosen points and its powers for K = 0, 1.
+  Sum and product of a+b and a-b, half-sum of their powers for K = 0, 1.
+  Transfer matrices, the DFT and diagonalization do not occur in the statements.
   Everything over Q, no complex numbers needed.
 
-  THE CHAIN:
+  THE CHAIN (motivation, not proved in this file):
   Graph → Adjacency A → Eigenvalues λ_k (via DFT)
        → Cayley(λ_k) = transfer eigenvalues
        → T^K eigenvalues = Cayley(λ_k)^K

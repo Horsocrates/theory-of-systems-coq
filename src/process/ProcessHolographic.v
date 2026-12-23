@@ -23,7 +23,7 @@ From ToS Require Import process.ProcessBHMicrostates.
 (*  Part I: Bulk vs Boundary (~10 Qed)                                *)
 (* ================================================================== *)
 
-(** Bulk edges: L^D *)
+(** Bulk count: the number L^D (the nodes of a cube with side L) *)
 Definition bulk_edges (L D : nat) : nat := Nat.pow L D.
 
 (** Boundary edges: L^{D-1} *)

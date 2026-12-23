@@ -63,7 +63,7 @@ Proof.
   rewrite det_wilson_2_m1. rewrite det_w4_m1. lra.
 Qed.
 
-(** det process: determinant at different lattice sizes *)
+(** det process: 1, then m + 1, then the K=4 polynomial at every step K >= 2 *)
 Definition det_process (m : Q) : RealProcess :=
   fun K => match K with
     | 0%nat => 1
@@ -173,7 +173,7 @@ Qed.
 (* ================================================================== *)
 
 Theorem phase_56_complete :
-  (* Wilson-Dirac operator: explicit for K=2, K=4 *)
+  (* Wilson-Dirac operator: a matrix for K=2, only the polynomial for K=4 *)
   (* det(D_W): exact Q polynomial in m *)
   (* K=2: det = m(m+2). K=4: det = m(m+2)(m^2+2m+2) *)
   (* Zero mode at m=0 (chiral fermion) *)

@@ -55,7 +55,7 @@ Proof.
   split; [reflexivity | simpl; lia].
 Qed.
 
-(** The Geom-Gauge system has Rules: functor laws hold *)
+(** The Geom-Gauge system has Rules: the functor law for the identity holds *)
 Lemma geom_gauge_has_rules :
   forall G, gauge_mor_eq (F_obj G) (F_obj G)
     (F_mor G G (geom_id G)) (gauge_id (F_obj G)).

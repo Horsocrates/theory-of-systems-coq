@@ -42,7 +42,7 @@ Definition icosahedron : SimplicialComplex := mkSC 12 30 20.
 Lemma euler_icosahedron : euler_char icosahedron = 2%Z.
 Proof. reflexivity. Qed.
 
-(** Torus: V=9, E=27, F=18 -> chi=0 (minimal triangulation) *)
+(** Torus: V=9, E=27, F=18 -> chi=0 *)
 Definition torus : SimplicialComplex := mkSC 9 27 18.
 Lemma euler_torus : euler_char torus = 0%Z.
 Proof. reflexivity. Qed.
@@ -57,15 +57,15 @@ Definition segment : SimplicialComplex := mkSC 2 1 0.
 Lemma euler_segment : euler_char segment = 1%Z.
 Proof. reflexivity. Qed.
 
-(** All S^2 triangulations have chi=2 *)
-(** All T^2 triangulations have chi=0 *)
+(** Not proved here: all S^2 triangulations have chi=2, *)
+(** all T^2 triangulations have chi=0, *)
 (** chi is TOPOLOGICAL: independent of triangulation *)
 
 (* ================================================================== *)
 (*  Part II: Gauss-Bonnet over Q                                      *)
 (* ================================================================== *)
 
-(** Gauss-Bonnet: Sum deficit_angles = 2*pi*chi *)
+(** Gauss-Bonnet, Sum deficit_angles = 2*pi*chi: three examples below, no general proof *)
 (** Over Q: pi ~ 22/7, deficit = 2*pi - k*(pi/3) for equilateral *)
 
 Definition pi_approx : Q := 22 # 7.

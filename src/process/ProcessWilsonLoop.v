@@ -67,10 +67,10 @@ Proof.
   unfold Qlt; simpl; lia.
 Qed.
 
-(** Static quark potential: V(R) = σ·R *)
-(** From W(R,T) → V(R) = −ln(W(R,T))/T = σ·R *)
-(** Linear potential = confinement *)
-(** V(R) grows with distance → quarks can't separate *)
+(** Static quark potential V(R) = −ln(W(R,T))/T = σ·R: not proved here. *)
+(** V(R) is not defined in this file, *)
+(** and its growth with distance is not stated. *)
+(** The only comparison of areas is wilson_area_decay_b1 above. *)
 
 (** Confinement criterion: 0 < ⟨P⟩ < 1 *)
 (** This ensures W(R,T) → 0 as area → ∞ *)

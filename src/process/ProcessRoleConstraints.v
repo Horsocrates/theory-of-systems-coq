@@ -77,12 +77,12 @@ Proof.
   - lra.
 Qed.
 
-(** Chiral solutions require >= 3 species *)
+(** Two species with equal multiplicities: charges are opposite *)
 Theorem chiral_needs_three_plus :
-  (* No chiral (non-vector-like) anomaly-free content with < 3 species *)
-  (* 1 species: only q=0 (trivial) *)
-  (* 2 species with equal mult: only (q,-q) pairs (vector-like) *)
-  (* Concrete: 2 species with equal mult forces q2 = -q1 *)
+  (* Not proved here: no chiral (non-vector-like) anomaly-free content *)
+  (* with < 3 species (unequal multiplicities are not treated). *)
+  (* 1 species: only q=0 (one_species_trivial) *)
+  (* Proved: 2 species with equal mult forces q2 = -q1 *)
   forall q1 q2 n, (0 < n)%nat ->
   is_anomaly_free [mkFermSpec q1 n; mkFermSpec q2 n] ->
   q2 == - q1.

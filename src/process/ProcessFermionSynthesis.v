@@ -74,7 +74,7 @@ Theorem layer1_concrete : forall sys i j,
   err_rule sys i j == rule_symmetric sys i j + rule_antisymmetric sys i j.
 Proof. intros. apply rule_decomposition. Qed.
 
-(** Concrete: nilpotency = Pauli *)
+(** Concrete: index list [i] overlaps with itself (reading: nilpotency = Pauli) *)
 Theorem layer5_concrete : forall i,
   has_overlap [i] [i] = true.
 Proof. intros. apply self_overlap. Qed.

@@ -41,7 +41,7 @@ Proof. unfold Qeq; simpl; lia. Qed.
 Lemma five_sixteenths_cubed : (5 # 16) * (5 # 16) * (5 # 16) == 125 # 4096.
 Proof. unfold Qeq; simpl; lia. Qed.
 
-(** 125/4096 = 0.0305 vs experimental 0.0307 → error 0.7% ★★★ *)
+(** 125/4096 ≈ 0.0305, experimental 0.0307: the 0.7% is counted here, not in a theorem *)
 
 (** Precision comparison: *)
 (** 1/27 = 0.0370 → 21% off *)

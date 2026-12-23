@@ -41,10 +41,10 @@ From ToS Require Import process.ProcessPhysicalSigma.
 
 (** The Creutz ratio: standard lattice technique for extracting σ
     χ(R,T) = −ln(W(R,T)·W(R-1,T-1) / (W(R,T-1)·W(R-1,T)))
-    For area law: χ(R,T) → σa² as R,T → ∞
+    For area law: χ(R,T) → σa² as R,T → ∞ (not proved here)
 
-    In our framework: W(R,T) = (t₁/t₀)^T for angular momentum R
-    So: χ reduces to our −ln(t₁/t₀) = −ln(1 − gap/t₀) = string_tension
+    With W(R,T) = (t₁/t₀)^(R·T) this χ would be −ln(t₁/t₀) = −ln(1 − gap/t₀).
+    W and χ are not defined in this file, and the reduction is not proved.
 
     The argument to neg_ln_taylor is gap/t₀, NOT gap directly,
     since t₀(β=1) = 7/8 ≠ 1. *)

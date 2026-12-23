@@ -44,7 +44,7 @@ Proof.
   lra.
 Qed.
 
-(** Bosons do NOT satisfy exclusion in general *)
+(** R(i,i) equals itself; a nonzero value is given by constant_self_nonzero *)
 Lemma boson_self_interaction : forall sys i,
   is_bosonic sys ->
   (i < err_nsites sys)%nat ->
@@ -190,9 +190,9 @@ Qed.
 
 (** Fermionic Wilson loop picks up a sign *)
 Theorem fermionic_wilson_sign :
-  (* If loop has odd number of edge reversals: weight is negative *)
-  (* If even: weight is positive *)
-  (* The sign = (-1)^(number of exchanges) *)
+  (* Not proved here: if a loop has an odd number of edge reversals, *)
+  (* its weight is negative, if even, positive; *)
+  (* the sign = (-1)^(number of exchanges) *)
   (* This is the fermionic determinant in lattice QFT *)
   forall sys x y,
   fermionic_path_weight sys [x; y] == err_rule sys x y.

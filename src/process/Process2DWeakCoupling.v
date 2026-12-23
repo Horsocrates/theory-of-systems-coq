@@ -1,5 +1,5 @@
 (* Process2DWeakCoupling.v *)
-(* Step B, File 1: 2D eigenvalues at arbitrary beta + weak coupling sigma *)
+(* Step B, File 1: 2D eigenvalues and order-1 sigma at beta = 1, 2 and 4 *)
 
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
@@ -62,7 +62,7 @@ Proof. unfold eigenvalue_q, eigenvalue_minus, gamma_2d, alpha_2d. ring. Qed.
 Lemma ev_q_at_4 : eigenvalue_q 4 == 27 # 64.
 Proof. unfold eigenvalue_q, eigenvalue_minus, gamma_2d, alpha_2d. ring. Qed.
 
-(** Eigenvalue ordering: ev_q < ev_minus for beta > 0 *)
+(** Eigenvalue ordering ev_q < ev_minus, checked at beta = 1, 2 and 4 *)
 Lemma ev_ordering_1 : eigenvalue_q 1 < eigenvalue_minus 1.
 Proof. rewrite ev_q_at_1, ev_minus_at_1. unfold Qlt; simpl; lia. Qed.
 

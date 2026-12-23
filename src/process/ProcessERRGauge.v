@@ -57,7 +57,7 @@ Lemma gauge_zero_identity : forall L k,
   apply_gauge L (fun _ => 0) k == lerr_edge_rule L k.
 Proof. intros. unfold apply_gauge. ring. Qed.
 
-(** Gauge transform is additive: g1 then g2 = g1+g2 *)
+(** Change of one edge value under g2; g1 does not enter the equation *)
 Lemma gauge_additive : forall L (g1 g2 : LocalGaugeTransform) k,
   apply_gauge L g2 k == lerr_edge_rule L k + g2 (lerr_edge_src L k) - g2 (lerr_edge_tgt L k) ->
   apply_gauge L g2 k - lerr_edge_rule L k == g2 (lerr_edge_src L k) - g2 (lerr_edge_tgt L k).
@@ -113,12 +113,12 @@ Proof.
   rewrite H01, H12, H23, H30. ring.
 Qed.
 
-(** ★ General closed-loop gauge invariance (statement) *)
-(** For ANY closed loop, the gauge terms telescope *)
+(** ★ Closed-loop gauge invariance for loops of three and of four edges *)
+(** A loop of any length does not occur in the statement *)
 Theorem loop_gauge_invariant_general :
-  (* For any loop where tgt(e_k) = src(e_{k+1}) and tgt(last) = src(first): *)
+  (* Not proved here, for any loop with tgt(e_k) = src(e_{k+1}), tgt(last) = src(first): *)
   (* path_gauged_sum L g loop == path_rule_sum L loop *)
-  (* Proof: telescope sum g(src(e0)) - g(tgt(e0)) + g(src(e1)) - g(tgt(e1)) + ... *)
+  (* Sketch: telescope sum g(src(e0)) - g(tgt(e0)) + g(src(e1)) - g(tgt(e1)) + ... *)
   (*   = g(src(e0)) - g(tgt(last)) = 0 since loop closes *)
   (* Witnessed by triangle and square loop invariance *)
   (forall L g e0 e1 e2,

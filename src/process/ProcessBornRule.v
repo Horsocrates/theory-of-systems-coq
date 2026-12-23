@@ -231,7 +231,7 @@ Proof.
   - simpl. assert (H := qi_norm2_nonneg s). lra.
 Qed.
 
-(** For two orthogonal normalized states: P(1) + P(2) = 1 *)
+(** If the two squared norms sum to 1, the two probabilities sum to 1 *)
 Lemma two_state_normalized : forall z w,
   qi_norm2 z + qi_norm2 w == 1 ->
   qi_probability [z; w] 0 + qi_probability [z; w] 1 == 1.

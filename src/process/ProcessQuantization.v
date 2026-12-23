@@ -165,7 +165,7 @@ Proof. intros G_family Hg n. unfold quantization_process. apply Hg. Qed.
 
 (** ★ Under P4: quantization IS the process of computing vacuum effects
     at each lattice resolution. No "UV completion" needed.
-    The process converges by monotone + bounded (or decreasing + bounded). *)
+    The process is Cauchy for a constant family and for a growing bounded one. *)
 Theorem quantization_is_P4 :
   forall G, is_Cauchy (quantization_process (fun _ => G)).
 Proof. exact quantization_const_cauchy. Qed.

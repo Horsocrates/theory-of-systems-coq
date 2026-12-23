@@ -85,7 +85,7 @@ Proof.
   lra.
 Qed.
 
-(** Zero element applied by any operator stays zero *)
+(** On L2_zero an operator gives the same value as on the constant 0 *)
 Lemma op_zero_on_L2_zero : forall (A : OperatorProcess) n k,
   A n L2_zero k == A n (fun _ => 0) k.
 Proof.

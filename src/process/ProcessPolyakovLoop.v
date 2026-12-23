@@ -84,7 +84,7 @@ Proof.
   unfold Qlt; simpl; lia.
 Qed.
 
-(** L positive at all N_t (always nonzero on finite lattice) *)
+(** L is positive at N_t = 2 and N_t = 3 (beta=1, M=2) *)
 Lemma polyakov_pos_b1_Nt2 : 0 < polyakov_loop 1 2 2.
 Proof. rewrite polyakov_b1_M2_Nt2. unfold Qlt; simpl; lia. Qed.
 

@@ -38,7 +38,7 @@ From ToS Require Import process.ProcessFatou.
 (*  Part I: Process Pattern Instances                                    *)
 (* ================================================================== *)
 
-(** The process pattern: RealProcess + bounded + rate = convergence *)
+(** The process pattern: a RealProcess with a bound (no rate; not used below) *)
 Record ProcessPattern := mkProcessPattern {
   pp_process : RealProcess;
   pp_bound : Q;
@@ -46,7 +46,7 @@ Record ProcessPattern := mkProcessPattern {
   pp_bounded : forall n, Qabs (pp_process n) <= pp_bound
 }.
 
-(** Constant function integral as pattern instance *)
+(** A bounded process exists; the witness is the integral of a constant *)
 Lemma constant_integral_pattern : forall (c a b : Q),
   a < b ->
   exists (proc : RealProcess) (bound : Q),
@@ -62,7 +62,7 @@ Proof.
     + apply Qabs_nonneg.
 Qed.
 
-(** Simplified indicator pattern *)
+(** A nonnegative bounded process exists; the witness is indicator_process *)
 Lemma indicator_pattern_exists : forall (a b c d : Q),
   a < b ->
   exists (proc : RealProcess) (bound : Q),
@@ -78,7 +78,7 @@ Proof.
   - intro n. apply indicator_process_bounded. auto.
 Qed.
 
-(** Lebesgue integral pattern *)
+(** A bounded process exists; the witness is lebesgue_process f a b *)
 Lemma lebesgue_pattern_exists : forall (f : Q -> Q) (a b M : Q),
   a < b -> (forall x, Qabs (f x) <= M) -> 0 <= M ->
   exists (proc : RealProcess) (bound : Q),
@@ -92,7 +92,7 @@ Proof.
   - intro n. apply lebesgue_bounded; auto.
 Qed.
 
-(** Measure process pattern *)
+(** A nonnegative bounded process exists; the witness is measure_process *)
 Lemma measure_pattern_exists : forall (a b c d : Q),
   a < b ->
   exists (proc : RealProcess) (bound : Q),
@@ -125,16 +125,16 @@ Qed.
 *)
 
 (** All eight use RealProcess = nat -> Q *)
-(** All eight are Cauchy with explicit rate *)
-(** All eight are bounded *)
+(** The rates of the table and the Cauchy property are not stated in this file *)
+(** Stated below: a process with |proc n| <= M*(b-a) exists *)
 (** Under P4: all eight ARE the mathematical objects they approximate *)
 
 Theorem eight_instances_summary :
-  (* IVT, EVT, BW, HB, Diagonal, PMG, ODE, Measure *)
-  (* All follow: process + Cauchy + bounded = existence *)
-  (* Under P4: the process IS the mathematical object *)
+  (* Of the eight, only the last one stands behind this statement: *)
+  (* a process bounded by M*(b-a) exists, *)
+  (* the witness is lebesgue_process f a b. *)
   (* This file adds Measure/Lebesgue as 8th instance *)
-  (* For bounded measurable f: Lebesgue = Riemann = same process *)
+  (* Here Lebesgue = Riemann = same process by definition *)
   forall (f : Q -> Q) a b M,
     a < b -> (forall x, Qabs (f x) <= M) -> 0 <= M ->
     exists proc : RealProcess,
@@ -171,8 +171,8 @@ Proof. intros. apply const_is_Cauchy. Qed.
 (** The key equations:
     - μ([c,d]) = indicator_process a b c d
     - ∫f dμ = lebesgue_process f a b = riemann_process f a b
-    - Fatou: inf of integrals bounded → bounded
-    - DCT: dominated + convergent → bounded
+    - Fatou (a bound): not proved here; ProcessFatou.v, process_fatou_bounded
+    - DCT (a bound): not proved here; ProcessFatou.v, dominated_integral_bounded
 *)
 
 (** Measure = indicator process *)
@@ -186,7 +186,7 @@ Proof.
   setoid_rewrite H. rewrite Qabs_pos; lra.
 Qed.
 
-(** Lebesgue = Riemann for bounded functions *)
+(** lebesgue_process is defined as riemann_process, so they agree for any f *)
 Theorem lebesgue_eq_riemann : forall (f : Q -> Q) a b,
   process_equiv (lebesgue_process f a b) (riemann_process f a b).
 Proof.

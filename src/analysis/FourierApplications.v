@@ -2,8 +2,8 @@
 
     Theory of Systems — Step 4: Fourier Series
 
-    Connections between Fourier analysis, heat kernel decay,
-    convolution theorem, and transfer matrix on 4-cycle.
+    Fourier modes of the 4-cycle, powers of its adjacency matrix,
+    and one convolution with an impulse.
 
     Elements: heat eigenvalues, convolution, transfer powers
     Roles:    heat -> diffusion operator, convolution -> multiplication, transfer -> power
@@ -148,7 +148,7 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(* Convolution theorem                                                        *)
+(* Convolution with an impulse                                                *)
 (* ========================================================================= *)
 
 (* Pointwise convolution on 4-cycle: (f*g)(j) = Σ_i f(i)g(j-i mod 4) *)

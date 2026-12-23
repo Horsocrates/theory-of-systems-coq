@@ -42,7 +42,7 @@ Record FiniteOrder := mkFinOrd {
     fo_leq i j = true -> fo_leq j k = true -> fo_leq i k = true
 }.
 
-(** Cover relation: i is immediately below j *)
+(** fo_covers: i <= j in the order and i <> j; points in between are allowed *)
 Definition fo_covers (F : FiniteOrder) (i j : nat) : bool :=
   fo_leq F i j && negb (Nat.eqb i j).
 
@@ -140,7 +140,7 @@ Proof. intro. apply graph_dist_nonneg. Qed.
 (* ================================================================== *)
 
 (** Convert FiniteOrder → QGeometry *)
-(** Simple version: n vertices, edges from covers, unit length *)
+(** n vertices, edges from i to i+1, unit length; the relation is not used *)
 
 (** Build edge list from order (simplified: linear chain) *)
 Lemma one_pos : (0 : Q) < 1.
@@ -175,9 +175,9 @@ Theorem p3_gives_geometry : forall (F : FiniteOrder),
   geom_nvertices (order_to_geometry F) = fo_size F.
 Proof. intros. apply order_geom_nvertices. Qed.
 
-(** Graph distance on geometry matches graph_distance *)
+(** The number of vertices equals the size of the order; no distances here *)
 Theorem geom_distance_consistent : forall (F : FiniteOrder),
-  (* The shortest path in order_to_geometry(F) *)
+  (* Not proved here: the shortest path in order_to_geometry(F) *)
   (* corresponds to graph_distance F i j *)
   geom_nvertices (order_to_geometry F) = fo_size F.
 Proof. intro. apply order_geom_nvertices. Qed.

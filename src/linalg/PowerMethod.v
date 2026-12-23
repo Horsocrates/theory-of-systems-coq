@@ -1,8 +1,8 @@
 (* ========================================================================= *)
 (*        POWER METHOD — Rayleigh Quotient and Power Iteration              *)
 (*                                                                          *)
-(*  Rayleigh quotient properties, power iteration for eigenvalue            *)
-(*  approximation, convergence for diagonal matrices.                       *)
+(*  Rayleigh quotient properties, powers of a matrix applied to a vector,   *)
+(*  diagonal case on a basis vector (convergence: not proved here).         *)
 (*                                                                          *)
 (*  STATUS: ~18 Qed, 0 Admitted                                            *)
 (*  AXIOMS: none                                                            *)
@@ -293,10 +293,10 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(*  PART V: Convergence bounds                                              *)
+(*  PART V: Powers of a number from [0, 1]                                  *)
 (* ========================================================================= *)
 
-(** Convergence rate for diagonal power method *)
+(** r^k ≤ 1 for 0 ≤ r < 1; no iteration and no error term occur here *)
 Theorem convergence_rate_diag_bound : forall (r : Q) k,
   0 <= r -> r < 1 ->
   Qpow r k <= 1.

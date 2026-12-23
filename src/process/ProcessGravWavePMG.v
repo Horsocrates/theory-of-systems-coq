@@ -131,7 +131,7 @@ Theorem grav_wave_has_pmg : forall kappa ell a,
   0 < kappa -> 0 < ell ->
   gravity_gap_D kappa ell 3%nat < 1 ->
   0 < a ->
-  (* The amplitude process decays exponentially *)
+  (* The amplitude at step 1 is below the amplitude at step 0 *)
   grav_wave_process (gravity_gap_D kappa ell 3%nat) a 1%nat <
   grav_wave_process (gravity_gap_D kappa ell 3%nat) a 0%nat.
 Proof.

@@ -22,9 +22,9 @@ Proof. unfold Qle; simpl; lia. Qed.
 Lemma born_le_1 : (9 # 25) <= 1.
 Proof. unfold Qle; simpl; lia. Qed.
 
-(** Physics framework: born_prob_at uses state_ip_at^2 *)
-(** process framework: uses qi_norm_sq from ProcessBornRule *)
-(** Both compute |amplitude|^2 as Q number *)
+(** Agreement of the two constructions: not proved here. *)
+(** physics/BornRule: born_prob_at is the square of state_ip_at; *)
+(** process/ProcessBornRule: qi_norm2. No statement here compares them *)
 
 Theorem born_cross_validated :
   (3#5) * (3#5) == 9 # 25 /\

@@ -231,7 +231,7 @@ Proof.
   lra.
 Qed.
 
-(* 18: Cauchy-Schwarz for list vectors of equal length *)
+(* 18: Cauchy-Schwarz for the lists [1;2] and [3;4] *)
 Lemma l2_cauchy_schwarz_concrete :
   l2_inner [1;2] [3;4] * l2_inner [1;2] [3;4] <=
   l2_norm_sq [1;2] * l2_norm_sq [3;4].

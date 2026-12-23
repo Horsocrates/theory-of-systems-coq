@@ -218,7 +218,7 @@ Proof.
   intros L S H. unfold criterion_weight. rewrite H. reflexivity.
 Qed.
 
-(** Finite systems have positive weight *)
+(** A system with the bound Finite n has weight n (zero if n = 0) *)
 Lemma wholeness_finite_weight : forall L S n,
   sys_pos_bound L S = Finite n -> criterion_weight L S = n.
 Proof.

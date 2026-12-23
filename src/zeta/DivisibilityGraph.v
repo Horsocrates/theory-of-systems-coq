@@ -25,7 +25,7 @@ Definition add_adj (i j : nat) : Q :=
 
 Open Scope Q_scope.
 
-(* === Hub property: 1 divides everything === *)
+(* === Edges from the number 1 to 2, 5, 10 (to 3 and 4: below) === *)
 
 Lemma one_hub_1 : mult_adj 0 1 == 1.
 Proof. vm_compute. reflexivity. Qed.

@@ -108,7 +108,7 @@ Qed.
 (*  Part III: EFT Tower (~9 Qed)                                      *)
 (* ================================================================== *)
 
-(** EFT tower: sequence of couplings at successive thresholds *)
+(** EFT tower: the thresholds themselves, read as a process *)
 Definition eft_tower : RealProcess :=
   fun n => eft_threshold n.
 

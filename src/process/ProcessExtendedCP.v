@@ -119,7 +119,7 @@ Theorem phase_C4_complete :
   n_cp_phases 3 = 1%nat /\
   (* 4 gen: 3 CP phases *)
   n_cp_phases 4 = 3%nat /\
-  (* 4 gen is sufficient *)
+  (* 4 gen meets the chosen threshold of 3 phases *)
   sufficient_cp 4 = true /\
   (* Extra from 4th gen *)
   extra_cp_from_4th = 2%nat.

@@ -171,7 +171,7 @@ Proof.
   - exact sigma_2d_positive_8.
 Qed.
 
-(** Confinement in 2D at all computed beta values *)
+(** sigma_2D > 0 at the four computed beta values, first order (reading: confinement) *)
 Theorem confinement_2d_always :
   0 < sigma_2d 1 1 /\ 0 < sigma_2d 2 1 /\
   0 < sigma_2d 4 1 /\ 0 < sigma_2d 8 1.
@@ -249,7 +249,7 @@ Proof.
   split; [exact sigma_2d_at_4_order1 | exact sigma_2d_at_8_order1]]].
 Qed.
 
-(** 1 - gamma^2 is in (0,1) for beta in (0,16) -> Taylor converges *)
+(** 1 - gamma^2 is in (0,1) at beta=1 and beta=8 (convergence is not stated) *)
 Lemma taylor_arg_in_unit :
   0 < 1 - gamma_2d 1 * gamma_2d 1 < 1 /\
   0 < 1 - gamma_2d 8 * gamma_2d 8 < 1.

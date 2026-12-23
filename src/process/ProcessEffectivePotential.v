@@ -73,7 +73,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Minimum and summary  (~3 lemmas)                        *)
+(*  Part III: Comparisons and summary  (~3 lemmas)                    *)
 (* ================================================================== *)
 
 (** V_eff(50) > V_eff(30): potential rises at large r *)

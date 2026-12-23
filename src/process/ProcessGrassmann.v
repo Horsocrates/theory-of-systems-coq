@@ -32,7 +32,7 @@ From ToS Require Import process.ProcessERRFermion.
 (*  Part I: Grassmann Elements  (~6 lemmas)                           *)
 (* ================================================================== *)
 
-(** A Grassmann basis element: sorted list of generator indices *)
+(** A Grassmann basis element: list of generator indices (order is not required) *)
 Definition GrassmannBasis := list nat.
 
 (** A Grassmann element: linear combination of basis elements *)
@@ -164,7 +164,7 @@ Proof.
   simpl. split; reflexivity.
 Qed.
 
-(** Anticommutativity: theta_i ^ theta_j = -(theta_j ^ theta_i) *)
+(** Opposite merge signs (reading: theta_i ^ theta_j = -(theta_j ^ theta_i)) *)
 Theorem wedge_anticommutative : forall i j,
   (i <> j)%nat ->
   (* The merge signs of [i],[j] and [j],[i] are opposite *)
@@ -200,11 +200,11 @@ Theorem berezin_from_err :
   forall sys i j, rule_antisymmetric sys i j == - rule_antisymmetric sys j i.
 Proof. intros. apply antisymmetric_is_antisymmetric. Qed.
 
-(** Grassmann dimension: 2^n for n generators *)
+(** Powers of two for n = 0, 1, 2, 3 (reading: Grassmann dimension) *)
 Theorem grassmann_dimension :
-  (* n generators -> 2^n basis elements *)
+  (* Known count: n generators -> 2^n basis elements *)
   (* (each generator either present or absent) *)
-  (* Finite-dimensional algebra over Q *)
+  (* The algebra and a general n are not in the statement *)
   (Nat.pow 2 0 = 1)%nat /\ (Nat.pow 2 1 = 2)%nat /\
   (Nat.pow 2 2 = 4)%nat /\ (Nat.pow 2 3 = 8)%nat.
 Proof. repeat split; reflexivity. Qed.

@@ -1,4 +1,4 @@
-(* ProcessHVPConvergence.v — HVP at multiple β + convergence *)
+(* ProcessHVPConvergence.v — HVP-like sum P + 2P^2 + ... at two values of P, first steps only *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import SeriesConvergence.

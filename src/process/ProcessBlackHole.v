@@ -204,7 +204,7 @@ Qed.
 Definition bh_emergence (M ell : Q) (K : nat) : Q :=
   total_curvature M ell K.
 
-(** Emergence is finite (P4: lattice is finite) *)
+(** Emergence is nonnegative; its value is a rational number *)
 Lemma bh_emergence_finite : forall M ell K,
   0 <= bh_emergence M ell K.
 Proof.

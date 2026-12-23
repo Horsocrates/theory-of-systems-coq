@@ -27,7 +27,7 @@
 (*    [bisect_step]                 — single bisection step.              *)
 (*    [bisect_step_correct]         — sign-preservation by bisection.    *)
 (*    [bisect_iter]                 — iterated bisection.                 *)
-(*    [bisect_iter_width]           — width shrinks geometrically.       *)
+(*    bisect_iter_width: not proved here (no such lemma in this file).   *)
 (*                                                                          *)
 (*  E/R/R DECOMPOSITION:                                                    *)
 (*    Elements (L1):  integer-valued function f on [0, M].                *)
@@ -266,20 +266,20 @@ Proof. vm_compute. reflexivity. Qed.
   (1) [find_sign_change]: μ over the predicate (f k < 0 ∧ 0 ≤ f (S k))
       finds the SMALLEST such k. The L5/μ canonical choice.
 
-  (2) [bisect_step]: halving the interval to preserve sign-change while
-      shrinking. After n iterations, interval width is roughly (b-a)/2^n.
+  (2) [bisect_step]: one halving step; [bisect_step_correct] keeps the ends
+      inside [a, b] and the signs at the ends. No width bound is stated.
 
-  (3) [bisect_iter_preserves]: iteration preserves the sign-change
-      structure, so the final interval contains a root location.
+  (3) [bisect_iter_preserves]: after n steps the ends are inside [a, b] and
+      f a' < 0 <= f b'. That f takes the value 0 is not stated.
 
   CONNECTION TO COMPACTNESS PILLAR:
 
   This file completes the analysis pillar with [DiscreteBolzanoWeierstrass.v]:
 
   - BW: bounded sequence has constant pair via μ.
-  - SignChange: monotone-jumping function has root via μ.
-  - Together: bounded continuous functions (in the Cauchy-real sense) have
-    extreme values + roots, all via L5/μ extraction.
+  - SignChange: a function nat -> Z with a sign change has a least one, via μ.
+  - Continuous functions, Cauchy reals and extreme values do not occur in
+    the statements of this file.
 
   The pattern is uniform:
     decidable predicate + bounded range + L5/μ-search = constructive

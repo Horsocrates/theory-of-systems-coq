@@ -136,7 +136,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Hilbert Basis (Process Version)  (~3 lemmas)            *)
+(*  Part III: Bounded Chains Again (no rings here)  (~3 lemmas)       *)
 (* ================================================================== *)
 
 Lemma finite_dim_noetherian : forall (dim : nat) (ch : ascending_chain),

@@ -282,7 +282,7 @@ Proof. unfold lambda_1_lower. lra. Qed.
 Lemma lambda_2_lower_pos : 0 < lambda_2_lower.
 Proof. unfold lambda_2_lower. lra. Qed.
 
-(** λ_2 > λ_1 (Li coefficients grow) *)
+(** The two chosen bounds: 1/50 < 1/25 *)
 Lemma lambda_growth_first : lambda_1_lower < lambda_2_lower.
 Proof. unfold lambda_1_lower, lambda_2_lower. lra. Qed.
 
@@ -293,7 +293,7 @@ Definition li_growth_rate : Q := 1 # 50.
 Lemma li_growth_rate_pos : 0 < li_growth_rate.
 Proof. unfold li_growth_rate. lra. Qed.
 
-(** Crude lower bound: λ_n ≥ n · λ_1_lower for small n *)
+(** The linear expression n · 1/50; it is not compared with λ_n in this file *)
 Definition li_lower_bound (n : nat) : Q :=
   inject_Z (Z.of_nat n) * lambda_1_lower.
 
@@ -333,7 +333,7 @@ Proof.
   intros n Hn. apply li_lower_bound_nonneg.
 Qed.
 
-(** Li criterion is checkable: each λ_n is a specific rational *)
+(** The number n/50 is written as a fraction (true of every element of Q) *)
 Theorem li_criterion_computable : forall n,
   (1 <= n)%nat ->
   exists (num : Z) (den : BinNums.positive), li_lower_bound n = num # den.

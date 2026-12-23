@@ -40,7 +40,7 @@ Proof. unfold conv2. f_equal; ring. Qed.
 (** DFT₂ a = [a₀+a₁, a₀-a₁]. DFT₂ b = [b₀+b₁, b₀-b₁]. *)
 (** Product: [(a₀+a₁)(b₀+b₁), (a₀-a₁)(b₀-b₁)] *)
 (** DFT₂ of conv(a,b) = [(a₀b₀+a₁b₁)+(a₀b₁+a₁b₀), (a₀b₀+a₁b₁)-(a₀b₁+a₁b₀)] *)
-(** = [(a₀+a₁)(b₀+b₁), ... hmm let me check *)
+(** = [(a₀+a₁)(b₀+b₁), (a₀-a₁)(b₀-b₁)]; the first entry, term by term: *)
 (** (a₀+a₁)(b₀+b₁) = a₀b₀ + a₀b₁ + a₁b₀ + a₁b₁ *)
 (** conv₀ + conv₁ = (a₀b₀+a₁b₁) + (a₀b₁+a₁b₀) = above ✓ *)
 

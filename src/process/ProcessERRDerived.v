@@ -95,7 +95,7 @@ Record HasAspects (hp : HasParts) := mkHasAsp {
 Theorem P2_gives_roles :
   (* Any system satisfying P2 (complementarity) has: *)
   (* - Aspects for each part (= Roles in E/R/R) *)
-  (* - At least 2 distinct aspects (complementary) *)
+  (* - A declared number of aspects that is at least 2 *)
   forall hp (ha : HasAspects hp), (2 <= ha_naspects hp ha)%nat.
 Proof. intros. exact (ha_at_least_two hp ha). Qed.
 
@@ -170,7 +170,7 @@ Proof. intros. simpl. exact (hi_nontrivial hp hi). Qed.
 
 Definition meta_err_nparts (systems : list ERRSystem) : nat := length systems.
 
-(** Meta-system: systems as elements, size-based roles *)
+(** Meta-system: a nonempty list of systems gives a record HasParts *)
 Lemma meta_system_has_parts : forall (systems : list ERRSystem),
   (0 < length systems)%nat ->
   exists hp : HasParts, hp_nparts hp = length systems.

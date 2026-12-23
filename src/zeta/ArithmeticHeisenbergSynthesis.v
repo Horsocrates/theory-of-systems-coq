@@ -81,7 +81,7 @@ Theorem commutator_trace_nonpositive : forall K,
   tr_comm_sq_arith K <= 0.
 Proof. exact tr_comm_sq_nonpos. Qed.
 
-(* === Commutator growth: larger graphs → larger noncommutativity === *)
+(* === Commutator trace-square: K = 12, 20, 30 compared === *)
 
 Theorem commutator_growth :
   Qabs (tr_comm_sq_arith 12) < Qabs (tr_comm_sq_arith 20) /\
@@ -140,7 +140,7 @@ Proof.
     try discriminate; try reflexivity.
 Qed.
 
-(* === Prime counting accuracy improves === *)
+(* === Prime counting: error bounds at n = 100 and n = 1000 === *)
 
 Theorem pnt_accuracy :
   (pnt_error 100 * 5 < pi_val 100)%nat /\

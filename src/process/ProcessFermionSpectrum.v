@@ -159,7 +159,7 @@ Definition physical_energy (k K : nat) : Q :=
 Definition doubler_energy (k K : nat) : Q :=
   fermion_eigenvalue_Q (K - k)%nat K 3%nat.
 
-(** The doubling problem: mode 1 and mode K-1 have same energy at order 1 *)
+(** The doubling problem: modes k and K-k have the same energy for the exact sine *)
 (** Because sin(pi*k/K) = sin(pi*(K-k)/K) = sin(pi - pi*k/K) *)
 (** At order 1 (linear approx): they differ, but in exact sin they match *)
 
@@ -208,9 +208,9 @@ Qed.
 Definition fermion_mass_process : RealProcess :=
   fun n => fermion_mass_lattice (8 * Nat.pow 2 n)%nat.
 
-(** Mass process is Cauchy (geometric decay -> 0) *)
-(** Each step halves the mass: m(n+1) = m(n)/2 *)
-(** Difference |m(n) - m(m)| -> 0 as n,m -> infinity *)
+(** Stated: the mass process starts at 11/28, the value for K = 8 *)
+(** m(n+1) = m(n)/2 for every n: not proved here (K = 8, 16: mass_halving) *)
+(** The Cauchy condition and the role-limit 0: not proved here *)
 Theorem fermion_mass_vanishes :
   (* The fermion mass process approaches 0 as K -> infinity *)
   (* This means the lattice fermion is massless in the continuum limit *)

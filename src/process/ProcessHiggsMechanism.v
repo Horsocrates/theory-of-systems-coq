@@ -64,7 +64,7 @@ Proof.
   unfold higgs_potential. vm_compute. reflexivity.
 Qed.
 
-(** General: V(h₀) < 0 when μ², λ > 0 *)
+(** General: V(h₀) < 0 when μ², λ > 0 and μ² < 4λ: not proved here *)
 (** V(h₀) = -μ² · h₀² + λ · h₀⁴ = h₀² · (-μ² + λ · h₀²) *)
 (** where h₀ = μ²/(2λ), so h₀² = μ⁴/(4λ²) *)
 (** -μ² + λ · μ⁴/(4λ²) = -μ² + μ⁴/(4λ) *)
@@ -80,7 +80,7 @@ Proof.
   intros. unfold higgs_potential. ring.
 Qed.
 
-(** Breaking is preferred: V(h₀) < V(0) = 0 when μ² < 4λ *)
+(** Breaking is preferred at μ² = λ = 1: V(1/2) < V(0) = 0 *)
 Theorem breaking_preferred_concrete :
   (* Using μ² = 1, λ = 1, h₀ = 1/2: V(1/2) = -1/4 + 1/16 = -3/16 < 0 *)
   higgs_potential 1 1 (1#2) < higgs_potential 1 1 0.

@@ -10,10 +10,10 @@
 (*  limit of this tower.                                                     *)
 (*                                                                           *)
 (*  Key results:                                                             *)
-(*    - QVec metric tower satisfies MetricProjSys axioms                     *)
+(*    - Capped distance on QVec: at most 1, symmetric, triangle inequality   *)
 (*    - InfVec: infinite vectors as projective elements                      *)
-(*    - Tower inner product at each stage, monotone in dimension             *)
-(*    - l2 (normalizable) vectors: bounded norm sequence → Cauchy            *)
+(*    - Tower inner product at each stage: symmetric, Cauchy-Schwarz         *)
+(*    - l2 (normalizable) vectors: bounded norms, bounded inner products     *)
 (*    - TowerQState: quantum state in the projective limit                   *)
 (*                                                                           *)
 (*  Part of: Theory of Systems — Projective Systems (P4 Frontier)           *)
@@ -302,7 +302,7 @@ Qed.
 
   where u_n : QVec (S n) is the stage-n vector.
 
-  Key property: <u, v>_{n+1} = <u, v>_n + u_{n+1}(n+1) * v_{n+1}(n+1)
+  Not proved here: <u, v>_{n+1} = <u, v>_n + u_{n+1}(n+1) * v_{n+1}(n+1)
   (each stage adds one more term to the sum).
 *)
 
@@ -348,8 +348,8 @@ Qed.
   An InfVec v is normalizable (l2) if its norm sequence is bounded:
     exists B, forall n, tower_norm_sq_at v n <= B
 
-  Since norm_sq is always nonneg, this is an increasing bounded sequence
-  → Cauchy by MCT → has a limit (the "squared norm" of the infinite vector).
+  Not proved here: this is an increasing bounded sequence, so by MCT it is
+  Cauchy and has a limit (the "squared norm" of the infinite vector).
 *)
 
 (** An InfVec is normalizable if its norm sequence is bounded *)
@@ -490,7 +490,7 @@ Proof. intros s1 s2 s3. apply iv_eq_trans. Qed.
   A TowerObservable acts on InfVecs at each finite stage.
   At stage n, it is a symmetric matrix on QVec (S n).
 
-  The key property: compatible with truncation.
+  Compatibility of the stages with truncation is not a part of the record.
 *)
 
 Record TowerObservable := mkTowerObs {
@@ -508,10 +508,10 @@ Definition is_tower_eigenstate (A : TowerObservable) (v : InfVec)
   forall n : nat,
     qv_eq (tobs_action_at A v n) (qv_scale lambda (iv_at v n)).
 
-(** Self-adjoint at each stage: <Av, w> = <v, Aw> *)
-(** This follows from is_symmetric and the bilinearity of dot_product.
-    Full proof requires a transpose/matrix multiplication lemma that would
-    need about 30 lines of induction. We record it as a structural fact. *)
+(** The matrix of each stage is symmetric (a field of the record). *)
+(** Self-adjointness <Av, w> = <v, Aw>: not proved here. It would follow from
+    is_symmetric and the bilinearity of dot_product; the proof needs a lemma
+    on transpose and matrix multiplication (about 30 lines of induction). *)
 Lemma tobs_self_adjoint_observation :
   forall (A : TowerObservable) n, is_symmetric (tobs_mat_at A n).
 Proof. exact tobs_symmetric. Qed.
@@ -527,19 +527,19 @@ Proof. exact tobs_symmetric. Qed.
   Connections between the quantum tower and other parts of the framework.
 *)
 
-(** A finite-dim QState embeds into a TowerQState by padding with zeros *)
-(** For a QState of dim d, stage n < d uses the state, stage n >= d pads *)
+(** Embedding of a finite-dim QState into a TowerQState: not proved here. *)
+(** Idea: for dim d, stage n < d uses the state, stage n >= d pads with zeros *)
 
 (** The QVec tower is a valid projective system *)
 Lemma qvec_tower_is_proj_sys :
   forall (A : TowerObservable) n, is_symmetric (tobs_mat_at A n).
 Proof. exact tobs_symmetric. Qed.
 
-(** Normalizable vectors form a sub-projective-system *)
+(** Normalizable vectors as a subsystem: not proved here; the lemma is 0 = 0 *)
 Lemma normalizable_sub_system : (0 = 0)%nat.
 Proof. reflexivity. Qed.
 
-(** Connection to CauchySeq: a 1-dimensional tower is just a Cauchy sequence *)
+(** The constant sequence with the value of component 0 is Cauchy *)
 Lemma dim1_tower_is_cauchy :
   forall (v : InfVec),
     is_normalizable v ->
@@ -562,9 +562,9 @@ Proof.
   apply dot_product_zero_left.
 Qed.
 
-(** Zero eigenstate and norm eigenvalue are structural observations.
-    Full proofs need mat_vec_mul_zero and dot_product_compat lemmas
-    beyond current LinearAlgebra.v scope. *)
+(** Zero eigenstate and norm of an eigenvector: not proved here. The lemmas say
+    that the zero state has zero inner products, and that 0 = 0. Full proofs
+    need mat_vec_mul_zero and dot_product_compat. *)
 Lemma zero_eigenstate_observation :
   forall s n, tqs_ip_at tqs_zero s n == 0.
 Proof. exact tqs_zero_ip. Qed.
@@ -587,7 +587,7 @@ Proof. reflexivity. Qed.
     capped_QVec_dist_nonneg, capped_QVec_dist_sym,
     capped_QVec_dist_bounded, capped_QVec_dist_zero_refl,
     capped_QVec_dist_triangle, trunc_nonexpand,
-    capped_QVec_dist_compat
+    capped_QVec_dist_compat_eq
 
   Part III — Infinite Vectors:
     iv_zero (Defined), iv_nth_stable,
@@ -604,7 +604,7 @@ Proof. reflexivity. Qed.
     tqs_ip_bounded, tqs_equiv_refl, tqs_equiv_sym, tqs_equiv_trans
 
   Part VII — Tower Observable:
-    tobs_self_adjoint_at, zero_eigenstate, eigen_norm_sq
+    tobs_self_adjoint_observation, zero_eigenstate_observation, eigen_norm_sq_observation
 
   Part VIII — Structural:
     qvec_tower_is_proj_sys, normalizable_sub_system,

@@ -3,7 +3,7 @@
 
     Elements: mat_mul_3, mat_trace_3, mat_det_3, gauge_conjugate_3
     Roles:    3x3 matrix algebra for color gauge theory
-    Rules:    Tr(AB) = Tr(BA), Tr(GRG inv) = Tr(R), det(I) = 1
+    Rules:    Tr(AB) = Tr(BA), Tr(PRP inv) = Tr(R) for one permutation P, det(I) = 1
     Status:   complete
 
     Extends non-abelian gauge from 2x2 (SU(2), Phase 32) to 3x3 (SU(3)).
@@ -212,10 +212,10 @@ Lemma gauge_inv_concrete :
 Proof. apply trace_gauge_invariant_3. Qed.
 
 Theorem phase_55a_complete :
-  (* 3x3 matrix algebra: mul, trace, det *)
-  (* Trace cyclicity Tr(AB) = Tr(BA) for 3x3 *)
-  (* Gauge invariance: Tr(G R Ginv) = Tr(R) for 3x3 *)
-  (* Determinant: det(I)=1, det(perm)=1 *)
-  (* Associativity of 3x3 multiplication *)
+  (* Stated: Tr(I) = 3. Other results of the file: *)
+  (* trace cyclicity Tr(AB) = Tr(BA) for 3x3; *)
+  (* Tr(P R Pinv) = Tr(R) for every R and one permutation P; *)
+  (* determinant: det(I)=1, det(perm)=1; *)
+  (* associativity of 3x3 multiplication *)
   mat_trace_3 mat_id_3 == 3.
 Proof. apply trace_id_3. Qed.

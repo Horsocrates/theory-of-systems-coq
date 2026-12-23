@@ -97,7 +97,7 @@ Proof. reflexivity. Qed.
 Lemma quadratic_anomaly_empty : quadratic_anomaly [] == 0.
 Proof. reflexivity. Qed.
 
-(** All anomalies are Q-valued (exact rational computation) *)
+(** The three sums of the empty list are zero (their type is Q) *)
 Theorem anomalies_are_rational : forall (mc : MatterContent),
   (* cubic_anomaly, linear_anomaly, quadratic_anomaly are all in Q by construction *)
   cubic_anomaly [] == 0 /\ linear_anomaly [] == 0 /\ quadratic_anomaly [] == 0.
@@ -109,7 +109,7 @@ Qed.
 (*  Part III: Anomaly Cancellation  (~6 lemmas)                       *)
 (* ================================================================== *)
 
-(** A matter content is anomaly-free if ALL anomaly coefficients vanish *)
+(** A matter content is anomaly-free if the cubic and the linear sums vanish *)
 Definition is_anomaly_free (mc : MatterContent) : Prop :=
   cubic_anomaly mc == 0 /\
   linear_anomaly mc == 0.
@@ -120,7 +120,7 @@ Proof.
   unfold is_anomaly_free. split; reflexivity.
 Qed.
 
-(** Single fermion with charge 1 and multiplicity 1 is NOT anomaly-free *)
+(** Cubic sum of a single species: n * q^3 *)
 Lemma cubic_anomaly_single : forall q n,
   cubic_anomaly [mkFermSpec q n] == inject_Z (Z.of_nat n) * q * q * q.
 Proof.

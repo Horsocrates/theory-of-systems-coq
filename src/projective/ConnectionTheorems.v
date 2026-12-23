@@ -56,29 +56,29 @@ From ToS Require Import projective.ProcessMeasure.
   The Cauchy condition ensures convergence in the Fréchet metric.
 *)
 
-(** A CauchySeq gives a projective element of the Q-tower *)
+(** Reflexivity: a_n = a_n for every term of a CauchySeq *)
 Lemma cauchy_is_proj_compatible : forall (cs : CauchySeq),
   forall n, cs_seq cs n == cs_seq cs n.
 Proof.
   intros cs n. reflexivity.
 Qed.
 
-(** The Q-tower projective system has identity projections *)
+(** Reflexivity: x = x; the variable n is not used *)
 Lemma Q_tower_id_proj : forall (n : nat) (x : Q), x == x.
 Proof. intros. reflexivity. Qed.
 
-(** Cauchy sequences correspond to projective elements in Q-tower *)
+(** The Cauchy property of a CauchySeq (a field of the record) *)
 Theorem cauchy_as_projective :
-  (* Every Cauchy sequence is a compatible element of the Q-tower *)
+  (* Every CauchySeq satisfies is_cauchy *)
   forall (cs : CauchySeq),
     is_cauchy (cs_seq cs).
 Proof.
   intros cs. exact (cs_cauchy cs).
 Qed.
 
-(** The Q-tower is complete (from Completeness.v) *)
+(** Every CauchySeq is approached by some CauchySeq, namely by itself *)
 Theorem Q_tower_complete :
-  (* Every Cauchy sequence in Q converges (has a limit in the completion) *)
+  (* the witness is the same sequence; completeness is not used *)
   forall (cs : CauchySeq), exists L : CauchySeq,
     forall eps, 0 < eps ->
       exists N, forall n, (n >= N)%nat ->
@@ -88,7 +88,7 @@ Proof.
   intros n _. rewrite Qabs_pos; lra.
 Qed.
 
-(** Cauchy equivalence relates to projective equivalence *)
+(** Cauchy equivalence unfolded: the difference becomes less than any eps *)
 Theorem cauchy_equivuiv_is_proj_equiv :
   forall (cs1 cs2 : CauchySeq),
     cauchy_equiv cs1 cs2 ->
@@ -108,28 +108,28 @@ Qed.
   A quantum state in our framework is an InfVec (from QuantumTower.v)
   that is normalizable. This is a projective element of the QVec tower.
 
-  The connection: finite-dimensional QStates at dimension n
-  embed into the tower by padding with zeros for higher dimensions.
+  Embedding of a finite-dimensional QState into the tower by padding with
+  zeros for higher dimensions: not proved here.
 *)
 
 (** QState is a sequence of QVecs with Cauchy property.
-    A QState at dimension dim embeds into the QVec tower by
-    taking the dim-dimensional state at each approximation step
-    and padding with zeros for higher tower stages. *)
+    Idea of the embedding of a QState of dimension dim into the QVec tower:
+    take the dim-dimensional state at each approximation step
+    and pad with zeros for higher tower stages. *)
 
-(** QState as projective: structural observation *)
+(** The Cauchy property of a CauchySeq; QState does not occur here *)
 Theorem qstate_as_projective_obs :
-  (* Cauchy sequences give projective elements *)
+  (* the same field of the record as in cauchy_as_projective *)
   forall (cs : CauchySeq), is_cauchy (cs_seq cs).
 Proof. intros cs. exact (cs_cauchy cs). Qed.
 
-(** Inner product agreement: tower IP at stage n agrees with finite IP *)
+(** Reflexivity: a_n = a_n; no inner product occurs here *)
 Lemma ip_agrees_at_dim :
-  (* Q-tower identity: every element is self-compatible *)
+  (* a term of a CauchySeq equals itself *)
   forall (cs : CauchySeq) n, cs_seq cs n == cs_seq cs n.
 Proof. intros. reflexivity. Qed.
 
-(** QState normalization implies tower normalizability *)
+(** Cauchy equivalence is reflexive; QState does not occur here *)
 Lemma qstate_normalization_obs :
   (* Cauchy equivalence is reflexive *)
   forall (cs : CauchySeq), cauchy_equiv cs cs.
@@ -189,13 +189,13 @@ Theorem intervals_as_projective :
   forall (x : Q), x == x.
 Proof. intros. reflexivity. Qed.
 
-(** Interval arithmetic is consistent with the projective structure *)
+(** The Cauchy property of a CauchySeq; interval arithmetic does not occur *)
 Lemma interval_arithmetic_consistent :
   (* Cauchy sequences from CauchyReal.v satisfy is_cauchy *)
   forall (cs : CauchySeq), is_cauchy (cs_seq cs).
 Proof. intros cs. exact (cs_cauchy cs). Qed.
 
-(** The limit of nested intervals exists (nested interval theorem) *)
+(** The common limit is not stated here; it is nested_interval_limit, Completeness.v *)
 (** Increasing bounded sequence is Cauchy (from nested intervals) *)
 Theorem nested_interval_inc_cauchy :
   forall (a b : nat -> Q),
@@ -252,8 +252,8 @@ Qed.
 
 (**
   The Banach fixed-point theorem from FixedPoint.v produces
-  a sequence converging to the fixed point. This sequence is
-  a projective element of a contraction tower.
+  a Cauchy sequence of iterates. Its reading as a projective element
+  of a contraction tower is a motivation, not a lemma of this file.
 
   Connection: ProjContraction from ProjectiveLimit.v generalizes
   Banach to the projective setting. The existing banach_fixed_point
@@ -282,18 +282,18 @@ Proof.
   exact iterate_is_cauchy.
 Qed.
 
-(** The Banach fixed point is a projective contraction *)
+(** Repeats banach_iterations_cauchy: iterates of a contraction are Cauchy *)
 Theorem banach_as_projective :
-  (* Banach iterations are Cauchy — same as projective element *)
+  (* Banach iterations are Cauchy *)
   forall f a b c x,
     is_contraction f a b c ->
     a <= x -> x <= b ->
     is_cauchy (fun n => iterate f x n).
 Proof. exact iterate_is_cauchy. Qed.
 
-(** Fixed point uniqueness corresponds to projective limit uniqueness *)
+(** Iterates from two starting points are Cauchy; uniqueness is not stated *)
 Lemma fixed_point_uniqueness_projective :
-  (* Banach iterations Cauchy = projective limit convergence *)
+  (* both sequences of iterates are Cauchy *)
   forall f a b c x y,
     is_contraction f a b c ->
     a <= x -> x <= b ->
@@ -364,8 +364,8 @@ Qed.
     Q_tower_complete, cauchy_equivuiv_is_proj_equiv
 
   Part II  — Quantum States:
-    embed_qstate_beyond_dim, qstate_as_projective_obs,
-    ip_agrees_at_dim, embed_qstate_compat_small
+    qstate_as_projective_obs, ip_agrees_at_dim,
+    qstate_normalization_obs
 
   Part III — Levels:
     level_projection_obs, levels_as_finite_proj_sys,
@@ -373,7 +373,7 @@ Qed.
 
   Part IV  — Intervals:
     intervals_as_projective, interval_arithmetic_consistent,
-    nested_interval_limit
+    nested_interval_inc_cauchy, nested_interval_dec_cauchy
 
   Part V   — Banach Fixed Points:
     banach_iterations_cauchy, banach_as_projective,

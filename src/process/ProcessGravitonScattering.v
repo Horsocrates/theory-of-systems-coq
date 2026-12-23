@@ -81,8 +81,8 @@ Proof.
   rewrite one_loop_flat. ring.
 Qed.
 
-(** Cross-section positive at curved vertices *)
-(** At valence=5: deficit > 0 → σ > 0 *)
+(** Cross-section at curved vertices: no value is computed here *)
+(** Not proved: at valence=5, deficit > 0 → σ > 0 *)
 
 (** Phase space decreases with K (more modes → smaller per-mode) *)
 Lemma phase_space_0 : phase_space_factor 0 == 1.

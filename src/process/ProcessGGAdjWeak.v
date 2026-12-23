@@ -89,7 +89,7 @@ Lemma FG_uniform_links : forall gc k,
   gc_nth_link (F_obj (G_obj gc)) k == 1.
 Proof. intros. apply FG_loses_links. exact H. Qed.
 
-(** ★ F and G jointly preserve topology *)
+(** ★ F and G jointly preserve the number of vertices *)
 Theorem weak_adjunction_topology :
   (forall G, geom_nvertices (G_obj (F_obj G)) = geom_nvertices G) /\
   (forall gc, gc_nvertices (F_obj (G_obj gc)) = gc_nvertices gc) /\

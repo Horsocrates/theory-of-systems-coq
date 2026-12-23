@@ -99,13 +99,13 @@ Proof. exact os1_at_beta_2. Qed.
 (*  Part III: Effective Mass                                          *)
 (* ================================================================== *)
 
-(** Effective mass: m_eff(t) = -ln(C(t+1)/C(t))
-    Over Q: use 1 - C(t+1)/C(t) as first-order approximation
-    For our correlator: C(t+1)/C(t) = eigenvalue ratio = I1/I0
-    So m_eff = -ln(I1/I0) = sigma_phys *)
+(** Effective mass m_eff(t) = -ln(C(t+1)/C(t)) equal to sigma_phys:
+    not proved here. C(t+1)/C(t) does not occur in the statements.
+    Stated below: I1/I0 and 1 - I1/I0 as exact fractions,
+    and sigma_phys at order 1 equal to the second of them *)
 
 Theorem effective_mass_is_sigma :
-  (* The ratio I1/I0 appears in both correlation and sigma *)
+  (* I1/I0, 1 - I1/I0 and sigma_phys at order 1; the correlation does not occur *)
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20 /\
   1 - I1_partial 1 1 / I0_partial 1 1 == 11 # 20 /\
   sigma_phys 1 1 1 == 11 # 20.
@@ -154,9 +154,9 @@ Proof. intros. apply correlation_at_0. Qed.
 Theorem phase_A4_complete :
   (* C(0) = 1 *)
   (forall beta M, phys_correlation beta M 0%nat == 1) /\
-  (* Effective mass = sigma at beta=1 *)
+  (* sigma_phys at order 1, beta=1, M=1 *)
   sigma_phys 1 1 1 == 11 # 20 /\
-  (* Effective mass = sigma at beta=2 *)
+  (* sigma_phys at order 1, beta=2, M=2 *)
   sigma_phys 2 2 1 == 8 # 27.
 Proof.
   split; [| split].

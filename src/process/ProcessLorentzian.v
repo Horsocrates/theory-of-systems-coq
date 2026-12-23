@@ -175,7 +175,7 @@ Proof.
   lra.
 Qed.
 
-(** Null path: ds^2 = 0 -> tau = ell (for 1 step + 1 edge) *)
+(** Null path: ds^2 = 0 -> tau^2 = ell^2 (for 1 step + 1 edge) *)
 Lemma null_path_condition : forall tau ell,
   0 < tau -> 0 < ell ->
   minkowski_interval tau ell 1 1 == 0 ->

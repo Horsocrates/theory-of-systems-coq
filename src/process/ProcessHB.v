@@ -10,7 +10,7 @@
 (* ========================================================================= *)
 (*        PROCESS HB — Heine-Borel as Process Construction                   *)
 (*                                                                            *)
-(*  Heine-Borel: every open cover of [a,b] has a finite subcover.           *)
+(*  Heine-Borel: a uniform cover of [a,b] (one delta) has a finite subcover.*)
 (*  Under P4: this is the simplest case — the process TERMINATES.            *)
 (*  No infinite process needed. Compactness is a finite property.            *)
 (*                                                                            *)
@@ -45,7 +45,7 @@ Proof.
   exact Heine_Borel_uniform.
 Qed.
 
-(** Full Heine-Borel (ProcessCore vocabulary) *)
+(** Heine-Borel for covers with one delta for all points (uniform_cover) *)
 Theorem process_HB : forall (C : OpenCover) (a b : Q),
   a < b ->
   valid_cover C a b ->
@@ -93,7 +93,7 @@ Proof.
   exact Hcovers.
 Qed.
 
-(** HB vs the other theorems: process terminates in finite time *)
+(** A comparison of rates, given as a reading; the lemma states only n <= n *)
 (** IVT: infinite bisection (rate 1/2)     *)
 (** EVT: infinite grid refinement (rate 1/2) *)
 (** BW:  infinite halving (rate 1/2)        *)

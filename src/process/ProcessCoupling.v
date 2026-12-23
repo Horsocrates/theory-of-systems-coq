@@ -102,7 +102,7 @@ Proof.
   - apply defect_unit_nonneg.
 Qed.
 
-(** Scaling: combined coupling is bilinear *)
+(** Scaling: a factor of β comes out of the combined coupling *)
 Lemma combined_scale : forall b1 b2 G,
   combined_coupling (b1 * b2) G == b1 * combined_coupling b2 G.
 Proof. intros. unfold combined_coupling. ring. Qed.

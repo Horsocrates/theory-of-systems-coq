@@ -1,12 +1,12 @@
 (** * FourierCoefficients.v — DFT over Q via Hadamard + i-blocks
-    Elements: DFT₂ (Hadamard), DFT₄ via i-powers, Fourier coefficients
+    Elements: DFT₂ (Hadamard), powers of i, Fourier coefficients of length 2
     Roles:    Signal decomposition into frequency components
     Rules:    Orthogonality, Parseval, exact Q arithmetic
     STATUS:   16 Qed, 0 Admitted, 0 axioms
     Author:   Horsocrates | Date: March 2026
 
     DFT₂ = [[1,1],[1,-1]] is pure real → exact over Q.
-    DFT₄ uses ω₄ = i → exact over Q[i] (2×2 real blocks).
+    DFT₄ would use ω₄ = i (2×2 real blocks); here only the powers of i are defined.
     All Fourier coefficients are exact Q at every step.
 *)
 
@@ -84,7 +84,7 @@ Lemma parseval_dft2 : forall a b,
 Proof. intros. unfold dft2_apply. ring. Qed.
 
 (* ================================================================== *)
-(*  DFT₄ STRUCTURE (uses i = [[0,-1],[1,0]])                         *)
+(*  POWERS OF i (entries of DFT₄, which is not defined here)         *)
 (* ================================================================== *)
 
 (** DFT₄ entry: ω₄^{jk} where ω₄ = i.
