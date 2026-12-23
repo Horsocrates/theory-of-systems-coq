@@ -14,7 +14,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Synthesis node of the linalg branch, bridging to atomic ionization. Self-contained (QArith).
 - **Counts.** Qed 14 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.SpinChain; ToS: experimental.CoulombTower; ToS: experimental.CoulombFull3D; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory; ToS: linalg.GershgorinDiscs; ToS: linalg.PowerMethod; ToS: linalg.IonizationThreshold
-- **E/R/R.** _Elements:_ собственные значения; диагональные матрицы; спектральный зазор. _Roles:_ локализация = роль (Гершгорин/Рэлей); ионизация как роль-накопление спектра. _Rules:_ power_method_finds_eigenvalue; rayleigh_variational_bound; ionization_from_accumulation. _P4:_ конечные собственные значения над Q (Element); ионизация = точка накопления спектра (role-limit).
+- **E/R/R.** _Elements:_ собственные значения; диагональные матрицы; спектральный зазор. _Roles:_ локализация = роль (Гершгорин/Рэлей); ионизация как роль-накопление спектра. _Rules:_ rayleigh_basis_vec_diag_entry; rayleigh_at_eigenvector; ionization_from_accumulation. _P4:_ конечные собственные значения над Q (Element); ионизация = точка накопления спектра (role-limit).
 - **Classical counterpart.** Eigenvalue localization (Gershgorin, Rayleigh, power method) is standard numerical linear algebra; NEW only as a synthesis tying eigenvalue accumulation to the atomic ionization threshold over Q.
 - **Tags.** eigenvalue, ionization, synthesis, methods
 
@@ -22,8 +22,8 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 
 | name | kind | role |
 |---|---|---|
-| `eigenvalue_localized_diag/power_method_finds_eigenvalue/hydrogen_eigenvalues_bound/spectral_gap_ground` | Theorem | локализация, степенной метод, зазор |
-| `process_eigenvalue_connection/rayleigh_variational_bound/rayleigh_extracts_diagonal/ionization_from_accumulation/gershgorin_hydrogen_diag` | Theorem | ★ ионизация из накопления спектра |
+| `eigenvalue_localized_diag/rayleigh_basis_vec_diag_entry/hydrogen_eigenvalues_bound/spectral_gap_ground` | Theorem | локализация, степенной метод, зазор |
+| `diag_entry_is_eigenvalue/rayleigh_at_eigenvector/rayleigh_extracts_diagonal/ionization_from_accumulation/gershgorin_hydrogen_diag` | Theorem | ★ ионизация из накопления спектра |
 | `verification_2x2_diag/_2x2_symmetric/verified_results/open_questions/eigenvalue_ionization_main/total_count` | Theorem | верификации, итог |
 
 **Key lemmas (deep):**

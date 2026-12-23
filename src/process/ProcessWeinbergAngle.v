@@ -99,7 +99,7 @@ Proof. intros r. unfold e_squared_over_g2, sin2_weinberg. reflexivity. Qed.
 
 (** Equal couplings g = g' (r = 1) give sin^2 theta_W = 1/2 *)
 (** The scale and the running of the couplings are not stated here *)
-Lemma gut_prediction : sin2_weinberg 1 == 1 # 2.
+Lemma equal_coupling_sin2_half : sin2_weinberg 1 == 1 # 2.
 Proof. apply equal_coupling_angle. Qed.
 
 (* ================================================================== *)
@@ -128,7 +128,7 @@ Qed.
 
 (** rho = 1 by definition: mW2_over_mZ2 is defined as cos2_weinberg *)
 (** Roles and the Higgs field do not occur in the statement *)
-Theorem rho_from_two_roles :
+Theorem rho_at_r_physical :
   rho_parameter r_physical == 1.
 Proof.
   apply rho_equals_one. unfold r_physical. vm_compute. discriminate.
@@ -142,5 +142,5 @@ Theorem weinberg_determines_masses :
 Proof.
   split; [apply weinberg_physical |].
   split; [apply mW_mZ_ratio |].
-  apply rho_from_two_roles.
+  apply rho_at_r_physical.
 Qed.

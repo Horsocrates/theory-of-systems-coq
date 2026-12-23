@@ -164,7 +164,7 @@ Proof.
 Qed.
 
 (** Proved: 5 > 2. That the SM content is chiral is not stated *)
-Theorem sm_is_chiral :
+Theorem five_gt_two :
   (* The SM has 5 species with different charges and multiplicities *)
   (* It is NOT of the form (q,-q) pairs: not proved here *)
   (* This makes anomaly cancellation non-trivial *)

@@ -91,7 +91,7 @@ Qed.
 (** Einstein's equation is not a formula of this file; nothing is compared *)
 (** C1-C3 are given by a definition, not derived from P1 and P3 *)
 
-Theorem constraints_weaker_than_einstein :
+Theorem constant_geometry_satisfies_p1 :
   (* Not proved here: Einstein's equation implies C1, C2, C3,   *)
   (* and C1, C2, C3 do not imply Einstein's equation *)
   (* (the equation is not a formula of this file) *)
@@ -100,7 +100,7 @@ Theorem constraints_weaker_than_einstein :
   forall G, satisfies_p1_gravity (constant_geometry G) empty_gauge.
 Proof. intros. apply flat_vacuum_satisfies. Qed.
 
-Theorem constraints_are_derived :
+Theorem p3_process_edges_positive :
   (* C1: every edge length is positive *)
   (* C2: the same formula *)
   (* C3: metric_change_bound, a definition *)
@@ -110,7 +110,7 @@ Theorem constraints_are_derived :
 Proof. intros. apply p3_process_consistent. Qed.
 
 (** ★ What Einstein gives that we don't *)
-Theorem einstein_vs_p1 :
+Theorem constant_geometry_change_bound :
   (* Einstein: exact relationship between curvature and matter *)
   (* P1: bound on relationship *)
   (* Einstein: specific tensor equation *)
@@ -122,7 +122,7 @@ Theorem einstein_vs_p1 :
 Proof. intros. apply constant_satisfies_bound. Qed.
 
 (** ★ What P1 gives that Einstein doesn't *)
-Theorem p1_vs_einstein :
+Theorem empty_gauge_backreaction_zero :
   (* P1: conditions given by a definition *)
   (* Einstein: postulated *)
   (* P1: works at any process level (discrete) *)
@@ -135,7 +135,7 @@ Proof. apply vacuum_no_backreaction. Qed.
 
 (** Proved: edge lengths of a P3 geometry are positive *)
 (** A condition on an arbitrary theory of gravity is not stated *)
-Theorem p1_constraints_necessary :
+Theorem p3_geometry_edges_positive :
   (* Motive, not a formula: a theory of gravity *)
   (* has a consistent metric, *)
   (* relates curvature to topology *)
@@ -146,7 +146,7 @@ Theorem p1_constraints_necessary :
 Proof. intros. apply p3_geometry_consistent. Qed.
 
 (** Proved: backreaction_strength is nonnegative for any gauge config *)
-Theorem einstein_satisfies_p1 :
+Theorem backreaction_strength_nonneg_restated :
   (* Motive, not a formula: Gμν = 8πG Tμν suggests *)
   (* C1: metric is smooth → consistent *)
   (* C2: Bianchi identity → curvature conserved *)

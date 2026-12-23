@@ -96,7 +96,7 @@ Proof.
 Qed.
 
 (** ★ Proved: total_curvature (the number of edges) is nonnegative *)
-Theorem p1_curvature_constraint : forall G,
+Theorem edge_count_Q_nonneg : forall G,
   (* Not proved here: if topology doesn't change between steps, *)
   (* total_curvature(gp(n)) equals total_curvature(gp(n+1)): *)
   (* local curvature can change, but total is conserved *)
@@ -104,7 +104,7 @@ Theorem p1_curvature_constraint : forall G,
 Proof. intros. apply curvature_nonneg. Qed.
 
 (** Proved: the empty geometry has no edges, so total_curvature is 0 *)
-Theorem discrete_gauss_bonnet :
+Theorem empty_geom_edge_count_zero :
   (* Σ deficit_angle(v) = 2π·χ(surface): not proved here; *)
   (* the case of the flat torus (χ=0, total deficit = 0): not proved either *)
   forall n, total_curvature (empty_geom n) == 0.
@@ -133,7 +133,7 @@ Proof.
 Qed.
 
 (** ★ Proved: backreaction_strength is nonnegative. Below: a reading *)
-Theorem discrete_einstein_bound : forall gc,
+Theorem backreaction_strength_nonneg : forall gc,
   (* Geometry change between steps is controlled by matter content *)
   (* More fields → more allowed curvature change *)
   (* No fields → geometry frozen (vacuum = static) *)

@@ -58,7 +58,7 @@ Lemma gauge_zero_identity : forall L k,
 Proof. intros. unfold apply_gauge. ring. Qed.
 
 (** Change of one edge value under g2; g1 does not enter the equation *)
-Lemma gauge_additive : forall L (g1 g2 : LocalGaugeTransform) k,
+Lemma gauge_shift_edge_change : forall L (g1 g2 : LocalGaugeTransform) k,
   apply_gauge L g2 k == lerr_edge_rule L k + g2 (lerr_edge_src L k) - g2 (lerr_edge_tgt L k) ->
   apply_gauge L g2 k - lerr_edge_rule L k == g2 (lerr_edge_src L k) - g2 (lerr_edge_tgt L k).
 Proof. intros. unfold apply_gauge. ring. Qed.
@@ -199,7 +199,7 @@ Proof. intros. apply plaquette_gauge_invariant_tri; auto. Qed.
 (* ================================================================== *)
 
 (** ★ Proved: the zero shift changes no edge value. Below: a reading *)
-Theorem global_to_local :
+Theorem zero_shift_changes_nothing :
   (* If Rules are relative (is_relative_rule): *)
   (* then BOTH global and local symmetries preserve loop sums *)
   (* Global: rule(σi, σj) = rule(i,j) everywhere *)
@@ -227,7 +227,7 @@ Theorem err_lattice_implies_gauge_invariance :
 Proof. intros. apply plaquette_gauge_invariant_sq; auto. Qed.
 
 (** Proved: the change of one edge value. Below: a parallel with GaugeField.v *)
-Theorem gauge_field_is_instance :
+Theorem edge_gauge_change_formula :
   (* gauge/GaugeField.v proves plaquette_gauge_invariant *)
   (* for SU(2) lattice gauge theory *)
   (* This is the same telescoping: U_{ij} → g_i · U_{ij} · g_j^{-1} *)

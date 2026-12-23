@@ -125,7 +125,7 @@ Qed.
 (** ★ Proved: a constant geometry has zero change; the lines below are a reading
     (June 2026: this theorem stood ABOVE the definition of geometry_change —
     the file could never have recompiled; moved below its dependencies.) *)
-Theorem geometry_change_is_gravity :
+Theorem constant_geometry_change_zero :
   (* A refining GeometryProcess where: *)
   (* - vertices increase (universe expands) *)
   (* - edge lengths may change (curvature evolves) *)
@@ -135,7 +135,7 @@ Theorem geometry_change_is_gravity :
 Proof. intros. apply constant_zero_change. Qed.
 
 (** Connection to Regge: *)
-Theorem regge_from_geometry_process :
+Theorem geometry_change_nonneg_restated :
   (* Proved: geometry_change is nonnegative at every step *)
   (* The Regge action does not occur in this file *)
   forall gp n, 0 <= geometry_change gp n.

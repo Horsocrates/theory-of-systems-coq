@@ -148,7 +148,7 @@ Proof.
 Qed.
 
 (** Proved: a constant function has zero action_derivative. Below: a reading *)
-Theorem L4_gives_variational_principle :
+Theorem constant_action_derivative_zero :
   (* L4 says: geometry has sufficient reason *)
   (* Reason = minimizes action among neighbors *)
   (* Minimum → derivative ≈ 0 → stationarity *)
@@ -159,7 +159,7 @@ Theorem L4_gives_variational_principle :
 Proof. intros. apply constant_action_zero_deriv. exact H. Qed.
 
 (** Unfolding of is_action_minimum: no neighbor has a smaller action *)
-Lemma minimum_implies_stationarity : forall Sf G neighbors,
+Lemma action_minimum_unfold : forall Sf G neighbors,
   is_action_minimum Sf G neighbors ->
   (* At a minimum, the action does not decrease in any direction *)
   forall G', In G' neighbors -> Sf G <= Sf G'.
@@ -199,7 +199,7 @@ Proof.
 Qed.
 
 (** The flat lattice has zero Regge action *)
-Theorem flat_is_stationary :
+Theorem flat_regge_action_zero :
   (* Proved: the Regge action of the flat lattice = 0 *)
   (* The sign of the action after a perturbation is not stated, *)
   (* and that the flat lattice is a minimum is not claimed *)
@@ -208,7 +208,7 @@ Theorem flat_is_stationary :
 Proof. intros. apply flat_lattice_zero_action. Qed.
 
 (** L4 applied to Regge: uniform flat lattice *)
-Theorem L4_flat_regge : forall K ell Hpos eps,
+Theorem flat_regge_action_zero_restated : forall K ell Hpos eps,
   0 < Qabs eps ->
   (* The flat lattice with all valence 6 has S = 0 *)
   (* That this is a minimum is not stated *)

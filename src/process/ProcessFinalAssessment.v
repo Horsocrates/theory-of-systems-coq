@@ -74,7 +74,7 @@ Qed.
 
 (** 5. Rho parameter = 1 *)
 Theorem number_rho : rho_parameter r_physical == 1.
-Proof. exact rho_from_two_roles. Qed.
+Proof. exact rho_at_r_physical. Qed.
 
 (** 6. RG fixed point at u = 4 *)
 Theorem number_rg_fp : rg_step 4 == 4.
@@ -254,7 +254,7 @@ Theorem step5_summary :
   (* ~181 Qed: sin^2 theta = 3/13, AF, grav waves *)
   sin2_weinberg r_physical == 3 # 13 /\ rho_parameter r_physical == 1.
 Proof.
-  split; [exact weinberg_physical | exact rho_from_two_roles].
+  split; [exact weinberg_physical | exact rho_at_r_physical].
 Qed.
 
 (** Step 6: Depth — Schwarzschild, fermion spectrum, higher RG *)
@@ -320,7 +320,7 @@ Proof.
   refine (conj spectral_gap_beta_1
     (conj weinberg_physical
       (conj number_wz_ratio
-        (conj rho_from_two_roles
+        (conj rho_at_r_physical
           (conj rg_fixed_point_4
             (conj sigma_order_1
               (conj ratio_b1_M1
@@ -363,7 +363,7 @@ Proof.
   refine (conj gap_pos_1
     (conj spectral_gap_beta_1
       (conj weinberg_physical
-        (conj rho_from_two_roles
+        (conj rho_at_r_physical
           (conj pauli_exclusion
             (conj rg_fixed_point_4
               (conj sigma_order_1_positive

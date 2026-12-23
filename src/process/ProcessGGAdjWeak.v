@@ -139,7 +139,7 @@ Qed.
     The triangle identities ε_F ∘ F_η = id_F and G_ε ∘ η_G = id_G are not
     written in the statement, in a strict or in a weak form; the name of
     the theorem is a reading. *)
-Theorem triangle_identities_weak :
+Theorem double_round_trip_vertex_counts :
   (forall G, geom_nvertices (G_obj (F_obj (G_obj (F_obj G)))) =
              geom_nvertices (G_obj (F_obj G))) /\
   (forall gc, gc_nvertices (F_obj (G_obj (F_obj (G_obj gc)))) =

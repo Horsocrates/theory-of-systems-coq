@@ -347,12 +347,12 @@ Definition is_critical_epsilon (k : nat) (eps_c : Q) : Prop :=
     has_perfect_subset (approx_zero_collection eps k)).
 
 (** Placeholder: critical epsilon investigation *)
-Lemma critical_epsilon_concept :
+Lemma zeta_partial_stage0_is_one :
   forall k, zeta_partial k 0%nat == 1.
 Proof. exact zeta_partial_0. Qed.
 
 (** There is a number between eps_lo and eps_hi; that it is critical is not stated *)
-Lemma critical_epsilon_bracketed : forall k eps_lo eps_hi,
+Lemma eps_midpoint_exists : forall k eps_lo eps_hi,
   0 < eps_lo -> eps_lo < eps_hi ->
   is_enumerable (approx_zero_collection eps_lo k) ->
   has_perfect_subset (approx_zero_collection eps_hi k) ->
@@ -555,8 +555,8 @@ Check margin_positive.
 Check margin_decreasing.
 Check zeta_k_at_0_in_tree.
 Check is_critical_epsilon.
-Check critical_epsilon_concept.
-Check critical_epsilon_bracketed.
+Check zeta_partial_stage0_is_one.
+Check eps_midpoint_exists.
 Check zero_vs_approx.
 Check strip_on_line_implies_re_to_half.
 Check strip_re_to_half_implies_self_reflect.

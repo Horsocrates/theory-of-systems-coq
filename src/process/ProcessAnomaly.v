@@ -98,7 +98,7 @@ Lemma quadratic_anomaly_empty : quadratic_anomaly [] == 0.
 Proof. reflexivity. Qed.
 
 (** The three sums of the empty list are zero (their type is Q) *)
-Theorem anomalies_are_rational : forall (mc : MatterContent),
+Theorem empty_three_anomalies_zero : forall (mc : MatterContent),
   (* cubic_anomaly, linear_anomaly, quadratic_anomaly are all in Q by construction *)
   cubic_anomaly [] == 0 /\ linear_anomaly [] == 0 /\ quadratic_anomaly [] == 0.
 Proof.
@@ -187,7 +187,7 @@ Proof.
 Qed.
 
 (** Proved: the empty list is anomaly-free. The lines below are a reading *)
-Theorem anomaly_from_err :
+Theorem empty_matter_anomaly_free :
   (* In E/R/R: bosonic Rules = gauge, fermionic Rules = matter *)
   (* Anomaly = inconsistency between the two sectors *)
   (* Cancellation = constraint on which Rule structures are physical *)
@@ -195,7 +195,7 @@ Theorem anomaly_from_err :
 Proof. apply empty_anomaly_free. Qed.
 
 (** Proved: one species of charge 1 is not anomaly-free. Below: a reading *)
-Theorem anomaly_is_consistency :
+Theorem unit_charge_not_anomaly_free :
   (* A physical E/R/R system must be anomaly-free *)
   (* This constrains the allowed Role structures *)
   (* Not every E/R/R system gives consistent physics *)

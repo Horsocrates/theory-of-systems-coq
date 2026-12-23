@@ -239,7 +239,7 @@ Proof.
 Qed.
 
 (** Unit defect process is Cauchy *)
-Theorem unit_defect_vanishes : forall G,
+Theorem unit_defect_process_cauchy : forall G,
   ProcessCore.is_Cauchy (unit_defect_process G).
 Proof.
   intros G. unfold unit_defect_process.
@@ -247,7 +247,7 @@ Proof.
 Qed.
 
 (** Counit defect process is Cauchy *)
-Theorem counit_defect_vanishes : forall gc,
+Theorem counit_defect_process_cauchy : forall gc,
   ProcessCore.is_Cauchy (counit_defect_process gc).
 Proof.
   intros gc. unfold counit_defect_process.
@@ -255,7 +255,7 @@ Proof.
 Qed.
 
 (** The values are >= 0; convergence of the defect processes to 0: not proved here *)
-Lemma unit_defect_to_zero : forall G n,
+Lemma unit_defect_process_nonneg : forall G n,
   0 <= unit_defect_process G n.
 Proof.
   intros G n. unfold unit_defect_process.
@@ -265,7 +265,7 @@ Proof.
     unfold inject_Z, Qlt; simpl; lia.
 Qed.
 
-Lemma counit_defect_to_zero : forall gc n,
+Lemma counit_defect_process_nonneg : forall gc n,
   0 <= counit_defect_process gc n.
 Proof.
   intros gc n. unfold counit_defect_process.
@@ -295,7 +295,7 @@ Theorem geom_gauge_process_adjunction : ProcessAdjunction.
 Proof.
   exact (mkProcessAdj F_obj G_obj
     unit_defect_process counit_defect_process
-    unit_defect_vanishes counit_defect_vanishes).
+    unit_defect_process_cauchy counit_defect_process_cauchy).
 Defined.
 
 (** Process adjunction preserves vertex counts *)
@@ -333,7 +333,7 @@ Proof. exact defect_unit_GF. Qed.
 (** ★ Proved: after a round trip both defects are zero.
     Reading by P4: the relation of F and G is taken as a process.
     An adjunction of functors is not stated here. *)
-Theorem process_adjunction_is_P4 :
+Theorem both_defects_round_trip_zero :
   forall G gc, adj_defect_unit (G_obj (F_obj G)) == 0 /\
                adj_defect_counit (F_obj (G_obj gc)) == 0.
 Proof.

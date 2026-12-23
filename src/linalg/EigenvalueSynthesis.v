@@ -48,7 +48,7 @@ Proof.
 Qed.
 
 (** Rayleigh quotient of a basis vector is the diagonal entry; no iteration *)
-Theorem power_method_finds_eigenvalue : forall {n} (eigenvals : QVec n) j,
+Theorem rayleigh_basis_vec_diag_entry : forall {n} (eigenvals : QVec n) j,
   (j < n)%nat ->
   norm_sq (basis_vec n j) > 0 ->
   rayleigh_quotient (diag_mat eigenvals) (basis_vec n j) ==
@@ -77,7 +77,7 @@ Qed.
 (* ========================================================================= *)
 
 (** A diagonal entry is an eigenvalue; the premise on v is not used *)
-Theorem process_eigenvalue_connection : forall {n} (eigenvals : QVec n)
+Theorem diag_entry_is_eigenvalue : forall {n} (eigenvals : QVec n)
   (v : QVec n) i,
   (i < n)%nat ->
   qv_eq v (basis_vec n i) ->
@@ -88,7 +88,7 @@ Proof.
 Qed.
 
 (** Rayleigh quotient returns exact eigenvalue for eigenvectors *)
-Theorem rayleigh_variational_bound : forall {n}
+Theorem rayleigh_at_eigenvector : forall {n}
   (M : QMat n n) (v : QVec n) (lambda : Q),
   is_eigenvector M v lambda ->
   norm_sq v > 0 ->
@@ -227,9 +227,9 @@ Qed.
 (*  SUMMARY                                                                  *)
 (*  14 Qed, 0 Admitted                                                     *)
 (*                                                                          *)
-(*  Part I: eigenvalue_localized_diag, power_method_finds_eigenvalue,       *)
+(*  Part I: eigenvalue_localized_diag, rayleigh_basis_vec_diag_entry,       *)
 (*          hydrogen_eigenvalues_bound, spectral_gap_ground                 *)
-(*  Part II: process_eigenvalue_connection, rayleigh_variational_bound,     *)
+(*  Part II: diag_entry_is_eigenvalue, rayleigh_at_eigenvector,     *)
 (*           rayleigh_extracts_diagonal                                     *)
 (*  Part III: ionization_from_accumulation, gershgorin_hydrogen_diag        *)
 (*  Part IV: verification_2x2_diag, verification_2x2_symmetric             *)
