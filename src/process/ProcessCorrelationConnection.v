@@ -80,7 +80,7 @@ Proof.
 Qed.
 
 (** At beta=1, M=0: the value is written as num / denom with denom > 0 *)
-Theorem os1_physical_beta1 :
+Theorem full_correlation_fraction_b1 :
   forall J j t_sep,
   exists num denom : Q,
     full_correlation J t_sep j 1 0 == num / denom /\
@@ -88,7 +88,7 @@ Theorem os1_physical_beta1 :
 Proof. exact os1_at_beta_1. Qed.
 
 (** At beta=2, M=0: the value is written as num / denom with denom > 0 *)
-Theorem os1_physical_beta2 :
+Theorem full_correlation_fraction_b2 :
   forall J j t_sep,
   exists num denom : Q,
     full_correlation J t_sep j 2 0 == num / denom /\
@@ -104,7 +104,7 @@ Proof. exact os1_at_beta_2. Qed.
     Stated below: I1/I0 and 1 - I1/I0 as exact fractions,
     and sigma_phys at order 1 equal to the second of them *)
 
-Theorem effective_mass_is_sigma :
+Theorem bessel_ratio_and_sigma_b1 :
   (* I1/I0, 1 - I1/I0 and sigma_phys at order 1; the correlation does not occur *)
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20 /\
   1 - I1_partial 1 1 / I0_partial 1 1 == 11 # 20 /\
@@ -117,7 +117,7 @@ Proof.
 Qed.
 
 (** At beta=2, M=2: similar *)
-Theorem effective_mass_beta2 :
+Theorem bessel_ratio_and_sigma_b2 :
   I1_partial 2 2 / I0_partial 2 2 == 19 # 27 /\
   1 - I1_partial 2 2 / I0_partial 2 2 == 8 # 27 /\
   sigma_phys 2 2 1 == 8 # 27.

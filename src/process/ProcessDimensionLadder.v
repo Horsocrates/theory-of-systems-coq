@@ -120,7 +120,7 @@ Qed.
     No comparison here singles out d = 3;
     what would single it out remains a horizon *)
 
-Theorem d3_goldilocks :
+Theorem gap_values_d1_d3 :
   gap_formula 1 == 3 # 4 /\
   gap_formula 2 == 15 # 16 /\
   gap_formula 3 == 63 # 64.

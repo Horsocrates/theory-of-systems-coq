@@ -74,7 +74,7 @@ Qed.
 
 (** Confinement criterion: 0 < ⟨P⟩ < 1 *)
 (** This ensures W(R,T) → 0 as area → ∞ *)
-Theorem confinement_from_plaquette :
+Theorem plaquette_in_unit_interval :
   0 < plaquette 1 1 /\ plaquette 1 1 < 1 /\
   0 < plaquette 2 2 /\ plaquette 2 2 < 1.
 Proof.

@@ -168,7 +168,7 @@ Proof.
 Qed.
 
 (** Two facts: terminating implies Cauchy; the process 1/(n+1) does not terminate *)
-Theorem ten_instances_of_one_pattern :
+Theorem terminating_cauchy_harmonic_not_terminating :
   (forall proc, terminates proc -> is_Cauchy proc) /\
   ~ terminates (fun n => 1 # (Pos.of_nat (S n))).
 Proof.
@@ -178,7 +178,7 @@ Proof.
 Qed.
 
 (** Repeats termination_implies_cauchy; that 1/(n+1) is Cauchy is not proved here *)
-Theorem termination_strictly_stronger : forall proc,
+Theorem terminating_is_cauchy : forall proc,
   terminates proc -> is_Cauchy proc.
 Proof. exact termination_implies_cauchy. Qed.
 
@@ -213,4 +213,4 @@ Check constant_terminates. Check constant_cauchy.
 Check terminating_bounded. Check stabilized_terminates.
 Check Z_element_terminates. Check Q_element_terminates.
 Check noetherian_chain_terminates.
-Check termination_strictly_stronger. Check process_hierarchy.
+Check terminating_is_cauchy. Check process_hierarchy.

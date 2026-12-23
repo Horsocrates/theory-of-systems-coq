@@ -26,7 +26,7 @@ Proof. unfold Qle; simpl; lia. Qed.
 (** physics/BornRule: born_prob_at is the square of state_ip_at; *)
 (** process/ProcessBornRule: qi_norm2. No statement here compares them *)
 
-Theorem born_cross_validated :
+Theorem born_example_9_25_16_25 :
   (3#5) * (3#5) == 9 # 25 /\
   (9 # 25) + (16 # 25) == 1.
 Proof.

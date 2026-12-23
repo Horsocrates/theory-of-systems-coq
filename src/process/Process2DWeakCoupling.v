@@ -111,7 +111,7 @@ Qed.
 (** 7/16 = 0.4375 *)
 
 (** At order 1 sigma is larger at beta=2 than at beta=1 *)
-Lemma sigma_decreases_1_2 : sigma_2d_general 1 1 < sigma_2d_general 2 1.
+Lemma sigma_o1_b1_lt_b2 : sigma_2d_general 1 1 < sigma_2d_general 2 1.
 Proof. rewrite sigma_2d_b1_o1, sigma_2d_b2_o1. unfold Qlt; simpl; lia. Qed.
 
 (** Wait: sigma INCREASES from beta=1 to beta=2? *)

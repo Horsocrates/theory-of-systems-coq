@@ -23,7 +23,7 @@ Proof.
   - exact vacuum_1d_at_2.
 Qed.
 
-Theorem casimir_cross_validated :
+Theorem casimir_1d_3d_values :
   casimir_1d == -(1 # 12) /\ experimental.CasimirProcess.casimir_3d == (1 # 120).
 Proof. split; [exact casimir_1d_verified | exact casimir_3d_verified]. Qed.
 

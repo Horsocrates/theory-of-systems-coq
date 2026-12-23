@@ -47,7 +47,7 @@ Proof. unfold vacuum_density_K0. rewrite E_vac_K0_value. field. Qed.
 
 (** Key: at K=0, density = 7/16 (in lattice units) *)
 (** At K=1: we add excited mode energy, but divide by 2 *)
-(** By density_shrinks the density is K·e/(K+1); no decrease in K is stated *)
+(** By density_K_formula the density is K·e/(K+1); no decrease in K is stated *)
 
 (** Using total_fluctuation from ProcessVacuumEnergy *)
 (** Mode energy at order 1, β=1 *)
@@ -70,7 +70,7 @@ Proof. unfold total_fluctuation. simpl. ring. Qed.
 (** This is 0 at K = 0 and e/2 at K = 1, so it is not e/K. *)
 (** The small observed value of the constant remains a horizon *)
 
-Lemma density_shrinks : forall K e,
+Lemma density_K_formula : forall K e,
   0 < e -> 0 < inject_Z (Z.of_nat (S K)) ->
   total_fluctuation K e / inject_Z (Z.of_nat (S K)) ==
   inject_Z (Z.of_nat K) * e / inject_Z (Z.of_nat (S K)).
@@ -83,7 +83,7 @@ Qed.
 (** The factor K/(K+1) is at least 1/2 for K ≥ 1: it does not make the ratio small *)
 (** The observed value 10⁻¹²² remains a horizon *)
 
-Theorem cc_from_finiteness :
+Theorem E_vac_K0_pos_and_value :
   0 < E_vac_K0 /\ E_vac_K0 == 7 # 16.
 Proof.
   split.
@@ -91,7 +91,7 @@ Proof.
   - exact E_vac_K0_value.
 Qed.
 
-Theorem cc_naturally_small :
+Theorem E_vac_K0_and_mode_energy_pos :
   (* Two positivity facts: E_vac at K=0 and one mode energy at β=1 *)
   (* A limit of the density is not stated *)
   (* Smallness of the constant is not stated: a horizon *)

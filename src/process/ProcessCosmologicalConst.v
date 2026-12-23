@@ -160,7 +160,7 @@ Qed.
     READING: under P4 (no completed infinity) no divergent sum is formed *)
 
 (** ★ Four comparisons at K = 5 and K = 2; the value of the constant is a horizon *)
-Theorem p4_resolves_cc :
+Theorem cc_density_K2_K5_comparisons :
   (* 1. Vacuum energy is FINITE (not divergent) *)
   0 < total_fluctuation 5%nat (289#336) /\
   total_fluctuation 5%nat (289#336) < 10 /\

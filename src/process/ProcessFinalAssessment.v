@@ -135,7 +135,7 @@ Proof. exact vacuum_eigenvalue_beta1. Qed.
 (** Results named after the links of the chain; the passages between them are not stated. *)
 
 (** The system err_from_principles has at least one site *)
-Theorem derivation_1_err :
+Theorem err_from_principles_has_site :
   forall hp hi ha,
     let sys := err_from_principles hp hi ha in
     (0 < err_nsites sys)%nat.
@@ -328,7 +328,7 @@ Proof.
 Qed.
 
 (** ★ Axiom summary *)
-Theorem axiom_summary :
+Theorem rational_equals_itself :
   (* The formula is only q == q; the 46 statements of this file use no axioms *)
   (* No Axiom of Infinity, no Axiom of Choice *)
   (* P4-native: everything over Q, no completed infinity *)

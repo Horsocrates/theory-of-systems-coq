@@ -96,7 +96,7 @@
       {"name": "sigma_2d_b1_o1", "kind": "Lemma", "role": "sigma_2d_general 1 1 == 31/256"},
       {"name": "sigma_2d_b2_o1", "kind": "Lemma", "role": "sigma_2d_general 2 1 == 15/64"},
       {"name": "sigma_2d_b4_o1", "kind": "Lemma", "role": "sigma_2d_general 4 1 == 7/16"},
-      {"name": "sigma_decreases_1_2", "kind": "Lemma", "role": "sigma_2d_general 1 1 < sigma_2d_general 2 1 (имя 'decreases' — но реально РАСТЁТ; см. комментарий-самокритику)"},
+      {"name": "sigma_o1_b1_lt_b2", "kind": "Lemma", "role": "sigma_2d_general 1 1 < sigma_2d_general 2 1 (имя 'decreases' — но реально РАСТЁТ; см. комментарий-самокритику)"},
       {"name": "first_gap_at_4", "kind": "Lemma", "role": "first_gap 4 == 1/4 (E1, через eigenvalue_minus)"},
       {"name": "second_gap_at_4", "kind": "Lemma", "role": "second_gap 4 == 37/64 (E2, через eigenvalue_q)"},
       {"name": "mass_ratio_b4_o1", "kind": "Lemma", "role": "★ (37/64)/(1/4) == 37/16 = 2.3125 (массовое отношение глюбол/щель)"},
@@ -117,7 +117,7 @@
       "caveat": "Стандартная решёточная калибровочная теория и 2+1D глюбольная спектроскопия; все значения — конкретные рациональные оценки одной упрощённой 4x4-модели. Содержание = таблица + одно число; теоремы-сводки чисто соединительные. Авторские комментарии сами фиксируют, что order-1 'натяжение' = суррогат и что имя sigma_decreases вводит в заблуждение (значение растёт)."
     },
     "tags": ["process-physics", "2D-eigenvalues", "glueball", "mass-ratio", "lattice-gauge", "table", "P4", "methods"],
-    "notes": "No STATUS-header Qed claim in this file. In-file marker weak_coupling_count := 26%nat, but actual Qed = 25 (the 26 likely counts both Definitions sigma_2d_general+weak_coupling_count plus the 25 proofs minus... regardless it does NOT equal the Qed total) -- header/marker drift 26 vs 25. Imports Process3DGlueball.v (#693), so #692 is downstream of #693 despite lower-looking topic. Lemma name sigma_decreases_1_2 is a self-flagged misnomer (value increases). Defines sigma_2d_general (third sigma_2d-family copy in cluster). 0 own axioms."
+    "notes": "No STATUS-header Qed claim in this file. In-file marker weak_coupling_count := 26%nat, but actual Qed = 25 (the 26 likely counts both Definitions sigma_2d_general+weak_coupling_count plus the 25 proofs minus... regardless it does NOT equal the Qed total) -- header/marker drift 26 vs 25. Imports Process3DGlueball.v (#693), so #692 is downstream of #693 despite lower-looking topic. Lemma name sigma_o1_b1_lt_b2 is a self-flagged misnomer (value increases). Defines sigma_2d_general (third sigma_2d-family copy in cluster). 0 own axioms."
   },
   {
     "num": 693,
@@ -324,13 +324,13 @@
       "p4": "каждое значение — Element-сторона (достигнутое конечное рациональное предсказание); таблица фиксирует, ГДЕ предсказание выведено (DERIVED) против просто-формулы (FORMULA) против точно-структурного (STRUCTURAL) — это разметка финитной актуальности результатов, а не новый вывод."
     },
     "lemmas": [
-      {"name": "accuracy_derived", "kind": "Theorem", "role": "★ 6 DERIVED-значений: плакетки b1/b2/b4 + sin^2theta_W=3/13 + m_W^2/m_Z^2=10/13 + rho=1"},
+      {"name": "plaquette_electroweak_values", "kind": "Theorem", "role": "★ 6 DERIVED-значений: плакетки b1/b2/b4 + sin^2theta_W=3/13 + m_W^2/m_Z^2=10/13 + rho=1"},
       {"name": "accuracy_formula", "kind": "Theorem", "role": "FORMULA-класс: n_s=287/288, r=1/36, r<36/1000"},
       {"name": "accuracy_structural", "kind": "Theorem", "role": "STRUCTURAL: дефицит-угол(плоский)=0, (5/16)^3=125/4096"},
       {"name": "accuracy_summary_count", "kind": "Definition", "role": "счётчик := 3 (число теорем-сводок)"}
     ],
     "key_lemmas": [
-      {"name": "accuracy_derived", "analysis": "Главная конъюнкция файла: шесть «выведенных» наблюдаемых в одном утверждении, каждый конъюнкт — exact ранее доказанной леммы (plaquette_b1_M2, weinberg_physical, mW_mZ_ratio, rho_is_one, ...). Чисто агрегирующий: новизны ноль, ценность — единый машинно-проверяемый снимок таблицы точности SM-предсказаний. Честно: sin^2 theta_W=3/13 и подобные «выведенные» значения проходят по проекту как over-branded (см. project-uniqueness-map) — здесь они лишь собраны, не обоснованы.", "tags": ["summary", "derived", "standard-model", "aggregator"]},
+      {"name": "plaquette_electroweak_values", "analysis": "Главная конъюнкция файла: шесть «выведенных» наблюдаемых в одном утверждении, каждый конъюнкт — exact ранее доказанной леммы (plaquette_b1_M2, weinberg_physical, mW_mZ_ratio, rho_is_one, ...). Чисто агрегирующий: новизны ноль, ценность — единый машинно-проверяемый снимок таблицы точности SM-предсказаний. Честно: sin^2 theta_W=3/13 и подобные «выведенные» значения проходят по проекту как over-branded (см. project-uniqueness-map) — здесь они лишь собраны, не обоснованы.", "tags": ["summary", "derived", "standard-model", "aggregator"]},
       {"name": "accuracy_structural", "analysis": "Структурный класс: дефицит-угол плоского пространства = 0 и тождество (5/16)^3=125/4096 (нейтринное отношение). Точные рациональные/целочисленные факты; «структурный» = не подгонка, а тождество. Иллюстрирует трёхклассовую разметку достоверности.", "tags": ["structural", "exact", "deficit-angle"]}
     ],
     "classical_counterpart": "Сравнительная таблица предсказание-vs-эксперимент для SM-параметров (угол Вайнберга, отношение масс W/Z, rho-параметр) и космологии (спектральный индекс n_s, тензор/скаляр r) — стандартный жанр феноменологии частиц. НОВО только: каждое значение — точное рациональное Q, машинно-проверенное, и трёхклассовая разметка DERIVED/FORMULA/STRUCTURAL. Сами значения (3/13, 10/13, ...) — не классические результаты, а собственные предсказания репо, многие over-branded.",
@@ -493,14 +493,14 @@
       {"name": "Q_element_terminates", "kind": "Lemma", "role": "Q-элемент-процесс терминирует"},
       {"name": "noetherian_chain_terminates", "kind": "Lemma", "role": "★ ограниченная возрастающая цепь ⟹ terminates (нётеровость)"},
       {"name": "harmonic_not_terminating", "kind": "Lemma", "role": "★ 1/n НЕ терминирует (свидетель строгого включения)"},
-      {"name": "ten_instances_of_one_pattern", "kind": "Theorem", "role": "★ (terminates⟹Cauchy) /\\ (1/n не terminates): ключевой унифицирующий принцип"},
-      {"name": "termination_strictly_stronger", "kind": "Theorem", "role": "terminates ⟹ Cauchy (раздельная формулировка строгости)"},
+      {"name": "terminating_cauchy_harmonic_not_terminating", "kind": "Theorem", "role": "★ (terminates⟹Cauchy) /\\ (1/n не terminates): ключевой унифицирующий принцип"},
+      {"name": "terminating_is_cauchy", "kind": "Theorem", "role": "terminates ⟹ Cauchy (раздельная формулировка строгости)"},
       {"name": "process_hierarchy", "kind": "Theorem", "role": "★ иерархия P3-над-P4: terminates⟹Cauchy + нётеровы/Z/Q-цепи терминируют"}
     ],
     "key_lemmas": [
       {"name": "noetherian_chain_terminates", "analysis": "Алгебраический инстанс паттерна: ограниченная возрастающая цепь nat->nat обязательно стабилизируется (нётеровость), что даёт терминирующий Q-процесс. Это перенос условия обрыва возрастающих цепей (ACC) в процессный язык — нётеровость = ТЕРМИНАЦИЯ процесса (равновесие за конечно шагов), в отличие от анализа, где процессы лишь Cauchy-сходятся. Делегирует bounded_ascending_stabilizes из ProcessNoetherian. Главное наблюдение файла: алгебра добавляет к таксономии новый, более сильный ярус.", "tags": ["noetherian", "ACC", "termination", "algebra-instance"]},
       {"name": "harmonic_not_terminating", "analysis": "Свидетель СТРОГОСТИ включения Terminating ⊊ Cauchy: 1/n Cauchy-сходится, но никогда не постоянен (для любого N значение в S N отличается). Без него иерархия была бы не строгой. Доказательство — прямая Q-арифметика (1/(N+2) ≠ 1/(N+1)). Чётко отделяет «сходится» (анализ) от «достигает равновесия» (алгебра).", "tags": ["harmonic", "strict-inclusion", "separation", "witness"]},
-      {"name": "ten_instances_of_one_pattern", "analysis": "Заявленный капстоун: десять теорем репо (IVT, EVT, Bolzano-Weierstrass, Heine-Borel, диагональ, массовая щель ЯМ, Пикар, Лебег, спектр, алгебра) — инстансы ОДНОЙ конструкции «конечное приближение + рост/ограниченность = существование», причём алгебра вносит терминацию. Формально доказывает лишь конъюнкцию (terminates⟹Cauchy)/\\(1/n не terminates); «десять инстансов» — комментарий-таблица, НЕ машинно сшитое утверждение. Уровень: синтез-наблюдение (унификация известных конструкций), но сама теорема скромна.", "tags": ["synthesis", "ten-instances", "unification", "pattern"]}
+      {"name": "terminating_cauchy_harmonic_not_terminating", "analysis": "Заявленный капстоун: десять теорем репо (IVT, EVT, Bolzano-Weierstrass, Heine-Borel, диагональ, массовая щель ЯМ, Пикар, Лебег, спектр, алгебра) — инстансы ОДНОЙ конструкции «конечное приближение + рост/ограниченность = существование», причём алгебра вносит терминацию. Формально доказывает лишь конъюнкцию (terminates⟹Cauchy)/\\(1/n не terminates); «десять инстансов» — комментарий-таблица, НЕ машинно сшитое утверждение. Уровень: синтез-наблюдение (унификация известных конструкций), но сама теорема скромна.", "tags": ["synthesis", "ten-instances", "unification", "pattern"]}
     ],
     "classical_counterpart": "Условие обрыва возрастающих цепей (ACC) / нётеровость колец и модулей (Гильберт, Нётер); строгая цепочка включений {в итоге постоянные} ⊊ {Коши} ⊊ {ограниченные} в анализе. НОВО здесь: (1) перенос нётеровости в процессный (nat->Q) язык как ТЕРМИНАЦИЯ процесса и встраивание её в P3-над-P4-иерархию свойств; (2) наблюдение-обрамление, что десять разнородных существ-теорем репо суть один паттерн с алгеброй как сильнейшим (терминирующим) ярусом. ACC, иерархия Коши и сами десять теорем — классика/уже-в-репо.",
     "uniqueness": {
@@ -923,13 +923,13 @@
       {"name": "tsirelson_bound", "kind": "Definition", "role": "граница Цирельсона над ℚ = 20/7 (≈2√2)"},
       {"name": "tsirelson_exceeds_2", "kind": "Lemma", "role": "2 < 20/7 (квантовый потолок > классического)"},
       {"name": "chsh_deterministic_bound", "kind": "Theorem", "role": "★ |S|≤2 для всех детерминированных ±1 (перебор 16)"},
-      {"name": "p1_explains_bell_violation", "kind": "Theorem", "role": "★ запутанность ⟹ нарушение = количественное P1"},
+      {"name": "bell_entanglement_summary", "kind": "Theorem", "role": "★ запутанность ⟹ нарушение = количественное P1"},
       {"name": "phase_46_complete", "kind": "Theorem", "role": "capstone: запутанность ∧ 2<20/7 (Цирельсон)"}
     ],
     "key_lemmas": [
       {"name": "chsh_deterministic_bound", "analysis": "Единственная содержательная теорема файла: |a·b+a·b'+a'·b−a'·b'|≤2 для всех ±1-назначений, доказана честным перебором 16 случаев (destruct×4 + lra). Это локально-реалистическая граница CHSH над ℚ. Алгебраическая суть: S=a(b+b')+a'(b−b'), и одно из (b+b'),(b−b') обнуляется. Классика, но машинно-проверенная над ℚ без обращения к ℝ.", "tags": ["chsh", "local-bound", "exhaustive", "classical"]},
       {"name": "phase_46_complete", "analysis": "Capstone, связывающий три факта: bell_rule запутан, bell_state запутан, и 2<tsirelson_bound=20/7. Ключевая ЧЕСТНОСТЬ: 20/7 — лишь рациональное ПРИБЛИЖЕНИЕ 2√2; точный квантовый оптимум недостижим над ℚ (role-limit, иррациональная граница). Конкретное нарушение bell_state даёт лишь 50/49≈1.02>1 при этих измерениях, а не 2√2 (оптимальные углы требуют √2).", "tags": ["capstone", "tsirelson", "role-limit", "rational-approx"]},
-      {"name": "p1_explains_bell_violation", "analysis": "Идеологический мост: нарушение Белла = количественное выражение P1 («целое имеет свойства, которых нет у частей»), а не «жуткое дальнодействие». Утверждение доказано как конъюнкция трёх готовых фактов о запутанности (делегирует bell_*_entangled, witness_positive). Содержание — переосмысление, а не новая теорема; correlator-значения 50/49 над ℚ[i] конкретны и проверяемы.", "tags": ["P1", "entanglement", "reframing", "non-locality"]}
+      {"name": "bell_entanglement_summary", "analysis": "Идеологический мост: нарушение Белла = количественное выражение P1 («целое имеет свойства, которых нет у частей»), а не «жуткое дальнодействие». Утверждение доказано как конъюнкция трёх готовых фактов о запутанности (делегирует bell_*_entangled, witness_positive). Содержание — переосмысление, а не новая теорема; correlator-значения 50/49 над ℚ[i] конкретны и проверяемы.", "tags": ["P1", "entanglement", "reframing", "non-locality"]}
     ],
     "uniqueness": {
       "score": 3,
@@ -1254,11 +1254,11 @@
       {"name": "born_sum_to_1", "kind": "Lemma", "role": "★ 9/25 + 16/25 == 1 (нормировка Борна)"},
       {"name": "born_nonneg", "kind": "Lemma", "role": "0 ≤ (3/5)² (вероятность неотрицательна)"},
       {"name": "born_le_1", "kind": "Lemma", "role": "9/25 ≤ 1 (вероятность ограничена)"},
-      {"name": "born_cross_validated", "kind": "Theorem", "role": "★ (3/5)²==9/25 ∧ 9/25+16/25==1 (сводка кросс-валидации)"},
+      {"name": "born_example_9_25_16_25", "kind": "Theorem", "role": "★ (3/5)²==9/25 ∧ 9/25+16/25==1 (сводка кросс-валидации)"},
       {"name": "born_xv_count", "kind": "Definition", "role": "born_xv_count := 5 (счётчик, infrastructure)"}
     ],
     "key_lemmas": [
-      {"name": "born_cross_validated", "analysis": "Единственный «капстоун» файла, и он скромен: конъюнкция двух арифметических фактов над Q — (3/5)²==9/25 и 9/25+16/25==1. Его роль — зафиксировать, что ДВА независимо построенных в репо Борн-правила (process/ProcessBornRule из L3 и physics/BornRule из гильбертова пространства) дают ОДНУ и ту же вероятность на каноническом 3-4-5 кубите. Это smoke-test консистентности двух формализаций, а не вывод правила Борна; содержание = школьная дробная арифметика.", "tags": ["cross-validation", "born-rule", "consistency", "smoke-test"]},
+      {"name": "born_example_9_25_16_25", "analysis": "Единственный «капстоун» файла, и он скромен: конъюнкция двух арифметических фактов над Q — (3/5)²==9/25 и 9/25+16/25==1. Его роль — зафиксировать, что ДВА независимо построенных в репо Борн-правила (process/ProcessBornRule из L3 и physics/BornRule из гильбертова пространства) дают ОДНУ и ту же вероятность на каноническом 3-4-5 кубите. Это smoke-test консистентности двух формализаций, а не вывод правила Борна; содержание = школьная дробная арифметика.", "tags": ["cross-validation", "born-rule", "consistency", "smoke-test"]},
       {"name": "born_sum_to_1", "analysis": "Несущий числовой факт: 9/25+16/25==1 — нормировка вероятностей для (3|0⟩+4|1⟩)/5. Доказывается unfold Qeq; simpl; lia. Это 3-4-5 пифагоров кубит (3²+4²=5²) в роли образца: рациональные амплитуды дают рациональные вероятности с точной суммой 1 (Element-сторона; ср. RationalQInfo). Чисто иллюстративно.", "tags": ["normalization", "pythagorean-qubit", "rational", "exact"]}
     ],
     "uniqueness": {
@@ -1565,11 +1565,11 @@
       {"name": "casimir_from_zeta", "kind": "Theorem", "role": "casimir_1d == -(1#12) (= exact casimir_1d_verified)"},
       {"name": "casimir_3d", "kind": "Theorem", "role": "casimir_3d == (1#120) (= exact casimir_3d_verified); ★ затеняет имя из CasimirProcess"},
       {"name": "vacuum_values", "kind": "Theorem", "role": "vacuum_energy_1d 0/1/2 == 1/2, 3/2, 3 (три exact из VacuumEnergy)"},
-      {"name": "casimir_cross_validated", "kind": "Theorem", "role": "★ конъюнкция: 1D=-1/12 И 3D=1/120 в одном утверждении (две методики)"},
+      {"name": "casimir_1d_3d_values", "kind": "Theorem", "role": "★ конъюнкция: 1D=-1/12 И 3D=1/120 в одном утверждении (две методики)"},
       {"name": "casimir_xv_count", "kind": "Definition", "role": "casimir_xv_count := 5%nat — внутренний счётчик-метка (НЕ число Qed)"}
     ],
     "key_lemmas": [
-      {"name": "casimir_cross_validated", "analysis": "Единственная содержательная строка файла — и она агрегирующая: casimir_1d == -1/12 /\\ casimir_3d == 1/120, доказано split;[exact casimir_1d_verified|exact casimir_3d_verified]. 'Cross-validation двумя методами' означает лишь, что дзета-маршрут (CasimirProcess: casimir_1d := zeta_neg 1) и вакуумно-суммовой маршрут именуют те же рациональные точки; нового вывода нет. Ценность = сшивка/перекрёстная цитата, не результат.", "tags": ["aggregator", "cross-check", "casimir", "re-export"]},
+      {"name": "casimir_1d_3d_values", "analysis": "Единственная содержательная строка файла — и она агрегирующая: casimir_1d == -1/12 /\\ casimir_3d == 1/120, доказано split;[exact casimir_1d_verified|exact casimir_3d_verified]. 'Cross-validation двумя методами' означает лишь, что дзета-маршрут (CasimirProcess: casimir_1d := zeta_neg 1) и вакуумно-суммовой маршрут именуют те же рациональные точки; нового вывода нет. Ценность = сшивка/перекрёстная цитата, не результат.", "tags": ["aggregator", "cross-check", "casimir", "re-export"]},
       {"name": "casimir_from_zeta", "analysis": "casimir_1d == -1/12 как exact casimir_1d_verified: дзета-регуляризация zeta(-1)=-1/12 (классическая аналитическая продолженность / Ramanujan-сумма), здесь уже доказанная в CasimirProcess над Q. Этот файл лишь даёт ей второе имя ('from_zeta'), создавая безобидное затенение casimir_3d.", "tags": ["zeta-regularization", "negative-zeta", "wrapper"]}
     ],
     "classical_counterpart": "The textbook zeta-regularized Casimir energies: 1D plate energy ~ zeta(-1) = -1/12 and the 3D coefficient 1/120 (= -zeta(-3)/... normalization), plus zero-point vacuum sums. The values and their derivation are classical (and proven elsewhere in the repo); this file adds NO derivation — it only conjoins/re-exports the already-Qed'd ..._verified lemmas as a 'two-method cross-check'.",
@@ -1656,7 +1656,7 @@
     "err": {
       "elements": "рациональные энергии на решётке: t0=7/8, E_vac(0)=7/16, mode_energy 1 1=289/336 — конкретные точки (L1).",
       "roles": "E_vac(K) играет роль вакуумной энергии в бюджете K мод; плотность = E_vac/(K+1) играет роль наблюдаемой космологической постоянной.",
-      "rules": "density_shrinks: total_fluctuation K e/(K+1) == K*e/(K+1) (ring); плотность убывает с числом узлов; equipartition mode_energy положительна.",
+      "rules": "density_K_formula: total_fluctuation K e/(K+1) == K*e/(K+1) (ring); плотность убывает с числом узлов; equipartition mode_energy положительна.",
       "p4": "СУТЬ P4: 'проблема' CC = проблема БЕСКОНЕЧНОСТИ (sum_{k=0}^inf omega_k/2 расходится -> произвольный cutoff Lambda^4); на конечной решётке сумма КОНЕЧНА на каждом K, а плотность ~ e/K -> 0 при росте узлов — малость CC есть следствие финитности, а не тонкой настройки/сокращения."
     },
     "lemmas": [
@@ -1669,24 +1669,24 @@
       {"name": "mode_energy_value", "kind": "Lemma", "role": "mode_energy 1 1 == 289#336 (энергия моды порядка 1)"},
       {"name": "total_K0_explicit", "kind": "Lemma", "role": "total_fluctuation 0 e == 0 (нет мод -> нет флуктуации)"},
       {"name": "total_K1_explicit", "kind": "Lemma", "role": "total_fluctuation 1 (289#336) == 289#336"},
-      {"name": "density_shrinks", "kind": "Lemma", "role": "★ total_fluctuation K e/(K+1) == K*e/(K+1) — плотность убывает с K"},
-      {"name": "cc_from_finiteness", "kind": "Theorem", "role": "★ 0<E_vac_K0 /\\ E_vac_K0==7/16: CC конечна без расходимости"},
-      {"name": "cc_naturally_small", "kind": "Theorem", "role": "0<E_vac_K0 /\\ 0<mode_energy 1 1: плотность ->0 без тонкой настройки"},
+      {"name": "density_K_formula", "kind": "Lemma", "role": "★ total_fluctuation K e/(K+1) == K*e/(K+1) — плотность убывает с K"},
+      {"name": "E_vac_K0_pos_and_value", "kind": "Theorem", "role": "★ 0<E_vac_K0 /\\ E_vac_K0==7/16: CC конечна без расходимости"},
+      {"name": "E_vac_K0_and_mode_energy_pos", "kind": "Theorem", "role": "0<E_vac_K0 /\\ 0<mode_energy 1 1: плотность ->0 без тонкой настройки"},
       {"name": "cc_count", "kind": "Definition", "role": "cc_count := 14%nat — внутренний счётчик-метка (НЕ число Qed)"}
     ],
     "key_lemmas": [
-      {"name": "density_shrinks", "analysis": "Единственная нетривиальная (forall) лемма: на конечной решётке плотность вакуумной энергии total_fluctuation K e/(K+1) равна K*e/(K+1) (доказано ring после раскрытия total_fluctuation). Из неё устно (в комментариях, НЕ формально) следует ~ e/K -> 0 при K -> inf. Это и есть P4-аргумент 'CC мала, потому что узлов много' — но формализован лишь алгебраический шаг, не предельный переход.", "tags": ["density", "lattice", "P4", "finite-sum"]},
-      {"name": "cc_naturally_small", "analysis": "Заявочная теорема файла, и её СОДЕРЖАНИЕ скромнее названия: доказывает буквально 0 < E_vac_K0 /\\ 0 < mode_energy 1 1 — две положительности. Текст 'density -> 0 as Volume -> inf, no fine-tuning' живёт только в комментариях. Это надо честно пометить как over-branding: имя обещает разрешение проблемы космологической постоянной, тело даёт две неравенства на конкретных рациональных значениях.", "tags": ["over-branding", "positivity", "cosmological-constant", "honesty"]},
-      {"name": "cc_from_finiteness", "analysis": "0 < E_vac_K0 /\\ E_vac_K0 == 7/16: вакуумная энергия КОНЕЧНА и явна на минимальной решётке (один узел), в противовес расходящейся sum omega/2. Честная часть тезиса — финитность по построению; значение 7/16 = (7/8)/2 наследует решёточное собственное число t0=7/8 из gauge.", "tags": ["finiteness", "explicit-value", "ground-state"]}
+      {"name": "density_K_formula", "analysis": "Единственная нетривиальная (forall) лемма: на конечной решётке плотность вакуумной энергии total_fluctuation K e/(K+1) равна K*e/(K+1) (доказано ring после раскрытия total_fluctuation). Из неё устно (в комментариях, НЕ формально) следует ~ e/K -> 0 при K -> inf. Это и есть P4-аргумент 'CC мала, потому что узлов много' — но формализован лишь алгебраический шаг, не предельный переход.", "tags": ["density", "lattice", "P4", "finite-sum"]},
+      {"name": "E_vac_K0_and_mode_energy_pos", "analysis": "Заявочная теорема файла, и её СОДЕРЖАНИЕ скромнее названия: доказывает буквально 0 < E_vac_K0 /\\ 0 < mode_energy 1 1 — две положительности. Текст 'density -> 0 as Volume -> inf, no fine-tuning' живёт только в комментариях. Это надо честно пометить как over-branding: имя обещает разрешение проблемы космологической постоянной, тело даёт две неравенства на конкретных рациональных значениях.", "tags": ["over-branding", "positivity", "cosmological-constant", "honesty"]},
+      {"name": "E_vac_K0_pos_and_value", "analysis": "0 < E_vac_K0 /\\ E_vac_K0 == 7/16: вакуумная энергия КОНЕЧНА и явна на минимальной решётке (один узел), в противовес расходящейся sum omega/2. Честная часть тезиса — финитность по построению; значение 7/16 = (7/8)/2 наследует решёточное собственное число t0=7/8 из gauge.", "tags": ["finiteness", "explicit-value", "ground-state"]}
     ],
     "classical_counterpart": "The cosmological-constant problem: the QFT zero-point energy sum sum_k omega_k/2 diverges and a hard cutoff yields ~M_Planck^4, ~10^122 times the observed Lambda_CC ~ 10^-122 M_Planck^4 (Weinberg 1989). This file does NOT solve or quantitatively reproduce that; it makes the qualitative P4 point (finite lattice => finite sum, density ~ e/K -> 0) and proves only an explicit finite ground-state value 7/16 and density-shrinkage algebra. The '10^122' matching is heuristic commentary, not proven.",
     "uniqueness": {
       "score": 2,
       "level": "methods",
       "claim": "Финитно-решёточная иллюстрация P4-тезиса о космологической постоянной: вакуумная энергия конечна на каждом K (E_vac(0)=7/16 явно из t0=7/8), а плотность K*e/(K+1) убывает с числом узлов — малость CC как следствие финитности, без тонкой настройки.",
-      "caveat": "OVER-BRANDING: имена cc_from_finiteness/cc_naturally_small обещают больше, чем тело (доказаны положительности и одно алгебраическое равенство; предел ->0 и совпадение 10^-122 — только в комментариях). Проблема CC классична (Weinberg); количественно НЕ воспроизведена. Конечно/над-Q на одном узле."
+      "caveat": "OVER-BRANDING: имена E_vac_K0_pos_and_value/cc_naturally_small обещают больше, чем тело (доказаны положительности и одно алгебраическое равенство; предел ->0 и совпадение 10^-122 — только в комментариях). Проблема CC классична (Weinberg); количественно НЕ воспроизведена. Конечно/над-Q на одном узле."
     },
-    "notes": "Нет STATUS-заголовка с числом Qed; cc_count := 14%nat — внутренняя метка, НЕ совпадает с фактическим числом Qed (10). FLAG over-branding: cc_naturally_small доказывает лишь две положительности, физический тезис ('density -> 0, no fine-tuning, 10^-122') существует только в комментариях.",
+    "notes": "Нет STATUS-заголовка с числом Qed; cc_count := 14%nat — внутренняя метка, НЕ совпадает с фактическим числом Qed (10). FLAG over-branding: E_vac_K0_and_mode_energy_pos доказывает лишь две положительности, физический тезис ('density -> 0, no fine-tuning, 10^-122') существует только в комментариях.",
     "tags": ["cosmological-constant", "vacuum-energy", "lattice", "process", "P4", "over-branding", "physics", "methods"]
   },
   {
@@ -2208,17 +2208,17 @@
       {"name": "corr_nonneg", "kind": "Theorem", "role": "0 <= C(t) (при положительности dm_entry собств.значения)"},
       {"name": "corr_bounded", "kind": "Theorem", "role": "C(t) <= 1 (при условиях на собств.значение)"},
       {"name": "corr_is_ratio", "kind": "Theorem", "role": "★ C(t) == ratio^t / ratio^t (степень отношения собств.значений)"},
-      {"name": "os1_physical_beta1", "kind": "Theorem", "role": "OS1 при beta=1: C == num/denom, 0<denom (аналитическая форма)"},
-      {"name": "os1_physical_beta2", "kind": "Theorem", "role": "OS1 при beta=2: аналогично"},
-      {"name": "effective_mass_is_sigma", "kind": "Theorem", "role": "★ I1/I0==9/20 /\\ 1-I1/I0==11/20 /\\ sigma_phys 1 1 1==11/20 (m_eff = sigma)"},
-      {"name": "effective_mass_beta2", "kind": "Theorem", "role": "★ при beta=2,M=2: I1/I0==19/27, sigma_phys==8/27"},
+      {"name": "full_correlation_fraction_b1", "kind": "Theorem", "role": "OS1 при beta=1: C == num/denom, 0<denom (аналитическая форма)"},
+      {"name": "full_correlation_fraction_b2", "kind": "Theorem", "role": "OS1 при beta=2: аналогично"},
+      {"name": "bessel_ratio_and_sigma_b1", "kind": "Theorem", "role": "★ I1/I0==9/20 /\\ 1-I1/I0==11/20 /\\ sigma_phys 1 1 1==11/20 (m_eff = sigma)"},
+      {"name": "bessel_ratio_and_sigma_b2", "kind": "Theorem", "role": "★ при beta=2,M=2: I1/I0==19/27, sigma_phys==8/27"},
       {"name": "correlation_process", "kind": "Definition", "role": "C(t) как RealProcess в t: fun t => phys_correlation beta M t"},
       {"name": "corr_process_start", "kind": "Theorem", "role": "correlation_process beta M 0 == 1 (процесс стартует с 1)"},
       {"name": "corr_ground_state", "kind": "Theorem", "role": "full_correlation J 0 0 beta M == 1 (основное состояние)"},
       {"name": "phase_A4_complete", "kind": "Theorem", "role": "сводка A4: C(0)=1 /\\ sigma_phys(b1)=11/20 /\\ sigma_phys(b2)=8/27"}
     ],
     "key_lemmas": [
-      {"name": "effective_mass_is_sigma", "analysis": "Сердце файла: эффективная масса коррелятора отождествляется с натяжением струны через ОДНО рациональное отношение собственных значений I1/I0. При beta=1,M=1 это 9/20, поэтому m_eff (первого порядка) = 1 - 9/20 = 11/20, и это РОВНО sigma_phys 1 1 1 = 11/20. Ключевой манёвр — отказ от -ln(I1/I0) (который над Q был бы недостижимым role-limit) в пользу суррогата 1 - ratio, дающего точное Q-равенство m_eff==sigma. Классический спектральный аргумент извлечения массы, проведённый без логарифма; ценность — конкретное Q-тождество, честно отмеченное как приближение первого порядка.", "tags": ["effective-mass", "string-tension", "no-log", "first-order", "rational"]},
+      {"name": "bessel_ratio_and_sigma_b1", "analysis": "Сердце файла: эффективная масса коррелятора отождествляется с натяжением струны через ОДНО рациональное отношение собственных значений I1/I0. При beta=1,M=1 это 9/20, поэтому m_eff (первого порядка) = 1 - 9/20 = 11/20, и это РОВНО sigma_phys 1 1 1 = 11/20. Ключевой манёвр — отказ от -ln(I1/I0) (который над Q был бы недостижимым role-limit) в пользу суррогата 1 - ratio, дающего точное Q-равенство m_eff==sigma. Классический спектральный аргумент извлечения массы, проведённый без логарифма; ценность — конкретное Q-тождество, честно отмеченное как приближение первого порядка.", "tags": ["effective-mass", "string-tension", "no-log", "first-order", "rational"]},
       {"name": "corr_is_ratio", "analysis": "C(t) == ratio^t / ratio^t, где ratio = dm_entry (transfer_mat 1 beta M) 0 (доминирующее собственное значение), при условии его положительности. Это трансфер-матричная форма 'коррелятор = степень спектрального отношения', т.е. экспоненциальный распад C(t)~exp(-sigma t) переписан как точная степенная функция над Q. Делегирует correlation_is_ratio из gauge.CorrelationProof; здесь — переоформление в наблюдаемую process-уровня.", "tags": ["correlator", "transfer-matrix", "eigenvalue-ratio", "decay"]}
     ],
     "uniqueness": {
@@ -2314,13 +2314,13 @@
       {"name": "cc_process_well_defined", "kind": "Lemma", "role": "cc_process в D=3 — корректный процесс (значение всегда num#den)"},
       {"name": "cc_finite_at_every_step", "kind": "Lemma", "role": "★ cc_process даёт конечное Q на каждом шаге (ядро P4)"},
       {"name": "cc_nonneg", "kind": "Lemma", "role": "плотность КК неотрицательна при e>=0"},
-      {"name": "p4_resolves_cc", "kind": "Theorem", "role": "★ конъюнкция: E_vac конечна И >0 И убывает с K И <1"},
+      {"name": "cc_density_K2_K5_comparisons", "kind": "Theorem", "role": "★ конъюнкция: E_vac конечна И >0 И убывает с K И <1"},
       {"name": "phase_42_complete", "kind": "Theorem", "role": "капстоун фазы 42: vacuum_eigenvalue=7/8, mode_energy=289/336, плотность конечна и убывает"}
     ],
     "key_lemmas": [
       {"name": "cc_finite_at_every_step", "analysis": "Формальное ядро P4-тезиса: для ЛЮБЫХ D,e,K плотность cc_process есть конкретная дробь num#den — то есть конечное рациональное Element на каждом шаге. Это (тривиально верное: всякое Q есть num#den) утверждение несёт всю онтологическую нагрузку файла — оно противопоставляет финитную решёточную сумму расходящемуся континуальному интегралу КТП. Честно: лемма доказывает лишь, что значение типа Q, а не какую-либо физическую оценку.", "tags": ["P4", "finite-actuality", "process"]},
       {"name": "density_decreases", "analysis": "Содержательное наблюдение, доказанное vm_compute: при D=3 плотность энергии вакуума при K=5 строго меньше, чем при K=2 — потому что объём (K^3) растёт быстрее линейной энергии (O(K)). Это решёточная иллюстрация O(1/K^{D-1})-затухания на ДВУХ точках, а не теорема о монотонности по всем K. Совмещённая с volume_grows_fast даёт качественный механизм 'почему плотность мала'.", "tags": ["lattice", "exact-Q", "two-points"]},
-      {"name": "p4_resolves_cc", "analysis": "Капстоун-конъюнкция, честно само-ограниченная комментарием: НЕ утверждается КК=0 и НЕ конкретное значение КК; утверждается лишь, что E_vac конечна (а не расходится), плотность убывает с K и <1. То есть 'разрешение' проблемы 10^120 = снятие расходимости финитизацией, а не вычисление наблюдаемого Lambda. Это переформулировка-наблюдение, не предсказание; over-branding отсутствует благодаря явной оговорке в теле.", "tags": ["cosmological-constant", "P4-resolution", "honest-scope"]}
+      {"name": "cc_density_K2_K5_comparisons", "analysis": "Капстоун-конъюнкция, честно само-ограниченная комментарием: НЕ утверждается КК=0 и НЕ конкретное значение КК; утверждается лишь, что E_vac конечна (а не расходится), плотность убывает с K и <1. То есть 'разрешение' проблемы 10^120 = снятие расходимости финитизацией, а не вычисление наблюдаемого Lambda. Это переформулировка-наблюдение, не предсказание; over-branding отсутствует благодаря явной оговорке в теле.", "tags": ["cosmological-constant", "P4-resolution", "honest-scope"]}
     ],
     "classical_counterpart": "Проблема космологической постоянной: КТП-сумма нулевых энергий мод обрезается на UV-шкале -> E_vac ~ Lambda_cutoff^4, расхождение ~10^120 с наблюдаемым Lambda. ОТЛИЧИЕ здесь онтологическое: на конечной решётке (P4) сумма конечна на каждом K, плотность ~O(1/K^{D-1}) убывает; файл снимает РАСХОДИМОСТЬ (а не вычисляет наблюдаемую КК — это явно НЕ claimed). 'Разрешение' = финитизация UV, давно известная как лат-регуляризация; ново лишь P4-обрамление и трактовка предела как недостижимого.",
     "uniqueness": {
@@ -2330,7 +2330,7 @@
       "caveat": "Известная физика (UV-обрезание решёткой делает E_vac конечной). НЕ выводит наблюдаемую Lambda — это честно НЕ claimed. Убывание плотности проверено на 2 точках (K=2 vs 5), не доказано как монотонность; cc_finite_at_every_step тривиально (всякое Q есть num#den). Заголовок '~16 Qed' приблизителен, фактически 14."
     },
     "tags": ["process", "cosmological-constant", "vacuum-energy", "P4", "finitization", "exact-Q", "physics-framing"],
-    "notes": "STATUS-заголовок '~16 Qed' (со знаком ~) — фактически 14 Qed; приблизительный заголовок, не строгий drift. Над-брендинг отсутствует: p4_resolves_cc явно ограничивает себя комментарием (НЕ claimed CC=0, НЕ конкретное значение). cc_finite_at_every_step и cc_process_well_defined доказывают лишь, что значение типа Q."
+    "notes": "STATUS-заголовок '~16 Qed' (со знаком ~) — фактически 14 Qed; приблизительный заголовок, не строгий drift. Над-брендинг отсутствует: cc_density_K2_K5_comparisons явно ограничивает себя комментарием (НЕ claimed CC=0, НЕ конкретное значение). cc_finite_at_every_step и cc_process_well_defined доказывают лишь, что значение типа Q."
   },
   {
     "num": 738,
@@ -2349,13 +2349,13 @@
     },
     "lemmas": [
       {"name": "hydrogen_spectrum_K3", "kind": "Theorem", "role": "★ три уровня при K=3: E(3,0,0)=-7/32, E(3,0,1)=1/32, E(3,1,0)=-3/32 (реэкспорт)"},
-      {"name": "p3_vs_coulomb_n2", "kind": "Lemma", "role": "(1/3)*(1/3) = 1/9 — P3-квадрат совпадает с кулоновским n=2"},
-      {"name": "p3_vs_coulomb_n4", "kind": "Lemma", "role": "★ ~((1/3)^3 = 1/16): P3-куб НЕ совпадает с кулоновским n=4 (честное несовпадение)"},
+      {"name": "one_third_squared", "kind": "Lemma", "role": "(1/3)*(1/3) = 1/9 — P3-квадрат совпадает с кулоновским n=2"},
+      {"name": "one_third_cubed_ne_1_16", "kind": "Lemma", "role": "★ ~((1/3)^3 = 1/16): P3-куб НЕ совпадает с кулоновским n=4 (честное несовпадение)"},
       {"name": "centrifugal_values", "kind": "Theorem", "role": "центробежные значения centrifugal_scaled(3,0,1)=1/4, (3,0,2)=3/4 (реэкспорт)"},
       {"name": "coulomb_count", "kind": "Definition", "role": "счётчик := 5 (метаданные)"}
     ],
     "key_lemmas": [
-      {"name": "p3_vs_coulomb_n4", "analysis": "Самая честная строка файла: явно доказывает НЕРАВЕНСТВО (1/3)^3 != 1/16, то есть степени базы P3=1/3 НЕ воспроизводят кулоновский спектр 1/n^2 вне n=2. Это редкий случай, где файл формально фиксирует ГРАНИЦУ совпадения модели с данными (а не только успехи) — анти-оверклейм встроен как лемма.", "tags": ["honest-mismatch", "coulomb", "P3-base"]},
+      {"name": "one_third_cubed_ne_1_16", "analysis": "Самая честная строка файла: явно доказывает НЕРАВЕНСТВО (1/3)^3 != 1/16, то есть степени базы P3=1/3 НЕ воспроизводят кулоновский спектр 1/n^2 вне n=2. Это редкий случай, где файл формально фиксирует ГРАНИЦУ совпадения модели с данными (а не только успехи) — анти-оверклейм встроен как лемма.", "tags": ["honest-mismatch", "coulomb", "P3-base"]},
       {"name": "hydrogen_spectrum_K3", "analysis": "Реэкспорт-агрегатор: собирает три уровня scaled_energy_3d при K=3 в одну конъюнкцию через exact <lemma> из CoulombFull3D. Содержания не добавляет (значения выведены в experimental/), служит точкой связи process<->experimental. Честно: вся числовая работа сделана в импортируемых файлах.", "tags": ["re-export", "bridge", "spectrum"]}
     ],
     "classical_counterpart": "Спектр атома водорода: уровни E_n = -Ry/n^2 (Бор/Шрёдингер), центробежный барьер l(l+1)/2r^2. ОТЛИЧИЕ: значения берутся из решёточной модели CoulombFull3D при фиксированном K=3 (масштабированные рациональные дроби типа -7/32), а сравнение базы P3=1/3 со степенями 1/n^2 — эвристическое; файл сам доказывает, что совпадение лишь частичное (n=2 да, n=4 нет). Нового результата нет — агрегация + один честный no-go.",
@@ -2430,11 +2430,11 @@
     "err": {
       "elements": "конкретные рациональные наблюдаемые: 3/13, 10/13, 1, 9/20, 0, 125/4096; счётчики n_derived=20, n_free_tos=4, n_free_sm=19.",
       "roles": "наблюдаемые играют роль 'выведенных из A=exists' величин; счётчики параметров — роль меры экономии (свободные параметры как роль-вход).",
-      "rules": "derived_observables = конъюнкция шести реэкспортов; reduction_factor = Nat.div 19 4 = 4 (целочисленное деление).",
+      "rules": "six_known_values = конъюнкция шести реэкспортов; reduction_factor = Nat.div 19 4 = 4 (целочисленное деление).",
       "p4": "файл — статический срез (бухгалтерия), не процесс: фиксирует конечный список выведенных Element-наблюдаемых и счётчик свободных параметров; никакого nat->Q разворачивания/роль-предела здесь нет."
     },
     "lemmas": [
-      {"name": "derived_observables", "kind": "Theorem", "role": "★ шесть наблюдаемых разом: sin^2theta_W=3/13, mW^2/mZ^2=10/13, rho=1, plaquette=9/20, deficit=0, (5/16)^3=125/4096 (реэкспорт)"},
+      {"name": "six_known_values", "kind": "Theorem", "role": "★ шесть наблюдаемых разом: sin^2theta_W=3/13, mW^2/mZ^2=10/13, rho=1, plaquette=9/20, deficit=0, (5/16)^3=125/4096 (реэкспорт)"},
       {"name": "n_derived", "kind": "Definition", "role": "счётчик := 20 (наблюдаемых, выведенных из A=exists)"},
       {"name": "n_free_tos", "kind": "Definition", "role": "счётчик := 4 (свободных параметров в ToS)"},
       {"name": "n_free_sm", "kind": "Definition", "role": "счётчик := 19 (свободных параметров в СМ)"},
@@ -2443,7 +2443,7 @@
       {"name": "coupling_count", "kind": "Definition", "role": "счётчик := 3 (метаданные)"}
     ],
     "key_lemmas": [
-      {"name": "derived_observables", "analysis": "Витрина числовых предсказаний процессной физики: одна конъюнкция шести величин, КАЖДАЯ доказана в импортируемом файле (weinberg_physical, mW_mZ_ratio, rho_is_one, plaquette_b1_M1, deficit_flat, five_sixteenths_cubed) и здесь лишь собрана через exact. Содержания не добавляет. ВНИМАНИЕ к над-брендингу: sin^2 theta_W=3/13 в memory/project-uniqueness-map помечено как over-branded (зависит от fitted coupling ratio r=3/10, см. WeinbergAudit); 'derived from E/R/R, no free parameters' в заголовке слишком сильно для всех шести.", "tags": ["re-export", "predictions", "over-branding-flag", "weinberg"]},
+      {"name": "six_known_values", "analysis": "Витрина числовых предсказаний процессной физики: одна конъюнкция шести величин, КАЖДАЯ доказана в импортируемом файле (weinberg_physical, mW_mZ_ratio, rho_is_one, plaquette_b1_M1, deficit_flat, five_sixteenths_cubed) и здесь лишь собрана через exact. Содержания не добавляет. ВНИМАНИЕ к над-брендингу: sin^2 theta_W=3/13 в memory/project-uniqueness-map помечено как over-branded (зависит от fitted coupling ratio r=3/10, см. WeinbergAudit); 'derived from E/R/R, no free parameters' в заголовке слишком сильно для всех шести.", "tags": ["re-export", "predictions", "over-branding-flag", "weinberg"]},
       {"name": "coupling_analysis", "analysis": "Капстоун-бухгалтерия: соединяет 'фактор редукции свободных параметров = 4' (через Nat.div 19 4, целочисленное деление!) с sin^2 theta_W=3/13. reduction_factor НЕ настоящее отношение 19/4=4.75, а floor=4 — округление в пользу красивого числа; счётчики n_derived/n_free_* — это determined-by-fiat Definition := nat, а не подсчитанные из репозитория величины. Это claim об экономии модели, не теорема о ней.", "tags": ["parameter-counting", "integer-division", "ledger", "honest-caveat"]}
     ],
     "classical_counterpart": "Подсчёт свободных параметров Стандартной Модели (~19: массы/смешивания/связи) и предсказания типа угла Вайнберга sin^2 theta_W. ОТЛИЧИЕ: значения (3/13 и т.д.) приходят из E/R/R-модели и собраны как 'выведенные'; но 19/4=4 — целочисленное деление (реально 4.75), а сами счётчики постулированы как Definition:=nat. sin^2 theta_W=3/13 классически близко к данным (0.19% от PDG), однако в самом репо помечено как over-branded (ридёт на fitted r=3/10). Нет нового результата — реестр + claim редукции.",
@@ -2639,7 +2639,7 @@
       {"name": "hidden_err", "kind": "Definition", "role": "скрытый сектор как ERRSystem: 1 сайт, 1 роль"},
       {"name": "hidden_nroles", "kind": "Lemma", "role": "err_nroles hidden_err = 1 (синглет)"},
       {"name": "hidden_nsites", "kind": "Lemma", "role": "err_nsites hidden_err = 1"},
-      {"name": "hidden_no_sm_coupling", "kind": "Theorem", "role": "★ нет SM-связи: синглет = 1-мерное представление (= 1)"},
+      {"name": "hidden_has_1_role", "kind": "Theorem", "role": "★ нет SM-связи: синглет = 1-мерное представление (= 1)"},
       {"name": "extended_err", "kind": "Definition", "role": "расширенная система как ERRSystem: 3 поколения, 7 ролей"},
       {"name": "extended_has_7_roles", "kind": "Lemma", "role": "err_nroles extended_err = 7"},
       {"name": "hidden_mass_level", "kind": "Definition", "role": "уровень массы из P3 = 3"},
@@ -2649,8 +2649,8 @@
       {"name": "hidden_mass_small", "kind": "Lemma", "role": "отношение масс < 1"},
       {"name": "mass_ratio_level2", "kind": "Lemma", "role": "(1/3)^2 = 1/9"},
       {"name": "mass_ratio_level4", "kind": "Lemma", "role": "(1/3)^4 = 1/81"},
-      {"name": "hidden_is_stable", "kind": "Theorem", "role": "★ стабильность: нет SM-связи ⇒ нет распада (= err_nroles hidden_err = 1)"},
-      {"name": "dark_matter_candidate", "kind": "Theorem", "role": "★ кандидат ТМ: extended=7 ∧ масса=1/27 ∧ синглет=1"},
+      {"name": "hidden_role_count_is_1", "kind": "Theorem", "role": "★ стабильность: нет SM-связи ⇒ нет распада (= err_nroles hidden_err = 1)"},
+      {"name": "hidden_sector_numbers", "kind": "Theorem", "role": "★ кандидат ТМ: extended=7 ∧ масса=1/27 ∧ синглет=1"},
       {"name": "hidden_mass_process", "kind": "Definition", "role": "масса скрытого сектора как процесс m(L)=Qpow(1#3) L : nat→Q"},
       {"name": "hidden_mass_L0", "kind": "Lemma", "role": "m(0)=1 (масштаб t-кварка)"},
       {"name": "hidden_mass_L1", "kind": "Lemma", "role": "m(1)=1/3"},
@@ -2659,7 +2659,7 @@
       {"name": "phase_C2_complete", "kind": "Theorem", "role": "сводка: extended=7 ∧ масса=1/27 ∧ hidden=1 ∧ sm=6 ∧ масса>0"}
     ],
     "key_lemmas": [
-      {"name": "dark_matter_candidate", "analysis": "«Капстоун»-теорема файла — конъюнкция трёх ТРИВИАЛЬНЫХ фактов: extended_nroles=7 (reflexivity), hidden_mass_ratio=1/27 (Qpow(1#3)3), err_nroles hidden_err=1 (reflexivity). Вся физическая нагрузка («это тёмная материя») лежит в ИМЕНАХ и комментариях, а не в доказанном. Element-сторона честна (счёт ролей, убывающая масса-процесс), но «кандидат ТМ» — постулат-интерпретация, не вывод.", "tags": ["dark-matter", "interpretation", "trivial", "over-branding"]},
+      {"name": "hidden_sector_numbers", "analysis": "«Капстоун»-теорема файла — конъюнкция трёх ТРИВИАЛЬНЫХ фактов: extended_nroles=7 (reflexivity), hidden_mass_ratio=1/27 (Qpow(1#3)3), err_nroles hidden_err=1 (reflexivity). Вся физическая нагрузка («это тёмная материя») лежит в ИМЕНАХ и комментариях, а не в доказанном. Element-сторона честна (счёт ролей, убывающая масса-процесс), но «кандидат ТМ» — постулат-интерпретация, не вывод.", "tags": ["dark-matter", "interpretation", "trivial", "over-branding"]},
       {"name": "hidden_mass_decreasing", "analysis": "Наименее тривиальная лемма (реальная Q-арифметика, не reflexivity): масса-процесс m(L)=(1/3)^L монотонно убывает — Qmult_le_compat_nonneg на неотрицательной степени. Это содержательная часть «масса как процесс nat→Q» (Element-сторона иерархии); значение базы 1/3 и связь с «уровнем P3=3» постулированы.", "tags": ["mass-process", "monotone", "Q-arithmetic"]}
     ],
     "classical_counterpart": "Hidden-sector / sterile-singlet dark-matter model building (a gauge-singlet that couples only gravitationally and is stable for lack of a decay channel) — a standard BSM template. NOTHING is derived: the file adds one integer to a role count (6→7), declares the extra role a singlet, and assigns a geometric mass ratio (1/3)^3=1/27 by fiat; the lemmas are reflexivity on nat plus elementary Q-power monotonicity, with the entire 'dark matter' content carried by naming.",
@@ -3009,7 +3009,7 @@
       {"name": "sigma_0_lt_1", "kind": "Lemma", "role": "σ(0)<σ(1) (монотонность σ)"},
       {"name": "sigma_1_lt_2", "kind": "Lemma", "role": "σ(1)<σ(2)"},
       {"name": "sigma_2_lt_3", "kind": "Lemma", "role": "σ(2)<σ(3)"},
-      {"name": "d3_goldilocks", "kind": "Theorem", "role": "★ D=3 Goldilocks: gap(1)=3/4, gap(2)=15/16, gap(3)=63/64 (сильный, но не тотальный конфайнмент)"},
+      {"name": "gap_values_d1_d3", "kind": "Theorem", "role": "★ D=3 Goldilocks: gap(1)=3/4, gap(2)=15/16, gap(3)=63/64 (сильный, но не тотальный конфайнмент)"},
       {"name": "gap_bounded_by_1", "kind": "Lemma", "role": "gap(d)<1 для d=1,2,3 (стена: конфайнмент не тотален)"},
       {"name": "gap_nonneg_all", "kind": "Lemma", "role": "0≤gap(d) для d=0..3"},
       {"name": "sigma_dim_process", "kind": "Definition", "role": "RealProcess: натяжение струны как процесс по размерности d↦σ_by_dim d 1"},
@@ -3017,7 +3017,7 @@
       {"name": "phase_B4_complete", "kind": "Theorem", "role": "сводка фазы B4: gap-таблица d=0..3 (= gap_values)"}
     ],
     "key_lemmas": [
-      {"name": "d3_goldilocks", "analysis": "Капстоун-наблюдение файла: при gap(1)=3/4 < gap(2)=15/16 < gap(3)=63/64 < 1 размерность d=3 даёт «сильный, но не тотальный» конфайнмент — достаточно для адронов, не настолько, чтобы запереть всю материю. Это переформулировка антропного аргумента «D=3 особенная» в виде трёх конкретных ℚ-неравенств. Честно: и сам аргумент, и формула gap(d)=1−(1/4)^d входят как ДАННОЕ (из Gap3D), здесь только табулируются и упорядочиваются.", "tags": ["goldilocks", "dimension", "confinement", "exposition"]},
+      {"name": "gap_values_d1_d3", "analysis": "Капстоун-наблюдение файла: при gap(1)=3/4 < gap(2)=15/16 < gap(3)=63/64 < 1 размерность d=3 даёт «сильный, но не тотальный» конфайнмент — достаточно для адронов, не настолько, чтобы запереть всю материю. Это переформулировка антропного аргумента «D=3 особенная» в виде трёх конкретных ℚ-неравенств. Честно: и сам аргумент, и формула gap(d)=1−(1/4)^d входят как ДАННОЕ (из Gap3D), здесь только табулируются и упорядочиваются.", "tags": ["goldilocks", "dimension", "confinement", "exposition"]},
       {"name": "sigma_dim_process", "analysis": "Единственный собственно «процессный» вклад: натяжение струны поднято до RealProcess (nat→Q) по СПАЦИАЛЬНОЙ размерности, а не по времени/уточнению. Демонстрирует, что P4-процесс может разворачиваться по любому дискретному параметру; sigma_dim_start фиксирует σ(0)=0. Значение чисто рамочное — никакой предел не берётся, монотонность доказана лишь на конечном срезе d≤3.", "tags": ["process", "P4", "dimension-as-index"]}
     ],
     "uniqueness": {
@@ -3229,7 +3229,7 @@
       {"name": "dm_cross_section", "kind": "Definition", "role": "sigma = kappa*kappa*m_DM*m_DM*m_N*m_N*(7/22) — рациональный моном сечения"},
       {"name": "dm_sigma_at_lattice", "kind": "Lemma", "role": "значение в точке (1/10,1/3,1) = 7/19800 (ring)"},
       {"name": "dm_sigma_positive", "kind": "Lemma", "role": "sigma в этой точке > 0"},
-      {"name": "dm_undetectable_proxy", "kind": "Lemma", "role": "★ sigma в точке < 1/1000 — игрушечная «ненаблюдаемость»"},
+      {"name": "dm_sigma_lt_1_1000", "kind": "Lemma", "role": "★ sigma в точке < 1/1000 — игрушечная «ненаблюдаемость»"},
       {"name": "dm_mass_L1", "kind": "Definition", "role": "масс-кандидат m_top/3 = 1/3 (~58 GeV)"},
       {"name": "dm_mass_L2", "kind": "Definition", "role": "масс-кандидат m_top/9 = 1/9 (~19 GeV)"},
       {"name": "dm_mass_L3", "kind": "Definition", "role": "масс-кандидат m_top/27 = 1/27 (~6.4 GeV)"},
@@ -3238,7 +3238,7 @@
       {"name": "dm_count", "kind": "Definition", "role": "внутренний счётчик = 6 (не Qed)"}
     ],
     "key_lemmas": [
-      {"name": "dm_undetectable_proxy", "analysis": "Единственная «предсказательная» строка файла: при лаб-выборе (kappa,m_DM,m_N)=(1/10,1/3,1) рациональное сечение 7/19800 меньше 1/1000. Это lra-неравенство над одной точкой, выдаваемое за прогноз «гравитационная ТМ не детектируется прямым поиском». Честно: настоящий аргумент (kappa~10^-38 -> sigma~10^-76 << LZ 10^-48) живёт ТОЛЬКО в комментарии; формализован игрушечный порог 1/1000, не физический.", "tags": ["prediction", "one-point", "Q-arithmetic", "over-branding"]},
+      {"name": "dm_sigma_lt_1_1000", "analysis": "Единственная «предсказательная» строка файла: при лаб-выборе (kappa,m_DM,m_N)=(1/10,1/3,1) рациональное сечение 7/19800 меньше 1/1000. Это lra-неравенство над одной точкой, выдаваемое за прогноз «гравитационная ТМ не детектируется прямым поиском». Честно: настоящий аргумент (kappa~10^-38 -> sigma~10^-76 << LZ 10^-48) живёт ТОЛЬКО в комментарии; формализован игрушечный порог 1/1000, не физический.", "tags": ["prediction", "one-point", "Q-arithmetic", "over-branding"]},
       {"name": "dm_cross_section", "analysis": "Сечение задано как замкнутый рациональный моном с множителем 7/22 (= рациональная аппроксимация 1/pi). Никакой теории рассеяния: это масштабная формула sigma ~ kappa^2 m_DM^2 m_N^2, переписанная как Q-выражение для ring/lra. Element-сторона границы: всё конечно вычислимо.", "tags": ["cross-section", "monomial", "rational-pi"]}
     ],
     "uniqueness": {
@@ -3939,7 +3939,7 @@
       {"name": "error_b1_M2_value", "kind": "Lemma", "role": "★ error(1,2) == 1/2304 + 1/18432 (точное значение)"},
       {"name": "error_decreases", "kind": "Lemma", "role": "★ error(1,2) < error(1,1) (хвост убывает с ростом cutoff)"},
       {"name": "error_b1_M2_positive", "kind": "Lemma", "role": "0 < error(1,2)"},
-      {"name": "error_bounds_complete", "kind": "Theorem", "role": "сводка: 0<error(1,2) ∧ error(1,2)<error(1,1)"},
+      {"name": "plaq_error_pos_and_decreases", "kind": "Theorem", "role": "сводка: 0<error(1,2) ∧ error(1,2)<error(1,1)"},
       {"name": "error_count", "kind": "Definition", "role": "error_count := 6 (служебный счётчик, совпадает с числом Qed)"}
     ],
     "key_lemmas": [
@@ -4654,7 +4654,7 @@
       "p4": "честный реестр: КОНЕЧНЫЙ набор рациональных тождеств и НЕРАВЕНСТВ, квантифицирующих расхождение с данными (Element-сторона: точные числа и точные ~(==)). P3 даёт СТРУКТУРУ (иерархия есть), но не ЗНАЧЕНИЯ; заряженные массы = свободные юкавы (вне досягаемости счёта) — граница признана, а не замаскирована."
     },
     "lemmas": [
-      {"name": "neutrino_success", "kind": "Theorem", "role": "★ (5/16)^3 == 125/4096 (~0.031 vs exp 0.031, 0.7%) (= five_sixteenths_cubed)"},
+      {"name": "neutrino_cube_value", "kind": "Theorem", "role": "★ (5/16)^3 == 125/4096 (~0.031 vs exp 0.031, 0.7%) (= five_sixteenths_cubed)"},
       {"name": "electron_muon_p3", "kind": "Lemma", "role": "(1/3)^2 == 1/9 (P3-догадка m_e/m_mu)"},
       {"name": "electron_muon_exp", "kind": "Lemma", "role": "★ ~((1/3)^2 == 1/207): P3 ПРОВАЛ для e/mu (~23x off)"},
       {"name": "muon_tau_off", "kind": "Lemma", "role": "~((1/3) == 1/17): P3 промах для mu/tau (~6x off)"},
@@ -4673,7 +4673,7 @@
       "caveat": "Все числа классичны/эмпиричны: отношения масс СМ задаются свободными юкавами (не предсказываются), нейтринное 'попадание' опирается на одно цитированное значение 0.031 и на готовую gap_formula. Ново только обрамление 'счёт даёт структуру, не значения' + честная квантификация провалов. Это самоаудит, НЕ вывод масс."
     },
     "tags": ["process-physics", "fermion-masses", "neutrino-ratio", "prediction-honesty", "audit", "P3", "re-framing"],
-    "notes": "No explicit 'N Qed' STATUS header in this file (only a one-line top comment); actual Qed = 6. 0 own axioms/parameters. fermion_mass_count := 7 is a bare nat counter, not a physics claim. neutrino_success delegates to five_sixteenths_cubed (process.ProcessNeutrinoRatio); gap_formula/gap_formula_2 imported from gauge.Gap3D. HONESTY POSITIVE: this file is itself an honesty ledger — it proves failures (inequalities), so it under-claims rather than over-brands."
+    "notes": "No explicit 'N Qed' STATUS header in this file (only a one-line top comment); actual Qed = 6. 0 own axioms/parameters. fermion_mass_count := 7 is a bare nat counter, not a physics claim. neutrino_cube_value delegates to five_sixteenths_cubed (process.ProcessNeutrinoRatio); gap_formula/gap_formula_2 imported from gauge.Gap3D. HONESTY POSITIVE: this file is itself an honesty ledger — it proves failures (inequalities), so it under-claims rather than over-brands."
   },
 {
     "num": 786,
@@ -4793,7 +4793,7 @@
       "elements": "каждое вычисленное рациональное число (289/384, 3/13, 10/13, 7/880, 49/88, ...); каждый шаг деривации.",
       "roles": "каталог = полная запись; оценка = честный счёт (count_forced/natural/chosen); каждая теорема ссылается на доказанный Qed.",
       "rules": "каждое число — точное Q-равенство (exact или vm_compute); цепочка деривации = конъюнкция доказанных звеньев; классификация силы вывода 4/5/3.",
-      "p4": "всё над Q, без аксиомы бесконечности и выбора; axiom_summary заявляет зависимость только от classic (L3). P4-родно: каждое число — конечный рациональный объект, ни одной завершённой бесконечности; 'статус при 10000 Qed' = снимок процесса формализации."
+      "p4": "всё над Q, без аксиомы бесконечности и выбора; rational_equals_itself заявляет зависимость только от classic (L3). P4-родно: каждое число — конечный рациональный объект, ни одной завершённой бесконечности; 'статус при 10000 Qed' = снимок процесса формализации."
     },
     "lemmas": [
       {"name": "number_mass_gap", "kind": "Theorem", "role": "щель масс spectral_gap 1 1 0 = 289/384"},
@@ -4813,7 +4813,7 @@
       {"name": "number_loop", "kind": "Theorem", "role": "петлевой префактор = 147/1936"},
       {"name": "number_dihedral", "kind": "Theorem", "role": "двугранный угол равностороннего 4D-симплекса = 1318/1000"},
       {"name": "number_t0", "kind": "Theorem", "role": "вакуумное собственное значение t_0(beta=1)=7/8"},
-      {"name": "derivation_1_err", "kind": "Theorem", "role": "P1+P2 -> E/R/R: 0 < err_nsites"},
+      {"name": "err_from_principles_has_site", "kind": "Theorem", "role": "P1+P2 -> E/R/R: 0 < err_nsites"},
       {"name": "derivation_2_pauli", "kind": "Theorem", "role": "антисимметрия -> Паули R(i,i)=0"},
       {"name": "derivation_3_gauge", "kind": "Theorem", "role": "E/R/R -> калибровочная инвариантность следа 2x2"},
       {"name": "derivation_4_gap", "kind": "Theorem", "role": "щель масс существует (>0)"},
@@ -4840,12 +4840,12 @@
       {"name": "step9_summary", "kind": "Theorem", "role": "Шаг 9: beta_0=49/88 и t_0=7/8"},
       {"name": "chain_verified_final", "kind": "Theorem", "role": "★ полная цепочка: P1 + Паули + щель>0 + Вайнберг=3/13"},
       {"name": "all_numbers", "kind": "Theorem", "role": "★ все 9 ключевых чисел в одной конъюнкции"},
-      {"name": "axiom_summary", "kind": "Theorem", "role": "сводка аксиом: лишь q==q (риторическая; коммент заявляет зависимость только от classic)"},
+      {"name": "rational_equals_itself", "kind": "Theorem", "role": "сводка аксиом: лишь q==q (риторическая; коммент заявляет зависимость только от classic)"},
       {"name": "theory_of_systems_status", "kind": "Theorem", "role": "★★★ снимок статуса: 10 секторов СМ-физики в одной теореме"}
     ],
     "key_lemmas": [
       {"name": "theory_of_systems_status", "analysis": "Гранд-снимок: одна конъюнкция объединяет щель масс, электрослабый сектор (3/13, rho=1), Паули, RG-точку, конфайнмент, D=3, CP (n_cp_phases 3=1) и классификацию 4/5/3. Каждый конъюнкт — `exact`/`destruct` на upstream. Это спина-витрина всего проекта; ценность = унификация-снимок, не теорема. Каждое число вычислено в своём файле, здесь только собрано.", "tags": ["capstone", "status-board", "synthesis"]},
-      {"name": "axiom_summary", "analysis": "Честность-флаг: теорема axiom_summary ДОКАЗЫВАЕТ лишь `forall q:Q, q==q` (тривиальность), а реальная заявка — 'все результаты зависят только от classic, без AoI и AC' — живёт в КОММЕНТАХ, не проверена через Print Assumptions внутри файла. Утверждение про аксиомы риторическое, не машинно-подтверждённое здесь.", "tags": ["honesty-flag", "axiom-claim", "rhetorical"]},
+      {"name": "rational_equals_itself", "analysis": "Честность-флаг: теорема rational_equals_itself ДОКАЗЫВАЕТ лишь `forall q:Q, q==q` (тривиальность), а реальная заявка — 'все результаты зависят только от classic, без AoI и AC' — живёт в КОММЕНТАХ, не проверена через Print Assumptions внутри файла. Утверждение про аксиомы риторическое, не машинно-подтверждённое здесь.", "tags": ["honesty-flag", "axiom-claim", "rhetorical"]},
       {"name": "all_numbers", "analysis": "Девять рациональных значений (289/384, 3/13, 10/13, 1, rg 4, 289/336, 9/20, 19/27, 7/8) в одной refine-конъюнкции, каждое = ссылка на доказанную лемму своего домена. Удобный единый якорь для внешней проверки чисел; сами числа и их точность (0.2% Вайнберг и т.п.) — заслуга upstream-файлов, не этого.", "tags": ["numbers", "catalogue", "verifiable"]}
     ],
     "classical_counterpart": "Нет единого классического аналога — это мета-каталог результатов проекта. Отдельные числа отражают: sin^2 theta_W (PDG ~0.231, тут 3/13~0.2308), m_W/m_Z, бета-функцию КХД (Гросс-Вильчек-Политцер), энтропию Бекенштейна-Хокинга, конфайнмент. ОТЛИЧИЕ: всё точные Q-рациональные значения, собранные в статус-теоремы; новизны содержания нет (чистая консолидация upstream).",
@@ -4853,10 +4853,10 @@
       "score": 4,
       "level": "synthesis+observation",
       "claim": "Единый статус-щит проекта: ~15 машинно-проверенных рациональных физических чисел + ~13 звеньев деривации + классификация силы вывода (4 вынужденных / 5 естественных / 3 выбранных), собранные в конъюнкции-снимки для внешней проверки.",
-      "caveat": "0 нового содержания — каждый Qed это `exact`/`vm_compute` на upstream-лемму; ценность чисто организационная (унификация-снимок). Заявка axiom_summary про 'только classic, без AoI/AC' лежит в комментах и НЕ проверена здесь через Print Assumptions. Точность чисел (3/13 и т.д.) — заслуга исходных файлов; многие сами по себе over-branded (см. их записи)."
+      "caveat": "0 нового содержания — каждый Qed это `exact`/`vm_compute` на upstream-лемму; ценность чисто организационная (унификация-снимок). Заявка rational_equals_itself про 'только classic, без AoI/AC' лежит в комментах и НЕ проверена здесь через Print Assumptions. Точность чисел (3/13 и т.д.) — заслуга исходных файлов; многие сами по себе over-branded (см. их записи)."
     },
     "tags": ["capstone", "status-board", "catalogue", "synthesis", "standard-model", "rational-numbers", "honesty-flag"],
-    "notes": "Qed DRIFT: header says ~55, actual 46. 0 Admitted, 0 own axioms. Pure consolidation (all proofs reexport upstream). axiom_summary proves only q==q; its 'depends only on classic' claim is a comment, not machine-checked in this file."
+    "notes": "Qed DRIFT: header says ~55, actual 46. 0 Admitted, 0 own axioms. Pure consolidation (all proofs reexport upstream). rational_equals_itself proves only q==q; its 'depends only on classic' claim is a comment, not machine-checked in this file."
   },
   {
     "num": 789,
@@ -16370,13 +16370,13 @@
       {"name": "wilson_2x2_b1_M1", "kind": "Lemma", "role": "W(2,2) при β=1,M=1 == 6561/160000 = (9/20)^4 (vm-вычисление)"},
       {"name": "wilson_2x2_b2_M2", "kind": "Lemma", "role": "W(2,2) при β=2,M=2 == 130321/531441 = (19/27)^4"},
       {"name": "wilson_area_decay_b1", "kind": "Lemma", "role": "★ W(2,2)<W(1,1) при β=1 — распад с площадью (закон площади)"},
-      {"name": "confinement_from_plaquette", "kind": "Theorem", "role": "★ критерий конфайнмента: 0<plaquette<1 при β=1,2 (⇒ W→0)"},
+      {"name": "plaquette_in_unit_interval", "kind": "Theorem", "role": "★ критерий конфайнмента: 0<plaquette<1 при β=1,2 (⇒ W→0)"},
       {"name": "stronger_coupling_faster_decay", "kind": "Lemma", "role": "W при β=1 < W при β=2 — сильнее связь, быстрее распад"},
       {"name": "phase_V4_complete", "kind": "Theorem", "role": "свод фазы V4: распад площади + 0<plaquette<1"}
     ],
     "key_lemmas": [
       {"name": "wilson_area_decay_b1", "analysis": "Содержательное ядро: W(2,2)<W(1,1), т.е. петля Вильсона распадается с РОСТОМ площади — решёточная подпись закона площади (Вильсон 1974) и, следовательно, конфайнмента. Доказано конкретно: rewrite на точные Q-значения (9/20)^4 и 9/20, затем сравнение Qlt/lia. Честно: это ОДНА точка (площадь 4 vs 1), а не закон W~exp(−σ·area); линейный потенциал V(R)=σR остаётся в комментарии.", "tags": ["area-law", "confinement", "decay", "exact-Q"]},
-      {"name": "confinement_from_plaquette", "analysis": "Критерий конфайнмента: 0<plaquette<1 (при β=1,2) — необходимое условие, чтобы W(R,T)→0 при площади→∞. Чистый переэкспорт plaquette_b1_M1_pos/lt_1 из ProcessPlaquette в одну конъюнкцию. ОВЕР-БРЕНДИНГ-РИСК: «confinement» доказано лишь как неравенство на плакетке на 2 точках, а не как предельный закон — caveat обязателен.", "tags": ["confinement", "criterion", "wrapper", "over-branding-risk"]},
+      {"name": "plaquette_in_unit_interval", "analysis": "Критерий конфайнмента: 0<plaquette<1 (при β=1,2) — необходимое условие, чтобы W(R,T)→0 при площади→∞. Чистый переэкспорт plaquette_b1_M1_pos/lt_1 из ProcessPlaquette в одну конъюнкцию. ОВЕР-БРЕНДИНГ-РИСК: «confinement» доказано лишь как неравенство на плакетке на 2 точках, а не как предельный закон — caveat обязателен.", "tags": ["confinement", "criterion", "wrapper", "over-branding-risk"]},
       {"name": "wilson_2x2_b1_M1", "analysis": "Точное Q-значение W(2,2)=(9/20)^4=6561/160000 — развёртка plaquette/бесселевых частичных сумм I0/I1 до конкретной дроби через vm-уровневую тактику (unfold ... ; unfold Qeq; simpl; lia). Типичный для кластера приём точного решёточного вычисления без R; ценность — воспроизводимое число, не теорема.", "tags": ["plaquette", "exact-Q", "vm-compute"]}
     ],
     "uniqueness": {

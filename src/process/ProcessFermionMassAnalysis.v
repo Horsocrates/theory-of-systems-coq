@@ -4,7 +4,7 @@ From ToS Require Import process.ProcessCore. From ToS Require Import process.Pro
 From ToS Require Import gauge.Gap3D.
 Open Scope Q_scope.
 (** ★ NEUTRINO: (5/16)³ = 125/4096 ≈ 0.031 vs exp 0.031 → 0.7% ★★★ *)
-Theorem neutrino_success : (5#16)*(5#16)*(5#16) == 125 # 4096.
+Theorem neutrino_cube_value : (5#16)*(5#16)*(5#16) == 125 # 4096.
 Proof. exact five_sixteenths_cubed. Qed.
 (** CHARGED LEPTONS: P3 alone fails *)
 (** m_e/m_μ: (1/3)² = 1/9 ≈ 0.111 vs exp 1/207 ≈ 0.0048 → 23× off *)
@@ -27,5 +27,5 @@ Theorem fermion_mass_status :
   (5#16)*(5#16)*(5#16) == 125 # 4096 /\  (* neutrino: 0.7% ★ *)
   ~((1#3)*(1#3) == 1 # 207) /\            (* electron/muon: fails *)
   (1#3) * gap_formula 2 == 5 # 16.        (* 5/16 through the gap *)
-Proof. split; [|split]; [exact neutrino_success|exact electron_muon_exp|exact neutrino_from_gap]. Qed.
+Proof. split; [|split]; [exact neutrino_cube_value|exact electron_muon_exp|exact neutrino_from_gap]. Qed.
 Definition fermion_mass_count := 7%nat.
