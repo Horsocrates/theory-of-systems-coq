@@ -2197,24 +2197,24 @@
     "classical_counterpart": "Modelling measurement as a sharpening process and the Born weights as complementary is standard QM intuition; NEW is the vein-C framing that a distinction is a PROCESS (sharpness + coherence) whose measurement eventually completes, with the Born rule as the distinction weight.",
     "title": "Distinction as process over Q: sharpness, coherence, Born rule as distinction weight (vein C)",
     "topic": "Distinction sharpness (at 0/1/2, bounded), coherence (positive, plus sharpness), measurement completing (at 9, 99, eventually, concrete), valid/complementary weights, and the Born rule as the distinction weight.",
-    "role": "Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith).",
+    "role": "Core process file (in CLAUDE.md key defs: distinction_sharpness, coherence). Vein-C bridge distinction->QM. Self-contained (QArith). Dec 2026: the aborted attempt measurement_eventually_completes is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.",
     "qed": 17, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, Lqa", "ToS: foundation.Distinction"],
     "err": {
       "elements": "острота различения (sharpness); когерентность.",
       "roles": "различение = процесс (sharpness+coherence); измерение = роль-завершение.",
-      "rules": "measurement_eventually_completes; coherence_plus_sharpness; born_rule_is_distinction_weight.",
+      "rules": "measurement_completes_concrete; coherence_plus_sharpness; born_rule_is_distinction_weight.",
       "p4": "каждая стадия остроты конечна (Element); измерение ЗАВЕРШАЕТСЯ как процесс (role-limit); правило Борна = вес различения (вена C)."
     },
     "lemmas": [
       {"name": "distinction_sharpness/sharpness_0/_1/_2/sharpness_bounded_0/_1/_2/coherence/coherence_at_0/_1/_2/coherence_positive/coherence_plus_sharpness", "kind": "Definition/Lemma/Theorem", "role": "★ острота + когерентность"},
-      {"name": "measurement_complete/measurement_at_9/_99/measurement_eventually_completes/_concrete", "kind": "Theorem", "role": "★ измерение завершается (процесс)"},
+      {"name": "measurement_complete/measurement_at_9/_99/measurement_completes_concrete", "kind": "Definition/Lemma/Theorem", "role": "★ измерение завершается (процесс)"},
       {"name": "measurement_completes_concrete", "kind": "Theorem", "role": ""},
       {"name": "valid_weight/complementary_weights/born_rule_is_distinction_weight/distinction_process_summary/_theorem_count", "kind": "Definition/Theorem", "role": "★ правило Борна = вес различения"}
     ],
     "key_lemmas": [
       {"name": "born_rule_is_distinction_weight", "analysis": "Правило Борна отождествлено с ВЕСОМ различения (комплементарные веса): различение есть процесс sharpness+coherence, чьё измерение завершается (measurement_eventually_completes) над Q. Вена C — мост различение→КМ: квантовая вероятность эмерджентна из заострения различения, а не постулат.", "tags": ["distinction-process", "born-rule", "measurement", "vein-C"]},
-      {"name": "measurement_eventually_completes", "analysis": "Измерение ЗАВЕРШАЕТСЯ как процесс заострения (sharpness→полнота на стадии 9, 99) — вена C: измерение есть приближение-процесс, а не мгновенный коллапс. Конкретно над Q.", "tags": ["measurement", "process", "completion", "vein-C"]}
+      {"name": "measurement_completes_concrete", "analysis": "Измерение ЗАВЕРШАЕТСЯ как процесс заострения (sharpness→полнота на стадии 9, 99) — вена C: измерение есть приближение-процесс, а не мгновенный коллапс. Конкретно над Q.", "tags": ["measurement", "process", "completion", "vein-C"]}
     ],
     "uniqueness": {
       "score": 3,

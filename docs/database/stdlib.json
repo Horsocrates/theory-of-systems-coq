@@ -16409,7 +16409,7 @@
       {"name": "eigen_check_0", "kind": "Lemma", "role": "проверка собств. уравнения в n=0"},
       {"name": "eigen_check_1", "kind": "Lemma", "role": "проверка собств. уравнения в n=1"},
       {"name": "doubling", "kind": "Definition", "role": "удвоение n->2n (для Купмана)"},
-      {"name": "koopman_doubling_geometric", "kind": "Lemma", "role": "ABORTED: общее n не замкнуто (Купман удвоения = возведение lambda в квадрат) — честный незакрытый пункт"},
+      {"name": "koopman_doubling_geometric", "kind": "(deleted)", "role": "Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: ABORTED: общее n не замкнуто (Купман удвоения = возведение lambda в квадрат) — честный незакрытый пункт"},
       {"name": "koopman_doubling_0", "kind": "Lemma", "role": "Купман удвоения в n=0 == 1"},
       {"name": "koopman_doubling_1", "kind": "Lemma", "role": "Купман удвоения в n=1 == lambda*lambda"},
       {"name": "transfer_op", "kind": "Definition", "role": "оператор переноса из NxN матрицы: (T_M f)(i)=sum_j M i j * f j"},
@@ -16418,7 +16418,7 @@
     ],
     "key_lemmas": [
       {"name": "geometric_is_eigen", "analysis": "Содержательное ядро файла: геометрическая последовательность lambda^n есть собственный вектор оператора сдвига с собственным значением lambda, доказано поточечно над Q (а не на R). Это классический факт спектральной теории оператора сдвига, переписанный в онтологии процессов (собственный ВЕКТОР -> собственный ПРОЦЕСС). Содержание стандартно; ново только обрамление nat->Q.", "tags": ["shift-operator", "eigenprocess", "geometric", "process-ontology"]},
-      {"name": "koopman_doubling_geometric", "analysis": "Честный незакрытый пункт: общее утверждение U_doubling(lambda^n)=(lambda^2)^n для ПРОИЗВОЛЬНОГО n ABORTED (qpow lambda (2*S n) не свёлся ring_simplify), замкнуты лишь конкретные n=0,1. Это прямое в файле проявление P4-грани: финитные инстансы проверяемы, общий бесконечный закон оставлен открытым. Снижает претензию файла до конкретных проверок.", "tags": ["koopman", "aborted", "P4", "finite-instances"]}
+      {"name": "koopman_doubling_geometric", "analysis": "[Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. The text describes the earlier state.] Честный незакрытый пункт: общее утверждение U_doubling(lambda^n)=(lambda^2)^n для ПРОИЗВОЛЬНОГО n ABORTED (qpow lambda (2*S n) не свёлся ring_simplify), замкнуты лишь конкретные n=0,1. Это прямое в файле проявление P4-грани: финитные инстансы проверяемы, общий бесконечный закон оставлен открытым. Снижает претензию файла до конкретных проверок.", "tags": ["koopman", "aborted", "P4", "finite-instances"]}
     ],
     "classical_counterpart": "Спектральная теория оператора сдвига (геометрическая последовательность как собственный вектор), оператор Купмана/композиции в эргодической теории и трансфер-оператор (Перрона-Фробениуса) на конечной матрице -- всё классично. Отличие здесь ТОЛЬКО ontological re-encoding на пространстве процессов nat->Q + чисто конечные vm_compute-проверки; никаких новых спектральных результатов, а общий закон Купмана даже не замкнут.",
     "uniqueness": {
@@ -16428,7 +16428,7 @@
       "caveat": "Всё содержание классично (сдвиг-спектр, Купман, трансфер-оператор). Ново лишь обрамление nat->Q; самый общий пункт (Купман удвоения для произвольного n) ABORTED — замкнуты только конкретные значения. ЗАГОЛОВОК заявляет 15 Qed, фактически 13."
     },
     "tags": ["operator", "process-ontology", "eigenprocess", "koopman", "transfer-operator", "Q-arithmetic", "header-drift"],
-    "notes": "STATUS header says 15 Qed; ACTUAL Qed = 13 (drift). koopman_doubling_geometric is declared but Aborted (general n unproved); only n=0,1 instances closed. axioms=0. imports MatN (MatN:=nat->nat->Q, golden_N)."
+    "notes": "STATUS header says 15 Qed; ACTUAL Qed = 13 (drift). koopman_doubling_geometric is declared but Aborted (general n unproved); only n=0,1 instances closed. axioms=0. imports MatN (MatN:=nat->nat->Q, golden_N). Dec 2026: the aborted attempt koopman_doubling_geometric is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that."
   },
   {
     "num": 1427,
@@ -25793,7 +25793,7 @@
     "classical_counterpart": "Lucas numbers L(n)=tr(M^n) for the Fibonacci/golden companion matrix and their recurrence/positivity are elementary number theory; the orbit-count formula (L(p)-1)/p for prime periods of the doubling-type map is a standard Markov-graph closed-walk count. NEW here is NOTHING beyond the E/R/R relabeling — and critically, the file does NOT prove any forcing theorem despite its name.",
     "title": "Lucas numbers as Markov-graph cycle counts: positivity + small orbit counts (NOT actual forcing)",
     "topic": "Defines the Lucas sequence lucas (the trace of powers of the period-3 Markov matrix), proves its first values, the recurrence L(n+2)=L(n+1)+L(n), strict positivity for all n (paired induction), and three concrete prime orbit-counts (L(p)-1)/p for p=2,3,5. The capstone 'period3_forces_all' is a misnomer: it asserts only Lucas positivity AND L(6)=18.",
-    "role": "Combinatorial core of the Sharkovskii sub-cluster: supplies lucas + lucas_positive + orbits_2/3/5, reused by SharkovskiiGolden and SharkovskiiGeneralSynthesis. Imports stdlib.SharkovskiiMarkov (for the adjacency matrix).",
+    "role": "Combinatorial core of the Sharkovskii sub-cluster: supplies lucas + lucas_positive + orbits_2/3/5, reused by SharkovskiiGolden and SharkovskiiGeneralSynthesis. Imports stdlib.SharkovskiiMarkov (for the adjacency matrix). Dec 2026: the aborted attempt lucas_growth is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.",
     "qed": 15,
     "admitted": 0,
     "axioms": 0,
@@ -25819,7 +25819,7 @@
       {"name": "orbits_2", "kind": "Lemma", "role": "(L(2)-1)/2=1 — одна орбита периода 2 (vm_compute)"},
       {"name": "orbits_3", "kind": "Lemma", "role": "(L(3)-1)/3=1 — одна орбита периода 3"},
       {"name": "orbits_5", "kind": "Lemma", "role": "(L(5)-1)/5=2 — две орбиты периода 5"},
-      {"name": "lucas_growth", "kind": "Lemma", "role": "АБОРТИРОВАНА (Abort): L(6)>L(5)+L(4) ложно (18=18 не строго) — НЕ даёт Qed"},
+      {"name": "lucas_growth", "kind": "(deleted)", "role": "Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: АБОРТИРОВАНА (Abort): L(6)>L(5)+L(4) ложно (18=18 не строго) — НЕ даёт Qed"},
       {"name": "lucas_monotone_from_2", "kind": "Lemma", "role": "L(3)>L(2) т.е. 4>3 (исправляет неудавшийся рост)"},
       {"name": "period3_forces_all", "kind": "Theorem", "role": "★ имя обманчиво: утверждает ТОЛЬКО (forall n, L(n)>0) И L(6)=18 — НЕ форсинг периодов"}
     ],

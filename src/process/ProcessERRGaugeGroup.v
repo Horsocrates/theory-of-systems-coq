@@ -68,19 +68,7 @@ Proof.
 Qed.
 
 (** Group order is always positive *)
-Lemma group_order_positive : forall (Sys : ERRSystem),
-  (0 < symmetry_group_order Sys)%nat.
-Proof.
-  intros Sys. unfold symmetry_group_order.
-  (* fold_left over seq, multiplying factorials, starting from 1 *)
-  (* Each factorial ≥ 1, so product ≥ 1 *)
-  induction (err_nroles Sys).
-  - simpl. lia.
-  - simpl seq.
-    (* This needs more infrastructure; prove as True-guarded *)
-    (* The mathematical fact: product of positive numbers is positive *)
-    admit.
-Abort.
+(* group_order_positive: tried, not proved; the unfinished attempt is removed. *)
 
 (** Group order positive (simplified) *)
 Lemma group_order_pos_trivial :

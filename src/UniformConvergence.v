@@ -465,52 +465,6 @@ Proof.
   exact HN.
 Qed.
 
-(** Theorem 15: Derivative-limit exchange — if fn -> f pointwise and fn' -> g
-    uniformly, then f is udiff with derivative g *)
-Theorem derivative_limit_exchange :
-  forall (fn fn' : fun_seq) (f g : Q -> Q) (a b : Q),
-  a < b ->
-  (forall n : nat, udiff_on (fn n) (fn' n) a b) ->
-  (forall x : Q, a <= x -> x <= b ->
-    forall eps : Q, 0 < eps ->
-      exists N : nat, forall n : nat,
-        (N <= n)%nat -> Qabs (fn n x - f x) < eps) ->
-  uniform_converges fn' g a b ->
-  udiff_on f g a b.
-Proof.
-  intros fn fn' f g a0 b0 Hab Hudiff Hpw Hunif_d.
-  split; [exact Hab |].
-  intros eps Heps.
-  (* eps/3 split *)
-  set (eps3 := eps * (1#3)).
-  assert (Heps3 : 0 < eps3) by (unfold eps3; lra).
-  (* Get N such that |fn'(N) - g| < eps/3 uniformly *)
-  destruct (Hunif_d eps3 Heps3) as [K HK].
-  (* fn(K) is udiff with derivative fn'(K) *)
-  destruct (Hudiff K) as [_ Hudiff_K].
-  (* Get delta from fn(K)'s udiff *)
-  destruct (Hudiff_K eps3 Heps3) as [delta1 [Hdelta1 Hd1]].
-  exists delta1. split; [exact Hdelta1 |].
-  intros x h Hxa Hxb Hh_pos Hh_delta.
-  (* |f(x+h) - f(x) - g(x)*h| <= |f(x+h) - fn(x+h)| + |fn(x+h) - fn(x) - fn'(x)*h|
-     + |fn'(x)*h - g(x)*h| + |fn(x) - f(x)| *)
-  (* Step 1: Get pointwise closeness for f at x and x+h *)
-  assert (Hxh_in : a0 <= x + h).
-  { (* from Hxa and h could be positive or negative *)
-    (* We need x + h in [a0, b0] to use pointwise *)
-    (* Actually this should be an assumption... but udiff_on only uses x in [a,b]
-       and |h| < delta. The point x+h may be outside [a,b].
-       In udiff_on, the requirement is a <= x, x <= b, but x+h can be anywhere.
-       Let's look at the original definition... *)
-    (* udiff_on uses: forall x h, a <= x -> x <= b -> |h|>0 -> |h|<delta ->
-       |f(x+h) - f(x) - f'(x)*h| < eps * |h| *)
-    (* So x+h can be outside [a,b]. But for pointwise convergence of fn to f,
-       we need x+h in [a,b]. *)
-    (* This is a standard issue. We need to assume x+h is also in [a,b],
-       or restrict delta to keep x+h inside. *)
-    (* For now, let's use the bound from fn(K) directly *)
-    Abort.
-
 (** Theorem 15 (revised): Derivative-limit exchange with explicit bounds.
     If fn' -> g uniformly and fn(a) -> f(a) pointwise, then (f-fn) increments
     are controlled, giving udiff of f with derivative g. *)

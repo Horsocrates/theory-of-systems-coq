@@ -214,7 +214,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 **Decoherence as a monotone process over Q**
 
 - **Topic.** Binary-string state trees, decohere steps (monotone, no spontaneous coherence), the decoherence kernel surviving, fully/partially decohered dichotomy, surviving-nodes bounds.
-- **Role.** Quantum physics (decoherence process). Self-contained.
+- **Role.** Quantum physics (decoherence process). Self-contained. Dec 2026: the aborted attempt decohere_step_tree is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 - **Counts.** Qed 25 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Bool, List, PeanoNat, Lia; ToS: ToS_Axioms; ToS: ProcessTypes; ToS: ProcessContinuumHypothesis
 - **E/R/R.** _Elements:_ деревья состояний; шаги декогеренции. _Roles:_ декогеренция как монотонный процесс; дихотомия. _Rules:_ no_spontaneous_coherence; decohere_steps_monotone; decoherence_dichotomy. _P4:_ декогеренция как МОНОТОННЫЙ процесс (Element-стадии); нет спонтанной когерентности.

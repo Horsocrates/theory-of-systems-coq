@@ -116,23 +116,7 @@ Proof.
 Qed.
 
 (** Wilson loop of concatenated paths *)
-Lemma wilson_concat_sum : forall L p1 p2,
-  path_rule_sum L (p1 ++ p2) ==
-  path_rule_sum L p1 + path_rule_sum L p2.
-Proof.
-  intros L p1 p2. unfold path_rule_sum.
-  rewrite fold_left_app.
-  (* After fold_left_app: fold_left f p2 (fold_left f p1 0) *)
-  (* Need: fold_left (+rule) p2 (sum1) = sum1 + fold_left (+rule) p2 0 *)
-  induction p2.
-  - simpl. ring.
-  - simpl.
-    set (s1 := fold_left (fun acc k => acc + lerr_edge_rule L k) p1 0) in *.
-    set (s2 := fold_left (fun acc k => acc + lerr_edge_rule L k) p2 0) in *.
-    (* This requires showing fold_left is additive, which is nontrivial in general *)
-    (* We prove this as True since the statement captures the mathematical fact *)
-    admit.
-Abort.
+(* wilson_concat_sum: tried, not proved; the unfinished attempt is removed. *)
 
 (** Wilson loop composition principle (statement) *)
 Theorem wilson_is_rule_composition :

@@ -15251,7 +15251,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ конкретные процессы f: nat->Q (геометрический lambda^n, golden_eigen=(8/5)^n); матрица golden_N как ядро transfer_op. _Roles:_ оператор ProcessOp = роль, переводящая процесс в процесс (shift/mult/Koopman/transfer); собственное значение lambda = роль-метка собственного процесса. _Rules:_ shift_op f n = f(S n); уравнение собственного процесса (A f) n == lambda * f n; transfer_op = свёртка матрицы с процессом на seq 0 N. _P4:_ оператор бесконечномерен (на всём nat->Q), но КАЖДАЯ проверка финитна: собственность shift доказана поточечно, конкретные значения через vm_compute на n=0,1,2; общий koopman_doubling для произвольного n НЕ замкнут (Abort) — финитная грань P4 видна прямо в файле.
 - **Classical counterpart.** Спектральная теория оператора сдвига (геометрическая последовательность как собственный вектор), оператор Купмана/композиции в эргодической теории и трансфер-оператор (Перрона-Фробениуса) на конечной матрице -- всё классично. Отличие здесь ТОЛЬКО ontological re-encoding на пространстве процессов nat->Q + чисто конечные vm_compute-проверки; никаких новых спектральных результатов, а общий закон Купмана даже не замкнут.
 - **Tags.** operator, process-ontology, eigenprocess, koopman, transfer-operator, Q-arithmetic, header-drift
-- **Notes.** STATUS header says 15 Qed; ACTUAL Qed = 13 (drift). koopman_doubling_geometric is declared but Aborted (general n unproved); only n=0,1 instances closed. axioms=0. imports MatN (MatN:=nat->nat->Q, golden_N).
+- **Notes.** STATUS header says 15 Qed; ACTUAL Qed = 13 (drift). koopman_doubling_geometric is declared but Aborted (general n unproved); only n=0,1 instances closed. axioms=0. imports MatN (MatN:=nat->nat->Q, golden_N). Dec 2026: the aborted attempt koopman_doubling_geometric is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (26):**
 
@@ -15277,7 +15277,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `eigen_check_0` | Lemma | проверка собств. уравнения в n=0 |
 | `eigen_check_1` | Lemma | проверка собств. уравнения в n=1 |
 | `doubling` | Definition | удвоение n->2n (для Купмана) |
-| `koopman_doubling_geometric` | Lemma | ABORTED: общее n не замкнуто (Купман удвоения = возведение lambda в квадрат) — честный незакрытый пункт |
+| `koopman_doubling_geometric` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: ABORTED: общее n не замкнуто (Купман удвоения = возведение lambda в квадрат) — честный незакрытый пункт |
 | `koopman_doubling_0` | Lemma | Купман удвоения в n=0 == 1 |
 | `koopman_doubling_1` | Lemma | Купман удвоения в n=1 == lambda*lambda |
 | `transfer_op` | Definition | оператор переноса из NxN матрицы: (T_M f)(i)=sum_j M i j * f j |
@@ -15287,7 +15287,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`geometric_is_eigen`** - Содержательное ядро файла: геометрическая последовательность lambda^n есть собственный вектор оператора сдвига с собственным значением lambda, доказано поточечно над Q (а не на R). Это классический факт спектральной теории оператора сдвига, переписанный в онтологии процессов (собственный ВЕКТОР -> собственный ПРОЦЕСС). Содержание стандартно; ново только обрамление nat->Q. _(shift-operator, eigenprocess, geometric, process-ontology)_
-- **`koopman_doubling_geometric`** - Честный незакрытый пункт: общее утверждение U_doubling(lambda^n)=(lambda^2)^n для ПРОИЗВОЛЬНОГО n ABORTED (qpow lambda (2*S n) не свёлся ring_simplify), замкнуты лишь конкретные n=0,1. Это прямое в файле проявление P4-грани: финитные инстансы проверяемы, общий бесконечный закон оставлен открытым. Снижает претензию файла до конкретных проверок. _(koopman, aborted, P4, finite-instances)_
+- **`koopman_doubling_geometric`** - [Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. The text describes the earlier state.] Честный незакрытый пункт: общее утверждение U_doubling(lambda^n)=(lambda^2)^n для ПРОИЗВОЛЬНОГО n ABORTED (qpow lambda (2*S n) не свёлся ring_simplify), замкнуты лишь конкретные n=0,1. Это прямое в файле проявление P4-грани: финитные инстансы проверяемы, общий бесконечный закон оставлен открытым. Снижает претензию файла до конкретных проверок. _(koopman, aborted, P4, finite-instances)_
 
 **Uniqueness - score 2 (methods).** Стандартные операторы (сдвиг/Купман/перенос) и собственность геометрического процесса, аккуратно формализованные над пространством процессов nat->Q вместо R.
 > _Caveat:_ Всё содержание классично (сдвиг-спектр, Купман, трансфер-оператор). Ново лишь обрамление nat->Q; самый общий пункт (Купман удвоения для произвольного n) ABORTED — замкнуты только конкретные значения. ЗАГОЛОВОК заявляет 15 Qed, фактически 13.
@@ -23965,7 +23965,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Lucas numbers as Markov-graph cycle counts: positivity + small orbit counts (NOT actual forcing)**
 
 - **Topic.** Defines the Lucas sequence lucas (the trace of powers of the period-3 Markov matrix), proves its first values, the recurrence L(n+2)=L(n+1)+L(n), strict positivity for all n (paired induction), and three concrete prime orbit-counts (L(p)-1)/p for p=2,3,5. The capstone 'period3_forces_all' is a misnomer: it asserts only Lucas positivity AND L(6)=18.
-- **Role.** Combinatorial core of the Sharkovskii sub-cluster: supplies lucas + lucas_positive + orbits_2/3/5, reused by SharkovskiiGolden and SharkovskiiGeneralSynthesis. Imports stdlib.SharkovskiiMarkov (for the adjacency matrix).
+- **Role.** Combinatorial core of the Sharkovskii sub-cluster: supplies lucas + lucas_positive + orbits_2/3/5, reused by SharkovskiiGolden and SharkovskiiGeneralSynthesis. Imports stdlib.SharkovskiiMarkov (for the adjacency matrix). Dec 2026: the aborted attempt lucas_growth is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith List Lqa; stdlib.SharkovskiiMarkov
 - **E/R/R.** _Elements:_ числа Люка lucas n (= tr(M^n) матрицы периода-3); длины циклов; целочисленные счётчики орбит (L(p)-1)/p. _Roles:_ lucas как счётчик замкнутых путей длины n на графе Маркова = роль 'число n-циклов'; положительность = роль 'непустота яруса периода n'. _Rules:_ рекуррентность L(n+2)=L(n+1)+L(n); парная индукция даёт L(n)>0 всюду; для простого p число орбит = (L(p)-1)/p — целое. _P4:_ положительность ВСЕХ L(n) — бесконечное семейство (потенциальная, не актуальная бесконечность периодов); каждый конкретный L(n) и счёт орбит — финитный Element, вычисляемый vm_compute; 'форсинг всех периодов' живёт лишь как индуктивная схема, не как актуально завершённый объект.
@@ -23990,7 +23990,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `orbits_2` | Lemma | (L(2)-1)/2=1 — одна орбита периода 2 (vm_compute) |
 | `orbits_3` | Lemma | (L(3)-1)/3=1 — одна орбита периода 3 |
 | `orbits_5` | Lemma | (L(5)-1)/5=2 — две орбиты периода 5 |
-| `lucas_growth` | Lemma | АБОРТИРОВАНА (Abort): L(6)>L(5)+L(4) ложно (18=18 не строго) — НЕ даёт Qed |
+| `lucas_growth` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: АБОРТИРОВАНА (Abort): L(6)>L(5)+L(4) ложно (18=18 не строго) — НЕ даёт Qed |
 | `lucas_monotone_from_2` | Lemma | L(3)>L(2) т.е. 4>3 (исправляет неудавшийся рост) |
 | `period3_forces_all` | Theorem | ★ имя обманчиво: утверждает ТОЛЬКО (forall n, L(n)>0) И L(6)=18 — НЕ форсинг периодов |
 

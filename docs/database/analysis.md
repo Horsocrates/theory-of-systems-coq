@@ -2,7 +2,7 @@
 
 _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**48 files / 950 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=21 / s1=15 / s0=0
+**48 files / 950 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=19 / s1=17 / s0=0
 
 ---
 
@@ -87,7 +87,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 ---
 
-## #31 - `src/analysis/CompactOperator.v` - score 2 (methods)
+## #31 - `src/analysis/CompactOperator.v` - score 1 (exposition)
 
 **Self-adjoint 2x2 operators over Q: eigenpairs, orthogonality, trace/det**
 
@@ -122,7 +122,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **`eigenvalue_sum_trace`** - След = сумма собственных значений (и det=произведение) для 2x2 над Q — конечномерное ядро спектральной теории, точно вычислимое. Дискриминант tr²−4det решает рациональность собственных значений (прямая связь с веной A / BoundaryDecidability). _(spectral, trace, discriminant-link)_
 
-**Uniqueness - score 2 (methods).** Самосопряжённые 2x2 операторы над Q: собственные пары, ортогональность, след=сумма/det=произведение — конечномерный спектр точно.
+**Uniqueness - score 1 (exposition).** Самосопряжённые 2x2 операторы над Q: собственные пары, ортогональность, след=сумма/det=произведение — конечномерный спектр точно.
 > _Caveat:_ Спектральные факты 2x2 классичны; вклад — явная Q-формализация, связь дискриминанта с веной A.
 
 ---
@@ -301,7 +301,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 ---
 
-## #37 - `src/analysis/FourierCayleyConnection.v` - score 2 (new-framing)
+## #37 - `src/analysis/FourierCayleyConnection.v` - score 1 (exposition)
 
 **Cayley transform linking Fourier eigenvalues to transfer/Green spectra over Q**
 
@@ -326,7 +326,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **`cayley_at_3`** - Cayley-образ собственного значения = −5/13 (и 3/5 при lambda=1) — РАЦИОНАЛЬНЫЕ значения, причём пифагоровы (3/5, 5/13). Связывает Fourier-спектр с рациональными SO-вращениями (RationalSO3/3-4-5): Element-сторона. _(cayley, rational-spectrum, pythagorean)_
 
-**Uniqueness - score 2 (new-framing).** Cayley-преобразование связывает Fourier-собственные значения с передаточным/Грин-спектром РАЦИОНАЛЬНЫМИ (пифагоровыми) значениями — мост к RationalSO3.
+**Uniqueness - score 1 (exposition).** Cayley-преобразование связывает Fourier-собственные значения с передаточным/Грин-спектром РАЦИОНАЛЬНЫМИ (пифагоровыми) значениями — мост к RationalSO3.
 > _Caveat:_ Cayley-преобразование спектра стандартно; интересна лишь рациональность/пифагоровость значений.
 
 ---

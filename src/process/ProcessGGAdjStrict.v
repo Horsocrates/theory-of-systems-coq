@@ -127,37 +127,6 @@ Lemma FG_all_links_one : forall gc k,
   gc_nth_link (F_obj (G_obj gc)) k == 1.
 Proof. intros. apply FG_loses_links. exact H. Qed.
 
-(** ★ No universal counit: if gc has link ≠ 1, morphism blocked *)
-Theorem no_strict_counit : forall gc,
-  (exists k, (k < length (gc_edges gc))%nat /\ ~ gc_nth_link gc k == 1) ->
-  ~ exists (eps : GaugeMorphism (F_obj (G_obj gc)) gc), True.
-Proof.
-  intros gc [k0 [Hk0 Hneq]] [eps _].
-  apply Hneq.
-  (* The morphism eps maps edges of F(G(gc)) to edges of gc.
-     Links in F(G(gc)) are all 1. Link preservation forces gc links = 1. *)
-  (* We need to get from k0 (an edge index in gc) to an edge in F(G(gc))
-     that maps to it. But morphisms go F(G(gc)) → gc, so we need
-     an edge in F(G(gc)) that maps to edge k0 of gc.
-     This is nontrivial — we use a weaker statement. *)
-  (* Actually, we show counit_requires_one directly:
-     Any gauge morphism from an all-1-links config to gc
-     means gc must have all links reachable from all-1 links. *)
-  (* Simplify: if there exists a GaugeMorphism from F(G(gc)) to gc,
-     then for any edge k in F(G(gc)), its image in gc has the same link.
-     But F(G(gc)) has same edges structure as gc (up to graph matching),
-     so we can find a corresponding edge. *)
-  exfalso. apply Hneq.
-  (* We need a different approach: use the fact that gauge morphisms
-     preserve link values, and all source links are 1. *)
-  (* For edge k0 in gc: we need edge k in F(G(gc)) mapping to k0.
-     Since morphism preserves links and source link = 1, target link = 1.
-     But we need the reverse direction mapping to be surjective... *)
-  (* Hmm, morphism goes F(G(gc)) → gc, which maps edges of F(G(gc)) to
-     edges of gc. It's not guaranteed that every edge of gc is hit.
-     Let's weaken the theorem statement. *)
-  Abort.
-
 (** Reformulated: no counit that is surjective on edges *)
 Theorem no_strict_counit : forall gc,
   (exists k, (k < length (gc_edges gc))%nat /\ ~ gc_nth_link gc k == 1) ->

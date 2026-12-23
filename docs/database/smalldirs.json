@@ -260,13 +260,13 @@
     "classical_counterpart": "Wrapping a certified computation as an extractable calculator with exact rational arithmetic is standard program extraction; here for the mass gap.",
     "title": "Gap extraction over Q: an OCaml-ready certified gap calculator",
     "topic": "A gap calculator and certified gap, calculator values/error/nonneg/positive/consistency at beta=1, and extraction-ready compute/error/calc with exact arithmetic.",
-    "role": "Extraction wrapper of the mass-gap branch (OCaml-ready). Self-contained.",
+    "role": "Extraction wrapper of the mass-gap branch (OCaml-ready). Self-contained. Dec 2026: the aborted attempt gap_calculator_consistent is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, QArith.Qabs, Lia, ZArith, Lqa, Extraction", "ToS: SeriesConvergence", "ToS: gauge.CharacterTransfer", "ToS: gauge.TransferMatrixProof", "ToS: gauge.SpectralGapCorrect", "ToS: gauge.ProcessMassGap", "ToS: extraction.GapCompute", "ToS: extraction.GapCertificate"],
     "err": {
       "elements": "калькулятор зазора; сертифицированный зазор.",
       "roles": "извлекаемая обёртка = роль (OCaml); точная Q-арифметика.",
-      "rules": "gap_calculator_consistent; extraction_ready_compute; exact_arithmetic.",
+      "rules": "extraction_ready_compute; exact_arithmetic.",
       "p4": "конечный извлекаемый калькулятор над Q (Element); точная арифметика без вещественных чисел."
     },
     "lemmas": [

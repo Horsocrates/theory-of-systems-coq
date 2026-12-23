@@ -361,23 +361,7 @@ Proof.
 Qed.
 
 (** Decoherence preserves tree property (root alive → children checked) *)
-Lemma decohere_step_tree : forall T,
-  is_tree T ->
-  (forall sigma, decohere_step T sigma = true -> T sigma = true) ->
-  is_tree (decohere_step T).
-Proof.
-  intros T [Hroot Hprefix] Hsub.
-  split.
-  - (* Root alive: need T [] && T [false] && T [true] *)
-    unfold decohere_step.
-    (* This requires T [] = true AND both children *)
-    (* We know T [] = true from is_tree *)
-    (* But we don't know if children are alive *)
-    (* Actually is_tree only guarantees root + prefix-closure *)
-    (* Decohere may kill the root if children are dead *)
-    (* So decohere_step T may NOT be a tree in the is_tree sense *)
-    (* This lemma has wrong premises — abort and state correctly *)
-  Abort.
+(* decohere_step_tree: tried, not proved; the unfinished attempt is removed. *)
 
 (** Instead: decohere_steps T n is a subtree of T *)
 Lemma decohere_steps_subtree : forall T n sigma,

@@ -2,11 +2,11 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**382 files / 6183 Qed.** Score distribution: s5=0 / s4=19 / s3=173 / s2=138 / s1=39 / s0=13
+**382 files / 6183 Qed.** Score distribution: s5=0 / s4=19 / s3=166 / s2=143 / s1=41 / s0=13
 
 ---
 
-## #691 - `src/process/Process2DPhysics.v` - score 3 (new-framing)
+## #691 - `src/process/Process2DPhysics.v` - score 2 (methods)
 
 **2D string tension sigma_2D=-ln(gamma^2) at 4 couplings; spatial plaquette creates confinement 1D lacks**
 
@@ -59,7 +59,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`dimension_upgrade_sigma`** - Заявленный 'ключевой результат' файла: при beta=8 одномерная щель масс обнуляется (mass_gap_2x2 8 == 0, деконфайнмент), а двумерная остаётся положительной (sigma_2d 8 1 = 3/4), то есть добавление пространственной плакеты СОЗДАЁТ конфайнмент там, где 1D его теряет. Это честное наблюдение о структуре собственных значений 4x4-матрицы, а не теорема о континуальном пределе: обе стороны — конкретные рациональные значения, импортированные из gauge/Gap2D (gap_vanishes_at_8, gap_anti_at_8). Содержательно интересен контраст dimension-upgrade, но это переупаковка уже доказанных gauge-фактов в наблюдаемую sigma. _(dimension-upgrade, confinement, string-tension, re-framing)_
 - **`sigma_2d_monotone`** - sigma_2d монотонно растёт на четырёх образцах beta=1,2,4,8 (усиление конфайнмента со связью). Доказывается переписыванием в рациональные значения и lra. Тонкость, отмеченная самим автором в соседнем файле: при order=1 neg_ln_taylor(x)=x, так что sigma_2d = 1-gamma^2 — это НЕ настоящий -ln, и 'монотонность' здесь — монотонность аргумента, а не физического натяжения; знак тренда совпадает лишь случайно на этой выборке. Честность требует читать это как order-1 суррогат. _(monotonicity, order-1-surrogate, sampled, caveat)_
 
-**Uniqueness - score 3 (new-framing).** Существующая 2D gauge-инфраструктура (собственные значения трансфер-матрицы) перевыражена как process-наблюдаемая натяжения струны sigma_2D=-ln(gamma^2) на сетке beta, с наглядным контрастом 1D-деконфайнмент / 2D-конфайнмент (dimension upgrade).
+**Uniqueness - score 2 (methods).** Существующая 2D gauge-инфраструктура (собственные значения трансфер-матрицы) перевыражена как process-наблюдаемая натяжения струны sigma_2D=-ln(gamma^2) на сетке beta, с наглядным контрастом 1D-деконфайнмент / 2D-конфайнмент (dimension upgrade).
 > _Caveat:_ Классическая решёточная калибровочная теория (Вильсон, area law, Osterwalder-Seiler). Ново только process-обрамление наблюдаемой. Честные ограничения: order-1 Тейлор = суррогат -ln (sigma=1-gamma^2, не настоящий логарифм); 'конфайнмент при всех beta' проверен на 4 точках, не на континууме; нет предела непрерывности; phase_51_complete доказывает лишь 0<3/4.
 
 ---
@@ -119,7 +119,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #693 - `src/process/Process3DGlueball.v` - score 3 (new-framing)
+## #693 - `src/process/Process3DGlueball.v` - score 2 (methods)
 
 **3D (2+1D) glueball energy E2-E1 from 4x4 eigenvalues at beta=4; honest m_G/sigma~1 vs lattice 4.7**
 
@@ -161,7 +161,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`glueball_positive_4`** - Кульминация спектра: масса глюбола m_G = E2 - E1 = (37/64) - (1/4) = 21/64 > 0 при beta=4, order=1. Положительность следует из second_gap > first_gap, то есть из упорядочивания собственных значений ev_q < ev_minus. Содержательно: положительная масса связанного состояния выведена из конкретной 4x4-структуры. Честность встроена в сам файл (комментарий Part III): отношение m_G/sigma ~ 1 в этой упрощённой модели, тогда как решёточное SU(2) даёт ~4.7 — недостающие поперечные глюонные возбуждения названы прямо. _(glueball-mass, spectrum, positivity, honest-gap)_
 - **`glueball_energy`** - Определение наблюдаемой массы глюбола как разности двух -ln-энергий: neg_ln_taylor(second_gap) - neg_ln_taylor(first_gap). При order=1 это вырождается в second_gap - first_gap (настоящий логарифм НЕ берётся) — то есть и здесь order-1 = суррогат -ln. Определение задаёт словарь спектра (first_gap/second_gap), который импортирует и переиспользует Process2DWeakCoupling (#692); в этом смысле #693 — маленький провайдер vocabulary внутри 2D/3D-волны. _(definition, vocabulary-provider, order-1-surrogate)_
 
-**Uniqueness - score 3 (new-framing).** 2+1D глюбольный спектр (first/second gap, sigma_2d, glueball_energy) построен как process-наблюдаемые поверх существующих собственных значений трансфер-матрицы, с положительной массой глюбола 21/64 при beta=4 и встроенным честным признанием разрыва с литературой (m_G/sigma~1 vs 4.7).
+**Uniqueness - score 2 (methods).** 2+1D глюбольный спектр (first/second gap, sigma_2d, glueball_energy) построен как process-наблюдаемые поверх существующих собственных значений трансфер-матрицы, с положительной массой глюбола 21/64 при beta=4 и встроенным честным признанием разрыва с литературой (m_G/sigma~1 vs 4.7).
 > _Caveat:_ Классическая 2+1D глюбольная спектроскопия; m_G=E2-E1 и отношение ~4.7 — стандарт. Ново только process-обрамление и явная честность о грубости модели. Ограничения: одна точка beta=4, order-1 суррогат -ln, упрощённая 4x4-матрица без поперечных возбуждений (сам файл это фиксирует).
 
 ---
@@ -2371,7 +2371,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ щель как функция разрешения K: gauge_gap_at_K (константа), gravity_gap_at_K (∝1/(K+1)²); crossing_process : RealProcess = nat→Q. _Roles:_ K* = масштаб, где гравитация и калибровка меняются доминированием = «планковский масштаб» решётки; crossing_process = роль-индикатор смены знака. _Rules:_ gauge постоянна в K, gravity убывает в K → если gravity стартует выше, знак crossing_process гарантированно меняется (пересечение); combined_gap = min(gauge,gravity) > 0 всюду. _P4:_ K* как точка смены знака на ПРОЦЕССЕ (nat→Q): первый K с crossing(K)≥0 ∧ crossing(K+1)<0 находится конечным поиском (is_crossing_point) ПРИ явном свидетеле K_large; полная теорема существования над архимедовостью НЕ доказана (Abort) — это P4-граница континуального предела.
 - **Classical counterpart.** Two physical scales crossing where their ratio passes through 1 (the textbook 'Planck scale' as the scale at which a gravitational and a gauge/quantum length become comparable), plus the discrete intermediate-value theorem (a sign-changing sequence on ℕ has an adjacent +/− pair). NEW here only as framing: the gap-crossing is recast as a sign change of a RealProcess (nat→Q), and the 'Planck scale' is a lattice resolution K* rather than a continuum scale; the full existence (without a supplied witness) is left Aborted because it needs an Archimedean bound the Q setting does not give for free.
 - **Tags.** mass-gap, gravity, gauge, crossing, planck-scale, process, ivt-nat, abort, new-framing, physics
-- **Notes.** STATUS header claims 25 Qed; actual Qed. count = 17 (header says 25, actual 17). Contains one Aborted theorem (crossing_exists) with an `admit.` inside the aborted proof — file remains assumption-clean (the admit is discarded by Abort). 0 Admitted, 0 own axioms.
+- **Notes.** STATUS header claims 25 Qed; actual Qed. count = 17 (header says 25, actual 17). Contains one Aborted theorem (crossing_exists) with an `admit.` inside the aborted proof — file remains assumption-clean (the admit is discarded by Abort). 0 Admitted, 0 own axioms. Dec 2026: the aborted attempt crossing_exists is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (23):**
 
@@ -2389,7 +2389,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `crossing_nonneg_gravity` | Lemma | crossing ≥ 0 ⟹ gauge_dominated (гравитация доминирует) |
 | `crossing_neg_gauge` | Lemma | crossing < 0 ⟹ gravity_dominated (калибровка доминирует) |
 | `is_crossing_point` | Definition | K — точка пересечения: crossing(K)≥0 ∧ crossing(S K)<0 |
-| `crossing_exists` | Theorem | ПОПЫТКА существования K* через классику+архимедовость — Aborted (admit на архимедовом шаге) |
+| `crossing_exists` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: ПОПЫТКА существования K* через классику+архимедовость — Aborted (admit на архимедовом шаге) |
 | `crossing_exists_simplified` | Theorem | ★ существование K* при ЯВНОМ свидетеле K_large<0 (IVT на nat индукцией) |
 | `crossing_analogy` | Theorem | аналогия с пересечением собственных значений j=0↔j=1 (= crossing_exists_simplified) |
 | `is_planck_scale` | Definition | планковский масштаб решётки = is_crossing_point |
@@ -2404,7 +2404,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Key lemmas (deep):**
 
 - **`crossing_exists_simplified`** - Рабочая теорема существования K*: дискретный IVT на nat — если crossing(0)≥0 и crossing(K_large)<0, индукцией по K_large находится первый K со сменой знака. Чисто конструктивно и честно, НО зависит от поданного свидетеля K_large, где щель уже отрицательна. Контраст с crossing_exists (полная версия) показателен. _(ivt-nat, crossing, constructive, conditional)_
-- **`crossing_exists`** - ЧЕСТНЫЙ ПРОВАЛ, помеченный Abort: попытка вывести существование K* БЕЗ свидетеля, из архимедовости (gravity→0, gauge>0 const), упирается в admit на архимедовом шаге и оборвана (Abort, комментарий «Would need Archimedean — make True»). Это P4-граница: над Q без завершённого предела «в конце концов отрицательно» не доказуемо без явной оценки. Файл не маскирует это — оставляет Abort и даёт условную версию. _(abort, archimedean, P4-boundary, honesty)_
+- **`crossing_exists`** - [Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. The text describes the earlier state.] ЧЕСТНЫЙ ПРОВАЛ, помеченный Abort: попытка вывести существование K* БЕЗ свидетеля, из архимедовости (gravity→0, gauge>0 const), упирается в admit на архимедовом шаге и оборвана (Abort, комментарий «Would need Archimedean — make True»). Это P4-граница: над Q без завершённого предела «в конце концов отрицательно» не доказуемо без явной оценки. Файл не маскирует это — оставляет Abort и даёт условную версию. _(abort, archimedean, P4-boundary, honesty)_
 - **`combined_gap_survives_crossing`** - Содержательное физическое утверждение: комбинированная щель = min(gauge,gravity) положительна при обеих положительных, т.е. масс-щель не исчезает при смене доминирующего сектора через K*. Доказательство — Q.min_glb_lt (min двух положительных положителен). Тривиально как лемма о min, но несёт интерпретацию «непрерывности физики». _(mass-gap, min, survival)_
 
 **Uniqueness - score 3 (new-framing).** Пересечение гравитационной и калибровочной масс-щелей как смены знака процесса nat→Q, с конструктивным дискретным IVT-существованием точки K* при явном свидетеле и устойчивостью комбинированной щели min(gauge,gravity)>0 на всех масштабах.
@@ -2456,7 +2456,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #744 - `src/process/ProcessDarkMatter.v` - score 2 (methods)
+## #744 - `src/process/ProcessDarkMatter.v` - score 1 (exposition)
 
 **Dark matter as a hidden 7th Role in extended E/R/R: SM-singlet, stable, mass (1/3)^L**
 
@@ -2511,7 +2511,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`dark_matter_candidate`** - «Капстоун»-теорема файла — конъюнкция трёх ТРИВИАЛЬНЫХ фактов: extended_nroles=7 (reflexivity), hidden_mass_ratio=1/27 (Qpow(1#3)3), err_nroles hidden_err=1 (reflexivity). Вся физическая нагрузка («это тёмная материя») лежит в ИМЕНАХ и комментариях, а не в доказанном. Element-сторона честна (счёт ролей, убывающая масса-процесс), но «кандидат ТМ» — постулат-интерпретация, не вывод. _(dark-matter, interpretation, trivial, over-branding)_
 - **`hidden_mass_decreasing`** - Наименее тривиальная лемма (реальная Q-арифметика, не reflexivity): масса-процесс m(L)=(1/3)^L монотонно убывает — Qmult_le_compat_nonneg на неотрицательной степени. Это содержательная часть «масса как процесс nat→Q» (Element-сторона иерархии); значение базы 1/3 и связь с «уровнем P3=3» постулированы. _(mass-process, monotone, Q-arithmetic)_
 
-**Uniqueness - score 2 (methods).** Кодирование hidden-sector/синглетной тёмной материи как расширения E/R/R-счётчика ролей 6→7 ([3;2;1;1]) с массой-процессом m(L)=(1/3)^L (Element-сторона: монотонно убывает, m_hidden/m_top=1/27).
+**Uniqueness - score 1 (exposition).** Кодирование hidden-sector/синглетной тёмной материи как расширения E/R/R-счётчика ролей 6→7 ([3;2;1;1]) с массой-процессом m(L)=(1/3)^L (Element-сторона: монотонно убывает, m_hidden/m_top=1/27).
 > _Caveat:_ OVER-BRANDING: «тёмная материя», «стабильна», «кандидат» — чистая интерпретация; доказанное — тривиально (err_nroles=1, (1/3)^3=1/27, reflexivity). Модель скрытого синглета (стерильная ТМ) — стандартный BSM-шаблон, ничего не выведено: число ролей 7, индекс синглета, база 1/3 и «уровень P3=3» все ПОСТУЛИРОВАНЫ. Единственный нетривиальный кусок — монотонность массы-процесса.
 
 ---
@@ -3193,7 +3193,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #760 - `src/process/ProcessElectroweak.v` - score 3 (new-framing)
+## #760 - `src/process/ProcessElectroweak.v` - score 2 (methods)
 
 **SU(2)xU(1)->U(1)_em electroweak breaking on a 3-site ERRSystem; charges Q=T3+Y/2, W/Z massive, photon massless**
 
@@ -3239,7 +3239,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`electron_charge`** - Q=T3+Y/2 даёт точно -1 для электрона (T3=-1/2,Y=-1) и 0 для нейтрино (vm_compute) — формула Гелл-Манна–Нишиджимы как рациональная арифметика. Заряды НЕ выведены, а получены подстановкой табличных (T3,Y); ценность — что заряды выходят целыми/нулевыми из полуцелых входов, Element-сторона. _(electric-charge, gell-mann-nishijima, Q-arithmetic)_
 - **`photon_massless`** - Безмассовость фотона = gauge_boson_mass 0 1 == 0, доказана ОДНОЙ ссылкой на massless_before из ProcessGoldstone. Несущая физика (несломанная U(1)_em -> безмассовый калибровочный бозон) живёт в импортируемом модуле; здесь это переобёрнуто под электрослабый ярлык. Тот же факт переиспользован в electroweak_from_err. _(photon, massless, delegation, goldstone)_
 
-**Uniqueness - score 3 (new-framing).** Электрослабое нарушение SU(2)xU(1)->U(1)_em разыграно на конечной 3-сайтовой ERRSystem: role-симметрия, Хиггс-нарушение на одном сайте, Q=T3+Y/2, W/Z массивны, фотон безмассов.
+**Uniqueness - score 2 (methods).** Электрослабое нарушение SU(2)xU(1)->U(1)_em разыграно на конечной 3-сайтовой ERRSystem: role-симметрия, Хиггс-нарушение на одном сайте, Q=T3+Y/2, W/Z массивны, фотон безмассов.
 > _Caveat:_ Учебниковый Хиггс-механизм; группа SU(2)xU(1) лишь в комментариях (формализована конечная role-симметрия S2xS1), заряды получены подстановкой (T3,Y), а массивность/безмассовость и счёт голдстоунов делегированы импортируемым ProcessGoldstone/HiggsMechanism (massless_before). ДРИФТ: заголовок '16 Qed', фактически 17 (electroweak_err завершается Defined., не Qed).
 
 ---
@@ -3612,7 +3612,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ классы ролей; элементы группы перестановок; факториалы role_count. _Roles:_ порядок группы симметрии ∏(n_r!); абелево vs неабелево; соответствие СМ (U(1)/SU(2)/SU(3)). _Rules:_ \|G\| = ∏_r fact(role_count r); абелево ⟺ все перестановки ролей коммутируют; число ролей определяет группу. _P4:_ порядок группы конечен и вычислим из конечного счёта элементов на роль (Element-сторона); НО общая положительность произведения НЕ доказана (group_order_positive прерван через admit/Abort) — выживает лишь тривиальный n=0 случай; соответствие S_n↦SU(n) живёт в комментарии, не в типе.
 - **Classical counterpart.** Classical: the symmetric group S_n as the permutation group of n indistinguishable elements, \|∏ S_{n_r}\| = ∏ (n_r!), and the heuristic Standard-Model gauge group SU(3)×SU(2)×U(1). NEW is only declaring symmetry_group_order Sys = ∏(n_r!) for an E/R/R Role partition and labelling 1/2/3 Roles as U(1)/SU(2)/SU(3); the S_n↦SU(n) 'correspondence' is asserted in comments only, and the general positivity of the product is left Abort-ed.
 - **Tags.** err, gauge-group, symmetric-group, factorial, standard-model, abelian, overclaim, abort, P4
-- **Notes.** DRIFT: STATUS header says 15 Qed, actual 12 (header counts the 15 declarations; group_order_positive is Abort-ed and 2 are Definitions). 0 Admitted (the admit is inside an Abort-ed lemma), 0 own axioms. standard_model_correspondence/nonabelian_from_role_interaction/role_determines_group/su2_has_two_roles/gauge_group_not_a_choice are thin wrappers.
+- **Notes.** DRIFT: STATUS header says 15 Qed, actual 12 (header counts the 15 declarations; group_order_positive is Abort-ed and 2 are Definitions). 0 Admitted (the admit is inside an Abort-ed lemma), 0 own axioms. standard_model_correspondence/nonabelian_from_role_interaction/role_determines_group/su2_has_two_roles/gauge_group_not_a_choice are thin wrappers. Dec 2026: the aborted attempt group_order_positive is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (15):**
 
@@ -3623,7 +3623,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `group_order_one_role` | Lemma | ★ 1 роль ⟹ \|G\|=fact(role_count 0) = n! |
 | `group_order_two_roles_example` | Lemma | fact 2 · fact 2 = 4 (Klein-four; конкретика) |
 | `factorial_pos` | Lemma | 0 < fact n (индукция) |
-| `group_order_positive` | Lemma | ABORT: общая 0<\|G\| НЕ доказана (admit внутри, лемма прервана) |
+| `group_order_positive` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: ABORT: общая 0<\|G\| НЕ доказана (admit внутри, лемма прервана) |
 | `group_order_pos_trivial` | Lemma | 0 < fact 0 (выживший тривиальный остаток позитивности) |
 | `is_abelian_symmetry` | Definition | все перестановки ролей коммутируют (σ∘τ = τ∘σ на сайтах) |
 | `id_commutes` | Lemma | тождественная перестановка коммутирует со всеми |
@@ -3637,7 +3637,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Key lemmas (deep):**
 
 - **`group_order_one_role`** - Единственный содержательный счётный результат: для системы с одной ролью порядок группы симметрии = fact(role_count 0) = n!, то есть \|S_n\|. Доказано разворачиванием fold_left + lia. Это классический факт (число перестановок n индистингвибельных элементов); используется ProcessERRGaugeSynthesis (what_is_derived). Остальные 'Theorem' этого файла — алиасы тривиальных фактов под широкими именами. _(group-order, factorial, symmetric-group, load-bearing)_
-- **`group_order_positive`** - ЧЕСТНЫЙ ПРОБЕЛ: общая положительность 0<\|G\| оставлена недоказанной — внутри admit, лемма закрыта Abort (поэтому 0 Admitted/0 Qed для неё, но и 0 содержания). Выживает лишь group_order_pos_trivial = 0<fact 0 (случай n=0), который и протаскивают капстоуны. То есть произведение-факториалов-положительно НЕ установлено в общем виде, хотя factorial_pos уже даёт покомпонентную положительность. _(abort, honest-gap, unproven-general)_
+- **`group_order_positive`** - [Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. The text describes the earlier state.] ЧЕСТНЫЙ ПРОБЕЛ: общая положительность 0<\|G\| оставлена недоказанной — внутри admit, лемма закрыта Abort (поэтому 0 Admitted/0 Qed для неё, но и 0 содержания). Выживает лишь group_order_pos_trivial = 0<fact 0 (случай n=0), который и протаскивают капстоуны. То есть произведение-факториалов-положительно НЕ установлено в общем виде, хотя factorial_pos уже даёт покомпонентную положительность. _(abort, honest-gap, unproven-general)_
 - **`standard_model_correspondence`** - ВНИМАНИЕ на оверклейм: имя+комментарий заявляют, что группа СМ SU(3)×SU(2)×U(1) отвечает E/R/R-системе с 3+2+1=6 типами ролей (и явно оговаривают 'НЕ доказано, что 3+2+1 — единственная структура'). Фактическое утверждение теоремы — fact 2 · fact 2 = 4. Связь S_n↦SU(n) и счёт 6 ролей — чистая проза. Re-framing физического словаря, не теорема. _(standard-model, overclaim, comment-vs-statement)_
 
 **Uniqueness - score 2 (methods).** Порядок калибровочной группы E/R/R-системы задан как ∏(role_count!) (произведение порядков S_n по ролям), с доказанными случаями 0/1 роли и примером Klein-four, плюс абелево ядро (id коммутирует).
@@ -3784,7 +3784,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ пути = списки рёбер (list nat); рёберные правила lerr_edge_rule; Wilson-петля = сумма правил по замкнутому пути. _Roles:_ открытый vs замкнутый путь; калибровочно-вариантная vs инвариантная наблюдаемая; area-law vs perimeter-law как роль фазы (confinement/deconfinement). _Rules:_ замкнутый путь => g-члены телескопируют => инвариант; открытый => сдвиг g(src)-g(tgt); композиция правил вдоль пути = наблюдаемая. _P4:_ наблюдаемые строятся как КОНЕЧНЫЕ суммы правил по конкретным конечным петлям (треугольник, квадрат) — каждое actual; 'полнота набора Wilson-петель' и 'area-law на больших петлях' лишь ЗАЯВЛЕНЫ, не достигнуты (потенциальная, не актуальная сторона).
 - **Classical counterpart.** Классика решёточной калибровочной теории: Wilson-петля = след упорядоченного произведения по замкнутому контуру — единственная локальная калибровочно-инвариантная наблюдаемая; критерий конфайнмента площадь-vs-периметр (Wilson 1974). ОТЛИЧИЕ/честность: здесь 'петля'=СУММА (абелева, лог) рёберных правил над Q, не след неабелева произведения; доказана инвариантность лишь для фиксированных треугольника/квадрата; area/perimeter-законы и конфайнмент ЛИШЬ ЗАЯВЛЕНЫ (геометрия не закодирована, петля площади не строится), 'полнота наблюдаемых' и 'SU(2) confines' не доказаны.
 - **Tags.** ERR, wilson-loop, gauge-invariance, confinement, lattice, over-branding, aborted-lemma, P4, methods
-- **Notes.** Header STATUS says 18 Qed; actual Qed. count = 12 (drift -6). wilson_concat_sum is Abort.ed with an admit inside (1 admit, 1 Abort) — NOT counted as Admitted, so admitted=0 honestly. 0 own axioms. Heavy physics over-branding: 5 'Theorem's claim confinement/completeness/mass-gap but prove only single-loop invariance or 0<nedges; satisfies_area_law/perimeter_law encode NO geometry (just 0<nedges).
+- **Notes.** Header STATUS says 18 Qed; actual Qed. count = 12 (drift -6). wilson_concat_sum is Abort.ed with an admit inside (1 admit, 1 Abort) — NOT counted as Admitted, so admitted=0 honestly. 0 own axioms. Heavy physics over-branding: 5 'Theorem's claim confinement/completeness/mass-gap but prove only single-loop invariance or 0<nedges; satisfies_area_law/perimeter_law encode NO geometry (just 0<nedges). Dec 2026: the aborted attempt wilson_concat_sum is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (20):**
 
@@ -3801,7 +3801,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `closed_paths_only_invariant` | Theorem | ★ заявлено 'только замкнутые инвариантны', доказан лишь сдвиг одного ребра |
 | `wilson_empty` | Lemma | Wilson пустого пути = 0 |
 | `wilson_single` | Lemma | Wilson одного ребра = правило ребра |
-| `wilson_concat_sum` | Lemma | АДДИТИВНОСТЬ по конкатенации — ABORTED (содержит admit, доказательство брошено) |
+| `wilson_concat_sum` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: АДДИТИВНОСТЬ по конкатенации — ABORTED (содержит admit, доказательство брошено) |
 | `wilson_is_rule_composition` | Theorem | ★ 'Wilson=композиция правил': доказаны лишь empty=0 и single=rule |
 | `satisfies_area_law` | Definition | area-law: 0<sigma /\ 0<nedges (геометрия НЕ закодирована) |
 | `satisfies_perimeter_law` | Definition | perimeter-law: 0<mu /\ 0<nedges (заглушка геометрии) |
@@ -3814,7 +3814,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Key lemmas (deep):**
 
 - **`wilson_triangle_invariant`** - Содержательное ядро (с square-аналогом): на замкнутом треугольнике/квадрате калибровочный сдвиг path_gauged_sum равен незатронутой wilson_loop_value — g-члены телескопируют по замкнутому контуру. Делегирует triangle_loop_invariant/square_loop_invariant из ProcessERRGauge. Это честная, доказанная локализация 'замкнутая петля = калибровочный инвариант' для фиксированных малых петель. _(wilson-loop, gauge-invariant, telescoping, core)_
-- **`wilson_concat_sum`** - ЧЕСТНЫЙ ПРОВАЛ: аддитивность Wilson по конкатенации (path_rule_sum (p1++p2)=sum p1+sum p2) оставлена недоказанной — fold_left_app сводит к лемме об аддитивности fold_left, но шаг закрыт 'admit' и лемма ABORTED (Abort.), поэтому НЕ входит в Qed-счёт и не загрязняет файл Admitted. Базовое и провабельное утверждение, которое здесь не доведено. _(aborted, admit-inside, additivity, gap)_
+- **`wilson_concat_sum`** - [Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. The text describes the earlier state.] ЧЕСТНЫЙ ПРОВАЛ: аддитивность Wilson по конкатенации (path_rule_sum (p1++p2)=sum p1+sum p2) оставлена недоказанной — fold_left_app сводит к лемме об аддитивности fold_left, но шаг закрыт 'admit' и лемма ABORTED (Abort.), поэтому НЕ входит в Qed-счёт и не загрязняет файл Admitted. Базовое и провабельное утверждение, которое здесь не доведено. _(aborted, admit-inside, additivity, gap)_
 - **`wilson_loops_complete`** - ФЛАГ ОВЕР-БРЕНДИНГА (физика): имя+комментарии заявляют 'Wilson-петли = ПОЛНЫЙ набор калибровочно-инвариантных наблюдаемых (переменные Мандельштама)', '289/384>0 => SU(2) confines', 'area-law => confinement'. Реально доказаны только: инвариантность квадрата (здесь), инвариантность треугольника (pmg_*), 0<sigma/0<mu/0<nedges (area/perimeter), нулевой сдвиг (spectral_gap_*). Геометрия петли (a x b, площадь, периметр) В ОПРЕДЕЛЕНИЯ НЕ ВХОДИТ — satisfies_area_law = '0<nedges'. Заявления о конфайнменте/массовой щели/полноте НЕ подкреплены. _(over-branding, confinement, mass-gap, honesty, physics)_
 
 **Uniqueness - score 2 (methods).** E/R/R-постановка Wilson-петли как суммы правил по замкнутому пути с машинно-доказанной калибровочной инвариантностью малых петель (треугольник/квадрат) через телескопирование g-членов.
@@ -5532,7 +5532,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ конкретные свидетели: single_edge_geom 1 (длина 1 != 1/2), калибр-конфиг с линком 0 != 1; round-trip G(F(G)), F(G(gc)). _Roles:_ строгая адъюнкция = роль, которой НЕТ; unit eta / counit eps = заблокированные роли-преобразования; metric_information / field_information = роли-меры. _Rules:_ сохранение длины морфизмом vs «G(F(G)) все длины 1/2» — несовместимы для не-1/2-геометрии; сохранение линка vs «F(G(gc)) все линки 1». _P4:_ обструкция = конечно-актуальный отпечаток: круговой обход проектирует на фикс-точку (все 1/2 / все 1), поэтому потеря информации НЕОБРАТИМА; невозможность точной адъюнкции = role-limit, а не дефект формализации — её и должна заменить процесс-адъюнкция (809).
 - **Classical counterpart.** Несуществование адъюнкции/естественного преобразования из-за несовместимости с сохраняемой структурой — стандартная категорная ситуация (как отсутствие сечения у забывающего функтора, теряющего данные). НОВО/ОТЛИЧНО лишь: конкретное Q-вычисление, что G∘F всё схлопывает к 1/2 (а F∘G к 1), отчего unit/counit блокируются. Физ-интерпретация «обструкция = квантовая гравитация» — авторский ярлык БЕЗ физсодержания: ни уравнений поля, ни ренормгруппы, ни наблюдаемой; это негативный категорный факт о паре намеренно тривиальных функторов.
 - **Tags.** no-go, adjunction-obstruction, geom-gauge, negative-result, P4, new-framing, quantum-gravity-claim, aborted-proof
-- **Notes.** STATUS-заголовок 15 Qed = фактически 15 Qed (OK). 20 именованных деклараций, НО no_strict_counit объявлен дважды: первая версия (стр.131) завершена Abort (не даёт Qed), рабочая версия (стр.162) с гипотезой сюръективности доказана; в lemmas[] указан один раз (доказанный). Физ-теоремы obstruction_is_physical и физ-комментарии — over-branding (квантовая гравитация без физсодержания).
+- **Notes.** STATUS-заголовок 15 Qed = фактически 15 Qed (OK). 20 именованных деклараций, НО no_strict_counit объявлен дважды: первая версия (стр.131) завершена Abort (не даёт Qed), рабочая версия (стр.162) с гипотезой сюръективности доказана; в lemmas[] указан один раз (доказанный). Физ-теоремы obstruction_is_physical и физ-комментарии — over-branding (квантовая гравитация без физсодержания). Dec 2026: the aborted attempt no_strict_counit is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (19):**
 
@@ -5562,7 +5562,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **`no_strict_unit_morphism`** - Главный негативный результат: если у G есть ребро длины != 1/2, то НЕ существует НИКАКОГО GeomMorphism G->G(F(G)). Доказательство красиво короткое: всякий GeomMorphism сохраняет длины (gm_preserves), но всякое ребро цели имеет длину 1/2 (GF_edges_are_half), поэтому требование совпадения длин ложно. Это честная теорема (отсутствие морфизма), но её сила целиком держится на том, что G∘F тривиализует все длины к 1/2 — то есть на встроенной тривиальности F из 808. _(no-go, unit, obstruction, negative)_
 - **`strict_adjunction_fails`** - Капстоун-конъюнкция: (1) есть геометрия, где unit падает; (2) есть калибр-конфиг, где counit падает; (3) F всегда теряет метрику (все линки->1); (4) круговой обход теряет поле (для пустого калибра). Делегирует к exists_non_half_geometry/exists_non_one_gauge/F_trivial_links/G_loses_fields_empty. Честный негативный результат об отсутствии строгой адъюнкции — мотивирует переход к процесс-адъюнкции (809). Слабое место: пункт (4) доказан лишь для ПУСТОГО калибра (field_information==0 тривиально), а не в общем. _(capstone, no-go, synthesis, weak-spot)_
-- **`no_strict_counit`** - Поучительный след процесса: первая версия (строка 131) пыталась доказать отсутствие counit из одного лишь существования линка != 1, но застряла (морфизм F(G(gc))->gc не обязан быть сюръективен на рёбрах) и ЧЕСТНО завершена Abort. Переформулированная версия (строка 162) добавляет гипотезу сюръективности на рёбрах — тогда линк gc совпадает с линком источника (=1 по FG_all_links_one), противореча != 1. Показывает, что counit-обструкция слабее unit-обструкции: нужна доп. гипотеза. _(counit, aborted-then-weakened, honesty, asymmetry)_
+- **`no_strict_counit`** - Поучительный след процесса: первая версия (убрана из файла в декабре 2026) пыталась доказать отсутствие counit из одного лишь существования линка != 1, но застряла (морфизм F(G(gc))->gc не обязан быть сюръективен на рёбрах) и ЧЕСТНО завершена Abort. Переформулированная версия добавляет гипотезу сюръективности на рёбрах — тогда линк gc совпадает с линком источника (=1 по FG_all_links_one), противореча != 1. Показывает, что counit-обструкция слабее unit-обструкции: нужна доп. гипотеза. _(counit, aborted-then-weakened, honesty, asymmetry)_
 
 **Uniqueness - score 3 (new-framing).** Честный негативный результат: строгая адъюнкция F⊣G не существует (unit требует все длины 1/2, counit — все линки 1, чему противоречат конкретные ℚ-свидетели), что мотивирует процесс-адъюнкцию 809 как P4-замену.
 > _Caveat:_ Несуществование адъюнкции из-за потери структуры — классическая категорная ситуация. Сила целиком держится на встроенной тривиальности F/G (808): схлопывание к 1/2 и 1. counit-обструкция СЛАБЕЕ (первая попытка no_strict_counit завершена Abort, рабочая версия требует доп. гипотезу сюръективности); пункт round-trip в strict_adjunction_fails доказан лишь для пустого калибра. «Обструкция = квантовая гравитация» — интерпретирующий ярлык без физсодержания (OVER-BRANDING).
@@ -5962,7 +5962,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #819 - `src/process/ProcessGrassmann.v` - score 3 (new-framing)
+## #819 - `src/process/ProcessGrassmann.v` - score 2 (methods)
 
 **Grassmann algebra over Q via index-list signs: nilpotency=Pauli, anticommutativity via inversion count**
 
@@ -6010,7 +6010,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`nilpotency_is_pauli`** - Нильпотентность theta_i^theta_i=0 реализована как self_overlap: [i] и [i] всегда имеют общий индекс (has_overlap=true), что в этом представлении означает зануление произведения. Отождествлено с исключением Паули. Содержательно тривиально (rewrite Nat.eqb_refl), ценность — концептуальная привязка ‘нильпотентность = два одинаковых фермиона на одном сайте = 0’. Классический факт в очень лёгкой кодировке через детектор пересечения, а не через настоящий продукт. _(nilpotency, pauli, overlap, framing)_
 - **`berezin_from_err`** - Показательный over-naming: теорема названа ‘берёзинский интеграл из E/R/R’ и в комментарии обещает ‘путевую сумму по фермионным конфигурациям = грассманов интеграл = конечное рациональное число’, но доказанное тело — лишь антисимметрия правила rule_antisymmetric sys i j == − rule_antisymmetric sys j i (через antisymmetric_is_antisymmetric). Никакого интеграла не вычисляется. Флаг честности: вывеска (Berezin integral, конечность) шире фактического содержания (антисимметрия R). _(overclaim-flag, berezin, narration-vs-proof)_
 
-**Uniqueness - score 3 (new-framing).** Конструктивное Q-представление грассмановой алгебры через отсортированные списки индексов: нильпотентность=исключение Паули как детектор пересечения, антикоммутативность как противоположность знаков, выведенная из явного счёта инверсий; всё конечно-рационально (2^n базис).
+**Uniqueness - score 2 (methods).** Конструктивное Q-представление грассмановой алгебры через отсортированные списки индексов: нильпотентность=исключение Паули как детектор пересечения, антикоммутативность как противоположность знаков, выведенная из явного счёта инверсий; всё конечно-рационально (2^n базис).
 > _Caveat:_ Внешняя/грассманова алгебра, знак шаффла (-1)^inv, theta^2=0=Паули, размерность 2^n — классика. Ново лишь обрамление в E/R/R + конструктивный знак для одиночек. Существенные пробелы: полный wedge-продукт произвольных базисов НЕ определён, антикоммутативность доказана только для одиночных генераторов, а ‘берёзинский интеграл’ (berezin_from_err) сведён к антисимметрии правила R — настоящего интеграла нет (over-naming). grassmann_dimension — лишь 4 значения 2^n.
 
 ---
@@ -6558,7 +6558,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #832 - `src/process/ProcessGWSpeed.v` - score 2 (methods)
+## #832 - `src/process/ProcessGWSpeed.v` - score 1 (exposition)
 
 **Gravitational-wave speed = c on the lattice (c_gw/c = 1 exactly) and 2 GW polarizations**
 
@@ -6591,7 +6591,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`gw_equals_em`** - Ядро файла: c_gw/c_em = 1. Но обе скорости ОПРЕДЕЛЕНЫ как 1 (gw_speed_lattice := 1, em_speed_lattice := 1), поэтому лемма = 1/1==1 (field). Это не вывод, а тавтология: постулат 'оба распространяются 1 ребро/шаг' встроен в определение. Сравнение с GW170817 (\|c_gw/c−1\|<10⁻¹⁵) — риторическое; эмпирика не предсказана, а постулирована. _(gw-speed, tautology, lattice, over-branding)_
 - **`gw_dof`** - Подсчёт физических степеней свободы: из 10 компонент симметричной метрики 4×4 вычитаются 4 калибровочных + 4 связи = 2 поперечные spin-2 поляризации. Классический линейный подсчёт (lia); верный, но тривиальный. _(dof-counting, polarizations, classical)_
 
-**Uniqueness - score 2 (methods).** Lattice/process restatement that GW and EM both move one edge per step (so the speed ratio is exactly 1) plus the standard 10−4−4=2 polarization count.
+**Uniqueness - score 1 (exposition).** Lattice/process restatement that GW and EM both move one edge per step (so the speed ratio is exactly 1) plus the standard 10−4−4=2 polarization count.
 > _Caveat:_ ОБА факта классичны (GR: c_gw=c, 2 поляризации). ОВЕР-БРЕНДИНГ: 'c_gw/c = 1 EXACTLY' не предсказано — обе скорости ОПРЕДЕЛЕНЫ =1, поэтому gw_equals_em тавтологична; сравнение с GW170817 риторично. n_metric_components импортируется из ProcessGravWave. Нет STATUS-заголовка с Qed-счётом.
 
 ---
@@ -9072,7 +9072,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #889 - `src/process/ProcessNoCloning.v` - score 3 (new-framing)
+## #889 - `src/process/ProcessNoCloning.v` - score 2 (methods)
 
 **No-cloning over Q[i]: linear |01⟩-slot 0 ≠ αβ true-clone cross-term; Wootters-Zurek finitely, from L2**
 
@@ -9119,7 +9119,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`no_cloning`** - Настоящее ядро и единственная нетривиальная теорема файла. Для \|αβ\|²>0 доказывает, что \|01⟩-компонента линейного выхода (всегда 0, lemma linear_01_zero) не может равняться \|01⟩-компоненте истинного клона (=αβ, lemma true_clone_01): из предполагаемого равенства транзитивностью выводится re(αβ)=0 и im(αβ)=0, откуда qi_norm2(αβ)=0, противоречие с гипотезой >0 (lra). Аргумент классический (Wootters-Zurek-Dieks), НО исполнен полностью над рациональным гауссовым полем Q[i] через ring/lra — континуум амплитуд не нужен. Это честный «Element-side» вариант: одна рациональная пара α=β=5/7 уже реализует запрет. _(no-cloning, Q[i], cross-term, rational-QM, real-content)_
 - **`no_cloning_from_l2`** - E/R/R-обёртка над no_cloning: запрет читается как закон L2 (¬(A∧¬A)) — «клонер линеен» (A) и «клонер выдаёт \|ψ⟩\|ψ⟩ для суперпозиций» (¬A) несовместны, и поскольку линейность правил структурна, отказывает именно клонирование. Тело = apply no_cloning, то есть содержания сверх no_cloning нет; ценность — связывание стандартного результата с законом не-противоречия E/R/R. Комментарии файла («★★★») слегка пере-брендируют классику. _(L2, non-contradiction, err-framing, wrapper)_
 
-**Uniqueness - score 3 (new-framing).** Теорема о невозможности клонирования исполнена конечно над рациональным гауссовым полем Q[i] (различие в слоте |01⟩: 0 ≠ αβ) и переформулирована как закон L2/E/R/R-линейности; одна рациональная пара 5/7 реализует запрет без континуума амплитуд.
+**Uniqueness - score 2 (methods).** Теорема о невозможности клонирования исполнена конечно над рациональным гауссовым полем Q[i] (различие в слоте |01⟩: 0 ≠ αβ) и переформулирована как закон L2/E/R/R-линейности; одна рациональная пара 5/7 реализует запрет без континуума амплитуд.
 > _Caveat:_ Сам no-cloning классичен (Wootters-Zurek-Dieks 1982). Ново только Q[i]-конечное исполнение и L2/E/R/R-обёртка (no_cloning_from_l2/_from_err — обёртки, тело = apply). Линейность клонера ПОСТУЛИРОВАНА (linear_clone_output задано), а не выведена из общей теории операций. Комментарии слегка оверклеймят («★★★»).
 
 ---
@@ -11846,7 +11846,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #948 - `src/process/ProcessRGWeinberg.v` - score 3 (new-framing)
+## #948 - `src/process/ProcessRGWeinberg.v` - score 2 (methods)
 
 **Dual toy-RG flow SU(2)×U(1): ratio process r=u_y/u_w runs from GUT 3/5 toward observed**
 
@@ -11899,7 +11899,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`rg_hyper_mild`** - Определяющий выбор файла: U(1)-карта u(2−u) с неподвижной точкой 1. Леммы fp1/increases_small/decreases_large/nonneg аккуратно доказывают её динамику (рост к 1 снизу, убывание сверху) через ring+lra. Математически чисто; но это ТОЙНАЯ логистическая карта, подобранная под нужное поведение U(1), а не реальная однопетлевая β-функция гиперзаряда. Вся «выводимость» бега опирается на этот постулированный вид. _(toy-map, fixed-point, U(1), logistic, posited)_
 - **`ratio_step2`** - r(2)=38976/109375 точным vm_compute из пары (175/64, 609/625). Демонстрирует метод: точная рациональная арифметика двойной итерации без округления — Element-сторона (каждый шаг конечно-актуален). Ценность методическая; число само по себе — координата выбранной траектории. _(exact-Q, vm_compute, ratio)_
 
-**Uniqueness - score 3 (new-framing).** Двойной RG-поток SU(2)×U(1) переосмыслен как P4-процесс пар связей с точной Q-арифметикой; отношение-процесс r=u_y/u_w и sin²θ_W=r/(1+r) монотонно убывают от GUT-значения 3/8 к наблюдаемому, неподвижные точки 4 и 1 как role-limit.
+**Uniqueness - score 2 (methods).** Двойной RG-поток SU(2)×U(1) переосмыслен как P4-процесс пар связей с точной Q-арифметикой; отношение-процесс r=u_y/u_w и sin²θ_W=r/(1+r) монотонно убывают от GUT-значения 3/8 к наблюдаемому, неподвижные точки 4 и 1 как role-limit.
 > _Caveat:_ RG-бег sin²θ_W классичен. Обе карты (rg_step, rg_hyper_mild=u(2−u)) ПОСТУЛИРОВАНЫ — неподвижные точки 4,1 выбраны вручную, не β-функции; предсказателен лишь GUT-конец 3/8 (счёт зарядов SU(5)), всё остальное задаёт выбранная динамика. Структурный исток over-branding'а sin²θ_W=3/13. Заголовок 28 Qed, фактически 23.
 
 ---
@@ -12071,7 +12071,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #953 - `src/process/ProcessSchwarzschildRegge.v` - score 3 (new-framing)
+## #953 - `src/process/ProcessSchwarzschildRegge.v` - score 2 (methods)
 
 **Discrete Schwarzschild black hole on a radial Regge lattice over ℚ; no singularity as a process**
 
@@ -12119,7 +12119,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`schwarzschild_no_singularity`** - ЗАЯВЛЕНО как капстоун «нет сингулярности», но ФОРМАЛЬНОЕ содержание теоремы — тривиальное ∀ℓ, 0<ℓ⟹0<ℓ; вся суть («решётка конечна, рёбра Q-значны, нет r=0, нет ∞-кривизны, сингулярность = внутренняя граница») живёт в КОММЕНТАРИИ, не в типе. Это over-branding: имя обещает результат, который не доказан как пропозиция. Честно: дискретность УБИРАЕТ континуумные патологии по построению (нет r=0, всё над Q конечно), но формализован лишь тривиум. _(over-branding, no-singularity, comment-not-theorem, honesty-flag)_
 - **`schwarzschild_process`** - P4-ядро файла: чёрная дыра предъявлена как процесс K↦total_curvature(S K) — на каждом разрешении конечная Q-решётка с явными длинами рёбер. Это переоснащение Regge-исчисления в процессную онтологию: геометрия = потенциальное nat→Q разворачивание, а не завершённое многообразие с сингулярностью. Содержательно ново только обрамление; кривизна, горизонт и метрика — классическая ОТО. _(process, regge, resolution-indexed, new-framing)_
 
-**Uniqueness - score 3 (new-framing).** Шварцшильдовская чёрная дыра на радиальной Regge-решётке над ℚ: горизонт = конкретная оболочка (f=0), кривизна = отклонение рёбер, геометрия = процесс по разрешению; дискретность по построению устраняет r=0-сингулярность и бесконечную кривизну.
+**Uniqueness - score 2 (methods).** Шварцшильдовская чёрная дыра на радиальной Regge-решётке над ℚ: горизонт = конкретная оболочка (f=0), кривизна = отклонение рёбер, геометрия = процесс по разрешению; дискретность по построению устраняет r=0-сингулярность и бесконечную кривизну.
 > _Caveat:_ Метрика f=1−2M/r, горизонт r=2M, сингулярность r=0 и Regge-исчисление классичны (ОТО). Ново только процессное/P4-обрамление. ОВЕР-БРАНДИНГ: theorem `schwarzschild_no_singularity` доказывает лишь тривиальное 0<ℓ⟹0<ℓ — заявленное «нет сингулярности» содержится в комментарии, не в пропозиции. Header drift: STATUS заявляет 22 Qed, фактически 17.
 
 ---
@@ -13718,7 +13718,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ ERRSystem (mkERR: nsites, nroles, role, rule, role_valid); возмущённые системы break_rule / break_rule_site; целевой сайт/роль и сила strength∈Q. _Roles:_ is_role_symmetric — правило-роль, зависящая только от ролей (gauge); broken — роль с пониженной симметрией; broken_symmetry_order — размер остаточной группы; масса = роль сломанного генератора. _Rules:_ break_rule_site добавляет +strength к R(i,·) при i=target_site; сломанная система не симметрична, ЕСЛИ исходная была симметрична и есть второй сайт той же роли (j≠site). _P4:_ конечная актуальность: симметрия определена квантором по конечному набору сайтов <nsites; breaking = добавление различающего одного Element (сайт), а не роль. Ключевой P4-урок файла: ОТЛИЧИЕ должно опираться на конкретный Element (сайт), не на роль — Role-зависимый break сам Role-симметричен (доказано отрицательно в Abort-комментариях). breaking_process = монотонный конечный процесс strength=n/100, переход на шаге 1.
 - **Classical counterpart.** Классика: спонтанное нарушение калибровочной симметрии и механизм Хиггса (массивные W/Z из сломанных генераторов, безмассовые фотон/глюон из несломанных); понижение порядка группы при выборе вакуума. Здесь ОТЛИЧАЕТСЯ: симметрия определена комбинаторно над конечной ERR-решёткой (R(i,j) функция ролей), «нарушение» = аддитивное Q-возмущение одному сайту, «масса» лишь ИМЕНОВАНА (mass_from_breaking сводится к breaking_at_0, без спектра/щели). Понижение порядка группы проверено на единственном примере 4→2, не как теорема. Хиггс-поле, вакуумное среднее, голдстоуны отсутствуют.
 - **Tags.** process, symmetry-breaking, higgs, ERR, role-vs-site, honest-failure, aborted, new-framing, physics-flavoured
-- **Notes.** STATUS-заголовок заявляет 20 Qed; фактически 16 Qed (Grep). 0 Admitted (две незавершённые попытки закрыты через `admit. Abort.`, в среду НЕ входят), 0 axioms. Расхождение заголовок=20 / факт=16. Внимание: файл сознательно содержит 2 ABORTED-леммы с развёрнутым разбором, почему первое определение break_rule не ломает Role-симметрию — это документация, не теоремы.
+- **Notes.** STATUS-заголовок заявляет 20 Qed; фактически 16 Qed (Grep). 0 Admitted (две незавершённые попытки закрыты через `admit. Abort.`, в среду НЕ входят), 0 axioms. Расхождение заголовок=20 / факт=16. Внимание: файл сознательно содержит 2 ABORTED-леммы с развёрнутым разбором, почему первое определение break_rule не ломает Role-симметрию — это документация, не теоремы. Dec 2026: the aborted attempts broken_not_symmetric, site_break_not_symmetric are removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (23):**
 
@@ -13731,9 +13731,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `break_zero_preserves` | Lemma | break силой 0 сохраняет исходное правило |
 | `break_modifies_target` | Lemma | для target-роли правило получает +strength |
 | `break_preserves_other` | Lemma | для не-target роли правило не меняется |
-| `broken_not_symmetric` | Lemma | ✗ ABORTED (admit. Abort.): попытка доказать что Role-break ломает симметрию ПРОВАЛИВАЕТСЯ — в комментариях вскрыто, что break_rule на самом деле Role-симметричен |
+| `broken_not_symmetric` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: ✗ ABORTED (admit. Abort.): попытка доказать что Role-break ломает симметрию ПРОВАЛИВАЕТСЯ — в комментариях вскрыто, что break_rule на самом деле Role-симметричен |
 | `break_rule_site` | Definition | site-зависимый break: +strength при i=target_site (различает ОДИН сайт внутри роли) |
-| `site_break_not_symmetric` | Lemma | ✗ ABORTED (admit. Abort.): без посылки симметрии исходной системы вывод не проходит — мотивирует следующую clean-версию |
+| `site_break_not_symmetric` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: ✗ ABORTED (admit. Abort.): без посылки симметрии исходной системы вывод не проходит — мотивирует следующую clean-версию |
 | `site_break_destroys_symmetry` | Lemma | ★ ЧИСТАЯ версия: исходно симметричная + strength≠0 + второй сайт той же роли ⟹ site-break НЕ Role-симметричен (lra) |
 | `broken_symmetry_order` | Definition | остаточный порядок: fold_left произведения fact(role_count) по ролям, пропуская target_role |
 | `broken_order_zero_roles` | Lemma | 0 ролей ⟹ broken order = 1 |
@@ -13751,7 +13751,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Key lemmas (deep):**
 
 - **`site_break_destroys_symmetry`** - Несущая теорема файла и единственная честная: ЕСЛИ исходная ERRSystem Role-симметрична, strength≠0, и есть второй сайт j≠site той же роли — то site-зависимый break (плюс strength только сайту site) не Role-симметричен. Доказательство аккуратное: симметрия дала бы R_broken(site,site)==R_broken(j,site); левая = R(site,site)+strength, правая = R(j,site)+0; исходная симметрия даёт R(site,site)==R(j,site); вычитание ⟹ strength==0, противоречие (lra). Это корректная формализация «нарушение симметрии должно различать конкретный Element (сайт), а не роль». _(symmetry-breaking, site-dependent, load-bearing, P4-element)_
-- **`broken_not_symmetric`** - ★ ОБРАЗЦОВО-ЧЕСТНЫЙ ПРОВАЛ (admit. Abort. — НЕ входит в среду, 0 Admitted): ~40 строк комментария-рассуждения, в котором автор обнаруживает, что первоначальное определение break_rule (возмущение по role(i)) само Role-симметрично, ибо Nat.eqb(role(i),target) зависит лишь от роли — значит сломать Role-симметрию через роль НЕЛЬЗЯ. Это и есть содержательный P4-урок: различитель обязан цепляться за Element (сайт). Файл сохраняет неудачную попытку как документацию, а не прячет её — редкий пример отрицательного результата в репозитории. _(aborted, honest-failure, role-vs-site, negative-result)_
+- **`broken_not_symmetric`** - [Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. The text describes the earlier state.] ★ ОБРАЗЦОВО-ЧЕСТНЫЙ ПРОВАЛ (admit. Abort. — НЕ входит в среду, 0 Admitted): ~40 строк комментария-рассуждения, в котором автор обнаруживает, что первоначальное определение break_rule (возмущение по role(i)) само Role-симметрично, ибо Nat.eqb(role(i),target) зависит лишь от роли — значит сломать Role-симметрию через роль НЕЛЬЗЯ. Это и есть содержательный P4-урок: различитель обязан цепляться за Element (сайт). Файл сохраняет неудачную попытку как документацию, а не прячет её — редкий пример отрицательного результата в репозитории. _(aborted, honest-failure, role-vs-site, negative-result)_
 - **`breaking_is_phase_transition`** - Связывает процессную картину с переходом: breaking_process строит семейство систем со strength=n/100; на n=0 система несломана (breaking_at_0), а на n=1 уже не Role-симметрична (через site_break_destroys_symmetry). «Фаза» здесь — дискретный шаг конечного процесса, а не термодинамический предел; результат условен на тех же посылках (исходная симметрия + сайт-двойник). _(process, phase-transition, step-1)_
 
 **Uniqueness - score 2 (methods).** Нарушение Role-симметрии правила формализовано над ERR-решёткой с ключевым (и доказанным отрицательно) наблюдением: различитель обязан опираться на конкретный Element-сайт, а не на роль; чистая теорема site_break_destroys_symmetry + процессная картина перехода на шаге 1.

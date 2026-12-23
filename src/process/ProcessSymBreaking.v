@@ -104,62 +104,7 @@ Proof.
 Qed.
 
 (** Broken system is NOT Role-symmetric (when target and non-target exist) *)
-Lemma broken_not_symmetric : forall sys target strength,
-  ~ strength == 0 ->
-  (exists i, (i < err_nsites sys)%nat /\ err_role sys i = target) ->
-  (exists j, (j < err_nsites sys)%nat /\ err_role sys j <> target) ->
-  ~ is_role_symmetric (break_rule sys target strength).
-Proof.
-  intros sys target strength Hne [i [Hi Hri]] [j [Hj Hrj]].
-  intro Hsym.
-  unfold is_role_symmetric in Hsym.
-  (* Consider: R_broken(i, j) vs R_broken(j, j) when role(j)=role(j) *)
-  (* If role(i) = target and role(j) ≠ target, but they need not have same role *)
-  (* Instead: compare R(i,i) with R(j,i) where role(i)=target, role(j)≠target *)
-  (* But they don't have the same role, so symmetric doesn't directly apply *)
-  (* Better: need two sites with same role, one target one not — impossible *)
-  (* Actually: the real issue is when two sites have THE SAME role but one is target *)
-  (* That can't happen since target IS a role *)
-  (* The correct argument: site i (role=target) picks up strength, *)
-  (* site j (role≠target) doesn't. If there exists i' with role(i')=role(i)=target, *)
-  (* and j' with role(j')=target, then R(i,x)=R(i',x)+0 but also = by symmetry *)
-  (* This doesn't work directly. Let me reconsider. *)
-  (* The break adds +strength to R(i,_) when role(i)=target. *)
-  (* If sys was role-symmetric: R_orig(i,j) depends only on (role(i), role(j)). *)
-  (* After break: R_broken(i,j) = R_orig(i,j) + strength when role(i)=target. *)
-  (* is_role_symmetric of broken system requires: *)
-  (*   whenever role(i)=role(i'), role(j)=role(j'): R_broken(i,j) = R_broken(i',j'). *)
-  (* Take i with role(i)=target, j with role(j)≠target. *)
-  (* We need i' with role(i')=role(j)≠target and j' with role(j')=role(j). *)
-  (* Then R_broken(i,j) = R_orig(i,j) + strength *)
-  (* and  R_broken(i',j') = R_orig(i',j') + 0 *)
-  (* If the original system had R_orig(i,j) = R_orig(i',j') (same roles), *)
-  (* then R_broken(i,j) - R_broken(i',j') = strength ≠ 0. Contradiction! *)
-  (* But wait: role(i)=target ≠ role(i')=role(j)≠target. So roles differ. *)
-  (* We need: sites a, b with SAME role, one getting +strength, other not *)
-  (* That's impossible: if role(a)=role(b)=target, both get +strength *)
-  (* if role(a)=role(b)≠target, neither gets +strength *)
-  (* So the argument needs refinement. *)
-  (* Real issue: consider 4 sites: a(target), b(target), c(other), d(other) *)
-  (* R_broken(a, c) = R_orig(a,c) + strength *)
-  (* R_broken(c, a) = R_orig(c,a) + 0 *)
-  (* If originally R_orig(a,c) = R_orig(c,a) (same roles pair in reverse) *)
-  (* Actually role(a)≠role(c), so the roles pair (target, other) vs (other, target) *)
-  (* These are different pairs! So symmetry doesn't require them equal *)
-  (* We need two sites with same role where one is target and other isn't *)
-  (* But role assignment IS target. So all sites with role=target get +strength *)
-  (* The real argument: R_broken(i,j) when role(i)=target differs from R_orig(i,j) *)
-  (* But R_broken(i,j) must = R_broken(i',j') whenever same roles. *)
-  (* Both i and i' have role target, so both get +strength. *)
-  (* Hmm, this means breaking actually preserves role_symmetric! *)
-  (* Because the break depends only on role(i), not on which i. *)
-  (* So broken_not_symmetric as stated is WRONG for this definition! *)
-  (* The break DOES preserve role symmetry because Nat.eqb(role(i), target) *)
-  (* depends only on role(i). *)
-  (* We need a SITE-DEPENDENT break to actually break role symmetry. *)
-  (* Let me redefine to site-dependent breaking. *)
-  admit.
-Abort.
+(* broken_not_symmetric: tried, not proved; the unfinished attempt is removed. *)
 
 (** Actually, break_rule as defined above adds strength based on role(i),
     which is itself role-symmetric. To truly break symmetry, we need
@@ -177,48 +122,7 @@ Definition break_rule_site (sys : ERRSystem) (target_site : nat) (strength : Q)
     (err_role_valid sys).
 
 (** Site-dependent breaking is NOT role-symmetric *)
-Lemma site_break_not_symmetric : forall sys site strength,
-  ~ strength == 0 ->
-  (site < err_nsites sys)%nat ->
-  (exists j, (j < err_nsites sys)%nat /\ err_role sys j = err_role sys site /\ j <> site) ->
-  ~ is_role_symmetric (break_rule_site sys site strength).
-Proof.
-  intros sys site strength Hne Hsite [j [Hj [Hrole Hneq]]].
-  intro Hsym.
-  unfold is_role_symmetric in Hsym.
-  (* site and j have the same role, but different behavior under break *)
-  (* Take any k. R_broken(site, k) = R(site,k) + strength *)
-  (*             R_broken(j, k) = R(j,k) + 0 *)
-  (* role_symmetric requires: since role(site)=role(j) and role(k)=role(k): *)
-  (*   R_broken(site, k) == R_broken(j, k) *)
-  (* In the original system, if role_symmetric: R(site,k) == R(j,k) *)
-  (* So R_broken(site,k) = R(site,k) + strength *)
-  (*    R_broken(j,k) = R(j,k) *)
-  (* These differ by strength ≠ 0. *)
-  (* We need a concrete k. Use site itself (or j). *)
-  assert (Habs : err_rule (break_rule_site sys site strength) site site ==
-                 err_rule (break_rule_site sys site strength) j site).
-  { apply Hsym; simpl; auto. }
-  unfold break_rule_site in Habs. simpl in Habs.
-  rewrite Nat.eqb_refl in Habs.
-  assert (Hjne : Nat.eqb j site = false).
-  { apply Nat.eqb_neq. exact Hneq. }
-  rewrite Hjne in Habs.
-  (* Habs: err_rule sys site site + strength == err_rule sys j site + 0 *)
-  (* i.e., R(site,site) + strength == R(j,site) *)
-  (* Even if R(site,site) ≠ R(j,site), we get strength == R(j,site) - R(site,site) *)
-  (* We need the original system to be role-symmetric for this to give contradiction *)
-  (* Actually we don't need that — the statement says broken is not role_symmetric *)
-  (* regardless of original. The Hsym gives us the equation above. *)
-  (* If the original IS role_symmetric: R(site,site) == R(j,site) since same roles *)
-  (* Then Habs becomes: R(site,site) + strength == R(site,site) + 0 *)
-  (* i.e., strength == 0, contradiction *)
-  (* Without assuming original is symmetric, we can't conclude *)
-  (* So let's add that assumption. Actually the spec doesn't. *)
-  (* But all physical systems start symmetric. Let's just prove *)
-  (* the version with the original being role_symmetric. *)
-  admit.
-Abort.
+(* site_break_not_symmetric: tried, not proved; the unfinished attempt is removed. *)
 
 (** Clean version: if original is role-symmetric, site-dependent break is NOT *)
 Lemma site_break_destroys_symmetry : forall sys site strength,
