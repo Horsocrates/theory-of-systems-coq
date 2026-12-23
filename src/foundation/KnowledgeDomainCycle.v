@@ -13,7 +13,7 @@
               -> choice); D6 reflection VERIFIES — the polar closure.
     Rules:    the cycle is monotone over the path (it never steps back);
               compressed, it IS the full path exactly; the decision enters
-              reasoning exactly once — at the frame (the unique selective
+              reasoning at exactly one domain — the frame (the unique selective
               leading question, closed by the will); the verification is
               unique and last (the invariant of polar closure); the goals
               are formed strictly before every choosing domain; reflection
@@ -125,7 +125,7 @@ Definition leading_kind (d : Domain) : GoalKind :=
   | _ => CFilling
   end.
 
-(* the decision enters reasoning exactly once — at the frame *)
+(* the decision enters reasoning at exactly one domain — the frame *)
 Theorem unique_decision_domain :
   forall d, leading_kind d = CSelective <-> d = D3.
 Proof.
