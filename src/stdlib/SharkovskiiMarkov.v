@@ -73,7 +73,7 @@ Lemma adj_row1_sum : (period3_adj (S O) O + period3_adj (S O) (S O) = S (S O))%n
 Proof. simpl. reflexivity. Qed.
 
 (** Trace 1 and determinant -1: the coefficients of lambda^2 - lambda - 1 *)
-(** The golden ratio (1+sqrt5)/2 is a root of this polynomial: not proved here *)
+(** The golden ratio, a role-limit, is a root of this polynomial: not proved here *)
 (** Proved: the values of the trace and of the determinant *)
 Lemma golden_char :
   (period3_adj O O + period3_adj (S O) (S O) = S O)%nat /\
