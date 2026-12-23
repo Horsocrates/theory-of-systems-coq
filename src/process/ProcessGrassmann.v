@@ -2,16 +2,16 @@
 
     Theory of Systems — Step 4 Phase 21: Fermions from E/R/R (File 3)
 
-    Elements: GrassmannBasis, GrassmannElement, wedge product
-    Roles:    anticommutativity, nilpotency, Berezin integral
-    Rules:    theta_i ^ theta_j = -theta_j ^ theta_i, theta_i ^ theta_i = 0
+    Elements: GrassmannBasis, GrassmannElement, has_overlap, merge_sign
+    Roles:    overlap of indices (nilpotency), sign of a merge (anticommutativity)
+    Rules:    merge signs of [i],[j] and [j],[i] are opposite; [i] overlaps with itself
     Status:   complete
 
-    Fermionic variables satisfy: theta_i * theta_j = -theta_j * theta_i
-    In particular: theta_i * theta_i = 0 (nilpotent = Pauli exclusion)
+    Model in view: theta_i * theta_j = -theta_j * theta_i
+    In particular: theta_i * theta_i = 0 (nilpotent, read as Pauli exclusion)
 
-    Over Q: we represent Grassmann algebra as the exterior algebra
-    on a finite Q-vector space. All computations exact and rational.
+    Over Q: elements are lists of coefficients with index lists. The product
+    of elements and the Berezin integral are not defined in this file.
 
     STATUS: 15 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -102,16 +102,16 @@ Proof.
   rewrite H. simpl. reflexivity.
 Qed.
 
-(** Nilpotency: theta_i wedge theta_i = 0 (overlap detected) *)
+(** Overlap of [i] with itself is detected (reading: theta_i wedge theta_i = 0) *)
 Theorem wedge_nilpotent : forall i,
   has_overlap [i] [i] = true.
 Proof. apply self_overlap. Qed.
 
-(** This IS Pauli exclusion in algebraic form *)
+(** The same overlap fact; reading: Pauli exclusion in algebraic form *)
 Theorem nilpotency_is_pauli :
-  (* theta_i ^ theta_i = 0 *)
+  (* Reading: theta_i ^ theta_i = 0 *)
   (* = "two identical fermions at same site -> zero" *)
-  (* = Pauli exclusion *)
+  (* = Pauli exclusion; the product is not defined in this file *)
   forall i, has_overlap [i] [i] = true.
 Proof. intros. apply self_overlap. Qed.
 
@@ -183,20 +183,20 @@ Qed.
 (*  Part IV: Connection to E/R/R  (~4 lemmas)                         *)
 (* ================================================================== *)
 
-(** Fermionic E/R/R Rule R(i,j) corresponds to Grassmann product *)
+(** Opposite merge signs again; the E/R/R Rules are not in the statement *)
 Theorem err_rule_is_grassmann :
-  (* The fermionic Rules of an ERR system correspond to *)
+  (* Reading: the fermionic Rules of an ERR system correspond to *)
   (* Grassmann products of generators at each site *)
   (* R(i,j) = coeff * theta_i ^ theta_j = -coeff * theta_j ^ theta_i = -R(j,i) *)
   forall i j, (i <> j)%nat ->
   (merge_sign [i] [j] * merge_sign [j] [i] = -1)%Z.
 Proof. intros. apply wedge_anticommutative. exact H. Qed.
 
-(** The fermionic path integral = Grassmann integral *)
+(** The antisymmetric part of a Rule changes sign when i and j are exchanged *)
 Theorem berezin_from_err :
-  (* The path sum over fermionic configurations *)
-  (* = a Grassmann integral over Q *)
-  (* = a finite rational number (no divergence) *)
+  (* Reading (horizon): the path sum over fermionic configurations *)
+  (* = a Grassmann integral over Q; *)
+  (* no integral is defined in this file *)
   forall sys i j, rule_antisymmetric sys i j == - rule_antisymmetric sys j i.
 Proof. intros. apply antisymmetric_is_antisymmetric. Qed.
 

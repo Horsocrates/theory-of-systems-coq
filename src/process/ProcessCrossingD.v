@@ -101,11 +101,11 @@ Definition is_crossing_point_D (beta kappa L : Q) (D K : nat) : Prop :=
   0 <= crossing_D beta kappa L D K /\
   crossing_D beta kappa L D (S K) < 0.
 
-(** Higher D → K* is larger (gravity drops faster) *)
+(** A crossing step K* exists when the difference changes sign *)
 Theorem K_star_depends_on_D :
-  (* K*^D = 384κL^D / 289 *)
-  (* Higher D: K* = L · (384κ/289)^{1/D} *)
-  (* As D increases, K* grows (more lattice sites needed) *)
+  (* Premises: the difference is nonnegative at step 0 *)
+  (* and negative at some step K_large *)
+  (* Comparison of K* for different D is not stated *)
   forall beta kappa L D K_large,
   0 <= crossing_D beta kappa L D 0%nat ->
   crossing_D beta kappa L D K_large < 0 ->

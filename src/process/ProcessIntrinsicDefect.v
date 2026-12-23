@@ -1,10 +1,10 @@
-(** * ProcessIntrinsicDefect.v — Genuine Information Loss Metric
+(** * ProcessIntrinsicDefect.v — Round-Trip Defect Measured by Total Length
 
     Theory of Systems - Phase 37: Adjunction Rigor (File 2)
 
     Elements: geom_distance, intrinsic_defect, relative_defect
-    Roles:    W4 fix: genuine metric, not trivial defect/n -> 0
-    Rules:    intrinsic_defect = |G - round_trip(G)| is real info loss
+    Roles:    W4 fix: a pseudometric on total lengths instead of defect/n -> 0
+    Rules:    intrinsic_defect = |total length of G - total length of round_trip(G)|
     Status:   complete
 
     W4 FIX: Instead of defect/n -> 0 (trivially true for any bounded
@@ -266,7 +266,7 @@ Qed.
 
 Theorem phase_37_complete :
   (* W3: EffLengthFn typeclass — choice doesn't matter *)
-  (* W4: intrinsic_defect = genuine info loss metric *)
+  (* W4: intrinsic_defect is nonneg, and zero for the empty geometry *)
   (* Both weaknesses resolved *)
   (forall G, 0 <= intrinsic_defect G) /\
   (forall n, intrinsic_defect (empty_geom n) == 0).

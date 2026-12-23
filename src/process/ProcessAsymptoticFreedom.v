@@ -2,9 +2,9 @@
 
     Theory of Systems — Step 5 Phase 25: Lattice Blocking → RG Flow (File 3)
 
-    Elements: discrete_beta, beta_from_u, af_coupling_process
-    Roles:    beta function sign, AF in UV, confinement in IR
-    Rules:    discrete beta > 0 for 0 < u < 4 → AF + confinement derived
+    Elements: discrete_beta, coupling_sq, af_coupling_process
+    Roles:    beta function sign (reading: AF in UV, confinement in IR)
+    Rules:    discrete beta > 0 for 0 < u < 4, zero at u = 0 and u = 4
     Status:   complete
 
     The discrete beta function: β(u) = u' − u = u(1 − u/4).
@@ -146,7 +146,7 @@ Proof. unfold rg_step. vm_compute. reflexivity. Qed.
 Lemma concrete_rg_step_2 : rg_step (7#4) == 175 # 64.
 Proof. unfold rg_step. vm_compute. reflexivity. Qed.
 
-(** The coupling grows: 1 < 7/4 < 161/64 < ... < 4 *)
+(** Four rationals in increasing order; the steps of the map are 1 → 7/4 → 175/64 *)
 Lemma coupling_chain : 1 < 7#4 /\ (7#4) < 161#64 /\ 161#64 < 4.
 Proof.
   repeat split; vm_compute; reflexivity.
@@ -156,17 +156,17 @@ Qed.
 (*  Part III: Confinement and Synthesis  (~6 lemmas)                  *)
 (* ================================================================== *)
 
-(** Confinement: at u = 4 (β² = 4, β = 2), the gap is maximal *)
-(** This is the IR fixed point — quarks are confined *)
+(** u = 4 (β² = 4, β = 2) is a fixed point of the map; at M=0 the gap there is 1/24 *)
+(** Reading: the IR fixed point — confinement at strong coupling *)
 Theorem confinement_at_fixed_point :
   rg_step 4 == 4.
 Proof. apply rg_fixed_point_4. Qed.
 
-(** The gap grows under blocking (IR flow) *)
+(** One step raises u (IR flow) *)
 Theorem gap_monotone_ir :
   (* For 0 < u < 4: blocking increases u *)
-  (* Higher u → stronger coupling → larger gap *)
-  (* Gap monotonically increases toward IR fixed point *)
+  (* The gap does not occur in the statement; at M=0 it is *)
+  (* 289/384 at u=1 and 1/24 at u=4 (gauge/ExactMassGap.v) *)
   forall u, 0 < u -> u < 4 -> 0 < discrete_beta u.
 Proof. intros. apply beta_positive; auto. Qed.
 
@@ -178,11 +178,11 @@ Theorem af_confinement_duality :
   discrete_beta 0 == 0 /\ discrete_beta 4 == 0.
 Proof. split; [apply beta_zero | apply beta_fixed]. Qed.
 
-(** All from E/R/R: no additional input needed *)
+(** The discrete beta function in factored form: 4·β(u) = u(4 − u) *)
 Theorem all_from_err :
-  (* E/R/R → transfer matrix → blocking → eigenvalue squaring *)
-  (* → gap matching → RG map → beta function → AF + confinement *)
-  (* The entire running coupling is DERIVED *)
+  (* Motivation: E/R/R → transfer matrix → blocking → eigenvalue squaring *)
+  (* → gap matching → RG map → beta function *)
+  (* The map rg_step is a definition; its derivation is not part of the file *)
   forall u, (4#1) * discrete_beta u == u * (4 - u).
 Proof. intros. apply beta_factored. Qed.
 
@@ -195,11 +195,11 @@ Theorem phase_25_complete :
   rg_step 1 == 7 # 4.
 Proof. apply concrete_rg_step_1. Qed.
 
-(** Connection to Phase 24 *)
+(** The chain of four rationals once more (coupling_chain) *)
 Theorem phase_24_25_connection :
-  (* Phase 24: Symmetry breaking → Higgs → W/Z massive *)
-  (* Phase 25: Blocking → RG flow → AF + confinement *)
-  (* Together: the Standard Model structure is derived *)
-  (* Masses from breaking, running from blocking *)
+  (* Topics of the neighbouring phases, outside the statement: *)
+  (* Phase 24: symmetry breaking, Higgs, W/Z masses *)
+  (* Phase 25: blocking, RG flow, AF and confinement *)
+  (* The Standard Model does not occur in the statement *)
   1 < 7#4 /\ (7#4) < 161#64 /\ 161#64 < 4.
 Proof. apply coupling_chain. Qed.

@@ -78,7 +78,7 @@ Theorem weinberg_verified :
   sin2_weinberg r_physical == 3 # 13.
 Proof. exact weinberg_physical. Qed.
 
-(** D=3 optimal *)
+(** viable_dimension fails at D=1, 2 and holds at D=3 (D >= 4 is not compared) *)
 Theorem dimension_verified :
   ~ viable_dimension 1 /\
   ~ viable_dimension 2 /\
@@ -131,7 +131,7 @@ Theorem gap_any_beta_verified : forall beta,
   0 < beta -> 0 < spectral_gap 1 beta 0.
 Proof. exact spectral_gap_pos_all_rational. Qed.
 
-(** ★★★ THE CHAIN — each link verified ★★★ *)
+(** ★★★ THE LINKS — each proved separately, the passages are not stated ★★★ *)
 Theorem theory_of_systems_verified :
   (* 1. P1-P4 formalized *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\

@@ -4,13 +4,13 @@
 
     Elements: width factor, transition width, stability criterion
     Roles:    W(D) = K* · (2^{1/D} − 1), crossing_stable
-    Rules:    width decreases with D, low D → more stable
+    Rules:    tabulated factor decreases for D = 1…6, threshold for K* grows for D = 1…4
     Status:   complete
 
     The transition width W = range of K around K* where both gaps > gap/2.
     W(D) = K* · (2^{1/D} − 1)
-    W decreases with D → higher dimensions have sharper transitions.
-    Lower D → smoother, more stable physics across Planck scale.
+    Proved: the factor decreases for D = 1…6, the width at a fixed K* for D = 1…4.
+    Reading: lower D → smoother, more stable physics across Planck scale.
 
     STATUS: 14 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026

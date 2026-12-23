@@ -1,6 +1,6 @@
 (* ProcessWMassRatio.v *)
 (* Phase V3: m_W/m_Z from sin²θ_W *)
-(* The mass ratio is a direct PREDICTION from the Weinberg angle *)
+(* The mass ratio is defined through the Weinberg angle: cos²θ_W *)
 
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
@@ -71,9 +71,9 @@ Proof.
   unfold sin2_weinberg, cos2_weinberg, r_physical. field.
 Qed.
 
-(** The mass ratio is a CONSEQUENCE of the coupling ratio r *)
+(** The mass ratio is computed from the coupling ratio r *)
 (** r = g'²/g² = 3/10 → sin²θ = 3/13 → m_W²/m_Z² = 10/13 *)
-(** ONE input (r) → TWO predictions (angle + mass ratio) *)
+(** r = 3/10 is an input chosen by the observed angle; its derivation is a horizon *)
 
 Theorem phase_V3_complete :
   mW_sq_over_mZ_sq == 10 # 13 /\

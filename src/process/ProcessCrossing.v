@@ -94,8 +94,8 @@ Proof.
   setoid_rewrite H0. setoid_rewrite H1. reflexivity.
 Qed.
 
-(** ★ Key difference: gauge gap constant in K, gravity gap decreasing.
-    This guarantees a crossing if gravity starts larger. *)
+(** ★ The gauge gap does not depend on K: at β=1 it is 289/384.
+    The decrease of the gravity gap in K is not stated. *)
 Theorem key_difference :
   forall K, gauge_gap_at_K 1 K == (289#384).
 Proof. exact gauge_gap_at_K_beta1. Qed.

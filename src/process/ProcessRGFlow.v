@@ -2,14 +2,14 @@
 
     Theory of Systems — Step 5 Phase 25: Lattice Blocking → RG Flow (File 2)
 
-    Elements: rg_step, rg_iterate, rg_flow_process, discrete_beta
-    Roles:    RG map u' = 2u − u²/4, fixed points, convergence
-    Rules:    gap matching → beta function → AF + confinement
+    Elements: rg_step, rg_iterate, rg_flow_process
+    Roles:    RG map u' = 2u − u²/4, fixed points 0 and 4, one-step approach to 4
+    Rules:    for 0 < u < 4 a step raises u and keeps it ≤ 4
     Status:   complete
 
-    The effective coupling β' at coarser scale is determined by gap matching.
-    Working with u = β² (avoids square roots): u' = 2u − u²/4.
-    Fixed points: u = 0 (UV, free theory) and u = 4 (IR, strong coupling).
+    The map u' = 2u − u²/4 is a definition; gap matching is its motivation.
+    Working with u = β² avoids square roots.
+    Fixed points: u = 0 and u = 4 (reading: UV free theory, IR strong coupling).
 
     STATUS: 16 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -29,8 +29,8 @@ From ToS Require Import process.ProcessBlocking.
 (* ================================================================== *)
 
 (** Work with u = β² to avoid square roots *)
-(** gap(β, M=0) ∝ u, blocked_gap ∝ u(2 − u/4) *)
-(** Gap matching: u' = 2u − u²/4 *)
+(** The map below is a definition; the gap at M=0 is not proportional to u: *)
+(** it is 289/384 at u = 1 and 1/24 at u = 4 (gauge/ExactMassGap.v) *)
 Definition rg_step (u : Q) : Q :=
   2 * u - u * u / 4.
 
@@ -196,23 +196,23 @@ Proof.
   - apply rg_step_bounded; auto. lra.
 Qed.
 
-(** Gap flows to maximum in IR *)
+(** One step brings u closer to 4 *)
 Theorem gap_flows_to_maximum :
-  (* Under RG (blocking): gap(β) → gap at fixed point *)
-  (* The mass gap strengthens in the IR *)
-  (* = confinement gets STRONGER at larger distances *)
+  (* For 0 < u < 4 the distance |u − 4| shrinks in one step *)
+  (* The gap does not occur in the statement; at M=0 it is *)
+  (* 289/384 at u=1 and 1/24 at u=4 (gauge/ExactMassGap.v) *)
   forall u, 0 < u -> u < 4 ->
   Qabs (rg_step u - 4) < Qabs (u - 4).
 Proof. intros. apply rg_contracts_toward_4; auto. Qed.
 
-(** Running coupling derived, not postulated *)
+(** The map rg_step has the fixed points 0 and 4 *)
 Theorem running_coupling_derived :
-  (* From: transfer matrix T(β) *)
-  (* + blocking: T² eigenvalue squaring *)
-  (* + gap matching: gap(β') = blocked_gap(β) *)
-  (* → RG map u' = 2u − u²/4 *)
-  (* → Asymptotic freedom + confinement *)
-  (* → Fixed point at u=4 *)
+  (* Motivation of the map: transfer matrix T(β), *)
+  (* blocking (squared eigenvalues), gap matching. *)
+  (* The map u' = 2u − u²/4 itself is a definition; *)
+  (* a derivation from gap matching is not part of the file. *)
+  (* Reading: free theory at u=0, *)
+  (* strong coupling at u=4 *)
   rg_step 0 == 0 /\ rg_step 4 == 4.
 Proof. split; [apply rg_step_zero | apply rg_fixed_point_4]. Qed.
 
@@ -227,10 +227,10 @@ Proof. intros n. split; [apply rg_from_0 | apply rg_from_4]. Qed.
 
 (** Connection to mass gap *)
 Theorem rg_confirms_mass_gap :
-  (* PMG: gap(M) ≥ ε for all M (uniform bound) *)
-  (* RG: gap flows toward maximum in IR *)
-  (* Together: gap is bounded below AND strengthens *)
-  (* = stable confinement *)
+  (* Stated: for 0 < u ≤ 4 one step keeps u in the interval (0, 4] *)
+  (* The gap does not occur in the statement; its uniform bound *)
+  (* at β=1 is su2_has_process_mass_gap in gauge/ProcessMassGap.v *)
+  (* Reading of the pair: stable confinement *)
   forall u, 0 < u -> u <= 4 ->
   0 < rg_step u /\ rg_step u <= 4.
 Proof. intros. apply rg_step_bounded; auto. Qed.

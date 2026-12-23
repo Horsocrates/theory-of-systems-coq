@@ -1,5 +1,5 @@
-(* ProcessKappaDerivation.v — κ derived from D(D+1)/2 *)
-(* ★★★★★ κ NOT CHOSEN — DERIVED from spacetime dimension ★★★★★ *)
+(* ProcessKappaDerivation.v — κ taken as 1/[D(D+1)/2] *)
+(* κ := 1/(number of metric components); D = 4 is an input, giving 1/10 *)
 
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
@@ -73,7 +73,7 @@ Proof.
   unfold kappa_approx. reflexivity.
 Qed.
 
-(** kappa was not CHOSEN. It was WAITING to be derived. *)
+(** Both sides are definitions; the rule κ · n = 1 is itself a choice *)
 (** kappa_approx = 1/10 = 1/[D(D+1)/2] for D=4 spacetime *)
 (** NOTE: D_spacetime = 4 is an INPUT in the current formalization,
     motivated by dim(SU(2)) = 3 = D_spatial. The identification of
@@ -125,7 +125,7 @@ Qed.
 (*  Part IV: Complete Derivation Chain                                  *)
 (* ================================================================== *)
 
-(** ★★★ THE COMPLETE CHAIN: A = exists → κ = 1/10 ★★★ *)
+(** ★★★ THE INTENDED CHAIN: A = exists → κ = 1/10 ★★★ *)
 (**
    A = exists
      → E/R/R: N_roles ≥ 2                (err_nroles)
@@ -138,8 +138,8 @@ Qed.
      → sin²θ = r/(1+r) = 3/13            (weinberg_from_derived_r)
      → m_W²/m_Z² = cos²θ = 10/13         (from sin²θ)
 
-   ZERO free parameters in GR.
-   ZERO free parameters in electroweak mixing.
+   Proved below: κ = 1/10, r = 3/10, sin²θ = 3/13, metric_comp(4) = 10.
+   Inputs: D_spacetime = 4, the group SU(2), the rules κ = 1/n and r = dim/n.
 *)
 
 Theorem complete_derivation_chain :

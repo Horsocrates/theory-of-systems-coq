@@ -4,7 +4,7 @@
 
     Elements: GravPerturbation, h_plus, h_cross, inner_product
     Roles:    DOF counting (10-4-4=2), two polarizations
-    Rules:    h+ and hx are orthogonal, independent, satisfy Regge eqs
+    Rules:    h+ and hx are orthogonal, each is nonzero for a nonzero amplitude
     Status:   complete
 
     A gravitational wave = perturbation of the flat metric.
@@ -123,7 +123,7 @@ Theorem regge_two_modes :
 Proof. reflexivity. Qed.
 
 (** The counting matches Phase 20: spacetime_graviton_dof 3 = 2 *)
-(** d*(d-1)/2 - d = 3*2/2 - 1 = 2 (for d=3 spatial dimensions) *)
+(** d*(d-1)/2 - 1 = 3*2/2 - 1 = 2 (for d=3 spatial dimensions) *)
 Lemma dof_formula_3d :
   (3 * 2 / 2 - 1 = 2)%nat.
 Proof. reflexivity. Qed.
@@ -199,7 +199,7 @@ Proof.
       * exfalso. apply Ha. lra.
 Qed.
 
-(** Gravitational waves: 2 independent orthogonal modes *)
+(** The count once more: 10 - 4 - 4 = 2; reading: two wave modes *)
 Theorem gravitational_waves_exist :
   n_propagating = 2%nat.
 Proof. reflexivity. Qed.

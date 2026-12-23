@@ -3,8 +3,8 @@
     Theory of Systems — Process Physics (Wave 4, Phase D3)
 
     Elements: horizon_edges, microstates, microstate_entropy
-    Roles:    S_BH from E/R/R configuration counting on horizon
-    Rules:    S_BH ∝ M² (area law) from 2D surface counting
+    Roles:    microstate_entropy_2d := M² plaquettes times nroles² states
+    Rules:    bh_entropy and microstate_entropy_2d are both M² times a constant, by definition
     Status:   complete
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
@@ -136,13 +136,13 @@ Theorem area_law_match :
     (88#7) * inject_Z (Z.of_nat M) * inject_Z (Z.of_nat M)).
 Proof. intros. unfold bh_entropy. reflexivity. Qed.
 
-(** No information paradox under P4:
-    Microstates are E/R/R configurations → finite count
-    Information encoded in finite defect pattern
-    Evaporation = process step → information preserved *)
+(** Two positivity facts for M > 0:
+    the number of horizon plaquettes is positive,
+    bh_entropy M is positive.
+    Evaporation and conservation of information: horizon *)
 Theorem no_information_paradox :
-  (* Finite microstates → information finite *)
-  (* Process evolution preserves information *)
+  (* A natural number of plaquettes: positive for M > 0 *)
+  (* Evolution of the process is not part of the statement *)
   (forall M, (0 < M)%nat -> (0 < horizon_plaquettes M)%nat) /\
   (* Entropy positive for any BH *)
   (forall M, 0 < M -> 0 < bh_entropy M).
@@ -155,9 +155,9 @@ Proof.
     + exact HM.
 Qed.
 
-(** Holographic principle: max entropy ∝ area *)
+(** microstate_entropy_2d is positive for M > 0 and nroles = 2 *)
 Theorem holographic_from_microstates :
-  (* Max microstates on 2D surface ∝ area = M² *)
+  (* An upper bound by the area (the holographic principle) is not stated *)
   forall M, (0 < M)%nat ->
   0 < microstate_entropy_2d M 2.
 Proof.
@@ -169,11 +169,11 @@ Qed.
 (* ================================================================== *)
 
 Theorem phase_D3_complete :
-  (* BH entropy ∝ M² (area law) *)
+  (* BH entropy at M=5 is positive *)
   0 < bh_entropy 5 /\
-  (* Microstate entropy ∝ M² (same scaling) *)
+  (* Microstate entropy at M=2, nroles=2 is positive *)
   0 < microstate_entropy_2d 2 2 /\
-  (* No information paradox *)
+  (* BH entropy is positive for every M > 0 *)
   (forall M, 0 < M -> 0 < bh_entropy M).
 Proof.
   split; [|split].

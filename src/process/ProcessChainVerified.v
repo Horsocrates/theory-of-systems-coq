@@ -2,13 +2,13 @@
 
     Theory of Systems - Phase 36: Strengthen + Audit (File 2)
 
-    Elements: 12 links from A=exists to Standard Model
+    Elements: 13 links from A=exists to Standard Model
     Roles:    each link cites a specific proven theorem
-    Rules:    full chain verified, every step has a Qed reference
+    Rules:    every link has a Qed reference; the passages between links are not stated
     Status:   complete
 
-    The chain A = exists -> Standard Model, with each step citing
-    the specific file and theorem that establishes it.
+    The links of the chain A = exists -> Standard Model, each citing
+    the specific file and theorem for its own fact.
 
     STATUS: 14 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -64,7 +64,7 @@ Theorem link_2_err :
     (2 <= err_nroles sys)%nat.
 Proof. exact err_is_derived. Qed.
 
-(** Link 3: E/R/R symmetric -> gauge invariance *)
+(** Link 3, gauge invariance: the 2x2 trace is kept under conjugation by conc_G *)
 (** Reference: ProcessNonAbelianERR.v: trace_gauge_invariant_concrete *)
 Theorem link_3_gauge :
   forall R : QMatrix 2,
@@ -80,7 +80,7 @@ Theorem link_4_pauli :
     err_rule sys i i == 0.
 Proof. exact pauli_exclusion. Qed.
 
-(** Link 5: P3 -> metric -> gravity *)
+(** Link 5, order and geometry: the number of vertices equals the size of the order *)
 (** Reference: ProcessP3Metric.v: order_geom_nvertices *)
 Theorem link_5_geometry :
   forall (F : FiniteOrder),
@@ -95,7 +95,7 @@ Theorem link_6_einstein :
     regge_true_derivative K (fun _ => 6%nat) ell == 0.
 Proof. exact vacuum_einstein_from_regge. Qed.
 
-(** Link 7: P4 -> Lorentzian signature *)
+(** Link 7, Lorentzian signature: the sign by edge type, as set in the definition *)
 (** Reference: ProcessLorentzian.v: space_positive, time_negative *)
 Theorem link_7_lorentzian :
   (forall e, ste_type e = SpaceEdge -> 0 < ste_length e -> 0 < signed_length_sq e) /\
@@ -120,7 +120,7 @@ Theorem link_9_anomaly :
   is_anomaly_free sm_generation_chiral.
 Proof. exact sm_anomaly_cancels. Qed.
 
-(** Link 10: Stability -> D=3 preferred *)
+(** Link 10, dimension: the condition fails at D=1, 2 and holds at D=3 (D=4 not excluded) *)
 (** Reference: ProcessDimensionSelect.v: D3_is_optimal *)
 Theorem link_10_dimension :
   ~ viable_dimension 1 /\
@@ -129,7 +129,7 @@ Theorem link_10_dimension :
   (min_K_for_stability 3 <= min_K_for_stability 4)%nat.
 Proof. exact D3_is_optimal. Qed.
 
-(** Link 11: RG flow -> AF + confinement *)
+(** Link 11, RG flow: 4 is fixed, discrete_beta > 0 between 0 and 4 (reading: AF) *)
 (** Reference: ProcessRGFlow.v + ProcessAsymptoticFreedom.v *)
 Theorem link_11_rg :
   (* Fixed point at u=4 *)
@@ -156,12 +156,12 @@ Theorem link_13_weinberg :
   sin2_weinberg r_physical == 3 # 13.
 Proof. exact weinberg_physical. Qed.
 
-(** ★★★ ALL 13 LINKS VERIFIED ★★★ *)
+(** ★★★ FOUR OF THE 13 LINKS IN ONE STATEMENT ★★★ *)
 Theorem full_chain_verified :
-  (* Every link in the derivation chain cites a proven Qed theorem *)
+  (* The other nine links are the separate theorems above *)
   (* No link is True, no link is Admitted *)
-  (* P1-P4 -> E/R/R -> gauge + fermions -> gravity -> Lorentzian *)
-  (* -> mass gap -> anomaly -> D=3 -> RG -> CP -> Weinberg *)
+  (* Here: P1, Pauli exclusion, *)
+  (* mass gap at beta = 1 positive, sin2 = 3/13 at r_physical *)
   P1_formalized /\
   (forall sys i, is_fermionic sys -> (i < err_nsites sys)%nat ->
      err_rule sys i i == 0) /\

@@ -10,7 +10,7 @@
     Uses existing QMatrix type (generic: QMatrix n = nat -> nat -> Q).
     Explicit 3x3 operations for efficiency and vm_compute.
 
-    STATUS: ~25 Qed, 0 Admitted, 0 axioms
+    STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -135,7 +135,7 @@ Lemma det_product_test :
   mat_det_3 test_A3 * mat_det_3 test_B3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** SU(3) constraint: det(U) = 1 *)
+(** One of the two SU(3) conditions: det(U) = 1; unitarity is not required here *)
 Definition is_su3 (U : QMatrix 3) : Prop :=
   mat_det_3 U == 1.
 
@@ -155,7 +155,7 @@ Proof.
   unfold is_su3. vm_compute. reflexivity.
 Qed.
 
-(** det multiplicativity check: det(A)*det(B) = 7*3 = 21 *)
+(** det multiplicativity check: det(A)*det(B) = 7*4 = 28 *)
 Lemma det_multiplicative_check :
   mat_det_3 test_A3 * mat_det_3 test_B3 == 28.
 Proof. vm_compute. reflexivity. Qed.

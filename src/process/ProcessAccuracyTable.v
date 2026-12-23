@@ -27,16 +27,16 @@ From ToS Require Import process.ProcessRGWeinberg.
 (* ================================================================== *)
 
 (**
-   OBSERVABLE              OUR VALUE        EXACT/LIT     ACCURACY
+   OBSERVABLE              OUR VALUE        COMPARED      REMARK
    ─────────────────────────────────────────────────────────────────
-   gap(β=1)               289/384           289/384       exact ★★★
+   gap(β=1)               289/384           none          exact fraction
    σ(β=1, M=0)            I₁/I₀ = 1/2      0.807         14%
    σ(β=1, M=1)            I₁/I₀ = 9/20     0.807         1%
-   sin²θ_W(GUT)           3/8              3/8            exact ★★★
-   n_CP(3 gen)            1                 1              exact ★★★
-   ρ parameter            1                 1.0000         exact ★★★
-   m_W²/m_Z²             10/13             10/13          exact
-   ℏ (lattice)            1/2              1/2            exact ★★★
+   sin²θ_W(GUT)           3/8              3/8            equal; ratio 3/5 is the input
+   n_CP(3 gen)            1                 1              no lemma in this file
+   ρ parameter            1                 1.0000         1 by definition here
+   m_W²/m_Z²             10/13             none           10/13 by definition here
+   ℏ (lattice)            1/2              none           no lemma in this file
 *)
 
 (** Mass gap at β=1 *)
@@ -107,13 +107,13 @@ Proof. unfold weinberg_angle_value. lra. Qed.
 Lemma weinberg_lt_half : weinberg_angle_value < 1 # 2.
 Proof. unfold weinberg_angle_value. lra. Qed.
 
-(** ρ parameter = 1 (exact) *)
+(** ρ parameter: set to 1 by definition in this file *)
 Definition rho_parameter : Q := 1.
 
 Lemma rho_exact : rho_parameter == 1.
 Proof. reflexivity. Qed.
 
-(** m_W²/m_Z² = 10/13 (exact) *)
+(** m_W²/m_Z²: set to 10/13 by definition in this file *)
 Definition mw_mz_ratio : Q := 10 # 13.
 
 Lemma mw_mz_exact : mw_mz_ratio == 10 # 13.

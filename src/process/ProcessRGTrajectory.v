@@ -180,7 +180,7 @@ Qed.
 (** THE KEY RESULT:
     sin2 crosses the observed value 3/13 = 0.231 between steps 2 and 3.
     sin2(2) = 0.263 > 0.231 > 0.217 = sin2(3)
-    The observed Weinberg angle is ON the RG trajectory. *)
+    The observed value lies between these two steps and equals neither. *)
 Theorem sin2_crosses_observed :
   3 # 13 < sin2_at_step 2%nat /\
   sin2_at_step 3%nat < 3 # 13.
@@ -232,8 +232,8 @@ Theorem phase_52_complete :
   (* r decreasing: 0.600 -> 0.480 -> 0.356 -> 0.278 -> 0.253 -> 0.250 *)
   (* sin2: 0.375 -> 0.324 -> 0.263 -> 0.217 -> 0.202 -> 0.200 *)
   (* Observed 3/13 = 0.231 crossed between steps 2 and 3 *)
-  (* Asymptotic: r -> 1/4, sin2 -> 1/5 = 0.200 *)
-  (* Observed value is ON the RG trajectory *)
-  (* Weinberg angle is RG-predicted, not arbitrary *)
+  (* Fixed-point ratio 1/4 gives sin2 = 1/5 = 0.200; convergence is not stated *)
+  (* Observed value lies between steps 2 and 3 and equals neither *)
+  (* The statement itself is only 3/13 < 3/8; the angle is not predicted by it *)
   3#8 > 3#13.
 Proof. vm_compute. reflexivity. Qed.

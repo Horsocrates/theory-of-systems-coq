@@ -14,7 +14,7 @@
     At β=1, M=0: gap/t₀ = (289/384)/(7/8) = 289/336.
     M=0 overestimates; exact value −ln(I₁/I₀) ≈ 0.764.
 
-    STATUS: 46 Qed, 0 Admitted, 0 axioms
+    STATUS: 46 Qed, 0 Admitted (0 own axioms; ln_process_cauchy, sigma_cauchy, w8_string_tension use classic)
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -524,7 +524,7 @@ Qed.
 Definition sigma_at_beta (beta : Q) (order : nat) : Q :=
   string_tension beta order.
 
-(** Confinement: σ > 0 for β = 1 at any positive order *)
+(** At β = 1, M = 0 the partial sums of order ≥ 1 are positive (reading: confinement) *)
 Theorem confinement_beta_1 : forall N,
   (1 <= N)%nat ->
   0 < string_tension 1 N.
@@ -593,7 +593,7 @@ Qed.
 
 (** ★ W8: String tension computed — first experimentally comparable number *)
 Theorem w8_string_tension :
-  (* σ(β=1) > 0 — confinement *)
+  (* at β=1 the first partial sum is positive (reading: confinement) *)
   0 < string_tension 1 1 /\
   (* σ(β=1) = 289/336 at first order (gap/t₀) *)
   string_tension 1 1 == 289 # 336 /\

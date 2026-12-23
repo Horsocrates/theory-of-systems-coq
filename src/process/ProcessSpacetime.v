@@ -4,7 +4,7 @@
 
     Elements: EdgeType, STEdge, SpacetimeLattice
     Roles:    space_edges, time_edges, reversibility
-    Rules:    space = reversible, time = irreversible (from P4)
+    Rules:    space = reversible, time = irreversible (conditions on a lattice)
     Status:   complete
 
     A spacetime lattice has two types of edges:
@@ -103,12 +103,12 @@ Definition time_irreversible (L : SpacetimeLattice) : Prop :=
       ste_src e' = ste_tgt e /\
       ste_tgt e' = ste_src e.
 
-(** The asymmetry: space = reversible, time = irreversible *)
+(** The arithmetic fact behind the asymmetry: a successor is never zero *)
 Theorem spacetime_asymmetry :
-  (* This is NOT a choice -- it follows from P4: *)
-  (* Space: lattice at step n, edges go both ways *)
-  (* Time: nat constructor S, goes forward only *)
-  (* S has no general inverse at O *)
+  (* Stated: S n <> 0 for every n; edges do not occur in the statement *)
+  (* Reading (P4): space edges go both ways, *)
+  (* time edges follow the constructor S, forward only *)
+  (* In the file the type of an edge is a label, ste_type *)
   forall n : nat, (S n <> 0)%nat.
 Proof. intros. lia. Qed.
 
@@ -192,12 +192,12 @@ Proof.
   - destruct Hin.
 Qed.
 
-(** P4 structural theorem *)
+(** The four-vertex example has both properties *)
 Theorem p4_produces_spacetime :
-  (* P4 gives: time = nat, space = QGeometry at each step *)
-  (* Combined: SpacetimeLattice with two edge types *)
-  (* Space edges reversible, time edges irreversible *)
-  (* This is the structural basis for Lorentzian signature *)
+  (* Stated for simple_spacetime: 4 vertices, 2 space and 2 time edges *)
+  (* Its space edges are reversible, its time edges irreversible *)
+  (* P4 is a reading of the example, not a premise of the theorem *)
+  (* Reading: structural basis for Lorentzian signature *)
   forall ell tau, space_reversible (simple_spacetime ell tau) /\
   time_irreversible (simple_spacetime ell tau).
 Proof. intros. split; [apply simple_is_reversible | apply simple_is_irreversible]. Qed.

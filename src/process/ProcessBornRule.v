@@ -6,8 +6,8 @@
 (*  Q[i]: states have norm^2 = a^2 + b^2.                                  *)
 (*  Additivity: P(A+B) = P(A) + P(B) for disjoint outcomes.                *)
 (*                                                                          *)
-(*  The ONLY additive measure on Q[i] respecting normalization = |psi|^2.   *)
-(*  This IS the Born rule. Derived, not postulated.                         *)
+(*  Proved: norm^2 is additive for orthogonal z, w; norm^4 is not.          *)
+(*  That |psi|^2 is the only such measure on Q[i] is not stated here.       *)
 (*                                                                          *)
 (*  STATUS: 21 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                            *)
@@ -107,8 +107,8 @@ Proof.
   intros s n. unfold frequency_process. apply frequency_bounded.
 Qed.
 
-(** L3 guarantees: at each step, outcome IS true or false *)
-(** No undecided: excluded middle applied to measurement *)
+(** At each step the outcome is true or false: *)
+(** case analysis on a bool, without the axiom of excluded middle *)
 Lemma l3_gives_definite_outcomes : forall (s : OutcomeSequence) (n : nat),
   s n = true \/ s n = false.
 Proof.
@@ -249,15 +249,15 @@ Proof.
   - simpl. rewrite IH. ring.
 Qed.
 
-(** ★★★ THE BORN RULE ★★★ *)
-(** |psi|^2 is the UNIQUE additive function on Q[i] that:
+(** ★★★ THE BORN RULE: WHAT IS PROVED ★★★ *)
+(** |psi|^2 on Q[i]:
     (a) is nonneg (probabilities >= 0)
     (b) is additive for orthogonal states
-    (c) depends only on norm (not on phase)
+    (c) is a function of the norm by definition
 
-    |.|^2 satisfies all three.
-    |.|^p for p != 2 violates (b).
-    Therefore: probability = |psi|^2 is the ONLY option. *)
+    |.|^4 violates (b) when both norms are positive.
+    Other exponents p are not considered here.
+    That |psi|^2 is the only such function is not stated. *)
 
 Theorem born_rule :
   (* norm^2 is nonneg *)
@@ -280,8 +280,8 @@ Theorem phase_45_born_rule_complete :
   (* Born rule: P = |psi|^2 from L3 + additivity + Q[i] *)
   (* L3: outcomes definite (true/false at each step) *)
   (* P4: frequency = rational process *)
-  (* Q[i]: norm^2 uniquely additive for orthogonal states *)
-  (* Derived, not postulated *)
+  (* Q[i]: norm^2 is additive for orthogonal states *)
+  (* Uniqueness is not part of the statement *)
   (forall z, 0 <= qi_norm2 z) /\
   (forall z w, qi_orthogonal z w ->
     qi_norm2 (qi_add z w) == qi_norm2 z + qi_norm2 w) /\

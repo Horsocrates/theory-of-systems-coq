@@ -9,8 +9,8 @@
     The Wilson-Dirac operator on K sites:
       D_W = (m+1)I - H where H = backward shift (periodic bc)
     K=2: det = m(m+2)
-    K=4: det = m(m+2)(m^2+2m+2)
-    Zero mode at m=0 = massless chiral fermion.
+    K=4: the polynomial m(m+2)(m^2+2m+2) by definition, no matrix is given
+    Value 0 at m=0 in both cases; reading: massless chiral fermion.
 
     STATUS: ~22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -153,19 +153,19 @@ Proof.
   lra.
 Qed.
 
-(** Degree of det polynomial = number of fermion modes *)
+(** Value at m=0 (the degree and the number of modes are not stated) *)
 Lemma fermion_modes_K2 :
-  (* K=2: det is degree 2 polynomial = 2 modes *)
-  (* Mode 1: physical fermion at m=0 *)
-  (* Mode 2: doubler at m=-2 (or equivalently mass = 2) *)
+  (* K=2: det = m^2 + 2m (det_wilson_2), zero at m=0 and at m=-2 *)
+  (* Reading: physical fermion at m=0 *)
+  (* Reading: doubler at m=-2 *)
   det_2 (wilson_dirac_2 0) == 0.
 Proof. exact det_wilson_2_massless. Qed.
 
 Lemma fermion_modes_K4 :
-  (* K=4: det is degree 4 polynomial = 4 modes *)
-  (* Mode 1: physical fermion at m=0 *)
-  (* Mode 2: doubler at m=-2 *)
-  (* Modes 3-4: complex pair at m^2+2m+2=0, i.e. m = -1 +/- i *)
+  (* K=4: the polynomial m(m+2)(m^2+2m+2) at m=0 *)
+  (* Reading: physical fermion at m=0 *)
+  (* Reading: doubler at m=-2 *)
+  (* The factor m^2+2m+2 vanishes at m = -1 +/- i, outside Q *)
   det_wilson_4 0 == 0.
 Proof. exact det_w4_m0. Qed.
 

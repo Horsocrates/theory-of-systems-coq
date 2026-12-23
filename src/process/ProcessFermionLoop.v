@@ -180,14 +180,14 @@ Proof.
   lra.
 Qed.
 
-(** Connection to RG (Phase 25):
-    The increase of lambda with K = the Higgs coupling RUNNING
-    Under RG: lambda increases toward UV (unlike gauge which decreases)
-    This is the hierarchy problem: lambda is UV-sensitive *)
+(** Connection to RG (Phase 25), a reading:
+    lambda_corrected K is above the tree value (lambda_corrected_larger);
+    growth of lambda with K would be the running of the Higgs coupling,
+    and sensitivity to the UV would be the hierarchy problem: horizon *)
 Theorem higgs_hierarchy_problem :
-  (* delta_lambda grows with log(K) -> lambda grows with resolution *)
-  (* = the Higgs mass is sensitive to UV physics *)
-  (* = the hierarchy problem, exhibited on the lattice *)
+  (* Stated: loop_prefactor = 147/1936 is positive *)
+  (* K and the growth of delta_lambda do not occur in the statement *)
+  (* (log_factor is linear in K beyond K=8, not logarithmic) *)
   0 < 147#1936.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -195,7 +195,7 @@ Theorem fermion_loop_complete :
   (* loop_prefactor = 147/1936 *)
   (* delta_lambda(K=8) = 147/484, dominates tree lambda *)
   (* lambda_corrected = lambda_tree + delta_lambda *)
-  (* Hierarchy problem: lambda grows with K *)
+  (* Growth of lambda with K is not part of the statement *)
   loop_prefactor == 147 # 1936 /\
   lambda_physical < delta_lambda 8.
 Proof.

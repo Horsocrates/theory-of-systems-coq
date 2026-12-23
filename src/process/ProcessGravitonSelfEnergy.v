@@ -3,8 +3,8 @@
     Theory of Systems — Process Physics (Wave 3, Phase D1)
 
     Elements: deficit_4d, Hessian, self-energy, propagator, 1-loop
-    Roles:    first quantitative QG calculation: FINITE graviton correction
-    Rules:    ∂²S/∂ℓ² = 2·deficit·area_coeff → finite Q, no UV divergence
+    Roles:    graviton self-energy as one rational number for each valence
+    Rules:    graviton_self_energy := 2·deficit·area_coeff, by definition
     Status:   complete
 
     STATUS: 25 Qed, 0 Admitted, 0 axioms
@@ -32,7 +32,7 @@ From ToS Require Import process.ProcessGravWave.
 
 Definition area_coefficient : Q := 433 # 1000.
 
-(** The graviton self-energy = ∂²S/∂ℓ² *)
+(** The graviton self-energy, taken by definition as 2 · deficit · area_coefficient *)
 Definition graviton_self_energy (valence : nat) : Q :=
   2 * deficit_4d valence * area_coefficient.
 
@@ -182,7 +182,7 @@ Proof.
   apply Qmult_lt_0_compat; [exact Hg | exact self_energy_positive_val4].
 Qed.
 
-(** ★ The 1-loop correction is FINITE *)
+(** ★ The 1-loop correction at valence 4 and gap 289/384 is positive *)
 Theorem graviton_loop_finite :
   0 < one_loop_correction 4%nat (289 # 384).
 Proof.
@@ -233,11 +233,11 @@ Qed.
 
 (** ★ Phase D1: Graviton self-energy on Regge lattice *)
 Theorem phase_D1_complete :
-  (* 1. Self-energy is a finite Q number *)
+  (* 1. Self-energy at valence 4 is positive *)
   0 < graviton_self_energy 4%nat /\
-  (* 2. 1-loop correction is finite *)
+  (* 2. 1-loop correction at valence 4 is positive *)
   0 < one_loop_correction 4%nat (289 # 384) /\
-  (* 3. Propagator is finite *)
+  (* 3. Propagator at valence 4 is positive *)
   0 < graviton_propagator 4%nat.
 Proof.
   split; [|split].

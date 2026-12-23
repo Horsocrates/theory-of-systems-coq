@@ -64,16 +64,16 @@ Proof.
   - unfold const_process. reflexivity.
 Qed.
 
-(** ★ Under P4: time is nat, not R. There is no "continuous time".
+(** ★ Reading under P4: the stages of a process are numbered by nat, not by R.
     The process is defined at discrete stages 0, 1, 2, ...
-    This is not an approximation — it IS the physics. *)
+    Proved here: 0 <= n for every n; continuous time is not in the statement. *)
 Theorem time_is_discrete :
   forall n, (O <= n)%nat.
 Proof. exact no_before_O. Qed.
 
-(** ★ Arrow of time = direction of S.
-    S has no inverse that maps O to a meaningful predecessor.
-    Time moves forward: O → S O → S(S O) → ... *)
+(** ★ Reading: arrow of time = direction of S (O → S O → S(S O) → ...).
+    Proved here: the constant process 0 is not time_irreversible,
+    so the property is not shared by all processes. *)
 Theorem arrow_of_time :
   ~ time_irreversible (const_process 0).
 Proof. exact (const_not_irreversible 0). Qed.
@@ -116,9 +116,9 @@ Proof.
   specialize (Hv n). specialize (He n). lia.
 Qed.
 
-(** ★ Entropy as complexity: S_{thermo} ∝ geometry_complexity.
-    Second law: complexity increases with time (n).
-    Under P4: second law = process is monotonically complexifying. *)
+(** ★ Reading: geometry_complexity in the role of entropy (second law).
+    Proved here: complexity is nonnegative. refining_increases_complexity: it does not
+    decrease if the numbers of vertices and edges do not decrease. *)
 Theorem entropy_arrow :
   forall G, (0 <= geometry_complexity G)%nat.
 Proof. exact complexity_nonneg. Qed.
@@ -151,17 +151,17 @@ Proof.
   - simpl. exact IHn.
 Qed.
 
-(** ★ Physical: time evolution = Picard iteration.
-    If T is a contraction: process converges to fixed point.
-    This is the ODE solution y' = T(y) - y via Picard method. *)
+(** ★ Reading: time evolution has the form of an iteration, as in the Picard method.
+    Proved here: at step 0 the evolution equals the initial value.
+    Contraction, convergence and the equation y' = T(y) - y are not stated. *)
 Theorem evolution_is_picard :
   forall T init, time_evolution T init 0%nat = init.
 Proof. exact evolution_zero. Qed.
 
-(** ★ Connection to gauge theory:
-    Transfer matrix T gives time evolution of gauge system.
-    Eigenvalue gap = rate of approach to equilibrium.
-    PMG = the gap persists at every time step. *)
+(** ★ Reading for gauge theory (horizon, not proved here):
+    a transfer matrix in the role of T, its eigenvalue gap as the rate
+    of approach to equilibrium.
+    Proved here: iterating the identity map keeps the value. *)
 Theorem gauge_time_evolution :
   forall q n, time_evolution (fun x => x) q n = q.
 Proof. exact identity_evolution. Qed.

@@ -7,12 +7,12 @@
     Rules:    A = exists -> P1-P4 -> categories -> adjunction -> physics
     Status:   complete (True replaced with actual propositions, Phase 57)
 
-    The complete physical picture derived from Theory of Systems:
+    Outline of the physical reading (an outline; the passages are not proved here):
     A = exists -> L1-L5 -> P1-P4 -> Geom/Gauge categories ->
     Process adjunction -> eta = quantization, epsilon = back-reaction ->
     Defect = coupling -> Time = nat, arrow = S ->
-    Ground state = flat + vacuum -> Mass gap = 289/384 ->
-    Confinement across phase transition.
+    Ground state = flat + vacuum -> Mass gap = 289/384 (beta = 1, step 0).
+    Proved here: separate facts about the stages; confinement is not stated.
 
     STATUS: 20 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -187,7 +187,7 @@ Proof.
   - exact big_bang_is_O.
 Qed.
 
-(** No UV divergence: lattice = physics under P4 *)
+(** Quantization strength is nonnegative for every QGeometry (divergences are not stated) *)
 Theorem tos_explains_no_uv :
   forall (G : QGeometry), 0 <= quantization_strength G.
 Proof. exact quantization_nonneg. Qed.

@@ -260,7 +260,7 @@ Qed.
 (** Free group on k generators: process of words of length ≤ n.
     At level 0: just identity (1 element).
     At level n: all reduced words of length ≤ n.
-    Number of words ≤ (2k)^{n+1} (crude upper bound). *)
+    Bound used below: (2k+1)^{n+1} (crude; the words themselves are not defined here). *)
 
 Definition word_count_bound (k n : nat) : nat :=
   Nat.pow (2 * k + 1) (S n).

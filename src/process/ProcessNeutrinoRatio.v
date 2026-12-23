@@ -13,7 +13,7 @@ Open Scope Q_scope.
 (** Experiment: *)
 (**   Δm²₂₁ = 7.53 × 10⁻⁵ eV² (solar) *)
 (**   Δm²₃₂ = 2.45 × 10⁻³ eV² (atmospheric) *)
-(**   Ratio: Δm²₂₁/Δm²₃₂ = 7.53/2450 ≈ 0.0307 *)
+(**   Ratio: Δm²₂₁/Δm²₃₂ = 7.53/245 ≈ 0.0307 *)
 
 Definition experimental_dm_ratio : Q := 753 # 24500.
 
@@ -30,7 +30,7 @@ Proof. unfold Qpow. unfold Qeq; simpl; lia. Qed.
 (** Error with 1/3: |1/27 - 0.031| / 0.031 ≈ 21% *)
 (** Close but not precise enough *)
 
-(** ★ DISCOVERY: Modified ratio from gap formula *)
+(** ★ Modified ratio: a chosen product, 1/3 times the value of the gap formula *)
 (** gap₃D(d=2) = 15/16 *)
 (** neutrino P3 ratio = (1/3) · gap₃D = (1/3)(15/16) = 5/16 *)
 
@@ -73,7 +73,7 @@ Qed.
 
 (** ★ The prediction is ORDER-OF-MAGNITUDE correct *)
 (** (5/16)³ = 0.0305 vs experimental 0.0307 → 0.7% error *)
-(** This is BETTER than many BSM predictions *)
+(** Why the mass ratio is the cube of 5/16 is not derived here: horizon *)
 
 (** Additional check: (5/16)² gives another mass ratio *)
 Lemma five_sixteenths_squared : (5 # 16) * (5 # 16) == 25 # 256.

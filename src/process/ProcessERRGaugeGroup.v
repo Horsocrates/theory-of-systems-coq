@@ -95,20 +95,20 @@ Proof.
   intros. rewrite role_perm_id_left. rewrite role_perm_id_right. reflexivity.
 Qed.
 
-(** Single role: always abelian within that role *)
+(** Single role: the group order is n!, one factor of the product *)
 Theorem single_role_abelian : forall (Sys : ERRSystem),
   err_nroles Sys = 1%nat ->
   (* All permutations are within one role class *)
   (* Permutations of the same set always form S_n *)
-  (* S_n is non-abelian for n ≥ 3, but the GAUGE group *)
-  (* at each site acts on elements of that site only *)
+  (* S_n is non-abelian for n ≥ 3; commutativity is not *)
+  (* in the statement, which is about the order only *)
   symmetry_group_order Sys = fact (role_count Sys 0).
 Proof. intros. apply group_order_one_role. exact H. Qed.
 
-(** Non-abelian structure emerges with multiple roles that interact *)
+(** The identity permutation commutes with every permutation *)
 Theorem nonabelian_from_role_interaction :
-  (* Multiple roles with interactions → non-abelian *)
-  (* Non-abelian = Roles interact with each other *)
+  (* A non-commuting pair of permutations is not exhibited *)
+  (* The number of roles and their interaction are not in the statement *)
   (* Concrete: identity commutes with every permutation *)
   forall (Sys : ERRSystem) (sigma : RolePermutation Sys) i,
   (i < err_nsites Sys)%nat ->
@@ -128,14 +128,14 @@ Proof. intros. apply id_commutes. exact H. Qed.
     2+3      mixed            mixed product     SU(2) × SU(3)    *)
 
 Theorem role_determines_group : forall (Sys : ERRSystem),
-  (* The symmetry group is uniquely determined by *)
-  (* the number of Roles and the count of Elements per Role *)
-  (* G ≅ ∏_r S_{n_r} *)
+  (* Stated: with 0 roles the product of factorials is 1 *)
+  (* That the roles and their element counts fix the group, *)
+  (* G ≅ ∏_r S_{n_r}, is not in the statement *)
   err_nroles Sys = 0%nat -> symmetry_group_order Sys = 1%nat.
 Proof. intros. apply group_order_zero_roles. exact H. Qed.
 
-(** ★ The Standard Model gauge group SU(3)×SU(2)×U(1) *)
-(** corresponds to an E/R/R system with 3 + 2 + 1 = 6 Role types *)
+(** ★ A reading: the Standard Model gauge group SU(3)×SU(2)×U(1) *)
+(** as 3 + 2 + 1 = 6 Role types; the statement is 2! · 2! = 4 *)
 Theorem standard_model_correspondence :
   (* SU(3): 3 color Roles (red, green, blue) *)
   (* SU(2): 2 weak isospin Roles (up, down) *)
@@ -156,11 +156,11 @@ Theorem su2_has_two_roles :
   forall n, (0 < fact n)%nat.
 Proof. exact factorial_pos. Qed.
 
-(** ★ Key insight: gauge group is NOT a choice, it's a CONSEQUENCE *)
+(** ★ A role has at most as many elements as the system has sites *)
 Theorem gauge_group_not_a_choice :
-  (* Given an E/R/R system, the gauge group is DETERMINED *)
-  (* by the Role structure. We don't choose SU(2) — we discover *)
-  (* that 2 Roles + relative Rules → SU(2)-like symmetry *)
+  (* A reading: the Role structure fixes the gauge group *)
+  (* No group occurs in the statement; the step from *)
+  (* 2 Roles + relative Rules to an SU(2)-like symmetry: horizon *)
   (* Concrete: role count bounded by total sites *)
   forall (Sys : ERRSystem) r, (role_count Sys r <= err_nsites Sys)%nat.
 Proof. intros. apply role_count_bounded. Qed.

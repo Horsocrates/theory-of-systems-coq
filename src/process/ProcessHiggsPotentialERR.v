@@ -3,14 +3,14 @@
     Theory of Systems - Phase 33: Higgs Potential from E/R/R (File 1)
 
     Elements: mu_squared, lambda_param, vev_squared, higgs_potential_err
-    Roles:    mu^2 from gauge couplings, lambda from quartic, VEV derived
+    Roles:    mu^2 and lambda from gauge couplings, VEV^2 as mu^2/(2*lambda)
     Rules:    mu2=(g2+g'2)/8, lambda=(g2+g'2)^2/64, v2=4/(g2+g'2)
     Status:   complete
 
     The Higgs potential V(h) = -mu^2 h^2 + lambda h^4 arises from
     the energy cost of Role differentiation in the electroweak E/R/R.
     Both mu^2 and lambda are determined by the gauge couplings g, g'.
-    No free parameters beyond r = g'^2/g^2 (fixed in Phase 28).
+    Two inputs: g^2 = 4/9 and r = g'^2/g^2 = 3/10; their derivation is a horizon.
 
     STATUS: 18 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -204,10 +204,10 @@ Qed.
 
 (** Phase 33 File 1 summary *)
 Theorem higgs_potential_from_err :
-  (* mu^2 = (g^2+g'^2)/8 — derived from gauge coupling sum *)
-  (* lambda = (g^2+g'^2)^2/64 — derived from quartic coupling *)
-  (* v^2 = 4/(g^2+g'^2) — determined, not free *)
-  (* All from E/R/R Role coupling structure *)
+  (* mu^2 = (g^2+g'^2)/8 — a definition *)
+  (* lambda = (g^2+g'^2)^2/64 — a definition *)
+  (* v^2 = mu^2/(2*lambda) — a definition; it equals 4/(g^2+g'^2) *)
+  (* That v^2 gives the minimum of the potential is not stated *)
   mu2_physical == 13 # 180 /\
   0 < vev_squared g2_value (g2_value * r_physical).
 Proof.

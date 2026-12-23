@@ -170,11 +170,11 @@ Proof.
   field. lra.
 Qed.
 
-(** 3+1D Regge equations have non-trivial dynamics *)
-(** (unlike 1+1D where everything is trivially flat) *)
+(** Nonzero curvature in 3+1D: the deficit at valence 4 is positive *)
+(** (equations of motion and their solutions are not in the statement) *)
 Theorem regge_4d_has_dynamics :
-  (* 10 equations in 10 edge lengths *)
-  (* Solutions include perturbations of flat = gravitational waves *)
+  (* Statement: one inequality between rational numbers *)
+  (* Perturbations of flat = gravitational waves: horizon *)
   (* Deficit at valence 4 > 0: non-trivial curvature *)
   0 < deficit_4d 4%nat.
 Proof. apply deficit_4d_positive_at_4. Qed.

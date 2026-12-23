@@ -1,7 +1,7 @@
 (** * ProcessL2.v — L² as Process of Q^n
     Elements: L² elements (= nat → Q), norm process, inner product process
     Roles:    norm is monotone increasing, bounded = in L²
-    Rules:    Cauchy from monotone+bounded, completeness, Parseval
+    Rules:    Cauchy from monotone+bounded, coordinatewise Cauchy, Parseval
     Status:   complete
     STATUS: 21 Qed, 0 Admitted (0 own axioms; L2_norm_cauchy uses classic)
     Author: Horsocrates | Date: March 2026
@@ -215,7 +215,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part V: Completeness (Process Version)                              *)
+(*  Part V: Cauchy Sequences of L² Elements                             *)
 (* ================================================================== *)
 
 (** A Cauchy sequence of L² elements: differences get small *)
@@ -242,7 +242,7 @@ Proof.
   lra.
 Qed.
 
-(** Completeness: bounded Cauchy sequence has bounded limit *)
+(** If every fs j has bound B, then every finite sum norm_sq_n n (fs j) is at most B *)
 Theorem L2_complete_bound : forall (fs : nat -> L2Element) (B : Q),
   (forall j, in_L2 (fs j) B) ->
   forall j n, norm_sq_n n (fs j) <= B.

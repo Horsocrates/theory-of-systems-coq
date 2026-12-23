@@ -56,23 +56,23 @@ Definition rotated_direction (sys : ERRSystem) (target_site alt_site : nat)
   : nat -> Q :=
   fun site => if Nat.eqb site alt_site then 1 else 0.
 
-(** Both directions give equivalent broken systems *)
-(** (related by a Role permutation that swaps target ↔ alt) *)
+(** The direction of a target site is 0 at every other site *)
+(** (a Role permutation that swaps target ↔ alt is not in the statement) *)
 Theorem directions_equivalent :
-  (* break_rule_site with target_site and break_rule_site with alt_site *)
-  (* are related by the Role permutation that swaps them *)
-  (* This is the Goldstone mode: moving along the direction orbit *)
-  (* costs zero energy *)
+  (* A reading: break_rule_site with target_site and with alt_site *)
+  (* are related by the Role permutation that swaps them; *)
+  (* moving along the direction orbit is the Goldstone mode. *)
+  (* Neither the permutation nor an energy occurs in the statement *)
   forall sys site other,
   other <> site ->
   breaking_direction sys site other == 0.
 Proof. intros. apply direction_off_target. exact H. Qed.
 
-(** The direction orbit = the set of equivalent broken vacua *)
-(** Moving along orbit = massless excitation = Goldstone boson *)
+(** The direction of a target site is 1 at that site *)
+(** (orbit = massless excitation = Goldstone boson is a reading) *)
 Theorem goldstone_mode_is_direction_orbit :
-  (* The orbit has dimension = role_count(target) - 1 *)
-  (* Each independent direction = one Goldstone boson *)
+  (* The orbit and its dimension role_count(target) - 1 *)
+  (* do not occur in the statement *)
   forall sys site, breaking_direction sys site site == 1.
 Proof. intros. apply direction_at_target. Qed.
 
@@ -173,10 +173,10 @@ Proof.
   apply Qmult_le_compat_r; auto.
 Qed.
 
-(** Number of massive gauge bosons = Goldstones eaten *)
+(** The gauge boson mass is positive for positive strength and coupling *)
 Theorem massive_count :
-  (* n_goldstone Goldstones → n_goldstone massive gauge bosons *)
-  (* Remaining gauge bosons stay massless *)
+  (* The count n_goldstone Goldstones → n_goldstone massive gauge bosons *)
+  (* does not occur in the statement *)
   (* For electroweak: 3 Goldstones → W+, W−, Z massive; photon massless *)
   forall strength beta,
   0 < strength -> 0 < beta ->

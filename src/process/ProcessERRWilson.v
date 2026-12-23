@@ -4,12 +4,12 @@
 
     Elements: paths (edge sequences), Wilson loops, area/perimeter observables
     Roles:    open vs closed paths, gauge-variant vs invariant
-    Rules:    closed path → invariant, area law ↔ confinement, PMG connection
+    Rules:    triangle, square loops → invariant; one edge changes by g(src) - g(tgt)
     Status:   complete
 
-    Wilson loops = sums of Rules along closed paths.
-    These are the ONLY local gauge-invariant observables.
-    Under E/R/R: Wilson loops = compositions of Rules along paths.
+    Wilson loops = sums of Rules along closed paths (compositions of Rules).
+    Invariance is proved for closed loops of three and four edges; that there are
+    no other local gauge-invariant observables is not stated.
 
     STATUS: 12 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -86,12 +86,12 @@ Lemma open_path_gauge_variant : forall L (g : LocalGaugeTransform) e,
   g (lerr_edge_src L e) - g (lerr_edge_tgt L e).
 Proof. intros. apply gauge_edge_difference. Qed.
 
-(** ★ Only closed paths give gauge-invariant observables *)
+(** ★ One edge changes by g(src) - g(tgt) under a gauge transform *)
 Theorem closed_paths_only_invariant :
-  (* Open paths: gauge-variant (changes by g(start) - g(end)) *)
-  (* Closed paths: gauge-invariant (g-terms telescope) *)
-  (* Therefore: Wilson loops are the natural E/R/R observables *)
-  (* Concrete: single edge gauge difference witnesses open path variance *)
+  (* Proved here: the change of a single open edge *)
+  (* Closed loops: wilson_triangle_invariant, wilson_square_invariant *)
+  (* Reading: Wilson loops are the natural E/R/R observables *)
+  (* That only closed paths are invariant is not stated *)
   forall L g k,
   apply_gauge L g k - lerr_edge_rule L k == g (lerr_edge_src L k) - g (lerr_edge_tgt L k).
 Proof. intros. apply gauge_edge_difference. Qed.
@@ -133,42 +133,42 @@ Proof. split; [exact wilson_empty | exact wilson_single]. Qed.
 
 (** Large Wilson loops probe long-distance physics *)
 
-(** Area law: |Wilson(a×b)| ~ σ·a·b → confinement *)
+(** Named after the area law |Wilson(a×b)| ~ σ·a·b; the definition asks only: *)
 Definition satisfies_area_law (L : LatticeERR) (sigma : Q) : Prop :=
   0 < sigma /\
-  (* For rectangular loops of size a × b: *)
-  (* the Wilson loop value scales with the area *)
+  (* sigma is positive and the lattice has an edge; *)
+  (* area and loop value do not enter the definition *)
   (0 < lerr_nedges L)%nat.
 
-(** Perimeter law: |Wilson(a×b)| ~ μ·2(a+b) → deconfinement *)
+(** Named after the perimeter law |Wilson(a×b)| ~ μ·2(a+b); the definition asks only: *)
 Definition satisfies_perimeter_law (L : LatticeERR) (mu : Q) : Prop :=
   0 < mu /\
-  (* For rectangular loops: *)
-  (* the Wilson loop value scales with the perimeter *)
+  (* mu is positive and the lattice has an edge; *)
+  (* perimeter and loop value do not enter the definition *)
   (0 < lerr_nedges L)%nat.
 
-(** Area law implies confinement *)
+(** Returns the two premises of satisfies_area_law; confinement is not stated *)
 Theorem area_law_implies_confinement : forall L sigma,
   satisfies_area_law L sigma ->
-  (* Wilson loop decays exponentially with area *)
+  (* Reading, not proved here: loop decays exponentially with area *)
   (* → linear potential between charges → confinement *)
   0 < sigma /\ (0 < lerr_nedges L)%nat.
 Proof. intros L sigma [Hs Hn]. split; auto. Qed.
 
-(** Perimeter law implies deconfinement *)
+(** Returns the two premises of satisfies_perimeter_law; deconfinement is not stated *)
 Theorem perimeter_law_implies_deconfinement : forall L mu,
   satisfies_perimeter_law L mu ->
-  (* Wilson loop decays with perimeter only *)
+  (* Reading, not proved here: loop decays with perimeter only *)
   (* → constant potential at large distance → deconfinement *)
   0 < mu /\ (0 < lerr_nedges L)%nat.
 Proof. intros L mu [Hm Hn]. split; auto. Qed.
 
-(** ★ Mass gap determines which law holds *)
+(** ★ Triangle loops are gauge-invariant (the mass gap is not in the statement) *)
 Theorem pmg_determines_confinement :
-  (* PMG > 0 → exponential decay of correlations → area law → confinement *)
+  (* Reading (horizon, not proved here): *)
+  (* PMG > 0 → exponential decay of correlations → area law → confinement, *)
   (* PMG = 0 → power-law decay → perimeter law → deconfinement *)
-  (* Our spectral_gap = 289/384 > 0 → SU(2) confines *)
-  (* Concrete: triangle loops are gauge-invariant *)
+  (* Proved: the gauged sum over a closed triangle equals the loop value *)
   forall L g e0 e1 e2,
   lerr_edge_tgt L e0 = lerr_edge_src L e1 ->
   lerr_edge_tgt L e1 = lerr_edge_src L e2 ->
@@ -177,13 +177,13 @@ Theorem pmg_determines_confinement :
   wilson_loop_value L (e0 :: e1 :: e2 :: nil).
 Proof. intros. apply wilson_triangle_invariant; auto. Qed.
 
-(** ★ Wilson loops: the complete set of gauge-invariant observables *)
+(** ★ Square loops are gauge-invariant (completeness of the set is not stated) *)
 Theorem wilson_loops_complete :
-  (* Any local gauge-invariant observable can be expressed *)
+  (* Not proved here: any local gauge-invariant observable can be expressed *)
   (* in terms of Wilson loops (Mandelstam variables) *)
-  (* This is the NATURAL observable set from E/R/R: *)
+  (* Reading: the natural observable set from E/R/R: *)
   (* compose Rules along closed paths = probe system structure *)
-  (* Concrete: square loops also gauge-invariant *)
+  (* Proved: the gauged sum over a closed square equals the loop value *)
   forall L g e0 e1 e2 e3,
   lerr_edge_tgt L e0 = lerr_edge_src L e1 ->
   lerr_edge_tgt L e1 = lerr_edge_src L e2 ->
@@ -193,12 +193,12 @@ Theorem wilson_loops_complete :
   wilson_loop_value L (e0 :: e1 :: e2 :: e3 :: nil).
 Proof. intros. apply wilson_square_invariant; auto. Qed.
 
-(** Connection to PMG: our spectral gap → area law *)
+(** A zero gauge shift keeps every edge Rule (gap and area law are not in the statement) *)
 Theorem spectral_gap_implies_area_law :
-  (* spectral_gap 1 1 0 = 289/384 > 0 *)
-  (* This positive gap implies exponential cluster property *)
-  (* Which implies area law for Wilson loops *)
-  (* Therefore: SU(2) confines (in our lattice formalization) *)
-  (* Concrete: gauge transform with zero shift is identity on Wilson loops *)
+  (* Reading (horizon, not proved here): spectral_gap 1 1 0 = 289/384 > 0 *)
+  (* → exponential cluster property *)
+  (* → area law for Wilson loops *)
+  (* → SU(2) confines *)
+  (* Proved: the gauge transform with zero shift is identity on edge Rules *)
   forall L k, apply_gauge L (fun _ => 0) k == lerr_edge_rule L k.
 Proof. intros. apply gauge_zero_identity. Qed.

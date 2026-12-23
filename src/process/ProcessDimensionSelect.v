@@ -8,9 +8,9 @@
     Status:   complete
 
     D=1: very stable but trivial (no propagating degrees of freedom)
-    D=2: stable, 1+1D gravity has no local dynamics (Gauss-Bonnet)
+    D=2: stable, 2+1D gravity has no propagating degrees of freedom
     D=3: moderate stability, FIRST D with propagating gravitons
-    D=4+: decreasing stability, increasing complexity
+    D=4,5,6: larger threshold; D>=7: threshold above 10, not viable
 
     D=3 spatial dimensions is "optimal": minimum D with dynamics + stable.
     With time: 3+1 = minimum dimensions with both gravity and stability.
@@ -129,7 +129,7 @@ Qed.
 Theorem dimension_preference :
   (* 1. D < 3: not viable (no propagating gravity) *)
   (* 2. D = 3: viable with maximum stability among viable D *)
-  (* 3. D > 3: viable with decreasing stability *)
+  (* 3. D = 4, 5, 6: viable, larger threshold; D >= 7: not viable *)
   (* Conclusion: 3+1D is the "most natural" dimension *)
   (3 + 1 = 4)%nat.
 Proof. reflexivity. Qed.
@@ -137,7 +137,7 @@ Proof. reflexivity. Qed.
 (** Honest caveat *)
 Theorem dimension_caveat :
   (* Our argument shows D=3 is PREFERRED, not UNIQUE *)
-  (* D=4,5,6,... are also viable, just less stable *)
+  (* D=4,5,6 are also viable, with a larger threshold; D>=7 is not *)
   (* Additional constraints might select D=3 uniquely *)
   (* (anomaly cancellation, supersymmetry, ...) *)
   (* But those go beyond P1-P4 *)

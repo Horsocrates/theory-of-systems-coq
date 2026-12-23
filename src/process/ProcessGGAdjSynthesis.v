@@ -129,9 +129,9 @@ Proof.
 Qed.
 
 (** ★ P1 (Wholeness) for physics:
-    The defect vanishes as a process.
-    Geometry and gauge fields are ASPECTS of a whole
-    that only exists in the process limit. *)
+    Stated: both defect processes are Cauchy.
+    Reading: geometry and gauge fields are ASPECTS of a whole;
+    the whole is a role-limit of the process. *)
 Theorem P1_for_physics :
   forall G gc,
     ProcessCore.is_Cauchy (unit_defect_process G) /\
@@ -142,9 +142,9 @@ Proof.
   - apply counit_defect_vanishes.
 Qed.
 
-(** ★ P4 (Process) for physics:
-    The process adjunction IS the adjunction.
-    The defect at each stage IS the quantum correction. *)
+(** ★ P4 (Process) for physics. Stated: a record ProcessAdjunction exists.
+    Reading: the process adjunction takes the place of the adjunction,
+    the defect at each stage is the quantum correction. *)
 Theorem P4_for_physics :
   exists (PA : ProcessAdjunction), True.
 Proof.
@@ -230,16 +230,16 @@ Proof.
   - exact GF_idempotent_vertices.
 Qed.
 
-(** ★ Physical summary: the obstruction to quantum gravity
-    is formalized as three levels of adjunction approximation.
+(** ★ Physical summary. Stated: after a round trip both defects are 0.
 
-    Key insight: under P4 (Process Principle), the "failure"
-    of strict adjunction is not a bug — it IS the physics.
-    The defect at each level IS the quantum gravity correction.
-    The process adjunction IS the adjunction.
+    Reading of the three levels, outside the statement:
+    under P4 (Process Principle) the absence of a strict
+    adjunction is itself the physics, the defect at each level
+    is the quantum gravity correction, and the process
+    adjunction takes the place of the strict one.
 
-    This completes the categorical analysis of the
-    geometry-gauge relationship in the Theory of Systems. *)
+    The triangle identities of an adjunction are not fields
+    of the record ProcessAdjunction. *)
 Theorem phase_14a_physical_summary :
   (forall G, adj_defect_unit (G_obj (F_obj G)) == 0) /\
   (forall gc, adj_defect_counit (F_obj (G_obj gc)) == 0).
