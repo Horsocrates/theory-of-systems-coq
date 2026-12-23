@@ -147,7 +147,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** Binary-string state trees, decohere steps (monotone, no spontaneous coherence), the decoherence kernel surviving, fully/partially decohered dichotomy, surviving-nodes bounds.
 - **Role.** Quantum physics (decoherence process). Self-contained.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Counts.** Qed 25 / Admitted 0 / axioms 1
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ деревья состояний; шаги декогеренции. _Roles:_ декогеренция как монотонный процесс; дихотомия. _Rules:_ no_spontaneous_coherence; decohere_steps_monotone; decoherence_dichotomy. _P4:_ декогеренция как МОНОТОННЫЙ процесс (Element-стадии); нет спонтанной когерентности.
 - **Classical counterpart.** Decoherence as a monotone process toward a pointer basis (no spontaneous re-coherence, kernel survives) is standard; NEW is only the P4/dichotomy framing: decoherence as a monotone tree process with a fully/partially-decohered dichotomy.
@@ -201,7 +201,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** Tensor states, separable/entangled, the Bell state entangled, entangled/separable collections bp-closed, the entanglement dichotomy (empty/discrete/continuum), 2-qubit has entangled.
 - **Role.** Quantum info (entanglement). Self-contained.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ тензорные состояния; Bell. _Roles:_ запутанность/сепарабельность как дихотомия. _Rules:_ bell_entangled; entanglement_dichotomy; bp_closed. _P4:_ запутанность дихотомична (сепарабельно/запутано) над Q; коллекции bp-замкнуты (Element).
 - **Classical counterpart.** Separable vs entangled states (Bell state entangled, Schmidt/rank witness) and a dichotomy are standard QI; NEW is only the dichotomy/structural framing: entangled collection bp-closed, empty/discrete/continuum classification.
@@ -363,7 +363,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** Measurement outcomes (valid, prob nonneg/Cauchy), post-measurement eigenstate, repeatability, the measurement dichotomy (finite outcomes discrete), basis measurement complete.
 - **Role.** Quantum physics (measurement). Self-contained.
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ исходы измерения; пост-измеренное состояние. _Roles:_ измерение как процесс; дихотомия исходов. _Rules:_ post_measurement_is_eigenstate; measurement_repeatability; measurement_dichotomy. _P4:_ измерение как процесс над Q; конечные исходы дискретны (Element).
 - **Classical counterpart.** Quantum measurement (outcome probabilities, post-measurement eigenstate, repeatability, dichotomy) is standard QM; NEW is only the P4 framing: measurement as a process with finite-outcomes-discrete dichotomy.
@@ -660,7 +660,7 @@ _Generated from `physics.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **Topic.** Eigenspaces, the spectral dichotomy (discrete enumerable / continuous perfect, no intermediate), discrete/continuous spectrum, finite-dim discrete, the full Cantor space perfect.
 - **Role.** Quantum physics (spectral dichotomy, vein C/E). Reuses PCH dichotomy. Honestly framing-level (audit rejected over-claim).
-- **Counts.** Qed 30 / Admitted 0 / axioms 0
+- **Counts.** Qed 30 / Admitted 0 / axioms 2
 - **Imports.** Stdlib; ProcessTypes-style dichotomy
 - **E/R/R.** _Elements:_ собственные пространства; спектр. _Roles:_ спектр как дихотомия (дискретно/непрерывно). _Rules:_ spectral_dichotomy; no_intermediate_spectrum. _P4:_ спектр подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что PCH — дискретно XOR непрерывно (вена C/E).
 - **Classical counterpart.** A spectrum being either discrete (enumerable eigenspace) or continuous (perfect/non-enumerable), with no intermediate, mirrors descriptive set theory; NEW is only the process-dichotomy framing (same as PCH) — but an Explore agent OVER-CLAIMED this as a novelty; per the audit it is a new-FRAMING, not a new theorem.

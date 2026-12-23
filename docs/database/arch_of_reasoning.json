@@ -146,7 +146,7 @@
     "title": "ERR fallacies: named fallacies bound to constitution/level structure",
     "topic": "Levels L2..L4 (well-founded order), constitution kinds, the ERR always extractable, ordered domains, reasoning chains (strictly increasing, well-formed, complete), type-1 violations (invalid constitution: appeal to force, the big lie), type-2 domain failure modes (a long named list), type-3 reversals, type-4 syndromes, type-5 context-valid methods, verification, and ERR no-self-containment.",
     "role": "The ERR-binding core of the fallacy layer (with DomainViolations). Self-contained.",
-    "qed": 22, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "уровни L2..L4; конституции; цепочки рассуждения.",

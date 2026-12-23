@@ -12,7 +12,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 
 - **Topic.** Localized diagonal eigenvalues, the power method finding eigenvalues, hydrogen eigenvalue bounds, the ground-state spectral gap, eigenvalue<->ionization connection, Rayleigh variational bound, Gershgorin for hydrogen, 2x2 verifications, and a verified/open list.
 - **Role.** Synthesis node of the linalg branch, bridging to atomic ionization. Self-contained (QArith).
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ собственные значения; диагональные матрицы; спектральный зазор. _Roles:_ локализация = роль (Гершгорин/Рэлей); ионизация как роль-накопление спектра. _Rules:_ power_method_finds_eigenvalue; rayleigh_variational_bound; ionization_from_accumulation. _P4:_ конечные собственные значения над Q (Element); ионизация = точка накопления спектра (role-limit).
 - **Classical counterpart.** Eigenvalue localization (Gershgorin, Rayleigh, power method) is standard numerical linear algebra; NEW only as a synthesis tying eigenvalue accumulation to the atomic ionization threshold over Q.
@@ -71,7 +71,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 
 - **Topic.** Existence of a nonzero eigenvector component, eigenvalue 2x2 equations, the Gershgorin disc containing the diagonal center, Gershgorin for identity/diagonal, a max helper, spectral-radius bound, strict diagonal dominance excludes zero eigenvalue, and eigenvalues in an interval.
 - **Role.** Eigenvalue-localization leaf of the linalg branch (feeds EigenvalueSynthesis). Self-contained (QArith).
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ 2x2-матрицы; диски Гершгорина (центр+радиус). _Roles:_ диск Гершгорина = роль-локализатор собственных значений. _Rules:_ gershgorin_2x2; spectral_radius_bound_2x2; strictly_diag_dominant_no_zero_ev. _P4:_ конечные диски над Q (Element); локализация спектра без решения характеристического уравнения.
 - **Classical counterpart.** The Gershgorin disc theorem (eigenvalues lie in discs centered at diagonal entries) and the spectral-radius / diagonal-dominance corollaries are classical; here a 2x2 Q instance.

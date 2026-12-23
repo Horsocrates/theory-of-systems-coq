@@ -12,7 +12,7 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Connection theorems showing the major ToS process-constructions are projective: Cauchy sequences are projective-compatible, the Q-tower is complete, quantum states/normalization are projective observables, the level hierarchy and nested intervals are projective systems, Banach iterations are projective-Cauchy, and P4_is_projective / projective_avoids_paradoxes.
 - **Role.** Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Self-contained.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith; ToS: projective modules (local)
 - **E/R/R.** _Elements:_ проективные системы; совместимые семейства (Cauchy, состояния, уровни, интервалы). _Roles:_ проективный предел = роль (X как процесс); проекции связывают стадии. _Rules:_ cauchy_as_projective; levels_as_projective; banach_as_projective; P4_is_projective. _P4:_ P4 ЕСТЬ проективная система: каждая стадия конечна/актуальна (Element), объект — совместимый процесс (role-limit); projective_avoids_paradoxes — почему нет актуальной бесконечности.
 - **Classical counterpart.** Inverse/projective limits in topology and category theory are classical; NEW is the unifying observation that ToS's Cauchy reals, quantum states, level hierarchy, intervals AND Banach iterations are ALL instances of one projective (P4) system — and that this is why P4 avoids the actual-infinity paradoxes.

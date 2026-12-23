@@ -478,7 +478,7 @@
     "title": "A process Continuum Hypothesis: enumerable XOR perfect subtree (structural dichotomy)",
     "topic": "Closed collections of binary processes as pruned trees; a closed non-enumerable collection contains a perfect subtree (Cantor-Bendixson flavour); the structural dichotomy (enumerable or perfect, no intermediate) and process_continuum_hypothesis.",
     "role": "Uncountability/process capstone (vein C/E). Imports ProcessTypes/ProcessDiagonal. Uses ShrinkingIntervals exports.",
-    "qed": 41, "admitted": 0, "axioms": 0,
+    "qed": 41, "admitted": 0, "axioms": 2,
     "imports": ["ToS ProcessTypes, ProcessDiagonal, ShrinkingIntervals_ERR"],
     "err": {
       "elements": "замкнутые коллекции бинарных процессов как pruned-деревья; совершенные поддеревья.",
@@ -511,7 +511,7 @@
     "title": "Binary processes are not enumerable: the axiom-free flip diagonal",
     "topic": "The flip (negation) diagonal of an enumeration of binary processes, its involutivity and difference at the diagonal point, binary_processes_not_enumerable, and the not-enumerable closure under supersets/injections.",
     "role": "Uncountability core (vein E). Defines diagonal/binary_processes_not_enumerable. Imports ProcessTypes.",
-    "qed": 20, "admitted": 0, "axioms": 0,
+    "qed": 20, "admitted": 0, "axioms": 1,
     "imports": ["ToS ProcessTypes"],
     "err": {
       "elements": "перечисления бинарных процессов (nat→BinProcess); диагональ flip.", "roles": "несчётность как правило (диагональ не в перечислении); flip = самоотрицание.",
@@ -540,7 +540,7 @@
     "title": "Binary processes and pruned trees: the Cantor-space substrate",
     "topic": "BinProcess (nat->bool) with prefix agreement and decidable equality at depth, BinCollection enumerability/emptiness, PrunedTree with splitting/path/perfect/isolated, and the decidability of tree membership and splitting.",
     "role": "Substrate for ProcessDiagonal/ProcessContinuumHypothesis. Defines BinProcess/BinCollection/PrunedTree. Self-contained.",
-    "qed": 29, "admitted": 0, "axioms": 0,
+    "qed": 29, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib"],
     "err": {
       "elements": "бинарные процессы BinProcess=nat→bool; pruned-деревья; пути.", "roles": "коллекции/деревья как роли пространства Кантора; совершенство/изолированность.",
@@ -618,7 +618,7 @@
     "title": "Schroeder-Bernstein constructively: back-and-forth via rooted depth",
     "topic": "Partial inverses of two injections, the B-rooted depth classification of chains, the explicit bijection h built by the back-and-forth chain separation, and its injectivity/surjectivity.",
     "role": "Cardinality (Schroeder-Bernstein, constructive). Pairs with settheory/CardinalityWithoutChoice. Self-contained.",
-    "qed": 22, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 2,
     "imports": ["Stdlib"],
     "err": {
       "elements": "две инъекции f,g; цепи и их корневая глубина.", "roles": "биекция h как роль, построенная back-and-forth; B-rooted глубина классифицирует цепи.",
@@ -920,7 +920,7 @@
     "classical_counterpart": "Geometric series, the comparison test, absolute convergence and Bernoulli's inequality are classical; NEW: nothing -- a constructive Q treatment (Qpow machinery, geometric Cauchy, comparison/absolute convergence).",
     "title": "Series convergence over Q: geometric, comparison, absolute",
     "topic": "Qpow machinery (monotone, vanishing), Bernoulli's inequality, the geometric series Cauchy/limit, the comparison test, absolute convergence, and nonneg upper bounds.",
-    "role": "Calculus chain (series). Self-contained.", "qed": 22, "admitted": 0, "axioms": 0,
+    "role": "Calculus chain (series). Self-contained.", "qed": 22, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "ряды; Qpow степени; частичные суммы.", "roles": "сходимость как role-limit; comparison/absolute как критерии.", "rules": "Qpow_vanish; geometric_series_cauchy; comparison_test.", "p4": "ряд = процесс частичных сумм (Element); геометрический ряд сходится с явной скоростью (Qpow_vanish)."},
     "lemmas": [
@@ -939,7 +939,7 @@
     "classical_counterpart": "The monotone convergence theorem (a bounded monotone sequence converges) and the squeeze theorem are classical; NEW: nothing -- a constructive Q form (bounded monotone => Cauchy, least upper bound, squeeze).",
     "title": "Monotone convergence over Q: bounded monotone => Cauchy",
     "topic": "Increasing/decreasing bounded sequences are Cauchy (via the Archimedean unbounded-jumps argument), the MCT limit as least upper bound, the squeeze theorem, and constant sequences.",
-    "role": "Calculus chain (MCT). Self-contained.", "qed": 15, "admitted": 0, "axioms": 0,
+    "role": "Calculus chain (MCT). Self-contained.", "qed": 15, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith", "CauchyReal"],
     "err": {"elements": "монотонные ограниченные последовательности.", "roles": "MCT как role-limit (ограниченная монотонная сходится); sup как наименьшая верхняя граница.", "rules": "jumps_unbounded ⟹ ограниченная монотонная — Cauchy; squeeze.", "p4": "ограниченная монотонная — Cauchy-процесс (Element-стадии), предел = role-limit (sup); скорость через архимедовость."},
     "lemmas": [
@@ -1029,7 +1029,7 @@
     "classical_counterpart": "Heine-Borel (finite subcover) is classical and FAILS for [0,1] over Q; NEW is only the honest depth/Lebesgue-number form: a finite subcover extracted by depth given a Lebesgue number, with [0,1] cap Q genuinely non-compact acknowledged (previously 2 Admitted, now closed by the hypothesis).",
     "title": "Heine-Borel over Q by depth + Lebesgue number (honest non-compactness)",
     "topic": "Open covers and uniform covers over Q, a halving HBState, ball-covers-small-interval, coverability concatenation, and Heine-Borel by depth / uniform given a Lebesgue number -- with the genuine Q-non-compactness acknowledged.",
-    "role": "Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.", "qed": 28, "admitted": 0, "axioms": 0,
+    "role": "Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.", "qed": 28, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "открытые покрытия над Q; HBState; число Лебега.", "roles": "компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега = честная гипотеза.", "rules": "hb_step делит; ball_covers_small_interval; Heine_Borel_by_depth.", "p4": "[0,1]∩Q genuinely НЕ компактно (role-limit); конечное подпокрытие — Element только при числе Лебега; ранее 2 Admitted, закрыты гипотезой (не подделкой)."},
     "lemmas": [
@@ -4990,7 +4990,7 @@
     "role": "Completes the RealPointSetoid / RealPointMetric / RealPointTopology stack by proving metric completeness of Cauchy-real classes and isolating the exact witness-extraction cost.",
     "qed": 11,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "Stdlib: QArith, Qabs, Lqa, Lia, ZArith",
       "ToS: CauchyReal, RealPointSetoid, RealPointMetric, RealPointTopology, process.ProcessCore (Required), ToS_Axioms (Required)"
@@ -5508,7 +5508,7 @@
     "role": "Upgrades ShrinkingIntervals_ERR.v to arbitrary Cauchy enumerations while charting the reverse-constructive cost of modulus extraction.",
     "qed": 12,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 2,
     "imports": [
       "Stdlib: QArith, Qabs, Lia, ZArith, PeanoNat, Lqa, Wf_nat, PArith.Pnat",
       "ToS: ToS_Axioms, ShrinkingIntervals_ERR"

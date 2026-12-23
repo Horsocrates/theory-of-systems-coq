@@ -12,7 +12,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** A bounded sequence's cluster point is built by a deterministic bisection state machine (bw_step/bw_iter: always take the half with infinitely many terms), giving nested intervals whose endpoints are Cauchy; the limit is a cluster point. Monotone-bounded and decreasing-bounded Cauchy as corollaries.
 - **Role.** Vein B FLAGSHIP (no-DC selection). The strongest no-AC result in the repo (per uniqueness-map). Uses classic only for the pigeonhole (infinitely_many_in), NOT for the subsequence.
-- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Counts.** Qed 32 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith; CauchySeq (CauchyReal)
 - **E/R/R.** _Elements:_ ограниченная последовательность s; интервалы-состояния BWState (lo,hi). _Roles:_ точка сгущения как role-limit; выбор половины = роль ПРАВИЛА (а не DC-оракула). _Rules:_ bw_step: брать половину с бесконечно многими членами; bw_iter итерирует; ширина →0. _P4:_ подпоследовательность заменена ДЕТЕРМИНИРОВАННЫМ правилом (одна Fixpoint bw_iter), не выбором; честно: classic нужен для НЕРАЗРЕШИМОГО критерия «бесконечно много в [lo,hi]» (pigeonhole) — вена B локализует цену.
 - **Classical counterpart.** Bolzano-Weierstrass (every bounded sequence has a convergent subsequence) classically uses Dependent Choice to pick the subsequence; NEW is replacing DC by a DETERMINISTIC bisection rule ('go left if the left half holds infinitely many terms') -- one Fixpoint bw_iter, not a choice-extracted subsequence. Honest cost: classic for the undecidable 'infinitely-many-in' pigeonhole.
@@ -699,7 +699,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **Topic.** Epsilon-nets, open covers and intervals over Q; extracting a finite subcover from a grid given a Lebesgue-number hypothesis, with the genuine non-compactness of [0,1] cap Q acknowledged as the reason the hypothesis is needed.
 - **Role.** Analysis (Heine-Borel, honest Q version). Self-contained.
-- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Counts.** Qed 28 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ эпсилон-сети; открытые покрытия интервалами над Q; число Лебега. _Roles:_ компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега как честная гипотеза. _Rules:_ при заданном числе Лебега из сетки извлекается конечное подпокрытие. _P4:_ [0,1]∩Q ГЕНУИННО не компактно (role-limit); конечное подпокрытие — Element ТОЛЬКО при числе Лебега (честная гипотеза, не хак).
 - **Classical counterpart.** Heine-Borel (every open cover of a compact set has a finite subcover) is classical and FAILS for [0,1] over Q (not complete); NEW is only the honest formalization: finite subcover EXTRACTED given a Lebesgue number, with the Q-non-compactness acknowledged.

@@ -473,7 +473,7 @@
     "title": "Алгебра как процесс (10-й инстанс): иерархия Finite ⊂ Terminating ⊂ Cauchy ⊂ Bounded",
     "topic": "Объединяет алгебраические структуры (группы/кольца, нётеровость) в общий процессный паттерн «конечное приближение + рост + ограниченность = существование»; добавляет к нему ТЕРМИНАЦИЮ (нётеровость = достижение равновесия за конечное число шагов) и доказывает строгое включение Terminating ⊊ Cauchy (свидетель — гармонический 1/n).",
     "role": "Капстоун-обобщение «10 инстансов одной конструкции» (IVT/EVT/BW/HB/Diagonal/PMG/Picard/Lebesgue/Spectral/Algebra). Импортирует ProcessCore, ProcessArithmetic, ProcessGroup (Z/Q-element-процессы), ProcessNoetherian (ascending_chain, stabilizes). Конечная точка процессной таксономии.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessGroup", "process.ProcessNoetherian"],
     "err": {
       "elements": "процессы R: nat->Q; нётеровы возрастающие цепи nat->nat; элемент-процессы Z_element_process/Q_element_process; гармонический 1/n.",
@@ -674,7 +674,7 @@
     "title": "Pointwise arithmetic on RealProcess preserves Cauchy; monotone+bounded => Cauchy (Q-Archimedean)",
     "topic": "Defines pointwise add/neg/sub/scale/abs on RealProcess (nat->Q) and proves each preserves the Cauchy condition, plus the monotone-convergence direction: a monotone-increasing process bounded above is Cauchy (via a Q-Archimedean lemma and a milestone-jump argument), with the decreasing case by negation.",
     "role": "Core arithmetic layer of the process library. Imports only process.ProcessCore (RealProcess, is_Cauchy, ~~, const_process). Foundational: the Cauchy-preservation lemmas underpin process arithmetic across the cluster; listed as a bottleneck file in CLAUDE.md's process_physics chain (ProcessCore -> ProcessArithmetic -> ProcessBounds -> ...).",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lqa Lia ZArith Zdiv Classical", "process.ProcessCore"],
     "err": {
       "elements": "значения R n : Q в каждой точке n; границы ub/lb; шаг/остаток сетки делений в Z.",
@@ -1079,7 +1079,7 @@
     "title": "Bridge Cantor 2^ℕ → Cauchy [0,1]: honest surjection-with-identification, witness 0.111…(2)=1",
     "topic": "Maps a binary process b:ℕ→bool to its partial sums bin_partial b (a monotone Cauchy real in [0,1]), proving the bridge well-defined (in [0,1], Cauchy) and the point-identification witness 0.111…(2) ~~ 1 — the binary twin of 0.999…=1. The header diagnoses bin_to_real as NON-injective (different reps name one point).",
     "role": "F-19 core of the uncountability/continuum-models line. Imports ProcessCore, ProcessArithmetic, ProcessTypes (BinProcess, RealProcess, monotone_bounded_Cauchy). Bridges the Cantor-2^ℕ model (Cantor-Bendixson dichotomy, ch.4.5) to the Cauchy-[0,1] model (ch.4.2–4.4); ties to F-10 (point = class) and F-11 (0.999…=1).",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "process.ProcessCore", "process.ProcessArithmetic", "ProcessTypes"],
     "err": {
       "elements": "бинарные процессы (BinProcess := nat→bool) и Коши-процессы (RealProcess := nat→Q) — НОСИТЕЛИ в РАЗНЫХ моделях; рациональные усечёнки bin_partial (L1+P4).",
@@ -1421,7 +1421,7 @@
     "title": "Bolzano-Weierstrass as a process: nested-interval endpoints converge to a cluster point",
     "topic": "Recasts Bolzano-Weierstrass in the process ontology: from a bounded rational sequence builds left/right nested-interval endpoint processes (width halving), proves they are monotone, Cauchy and process-equivalent (share a limit), and packages BW's CauchySeq output as a RealProcess. Convergence rate is exactly 1/2.",
     "role": "Process-cluster wrapper over analysis.BolzanoWeierstrass. Imports CauchyReal, process.ProcessCore, process.ProcessArithmetic, process.ProcessBridge (#718, to convert CauchySeq->RealProcess) and analysis.BolzanoWeierstrass (bw_iter, bw_left/right, bolzano_weierstrass, monotonicity + width lemmas). Demonstrative/E-R-R file; not a hub.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 2,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "ToS: process.ProcessCore", "ToS: process.ProcessArithmetic", "ToS: process.ProcessBridge", "ToS: analysis.BolzanoWeierstrass"],
     "err": {
       "elements": "вложенные интервалы [a_n,b_n] ширины (b-a)/2^n (bw_iter); ограниченная последовательность s в [a,b].",
@@ -4104,7 +4104,7 @@
     "title": "Exact RG orbit re-exported into the process framework: increasing, bounded, Cauchy",
     "topic": "Re-states (by delegation) the exact renormalization-group orbit results from gauge/ExactRGProcess.v in process language: the orbit is increasing, bounded below the fixed point (beta<8), Cauchy by three independent proofs (monotone+bounded / contraction / telescoping), with r->r^2 contraction and a positive physical mass gap.",
     "role": "Wave-3 Phase-F2 connector. Imports process.ProcessCore + CauchyReal + six gauge/ modules (LargerLattice, GapMatching, ExactRGProcess, GapRatio, SpectralGapCorrect). Pure delegation: every theorem body is 'exact <gauge_lemma>'. Summary hub for the exact-RG vein.",
-    "qed": 15, "admitted": 0, "axioms": 0,
+    "qed": 15, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: process.ProcessCore, CauchyReal, gauge.LargerLattice, gauge.GapMatching, gauge.ExactRGProcess, gauge.GapRatio, gauge.SpectralGapCorrect"],
     "err": {
       "elements": "значения RG-орбиты exact_rg_orbit K beta k (рациональные стадии связи); щель gap_lower_N.",
@@ -5341,7 +5341,7 @@
     "title": "Functional analysis = process theory: diagonal operators preserve L², Cauchy–Schwarz bound, spectral gap process; 9-instance P4 thesis",
     "topic": "Bundles functional analysis under P4: proves a bounded-eigenvalue diagonal operator keeps an L²-element's partial norm bounded (diag_preserves_L2), bounds inner products via Cauchy–Schwarz, exhibits a positive spectral gap for separated eigenvalues, and restates norm/operator/spectrum/gap each as a Cauchy process — capped by the thesis that nine analysis constructions (IVT/EVT/BW/HB/diagonal/PMG/Picard/Lebesgue/spectral) are one process pattern over Q.",
     "role": "Consolidation/thesis node of the process functional-analysis sub-stack. Imports the FA process tower (ProcessFiniteDim, ProcessL2, ProcessOperatorFA, ProcessSpectral) plus ProcessCore/Bounds/Arithmetic; the unified theorems mostly re-export their results (L2_norm_cauchy, operator_is_process, spectral_is_process, spectral_gap_cauchy). The one substantial own proof is diag_preserves_L2.",
-    "qed": 12, "admitted": 0, "axioms": 0,
+    "qed": 12, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: process.ProcessCore/ProcessBounds/ProcessArithmetic/ProcessFiniteDim/ProcessL2/ProcessOperatorFA/ProcessSpectral"],
     "err": {
       "elements": "элементы L² как процессы Q^n (in_L2 f B = ограниченные частичные суммы норм-квадратов); диагональные операторы; собственные значения eigenvals k.",
@@ -6057,7 +6057,7 @@
     "title": "Phase G5 connector: aliases 9 gauge mass-gap modules into the process namespace",
     "topic": "Pure re-export hub (Phase G5). Binds 30 results from nine gauge/ mass-gap modules (SpectralBound, GapBound, GapDecayRate, GlobalMassGap, MassGapBound, MassGapProcess, NonperturbativeGap, TensorGapBound, TridiagonalGap) to '*_connected' definition aliases, then states ONE synthesis theorem (0 < tensor_gap_3d) by delegating to TensorGapBound.tensor_gap_3d_positive.",
     "role": "Infrastructure/glue: makes the gauge-side mass-gap results visible from the process framework under uniform names; carries no proof content of its own beyond one delegated positivity theorem. Imports nine gauge modules + ProcessCore. A leaf connector — exists to wire the YM mass-gap library into the process layer.",
-    "qed": 1, "admitted": 0, "axioms": 0,
+    "qed": 1, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith", "process.ProcessCore", "gauge.SpectralBound", "gauge.GapBound", "gauge.GapDecayRate", "gauge.GlobalMassGap", "gauge.MassGapBound", "gauge.MassGapProcess", "gauge.NonperturbativeGap", "gauge.TensorGapBound", "gauge.TridiagonalGap"],
     "err": {
       "elements": "30 импортированных результатов о щели масс (собственные значения, string tension, gap-границы) из 9 gauge-модулей; одно собственное значение tensor_gap_3d.",
@@ -8054,7 +8054,7 @@
     "title": "ℓ² as the process of Qⁿ: Cauchy-from-monotone-bounded, Cauchy–Schwarz, Parseval, Bessel, completeness-bound",
     "topic": "Models ℓ² not as a completed Hilbert space but as the process {Qⁿ} with n increasing: an element (nat→Q) is 'in ℓ²' iff its monotone norm process is bounded (⟹ Cauchy); develops the inner-product process, Cauchy–Schwarz, finite Parseval/Bessel, scaling, a pseudometric L2_dist, and a completeness bound for bounded Cauchy sequences.",
     "role": "Mid-tower analysis file. Imports process.ProcessCore (RealProcess/is_Cauchy), process.ProcessArithmetic, process.ProcessBounds (monotone_bounded_Cauchy, monotone_increasing), process.ProcessFiniteDim (norm_sq_n, inner_product_n, cauchy_schwarz_n, sum_Q lemmas). Builds the ℓ² layer on top of the finite-dimensional Qⁿ inner-product machinery; ends with L2_is_process.",
-    "qed": 21, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith QArith.Qabs Lia ZArith Lqa", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessBounds", "process.ProcessFiniteDim"],
     "err": {
       "elements": "L2Element = nat→Q (коэффициенты); norm_process n = Σ_{k<n} f_k² ∈ Q; ip_process, L2_dist — процессы (nat→Q); граница B ∈ Q.",
@@ -8548,7 +8548,7 @@
     "title": "String tension as observable: Creutz ratio = -ln Taylor over Q, with honest M=0 over-estimate audit",
     "topic": "Builds a lattice-observable comparison framework: defines the Creutz ratio as neg_ln_taylor(x), shows it equals the file's string_tension, brackets the M=0 value sigma(beta=1) in [1, 289/47], packages sigma as a Cauchy process, and explicitly logs that the M=0 character value (~1.97) overestimates exact -ln(I1/I0)~0.764.",
     "role": "Phase-38 file 2 (string tension W8). Imports CauchyReal, SeriesConvergence, ProcessCore/Arithmetic/Bounds, gauge.ExactMassGap, ProcessStringTension (string_tension, sigma_*), ProcessPhysicalSigma (sigma_phys). Consumer of the string-tension machinery; presents results, does not found them.",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "CauchyReal", "SeriesConvergence", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessBounds", "gauge.ExactMassGap", "process.ProcessStringTension", "process.ProcessPhysicalSigma"],
     "err": {
       "elements": "creutz_ratio x order (= neg_ln_taylor x order), sigma_observable (Record LatticeObservable), gap/t0 = 289/336 при beta=1.",
@@ -9098,7 +9098,7 @@
     "title": "Monotone Convergence (process core): ∫fₖ increasing+bounded ⇒ Cauchy, over Q, the limit IS ∫f",
     "topic": "The PROCESS form of Beppo-Levi/MCT on a self-contained rational Riemann-sum integral ∫fₖ = w·Σ_{i<N} fₖ(xᵢ): proves integral-monotonicity (from pointwise order) and integral-boundedness, then concludes via monotone_bounded_Cauchy that the sequence k↦∫fₖ is Cauchy — i.e. the integrals CONVERGE. The interpretation 'limit = ∫f' is stated; identifying it with ∫(completed lim fₖ) is left as the P4 boundary.",
     "role": "F-27 (Part VI, integration chain). Imports only ProcessCore + ProcessArithmetic (monotone_bounded_Cauchy, is_Cauchy). DELIBERATELY self-contained (q_sum, riemann_sum defined locally) per the Decision-Log 2026-03 local-replication discipline to dodge stale .vo from the full Lebesgue chain; the proof transfers verbatim to lebesgue_process (only monotonicity+boundedness used). Mirrors ProcessFatou / MonotoneConvergence discipline. Ends with Print Assumptions process_mct.",
-    "qed": 9, "admitted": 0, "axioms": 0,
+    "qed": 9, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "process.ProcessCore", "process.ProcessArithmetic"],
     "err": {
       "elements": "рациональные значения интегралов ∫fₖ = w·Σ fₖ(xᵢ); последовательность функций fs; узлы pts; конечная сумма q_sum.",
@@ -9296,7 +9296,7 @@
     "title": "Re-export shim: 35 Yang-Mills gauge theorems aliased into the process namespace (1 trivial Qed)",
     "topic": "Pure plumbing file that imports 13 gauge/ Yang-Mills modules and re-binds 42 of their theorems under '_connected' aliases, ending with one trivial synthesis lemma (13>0). No new mathematics; it only wires the YM-completeness modules into the process framework's namespace.",
     "role": "Infrastructure / namespace bridge from gauge/ (YM mass gap, OS axioms, proof-closure, wall-breach) into process/. Depends on the whole YM-completeness stack; nothing of substance reuses it (only the trivial millennium_fully_connected and the count constant).",
-    "qed": 0, "admitted": 0, "axioms": 0,
+    "qed": 0, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith", "process.ProcessCore", "gauge.YMLevel4Complete", "gauge.YMLevel5Complete", "gauge.ProofClosure", "gauge.MillenniumSynthesis", "gauge.YangMillsProcess", "gauge.YangMillsCorrected/Complete/Final/Sealed", "gauge.YMWallBreach", "gauge.WallTheorem", "gauge.WallBreachSynthesis", "gauge.YM3DComplete"],
     "err": {
       "elements": "имена-алиасы '_connected' — каждый указывает на уже доказанную теорему gauge-модуля; собственного содержания нет.",
@@ -9696,7 +9696,7 @@
     "title": "Noetherian = process termination: bounded ascending nat-chain stabilizes ⟹ Cauchy; ACC over nat, not rings",
     "topic": "Models an ascending chain as a process nat→nat, proves a bounded ascending chain stabilizes (induction on the bound, classical excluded middle at the step), packages this as 'is_noetherian', and bridges to analysis: a stabilized/bounded chain, injected to Q, is a Cauchy real (Noetherian = a P4 termination property).",
     "role": "Phase ('process termination') leaf bridging order-combinatorics to the process/Cauchy machinery. Imports process.ProcessCore (RealProcess, is_Cauchy), process.ProcessArithmetic, and Stdlib Classical (for not_all_ex_not at the inductive step). Defines its own ascending_chain/stabilizes/is_noetherian; leaf, not a hub.",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical", "process.ProcessCore", "process.ProcessArithmetic"],
     "err": {
       "elements": "значения цепи ch n : nat; свидетели стабилизации N; конкретные постоянные/нулевые цепи; chain_to_process ch n = inject_Z (ch n).",
@@ -11891,7 +11891,7 @@
     "title": "Квантование как единица η сопряжения: дефект сопряжения = вакуумная энергия, конечный процесс без УФ",
     "topic": "Определяет силу квантования quantization_strength G = adj_defect_unit G (дефект единицы сопряжения Geom→G(F(Geom))), показывает: плоское→0, идемпотентность, неотрицательность, и строит вакуумную энергию как процесс quantization_process, сходящийся (Cauchy) для монотонных ограниченных семейств — без УФ-расходимости.",
     "role": "Лист фазы 15A process-физики, опирающийся на адъюнкцию геометрия↔калибровка. Импортирует ProcessCore, ProcessArithmetic, ProcessGeomCategory, ProcessGaugeCategory, ProcessGeomGaugeFunctor, ProcessGGAdjProcess, ProcessGGAdjWeak (вся тяжёлая работа — в defect_unit-леммах оттуда); терминальный физический файл.",
-    "qed": 16, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical List", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessGeomCategory", "process.ProcessGaugeCategory", "process.ProcessGeomGaugeFunctor", "process.ProcessGGAdjProcess", "process.ProcessGGAdjWeak"],
     "err": {
       "elements": "конкретные геометрии QGeometry (empty_geom n, G_obj(F_obj G)); рациональные значения quantization_strength/vacuum_energy; RealProcess quantization_process.",
@@ -12993,7 +12993,7 @@
     "title": "Countable additivity of measure as a convergent partial-measure process (F-26)",
     "topic": "Recasts sigma-additivity mu(union A_k) = sum_k mu(A_k) as the convergence of the partial-measure process S_n = sum_{k<n} mu(A_k): nonneg pieces make S_n monotone increasing, finite total mass B makes it bounded, hence Cauchy (converges). The limit is named as mu of the never-completed union.",
     "role": "Part VI measure-as-process file (F-26 of the F-2x measure/integration line, sibling to F-27/F-30/F-32). Imports process.ProcessMCT for monotone_bounded_Cauchy; depends on ProcessCore (RealProcess) and ProcessArithmetic (q_sum). Light reuse downstream; a leaf in the measure thread.",
-    "qed": 5, "admitted": 0, "axioms": 0,
+    "qed": 5, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs ZArith Lia Lqa", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessMCT"],
     "err": {
       "elements": "рациональные меры mu(A_k) >= 0 непересекающихся множеств; частичные суммы S_n = sum_{k<n} mu(A_k) (= q_sum mu n).",
@@ -14030,7 +14030,7 @@
     "title": "Step 8: ten 'weak points' (W1-W10) status board, gathered into one theorem",
     "topic": "Сводка «Шага 8»: для каждой из 10 ранее выявленных слабостей рамки (W1 placeholder-True, W3 хардкод длины, W4 нормировка дефекта, W7 derived-vs-consistent, W8 экспериментальное число σ, W9 аудит аксиом, W10 циркулярность) переэкспортирует доказанный факт-резолюцию. Капстоун step8_complete конъюнктом подтверждает все формализуемые W.",
     "role": "Узел-консолидатор «Шага 8»/Фазы 39. Импортирует SpectralGapCorrect, ProcessSynthesisStrengthened, ProcessUniversalAdjunction (EffLengthFn), ProcessIntrinsicDefect, ProcessStringTension (σ), ProcessDerivedVsConsistent, ProcessPhysicalSigma (Bessel-отношения). Листовой файл-резюме.",
-    "qed": 13, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Lia List", "process.ProcessCore", "gauge.SpectralGapCorrect", "process.ProcessSynthesisStrengthened", "process.ProcessUniversalAdjunction", "process.ProcessIntrinsicDefect", "process.ProcessStringTension", "process.ProcessDerivedVsConsistent", "process.ProcessPhysicalSigma"],
     "err": {
       "elements": "конкретные факты-свидетели: spectral_gap 1 1 0 > 0, elf(0)==1, intrinsic_defect>=0, count_forced/natural/chosen = 4/5/3, string_tension 1 1 == 289#336, Bessel-отношения I1/I0 = 9#20, 19#27.",
@@ -14154,7 +14154,7 @@
     "title": "String tension σa²=−ln(t₁/t₀) via −ln(1−x) Taylor series as a Cauchy Q-process",
     "topic": "Вычисляет струнное натяжение σa² = −ln(t₁/t₀) = −ln(1−gap/t₀) рядом Тейлора −ln(1−x)=Σ x^k/k над Q. Строит частичные суммы neg_ln_taylor, доказывает их монотонность/неотрицательность и оценку сверху x/(1−x) через геометрический ряд (телескоп), откуда ln_process и sigma_process — Cauchy (сходящиеся RealProcess). Конкретно: при β=1,M=0 gap/t₀=289/336, σ зажато 289/336 ≤ σ ≤ 289/47; σ(β=2)<σ(β=1) (конфайнмент).",
     "role": "Рабочий файл «Фазы 38/W8» — ПЕРВЫЙ источник экспериментально-сравнимого числа σ в вертикали процесс-физики. Импортирует CauchyReal, SeriesConvergence (monotone_bounded_Cauchy), ProcessArithmetic/Bounds (Qpow), gauge.CharacterTransfer/ExactMassGap/SpectralGapCorrect (gap_M0, t0_M0). Потребляется ProcessStep8Synthesis (W8) и ProcessPhysicalSigma.",
-    "qed": 46, "admitted": 0, "axioms": 0,
+    "qed": 46, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith QArith.Qabs Lia ZArith Lqa List", "CauchyReal", "SeriesConvergence", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessBounds", "gauge.CharacterTransfer", "gauge.ExactMassGap", "gauge.SpectralGapCorrect"],
     "err": {
       "elements": "частичные суммы Тейлора neg_ln_taylor x N : Q (потенциальная развёртка ряда), геометрическая мажоранта geo_partial, gap/t₀ = 289/336 при β=1.",
@@ -15093,7 +15093,7 @@
     "title": "Compactness = Noetherian = Heine-Borel = process termination (over Q)",
     "topic": "Defines interval_compact, proves it via the imported Heine_Borel (with uniform/Lebesgue-cover hypothesis), bridges to the Noetherian ascending-chain condition (bounded chains stabilize and give Cauchy processes), and gathers the three as one 'compactness = termination' summary.",
     "role": "Phase-process-topology synthesis. Imports ProcessCore, ProcessArithmetic, ProcessNoetherian (bounded_ascending_stabilizes, noetherian_is_p4 — carries classic), HeineBorel_ERR (Heine_Borel), ProcessHB (OpenCover, valid_cover). Consolidation leaf; reuses three modules, not itself a hub.",
-    "qed": 16, "admitted": 0, "axioms": 0,
+    "qed": 16, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical List", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessNoetherian", "HeineBorel_ERR", "process.ProcessHB"],
     "err": {
       "elements": "концы интервала a,b ∈ Q; покрытия C и центры конечного подпокрытия; индексы возрастающей цепи ch n ∈ nat; точки x.",
@@ -15298,7 +15298,7 @@
     "title": "Process-topology capstone: the 11th process pattern; cross-refs open/metric/compact/connected/Hausdorff",
     "topic": "Consolidation file declaring two enumerations (5 topology sub-patterns; 11 process-pattern instances across the whole process library) and re-exporting the headline topology facts (balls open, paths connected, compact=HB=Noetherian, Lipschitz preserves Cauchy, Q Hausdorff) as one grand summary.",
     "role": "Top of the ProcessTop* stack and a roll-up of the entire 'X-as-process' programme (Cauchy→Arithmetic→IVT→EVT→BW→HB→Derivative→Integral→Measure→FuncAnalysis→Topology). Pure aggregation: every theorem is 'exact <lemma>' delegating to ProcessTopOpen/Metric/Connected/Compact, ProcessHB, ProcessNoetherian.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa Classical List", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessNoetherian", "HeineBorel_ERR", "process.ProcessHB", "process.ProcessTopOpen", "process.ProcessTopMetric", "process.ProcessTopConnected", "process.ProcessTopCompact"],
     "err": {
       "elements": "перечислимые метки под-паттернов (ProcessPatternTopo) и инстансов процесса (ProcessInstance); конкретные шары/интервалы/пути над Q.",
@@ -15532,7 +15532,7 @@
     "title": "Пять классических теорем под одной крышей: каталог скоростей сходимости (1/2 vs 1/3)",
     "topic": "Импортирует пять process-обёрток (IVT, EVT, BW, HB, Uncountable) и доказывает сквозные свойства их скоростей сходимости: все три бесконечные ставки лежат в (0,1); IVT=EVT=BW делят бисекционную 1/2; диагональ использует трисекционную 1/3; HB — единственный конечный паттерн.",
     "role": "Капстоун-каталог процессного слоя анализа: ничего не строит, собирает константы скоростей из пяти обёрток в один индекс ProcessPattern и сравнивает. Чистая консолидация (импортирует ProcessIVT/EVT/BW/HB/Uncountable). Листовой файл — никто из database-кластера на него не опирается.",
-    "qed": 13, "admitted": 0, "axioms": 0,
+    "qed": 13, "admitted": 0, "axioms": 2,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa List", "process.ProcessCore", "process.ProcessArithmetic", "process.ProcessIVT", "process.ProcessEVT", "process.ProcessBW", "process.ProcessHB", "process.ProcessUncountable"],
     "err": {
       "elements": "константы-ставки ivt/evt/bw/diagonal_convergence_rate; индуктивный тип ProcessPattern (5 конструкторов).",

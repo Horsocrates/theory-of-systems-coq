@@ -9540,7 +9540,9 @@
       "wrapper",
       "exposition"
     ],
-    "qed": 4
+    "qed": 4,
+    "admitted": 0,
+    "axioms": 0
   },
   {
     "num": 1278,
@@ -24897,7 +24899,9 @@
       "over-branding-risk"
     ],
     "notes": "Нет STATUS-заголовка. regge_synth_count := 2 совпадает с фактическим счётом (2 Qed). Весь Veneziano/string-нарратив — комментарии (строки 27-35), без лемм.",
-    "qed": 2
+    "qed": 2,
+    "admitted": 0,
+    "axioms": 0
   },
   {
     "num": 1613,

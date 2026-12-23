@@ -7,7 +7,7 @@
     "title": "Finite-horizon game determinacy (axiom-free); full Borel determinacy a role-limit",
     "topic": "Length-K games with strategies for I/II: weak_determinacy for any payoff at finite horizon, zero-length games trivially determined, decidable play outcomes, plus a transfer-matrix path-count layer. The unbounded (genuine Borel) determinacy is the role-limit.",
     "role": "Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo).",
-    "qed": 19, "admitted": 0, "axioms": 0,
+    "qed": 19, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: List QArith"],
     "err": {
       "elements": "состояния игры GameState=list nat; стратегии I/II; конечные партии play K.",
@@ -138,7 +138,7 @@
     "title": "Cardinality without choice: Schroeder-Bernstein yes, surjection->injection (=AC) refused",
     "topic": "injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.",
     "role": "Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.",
-    "qed": 21, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 2,
     "imports": ["Stdlib"],
     "err": {
       "elements": "типы A,B; инъекции/сюръекции/биекции между ними.",
@@ -1208,7 +1208,7 @@
     "role": "Upgrades BorelDeterminacy.weak_determinacy from excluded middle on Player I winning to actual strategy construction for finite-horizon games with infinite move branching.",
     "qed": 6,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 2,
     "imports": [
       "Stdlib: Lists.List, micromega.Lia, Bool, Arith.PeanoNat",
       "ToS: ToS_Axioms, settheory.BorelDeterminacy"
@@ -1325,7 +1325,7 @@
     "role": "First brick of the line \"Kruskal's theorem with L5 in place of choice\" (target: kruskal_full_statement, settheory/KruskalFull.v). A generic engine; not yet used by other files.",
     "qed": 24,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "Stdlib: Arith, Lia, List",
       "ToS_Axioms"
@@ -1559,7 +1559,7 @@
     "role": "Third brick of the line \"Kruskal's theorem with L5 in place of choice\": the step that classically takes an infinite ascending subsequence. Used by HigmanRule.v and KruskalTheorem.v.",
     "qed": 13,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "Stdlib: Arith, Lia, List",
       "ToS_Axioms",
@@ -1638,7 +1638,7 @@
     "role": "Fourth brick of the line \"Kruskal's theorem with L5 in place of choice\". Complements settheory/HigmanGeneralAlphabet.v (finite alphabets, no axioms): here the alphabet is arbitrary, the price is classic. Used by KruskalTheorem.v.",
     "qed": 5,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "Stdlib: Arith, Lia, List",
       "ToS_Axioms",
@@ -1707,7 +1707,7 @@
     "role": "Fifth, closing brick of the line \"Kruskal's theorem with L5 in place of choice\": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Imported by foundation/L5_as_Theorem.v.",
     "qed": 9,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 2,
     "imports": [
       "Stdlib: Arith, Lia, List",
       "ToS_Axioms",

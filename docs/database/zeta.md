@@ -743,7 +743,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 - **Topic.** A zero collection, its dichotomy (empty enumerable / singleton discrete / continuum has perfect subset), encoding, conjugate/bp-closed, zero classification.
 - **Role.** Zeta/RH (zero structure, vein C/E). Reuses ProcessTypes dichotomy. Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith; ProcessTypes-style dichotomy
 - **E/R/R.** _Elements:_ коллекция нулей; её тип (пусто/дискретно/континуум). _Roles:_ структура нулей как дихотомия (как PCH). _Rules:_ zero_dichotomy; continuum_has_perfect; discrete_is_enumerable. _P4:_ структура нулей подчиняется ТОЙ ЖЕ дихотомии (счётно/совершенно), что ProcessContinuumHypothesis — связь RH с процессной несчётностью.
 - **Classical counterpart.** Classifying a zero collection as empty/discrete/continuum (with a perfect-subset dichotomy) mirrors descriptive set theory; NEW is only the link to the process-uncountability dichotomy (zeros empty/enumerable/perfect).

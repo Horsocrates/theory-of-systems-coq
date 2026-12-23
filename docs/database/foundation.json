@@ -323,7 +323,7 @@
     "title": "Asymmetric distinction over Q: negation presupposes affirmation (the L2 root)",
     "topic": "The negative depends on the positive, the positive is given, negation presupposes affirmation, swap (involution) changes positive/reverses direction, the marked > unmarked order, one precedes zero, positive has content / negative vacuous, before/after exclusive and exhaustive, and asymmetry inherent.",
     "role": "Distinction-spine root (the asymmetry of L2). Foundational framing. Self-contained.",
-    "qed": 18, "admitted": 0, "axioms": 0,
+    "qed": 18, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "положительная/отрицательная стороны различения; метка.",
@@ -514,7 +514,7 @@
     "title": "Baryon asymmetry from foundation over Q: Sakharov chain to positive eta",
     "topic": "A Jarlskog estimate (3-gen positive, 2-gen vanishing, dilution), a coupling kappa, an eta estimate (positive, small), and a five-step chain: distinction asymmetric -> balance impossible -> CP needs 3 gen -> Jarlskog nonzero -> eta positive (Sakharov from distinction).",
     "role": "Baryogenesis leaf (the foundation->baryon chain). SM-from-distinction OVER-BRANDED. Self-contained (QArith).",
-    "qed": 14, "admitted": 0, "axioms": 0,
+    "qed": 14, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith"],
     "err": {
       "elements": "Jarlskog; eta; шаги цепочки.",
@@ -2676,7 +2676,7 @@
     "title": "ERR from distinction over Q: the triad from a distinction (SM roles over-branded)",
     "topic": "ERR element/role/rule counts, a distinction has two elements/two roles, minimum two roles, L1 for elements / L2 for roles / L3 for completeness / L4 rules ground roles / L5 ERR hierarchy, extended/SM roles, SU2/SU3 generators from distinction, a complete foundation, and ERR well-formed/balanced.",
     "role": "ERR-machinery core (ERR derived from distinction). SM-roles OVER-BRANDED. Self-contained.",
-    "qed": 21, "admitted": 0, "axioms": 0,
+    "qed": 21, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "ERR-счётчики; два элемента/две роли различения.",
@@ -4057,7 +4057,7 @@
     "title": "The two fields of a Distinction give exactly one side; the count of a list of distinctions is its length, natural once the unit is one distinction; three facts about nat and Q; the reading: a distinction cannot be halved, quantization from indivisibility (vein C)",
     "topic": "Pseudo-distinctions lacking exclusivity/exhaustivity, all four necessary, exclusive/exhaustive essential, positive determines negative, exactly one side, a pair without rules contradictory, distinction indivisible, the count is natural / always nonneg, no fractional distinctions, an increment, quantization from distinction, and the process domain forced.",
     "role": "Distinction-spine leaf (indivisibility -> quantization, vein-C). Self-contained. June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor).",
-    "qed": 22, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: basic"],
     "err": {
       "elements": "различения (неделимые); счётчик различений (натуральный).",
@@ -4310,7 +4310,7 @@
     "role": "States what is proved about L5-PRESERVATION. The general case comes from settheory/KruskalTheorem.v. Imported by no other file.",
     "qed": 19,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 2,
     "imports": [
       "Stdlib: basic",
       "settheory.FiniteTreeEmbedding",
@@ -5145,7 +5145,7 @@
     "title": "Five Laws (L1-L5) as theorems about the Distinction record",
     "topic": "Each of the five ToS laws is stated as a lemma over the Distinction structure: identity (reflexivity), non-contradiction, excluded middle (= classic), sufficient reason (self-grounding), and hierarchy (level order irreflexive/transitive), unified in five_laws_from_distinction.",
     "role": "Foundation file 2/4 of the Distinction chain. Imports Distinction.v + Core_ERR; reused by NestedDistinction.v and the SM-from-distinction chain. Defines laws_theorem_count := 22. June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness.",
-    "qed": 25, "admitted": 0, "axioms": 0,
+    "qed": 25, "admitted": 0, "axioms": 1,
     "imports": ["ToS: foundation.Distinction", "ToS: TheoryOfSystems_Core_ERR"],
     "err": {
       "elements": "Distinction (positive/negative); Level (L1,L2,L3...).",
@@ -5387,7 +5387,7 @@
     "title": "Matter>antimatter from distinction asymmetry (eta placeholder model)",
     "topic": "Defines an asymmetry parameter eta(K)=1/(1+K^2), proves eta>0 always and perfect balance impossible, ties matter/antimatter weight to the marked/unmarked side of a Distinction, and frames the Sakharov conditions as aspects of distinction — header admits eta's form is a placeholder, not derived.",
     "role": "Imports foundation.Distinction/AsymmetricDistinction. Foundation 'physics from distinction' framing file; no downstream dependents.",
-    "qed": 10, "admitted": 0, "axioms": 0,
+    "qed": 10, "admitted": 0, "axioms": 1,
     "imports": ["ToS: foundation.Distinction/AsymmetricDistinction", "Stdlib: QArith/Qabs/Lia/Lqa"],
     "err": {
       "elements": "параметр асимметрии eta(K)=1/(1+K^2); вес материи/антиматерии.",
@@ -6720,7 +6720,7 @@
     "title": "Quantization synthesis: discreteness from logical indivisibility (NOT hbar)",
     "topic": "Chain distinction-indivisible -> count=nat -> discrete process domain -> quantization. Packages: atom unsplittable, N^2-1 gauge dimensions integer, minimum nonzero = 1 (mass-gap-as-logical-minimum). Explicitly does NOT derive hbar or Hamiltonian-dependent level values.",
     "role": "Builds on foundation.Distinction, foundation.IndivisibleDistinction, foundation.LogicalAtom (logical_atom, atom_is_minimum, atom_unsplittable). Summary/synthesis file for the indivisibility-quantization arc. June 2026 vacuity rollback: two VACUOUS exists-conjuncts replaced by real content (gauge-dimension ladder strictly increasing; integer/half-integer parity dichotomy); physical_consequences RENAMED arithmetic_consequences; NEW spacing_underdetermined_by_discreteness — discreteness does NOT fix the step/hbar, the old prose gap is now a theorem (two discrete spectra, steps 1 vs 2).",
-    "qed": 6, "admitted": 0, "axioms": 0,
+    "qed": 6, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: Lia QArith", "ToS: foundation.Distinction, foundation.IndivisibleDistinction, foundation.LogicalAtom"],
     "err": {
       "elements": "logical_atom; различение (positive/negative); счёт = nat.",
@@ -11321,7 +11321,7 @@
     "role":  "Капстоун нити NS/zeta-стен. Переиспользует is_cauchy (CauchyReal) и iterate_is_cauchy/is_contraction (FixedPoint) как Вид-I сертификат без дублирования. Импортируется navier_stokes/GalerkinFiniteRegularity.v (#1914).",
     "qed":  46,
     "admitted":  0,
-    "axioms":  0,
+    "axioms":  1,
     "imports":  [
                     "Stdlib.QArith/Qabs/Lia/ZArith/Arith",
                     "Lqa",
@@ -12893,7 +12893,7 @@
     "role": "Foundational logical bridge clarifying exactly where Classical_Prop.classic enters Distinction.distinction_of and introducing PendingDistinction for downstream co-definition and potentiality modules.",
     "qed": 16,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "ToS: foundation.Distinction (Distinction, mkDistinction, positive, negative, exclusive, exhaustive, distinction_of, classic)"
     ],
@@ -13997,7 +13997,7 @@
     "role": "Central foundational ledger auditing what follows constructively from Distinction and PendingDistinction versus what is strictly equivalent to or dependent on Classical_Prop.classic.",
     "qed": 45,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "Stdlib: ClassicalFacts (proof_irrelevance_cci)",
       "ToS: foundation.Distinction, foundation.BinarityVsTotality"
@@ -21451,7 +21451,7 @@
     "role": "Short epistemic corollary module complementing KnowledgeInquiry and KnowledgeProcess with the ontological L3 reading of determinate targets.",
     "qed": 10,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "ToS.foundation.Distinction (classic)",
       "ToS.foundation.KnowledgeInquiry (well_founded_question)",
@@ -30055,7 +30055,7 @@
     "role": "Methodological audit module for Mathematics volume Chapter I.4 inspecting Distinction, ERRFromDistinction, TheoryOfSystems_Core_ERR, Judgments, and FormationRules.",
     "qed": 32,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": [
       "Stdlib: List",
       "ToS: foundation.Distinction, foundation.DistinctionCoDefinition, foundation.ERRFromDistinction, TheoryOfSystems_Core_ERR, Judgments, FormationRules"
