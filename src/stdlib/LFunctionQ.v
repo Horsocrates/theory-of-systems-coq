@@ -105,7 +105,7 @@ Proof.
 Qed.
 
 (* 15: summary of three partial products; pi is not in the statement *)
-Theorem pi_from_L :
+Theorem L_partial_products_values :
   L_product_1 [2%nat; 3%nat] == 3 # 4 /\
   L_product_1 [2%nat; 3%nat; 5%nat] == 15 # 16 /\
   L_product_1 [2%nat; 3%nat; 5%nat; 7%nat] == 105 # 128.

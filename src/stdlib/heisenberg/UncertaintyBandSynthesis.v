@@ -36,15 +36,15 @@ Theorem rms_convergence :
 Proof.
   split; [exact rms_eigenvalue_4|].
   split; [exact rms_eigenvalue_10|].
-  split; [exact rms_approach_half|].
-  exact rms_approach_half_1000.
+  split; [exact rms_eigenvalue_100_value|].
+  exact rms_eigenvalue_1000_value.
 Qed.
 
 Theorem monotone_approach :
   rms_eigenvalue 10 < rms_eigenvalue 100 /\
   rms_eigenvalue 100 < rms_eigenvalue 1000.
 Proof.
-  split; [exact band_approaches_half|exact band_approaches_half_2].
+  split; [exact rms_eigenvalue_10_lt_100|exact rms_eigenvalue_100_lt_1000].
 Qed.
 
 Theorem gap_convergence :

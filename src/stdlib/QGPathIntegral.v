@@ -33,7 +33,7 @@ Lemma flat_boltzmann_0_K1 :
 Proof. vm_compute. reflexivity. Qed.
 
 (** Each weight is a fraction, by its type Q; Z_grav is not in the statement *)
-Theorem qg_is_finite : forall valence K M beta_grav,
+Theorem qg_boltzmann_is_fraction : forall valence K M beta_grav,
   exists (num : Z) (den : BinNums.positive), qg_boltzmann valence K M beta_grav = num # den.
 Proof. intros. destruct (qg_boltzmann valence K M beta_grav) as [num den]. exists num, den. reflexivity. Qed.
 
@@ -42,7 +42,7 @@ Proof. intros. destruct (qg_boltzmann valence K M beta_grav) as [num den]. exist
 (** The statements of this file speak of one weight at a time. *)
 (** The sum itself and its comparison with the continuum are a horizon. *)
 
-Theorem qg_path_integral_foundation :
+Theorem qg_weight_facts_summary :
   qg_action 6 0%nat == 0 /\
   qg_boltzmann 6 0%nat 0%nat 1 == 1 /\
   (forall v K M b, exists (num : Z) (den : BinNums.positive), qg_boltzmann v K M b = num # den).
@@ -50,7 +50,7 @@ Proof.
   split; [|split].
   - exact (qg_action_flat 0%nat).
   - exact flat_boltzmann_0_concrete.
-  - exact qg_is_finite.
+  - exact qg_boltzmann_is_fraction.
 Qed.
 
 Definition qg_pi_count := 8%nat.

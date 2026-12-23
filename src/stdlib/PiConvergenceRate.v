@@ -73,7 +73,7 @@ Proof. unfold pi_leibniz, leibniz_sum, leibniz_term, Qpow_pi, Qlt. vm_compute. r
 (** Leibniz tighter bound: π ∈ (304/105, 1052/315) *)
 Lemma leibniz_tight :
   pi_leibniz 3 < pi_leibniz 4 /\ pi_leibniz 4 < pi_leibniz 2.
-Proof. exact pi_in_interval. Qed.
+Proof. exact pi_leib_3_lt_4_lt_2. Qed.
 
 (** SYNTHESIS *)
 Theorem pi_convergence_synthesis :

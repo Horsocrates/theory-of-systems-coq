@@ -100,7 +100,7 @@ Proof. vm_compute. reflexivity. Qed.
 
 (** A bound on alpha^4 = 1/352275361. The hyperfine structure
     does not enter the statement. *)
-Lemma hyperfine_negligible : alpha_fs_4 < 1#100000000.
+Lemma alpha_fs_4_lt_1e_minus8 : alpha_fs_4 < 1#100000000.
 Proof.
   assert (H: alpha_fs_4 == 1#352275361) by (vm_compute; reflexivity).
   rewrite H. lra.

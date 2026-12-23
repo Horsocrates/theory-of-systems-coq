@@ -1,7 +1,7 @@
 (** * GrapheneDOS.v — Density of states for graphene
 
     Elements: DOS proportional to |E| near Dirac point, carrier density
-    Roles:    vanishing DOS at E=0 -> semimetal character
+    Roles:    vanishing DOS at E=0 -> gap_graphene_eq_E_at_K character
     Rules:    D(0) = 0 (Dirac); D symmetric; carrier density ~ E_F^2
     Status:   verified | electronic structure
 

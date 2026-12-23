@@ -37,7 +37,7 @@ Lemma brute_force_256 : brute_force 256 = 256%nat.
 Proof. vm_compute. reflexivity. Qed.
 
 (** At 256 bisection takes fewer steps than brute force *)
-Lemma ivt_exponentially_better :
+Lemma bisection_lt_brute_256 :
   (bisection_steps 256 < brute_force 256)%nat.
 Proof. vm_compute. lia. Qed.
 
@@ -72,7 +72,7 @@ Lemma bisection_32 : bisection_steps 32 = 5%nat.
 Proof. vm_compute. reflexivity. Qed.
 
 (** E/R/R: three facts for 256 gathered together *)
-Theorem ivt_maximally_informative :
+Theorem bisection_vs_brute_256 :
   (bisection_steps 256 = 8)%nat /\
   (brute_force 256 = 256)%nat /\
   (bisection_steps 256 < brute_force 256)%nat.

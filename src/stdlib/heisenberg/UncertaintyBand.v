@@ -39,10 +39,10 @@ Proof. vm_compute. reflexivity. Qed.
 Definition rms_eigenvalue (K : nat) : Q :=
   (inject_Z (Z.of_nat K) - 1) / (2 * inject_Z (Z.of_nat K)).
 
-Lemma rms_approach_half : rms_eigenvalue 100 == 99#200.
+Lemma rms_eigenvalue_100_value : rms_eigenvalue 100 == 99#200.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma rms_approach_half_1000 : rms_eigenvalue 1000 == 999#2000.
+Lemma rms_eigenvalue_1000_value : rms_eigenvalue 1000 == 999#2000.
 Proof. vm_compute. reflexivity. Qed.
 
 Lemma rms_eigenvalue_10 : rms_eigenvalue 10 == 9#20.
@@ -56,12 +56,12 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 (** rms_eigenvalue at K=10 is below its value at K=100; the next lemma compares K=100 and K=1000 *)
-Lemma band_approaches_half : rms_eigenvalue 10 < rms_eigenvalue 100.
+Lemma rms_eigenvalue_10_lt_100 : rms_eigenvalue 10 < rms_eigenvalue 100.
 Proof.
   unfold rms_eigenvalue. vm_compute. reflexivity.
 Qed.
 
-Lemma band_approaches_half_2 : rms_eigenvalue 100 < rms_eigenvalue 1000.
+Lemma rms_eigenvalue_100_lt_1000 : rms_eigenvalue 100 < rms_eigenvalue 1000.
 Proof.
   unfold rms_eigenvalue. vm_compute. reflexivity.
 Qed.

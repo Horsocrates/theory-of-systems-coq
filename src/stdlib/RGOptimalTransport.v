@@ -90,11 +90,11 @@ Lemma entropy_3pt_value : entropy_uniform_3pt == 1.
 Proof. unfold entropy_uniform_3pt. exact entropy_uniform_2. Qed.
 
 (** More points = more entropy *)
-Theorem rg_loses_entropy :
+Theorem entropy_2pt_le_3pt :
   entropy_uniform_2pt <= entropy_uniform_3pt.
 Proof. rewrite entropy_2pt_value. rewrite entropy_3pt_value. lra. Qed.
 
-Theorem rg_loses_entropy_strict :
+Theorem entropy_2pt_lt_3pt :
   entropy_uniform_2pt < entropy_uniform_3pt.
 Proof. rewrite entropy_2pt_value. rewrite entropy_3pt_value. lra. Qed.
 
@@ -105,7 +105,7 @@ Proof. rewrite entropy_2pt_value. rewrite entropy_3pt_value. lra. Qed.
 (** READING:
     The step 4→2 merges distinctions of the fine level.
     - Its typed-in cost is positive (rg_cost_positive)
-    - Two points carry less approximate entropy than three (rg_loses_entropy_strict)
+    - Two points carry less approximate entropy than three (entropy_2pt_lt_3pt)
     - Irreversibility of the RG flow is not stated in this file
 
     Files on neighbouring subjects:
@@ -119,7 +119,7 @@ Proof. rewrite entropy_2pt_value. rewrite entropy_3pt_value. lra. Qed.
     The step merges two distinctions into one (coarsen);
     a reverse step (refine) is not defined in this file. *)
 
-Theorem rg_irreversibility :
+Theorem rg_cost_positive_and_entropy_lt :
   (* RG step has positive cost *)
   0 < rg_cost_4to2 /\
   (* Coarsening loses entropy capacity *)
@@ -127,5 +127,5 @@ Theorem rg_irreversibility :
 Proof.
   split.
   - exact rg_cost_positive.
-  - exact rg_loses_entropy_strict.
+  - exact entropy_2pt_lt_3pt.
 Qed.

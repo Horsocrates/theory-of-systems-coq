@@ -65,7 +65,7 @@ Proof. rewrite C_at_3. rewrite C_at_4. lra. Qed.
 
 (** The four inequalities together with C(0) = 0.
     The c-theorem for an RG flow is not stated here (horizon). *)
-Theorem c_theorem_lattice :
+Theorem C_function_nondecreasing_0_to_4 :
   C_function 0 <= C_function 1 /\
   C_function 1 <= C_function 2 /\
   C_function 2 <= C_function 3 /\

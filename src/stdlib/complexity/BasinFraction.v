@@ -92,7 +92,7 @@ Lemma critical_below_half :
 Proof. unfold basin_critical. lra. Qed.
 
 (** Two bounds at n = 3: critical below 1/4, subcritical above 9/10 *)
-Theorem phase_transition_separates :
+Theorem basin_table_row_3_bounds :
   basin_critical 3 < 1 # 4 /\ basin_subcritical 3 > 9 # 10.
 Proof.
   split; unfold basin_critical, basin_subcritical; lra.

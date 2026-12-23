@@ -92,7 +92,7 @@ Lemma trap_cost_10 : zone_search_cost Trap 10 = 1024.
 Proof. vm_compute. reflexivity. Qed.
 
 (** E/R/R: two comparisons gathered, at n = 256 and at n = 16 *)
-Theorem zone_determines_complexity :
+Theorem zone_cost_two_inequalities :
   zone_search_cost Gradient 256 < zone_search_cost Plateau 256 /\
   zone_search_cost Plateau 16 < zone_search_cost Trap 16.
 Proof. exact (conj gradient_best plateau_beats_trap). Qed.

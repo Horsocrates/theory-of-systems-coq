@@ -24,7 +24,7 @@ Proof. intros. unfold bloch_H_00, bloch_H_11. cbn. ring. Qed.
 
 (** Expected: det = −E² = −(dx²+dy²+dz²); the determinant itself is not computed here *)
 (** Proved below: the product of the diagonal entries dz and −dz is −(dz·dz) *)
-Lemma bloch_det_concrete : forall dz,
+Lemma minus_dz_square_identity : forall dz,
   dz * (- dz) == - (dz * dz).
 Proof. intros. ring. Qed.
 

@@ -22,18 +22,18 @@ Lemma spreading_quantum_faster_K4 :
 Proof. unfold sigma2_quantum_4, sigma2_classical, Qlt. simpl. lia. Qed.
 
 Lemma spreading_quantum_faster_K5 :
-  sigma2_quantum_5 > sigma2_classical 5%nat.
-Proof. unfold sigma2_quantum_5, sigma2_classical, Qlt. simpl. lia. Qed.
+  second_moment_const_5 > sigma2_classical 5%nat.
+Proof. unfold second_moment_const_5, sigma2_classical, Qlt. simpl. lia. Qed.
 
 Lemma spreading_quantum_faster_K7 :
-  sigma2_quantum_7 > sigma2_classical 7%nat.
-Proof. unfold sigma2_quantum_7, sigma2_classical, Qlt. simpl. lia. Qed.
+  second_moment_const_7 > sigma2_classical 7%nat.
+Proof. unfold second_moment_const_7, sigma2_classical, Qlt. simpl. lia. Qed.
 
 (* Spreading advantage grows with K *)
 Lemma spreading_advantage_grows :
-  sigma2_quantum_5 - sigma2_classical 5%nat >
+  second_moment_const_5 - sigma2_classical 5%nat >
   sigma2_quantum_4 - sigma2_classical 4%nat.
-Proof. unfold sigma2_quantum_5, sigma2_quantum_4, sigma2_classical, Qlt. simpl. lia. Qed.
+Proof. unfold second_moment_const_5, sigma2_quantum_4, sigma2_classical, Qlt. simpl. lia. Qed.
 
 (* ------------------------------------------------------------------ *)
 (* Difference 2: ASYMMETRY — quantum P(+1) != P(-1) at K=3           *)
@@ -79,8 +79,8 @@ Proof. vm_compute. reflexivity. Qed.
 
 (* Spreading ratio grows *)
 Lemma spreading_ratio_K5 :
-  sigma2_quantum_5 / sigma2_classical 5%nat > sigma2_quantum_4 / sigma2_classical 4%nat.
-Proof. unfold sigma2_quantum_5, sigma2_quantum_4, sigma2_classical, Qlt. simpl. lia. Qed.
+  second_moment_const_5 / sigma2_classical 5%nat > sigma2_quantum_4 / sigma2_classical 4%nat.
+Proof. unfold second_moment_const_5, sigma2_quantum_4, sigma2_classical, Qlt. simpl. lia. Qed.
 
 Lemma three_differences :
   (* 1. Spreading: quantum > classical *)

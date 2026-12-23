@@ -37,7 +37,7 @@ Proof. unfold Qpow. unfold Qlt; simpl; lia. Qed.
 
 (** The partition eigenvalue is a finite ratio BY TYPE
     (June 2026: was the vacuous `exists z, z == transfer_eigenvalue ...`). *)
-Theorem os2_partition_rational : forall (J T : nat) (beta : Q) (M : nat),
+Theorem transfer_eigenvalue_0_is_fraction : forall (J T : nat) (beta : Q) (M : nat),
   exists (num : Z) (den : BinNums.positive),
     transfer_eigenvalue 0 beta M = num # den.
 Proof.
@@ -66,7 +66,7 @@ Proof. apply exp_decay_le_1_1; lra. Qed.
 
 (** The geometric correlator bound stays in [0,1] at EVERY separation K
     (June 2026: was the vacuous `exists s : Q, s == 0` with K unused). *)
-Theorem os2_pairing_finite : forall (K : nat),
+Theorem Qpow_3_4_in_unit_interval : forall (K : nat),
   0 <= Qpow (3 # 4) K /\ Qpow (3 # 4) K <= 1.
 Proof.
   induction K as [| k IH].
@@ -87,12 +87,12 @@ Proof.
 Qed.
 
 (** ★ REPLACEMENT *)
-Definition os2_regularity_proved : Prop :=
+Definition os2_toy_facts : Prop :=
   is_tempered (fun _ => 0) /\
   (0 < gap_ratio 1 /\ gap_ratio 1 < 1) /\
   Qpow (3 # 4) 10 < 1 # 10.
 
-Theorem os2_proved : os2_regularity_proved.
+Theorem os2_toy_facts_hold : os2_toy_facts.
 Proof.
   split; [|split].
   - exact zero_dist_is_tempered.

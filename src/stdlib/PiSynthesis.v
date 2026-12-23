@@ -46,7 +46,7 @@ Proof. split; [exact leib_1_below_3 | exact leib_2_above_3]. Qed.
 
 (** Leibniz bounds π *)
 Lemma leibniz_bounds : pi_leibniz 3 < pi_leibniz 4 /\ pi_leibniz 4 < pi_leibniz 2.
-Proof. exact pi_in_interval. Qed.
+Proof. exact pi_leib_3_lt_4_lt_2. Qed.
 
 (** All processes distinguishable *)
 Lemma processes_distinguishable :

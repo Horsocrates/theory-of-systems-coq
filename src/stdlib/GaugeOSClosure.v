@@ -26,26 +26,26 @@ From ToS Require Import gauge.FormalSO4.
 
 (** ContinuumCovariance True → OS3 results *)
 Theorem gauge_covariance : os3_covariance_proved.
-Proof. exact os3_proved. Qed.
+Proof. exact os3_toy_facts_hold. Qed.
 
 (** Analyticity from OS1 *)
 Theorem gauge_analyticity : os1_small_facts.
 Proof. exact os1_small_facts_hold. Qed.
 
 (** Regularity from OS2 *)
-Theorem gauge_regularity : os2_regularity_proved.
-Proof. exact os2_proved. Qed.
+Theorem gauge_regularity : os2_toy_facts.
+Proof. exact os2_toy_facts_hold. Qed.
 
 (** YMLevel5 OS strengthened *)
 Theorem gauge_os_strengthened :
   os1_small_facts /\
-  os2_regularity_proved /\
+  os2_toy_facts /\
   os3_covariance_proved.
 Proof.
   split; [|split].
   - exact os1_small_facts_hold.
-  - exact os2_proved.
-  - exact os3_proved.
+  - exact os2_toy_facts_hold.
+  - exact os3_toy_facts_hold.
 Qed.
 
 (** Mass gap from ProofClosure *)

@@ -27,14 +27,14 @@ Proof. split; reflexivity. Qed.
 (** Step 2: The factor 4 in Bekenstein entropy comes from binary distinctions. *)
 Theorem chain_step2_four_from_binary :
   sphere_area_coefficient == inject_Z (Z.of_nat (2 * 2)%nat).
-Proof. exact four_from_binary. Qed.
+Proof. exact area_law_factor_eq_2x2. Qed.
 
 (** Step 3: Entropy = Area / Planck area, with Planck area = 4G = 1/25. *)
 Theorem chain_step3_entropy :
   planck_area == 1 # 25 /\ bekenstein_entropy 1 == 25.
 Proof.
   split.
-  - exact planck_area_value.
+  - exact four_G_newton_value.
   - exact entropy_unit_sphere.
 Qed.
 
@@ -78,7 +78,7 @@ Theorem holographic_grand_synthesis :
 Proof.
   split. { reflexivity. }
   split. { unfold info_per_distinction. reflexivity. }
-  split. { exact planck_area_value. }
+  split. { exact four_G_newton_value. }
   split. { exact bh_entropy_M1_lt_M2. }
   exact boundary_dominates_small.
 Qed.

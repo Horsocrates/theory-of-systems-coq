@@ -54,10 +54,10 @@ Lemma e2_K3 : elem_sym_e2 3 == 9.
 Proof. vm_compute. reflexivity. Qed.
 
 (** e2 = 9 is built from squares of eigenvalues, so it is not a coefficient of *)
-(** the char poly: roots 0, +/- 3 would give tr(X^2) = 18, not 6. disc_K3 = 4*e2 *)
-Definition disc_K3 : Q := 4 * elem_sym_e2 3.
+(** the char poly: roots 0, +/- 3 would give tr(X^2) = 18, not 6. four_e2_K3 = 4*e2 *)
+Definition four_e2_K3 : Q := 4 * elem_sym_e2 3.
 
-Lemma disc_K3_value : disc_K3 == 36.
+Lemma four_e2_K3_value : four_e2_K3 == 36.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
@@ -87,13 +87,13 @@ Lemma e4_K5 : elem_sym_e4 5 == 15.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  ONE COMPARISON: disc_K2 = 4 is below disc_K3 = 36                  *)
+(*  ONE COMPARISON: disc_K2 = 4 is below four_e2_K3 = 36                  *)
 (* ================================================================== *)
 
-Lemma disc_growth : disc_K2 < disc_K3.
+Lemma disc_growth : disc_K2 < four_e2_K3.
 Proof.
   change disc_K2 with (8#2).
-  change disc_K3 with (72#2).
+  change four_e2_K3 with (72#2).
   unfold Qlt. simpl. lia.
 Qed.
 
@@ -116,7 +116,7 @@ Qed.
 (*  SYNTHESIS                                                           *)
 (* ================================================================== *)
 
-Theorem oscillator_charpoly_synthesis :
+Theorem e2_e4_values_summary :
   (* e2 values *)
   elem_sym_e2 2 == 1 /\
   elem_sym_e2 3 == 9 /\
@@ -127,7 +127,7 @@ Theorem oscillator_charpoly_synthesis :
   elem_sym_e4 5 == 15 /\
   (* Discriminants *)
   disc_K2 == 4 /\
-  disc_K3 == 36.
+  four_e2_K3 == 36.
 Proof.
   repeat split; vm_compute; reflexivity.
 Qed.

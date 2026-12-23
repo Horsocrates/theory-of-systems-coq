@@ -19,7 +19,7 @@ From ToS Require Import gauge.CorrelationProof.
 (* ================================================================== *)
 
 (* June 2026: was the vacuous `exists val, _ == val`; by-type finiteness. *)
-Theorem os3_translation : forall (j t : nat) (beta : Q) (M : nat),
+Theorem full_correlation_1_is_fraction : forall (j t : nat) (beta : Q) (M : nat),
   exists (num : Z) (den : BinNums.positive),
     full_correlation 1 t j beta M = num # den.
 Proof.
@@ -27,7 +27,7 @@ Proof.
   exists num, den. reflexivity.
 Qed.
 
-Theorem os3_no_position_dependence : forall (j t : nat) (beta : Q) (M : nat),
+Theorem full_correlation_1_refl : forall (j t : nat) (beta : Q) (M : nat),
   full_correlation 1 t j beta M == full_correlation 1 t j beta M.
 Proof. intros. reflexivity. Qed.
 
@@ -45,7 +45,7 @@ Proof.
   exists num, den. reflexivity.
 Qed.
 
-Theorem os3_abs_t : forall t, (0 <= t)%nat.
+Theorem nat_sep_nonneg : forall t, (0 <= t)%nat.
 Proof. intros. lia. Qed.
 
 (** Concrete eigenvalue positivity *)
@@ -86,7 +86,7 @@ Definition os3_covariance_proved : Prop :=
   (Nat.pow 2 4 * fact 4 = 384)%nat /\
   0 < transfer_eigenvalue 0 1 O.
 
-Theorem os3_proved : os3_covariance_proved.
+Theorem os3_toy_facts_hold : os3_covariance_proved.
 Proof.
   split; [|split].
   - exact os3_eigenvalues_real.

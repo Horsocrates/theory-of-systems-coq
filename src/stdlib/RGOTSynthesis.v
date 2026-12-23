@@ -86,7 +86,7 @@ Theorem irreversibility_unified :
 Proof.
   split; [|split; [|split]].
   - exact gradient_flow_arrow.
-  - exact rg_loses_entropy_strict.
+  - exact entropy_2pt_lt_3pt.
   - exact rg_step_cost_positive_0.
   - exact rg_step_cost_positive_1.
 Qed.

@@ -56,7 +56,7 @@ Lemma projection_kills_0_on_1 :
 Proof. intros K. unfold projection_onto. destruct K; simpl; ring.
 Qed.
 
-Theorem measurement_foundation :
+Theorem projection_01_summary :
   (forall f K, projection_onto 0 (projection_onto 0 f) K == projection_onto 0 f K) /\
   (forall f K, projection_onto 0 (projection_onto 1 f) K == 0).
 Proof.
