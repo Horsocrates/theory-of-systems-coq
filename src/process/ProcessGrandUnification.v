@@ -2,7 +2,7 @@
 
     Theory of Systems � Emergence = Quantum Gravity (Phase 16A, File 3)
 
-    Elements: grand_unification (6 layers), P1-P4 contributions,
+    Elements: six_facts_phase_16a (6 layers), P1-P4 contributions,
               physical program, four_facts_phase_16a
     Roles:    summary theorems: conjunctions of facts from neighbouring files
     Rules:    the chain A = exists -> L1-L5 -> P1-P4 -> categories -> adjunction
@@ -119,7 +119,7 @@ Proof.
 Qed.
 
 (** Six facts, one per layer, in one conjunction *)
-Theorem grand_unification :
+Theorem six_facts_phase_16a :
   (* L1: Principles *) (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (* L2: Functors *) (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\
   (* L3: Process adj *) (forall G, ProcessCore.is_Cauchy (unit_defect_process G)) /\

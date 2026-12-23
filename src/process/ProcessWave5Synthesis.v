@@ -68,8 +68,8 @@ Qed.
 
 (** Decoherence: environment kills coherence *)
 Theorem wave5_decoherence :
-  (forall n, decoherence_strength (S n) < decoherence_strength n) /\
-  decoherence_strength 999 < 1#100.
+  (forall n, remaining_coherence_factor (S n) < remaining_coherence_factor n) /\
+  remaining_coherence_factor 999 < 1#100.
 Proof.
   split; [exact decoherence_decreases | exact classical_limit_concrete].
 Qed.
@@ -132,7 +132,7 @@ Theorem wave5_complete :
   (* Inflation works *)
   60 < e_fold_count (1#24) 1 /\
   (* Decoherence *)
-  decoherence_strength 999 < 1#100.
+  remaining_coherence_factor 999 < 1#100.
 Proof.
   split; [|split; [|split; [|split]]].
   - exact (boundary_le_bulk 2 3 ltac:(lia) ltac:(lia)).

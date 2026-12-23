@@ -46,9 +46,9 @@ Proof. reflexivity. Qed.
 
 (** Defect for edge of length 2 *)
 Lemma defect_length_2 :
-  uncertainty_product (single_edge_geom 2 q_two_pos) == 3 # 2.
+  round_trip_length_defect (single_edge_geom 2 q_two_pos) == 3 # 2.
 Proof.
-  unfold uncertainty_product.
+  unfold round_trip_length_defect.
   rewrite defect_single_edge.
   assert (H : 2 - (1 # 2) == 3 # 2) by ring.
   rewrite H. rewrite Qabs_pos; lra.
@@ -56,9 +56,9 @@ Qed.
 
 (** Defect for edge of length 1/2: the MINIMUM *)
 Lemma defect_length_half :
-  uncertainty_product (single_edge_geom (1 # 2) q_half_pos) == 0.
+  round_trip_length_defect (single_edge_geom (1 # 2) q_half_pos) == 0.
 Proof.
-  unfold uncertainty_product.
+  unfold round_trip_length_defect.
   rewrite defect_single_edge.
   assert (H : (1 # 2) - (1 # 2) == 0) by ring.
   rewrite H. rewrite Qabs_pos; lra.
@@ -66,9 +66,9 @@ Qed.
 
 (** Defect for edge of length 3 *)
 Lemma defect_length_3 :
-  uncertainty_product (single_edge_geom 3 q_three_pos) == 5 # 2.
+  round_trip_length_defect (single_edge_geom 3 q_three_pos) == 5 # 2.
 Proof.
-  unfold uncertainty_product.
+  unfold round_trip_length_defect.
   rewrite defect_single_edge.
   assert (H : 3 - (1 # 2) == 5 # 2) by ring.
   rewrite H. rewrite Qabs_pos; lra.
@@ -77,11 +77,11 @@ Qed.
 (** Defect INCREASES with edge length for l > 1/2 *)
 Lemma defect_increases_above_half : forall l1 l2 H1 H2,
   1 # 2 <= l1 -> l1 <= l2 ->
-  uncertainty_product (single_edge_geom l1 H1) <=
-  uncertainty_product (single_edge_geom l2 H2).
+  round_trip_length_defect (single_edge_geom l1 H1) <=
+  round_trip_length_defect (single_edge_geom l2 H2).
 Proof.
   intros l1 l2 H1 H2 Hl1 Hle.
-  unfold uncertainty_product.
+  unfold round_trip_length_defect.
   rewrite defect_single_edge. rewrite defect_single_edge.
   rewrite Qabs_pos; [| lra].
   rewrite Qabs_pos; [| lra].
@@ -90,18 +90,18 @@ Qed.
 
 (** The minimum defect for single edges is 0, achieved at l = 1/2 *)
 Lemma minimum_defect_at_half : forall len Hpos,
-  0 <= uncertainty_product (single_edge_geom len Hpos).
+  0 <= round_trip_length_defect (single_edge_geom len Hpos).
 Proof.
-  intros. unfold uncertainty_product. apply intrinsic_defect_nonneg.
+  intros. unfold round_trip_length_defect. apply intrinsic_defect_nonneg.
 Qed.
 
 (** For l != 1/2, defect is strictly positive *)
 Lemma defect_positive_away_from_half : forall len Hpos,
   ~(len == 1 # 2) ->
-  0 < uncertainty_product (single_edge_geom len Hpos).
+  0 < round_trip_length_defect (single_edge_geom len Hpos).
 Proof.
   intros len Hpos Hne.
-  unfold uncertainty_product.
+  unfold round_trip_length_defect.
   rewrite defect_single_edge.
   destruct (Qlt_le_dec len (1 # 2)) as [Hlt | Hge].
   - rewrite Qabs_neg; lra.
@@ -137,7 +137,7 @@ Qed.
 
 (** The bound Dx*Dp >= hbar/2 in our language *)
 Theorem heisenberg_in_h_bar :
-  uncertainty_product (single_edge_geom 1 q_one_pos) >= h_bar_full / 2.
+  round_trip_length_defect (single_edge_geom 1 q_one_pos) >= h_bar_full / 2.
 Proof.
   rewrite h_bar_half_is_min_uncertainty.
   rewrite uncertainty_unit_edge.
@@ -147,10 +147,10 @@ Qed.
 (** For any edge >= 1, uncertainty >= hbar/2 *)
 Lemma uncertainty_ge_hbar_half : forall len Hpos,
   1 <= len ->
-  uncertainty_product (single_edge_geom len Hpos) >= h_bar_lattice.
+  round_trip_length_defect (single_edge_geom len Hpos) >= h_bar_lattice.
 Proof.
   intros len Hpos Hge.
-  unfold uncertainty_product. rewrite defect_single_edge.
+  unfold round_trip_length_defect. rewrite defect_single_edge.
   unfold h_bar_lattice.
   rewrite Qabs_pos; [| lra].
   lra.
@@ -163,12 +163,12 @@ Qed.
 (** The uncertainty at each resolution K *)
 Definition uncertainty_process
   (geom_family : nat -> QGeometry) : RealProcess :=
-  fun K => uncertainty_product (geom_family K).
+  fun K => round_trip_length_defect (geom_family K).
 
 (** Uncertainty process is well-defined *)
 Lemma uncertainty_process_at : forall geom_family K,
   process_at (uncertainty_process geom_family) K =
-  uncertainty_product (geom_family K).
+  round_trip_length_defect (geom_family K).
 Proof.
   intros. unfold process_at, uncertainty_process. reflexivity.
 Qed.
@@ -193,8 +193,8 @@ Lemma uncertainty_const_cauchy : forall G,
   is_Cauchy (uncertainty_process (fun _ => G)).
 Proof.
   intros G.
-  (* uncertainty_process (fun _ => G) is, by computation, const_process (uncertainty_product G) *)
-  exact (const_is_Cauchy (uncertainty_product G)).
+  (* uncertainty_process (fun _ => G) is, by computation, const_process (round_trip_length_defect G) *)
+  exact (const_is_Cauchy (round_trip_length_defect G)).
 Qed.
 
 (** The uncertainty is BOUNDED BELOW at every K *)
@@ -204,7 +204,7 @@ Lemma heisenberg_at_every_scale : forall K,
   0 < uncertainty_process (fun _ => single_edge_geom 1 q_one_pos) K.
 Proof.
   intros K. unfold uncertainty_process.
-  apply heisenberg_bound.
+  apply unit_edge_defect_positive.
 Qed.
 
 (* ================================================================== *)
@@ -243,8 +243,8 @@ Theorem deeper_than_standard :
   (* because position and momentum are COMPLEMENTARY (P2) *)
   (* and complementary descriptions have minimum info loss *)
   (0 < h_bar_lattice) /\
-  (uncertainty_product (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
-  (forall G, 0 <= uncertainty_product G).
+  (round_trip_length_defect (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
+  (forall G, 0 <= round_trip_length_defect G).
 Proof.
   split; [| split].
   - unfold h_bar_lattice. lra.
@@ -267,10 +267,10 @@ Theorem phase_44_uncertainty_complete :
   (* Defect positive for l != 1/2 *)
   (* Uncertainty at every scale (process view) *)
   (* Deeper than standard: P2 -> defect, not postulate [x,p] *)
-  (uncertainty_product (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
+  (round_trip_length_defect (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
   (h_bar_full == 2 * h_bar_lattice) /\
   (0 < h_bar_lattice) /\
-  (forall G, 0 <= uncertainty_product G).
+  (forall G, 0 <= round_trip_length_defect G).
 Proof.
   split; [| split; [| split]].
   - apply heisenberg_concrete.

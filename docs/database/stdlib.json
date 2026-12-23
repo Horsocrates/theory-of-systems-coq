@@ -28439,7 +28439,7 @@
       {"name": "bundle_pauli", "kind": "Theorem", "role": "Паули: для фермионной системы err_rule sys i i = 0"},
       {"name": "bundle_decomposition", "kind": "Theorem", "role": "разложение правила на симметричную + антисимметричную части"},
       {"name": "bundle_deficit_flat", "kind": "Theorem", "role": "гравитация: deficit_angle 6 = 0 (плоскость)"},
-      {"name": "bundle_curvature_nonneg", "kind": "Theorem", "role": "0 <= total_curvature G"},
+      {"name": "bundle_curvature_nonneg", "kind": "Theorem", "role": "0 <= edge_count_Q G"},
       {"name": "bundle_space_reversible", "kind": "Theorem", "role": "пространство обратимо на пустой решётке"},
       {"name": "bundle_time_irreversible", "kind": "Theorem", "role": "время необратимо на пустой решётке"},
       {"name": "bundle_count", "kind": "Definition", "role": "число собранных теорем = 14"}

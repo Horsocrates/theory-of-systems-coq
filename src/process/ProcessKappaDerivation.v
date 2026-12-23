@@ -55,19 +55,19 @@ Open Scope Q_scope.
 (** Normalization: κ · n_components = 1 at Planck scale *)
 (** → κ = 1/n_components *)
 
-Definition kappa_derived : Q := 1 / inject_Z (Z.of_nat n_metric_components).
+Definition kappa_inverse_components : Q := 1 / inject_Z (Z.of_nat n_metric_components).
 (* = 1/10 *)
 
 Theorem kappa_equals_inverse_metric :
-  kappa_derived == 1 # 10.
+  kappa_inverse_components == 1 # 10.
 Proof.
-  unfold kappa_derived, n_metric_components.
+  unfold kappa_inverse_components, n_metric_components.
   vm_compute. reflexivity.
 Qed.
 
 (** ★ THE KEY: derived κ = chosen κ *)
 Theorem kappa_derived_matches_chosen :
-  kappa_derived == kappa_approx.
+  kappa_inverse_components == kappa_approx.
 Proof.
   rewrite kappa_equals_inverse_metric.
   unfold kappa_approx. reflexivity.
@@ -83,9 +83,9 @@ Qed.
 
 (** Normalization check: κ · n = 1 *)
 Theorem kappa_normalization :
-  kappa_derived * inject_Z (Z.of_nat n_metric_components) == 1.
+  kappa_inverse_components * inject_Z (Z.of_nat n_metric_components) == 1.
 Proof.
-  unfold kappa_derived, n_metric_components.
+  unfold kappa_inverse_components, n_metric_components.
   vm_compute. reflexivity.
 Qed.
 
@@ -133,7 +133,7 @@ Qed.
      → D_spatial = 3                       (D3_viable)
      → D_spacetime = 4
      → metric_comp = D(D+1)/2 = 10        (metric_comp_4)
-     → κ = 1/metric_comp = 1/10           (kappa_derived) ★
+     → κ = 1/metric_comp = 1/10           (kappa_inverse_components) ★
      → r = dim(SU2)/metric_comp = 3/10    (r_derived) ★
      → sin²θ = r/(1+r) = 3/13            (weinberg_from_derived_r)
      → m_W²/m_Z² = cos²θ = 10/13         (from sin²θ)
@@ -143,7 +143,7 @@ Qed.
 *)
 
 Theorem kappa_r_sin2_values :
-  kappa_derived == 1 # 10 /\
+  kappa_inverse_components == 1 # 10 /\
   r_derived == 3 # 10 /\
   sin2_weinberg r_derived == 3 # 13 /\
   metric_components D_spacetime = n_metric_components.

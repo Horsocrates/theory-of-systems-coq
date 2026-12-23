@@ -240,7 +240,7 @@ Proof.
 Qed.
 
 (** Stated: the absolute value of a rational is nonnegative *)
-Theorem no_information_paradox :
+Theorem rational_abs_nonneg :
   (* Mass, emergence and information do not occur in the statement *)
   (* In the file: bh_emergence is nonnegative (bh_emergence_nonneg), *)
   (* the evaporation process decreases (evaporation_decreasing); *)

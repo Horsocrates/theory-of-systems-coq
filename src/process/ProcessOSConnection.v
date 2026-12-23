@@ -27,7 +27,7 @@ From ToS Require Import gauge.SpectralGapCorrect.
 
 (** OS1 (analyticity) is not stated in this file: the formula below
     has the form P -> P, where P is 0 < energy_gap beta. *)
-Theorem os1_analytic :
+Theorem energy_gap_pos_refl :
   forall beta, 0 < energy_gap beta -> 0 < energy_gap beta.
 Proof. intros beta H. exact H. Qed.
 

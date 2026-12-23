@@ -56,7 +56,7 @@ Definition g3_summary :=
 (* Statement below: the three conditions OS1, OS2, OS3 as defined in those modules *)
 
 Definition g4_summary :=
-  ProcessOS123Connection.os123_complete.
+  ProcessOS123Connection.power_zero_bound_refl_summary.
 
 (* === G5: Global Gap === *)
 (* 9 modules: SpectralBound, GapBound, GapDecayRate, GlobalMassGap, *)

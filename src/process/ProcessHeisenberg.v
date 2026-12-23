@@ -106,32 +106,32 @@ Qed.
 (*  Part II: The Uncertainty Product  (~10 lemmas)                     *)
 (* ================================================================== *)
 
-(** uncertainty_product is another name for intrinsic_defect *)
+(** round_trip_length_defect is another name for intrinsic_defect *)
 (** defect = |length G - length round_trip(G)| = info lost in the round trip *)
 (** Reading: the counterpart of Dx * Dp; no product of two quantities is formed *)
-Definition uncertainty_product (G : QGeometry) : Q :=
+Definition round_trip_length_defect (G : QGeometry) : Q :=
   intrinsic_defect G.
 
 (** The uncertainty product is BOUNDED BELOW *)
 Theorem uncertainty_nonneg : forall G,
-  0 <= uncertainty_product G.
+  0 <= round_trip_length_defect G.
 Proof.
-  intro G. unfold uncertainty_product. apply intrinsic_defect_nonneg.
+  intro G. unfold round_trip_length_defect. apply intrinsic_defect_nonneg.
 Qed.
 
 (** Trivial geometry: no position info = no uncertainty *)
 (** Empty geometry = no measurement = trivially consistent *)
 Theorem uncertainty_zero_trivial : forall n,
-  uncertainty_product (empty_geom n) == 0.
+  round_trip_length_defect (empty_geom n) == 0.
 Proof.
-  intro n. unfold uncertainty_product. apply defect_empty.
+  intro n. unfold round_trip_length_defect. apply defect_empty.
 Qed.
 
 (** For unit edge: uncertainty = |1 - 1/2| = 1/2 *)
 Lemma uncertainty_unit_edge :
-  uncertainty_product (single_edge_geom 1 q_one_pos) == 1 # 2.
+  round_trip_length_defect (single_edge_geom 1 q_one_pos) == 1 # 2.
 Proof.
-  unfold uncertainty_product.
+  unfold round_trip_length_defect.
   rewrite defect_single_edge.
   assert (H : 1 - (1 # 2) == 1 # 2) by ring.
   rewrite H. rewrite Qabs_pos; lra.
@@ -139,27 +139,27 @@ Qed.
 
 (** For any single edge: uncertainty = |len - 1/2| *)
 Lemma uncertainty_single_edge : forall len Hpos,
-  uncertainty_product (single_edge_geom len Hpos) == Qabs (len - (1 # 2)).
+  round_trip_length_defect (single_edge_geom len Hpos) == Qabs (len - (1 # 2)).
 Proof.
-  intros. unfold uncertainty_product. apply defect_single_edge.
+  intros. unfold round_trip_length_defect. apply defect_single_edge.
 Qed.
 
 (** Uncertainty bounded by geometry size *)
 Lemma uncertainty_bounded : forall G,
-  uncertainty_product G <=
+  round_trip_length_defect G <=
     geom_total_length G + geom_total_length (round_trip_geom G).
 Proof.
-  intro G. unfold uncertainty_product. apply defect_bounded_by_length.
+  intro G. unfold round_trip_length_defect. apply defect_bounded_by_length.
 Qed.
 
 (** ★★★ THE HEISENBERG BOUND ★★★ *)
-(** For one edge of length 1: uncertainty_product > 0 *)
+(** For one edge of length 1: round_trip_length_defect > 0 *)
 (** The value depends on the geometry: for one edge of length 1/2 it is 0
     (uncertainty_single_edge), so there is no common positive minimum. *)
-Theorem heisenberg_bound :
-  0 < uncertainty_product (single_edge_geom 1 q_one_pos).
+Theorem unit_edge_defect_positive :
+  0 < round_trip_length_defect (single_edge_geom 1 q_one_pos).
 Proof.
-  unfold uncertainty_product. apply defect_nontrivial.
+  unfold round_trip_length_defect. apply defect_nontrivial.
 Qed.
 
 (** For one edge of length 1 the value is 1/2 in lattice units (it is not a minimum) *)
@@ -167,17 +167,17 @@ Qed.
 Definition h_bar_lattice : Q := 1 # 2.
 
 Theorem heisenberg_concrete :
-  uncertainty_product (single_edge_geom 1 q_one_pos) == h_bar_lattice.
+  round_trip_length_defect (single_edge_geom 1 q_one_pos) == h_bar_lattice.
 Proof.
   unfold h_bar_lattice. apply uncertainty_unit_edge.
 Qed.
 
 (** The uncertainty is a metric: satisfies triangle inequality *)
 Lemma uncertainty_triangle : forall G1 G2,
-  uncertainty_product G1 <=
+  round_trip_length_defect G1 <=
     geom_distance G1 G2 + geom_distance G2 (round_trip_geom G1).
 Proof.
-  intros G1 G2. unfold uncertainty_product, intrinsic_defect.
+  intros G1 G2. unfold round_trip_length_defect, intrinsic_defect.
   apply geom_distance_triangle.
 Qed.
 
@@ -257,7 +257,7 @@ Theorem unit_edge_defect_half :
   (* of one edge of length 1; *)
   (* the other pairs and a common minimum are not stated *)
   (0 < h_bar_lattice) /\
-  (uncertainty_product (single_edge_geom 1 q_one_pos) == h_bar_lattice).
+  (round_trip_length_defect (single_edge_geom 1 q_one_pos) == h_bar_lattice).
 Proof.
   split.
   - unfold h_bar_lattice. lra.
@@ -297,13 +297,13 @@ Theorem phase_44_heisenberg_complete :
   (* Reading: Heisenberg uncertainty = adjunction defect *)
   (* Proved: 1/2 for one edge of length 1, >= 0 always, 0 on empty geometries *)
   (* P2 is not in the statement *)
-  (0 < uncertainty_product (single_edge_geom 1 q_one_pos)) /\
-  (uncertainty_product (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
-  (forall G, 0 <= uncertainty_product G) /\
-  (forall n, uncertainty_product (empty_geom n) == 0).
+  (0 < round_trip_length_defect (single_edge_geom 1 q_one_pos)) /\
+  (round_trip_length_defect (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
+  (forall G, 0 <= round_trip_length_defect G) /\
+  (forall n, round_trip_length_defect (empty_geom n) == 0).
 Proof.
   split; [| split; [| split]].
-  - apply heisenberg_bound.
+  - apply unit_edge_defect_positive.
   - apply heisenberg_concrete.
   - apply uncertainty_nonneg.
   - apply uncertainty_zero_trivial.

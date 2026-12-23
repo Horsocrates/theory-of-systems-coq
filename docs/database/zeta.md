@@ -1271,7 +1271,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | name | kind | role |
 |---|---|---|
 | `perturbation_size` | Definition |  |
-| `perturbation_bound cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term cumulative_variance_bounded paired_deviations_cancel/paired_deviations_cancel_holds/unbiased_centered` | Definition/Lemma/Theorem | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `inv_succ_term cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term cumulative_variance_bounded paired_deviations_cancel/paired_deviations_cancel_holds/unbiased_centered` | Definition/Lemma/Theorem | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 | `perturbation_bound_pos` | Lemma |  |
 | `perturbation_bound_nonneg` | Lemma |  |
 | `perturbation_bound_eq` | Lemma |  |

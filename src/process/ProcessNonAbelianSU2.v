@@ -2,7 +2,7 @@
 
     Theory of Systems - Phase 32: Non-Abelian Gauge from E/R/R (File 3)
 
-    Elements: su2_character, sm_dim, gauge_group_from_dim
+    Elements: transfer_eigenvalue_alias, sm_dim, gauge_dims_sum_6
     Roles:    SU(2) as 2x2 matrix E/R/R, Standard Model block structure
     Rules:    na_dim=2 is SU(2), na_dim=3 is SU(3), SM = block(3,2,1)
     Status:   complete
@@ -39,26 +39,26 @@ From ToS Require Import gauge.SpectralGapCorrect.
 (** Another name for the transfer eigenvalue *)
 (** (the character of a representation j is the trace of U in it; it is not defined here) *)
 (** In our formalization: transfer_eigenvalue j beta M *)
-Definition su2_character (j : nat) (beta : Q) (M : nat) : Q :=
+Definition transfer_eigenvalue_alias (j : nat) (beta : Q) (M : nat) : Q :=
   transfer_eigenvalue j beta M.
 
 (** Value at j=0 (the trivial representation), beta=1, M=0 *)
 Lemma transfer_eigenvalue_j0_value :
-  su2_character 0%nat 1 0%nat == 7 # 8.
-Proof. unfold su2_character. vm_compute. reflexivity. Qed.
+  transfer_eigenvalue_alias 0%nat 1 0%nat == 7 # 8.
+Proof. unfold transfer_eigenvalue_alias. vm_compute. reflexivity. Qed.
 
 (** The adjoint character (j=1) at beta=1, M=0 *)
 Lemma su2_adjoint_char :
-  su2_character 1%nat 1 0%nat == 47 # 384.
-Proof. unfold su2_character. vm_compute. reflexivity. Qed.
+  transfer_eigenvalue_alias 1%nat 1 0%nat == 47 # 384.
+Proof. unfold transfer_eigenvalue_alias. vm_compute. reflexivity. Qed.
 
 (** At beta=1, M=0 the spectral gap is the absolute difference of the two values *)
 (** gap = |t_0 - t_1|; traces and Wilson loops are not in the formula *)
 Lemma spectral_gap_as_difference_1_1_0 :
-  spectral_gap 1 1 0%nat == Qabs (su2_character 0%nat 1 0%nat -
-                                    su2_character 1%nat 1 0%nat).
+  spectral_gap 1 1 0%nat == Qabs (transfer_eigenvalue_alias 0%nat 1 0%nat -
+                                    transfer_eigenvalue_alias 1%nat 1 0%nat).
 Proof.
-  unfold su2_character. vm_compute. reflexivity.
+  unfold transfer_eigenvalue_alias. vm_compute. reflexivity.
 Qed.
 
 (** Gap is positive (mass gap exists) *)
@@ -110,7 +110,7 @@ Lemma su3_is_dim_3 :
   gauge_dim_su3 = 3%nat.
 Proof. reflexivity. Qed.
 
-Theorem gauge_group_from_dim :
+Theorem gauge_dims_sum_6 :
   (* The intended reading: the gauge group is given by *)
   (* the number of internal states per Role; proved is 1 + 2 + 3 = 6 *)
   (* 1 state -> U(1) (Phase 18 abelian gauge) *)

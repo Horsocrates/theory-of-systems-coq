@@ -16,7 +16,7 @@ From ToS Require Import process.ProcessGUTScale.
 (** ★ The single structural number: 10 *)
 (** metric_components(D=4) = 10 *)
 
-Theorem gravity_from_10 : kappa_derived == 1 # 10.
+Theorem gravity_from_10 : kappa_inverse_components == 1 # 10.
 Proof. exact kappa_equals_inverse_metric. Qed.
 
 Theorem mixing_from_10 : r_derived == 3 # 10.
@@ -85,8 +85,8 @@ Proof. reflexivity. Qed.
    Matching these numbers with measured quantities remains a horizon.
 *)
 
-Theorem gauge_gravity_unified :
-  kappa_derived == 1 # 10 /\
+Theorem five_values_from_10 :
+  kappa_inverse_components == 1 # 10 /\
   r_derived == 3 # 10 /\
   sin2_weinberg r_derived == 3 # 13 /\
   kappa_at_resolution 0 == 1 # 10 /\

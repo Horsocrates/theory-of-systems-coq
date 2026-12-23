@@ -2,7 +2,7 @@
 
     Theory of Systems — Step 4 Phase 21: Fermions from E/R/R (File 5)
 
-    Elements: fermions_from_first_principles, matter_and_forces_unified
+    Elements: fermions_from_first_principles, rule_sum_of_two_parts
     Roles:    synthesis of Phases 18 (gauge) + 21 (fermion)
     Rules:    symmetric Rules = forces, antisymmetric Rules = matter
     Status:   complete
@@ -90,7 +90,7 @@ Proof. intros. apply fermion_gap_pos; auto. Qed.
 (* ================================================================== *)
 
 (** Bosons and fermions from ONE structure *)
-Theorem matter_and_forces_unified :
+Theorem rule_sum_of_two_parts :
   (* Bosons and fermions from ONE structure: R = S + A *)
   forall sys i j,
     err_rule sys i j == rule_symmetric sys i j + rule_antisymmetric sys i j.

@@ -9,7 +9,7 @@
 
     P1 (Wholeness): geometry must be consistent as a system.
     Constraint 1: every edge length is positive (metrically_consistent)
-    Constraint 2: total_curvature, the number of edges, is nonnegative
+    Constraint 2: edge_count_Q, the number of edges, is nonnegative
     Constraint 3: metric_change_bound, a definition used as a premise
 
     STATUS: 11 Qed, 0 Admitted
@@ -75,39 +75,39 @@ Qed.
 (*  Part II: Curvature Bound (Gauss-Bonnet)  (~5 lemmas)              *)
 (* ================================================================== *)
 
-(** total_curvature is defined as the number of edges of the geometry *)
+(** edge_count_Q is defined as the number of edges of the geometry *)
 (** Deficit angles are not computed *)
 
-Definition total_curvature (G : QGeometry) : Q :=
+Definition edge_count_Q (G : QGeometry) : Q :=
   inject_Z (Z.of_nat (length (geom_edges G))).
 
 (** Empty geometry has zero curvature *)
 Lemma empty_zero_curvature : forall n,
-  total_curvature (empty_geom n) == 0.
+  edge_count_Q (empty_geom n) == 0.
 Proof.
-  intros. unfold total_curvature. rewrite empty_geom_no_edges.
+  intros. unfold edge_count_Q. rewrite empty_geom_no_edges.
   simpl. reflexivity.
 Qed.
 
 (** Curvature is non-negative *)
-Lemma curvature_nonneg : forall G, 0 <= total_curvature G.
+Lemma curvature_nonneg : forall G, 0 <= edge_count_Q G.
 Proof.
-  intros. unfold total_curvature, Qle, inject_Z. simpl. lia.
+  intros. unfold edge_count_Q, Qle, inject_Z. simpl. lia.
 Qed.
 
-(** ★ Proved: total_curvature (the number of edges) is nonnegative *)
+(** ★ Proved: edge_count_Q (the number of edges) is nonnegative *)
 Theorem edge_count_Q_nonneg : forall G,
   (* Not proved here: if topology doesn't change between steps, *)
-  (* total_curvature(gp(n)) equals total_curvature(gp(n+1)): *)
+  (* edge_count_Q(gp(n)) equals edge_count_Q(gp(n+1)): *)
   (* local curvature can change, but total is conserved *)
-  0 <= total_curvature G.
+  0 <= edge_count_Q G.
 Proof. intros. apply curvature_nonneg. Qed.
 
-(** Proved: the empty geometry has no edges, so total_curvature is 0 *)
+(** Proved: the empty geometry has no edges, so edge_count_Q is 0 *)
 Theorem empty_geom_edge_count_zero :
   (* Σ deficit_angle(v) = 2π·χ(surface): not proved here; *)
   (* the case of the flat torus (χ=0, total deficit = 0): not proved either *)
-  forall n, total_curvature (empty_geom n) == 0.
+  forall n, edge_count_Q (empty_geom n) == 0.
 Proof. intros. apply empty_zero_curvature. Qed.
 
 (* ================================================================== *)

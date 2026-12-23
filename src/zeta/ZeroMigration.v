@@ -52,35 +52,35 @@ Definition perturbation_size (K : nat) (beta : Q) : Q :=
   1 / (inject_Z (Z.of_nat (K + 1)) * (1 + log_approx K)).
 
 (** Alternative: perturbation bound using zeta term directly *)
-Definition perturbation_bound (K : nat) : Q :=
+Definition inv_succ_term (K : nat) : Q :=
   zeta_term 1 K.
 
 (** Perturbation bound is positive *)
 Lemma perturbation_bound_pos : forall K,
-  0 < perturbation_bound K.
+  0 < inv_succ_term K.
 Proof.
-  intros K. unfold perturbation_bound. apply zeta_term_pos.
+  intros K. unfold inv_succ_term. apply zeta_term_pos.
 Qed.
 
 (** Perturbation bound is nonneg *)
 Lemma perturbation_bound_nonneg : forall K,
-  0 <= perturbation_bound K.
+  0 <= inv_succ_term K.
 Proof.
   intros K. apply Qlt_le_weak. exact (perturbation_bound_pos K).
 Qed.
 
 (** Perturbation bound = 1/(K+1) *)
 Lemma perturbation_bound_eq : forall K,
-  perturbation_bound K == zeta_term 1 K.
+  inv_succ_term K == zeta_term 1 K.
 Proof.
-  intros K. unfold perturbation_bound. reflexivity.
+  intros K. unfold inv_succ_term. reflexivity.
 Qed.
 
 (** Perturbation decreases with K *)
 Lemma perturbation_decreasing : forall K,
-  perturbation_bound (S K) <= perturbation_bound K.
+  inv_succ_term (S K) <= inv_succ_term K.
 Proof.
-  intros K. unfold perturbation_bound, zeta_term, nat_power. simpl.
+  intros K. unfold inv_succ_term, zeta_term, nat_power. simpl.
   unfold Qdiv.
   assert (HSK : 0 < inject_Z (Z.of_nat (S K))) by (unfold Qlt; simpl; lia).
   assert (HSSK : 0 < inject_Z (Z.of_nat (S (S K)))) by (unfold Qlt; simpl; lia).
@@ -128,7 +128,7 @@ Qed.
 
 (** Migration displacement at step K *)
 Definition inv_succ_term_alias (K : nat) : Q :=
-  perturbation_bound K.
+  inv_succ_term K.
 
 (** Migration step is nonneg *)
 Lemma migration_step_nonneg : forall K,
@@ -210,7 +210,7 @@ Proof. unfold deviation, critical_line. lra. Qed.
 
 (** Variance contribution at step K *)
 Definition variance_term (K : nat) : Q :=
-  perturbation_bound K * perturbation_bound K.
+  inv_succ_term K * inv_succ_term K.
 
 (** Variance term is nonneg *)
 Lemma variance_term_nonneg : forall K,
@@ -224,20 +224,20 @@ Qed.
 Lemma variance_term_eq : forall K,
   variance_term K == zeta_term 1 K * zeta_term 1 K.
 Proof.
-  intros K. unfold variance_term, perturbation_bound. reflexivity.
+  intros K. unfold variance_term, inv_succ_term. reflexivity.
 Qed.
 
 (** Variance term ≤ perturbation bound (since bound < 1 for K ≥ 1) *)
 Lemma variance_le_perturbation : forall K,
   (1 <= K)%nat ->
-  variance_term K <= perturbation_bound K.
+  variance_term K <= inv_succ_term K.
 Proof.
   intros K HK. unfold variance_term.
   assert (Hp := perturbation_bound_pos K).
-  assert (Hle : perturbation_bound K <= 1).
-  { unfold perturbation_bound, zeta_term. apply zeta_term_le_1. }
-  assert (Hmul : perturbation_bound K * perturbation_bound K <=
-                 1 * perturbation_bound K).
+  assert (Hle : inv_succ_term K <= 1).
+  { unfold inv_succ_term, zeta_term. apply zeta_term_le_1. }
+  assert (Hmul : inv_succ_term K * inv_succ_term K <=
+                 1 * inv_succ_term K).
   { apply Qmult_le_compat_r; lra. }
   lra.
 Qed.
@@ -324,7 +324,7 @@ Qed.
 (** What we proved: *)
 Theorem reflection_and_series_facts :
   (* M1: the numbers 1/(K+1) do not increase *)
-  (forall K, perturbation_bound (S K) <= perturbation_bound K) /\
+  (forall K, inv_succ_term (S K) <= inv_succ_term K) /\
   (* M2: the average of σ and 1-σ is 1/2 *)
   (forall sigma, (sigma + reflect_sigma sigma) / 2 == critical_line) /\
   (* M3: partial sums of 1/n² are at most 2 *)
@@ -347,8 +347,8 @@ Qed.
 (** Migration summary *)
 Theorem zero_migration_summary :
   (* Perturbation theory *)
-  (forall K, 0 < perturbation_bound K) /\
-  (forall K, perturbation_bound (S K) <= perturbation_bound K) /\
+  (forall K, 0 < inv_succ_term K) /\
+  (forall K, inv_succ_term (S K) <= inv_succ_term K) /\
   (* Direction *)
   (forall sigma, reflect_sigma (reflect_sigma sigma) == sigma) /\
   (forall sigma, deviation sigma + deviation (reflect_sigma sigma) == 0) /\
@@ -358,7 +358,7 @@ Theorem zero_migration_summary :
   (* Conditional: unbiased → centered *)
   paired_deviations_cancel /\
   (* Computability *)
-  (forall K, exists (num : Z) (den : BinNums.positive), perturbation_bound K = num # den).
+  (forall K, exists (num : Z) (den : BinNums.positive), inv_succ_term K = num # den).
 Proof.
   split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]].
   - exact perturbation_bound_pos.
@@ -368,7 +368,7 @@ Proof.
   - exact cumulative_variance_nonneg.
   - exact cumulative_variance_bounded.
   - exact paired_deviations_cancel_holds.
-  - intros K. destruct (perturbation_bound K) as [num den]. exists num, den. reflexivity.
+  - intros K. destruct (inv_succ_term K) as [num den]. exists num, den. reflexivity.
 Qed.
 
 (* ================================================================== *)
@@ -376,7 +376,7 @@ Qed.
 (* ================================================================== *)
 
 Check perturbation_size.
-Check perturbation_bound.
+Check inv_succ_term.
 Check perturbation_bound_pos.
 Check perturbation_bound_nonneg.
 Check perturbation_bound_eq.

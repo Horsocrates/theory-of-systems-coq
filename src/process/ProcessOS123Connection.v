@@ -125,7 +125,7 @@ Definition correlation_equal_distance_connected :=
 
 (* === Synthesis === *)
 
-Theorem os123_complete :
+Theorem power_zero_bound_refl_summary :
   (* os1_analyticity: a power with exponent 0 equals 1 *)
   (* os2_regularity: powers of a number from [0, 1] are at most 1 *)
   (* os3_covariance: a value equals itself *)
