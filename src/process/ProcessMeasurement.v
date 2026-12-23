@@ -168,7 +168,7 @@ Proof.
   apply measurement_process_is_measurement.
 Qed.
 
-Theorem no_measurement_problem :
+Theorem some_list_and_one_measurement_step :
   (* Two facts of this file joined: *)
   (* Evolution: discrete steps (not continuous) *)
   (* At each step: the state is some list of amplitudes *)
@@ -220,7 +220,7 @@ Proof.
 Qed.
 
 (** ★★★ QUANTUM MECHANICS FROM LOGIC ★★★ *)
-Theorem quantum_from_logic :
+Theorem measurement_three_facts :
   (* L1 (Identity): states have identity *)
   (* L2 (Non-Contradiction): no cloning *)
   (* L3 (Excluded Middle): definite outcomes, Born rule *)

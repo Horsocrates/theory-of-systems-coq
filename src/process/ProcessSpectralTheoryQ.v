@@ -38,7 +38,7 @@ Lemma eigenvalue_47_384 :
 Proof. unfold char_poly_2x2. ring. Qed.
 
 (** Trace and determinant *)
-Lemma trace_sum : forall a b,
+Lemma char_poly_2x2_at_zero : forall a b,
   char_poly_2x2 a 0 0 b 0 == a * b.
 Proof. intros a b. unfold char_poly_2x2. ring. Qed.
 

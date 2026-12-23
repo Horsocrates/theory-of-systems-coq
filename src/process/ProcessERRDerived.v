@@ -252,7 +252,7 @@ Theorem assembled_err_summary :
   (*                                              *)
   (* Related statements of other files: *)
   (* six_layer_facts, fermions_from_first_principles, *)
-  (* lorentzian_from_first_principles, *)
+  (* signed_lattice_six_facts, *)
   (* sm_anomaly_cancels *)
   (*                                              *)
   (* Programme: A = exists -> P1-P4 -> E/R/R -> physics; *)

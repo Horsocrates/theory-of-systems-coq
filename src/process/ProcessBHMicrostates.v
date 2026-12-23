@@ -140,7 +140,7 @@ Proof. intros. unfold bh_entropy. reflexivity. Qed.
     the number of horizon plaquettes is positive,
     bh_entropy M is positive.
     Evaporation and conservation of information: horizon *)
-Theorem no_information_paradox :
+Theorem plaquettes_and_bh_entropy_pos :
   (* A natural number of plaquettes: positive for M > 0 *)
   (* Evolution of the process is not part of the statement *)
   (forall M, (0 < M)%nat -> (0 < horizon_plaquettes M)%nat) /\

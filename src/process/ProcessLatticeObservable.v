@@ -1,7 +1,7 @@
 (** * ProcessLatticeObservable.v — Lattice Observable Comparison Framework
     Theory of Systems - Phase 38: String Tension (W8) (File 2)
 
-    Elements: creutz_ratio, LatticeObservable, sigma_observable
+    Elements: neg_ln_taylor_alias, LatticeObservable, sigma_observable
     Roles:    comparison framework for experimental verification
     Rules:    σ(β=1, M=0) positive and convergent; honest M=0 assessment
     Status:   complete
@@ -50,28 +50,28 @@ From ToS Require Import process.ProcessPhysicalSigma.
     since t₀(β=1) = 7/8 ≠ 1. *)
 
 (** Creutz ratio is just neg_ln_taylor applied to the eigenvalue ratio *)
-Definition creutz_ratio (x : Q) (order : nat) : Q :=
+Definition neg_ln_taylor_alias (x : Q) (order : nat) : Q :=
   neg_ln_taylor x order.
 
 (** ★ The Creutz ratio IS the string tension on our lattice *)
 Lemma neg_ln_alias_eq_string_tension : forall x order,
-  creutz_ratio x order == string_tension_gap x order.
-Proof. intros. unfold creutz_ratio, string_tension_gap. reflexivity. Qed.
+  neg_ln_taylor_alias x order == string_tension_gap x order.
+Proof. intros. unfold neg_ln_taylor_alias, string_tension_gap. reflexivity. Qed.
 
 (** Creutz ratio at β=1: use gap/t₀ = 289/336 *)
 Lemma creutz_beta_1 : forall order,
-  creutz_ratio (gap_M0 1 / t0_M0 1) order == string_tension 1 order.
+  neg_ln_taylor_alias (gap_M0 1 / t0_M0 1) order == string_tension 1 order.
 Proof.
-  intros. unfold creutz_ratio, string_tension. reflexivity.
+  intros. unfold neg_ln_taylor_alias, string_tension. reflexivity.
 Qed.
 
 (** Creutz ratio is positive for positive argument *)
 Lemma creutz_positive : forall x order,
   0 < x -> (1 <= order)%nat ->
-  0 < creutz_ratio x order.
+  0 < neg_ln_taylor_alias x order.
 Proof.
   intros x order Hg Hord.
-  unfold creutz_ratio.
+  unfold neg_ln_taylor_alias.
   assert (Hn := taylor_nonneg x order (Qlt_le_weak _ _ Hg)).
   assert (Hs := taylor_strict_increasing x (pred order) Hg).
   destruct order; [lia |].
@@ -83,29 +83,29 @@ Qed.
 (** Creutz ratio is increasing in order *)
 Lemma creutz_increasing : forall x order,
   0 < x ->
-  creutz_ratio x order <= creutz_ratio x (S order).
+  neg_ln_taylor_alias x order <= neg_ln_taylor_alias x (S order).
 Proof.
-  intros. unfold creutz_ratio. apply taylor_increasing. exact H.
+  intros. unfold neg_ln_taylor_alias. apply taylor_increasing. exact H.
 Qed.
 
 (** Creutz ratio is bounded *)
 Lemma creutz_bounded : forall x order,
   0 < x -> x < 1 ->
-  creutz_ratio x order <= x / (1 - x).
+  neg_ln_taylor_alias x order <= x / (1 - x).
 Proof.
-  intros. unfold creutz_ratio. apply taylor_bounded; assumption.
+  intros. unfold neg_ln_taylor_alias. apply taylor_bounded; assumption.
 Qed.
 
 (** Creutz process *)
 Definition creutz_process (x : Q) : RealProcess :=
-  fun N => creutz_ratio x (S N).
+  fun N => neg_ln_taylor_alias x (S N).
 
 Lemma creutz_process_cauchy : forall x,
   0 < x -> x < 1 ->
   is_Cauchy (creutz_process x).
 Proof.
   intros x Hg Hg1.
-  unfold creutz_process, creutz_ratio.
+  unfold creutz_process, neg_ln_taylor_alias.
   exact (ln_process_cauchy x Hg Hg1).
 Qed.
 
@@ -264,7 +264,7 @@ Theorem gap_ratio_289_336_pos :
   (* string_tension: σa² = −ln(1 − gap/t₀), exact Q at each order *)
   (* Uses gap/t₀ = 289/336 at β=1 (since t₀ = 7/8 ≠ 1) *)
   (* sigma_process: Cauchy, increasing, converges *)
-  (* creutz_ratio: here another name for neg_ln_taylor *)
+  (* neg_ln_taylor_alias: here another name for neg_ln_taylor *)
   (* The number below is gap/t₀ at β=1, M=0; sigma_phys is a different quantity *)
   0 < 289#336.
 Proof. vm_compute. reflexivity. Qed.

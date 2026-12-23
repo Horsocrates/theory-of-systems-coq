@@ -49,8 +49,8 @@ From ToS Require Import process.ProcessRegge.
 Theorem step3_complete :
   (* Phase 18: E/R/R -> gauge invariance — same_role reflexive *)
   (forall (Sys : ERRSystem) i, same_role Sys i i) /\
-  (* Phase 19: total_curvature, the number of edges of G, is nonnegative *)
-  (forall G, 0 <= total_curvature G) /\
+  (* Phase 19: edge_count_Q, the number of edges of G, is nonnegative *)
+  (forall G, 0 <= edge_count_Q G) /\
   (* Phase 19.5: L4 -> variational -> flat total deficit = 0 *)
   (forall K, total_deficit_sum K (fun _ => 6%nat) == 0) /\
   (* Phase 20: viable_dimension fails at D=1 and D=2, holds at D=3 *)

@@ -58,7 +58,7 @@ Theorem theory_of_systems_physics_complete :
   (forall sys i, is_fermionic sys -> (i < err_nsites sys)%nat -> err_rule sys i i == 0) /\
 
   (* GRAVITY: curvature non-negative from P3 — curvature_nonneg *)
-  (forall G, 0 <= total_curvature G) /\
+  (forall G, 0 <= edge_count_Q G) /\
 
   (* LORENTZIAN: empty spacetime is time-irreversible *)
   time_irreversible empty_stlattice /\

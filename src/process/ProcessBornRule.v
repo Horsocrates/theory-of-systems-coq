@@ -259,7 +259,7 @@ Qed.
     Other exponents p are not considered here.
     That |psi|^2 is the only such function is not stated. *)
 
-Theorem born_rule :
+Theorem norm2_additive_norm4_not_additive :
   (* norm^2 is nonneg *)
   (forall z, 0 <= qi_norm2 z) /\
   (* norm^2 is additive for orthogonal states *)

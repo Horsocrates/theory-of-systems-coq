@@ -2,7 +2,7 @@
 
     Theory of Systems — Step 4 Phase 22: Lorentzian from P4 (File 5)
 
-    Elements: lorentzian_from_first_principles, phase_22_complete
+    Elements: signed_lattice_six_facts, phase_22_complete
     Roles:    synthesis of spacetime + metric + causality + Wick
     Rules:    two edge types; the sign -1 of a time edge is a definition
     Status:   complete
@@ -36,7 +36,7 @@ From ToS Require Import process.ProcessFourPrinciples.
 (* ================================================================== *)
 
 (** Six facts about signed lattices, collected in one statement *)
-Theorem lorentzian_from_first_principles :
+Theorem signed_lattice_six_facts :
   (* 1: no time edge has a reverse — a lattice without edges *)
   time_irreversible empty_stlattice /\
   (* 2: every space edge has a reverse — a lattice without edges *)

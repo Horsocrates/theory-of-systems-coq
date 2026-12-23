@@ -2,7 +2,7 @@
 
     Theory of Systems — Step 5 Phase 24: Symmetry Breaking → Higgs (File 3)
 
-    Elements: higgs_potential, higgs_vev_approx, higgs_mass_sq
+    Elements: higgs_potential, higgs_vev_sq, higgs_mass_sq
     Roles:    Mexican hat potential, VEV, Higgs mass, L4 selection
     Rules:    V(h) = -μ²h² + λh⁴; V(1/2) < V(0) at μ² = λ = 1
     Status:   complete
@@ -40,15 +40,15 @@ Proof.
 Qed.
 
 (** μ²/(2λ): the value of h² (not of h) at the minimum of V *)
-Definition higgs_vev_approx (mu_sq lambda : Q) : Q :=
+Definition higgs_vev_sq (mu_sq lambda : Q) : Q :=
   mu_sq / (2 * lambda).
 
 (** VEV is positive when μ² > 0 and λ > 0 *)
 Lemma vev_positive : forall mu_sq lambda,
   0 < mu_sq -> 0 < lambda ->
-  0 < higgs_vev_approx mu_sq lambda.
+  0 < higgs_vev_sq mu_sq lambda.
 Proof.
-  intros. unfold higgs_vev_approx.
+  intros. unfold higgs_vev_sq.
   apply Qlt_shift_div_l.
   - lra.
   - lra.
@@ -135,7 +135,7 @@ Theorem higgs_vev_sq_and_mass_sq_pos :
   (* All from E/R/R + energy minimization (L4) *)
   forall mu_sq lambda,
   0 < mu_sq -> 0 < lambda ->
-  0 < higgs_vev_approx mu_sq lambda /\ 0 < higgs_mass_sq mu_sq lambda.
+  0 < higgs_vev_sq mu_sq lambda /\ 0 < higgs_mass_sq mu_sq lambda.
 Proof.
   intros. split.
   - apply vev_positive; auto.

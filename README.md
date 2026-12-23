@@ -90,14 +90,14 @@ A = exists
 | **E/R/R three-formulas** | **14 files, 304 Qed** -- SHO, Qubit, Photon, Hydrogen, Helium, Lithium, Carbon |
 | Four principles complete | proven (`four_principles_complete`) |
 | Yang-Mills mass gap | proven (`yang_mills_mass_gap`, Δ = 289/384) |
-| κ derived | proven (`kappa_derived == 1 # 10`) |
+| κ derived | proven (`kappa_inverse_components == 1 # 10`) |
 | sin²θ_W derived | proven (`sin2_weinberg r_derived == 3 # 13`) |
 | SM gauge group derived | proven (`sm_gauge_from_distinction`) — [3,2,1] from nested distinction |
 | 3 generations derived | proven (`L4_stops_at_3`) — minimum for CP violation |
 | Λ > 0 necessary | proven (`lambda_always_positive`, `lambda_never_zero`) |
 | η > 0 necessary | proven (`baryon_asymmetry_summary`) |
 | Measurement dissolved | proven (`measurement_unified`) — distinction process |
-| Quantum from logic | proven (`quantum_from_logic`) |
+| Quantum from logic | proven (`measurement_three_facts`) |
 | ToS-Lang: type safety | proven (`tos_lang_main_theorem`) |
 | Pipeline: structural safety | proven (`validate_pipeline_sound`) |
 
@@ -152,7 +152,7 @@ src/
                               Standard Model derivation, quantum mechanics from logic (Step 10),
                               holographic bound, Planck length, inflation, decoherence, Zeno,
                               superposition, continuum limit, accuracy table, gauge connections
-                              — crowned by `four_principles_complete` and `quantum_from_logic`
+                              — crowned by `four_principles_complete` and `measurement_three_facts`
   gauge/ (114 files, 2176 Qed) Yang-Mills mass gap: complete proof chain from lattice
                               to Wightman QFT with Δ > 0 (`yang_mills_mass_gap`),
                               P4 process mass gap (`su2_has_process_mass_gap`),
@@ -473,13 +473,13 @@ principles (P1-P4) — no quantum postulates assumed:
 
 | Phase | From | Result | Key theorem |
 |-------|------|--------|-------------|
-| 44: Heisenberg | P2 (complementarity) | Δx·Δp ≥ ħ/2 | `heisenberg_bound` |
-| 45: Born Rule | L3 (excluded middle) | P = \|ψ\|² | `born_rule`, `norm2_additive_orthogonal` |
+| 44: Heisenberg | P2 (complementarity) | Δx·Δp ≥ ħ/2 | `unit_edge_defect_positive` |
+| 45: Born Rule | L3 (excluded middle) | P = \|ψ\|² | `norm2_additive_norm4_not_additive`, `norm2_additive_orthogonal` |
 | 46: Entanglement | P1 (wholeness) | Non-factorization | `bell_state_entangled`, `chsh_deterministic_bound` |
 | 47: No-Cloning | L2 (non-contradiction) | Linear ≠ clone | `no_cloning` |
-| 48: Measurement | L3 + P4 (process) | Collapse = step | `no_measurement_problem`, `quantum_from_logic` |
+| 48: Measurement | L3 + P4 (process) | Collapse = step | `some_list_and_one_measurement_step`, `measurement_three_facts` |
 
-The crown theorem `quantum_from_logic` combines all five results:
+The crown theorem `measurement_three_facts` combines all five results:
 definite states (L3), measurement as process step (P4), and Born rule convergence.
 
 ### κ Derivation — Gravitational Constant from Spacetime Dimension

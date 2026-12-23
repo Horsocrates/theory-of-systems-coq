@@ -50,7 +50,7 @@ Theorem finite_geometry_six_facts :
   (forall (F : FiniteOrder), metrically_consistent (order_to_geometry F)) /\
 
   (* Layer 5: the number of edges is nonnegative — curvature_nonneg *)
-  (forall G, 0 <= total_curvature G) /\
+  (forall G, 0 <= edge_count_Q G) /\
 
   (* Layer 6: Back-reaction → vacuum is static — flat_vacuum_satisfies *)
   (forall G, satisfies_p1_gravity (constant_geometry G) empty_gauge).
@@ -106,7 +106,7 @@ Proof. exact p3_geometry_consistent. Qed.
 Theorem edge_count_nonneg_restated :
   (* Einstein's equation is not a formula here; nothing is compared with it *)
   (* Concrete: curvature is always non-negative *)
-  forall G, 0 <= total_curvature G.
+  forall G, 0 <= edge_count_Q G.
 Proof. exact curvature_nonneg. Qed.
 
 (** Two facts on the empty geometry *)
@@ -114,7 +114,7 @@ Theorem empty_geom_two_facts :
   (* An adjunction and the gauge side do not occur in the statement *)
   (* Concrete: empty geometry is consistent AND has zero curvature *)
   (forall n, metrically_consistent (empty_geom n)) /\
-  (forall n, total_curvature (empty_geom n) == 0).
+  (forall n, edge_count_Q (empty_geom n) == 0).
 Proof.
   split; [exact empty_metrically_consistent | exact empty_zero_curvature].
 Qed.
@@ -124,7 +124,7 @@ Theorem phase_19_complete :
   (* d(i,i) = 0; edge lengths are positive; the number of edges is >= 0 *)
   (forall (F : FiniteOrder) i, graph_distance F i i == 0) /\
   (forall (F : FiniteOrder), metrically_consistent (order_to_geometry F)) /\
-  (forall G, 0 <= total_curvature G).
+  (forall G, 0 <= edge_count_Q G).
 Proof.
   split; [exact graph_dist_zero |
   split; [exact p3_geometry_consistent |

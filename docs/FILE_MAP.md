@@ -440,7 +440,7 @@ Auto-generated: 2026-03-28
 | ProcessDMCrossSection.v | 5 |  |
 | ProcessDMPhenomenology.v | 9 | dm_mass, relic_abundance, dm_cross_section |
 | ProcessDarkMatter.v | 21 | hidden roles, extended E/R/R, dark matter candidate |
-| ProcessDecoherence.v | 13 | decoherence_strength, coherence_process, traced_rule |
+| ProcessDecoherence.v | 13 | remaining_coherence_factor, coherence_process, traced_rule |
 | ProcessDeconfining.v | 16 | deconfine_order, deconfine_transition, critical_beta |
 | ProcessDerivative.v | 17 | difference quotients q(n) = (f(x+1/(n+1))-f(x))*(n+1) |
 | ProcessDerivedVsConsistent.v | 20 | IFStrength, DerivationRecord, all_derivations |
@@ -476,7 +476,7 @@ Auto-generated: 2026-03-28
 | ProcessFermionLoop.v | 18 | loop_prefactor, log_factor, delta_lambda, lambda_corrected |
 | ProcessFermionMassAnalysis.v | 6 |  |
 | ProcessFermionSpectrum.v | 20 | hopping_entry, sin_approx, lattice_momentum, fermion_eigenva |
-| ProcessFermionSynthesis.v | 12 | fermions_from_first_principles, matter_and_forces_unified |
+| ProcessFermionSynthesis.v | 12 | fermions_from_first_principles, rule_sum_of_two_parts |
 | ProcessFinalAssessment.v | 46 | every computed number, every derivation, every step |
 | ProcessFinalMap.v | 1 |  |
 | ProcessFiniteDim.v | 30 | vectors in Q^n (= nat → Q), inner product, norm, projections |
@@ -505,7 +505,7 @@ Auto-generated: 2026-03-28
 | ProcessGlueballExtended.v | 13 |  |
 | ProcessGlueballMass.v | 29 | t₂ (second eigenvalue), energy levels, geometric check |
 | ProcessGoldstone.v | 12 | breaking_direction, n_goldstone, gauge_boson_mass |
-| ProcessGrandUnification.v | 22 | grand_unification (6 layers), P1-P4 contributions, |
+| ProcessGrandUnification.v | 22 | six_facts_phase_16a (6 layers), P1-P4 contributions, |
 | ProcessGrassmann.v | 15 | GrassmannBasis, GrassmannElement, wedge product |
 | ProcessGravGaugeCorrection.v | 15 | grav_correction, corrected_gap, no_hierarchy |
 | ProcessGravRedshift.v | 9 |  |
@@ -522,7 +522,7 @@ Auto-generated: 2026-03-28
 | ProcessHeisenberg.v | 22 |  |
 | ProcessHierarchyResolution.v | 15 |  |
 | ProcessHiggsMassCorrected.v | 14 | mH2_corrected, mH2_over_mZ2_corrected, mH2_mZ2_observed |
-| ProcessHiggsMechanism.v | 13 | higgs_potential, higgs_vev_approx, higgs_mass_sq |
+| ProcessHiggsMechanism.v | 13 | higgs_potential, higgs_vev_sq, higgs_mass_sq |
 | ProcessHiggsPotentialERR.v | 18 | mu_squared, lambda_param, vev_squared, higgs_potential_err |
 | ProcessHiggsRatio.v | 6 |  |
 | ProcessHiggsVEV.v | 15 | mW2_derived, mZ2_derived, mH2_derived, DerivedSpectrum |
@@ -540,7 +540,7 @@ Auto-generated: 2026-03-28
 | ProcessLambShiftConnection.v | 3 |  |
 | ProcessLambdaQCD.v | 4 |  |
 | ProcessLatticeFermion.v | 11 | fermion_hopping, fermion_gap, fermion_has_mass |
-| ProcessLatticeObservable.v | 17 | creutz_ratio, LatticeObservable, sigma_observable |
+| ProcessLatticeObservable.v | 17 | neg_ln_taylor_alias, LatticeObservable, sigma_observable |
 | ProcessLatticeTopology.v | 24 |  |
 | ProcessLebesgue.v | 17 | step-function integrals of increasing fineness |
 | ProcessLightCone.v | 12 | is_timelike, is_null, is_spacelike, causally_connected |
@@ -549,7 +549,7 @@ Auto-generated: 2026-03-28
 | ProcessLinalgConnection.v | 5 |  |
 | ProcessLorentzian.v | 15 | edge_sign, signed_length_sq, spacetime_interval |
 | ProcessLorentzianRegge.v | 9 | signed_triangle_area, lorentzian_regge_action, wick_rotate |
-| ProcessLorentzianSynthesis.v | 10 | lorentzian_from_first_principles, phase_22_complete |
+| ProcessLorentzianSynthesis.v | 10 | signed_lattice_six_facts, phase_22_complete |
 | ProcessMWOneLoop.v | 11 |  |
 | ProcessMassHierarchy.v | 13 | lepton/quark FermionRoles, quark_mass_ratio, n_fermion_level |
 | ProcessMeasureTheory.v | 22 | step-function approximations, indicator integrals, measure p |
@@ -563,7 +563,7 @@ Auto-generated: 2026-03-28
 | ProcessNoCloning.v | 12 |  |
 | ProcessNoetherian.v | 17 | ascending chain values, stabilization witnesses |
 | ProcessNonAbelianERR.v | 13 | QMatrix, mat_mul_2, mat_trace_2, gauge_conjugate_2 |
-| ProcessNonAbelianSU2.v | 13 | su2_character, sm_dim, gauge_group_from_dim |
+| ProcessNonAbelianSU2.v | 13 | transfer_eigenvalue_alias, sm_dim, gauge_dims_sum_6 |
 | ProcessODE.v | 20 | Euler method iterates, Picard-Lindelöf process |
 | ProcessODEExamples.v | 20 | exponential ODE, decay ODE, logistic growth |
 | ProcessOS123Connection.v | 1 |  |

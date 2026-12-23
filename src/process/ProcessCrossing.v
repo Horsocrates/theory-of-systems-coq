@@ -222,10 +222,10 @@ Proof. exact crossing_gaps_comparable. Qed.
 Theorem combined_gap_survives_crossing : forall beta kappa L K,
   0 < spectral_gap 1%nat beta 0%nat ->
   0 < gravity_gap_at_K kappa L K ->
-  0 < combined_gap beta kappa (L / inject_Z (Z.of_nat (S K))).
+  0 < min_sector_gap beta kappa (L / inject_Z (Z.of_nat (S K))).
 Proof.
   intros beta kappa L K Hsg Hgg.
-  unfold combined_gap, gravity_gap_at_K in *.
+  unfold min_sector_gap, gravity_gap_at_K in *.
   apply Q.min_glb_lt; auto.
 Qed.
 
@@ -245,5 +245,5 @@ Qed.
     Continuity through the crossing is not stated. *)
 Theorem combined_gap_nonneg_any :
   forall beta kappa ell,
-    0 <= combined_gap beta kappa ell.
+    0 <= min_sector_gap beta kappa ell.
 Proof. exact combined_gap_nonneg. Qed.

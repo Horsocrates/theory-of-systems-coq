@@ -31,7 +31,7 @@ Proof. exact bundle_deficit_flat. Qed.
 
 (** Step3 Phase 19.5: L4 → Einstein *)
 (** Concrete: curvature nonneg *)
-Theorem synth3_curvature : forall G, 0 <= total_curvature G.
+Theorem synth3_curvature : forall G, 0 <= edge_count_Q G.
 Proof. exact bundle_curvature_nonneg. Qed.
 
 (** Step5: mass gap *)

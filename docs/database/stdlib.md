@@ -26435,7 +26435,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `bundle_pauli` | Theorem | Паули: для фермионной системы err_rule sys i i = 0 |
 | `bundle_decomposition` | Theorem | разложение правила на симметричную + антисимметричную части |
 | `bundle_deficit_flat` | Theorem | гравитация: deficit_angle 6 = 0 (плоскость) |
-| `bundle_curvature_nonneg` | Theorem | 0 <= total_curvature G |
+| `bundle_curvature_nonneg` | Theorem | 0 <= edge_count_Q G |
 | `bundle_space_reversible` | Theorem | пространство обратимо на пустой решётке |
 | `bundle_time_irreversible` | Theorem | время необратимо на пустой решётке |
 | `bundle_count` | Definition | число собранных теорем = 14 |

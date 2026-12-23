@@ -14,7 +14,7 @@ Definition RealProcess := nat -> Q.
 
 (** G(K) = G_bare / (K+1)² — gravity weakens at higher resolution *)
 Definition kappa_at_resolution (K : nat) : Q :=
-  kappa_derived / inject_Z (Z.of_nat (S K * S K)).
+  kappa_inverse_components / inject_Z (Z.of_nat (S K * S K)).
 
 (** At Planck scale (K=0): κ = 1/10 *)
 Lemma kappa_planck : kappa_at_resolution 0 == 1 # 10.

@@ -49,7 +49,7 @@ Theorem path_B_summary :
   deficit_angle 6 == 0 /\
   (forall K, gauge_gap_at_K 1 K == (289#384)) /\
   (forall beta kappa ell, 0 < spectral_gap 1%nat beta 0%nat ->
-    0 < gravity_gap kappa ell -> 0 < combined_gap beta kappa ell).
+    0 < gravity_gap kappa ell -> 0 < min_sector_gap beta kappa ell).
 Proof.
   split; [exact deficit_flat |
   split; [exact gauge_gap_at_K_beta1 | exact combined_gap_pos]].
@@ -87,7 +87,7 @@ Proof. intros beta kappa L K_large Hk HL Hs He. eapply crossing_exists_simplifie
 Theorem gap_survives : forall beta kappa L K,
   0 < spectral_gap 1%nat beta 0%nat ->
   0 < gravity_gap_at_K kappa L K ->
-  0 < combined_gap beta kappa (L / inject_Z (Z.of_nat (S K))).
+  0 < min_sector_gap beta kappa (L / inject_Z (Z.of_nat (S K))).
 Proof. intros. apply combined_gap_survives_crossing; auto. Qed.
 
 (** ★ Below crossing (difference >= 0): gauge_dominated, that is gauge gap <= gravity gap *)
@@ -126,7 +126,7 @@ Proof. exact below_crossing_gauge_dominated. Qed.
     Connection: BOTH detect scale-dependent transitions *)
 Theorem combined_gap_nonneg_all :
   (* Path A-B connection: combined gap always non-negative *)
-  forall beta kappa ell, 0 <= combined_gap beta kappa ell.
+  forall beta kappa ell, 0 <= min_sector_gap beta kappa ell.
 Proof. exact combined_gap_nonneg. Qed.
 
 (** ★ The smaller of the two gaps, min(gauge_gap, gravity_gap),
@@ -135,7 +135,7 @@ Proof. exact combined_gap_nonneg. Qed.
 Theorem combined_mass_gap_prediction : forall beta kappa ell,
   0 < spectral_gap 1%nat beta 0%nat ->
   0 < gravity_gap kappa ell ->
-  0 < combined_gap beta kappa ell.
+  0 < min_sector_gap beta kappa ell.
 Proof. intros. apply combined_gap_pos; auto. Qed.
 
 (** ★ Path B complete *)
@@ -143,7 +143,7 @@ Theorem path_B_complete :
   (* Path B complete: flat lattice zero action + combined gap positive *)
   (forall K ell Hpos, regge_action (mkRegge K (fun _ => 6%nat) ell Hpos) == 0) /\
   (forall beta kappa ell, 0 < spectral_gap 1%nat beta 0%nat ->
-    0 < gravity_gap kappa ell -> 0 < combined_gap beta kappa ell).
+    0 < gravity_gap kappa ell -> 0 < min_sector_gap beta kappa ell).
 Proof.
   split; [exact flat_lattice_zero_action | exact combined_gap_pos].
 Qed.

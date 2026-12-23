@@ -4,7 +4,7 @@
 
     Elements: combined eigenvalues (tensor product), combined gap
     Roles:    T_combined = T_gauge ⊗ T_gravity
-    Rules:    eigenvalues multiply; combined_gap := min(gauge, gravity), by definition
+    Rules:    eigenvalues multiply; min_sector_gap := min(gauge, gravity), by definition
     Status:   complete
 
     The combined system: gauge fields + gravity on the same lattice.
@@ -101,31 +101,31 @@ Proof. exact combined_selfadjoint. Qed.
 (*  Part II: Combined Gap  (~7 Qed)                                   *)
 (* ================================================================== *)
 
-(** combined_gap: by definition, the smaller of the gauge gap and the gravity gap.
+(** min_sector_gap: by definition, the smaller of the gauge gap and the gravity gap.
     (Its relation to the products t_j · λ_k is not stated.) *)
 
-Definition combined_gap (beta kappa ell : Q) : Q :=
+Definition min_sector_gap (beta kappa ell : Q) : Q :=
   Qmin (spectral_gap 1%nat beta 0%nat) (gravity_gap kappa ell).
 
 (** Combined gap ≤ gauge gap *)
 Lemma combined_gap_le_gauge : forall beta kappa ell,
-  combined_gap beta kappa ell <= spectral_gap 1%nat beta 0%nat.
+  min_sector_gap beta kappa ell <= spectral_gap 1%nat beta 0%nat.
 Proof.
-  intros. unfold combined_gap. apply Q.le_min_l.
+  intros. unfold min_sector_gap. apply Q.le_min_l.
 Qed.
 
 (** Combined gap ≤ gravity gap *)
 Lemma combined_gap_le_gravity : forall beta kappa ell,
-  combined_gap beta kappa ell <= gravity_gap kappa ell.
+  min_sector_gap beta kappa ell <= gravity_gap kappa ell.
 Proof.
-  intros. unfold combined_gap. apply Q.le_min_r.
+  intros. unfold min_sector_gap. apply Q.le_min_r.
 Qed.
 
 (** Combined gap nonneg *)
 Lemma combined_gap_nonneg : forall beta kappa ell,
-  0 <= combined_gap beta kappa ell.
+  0 <= min_sector_gap beta kappa ell.
 Proof.
-  intros. unfold combined_gap.
+  intros. unfold min_sector_gap.
   apply Q.min_glb.
   - apply spectral_gap_nonneg.
   - apply gravity_gap_nonneg.
@@ -135,22 +135,22 @@ Qed.
 Lemma combined_gap_pos : forall beta kappa ell,
   0 < spectral_gap 1%nat beta 0%nat ->
   0 < gravity_gap kappa ell ->
-  0 < combined_gap beta kappa ell.
+  0 < min_sector_gap beta kappa ell.
 Proof.
   intros beta kappa ell Hg Hgr.
-  unfold combined_gap.
+  unfold min_sector_gap.
   apply Q.min_glb_lt; auto.
 Qed.
 
 (** The combined gap as process *)
 Definition combined_gap_process (beta kappa L : Q) : RealProcess :=
-  fun K => combined_gap beta kappa (L / inject_Z (Z.of_nat (S K))).
+  fun K => min_sector_gap beta kappa (L / inject_Z (Z.of_nat (S K))).
 
 (** ★ The combined gap is nonneg for all β, κ, ℓ;
     it is positive when both sector gaps are positive (combined_gap_pos). *)
 Theorem combined_gap_physical :
   forall beta kappa ell,
-    0 <= combined_gap beta kappa ell.
+    0 <= min_sector_gap beta kappa ell.
 Proof. exact combined_gap_nonneg. Qed.
 
 (* ================================================================== *)
@@ -168,18 +168,18 @@ Definition gravity_dominated (beta kappa ell : Q) : Prop :=
 (** Gauge-dominated: combined gap = gauge gap *)
 Lemma gauge_dominated_combined : forall beta kappa ell,
   gauge_dominated beta kappa ell ->
-  combined_gap beta kappa ell == spectral_gap 1%nat beta 0%nat.
+  min_sector_gap beta kappa ell == spectral_gap 1%nat beta 0%nat.
 Proof.
-  intros beta kappa ell Hgd. unfold combined_gap, gauge_dominated in *.
+  intros beta kappa ell Hgd. unfold min_sector_gap, gauge_dominated in *.
   apply Q.min_l. exact Hgd.
 Qed.
 
 (** Gravity-dominated: combined gap = gravity gap *)
 Lemma gravity_dominated_combined : forall beta kappa ell,
   gravity_dominated beta kappa ell ->
-  combined_gap beta kappa ell == gravity_gap kappa ell.
+  min_sector_gap beta kappa ell == gravity_gap kappa ell.
 Proof.
-  intros beta kappa ell Hgr. unfold combined_gap, gravity_dominated in *.
+  intros beta kappa ell Hgr. unfold min_sector_gap, gravity_dominated in *.
   apply Q.min_r. lra.
 Qed.
 
@@ -190,5 +190,5 @@ Qed.
 Theorem dominance_physical :
   forall beta kappa ell,
     gauge_dominated beta kappa ell ->
-    combined_gap beta kappa ell == spectral_gap 1%nat beta 0%nat.
+    min_sector_gap beta kappa ell == spectral_gap 1%nat beta 0%nat.
 Proof. exact gauge_dominated_combined. Qed.

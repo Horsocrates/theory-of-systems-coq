@@ -32,7 +32,7 @@ Open Scope Q_scope.
    r = 1/36 < 0.036 (within BICEP/Keck)
    + 18 more exact matches *)
 
-Theorem the_complete_chain :
+Theorem four_facts_summary :
   plaquette 1 2 == 217 # 486 /\
   sin2_weinberg r_physical == 3 # 13 /\
   mW_sq_over_mZ_sq == 10 # 13 /\

@@ -95,7 +95,7 @@ Proof. exact rule_decomposition. Qed.
 Theorem bundle_deficit_flat : deficit_angle 6 == 0.
 Proof. exact deficit_flat. Qed.
 
-Theorem bundle_curvature_nonneg : forall G, 0 <= total_curvature G.
+Theorem bundle_curvature_nonneg : forall G, 0 <= edge_count_Q G.
 Proof. exact curvature_nonneg. Qed.
 
 (* ================================================================== *)

@@ -169,7 +169,7 @@ Theorem fermion_level_zero :
 Proof. exact fermion_eigenvalue_0. Qed.
 
 (** The antisymmetric part of the Rules vanishes on the diagonal *)
-Theorem fermion_propagator :
+Theorem rule_antisymmetric_diag_zero :
   (* No inverse matrix is defined in this file. *)
   (* fermion_hopping has the number 0 at k = 0 (fermion_eigenvalue_0). *)
   (* The propagator of physics is not formalized here. *)

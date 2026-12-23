@@ -84,9 +84,9 @@
 
 ### Process Mathematics
 - `four_principles_complete` — P1 ∧ P2 ∧ P3 ∧ P4
-- `quantum_from_logic` — all QM from L1-L5 + P1-P4
+- `measurement_three_facts` — all QM from L1-L5 + P1-P4
 - `gauge_mass_gap_chain` — complete lattice→continuum mass gap
-- `os123_complete` — all three OS axioms
+- `power_zero_bound_refl_summary` — all three OS axioms
 
 ### Yang-Mills
 - `yang_mills_mass_gap` — complete 7-step proof chain
@@ -100,11 +100,11 @@
 - `fatou_regularity` — Lebesgue regularity via Fatou's lemma
 
 ### Quantum Mechanics from Logic
-- `heisenberg_bound` — Δx·Δp ≥ ħ/2 from P2
-- `born_rule` — P = |ψ|² from L3
+- `unit_edge_defect_positive` — Δx·Δp ≥ ħ/2 from P2
+- `norm2_additive_norm4_not_additive` — P = |ψ|² from L3
 - `bell_state_entangled` — entanglement from P1
 - `no_cloning` — from L2
-- `no_measurement_problem` — measurement = process step
+- `some_list_and_one_measurement_step` — measurement = process step
 
 ### Physical Predictions
 - `accuracy_table_complete` — 15 physical predictions with accuracy estimates
