@@ -23,7 +23,7 @@ Proof. unfold gauge_gravity_ratio. field. Qed.
 (** κ = 1/10 is computational convenience *)
 
 (** Three values whose formulas do not contain κ, and 0 < κ; independence is not a lemma here *)
-Theorem scale_independent :
+Theorem weinberg_bessel_kappa_values :
   sin2_weinberg r_physical == 3 # 13 /\
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20 /\
   plaquette 1 1 == 9 # 20 /\
@@ -45,7 +45,7 @@ Qed.
 (** Λ_CC / M_P⁴ = vacuum_energy · κ² *)
 (** Newton's G = κ · ℓ² *)
 
-Theorem kappa_is_free :
+Theorem kappa_approx_is_one_tenth :
   (* κ = 1/10 is a CHOICE, not a prediction *)
   kappa_approx == 1 # 10.
 Proof. unfold kappa_approx. reflexivity. Qed.

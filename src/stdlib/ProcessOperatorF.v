@@ -106,7 +106,7 @@ Proof.
 Qed.
 
 (** Every rational lambda is num # den; the two premises are not used *)
-Theorem self_adjoint_real_eigenvalues :
+Theorem rational_is_num_over_den :
   forall A N lambda f,
   is_self_adjoint A N -> is_eigenprocess A f lambda ->
   exists (num : Z) (den : BinNums.positive), lambda = num # den.

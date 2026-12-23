@@ -72,7 +72,7 @@ Qed.
 (** The formula below states only the bounds 0 <= f(N) <= 1 *)
 (** That f(N) approaches the Born value is not proved here *)
 
-Lemma frequency_is_probability_process : forall s,
+Lemma frequency_process_in_unit_interval : forall s,
   forall N, 0 <= frequency_process s N /\ frequency_process s N <= 1.
 Proof.
   intros s N. unfold frequency_process. apply frequency_bounded.
@@ -167,7 +167,7 @@ Qed.
 (* ================================================================== *)
 
 (** Three facts next to the Born rule; the rule itself is not derived here: *)
-Theorem born_rule_derivation :
+Theorem norm2_additivity_and_frequency_bounds :
   (* L3 (A \/ ~A) is a motivation; the proof uses no axiom *)
   (* P4 -> frequency is a process f(N) = k/N in Q *)
   (* Q[i] -> states have norm^2 in Q *)
@@ -188,7 +188,7 @@ Proof.
   - apply frequency_process_in_interval.
 Qed.
 
-Theorem born_rule_vs_standard :
+Theorem norm2_nonneg_and_orthogonal_additive :
   (* Standard QM: POSTULATE P = |psi|^2 (Born's rule, 1926) *)
   (* Gleason's theorem: P = |psi|^2 from non-contextuality + dim >= 3 *)
   (* Here: norm^2 is non-negative and additive for orthogonal Q[i] states *)

@@ -32,7 +32,7 @@ Lemma ho_spacing_23 : ho_energy 3 - ho_energy 2 == 1.
 Proof. unfold ho_energy, inject_Z. unfold Qeq; simpl; lia. Qed.
 
 (** Ising eigenvalues: {+J, -J, -J, +J} *)
-Theorem ising_ground :
+Theorem ising_eigenval_0_at_J1 :
   qv_nth (ising_eigenvals 1) 0 == 1.
 Proof.
   unfold ising_eigenvals, qv_nth. simpl. ring.
@@ -44,7 +44,7 @@ Proof.
   unfold ising_eigenvals, qv_nth. simpl. ring.
 Qed.
 
-Theorem qm_cross_validated :
+Theorem oscillator_and_ising_values :
   ho_energy 0 == 1 # 2 /\
   ho_energy 1 - ho_energy 0 == 1 /\
   qv_nth (ising_eigenvals 1) 0 == 1.
@@ -52,7 +52,7 @@ Proof.
   split; [|split].
   - unfold ho_energy, inject_Z. unfold Qeq; simpl; lia.
   - exact ho_gap.
-  - exact ising_ground.
+  - exact ising_eigenval_0_at_J1.
 Qed.
 
 Definition qm_xv_count := 7%nat.

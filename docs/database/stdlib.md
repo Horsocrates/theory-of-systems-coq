@@ -4466,7 +4466,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `loop_decreasing_12` | Lemma | ★ lc 2 < lc 1 при g=1/10 (2-петля < 1-петля) |
 | `loop_decreasing_23` | Lemma | lc 3 < lc 2 при g=1/10 |
 | `derived_vs_loop_at_0` | Lemma | correction_level 0 1 == lc 0 (1/10) (мост к D1_DerivedFunctor) |
-| `loop_bounded_by_coupling` | Lemma | lc 1 (1/10) <= 1/10 (1-петля ограничена связью) |
+| `term_1_at_tenth_le_tenth` | Lemma | lc 1 (1/10) <= 1/10 (1-петля ограничена связью) |
 | `loop_expansion_framework` | Theorem | ★ свод: R^0=1, R^1=1/10, R^2<R^1, R^3<R^2 |
 | `loop_expansion_count` | Definition | счётчик := 16 (расходится с фактическими 13 Qed) |
 
@@ -4934,7 +4934,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `one_plane_from_binary` | Lemma | ★ planes_from_sides 2 = 1 (бинарное различение -> ровно одна плоскость) |
 | `three_planes_from_ternary` | Lemma | planes_from_sides 3 = 3 (контраст: тернарное -> три плоскости) |
 | `zero_planes_from_unary` | Lemma | planes_from_sides 1 = 0 (одна ось -> нет плоскости) |
-| `connection_not_division` | Lemma | distinction_sides = 2 (связь, не деление) |
+| `distinction_sides_is_2` | Lemma | distinction_sides = 2 (связь, не деление) |
 | `i_sends_A_to_notA` | Lemma | i·(1,0): мнимая часть = 1 (ось A -> ось ¬A) |
 | `i_sends_notA_to_negA` | Lemma | i·(0,1): вещественная часть = -1 (¬A -> -A) |
 | `i_squared_is_negation` | Lemma | ★ mat2_mul C_i C_i = complex_mat (-1) 0 для всех r,c<=1 (i²=-I) |
@@ -15778,7 +15778,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `pade_at_2` | Lemma | pade22 2 = 1/7 |
 | `pade_positive_half` | Lemma | 0 < pade22 (1/2) |
 | `pade_decreasing` | Lemma | pade22 1 < pade22 (1/2) (локальное убывание) |
-| `pade_symmetry` | Lemma | pade22 0 = 1 (= pade_at_0, переименование) |
+| `pade_at_origin` | Lemma | pade22 0 = 1 (= pade_at_0, переименование) |
 | `pade_at_tenth` | Lemma | pade22 (1/10) = 1141/1261 ~ 0.9048 ~ exp(-0.1) |
 
 **Key lemmas (deep):**
@@ -16305,7 +16305,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `sqrt6_step0` | Lemma | sqrt_newton 6 2 0 == 2 (начальное условие) |
 | `sqrt6_step1` | Lemma | sqrt_newton 6 2 1 == 5#2 |
 | `sqrt6_step2` | Lemma | sqrt_newton 6 2 2 == 49#20 (√6≈2.449, ошибка 0.02%) |
-| `sqrt6_converges` | Lemma | монотонное убывание сверху: step1 > step2 |
+| `sqrt6_step2_lt_step1` | Lemma | монотонное убывание сверху: step1 > step2 |
 | `sqrt4_exact` | Lemma | sqrt_newton 4 2 1 == 2 (точный корень совершенного квадрата) |
 | `pi_sq_process` | Definition | π²-процесс = 6·zeta2_partial K (базельский множитель) |
 | `pi_sq_1` | Lemma | pi_sq_process 1 == 6 |
@@ -17568,7 +17568,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Bottleneck/header of the Process-Hilbert cluster: defines PState, inner, norm_sq, born_prob, embed, ket_* reused by ProcessEntanglementH, ProcessOperatorH, ProcessUncertainty, ProcessMeasurementH, ProcessQMConcrete and the synthesis. Imports only Stdlib QArith/List.
 - **Counts.** Qed 21 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs List
-- **E/R/R.** _Elements:_ PState = список рациональных амплитуд; базисные кеты ket_0/ket_1/ket_plus, кутриты ket_*_3, ghz_3. _Roles:_ inner — роль скалярного произведения (мера перекрытия); norm_sq — самоперекрытие; born_prob — роль вероятности исхода; embed — роль изометрического вложения в следующую размерность. _Rules:_ рекурсия inner (a::ψ',b::φ')=a*b+inner ψ' φ'; правило Борна \|<a\|ψ>\|²/<ψ\|ψ>; embed ψ = ψ++[0]; на разных длинах списков inner добивается нулём. _P4:_ пространство состояний — финитное (конечномерные списки над Q, точная арифметика); вложение embed строит ВОСХОДЯЩУЮ башню размерностей (процесс), но каждый шаг — конечный Element с сохранением скалярного произведения; никакое бесконечномерное гильбертово пространство не реифицируется.
+- **E/R/R.** _Elements:_ PState = список рациональных амплитуд; базисные кеты ket_0/ket_1/ket_plus, кутриты ket_*_3, qutrit_0_plus_2. _Roles:_ inner — роль скалярного произведения (мера перекрытия); norm_sq — самоперекрытие; born_prob — роль вероятности исхода; embed — роль изометрического вложения в следующую размерность. _Rules:_ рекурсия inner (a::ψ',b::φ')=a*b+inner ψ' φ'; правило Борна \|<a\|ψ>\|²/<ψ\|ψ>; embed ψ = ψ++[0]; на разных длинах списков inner добивается нулём. _P4:_ пространство состояний — финитное (конечномерные списки над Q, точная арифметика); вложение embed строит ВОСХОДЯЩУЮ башню размерностей (процесс), но каждый шаг — конечный Element с сохранением скалярного произведения; никакое бесконечномерное гильбертово пространство не реифицируется.
 - **Classical counterpart.** Finite-dimensional Hilbert space: inner product (dot product), induced norm, the Born rule P=\|<a\|psi>\|^2/<psi\|psi>, and the standard/GHZ basis states. NEW here: nothing mathematical — only the choice of base field Q (exact rational amplitudes) instead of C/R, and an 'embed by appending 0' map shown to preserve the inner product (an isometric inclusion of a finite space into the next dimension).
 - **Tags.** quantum, hilbert-space, born-rule, inner-product, rational-QM, process, embedding, methods
 
@@ -17602,9 +17602,9 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `ket_0_3` | Definition | кутрит \|0>=[1;0;0] |
 | `ket_1_3` | Definition | кутрит \|1>=[0;1;0] |
 | `ket_2_3` | Definition | кутрит \|2>=[0;0;1] |
-| `ghz_3` | Definition | состояние [1;0;1] (GHZ-подобное в d=3) |
+| `qutrit_0_plus_2` | Definition | состояние [1;0;1] (GHZ-подобное в d=3) |
 | `qutrit_orthogonal` | Lemma | <0_3\|1_3> == 0 |
-| `ghz_norm` | Lemma | norm_sq ghz_3 == 2 |
+| `ghz_norm` | Lemma | norm_sq qutrit_0_plus_2 == 2 |
 | `ghz_born_0` | Lemma | P(0\|ghz) == 1/2 |
 | `ghz_born_1` | Lemma | P(1\|ghz) == 0 |
 | `ghz_born_2` | Lemma | P(2\|ghz) == 1/2 |
@@ -17988,7 +17988,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ ProcessOp = функция процесс->процесс; диагональный оператор diagonal_op d, нулевой/тождественный операторы; собственные процессы (Kronecker-дельта-базис). _Roles:_ is_linear (add+scale) = роль линейности; is_eigenprocess/has_discrete_spectrum = спектральная роль; is_self_adjoint = роль симметрии на конечной свёртке длины N. _Rules:_ линейность и собственное уравнение проверяются поточечно на каждом K (ring); самосопряжённость — равенство конечных свёрток на N=0 и N=1. _P4:_ спектр предъявляется КОНСТРУКТИВНО: для diagonal_op даны явные λ(n)=d(n) и собственные векторы e_n — Element-сторона (счётный, но поэлементно вычислимый спектр); собственные значения уже лежат в Q (num # den), так что «вещественность» = тождество, а не доказанное свойство — реификации иррациональных спектров нет.
 - **Classical counterpart.** The spectral theorem (self-adjoint/Hermitian operators have real eigenvalues and an orthonormal eigenbasis) and the trivial diagonalisability of diagonal operators. WHAT DIFFERS: over Q the 'real eigenvalues' claim is VACUOUS (Q is already a subfield of R; the proof ignores the self-adjointness hypothesis), and only the diagonal operator's spectrum is exhibited — no general diagonalisation, no off-diagonal/continuous spectrum.
 - **Tags.** operator, spectrum, eigenvalue, self-adjoint, process, overbranding, P4
-- **Notes.** No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. self_adjoint_real_eigenvalues is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag. 0 own axioms.
+- **Notes.** No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag. 0 own axioms.
 
 **Lemmas (26):**
 
@@ -18012,7 +18012,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `is_self_adjoint` | Definition | <Af,g> = <f,Ag> на N компонентах |
 | `diagonal_self_adjoint_0` | Lemma | диагональный оператор самосопряжён при N=0 |
 | `diagonal_self_adjoint_1` | Lemma | диагональный оператор самосопряжён при N=1 |
-| `self_adjoint_real_eigenvalues` | Theorem | ★ собственное значение = num # den (над Q «вещественность» тривиальна) |
+| `rational_is_num_over_den` | Theorem | ★ собственное значение = num # den (над Q «вещественность» тривиальна) |
 | `zero_op` | Definition | нулевой оператор |
 | `zero_op_linear` | Lemma | нулевой оператор линеен |
 | `id_op` | Definition | тождественный оператор |
@@ -18023,11 +18023,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`self_adjoint_real_eigenvalues`** - Самая показательная для аудита: теорема утверждает «самосопряжённый ⟹ собственные значения вещественны», но над Q это ПУСТО — λ имеет тип Q, т.е. УЖЕ есть num # den, и доказательство буквально `destruct lambda; exists num, den; reflexivity`. Сам файл помечает её «(trivial!)». Классическая спектральная теорема (эрмитов ⟹ вещественный спектр) имеет содержание ТОЛЬКО над C; перенос на Q её обнуляет. Гипотеза самосопряжённости вообще не используется. Флаг оверклейма: имя обещает спектральную теорему, доказывается тавтология типа. _(spectral, trivial-over-Q, overbranding, vacuous-hypothesis)_
+- **`rational_is_num_over_den`** - Самая показательная для аудита: теорема утверждает «самосопряжённый ⟹ собственные значения вещественны», но над Q это ПУСТО — λ имеет тип Q, т.е. УЖЕ есть num # den, и доказательство буквально `destruct lambda; exists num, den; reflexivity`. Сам файл помечает её «(trivial!)». Классическая спектральная теорема (эрмитов ⟹ вещественный спектр) имеет содержание ТОЛЬКО над C; перенос на Q её обнуляет. Гипотеза самосопряжённости вообще не используется. Флаг оверклейма: имя обещает спектральную теорему, доказывается тавтология типа. _(spectral, trivial-over-Q, overbranding, vacuous-hypothesis)_
 - **`diagonal_has_spectrum`** - Содержательное ядро файла (вместе с diagonal_eigenprocess): для диагонального оператора предъявлен ЯВНЫЙ счётный собственный базис — Kronecker-дельты e_n с λ_n=d(n). Это конструктивная, P4-совместимая форма «дискретного спектра»: спектр не постулируется, а строится поэлементно. Математически стандартно (диагональная матрица диагональна в своём базисе), но честно конструктивно и без всякого предела. _(discrete-spectrum, constructive, diagonal, eigenbasis)_
 
 **Uniqueness - score 2 (methods).** Операторы на процессном пространстве с КОНСТРУКТИВНЫМ дискретным спектром диагонального оператора (явный Kronecker-базис), формализовано над Q без Coq-Reals.
-> _Caveat:_ Стандартная линейная алгебра/спектральная теория. Ключевая теорема self_adjoint_real_eigenvalues ПУСТА над Q (λ:Q уже num#den; гипотеза самосопряжённости не используется) — её имя оверклеймит спектральную теорему, которая содержательна лишь над C. Маркер process_op_count:=18 не совпадает с факт. 13 Qed.
+> _Caveat:_ Стандартная линейная алгебра/спектральная теория. Ключевая теорема rational_is_num_over_den ПУСТА над Q (λ:Q уже num#den; гипотеза самосопряжённости не используется) — её имя оверклеймит спектральную теорему, которая содержательна лишь над C. Маркер process_op_count:=18 не совпадает с факт. 13 Qed.
 
 ---
 
@@ -20377,7 +20377,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Базовый строительный блок qchem-подкластера: qfact/qpow/slater_integral — примитивы радиальных интегралов для водородоподобных атомов. Импортируется HeCIMatrix.v (#1550) и HeCIEigenvalue.v (#1549); GaussianVsSlater.v (#1548) реплицирует его определения локально (анти-stale-.vo).
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ рациональные примитивы qfact n (n! как Q), qpow base n (base^n как Q); конкретные интегралы slater_integral n α как точные дроби. _Roles:_ qfact = роль-числитель (n!), qpow = роль-знаменатель (α^{n+1}); slater_integral = радиальный интеграл-значение; n = степень радиальной переменной, α = экспонента затухания. _Rules:_ slater_integral n α := qfact n / qpow α (S n) — точная замкнутая форма ∫_0^∞ r^n e^{-αr} dr = n!/α^{n+1}; все значения через vm_compute; qpow_1_n индукцией. _P4:_ Element-сторона: при ФИКСИРОВАННЫХ (n,α∈Q) интеграл — завершённое рациональное число (n!/α^{n+1}), считается конечно. Сам интеграл бесконечнопредельный (∫_0^∞), но его ТОЧНОЕ значение рационально — поэтому представимо как Element без R. slater_vs_gaussian формализует именно эту Q-замкнутость.
+- **E/R/R.** _Elements:_ рациональные примитивы qfact n (n! как Q), qpow base n (base^n как Q); конкретные интегралы slater_integral n α как точные дроби. _Roles:_ qfact = роль-числитель (n!), qpow = роль-знаменатель (α^{n+1}); slater_integral = радиальный интеграл-значение; n = степень радиальной переменной, α = экспонента затухания. _Rules:_ slater_integral n α := qfact n / qpow α (S n) — точная замкнутая форма ∫_0^∞ r^n e^{-αr} dr = n!/α^{n+1}; все значения через vm_compute; qpow_1_n индукцией. _P4:_ Element-сторона: при ФИКСИРОВАННЫХ (n,α∈Q) интеграл — завершённое рациональное число (n!/α^{n+1}), считается конечно. Сам интеграл бесконечнопредельный (∫_0^∞), но его ТОЧНОЕ значение рационально — поэтому представимо как Element без R. slater_integral_is_fraction формализует именно эту Q-замкнутость.
 - **Classical counterpart.** Стандартный гамма-интеграл ∫_0^∞ r^n e^{-αr} dr = Γ(n+1)/α^{n+1} = n!/α^{n+1} (целое n) — табличный результат, фундамент радиальных матричных элементов слэтеровского базиса в квантовой химии. НОВОГО математического содержания нет: формула классическая. Отличие — реализация над Q (qfact/qpow как Q-фикспойнты) и наблюдение Q-замкнутости результата при рациональном α; это подготовка к слэтер-vs-гаусс тезису, а не новый интеграл.
 - **Tags.** qphysics, qchem, slater-integral, exact-Q, factorial, methods, radial
 
@@ -20396,18 +20396,18 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `si_3_half` | Lemma | ∫r³ e^{-r/2} = 3!/(1/2)⁴ == 96 |
 | `si_3_1` | Lemma | ∫r³ e^{-r} = 3! == 6 |
 | `si_4_1` | Lemma | ∫r⁴ e^{-r} = 4! == 24 |
-| `slater_vs_gaussian` | Lemma | ★ всякий slater_integral n α представим как p#q (Q-замкнутость, тривиальна по типу) |
+| `slater_integral_is_fraction` | Lemma | ★ всякий slater_integral n α представим как p#q (Q-замкнутость, тривиальна по типу) |
 | `qpow_1_n` | Lemma | qpow 1 n == 1 для всех n (индукция) |
 | `qpow_2_3` | Lemma | qpow 2 3 == 8 |
 | `si_0_1_positive` | Lemma | 0 < slater_integral 0 1 (положительность) |
 
 **Key lemmas (deep):**
 
-- **`slater_vs_gaussian`** - Содержательное (по намерению) утверждение файла: ЛЮБОЙ слэтеровский интеграл при рациональном α представим как дробь p#q, т.е. лежит в Q. Доказательство тривиально (qfact/qpow возвращают Q, Q замкнут по делению — exists Qnum/Qden), но идея — мост к GaussianVsSlater: слэтеровский базис сохраняет Q-вычислимость, тогда как гауссов требует √π. Это Element-сторона границы «рациональность базиса»; имя slater_vs_gaussian обещает сравнение, но здесь доказана лишь Q-сторона, гауссова сторона — только комментарий в файле-соседе. _(exact-Q, closure, slater, boundary-hint)_
+- **`slater_integral_is_fraction`** - Содержательное (по намерению) утверждение файла: ЛЮБОЙ слэтеровский интеграл при рациональном α представим как дробь p#q, т.е. лежит в Q. Доказательство тривиально (qfact/qpow возвращают Q, Q замкнут по делению — exists Qnum/Qden), но идея — мост к GaussianVsSlater: слэтеровский базис сохраняет Q-вычислимость, тогда как гауссов требует √π. Это Element-сторона границы «рациональность базиса»; имя slater_integral_is_fraction обещает сравнение, но здесь доказана лишь Q-сторона, гауссова сторона — только комментарий в файле-соседе. _(exact-Q, closure, slater, boundary-hint)_
 - **`factorial_values`** - Опорная проверка корректности примитива qfact: 0!..4! = 1,1,2,6,24 одним repeat split; vm_compute. Несущая, потому что все конкретные si_* инстансы получают числитель именно отсюда. Чисто инфраструктурная (определение факториала над Q вместо nat ради единого типа с qpow и делением). _(factorial, primitive, plumbing)_
 
 **Uniqueness - score 2 (methods).** Классический слэтеровский/гамма-интеграл n!/α^{n+1} реализован над Q (рациональные факториал и степень) с проверкой Q-замкнутости результата — примитивный слой для рациональной квантовой химии He.
-> _Caveat:_ Формула ∫r^n e^{-αr}=n!/α^{n+1} классическая (табличный гамма-интеграл). Балл 2 (не 1) — за выбор формализации целиком в Q и явную Q-замкнутость как мостик к границе слэтер/гаусс; само утверждение slater_vs_gaussian тривиально по типу и НЕ сравнивает с гауссовым (та сторона лишь в комментарии соседнего файла). Над-брендинг имени «vs_gaussian» отмечен.
+> _Caveat:_ Формула ∫r^n e^{-αr}=n!/α^{n+1} классическая (табличный гамма-интеграл). Балл 2 (не 1) — за выбор формализации целиком в Q и явную Q-замкнутость как мостик к границе слэтер/гаусс; само утверждение slater_integral_is_fraction тривиально по типу и НЕ сравнивает с гауссовым (та сторона лишь в комментарии соседнего файла). Над-брендинг имени «vs_gaussian» отмечен.
 
 ---
 
@@ -23862,19 +23862,19 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `f_pl_0` | Lemma | f_pl 0 == 1/2 (левый конец) |
 | `f_pl_half` | Lemma | f_pl 1/2 == 1 (вершина) |
 | `f_pl_1` | Lemma | f_pl 1 == 0 (правый конец) |
-| `f_pl_invariant_check` | Lemma | три концевых значения ⟹ [0,1] f-инвариантен |
+| `f_pl_three_values` | Lemma | три концевых значения ⟹ [0,1] f-инвариантен |
 | `f2_pl_0` | Lemma | f2_pl 0 == 1 |
 | `f2_pl_1` | Lemma | f2_pl 1 == 1/2 |
 | `f3_pl_half` | Lemma | f3_pl 1/2 == 1/2 (точка орбиты периода-3) |
-| `covering_implies_fp` | Theorem | ★ концы + неподвижная точка: свидетель «накрытие [0,1]⟹ FP 2/3» |
+| `f_pl_ends_and_fixed_point` | Theorem | ★ концы + неподвижная точка: свидетель «накрытие [0,1]⟹ FP 2/3» |
 
 **Key lemmas (deep):**
 
 - **`fp3_verify`** - Сердце кластера: f3_pl 0 == 0 — конкретная точка периода 3 у f_pl, проверенная vm_compute по тройной развёртке покусочной формулы. Период-3 — порождающий элемент порядка Шарковского (вынуждает все периоды), и именно он реиспользуется во всех четырёх файлах-сиблингах. Но здесь это лишь СВИДЕТЕЛЬ существования периода-3, а не запуск форсинга; форсинг-теорема в репозитории не формализована. _(sharkovskii, period-3, vm_compute, shared-base)_
-- **`covering_implies_fp`** - Теорема-капстоун файла: f_pl 0==1/2 ∧ f_pl 1==0 ∧ f_pl 2/3==2/3. Имя обещает «накрытие ⟹ неподвижная точка», но содержимое — концевые значения плюс готовый рациональный корень; импликация (континуумный IVT-шаг) не доказана, а проиллюстрирована. Это базовый разделяемый свидетель, на который ссылаются Continuous/Concrete. _(covering, fixed-point, witness-only)_
+- **`f_pl_ends_and_fixed_point`** - Теорема-капстоун файла: f_pl 0==1/2 ∧ f_pl 1==0 ∧ f_pl 2/3==2/3. Имя обещает «накрытие ⟹ неподвижная точка», но содержимое — концевые значения плюс готовый рациональный корень; импликация (континуумный IVT-шаг) не доказана, а проиллюстрирована. Это базовый разделяемый свидетель, на который ссылаются Continuous/Concrete. _(covering, fixed-point, witness-only)_
 
 **Uniqueness - score 1 (exposition).** Полностью явная рациональная PL-карта f_pl и её итерации f^2..f^4 с машинно-проверенными неподвижной/периодическими точками — общая база данных кластера Шарковского.
-> _Caveat:_ Голые определения + vm_compute на одной карте; ни теорема Шарковского, ни IVT не доказаны (covering_implies_fp лишь предъявляет рациональный корень). Стандартная PL-карта над Q, конкретные инстансы. Header без счёта Qed; фактически 12.
+> _Caveat:_ Голые определения + vm_compute на одной карте; ни теорема Шарковского, ни IVT не доказаны (f_pl_ends_and_fixed_point лишь предъявляет рациональный корень). Стандартная PL-карта над Q, конкретные инстансы. Header без счёта Qed; фактически 12.
 
 ---
 

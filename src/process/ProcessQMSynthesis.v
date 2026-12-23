@@ -19,7 +19,7 @@ Open Scope Q_scope.
 Theorem born_sum_check : (9 # 25) + (16 # 25) == 1.
 Proof. unfold Qeq; simpl; lia. Qed.
 
-Theorem nine_foundations : (3#5)*(3#5) == 9#25 /\ (9#25) + (16#25) == 1.
+Theorem born_example_square_and_sum : (3#5)*(3#5) == 9#25 /\ (9#25) + (16#25) == 1.
 Proof. split; [ring | exact born_sum_check]. Qed.
 
 Definition qm_synth_count := 2%nat.

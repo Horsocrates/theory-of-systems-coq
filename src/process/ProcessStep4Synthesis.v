@@ -86,22 +86,22 @@ Proof.
   split; [exact D3_viable|]. lra.
 Qed.
 
-Theorem derivation_chain_step1 :
+Theorem step4_four_principles :
   (* Step 1: P4 Mathematical Program — four_principles_complete *)
   P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized.
 Proof. exact four_principles_complete. Qed.
 
-Theorem derivation_chain_step2 :
+Theorem step4_empty_geometry_defect_zero :
   (* Step 2: Process Physics — adjunction defect zero *)
   forall n, adj_defect_unit (empty_geom n) == 0.
 Proof. intros. apply defect_unit_empty. Qed.
 
-Theorem derivation_chain_step3 :
+Theorem step4_generation_anomaly_free :
   (* Step 3: Emergence — SM anomaly cancellation *)
   is_anomaly_free sm_generation_chiral.
 Proof. exact sm_anomaly_cancels. Qed.
 
-Theorem derivation_chain_step4 :
+Theorem step4_one_phase_and_anomaly_free :
   (* Step 4: one CP phase for three generations + anomaly cancellation *)
   (n_cp_phases 3 = 1)%nat /\
   is_anomaly_free sm_generation_chiral.
@@ -116,8 +116,8 @@ Theorem what_is_derived_final :
   is_anomaly_free sm_generation_chiral /\ (n_cp_phases 3 = 1)%nat.
 Proof. split; [exact sm_anomaly_cancels | exact three_gen_one_phase]. Qed.
 
-Theorem what_is_not_derived_final :
-  (* Repeats derivation_chain_step2; it lists nothing underived *)
+Theorem step4_empty_defect_zero_repeat :
+  (* Repeats step4_empty_geometry_defect_zero; it lists nothing underived *)
   forall n, adj_defect_unit (empty_geom n) == 0.
 Proof. exact defect_unit_empty. Qed.
 
@@ -148,7 +148,7 @@ Proof.
 Qed.
 
 (** Three earlier facts; a derivation from A = exists is not stated *)
-Theorem from_existence_to_standard_model :
+Theorem step4_principles_anomaly_and_fraction :
   (* P1-P4, zero cubic and linear charge sums for one generation, 0 < 289/384 *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   is_anomaly_free sm_generation_chiral /\

@@ -38,12 +38,12 @@ Definition winding_number (links : list Q) : Z :=
 Definition max_winding (K : nat) : Z := Z.of_nat K.
 
 (** The number 2K+1 is positive *)
-Lemma finite_topological_sectors : forall K : nat,
+Lemma two_K_plus_1_positive : forall K : nat,
   (2 * K + 1 > 0)%nat.
 Proof. lia. Qed.
 
 (** Arithmetic: 2K+1 is the successor of 2K *)
-Lemma sector_count : forall K : nat,
+Lemma two_K_plus_1_is_succ : forall K : nat,
   (2 * K + 1 = S (2 * K))%nat.
 Proof. lia. Qed.
 
@@ -211,7 +211,7 @@ Qed.
 
 (** Adding 0 does not change a number: S = S + 0 *)
 (** Why θ is small in nature is not derived here: horizon *)
-Theorem action_real_at_theta_zero :
+Theorem add_zero_keeps_value :
   forall S_gauge : Q, S_gauge == S_gauge + 0.
 Proof. intros. ring. Qed.
 
@@ -261,7 +261,7 @@ Lemma p4_trunc_1 : forall series,
 Proof. intros. unfold p4_truncation. simpl. ring. Qed.
 
 (** |Q| ≤ K+1 for the winding number, which is 0 by definition *)
-Theorem topology_dilutes :
+Theorem zero_winding_le_volume :
   forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z.
 Proof.
   intros K. rewrite trivial_winding_repeat. simpl.
@@ -308,7 +308,7 @@ Lemma inst_K3_d3 : instanton_bound 3 3 = 27%nat.
 Proof. reflexivity. Qed.
 
 (** The fraction 1/(K+1) is at most 1; its limit 0 is not proved here *)
-Theorem instanton_density_suppressed : forall K,
+Theorem inverse_volume_le_1 : forall K,
   (1 <= K)%nat ->
   1 / inject_Z (Z.of_nat (S K)) <= 1.
 Proof.
@@ -321,12 +321,12 @@ Proof.
 Qed.
 
 (** The statement has the form 2K <= 2K; no polynomial in θ is defined *)
-Lemma theta_polynomial_degree : forall K,
+Lemma two_K_le_two_K : forall K,
   (2 * K <= 2 * K)%nat.
 Proof. lia. Qed.
 
 (** Three facts in one theorem: *)
-Theorem p4_resolves_strong_cp :
+Theorem sectors_form_winding_facts :
   (* Stated below:
      1. The number 2K+1 is positive
      2. χ·θ²/2 is non-negative for χ > 0
@@ -337,7 +337,7 @@ Theorem p4_resolves_strong_cp :
   (winding_number [0; 0] = 0%Z).
 Proof.
   split; [|split].
-  - exact finite_topological_sectors.
+  - exact two_K_plus_1_positive.
   - intros theta chi Hchi. exact (theta_zero_is_minimum chi Hchi theta).
   - exact trivial_winding.
 Qed.
@@ -356,9 +356,9 @@ Theorem strong_cp_summary :
   (forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z).
 Proof.
   split; [|split].
-  - exact finite_topological_sectors.
+  - exact two_K_plus_1_positive.
   - intros chi theta Hchi Hne. exact (theta_zero_strict_minimum chi theta Hchi Hne).
-  - exact topology_dilutes.
+  - exact zero_winding_le_volume.
 Qed.
 
 Theorem phase_C1_complete :
@@ -374,8 +374,8 @@ Theorem phase_C1_complete :
   (winding_number [0; 0] = 0%Z).
 Proof.
   split; [|split; [|split]].
-  - exact finite_topological_sectors.
+  - exact two_K_plus_1_positive.
   - intros. apply theta_zero_is_minimum. exact H.
-  - exact topology_dilutes.
+  - exact zero_winding_le_volume.
   - exact trivial_winding.
 Qed.

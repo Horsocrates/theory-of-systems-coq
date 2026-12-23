@@ -107,7 +107,7 @@ Proof.
 Qed.
 
 (** Ratio table: I₁/I₀ at M=0 and M=1 *)
-Theorem ratio_convergence :
+Theorem bessel_ratio_values_M0_M1 :
   I1_partial 1 0 / I0_partial 1 0 == 1 # 2 /\
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
 Proof.
@@ -135,7 +135,7 @@ Proof.
 Qed.
 
 (** σ at M=0 and M=1 *)
-Theorem sigma_all_M :
+Theorem sigma_values_M0_M1 :
   sigma_phys 1 0 1 == 1 # 2 /\
   sigma_phys 1 1 1 == 11 # 20.
 Proof.

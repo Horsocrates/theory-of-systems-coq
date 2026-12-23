@@ -18,7 +18,7 @@ Proof. exact proj_elem_eq_refl. Qed.
 (** observe_at n = the element at level n *)
 (** proj_elem_eq is ps_eq at every level; its relation to cauchy_equiv is not proved here *)
 
-Theorem projective_foundation :
+Theorem proj_elem_eq_reflexivity_copy :
   forall P (x : ProjElem P), proj_elem_eq x x.
 Proof. exact proj_elem_eq_refl. Qed.
 

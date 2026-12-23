@@ -122,7 +122,7 @@ Qed.
 
 (** Convergence of an RG map as M increases is not proved here *)
 (** The statement below does not contain M *)
-Theorem rg_map_converges_in_M :
+Theorem rg_fixed_point_and_zero_derivative :
   (* Proved: 4 is a fixed point of rg_step and 2 - 4/2 = 0 *)
   (* No mass-gap record is applied to the RG map *)
   (* Two parameters of the wider plan: *)

@@ -106,7 +106,7 @@ Qed.
 (** sigma_sc does not depend on M *)
 (** That sigma_phys is closer to the exact value is not proved here *)
 
-Theorem sigma_phys_converges :
+Theorem sigma_phys_grows_M0_M1_M2 :
   (* M=0 -> M=1 -> M=2: sigma increases monotonically *)
   sigma_phys 1 0 1 < sigma_phys 1 1 1 /\
   sigma_phys 1 1 1 < sigma_phys 1 2 1.
@@ -131,6 +131,6 @@ Proof.
   split; [| split; [| split]].
   - exact sigma_sc_beta1.
   - exact sigma_phys_b1_increases.
-  - destruct sigma_phys_converges as [_ H]. exact H.
+  - destruct sigma_phys_grows_M0_M1_M2 as [_ H]. exact H.
   - exact sc_exceeds_phys_order1_beta1.
 Qed.

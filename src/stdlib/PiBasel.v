@@ -60,7 +60,7 @@ Proof. vm_compute. reflexivity. Qed.
 (** Step 2: 49/20 = 2.45 (sqrt6_step2). √6 ≈ 2.449, error 0.02%: numerical values, not a theorem *)
 (** Quadratic convergence of the Newton process is not proved here *)
 
-Lemma sqrt6_converges :
+Lemma sqrt6_step2_lt_step1 :
   sqrt_newton 6 2 1 > sqrt_newton 6 2 2.
 Proof. rewrite sqrt6_step1, sqrt6_step2. lra. Qed.
 

@@ -35,7 +35,7 @@ Definition mass_ratio (N_c N_f : nat) (g2 : Q) : Q :=
   lambda_qcd N_c N_f g2.
 
 (** The model ratio at g² = 4/9 is less than 1/2 *)
-Lemma hierarchy_exists : mass_ratio 3%nat 6%nat (4#9) < 1 # 2.
+Lemma model_ratio_lt_half_su3 : mass_ratio 3%nat 6%nat (4#9) < 1 # 2.
 Proof. unfold mass_ratio. exact lambda_qcd_less_half. Qed.
 
 (** The model ratio at g² = 4/9 is positive *)
@@ -122,7 +122,7 @@ Proof. unfold hierarchy_process, mass_ratio. simpl. reflexivity. Qed.
     How mass RATIOS and an absolute SCALE fit together
     is a reading; it is not proved here *)
 
-Theorem mass_structure_complementary :
+Theorem model_ratio_positive_su3 :
   (* Mass ratios between generations (Phase 27): not part of this statement *)
   (* An absolute mass scale: not derived here, horizon *)
   (* Stated: the model ratio at g² = 4/9 is positive *)
@@ -130,7 +130,7 @@ Theorem mass_structure_complementary :
 Proof. exact hierarchy_positive. Qed.
 
 (** What is proved: the model ratio lies strictly between 0 and 1 *)
-Theorem proton_mass_derived :
+Theorem model_ratio_between_0_and_1 :
   (* PROVED:
      ✓ mass_ratio > 0 at g² = 4/9
      ✓ mass_ratio < 1 at g² = 4/9

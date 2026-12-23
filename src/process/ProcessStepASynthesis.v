@@ -52,7 +52,7 @@ Proof.
 Qed.
 
 (** Powers of one plaquette decrease over N_t = 1, 2, 3 *)
-Theorem polyakov_confinement :
+Theorem polyakov_loop_decreases_1_2_3 :
   polyakov_loop 1 2 2 < polyakov_loop 1 2 1 /\
   polyakov_loop 1 2 3 < polyakov_loop 1 2 2.
 Proof.
@@ -74,7 +74,7 @@ Proof.
 Qed.
 
 (** Two positive numbers: C_beta_2 and dP_at_2 *)
-Theorem thermodynamics_consistent :
+Theorem C_and_dP_at_2_positive :
   0 < C_beta_2 /\ 0 < dP_at_2.
 Proof. exact specific_heat_positive. Qed.
 

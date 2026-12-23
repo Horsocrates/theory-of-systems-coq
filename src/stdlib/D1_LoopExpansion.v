@@ -102,7 +102,7 @@ Lemma derived_vs_loop_at_0 :
 Proof. vm_compute. reflexivity. Qed.
 
 (** Term 1 at g = 1/10 is at most 1/10; a geometric bound for all n is not proved here *)
-Lemma loop_bounded_by_coupling :
+Lemma term_1_at_tenth_le_tenth :
   loop_correction 1 (1 # 10) <= 1 # 10.
 Proof. rewrite loop_1_loop. lra. Qed.
 

@@ -33,7 +33,7 @@ Proof. reflexivity. Qed.
 Lemma zero_planes_from_unary : planes_from_sides 1 = 0%nat.
 Proof. reflexivity. Qed.
 
-Lemma connection_not_division : distinction_sides = 2%nat.
+Lemma distinction_sides_is_2 : distinction_sides = 2%nat.
 Proof. reflexivity. Qed.
 
 (* ================================================================== *)
