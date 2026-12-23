@@ -127,12 +127,12 @@ Proof.
 Qed.
 
 (** Migration displacement at step K *)
-Definition migration_step (K : nat) : Q :=
+Definition inv_succ_term_alias (K : nat) : Q :=
   perturbation_bound K.
 
 (** Migration step is nonneg *)
 Lemma migration_step_nonneg : forall K,
-  0 <= migration_step K.
+  0 <= inv_succ_term_alias K.
 Proof.
   intros K. exact (perturbation_bound_nonneg K).
 Qed.
@@ -297,20 +297,20 @@ Qed.
     (law of large numbers); it is neither stated nor proved here. *)
 
 (** The deviations of σ and 1-σ from 1/2 add up to 0 *)
-Definition unbiased_migration : Prop :=
+Definition paired_deviations_cancel : Prop :=
   (* no mean value is taken, and K does not occur in the equation *)
   forall (K : nat) (sigma : Q), 0 < sigma -> sigma < 1 ->
     (* deviation of σ plus deviation of 1-σ *)
     deviation sigma + deviation (reflect_sigma sigma) == 0.
 
 (** Holds by arithmetic: (σ - 1/2) + ((1-σ) - 1/2) = 0 *)
-Theorem unbiased_holds : unbiased_migration.
+Theorem paired_deviations_cancel_holds : paired_deviations_cancel.
 Proof.
   intros K sigma Hs0 Hs1. apply paired_deviation_zero.
 Qed.
 
 (** Under unbiased migration: centered at 1/2 *)
-Theorem unbiased_centered : unbiased_migration ->
+Theorem unbiased_centered : paired_deviations_cancel ->
   forall sigma, 0 < sigma -> sigma < 1 ->
     (sigma + reflect_sigma sigma) / 2 == critical_line.
 Proof.
@@ -322,7 +322,7 @@ Qed.
     Individual zeros oscillate. The question is convergence of oscillations. *)
 
 (** What we proved: *)
-Theorem migration_proved :
+Theorem reflection_and_series_facts :
   (* M1: the numbers 1/(K+1) do not increase *)
   (forall K, perturbation_bound (S K) <= perturbation_bound K) /\
   (* M2: the average of σ and 1-σ is 1/2 *)
@@ -330,13 +330,13 @@ Theorem migration_proved :
   (* M3: partial sums of 1/n² are at most 2 *)
   (forall K, cumulative_variance K <= 2) /\
   (* M4: the deviations of σ and 1-σ add up to 0 *)
-  unbiased_migration.
+  paired_deviations_cancel.
 Proof.
   split; [|split; [|split]].
   - exact perturbation_decreasing.
   - exact average_is_half.
   - exact cumulative_variance_bounded.
-  - exact unbiased_holds.
+  - exact paired_deviations_cancel_holds.
 Qed.
 
 (** What we did NOT prove: *)
@@ -356,7 +356,7 @@ Theorem zero_migration_summary :
   (forall K, 0 <= cumulative_variance K) /\
   (forall K, cumulative_variance K <= 2) /\
   (* Conditional: unbiased → centered *)
-  unbiased_migration /\
+  paired_deviations_cancel /\
   (* Computability *)
   (forall K, exists (num : Z) (den : BinNums.positive), perturbation_bound K = num # den).
 Proof.
@@ -367,7 +367,7 @@ Proof.
   - exact paired_deviation_zero.
   - exact cumulative_variance_nonneg.
   - exact cumulative_variance_bounded.
-  - exact unbiased_holds.
+  - exact paired_deviations_cancel_holds.
   - intros K. destruct (perturbation_bound K) as [num den]. exists num, den. reflexivity.
 Qed.
 
@@ -386,7 +386,7 @@ Check cumulative_grows.
 Check cumulative_positive.
 Check cumulative_unbounded.
 Check step_size_decreases.
-Check migration_step.
+Check inv_succ_term_alias.
 Check migration_step_nonneg.
 Check reflect_involution.
 Check reflect_distance_symmetric.
@@ -406,10 +406,10 @@ Check cumulative_variance_nonneg.
 Check cumulative_variance_increasing.
 Check variance_step_nonneg.
 Check variance_step_bounded.
-Check unbiased_migration.
-Check unbiased_holds.
+Check paired_deviations_cancel.
+Check paired_deviations_cancel_holds.
 Check unbiased_centered.
-Check migration_proved.
+Check reflection_and_series_facts.
 Check zero_migration_summary.
 
 Print Assumptions zero_migration_summary.

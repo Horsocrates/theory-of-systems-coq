@@ -19,7 +19,7 @@ Open Scope Q_scope.
 
 (* === Exponent hierarchy === *)
 
-Lemma primes_slowest :
+Lemma assumed_exponents_order :
   prime_exponent < walk_exponent /\
   walk_exponent < hydrogen_exponent /\
   hydrogen_exponent < box_exponent.

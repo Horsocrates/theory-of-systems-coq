@@ -178,7 +178,7 @@ Qed.
     and grows by f(N)² when a sample is added. Parseval's identity and the
     classical side are not stated in this file. *)
 
-Lemma classical_vs_p4 :
+Lemma time_energy_finite_facts :
   (* P4 time energy exists at every stage *)
   (forall N f, exists (num : Z) (den : BinNums.positive), time_energy_N N f = num # den) /\
   (* P4 time energy is nonneg *)

@@ -531,7 +531,7 @@ Proof. exact tobs_symmetric. Qed.
 (** Idea: for dim d, stage n < d uses the state, stage n >= d pads with zeros *)
 
 (** Each stage matrix of an observable is symmetric; no projective system occurs *)
-Lemma qvec_tower_is_proj_sys :
+Lemma tobs_stage_symmetric_again :
   forall (A : TowerObservable) n, is_symmetric (tobs_mat_at A n).
 Proof. exact tobs_symmetric. Qed.
 
@@ -565,7 +565,7 @@ Qed.
 (** Zero eigenstate and norm of an eigenvector: not proved here. The lemma says
     that the zero state has zero inner products. Full proofs
     need mat_vec_mul_zero and dot_product_compat. *)
-Lemma zero_eigenstate_observation :
+Lemma zero_state_ip_is_zero :
   forall s n, tqs_ip_at tqs_zero s n == 0.
 Proof. exact tqs_zero_ip. Qed.
 
@@ -604,9 +604,9 @@ Proof. exact tqs_zero_ip. Qed.
     tqs_ip_bounded, tqs_equiv_refl, tqs_equiv_sym, tqs_equiv_trans
 
   Part VII — Tower Observable:
-    tobs_self_adjoint_observation, zero_eigenstate_observation
+    tobs_self_adjoint_observation, zero_state_ip_is_zero
 
   Part VIII — Structural:
-    qvec_tower_is_proj_sys,
+    tobs_stage_symmetric_again,
     dim1_tower_is_cauchy, tqs_zero_ip
 *)

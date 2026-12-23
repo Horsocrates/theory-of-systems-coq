@@ -10,11 +10,11 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Everything is a projective system: Cauchy reals, Q-states, levels, intervals, Banach — one P4 framing**
 
-- **Topic.** Connection theorems showing the major ToS process-constructions are projective: Cauchy sequences are projective-compatible, the Q-tower is complete, quantum states/normalization are projective observables, the level hierarchy and nested intervals are projective systems, Banach iterations are projective-Cauchy, and P4_is_projective / projective_avoids_paradoxes.
+- **Topic.** Connection theorems showing the major ToS process-constructions are projective: Cauchy sequences are projective-compatible, the Q-tower is complete, quantum states/normalization are projective observables, the level hierarchy and nested intervals are projective systems, Banach iterations are projective-Cauchy, and cauchy_banach_measure_facts / pm_total_same_all_stages.
 - **Role.** Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Self-contained. Imports note (hand-written, moved from the imports field 2026-12-23): ToS: projective modules (local).
 - **Counts.** Qed 22 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List; ToS: CauchyReal; ToS: LinearAlgebra; ToS: SeriesConvergence; ToS: FixedPoint; ToS: Completeness; ToS: stdlib.MetricSpace; ToS: MonotoneConvergence; ToS: Measure; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: projective.ProjectiveSystem; ToS: projective.ProjectiveLimit; ToS: projective.QuantumTower; ToS: projective.ProcessOperator; ToS: projective.ProcessMeasure
-- **E/R/R.** _Elements:_ проективные системы; совместимые семейства (Cauchy, состояния, уровни, интервалы). _Roles:_ проективный предел = роль (X как процесс); проекции связывают стадии. _Rules:_ cauchy_as_projective; levels_as_projective; banach_as_projective; P4_is_projective. _P4:_ P4 ЕСТЬ проективная система: каждая стадия конечна/актуальна (Element), объект — совместимый процесс (role-limit); projective_avoids_paradoxes — почему нет актуальной бесконечности.
+- **E/R/R.** _Elements:_ проективные системы; совместимые семейства (Cauchy, состояния, уровни, интервалы). _Roles:_ проективный предел = роль (X как процесс); проекции связывают стадии. _Rules:_ cs_is_cauchy_field; lt_chain_0_to_3_again; banach_iterates_cauchy_again; cauchy_banach_measure_facts. _P4:_ P4 ЕСТЬ проективная система: каждая стадия конечна/актуальна (Element), объект — совместимый процесс (role-limit); pm_total_same_all_stages — почему нет актуальной бесконечности.
 - **Classical counterpart.** Inverse/projective limits in topology and category theory are classical; NEW is the unifying observation that ToS's Cauchy reals, quantum states, level hierarchy, intervals AND Banach iterations are ALL instances of one projective (P4) system — and that this is why P4 avoids the actual-infinity paradoxes.
 - **Tags.** projective, P4, vein-C, cauchy, synthesis, new-framing
 
@@ -22,19 +22,19 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `cauchy_is_proj_compatible/Q_tower_id_proj/cauchy_as_projective/Q_tower_complete/cauchy_equivuiv_is_proj_equiv` | Lemma/Theorem | ★ числа Коши как проективная система |
-| `qstate_as_projective_obs/ip_agrees_at_dim/qstate_normalization_obs` | Theorem/Lemma | квантовые состояния как проективные наблюдаемые |
-| `level_projection_obs/levels_as_finite_proj_sys/levels_as_projective` | Lemma/Theorem | иерархия уровней как проективная система |
-| `intervals_as_projective/interval_arithmetic_consistent/nested_interval_inc_cauchy/dec_cauchy` | Theorem/Lemma | вложенные интервалы как проективные |
-| `banach_iterations_cauchy_obs/_cauchy/banach_as_projective/fixed_point_uniqueness_projective` | Theorem/Lemma | итерации Банаха как проективные |
-| `P4_is_projective/projective_avoids_paradoxes/projective_framework_summary` | Theorem | ★ P4=проективно; избегает парадоксов |
+| `cs_term_refl/Q_refl_indexed/cs_is_cauchy_field/cs_approximated_by_itself/cauchy_equiv_unfold_eps` | Lemma/Theorem | ★ числа Коши как проективная система |
+| `cs_is_cauchy_field_again/cs_term_refl_again/cs_equiv_refl` | Theorem/Lemma | квантовые состояния как проективные наблюдаемые |
+| `three_as_successors/lt_chain_0_to_3/lt_chain_0_to_3_again` | Lemma/Theorem | иерархия уровней как проективная система |
+| `Q_refl_note/cs_is_cauchy_field_third/nested_interval_inc_cauchy/nested_interval_dec_cauchy` | Theorem/Lemma | вложенные интервалы как проективные |
+| `banach_iterations_cauchy_obs/banach_iterations_cauchy/banach_iterates_cauchy_again/banach_two_starts_cauchy` | Theorem/Lemma | итерации Банаха как проективные |
+| `cauchy_banach_measure_facts/pm_total_same_all_stages/cauchy_and_measure_facts` | Theorem | ★ P4=проективно; избегает парадоксов |
 
 **Key lemmas (deep):**
 
-- **`P4_is_projective`** - Центральное наблюдение: принцип P4 (конечная актуальность) ЕСТЬ проективная система — конечные стадии + совместимые проекции, объект существует как процесс, не как завершённый предел. Объединяет вену C (ℝ/состояние/уровень/интервал = процесс) под одной категорной структурой. _(P4, projective, vein-C, synthesis)_
-- **`projective_avoids_paradoxes`** - Проективная формулировка ОБЪЯСНЯЕТ, почему P4 избегает парадоксов актуальной бесконечности: ни одна стадия не содержит завершённого бесконечного объекта (ср. вена E, no_banach_tarski в ProcessMeasure). Связывает онтологию процесса с разрешением парадоксов. _(paradox, no-actual-infinity, vein-E-adjacent)_
+- **`cauchy_banach_measure_facts`** - Центральное наблюдение: принцип P4 (конечная актуальность) ЕСТЬ проективная система — конечные стадии + совместимые проекции, объект существует как процесс, не как завершённый предел. Объединяет вену C (ℝ/состояние/уровень/интервал = процесс) под одной категорной структурой. _(P4, projective, vein-C, synthesis)_
+- **`pm_total_same_all_stages`** - Проективная формулировка ОБЪЯСНЯЕТ, почему P4 избегает парадоксов актуальной бесконечности: ни одна стадия не содержит завершённого бесконечного объекта (ср. вена E, no_banach_tarski в ProcessMeasure). Связывает онтологию процесса с разрешением парадоксов. _(paradox, no-actual-infinity, vein-E-adjacent)_
 
-**Uniqueness - score 3 (new-framing).** Cauchy-реалы, квантовые состояния, иерархия уровней, интервалы и итерации Банаха — ВСЕ суть один проективный (P4) объект; projective_avoids_paradoxes объясняет отсутствие актуальной бесконечности. Вена C, узел-синтез.
+**Uniqueness - score 3 (new-framing).** Cauchy-реалы, квантовые состояния, иерархия уровней, интервалы и итерации Банаха — ВСЕ суть один проективный (P4) объект; pm_total_same_all_stages объясняет отсутствие актуальной бесконечности. Вена C, узел-синтез.
 > _Caveat:_ Проективные/обратные пределы — классика топологии и теории категорий; вклад — наблюдение, что разрозненные ToS-конструкции суть одна проективная система, не новая математика пределов.
 
 ---
@@ -47,7 +47,7 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 - **Role.** Measure/integration leaf of the projective branch (vein C). Self-contained (QArith).
 - **Counts.** Qed 32 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List; ToS: CauchyReal; ToS: LinearAlgebra; ToS: SeriesConvergence; ToS: Measure; ToS: projective.ProjectiveSystem
-- **E/R/R.** _Elements:_ конечные меры (ячейки+тотал); дискретные веса; рефайнмент-разбиения. _Roles:_ мера = роль-предел процесса рефайнмента; интеграл как предел ступенчатых. _Rules:_ refine_preserves_total; pm_total_constant; stage_integral_cauchy; finite_additivity. _P4:_ каждая стадия меры конечна и точна (Element); мера — совместимый процесс рефайнмента (role-limit); no_banach_tarski — нет неизмеримых множеств/парадоксов выбора.
+- **E/R/R.** _Elements:_ конечные меры (ячейки+тотал); дискретные веса; рефайнмент-разбиения. _Roles:_ мера = роль-предел процесса рефайнмента; интеграл как предел ступенчатых. _Rules:_ refine_preserves_total; pm_total_constant; stage_integral_cauchy; pm_total_constant_again. _P4:_ каждая стадия меры конечна и точна (Element); мера — совместимый процесс рефайнмента (role-limit); no_banach_tarski — нет неизмеримых множеств/парадоксов выбора.
 - **Classical counterpart.** Finitely-additive measures, refinement of partitions, and integration as a limit of step functions are classical; NEW is the P4/projective framing of measure as a refinement PROCESS with consistent totals — explicitly excluding Banach-Tarski (no non-measurable choice paradoxes).
 - **Tags.** measure, process, no-banach-tarski, vein-C, new-framing
 
@@ -59,8 +59,8 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 | `uniform_weights/_length/_nonneg/uniform_measure/point_weights/_length/_nonneg/point_measure` | Definition/Lemma | равномерная и точечная меры |
 | `sum_pairs/_nonneg/_half_length/_pow2_length/refine_proj/fold_left_Qplus_app/_cons/sum_pairs_total/refine_preserves_total` | Fixpoint/Lemma/Definition/Theorem | ★ рефайнмент сохраняет тотал |
 | `fm_compatible/ProcessMeasure/pm_total_consistent/_constant` | Definition/Record/Theorem | ★ совместимая мера-процесс, тотал постоянен |
-| `sample_values/_length/stage_integral/_scale/_const_obs/_mono_obs/is_lipschitz/integral_diff_bound_obs/process_integral_cauchy_obs/_nonneg_obs` | Definition/Lemma | интеграл как процесс (Коши) |
-| `no_banach_tarski/refine_monotone/fm_to_step/_widths_nonneg/fm_step_integral_obs/uniform_compatible_obs/uniform_pm_exists_obs/P4_measure_as_process/finite_additivity/pm_convex_obs` | Theorem/Lemma/Definition | ★ нет Банаха-Тарского; мера=процесс; конечная аддитивность |
+| `sample_values/sample_values_length/stage_integral/sample_values_count/sample_values_count_again/sample_values_count_third/is_lipschitz/lipschitz_constant_positive/pm_total_stage_independent/fm_cell_nonneg_at` | Definition/Lemma | интеграл как процесс (Коши) |
+| `no_banach_tarski/refine_monotone/fm_to_step/fm_to_step_widths_nonneg/fm_to_step_widths_nonneg_again/uniform_weights_count/uniform_weights_nonneg_again/P4_measure_as_process/pm_total_constant_again/pm_total_constant_third` | Theorem/Lemma/Definition | ★ нет Банаха-Тарского; мера=процесс; конечная аддитивность |
 
 **Key lemmas (deep):**
 
@@ -76,11 +76,11 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 
 **Operators as processes over Q: CCR, unbounded position/momentum, operator algebra**
 
-- **Topic.** Process operators with apply/eq/zero/id/scale/add, observables as process operators, position (unbounded, symmetric) and momentum (unbounded) operators, the commutator (antisymmetric, linear, Jacobi), CCR structure, position-momentum non-commutation, bounded operators, and P4_operators_are_processes.
+- **Topic.** Process operators with apply/eq/zero/id/scale/add, observables as process operators, position (unbounded, symmetric) and momentum (unbounded) operators, the commutator (antisymmetric, linear, Jacobi), CCR structure, position-momentum non-commutation, bounded operators, and id_bounded_again.
 - **Role.** Operator-theory leaf of the projective branch; parallels physics/QObservable. Self-contained (QArith). Dec 2026: three lemmas that stated 0 = 0 or True (commutator_antisym_obs, position_momentum_noncommuting, tobs_is_process_op) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.
 - **Counts.** Qed 26 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, ZArith, Lqa, Lia, List, PeanoNat; ToS: CauchyReal; ToS: LinearAlgebra; ToS: ProcessGeneral; ToS: SeriesConvergence; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: projective.ProjectiveSystem; ToS: projective.ProjectiveLimit; ToS: projective.QuantumTower
-- **E/R/R.** _Elements:_ процессные операторы (действуют постадийно); наблюдаемые. _Roles:_ оператор = роль-преобразование процесса; коммутатор как роль-некоммутативность. _Rules:_ po_apply/po_add/po_scale; commutator_antisym; ccr_structural; position_unbounded. _P4:_ ограниченные операторы — Element (действуют на каждой стадии); неограниченность позиции/импульса — role-limit (растёт со стадией); CCR постадийно.
+- **E/R/R.** _Elements:_ процессные операторы (действуют постадийно); наблюдаемые. _Roles:_ оператор = роль-преобразование процесса; коммутатор как роль-некоммутативность. _Rules:_ po_apply/po_add/po_scale; commutator_antisym; commutator_self_zero_third; position_unbounded. _P4:_ ограниченные операторы — Element (действуют на каждой стадии); неограниченность позиции/импульса — role-limit (растёт со стадией); CCR постадийно.
 - **Classical counterpart.** Linear operators on Hilbert space, the CCR [x,p]=i, unbounded position/momentum, and the operator algebra are standard QM; NEW only as a projective/process formalization over Q where operators act stagewise and unboundedness is a role-limit.
 - **Tags.** operator, CCR, process, quantum, methods
 
@@ -93,13 +93,13 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 | `obs_to_po/diag_po/obs_to_po_action` | Definition/Lemma | наблюдаемые как операторы |
 | `pos_eigenval/pos_eigenvec/position_op/pos_eigenval_nonneg/position_unbounded/_symmetric` | Definition/Lemma | ★ позиция: неограничена, симметрична |
 | `momentum_scale/_nonneg/momentum_unbounded` | Definition/Lemma | ★ импульс неограничен |
-| `commutator/map2_plus_neg_zero/_self_zero/_linear_obs/jacobi_identity_observation/ccr_structural` | Definition/Lemma | ★ коммутатор; [A,A] = 0. Dec 2026: леммы commutator_antisym_obs и position_momentum_noncommuting утверждали 0 = 0 и убраны из файла (553-А); антисимметрия и некоммутативность x, p в файле не доказаны |
-| `is_bounded_op/zero_bounded/id_bounded/scale_bounded/bounded_preserves_normalizable/P4_operators_are_processes/process_op_algebra` | Definition/Lemma | ★ операторы=процессы |
+| `commutator/map2_plus_neg_zero/commutator_self_zero/nth_plus_neg_self_zero/commutator_self_zero_again/commutator_self_zero_third` | Definition/Lemma | ★ коммутатор; [A,A] = 0. Dec 2026: леммы commutator_antisym_obs и position_momentum_noncommuting утверждали 0 = 0 и убраны из файла (553-А); антисимметрия и некоммутативность x, p в файле не доказаны |
+| `is_bounded_op/zero_bounded/id_bounded/scale_bounded/bounded_preserves_normalizable/id_bounded_again/zero_bounded_again` | Definition/Lemma | ★ операторы=процессы |
 
 **Key lemmas (deep):**
 
-- **`P4_operators_are_processes`** - Операторы действуют ПОСТАДИЙНО на процессных состояниях — ограниченные операторы суть Element, тогда как неограниченные (позиция/импульс) корректно живут как role-limit (растущая норма). CCR [x,p] выражается структурно без завершённого бесконечномерного гильбертова пространства. _(operator, process, P4, CCR)_
-- **`position_momentum_noncommuting`** - [Dec 2026: the lemma stated 0 = 0 and is REMOVED from src (decision 553-A of 2026-12-23). Noncommutation of position and momentum is not proved in the file; proved there: [A,A] = 0 (ccr_structural). The text describes the earlier reading.] Позиция и импульс не коммутируют (ccr_structural) — источник принципа неопределённости, формализованный над Q постадийно. Перекликается с heisenberg/ кластером и physics/InnerProductSpace. _(non-commuting, uncertainty, CCR)_
+- **`id_bounded_again`** - Операторы действуют ПОСТАДИЙНО на процессных состояниях — ограниченные операторы суть Element, тогда как неограниченные (позиция/импульс) корректно живут как role-limit (растущая норма). CCR [x,p] выражается структурно без завершённого бесконечномерного гильбертова пространства. _(operator, process, P4, CCR)_
+- **`position_momentum_noncommuting`** - [Dec 2026: the lemma stated 0 = 0 and is REMOVED from src (decision 553-A of 2026-12-23). Noncommutation of position and momentum is not proved in the file; proved there: [A,A] = 0 (commutator_self_zero_third). The text describes the earlier reading.] Позиция и импульс не коммутируют (commutator_self_zero_third) — источник принципа неопределённости, формализованный над Q постадийно. Перекликается с heisenberg/ кластером и physics/InnerProductSpace. _(non-commuting, uncertainty, CCR)_
 
 **Uniqueness - score 2 (methods).** Квантовые операторы как процессы над Q: CCR и некоммутативность x,p постадийно, неограниченность как role-limit, ограниченные операторы как Element.
 > _Caveat:_ Операторы, CCR и неограниченность x,p — стандартная КМ; вклад — проективно-процессная Q-формализация, не новая операторная теория.
@@ -219,7 +219,7 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 - **Role.** Quantum-Hilbert leaf of the projective branch; uses ProjectiveSystem/Limit. Self-contained (QArith). Dec 2026: two lemmas that stated 0 = 0 (normalizable_sub_system, eigen_norm_sq_observation) are removed from the file (decision 553-A of 2026-12-23); earlier mentions of them in this record describe the state before that.
 - **Counts.** Qed 33 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Qminmax, Lqa, Lia, List, PeanoNat; ToS: CauchyReal; ToS: LinearAlgebra; ToS: ProcessGeneral; ToS: SeriesConvergence; ToS: MonotoneConvergence; ToS: stdlib.MetricSpace; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: projective.ProjectiveSystem; ToS: projective.ProjectiveLimit
-- **E/R/R.** _Elements:_ QVec-башня; бесконечные векторы; усечения. _Roles:_ гильбертово пространство = роль-предел башни; наблюдаемая как self-adjoint роль. _Rules:_ capped_QVec_dist (метрика); tower_cauchy_schwarz; qvec_tower_is_proj_sys. _P4:_ каждое усечение конечномерно (Element); гильбертово пространство — проективный процесс (role-limit); нормируемость постадийно.
+- **E/R/R.** _Elements:_ QVec-башня; бесконечные векторы; усечения. _Roles:_ гильбертово пространство = роль-предел башни; наблюдаемая как self-adjoint роль. _Rules:_ capped_QVec_dist (метрика); tower_cauchy_schwarz; tobs_stage_symmetric_again. _P4:_ каждое усечение конечномерно (Element); гильбертово пространство — проективный процесс (role-limit); нормируемость постадийно.
 - **Classical counterpart.** Hilbert space as a completion/inverse limit of finite-dimensional spaces, with Cauchy-Schwarz and self-adjoint observables, is standard; NEW only as the explicit Q 'tower' with a capped truncation metric making the QM Hilbert space a projective process.
 - **Tags.** hilbert, tower, projective, quantum, methods
 
@@ -232,11 +232,11 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 | `tower_ip_at/tower_norm_sq_at/_sym/_nonneg/_zero/is_normalizable/zero_is_normalizable/norm_sq_seq_nonneg` | Definition/Lemma | скалярное произведение и норма башни |
 | `tower_cauchy_schwarz/Qsq_abs/Qabs_le_sq_plus_1/tower_ip_bounded` | Lemma | ★ Коши-Шварц башни |
 | `TowerQState/tqs_ip_at/_bounded/tqs_equiv/_refl/_sym/_trans` | Record/Definition/Lemma | состояния башни |
-| `TowerObservable/tobs_action_at/is_tower_eigenstate/tobs_self_adjoint_observation/qvec_tower_is_proj_sys/dim1_tower_is_cauchy/tqs_zero/_zero_ip/zero_eigenstate_observation` | Record/Definition/Lemma | ★ наблюдаемые, башня=проективная система |
+| `TowerObservable/tobs_action_at/is_tower_eigenstate/tobs_self_adjoint_observation/tobs_stage_symmetric_again/dim1_tower_is_cauchy/tqs_zero/tqs_zero_ip/zero_state_ip_is_zero` | Record/Definition/Lemma | ★ наблюдаемые, башня=проективная система |
 
 **Key lemmas (deep):**
 
-- **`qvec_tower_is_proj_sys`** - Гильбертово пространство КМ построено как проективная башня конечномерных Q-пространств — capped_QVec_dist даёт метрику, tower_cauchy_schwarz и self-adjoint наблюдаемые живут постадийно. Конкретизация вены C для квантовой механики: бесконечномерность — role-limit, не завершённый объект. _(hilbert, tower, projective, vein-C)_
+- **`tobs_stage_symmetric_again`** - Гильбертово пространство КМ построено как проективная башня конечномерных Q-пространств — capped_QVec_dist даёт метрику, tower_cauchy_schwarz и self-adjoint наблюдаемые живут постадийно. Конкретизация вены C для квантовой механики: бесконечномерность — role-limit, не завершённый объект. _(hilbert, tower, projective, vein-C)_
 - **`tower_cauchy_schwarz`** - Неравенство Коши-Шварца доказано на башне (для нормируемых элементов) — обеспечивает корректность скалярного произведения в проективном пределе без обращения к завершённому бесконечномерному пространству. _(cauchy-schwarz, inner-product, tower)_
 
 **Uniqueness - score 2 (methods).** Гильбертово пространство КМ как проективная Q-башня: усечённая метрика, Коши-Шварц и self-adjoint наблюдаемые постадийно, башня — проективная система.
