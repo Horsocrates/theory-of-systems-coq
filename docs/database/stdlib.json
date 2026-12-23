@@ -8224,7 +8224,7 @@
     "num": 1249,
     "path": "src/stdlib/GaugeOSClosure.v",
     "cluster": "stdlib",
-    "classical_counterpart": "The Osterwalder-Schrader axioms (OS1 analyticity, OS2 regularity, OS3 Euclidean covariance) are the standard reconstruction conditions for a Euclidean QFT, and a positive spectral mass gap is the Yang-Mills Millennium target. Here NOTHING new is proved: the file is an aggregator that re-exports already-proved propositions os1_small_facts_hold/os2_proved/os3_proved (from OS{1,2,3}Closure.v) and a concrete lattice transfer-matrix gap value 289/384 (from gauge/ProofClosure.v).",
+    "classical_counterpart": "The Osterwalder-Schrader axioms (OS1 analyticity, OS2 regularity, OS3 Euclidean covariance) are the standard reconstruction conditions for a Euclidean QFT, and a positive spectral mass gap is the Yang-Mills Millennium target. Here NOTHING new is proved: the file is an aggregator that re-exports already-proved propositions os1_small_facts_hold/os2_toy_facts_hold/os3_toy_facts_hold (from OS{1,2,3}Closure.v) and a concrete lattice transfer-matrix gap value 289/384 (from gauge/ProofClosure.v).",
     "title": "Aggregator: re-exports OS1/OS2/OS3 'proved' props + the lattice mass-gap value 289/384",
     "topic": "Restates the three Osterwalder-Schrader closure propositions and a positive mass gap by exact-delegation to imported theorems; bundles them as gauge_os_strengthened (OS1/\\OS2/\\OS3) and gauge_nine_gaps (one gap, positive and == 289/384).",
     "role": "Pure re-export / closure layer over the OS and gauge proof modules. Imports stdlib.OS1Closure/OS2Closure/OS3Closure/TheoremBundle and gauge.TransferMatrixProof/ProofClosure. Adds no own content; exists to surface a single 'gauge OS strengthened' fact. No downstream reuse observed.",
@@ -10512,7 +10512,7 @@
     ],
     "key_lemmas": [
       {"name": "dirac2_is_neg_identity", "analysis": "Единственный содержательный факт: на 2-узловой решётке квадрат оператора Дирака равен -I, т.е. D^2=-Laplacian (Laplacian=I) — дискретная версия тождества Дирака D^2=Delta. Проверено поэлементно vm_compute на конкретной 2x2 матрице. Это корректная, но минимальная иллюстрация связи Dirac/Laplacian, не общая теорема для произвольного K.", "tags": ["dirac", "laplacian", "instance-check", "2x2"]},
-      {"name": "index_const_0", "analysis": "Ядро over-branding-риска: 'аналитический индекс' определён КОНСТАНТОЙ (:= 0 для любого K, := 1 для интервала), а не как dim(ker D+)-dim(ker D-). Леммы index_const_0_at_2/index_1d_3 доказываются reflexivity — они проверяют определение, а не топологию решётки. Честно: индекс здесь не выведен из спектра/ядра оператора, а вписан руками по известному ответу.", "tags": ["index", "posited-constant", "over-branding-risk"]}
+      {"name": "index_const_0", "analysis": "Ядро over-branding-риска: 'аналитический индекс' определён КОНСТАНТОЙ (:= 0 для любого K, := 1 для интервала), а не как dim(ker D+)-dim(ker D-). Леммы index_const_0_at_2/index_const_0_at_3 доказываются reflexivity — они проверяют определение, а не топологию решётки. Честно: индекс здесь не выведен из спектра/ядра оператора, а вписан руками по известному ответу.", "tags": ["index", "posited-constant", "over-branding-risk"]}
     ],
     "classical_counterpart": "Решёточный (Уилсоновский/наивный) оператор Дирака и тождество D^2 = -Laplacian, антисимметрия дискретной производной, индекс оператора Дирака = разность размерностей хиральных нулевых мод (теория индекса на решётке, fermion doubling). ОТЛИЧИЕ: только K=2,3, всё поэлементно над Q; индекс ПОЛОЖЕН константой 0/1, а не вычислен из ядра, поэтому ни fermion-doubling, ни нетривиальная топология не задействованы.",
     "uniqueness": {
@@ -10522,7 +10522,7 @@
       "caveat": "Стандартная решёточная конструкция; индекс не доказан, а задан константой (index:=0/1, доказательства reflexivity/lia). Имя 'IndexTheorem/LatticeDirac' обещает больше, чем файл устанавливает — флаг over-branding. STATUS обещает 15 Qed, реально 12 (маркер lattice_dirac_count:=15 считает объявления)."
     },
     "tags": ["lattice", "dirac-operator", "index", "antisymmetric", "exposition", "over-branding", "header-drift"],
-    "notes": "Header says 15 Qed, actual 12. index_const_0/dirac_index_interval — постулированные константы, не выведенные индексы. 0 собственных Axiom/Parameter."
+    "notes": "Header says 15 Qed, actual 12. index_const_0/index_const_1 — постулированные константы, не выведенные индексы. 0 собственных Axiom/Parameter."
   },
   {
     "num": 1298,
@@ -16594,7 +16594,7 @@
       {"name": "disc_growth", "kind": "Lemma", "role": "disc_K2 < four_e2_K3 (рост дискриминанта)"},
       {"name": "e2_growth_2_3", "kind": "Lemma", "role": "e2(2) < e2(3)"},
       {"name": "e2_growth_3_4", "kind": "Lemma", "role": "e2(3) < e2(4)"},
-      {"name": "e2_e4_values_summary", "kind": "Theorem", "role": "★ синтез: значения e2(2..5), e4(4,5), дискриминанты disc_K2/disc_K3"}
+      {"name": "e2_e4_values_summary", "kind": "Theorem", "role": "★ синтез: значения e2(2..5), e4(4,5), дискриминанты disc_K2/four_e2_K3"}
     ],
     "key_lemmas": [
       {"name": "elem_sym_e2", "analysis": "Содержательное ядро: тождество Ньютона e2 = (p1^2 - p2)/2 с p1=tr(X^2), p2=tr(X^4), реализованное над Q. Связывает степенные суммы (следы степеней матрицы смежности) с элементарными симметрическими функциями (коэффициентами характеристического многочлена) — классическая теория симметрических многочленов. Над Q проверяется vm_compute; собственные значения цепочки {-2cos(pi k/(K+1))} лишь упомянуты в комментарии, не формализованы.", "tags": ["newton-identities", "symmetric-polynomials", "char-poly", "traces"]},
@@ -25368,7 +25368,7 @@
     "cluster": "stdlib",
     "title": "Entropy process strictly finer than h_top: same lambda_max, different trace sequence (K=1)",
     "topic": "Синтез SFT-триптиха: diag(2,1) и diag(2,-1) имеют ОДИН λ_max=2 (то есть равную топологическую энтропию h_top=ln2), но РАЗНЫЕ последовательности следов — различимы уже на K=1 (tr=3 vs 1). Вывод: энтропийный процесс {h_K} строго тоньше единственного числа h_top. Плюс трёхчленная классификация golden/full/even.",
-    "role": "Вершина SFT-триптиха: импортирует stdlib.SFTEntropyGeneral + stdlib.SFTClassification (golden/full/even_sft, tr_pow, det_from_traces, newton_*) и stdlib.LyapunovProcess/EntropyProcess; добавляет diag_21/diag_2m1 как разделяющий пример. Терминальный — никто из каталогизированного на него не опирается.",
+    "role": "Вершина SFT-триптиха: импортирует stdlib.SFTEntropyGeneral + stdlib.SFTClassification (golden_sft/full_sft/no_repeat_sft, tr_pow, det_from_traces, newton_*) и stdlib.LyapunovProcess/EntropyProcess; добавляет diag_21/diag_2m1 как разделяющий пример. Терминальный — никто из каталогизированного на него не опирается.",
     "qed": 9, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: LinearAlgebra", "ToS: CauchyReal", "ToS: physics.InnerProductSpace", "ToS: physics.QState", "ToS: physics.QObservable", "ToS: physics.Orthogonality", "ToS: physics.SpinChain", "ToS: linalg.MatrixOps", "ToS: linalg.EigenvalueTheory", "ToS: stdlib.LyapunovProcess", "ToS: stdlib.EntropyProcess", "ToS: stdlib.SFTEntropyGeneral", "ToS: stdlib.SFTClassification"],
     "err": {
@@ -28015,7 +28015,7 @@
     "imports": ["Stdlib: QArith Qabs Lia ZArith List Lqa", "ToS: stdlib.MatN"],
     "err": {
       "elements": "8 конкретных состояний {0..7}={+-1}^3; конкретная запись-матрица T : MatN; пары-представители (0,7),(1,6),(2,5),(3,4).",
-      "roles": "spin_flip и reflect — инволюции-симметрии (роль: оператор, коммутирующий с T); орбиты {0,7}/{2,5}/{1,3,4,6} — секторы-роли; block_pairs_07_25/block_eo — проекторы на 2x2-подблоки.",
+      "roles": "spin_flip и reflect — инволюции-симметрии (роль: оператор, коммутирующий с T); орбиты {0,7}/{2,5}/{1,3,4,6} — секторы-роли; block_pairs_07_25/block_pairs_16_34 — проекторы на 2x2-подблоки.",
       "rules": "involution: f(f(s))=s; коммутация flip·reflect=reflect·flip; покрытие/дизъюнктность орбит; block_entry T si sj = T si sj + T si (flip sj) (симметризация по flip-паре).",
       "p4": "редукция 8->4*2 как способ ОБОЙТИ комбинаторный взрыв vm_compute над Q: симметрия даёт конечно-вычислимые мелкие блоки (Element-сторона). Но сама теорема блок-диагонализации в файле НЕ доказана — доказана лишь групповая обвязка + определены проекторы; 'ключевая теорема' (trace = сумма следов блоков) остаётся в комментарии."
     },
@@ -28051,9 +28051,9 @@
       {"name": "flip_reflect_orbit_facts", "kind": "Theorem", "role": "★ конъюнкция 4 групповых фактов (две инволюции + коммутация + покрытие орбит)"}
     ],
     "key_lemmas": [
-      {"name": "flip_reflect_orbit_facts", "analysis": "Заявленный капстоун файла, но честно — это конъюнкция уже доказанных групповых лемм (flip_involution /\\ reflect_involution /\\ flip_reflect_commute /\\ orbits_cover), а НЕ теорема блок-диагонализации. Сам файл в комментариях признаёт: настоящая 'ключевая теорема' (полный след 8x8 = сумма следов блоков, инвариантность следа при смене базиса) лишь СФОРМУЛИРОВАНА в прозе и не доказана; блоки block_pairs_07_25/block_eo определены, но эквивалентность их спектра спектру исходной T не установлена. То есть файл строит леса (Z2xZ2 действует, орбиты, проекторы), но не возводит редукцию.", "tags": ["scaffold", "group-plumbing", "over-branding", "ising"]},
+      {"name": "flip_reflect_orbit_facts", "analysis": "Заявленный капстоун файла, но честно — это конъюнкция уже доказанных групповых лемм (flip_involution /\\ reflect_involution /\\ flip_reflect_commute /\\ orbits_cover), а НЕ теорема блок-диагонализации. Сам файл в комментариях признаёт: настоящая 'ключевая теорема' (полный след 8x8 = сумма следов блоков, инвариантность следа при смене базиса) лишь СФОРМУЛИРОВАНА в прозе и не доказана; блоки block_pairs_07_25/block_pairs_16_34 определены, но эквивалентность их спектра спектру исходной T не установлена. То есть файл строит леса (Z2xZ2 действует, орбиты, проекторы), но не возводит редукцию.", "tags": ["scaffold", "group-plumbing", "over-branding", "ising"]},
       {"name": "flip_reflect_commute", "analysis": "Содержательное групповое ядро: две инволюции spin_flip и reflect коммутируют, т.е. порождают Z2xZ2. Это (вместе с покрытием орбит) и есть то, что классически гарантирует приводимость представления в блоки. Доказано перебором 8 случаев — конечная Element-проверка, корректная и полная для конкретной системы из 8 состояний.", "tags": ["abelian-group", "involution", "Z2xZ2"]},
-      {"name": "block_entry", "analysis": "Определение симметризации T si sj + T si (flip sj): проекция на flip-чётный сектор для матрицы, коммутирующей с flip. Концептуально верный кирпич блок-проекции, но остаётся ОПРЕДЕЛЕНИЕМ — нет леммы, связывающей собственные значения block_pairs_07_25/block_eo с собственными значениями исходной 8x8 T. Спектральная нагрузка делегирована импортирующему Ising2DWidth3* (через #1682).", "tags": ["projection", "definition-only", "transfer-matrix"]}
+      {"name": "block_entry", "analysis": "Определение симметризации T si sj + T si (flip sj): проекция на flip-чётный сектор для матрицы, коммутирующей с flip. Концептуально верный кирпич блок-проекции, но остаётся ОПРЕДЕЛЕНИЕМ — нет леммы, связывающей собственные значения block_pairs_07_25/block_pairs_16_34 с собственными значениями исходной 8x8 T. Спектральная нагрузка делегирована импортирующему Ising2DWidth3* (через #1682).", "tags": ["projection", "definition-only", "transfer-matrix"]}
     ],
     "classical_counterpart": "Симметрийно-адаптированный базис / блок-диагонализация представления (теория представлений конечных групп; стандартный приём редукции transfer-матрицы Изинга по Z2xZ2). Ново лишь обрамление 'симметрия = Element-обход взрыва Q'. Отличие от классики В МИНУС: классическая теорема блок-диагонализации здесь НЕ доказана — доказаны только групповые предпосылки и определены проекторы.",
     "uniqueness": {

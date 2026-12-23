@@ -250,7 +250,7 @@ s1=549 / s0=41) ПОДТВЕРЖДАЕТ главный вывод: genuinely н
   inject_Z n < inject_Z (S n); `YangMillsSealed.final_status` (pinned exists про свежую переменную)
   → значение+позитивность НАСТОЯЩЕГО matrix_mass_gap == 289/384; `Hessian.newton_step_well_defined`
   (гипотеза f''≠0 не использовалась) → определяющее уравнение (x−N(x))·f''(x) == f'(x) через field;
-  `OS2Closure.os2_partition_rational` → by-type num#den; `OS2Closure.os2_pairing_finite`
+  `OS2Closure.transfer_eigenvalue_0_is_fraction` → by-type num#den; `OS2Closure.Qpow_3_4_in_unit_interval`
   (`exists s, s == 0` с неиспользуемым K!) → геометрическая граница 0 ≤ (3/4)^K ≤ 1 индукцией;
   `OrderBookAutomata.transition_deterministic` → трихотомия состояний BidHeavy/Balanced/AskHeavy.
   Повторные сканы чисты: остаточные хиты — настоящие теоремы (BorelDeterminacy хвост-свидетель,
