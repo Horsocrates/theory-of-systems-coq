@@ -342,12 +342,12 @@
     "title": "The DFT as a finite P4 process (staged, no infinite sums)", "topic": "Staged signals, staged inner products and DFT coefficients shown finite, energy monotonicity, the DFT as a finite computation, P4 compatibility, and classical-vs-P4 contrast.",
     "role": "Fourier sub-thread with explicit P4 framing. Self-contained. June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md.", "qed": 11, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: process.ProcessCore"],
-    "err": {"elements": "поэтапные сигналы StagedSignal N; конечные суммы.", "roles": "ДПФ как конечный поэтапный процесс (P4).", "rules": "dft_process финитен; энергия монотонна; classical_vs_p4.", "p4": "★ ДПФ — КОНЕЧНОЕ поэтапное вычисление, не бесконечная сумма (Element); явный P4-контраст с классикой."},
+    "err": {"elements": "поэтапные сигналы StagedSignal N; конечные суммы.", "roles": "ДПФ как конечный поэтапный процесс (P4).", "rules": "dft_process финитен; энергия монотонна; time_energy_finite_facts.", "p4": "★ ДПФ — КОНЕЧНОЕ поэтапное вычисление, не бесконечная сумма (Element); явный P4-контраст с классикой."},
     "lemmas": [
       {"name": "StagedSignal/inner_stage/dft_coeff/dft_process", "kind": "Definition/Fixpoint", "role": "поэтапный ДПФ June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
       {"name": "dft_process_finite/inner_stage_self_nonneg/comm/zero", "kind": "Lemma", "role": "финитность и свойства скалярного произведения June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
       {"name": "time_energy_N/nonneg/zero/monotone", "kind": "Definition/Lemma", "role": "энергия монотонна по стадии June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
-      {"name": "dft_is_finite_computation/dft_p4_compatible/classical_vs_p4", "kind": "Lemma/Theorem", "role": "★ ДПФ конечен, P4-совместим June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
+      {"name": "dft_is_finite_computation/dft_p4_compatible/time_energy_finite_facts", "kind": "Lemma/Theorem", "role": "★ ДПФ конечен, P4-совместим June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
       {"name": "fourier_process_synthesis", "kind": "Theorem", "role": "синтез June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."}
     ],
     "key_lemmas": [
@@ -430,9 +430,9 @@
     "imports": ["Stdlib: QArith, Qabs, Lia, Lqa", "ToS: process.ProcessCore", "ToS: analysis.FourierDispersion"],
     "err": {"elements": "моды omega²; частичные суммы вакуумной энергии.", "roles": "вакуумная энергия как RealProcess частичных сумм (P4).", "rules": "partial_omega_sq_sum монотонна; vacuum_process финитен на стадии.", "p4": "★ вакуумная энергия — КОНЕЧНЫЙ поэтапный процесс (Element), не завершённая расходящаяся сумма; контраст с 1D Casimir."},
     "lemmas": [
-      {"name": "vacuum_energy_sq_4/value/nonzero_modes_count/avg_omega_sq_4/value", "kind": "Definition/Lemma", "role": "суммарное omega², число мод, среднее June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
+      {"name": "omega_sq_quarter_sum_4/vacuum_energy_sq_4_value/nonzero_modes_count/avg_omega_sq_4/avg_omega_sq_value", "kind": "Definition/Lemma", "role": "суммарное omega², число мод, среднее June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
       {"name": "partial_omega_sq_sum/vacuum_process/finite/partial_sum_monotone", "kind": "Fixpoint/Definition/Lemma", "role": "★ вакуумная энергия как монотонный конечный процесс June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
-      {"name": "energy_density_4/value/density_not_casimir_1d", "kind": "Definition/Lemma", "role": "плотность энергии; контраст с Casimir June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
+      {"name": "omega_sq_quarter_density_4/energy_density_value/density_not_casimir_1d", "kind": "Definition/Lemma", "role": "плотность энергии; контраст с Casimir June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."},
       {"name": "vacuum_energy_p4/fourier_vacuum_synthesis", "kind": "Theorem", "role": "★ P4-формулировка вакуумной энергии June 2026 wave-4 sweep: vacuous finiteness-shams (exists q, _ = q) replaced by the by-type finite-ratio form (num#den); see UNIQUENESS.md."}
     ],
     "key_lemmas": [

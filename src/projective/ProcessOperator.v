@@ -319,7 +319,7 @@ Proof.
 Qed.
 
 (** Commutator linearity: not proved here; the lemma repeats map2_plus_neg_zero *)
-Lemma commutator_linear_obs :
+Lemma nth_plus_neg_self_zero :
   forall (l : list Q) (i : nat),
     (i < length l)%nat ->
     nth i (map2 Qplus l (map (Qmult (-(1))) l)) 0 == 0.
@@ -328,7 +328,7 @@ Proof. exact map2_plus_neg_zero. Qed.
 (** Jacobi identity: not proved here; the lemma below says [A, A] = 0 *)
 (** [A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0
     is a fact about linear operators; ProcessOp does not require linearity. *)
-Lemma jacobi_identity_observation :
+Lemma commutator_self_zero_again :
   forall A n v, qv_eq (po_action (commutator A A) n v) (qv_zero (S n)).
 Proof. exact commutator_self_zero. Qed.
 
@@ -353,7 +353,7 @@ Proof. exact commutator_self_zero. Qed.
 *)
 
 (** [A, A] = 0 for every operator A; repeats commutator_self_zero *)
-Lemma ccr_structural :
+Lemma commutator_self_zero_third :
   forall A n v, qv_eq (po_action (commutator A A) n v) (qv_zero (S n)).
 Proof. exact commutator_self_zero. Qed.
 
@@ -474,11 +474,11 @@ Proof.
 Qed.
 
 (** The identity operator is bounded; repeats id_bounded *)
-Lemma P4_operators_are_processes : is_bounded_op po_id.
+Lemma id_bounded_again : is_bounded_op po_id.
 Proof. exact id_bounded. Qed.
 
 (** The zero operator is bounded; repeats zero_bounded. Ring laws are not stated *)
-Lemma process_op_algebra : is_bounded_op po_zero.
+Lemma zero_bounded_again : is_bounded_op po_zero.
 Proof. exact zero_bounded. Qed.
 
 (* ========================================================================= *)
@@ -504,16 +504,16 @@ Proof. exact zero_bounded. Qed.
     momentum_scale_nonneg, momentum_unbounded
 
   Part V   — Commutator:
-    commutator_self_zero, commutator_linear_obs,
-    jacobi_identity_observation
+    commutator_self_zero, nth_plus_neg_self_zero,
+    commutator_self_zero_again
 
   Part VI  — CCR:
-    ccr_structural
+    commutator_self_zero_third
 
   Part VII — Bounded/Unbounded:
     zero_bounded, id_bounded, scale_bounded
 
   Part VIII — Structural:
     bounded_preserves_normalizable,
-    P4_operators_are_processes, process_op_algebra
+    id_bounded_again, zero_bounded_again
 *)

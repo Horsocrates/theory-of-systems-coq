@@ -294,21 +294,21 @@ Lemma li_growth_rate_pos : 0 < li_growth_rate.
 Proof. unfold li_growth_rate. lra. Qed.
 
 (** The linear expression n · 1/50; it is not compared with λ_n in this file *)
-Definition li_lower_bound (n : nat) : Q :=
+Definition li_linear_model (n : nat) : Q :=
   inject_Z (Z.of_nat n) * lambda_1_lower.
 
-Lemma li_lower_bound_nonneg : forall n, 0 <= li_lower_bound n.
+Lemma li_lower_bound_nonneg : forall n, 0 <= li_linear_model n.
 Proof.
-  intros n. unfold li_lower_bound.
+  intros n. unfold li_linear_model.
   apply Qmult_le_0_compat.
   - unfold Qle. simpl. lia.
   - apply Qlt_le_weak. exact lambda_1_lower_pos.
 Qed.
 
 Lemma li_lower_bound_increasing : forall n,
-  li_lower_bound n <= li_lower_bound (S n).
+  li_linear_model n <= li_linear_model (S n).
 Proof.
-  intros n. unfold li_lower_bound.
+  intros n. unfold li_linear_model.
   assert (H : inject_Z (Z.of_nat n) <= inject_Z (Z.of_nat (S n))).
   { unfold Qle. simpl. lia. }
   apply Qmult_le_compat_r.
@@ -322,23 +322,23 @@ Qed.
 
 (** Named after Li's criterion (RH ⟺ λ_n ≥ 0 for all n ≥ 1). The definition
     itself says only that the number n/50 is non-negative for n ≥ 1 *)
-Definition li_criterion : Prop :=
+Definition li_linear_model_nonneg_all : Prop :=
   forall n, (1 <= n)%nat ->
     (* the rational number n/50; the coefficient λ_n does not occur here *)
-    0 <= li_lower_bound n.
+    0 <= li_linear_model n.
 
 (** Holds because n/50 ≥ 0; nothing about the zeros of zeta is used *)
-Theorem li_criterion_holds : li_criterion.
+Theorem li_criterion_holds : li_linear_model_nonneg_all.
 Proof.
   intros n Hn. apply li_lower_bound_nonneg.
 Qed.
 
 (** The number n/50 is written as a fraction (true of every element of Q) *)
-Theorem li_criterion_computable : forall n,
+Theorem li_linear_model_is_fraction : forall n,
   (1 <= n)%nat ->
-  exists (num : Z) (den : BinNums.positive), li_lower_bound n = num # den.
+  exists (num : Z) (den : BinNums.positive), li_linear_model n = num # den.
 Proof.
-  intros n Hn. destruct (li_lower_bound n) as [num den]. exists num, den. reflexivity.
+  intros n Hn. destruct (li_linear_model n) as [num den]. exists num, den. reflexivity.
 Qed.
 
 (** At β = 1/2 the expression 1 − |1-1/ρ|^{2n} is 0, hence ≥ 0 *)
@@ -359,30 +359,30 @@ Proof.
 Qed.
 
 (** Summary of three facts above; no equivalence with RH is stated *)
-Theorem li_rh_structural :
+Theorem modulus_half_and_linear_model_facts :
   (* At β = 1/2 the modulus is 1 *)
   (forall gamma, li_modulus_sq (1#2) gamma == 1) /\
   (* The number n/50 is a fraction *)
-  (forall n, exists (num : Z) (den : BinNums.positive), li_lower_bound n = num # den) /\
+  (forall n, exists (num : Z) (den : BinNums.positive), li_linear_model n = num # den) /\
   (* The number n/50 is non-negative for n ≥ 1 *)
-  li_criterion.
+  li_linear_model_nonneg_all.
 Proof.
   split; [|split].
   - exact li_modulus_sq_at_half.
-  - intros n. destruct (li_lower_bound n) as [num den]. exists num, den. reflexivity.
+  - intros n. destruct (li_linear_model n) as [num den]. exists num, den. reflexivity.
   - exact li_criterion_holds.
 Qed.
 
 (** Partial sums of the zeta series are fractions and do not decrease; *)
 (** the number n/50 is non-negative. *)
 (** Coefficients λ_n^{(K)} of a level and a limit in K are not stated here *)
-Theorem li_p4_process :
+Theorem zeta_partial_and_linear_model_facts :
   (* Partial sums are fractions *)
   (forall n K, exists (num : Z) (den : BinNums.positive), zeta_partial n K = num # den) /\
   (* Monotonicity of partial sums *)
   (forall k N, zeta_partial k N <= zeta_partial k (S N)) /\
   (* Li lower bound non-negative *)
-  (forall n, 0 <= li_lower_bound n).
+  (forall n, 0 <= li_linear_model n).
 Proof.
   split; [|split].
   - intros n K. destruct (zeta_partial n K) as [num den]. exists num, den. reflexivity.
@@ -404,7 +404,7 @@ Theorem li_coefficients_summary :
   (0 < lambda_1_lower) /\
   (0 < lambda_2_lower) /\
   (* Li criterion *)
-  li_criterion.
+  li_linear_model_nonneg_all.
 Proof.
   split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]].
   - exact binom_0_r.
@@ -454,15 +454,15 @@ Check lambda_2_lower_pos.
 Check lambda_growth_first.
 Check li_growth_rate.
 Check li_growth_rate_pos.
-Check li_lower_bound.
+Check li_linear_model.
 Check li_lower_bound_nonneg.
 Check li_lower_bound_increasing.
-Check li_criterion.
+Check li_linear_model_nonneg_all.
 Check li_criterion_holds.
-Check li_criterion_computable.
+Check li_linear_model_is_fraction.
 Check li_on_line_nonneg.
-Check li_rh_structural.
-Check li_p4_process.
+Check modulus_half_and_linear_model_facts.
+Check zeta_partial_and_linear_model_facts.
 Check li_coefficients_summary.
 
 Print Assumptions li_coefficients_summary.

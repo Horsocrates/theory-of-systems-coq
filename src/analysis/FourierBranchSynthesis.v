@@ -78,9 +78,9 @@ Qed.
 (* ================================================================ *)
 
 Theorem step4_vacuum :
-  vacuum_energy_sq_4 == 2 /\
-  energy_density_4 == 1 # 2 /\
-  0 < vacuum_energy_sq_4.
+  omega_sq_quarter_sum_4 == 2 /\
+  omega_sq_quarter_density_4 == 1 # 2 /\
+  0 < omega_sq_quarter_sum_4.
 Proof.
   split; [exact vacuum_energy_sq_4_value |
   split; [exact energy_density_value |
@@ -122,7 +122,7 @@ Theorem fourier_branch_grand_synthesis :
   (* (3) Dispersion: massless zero mode *)
   omega_sq_4 0 == 0 /\
   (* (4) Vacuum energy: finite *)
-  vacuum_energy_sq_4 == 2 /\
+  omega_sq_quarter_sum_4 == 2 /\
   (* (5) Spectral reconstruction works *)
   (forall j, (j < 4)%nat -> spectral_recon test_sig j == test_sig j) /\
   (* (6) Cayley: identity at λ=0 *)

@@ -1,5 +1,5 @@
 (** * FourierVacuumEnergy.v — Vacuum energy as sum of Fourier mode frequencies
-    Elements: vacuum_energy_sq_4, vacuum_process, energy_density_4
+    Elements: omega_sq_quarter_sum_4, vacuum_process, omega_sq_quarter_density_4
     Roles:    sums of ω_k² divided by 4, a proxy for the energy Σ ω_k/2
     Rules:    a fraction at each N (P4), monotone if ω_k² ≥ 0; no link to ζ values
     STATUS:   9 Qed, 0 Admitted, 0 new axioms
@@ -30,12 +30,12 @@ Open Scope Q_scope.
 (* ================================================================ *)
 
 (** Sum of ω²_k/4 for nonzero modes (proxy for Σ ω_k/2) *)
-Definition vacuum_energy_sq_4 : Q :=
+Definition omega_sq_quarter_sum_4 : Q :=
   (omega_sq_4 1 + omega_sq_4 2 + omega_sq_4 3) / 4.
 
-Lemma vacuum_energy_sq_4_value : vacuum_energy_sq_4 == 2.
+Lemma vacuum_energy_sq_4_value : omega_sq_quarter_sum_4 == 2.
 Proof.
-  unfold vacuum_energy_sq_4, omega_sq_4. vm_compute. reflexivity.
+  unfold omega_sq_quarter_sum_4, omega_sq_4. vm_compute. reflexivity.
 Qed.
 
 (** Number of nonzero modes = N-1 = 3 *)
@@ -88,7 +88,7 @@ Qed.
 (* ================================================================ *)
 
 (** The ratio 1/120 (= ζ(-3)) appears in 3D Casimir.
-    On our lattice: vacuum_energy_sq_4 = 2 for N=4.
+    On our lattice: omega_sq_quarter_sum_4 = 2 for N=4.
     Not proved here: E_vac(N)/N approaches a constant as N grows.
 
     HONEST: we don't prove E_vac(N)/N → ζ(-3) here.
@@ -96,11 +96,11 @@ Qed.
     Proved: arithmetic of the numbers ω² = 2, 4, 2 and of finite sums. *)
 
 (** Energy per site *)
-Definition energy_density_4 : Q := vacuum_energy_sq_4 / 4.
+Definition omega_sq_quarter_density_4 : Q := omega_sq_quarter_sum_4 / 4.
 
-Lemma energy_density_value : energy_density_4 == 1 # 2.
+Lemma energy_density_value : omega_sq_quarter_density_4 == 1 # 2.
 Proof.
-  unfold energy_density_4. rewrite vacuum_energy_sq_4_value.
+  unfold omega_sq_quarter_density_4. rewrite vacuum_energy_sq_4_value.
   vm_compute. reflexivity.
 Qed.
 
@@ -109,9 +109,9 @@ Qed.
     The difference: we use ω² not ω, and don't subtract plate contribution.
     HONEST: N=4 is too small for continuum limit. *)
 Lemma density_not_casimir_1d :
-  ~ (energy_density_4 == -(1 # 12)).
+  ~ (omega_sq_quarter_density_4 == -(1 # 12)).
 Proof.
-  unfold energy_density_4. rewrite vacuum_energy_sq_4_value.
+  unfold omega_sq_quarter_density_4. rewrite vacuum_energy_sq_4_value.
   vm_compute. discriminate.
 Qed.
 
@@ -125,13 +125,13 @@ Qed.
 
 Theorem vacuum_energy_p4 :
   (* Vacuum energy is finite at stage N=4 *)
-  vacuum_energy_sq_4 == 2 /\
+  omega_sq_quarter_sum_4 == 2 /\
   (* Energy density is 1/2 *)
-  energy_density_4 == 1 # 2 /\
+  omega_sq_quarter_density_4 == 1 # 2 /\
   (* Each process stage is finite *)
   (forall ev N, exists (num : Z) (den : BinNums.positive), vacuum_process ev N = num # den) /\
   (* The value at N=4 is positive *)
-  0 < vacuum_energy_sq_4.
+  0 < omega_sq_quarter_sum_4.
 Proof.
   split; [exact vacuum_energy_sq_4_value |
   split; [exact energy_density_value |
@@ -144,8 +144,8 @@ Qed.
 (* ================================================================ *)
 
 Theorem fourier_vacuum_synthesis :
-  vacuum_energy_sq_4 == 2 /\
-  energy_density_4 == 1 # 2 /\
+  omega_sq_quarter_sum_4 == 2 /\
+  omega_sq_quarter_density_4 == 1 # 2 /\
   avg_omega_sq_4 == 8 # 3 /\
   (forall ev N, exists (num : Z) (den : BinNums.positive), vacuum_process ev N = num # den).
 Proof.

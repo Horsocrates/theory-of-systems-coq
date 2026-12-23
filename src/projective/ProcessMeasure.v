@@ -340,7 +340,7 @@ Definition stage_integral (f : Q -> Q) {n} (mu : FiniteMeasure n) : Q :=
     (map2 Qmult (sample_values f n) (fm_weights mu)) 0.
 
 (** Linearity of the stage integral: not proved here; below: length of the list *)
-Lemma stage_integral_scale : forall (f : Q -> Q) (n : nat) (mu : FiniteMeasure n),
+Lemma sample_values_count : forall (f : Q -> Q) (n : nat) (mu : FiniteMeasure n),
   (* Sample values have correct length *)
   length (sample_values f n) = pow2 n.
 Proof. intros. exact (sample_values_length f n). Qed.
@@ -349,12 +349,12 @@ Proof. intros. exact (sample_values_length f n). Qed.
     Proof sketch: sample_values (fun _ => c) = repeat c (pow2 n),
     so map2 Qmult (repeat c k) ws = map (Qmult c) ws,
     and fold_left Qplus (map (Qmult c) ws) 0 == c * fold_left Qplus ws 0. *)
-Lemma stage_integral_const_obs :
+Lemma sample_values_count_again :
   forall f n, length (sample_values f n) = pow2 n.
 Proof. exact sample_values_length. Qed.
 
 (** Monotonicity (f <= g gives integral(f) <= integral(g)): not proved here *)
-Lemma stage_integral_mono_obs : forall (f : Q -> Q) (n : nat),
+Lemma sample_values_count_third : forall (f : Q -> Q) (n : nat),
   (* Sample values length matches grid *)
   length (sample_values f n) = pow2 n.
 Proof. exact sample_values_length. Qed.
@@ -381,14 +381,14 @@ Definition is_lipschitz (f : Q -> Q) (L : Q) : Prop :=
     The function values differ by at most L * (cell width) = L / 2^n.
     The total error is bounded by L * total_mass * (1/2^n).
     The lemma below takes only 0 < L from the definition of is_lipschitz. *)
-Lemma integral_diff_bound_obs :
+Lemma lipschitz_constant_positive :
   forall f L, is_lipschitz f L -> 0 < L.
 Proof. intros f L [H _]. exact H. Qed.
 
 (** Convergence of the integral for Lipschitz functions: not proved here.
     Idea: comparison test, differences bounded by a geometric series.
     The lemma below says that the total mass is the same at all stages. *)
-Lemma process_integral_cauchy_obs :
+Lemma pm_total_stage_independent :
   forall (mu : ProcessMeasure) n m,
     fm_total (pm_at mu n) == fm_total (pm_at mu m).
 Proof. exact pm_total_constant. Qed.
@@ -400,7 +400,7 @@ Proof. exact pm_total_constant. Qed.
 (** A nonneg function has a nonneg integral: not proved here.
     Proof sketch: Each term f(x_i) * w_i is nonneg (product of nonneg).
     The lemma below says only that the cell weights are nonneg. *)
-Lemma stage_integral_nonneg_obs :
+Lemma fm_cell_nonneg_at :
   forall {n} (mu : FiniteMeasure n) i,
     (i < pow2 n)%nat -> 0 <= fm_cell mu i.
 Proof. exact (@fm_cell_nonneg). Qed.
@@ -457,7 +457,7 @@ Qed.
 (** Integral of fm_to_step through fm_total: not proved here (below: widths).
     integral_step(fm_to_step mu) = sum of (w_i * cell_width)
     = (1/2^n) * sum(w_i) = fm_total(mu) * (1/2^n). *)
-Lemma fm_step_integral_obs :
+Lemma fm_to_step_widths_nonneg_again :
   forall {n} (mu : FiniteMeasure n),
     widths_nonneg (fm_to_step mu).
 Proof. exact (@fm_to_step_widths_nonneg). Qed.
@@ -469,13 +469,13 @@ Proof. exact (@fm_to_step_widths_nonneg). Qed.
 (** Compatibility of the uniform measure under refinement: not proved here.
     uniform at S n has weight 1/2^{n+1} per cell.
     Summing two adjacent gives 2 * 1/2^{n+1} = 1/2^n = uniform at n. *)
-Lemma uniform_compatible_obs :
+Lemma uniform_weights_count :
   forall n, length (uniform_weights n) = pow2 n.
 Proof. exact uniform_weights_length. Qed.
 
 (** The uniform process measure with total mass 1: not proved here.
     It needs the compatibility above; total mass = 2^n * (1/2^n) = 1. *)
-Lemma uniform_pm_exists_obs :
+Lemma uniform_weights_nonneg_again :
   forall n x, In x (uniform_weights n) -> 0 <= x.
 Proof. exact uniform_weights_nonneg. Qed.
 
@@ -486,13 +486,13 @@ Lemma P4_measure_as_process :
 Proof. exact pm_total_constant. Qed.
 
 (** Repeats pm_total_constant; additivity over sets of cells is not stated *)
-Lemma finite_additivity :
+Lemma pm_total_constant_again :
   forall (mu : ProcessMeasure),
     forall n m, fm_total (pm_at mu n) == fm_total (pm_at mu m).
 Proof. exact pm_total_constant. Qed.
 
 (** Repeats pm_total_constant; convex combinations are not defined here *)
-Lemma pm_convex_obs :
+Lemma pm_total_constant_third :
   (* Process measures have constant total mass *)
   forall (mu : ProcessMeasure) n m, fm_total (pm_at mu n) == fm_total (pm_at mu m).
 Proof. exact pm_total_constant. Qed.
@@ -517,15 +517,15 @@ Proof. exact pm_total_constant. Qed.
     pm_total_consistent, pm_total_constant
 
   Part V   — Process Integral:
-    stage_integral_scale, stage_integral_const_obs, stage_integral_mono_obs
+    sample_values_count, sample_values_count_again, sample_values_count_third
 
   Part VI  — Convergence:
-    integral_diff_bound_obs, process_integral_cauchy_obs
+    lipschitz_constant_positive, pm_total_stage_independent
 
   Part VII — Refinement Monotonicity:
-    no_banach_tarski, refine_monotone, fm_to_step_widths_nonneg, fm_step_integral_obs
+    no_banach_tarski, refine_monotone, fm_to_step_widths_nonneg, fm_to_step_widths_nonneg_again
 
   Part VIII — Structural:
-    uniform_compatible_obs, uniform_pm_exists_obs,
-    P4_measure_as_process, finite_additivity, pm_convex_obs
+    uniform_weights_count, uniform_weights_nonneg_again,
+    P4_measure_as_process, pm_total_constant_again, pm_total_constant_third
 *)

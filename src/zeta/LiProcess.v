@@ -145,32 +145,32 @@ Proof.
 Qed.
 
 (** The parallel structure *)
-Definition ym_check (K : nat) : Prop :=
+Definition zeta2_partial_positive (K : nat) : Prop :=
   (* Stand-in for the gap: positivity of a partial sum of 1/n² *)
   0 < zeta_partial 2 K.  (* Proxy: ζ(2) > 0 *)
 
-Definition rh_check (n : nat) (zeros : list (Q * Q)) : Prop :=
+Definition li_process_nonneg (n : nat) (zeros : list (Q * Q)) : Prop :=
   (* Riemann: λ_n^{(K)} ≥ 0? *)
   0 <= li_process n zeros.
 
 (** Partial sums of 1/n² are positive; no gap occurs in the statement *)
-Lemma ym_check_passes : forall K, ym_check K.
+Lemma zeta2_partial_positive_holds : forall K, zeta2_partial_positive K.
 Proof.
-  intros K. unfold ym_check. apply zeta_partial_positive.
+  intros K. unfold zeta2_partial_positive. apply zeta_partial_positive.
 Qed.
 
 (** RH check passes for on-line zeros *)
 Lemma rh_check_on_line : forall n zeros,
   Forall (fun bg => fst bg == (1#2)) zeros ->
-  rh_check n zeros.
+  li_process_nonneg n zeros.
 Proof.
-  intros n zeros Hall. unfold rh_check. apply li_nonneg_if_on_line. exact Hall.
+  intros n zeros Hall. unfold li_process_nonneg. apply li_nonneg_if_on_line. exact Hall.
 Qed.
 
 (** The partial sums of 1/n² are positive (June 2026: was the dressed-up
     `exists q, _ == q /\ 0 < q`, which is just positivity wrapped in a vacuous
-    witness). Decidability and rh_check do not occur in the statement. *)
-Lemma ym_decidable : forall K,
+    witness). Decidability and li_process_nonneg do not occur in the statement. *)
+Lemma zeta2_partial_positive_direct : forall K,
   0 < zeta_partial 2 K.
 Proof.
   intros K. apply zeta_partial_positive.
@@ -201,7 +201,7 @@ Proof.
 Qed.
 
 (** crude_zero_count K is defined as K, so the statement is K ≤ K *)
-Lemma process_zero_count : forall K,
+Lemma crude_zero_count_le_self : forall K,
   (crude_zero_count K <= K)%nat.
 Proof.
   intros K. unfold crude_zero_count. lia.
@@ -243,7 +243,7 @@ Qed.
     Proved below: if every β = 1/2, the sum is ≥ 0. No conclusion about RH. *)
 
 (** Partial sums of the zeta series are fractions; li_process does not occur *)
-Theorem p4_li_computable : forall n K,
+Theorem zeta_partial_is_fraction : forall n K,
   (1 <= n)%nat -> (1 <= K)%nat ->
   exists (num : Z) (den : BinNums.positive), zeta_partial n K = num # den.
 Proof.
@@ -251,14 +251,14 @@ Proof.
 Qed.
 
 (** For every list with all β = 1/2 the sum is ≥ 0 *)
-Definition p4_li_holds : Prop :=
+Definition li_process_nonneg_on_line : Prop :=
   forall n zeros,
     (1 <= n)%nat ->
     Forall (fun bg => fst bg == (1#2)) zeros ->
     0 <= li_process n zeros.
 
 (** P4 Li criterion holds for on-line zeros *)
-Theorem p4_li_verified : p4_li_holds.
+Theorem li_process_nonneg_on_line_holds : li_process_nonneg_on_line.
 Proof.
   intros n zeros Hn Hall. apply li_nonneg_if_on_line. exact Hall.
 Qed.
@@ -284,7 +284,7 @@ Theorem li_process_summary :
   (* Process is Cauchy for k ≥ 2 *)
   (forall k, (2 <= k)%nat -> is_cauchy (zeta_process k)) /\
   (* P4 Li criterion *)
-  p4_li_holds /\
+  li_process_nonneg_on_line /\
   (* K ≤ K, since crude_zero_count K is K *)
   (forall K, (crude_zero_count K <= K)%nat).
 Proof.
@@ -293,8 +293,8 @@ Proof.
   - exact li_nonneg_if_on_line.
   - intros K. apply zeta_partial_positive.
   - exact process_cauchy.
-  - exact p4_li_verified.
-  - exact process_zero_count.
+  - exact li_process_nonneg_on_line_holds.
+  - exact crude_zero_count_le_self.
 Qed.
 
 (* ================================================================== *)
@@ -310,21 +310,21 @@ Check li_process_add_on_line.
 Check fold_left_on_line_nonneg.
 Check li_nonneg_if_on_line.
 Check small_K_li_nonneg_1.
-Check ym_check.
-Check rh_check.
-Check ym_check_passes.
+Check zeta2_partial_positive.
+Check li_process_nonneg.
+Check zeta2_partial_positive_holds.
 Check rh_check_on_line.
-Check ym_decidable.
+Check zeta2_partial_positive_direct.
 Check li_process_value_rational.
 Check process_zeta_grows.
 Check process_bounded.
-Check process_zero_count.
+Check crude_zero_count_le_self.
 Check process_step_size.
 Check process_step_decreases.
 Check process_cauchy.
-Check p4_li_computable.
-Check p4_li_holds.
-Check p4_li_verified.
+Check zeta_partial_is_fraction.
+Check li_process_nonneg_on_line.
+Check li_process_nonneg_on_line_holds.
 Check p4_deterministic.
 Check li_process_summary.
 

@@ -57,18 +57,18 @@ From ToS Require Import projective.ProcessMeasure.
 *)
 
 (** Reflexivity: a_n = a_n for every term of a CauchySeq *)
-Lemma cauchy_is_proj_compatible : forall (cs : CauchySeq),
+Lemma cs_term_refl : forall (cs : CauchySeq),
   forall n, cs_seq cs n == cs_seq cs n.
 Proof.
   intros cs n. reflexivity.
 Qed.
 
 (** Reflexivity: x = x; the variable n is not used *)
-Lemma Q_tower_id_proj : forall (n : nat) (x : Q), x == x.
+Lemma Q_refl_indexed : forall (n : nat) (x : Q), x == x.
 Proof. intros. reflexivity. Qed.
 
 (** The Cauchy property of a CauchySeq (a field of the record) *)
-Theorem cauchy_as_projective :
+Theorem cs_is_cauchy_field :
   (* Every CauchySeq satisfies is_cauchy *)
   forall (cs : CauchySeq),
     is_cauchy (cs_seq cs).
@@ -77,7 +77,7 @@ Proof.
 Qed.
 
 (** Every CauchySeq is approached by some CauchySeq, namely by itself *)
-Theorem Q_tower_complete :
+Theorem cs_approximated_by_itself :
   (* the witness is the same sequence; completeness is not used *)
   forall (cs : CauchySeq), exists L : CauchySeq,
     forall eps, 0 < eps ->
@@ -89,7 +89,7 @@ Proof.
 Qed.
 
 (** Cauchy equivalence unfolded: the difference becomes less than any eps *)
-Theorem cauchy_equivuiv_is_proj_equiv :
+Theorem cauchy_equiv_unfold_eps :
   forall (cs1 cs2 : CauchySeq),
     cauchy_equiv cs1 cs2 ->
     forall eps, 0 < eps -> exists N, forall n, (n >= N)%nat ->
@@ -118,19 +118,19 @@ Qed.
     and pad with zeros for higher tower stages. *)
 
 (** The Cauchy property of a CauchySeq; QState does not occur here *)
-Theorem qstate_as_projective_obs :
-  (* the same field of the record as in cauchy_as_projective *)
+Theorem cs_is_cauchy_field_again :
+  (* the same field of the record as in cs_is_cauchy_field *)
   forall (cs : CauchySeq), is_cauchy (cs_seq cs).
 Proof. intros cs. exact (cs_cauchy cs). Qed.
 
 (** Reflexivity: a_n = a_n; no inner product occurs here *)
-Lemma ip_agrees_at_dim :
+Lemma cs_term_refl_again :
   (* a term of a CauchySeq equals itself *)
   forall (cs : CauchySeq) n, cs_seq cs n == cs_seq cs n.
 Proof. intros. reflexivity. Qed.
 
 (** Cauchy equivalence is reflexive; QState does not occur here *)
-Lemma qstate_normalization_obs :
+Lemma cs_equiv_refl :
   (* Cauchy equivalence is reflexive *)
   forall (cs : CauchySeq), cauchy_equiv cs cs.
 Proof.
@@ -153,19 +153,19 @@ Qed.
 *)
 
 (** Arithmetic: 3 = S (S (S 0)); levels do not occur in the statement *)
-Lemma level_projection_obs :
+Lemma three_as_successors :
   (* the numeral 3 written with successors *)
   (3 = S (S (S 0)))%nat.
 Proof. reflexivity. Qed.
 
 (** Inequalities of natural numbers: 0 < 1, 1 < 2, 2 < 3 *)
-Lemma levels_as_finite_proj_sys :
+Lemma lt_chain_0_to_3 :
   (* the numbers stand for three levels *)
   (0 < 1)%nat /\ (1 < 2)%nat /\ (2 < 3)%nat.
 Proof. lia. Qed.
 
 (** The same three inequalities as one conjunction *)
-Theorem levels_as_projective :
+Theorem lt_chain_0_to_3_again :
   (* 0 < 1 < 2 < 3 *)
   (0 < 1 /\ 1 < 2 /\ 2 < 3)%nat.
 Proof. lia. Qed.
@@ -184,13 +184,13 @@ Proof. lia. Qed.
 *)
 
 (** Reflexivity: x = x; intervals do not occur here *)
-Theorem intervals_as_projective :
+Theorem Q_refl_note :
   (* every rational number equals itself *)
   forall (x : Q), x == x.
 Proof. intros. reflexivity. Qed.
 
 (** The Cauchy property of a CauchySeq; interval arithmetic does not occur *)
-Lemma interval_arithmetic_consistent :
+Lemma cs_is_cauchy_field_third :
   (* Cauchy sequences from CauchyReal.v satisfy is_cauchy *)
   forall (cs : CauchySeq), is_cauchy (cs_seq cs).
 Proof. intros cs. exact (cs_cauchy cs). Qed.
@@ -283,7 +283,7 @@ Proof.
 Qed.
 
 (** Repeats banach_iterations_cauchy: iterates of a contraction are Cauchy *)
-Theorem banach_as_projective :
+Theorem banach_iterates_cauchy_again :
   (* Banach iterations are Cauchy *)
   forall f a b c x,
     is_contraction f a b c ->
@@ -292,7 +292,7 @@ Theorem banach_as_projective :
 Proof. exact iterate_is_cauchy. Qed.
 
 (** Iterates from two starting points are Cauchy; uniqueness is not stated *)
-Lemma fixed_point_uniqueness_projective :
+Lemma banach_two_starts_cauchy :
   (* both sequences of iterates are Cauchy *)
   forall f a b c x y,
     is_contraction f a b c ->
@@ -322,7 +322,7 @@ Qed.
 *)
 
 (** Three facts: CauchySeq, Banach iterations, total mass of a measure *)
-Theorem P4_is_projective :
+Theorem cauchy_banach_measure_facts :
   (* no projective limit occurs in the statement *)
   (* Every CauchySeq satisfies is_cauchy *)
   (forall (cs : CauchySeq), is_cauchy (cs_seq cs)) /\
@@ -339,14 +339,14 @@ Proof.
 Qed.
 
 (** The total mass of a process measure is the same at all stages *)
-Theorem projective_avoids_paradoxes :
+Theorem pm_total_same_all_stages :
   (* Finite measure compatibility: total mass constant across stages *)
   forall (mu : ProcessMeasure),
     forall n m, fm_total (pm_at mu n) == fm_total (pm_at mu m).
 Proof. exact pm_total_constant. Qed.
 
 (** Summary: a CauchySeq is Cauchy, the total mass is the same at all stages *)
-Theorem projective_framework_summary :
+Theorem cauchy_and_measure_facts :
   (* two facts from the parts above *)
   (forall (cs : CauchySeq), is_cauchy (cs_seq cs)) /\
   (forall (mu : ProcessMeasure) n m,
@@ -360,26 +360,26 @@ Qed.
   STATUS: 22 Qed, 0 Admitted
 
   Part I   — Cauchy Sequences:
-    cauchy_is_proj_compatible, Q_tower_id_proj, cauchy_as_projective,
-    Q_tower_complete, cauchy_equivuiv_is_proj_equiv
+    cs_term_refl, Q_refl_indexed, cs_is_cauchy_field,
+    cs_approximated_by_itself, cauchy_equiv_unfold_eps
 
   Part II  — Quantum States:
-    qstate_as_projective_obs, ip_agrees_at_dim,
-    qstate_normalization_obs
+    cs_is_cauchy_field_again, cs_term_refl_again,
+    cs_equiv_refl
 
   Part III — Levels:
-    level_projection_obs, levels_as_finite_proj_sys,
-    levels_as_projective
+    three_as_successors, lt_chain_0_to_3,
+    lt_chain_0_to_3_again
 
   Part IV  — Intervals:
-    intervals_as_projective, interval_arithmetic_consistent,
+    Q_refl_note, cs_is_cauchy_field_third,
     nested_interval_inc_cauchy, nested_interval_dec_cauchy
 
   Part V   — Banach Fixed Points:
-    banach_iterations_cauchy, banach_as_projective,
-    fixed_point_uniqueness_projective
+    banach_iterations_cauchy, banach_iterates_cauchy_again,
+    banach_two_starts_cauchy
 
   Part VI  — P4:
-    P4_is_projective, projective_avoids_paradoxes,
-    projective_framework_summary
+    cauchy_banach_measure_facts, pm_total_same_all_stages,
+    cauchy_and_measure_facts
 *)
