@@ -1311,14 +1311,14 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **C(K) := entropy of uniform on K+1 states, monotone for K=0..4, branded 'lattice c-theorem' (only log-monotonicity)**
 
-- **Topic.** Defines C_function K = discrete_entropy (uniform K), computes its values C(0)=0, C(1)=2/3, C(2)=1, C(3)=6/5, C(4)=4/3 over Q, proves the four step inequalities C(0)<=C(1)<=...<=C(4) via lra, and bundles them as 'c_theorem_lattice'.
+- **Topic.** Defines C_function K = discrete_entropy (uniform K), computes its values C(0)=0, C(1)=2/3, C(2)=1, C(3)=6/5, C(4)=4/3 over Q, proves the four step inequalities C(0)<=C(1)<=...<=C(4) via lra, and bundles them as C_function_nondecreasing_0_to_4 (formerly 'c_theorem_lattice').
 - **Role.** Leaf demo in the lattice-RG / entropy strand of stdlib. Imports stdlib.DiscreteEntropy (for discrete_entropy, uniform, entropy_uniform_2) and stdlib.ProcessOptimalTransport; only QArith/Lia/Lqa otherwise. No in-repo module imports it (terminal exposition node).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith List Lqa; ToS: stdlib.DiscreteEntropy, stdlib.ProcessOptimalTransport
 - **E/R/R.** _Elements:_ скалярная функция C_function K := энтропия равномерного распределения на K+1 точках над Q; конкретные значения 0, 2/3, 1, 6/5, 4/3 (L1+P4). _Roles:_ C(K) = роль «энтропийная ёмкость при разрешении K»; шаг K->K-1 = роль «RG-поток (грубление)»; рост C по K = роль «c-теорема (монотонность вдоль потока)». _Rules:_ C(K)=H(uniform K) растёт с K (больше состояний — больше энтропии); под RG (K уменьшается) C уменьшается; C(0)=0. _P4:_ конечно-актуально и тривиально: K пробегает ЛИШЬ 0..4, монотонность — это монотонность log(K+1), проверенная точечно. Содержательная c-теорема (существование C(g) с dC/dg<=0 на РЕАЛЬНОМ потоке, C(g*)=центральный заряд) НЕ актуализирована: ни связи g, ни бета-функции, ни заряда; 'c-теорема решётки' поименована, не выведена.
 - **Classical counterpart.** Zamolodchikov's c-theorem (1986) for 2D QFT: there exists a function C(g) on coupling space that is monotonically non-increasing along the RG flow toward the IR and equals the central charge c at fixed points. Here NONE of that is derived: C(K) is DEFINED as the Shannon entropy of the uniform distribution on K+1 states (= log(K+1) in the file's chosen base), and the only result is that this entropy increases with the number of states K = 0..4. That K+1 states carry more entropy than K is elementary information theory (monotonicity of log); there is no QFT, no RG beta-function, no coupling g, no central charge, no proof that C is a c-function of an actual flow. The identification 'RG = K->K-1' and 'C(2)=1 ~ central charge of a free boson' are the file's own labels, flagged 'Suggestive' in its closing comment.
 - **Tags.** entropy, c-theorem, rg-flow, lattice, information-theory, exposition, over-branding
-- **Notes.** STATUS header '10 Qed, 0 Admitted, 0 new axioms' matches actual (10 Qed, 0 Admitted, 0 own axioms). No Qed drift. Over-branding: title 'C-function for lattice RG' and 'c_theorem_lattice' invoke Zamolodchikov; the code only proves entropy-of-uniform monotonicity log(K+1) on K=0..4. The file's own closing comment honestly tags the central-charge analogy 'Suggestive'.
+- **Notes.** STATUS header '10 Qed, 0 Admitted, 0 new axioms' matches actual (10 Qed, 0 Admitted, 0 own axioms). No Qed drift. Over-branding: title 'C-function for lattice RG' and the former name 'c_theorem_lattice' (now C_function_nondecreasing_0_to_4) invoke Zamolodchikov; the code only proves entropy-of-uniform monotonicity log(K+1) on K=0..4. The file's own closing comment honestly tags the central-charge analogy 'Suggestive'.
 
 **Lemmas (11):**
 
@@ -1338,11 +1338,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`C_function_nondecreasing_0_to_4`** - Капстоун: конъюнкция четырёх шаговых неравенств C(K)<=C(K+1) плюс C(0)=0, поданная как решёточная c-теорема Замолодчикова. Содержательно это монотонность энтропии равномерного распределения log(K+1) на конечном диапазоне K=0..4 — элементарная теория информации, а не теорема о RG-потоке. Ценность чисто экспозиционная; аналогия с центральным зарядом (C(2)=1 ~ свободный бозон) сам файл помечает 'Suggestive'. _(c-theorem, entropy-monotone, posited, over-branding)_
+- **`C_function_nondecreasing_0_to_4`** - Капстоун: конъюнкция четырёх шаговых неравенств C(K)<=C(K+1) плюс C(0)=0, поданная как решёточная c-теорема Замолодчикова. Содержательно это монотонность энтропии равномерного распределения log(K+1) на конечном диапазоне K=0..4 — элементарная теория информации, а не теорема о RG-потоке. Ценность чисто экспозиционная; аналогия с центральным зарядом (C(2)=1 ~ свободный бозон) сам файл помечает 'Suggestive'. _(c-theorem, entropy-monotone, posited, former-name-over-branding)_
 - **`C_at_2`** - Единственная лемма, опирающаяся на внешний результат (entropy_uniform_2 из DiscreteEntropy), а не на vm_compute: C(2)=1 = энтропия честной монеты (1 бит в выбранной базе). Якорная точка, к которой привязывается аналогия 'центральный заряд свободного бозона'. Само значение классично и тривиально. _(entropy, anchor, uniform)_
 
 **Uniqueness - score 1 (exposition).** Чистая экспозиция: энтропия равномерного распределения на K+1 состояниях растёт с K (проверено на K=0..4 над Q), переименованная в решёточную c-функцию.
-> _Caveat:_ c-теорема Замолодчикова (1986) классична. Здесь НЕТ ни QFT, ни RG-потока, ни связи g, ни бета-функции, ни центрального заряда: C(K) ОПРЕДЕЛЕНА как H(uniform K), а доказанное — монотонность log(K+1) на конечном K=0..4 (элементарная теория информации). Имя 'c_theorem_lattice' и заголовок ('c-theorem: RG decreases C') обещают вывод, которого нет — ОВЕРКЛЕЙМ; файл сам помечает аналогию с центральным зарядом как 'Suggestive'. Header '10 Qed' совпадает с фактом.
+> _Caveat:_ c-теорема Замолодчикова (1986) классична. Здесь НЕТ ни QFT, ни RG-потока, ни связи g, ни бета-функции, ни центрального заряда: C(K) ОПРЕДЕЛЕНА как H(uniform K), а доказанное — монотонность log(K+1) на конечном K=0..4 (элементарная теория информации). Прежнее имя 'c_theorem_lattice' (ныне C_function_nondecreasing_0_to_4) и заголовок ('c-theorem: RG decreases C') обещают вывод, которого нет — ОВЕРКЛЕЙМ; файл сам помечает аналогию с центральным зарядом как 'Suggestive'. Header '10 Qed' совпадает с фактом.
 
 ---
 
@@ -2478,7 +2478,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`bisection_vs_brute_256`** - Капстоун. Тройная конъюнкция конкретных фактов: log2 256 = 8, 256 = 256, 8 < 256. 'Максимально информативный оракул' — название без формального содержания об оптимальности (нет утверждения 'никакой оракул не лучше log2'); доказано лишь, что log2 256 < 256. Это корректный, но тривиальный факт о бинарном поиске на одном размере. В отличие от Informativeness.v, стоимость здесь — настоящий Nat.log2, что делает файл более честным в выборе модели, хотя и без общей теоремы. _(binary-search, log2, concrete-instance, no-lower-bound)_
+- **`bisection_vs_brute_256`** - Капстоун. Тройная конъюнкция конкретных фактов: log2 256 = 8, 256 = 256, 8 < 256. 'Максимально информативный оракул' — прежнее название ivt_maximally_informative, без формального содержания об оптимальности (нет утверждения 'никакой оракул не лучше log2'); доказано лишь, что log2 256 < 256. Это корректный, но тривиальный факт о бинарном поиске на одном размере. В отличие от Informativeness.v, стоимость здесь — настоящий Nat.log2, что делает файл более честным в выборе модели, хотя и без общей теоремы. _(binary-search, log2, concrete-instance, no-lower-bound)_
 - **`ivt_efficiency`** - Определение n/(log2 n + 1) даёт для 256: 256/9 = 28 — то же '28', что и ivt_informativeness 256 в соседнем файле, потому что формулы совпадают (space/(log2 space+1)). Совпадение объясняет, почему два разных по названию понятия ('информативность' и 'эффективность') дают одно число: это одна и та же дробь под двумя брендами. efficiency_grows проверяет рост на 64<256. _(efficiency, duplicate-formula, log2)_
 
 **Uniqueness - score 1 (exposition).** Конкретное подтверждение эффективности бинарного поиска: bisection_steps = Nat.log2, перебор = n, и log2 256 = 8 ≪ 256, с растущей efficiency.
@@ -2557,7 +2557,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`sat_slower`** - Единственное содержательное утверждение файла: 137/1000 < 278/1000, доказано lra. Интерпретируется как «SAT труднее Изинга, ибо корреляции спадают медленнее». Само неравенство тривиально; вся нагрузка — в ВЫБОРЕ двух констант, который НЕ выводится из какой-либо модели внутри файла. Это аннотированное сравнение чисел, не результат о вычислительной сложности. _(rational-instance, comparison, over-branding)_
-- **`sat_ising_rates_ordered_pos`** - Капстоун-конъюнкция, переупаковывающая sat_slower + положительность в одно «E/R/R»-утверждение. Нулевое новое содержание сверх лемм. Имя обещает связь сложности с физикой, но доказано лишь неравенство между двумя постулированными рациональными константами. _(capstone, conjunction, trivial)_
+- **`sat_ising_rates_ordered_pos`** - Капстоун-конъюнкция, переупаковывающая sat_slower + положительность в одно «E/R/R»-утверждение. Нулевое новое содержание сверх лемм. Прежнее имя sat_harder_than_ising обещало связь сложности с физикой, а доказано лишь неравенство между двумя постулированными рациональными константами. _(capstone, conjunction, trivial)_
 
 **Uniqueness - score 1 (exposition).** Рациональная запись четырёх известных критических констант + тривиальные неравенства, оформляющие наблюдение «SAT затухает медленнее Изинга».
 > _Caveat:_ Over-branding: имя сулит вывод о P vs NP / физике, фактически — lra над четырьмя ВРУЧНУЮ внесёнными числами. Ни SAT, ни модель Изинга, ни сама экспонента затухания не формализованы; alpha_c≈4.267 и T_c (Онзагер) — внешние эмпирические/классические входы, не выведенные здесь. Аналогия — риторика.
@@ -2680,7 +2680,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`normal_doubles`** - Единственная общая (∀n) структурная лемма: normal_cost (S n) = 2·normal_cost n — рекуррентность 2^n. Вместе с normal_mono / normal_at_least_1 (индукция) это полностью характеризует экспоненциальный край. Содержательно тривиально, но это самое «теоремное» утверждение файла; всё прочее — точки. _(recurrence, exponential, definitional)_
-- **`cost_100_lt_pow2_8`** - Капстоун-лозунг «структура делает поиск полиномиальным» сведён к сравнению ramanujan_cost 100 = 100 < normal_cost 8 = 256 на одной точке (vm_compute, lia). Это иллюстрация m ≪ 2^n, а НЕ доказательство, что графы Рамануджана/спектральная щель дают полиномиальный поиск: ни expander, ни задача в Coq не присутствуют. Имя сильно опережает содержание. _(over-branding, instance, slogan)_
+- **`cost_100_lt_pow2_8`** - Капстоун-лозунг «структура делает поиск полиномиальным» сведён к сравнению ramanujan_cost 100 = 100 < normal_cost 8 = 256 на одной точке (vm_compute, lia). Это иллюстрация m ≪ 2^n, а НЕ доказательство, что графы Рамануджана/спектральная щель дают полиномиальный поиск: ни expander, ни задача в Coq не присутствуют. Прежнее имя structure_makes_polynomial сильно опережало содержание. _(former-name-over-branding, instance, slogan)_
 
 **Uniqueness - score 1 (exposition).** Минимальная nat-модель «структурный (линейный) против слепого (экспоненциального) поиск» с монотонностью и удвоением 2^n.
 > _Caveat:_ Over-branding: «Ramanujan», «structure makes polynomial» — только в названиях/комментариях; в коде нет ни expander-графа, ни спектральной щели, ни задачи поиска. Доказаны тривиальные факты о m и 2^n. Тезис «структура ⟹ полиномиальность» проиллюстрирован одной точкой, не доказан в общем виде.
@@ -2775,7 +2775,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`rates_and_ball_volume_8`** - Капстоун-конъюнкция, но именно она вскрывает природу файла: ОДНА честная математическая часть (ball_volume 8 = 37 < 2^8 = малая доля пространства покрыта шаром) склеена с НЕвыведенным неравенством success-rate'ов (92%>47%), где обе величины — вставленные константы. Это не доказательство того, что 'кластеризация включает поиск', а ре-этикетка двух чисел плюс тривиальная комбинаторика шара. Тег over-branding обязателен. _(instance-only, hard-coded, over-branding, vein-A)_
+- **`rates_and_ball_volume_8`** - Капстоун-конъюнкция, но именно она вскрывает природу файла: ОДНА честная математическая часть (ball_volume 8 = 37 < 2^8 = малая доля пространства покрыта шаром) склеена с НЕвыведенным неравенством success-rate'ов (92%>47%), где обе величины — вставленные константы. Это не доказательство того, что 'кластеризация включает поиск' (так говорило прежнее имя clustering_enables_search), а ре-этикетка двух чисел плюс тривиальная комбинаторика шара. Тег over-branding обязателен. _(instance-only, hard-coded, former-name-over-branding, vein-A)_
 - **`volume_fraction_small`** - Единственная содержательная (хоть и стандартная) мысль: квадратичный по n объём шара ничтожен против экспоненциального 2^n — геометрическое основание того, почему локальный поиск в подкритическом режиме работает. Классика комбинаторики кодов; ценность файла исчерпывается этим наблюдением на конкретных n. _(hamming-ball, combinatorics, exposition)_
 
 **Uniqueness - score 1 (exposition).** Чистая иллюстрация: объём шара Хэмминга мал относительно 2^n (почему локальный SAT-поиск работает), плюс E/R/R-этикетка near/far.
@@ -3326,7 +3326,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Decidable metal/insulator classification by gap sign: conductor⟺gap≤0**
 
-- **Topic.** A boolean classifier is_conductor (true iff the gap's numerator is not strictly positive, i.e. gap≤0) and its complement is_insulator, with concrete phase-diagram checks (zero gap=metal, negative=gap_graphene_eq_E_at_K, positive=insulator) and a complementarity lemma.
+- **Topic.** A boolean classifier is_conductor (true iff the gap's numerator is not strictly positive, i.e. gap≤0) and its complement is_insulator, with concrete phase-diagram checks (zero gap=metal, negative=semimetal, positive=insulator) and a complementarity lemma.
 - **Role.** Tiny stdlib decidability module (Six-Directions Phase 2, F5). Self-contained over Stdlib QArith/Bool; sibling of ConfinementConnection.v in spirit (gap-threshold classifiers). Not reused elsewhere in the catalogue.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa Bool
@@ -3398,7 +3398,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`classify_confinement`** - Ядро файла: трёхзначный порог-классификатор через Qle_bool, заданный ДО Open Scope Q_scope (чтобы 1#4 читались как Q). Разрешим и тотален — Element-сторона. Содержательно это просто два сравнения; пороги 1/4 и 1/2 заданы вручную, не выведены из какой-либо динамики конфайнмента. _(threshold, decidable, three-way)_
-- **`two_classes_and_two_inequalities`** - Заявочная теорема: «одна решёточная рамка описывает и атомную физику, и КХД». Фактически доказано лишь, что ОДНА классификационная функция, применённая к четырём захардкоженным числам (электрон, кварк, YM 289/384, H 5/36<3/4), даёт ожидаемые ярлыки — это совпадение схемы, а НЕ вывод КХД-конфайнмента или связи с водородом. Сильный over-branding: имя обещает единую теорию, содержание = четыре vm_compute/lra факта. _(synthesis, over-branding, instance)_
+- **`two_classes_and_two_inequalities`** - Заявочная теорема: «одна решёточная рамка описывает и атомную физику, и КХД». Фактически доказано лишь, что ОДНА классификационная функция, применённая к четырём захардкоженным числам (электрон, кварк, YM 289/384, H 5/36<3/4), даёт ожидаемые ярлыки — это совпадение схемы, а НЕ вывод КХД-конфайнмента или связи с водородом. Сильный over-branding прежнего имени one_framework: оно обещало единую теорию, содержание = четыре vm_compute/lra факта. _(synthesis, former-name-over-branding, instance)_
 
 **Uniqueness - score 1 (exposition).** Разрешимая трёхъярусная классификация конфайнмента по порогам 1/4, 1/2 + проверяемые факты о положительности YM-щели 289/384 и убывании водородных щелей.
 > _Caveat:_ Over-branding: «one framework» атом↔КХД НЕ доказан — это одна порог-функция на захардкоженных числах + несколько lra-неравенств. Конфайнмент КХД, положительность массовой щели как теорема, уровни водорода — НЕ выведены; пороги поставлены вручную. Чистая интерпретация имён.
@@ -3447,7 +3447,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`gapping_transition`** - Локализует Coulomb→confined переход: gap пересекает 1/2 между sigma=10 (443/1000<1/2) и sigma=25 (541/1000>1/2). 'Кроссовер' = смена знака неравенства между двумя соседними табличными точками; никакого непрерывного перехода или критической точки не доказано — только что два конкретных числа лежат по разные стороны 1/2. _(crossover, threshold, transition)_
 
 **Uniqueness - score 1 (exposition).** Девять рациональных gap-ratio (след решёточной диагонализации) уложены в одну Q-таблицу с машинно-проверенной монотонностью и пересечением порога 1/2 (Coulomb→confined).
-> _Caveat:_ НЕ доказывает физику конфайнмента: gap_ratio — зашитая lookup-таблица, диагонализация вне файла. 'Монотонность'/'переход' = упорядочение и сравнение 9 констант с 1/2. Над-брендинг в именах (gap_ratio_100_gt_half, gap_ratio_0_lt_quarter_again) — это ярлыки на числах, не вывод. Header 'STATUS: 18 Qed' завышен: 18 = число объявлений (1 Definition + 17 лемм), фактических Qed 17.
+> _Caveat:_ НЕ доказывает физику конфайнмента: gap_ratio — зашитая lookup-таблица, диагонализация вне файла. 'Монотонность'/'переход' = упорядочение и сравнение 9 констант с 1/2. Над-брендинг в прежних именах (quark_confined, electron_free; ныне gap_ratio_100_gt_half, gap_ratio_0_lt_quarter_again) — это ярлыки на числах, не вывод. Header 'STATUS: 18 Qed' завышен: 18 = число объявлений (1 Definition + 17 лемм), фактических Qed 17.
 
 ---
 
@@ -3743,7 +3743,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **`inverse_square_and_two_equalities`** - Капстоун-бандл закрытия зазора C.2: пятёрка фактов — позитивность ошибки, строгое убывание, eventually < 1/100, плоское пространство точно (дефицит=0 при валентности 6), один шварцшильдов фактор точно (1/3). Это НЕ доказательство сходимости Редже→Эйнштейн в строгом смысле: предел показан только через eventually-small для двух рациональных порогов, скорость 1/(K+1)² задана определением, а «плоский/Шварцшильд» — два изолированных vm_compute-значения, не общая теорема ОТО. Честно: машинно-проверенная иллюстрация заявленной скорости, не вывод уравнений Эйнштейна. _(capstone, W9, regge, schwarzschild, illustration)_
 
 **Uniqueness - score 2 (methods).** Скорость сходимости Редже→континуум оформлена как убывающий процесс nat→Q C/(K+1)²: позитивна, строго монотонна, eventually-small для рациональных порогов, плюс точный плоский дефицит и одна точная шварцшильдова оболочка — бандл закрытия зазора C.2 (W9).
-> _Caveat:_ Стандартная Редже-сходимость O(l²); ничего нового в геометрии. ОВЕРБРЕНДИНГ-РИСК: имена inverse_square_and_two_equalities/«Regge→Einstein/continuum limit» обещают вывод предела ОТО, тогда как файл лишь доказывает арифметические СВОЙСТВА ПОСТУЛИРОВАННОЙ скорости 1/(K+1)² + два изолированных vm_compute-значения; уравнения Эйнштейна и происхождение O(l²) НЕ затронуты. ДРЕЙФ: STATUS-заголовок и continuum_convergence_count заявляют 20 Qed, фактически 18.
+> _Caveat:_ Стандартная Редже-сходимость O(l²); ничего нового в геометрии. ОВЕРБРЕНДИНГ-РИСК: прежнее имя W9_closed (ныне inverse_square_and_two_equalities) и слова «Regge→Einstein/continuum limit» обещают вывод предела ОТО, тогда как файл лишь доказывает арифметические СВОЙСТВА ПОСТУЛИРОВАННОЙ скорости 1/(K+1)² + два изолированных vm_compute-значения; уравнения Эйнштейна и происхождение O(l²) НЕ затронуты. ДРЕЙФ: STATUS-заголовок и continuum_convergence_count заявляют 20 Qed, фактически 18.
 
 ---
 
@@ -4179,7 +4179,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`coupling_step_and_C_comparison`** - Несущая теорема файла: совмещает два монотонных потока на одной RG-траектории — связь растёт (coupling_local 1 0=1 < coupling_local 1 1=7/4, асимптотическая свобода) и C падает (C(4→1)). Честно: это НЕ теорема Замолодчикова — C_function есть конечная Падэ-аппроксимация log на крошечной решётке (K≤4), а не континуумная центральная функция 2D CFT; «c-теорема» здесь — рациональная монотонность таблицы, доказанная lra. Значение — машинная проверка монотонности на инстансе, не общий c-теорема-результат. _(c-theorem, RG, asymptotic-freedom, over-branding, finite-instance)_
+- **`coupling_step_and_C_comparison`** - Несущая теорема файла: совмещает два монотонных потока на одной RG-траектории — связь растёт (coupling_local 1 0=1 < coupling_local 1 1=7/4, асимптотическая свобода) и C падает (C(4→1)). Честно: это НЕ теорема Замолодчикова — C_function есть конечная Падэ-аппроксимация log на крошечной решётке (K≤4), а не континуумная центральная функция 2D CFT; «c-теорема» здесь — рациональная монотонность таблицы, доказанная lra. Значение — машинная проверка монотонности на инстансе, не общий c-теорема-результат. _(c-theorem, RG, asymptotic-freedom, former-name-over-branding, finite-instance)_
 
 **Uniqueness - score 2 (methods).** Машинно-проверенная над ℚ монотонность решёточной C-функции под одним RG-шагом одновременно с ростом связи (AF), сведённые в одну конъюнкцию; точное delta_C=2/3.
 > _Caveat:_ OVER-BRANDING: имя «c-theorem»/Замолодчиков/центральный заряд переоценивает содержание. Установлено лишь: рациональная Падэ-таблица log на ≤4-узловой решётке монотонна, а подобранная связь растёт 1→7/4 — конечный численный ИНСТАНС, не теорема Замолодчикова. Совпадение C(2)=1 с c свободного бозона — артефакт Падэ (см. #1169). DRIFT: заголовок STATUS заявляет 8 Qed, фактически 6.
@@ -5257,7 +5257,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 - **`deficit_flat`** - Содержательное ядро дискретной ОТО: при валентности 6 (плоская триангуляция) дефицит угла зануляется, что и есть вакуумное уравнение Эйнштейна (Ricci-плоскостность) по Regge. Но равенство держится только потому, что 2π приближено как 44/7 и угол равностороннего как 22/21: 6·(22/21)=132/21=44/7 ТОЧНО. Это честная дискретизация Regge, но 'дефицит ровно 0' — артефакт согласованного выбора рациональных π и угла, а не геометрический факт о настоящем 2π. _(regge, deficit-angle, vacuum-einstein, rational-pi)_
 - **`einstein_G`** - G_tt(k)=2M/r³ как рациональное число на каждой оболочке + проверки убывания G(k+1)<G(k) на конкретных парах через vm_compute. Это Element-сторона ОТО: тензор кривизны существует как конечно-вычислимый процесс по оболочкам, а не как предел. Классический Шварцшильдов G∝2M/r³ воспроизведён точно, но лишь поточечно (несколько k), не как непрерывное поле; монотонность доказана для двух пар, не вообще. _(einstein-tensor, schwarzschild, process, pointwise)_
-- **`deficit_angle_at_valence_6_again`** - Объявлено 'вакуумным уравнением Эйнштейна', но содержательно = deficit_flat, т.е. одно рациональное равенство 44/7 - 6·22/21 = 0. Over-branding-точка файла: имя обещает уравнение поля G_μν=0, доказывается обнуление дефицита на одной валентности. Связь дефицит↔Ricci↔вакуум постулируется рамкой Regge, а не выводится. _(vacuum, branding-risk, single-equation)_
+- **`deficit_angle_at_valence_6_again`** - Объявлено 'вакуумным уравнением Эйнштейна', но содержательно = deficit_flat, т.е. одно рациональное равенство 44/7 - 6·22/21 = 0. Over-branding-точка файла: прежнее имя einstein_equation_vacuum обещало уравнение поля G_μν=0, доказывается обнуление дефицита на одной валентности. Связь дефицит↔Ricci↔вакуум постулируется рамкой Regge, а не выводится. _(vacuum, branding-risk, single-equation)_
 
 **Uniqueness - score 2 (methods).** Тензор Эйнштейна и фактор Шварцшильда как конечно-вычислимые Q-процессы на оболочках Regge: G∝2M/r³ поточечно, убывание, горизонт при k=9, вакуум через нулевой дефицит угла — финитистская дискретная ОТО над Q без вещественных чисел.
 > _Caveat:_ Содержание КЛАССИЧНО (Regge calculus, Шварцшильд, G=8πκT); ново только формализм над Q. 'Вакуумное уравнение' = одно рациональное равенство (дефицит 0 при валентности 6), держащееся лишь из-за согласованных π=22/7, угол=22/21 — НЕ доказательство G_μν=0. Убывание G и значения проверены поточечно (несколько k), не как теоремы о всех k. κ=1/10 — выбранная константа, не выведенная. Over-branding: имена ('Einstein tensor', 'vacuum equation') шире доказанного арифметического каркаса.
@@ -5653,7 +5653,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`ln2_constants_equal_and_gap_1_pos`** - Заявленный «глубокий мост»: Ляпунов интервальной карты, щель масс калибровки и энтропия полного сдвига — якобы одна математика. ЧЕСТНО: два из трёх конъюнктов (tent_lyapunov==h_top_tent и h_full_process(0)==tent_lyapunov) доказаны reflexivity — то есть это совпадения литералов в импортируемых файлах, а не структурный изоморфизм; третий — просто положительность усечённой щели. Никакого общего трансфер-операторного утверждения не формализовано; «унификация» риторическая, на уровне совпадения чисел. _(synthesis, bridge, gauge-dynamics, overbranding)_
+- **`ln2_constants_equal_and_gap_1_pos`** - Заявленный «глубокий мост»: Ляпунов интервальной карты, щель масс калибровки и энтропия полного сдвига — якобы одна математика. ЧЕСТНО: два из трёх конъюнктов (tent_lyapunov==h_top_tent и h_full_process(0)==tent_lyapunov) доказаны reflexivity — то есть это совпадения литералов в импортируемых файлах, а не структурный изоморфизм; третий — просто положительность усечённой щели. Никакого общего трансфер-операторного утверждения не формализовано; «унификация» риторическая, на уровне совпадения чисел. _(synthesis, bridge, gauge-dynamics, former-name-over-branding)_
 - **`gap_entropy_at_1_value`** - Точное рациональное значение щели 289/336 при β=1 на M=0-усечении. Это Element-сторона (вычислимо точно), но число load-bearing-сомнительно: gap_as_entropy = 1 − λ1/λ0 — ЛИНЕАРИЗАЦИЯ настоящей щели −ln(λ1/λ0), а M=0-усечение само по себе грубо (см. родственный ExactPartitionFunction: ~58% ошибки). Значение честно как «точная Q-арифметика на игрушечной матрице», НЕ как предсказание физической щели. _(mass-gap, rational, truncation, element)_
 
 **Uniqueness - score 2 (methods).** Переименование спектральной щели трансфер-матрицы в «энтропию» с точными рациональными значениями (289/336, 1/12) и монотонностью по β, связывающее калибровочный и динамический кластеры.
@@ -9021,11 +9021,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`P4_three_cuts_eq_1`** - Заявленный 'минимальный разрез' пути P4 = 1, показанный перебором трёх вложенных разрезов {0},{0,1},{0,1,2} — все дают cut_size 1. ЧЕСТНО: это НЕ доказательство min-cut (нет квантора по ВСЕМ разрезам и нет нижней оценки 'нельзя меньше 1 при связности') — лишь три конкретных значения, совпавшие с 1. Имя 'min_cut_is_1' слегка переобещает: установлено, что эти три разреза равны 1, а не что 1 — минимум. Корректная иллюстрация связности пути на малом экземпляре. _(min-cut, finite-instance, mild-over-claim, connectivity)_
+- **`P4_three_cuts_eq_1`** - Заявленный 'минимальный разрез' пути P4 = 1, показанный перебором трёх вложенных разрезов {0},{0,1},{0,1,2} — все дают cut_size 1. ЧЕСТНО: это НЕ доказательство min-cut (нет квантора по ВСЕМ разрезам и нет нижней оценки 'нельзя меньше 1 при связности') — лишь три конкретных значения, совпавшие с 1. Прежнее имя P4_min_cut_is_1 слегка переобещало: установлено, что эти три разреза равны 1, а не что 1 — минимум. Корректная иллюстрация связности пути на малом экземпляре. _(min-cut, finite-instance, mild-over-claim, connectivity)_
 - **`K4_singleton_cut`** - Одиночный разрез {0} в полном K4 имеет размер 3 = степень вершины. Это аккуратный конкретный факт (в K_n одиночный разрез = n-1), вычисленный fold_left'ом по 6 рёбрам. Содержательное ядро файла наряду с cut_size: показывает, что cut_size корректно считает пересечения. Классика теории связности на одном экземпляре. _(cut-size, complete-graph, degree)_
 
 **Uniqueness - score 1 (exposition).** Размеры разрезов малых графов (P4, C3, K4) через fold_left по явным спискам рёбер: min-cut пути 1, цикла 2, одиночный разрез K4 = степень 3.
-> _Caveat:_ Стандартная теория min-cut / рёберной связности, проверенная на КОНЕЧНЫХ конкретных экземплярах. Лёгкий оверклейм в именах: 'P4_min_cut_is_1'/'C3_min_cut_ge_2' проверяют отдельные разрезы, а не квантор по всем разрезам (нет доказательства минимальности/нижней границы). Дублирует свои кодировки графов вместо stdlib.Graph. Содержание тривиально (vm_compute по спискам рёбер).
+> _Caveat:_ Стандартная теория min-cut / рёберной связности, проверенная на КОНЕЧНЫХ конкретных экземплярах. Лёгкий оверклейм в прежних именах: 'P4_min_cut_is_1'/'C3_min_cut_ge_2' (ныне P4_three_cuts_eq_1 и C3_cut_S_0_eq_2) проверяют отдельные разрезы, а не квантор по всем разрезам (нет доказательства минимальности/нижней границы). Дублирует свои кодировки графов вместо stdlib.Graph. Содержание тривиально (vm_compute по спискам рёбер).
 
 ---
 
@@ -9780,7 +9780,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`dirac2_is_neg_identity`** - Единственный содержательный факт: на 2-узловой решётке квадрат оператора Дирака равен -I, т.е. D^2=-Laplacian (Laplacian=I) — дискретная версия тождества Дирака D^2=Delta. Проверено поэлементно vm_compute на конкретной 2x2 матрице. Это корректная, но минимальная иллюстрация связи Dirac/Laplacian, не общая теорема для произвольного K. _(dirac, laplacian, instance-check, 2x2)_
-- **`index_const_0`** - Ядро over-branding-риска: 'аналитический индекс' определён КОНСТАНТОЙ (:= 0 для любого K, := 1 для интервала), а не как dim(ker D+)-dim(ker D-). Леммы index_const_0_at_2/index_const_0_at_3 доказываются reflexivity — они проверяют определение, а не топологию решётки. Честно: индекс здесь не выведен из спектра/ядра оператора, а вписан руками по известному ответу. _(index, posited-constant, over-branding-risk)_
+- **`index_const_0`** - Ядро over-branding-риска: 'аналитический индекс' определён КОНСТАНТОЙ (:= 0 для любого K, := 1 для интервала), а не как dim(ker D+)-dim(ker D-). Леммы index_const_0_at_2/index_const_0_at_3 доказываются reflexivity — они проверяют определение, а не топологию решётки. Честно: индекс здесь не выведен из спектра/ядра оператора, а вписан руками по известному ответу. _(index, posited-constant, former-name-over-branding)_
 
 **Uniqueness - score 1 (exposition).** Антисимметричный оператор Дирака на крошечной 1D-решётке над Q с поэлементной проверкой D^T=-D и D^2=-I.
 > _Caveat:_ Стандартная решёточная конструкция; индекс не доказан, а задан константой (index:=0/1, доказательства reflexivity/lia). Имя 'IndexTheorem/LatticeDirac' обещает больше, чем файл устанавливает — флаг over-branding. STATUS обещает 15 Qed, реально 12 (маркер lattice_dirac_count:=15 считает объявления).
@@ -10441,7 +10441,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`block_comm_max`** - Несущее (и одновременно главная честностная оговорка) определение: максимум коммутатора задан КУСОЧНОЙ ТАБЛИЦЕЙ-match по B (B=1→94/100, B=2/4→50/100, иначе 0), с комментарием «pre-computed from the full [X_block,P_block] matrix». Сама матрица в коде ОТСУТСТВУЕТ — числа постулированы. Поэтому все теоремы монотонности (commutator_decreases_*, block_comm_max_8_8_zero) суть сравнения захардкоженных рациональных литералов, а не следствия блочного усреднения оператора. _(lookup-table, stipulated-constants, over-brand-risk, load-bearing)_
-- **`block_comm_max_8_8_zero`** - «Классический предел»: block_comm_max 8 8 == 0. Это верно по определению таблицы (ветка _→0 ловит B=8), а не как доказанный предельный переход ℏ→0 или B→K. Реторически подаётся как переход квант→классика; фактически — крайнее значение конечного списка. _(classical-limit, definitional, over-branding)_
+- **`block_comm_max_8_8_zero`** - «Классический предел»: block_comm_max 8 8 == 0. Это верно по определению таблицы (ветка _→0 ловит B=8), а не как доказанный предельный переход ℏ→0 или B→K. Реторически подаётся как переход квант→классика; фактически — крайнее значение конечного списка. _(classical-limit, definitional, former-name-over-branding)_
 
 **Uniqueness - score 1 (exposition).** Формализует огрубление цепи K=8: позиция↦индекс блока, разрешение K/B, и монотонное убывание коммутатора/неопределённости с ростом блока — до нуля при B=K.
 > _Caveat:_ Over-branding: ключевые величины block_comm_max/block_dxdp — РУЧНЫЕ рациональные таблицы (комментарий «pre-computed from the full matrix», но матрицы нет), поэтому «монотонность к классическому пределу» — сравнение литералов, а НЕ вывод из блочного усреднения оператора. Огрубление/классический предел — классические понятия; формализация поверхностна (один размер цепи, B∈{1,2,4,8}).
@@ -11292,7 +11292,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`bekenstein_monotone`** - Структурное ядро: энтропия Бекенштейна S=A/l_P² монотонна по площади (Qmult_le_compat_r на положительный множитель 1/planck_area). Несёт смысл голографического принципа «больше площади границы — больше допустимой энтропии», и через bound_monotone_area даёт сохранение голографической границы при росте оболочки. Это единственная общая (forall a1 a2) теорема файла; всё остальное про ЧД — конкретные массы. _(monotone, holographic, bekenstein)_
+- **`bekenstein_monotone`** - Структурное ядро: энтропия Бекенштейна S=A/l_P² монотонна по площади (Qmult_le_compat_r на положительный множитель 1/four_G_newton). Несёт смысл голографического принципа «больше площади границы — больше допустимой энтропии», и через bound_monotone_area даёт сохранение голографической границы при росте оболочки. Это единственная общая (forall a1 a2) теорема файла; всё остальное про ЧД — конкретные массы. _(monotone, holographic, bekenstein)_
 - **`bh_bound_M1`** - Демонстрация насыщения: для M=1 рационализованная энтропия ЧД S_BH=4πGM² не превосходит энтропии Бекенштейна её горизонта A=16πGM² — раскрытием всех констант и lia. Честно: это проверка ОДНОГО (плюс M=2) числового инстанса с подставленными π=355/113, G=1/100, а не вывод термодинамики ЧД; коэффициенты 4 и 16 заданы руками, не выведены. _(black-hole, concrete-instance, saturation)_
 
 **Uniqueness - score 2 (methods).** Рационализованная формализация голографической границы и S_BH∝M²: монотонность энтропии Бекенштейна по площади (общая) + конкретная проверка насыщения границы чёрной дырой для M=1,2.
@@ -11304,11 +11304,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Bekenstein-Hawking entropy S=A/l_P² over Q; the factor 4=2² read as binary distinctions**
 
-- **Topic.** Sets rationalized constants (sphere coefficient 4, G_newton=1/100, four_G_newton=4G=1/25), defines bekenstein_entropy(area)=area/planck_area, and proves it is positive-on-positive, additive, area-linear, equals n for n Planck cells, and that the coefficient 4 = 2×2 (binary-distinction reading via DistinctionAsBoundary).
+- **Topic.** Sets rationalized constants (sphere coefficient 4, G_newton=1/100, four_G_newton=4G=1/25), defines bekenstein_entropy(area)=area/four_G_newton, and proves it is positive-on-positive, additive, area-linear, equals n for n Planck cells, and that the coefficient 4 = 2×2 (binary-distinction reading via DistinctionAsBoundary).
 - **Role.** Base of the holographic mini-thread — bottom layer the other Holographic* files build on. Imports stdlib.DistinctionAsBoundary (reuses info_per_distinction). Reused by HolographicBound (#1333) and HolographicSynthesis.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa; ToS: stdlib.DistinctionAsBoundary
-- **E/R/R.** _Elements:_ рационализованные константы (sphere_area_coefficient=4, G_newton=1/100, four_G_newton=1/25); площадь area; число ячеек n. _Roles:_ энтропия пропорциональна площади/планковской ячейке; коэффициент 4 ← бинарные различения (2 измерения на 2-сфере); каждая планк-ячейка = единица энтропии. _Rules:_ bekenstein_entropy area := area/planck_area; аддитивность через field; линейность по площади; entropy_counts_cells: n ячеек → ровно n. _P4:_ энтропия = ПОДСЧЁТ конечных граничных ячеек (entropy_counts_cells: n·four_G_newton ↦ n) — Element-сторона: голографическая информация дискретна и считается точно над Q; коэффициент 4 не подгонка, а 2² от бинарного различения (мост к DistinctionAsBoundary).
+- **E/R/R.** _Elements:_ рационализованные константы (sphere_area_coefficient=4, G_newton=1/100, four_G_newton=1/25); площадь area; число ячеек n. _Roles:_ энтропия пропорциональна площади/планковской ячейке; коэффициент 4 ← бинарные различения (2 измерения на 2-сфере); каждая планк-ячейка = единица энтропии. _Rules:_ bekenstein_entropy area := area/four_G_newton; аддитивность через field; линейность по площади; entropy_counts_cells: n ячеек → ровно n. _P4:_ энтропия = ПОДСЧЁТ конечных граничных ячеек (entropy_counts_cells: n·four_G_newton ↦ n) — Element-сторона: голографическая информация дискретна и считается точно над Q; коэффициент 4 не подгонка, а 2² от бинарного различения (мост к DistinctionAsBoundary).
 - **Classical counterpart.** Bekenstein-Hawking entropy S = A/(4G) = A/l_P² (area law). HERE the 1/4 is rationalized as 4=2² 'from binary distinctions', G=κ²=1/100, l_P²=4G=1/25, and entropy is an exact Q-valued, additive, area-linear function with a 'one cell = one unit' counting lemma; the physical area law / its statistical-mechanical derivation is NOT established.
 - **Tags.** holographic, bekenstein-hawking, entropy, distinction, binary, new-framing, rationalized-constants
 
@@ -13620,7 +13620,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`L_partial_products_values`** - Капстоун файла, но скромный: собирает три конкретных частичных произведения L_product_1 по [2,3], [2,3,5], [2,3,5,7] в одну теорему через vm_compute. Несмотря на имя «L_partial_products_values», π НЕ выводится — лишь утверждается, что конечные рациональные произведения равны 3/4, 15/16, 105/128. Связь с π/4 присутствует только как численное наблюдение L_4_close_to_pi4 против вшитого приближения 7854/10000. _(euler-product, rational, finite-truncation, exposition)_
+- **`L_partial_products_values`** - Капстоун файла, но скромный: собирает три конкретных частичных произведения L_product_1 по [2,3], [2,3,5], [2,3,5,7] в одну теорему через vm_compute. Несмотря на прежнее имя «pi_from_L», π НЕ выводится — лишь утверждается, что конечные рациональные произведения равны 3/4, 15/16, 105/128. Связь с π/4 присутствует только как численное наблюдение L_4_close_to_pi4 против вшитого приближения 7854/10000. _(euler-product, rational, finite-truncation, exposition)_
 - **`L_factor_1`** - Несущее определение: эйлеров L-фактор 1/(1−χ(p)/p) при s=1, реализованный над ℚ как p/(p−χ) (с защитой χ=0→1, чтобы избежать деления). Все леммы-факторы и произведения — vm_compute от него. Стандартная эйлерова факторизация L-функции, формализованная как конкретное рациональное вычисление; никакой ToS-онтологии. _(L-function, euler-factor, definition)_
 
 **Uniqueness - score 1 (exposition).** Чистая экспозиция: неглавный характер χ₄ mod 4, эйлеров L-фактор при s=1 и конкретные рациональные частичные произведения (3/4, 15/16, 105/128), численно близкие к π/4.
@@ -17988,7 +17988,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **E/R/R.** _Elements:_ ProcessOp = функция процесс->процесс; диагональный оператор diagonal_op d, нулевой/тождественный операторы; собственные процессы (Kronecker-дельта-базис). _Roles:_ is_linear (add+scale) = роль линейности; is_eigenprocess/has_discrete_spectrum = спектральная роль; is_self_adjoint = роль симметрии на конечной свёртке длины N. _Rules:_ линейность и собственное уравнение проверяются поточечно на каждом K (ring); самосопряжённость — равенство конечных свёрток на N=0 и N=1. _P4:_ спектр предъявляется КОНСТРУКТИВНО: для diagonal_op даны явные λ(n)=d(n) и собственные векторы e_n — Element-сторона (счётный, но поэлементно вычислимый спектр); собственные значения уже лежат в Q (num # den), так что «вещественность» = тождество, а не доказанное свойство — реификации иррациональных спектров нет.
 - **Classical counterpart.** The spectral theorem (self-adjoint/Hermitian operators have real eigenvalues and an orthonormal eigenbasis) and the trivial diagonalisability of diagonal operators. WHAT DIFFERS: over Q the 'real eigenvalues' claim is VACUOUS (Q is already a subfield of R; the proof ignores the self-adjointness hypothesis), and only the diagonal operator's spectrum is exhibited — no general diagonalisation, no off-diagonal/continuous spectrum.
 - **Tags.** operator, spectrum, eigenvalue, self-adjoint, process, overbranding, P4
-- **Notes.** No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag. 0 own axioms.
+- **Notes.** No STATUS header. Internal marker process_op_count := 18 does not match actual 13 Qed. rational_is_num_over_den is vacuous over Q (file itself comments '(trivial!)') and never uses its is_self_adjoint hypothesis — over-branding flag of the former name self_adjoint_real_eigenvalues. 0 own axioms.
 
 **Lemmas (26):**
 
@@ -18023,11 +18023,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`rational_is_num_over_den`** - Самая показательная для аудита: теорема утверждает «самосопряжённый ⟹ собственные значения вещественны», но над Q это ПУСТО — λ имеет тип Q, т.е. УЖЕ есть num # den, и доказательство буквально `destruct lambda; exists num, den; reflexivity`. Сам файл помечает её «(trivial!)». Классическая спектральная теорема (эрмитов ⟹ вещественный спектр) имеет содержание ТОЛЬКО над C; перенос на Q её обнуляет. Гипотеза самосопряжённости вообще не используется. Флаг оверклейма: имя обещает спектральную теорему, доказывается тавтология типа. _(spectral, trivial-over-Q, overbranding, vacuous-hypothesis)_
+- **`rational_is_num_over_den`** - Самая показательная для аудита: теорема утверждает «самосопряжённый ⟹ собственные значения вещественны», но над Q это ПУСТО — λ имеет тип Q, т.е. УЖЕ есть num # den, и доказательство буквально `destruct lambda; exists num, den; reflexivity`. Сам файл помечает её «(trivial!)». Классическая спектральная теорема (эрмитов ⟹ вещественный спектр) имеет содержание ТОЛЬКО над C; перенос на Q её обнуляет. Гипотеза самосопряжённости вообще не используется. Флаг оверклейма: прежнее имя self_adjoint_real_eigenvalues обещало спектральную теорему, доказывается тавтология типа. _(spectral, trivial-over-Q, former-name-over-branding, vacuous-hypothesis)_
 - **`diagonal_has_spectrum`** - Содержательное ядро файла (вместе с diagonal_eigenprocess): для диагонального оператора предъявлен ЯВНЫЙ счётный собственный базис — Kronecker-дельты e_n с λ_n=d(n). Это конструктивная, P4-совместимая форма «дискретного спектра»: спектр не постулируется, а строится поэлементно. Математически стандартно (диагональная матрица диагональна в своём базисе), но честно конструктивно и без всякого предела. _(discrete-spectrum, constructive, diagonal, eigenbasis)_
 
 **Uniqueness - score 2 (methods).** Операторы на процессном пространстве с КОНСТРУКТИВНЫМ дискретным спектром диагонального оператора (явный Kronecker-базис), формализовано над Q без Coq-Reals.
-> _Caveat:_ Стандартная линейная алгебра/спектральная теория. Ключевая теорема rational_is_num_over_den ПУСТА над Q (λ:Q уже num#den; гипотеза самосопряжённости не используется) — её имя оверклеймит спектральную теорему, которая содержательна лишь над C. Маркер process_op_count:=18 не совпадает с факт. 13 Qed.
+> _Caveat:_ Стандартная линейная алгебра/спектральная теория. Ключевая теорема rational_is_num_over_den ПУСТА над Q (λ:Q уже num#den; гипотеза самосопряжённости не используется) — её прежнее имя self_adjoint_real_eigenvalues оверклеймило спектральную теорему, которая содержательна лишь над C. Маркер process_op_count:=18 не совпадает с факт. 13 Qed.
 
 ---
 
@@ -19074,13 +19074,13 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Graphene density of states D(E)=|E|: vanishing at the Dirac point, carrier density ~E_F^2**
 
-- **Topic.** Defines the graphene DOS as dos_graphene E := Qabs E and verifies it vanishes at E=0 (gap_graphene_eq_E_at_K), is symmetric, lies below a constant-metal DOS at E=0; defines carrier density E_F^2/2 and checks it is zero at neutrality and increasing.
+- **Topic.** Defines the graphene DOS as dos_graphene E := Qabs E and verifies it vanishes at E=0 (semimetal), is symmetric, lies below a constant-metal DOS at E=0; defines carrier density E_F^2/2 and checks it is zero at neutrality and increasing.
 - **Role.** Self-contained leaf (imports only Stdlib QArith/Qabs). Provides dos_graphene, carrier_density, and helper Qabs lemmas reused by GrapheneSynthesis. No ToS-internal upstream deps.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa
 - **E/R/R.** _Elements:_ энергия E:Q, плотность состояний dos_graphene=\|E\|, плотность металла=1, плотность носителей E_F^2/2; конкретные точки E in {0,1,-1,1/2}. _Roles:_ обнуление DOS при E=0 -> характер полуметалла; \|E\| -> симметрия по электрон-дырке; E_F^2/2 -> накопление носителей. _Rules:_ D(0)=0 (Дирак); D(E)=D(-E) (симметрия); n(0)=0, n монотонна по E_F. _P4:_ Element-сторона: и DOS, и плотность носителей — конкретные финитные рациональные значения в точечных проверках; линейность D~\|E\| ПОСТУЛИРОВАНА определением, а не выведена из зонной структуры, поэтому никакого предельного/role-limit перехода нет.
 - **Classical counterpart.** Standard graphene tight-binding result D(E) proportional to \|E\| near the Dirac cone and n(E_F) proportional to E_F^2 (Castro Neto et al. RMP 2009); here the linear DOS is the DEFINITION (Qabs E), not derived from the band structure, and only point values at E in {0,+-1,1/2} are checked over Q.
-- **Tags.** qchem, graphene, dos, dirac-point, gap_graphene_eq_E_at_K, instance, over-branding-risk
+- **Tags.** qchem, graphene, dos, dirac-point, semimetal, instance, over-branding-risk
 
 **Lemmas (15):**
 
@@ -19104,7 +19104,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`dos_at_0`** - Главный физический факт файла: обнуление DOS в точке Дирака = полуметаллический характер графена. Но он тривиален по построению — dos_graphene определена как Qabs E, так что D(0)=0 это просто Qabs 0 = 0, а НЕ результат вычисления плотности состояний из линейной дисперсии E=v\|k\|. Линейность D~\|E\| вложена в определение, классический вывод (площадь изоэнергетического контура / \|grad E\|) не формализован. _(dirac-point, gap_graphene_eq_E_at_K, by-definition, over-branding-risk)_
+- **`dos_at_0`** - Главный физический факт файла: обнуление DOS в точке Дирака = полуметаллический характер графена. Но он тривиален по построению — dos_graphene определена как Qabs E, так что D(0)=0 это просто Qabs 0 = 0, а НЕ результат вычисления плотности состояний из линейной дисперсии E=v\|k\|. Линейность D~\|E\| вложена в определение, классический вывод (площадь изоэнергетического контура / \|grad E\|) не формализован. _(dirac-point, semimetal, by-definition, over-branding-risk)_
 - **`carrier_density`** - n(E_F)=E_F^2/2 — квадратичный набор носителей, корректный масштаб интеграла линейной DOS. Проверки (n(0)=0, монотонность, положительность) — точечные арифметические факты о рациональной параболе. Совпадает со школьной формулой; ToS-онтологии нет. _(carrier-density, instance, arithmetic)_
 
 **Uniqueness - score 1 (exposition).** DOS графена как |E| и квадратичная плотность носителей, с точечной проверкой обнуления при Дираке, чётности и монотонности над Q.
@@ -19114,15 +19114,15 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 ## #1518 - `src/stdlib/qchem/GrapheneSynthesis.v` - score 1 (exposition)
 
-**Graphene grand synthesis: gap_graphene_eq_E_at_K gap=0, bandwidth 6t, Dirac point, Berry phase, undoped neutrality**
+**Graphene grand synthesis: semimetal gap=0, bandwidth 6t, Dirac point, Berry phase, undoped neutrality**
 
-- **Topic.** Consolidates the graphene sub-cluster (honeycomb lattice, transfer matrix, DOS, topology) into one summary: gap_graphene=0 (gap_graphene_eq_E_at_K), bandwidth=6, Dirac E_at_K=0, vanishing DOS, Berry phase>0, BN gap>0 on symmetry breaking, bipartite trace=0, no carriers at neutrality.
+- **Topic.** Consolidates the graphene sub-cluster (honeycomb lattice, transfer matrix, DOS, topology) into one summary: gap_graphene=0 (semimetal), bandwidth=6, Dirac E_at_K=0, vanishing DOS, Berry phase>0, BN gap>0 on symmetry breaking, bipartite trace=0, no carriers at neutrality.
 - **Role.** Capstone of the qchem graphene sub-cluster. Imports HoneycombLattice, GrapheneTransfer, GrapheneDOS, GrapheneTopology and restates their constants as a unified picture; leaf summary (nothing imports it).
 - **Counts.** Qed 9 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa; stdlib.qchem.HoneycombLattice; stdlib.qchem.GrapheneTransfer; stdlib.qchem.GrapheneDOS; stdlib.qchem.GrapheneTopology
 - **E/R/R.** _Elements:_ константы из C1-C4: gap_graphene, bandwidth, E_at_K, dos_graphene, berry_phase_K, gap_BN, graphene_H, carrier_density. _Roles:_ synthesis -> единая физика графена; цепочка honeycomb -> Дирак -> обнуление DOS -> топологическая защита как последовательность ролей. _Rules:_ щель=0 (полуметалл); ширина зоны=6t; точка Дирака=0; Berry-фаза>0; нарушение подрешёточной симметрии -> щель>0; trace=0 (бипартит). _P4:_ Element-сторона целиком: все величины — конкретные финитные рациональные числа при t=1; защищённость и Berry-фаза закодированы константами, а не геометрическими интегралами, role-limit не возникает.
 - **Classical counterpart.** The standard graphene picture (honeycomb tight binding -> Dirac cones at K, bandwidth 6t, pi Berry phase, sublattice-symmetric gaplessness vs BN gap) from Castro Neto et al.; here it is a conjunction of pre-tabulated rational constants at t=1, with Berry phase encoded as a literal rather than a holonomy integral.
-- **Tags.** qchem, graphene, synthesis, gap_graphene_eq_E_at_K, berry-phase, instance, over-branding-risk
+- **Tags.** qchem, graphene, synthesis, semimetal, berry-phase, instance, over-branding-risk
 
 **Lemmas (9):**
 
@@ -19527,13 +19527,13 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Tight-binding graphene constants: coordination 3, bandwidth 6t, gapless Dirac point — Q facts**
 
-- **Topic.** Encodes the standard honeycomb tight-binding parameters as named constants (hopping t=1, coordination 3, bandwidth=6, Dirac velocity 3/2, two sublattices, K-point energy 0, Γ extremum 3) and verifies their numeric values and orderings (gap=0 ⟹ gap_graphene_eq_E_at_K) by vm_compute.
+- **Topic.** Encodes the standard honeycomb tight-binding parameters as named constants (hopping t=1, coordination 3, bandwidth=6, Dirac velocity 3/2, two sublattices, K-point energy 0, Γ extremum 3) and verifies their numeric values and orderings (gap=0 ⟹ semimetal) by vm_compute.
 - **Role.** Leaf application file in qchem (condensed-matter corner). Imports only Stdlib QArith. Self-contained; no other catalogued file imports it. Parallels the topology/ SSH-Chern-Hall direction at the parameter level.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lqa
 - **E/R/R.** _Elements:_ решёточные константы: t_hop, coordination=3, bandwidth, dirac_velocity, метки подрешёток A/B, энергии в точках K и Γ, gap. _Roles:_ геометрия сот → дираковский конус в точке K; число подрешёток (2) → число зон; coordination → ширина зоны 6t. _Rules:_ bandwidth = 2·z·t = 6; dirac_velocity = 3t/2; gap_graphene = 0 = E_at_K; E_at_K < E_at_Gamma (бесщелевость). _P4:_ вся «зонная структура» сведена к конечному набору Element-констант и их сравнениям; дираковский конус НЕ строится (нет k, нет диагонализации) — постулированы лишь его числовые отпечатки (E(K)=0, ширина 6t).
 - **Classical counterpart.** Standard tight-binding graphene: honeycomb lattice has coordination 3, bandwidth 6t, two sublattices→two bands, gapless Dirac point at K (E=0), band extremum ±3t at Γ. Here these are encoded as Q/nat constants and their relations checked exactly; the Dirac-cone band structure itself is not derived (no diagonalization, no k-space).
-- **Tags.** qchem, graphene, tight-binding, honeycomb, dirac-point, gap_graphene_eq_E_at_K, condensed-matter, exposition, over-branding-risk
+- **Tags.** qchem, graphene, tight-binding, honeycomb, dirac-point, semimetal, condensed-matter, exposition, over-branding-risk
 - **Notes.** STATUS header 11 Qed matches actual Qed. count = 11 (23 named declarations total: 11 theorems + 12 definitions). 0 Admitted, 0 own axioms.
 
 **Lemmas (23):**
@@ -19566,7 +19566,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`gap_graphene_eq_E_at_K`** - Кульминация файла: графен — полуметалл, щель ровно ноль, выражено как равенство двух заданных нулём констант gap_graphene == E_at_K. Доказательство тривиально (0==0). Содержательно это переписывание известного факта «дираковская точка бесщелевая» в Q-форму; бесщелевость НЕ выводится из геометрии сот, а постулируется заданием обеих величин нулём. _(gap_graphene_eq_E_at_K, dirac-point, gapless, re-encoding)_
+- **`gap_graphene_eq_E_at_K`** - Кульминация файла: графен — полуметалл, щель ровно ноль, выражено как равенство двух заданных нулём констант gap_graphene == E_at_K. Доказательство тривиально (0==0). Содержательно это переписывание известного факта «дираковская точка бесщелевая» в Q-форму; бесщелевость НЕ выводится из геометрии сот, а постулируется заданием обеих величин нулём. _(semimetal, dirac-point, gapless, re-encoding)_
 - **`bandwidth_concrete`** - Связывает координацию z=3 со стандартной формулой ширины зоны W=2zt=6t. Это единственное место, где две «решёточные» величины соотнесены формулой, а не заданы независимо. Тем не менее это арифметика над постулированными константами, а не вывод зонной структуры из гамильтониана плотной связи. _(bandwidth, tight-binding, arithmetic)_
 
 **Uniqueness - score 1 (exposition).** Стандартные константы плотной связи для графена (координация 3, ширина 6t, скорость Дирака 3t/2, две зоны, бесщелевая точка K) закодированы как Q/nat и их числовые соотношения проверены точно.
@@ -19975,7 +19975,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`qg_boltzmann_is_fraction`** - Формальное ядро: для любых (valence,K,M,β) вес qg_boltzmann разлагается как num#den. Доказательство = destruct рационального числа на пару (один шаг). ЛОГИЧЕСКИ это тривиально — всякий обитатель Q уже есть num#den, — но РИТОРИЧЕСКИ файл подаёт это как «нет УФ-расходимости, решётка = УФ-пополнение». Содержательная разница с континуумом реальна (Σ vs ∫Dg), но ЗДЕСЬ доказана лишь рациональность конечной частичной суммы exp_approx, а не сходимость суммы по бесконечному классу геометрий. _(finiteness, path-integral, trivial-by-type, over-branding-risk)_
+- **`qg_boltzmann_is_fraction`** - Формальное ядро: для любых (valence,K,M,β) вес qg_boltzmann разлагается как num#den. Доказательство = destruct рационального числа на пару (один шаг). ЛОГИЧЕСКИ это тривиально — всякий обитатель Q уже есть num#den, — но РИТОРИЧЕСКИ файл подаёт это как «нет УФ-расходимости, решётка = УФ-пополнение». Содержательная разница с континуумом реальна (Σ vs ∫Dg), но ЗДЕСЬ доказана лишь рациональность конечной частичной суммы exp_approx, а не сходимость суммы по бесконечному классу геометрий. _(finiteness, path-integral, trivial-by-type, former-name-over-branding)_
 - **`qg_weight_facts_summary`** - Капстоун-сводка из трёх ранее доказанных фактов (action_flat, flat_boltzmann, is_finite). Чистая конъюнкция, нового содержания нет. Ценность — постановка контраста «расходящийся ∫ vs конечная Σ» как фундамента; но сумма по геометриям как таковая (по сколько-то конфигурациям) в файле не строится — есть лишь отдельные веса. _(synthesis, conjunction)_
 
 **Uniqueness - score 2 (methods).** Формализация интеграла по путям Редже как рациональной суммы Больцмана с машинным фактом, что всякий вес конечен (num#den) при любой резолюции — отказ от УФ-расходимости в ontology P4.
@@ -20403,7 +20403,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`slater_integral_is_fraction`** - Содержательное (по намерению) утверждение файла: ЛЮБОЙ слэтеровский интеграл при рациональном α представим как дробь p#q, т.е. лежит в Q. Доказательство тривиально (qfact/qpow возвращают Q, Q замкнут по делению — exists Qnum/Qden), но идея — мост к GaussianVsSlater: слэтеровский базис сохраняет Q-вычислимость, тогда как гауссов требует √π. Это Element-сторона границы «рациональность базиса»; имя slater_integral_is_fraction обещает сравнение, но здесь доказана лишь Q-сторона, гауссова сторона — только комментарий в файле-соседе. _(exact-Q, closure, slater, boundary-hint)_
+- **`slater_integral_is_fraction`** - Содержательное (по намерению) утверждение файла: ЛЮБОЙ слэтеровский интеграл при рациональном α представим как дробь p#q, т.е. лежит в Q. Доказательство тривиально (qfact/qpow возвращают Q, Q замкнут по делению — exists Qnum/Qden), но идея — мост к GaussianVsSlater: слэтеровский базис сохраняет Q-вычислимость, тогда как гауссов требует √π. Это Element-сторона границы «рациональность базиса»; прежнее имя slater_vs_gaussian обещало сравнение, а здесь доказана лишь Q-сторона, гауссова сторона — только комментарий в файле-соседе. _(exact-Q, closure, slater, boundary-hint)_
 - **`factorial_values`** - Опорная проверка корректности примитива qfact: 0!..4! = 1,1,2,6,24 одним repeat split; vm_compute. Несущая, потому что все конкретные si_* инстансы получают числитель именно отсюда. Чисто инфраструктурная (определение факториала над Q вместо nat ради единого типа с qpow и делением). _(factorial, primitive, plumbing)_
 
 **Uniqueness - score 2 (methods).** Классический слэтеровский/гамма-интеграл n!/α^{n+1} реализован над Q (рациональные факториал и степень) с проверкой Q-замкнутости результата — примитивный слой для рациональной квантовой химии He.
@@ -23871,7 +23871,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`fp3_verify`** - Сердце кластера: f3_pl 0 == 0 — конкретная точка периода 3 у f_pl, проверенная vm_compute по тройной развёртке покусочной формулы. Период-3 — порождающий элемент порядка Шарковского (вынуждает все периоды), и именно он реиспользуется во всех четырёх файлах-сиблингах. Но здесь это лишь СВИДЕТЕЛЬ существования периода-3, а не запуск форсинга; форсинг-теорема в репозитории не формализована. _(sharkovskii, period-3, vm_compute, shared-base)_
-- **`f_pl_ends_and_fixed_point`** - Теорема-капстоун файла: f_pl 0==1/2 ∧ f_pl 1==0 ∧ f_pl 2/3==2/3. Имя обещает «накрытие ⟹ неподвижная точка», но содержимое — концевые значения плюс готовый рациональный корень; импликация (континуумный IVT-шаг) не доказана, а проиллюстрирована. Это базовый разделяемый свидетель, на который ссылаются Continuous/Concrete. _(covering, fixed-point, witness-only)_
+- **`f_pl_ends_and_fixed_point`** - Теорема-капстоун файла: f_pl 0==1/2 ∧ f_pl 1==0 ∧ f_pl 2/3==2/3. Прежнее имя covering_implies_fp обещало «накрытие ⟹ неподвижная точка», а содержимое — концевые значения плюс готовый рациональный корень; импликация (континуумный IVT-шаг) не доказана, а проиллюстрирована. Это базовый разделяемый свидетель, на который ссылаются Continuous/Concrete. _(covering, fixed-point, witness-only)_
 
 **Uniqueness - score 1 (exposition).** Полностью явная рациональная PL-карта f_pl и её итерации f^2..f^4 с машинно-проверенными неподвижной/периодическими точками — общая база данных кластера Шарковского.
 > _Caveat:_ Голые определения + vm_compute на одной карте; ни теорема Шарковского, ни IVT не доказаны (f_pl_ends_and_fixed_point лишь предъявляет рациональный корень). Стандартная PL-карта над Q, конкретные инстансы. Header без счёта Qed; фактически 12.
@@ -23964,7 +23964,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Lucas numbers as Markov-graph cycle counts: positivity + small orbit counts (NOT actual forcing)**
 
-- **Topic.** Defines the Lucas sequence lucas (the trace of powers of the period-3 Markov matrix), proves its first values, the recurrence L(n+2)=L(n+1)+L(n), strict positivity for all n (paired induction), and three concrete prime orbit-counts (L(p)-1)/p for p=2,3,5. The capstone 'period3_forces_all' is a misnomer: it asserts only Lucas positivity AND L(6)=18.
+- **Topic.** Defines the Lucas sequence lucas (the trace of powers of the period-3 Markov matrix), proves its first values, the recurrence L(n+2)=L(n+1)+L(n), strict positivity for all n (paired induction), and three concrete prime orbit-counts (L(p)-1)/p for p=2,3,5. The capstone lucas_all_positive_lucas_6_value was formerly named 'period3_forces_all', a misnomer: it asserts only Lucas positivity AND L(6)=18.
 - **Role.** Combinatorial core of the Sharkovskii sub-cluster: supplies lucas + lucas_positive + orbits_2/3/5, reused by SharkovskiiGolden and SharkovskiiGeneralSynthesis. Imports stdlib.SharkovskiiMarkov (for the adjacency matrix). Dec 2026: the aborted attempt lucas_growth is removed from the file (decision 540-A of 2026-12-23); earlier mentions of Abort in this record describe the state before that.
 - **Counts.** Qed 15 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Lia ZArith List Lqa; stdlib.SharkovskiiMarkov
@@ -23992,15 +23992,15 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `orbits_5` | Lemma | (L(5)-1)/5=2 — две орбиты периода 5 |
 | `lucas_growth` | (deleted) | Dec 2026: the aborted attempt is REMOVED from src; a comment line 'tried, not proved' is left in its place. Before: АБОРТИРОВАНА (Abort): L(6)>L(5)+L(4) ложно (18=18 не строго) — НЕ даёт Qed |
 | `lucas_monotone_from_2` | Lemma | L(3)>L(2) т.е. 4>3 (исправляет неудавшийся рост) |
-| `lucas_all_positive_lucas_6_value` | Theorem | ★ имя обманчиво: утверждает ТОЛЬКО (forall n, L(n)>0) И L(6)=18 — НЕ форсинг периодов |
+| `lucas_all_positive_lucas_6_value` | Theorem | ★ прежнее имя period3_forces_all обманчиво: утверждает ТОЛЬКО (forall n, L(n)>0) И L(6)=18 — НЕ форсинг периодов |
 
 **Key lemmas (deep):**
 
 - **`lucas_pos_pair`** - Единственное содержательное доказательство файла: положительность L(n) для ВСЕХ n через парную индукцию (одновременно L(n)>0 и L(n+1)>0), необходимую потому что рекуррентность двухшаговая. Стандартный приём для линейных рекуррент с положительными начальными значениями; lucas_positive — простая проекция. Это Element-сторона 'бесконечного семейства периодов': каждый ярус непуст, но семейство потенциально-бесконечно (P4). _(induction, positivity, lucas, load-bearing)_
-- **`lucas_all_positive_lucas_6_value`** - КЛЮЧЕВОЙ ЧЕСТНОСТНЫЙ ЯКОРЬ кластера: несмотря на имя 'period3 forces all', теорема НЕ доказывает форсинг — её содержание буквально (forall n, lucas n > 0) /\ lucas 6 = 18. Положительность чисел Люка трактуется как 'существуют n-циклы на графе Маркова ⟹ существуют орбиты всех периодов', но связь граф↔непрерывная карта (covering lemma, реальное ядро Шарковского) здесь НЕ замкнута. Это комбинаторный СИГНАЛ форсинга, не его доказательство. _(over-branding, misnomer, honesty, no-forcing-proof)_
+- **`lucas_all_positive_lucas_6_value`** - КЛЮЧЕВОЙ ЧЕСТНОСТНЫЙ ЯКОРЬ кластера: несмотря на прежнее имя 'period3 forces all', теорема НЕ доказывает форсинг — её содержание буквально (forall n, lucas n > 0) /\ lucas 6 = 18. Положительность чисел Люка трактуется как 'существуют n-циклы на графе Маркова ⟹ существуют орбиты всех периодов', но связь граф↔непрерывная карта (covering lemma, реальное ядро Шарковского) здесь НЕ замкнута. Это комбинаторный СИГНАЛ форсинга, не его доказательство. _(former-name-over-branding, misnomer, honesty, no-forcing-proof)_
 
 **Uniqueness - score 1 (exposition).** Чистая экспозиция чисел Люка (= след степеней матрицы периода-3) с положительностью и тремя конкретными счётами орбит; E/R/R-чтение L(n)>0 как непустоты яруса периода n.
-> _Caveat:_ ОВЕР-БРЕНДИНГ: имя 'SharkovskiiForcing' / теорема 'period3_forces_all' обещают форсинг периодов, но файл доказывает ЛИШЬ положительность чисел Люка + L(6)=18 + 3 счёта орбит — связь с реальным форсингом Шарковского НЕ установлена. Всё классично (числа Люка, рекуррентность, граф Маркова). Нет STATUS-заголовка (заголовок-однострочник). lucas_growth АБОРТИРОВАНА (исходное неравенство ложно).
+> _Caveat:_ ОВЕР-БРЕНДИНГ: имя 'SharkovskiiForcing' / прежнее имя теоремы 'period3_forces_all' (ныне lucas_all_positive_lucas_6_value) обещают форсинг периодов, но файл доказывает ЛИШЬ положительность чисел Люка + L(6)=18 + 3 счёта орбит — связь с реальным форсингом Шарковского НЕ установлена. Всё классично (числа Люка, рекуррентность, граф Маркова). Нет STATUS-заголовка (заголовок-однострочник). lucas_growth АБОРТИРОВАНА (исходное неравенство ложно).
 
 ---
 
@@ -26072,7 +26072,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 **Key lemmas (deep):**
 
-- **`flip_reflect_orbit_facts`** - Заявленный капстоун файла, но честно — это конъюнкция уже доказанных групповых лемм (flip_involution /\ reflect_involution /\ flip_reflect_commute /\ orbits_cover), а НЕ теорема блок-диагонализации. Сам файл в комментариях признаёт: настоящая 'ключевая теорема' (полный след 8x8 = сумма следов блоков, инвариантность следа при смене базиса) лишь СФОРМУЛИРОВАНА в прозе и не доказана; блоки block_pairs_07_25/block_pairs_16_34 определены, но эквивалентность их спектра спектру исходной T не установлена. То есть файл строит леса (Z2xZ2 действует, орбиты, проекторы), но не возводит редукцию. _(scaffold, group-plumbing, over-branding, ising)_
+- **`flip_reflect_orbit_facts`** - Заявленный капстоун файла, но честно — это конъюнкция уже доказанных групповых лемм (flip_involution /\ reflect_involution /\ flip_reflect_commute /\ orbits_cover), а НЕ теорема блок-диагонализации. Сам файл в комментариях признаёт: настоящая 'ключевая теорема' (полный след 8x8 = сумма следов блоков, инвариантность следа при смене базиса) лишь СФОРМУЛИРОВАНА в прозе и не доказана; блоки block_pairs_07_25/block_pairs_16_34 определены, но эквивалентность их спектра спектру исходной T не установлена. То есть файл строит леса (Z2xZ2 действует, орбиты, проекторы), но не возводит редукцию. _(scaffold, group-plumbing, former-name-over-branding, ising)_
 - **`flip_reflect_commute`** - Содержательное групповое ядро: две инволюции spin_flip и reflect коммутируют, т.е. порождают Z2xZ2. Это (вместе с покрытием орбит) и есть то, что классически гарантирует приводимость представления в блоки. Доказано перебором 8 случаев — конечная Element-проверка, корректная и полная для конкретной системы из 8 состояний. _(abelian-group, involution, Z2xZ2)_
 - **`block_entry`** - Определение симметризации T si sj + T si (flip sj): проекция на flip-чётный сектор для матрицы, коммутирующей с flip. Концептуально верный кирпич блок-проекции, но остаётся ОПРЕДЕЛЕНИЕМ — нет леммы, связывающей собственные значения block_pairs_07_25/block_pairs_16_34 с собственными значениями исходной 8x8 T. Спектральная нагрузка делегирована импортирующему Ising2DWidth3* (через #1682). _(projection, definition-only, transfer-matrix)_
 
@@ -26825,7 +26825,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Key lemmas (deep):**
 
 - **`tent_lap_double`** - Единственный содержательный структурный факт файла: lap-число тента ровно удваивается за итерацию (отсюда lap(T^n)=2^n, и в пределе h_top=ln2). Доказательство — unfold+lia. Это корректное счётное ядро энтропии (Мизюревич–Шленк / Рохлин); всё остальное в файле висит на этой рекурсии 2^n. _(lap-number, doubling, structural)_
-- **`h_top_constants_values`** - Свод: тент имеет положительную энтропию (=ln2), идентичность нулевую. ЧЕСТНО: «ln2» здесь = ln2_approx = 2#3, грубая рациональная замена (истинный ln2 ≈ 0.693, 2/3 ≈ 0.667). h_top_process на K=1,2 даёт 1/3, 4/9 — это значения формулы ln2·log2(lap)/(K+1), НЕ приближение к ln2: для тента log2(2^K)/(K+1)=K/(K+1)→1, так что процесс→ln2_approx·1=2/3, т.е. сходится к константе-заглушке, а не к настоящему ln2. Содержательная часть свода — только знак (положительность) и контраст с нулём. _(entropy, classification, over-branding-risk, rational-stub)_
+- **`h_top_constants_values`** - Свод: тент имеет положительную энтропию (=ln2), идентичность нулевую. ЧЕСТНО: «ln2» здесь = ln2_approx = 2#3, грубая рациональная замена (истинный ln2 ≈ 0.693, 2/3 ≈ 0.667). h_top_process на K=1,2 даёт 1/3, 4/9 — это значения формулы ln2·log2(lap)/(K+1), НЕ приближение к ln2: для тента log2(2^K)/(K+1)=K/(K+1)→1, так что процесс→ln2_approx·1=2/3, т.е. сходится к константе-заглушке, а не к настоящему ln2. Содержательная часть свода — только знак (положительность) и контраст с нулём. _(entropy, classification, former-name-over-branding, rational-stub)_
 
 **Uniqueness - score 2 (methods).** Счётное ядро топологической энтропии тента (lap-число = 2^n, строго удваивается) формализовано над Q; энтропия как рациональный процесс h_top_process с конкретными значениями.
 > _Caveat:_ Классическая теория (lap-число, формула Мизюревича, h_top(тент)=ln2, вариационный принцип). ОВЕРБРЕНДИНГ-риск: 'ln2'=ln2_approx=2#3 — грубая заглушка (импорт из LyapunovProcess), а h_top_process НЕ приближает истинный ln2 (значения 1/3,4/9 — артефакт формулы, предел = та же константа 2/3). Доказан только знак энтропии и рекурсия 2^n; реального вычисления ln2 нет.

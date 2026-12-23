@@ -3,7 +3,7 @@
     Elements: Berry phase, winding number, BN gap from symmetry breaking
     Roles:    sublattice symmetry -> topological protection of Dirac point
     Rules:    Berry phase = pi at K; breaking symmetry -> gap opens
-    Status:   verified | topological gap_graphene_eq_E_at_K
+    Status:   verified | topological semimetal
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
