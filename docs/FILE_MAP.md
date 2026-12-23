@@ -598,7 +598,7 @@ Auto-generated: 2026-03-28
 | ProcessProcessPhysics.v | 10 | planck_length_sq, energy_gap, entropy_max |
 | ProcessProjectiveConnection.v | 2 |  |
 | ProcessProtonDecay.v | 14 | alpha_gut, gut_mass_ratio, proton_lifetime |
-| ProcessProtonStructure.v | 14 | mass_ratio, proton_mass_process, hierarchy_process |
+| ProcessProtonStructure.v | 14 | mass_ratio, lambda_qcd_along_rg_flow, hierarchy_process |
 | ProcessQMCrossValidation.v | 8 |  |
 | ProcessQMSynthesis.v | 2 |  |
 | ProcessQuantization.v | 16 | quantization strength, vacuum energy, quantization process |
@@ -640,9 +640,9 @@ Auto-generated: 2026-03-28
 | ProcessStep11Synthesis.v | 14 | step11 experimental numbers, comparison table |
 | ProcessStep12Synthesis.v | 14 | SU(3) matrices, fermion determinant, True cleanup |
 | ProcessStep3Synthesis.v | 15 | the complete Step 3 result |
-| ProcessStep4Synthesis.v | 12 | theory_of_systems_physics_complete, final_statistics |
+| ProcessStep4Synthesis.v | 12 | step4_ten_facts_summary, step4_fraction_289_384_positive |
 | ProcessStep5Synthesis.v | 11 | step5_complete, derived/not_derived inventories |
-| ProcessStep8Synthesis.v | 13 | step8_complete, final_statistics_step8 |
+| ProcessStep8Synthesis.v | 13 | step8_complete, step8_gap_tension_and_cauchy |
 | ProcessStepASynthesis.v | 5 |  |
 | ProcessStepFinalSynthesis.v | 9 | step5_7_summary, key results from earlier files |
 | ProcessStringTension.v | 46 | neg_ln_taylor, string_tension, sigma_process |
@@ -728,7 +728,7 @@ Auto-generated: 2026-03-28
 | CFMatrixProduct.v | 14 | cf_matrix, cf_product, convergent_from_matrix |
 | CFSFTBridge.v | 10 | cf_sft_equivalence, period_eigenvalue_process |
 | CFunction.v | 10 | C_function, C_monotone |
-| CTheoremRG.v | 6 | C_rg_step, delta_C, c_theorem_with_coupling |
+| CTheoremRG.v | 6 | C_rg_step, delta_C, coupling_step_and_C_comparison |
 | CTheoremSynthesis.v | 3 | c_theorem_synthesis |
 | Category.v | 20 | objects (types), morphisms (structure-preserving maps) |
 | CategoryStatExamples.v | 16 | concrete computations across all Batch 4 modules |
@@ -754,11 +754,11 @@ Auto-generated: 2026-03-28
 | ConfinementSynthesis.v | 8 | confinement_grand_synthesis, potential_to_gap, classificatio |
 | ConnectionCircle.v | 8 | i_pow_0..3, i⁴=I cycle |
 | ConnectionSynthesis.v | 6 | All results from DistinctionConnection, GaussianSpiral, Comm |
-| ContinuumConvergence.v | 18 | convergence_at_K, error_process, W9_closed |
+| ContinuumConvergence.v | 18 | convergence_at_K, error_process, inverse_square_and_two_equalities |
 | ControlTheory.v | 21 | states (QVec n), inputs (QVec m), outputs (QVec p) |
 | ConvergenceSynthesis.v | 3 | convergence_synthesis |
 | ConvexAnalysis.v | 22 | points in domain, function values |
-| CornellPotential.v | 16 | cornell_potential, cornell_sigma0, cornell_confining |
+| CornellPotential.v | 16 | cornell_potential, cornell_sigma0, cornell_pos_at_r10 |
 | CosmologySynthesis.v | 5 | WDW equation, bounce cosmology |
 | CoulombKernel.v | 10 | Coulomb kernel K(M,i,j), lattice discretization |
 | CreditScoring.v | 22 | features (list Q), weights (list Q), scores (Q) |
@@ -780,14 +780,14 @@ Auto-generated: 2026-03-28
 | DynamicalZeta.v | 11 | zeta_det_2x2, zeta_coeff, golden_zeta_fib |
 | EdgeStates.v | 10 | Bulk energy bands from d_z, edge state eigenvalue, gap analy |
 | EigenvalueUnification.v | 5 |  |
-| EinsteinTensorProcess.v | 16 | einstein_G, einstein_process, einstein_equation_vacuum |
+| EinsteinTensorProcess.v | 16 | einstein_G, einstein_process, deficit_angle_at_valence_6_again |
 | EntanglementEntropy.v | 15 |  |
 | EntanglementFromGreen.v | 12 | eigenvalue ratios, entanglement probabilities, entropy appro |
 | EntropyConvergenceRate.v | 12 | entropy_oscillation, entropy_distance |
 | EntropyProcess.v | 29 | fib, phi_process, h_golden_process, h_full_process |
 | EntropyProcessSynthesis.v | 4 | entropy_process_synthesis |
 | EntropySynthesis.v | 7 | chaos_trinity |
-| EntropyTransferConnection.v | 8 | gap_as_entropy, entropy_unifies_gauge_and_dynamics |
+| EntropyTransferConnection.v | 8 | gap_as_entropy, ln2_constants_equal_and_gap_1_pos |
 | Estimation.v | 18 | parameter estimates, likelihoods, prior/posterior |
 | EulerProductQ.v | 18 | primes_list, euler_factor_2, euler_product_2, partial produc |
 | ExactPartitionFunction.v | 8 | Z_b1, free_energy, entropy_thermo |
@@ -859,7 +859,7 @@ Auto-generated: 2026-03-28
 | HartreeConvergence.v | 8 | Geometric error bound qpow, iteration error estimates |
 | HartreeProcess.v | 15 | Mixing parameter, potential mixing function, convergence pro |
 | HartreeSynthesis.v | 7 | Padé approximant, Coulomb kernel, Hartree convergence bound |
-| HausdorffDimension.v | 9 | cantor_count, cantor_width, hausdorff_dim_cantor, dim_proces |
+| HausdorffDimension.v | 9 | cantor_count, cantor_width, cantor_log_ratio_approx, dim_proces |
 | HeatKernelLattice.v | 13 | heat_kernel, heat_ratio, spectral_dimension_indicator |
 | HeisenbergFiniteSize.v | 14 | heisenberg_error, error_norm_sq, relative_error_sq |
 | HeisenbergReturn.v | 15 | X_op, P_op (position/momentum), XP_comm (commutator matrix) |
@@ -867,7 +867,7 @@ Auto-generated: 2026-03-28
 | HeisenbergUncertainty.v | 10 | comm_exp_K2, comm_exp_K3, uncertainty bounds |
 | Hessian.v | 22 | function f, derivative f', second derivative f'', step size  |
 | HolographicBound.v | 11 | satisfies_holographic_bound, bh_entropy, bh_horizon_area |
-| HolographicEntropy.v | 12 | sphere_area_coefficient, G_newton, planck_area, bekenstein_e |
+| HolographicEntropy.v | 12 | sphere_area_coefficient, G_newton, four_G_newton, bekenstein_e |
 | HolographicKac.v | 9 | boundary_sites, interior_sites, total_sites, boundary_fracti |
 | HolographicSynthesis.v | 7 | all definitions from Boundary, Entropy, Bound, Kac modules |
 | HomologySynthesis.v | 5 |  |
@@ -1058,7 +1058,7 @@ Auto-generated: 2026-03-28
 | RydbergProcess.v | 18 | rydberg process, rydberg_correction, concrete correction val |
 | RydbergSynthesis.v | 7 | rydberg energies, rydberg_correction, convergence bounds |
 | SFTClassification.v | 10 | newton_identity_2x2, tr_pow_determines_spectrum, strictly_fi |
-| SFTClassificationSynthesis.v | 9 | three_sft_classification, process_strictly_finer |
+| SFTClassificationSynthesis.v | 9 | three_sft_classification, diag_traces_differ_same_top_entry |
 | SFTEntropyGeneral.v | 16 | mat_pow, tr_pow, h_sft_process, even_shift matrix |
 | SSHModel.v | 10 | Hopping parameters v (intra) and w (inter), winding number |
 | SU3Attempt.v | 14 | SU(n) dimensions, Lie algebra decomposition, Gell-Mann trace |
@@ -1135,7 +1135,7 @@ Auto-generated: 2026-03-28
 | TimeSeries.v | 16 | observations (nat -> Q), windows (list Q) |
 | TopoPhaseSynthesis.v | 1 |  |
 | TopologicalDistinction.v | 7 | Topological vs trivial phases, boundary detection |
-| TopologicalEntropy.v | 9 | tent_lap, h_top_tent, h_top_process, entropy_classification |
+| TopologicalEntropy.v | 9 | tent_lap, h_top_tent, h_top_process, h_top_constants_values |
 | TopologicalProcessRefinement.v | 10 | Concentrated vs uniform Berry curvature distributions |
 | Topology.v | 19 | points in Q, subsets (Q -> Prop), open balls, functions Q -> |
 | TopologySynthesis.v | 5 | Berry curvature, Chern number, topological distinction |
@@ -1161,7 +1161,7 @@ Auto-generated: 2026-03-28
 | VectorSpace.v | 27 | vectors (abstract carrier) |
 | VerificationTable.v | 9 | concrete checks across Ising, random walks, Fibonacci |
 | WassersteinConvergence.v | 6 | refinement_plan_2to4, refinement_plan_4to8 |
-| WassersteinProcess.v | 12 | W1_at_K, transpose_plan, W1 metric properties |
+| WassersteinProcess.v | 12 | plan_cost_at_K, transpose_plan, W1 metric properties |
 | WassersteinRefinement.v | 7 | refinement_cost, total_refinement |
 | Z2Invariant.v | 11 | Sign products at TRIM points, Z2 parity |
 | ZetaLeibnizUnification.v | 12 | zeta(2) partial sums, Leibniz partial sums, Wallis partial p |
@@ -1237,7 +1237,7 @@ Auto-generated: 2026-03-28
 | KineticCommutatorSynthesis.v | 8 | kinetic_commutator_grand, operator_summary, laplacian_struct |
 | RGUncertaintyFlow.v | 15 | hbar_flow, rg_step_ratio, hbar_drop |
 | ResolutionUncertainty.v | 12 | resolution, eff_hbar, tradeoff_product, capacity |
-| UncertaintyBand.v | 15 | tr_comm_sq, rms_eigenvalue, bandwidth |
+| UncertaintyBand.v | 15 | tr_comm_sq, mean_square_formula, bandwidth |
 | UncertaintyBandSynthesis.v | 8 | band_grand, scaling_summary, convergence_to_half |
 
 ## src/stdlib/molecule (8 files, 87 Qed)

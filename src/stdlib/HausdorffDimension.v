@@ -1,6 +1,6 @@
 (** * HausdorffDimension.v -- Steps 0, 1, 2 of the Cantor rule and the fraction 2/3
-    Elements: cantor_count, cantor_width, hausdorff_dim_cantor, dim_process
-    Roles:    hausdorff_dim_cantor → ratio of two typed-in fractions standing for ln(2), ln(3)
+    Elements: cantor_count, cantor_width, cantor_log_ratio_approx, dim_process
+    Roles:    cantor_log_ratio_approx → ratio of two typed-in fractions standing for ln(2), ln(3)
     Rules:    0 < 2/3 < 1; dim_process does not depend on K by definition
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
@@ -54,10 +54,10 @@ Proof. unfold cantor_width. vm_compute. reflexivity. Qed.
 Definition ln2_q : Q := 2#3.
 Definition ln3_q : Q := 1.
 
-Definition hausdorff_dim_cantor : Q := ln2_q / ln3_q.
+Definition cantor_log_ratio_approx : Q := ln2_q / ln3_q.
 
-Lemma hausdorff_cantor_value : hausdorff_dim_cantor == 2#3.
-Proof. unfold hausdorff_dim_cantor, ln2_q, ln3_q. field. Qed.
+Lemma hausdorff_cantor_value : cantor_log_ratio_approx == 2#3.
+Proof. unfold cantor_log_ratio_approx, ln2_q, ln3_q. field. Qed.
 
 (* ================================================================== *)
 (*  DIMENSION AS PROCESS                                               *)
@@ -67,17 +67,17 @@ Proof. unfold hausdorff_dim_cantor, ln2_q, ln3_q. field. Qed.
     The K cancels! d_K = ln(2)/ln(3) for all K.
     Process is CONSTANT. *)
 
-Definition dim_process (K : nat) : Q := hausdorff_dim_cantor.
+Definition dim_process (K : nat) : Q := cantor_log_ratio_approx.
 
 Theorem dim_process_constant : forall K1 K2,
   dim_process K1 == dim_process K2.
 Proof. intros. unfold dim_process. reflexivity. Qed.
 
-(** 0 < 2/3 < 1 for the fraction hausdorff_dim_cantor *)
+(** 0 < 2/3 < 1 for the fraction cantor_log_ratio_approx *)
 Theorem dim_is_fractal :
-  0 < hausdorff_dim_cantor /\ hausdorff_dim_cantor < 1.
+  0 < cantor_log_ratio_approx /\ cantor_log_ratio_approx < 1.
 Proof.
-  unfold hausdorff_dim_cantor, ln2_q, ln3_q.
+  unfold cantor_log_ratio_approx, ln2_q, ln3_q.
   split.
   - field_simplify. lra.
   - field_simplify. lra.

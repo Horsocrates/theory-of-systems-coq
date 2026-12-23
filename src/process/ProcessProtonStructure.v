@@ -1,7 +1,7 @@
 (** * ProcessProtonStructure.v — A Model Ratio from the Algebraic Lambda_QCD
     Theory of Systems - Phase 41: Proton Mass Structure (File 2)
 
-    Elements: mass_ratio, proton_mass_process, hierarchy_process
+    Elements: mass_ratio, lambda_qcd_along_rg_flow, hierarchy_process
     Roles:    a model ratio in place of m_p/M_GUT
     Rules:    lambda_qcd = 1/(1+x) in place of exp(−x), x = 1/(2β₀g²)
     Status:   complete
@@ -71,15 +71,15 @@ Proof. intros. unfold iterated_ratio. simpl. ring. Qed.
 
 (** The sequence K -> lambda_qcd at g² = rg_iterate 1 K / 4.
     It bears the name of the proton mass; no mass is computed here *)
-Definition proton_mass_process (N_c N_f : nat) : RealProcess :=
+Definition lambda_qcd_along_rg_flow (N_c N_f : nat) : RealProcess :=
   fun K =>
     let g2_K := rg_iterate 1 K / 4 in
     lambda_qcd N_c N_f g2_K.
 
 (** At K=0: coupling = 1, g² = 1/4 *)
 Lemma proton_mass_at_0 :
-  proton_mass_process 3%nat 6%nat 0%nat == lambda_qcd 3%nat 6%nat (1#4).
-Proof. unfold proton_mass_process. simpl. reflexivity. Qed.
+  lambda_qcd_along_rg_flow 3%nat 6%nat 0%nat == lambda_qcd 3%nat 6%nat (1#4).
+Proof. unfold lambda_qcd_along_rg_flow. simpl. reflexivity. Qed.
 
 (** Concrete value at K=0 *)
 Lemma lambda_qcd_at_quarter :
@@ -89,7 +89,7 @@ Proof. unfold lambda_qcd, exp_neg_crude, dim_trans_exponent, beta_0, pi_approx.
 
 (** The mass at K=0 is positive *)
 Lemma proton_mass_0_positive :
-  0 < proton_mass_process 3%nat 6%nat 0%nat.
+  0 < lambda_qcd_along_rg_flow 3%nat 6%nat 0%nat.
 Proof.
   rewrite proton_mass_at_0, lambda_qcd_at_quarter.
   unfold Qlt. simpl. lia.
@@ -97,7 +97,7 @@ Qed.
 
 (** The mass at K=0 is less than 1 (in lattice units) *)
 Lemma proton_mass_0_small :
-  proton_mass_process 3%nat 6%nat 0%nat < 1.
+  lambda_qcd_along_rg_flow 3%nat 6%nat 0%nat < 1.
 Proof.
   rewrite proton_mass_at_0, lambda_qcd_at_quarter.
   unfold Qlt. simpl. lia.
@@ -135,7 +135,7 @@ Theorem model_ratio_between_0_and_1 :
      ✓ mass_ratio > 0 at g² = 4/9
      ✓ mass_ratio < 1 at g² = 4/9
      ✓ both follow from the value 49/148
-     ✓ proton_mass_process is a sequence over Q by definition
+     ✓ lambda_qcd_along_rg_flow is a sequence over Q by definition
 
      NOT DERIVED:
      ? m_p << M_GUT, exponential suppression, absence of fine-tuning
@@ -153,6 +153,6 @@ Theorem phase_41_complete :
   (* Λ_QCD in the model: 1/(1+x) in place of exp(−x) *)
   (* Stated here: the model ratio at g² = 4/9 is less than 1 *)
   (* Naturalness of the hierarchy is not stated *)
-  (* proton_mass_process is a sequence over Q by definition *)
+  (* lambda_qcd_along_rg_flow is a sequence over Q by definition *)
   mass_ratio 3%nat 6%nat (4#9) < 1.
 Proof. unfold mass_ratio. exact lambda_qcd_small. Qed.

@@ -31,7 +31,7 @@ Proof. exact area_law_factor_eq_2x2. Qed.
 
 (** Step 3: Entropy = Area / Planck area, with Planck area = 4G = 1/25. *)
 Theorem chain_step3_entropy :
-  planck_area == 1 # 25 /\ bekenstein_entropy 1 == 25.
+  four_G_newton == 1 # 25 /\ bekenstein_entropy 1 == 25.
 Proof.
   split.
   - exact four_G_newton_value.
@@ -70,7 +70,7 @@ Theorem holographic_grand_synthesis :
   (* 1 bit per distinction *)
   info_per_distinction == 1 /\
   (* Planck area from G *)
-  planck_area == 1 # 25 /\
+  four_G_newton == 1 # 25 /\
   (* BH entropy grows with mass *)
   bh_entropy 1 < bh_entropy 2 /\
   (* Lattice boundary dominates *)
@@ -89,7 +89,7 @@ Qed.
 Theorem information_on_boundaries :
   forall (n : nat),
   entropy_from_area (boundary_area n) == boundary_area n /\
-  bekenstein_entropy (inject_Z (Z.of_nat n) * planck_area) == inject_Z (Z.of_nat n).
+  bekenstein_entropy (inject_Z (Z.of_nat n) * four_G_newton) == inject_Z (Z.of_nat n).
 Proof.
   intros n. split.
   - apply entropy_identity.

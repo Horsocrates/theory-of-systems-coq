@@ -1,5 +1,5 @@
 (** * SFTClassificationSynthesis.v -- Traces of powers for five concrete matrices
-    Elements: three_sft_classification, process_strictly_finer
+    Elements: three_sft_classification, diag_traces_differ_same_top_entry
     Roles:    traces tell apart two diagonal matrices with the same top entry 2
     Rules:    tr(M^K) for K up to 4; that {tr(M^K)}_K fixes the spectrum is not proved here
     Status:   Stdlib
@@ -65,7 +65,7 @@ Proof. unfold tr_pow, mat_pow, diag_2m1. vm_compute. reflexivity. Qed.
 (** The same top left entry 2, different traces at K=1.
     λ_max and h_top do not occur in the statement.
     diag(2,-1) has a negative entry, so it is not a matrix of an SFT. *)
-Theorem process_strictly_finer :
+Theorem diag_traces_differ_same_top_entry :
   (* The same top left entry 2 *)
   mat_entry diag_21 0 0 == 2 /\
   mat_entry diag_2m1 0 0 == 2 /\

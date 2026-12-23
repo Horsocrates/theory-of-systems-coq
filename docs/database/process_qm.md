@@ -14,7 +14,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 - **Role.** Leaf of the process-QM branch (parallels projective/QuantumTower, physics/QState). Self-contained (QArith).
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Lia, ZArith, List, PeanoNat, Lqa; ToS: process_qm.QuantumFromVibration; ToS: process_qm.MeasurementProcess
-- **E/R/R.** _Elements:_ состояния с N компонентами (конечны); спектр. _Roles:_ гильбертово пространство = роль-процесс; спектр растёт со стадией. _Rules:_ state_is_finite; trace_equals_eigensum; list_length_2_lt_4. _P4:_ состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit).
+- **E/R/R.** _Elements:_ состояния с N компонентами (конечны); спектр. _Roles:_ гильбертово пространство = роль-процесс; спектр растёт со стадией. _Rules:_ state_is_finite; zero_two_four_two_sum_8; list_length_2_lt_4. _P4:_ состояние конечно на каждой стадии (Element); гильбертово пространство — процесс (role-limit).
 - **Classical counterpart.** Finite-dimensional Hilbert space, the inner-product axioms, trace = sum of eigenvalues and a growing spectrum are standard QM; NEW only as the P4 framing (the state is finite at each stage, the spectrum grows as a process).
 - **Tags.** process-qm, hilbert, process, methods
 
@@ -24,7 +24,7 @@ _Generated from `process_qm.json` by `generate.ps1` - do not edit by hand; edit 
 |---|---|---|
 | `state_has_N_components/state_is_finite` | Lemma | ★ состояние конечно |
 | `ip_commutativity/ip_pythagoras/ip_nonneg_self_concrete` | Lemma | аксиомы скалярного произведения |
-| `eigenvalue_count_4/trace_equals_eigensum/spectrum_N2/spectrum_N4/list_length_2_lt_4/inner_product_and_lists_summary` | Lemma/Theorem | ★ trace=сумма с.з., спектр растёт |
+| `eigenvalue_count_4/zero_two_four_two_sum_8/spectrum_N2/spectrum_N4/list_length_2_lt_4/inner_product_and_lists_summary` | Lemma/Theorem | ★ trace=сумма с.з., спектр растёт |
 
 **Key lemmas (deep):**
 

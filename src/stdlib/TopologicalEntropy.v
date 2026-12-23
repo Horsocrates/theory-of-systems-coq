@@ -1,5 +1,5 @@
 (** * TopologicalEntropy.v -- The numbers 2^n and constants named h_top
-    Elements: tent_lap, h_top_tent, h_top_process, entropy_classification
+    Elements: tent_lap, h_top_tent, h_top_process, h_top_constants_values
     Roles:    numbers named after the lap number and the entropy; no map is defined
     Rules:    tent_lap doubles at each step; the limit and chaos are not proved here
     Status:   Stdlib
@@ -80,7 +80,7 @@ Proof. unfold h_top_process, tent_lap, ln2_approx. vm_compute. reflexivity. Qed.
 (** Variational principle h_top(f) = sup_μ h_μ(f): not proved here.
     The theorem below gives two constants and one sign. *)
 
-Theorem entropy_classification :
+Theorem h_top_constants_values :
   h_top_tent == ln2_approx /\
   h_top_identity == 0 /\
   0 < h_top_tent.

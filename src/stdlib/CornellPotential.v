@@ -1,5 +1,5 @@
 (** * CornellPotential.v -- V(r) = -2Z/r + sigma*r at rational points r = (i+1)/M
-    Elements: cornell_potential, cornell_sigma0, cornell_confining
+    Elements: cornell_potential, cornell_sigma0, cornell_pos_at_r10
     Roles:    Values at i = 0, 1, 4, 9, 99 for Z = 1, M = 10; signs at some of them
     Rules:    All Q arithmetic, no Admitted
     Status:   Stdlib
@@ -69,7 +69,7 @@ Lemma cornell_confining_val :
   cornell_potential 1 (1#10) 10 nat99 == (4#5).
 Proof. unfold cornell_potential, nat99. vm_compute. reflexivity. Qed.
 
-Lemma cornell_confining :
+Lemma cornell_pos_at_r10 :
   cornell_potential 1 (1#10) 10 nat99 > 0.
 Proof. rewrite cornell_confining_val. lra. Qed.
 

@@ -18,7 +18,7 @@ Proof. unfold ssh_gap_at_pi, band_energy_sq. ring. Qed.
 (** ★ edge_count_id c₁ is c₁ by definition; the count at a boundary is not proved here *)
 Definition edge_count_id (c1 : nat) : nat := c1.
 
-Lemma trivial_no_edge : edge_count_id 0 = 0%nat.
+Lemma edge_count_id_0 : edge_count_id 0 = 0%nat.
 Proof. reflexivity. Qed.
 
 Lemma edge_count_id_1 : edge_count_id 1 = 1%nat.

@@ -27,10 +27,10 @@ From ToS Require Import gauge.ExactMassGap.
 (* ================================================================== *)
 
 (** Topological charge density at site x: q(x) ∈ Q.
-    In this file winding_number is 0 for every list of links;
+    In this file zero_winding_number is 0 for every list of links;
     the winding of a general configuration is not defined. *)
 
-Definition winding_number (links : list Q) : Z :=
+Definition zero_winding_number (links : list Q) : Z :=
   0%Z. (* Trivial vacuum has Q=0 *)
 
 (** On a finite lattice with K sites:
@@ -73,22 +73,22 @@ Qed.
 
 (** Topological charge is bounded *)
 Lemma winding_bounded : forall links,
-  (Z.abs (winding_number links) <= 0)%Z.
+  (Z.abs (zero_winding_number links) <= 0)%Z.
 Proof.
-  intros. unfold winding_number. simpl. lia.
+  intros. unfold zero_winding_number. simpl. lia.
 Qed.
 
 (** Winding of empty config *)
-Lemma winding_empty : winding_number [] = 0%Z.
+Lemma winding_empty : zero_winding_number [] = 0%Z.
 Proof. reflexivity. Qed.
 
 (** Winding of trivial config *)
-Lemma trivial_winding : winding_number [0; 0] = 0%Z.
+Lemma trivial_winding : zero_winding_number [0; 0] = 0%Z.
 Proof. reflexivity. Qed.
 
 (** Winding of trivial config at any size *)
 Lemma trivial_winding_repeat : forall n,
-  winding_number (repeat (0:Q) n) = 0%Z.
+  zero_winding_number (repeat (0:Q) n) = 0%Z.
 Proof. intros. reflexivity. Qed.
 
 (** Max winding is nonneg *)
@@ -103,7 +103,7 @@ Proof. intros. unfold max_winding. lia. Qed.
 
 (** Topological charge process *)
 Definition Q_process : RealProcess :=
-  fun K => inject_Z (winding_number (repeat (0:Q) (S K))).
+  fun K => inject_Z (zero_winding_number (repeat (0:Q) (S K))).
 
 (** Topological charge = 0 for trivial vacuum *)
 Lemma Q_process_trivial : forall n, Q_process n == 0.
@@ -262,7 +262,7 @@ Proof. intros. unfold p4_truncation. simpl. ring. Qed.
 
 (** |Q| ≤ K+1 for the winding number, which is 0 by definition *)
 Theorem zero_winding_le_volume :
-  forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z.
+  forall K, (Z.abs (zero_winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z.
 Proof.
   intros K. rewrite trivial_winding_repeat. simpl.
   unfold max_winding. lia.
@@ -270,7 +270,7 @@ Qed.
 
 (** Topological density for trivial vacuum = 0 *)
 Theorem topological_density_trivial : forall K,
-  inject_Z (Z.abs (winding_number (repeat (0:Q) (S K)))) /
+  inject_Z (Z.abs (zero_winding_number (repeat (0:Q) (S K)))) /
   inject_Z (Z.of_nat (S K)) == 0.
 Proof.
   intros K. rewrite trivial_winding_repeat. simpl.
@@ -330,11 +330,11 @@ Theorem sectors_form_winding_facts :
   (* Stated below:
      1. The number 2K+1 is positive
      2. χ·θ²/2 is non-negative for χ > 0
-     3. winding_number [0; 0] = 0
+     3. zero_winding_number [0; 0] = 0
      The strong CP problem itself stays the horizon *)
   (forall K, (2 * K + 1 > 0)%nat) /\
   (forall theta chi, 0 < chi -> 0 <= chi * theta * theta / 2) /\
-  (winding_number [0; 0] = 0%Z).
+  (zero_winding_number [0; 0] = 0%Z).
 Proof.
   split; [|split].
   - exact two_K_plus_1_positive.
@@ -353,7 +353,7 @@ Theorem strong_cp_summary :
      Why θ is small in nature is not derived: horizon *)
   (forall K, (2 * K + 1 > 0)%nat) /\
   (forall chi theta, 0 < chi -> ~(theta == 0) -> 0 < chi * theta * theta / 2) /\
-  (forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z).
+  (forall K, (Z.abs (zero_winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z).
 Proof.
   split; [|split].
   - exact two_K_plus_1_positive.
@@ -365,13 +365,13 @@ Theorem phase_C1_complete :
   (* Stated below:
      the number 2K+1 is positive
      χ·θ²/2 is non-negative for χ > 0
-     |Q| ≤ K+1 and winding_number [0; 0] = 0
+     |Q| ≤ K+1 and zero_winding_number [0; 0] = 0
      Naturalness of θ=0 is not stated
      A limit of large volume is not stated *)
   (forall K, (2 * K + 1 > 0)%nat) /\
   (forall theta chi, 0 < chi -> 0 <= chi * theta * theta / 2) /\
-  (forall K, (Z.abs (winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z) /\
-  (winding_number [0; 0] = 0%Z).
+  (forall K, (Z.abs (zero_winding_number (repeat (0:Q) (S K))) <= max_winding (S K))%Z) /\
+  (zero_winding_number [0; 0] = 0%Z).
 Proof.
   split; [|split; [|split]].
   - exact two_K_plus_1_positive.

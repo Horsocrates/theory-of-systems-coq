@@ -81,12 +81,12 @@ Proof. intros. ring. Qed.
 (** so it is not inside SO(D). Its role as the symmetry under P4 is a reading. *)
 
 (** ★ REPLACEMENT *)
-Definition os3_covariance_proved : Prop :=
+Definition os3_toy_facts : Prop :=
   (forall (j : nat) (beta : Q) (M : nat), exists (num : Z) (den : BinNums.positive), transfer_eigenvalue j beta M = num # den) /\
   (Nat.pow 2 4 * fact 4 = 384)%nat /\
   0 < transfer_eigenvalue 0 1 O.
 
-Theorem os3_toy_facts_hold : os3_covariance_proved.
+Theorem os3_toy_facts_hold : os3_toy_facts.
 Proof.
   split; [|split].
   - exact os3_eigenvalues_real.

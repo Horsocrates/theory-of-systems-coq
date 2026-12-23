@@ -1,5 +1,5 @@
 (** * EinsteinTensorProcess.v — the function 2M/r³ on shells and checks with 22/7
-    Elements: einstein_G, einstein_process, einstein_equation_vacuum
+    Elements: einstein_G, einstein_process, deficit_angle_at_valence_6_again
     Roles:    einstein_G and einstein_with_matter are given formulas, not derived ones
     Rules:    Values at k = 9, 14, 19; angle arithmetic at valence 6 and 5
     Status:   Stdlib (Gap C.1)
@@ -84,7 +84,7 @@ Proof. unfold deficit_angle, two_pi_approx, equilateral_angle. unfold Qeq. simpl
 Lemma deficit_curved : deficit_angle 5 == 22 # 21.
 Proof. unfold deficit_angle, two_pi_approx, equilateral_angle. unfold Qeq. simpl. lia. Qed.
 
-Theorem einstein_equation_vacuum :
+Theorem deficit_angle_at_valence_6_again :
   deficit_angle 6 == 0.
 Proof. exact deficit_flat. Qed.
 

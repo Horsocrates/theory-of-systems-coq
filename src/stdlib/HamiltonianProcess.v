@@ -30,7 +30,7 @@ Proof. unfold harmonic_hamiltonian, diagonal_op, inject_Z. simpl. field. Qed.
 Lemma harmonic_E2 : harmonic_hamiltonian (fun k => if Nat.eqb k 2 then 1 else 0) 2%nat == 5 # 2.
 Proof. unfold harmonic_hamiltonian, diagonal_op, inject_Z. simpl. field. Qed.
 
-Lemma harmonic_gap : (3#2) - (1#2) == 1.
+Lemma three_halves_minus_half : (3#2) - (1#2) == 1.
 Proof. ring. Qed.
 
 Lemma harmonic_eigenprocess : forall n,

@@ -1,5 +1,5 @@
 (** * WassersteinProcess.v — Cost of transport plans as process
-    Elements: W1_at_K, transpose_plan, costs of named plans
+    Elements: plan_cost_at_K, transpose_plan, costs of named plans
     Roles:    each plan has its cost; the least cost over all plans is not treated
     Rules:    All values exact Q, process indexed by K
     Status:   Stdlib
@@ -69,16 +69,16 @@ Qed.
 (* ================================================================== *)
 
 (** At resolution K: distributions are in Q^{K+1} *)
-(** W1_at_K: cost of plan number K of a given sequence; no minimum is taken *)
-Definition W1_at_K (plan_process : nat -> TransportPlan) (K : nat) : Q :=
+(** plan_cost_at_K: cost of plan number K of a given sequence; no minimum is taken *)
+Definition plan_cost_at_K (plan_process : nat -> TransportPlan) (K : nat) : Q :=
   transport_cost (plan_process K) lattice_cost K.
 
 (** Process is well-defined: a finite ratio BY TYPE at each K (June 2026:
     was the vacuous `exists q, _ == q`). *)
 Theorem W1_process_defined : forall pp K,
-  exists (num : Z) (den : BinNums.positive), W1_at_K pp K = num # den.
+  exists (num : Z) (den : BinNums.positive), plan_cost_at_K pp K = num # den.
 Proof.
-  intros. destruct (W1_at_K pp K) as [num den]. exists num, den. reflexivity.
+  intros. destruct (plan_cost_at_K pp K) as [num den]. exists num, den. reflexivity.
 Qed.
 
 (* ================================================================== *)

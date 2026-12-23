@@ -1,5 +1,5 @@
 (** * UncertaintyBand.v — Values of four formulas named after a commutator trace
-    Elements: tr_comm_sq, rms_eigenvalue, bandwidth_chain, eigenvalue_gap
+    Elements: tr_comm_sq, mean_square_formula, bandwidth_chain, eigenvalue_gap
     Roles:    each is set by definition: (K-1)/2, (K-1)/(2K), 2, 2/K
     Rules:    values at single K and single comparisons; no matrix, no limit
     Status:   complete
@@ -36,34 +36,34 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 (** (K-1)/(2K) = tr_comm_sq K / K: a mean of squares, no square root is taken *)
-Definition rms_eigenvalue (K : nat) : Q :=
+Definition mean_square_formula (K : nat) : Q :=
   (inject_Z (Z.of_nat K) - 1) / (2 * inject_Z (Z.of_nat K)).
 
-Lemma rms_eigenvalue_100_value : rms_eigenvalue 100 == 99#200.
+Lemma mean_square_formula_100_value : mean_square_formula 100 == 99#200.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma rms_eigenvalue_1000_value : rms_eigenvalue 1000 == 999#2000.
+Lemma mean_square_formula_1000_value : mean_square_formula 1000 == 999#2000.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma rms_eigenvalue_10 : rms_eigenvalue 10 == 9#20.
+Lemma mean_square_formula_10 : mean_square_formula 10 == 9#20.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma rms_eigenvalue_4 : rms_eigenvalue 4 == 3#8.
+Lemma mean_square_formula_4 : mean_square_formula 4 == 3#8.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  Part III: Monotone Approach to 1/2                                 *)
 (* ================================================================== *)
 
-(** rms_eigenvalue at K=10 is below its value at K=100; the next lemma compares K=100 and K=1000 *)
-Lemma rms_eigenvalue_10_lt_100 : rms_eigenvalue 10 < rms_eigenvalue 100.
+(** mean_square_formula at K=10 is below its value at K=100; the next lemma compares K=100 and K=1000 *)
+Lemma mean_square_formula_10_lt_100 : mean_square_formula 10 < mean_square_formula 100.
 Proof.
-  unfold rms_eigenvalue. vm_compute. reflexivity.
+  unfold mean_square_formula. vm_compute. reflexivity.
 Qed.
 
-Lemma rms_eigenvalue_100_lt_1000 : rms_eigenvalue 100 < rms_eigenvalue 1000.
+Lemma mean_square_formula_100_lt_1000 : mean_square_formula 100 < mean_square_formula 1000.
 Proof.
-  unfold rms_eigenvalue. vm_compute. reflexivity.
+  unfold mean_square_formula. vm_compute. reflexivity.
 Qed.
 
 (* ================================================================== *)

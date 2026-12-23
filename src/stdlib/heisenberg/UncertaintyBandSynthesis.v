@@ -29,22 +29,22 @@ Proof.
 Qed.
 
 Theorem rms_convergence :
-  rms_eigenvalue 4 == 3#8 /\
-  rms_eigenvalue 10 == 9#20 /\
-  rms_eigenvalue 100 == 99#200 /\
-  rms_eigenvalue 1000 == 999#2000.
+  mean_square_formula 4 == 3#8 /\
+  mean_square_formula 10 == 9#20 /\
+  mean_square_formula 100 == 99#200 /\
+  mean_square_formula 1000 == 999#2000.
 Proof.
-  split; [exact rms_eigenvalue_4|].
-  split; [exact rms_eigenvalue_10|].
-  split; [exact rms_eigenvalue_100_value|].
-  exact rms_eigenvalue_1000_value.
+  split; [exact mean_square_formula_4|].
+  split; [exact mean_square_formula_10|].
+  split; [exact mean_square_formula_100_value|].
+  exact mean_square_formula_1000_value.
 Qed.
 
 Theorem monotone_approach :
-  rms_eigenvalue 10 < rms_eigenvalue 100 /\
-  rms_eigenvalue 100 < rms_eigenvalue 1000.
+  mean_square_formula 10 < mean_square_formula 100 /\
+  mean_square_formula 100 < mean_square_formula 1000.
 Proof.
-  split; [exact rms_eigenvalue_10_lt_100|exact rms_eigenvalue_100_lt_1000].
+  split; [exact mean_square_formula_10_lt_100|exact mean_square_formula_100_lt_1000].
 Qed.
 
 Theorem gap_convergence :
@@ -62,19 +62,19 @@ Qed.
 (* ================================================================== *)
 
 (** In the limit K -> infinity, rms -> 1/2.
-    We verify: rms_eigenvalue K = (K-1)/(2K) = 1/2 - 1/(2K).
+    We verify: mean_square_formula K = (K-1)/(2K) = 1/2 - 1/(2K).
     Concrete: 1/2 - rms(K) = 1/(2K) *)
 
-Lemma half_minus_rms_10 : (1#2) - rms_eigenvalue 10 == 1#20.
+Lemma half_minus_rms_10 : (1#2) - mean_square_formula 10 == 1#20.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma half_minus_rms_100 : (1#2) - rms_eigenvalue 100 == 1#200.
+Lemma half_minus_rms_100 : (1#2) - mean_square_formula 100 == 1#200.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma half_minus_rms_1000 : (1#2) - rms_eigenvalue 1000 == 1#2000.
+Lemma half_minus_rms_1000 : (1#2) - mean_square_formula 1000 == 1#2000.
 Proof. vm_compute. reflexivity. Qed.
 
 (** The deficit shrinks: 1/(2·100) < 1/(2·10) *)
 Lemma deficit_shrinks :
-  (1#2) - rms_eigenvalue 100 < (1#2) - rms_eigenvalue 10.
+  (1#2) - mean_square_formula 100 < (1#2) - mean_square_formula 10.
 Proof. vm_compute. reflexivity. Qed.
