@@ -7074,7 +7074,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 **Linear acyclic dependency chain L1->doubly-stochastic->Schur->second-law->memory as numbered nat steps**
 
 - **Topic.** Encodes the ToS second-law derivation chain as five numbered nat steps (1..5) with a depends_on relation (each step depends only on its predecessor), proving the per-link dependencies, strict acyclic ordering, transitivity (L1 < memory), and that the chain starts at zero entropy (S_0 == 0, re-exported from DistinctionPrior).
-- **Role.** Tiny meta/bookkeeping leaf in src/stdlib/foundations/. Imports stdlib.foundations.DistinctionPrior (for S_0 / process_starts_at_zero). 'Circle opened' = the claim that the derivation is a LINEAR chain, not a circular argument. Documentation-as-Coq; not a mathematical result.
+- **Role.** Tiny meta/bookkeeping leaf in src/stdlib/foundations/. Imports stdlib.foundations.DistinctionPrior (for S_0 / S_0_eq_zero). 'Circle opened' = the claim that the derivation is a LINEAR chain, not a circular argument. Documentation-as-Coq; not a mathematical result.
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Coq: QArith Lia Lqa; ToS: stdlib.foundations.DistinctionPrior
 - **E/R/R.** _Elements:_ пять шагов вывода как натуральные числа (step_L1..step_memory = 1..5), отношение depends_on. _Roles:_ каждый шаг = звено цепи вывода (L1 -> doubly_stochastic -> Schur -> second_law -> memory); depends_on = ребро зависимости. _Rules:_ конституция = ацикличность + линейность: depends_on a b := (b+1 = a), т.е. каждый шаг зависит ТОЛЬКО от предыдущего; строгий порядок step_i < step_{i+1}. _P4:_ цепь конечна и линейно упорядочена (нат. числа) — «круг разомкнут»: вывод не цикличен, а заканчивается на дне S_0==0 (нулевая энтропия = нет различений). Чисто конечная, разрешимая lia-структура; математического содержания за пределами учёта порядка нет.
@@ -7100,11 +7100,11 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `chain_acyclic_34` | Lemma | step_schur < step_second_law |
 | `chain_acyclic_45` | Lemma | step_second_law < step_memory |
 | `chain_L1_lt_memory` | Lemma | транзитивность: step_L1 < step_memory |
-| `chain_starts_at_zero` | Lemma | ★ S_0 == 0 (цепь стартует с нулевой энтропии; = process_starts_at_zero) |
+| `chain_starts_at_zero` | Lemma | ★ S_0 == 0 (цепь стартует с нулевой энтропии; = S_0_eq_zero) |
 
 **Key lemmas (deep):**
 
-- **`chain_starts_at_zero`** - Единственное звено к содержательному слою: цепь зацеплена на дно DistinctionPrior — S_0 == 0 (нулевая энтропия = нет различений в начале процесса). Доказательство — прямой реэкспорт process_starts_at_zero. Содержательно это лишь крепление учётной цепочки к стартовой точке энтропийного процесса, а не самостоятельный результат. _(entropy, bootstrap, second-law)_
+- **`chain_starts_at_zero`** - Единственное звено к содержательному слою: цепь зацеплена на дно DistinctionPrior — S_0 == 0 (нулевая энтропия = нет различений в начале процесса). Доказательство — прямой реэкспорт S_0_eq_zero. Содержательно это лишь крепление учётной цепочки к стартовой точке энтропийного процесса, а не самостоятельный результат. _(entropy, bootstrap, second-law)_
 - **`chain_L1_lt_memory`** - Транзитивность строгого порядка от первой посылки до памяти/стрелы времени (lia на конкретных 1<5). 'Размыкает круг': утверждает, что вывод второго закона ЛИНЕЕН (DAG-цепь), а не цикличен. Это методологическое/учётное утверждение о форме аргумента, формализованное тривиально через нат-порядок; математической глубины нет. _(acyclicity, linear-order, no-circularity)_
 
 **Uniqueness - score 0 (infrastructure).** Учётная/мета-проверка: цепь вывода второго закона (L1->doubly-stochastic->Schur->second-law->memory) формализована как линейный ацикличный порядок из 5 нат-шагов, со стартом на нулевой энтропии — «круг разомкнут».
@@ -7163,7 +7163,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | name | kind | role |
 |---|---|---|
 | `S_0` | Definition | начальное состояние процесса: S_0:Q := 0 (нет различений) |
-| `process_starts_at_zero` | Lemma | S_0 == 0 (vm_compute) |
+| `S_0_eq_zero` | Lemma | S_0 == 0 (vm_compute) |
 | `natural_nail` | Definition | естественный набор := PH_nail |
 | `natural_nail_is_PH` | Lemma | natural_nail = PH_nail (reflexivity) |
 | `PH_extra_assumptions` | Definition | счётчик допущений PH := 0 |
@@ -7174,17 +7174,17 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `occam_prefers_PH_over_BB` | Lemma | PH_extra < BB_extra (lia): Оккам выбирает PH над BB |
 | `occam_prefers_PH_over_TwoNail` | Lemma | PH_extra < TwoNail_extra (lia): Оккам выбирает PH над TwoNail |
 | `PH_is_minimal` | Lemma | ★ forall n:NailedSet, extra(PH)<=extra(n) (destruct по 3 случаям) |
-| `distinction_prior_implies_PH` | Lemma | S_0==0 -> natural_nail=PH (импликация-связка, посылка не используется) |
-| `no_past_hypothesis_needed` | Lemma | PH_extra=0 /\ S_0==0: PH ничего не требует сверх нулевого старта |
+| `natural_nail_is_PH_unused_premise` | Lemma | S_0==0 -> natural_nail=PH (импликация-связка, посылка не используется) |
+| `assigned_ph_zero_and_S_0_zero` | Lemma | PH_extra=0 /\ S_0==0: PH ничего не требует сверх нулевого старта |
 | `assigned_bb_one_and_ph_lt_bb` | Lemma | BB_extra=1 /\ PH_extra<BB_extra: BB требует постулата флуктуации |
 
 **Key lemmas (deep):**
 
 - **`PH_is_minimal`** - Единственная универсально-квантифицированная лемма файла: для ЛЮБОГО nailed-set число доп-допущений PH не больше. Доказана исчерпывающим destruct n; simpl; lia по трём конструкторам — то есть это свойство ВРУЧНУЮ присвоенной функции extra_assumptions (0/1/2 в NailedSets.v), а не выведенная мера сложности. Несёт оккамовский вывод 'PH победитель', но опирается на постулированную нумерологию допущений. _(occam, minimality, exhaustive-destruct)_
-- **`distinction_prior_implies_PH`** - Заявленная сердцевина — 'нулевой старт влечёт PH' — но доказательство intros _; reflexivity: посылка S_0==0 ОТБРАСЫВАЕТСЯ, natural_nail=PH верно по определению независимо. Импликация риторическая, а не логически нагруженная; честный статус — связка-наблюдение, не теорема о следовании. _(framing, vacuous-hypothesis, honesty-flag)_
+- **`natural_nail_is_PH_unused_premise`** - Заявленная сердцевина — 'нулевой старт влечёт PH' — но доказательство intros _; reflexivity: посылка S_0==0 ОТБРАСЫВАЕТСЯ, natural_nail=PH верно по определению независимо. Импликация риторическая, а не логически нагруженная; честный статус — связка-наблюдение, не теорема о следовании. _(framing, vacuous-hypothesis, honesty-flag)_
 
 **Uniqueness - score 1 (exposition).** ToS-обрамление космологического Past Hypothesis: низкоэнтропийное начало = старт процесса различения с S_0=0, поэтому PH оккамовски минимален (0 доп-допущений против 1 у BB, 2 у TwoNail).
-> _Caveat:_ Past Hypothesis vs Boltzmann Brain + бритва Оккама — классическая дискуссия (Albert, Carroll). Числа допущений 0/1/2 ПОСТУЛИРОВАНЫ вручную (NailedSets.extra_assumptions), не выведены; S_0=0 — определение, не результат. distinction_prior_implies_PH игнорирует свою посылку (intros _). Только обрамление.
+> _Caveat:_ Past Hypothesis vs Boltzmann Brain + бритва Оккама — классическая дискуссия (Albert, Carroll). Числа допущений 0/1/2 ПОСТУЛИРОВАНЫ вручную (NailedSets.extra_assumptions), не выведены; S_0=0 — определение, не результат. natural_nail_is_PH_unused_premise игнорирует свою посылку (intros _). Только обрамление.
 
 ---
 
@@ -7309,7 +7309,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `nail_true_ph` | Lemma | nail_true_prop PH_nail |
 | `nail_true_two` | Lemma | nail_true_prop TwoNail |
 | `extra_assumptions` | Definition | ★ счётчик допущений Оккама: BB=1, PH=0, TwoNail=2 |
-| `occam_ph_simplest` | Lemma | extra(PH)=0 (reflexivity) |
+| `assigned_count_ph_0` | Lemma | extra(PH)=0 (reflexivity) |
 | `occam_bb_needs_one` | Lemma | extra(BB)=1 |
 | `occam_two_needs_two` | Lemma | extra(TwoNail)=2 |
 | `occam_prefers_PH` | Lemma | extra(PH) < extra(BB) (simpl; lia) |

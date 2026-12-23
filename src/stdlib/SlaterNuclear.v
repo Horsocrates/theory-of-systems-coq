@@ -15,9 +15,9 @@ Import ListNotations.
 From ToS Require Import stdlib.SlaterBasis.
 
 (* ================================================================== *)
-(*  NUCLEAR ATTRACTION: V_ab = -(Z/M) Σ_i φ_a(i)·φ_b(i)/(i+1)       *)
-(*  On lattice, r_i = (i+1)/M, so 1/r_i = M/(i+1)                    *)
-(*  V_ab = -(Z) Σ_i φ_a(i)·φ_b(i)/(i+1) / M                         *)
+(*  With r_i = (i+1)/M and step 1/M the lattice integral of -Z/r      *)
+(*  is -Z Σ_i φ_a(i)·φ_b(i)/(i+1); the definition below is 1/M of     *)
+(*  it. Energy -0.449 at M = 3 comes with this factor (no theorem).   *)
 (* ================================================================== *)
 
 Fixpoint sum_Q (f : nat -> Q) (n : nat) : Q :=

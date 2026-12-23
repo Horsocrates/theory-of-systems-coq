@@ -243,7 +243,7 @@ Proof.
 Qed.
 
 (** If every fs j has bound B, then every finite sum norm_sq_n n (fs j) is at most B *)
-Theorem L2_complete_bound : forall (fs : nat -> L2Element) (B : Q),
+Theorem L2_family_common_bound : forall (fs : nat -> L2Element) (B : Q),
   (forall j, in_L2 (fs j) B) ->
   forall j n, norm_sq_n n (fs j) <= B.
 Proof.

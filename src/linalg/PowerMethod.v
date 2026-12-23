@@ -297,7 +297,7 @@ Qed.
 (* ========================================================================= *)
 
 (** r^k ≤ 1 for 0 ≤ r < 1; no iteration and no error term occur here *)
-Theorem convergence_rate_diag_bound : forall (r : Q) k,
+Theorem Qpow_le_1_below_1 : forall (r : Q) k,
   0 <= r -> r < 1 ->
   Qpow r k <= 1.
 Proof.
@@ -355,6 +355,6 @@ Qed.
 (*           rayleigh_diag_basis_constant                                   *)
 (*  Part III: power_iterate_scale, power_iterate_add                        *)
 (*  Part IV: rayleigh_symmetric_selfadjoint, rayleigh_nonneg_diag_basis     *)
-(*  Part V: convergence_rate_diag_bound, power_ratio_decreasing             *)
+(*  Part V: Qpow_le_1_below_1, power_ratio_decreasing                       *)
 (*  Part VI: power_method_summary                                           *)
 (* ========================================================================= *)

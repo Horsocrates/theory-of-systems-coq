@@ -14,7 +14,7 @@ Open Scope Q_scope.
 Definition S_0 : Q := 0.
 
 (* S_0 is 0 by definition; no process and no entropy are defined here *)
-Lemma process_starts_at_zero : S_0 == 0.
+Lemma S_0_eq_zero : S_0 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* natural_nail is a second name for PH_nail, set by definition *)
@@ -51,14 +51,14 @@ Proof.
 Qed.
 
 (* natural_nail = PH_nail holds by definition; the premise S_0 == 0 is not used *)
-Lemma distinction_prior_implies_PH :
+Lemma natural_nail_is_PH_unused_premise :
   S_0 == 0 -> natural_nail = PH_nail.
 Proof.
   intros _. reflexivity.
 Qed.
 
 (* Two equalities to zero: the number assigned to PH, and S_0 *)
-Lemma no_past_hypothesis_needed :
+Lemma assigned_ph_zero_and_S_0_zero :
   PH_extra_assumptions = 0%nat /\ S_0 == 0.
 Proof.
   split.

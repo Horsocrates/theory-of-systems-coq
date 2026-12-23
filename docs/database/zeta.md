@@ -575,7 +575,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Role.** Zeta/RH (Li criterion). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 35 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.ExplicitFormula
-- **E/R/R.** _Elements:_ коэффициенты Ли; биномы. _Roles:_ критерий Ли как RH-эквивалент. _Rules:_ li_on_line_nonneg; li_criterion_holds/computable. _P4:_ критерий Ли РАЗРЕШИМ (li_linear_model_is_fraction) над Q; Li-коэффициенты неотрицательны на линии (Element).
+- **E/R/R.** _Elements:_ коэффициенты Ли; биномы. _Roles:_ критерий Ли как RH-эквивалент. _Rules:_ li_on_line_nonneg; li_linear_model_nonneg_holds/computable. _P4:_ критерий Ли РАЗРЕШИМ (li_linear_model_is_fraction) над Q; Li-коэффициенты неотрицательны на линии (Element).
 - **Classical counterpart.** Li's criterion (RH iff all Li coefficients nonnegative) is a classical equivalent of RH; NEW: nothing — exact Q Li-coefficient bounds, nonneg on the line, computable, structural.
 - **Tags.** zeta, li-criterion, RH, computable, new-framing
 
@@ -583,7 +583,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 
 | name | kind | role |
 |---|---|---|
-| `binom li_modulus_sq li_contribution_bound li_bound_on_line lambda_lower li_growth_rate li_linear_model_nonneg_all li_criterion_holds/li_linear_model_is_fraction li_on_line_nonneg zeta_partial_and_linear_model_facts` | Definition/Lemma | ★ коэффициенты Ли, RH-критерий, разрешимость June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `binom li_modulus_sq li_contribution_bound li_bound_on_line lambda_lower li_growth_rate li_linear_model_nonneg_all li_linear_model_nonneg_holds/li_linear_model_is_fraction li_on_line_nonneg zeta_partial_and_linear_model_facts` | Definition/Lemma | ★ коэффициенты Ли, RH-критерий, разрешимость June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 | `binom_0_r` | Lemma |  |
 | `binom_gt` | Lemma |  |
 | `binom_n_n` | Lemma |  |
@@ -1262,7 +1262,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 - **Role.** Zeta/RH (zero migration process). Self-contained. June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md.
 - **Counts.** Qed 28 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith.QArith, QArith.Qabs, micromega.Lqa, micromega.Lia; ToS: CauchyReal; ToS: SeriesConvergence; ToS: zeta.ZetaProcess; ToS: zeta.ComplexZeta; ToS: zeta.PartialSumZeros; ToS: zeta.ZeroCountingProcess; ToS: zeta.LogZeta
-- **E/R/R.** _Elements:_ миграция нулей; отклонение пар. _Roles:_ миграция как процесс; несмещённость к 1/2. _Rules:_ paired_deviation_zero; paired_deviations_cancel; cumulative_variance_bounded. _P4:_ миграция нулей как процесс с НЕСМЕЩЁННЫМ (к 1/2) отклонением и ограниченной дисперсией над Q.
+- **E/R/R.** _Elements:_ миграция нулей; отклонение пар. _Roles:_ миграция как процесс; несмещённость к 1/2. _Rules:_ paired_deviation_zero; paired_deviations_cancel; inv_square_partial_sum_bounded. _P4:_ миграция нулей как процесс с НЕСМЕЩЁННЫМ (к 1/2) отклонением и ограниченной дисперсией над Q.
 - **Classical counterpart.** Tracking how perturbed zeros migrate (bounded perturbation, pairs centered at 1/2, unbiased migration) is a heuristic; NEW: only the P4 framing: zero migration as a process with unbiased (centered-at-1/2) deviation and bounded cumulative variance.
 - **Tags.** zeta, zero-migration, unbiased, new-framing
 
@@ -1271,7 +1271,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | name | kind | role |
 |---|---|---|
 | `perturbation_size` | Definition |  |
-| `inv_succ_term cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term cumulative_variance_bounded paired_deviations_cancel/paired_deviations_cancel_holds/unbiased_centered` | Definition/Lemma/Theorem | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
+| `inv_succ_term cumulative_perturbation reflect_involution average_is_half deviation_antisymmetric paired_deviation_zero variance_term inv_square_partial_sum_bounded paired_deviations_cancel/paired_deviations_cancel_holds/unbiased_centered` | Definition/Lemma/Theorem | миграция, несмещённость, ограниченная дисперсия June 2026 wave-4 sweep: vacuous computability-shams (exists q, _ == q) replaced by the by-type finite-ratio form or real identities; see UNIQUENESS.md. |
 | `perturbation_bound_pos` | Lemma |  |
 | `perturbation_bound_nonneg` | Lemma |  |
 | `perturbation_bound_eq` | Lemma |  |
@@ -1289,9 +1289,9 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `variance_term_nonneg` | Lemma |  |
 | `variance_term_eq` | Lemma |  |
 | `variance_le_perturbation` | Lemma |  |
-| `cumulative_variance` | Definition |  |
-| `cumulative_variance_nonneg` | Lemma |  |
-| `cumulative_variance_increasing` | Lemma |  |
+| `inv_square_partial_sum` | Definition |  |
+| `inv_square_partial_sum_nonneg` | Lemma |  |
+| `inv_square_partial_sum_increasing` | Lemma |  |
 | `variance_step_nonneg` | Lemma |  |
 | `variance_step_bounded` | Lemma |  |
 | `reflection_and_series_facts` | Theorem |  |

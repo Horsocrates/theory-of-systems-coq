@@ -7581,7 +7581,7 @@
     "cluster": "stdlib",
     "title": "Linear acyclic dependency chain L1->doubly-stochastic->Schur->second-law->memory as numbered nat steps",
     "topic": "Encodes the ToS second-law derivation chain as five numbered nat steps (1..5) with a depends_on relation (each step depends only on its predecessor), proving the per-link dependencies, strict acyclic ordering, transitivity (L1 < memory), and that the chain starts at zero entropy (S_0 == 0, re-exported from DistinctionPrior).",
-    "role": "Tiny meta/bookkeeping leaf in src/stdlib/foundations/. Imports stdlib.foundations.DistinctionPrior (for S_0 / process_starts_at_zero). 'Circle opened' = the claim that the derivation is a LINEAR chain, not a circular argument. Documentation-as-Coq; not a mathematical result.",
+    "role": "Tiny meta/bookkeeping leaf in src/stdlib/foundations/. Imports stdlib.foundations.DistinctionPrior (for S_0 / S_0_eq_zero). 'Circle opened' = the claim that the derivation is a LINEAR chain, not a circular argument. Documentation-as-Coq; not a mathematical result.",
     "qed": 10, "admitted": 0, "axioms": 0,
     "imports": ["Coq: QArith Lia Lqa", "ToS: stdlib.foundations.DistinctionPrior"],
     "err": {
@@ -7606,10 +7606,10 @@
       {"name": "chain_acyclic_34", "kind": "Lemma", "role": "step_schur < step_second_law"},
       {"name": "chain_acyclic_45", "kind": "Lemma", "role": "step_second_law < step_memory"},
       {"name": "chain_L1_lt_memory", "kind": "Lemma", "role": "транзитивность: step_L1 < step_memory"},
-      {"name": "chain_starts_at_zero", "kind": "Lemma", "role": "★ S_0 == 0 (цепь стартует с нулевой энтропии; = process_starts_at_zero)"}
+      {"name": "chain_starts_at_zero", "kind": "Lemma", "role": "★ S_0 == 0 (цепь стартует с нулевой энтропии; = S_0_eq_zero)"}
     ],
     "key_lemmas": [
-      {"name": "chain_starts_at_zero", "analysis": "Единственное звено к содержательному слою: цепь зацеплена на дно DistinctionPrior — S_0 == 0 (нулевая энтропия = нет различений в начале процесса). Доказательство — прямой реэкспорт process_starts_at_zero. Содержательно это лишь крепление учётной цепочки к стартовой точке энтропийного процесса, а не самостоятельный результат.", "tags": ["entropy", "bootstrap", "second-law"]},
+      {"name": "chain_starts_at_zero", "analysis": "Единственное звено к содержательному слою: цепь зацеплена на дно DistinctionPrior — S_0 == 0 (нулевая энтропия = нет различений в начале процесса). Доказательство — прямой реэкспорт S_0_eq_zero. Содержательно это лишь крепление учётной цепочки к стартовой точке энтропийного процесса, а не самостоятельный результат.", "tags": ["entropy", "bootstrap", "second-law"]},
       {"name": "chain_L1_lt_memory", "analysis": "Транзитивность строгого порядка от первой посылки до памяти/стрелы времени (lia на конкретных 1<5). 'Размыкает круг': утверждает, что вывод второго закона ЛИНЕЕН (DAG-цепь), а не цикличен. Это методологическое/учётное утверждение о форме аргумента, формализованное тривиально через нат-порядок; математической глубины нет.", "tags": ["acyclicity", "linear-order", "no-circularity"]}
     ],
     "classical_counterpart": "There is no classical mathematical counterpart: this is a bookkeeping DAG (a 5-node total order over nat) asserting that the project's own second-law derivation (doubly-stochastic + Schur-convexity/majorization => 2nd law => memory/arrow) is acyclic rather than circular. The only substantive tie-in (S_0 == 0) is re-exported. The majorization/2nd-law mathematics lives in other files (DistinctionPrior and the foundations cluster), not here.",
@@ -7676,7 +7676,7 @@
     },
     "lemmas": [
       {"name": "S_0", "kind": "Definition", "role": "начальное состояние процесса: S_0:Q := 0 (нет различений)"},
-      {"name": "process_starts_at_zero", "kind": "Lemma", "role": "S_0 == 0 (vm_compute)"},
+      {"name": "S_0_eq_zero", "kind": "Lemma", "role": "S_0 == 0 (vm_compute)"},
       {"name": "natural_nail", "kind": "Definition", "role": "естественный набор := PH_nail"},
       {"name": "natural_nail_is_PH", "kind": "Lemma", "role": "natural_nail = PH_nail (reflexivity)"},
       {"name": "PH_extra_assumptions", "kind": "Definition", "role": "счётчик допущений PH := 0"},
@@ -7687,19 +7687,19 @@
       {"name": "occam_prefers_PH_over_BB", "kind": "Lemma", "role": "PH_extra < BB_extra (lia): Оккам выбирает PH над BB"},
       {"name": "occam_prefers_PH_over_TwoNail", "kind": "Lemma", "role": "PH_extra < TwoNail_extra (lia): Оккам выбирает PH над TwoNail"},
       {"name": "PH_is_minimal", "kind": "Lemma", "role": "★ forall n:NailedSet, extra(PH)<=extra(n) (destruct по 3 случаям)"},
-      {"name": "distinction_prior_implies_PH", "kind": "Lemma", "role": "S_0==0 -> natural_nail=PH (импликация-связка, посылка не используется)"},
-      {"name": "no_past_hypothesis_needed", "kind": "Lemma", "role": "PH_extra=0 /\\ S_0==0: PH ничего не требует сверх нулевого старта"},
+      {"name": "natural_nail_is_PH_unused_premise", "kind": "Lemma", "role": "S_0==0 -> natural_nail=PH (импликация-связка, посылка не используется)"},
+      {"name": "assigned_ph_zero_and_S_0_zero", "kind": "Lemma", "role": "PH_extra=0 /\\ S_0==0: PH ничего не требует сверх нулевого старта"},
       {"name": "assigned_bb_one_and_ph_lt_bb", "kind": "Lemma", "role": "BB_extra=1 /\\ PH_extra<BB_extra: BB требует постулата флуктуации"}
     ],
     "key_lemmas": [
       {"name": "PH_is_minimal", "analysis": "Единственная универсально-квантифицированная лемма файла: для ЛЮБОГО nailed-set число доп-допущений PH не больше. Доказана исчерпывающим destruct n; simpl; lia по трём конструкторам — то есть это свойство ВРУЧНУЮ присвоенной функции extra_assumptions (0/1/2 в NailedSets.v), а не выведенная мера сложности. Несёт оккамовский вывод 'PH победитель', но опирается на постулированную нумерологию допущений.", "tags": ["occam", "minimality", "exhaustive-destruct"]},
-      {"name": "distinction_prior_implies_PH", "analysis": "Заявленная сердцевина — 'нулевой старт влечёт PH' — но доказательство intros _; reflexivity: посылка S_0==0 ОТБРАСЫВАЕТСЯ, natural_nail=PH верно по определению независимо. Импликация риторическая, а не логически нагруженная; честный статус — связка-наблюдение, не теорема о следовании.", "tags": ["framing", "vacuous-hypothesis", "honesty-flag"]}
+      {"name": "natural_nail_is_PH_unused_premise", "analysis": "Заявленная сердцевина — 'нулевой старт влечёт PH' — но доказательство intros _; reflexivity: посылка S_0==0 ОТБРАСЫВАЕТСЯ, natural_nail=PH верно по определению независимо. Импликация риторическая, а не логически нагруженная; честный статус — связка-наблюдение, не теорема о следовании.", "tags": ["framing", "vacuous-hypothesis", "honesty-flag"]}
     ],
     "uniqueness": {
       "score": 1,
       "level": "exposition",
       "claim": "ToS-обрамление космологического Past Hypothesis: низкоэнтропийное начало = старт процесса различения с S_0=0, поэтому PH оккамовски минимален (0 доп-допущений против 1 у BB, 2 у TwoNail).",
-      "caveat": "Past Hypothesis vs Boltzmann Brain + бритва Оккама — классическая дискуссия (Albert, Carroll). Числа допущений 0/1/2 ПОСТУЛИРОВАНЫ вручную (NailedSets.extra_assumptions), не выведены; S_0=0 — определение, не результат. distinction_prior_implies_PH игнорирует свою посылку (intros _). Только обрамление."
+      "caveat": "Past Hypothesis vs Boltzmann Brain + бритва Оккама — классическая дискуссия (Albert, Carroll). Числа допущений 0/1/2 ПОСТУЛИРОВАНЫ вручную (NailedSets.extra_assumptions), не выведены; S_0=0 — определение, не результат. natural_nail_is_PH_unused_premise игнорирует свою посылку (intros _). Только обрамление."
     },
     "tags": ["arrow-of-time", "past-hypothesis", "boltzmann-brain", "occam", "toy-model", "framing"]
   },
@@ -7831,7 +7831,7 @@
       {"name": "nail_true_ph", "kind": "Lemma", "role": "nail_true_prop PH_nail"},
       {"name": "nail_true_two", "kind": "Lemma", "role": "nail_true_prop TwoNail"},
       {"name": "extra_assumptions", "kind": "Definition", "role": "★ счётчик допущений Оккама: BB=1, PH=0, TwoNail=2"},
-      {"name": "occam_ph_simplest", "kind": "Lemma", "role": "extra(PH)=0 (reflexivity)"},
+      {"name": "assigned_count_ph_0", "kind": "Lemma", "role": "extra(PH)=0 (reflexivity)"},
       {"name": "occam_bb_needs_one", "kind": "Lemma", "role": "extra(BB)=1"},
       {"name": "occam_two_needs_two", "kind": "Lemma", "role": "extra(TwoNail)=2"},
       {"name": "occam_prefers_PH", "kind": "Lemma", "role": "extra(PH) < extra(BB) (simpl; lia)"}

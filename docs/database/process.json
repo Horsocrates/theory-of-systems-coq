@@ -8104,7 +8104,7 @@
       {"name": "scale_in_L2", "kind": "Lemma", "role": "c·f ∈ ℓ² с границей c²B"},
       {"name": "L2_cauchy_seq", "kind": "Definition", "role": "последовательность Коши в ℓ²: разности малы по норме"},
       {"name": "L2_pointwise_cauchy", "kind": "Theorem", "role": "★ ℓ²-Коши ⟹ покоординатная Коши (каждая координата)"},
-      {"name": "L2_complete_bound", "kind": "Theorem", "role": "ограниченная Коши-последовательность имеет ограниченный предел (норм-оценка)"},
+      {"name": "L2_family_common_bound", "kind": "Theorem", "role": "ограниченная Коши-последовательность имеет ограниченный предел (норм-оценка)"},
       {"name": "L2_dist", "kind": "Definition", "role": "ℓ²-расстояние = norm_sq_n(f−g)"},
       {"name": "L2_dist_nonneg", "kind": "Lemma", "role": "0 ≤ L2_dist"},
       {"name": "L2_dist_sym", "kind": "Lemma", "role": "симметрия L2_dist"},
@@ -8117,15 +8117,15 @@
       {"name": "L2_norm_cauchy", "analysis": "Стержень ℓ²-конструкции в духе P4: элемент «в ℓ²» определён как ограниченность монотонно растущего норм-процесса, и тогда сам норм-процесс автоматически Коши (monotone_bounded_Cauchy из ProcessBounds). Это переписывает классическое «частичные суммы Σf_k² сходятся ⟺ ряд абсолютно сходится» как процессное «ограничен ⟹ Коши», БЕЗ обращения к завершённому ℝ-пределу: ℓ² есть процесс {Qⁿ}, а не гильбертово пространство. Математически — стандартная теорема о монотонной ограниченной последовательности.", "tags": ["l2", "monotone-bounded", "cauchy", "P4-framing"]},
       {"name": "ip_bounded_by_norms", "analysis": "Конечномерное Cauchy–Schwarz ⟨f,g⟩²_n ≤ ‖f‖²_n‖g‖²_n, поднятое (через cauchy_schwarz_n из ProcessFiniteDim) на каждый срез процесса. Это несущая аналитическая лемма (даёт ip_process_diff_bounded и оправдывает ℓ²-скалярное произведение как процесс). Классика дословно — неравенство Коши–Буняковского–Шварца; новизна только в том, что оно живёт по-срезно над Q без перехода к пределу.", "tags": ["cauchy-schwarz", "inner-product", "finite-dim", "classical"]}
     ],
-    "classical_counterpart": "The sequence space ℓ² (square-summable sequences) as a Hilbert space, with the Cauchy–Schwarz inequality, Bessel's inequality, Parseval's identity, and ℓ² completeness (Riesz–Fischer). DIFFERS here: ℓ² is re-cast as the POTENTIAL process {Qⁿ} (n→∞), 'membership' = boundedness of the monotone norm process (⟹ Cauchy), and everything is finite/per-slice over Q with NO completed Hilbert space — Parseval/Bessel are stated in finite (partial-sum) form, and 'completeness' is only a uniform bound on bounded Cauchy sequences (L2_complete_bound), NOT a constructed limit element.",
+    "classical_counterpart": "The sequence space ℓ² (square-summable sequences) as a Hilbert space, with the Cauchy–Schwarz inequality, Bessel's inequality, Parseval's identity, and ℓ² completeness (Riesz–Fischer). DIFFERS here: ℓ² is re-cast as the POTENTIAL process {Qⁿ} (n→∞), 'membership' = boundedness of the monotone norm process (⟹ Cauchy), and everything is finite/per-slice over Q with NO completed Hilbert space — Parseval/Bessel are stated in finite (partial-sum) form, and 'completeness' is only a uniform bound on bounded Cauchy sequences (L2_family_common_bound), NOT a constructed limit element.",
     "uniqueness": {
       "score": 3,
       "level": "new-framing",
       "claim": "ℓ² переосмыслено как ПОТЕНЦИАЛЬНЫЙ процесс {Qⁿ} (P4): принадлежность = ограниченность монотонного норм-процесса ⟹ Коши; Cauchy–Schwarz/Parseval/Bessel и оценка полноты — все по-срезно над Q, без завершённого гильбертова пространства.",
-      "caveat": "Классика: пространство ℓ², Коши–Шварц, Бессель, Парсеваль, полнота (Рисс–Фишер). Здесь всё конечно/по-срезно: Парсеваль/Бессель — в частичной форме; «полнота» = лишь равномерная оценка ограниченной Коши-последовательности (L2_complete_bound), а не построенный предел-элемент. Ново только обрамление {Qⁿ}-процесс, не теоремы."
+      "caveat": "Классика: пространство ℓ², Коши–Шварц, Бессель, Парсеваль, полнота (Рисс–Фишер). Здесь всё конечно/по-срезно: Парсеваль/Бессель — в частичной форме; «полнота» = лишь равномерная оценка ограниченной Коши-последовательности (L2_family_common_bound), а не построенный предел-элемент. Ново только обрамление {Qⁿ}-процесс, не теоремы."
     },
     "tags": ["l2", "hilbert-space", "cauchy-schwarz", "parseval", "bessel", "completeness", "process-real", "P4", "process"],
-    "notes": "STATUS header says 25 Qed — ACTUAL 21 Qed (header drift: header says 25, actual 21). 0 own axioms; 0 Admitted. 'Completeness' here is only a uniform bound (L2_complete_bound), not a Riesz–Fischer limit construction."
+    "notes": "STATUS header says 25 Qed — ACTUAL 21 Qed (header drift: header says 25, actual 21). 0 own axioms; 0 Admitted. 'Completeness' here is only a uniform bound (L2_family_common_bound), not a Riesz–Fischer limit construction."
   },
 {
     "num": 856,

@@ -12,7 +12,7 @@
     constructively, with 0 axioms, via the Lagrange identity
         (Σaᵢ²)(Σbᵢ²) − (Σaᵢbᵢ)²  =  Σ_{i<k}(aᵢ·b_k − a_k·bᵢ)²  ≥  0.
     Together with the completeness infrastructure of ProcessL2.v (L2_dist,
-    L2_cauchy_seq, L2_complete_bound, L2_is_process) this gives the L²-as-function-
+    L2_cauchy_seq, L2_family_common_bound, L2_is_process) this gives the L²-as-function-
     space core: an inner product, Cauchy–Schwarz, and process completeness. The full
     quotient Hilbert space and orthonormal bases (infinite-dimensional) remain a
     P4-boundary.
