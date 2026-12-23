@@ -2,11 +2,11 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**382 files / 6183 Qed.** Score distribution: s5=0 / s4=19 / s3=173 / s2=138 / s1=39 / s0=13
+**382 files / 6183 Qed.** Score distribution: s5=0 / s4=19 / s3=166 / s2=143 / s1=41 / s0=13
 
 ---
 
-## #691 - `src/process/Process2DPhysics.v` - score 3 (new-framing)
+## #691 - `src/process/Process2DPhysics.v` - score 2 (methods)
 
 **2D string tension sigma_2D=-ln(gamma^2) at 4 couplings; spatial plaquette creates confinement 1D lacks**
 
@@ -59,7 +59,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`dimension_upgrade_sigma`** - Заявленный 'ключевой результат' файла: при beta=8 одномерная щель масс обнуляется (mass_gap_2x2 8 == 0, деконфайнмент), а двумерная остаётся положительной (sigma_2d 8 1 = 3/4), то есть добавление пространственной плакеты СОЗДАЁТ конфайнмент там, где 1D его теряет. Это честное наблюдение о структуре собственных значений 4x4-матрицы, а не теорема о континуальном пределе: обе стороны — конкретные рациональные значения, импортированные из gauge/Gap2D (gap_vanishes_at_8, gap_anti_at_8). Содержательно интересен контраст dimension-upgrade, но это переупаковка уже доказанных gauge-фактов в наблюдаемую sigma. _(dimension-upgrade, confinement, string-tension, re-framing)_
 - **`sigma_2d_monotone`** - sigma_2d монотонно растёт на четырёх образцах beta=1,2,4,8 (усиление конфайнмента со связью). Доказывается переписыванием в рациональные значения и lra. Тонкость, отмеченная самим автором в соседнем файле: при order=1 neg_ln_taylor(x)=x, так что sigma_2d = 1-gamma^2 — это НЕ настоящий -ln, и 'монотонность' здесь — монотонность аргумента, а не физического натяжения; знак тренда совпадает лишь случайно на этой выборке. Честность требует читать это как order-1 суррогат. _(monotonicity, order-1-surrogate, sampled, caveat)_
 
-**Uniqueness - score 3 (new-framing).** Существующая 2D gauge-инфраструктура (собственные значения трансфер-матрицы) перевыражена как process-наблюдаемая натяжения струны sigma_2D=-ln(gamma^2) на сетке beta, с наглядным контрастом 1D-деконфайнмент / 2D-конфайнмент (dimension upgrade).
+**Uniqueness - score 2 (methods).** Существующая 2D gauge-инфраструктура (собственные значения трансфер-матрицы) перевыражена как process-наблюдаемая натяжения струны sigma_2D=-ln(gamma^2) на сетке beta, с наглядным контрастом 1D-деконфайнмент / 2D-конфайнмент (dimension upgrade).
 > _Caveat:_ Классическая решёточная калибровочная теория (Вильсон, area law, Osterwalder-Seiler). Ново только process-обрамление наблюдаемой. Честные ограничения: order-1 Тейлор = суррогат -ln (sigma=1-gamma^2, не настоящий логарифм); 'конфайнмент при всех beta' проверен на 4 точках, не на континууме; нет предела непрерывности; phase_51_complete доказывает лишь 0<3/4.
 
 ---
@@ -119,7 +119,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #693 - `src/process/Process3DGlueball.v` - score 3 (new-framing)
+## #693 - `src/process/Process3DGlueball.v` - score 2 (methods)
 
 **3D (2+1D) glueball energy E2-E1 from 4x4 eigenvalues at beta=4; honest m_G/sigma~1 vs lattice 4.7**
 
@@ -161,7 +161,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`glueball_positive_4`** - Кульминация спектра: масса глюбола m_G = E2 - E1 = (37/64) - (1/4) = 21/64 > 0 при beta=4, order=1. Положительность следует из second_gap > first_gap, то есть из упорядочивания собственных значений ev_q < ev_minus. Содержательно: положительная масса связанного состояния выведена из конкретной 4x4-структуры. Честность встроена в сам файл (комментарий Part III): отношение m_G/sigma ~ 1 в этой упрощённой модели, тогда как решёточное SU(2) даёт ~4.7 — недостающие поперечные глюонные возбуждения названы прямо. _(glueball-mass, spectrum, positivity, honest-gap)_
 - **`glueball_energy`** - Определение наблюдаемой массы глюбола как разности двух -ln-энергий: neg_ln_taylor(second_gap) - neg_ln_taylor(first_gap). При order=1 это вырождается в second_gap - first_gap (настоящий логарифм НЕ берётся) — то есть и здесь order-1 = суррогат -ln. Определение задаёт словарь спектра (first_gap/second_gap), который импортирует и переиспользует Process2DWeakCoupling (#692); в этом смысле #693 — маленький провайдер vocabulary внутри 2D/3D-волны. _(definition, vocabulary-provider, order-1-surrogate)_
 
-**Uniqueness - score 3 (new-framing).** 2+1D глюбольный спектр (first/second gap, sigma_2d, glueball_energy) построен как process-наблюдаемые поверх существующих собственных значений трансфер-матрицы, с положительной массой глюбола 21/64 при beta=4 и встроенным честным признанием разрыва с литературой (m_G/sigma~1 vs 4.7).
+**Uniqueness - score 2 (methods).** 2+1D глюбольный спектр (first/second gap, sigma_2d, glueball_energy) построен как process-наблюдаемые поверх существующих собственных значений трансфер-матрицы, с положительной массой глюбола 21/64 при beta=4 и встроенным честным признанием разрыва с литературой (m_G/sigma~1 vs 4.7).
 > _Caveat:_ Классическая 2+1D глюбольная спектроскопия; m_G=E2-E1 и отношение ~4.7 — стандарт. Ново только process-обрамление и явная честность о грубости модели. Ограничения: одна точка beta=4, order-1 суррогат -ln, упрощённая 4x4-матрица без поперечных возбуждений (сам файл это фиксирует).
 
 ---
@@ -2456,7 +2456,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #744 - `src/process/ProcessDarkMatter.v` - score 2 (methods)
+## #744 - `src/process/ProcessDarkMatter.v` - score 1 (exposition)
 
 **Dark matter as a hidden 7th Role in extended E/R/R: SM-singlet, stable, mass (1/3)^L**
 
@@ -2511,7 +2511,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`dark_matter_candidate`** - «Капстоун»-теорема файла — конъюнкция трёх ТРИВИАЛЬНЫХ фактов: extended_nroles=7 (reflexivity), hidden_mass_ratio=1/27 (Qpow(1#3)3), err_nroles hidden_err=1 (reflexivity). Вся физическая нагрузка («это тёмная материя») лежит в ИМЕНАХ и комментариях, а не в доказанном. Element-сторона честна (счёт ролей, убывающая масса-процесс), но «кандидат ТМ» — постулат-интерпретация, не вывод. _(dark-matter, interpretation, trivial, over-branding)_
 - **`hidden_mass_decreasing`** - Наименее тривиальная лемма (реальная Q-арифметика, не reflexivity): масса-процесс m(L)=(1/3)^L монотонно убывает — Qmult_le_compat_nonneg на неотрицательной степени. Это содержательная часть «масса как процесс nat→Q» (Element-сторона иерархии); значение базы 1/3 и связь с «уровнем P3=3» постулированы. _(mass-process, monotone, Q-arithmetic)_
 
-**Uniqueness - score 2 (methods).** Кодирование hidden-sector/синглетной тёмной материи как расширения E/R/R-счётчика ролей 6→7 ([3;2;1;1]) с массой-процессом m(L)=(1/3)^L (Element-сторона: монотонно убывает, m_hidden/m_top=1/27).
+**Uniqueness - score 1 (exposition).** Кодирование hidden-sector/синглетной тёмной материи как расширения E/R/R-счётчика ролей 6→7 ([3;2;1;1]) с массой-процессом m(L)=(1/3)^L (Element-сторона: монотонно убывает, m_hidden/m_top=1/27).
 > _Caveat:_ OVER-BRANDING: «тёмная материя», «стабильна», «кандидат» — чистая интерпретация; доказанное — тривиально (err_nroles=1, (1/3)^3=1/27, reflexivity). Модель скрытого синглета (стерильная ТМ) — стандартный BSM-шаблон, ничего не выведено: число ролей 7, индекс синглета, база 1/3 и «уровень P3=3» все ПОСТУЛИРОВАНЫ. Единственный нетривиальный кусок — монотонность массы-процесса.
 
 ---
@@ -3193,7 +3193,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #760 - `src/process/ProcessElectroweak.v` - score 3 (new-framing)
+## #760 - `src/process/ProcessElectroweak.v` - score 2 (methods)
 
 **SU(2)xU(1)->U(1)_em electroweak breaking on a 3-site ERRSystem; charges Q=T3+Y/2, W/Z massive, photon massless**
 
@@ -3239,7 +3239,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`electron_charge`** - Q=T3+Y/2 даёт точно -1 для электрона (T3=-1/2,Y=-1) и 0 для нейтрино (vm_compute) — формула Гелл-Манна–Нишиджимы как рациональная арифметика. Заряды НЕ выведены, а получены подстановкой табличных (T3,Y); ценность — что заряды выходят целыми/нулевыми из полуцелых входов, Element-сторона. _(electric-charge, gell-mann-nishijima, Q-arithmetic)_
 - **`photon_massless`** - Безмассовость фотона = gauge_boson_mass 0 1 == 0, доказана ОДНОЙ ссылкой на massless_before из ProcessGoldstone. Несущая физика (несломанная U(1)_em -> безмассовый калибровочный бозон) живёт в импортируемом модуле; здесь это переобёрнуто под электрослабый ярлык. Тот же факт переиспользован в electroweak_from_err. _(photon, massless, delegation, goldstone)_
 
-**Uniqueness - score 3 (new-framing).** Электрослабое нарушение SU(2)xU(1)->U(1)_em разыграно на конечной 3-сайтовой ERRSystem: role-симметрия, Хиггс-нарушение на одном сайте, Q=T3+Y/2, W/Z массивны, фотон безмассов.
+**Uniqueness - score 2 (methods).** Электрослабое нарушение SU(2)xU(1)->U(1)_em разыграно на конечной 3-сайтовой ERRSystem: role-симметрия, Хиггс-нарушение на одном сайте, Q=T3+Y/2, W/Z массивны, фотон безмассов.
 > _Caveat:_ Учебниковый Хиггс-механизм; группа SU(2)xU(1) лишь в комментариях (формализована конечная role-симметрия S2xS1), заряды получены подстановкой (T3,Y), а массивность/безмассовость и счёт голдстоунов делегированы импортируемым ProcessGoldstone/HiggsMechanism (massless_before). ДРИФТ: заголовок '16 Qed', фактически 17 (electroweak_err завершается Defined., не Qed).
 
 ---
@@ -5962,7 +5962,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #819 - `src/process/ProcessGrassmann.v` - score 3 (new-framing)
+## #819 - `src/process/ProcessGrassmann.v` - score 2 (methods)
 
 **Grassmann algebra over Q via index-list signs: nilpotency=Pauli, anticommutativity via inversion count**
 
@@ -6010,7 +6010,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`nilpotency_is_pauli`** - Нильпотентность theta_i^theta_i=0 реализована как self_overlap: [i] и [i] всегда имеют общий индекс (has_overlap=true), что в этом представлении означает зануление произведения. Отождествлено с исключением Паули. Содержательно тривиально (rewrite Nat.eqb_refl), ценность — концептуальная привязка ‘нильпотентность = два одинаковых фермиона на одном сайте = 0’. Классический факт в очень лёгкой кодировке через детектор пересечения, а не через настоящий продукт. _(nilpotency, pauli, overlap, framing)_
 - **`berezin_from_err`** - Показательный over-naming: теорема названа ‘берёзинский интеграл из E/R/R’ и в комментарии обещает ‘путевую сумму по фермионным конфигурациям = грассманов интеграл = конечное рациональное число’, но доказанное тело — лишь антисимметрия правила rule_antisymmetric sys i j == − rule_antisymmetric sys j i (через antisymmetric_is_antisymmetric). Никакого интеграла не вычисляется. Флаг честности: вывеска (Berezin integral, конечность) шире фактического содержания (антисимметрия R). _(overclaim-flag, berezin, narration-vs-proof)_
 
-**Uniqueness - score 3 (new-framing).** Конструктивное Q-представление грассмановой алгебры через отсортированные списки индексов: нильпотентность=исключение Паули как детектор пересечения, антикоммутативность как противоположность знаков, выведенная из явного счёта инверсий; всё конечно-рационально (2^n базис).
+**Uniqueness - score 2 (methods).** Конструктивное Q-представление грассмановой алгебры через отсортированные списки индексов: нильпотентность=исключение Паули как детектор пересечения, антикоммутативность как противоположность знаков, выведенная из явного счёта инверсий; всё конечно-рационально (2^n базис).
 > _Caveat:_ Внешняя/грассманова алгебра, знак шаффла (-1)^inv, theta^2=0=Паули, размерность 2^n — классика. Ново лишь обрамление в E/R/R + конструктивный знак для одиночек. Существенные пробелы: полный wedge-продукт произвольных базисов НЕ определён, антикоммутативность доказана только для одиночных генераторов, а ‘берёзинский интеграл’ (berezin_from_err) сведён к антисимметрии правила R — настоящего интеграла нет (over-naming). grassmann_dimension — лишь 4 значения 2^n.
 
 ---
@@ -6558,7 +6558,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #832 - `src/process/ProcessGWSpeed.v` - score 2 (methods)
+## #832 - `src/process/ProcessGWSpeed.v` - score 1 (exposition)
 
 **Gravitational-wave speed = c on the lattice (c_gw/c = 1 exactly) and 2 GW polarizations**
 
@@ -6591,7 +6591,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`gw_equals_em`** - Ядро файла: c_gw/c_em = 1. Но обе скорости ОПРЕДЕЛЕНЫ как 1 (gw_speed_lattice := 1, em_speed_lattice := 1), поэтому лемма = 1/1==1 (field). Это не вывод, а тавтология: постулат 'оба распространяются 1 ребро/шаг' встроен в определение. Сравнение с GW170817 (\|c_gw/c−1\|<10⁻¹⁵) — риторическое; эмпирика не предсказана, а постулирована. _(gw-speed, tautology, lattice, over-branding)_
 - **`gw_dof`** - Подсчёт физических степеней свободы: из 10 компонент симметричной метрики 4×4 вычитаются 4 калибровочных + 4 связи = 2 поперечные spin-2 поляризации. Классический линейный подсчёт (lia); верный, но тривиальный. _(dof-counting, polarizations, classical)_
 
-**Uniqueness - score 2 (methods).** Lattice/process restatement that GW and EM both move one edge per step (so the speed ratio is exactly 1) plus the standard 10−4−4=2 polarization count.
+**Uniqueness - score 1 (exposition).** Lattice/process restatement that GW and EM both move one edge per step (so the speed ratio is exactly 1) plus the standard 10−4−4=2 polarization count.
 > _Caveat:_ ОБА факта классичны (GR: c_gw=c, 2 поляризации). ОВЕР-БРЕНДИНГ: 'c_gw/c = 1 EXACTLY' не предсказано — обе скорости ОПРЕДЕЛЕНЫ =1, поэтому gw_equals_em тавтологична; сравнение с GW170817 риторично. n_metric_components импортируется из ProcessGravWave. Нет STATUS-заголовка с Qed-счётом.
 
 ---
@@ -9072,7 +9072,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #889 - `src/process/ProcessNoCloning.v` - score 3 (new-framing)
+## #889 - `src/process/ProcessNoCloning.v` - score 2 (methods)
 
 **No-cloning over Q[i]: linear |01⟩-slot 0 ≠ αβ true-clone cross-term; Wootters-Zurek finitely, from L2**
 
@@ -9119,7 +9119,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`no_cloning`** - Настоящее ядро и единственная нетривиальная теорема файла. Для \|αβ\|²>0 доказывает, что \|01⟩-компонента линейного выхода (всегда 0, lemma linear_01_zero) не может равняться \|01⟩-компоненте истинного клона (=αβ, lemma true_clone_01): из предполагаемого равенства транзитивностью выводится re(αβ)=0 и im(αβ)=0, откуда qi_norm2(αβ)=0, противоречие с гипотезой >0 (lra). Аргумент классический (Wootters-Zurek-Dieks), НО исполнен полностью над рациональным гауссовым полем Q[i] через ring/lra — континуум амплитуд не нужен. Это честный «Element-side» вариант: одна рациональная пара α=β=5/7 уже реализует запрет. _(no-cloning, Q[i], cross-term, rational-QM, real-content)_
 - **`no_cloning_from_l2`** - E/R/R-обёртка над no_cloning: запрет читается как закон L2 (¬(A∧¬A)) — «клонер линеен» (A) и «клонер выдаёт \|ψ⟩\|ψ⟩ для суперпозиций» (¬A) несовместны, и поскольку линейность правил структурна, отказывает именно клонирование. Тело = apply no_cloning, то есть содержания сверх no_cloning нет; ценность — связывание стандартного результата с законом не-противоречия E/R/R. Комментарии файла («★★★») слегка пере-брендируют классику. _(L2, non-contradiction, err-framing, wrapper)_
 
-**Uniqueness - score 3 (new-framing).** Теорема о невозможности клонирования исполнена конечно над рациональным гауссовым полем Q[i] (различие в слоте |01⟩: 0 ≠ αβ) и переформулирована как закон L2/E/R/R-линейности; одна рациональная пара 5/7 реализует запрет без континуума амплитуд.
+**Uniqueness - score 2 (methods).** Теорема о невозможности клонирования исполнена конечно над рациональным гауссовым полем Q[i] (различие в слоте |01⟩: 0 ≠ αβ) и переформулирована как закон L2/E/R/R-линейности; одна рациональная пара 5/7 реализует запрет без континуума амплитуд.
 > _Caveat:_ Сам no-cloning классичен (Wootters-Zurek-Dieks 1982). Ново только Q[i]-конечное исполнение и L2/E/R/R-обёртка (no_cloning_from_l2/_from_err — обёртки, тело = apply). Линейность клонера ПОСТУЛИРОВАНА (linear_clone_output задано), а не выведена из общей теории операций. Комментарии слегка оверклеймят («★★★»).
 
 ---
@@ -11846,7 +11846,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #948 - `src/process/ProcessRGWeinberg.v` - score 3 (new-framing)
+## #948 - `src/process/ProcessRGWeinberg.v` - score 2 (methods)
 
 **Dual toy-RG flow SU(2)×U(1): ratio process r=u_y/u_w runs from GUT 3/5 toward observed**
 
@@ -11899,7 +11899,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`rg_hyper_mild`** - Определяющий выбор файла: U(1)-карта u(2−u) с неподвижной точкой 1. Леммы fp1/increases_small/decreases_large/nonneg аккуратно доказывают её динамику (рост к 1 снизу, убывание сверху) через ring+lra. Математически чисто; но это ТОЙНАЯ логистическая карта, подобранная под нужное поведение U(1), а не реальная однопетлевая β-функция гиперзаряда. Вся «выводимость» бега опирается на этот постулированный вид. _(toy-map, fixed-point, U(1), logistic, posited)_
 - **`ratio_step2`** - r(2)=38976/109375 точным vm_compute из пары (175/64, 609/625). Демонстрирует метод: точная рациональная арифметика двойной итерации без округления — Element-сторона (каждый шаг конечно-актуален). Ценность методическая; число само по себе — координата выбранной траектории. _(exact-Q, vm_compute, ratio)_
 
-**Uniqueness - score 3 (new-framing).** Двойной RG-поток SU(2)×U(1) переосмыслен как P4-процесс пар связей с точной Q-арифметикой; отношение-процесс r=u_y/u_w и sin²θ_W=r/(1+r) монотонно убывают от GUT-значения 3/8 к наблюдаемому, неподвижные точки 4 и 1 как role-limit.
+**Uniqueness - score 2 (methods).** Двойной RG-поток SU(2)×U(1) переосмыслен как P4-процесс пар связей с точной Q-арифметикой; отношение-процесс r=u_y/u_w и sin²θ_W=r/(1+r) монотонно убывают от GUT-значения 3/8 к наблюдаемому, неподвижные точки 4 и 1 как role-limit.
 > _Caveat:_ RG-бег sin²θ_W классичен. Обе карты (rg_step, rg_hyper_mild=u(2−u)) ПОСТУЛИРОВАНЫ — неподвижные точки 4,1 выбраны вручную, не β-функции; предсказателен лишь GUT-конец 3/8 (счёт зарядов SU(5)), всё остальное задаёт выбранная динамика. Структурный исток over-branding'а sin²θ_W=3/13. Заголовок 28 Qed, фактически 23.
 
 ---
@@ -12071,7 +12071,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #953 - `src/process/ProcessSchwarzschildRegge.v` - score 3 (new-framing)
+## #953 - `src/process/ProcessSchwarzschildRegge.v` - score 2 (methods)
 
 **Discrete Schwarzschild black hole on a radial Regge lattice over ℚ; no singularity as a process**
 
@@ -12119,7 +12119,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`schwarzschild_no_singularity`** - ЗАЯВЛЕНО как капстоун «нет сингулярности», но ФОРМАЛЬНОЕ содержание теоремы — тривиальное ∀ℓ, 0<ℓ⟹0<ℓ; вся суть («решётка конечна, рёбра Q-значны, нет r=0, нет ∞-кривизны, сингулярность = внутренняя граница») живёт в КОММЕНТАРИИ, не в типе. Это over-branding: имя обещает результат, который не доказан как пропозиция. Честно: дискретность УБИРАЕТ континуумные патологии по построению (нет r=0, всё над Q конечно), но формализован лишь тривиум. _(over-branding, no-singularity, comment-not-theorem, honesty-flag)_
 - **`schwarzschild_process`** - P4-ядро файла: чёрная дыра предъявлена как процесс K↦total_curvature(S K) — на каждом разрешении конечная Q-решётка с явными длинами рёбер. Это переоснащение Regge-исчисления в процессную онтологию: геометрия = потенциальное nat→Q разворачивание, а не завершённое многообразие с сингулярностью. Содержательно ново только обрамление; кривизна, горизонт и метрика — классическая ОТО. _(process, regge, resolution-indexed, new-framing)_
 
-**Uniqueness - score 3 (new-framing).** Шварцшильдовская чёрная дыра на радиальной Regge-решётке над ℚ: горизонт = конкретная оболочка (f=0), кривизна = отклонение рёбер, геометрия = процесс по разрешению; дискретность по построению устраняет r=0-сингулярность и бесконечную кривизну.
+**Uniqueness - score 2 (methods).** Шварцшильдовская чёрная дыра на радиальной Regge-решётке над ℚ: горизонт = конкретная оболочка (f=0), кривизна = отклонение рёбер, геометрия = процесс по разрешению; дискретность по построению устраняет r=0-сингулярность и бесконечную кривизну.
 > _Caveat:_ Метрика f=1−2M/r, горизонт r=2M, сингулярность r=0 и Regge-исчисление классичны (ОТО). Ново только процессное/P4-обрамление. ОВЕР-БРАНДИНГ: theorem `schwarzschild_no_singularity` доказывает лишь тривиальное 0<ℓ⟹0<ℓ — заявленное «нет сингулярности» содержится в комментарии, не в пропозиции. Header drift: STATUS заявляет 22 Qed, фактически 17.
 
 ---
