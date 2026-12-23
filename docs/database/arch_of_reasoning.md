@@ -139,7 +139,7 @@ _Generated from `arch_of_reasoning.json` by `generate.ps1` - do not edit by hand
 
 - **Topic.** Levels L2..L4 (well-founded order), constitution kinds, the ERR always extractable, ordered domains, reasoning chains (strictly increasing, well-formed, complete), type-1 violations (invalid constitution: appeal to force, the big lie), type-2 domain failure modes (a long named list), type-3 reversals, type-4 syndromes, type-5 context-valid methods, verification, and ERR no-self-containment.
 - **Role.** The ERR-binding core of the fallacy layer (with DomainViolations). Self-contained.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ уровни L2..L4; конституции; цепочки рассуждения. _Roles:_ ошибка = роль-нарушение конституции/уровня; ERR без самосодержания. _Rules:_ type1 = invalid constitution; well_formed_no_reversal; err_no_self_containment. _P4:_ конечные цепочки со строго возрастающими уровнями (Element); ERR не содержит себя (role-limit запрещён) — блок самоссылки.
 - **Classical counterpart.** Named fallacies (straw man, ad hominem, equivocation, post hoc, ...) and the type-1/type-2/type-3 distinction are known; NEW is binding each to the ERR/level structure: type-1 violations have an invalid constitution, well-formed reasoning has a constitution and no reversal, ERR has no self-containment.

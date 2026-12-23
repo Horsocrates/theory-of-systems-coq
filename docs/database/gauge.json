@@ -1408,7 +1408,7 @@
     "title": "Exact RG orbit k |-> exact_rg(K,k,beta) is Q-Cauchy (bounded+increasing, MCT); three methods collapse to one",
     "topic": "Shows the exact-rational renormalization-group orbit of the 2x2 mass-gap inverse is increasing in k and bounded above by 8, hence Cauchy by the monotone convergence theorem; offers a geometric-contraction route (Method B) and a telescoping route (Method C) that both reduce to the unconditional MCT result.",
     "role": "Convergence wrapper of the gauge RG layer: imports CauchyReal, FixedPoint, MonotoneConvergence and the gauge files TransferMatrix, LargerLattice, GapMatching (which supply exact_rg, exact_rg_orbit, gap_lower_N, gap_inverse, mass_gap_2x2 and the monotonicity/range lemmas). Consumes those to certify the orbit as a real process; a downstream synthesis sink rather than a source.",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal", "ToS: FixedPoint", "ToS: MonotoneConvergence", "ToS: gauge.TransferMatrix", "ToS: gauge.LargerLattice", "ToS: gauge.GapMatching"],
     "err": {
       "elements": "точечные значения орбиты exact_rg_orbit K beta k в Q на стадии k; обратная щель gap_inverse v = 8-4v; стадийная щель gap_lower_N K (2^k) beta.",
@@ -1563,7 +1563,7 @@
     "title": "Every orbit of the quadratic RG map f(b)=4b/(1+b) converges for all b>0 (trichotomy at b*=3); gap stays positive",
     "topic": "Proves that for any b>0 the orbit of rg_map_quadratic converges (Cauchy): below 3 it increases and is bounded by 4, at 3 it is constant at the fixed point, above 3 it decreases and is bounded below by 3; consequently every iterate (n>=1) stays in (0,8) so the SU(2) mass gap is positive ('confinement, no deconfinement').",
     "role": "Convergence + confinement layer of the nonlinear-RG branch: imports CauchyReal, SeriesConvergence, FixedPoint, MonotoneConvergence, RealField and gauge files RGFlow, SU2TransferMatrix, NonlinearRG (which supply rg_map_quadratic, iterate, su2_mass_gap and the f-difference lemmas). A consumer/synthesis file certifying orbit convergence and gap positivity.",
-    "qed": 27, "admitted": 0, "axioms": 0,
+    "qed": 27, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal", "ToS: SeriesConvergence", "ToS: FixedPoint", "ToS: MonotoneConvergence", "ToS: RealField", "ToS: gauge.RGFlow", "ToS: gauge.SU2TransferMatrix", "ToS: gauge.NonlinearRG"],
     "err": {
       "elements": "точечные значения iterate rg_map_quadratic beta n в Q; неподвижная точка b*=3; масс-щель su2_mass_gap значения.",
@@ -2195,7 +2195,7 @@
     "title": "Финальный синтез Steps 1-9: контракция RG c=16/25, неподвижная точка β*=3, щель ≥9/4 (модельная)",
     "topic": "Капстоун-реэкспорт gauge-программы массовой щели: собирает в одну конъюнкцию контрактивность нелинейного RG-отображения rg_map_quadratic, единственность неподвижной точки β*=3, сходимость всех орбит (Коши) при β>0, положительность su2_mass_gap на каждой итерации и количественную оценку gap≥9/4.",
     "role": "Чисто агрегирующий лист: 0 нового содержания, всё через exact из RGFlow/HigherOrderRG/PerturbationRG/MassGapBound/NonlinearRG/ExtendedInterval/SU2*. Никто не импортирует обратно — это вершина кластерного дерева, витрина.",
-    "qed": 17, "admitted": 0, "axioms": 0,
+    "qed": 17, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS: CauchyReal FixedPoint", "gauge: RGFlow SU2TransferMatrix SU2Group SU2Synthesis HigherOrderRG PerturbationRG MassGapBound NonlinearRG ExtendedInterval"],
     "err": {
       "elements": "конкретные рациональные значения β (3#2, 3, 4, 8) и итерации iterate rg_map_quadratic β n; щель su2_mass_gap β как Q.",
@@ -2538,7 +2538,7 @@
     "role": "Bridge from the exact 2-site gap to an arbitrary-size scaffold: supplies a provable (if weak) bound that makes the exact RG process well-defined (GapMatching.v) and Cauchy (ExactRGProcess.v). Imports gauge.TransferMatrix (mass_gap_2x2*), MonotoneConvergence (q_dec_bounded_cauchy), FixedPoint, zeta.ZetaProcess.",
     "qed": 28,
     "admitted": 0,
-    "axioms": 0,
+    "axioms": 1,
     "imports": ["Stdlib: QArith Qabs List Lia ZArith Lqa", "ToS.CauchyReal", "ToS.FixedPoint", "ToS.MonotoneConvergence", "gauge.TransferMatrix", "zeta.ZetaProcess"],
     "err": {
       "elements": "размерность состояний lattice_state_dim K N_sp = K^{N_sp}; число N_sp сайтов; точная 2-сайтовая щель mass_gap_2x2 beta над Q.",
@@ -3229,7 +3229,9 @@
       "scaffold"
     ],
     "notes": "Qed drift: header '~20' и end-marker total_count (20=20) — фактически 11. ВНУТРЕННИЕ заглушки: spectral_ratio (lambda_1*(1#1)) и correlation_length (1*(1#1)) — Qdiv/real-log обойдены явно (помечены 'placeholder' в исходнике). 0 своих аксиом.",
-    "qed": 11
+    "qed": 11,
+    "admitted": 0,
+    "axioms": 0
   },
   {
     "num": 483,
@@ -3362,7 +3364,9 @@
       "SU2"
     ],
     "notes": "Qed drift: header '~20' и end-marker total_count (20=20) — фактически 12. OVER-BRANDING: имена millennium_synthesis / the_complete_chain_v2 / 'MILLENNIUM SYNTHESIS' аспирационны; безусловно доказаны только конечно-стадийные факты, Clay открыт (см. level5_open, distance_to_millennium, what_remains). Импортирует aspirational-имена GlobalMassGap, LargerLattice. 0 своих аксиом.",
-    "qed": 12
+    "qed": 12,
+    "admitted": 0,
+    "axioms": 1
   },
   {
     "num": 484,
@@ -3609,7 +3613,9 @@
       "field"
     ],
     "notes": "Qed drift: header '~35', summary-блок '~33' и end-marker total_count (33=33) — фактически 23. Самый содержательный (не-заглушечный) файл пятёрки: настоящее доказательство сжатия. rg_map_quadratic/rg_map_linear/rg_quadratic_at_3/rg_quadratic_at_2 определены в импортах (RGFlow), не здесь. 0 своих аксиом.",
-    "qed": 35
+    "qed": 35,
+    "admitted": 0,
+    "axioms": 0
   },
   {
     "num": 485,
@@ -3742,7 +3748,9 @@
       "reformulation"
     ],
     "notes": "Qed drift: header '~18' и end-marker total_count (15=15) — фактически 11. Это 'честный' файл ветки: millennium_criterion вынесено в гипотезу, pessimistic_gap_to_zero признаёт убывание оценки к 0. gap_lower_N/exact_rg/exact_rg_range/gap_lower_N_pos_pow2/gap_lower_pow2_chain/gap_contracts/gap_matching_preserves_gap определены в импортах (ExactRGProcess, GapMatching, LargerLattice). 0 своих аксиом.",
-    "qed": 11
+    "qed": 11,
+    "admitted": 0,
+    "axioms": 1
   },
 {
     "num": 486,
@@ -5622,7 +5630,7 @@
     "title": "Honest obstruction ledger: what the Q 2x2 transfer model captures vs misses (no continuum, no topology)",
     "topic": "A self-audit file: re-exports four 'captures' theorems (U(1) gap=0 at beta=8, finite-lattice gap>0, RG Cauchy, string tension>0) and labels four 'misses' (asymptotic freedom — coupling grows the wrong way; topology pi_3(SU(2))=Z; dimensional transmutation; instanton invisibility), bundling them into summary theorems.",
     "role": "Capstone/ledger of the 2x2 gauge sub-thread. Pure aggregation: every 'captures' theorem is `exact`-delegated to GapMatching/ExactRGProcess/StrongCoupling/SU2TransferMatrix; reuses mass_gap_2x2 (#523). Imports TransferMatrix, SU2TransferMatrix, StrongCoupling, GapMatching, ExactRGProcess, GapDecayRate, ConfinementCorrection. Not itself reused as a dependency; it is a terminal honesty document.",
-    "qed": 11, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS.CauchyReal", "gauge.TransferMatrix", "gauge.SU2TransferMatrix", "gauge.StrongCoupling", "gauge.GapMatching", "gauge.ExactRGProcess", "gauge.GapDecayRate", "gauge.ConfinementCorrection"],
     "err": {
       "elements": "конкретная 2x2 матрица переноса в Q, beta, размер решётки k (nat), струнное натяжение, RG-орбита.",
@@ -6007,7 +6015,7 @@
     "title": "The Wall Theorem: K=2 SU(2) gap provably vanishes in the limit; P4 keeps it positive at every finite stage",
     "topic": "Bundles the obstruction (RG orbit β_k→8 monotone, gap→0 along it, no RG-compatible correction, σ>0 yet gap=0 = string-tension paradox, topological triviality) into one 'Wall Theorem', then gives the P4 resolution: the gap process is positive at every finite k and the RG orbit is Cauchy.",
     "role": "Obstruction+resolution capstone of the gauge mass-gap programme. Imports TransferMatrix, SU2TransferMatrix, StrongCoupling, GapMatching, ExactRGProcess, NonperturbativeGap, GapDecayRate, ConfinementCorrection, TopologicalObstruction; consolidates them, sibling of WallBreachSynthesis.",
-    "qed": 11, "admitted": 0, "axioms": 0,
+    "qed": 11, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal", "gauge: TransferMatrix SU2TransferMatrix StrongCoupling GapMatching ExactRGProcess NonperturbativeGap GapDecayRate ConfinementCorrection TopologicalObstruction"],
     "err": {
       "elements": "точная RG-орбита β_k = 8 − (8−β)/2^k (рациональная последовательность); конкретный β=8; су2-щель su2_mass_gap β; натяжение string_tension β; выход exact_rg K k β как Z#positive.",
@@ -6257,7 +6265,7 @@
     "title": "SU(2) Yang-Mills 8-level synthesis: positive AND negative (RG-wall) results, with continuum honestly OPEN",
     "topic": "Final synthesis of the SU(2) lattice chain across levels L1-L9 (non-abelian, RG contraction r->r^2, Cauchy orbits, exact RG process, gap positive at every finite stage, gap VANISHES in the continuum limit, no correction saves it, P4 reading, spectral gap |t0-t1|>0 for all rational beta). Explicitly separates what is proved from what remains open.",
     "role": "Capstone over the L1-L8 gauge modules (TransferMatrix, SU2Group, StrongCoupling, RGFlow, NonlinearRG, ExactRGProcess, WallTheorem, ...) plus SpectralGapCorrect. Imported by YangMillsProcess.v (which reuses su2_gap_vanishes, su2_mass_gap_positive). Leaf otherwise.",
-    "qed": 8, "admitted": 0, "axioms": 0,
+    "qed": 8, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith Qabs Lia ZArith Lqa", "ToS: CauchyReal FixedPoint", "gauge: TransferMatrix SU2TransferMatrix SU2Group StrongCoupling RGFlow SU2Synthesis HigherOrderRG PerturbationRG MassGapBound NonlinearRG ExtendedInterval LargerLattice GapMatching ExactRGProcess NonperturbativeGap MillenniumSynthesis GapDecayRate ConfinementCorrection TopologicalObstruction WallTheorem SpectralGapCorrect"],
     "err": {
       "elements": "SU(2) как рациональная решётка (некоммутативность qmul); RG-карта rg_map_quadratic с неподвижной точкой 3; точный RG-процесс exact_rg_orbit; щель на стадии su2_gap_at_k; струнное натяжение string_tension; спектральная щель |t0-t1|.",

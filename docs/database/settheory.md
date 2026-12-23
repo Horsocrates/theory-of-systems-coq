@@ -12,7 +12,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Length-K games with strategies for I/II: weak_determinacy for any payoff at finite horizon, zero-length games trivially determined, decidable play outcomes, plus a transfer-matrix path-count layer. The unbounded (genuine Borel) determinacy is the role-limit.
 - **Role.** Set-theory determinacy at the finite/Element side. Self-contained (lists, Q). Re-declares the classic axiom (one of 4 textual copies in the repo).
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: List QArith
 - **E/R/R.** _Elements:_ состояния игры GameState=list nat; стратегии I/II; конечные партии play K. _Roles:_ детерминированность как роль-исход; полная борелевская детерминированность = role-limit. _Rules:_ play играет K ходов; wins_I; determined = у кого-то выигрышная стратегия. _P4:_ конечный горизонт K разрешим (Element, weak_determinacy/decidable_play_outcome); безграничная борелевская детерминированность = role-limit (Мартин, сильные аксиомы) — не подделана.
 - **Classical counterpart.** Borel determinacy (Martin) is classical and consumes large cardinals / strong axioms; HERE only FINITE-HORIZON determinacy (length-K games) is proven, axiom-free, plus a decidable-outcome layer. NEW: only the finite/role-limit split — full Borel determinacy stays a cited role-limit. (Re-declares classic locally.)
@@ -134,7 +134,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** injects/surjects/bijects as a preorder; cardinal_antisym (mutual injection => bijection, i.e. Schroeder-Bernstein) WITHOUT AC; no_maximal_cardinality. The converse surjection->injection (exactly AC) is deliberately omitted.
 - **Role.** Vein B flagship (no-AC cardinality). Pairs with ChoicePriceMap (which audits its axiom price = PL3_L4). Self-contained.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 2
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ типы A,B; инъекции/сюръекции/биекции между ними. _Roles:_ кардинальное сравнение как предпорядок; антисимметрия = Шрёдер-Бернштейн. _Rules:_ injects both ways ⟹ bijects (без AC); surjection→injection (=AC) НЕ доказывается. _P4:_ Шрёдер-Бернштейн аксиомо-свободен (Element-сторона, цена PL3_L4 в ChoicePriceMap); surjection→injection = AC = role-limit, сознательно не пересечён.
 - **Classical counterpart.** Cardinal comparability and Schroeder-Bernstein are classical; NEW is proving cardinal antisymmetry (injects both ways => bijects) WITHOUT the Axiom of Choice, and deliberately NOT proving surjection->injection (which IS exactly AC) — vein B, the AC-localization made explicit.
@@ -590,7 +590,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Defines backward-induction forcing WinI W r h for K-round games with nat moves and arbitrary payoff W : GameState -> Prop from BorelDeterminacy.v. Using Classical_Prop.classic and ToS_Axioms.L4_witness to build strategy functions sI_win and sII_spoil, proves invariant preservation and full determinacy zermelo_determinacy : forall W K, determined W K.
 - **Role.** Upgrades BorelDeterminacy.weak_determinacy from excluded middle on Player I winning to actual strategy construction for finite-horizon games with infinite move branching.
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: Lists.List, micromega.Lia, Bool, Arith.PeanoNat; ToS: ToS_Axioms, settheory.BorelDeterminacy
 - **E/R/R.** _Elements:_ Histories h : GameState (lists of nat), horizon K : nat, and payoff W : GameState -> Prop. _Roles:_ Forcing predicate WinI W r h and strategy functions sI_win / sII_spoil. _Rules:_ Excluded middle splits on WinI W K []; L4_witness picks at each history a move keeping WinI or ~ WinI. _P4:_ Exhibits the constructivity boundary: finite horizon K with infinite branching nat and undecidable W requires classic + L4_witness.
 - **Classical counterpart.** Zermelo's determinacy theorem for finite-horizon games of perfect information over countably infinite branching nat, proved via backward induction and choice.
@@ -629,7 +629,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Histories given by total single-valued relations (rseq, is_rseq); a single-valued step rule unfolds into one process (Start, run); the minimal bad history over a type with one fixed order (an injective code into nat); the minimal-bad-history lemma: the proper parts of its elements are well-quasi-ordered (parts_rwqo).
 - **Role.** First brick of the line "Kruskal's theorem with L5 in place of choice" (target: kruskal_full_statement, settheory/KruskalFull.v). A generic engine; not yet used by other files.
-- **Counts.** Qed 24 / Admitted 0 / axioms 0
+- **Counts.** Qed 24 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms
 - **E/R/R.** _Elements:_ конечные начала истории (списки); элементы типа с одним закреплённым порядком (вложение в nat). _Roles:_ история как роль-предел: правило «стадия — элемент», всюду определённое и однозначное; функция nat -> A не образуется; «плохая» история и «наименьшая плохая» история. _Rules:_ однозначное правило шага разворачивается в один процесс: начала существуют, единственны, вложены; L5 (закреплённый порядок) делает шаг наименьшей плохой истории однозначным без аксиом; существование шага — L3 (classic). _P4:_ наименьшая плохая история нигде не берётся готовой функцией — только конечные начала; цена — classic на вопросе о всём развёртывании («продолжается ли начало историей без пары»); L4_witness и принципы выбора не участвуют.
 - **Classical counterpart.** Nash-Williams' minimal bad sequence argument, the core of the classical proofs of Higman's lemma and of Kruskal's tree theorem; classically the sequence is formed by dependent choice.
@@ -726,7 +726,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** A history read along a sub-history (compose); the chain of least admissible next stages (chain_rule); a transitive link between neighbouring positions holds between all (rseq_chain_trans); in a well-quasi-ordered history the terminal stages are bounded and an ascending sub-history exists as a rule (rwqo_ascending).
 - **Role.** Third brick of the line "Kruskal's theorem with L5 in place of choice": the step that classically takes an infinite ascending subsequence. Used by HigmanRule.v and KruskalTheorem.v.
-- **Counts.** Qed 13 / Admitted 0 / axioms 0
+- **Counts.** Qed 13 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.MinimalBadRule
 - **E/R/R.** _Elements:_ стадии истории (натуральные числа) и элементы, стоящие на них. _Roles:_ под-история — правило «позиция — стадия», всюду определённое и однозначное; «конечная» стадия — та, над которой позже ничего не стоит. _Rules:_ однозначный шаг «наименьшая допустимая следующая стадия» разворачивается в одну под-историю (L5: наименьшее число); в хорошо упорядоченной истории конечные стадии ограничены, дальше у каждой стадии есть более поздняя над ней. _P4:_ под-история — правило над конечными началами (роль-предел); функция nat -> nat не образуется; цена — classic на вопросах о всём развёртывании; L4_witness не участвует.
 - **Classical counterpart.** Every sequence in a well-quasi-order has an infinite ascending subsequence (a Ramsey-type argument through terminal elements); classically the subsequence is taken as a function.
@@ -758,7 +758,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** The embedding of words over a relation on letters (lemb); the tail of a word as its proper part; if the letters of a domain are well-quasi-ordered by a transitive relation, the words over this domain are well-quasi-ordered by the embedding (higman_rule), also in the usual form for functions (higman_functions).
 - **Role.** Fourth brick of the line "Kruskal's theorem with L5 in place of choice". Complements settheory/HigmanGeneralAlphabet.v (finite alphabets, no axioms): here the alphabet is arbitrary, the price is classic. Used by KruskalTheorem.v.
-- **Counts.** Qed 5 / Admitted 0 / axioms 0
+- **Counts.** Qed 5 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.MinimalBadRule; settheory.WordFixedOrder; settheory.RuleSubsequence
 - **E/R/R.** _Elements:_ буквы алфавита с одним закреплённым порядком; слова — конечные списки букв. _Roles:_ вложение слов: прежнее слово сохранено внутри позднейшего, буква под буквой; хвост слова — его собственная часть; голова — буква, ведущая слово. _Rules:_ если буквы области хорошо упорядочены транзитивным отношением, слова над этой областью хорошо упорядочены вложением. _P4:_ наименьшая плохая история слов и возрастающая под-история голов — правила с однозначным шагом (L5); выбор и L4_witness не участвуют; цена — classic.
 - **Classical counterpart.** Higman's lemma (1952) for an arbitrary well-quasi-ordered alphabet; the minimal-bad-sequence proof is due to Nash-Williams (1963).
@@ -788,7 +788,7 @@ _Generated from `settheory.json` by `generate.ps1` - do not edit by hand; edit t
 
 - **Topic.** Every history of finite trees has a pair "earlier embeds into later": for histories kept as rules (kruskal_rule) and in the form of settheory/KruskalFull.v (kruskal_full : kruskal_full_statement); every history has an ascending sub-history as a rule (kruskal_ascending_rule, kruskal_ascending_functions); the sub-history as a function (kruskal_monotone_subseq).
 - **Role.** Fifth, closing brick of the line "Kruskal's theorem with L5 in place of choice": proves kruskal_full_statement for arbitrary sequences of arbitrary finite trees. Imported by foundation/L5_as_Theorem.v.
-- **Counts.** Qed 9 / Admitted 0 / axioms 0
+- **Counts.** Qed 9 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: Arith, Lia, List; ToS_Axioms; settheory.FiniteTreeEmbedding; settheory.KruskalTree; settheory.KruskalFull; settheory.MinimalBadRule; settheory.WordFixedOrder; settheory.TreeEmbedOrder; settheory.RuleSubsequence; settheory.HigmanRule
 - **E/R/R.** _Elements:_ конечные деревья FTree; истории деревьев. _Roles:_ вложение — «прежняя структура сохранена в позднейшей»; ребёнок узла — собственная часть; история — правило над конечными началами (роль-предел). _Rules:_ во всякой истории конечных деревьев есть пара «прежнее вложено в позднейшее»; есть и возрастающая под-история. _P4:_ порядок на деревьях закреплён один раз (L5), поэтому шаг наименьшей плохой истории однозначен без аксиом; история держится правилом, функция nat -> FTree не образуется. Цена: classic (L3 — вопрос о всём развёртывании). Под-история, выданная функцией nat -> nat, стоит ещё L4_witness: граница между правилом и функцией-элементом.
 - **Classical counterpart.** Kruskal's tree theorem (1960) for finite trees under homeomorphic embedding; the proof by a minimal bad sequence is due to Nash-Williams (1963) and classically uses dependent choice.

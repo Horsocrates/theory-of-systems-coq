@@ -5,7 +5,7 @@
     "title": "Bolzano-Weierstrass without Dependent Choice: deterministic bisection (vein B)",
     "topic": "A bounded sequence's cluster point is built by a deterministic bisection state machine (bw_step/bw_iter: always take the half with infinitely many terms), giving nested intervals whose endpoints are Cauchy; the limit is a cluster point. Monotone-bounded and decreasing-bounded Cauchy as corollaries.",
     "role": "Vein B FLAGSHIP (no-DC selection). The strongest no-AC result in the repo (per uniqueness-map). Uses classic only for the pigeonhole (infinitely_many_in), NOT for the subsequence.",
-    "qed": 32, "admitted": 0, "axioms": 0,
+    "qed": 32, "admitted": 0, "axioms": 2,
     "imports": ["Stdlib: QArith", "CauchySeq (CauchyReal)"],
     "err": {
       "elements": "ограниченная последовательность s; интервалы-состояния BWState (lo,hi).",
@@ -459,7 +459,7 @@
     "num": 51, "path": "src/analysis/HeineBorelComplete.v", "cluster": "analysis",
     "classical_counterpart": "Heine-Borel (every open cover of a compact set has a finite subcover) is classical and FAILS for [0,1] over Q (not complete); NEW is only the honest formalization: finite subcover EXTRACTED given a Lebesgue number, with the Q-non-compactness acknowledged.",
     "title": "Heine-Borel over Q via a Lebesgue number (honest non-compactness)", "topic": "Epsilon-nets, open covers and intervals over Q; extracting a finite subcover from a grid given a Lebesgue-number hypothesis, with the genuine non-compactness of [0,1] cap Q acknowledged as the reason the hypothesis is needed.",
-    "role": "Analysis (Heine-Borel, honest Q version). Self-contained.", "qed": 28, "admitted": 0, "axioms": 0,
+    "role": "Analysis (Heine-Borel, honest Q version). Self-contained.", "qed": 28, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith"],
     "err": {"elements": "эпсилон-сети; открытые покрытия интервалами над Q; число Лебега.", "roles": "компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега как честная гипотеза.", "rules": "при заданном числе Лебега из сетки извлекается конечное подпокрытие.", "p4": "[0,1]∩Q ГЕНУИННО не компактно (role-limit); конечное подпокрытие — Element ТОЛЬКО при числе Лебега (честная гипотеза, не хак)."},
     "lemmas": [

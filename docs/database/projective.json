@@ -7,7 +7,7 @@
     "title": "Everything is a projective system: Cauchy reals, Q-states, levels, intervals, Banach — one P4 framing",
     "topic": "Connection theorems showing the major ToS process-constructions are projective: Cauchy sequences are projective-compatible, the Q-tower is complete, quantum states/normalization are projective observables, the level hierarchy and nested intervals are projective systems, Banach iterations are projective-Cauchy, and P4_is_projective / projective_avoids_paradoxes.",
     "role": "Synthesis hub of the projective branch (vein C): unifies CauchyReal, QState, Level, Banach under one projective umbrella. Self-contained.",
-    "qed": 22, "admitted": 0, "axioms": 0,
+    "qed": 22, "admitted": 0, "axioms": 1,
     "imports": ["Stdlib: QArith", "ToS: projective modules (local)"],
     "err": {
       "elements": "проективные системы; совместимые семейства (Cauchy, состояния, уровни, интервалы).",

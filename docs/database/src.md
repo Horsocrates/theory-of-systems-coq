@@ -763,7 +763,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Open covers and uniform covers over Q, a halving HBState, ball-covers-small-interval, coverability concatenation, and Heine-Borel by depth / uniform given a Lebesgue number -- with the genuine Q-non-compactness acknowledged.
 - **Role.** Analysis (Heine-Borel, honest ERR form). Pairs with analysis/HeineBorelComplete. Self-contained.
-- **Counts.** Qed 28 / Admitted 0 / axioms 0
+- **Counts.** Qed 28 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ открытые покрытия над Q; HBState; число Лебега. _Roles:_ компактность как role-limit ([0,1]∩Q НЕ компактно); число Лебега = честная гипотеза. _Rules:_ hb_step делит; ball_covers_small_interval; Heine_Borel_by_depth. _P4:_ [0,1]∩Q genuinely НЕ компактно (role-limit); конечное подпокрытие — Element только при числе Лебега; ранее 2 Admitted, закрыты гипотезой (не подделкой).
 - **Classical counterpart.** Heine-Borel (finite subcover) is classical and FAILS for [0,1] over Q; NEW is only the honest depth/Lebesgue-number form: a finite subcover extracted by depth given a Lebesgue number, with [0,1] cap Q genuinely non-compact acknowledged (previously 2 Admitted, now closed by the hypothesis).
@@ -1165,7 +1165,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Increasing/decreasing bounded sequences are Cauchy (via the Archimedean unbounded-jumps argument), the MCT limit as least upper bound, the squeeze theorem, and constant sequences.
 - **Role.** Calculus chain (MCT). Self-contained.
-- **Counts.** Qed 15 / Admitted 0 / axioms 0
+- **Counts.** Qed 15 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith; CauchyReal
 - **E/R/R.** _Elements:_ монотонные ограниченные последовательности. _Roles:_ MCT как role-limit (ограниченная монотонная сходится); sup как наименьшая верхняя граница. _Rules:_ jumps_unbounded ⟹ ограниченная монотонная — Cauchy; squeeze. _P4:_ ограниченная монотонная — Cauchy-процесс (Element-стадии), предел = role-limit (sup); скорость через архимедовость.
 - **Classical counterpart.** The monotone convergence theorem (a bounded monotone sequence converges) and the squeeze theorem are classical; NEW: nothing -- a constructive Q form (bounded monotone => Cauchy, least upper bound, squeeze).
@@ -1362,7 +1362,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Closed collections of binary processes as pruned trees; a closed non-enumerable collection contains a perfect subtree (Cantor-Bendixson flavour); the structural dichotomy (enumerable or perfect, no intermediate) and process_continuum_hypothesis.
 - **Role.** Uncountability/process capstone (vein C/E). Imports ProcessTypes/ProcessDiagonal. Uses ShrinkingIntervals exports.
-- **Counts.** Qed 41 / Admitted 0 / axioms 0
+- **Counts.** Qed 41 / Admitted 0 / axioms 2
 - **Imports.** ToS ProcessTypes, ProcessDiagonal, ShrinkingIntervals_ERR
 - **E/R/R.** _Elements:_ замкнутые коллекции бинарных процессов как pruned-деревья; совершенные поддеревья. _Roles:_ счётность против совершенного поддерева как дихотомия типов процесса. _Rules:_ замкнутая не-счётная коллекция содержит совершенное поддерево; промежуточного типа нет. _P4:_ ПРОЦЕССНАЯ дихотомия (счётно XOR совершенно), РАЗРЕШИМАЯ структурно — НЕ ZFC CH (та независима); континуум как процессное дерево, не кардинальный объект.
 - **Classical counterpart.** The (set-theoretic) Continuum Hypothesis is independent of ZFC (Goedel/Cohen); NEW is a DIFFERENT, decidable statement: a structural dichotomy for binary-process collections -- every closed collection is either enumerable OR contains a perfect (non-enumerable) subtree, with no intermediate process-type. NOT the ZFC CH.
@@ -1395,7 +1395,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** The flip (negation) diagonal of an enumeration of binary processes, its involutivity and difference at the diagonal point, binary_processes_not_enumerable, and the not-enumerable closure under supersets/injections.
 - **Role.** Uncountability core (vein E). Defines diagonal/binary_processes_not_enumerable. Imports ProcessTypes.
-- **Counts.** Qed 20 / Admitted 0 / axioms 0
+- **Counts.** Qed 20 / Admitted 0 / axioms 1
 - **Imports.** ToS ProcessTypes
 - **E/R/R.** _Elements:_ перечисления бинарных процессов (nat→BinProcess); диагональ flip. _Roles:_ несчётность как правило (диагональ не в перечислении); flip = самоотрицание. _Rules:_ diagonal n = flip ((enum n) n); отличается от каждого enum n в точке n. _P4:_ несчётность бинарных процессов аксиомо-свободно (то же negb-семя, что cs/halting); BinProcess = nat→bool — процесс, не завершённое множество; БЕЗ Аксиомы Бесконечности.
 - **Classical counterpart.** Cantor's diagonal showing 2^N uncountable is classical; NEW is only the axiom-free process form: binary processes (nat->bool) are not enumerable via the flip diagonal, with NO Axiom of Infinity -- the same negb seed as the cs branch.
@@ -1454,7 +1454,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** BinProcess (nat->bool) with prefix agreement and decidable equality at depth, BinCollection enumerability/emptiness, PrunedTree with splitting/path/perfect/isolated, and the decidability of tree membership and splitting.
 - **Role.** Substrate for ProcessDiagonal/ProcessContinuumHypothesis. Defines BinProcess/BinCollection/PrunedTree. Self-contained.
-- **Counts.** Qed 29 / Admitted 0 / axioms 0
+- **Counts.** Qed 29 / Admitted 0 / axioms 1
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ бинарные процессы BinProcess=nat→bool; pruned-деревья; пути. _Roles:_ коллекции/деревья как роли пространства Кантора; совершенство/изолированность. _Rules:_ bp_prefix/agree; is_splitting/is_path/is_perfect; разрешимость членства в дереве. _P4:_ процессы и деревья конечно-наблюдаемы по префиксам (Element); пространство Кантора как процессный субстрат, не завершённое множество.
 - **Classical counterpart.** Cantor space 2^N, pruned trees, perfect sets, paths and enumerability are classical descriptive set theory; NEW: nothing -- the constructive process/tree substrate (BinProcess, PrunedTree, is_perfect) underlying the process-uncountability files.
@@ -1770,7 +1770,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Partial inverses of two injections, the B-rooted depth classification of chains, the explicit bijection h built by the back-and-forth chain separation, and its injectivity/surjectivity.
 - **Role.** Cardinality (Schroeder-Bernstein, constructive). Pairs with settheory/CardinalityWithoutChoice. Self-contained.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 2
 - **Imports.** Stdlib
 - **E/R/R.** _Elements:_ две инъекции f,g; цепи и их корневая глубина. _Roles:_ биекция h как роль, построенная back-and-forth; B-rooted глубина классифицирует цепи. _Rules:_ chain_separation по корню; h инъективна и сюръективна. _P4:_ Шрёдер-Бернштейн КОНСТРУКТИВНО (явная h через корневую глубину цепей), без выбора — Element-сторона кардинальности.
 - **Classical counterpart.** The Schroeder-Bernstein theorem (mutual injections => bijection) is classical; NEW is only the constructive back-and-forth (chain/rooted-depth) form over the ToS setting, with the bijection h built explicitly, no choice.
@@ -1799,7 +1799,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Qpow machinery (monotone, vanishing), Bernoulli's inequality, the geometric series Cauchy/limit, the comparison test, absolute convergence, and nonneg upper bounds.
 - **Role.** Calculus chain (series). Self-contained.
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ ряды; Qpow степени; частичные суммы. _Roles:_ сходимость как role-limit; comparison/absolute как критерии. _Rules:_ Qpow_vanish; geometric_series_cauchy; comparison_test. _P4:_ ряд = процесс частичных сумм (Element); геометрический ряд сходится с явной скоростью (Qpow_vanish).
 - **Classical counterpart.** Geometric series, the comparison test, absolute convergence and Bernoulli's inequality are classical; NEW: nothing -- a constructive Q treatment (Qpow machinery, geometric Cauchy, comparison/absolute convergence).
@@ -3145,7 +3145,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Defines Cauchy sequences and limits on RealPoint equivalence classes via the RealPoint-valued metric rp_dist, proves setoid invariance under representative replacement, and builds a parameterized diagonal limit core. Instantiates completeness in two regimes: regular_class_complete (0 axioms when representatives carry is_Regular_Cauchy moduli) and class_complete_L4 (arbitrary CauchySeq representatives using L4_witness without classic).
 - **Role.** Completes the RealPointSetoid / RealPointMetric / RealPointTopology stack by proving metric completeness of Cauchy-real classes and isolating the exact witness-extraction cost.
-- **Counts.** Qed 11 / Admitted 0 / axioms 0
+- **Counts.** Qed 11 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith, Qabs, Lqa, Lia, ZArith; ToS: CauchyReal, RealPointSetoid, RealPointMetric, RealPointTopology, process.ProcessCore (Required), ToS_Axioms (Required)
 - **E/R/R.** _Elements:_ Rational approximations cs_seq (s k) n and diagonal rational stages k \|-> cs_seq (s k) (idx k). _Roles:_ Diagonal process occupying the limit-point role diag_idx_limit and per-point convergence threshold role idx k. _Rules:_ Class-metric Cauchy condition class_cauchy via rp_dist and diagonal tail control bounded by vanishing radii r k. _P4:_ Completeness is a rule building a new rational process from finite stages of given processes rather than a property of a completed continuum.
 - **Classical counterpart.** Cauchy completeness of the quotient metric space R = Cauchy(Q)/~; here split by exact constructive cost between modulated (0 axioms) and unmodulated Prop-Cauchy representatives (countable L4_witness without LEM).
@@ -3277,7 +3277,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 
 - **Topic.** Extends the trisection uncountability theorem of ShrinkingIntervals_ERR.v from regular enumerations to arbitrary Cauchy enumerations on [0,1] by resampling each enumerated process along a convergence modulus (regularize) and transferring apartness back (not_equiv_transfer). Calibrates four exact versions: given modulus (0 axioms), explicit EM + unique-witness premises via least modulus (0 axioms), L4_witness alone without classic, and classic + L4_witness.
 - **Role.** Upgrades ShrinkingIntervals_ERR.v to arbitrary Cauchy enumerations while charting the reverse-constructive cost of modulus extraction.
-- **Counts.** Qed 12 / Admitted 0 / axioms 0
+- **Counts.** Qed 12 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, PeanoNat, Lqa, Wf_nat, PArith.Pnat; ToS: ToS_Axioms, ShrinkingIntervals_ERR
 - **E/R/R.** _Elements:_ Enumerations E : nat -> nat -> Q of Cauchy processes in [0,1] and per-process convergence moduli mu : nat -> nat -> nat. _Roles:_ Convergence modulus in three roles: given finite data, unique least witness determined by EM, or arbitrary witness extracted by L4_witness. _Rules:_ Subsequence resampling regularize E mu into a regular enumeration, trisection diagonalization, and apartness transfer back to E n. _P4:_ Separates constructive finite-data diagonalization (given rate) from logical extraction of Prop-erased convergence rates.
 - **Classical counterpart.** Cantor's uncountability of [0,1] for arbitrary sequences of Cauchy reals; here calibrated across explicit modulus (0 axioms), least-modulus via EM + unique choice (0 axioms with explicit premises), and countable L4_witness.

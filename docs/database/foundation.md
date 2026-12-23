@@ -298,7 +298,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** The negative depends on the positive, the positive is given, negation presupposes affirmation, swap (involution) changes positive/reverses direction, the marked > unmarked order, one precedes zero, positive has content / negative vacuous, before/after exclusive and exhaustive, and asymmetry inherent.
 - **Role.** Distinction-spine root (the asymmetry of L2). Foundational framing. Self-contained.
-- **Counts.** Qed 18 / Admitted 0 / axioms 0
+- **Counts.** Qed 18 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ положительная/отрицательная стороны различения; метка. _Roles:_ асимметрия = роль (positive дан, negative зависим); swap как инволюция-разворот. _Rules:_ negation_presupposes_affirmation; marked_greater_than_unmarked; asymmetry_inherent. _P4:_ конечное различение (Element); асимметрия ВСТРОЕНА — отрицание presupposes утверждение, не симметричная пара.
 - **Classical counterpart.** Spencer-Brown's 'Laws of Form' (a distinction has a marked/unmarked asymmetry) and that negation presupposes affirmation are philosophical; NEW is the formal Q/Coq statement that the distinction is inherently asymmetric (swap is an involution that reverses direction).
@@ -471,7 +471,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A Jarlskog estimate (3-gen positive, 2-gen vanishing, dilution), a coupling kappa, an eta estimate (positive, small), and a five-step chain: distinction asymmetric -> balance impossible -> CP needs 3 gen -> Jarlskog nonzero -> eta positive (Sakharov from distinction).
 - **Role.** Baryogenesis leaf (the foundation->baryon chain). SM-from-distinction OVER-BRANDED. Self-contained (QArith).
-- **Counts.** Qed 14 / Admitted 0 / axioms 0
+- **Counts.** Qed 14 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith
 - **E/R/R.** _Elements:_ Jarlskog; eta; шаги цепочки. _Roles:_ цепочка = роль (различение → асимметрия барионов); 3 поколения нужны для CP. _Rules:_ step3_cp_requires_3gen; step4_jarlskog_nonzero; sakharov_from_distinction. _P4:_ конечные оценки над Q (Element); цепочка различение→барион OVER-BRANDED (Jarlskog≠0 для 3 поколений — реальный факт, вывод из онтологии — нет).
 - **Classical counterpart.** The Jarlskog invariant, its vanishing for <3 generations, and the Sakharov chain to a baryon asymmetry are standard; NEW only as a rational chain from 'distinction asymmetry' to a positive eta (the 'from distinction' framing is OVER-BRANDED).
@@ -2426,7 +2426,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** ERR element/role/rule counts, a distinction has two elements/two roles, minimum two roles, L1 for elements / L2 for roles / L3 for completeness / L4 rules ground roles / L5 ERR hierarchy, extended/SM roles, SU2/SU3 generators from distinction, a complete foundation, and ERR well-formed/balanced.
 - **Role.** ERR-machinery core (ERR derived from distinction). SM-roles OVER-BRANDED. Self-contained.
-- **Counts.** Qed 21 / Admitted 0 / axioms 0
+- **Counts.** Qed 21 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ ERR-счётчики; два элемента/две роли различения. _Roles:_ ERR-триада = роль из различения; L1-L5 размечают компоненты ERR. _Rules:_ L1_for_elements; L4_rules_ground_roles; su2_from_distinction. _P4:_ конечная ERR-триада (Element); ERR выведена из различения, L1-L5 размечают; SM-роли OVER-BRANDED.
 - **Classical counterpart.** No classical counterpart — a ToS file deriving the ERR (Elements/Roles/Rules) triad from a distinction, with the SM roles/SU2/SU3 generators (SM-from-distinction OVER-BRANDED).
@@ -3675,7 +3675,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Pseudo-distinctions lacking exclusivity/exhaustivity, all four necessary, exclusive/exhaustive essential, positive determines negative, exactly one side, a pair without rules contradictory, distinction indivisible, the count is natural / always nonneg, no fractional distinctions, an increment, quantization from distinction, and the process domain forced.
 - **Role.** Distinction-spine leaf (indivisibility -> quantization, vein-C). Self-contained. June 2026 wave-4 vacuity rollback: count_is_natural -> count ADDITIVITY over ++; quantization conjunct -> finite-ratio by type; process_domain_forced -> domain discreteness (0 or successor).
-- **Counts.** Qed 22 / Admitted 0 / axioms 0
+- **Counts.** Qed 22 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: basic
 - **E/R/R.** _Elements:_ различения (неделимые); счётчик различений (натуральный). _Roles:_ неделимость = роль (квантование); все 4 свойства необходимы. _Rules:_ distinction_indivisible; no_fractional_distinctions; quantization_from_distinction. _P4:_ счётчик различений натурален (Element); НЕТ дробных различений → квантование; процессный домен ВЫНУЖДЕН (вена C).
 - **Classical counterpart.** That a count is a natural number (no fractional distinctions) and quantization follows from indivisibility is a foundational intuition; NEW is the formal statement that all four distinction properties are necessary and the count being natural forces the process domain (quantization from distinction).
@@ -3902,7 +3902,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** A distinction history (nat -> FTree); a preservation pair and a monotone subsequence: with the premise of growth (the identity subsequence); with no premise for chains, forks, trees of depth <= 1; in general — Kruskal's theorem (preservation_pair_any_history, any_history_has_monotone_subsequence).
 - **Role.** States what is proved about L5-PRESERVATION. The general case comes from settheory/KruskalTheorem.v. Imported by no other file.
-- **Counts.** Qed 19 / Admitted 0 / axioms 0
+- **Counts.** Qed 19 / Admitted 0 / axioms 2
 - **Imports.** Stdlib: basic; settheory.FiniteTreeEmbedding; settheory.KruskalTree; settheory.KruskalFull; settheory.KruskalTheorem
 - **E/R/R.** _Elements:_ истории различений (nat -> FTree); пары i < j с вложением D i в D j; монотонные подпоследовательности. _Roles:_ посылка роста (каждый шаг сохраняет); семейства с доказанным хорошим порядком (цепи, вилки, глубина не больше единицы); общий случай — теорема Крускала. _Rules:_ во всякой истории конечных деревьев более раннее дерево вложено в более позднее (preservation_pair_any_history; classic); есть монотонная подпоследовательность (any_history_has_monotone_subsequence; classic и L4_witness); при посылке роста она тождественная. _P4:_ каждое D(K) — конечное дерево; на месте выбора — один закреплённый порядок на деревьях (L5); сохранение на каждом шаге остаётся посылкой; L5-ORDER — постулат.
 - **Classical counterpart.** Kruskal's tree theorem (1960): finite trees are well-quasi-ordered under homeomorphic embedding. Here it is read as preservation in a history of distinctions.
@@ -4335,7 +4335,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Each of the five ToS laws is stated as a lemma over the Distinction structure: identity (reflexivity), non-contradiction, excluded middle (= classic), sufficient reason (self-grounding), and hierarchy (level order irreflexive/transitive), unified in five_laws_from_distinction.
 - **Role.** Foundation file 2/4 of the Distinction chain. Imports Distinction.v + Core_ERR; reused by NestedDistinction.v and the SM-from-distinction chain. Defines laws_theorem_count := 22. June 2026 wave-4 vacuity rollback: L5_no_infinite_descent was exists n, depth l = n (vacuous) -> STRICT depth decrease along << (Core_ERR level_lt_depth) = genuine well-foundedness.
-- **Counts.** Qed 25 / Admitted 0 / axioms 0
+- **Counts.** Qed 25 / Admitted 0 / axioms 1
 - **Imports.** ToS: foundation.Distinction; ToS: TheoryOfSystems_Core_ERR
 - **E/R/R.** _Elements:_ Distinction (positive/negative); Level (L1,L2,L3...). _Roles:_ каждый закон = аспект ОДНОЙ структуры различения, не отдельная аксиома. _Rules:_ L1=A=A; L2 исключительность; L3=classic; L4 самообоснование; L5 иерархия (irrefl/trans). _P4:_ L1-L5 как СЛЕДСТВИЯ структуры Distinction; конструктивные части — над конечным Level; L3 честно = classic (1 аксиома).
 - **Classical counterpart.** Laws of identity, non-contradiction, excluded middle, sufficient reason, and a well-founded order are classical logic; NEW only as a framing that presents L1-L5 as theorems 'about the Distinction record' rather than independent axioms (L3 = the classic axiom; the rest are essentially reflexivity / standard logic).
@@ -4556,7 +4556,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Defines an asymmetry parameter eta(K)=1/(1+K^2), proves eta>0 always and perfect balance impossible, ties matter/antimatter weight to the marked/unmarked side of a Distinction, and frames the Sakharov conditions as aspects of distinction — header admits eta's form is a placeholder, not derived.
 - **Role.** Imports foundation.Distinction/AsymmetricDistinction. Foundation 'physics from distinction' framing file; no downstream dependents.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 1
 - **Imports.** ToS: foundation.Distinction/AsymmetricDistinction; Stdlib: QArith/Qabs/Lia/Lqa
 - **E/R/R.** _Elements:_ параметр асимметрии eta(K)=1/(1+K^2); вес материи/антиматерии. _Roles:_ материя = маркированная (positive) сторона; антиматерия = unmark; асимметрия различения -> асимметрия материи. _Rules:_ eta>0 всегда; баланс невозможен; материя > антиматерии (marked > unmarked). _P4:_ eta — процесс (nat-индексирован, не статичен); конкретная форма 1/(1+K^2) — ЗАГЛУШКА, не выведена (честно помечено).
 - **Classical counterpart.** Baryogenesis and the Sakharov conditions are real open physics; NEW only as a philosophical claim that matter>antimatter follows from distinction asymmetry, with eta(K)=1/(1+K^2) an ADMITTEDLY placeholder model (positive, decreasing, never zero) — honestly flagged as not derived.
@@ -6067,7 +6067,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Chain distinction-indivisible -> count=nat -> discrete process domain -> quantization. Packages: atom unsplittable, N^2-1 gauge dimensions integer, minimum nonzero = 1 (mass-gap-as-logical-minimum). Explicitly does NOT derive hbar or Hamiltonian-dependent level values.
 - **Role.** Builds on foundation.Distinction, foundation.IndivisibleDistinction, foundation.LogicalAtom (logical_atom, atom_is_minimum, atom_unsplittable). Summary/synthesis file for the indivisibility-quantization arc. June 2026 vacuity rollback: two VACUOUS exists-conjuncts replaced by real content (gauge-dimension ladder strictly increasing; integer/half-integer parity dichotomy); physical_consequences RENAMED arithmetic_consequences; NEW spacing_underdetermined_by_discreteness — discreteness does NOT fix the step/hbar, the old prose gap is now a theorem (two discrete spectra, steps 1 vs 2).
-- **Counts.** Qed 6 / Admitted 0 / axioms 0
+- **Counts.** Qed 6 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: Lia QArith; ToS: foundation.Distinction, foundation.IndivisibleDistinction, foundation.LogicalAtom
 - **E/R/R.** _Elements:_ logical_atom; различение (positive/negative); счёт = nat. _Roles:_ неделимость различения = роль, порождающая дискретность счёта. _Rules:_ неделимо -> nat -> дискретный домен -> квантование (логическое, не физическое). _P4:_ минимум ненулевого = 1 различение (Element); даёт ДИСКРЕТНОСТЬ; физическое квантование (hbar, уровни) требует физики — честно не выводится.
 - **Classical counterpart.** No specific classical result — a chain from logical indivisibility to discreteness. The cited consequences (SU(2)=3, SU(3)=8 generators, mass gap, half-integer spin) are standard physics; the file HONESTLY disclaims deriving hbar or specific levels.
@@ -9413,7 +9413,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Размер-последовательность N:nat->Q (норма на конечной ступени). RegularLimit = sup ограничен (Вид I), SingularLimit = неограничен (Вид II). Дайл = отношение роста: c<1->I, r>1->II, r=1 критично (оба вида). NS-энстрофия = r=1 член.
 - **Role.** Капстоун нити NS/zeta-стен. Переиспользует is_cauchy (CauchyReal) и iterate_is_cauchy/is_contraction (FixedPoint) как Вид-I сертификат без дублирования. Импортируется navier_stokes/GalerkinFiniteRegularity.v (#1914).
-- **Counts.** Qed 46 / Admitted 0 / axioms 0
+- **Counts.** Qed 46 / Admitted 0 / axioms 1
 - **Imports.** Stdlib.QArith/Qabs/Lia/ZArith/Arith; Lqa; ToS.ToS_Axioms (classic=L3); ToS.CauchyReal (is_cauchy); ToS.FixedPoint (is_contraction,iterate,iterate_is_cauchy)
 - **E/R/R.** _Elements:_ Конечные ступени N n — актуальные рациональные нормы (энстрофия Omega_K, частичная сумма, модуль итерата); хвост (моды >K) — ещё не актуальная часть. _Roles:_ RegularLimit/SingularLimit — два слоя границы финитизации H1; дайл (отношение роста) делает членство разрешимым-в-принципе; Вид II — честный контейнер открытого аналитического слоя. _Rules:_ Исчерпываемость species_dichotomy = L3 (исключённое третье на ограниченности, через classic; De Morgan-проталкивание не-через-forall). Сертификаты: c<1 (decay_regular), r>1 (growth_singular); r=1 — дайл молчит, решает тонкая структура. _P4:_ Конечные ступени ограничены (вынуждено); равномерная-над-ступенями граница = роль-предел = потенциальна. NS = r=1 критич. член, классифицирован L3, какой вид — Millennium-зазор.
 - **Classical counterpart.** Bolzano-Weierstrass / Banach (contraction r<1) / convergence-vs-boundedness (pointwise vs uniform); harmonic series divergence (2^m doubling); Basel sum<2 (telescope); bounded-vs-unbounded = excluded middle. Ново: только E/R/R-стратификация границы финитизации H1 на два вида с явным дайлом, и наблюдение что флагман 'процесс, а не стена' покрывает лишь Вид I.
@@ -9813,7 +9813,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Separates the Law of Excluded Middle into constructive binarity (no third truth value, ~~(P \/ ~P) on propositions and PendingDistinction) and classical totality (universal side-assignment via classic). Defines actualize to turn a PendingDistinction plus a disjunction witness into a completed Distinction.
 - **Role.** Foundational logical bridge clarifying exactly where Classical_Prop.classic enters Distinction.distinction_of and introducing PendingDistinction for downstream co-definition and potentiality modules.
-- **Counts.** Qed 16 / Admitted 0 / axioms 0
+- **Counts.** Qed 16 / Admitted 0 / axioms 1
 - **Imports.** ToS: foundation.Distinction (Distinction, mkDistinction, positive, negative, exclusive, exhaustive, distinction_of, classic)
 - **E/R/R.** _Elements:_ Propositional sides (P, ~P), PendingDistinction records, completed Distinction records, and disjunction witnesses _Roles:_ Positive and negative side roles plus the side-assignment witness treated as an explicit actualization event _Rules:_ Co-definition (p_neg <-> ~p_pos), constructive non-contradiction, constructive binarity, actualize transition, and posited totality (classic) _P4:_ Binarity is constructively forced in pure CIC, whereas universal assignment (totality) is isolated as an unforced counting-regime postulate
 - **Classical counterpart.** Brouwerian intuitionistic double-negated excluded middle (~~(P \/ ~P)) vs classical Law of Excluded Middle (P \/ ~P); separated here via PendingDistinction and explicit actualization into Distinction.
@@ -10123,7 +10123,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Derives mutual negation of sides from Distinction's two fields, proves independence of exclusive and exhaustive, shows constructively that universal completion of co-defined pairs is equivalent to Excluded Middle, establishes side-extensionality of Distinction under classic, and proves the actual/potential/absent trichotomy (no_partial_distinction).
 - **Role.** Central foundational ledger auditing what follows constructively from Distinction and PendingDistinction versus what is strictly equivalent to or dependent on Classical_Prop.classic.
-- **Counts.** Qed 45 / Admitted 0 / axioms 0
+- **Counts.** Qed 45 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: ClassicalFacts (proof_irrelevance_cci); ToS: foundation.Distinction, foundation.BinarityVsTotality
 - **E/R/R.** _Elements:_ Completed Distinctions, PendingDistinctions, and arbitrary propositional pairs (p, n : Prop) _Roles:_ Record rules exclusive and exhaustive, co-definition relation (n <-> ~p), actual_on, and potential_on predicates _Rules:_ Co-definition constructively yields L2, L4, and binarity; universal side-assignment is constructively equivalent to Excluded Middle; partial distinctions are refutable _P4:_ Strictly finitary propositional logic; cleanly isolates the five statements requiring Classical_Prop.classic in Section 6 from the 36 constructive declarations
 - **Classical counterpart.** Intuitionistic vs classical propositional analysis of complementary propositions (n <-> ~p), proof irrelevance of classical Prop records (ClassicalFacts.proof_irrelevance_cci), and modal trichotomy of actual/potential/impossible pairs.
@@ -12421,7 +12421,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Defines has_answer t as content t \/ ~ content t, proves answer_exists and valid_question_has_answer from classic (L3), and combines them with KnowledgeProcess lemmas showing every stage is witnessed at budget S m while the completed totality fails.
 - **Role.** Short epistemic corollary module complementing KnowledgeInquiry and KnowledgeProcess with the ontological L3 reading of determinate targets.
-- **Counts.** Qed 10 / Admitted 0 / axioms 0
+- **Counts.** Qed 10 / Admitted 0 / axioms 1
 - **Imports.** ToS.foundation.Distinction (classic); ToS.foundation.KnowledgeInquiry (well_founded_question); ToS.foundation.KnowledgeProcess (process_not_wall_epistemic, every_stage_knowable, known_along_the_way, known_as_object, GenProcess, witnessed)
 - **E/R/R.** _Elements:_ Target type T, sharp propositional content : T -> Prop, process p : GenProcess A, and finite observation budget S m. _Roles:_ Determinate answer (has_answer), reachability road along the way (witnessed p (S m) m), and unobjectifiable totality (~ known_as_object p). _Rules:_ L3 (classic) guarantees content t \/ ~ content t; R1 guarantees concrete stage reachability at budget S m; ~exists-forall bars completed totality. _P4:_ Models sharp distinctions via Prop + classic while keeping epistemic traversal strictly processual and step-bounded.
 - **Classical counterpart.** Law of Excluded Middle (P \/ ~P) for propositional determinacy paired with constructive prefix reachability (forall m exists N) vs non-compactness (~ exists N forall m) on streams.
@@ -14818,7 +14818,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 - **Topic.** Derives no-self-membership (P1) from explicit L1 and L5 hypotheses with independence countermodels, formalizes harmless lower-level Russell comprehension, and audits Core/Judgments/FormationRules definitions (showing Criterion level labels are free, intensional equality is Leibniz equality, and HasType ignores the system).
 - **Role.** Methodological audit module for Mathematics volume Chapter I.4 inspecting Distinction, ERRFromDistinction, TheoryOfSystems_Core_ERR, Judgments, and FormationRules.
-- **Counts.** Qed 32 / Admitted 0 / axioms 0
+- **Counts.** Qed 32 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: List; ToS: foundation.Distinction, foundation.DistinctionCoDefinition, foundation.ERRFromDistinction, TheoryOfSystems_Core_ERR, Judgments, FormationRules
 - **E/R/R.** _Elements:_ Abstract systems and levels with membership mem, Core Criterion and System records, Distinction records, and typing contexts. _Roles:_ L1 (unique level per system) and L5 (irreflexive level-lowering organization) as explicit deductive premises; Distinguished vs Background as distinct positions. _Rules:_ L1 + L5 entail ~ mem x x (neither suffices alone); global Russell collectors fail while lower-level collectors succeed; Distinction forces 2 distinct elements and >= 2 positions. _P4:_ Separates genuinely forced finite consequences (P1 from L1+L5, cardinality 2 of a distinction) from modeling choices baked into Coq record definitions (P2, P3, HasType).
 - **Classical counterpart.** Axiomatic independence via finite countermodels, Russell’s paradox vs stratified Ramified/Zermelo comprehension, and meta-audit of type-theoretic judgments.
