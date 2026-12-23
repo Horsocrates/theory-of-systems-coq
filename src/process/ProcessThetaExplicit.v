@@ -94,7 +94,7 @@ Proof. rewrite chi_top_at_1. unfold Qlt; simpl; lia. Qed.
 (** and its minimum at θ = 0 are not proved here: *)
 (** no function E(θ) is defined in this file *)
 
-Theorem theta_zero_computed :
+Theorem chi_top_z2_1_value_pos :
   0 < chi_top_z2 1 /\ chi_top_z2 1 == 1 # 12.
 Proof.
   split.
@@ -105,7 +105,7 @@ Qed.
 (** ★ Reading (horizon) *)
 (** Strong CP problem: why is θ_QCD near 0? *)
 (** The statements of this file concern two Z₂ links: *)
-(** theta_zero_computed gives the number 1/12 and its sign. *)
+(** chi_top_z2_1_value_pos gives the number 1/12 and its sign. *)
 (** QCD, the angle θ and the axion do not occur in them. *)
 
 Lemma chi_top_at_0 : chi_top_z2 0 == 1 # 4.
@@ -118,7 +118,7 @@ Proof.
   rewrite chi_top_at_1, chi_top_at_0. unfold Qlt; simpl; lia.
 Qed.
 
-Theorem phase2_theta_complete :
+Theorem chi_top_z2_1_pos_value :
   chi_top_z2 1 == 1 # 12 /\ 0 < chi_top_z2 1.
 Proof.
   split; [exact chi_top_at_1 | exact chi_top_positive].

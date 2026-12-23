@@ -108,7 +108,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  SYNTHESIS                                                        *)
 (* ================================================================ *)
 
-Theorem quantum_from_vibration_synthesis :
+Theorem ground_mode1_values_summary :
   (* Ground state normalized *)
   is_normalized ground_state /\
   (* Born rule: P(0) = 1 for ground state *)

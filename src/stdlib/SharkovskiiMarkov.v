@@ -56,7 +56,7 @@ Lemma adj_trace : (period3_adj O O + period3_adj (S O) (S O) = S O)%nat.
 Proof. simpl. reflexivity. Qed.
 
 (** det = M(0,0)*M(1,1) - M(0,1)*M(1,0): 0 in nat (subtraction stops at 0); -1 in Z is adj_det_Z *)
-Lemma adj_det : (period3_adj O O * period3_adj (S O) (S O) -
+Lemma adj_det_nat_truncated : (period3_adj O O * period3_adj (S O) (S O) -
                  period3_adj O (S O) * period3_adj (S O) O = 0)%nat.
 (* In nat: 0*1 - 1*1 wraps to 0. We verify over Z instead. *)
 Proof. simpl. reflexivity. Qed.

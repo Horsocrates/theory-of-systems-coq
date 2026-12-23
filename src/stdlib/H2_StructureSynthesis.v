@@ -79,9 +79,9 @@ Proof. exact Qtop_equals_euler_S2. Qed.
 
 (** Dirac index vanishes for periodic 1D *)
 Theorem dirac_periodic_vanishes :
-  dirac_index_1d 2 = 0%Z /\ dirac_index_1d 3 = 0%Z.
+  index_const_0 2 = 0%Z /\ index_const_0 3 = 0%Z.
 Proof.
-  split; [exact index_1d_2 | exact index_1d_3].
+  split; [exact index_const_0_at_2 | exact index_const_0_at_3].
 Qed.
 
 (* ================================================================== *)

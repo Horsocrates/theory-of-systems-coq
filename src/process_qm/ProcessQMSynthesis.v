@@ -63,7 +63,7 @@ Qed.
 (*  SUMMARY OF THE THREE BRANCHES                                    *)
 (* ================================================================ *)
 
-Theorem three_branches_one_root :
+Theorem thermal_casimir_qm_values_summary :
   (* THERMAL: active modes of two entered lists, 1 and 4 *)
   active_modes pure_tone_4 (1#10) = 1%nat /\
   active_modes thermal_4 (1#10) = 4%nat /\

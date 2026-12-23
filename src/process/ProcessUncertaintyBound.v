@@ -122,24 +122,24 @@ Qed.
 
 Definition h_bar_full : Q := 1.
 
-Theorem h_bar_from_defect :
+Theorem h_bar_full_eq_2_lattice :
   h_bar_full == 2 * h_bar_lattice.
 Proof.
   unfold h_bar_full, h_bar_lattice. ring.
 Qed.
 
 (** 1/2 = 1/2: both sides are definitions, no minimum is stated *)
-Theorem h_bar_half_is_min_uncertainty :
+Theorem h_bar_full_half_eq_lattice :
   h_bar_full / 2 == h_bar_lattice.
 Proof.
   unfold h_bar_full, h_bar_lattice. vm_compute. reflexivity.
 Qed.
 
 (** The defect of the edge of length 1 is at least 1/2 (it equals 1/2) *)
-Theorem heisenberg_in_h_bar :
+Theorem unit_edge_defect_ge_half :
   round_trip_length_defect (single_edge_geom 1 q_one_pos) >= h_bar_full / 2.
 Proof.
-  rewrite h_bar_half_is_min_uncertainty.
+  rewrite h_bar_full_half_eq_lattice.
   rewrite uncertainty_unit_edge.
   unfold h_bar_lattice. apply Qle_refl.
 Qed.
@@ -200,7 +200,7 @@ Qed.
 (** A constant family: the single edge of length 1 at every K *)
 (** Its defect is positive at every K *)
 (** The edge of length 1/2 has defect 0 (defect_length_half) *)
-Lemma heisenberg_at_every_scale : forall K,
+Lemma unit_edge_const_family_defect_pos : forall K,
   0 < uncertainty_process (fun _ => single_edge_geom 1 q_one_pos) K.
 Proof.
   intros K. unfold uncertainty_process.
@@ -219,7 +219,7 @@ Qed.
 (** a round trip that does not close *)
 (** Neither a commutator nor a linearization is defined here *)
 
-Theorem commutator_is_linearized_defect :
+Theorem h_bar_full_is_1 :
   (* The statement is h_bar_full == 1, true by definition *)
   (* The slope of |l - 1/2| *)
   (* and the relation [x,p] = ihbar *)
@@ -236,7 +236,7 @@ Qed.
 (** This path is not proved here, *)
 (** and no commutator relation is obtained in this file *)
 
-Theorem deeper_than_standard :
+Theorem unit_edge_defect_value_and_nonneg :
   (* Standard QM: [x,p] = ihbar (POSTULATED) -> DxDp >= hbar/2 *)
   (* Here: three facts about the defect, listed below *)
   (* The commutator, position and momentum *)
@@ -253,7 +253,7 @@ Proof.
 Qed.
 
 (** The inequality 0 < 1/2; no connection of the phases is stated *)
-Theorem phase_44_45_connection :
+Theorem half_pos_restated :
   (* The statement is 0 < 1/2 and nothing more *)
   (* Phase 44 (defect) and Phase 45 (Born rule) *)
   (* are not connected by it *)
@@ -274,7 +274,7 @@ Theorem phase_44_uncertainty_complete :
 Proof.
   split; [| split; [| split]].
   - apply heisenberg_concrete.
-  - apply h_bar_from_defect.
+  - apply h_bar_full_eq_2_lattice.
   - unfold h_bar_lattice. lra.
   - apply uncertainty_nonneg.
 Qed.

@@ -19,7 +19,7 @@ From ToS Require Import process.ProcessRegge.
 Theorem synth_empty_lattice_reversibility :
   space_reversible empty_stlattice /\ time_irreversible empty_stlattice.
 Proof.
-  split; [exact bundle_space_reversible | exact bundle_time_irreversible].
+  split; [exact bundle_space_reversible_empty | exact bundle_time_irreversible_empty].
 Qed.
 
 (** Step8Synthesis: one value of matrix_mass_gap, the difference of two diagonal entries *)
@@ -33,7 +33,7 @@ Proof. exact bundle_weinberg. Qed.
 
 (** Bessel ratio from which the string tension is computed *)
 Theorem synth_step11_sigma : I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
-Proof. exact bundle_sigma. Qed.
+Proof. exact bundle_I1_I0_ratio_b1. Qed.
 
 (** PathBSynthesis: deficit angle flat *)
 Theorem synth_pathb_deficit : deficit_angle 6 == 0.
@@ -41,10 +41,10 @@ Proof. exact bundle_deficit_flat. Qed.
 
 (** Three OS-type facts for simple models; lattice model: stdlib/GaugeOSClosure.v *)
 Theorem synth_os_simple_models_summary :
-  os1_analyticity_proved /\ os2_regularity_proved /\ os3_covariance_proved.
+  os1_small_facts /\ os2_regularity_proved /\ os3_covariance_proved.
 Proof.
   split; [|split].
-  - exact os1_proved.
+  - exact os1_small_facts_hold.
   - exact os2_proved.
   - exact os3_proved.
 Qed.

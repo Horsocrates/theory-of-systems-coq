@@ -23,7 +23,7 @@ Open Scope Q_scope.
 
 (** String tension from Z: sigma = -ln(Z_J/Z_0) at appropriate J *)
 Definition sigma_from_Z (Z_J Z_0 : Q) : Q :=
-  sigma_from_observable (plaquette_as_observable Z_0 (Z_J - Z_0)).
+  one_minus_obs (plaquette_as_observable Z_0 (Z_J - Z_0)).
 
 (** Gap from transfer matrix eigenvalue ratio:
     gap = -ln(lambda_1/lambda_0) ~ 1 - lambda_1/lambda_0 *)
@@ -66,7 +66,7 @@ Record PhysicsFromZ : Type := mkPhysicsFromZ {
 Definition extract_physics (I0 I1 lam0 lam1 : Q) : PhysicsFromZ :=
   mkPhysicsFromZ
     (plaquette_as_observable I0 I1)
-    (sigma_from_observable (plaquette_as_observable I0 I1))
+    (one_minus_obs (plaquette_as_observable I0 I1))
     (gap_from_eigenvalues lam0 lam1).
 
 (** At beta=1: <P> = 9/20, sigma = 11/20, gap from eigenvalues *)
@@ -78,15 +78,15 @@ Lemma physics_b1 :
 Proof.
   simpl. split; [|split].
   - unfold plaquette_as_observable. field.
-  - unfold sigma_from_observable, plaquette_as_observable. field.
+  - unfold one_minus_obs, plaquette_as_observable. field.
   - unfold gap_from_eigenvalues. field.
 Qed.
 
 (** Sigma and plaquette are complementary: sigma + <P> = 1 (first order) *)
 Lemma sigma_plaquette_complement : forall obs,
-  sigma_from_observable obs + obs == 1.
+  one_minus_obs obs + obs == 1.
 Proof.
-  intros obs. unfold sigma_from_observable. ring.
+  intros obs. unfold one_minus_obs. ring.
 Qed.
 
 (** Gap is bounded by sigma: both measure confinement *)

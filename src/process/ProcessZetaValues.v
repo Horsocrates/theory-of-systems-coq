@@ -67,7 +67,7 @@ Proof.
 Qed.
 
 (** 13/10 - zeta_5(3) < 1/5; that zeta(3) is below 13/10 is not proved here *)
-Lemma error_s3_bound : (13#10) - zeta_5_3 < (1#5).
+Lemma thirteen_tenths_minus_zeta_5_3_lt_fifth : (13#10) - zeta_5_3 < (1#5).
 Proof.
   unfold zeta_5_3, Qlt; simpl. vm_compute. reflexivity.
 Qed.

@@ -25,7 +25,7 @@ Proof. split; [exact casimir_1d_verified | exact casimir_3d_verified]. Qed.
 (** The explicit formula for psi(x) through the zeros rho is not proved here; *)
 (** none of its terms is defined in this file *)
 
-Theorem zeta_connection :
+Theorem casimir_1d_value_restated :
   casimir_1d == -(1 # 12).
 Proof. exact casimir_1d_verified. Qed.
 

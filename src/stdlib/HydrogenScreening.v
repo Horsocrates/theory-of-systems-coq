@@ -88,10 +88,10 @@ Qed.
 (*  Part IV: Rows 0 and 50 against 1/4                                 *)
 (* ================================================================== *)
 
-Lemma limit_zero_screening : screened_ratio 0 == 2500#10000.
+Lemma screened_ratio_0_again : screened_ratio 0 == 2500#10000.
 Proof. vm_compute. reflexivity. Qed.
 
-Lemma limit_large_screening_close : Qabs (screened_ratio 50 - (1#4)) < 1#100.
+Lemma screened_ratio_50_near_quarter : Qabs (screened_ratio 50 - (1#4)) < 1#100.
 Proof.
   assert (Hd : screened_ratio 50 - (1#4) == -(10#10000)) by (vm_compute; reflexivity).
   rewrite Hd.
@@ -103,14 +103,14 @@ Qed.
 (*  Part V: Row 10 is less than rows 5 and 20                         *)
 (* ================================================================== *)
 
-Lemma minimum_at_10 : screened_ratio 10 < screened_ratio 5.
+Lemma screened_ratio_10_lt_5 : screened_ratio 10 < screened_ratio 5.
 Proof.
   assert (H10 : screened_ratio 10 == 2450#10000) by (vm_compute; reflexivity).
   assert (H5 : screened_ratio 5 == 2460#10000) by (vm_compute; reflexivity).
   rewrite H10, H5. lra.
 Qed.
 
-Lemma minimum_at_10b : screened_ratio 10 < screened_ratio 20.
+Lemma screened_ratio_10_lt_20 : screened_ratio 10 < screened_ratio 20.
 Proof.
   assert (H10 : screened_ratio 10 == 2450#10000) by (vm_compute; reflexivity).
   assert (H20 : screened_ratio 20 == 2470#10000) by (vm_compute; reflexivity).

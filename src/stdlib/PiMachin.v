@@ -94,7 +94,7 @@ Definition machin_step (K : nat) : Q :=
 (** The step |pi_machin(1) - pi_machin(0)| is defined above and not estimated:
     pi_machin(1) uses arctan with 239³ denominators.
     The lemma below repeats the upper bound of pi_machin 0. *)
-Lemma machin_convergent : pi_machin 0 < 4.
+Lemma pi_machin_0_lt_4 : pi_machin 0 < 4.
 Proof. rewrite pi_machin_0. lra. Qed.
 
 (** SYNTHESIS *)

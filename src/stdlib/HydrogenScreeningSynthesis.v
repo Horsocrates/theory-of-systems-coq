@@ -50,7 +50,7 @@ Lemma synthesis_broken_phase :
   screened_ratio 10 < screened_ratio 5 /\ is_symmetric 10 = false.
 Proof.
   split.
-  - exact minimum_at_10.
+  - exact screened_ratio_10_lt_5.
   - exact phase_10_broken.
 Qed.
 
@@ -80,4 +80,4 @@ Proof. exact breaking_bounded_max. Qed.
 
 Lemma synthesis_large_limit :
   Qabs (screened_ratio 50 - (1#4)) < 1#100.
-Proof. exact limit_large_screening_close. Qed.
+Proof. exact screened_ratio_50_near_quarter. Qed.

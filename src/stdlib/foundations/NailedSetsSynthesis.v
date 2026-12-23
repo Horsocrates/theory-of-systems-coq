@@ -13,7 +13,7 @@ Open Scope Q_scope.
 
 (* The symmetric kernel works for any nailed set *)
 Lemma kernel_works_for_all : forall n : NailedSet,
-  uses_same_kernel n.
+  nail_true_prop n.
 Proof.
   destruct n; exact I.
 Qed.

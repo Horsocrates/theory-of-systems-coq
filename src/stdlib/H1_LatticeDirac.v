@@ -89,20 +89,20 @@ Qed.
     no relation to dim(ker D+) - dim(ker D-) is proved here *)
 
 (** The constant 0 for every K, read as the index of the 1D periodic lattice *)
-Definition dirac_index_1d (K : nat) : Z := 0%Z.
+Definition index_const_0 (K : nat) : Z := 0%Z.
 
-Lemma index_1d_2 : dirac_index_1d 2 = 0%Z.
+Lemma index_const_0_at_2 : index_const_0 2 = 0%Z.
 Proof. reflexivity. Qed.
 
-Lemma index_1d_3 : dirac_index_1d 3 = 0%Z.
+Lemma index_const_0_at_3 : index_const_0 3 = 0%Z.
 Proof. reflexivity. Qed.
 
 (** The constant 1, read as the index of an interval with boundary;
     intervals and zero modes are not defined here *)
-Definition dirac_index_interval : Z := 1%Z.
+Definition index_const_1 : Z := 1%Z.
 
-Lemma index_interval_nonzero : (dirac_index_interval <> 0)%Z.
-Proof. unfold dirac_index_interval. lia. Qed.
+Lemma index_const_1_nonzero : (index_const_1 <> 0)%Z.
+Proof. unfold index_const_1. lia. Qed.
 
 (* ================================================================== *)
 (*  Part IV: Synthesis                                                 *)
@@ -111,14 +111,14 @@ Proof. unfold dirac_index_interval. lia. Qed.
 Theorem lattice_dirac_framework :
   mat_entry dirac_1d_2 0 1 == -(mat_entry dirac_1d_2 1 0) /\
   mat_mul_entry dirac_1d_2 dirac_1d_2 0 0 == -(1) /\
-  dirac_index_1d 2 = 0%Z /\
-  (dirac_index_interval <> 0)%Z.
+  index_const_0 2 = 0%Z /\
+  (index_const_1 <> 0)%Z.
 Proof.
   split; [|split; [|split]].
   - exact dirac_2_antisym_01.
   - exact dirac2_2x2_00.
-  - exact index_1d_2.
-  - exact index_interval_nonzero.
+  - exact index_const_0_at_2.
+  - exact index_const_1_nonzero.
 Qed.
 
 Definition lattice_dirac_count := 15%nat.

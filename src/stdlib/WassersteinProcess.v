@@ -127,7 +127,7 @@ Qed.
 (*  SUMMARY: COSTS OF NAMED PLANS                                     *)
 (* ================================================================== *)
 
-Theorem W1_metric_properties :
+Theorem plan_cost_facts_K2 :
   (* Self = 0 *)
   transport_cost (identity_plan [1#3; 1#3; 1#3]) lattice_cost 2 == 0 /\
   (* Nonneg *)

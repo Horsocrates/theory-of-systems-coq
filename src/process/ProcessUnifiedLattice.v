@@ -206,7 +206,7 @@ Proof.
 Qed.
 
 (** The gap is at most the gap plus a positive number; confinement is not stated *)
-Theorem gravity_enhances_confinement : forall beta,
+Theorem spectral_gap_le_unified_gap_4 : forall beta,
   0 <= spectral_gap 1 beta 0 ->
   spectral_gap 1 beta 0 <= unified_gap 4%nat beta.
 Proof.

@@ -82,7 +82,7 @@ Proof. vm_compute. reflexivity. Qed.
 
 (** * P4: three cuts of size 1; the other cuts are not considered *)
 
-Theorem P4_min_cut_is_1 :
+Theorem P4_three_cuts_eq_1 :
   cut_size S_0 P4_edges == 1 /\
   cut_size S_01 P4_edges == 1 /\
   cut_size S_012 P4_edges == 1.
@@ -92,7 +92,7 @@ Qed.
 
 (** * C3: the cut S_0 has size 2 *)
 
-Theorem C3_min_cut_ge_2 :
+Theorem C3_cut_S_0_eq_2 :
   cut_size S_0 C3_edges == 2.
 Proof. vm_compute. reflexivity. Qed.
 

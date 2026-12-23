@@ -67,7 +67,7 @@ Proof.
 Qed.
 
 (* The number assigned to BB is 1, and 0 < 1 *)
-Lemma BB_requires_fluctuation :
+Lemma assigned_bb_one_and_ph_lt_bb :
   BB_extra_assumptions = 1%nat /\
   (PH_extra_assumptions < BB_extra_assumptions)%nat.
 Proof.

@@ -129,7 +129,7 @@ Definition block_entry (T : MatN) (si sj : nat) : Q :=
 
 (** Flip-even entries of T on the pairs (0,7) and (2,5) *)
 (** T may link them with the pairs (1,6), (3,4): eigenvalues of T are not claimed *)
-Definition block_ee (T : MatN) : MatN :=
+Definition block_pairs_07_25 (T : MatN) : MatN :=
   fun i j =>
   match i, j with
   | O, O => block_entry T 0%nat 0%nat
@@ -141,7 +141,7 @@ Definition block_ee (T : MatN) : MatN :=
 
 (** Flip-even entries of T on the pairs (1,6) and (3,4) *)
 (** Reflection exchanges these two pairs *)
-Definition block_eo (T : MatN) : MatN :=
+Definition block_pairs_16_34 (T : MatN) : MatN :=
   fun i j =>
   match i, j with
   | O, O => block_entry T 1%nat 1%nat
@@ -165,12 +165,12 @@ Definition block_disc (B : MatN) : Q :=
 (** The two tables together hold the four diagonal entries of the flip-even part *)
 (** of T, so their traces add up to the trace of that part: *)
 
-(** block_trace (block_ee T) + block_trace (block_eo T), not proved here *)
+(** block_trace (block_pairs_07_25 T) + block_trace (block_pairs_16_34 T), not proved here *)
 (** This sum is one number; it does not determine the eigenvalues
     of the flip-even part *)
 
 (** SYNTHESIS *)
-Theorem symmetry_reduction_synthesis :
+Theorem flip_reflect_orbit_facts :
   (* Flip is involution *)
   (forall s, (s <= 7)%nat -> spin_flip (spin_flip s) = s) /\
   (* Reflect is involution *)

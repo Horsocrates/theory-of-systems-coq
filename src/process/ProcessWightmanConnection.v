@@ -34,7 +34,7 @@ From ToS Require Import gauge.LatticeCorrelations.
 (* ================================================================== *)
 
 (** W1: every physical_energy j 1 is a fraction, as any rational number is *)
-Theorem w1_from_lattice :
+Theorem physical_energy_at_1_is_fraction :
   forall j : nat, exists (num : Z) (den : BinNums.positive), physical_energy j 1 = num # den.
 Proof. exact wightman_W1. Qed.
 
@@ -56,17 +56,17 @@ Theorem w3_from_lattice :
 Proof. exact wightman_W3. Qed.
 
 (** W4: multiplication of rational numbers is commutative *)
-Theorem w4_from_lattice :
+Theorem Qmult_comm_restated :
   forall a b : Q, a * b == b * a.
 Proof. exact wightman_W4. Qed.
 
 (** W5: gap_M0 = t_0 - t_1 is positive at beta = 1 and 2 *)
-Theorem w5_from_lattice :
+Theorem gap_M0_pos_at_1_and_2 :
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact wightman_W5. Qed.
 
 (** One statement of five members: W1 and W5 as above; its W2 and W4 are both a * b == b * a, its W3 is 0 < physical_energy 1 1 *)
-Theorem rigorous_qft : wightman_axioms_satisfied.
+Theorem wightman_axioms_satisfied_restated : wightman_axioms_satisfied.
 Proof. exact wightman_from_os. Qed.
 
 (* ================================================================== *)
@@ -126,7 +126,7 @@ Qed.
 (** No parameter K and no sequence of theories occurs in them *)
 
 (** gap_M0 is positive at beta = 1, 2: the same statement as W5 *)
-Theorem vacuum_unique_physical :
+Theorem gap_M0_pos_at_1_and_2_restated :
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact vacuum_unique. Qed.
 
@@ -158,7 +158,7 @@ Theorem correlation_bounded :
 Proof. exact correlation_nonneg. Qed.
 
 (** Correlation is at most 1 when the eigenvalue ratio is at most 1 *)
-Theorem correlation_decays :
+Theorem full_correlation_le_1 :
   forall J beta M j t_sep,
   0 <= dm_entry (transfer_mat J beta M) j ->
   dm_entry (transfer_mat J beta M) j <=
@@ -171,7 +171,7 @@ Proof. exact correlation_le_1. Qed.
 (*  Part IV: Summary                                                  *)
 (* ================================================================== *)
 
-Theorem phase_E1_complete :
+Theorem wightman_fractions_and_gaps_summary :
   wightman_axioms_satisfied /\
   0 < physical_energy 1 1 /\
   0 < spectral_gap 1 1 0 /\

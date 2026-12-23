@@ -43,7 +43,7 @@ Proof.
 Qed.
 
 (** Two facts about 1/10: it is positive, and |1/10 − 1/2| > 1/10 *)
-Theorem wave5_planck :
+Theorem tenth_pos_and_defect_gt_tenth :
   0 < planck_length_sq (1#10) /\
   defect_at_scale (1#10) > 1#10.
 Proof.
@@ -51,7 +51,7 @@ Proof.
 Qed.
 
 (** 7/88 > 0 and 34 < 35: numbers set by definition; a prediction is a horizon *)
-Theorem wave5_proton :
+Theorem alpha_gut_pos_and_34_lt_35 :
   0 < alpha_gut /\
   (proton_lifetime_exponent < hyperk_sensitivity)%nat.
 Proof.
@@ -59,7 +59,7 @@ Proof.
 Qed.
 
 (** For the entered numbers 1/24 and 1: 1/576 < 1/100 and 60 < 576 *)
-Theorem wave5_inflation :
+Theorem epsilon_and_efolds_at_1_24 :
   slow_roll_epsilon (1#24) 1 < 1#100 /\
   60 < e_fold_count (1#24) 1.
 Proof.
@@ -79,7 +79,7 @@ Qed.
 (* ================================================================== *)
 
 (** Two values of 1 − t²: 1 at t = 0 and 99/100 at t = 1/10 *)
-Theorem wave5_zeno :
+Theorem survival_prob_at_0_and_tenth :
   survival_prob 0 == 1 /\
   survival_prob (1#10) == 99 # 100.
 Proof.
@@ -93,7 +93,7 @@ Theorem wave5_superposition : forall psi1 psi2,
 Proof. exact super_unit. Qed.
 
 (** Lattice spacing 1/(K+1) at K = 0 and K = 9; no limit is stated *)
-Theorem wave5_continuum :
+Theorem lattice_spacing_0_and_9 :
   lattice_spacing 0 == 1 /\
   lattice_spacing 9 == 1#10.
 Proof.
@@ -122,7 +122,7 @@ Proof. exact gap_positive. Qed.
 (* ================================================================== *)
 
 (** Five inequalities, one from each of five files *)
-Theorem wave5_complete :
+Theorem wave5_five_inequalities :
   (* Holographic *)
   (boundary_edges 2 3 <= bulk_edges 2 3)%nat /\
   (* Planck *)
@@ -161,7 +161,7 @@ Qed.
    The count of the whole library is not kept in this file.
 *)
 
-Theorem project_milestone :
+Theorem one_gt_zero_nat :
   (* The statement is 1 > 0 and nothing more *)
   (1 > 0)%nat.
 Proof. lia. Qed.
@@ -192,7 +192,7 @@ Theorem derivation_chain_complete :
   0 < spectral_gap 1 1 0.
 Proof. exact gap_positive. Qed.
 
-Theorem phase_A6_complete :
+Theorem boundary_alpha_lifetime_inequalities :
   (boundary_edges 2 3 <= bulk_edges 2 3)%nat /\
   0 < alpha_gut /\
   (proton_lifetime_exponent < hyperk_sensitivity)%nat.
