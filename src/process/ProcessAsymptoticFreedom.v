@@ -129,7 +129,7 @@ Proof.
 Qed.
 
 (** In IR direction: coupling approaches fixed point u = 4 *)
-Theorem confinement_ir : forall u,
+Theorem rg_step_raises_u_up_to_4 : forall u,
   0 < u -> u < 4 ->
   u < rg_step u /\ rg_step u <= 4.
 Proof.
@@ -158,12 +158,12 @@ Qed.
 
 (** u = 4 (β² = 4, β = 2) is a fixed point of the map; at M=0 the gap there is 1/24 *)
 (** Reading: the IR fixed point — confinement at strong coupling *)
-Theorem confinement_at_fixed_point :
+Theorem rg_step_fixes_4 :
   rg_step 4 == 4.
 Proof. apply rg_fixed_point_4. Qed.
 
 (** One step raises u (IR flow) *)
-Theorem gap_monotone_ir :
+Theorem discrete_beta_pos_below_4 :
   (* For 0 < u < 4: blocking increases u *)
   (* The gap does not occur in the statement; at M=0 it is *)
   (* 289/384 at u=1 and 1/24 at u=4 (gauge/ExactMassGap.v) *)
@@ -171,7 +171,7 @@ Theorem gap_monotone_ir :
 Proof. intros. apply beta_positive; auto. Qed.
 
 (** AF and confinement are two sides of the SAME coin *)
-Theorem af_confinement_duality :
+Theorem discrete_beta_zeros :
   (* UV: coupling decreases (AF) — same RG map, reversed *)
   (* IR: coupling increases (confinement) — same RG map, forward *)
   (* Both from: u' = 2u − u²/4 with fixed points at 0 and 4 *)
@@ -179,7 +179,7 @@ Theorem af_confinement_duality :
 Proof. split; [apply beta_zero | apply beta_fixed]. Qed.
 
 (** The discrete beta function in factored form: 4·β(u) = u(4 − u) *)
-Theorem all_from_err :
+Theorem discrete_beta_factored :
   (* Motivation: E/R/R → transfer matrix → blocking → eigenvalue squaring *)
   (* → gap matching → RG map → beta function *)
   (* The map rg_step is a definition; its derivation is not part of the file *)
@@ -196,7 +196,7 @@ Theorem phase_25_complete :
 Proof. apply concrete_rg_step_1. Qed.
 
 (** The chain of four rationals once more (coupling_chain) *)
-Theorem phase_24_25_connection :
+Theorem rational_chain_1_to_4 :
   (* Topics of the neighbouring phases, outside the statement: *)
   (* Phase 24: symmetry breaking, Higgs, W/Z masses *)
   (* Phase 25: blocking, RG flow, AF and confinement *)

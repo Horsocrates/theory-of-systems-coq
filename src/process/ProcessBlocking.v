@@ -68,7 +68,7 @@ Proof.
 Qed.
 
 (** The same factorization, stated under the premises 0 ≤ t₁ ≤ t₀ *)
-Lemma blocked_gap_amplified : forall beta M,
+Lemma blocked_gap_factored_ordered : forall beta M,
   0 <= transfer_eigenvalue 1 beta M ->
   transfer_eigenvalue 1 beta M <= transfer_eigenvalue 0 beta M ->
   blocked_eigenvalue 0 beta M - blocked_eigenvalue 1 beta M ==
@@ -195,7 +195,7 @@ Proof. intros. apply blocking_monotone; auto. Qed.
 (** t₁ → √t₁ → t₁^{1/4} → ... → 1 *)
 (** Gap → 0 at small scales *)
 (** = weak coupling in UV = ASYMPTOTIC FREEDOM *)
-Theorem unblocking_is_uv_flow :
+Theorem blocked_eigenvalue_nonneg_any :
   (* Refining drives system toward weak coupling *)
   (* Gap decreases → interactions weaken *)
   (* = asymptotic freedom *)
@@ -203,7 +203,7 @@ Theorem unblocking_is_uv_flow :
 Proof. intros. apply blocked_eigenvalue_nonneg. Qed.
 
 (** Blocking under P4: each step is a process operation *)
-Theorem blocking_is_P4_process :
+Theorem blocked_gap_M0_nonneg :
   (* The blocking procedure IS a process *)
   (* Each step: coarsen by factor 2 *)
   (* Resolution K → K/2 → K/4 → ... *)

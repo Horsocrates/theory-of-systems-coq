@@ -141,7 +141,7 @@ Theorem derivation_1_err :
     (0 < err_nsites sys)%nat.
 Proof.
   intros hp hi ha. simpl.
-  destruct (err_is_derived hp hi ha) as [H1 [H2 [H3 H4]]].
+  destruct (assembled_err_counts hp hi ha) as [H1 [H2 [H3 H4]]].
   exact H3.
 Qed.
 

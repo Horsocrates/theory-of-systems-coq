@@ -200,6 +200,6 @@ Proof.
 Qed.
 
 (** The count once more: 10 - 4 - 4 = 2; reading: two wave modes *)
-Theorem gravitational_waves_exist :
+Theorem propagating_count_is_2 :
   n_propagating = 2%nat.
 Proof. reflexivity. Qed.

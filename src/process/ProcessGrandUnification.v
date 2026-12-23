@@ -3,7 +3,7 @@
     Theory of Systems � Emergence = Quantum Gravity (Phase 16A, File 3)
 
     Elements: grand_unification (6 layers), P1-P4 contributions,
-              physical program, theory_of_systems_complete
+              physical program, four_facts_phase_16a
     Roles:    summary theorems: conjunctions of facts from neighbouring files
     Rules:    the chain A = exists -> L1-L5 -> P1-P4 -> categories -> adjunction
               -> physics -> emergence is a reading, not a statement
@@ -106,7 +106,7 @@ Proof.
 Qed.
 
 (** Three of the facts in one conjunction *)
-Theorem derivation_complete :
+Theorem principles_defect_gap_facts :
   (* P1-P4 formalized, zero defect on empty data, the SU(2) gap process *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall n, adj_defect_unit (empty_geom n) == 0) /\
@@ -186,7 +186,7 @@ Proof.
 Qed.
 
 (** The four principles, with the definition of emergence unfolded *)
-Theorem all_four_needed :
+Theorem principles_and_emergence_sum :
   (* That each principle is necessary is not stated *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall G gc, physical_emergence G gc ==
@@ -231,7 +231,7 @@ Proof.
 Qed.
 
 (** The ground state once more: zero emergence on empty data *)
-Theorem open_problems :
+Theorem emergence_zero_empty_data :
   forall n, physical_emergence (empty_geom n) empty_gauge == 0.
 Proof. exact emergence_ground_state. Qed.
 
@@ -240,7 +240,7 @@ Proof. exact emergence_ground_state. Qed.
 (* ================================================================== *)
 
 (** Summary: four facts of the geometry-gauge branch *)
-Theorem theory_of_systems_complete :
+Theorem four_facts_phase_16a :
   (* P1-P4 formalized, zero defect on empty data, the SU(2) gap, zero emergence *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (forall n, adj_defect_unit (empty_geom n) == 0) /\

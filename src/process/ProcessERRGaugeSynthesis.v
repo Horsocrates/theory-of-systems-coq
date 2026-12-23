@@ -36,7 +36,7 @@ From ToS Require Import process.ProcessERRGaugeGroup.
 (* ================================================================== *)
 
 (** ★★★ SIX SEPARATE FACTS, ONE PER LAYER ★★★ *)
-Theorem gauge_from_first_principles :
+Theorem six_layer_facts :
   (* Layer 1: E/R/R — nsites is well-defined *)
   (forall (Sys : ERRSystem), (0 <= err_nsites Sys)%nat) /\
 
@@ -110,7 +110,7 @@ Theorem what_is_derived :
     symmetry_group_order Sys = fact (role_count Sys 0).
 Proof. exact group_order_one_role. Qed.
 
-Theorem what_is_not_derived :
+Theorem no_roles_group_order_is_1 :
   (* NOT derived — number of roles is input *)
   (* Concrete: zero-role system has trivial (order=1) gauge group *)
   forall (Sys : ERRSystem),
@@ -122,19 +122,19 @@ Proof. exact group_order_zero_roles. Qed.
 (* ================================================================== *)
 
 (** Our gauge/ directory IS an instance of E/R/R gauge *)
-Theorem su2_is_err_instance :
+Theorem fact_2_times_fact_2 :
   (* SU(2): 2 roles → |G| = 2! x 2! = 4 *)
   (fact 2 * fact 2 = 4)%nat.
 Proof. exact group_order_two_roles_example. Qed.
 
 (** Connection to Path A: F⊣G adjunction is E/R/R morphism *)
-Theorem path_a_connection :
+Theorem same_role_symmetric :
   (* Path A: same-role is an equivalence — symmetric *)
   forall (Sys : ERRSystem) i j, same_role Sys i j -> same_role Sys j i.
 Proof. exact same_role_sym. Qed.
 
 (** Connection to Path B: Regge calculus is E/R/R with gravity roles *)
-Theorem path_b_connection :
+Theorem same_role_transitive :
   (* Path B: same-role is an equivalence — transitive *)
   forall (Sys : ERRSystem) i j k,
     same_role Sys i j -> same_role Sys j k -> same_role Sys i k.

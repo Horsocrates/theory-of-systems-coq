@@ -197,7 +197,7 @@ Proof.
 Qed.
 
 (** One step brings u closer to 4 *)
-Theorem gap_flows_to_maximum :
+Theorem rg_step_closer_to_4 :
   (* For 0 < u < 4 the distance |u − 4| shrinks in one step *)
   (* The gap does not occur in the statement; at M=0 it is *)
   (* 289/384 at u=1 and 1/24 at u=4 (gauge/ExactMassGap.v) *)
@@ -206,7 +206,7 @@ Theorem gap_flows_to_maximum :
 Proof. intros. apply rg_contracts_toward_4; auto. Qed.
 
 (** The map rg_step has the fixed points 0 and 4 *)
-Theorem running_coupling_derived :
+Theorem rg_step_fixed_points :
   (* Motivation of the map: transfer matrix T(β), *)
   (* blocking (squared eigenvalues), gap matching. *)
   (* The map u' = 2u − u²/4 itself is a definition; *)
@@ -226,7 +226,7 @@ Theorem rg_is_P4_process :
 Proof. intros n. split; [apply rg_from_0 | apply rg_from_4]. Qed.
 
 (** Connection to mass gap *)
-Theorem rg_confirms_mass_gap :
+Theorem rg_step_stays_within_4 :
   (* Stated: for 0 < u ≤ 4 one step keeps u in the interval (0, 4] *)
   (* The gap does not occur in the statement; its uniform bound *)
   (* at β=1 is su2_has_process_mass_gap in gauge/ProcessMassGap.v *)

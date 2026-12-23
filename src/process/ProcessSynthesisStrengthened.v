@@ -49,7 +49,7 @@ Theorem err_derived_verified :
     (0 < err_nsites sys)%nat.
 Proof.
   intros hp hi ha.
-  pose proof (err_is_derived hp hi ha) as [H1 [_ [H3 _]]].
+  pose proof (assembled_err_counts hp hi ha) as [H1 [_ [H3 _]]].
   split; assumption.
 Qed.
 
@@ -104,7 +104,7 @@ Theorem err_sites_positive :
     (0 < err_nsites (err_from_principles hp hi ha))%nat.
 Proof.
   intros hp hi ha.
-  pose proof (err_is_derived hp hi ha) as [_ [_ [H _]]].
+  pose proof (assembled_err_counts hp hi ha) as [_ [_ [H _]]].
   exact H.
 Qed.
 
@@ -114,7 +114,7 @@ Theorem err_roles_verified :
     (2 <= err_nroles (err_from_principles hp hi ha))%nat.
 Proof.
   intros hp hi ha.
-  pose proof (err_is_derived hp hi ha) as [_ [_ [_ H]]].
+  pose proof (assembled_err_counts hp hi ha) as [_ [_ [_ H]]].
   exact H.
 Qed.
 

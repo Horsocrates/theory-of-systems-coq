@@ -109,7 +109,7 @@ Qed.
 (** The gap of the transfer matrix near the horizon is related to T_H *)
 (** Because: thermal partition function Z = Tr(exp(-H/T)) *)
 (** On lattice: Z = Tr(T^N) where T = transfer matrix *)
-Lemma hawking_lattice_connection :
+Lemma time_edge_and_temperature_M5 :
   (* Two separate equalities for M = 5, ell = 1: *)
   (* the time edge at k = 19 is 1/2, the temperature is T = 7/880 *)
   (* (the horizon is at k = 9: there schwarzschild_factor 5 1 9 == 0) *)
@@ -205,7 +205,7 @@ Definition bh_emergence (M ell : Q) (K : nat) : Q :=
   total_curvature M ell K.
 
 (** Emergence is nonnegative; its value is a rational number *)
-Lemma bh_emergence_finite : forall M ell K,
+Lemma bh_emergence_nonneg : forall M ell K,
   0 <= bh_emergence M ell K.
 Proof.
   intros. unfold bh_emergence. apply total_curvature_nonneg.
@@ -242,7 +242,7 @@ Qed.
 (** Stated: the absolute value of a rational is nonnegative *)
 Theorem no_information_paradox :
   (* Mass, emergence and information do not occur in the statement *)
-  (* In the file: bh_emergence is nonnegative (bh_emergence_finite), *)
+  (* In the file: bh_emergence is nonnegative (bh_emergence_nonneg), *)
   (* the evaporation process decreases (evaporation_decreasing); *)
   (* how emergence behaves along it is not stated *)
   (* The question of information is left open here *)

@@ -141,7 +141,7 @@ Proof. intros. unfold physical_emergence. reflexivity. Qed.
 (** ★ Reading: P1 as the coupling of geometry and fields.
     Wholeness (system > parts) = geometry+fields > geometry + fields.
     The excess = their interaction = quantum gravity. *)
-Theorem P1_equals_quantum_gravity :
+Theorem emergence_zero_after_round_trip :
   (* Stated: after a round trip physical_emergence is 0.
      Neither P1 nor quantum gravity
      occurs in the statement *)
@@ -150,7 +150,7 @@ Proof. intros. apply emergence_after_feedback. Qed.
 
 (** Positive emergence is nonnegative: 0 < x gives 0 <= x.
     Reading of the premise: the whole has more than either part alone *)
-Theorem physical_P1 : forall G gc,
+Theorem emergence_pos_is_nonneg : forall G gc,
   0 < physical_emergence G gc ->
   (* No comparison of (G, gc) with G alone or gc alone is stated *)
   0 <= physical_emergence G gc.
@@ -175,7 +175,7 @@ Proof. intros. apply emergence_after_feedback. Qed.
     (the same statement as emergence_after_feedback).
     The link to the abstract P1 of ProcessWholeness.v is a reading;
     no formula of this file equates the two. *)
-Theorem P1_physical_connection :
+Theorem emergence_zero_round_trip_restated :
   forall G gc, physical_emergence (G_obj (F_obj G)) (F_obj (G_obj gc)) == 0.
 Proof. exact feedback_kills_emergence. Qed.
 

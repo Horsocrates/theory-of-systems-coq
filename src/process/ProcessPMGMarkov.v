@@ -234,7 +234,7 @@ Proof.
 Qed.
 
 (** The definition of markov_gap unfolded: gap(n) = 1 − λ₂(n) *)
-Theorem markov_gap_is_mixing_rate : forall lambda2,
+Theorem markov_gap_unfold : forall lambda2,
   markov_gap lambda2 = fun n => 1 - lambda2 n.
 Proof. intros lambda2. reflexivity. Qed.
 

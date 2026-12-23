@@ -140,7 +140,7 @@ Qed.
 (** ★ When β ≥ 0: combined_coupling = β × defect ≥ 0,
     and Qabs = itself. The blocking step does not occur here.
     Reading: a gravitational correction to the gauge coupling. *)
-Theorem gravity_modifies_rg : forall beta G,
+Theorem combined_coupling_abs : forall beta G,
   0 <= beta ->
   Qabs (combined_coupling beta G) == beta * adj_defect_unit G.
 Proof.

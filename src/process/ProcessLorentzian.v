@@ -110,7 +110,7 @@ Proof.
 Qed.
 
 (** An identity: -tau^2 + ell^2 = ell^2 - tau^2 *)
-Theorem sign_from_irreversibility :
+Theorem neg_tau_sq_plus_ell_sq :
   (* Edges and reversibility do not occur in the statement *)
   (* In the file: space edges count +1, time edges count -1 (edge_sign) *)
   (* Reading: the sign difference = the arrow of time encoded metrically *)

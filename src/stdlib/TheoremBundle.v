@@ -73,7 +73,7 @@ Theorem bundle_err_derived : forall hp hi ha,
   err_nroles sys = ha_naspects hp ha /\
   (0 < err_nsites sys)%nat /\
   (2 <= err_nroles sys)%nat.
-Proof. exact err_is_derived. Qed.
+Proof. exact assembled_err_counts. Qed.
 
 (* ================================================================== *)
 (*  FERMIONS                                                           *)
@@ -102,7 +102,7 @@ Proof. exact curvature_nonneg. Qed.
 (*  SPACETIME + LORENTZIAN                                             *)
 (* ================================================================== *)
 
-(* spacetime_asymmetry is True — OPEN: multi-concept *)
+(* successor_never_zero is True — OPEN: multi-concept *)
 (* Use concrete Lorentzian lemmas instead *)
 
 Theorem bundle_space_reversible : space_reversible empty_stlattice.
