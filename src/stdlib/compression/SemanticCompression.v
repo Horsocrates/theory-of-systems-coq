@@ -1,7 +1,7 @@
 (** * SemanticCompression.v — Compression via E/R/R constitution
     Elements: ERRDescription, constitution_size, compression_gain
-    Roles:    structured systems compress (Rules < Enumeration)
-    Rules:    random = incompressible, structured = compressible
+    Roles:    two given counts, rules against elements, and the gain between them
+    Rules:    constitution < enumeration gives gain > 0 (structured_compresses)
     STATUS:   8 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
@@ -14,12 +14,12 @@
     If |Constitution| < |S| → system is compressible.
     The COMPRESSION GAIN = 1 - |Constitution|/|S|.
 
-    Examples:
-    — "All 1s": 1 rule ("every element = 1") → maximal compression.
-    — Random: rules = enumeration → zero compression.
-    — Crystal: period rule + unit cell → high compression.
+    Examples in this file (the sizes are given numbers):
+    — constant_system: 100 elements, one rule of size 1 → gain 99/100.
+    — crystal_system: 1000 elements, rules of sizes 1 and 10 → gain 989/1000.
+    A random system is not built here.
 
-    This connects to Kolmogorov complexity: K(S) ≈ |min Constitution(S)|.
+    Kolmogorov complexity is not used here; see cs/KolmogorovRoleLimit.v.
 *)
 
 From Stdlib Require Import QArith Lia PeanoNat List.

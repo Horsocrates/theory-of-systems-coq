@@ -1,10 +1,10 @@
-(** * ProcessStep4Synthesis.v — Full Step 4 Derive Status
+(** * ProcessStep4Synthesis.v — Step 4: Summary of Earlier Facts
 
-    Theory of Systems — Step 4 Phase 23: Standard Model from Consistency (File 5)
+    Theory of Systems — Step 4 Phase 23 (File 5)
 
     Elements: theory_of_systems_physics_complete, final_statistics
-    Roles:    complete derivation chain, comprehensive status
-    Rules:    A = exists -> SM + GR + QG + causality + mass gap
+    Roles:    one summary theorem and its parts
+    Rules:    the parts repeat lemmas of neighbouring files; the last part is 0 < 289/384
     Status:   complete
 
     STATUS: 12 Qed, 0 Admitted
@@ -41,9 +41,9 @@ From ToS Require Import process.ProcessERRSymmetry.
 (*  Part I: The Complete Derivation Chain  (~6 lemmas)                *)
 (* ================================================================== *)
 
-(** THE THEORY OF SYSTEMS — FINAL THEOREM *)
+(** SUMMARY OF EARLIER FACTS OF THE PHYSICS LINE *)
 Theorem theory_of_systems_physics_complete :
-  (* FROM: A = exists *)
+  (* Deriving them from A = exists is the plan of the program: horizon *)
 
   (* STRUCTURE: P1-P4 complete — four_principles_complete (proxy for L1-L5) *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
@@ -51,13 +51,13 @@ Theorem theory_of_systems_physics_complete :
   (* STRUCTURE: the same conjunct once more *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
 
-  (* GAUGE THEORY: E/R/R -> gauge invariance — sm_anomaly_cancels *)
+  (* ANOMALIES: cubic and linear charge sums vanish for one generation — sm_anomaly_cancels *)
   is_anomaly_free sm_generation_chiral /\
 
   (* FERMION: Pauli exclusion from antisymmetry — pauli_exclusion *)
   (forall sys i, is_fermionic sys -> (i < err_nsites sys)%nat -> err_rule sys i i == 0) /\
 
-  (* GRAVITY: curvature non-negative from P3 — curvature_nonneg *)
+  (* GEOMETRY: the number of edges is non-negative — curvature_nonneg *)
   (forall G, 0 <= edge_count_Q G) /\
 
   (* LORENTZIAN: empty spacetime is time-irreversible *)
@@ -72,7 +72,7 @@ Theorem theory_of_systems_physics_complete :
   (* DIMENSION: D=3 is viable *)
   viable_dimension 3 /\
 
-  (* MASS GAP: PMG concrete value *)
+  (* NUMBER: 289/384 is positive; the gap itself does not enter *)
   0 < 289 # 384.
 Proof.
   split; [exact four_principles_complete|].
@@ -147,9 +147,9 @@ Proof.
   split; [exact sm_anomaly_cancels | exact three_gen_one_phase].
 Qed.
 
-(** The last theorem: everything from A = exists *)
+(** Three earlier facts; a derivation from A = exists is not stated *)
 Theorem from_existence_to_standard_model :
-  (* Concrete: P1-P4, anomaly-free SM, mass gap > 0 *)
+  (* P1-P4, zero cubic and linear charge sums for one generation, 0 < 289/384 *)
   (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   is_anomaly_free sm_generation_chiral /\
   0 < 289 # 384.

@@ -1,4 +1,4 @@
-(* HamiltonianProcess.v — Hamiltonian = -ln(T) as ProcessOp *)
+(* HamiltonianProcess.v — Diagonal operators: energies 1 - t_j/t_0, (2n+1)/2, -1/(2(n+1)^2) *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import PeanoNat.

@@ -1,14 +1,14 @@
-(** * QuantumFromVibration.v — Quantum state = vibration mode assignment
+(** * QuantumFromVibration.v — Finite lists of rational amplitudes and their squares
     Elements: QState, is_normalized, measurement_probability, expected_value
-    Roles:    |psi> = {A_k} = which modes excited; Born rule = |A_k|^2
-    Rules:    QM = vibration theory on distinction graph
+    Roles:    |psi> = {A_k}, a list; |A_k|^2 is named the probability of place k
+    Rules:    no graph and no derivation of QM occurs in the statements
     STATUS:   11 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    State |psi> = [A_0, A_1, ..., A_{N-1}] = mode amplitudes.
-    Observable = graph whose eigenvalues = measurement outcomes.
-    Born rule: P(k) = |A_k|^2 = energy fraction in mode k.
-    Evolution = transfer matrix (Cayley, already formalized).
+    State |psi> = [A_0, A_1, ..., A_{N-1}] = a list of amplitudes.
+    laplacian_eigenvalues is the entered list [0; 2; 4; 2].
+    P(k) = |A_k|^2 is a definition (measurement_probability).
+    Reading (horizon): modes of vibration as states; evolution is not treated.
 *)
 
 From Stdlib Require Import QArith Qabs Lia ZArith List.

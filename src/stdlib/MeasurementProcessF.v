@@ -1,4 +1,4 @@
-(* MeasurementProcessF.v — Measurement = projection *)
+(* MeasurementProcessF.v — Coordinate projections 0 and 1 on processes *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import PeanoNat.

@@ -14,16 +14,16 @@ Open Scope Q_scope.
 (** Cosine: 1 - cos(theta) ~ theta^2/2 - theta^4/24 *)
 (** SC: sigma = 3/(4*beta) *)
 
-(** one_minus_cos_approx(1,2) = cos_term(1,0) + cos_term(1,1) *)
-(** = 1^2/2! - 1^4/4! = 1/2 - 1/24 = 11/24 *)
+(** one_minus_cos_approx(1,1) = cos_term(1,0) + cos_term(1,1), two terms; *)
+(** order 2 has three terms: *)
 (** From CosineAction: Qfact_2 = 2, Qfact_4 = 24 *)
 (** one_minus_cos_approx(1, 2) = Σ_{n=0}^{2} cos_term(1, n) *)
 (** = 1/2 - 1/24 + 1/720 = 331/720 ≈ 0.4597 *)
 Lemma cosine_order_2_at_1 : one_minus_cos_approx 1 2 == 331 # 720.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Wilson P = 0.446, Cosine ~ 0.460 -> 3% difference *)
-(** At larger beta they converge (universality) *)
+(** 217/486 (Wilson) and 331/720 (cosine) stand side by side, no difference is stated *)
+(** That they approach each other at larger beta is not proved here *)
 
 Lemma strong_coupling_at_1 : string_tension 1 == 3 # 4.
 Proof. unfold string_tension. field. Qed.

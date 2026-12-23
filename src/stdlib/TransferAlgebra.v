@@ -1,7 +1,7 @@
-(** * TransferAlgebra.v -- Abstract properties of transfer matrices
-    Elements: positive_matrix, trace_positive, trace_sq, gap_from_structure
-    Roles:    Prove gap > 0 WITHOUT computing eigenvalues
-    Rules:    Positivity + symmetry → gap. No Q-explosion.
+(** * TransferAlgebra.v -- A trace test for matrices, checked on three examples
+    Elements: is_positive, is_symmetric, traceN, has_gap
+    Roles:    has_gap compares tr(M²)·N with tr(M)²; eigenvalues do not occur
+    Rules:    positivity gives tr > 0 for N = 2, 3; positivity => gap is not proved here
     Status:   Stdlib
     STATUS: 17 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -112,10 +112,10 @@ Definition has_gap (N : nat) (M : MatN) : Prop :=
   traceN N (matN_mul N M M) * inject_Z (Z.of_nat N) >
   traceN N M * traceN N M.
 
-(** Concrete: all_ones_3 has NO gap (all eigenvalues equal to 3) *)
-(** Actually: ones_3 has eigenvalues 3, 0, 0. So it DOES have a gap. *)
-(** But tr(M²) = tr(9·ones) = 9·3 = 27. tr(M) = 3. tr(M)² = 9.
-    27 · 3 = 81 > 9 = tr² → has_gap. ✓ *)
+(** Concrete: all_ones_3, the matrix of nine ones, passes the test. *)
+(** Its eigenvalues 3, 0, 0 are not used and not proved here. *)
+(** tr(M²) = tr(3·ones) = 3·3 = 9 (ones3_trace_sq). tr(M) = 3. tr(M)² = 9.
+    9 · 3 = 27 > 9 = tr² → has_gap. ✓ *)
 
 Lemma ones3_trace_sq : traceN 3 (matN_mul 3 all_ones_3 all_ones_3) == 9.
 Proof. vm_compute. reflexivity. Qed.

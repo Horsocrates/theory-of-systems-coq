@@ -1,4 +1,4 @@
-(* EntanglementEntropy.v — S = −Tr(ρ ln ρ) over Q *)
+(* EntanglementEntropy.v — partial sums of the series for −x·ln(x) over Q *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import List.
@@ -45,11 +45,11 @@ Proof. unfold neg_x_ln_x, neg_x_ln_x_aux, Qpow, inject_Z. field. Qed.
 Lemma half_entropy_3 : neg_x_ln_x (1#2) 3 == 1 # 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Exact: −(1/2)·ln(1/2) = (1/2)·ln(2) ≈ 0.3466 *)
-(** Order 1: 0.250. Order 2: 0.3125. Order 3: 0.3333 → converging! *)
+(** (1/2)·ln(2) = 0.3466 (numerical value, not a theorem) *)
+(** Orders 1, 2, 3: 1/4, 5/16, 1/3 (half_entropy_1, half_entropy_2, half_entropy_3) *)
 
-(** ★ BELL STATE ENTROPY *)
-(** S = 2 × (−(1/2)·ln(1/2)) = ln(2) *)
+(** ★ TWICE THE SUM AT x = 1/2 *)
+(** Reading: the reduced state of a Bell pair has eigenvalues 1/2 and 1/2; psi_bell of DensityMatrix.v is not used here *)
 Definition bell_entropy (N : nat) : Q := 2 * neg_x_ln_x (1#2) N.
 
 Lemma bell_entropy_1 : bell_entropy 1 == 1 # 2.
@@ -61,8 +61,8 @@ Proof. unfold bell_entropy. rewrite half_entropy_2. field. Qed.
 Lemma bell_entropy_3 : bell_entropy 3 == 2 # 3.
 Proof. unfold bell_entropy. rewrite half_entropy_3. field. Qed.
 
-(** Exact ln(2) = 0.6931... *)
-(** Order 1: 0.500. Order 2: 0.625. Order 3: 0.6823. Converging! *)
+(** ln(2) = 0.6931 (numerical value, not a theorem); convergence is not proved here *)
+(** Orders 1, 2, 3: 1/2, 5/8, 2/3 (bell_entropy_1, bell_entropy_2, bell_entropy_3) *)
 
 Lemma bell_entropy_positive : 0 < bell_entropy 1.
 Proof. rewrite bell_entropy_1. lra. Qed.
@@ -73,15 +73,15 @@ Proof. rewrite bell_entropy_1, bell_entropy_2. lra. Qed.
 Lemma bell_entropy_increasing2 : bell_entropy 2 < bell_entropy 3.
 Proof. rewrite bell_entropy_2, bell_entropy_3. lra. Qed.
 
-(** ★ PRODUCT STATE: S = 0 *)
-(** λ=1 → −1·ln(1) = 0 *)
+(** ★ THE EMPTY SUM: order N = 0 at x = 1/2 *)
+(** The case λ = 1 of a product state is entropy_at_1_order1 *)
 Lemma product_zero_entropy : bell_entropy 0 == 0.
 Proof. unfold bell_entropy, neg_x_ln_x, neg_x_ln_x_aux. field. Qed.
 
-(** ★ AREA LAW: S_A ∝ |∂A| *)
-(** For 1D gapped system: S bounded by constant *)
-(** Our gap = 289/384 > 0 → area law holds *)
-(** S_max = ln(dim_A) = ln(2) for qubit *)
+(** ★ AREA LAW: a horizon, not proved here *)
+(** No region, boundary or gap occurs in the statements of this file. *)
+(** The number 289/384 (gap_at_beta_1 in gauge/ExactMassGap.v) is not used. *)
+(** The summary below collects the values at orders 0, 1, 2, 3. *)
 
 Theorem entanglement_entropy_complete :
   bell_entropy 0 == 0 /\

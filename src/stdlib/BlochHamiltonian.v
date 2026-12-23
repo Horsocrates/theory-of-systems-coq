@@ -1,4 +1,4 @@
-(* BlochHamiltonian.v — 2-band model for topological phases *)
+(* BlochHamiltonian.v — 2-band model: squared energy at two points *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessGaussianQ.
@@ -22,8 +22,8 @@ Lemma bloch_traceless : forall dx dy dz,
   qi_re (bloch_H_00 dx dy dz) + qi_re (bloch_H_11 dx dy dz) == 0.
 Proof. intros. unfold bloch_H_00, bloch_H_11. cbn. ring. Qed.
 
-(** Det = −E² = −(dx²+dy²+dz²) *)
-(** Proven concretely below for specific values *)
+(** Expected: det = −E² = −(dx²+dy²+dz²); the determinant itself is not computed here *)
+(** Proved below: the product of the diagonal entries dz and −dz is −(dz·dz) *)
 Lemma bloch_det_concrete : forall dz,
   dz * (- dz) == - (dz * dz).
 Proof. intros. ring. Qed.
@@ -35,11 +35,11 @@ Proof. intros. ring. Qed.
 Definition ssh_gap_at_0 (t1 t2 : Q) : Q := band_energy_sq (t1+t2) 0 0.
 Definition ssh_gap_at_pi (t1 t2 : Q) : Q := band_energy_sq (t1-t2) 0 0.
 
-(** Trivial phase: t1 > t2, gap at π > 0 *)
+(** Squared energy at π is positive for t1 = 1, t2 = 1/2 (trivial in the usual reading) *)
 Lemma ssh_trivial_gapped : 0 < ssh_gap_at_pi 1 (1#2).
 Proof. unfold ssh_gap_at_pi, band_energy_sq. lra. Qed.
 
-(** Topological phase: t2 > t1, gap at π > 0 *)
+(** Squared energy at π is positive for t1 = 1/2, t2 = 1 (topological in the usual reading) *)
 Lemma ssh_topo_gapped : 0 < ssh_gap_at_pi (1#2) 1.
 Proof. unfold ssh_gap_at_pi, band_energy_sq. lra. Qed.
 
@@ -54,11 +54,11 @@ Proof.
   lra.
 Qed.
 
-(** ★ PHASE TRANSITION at t1 = t2: gap at π closes *)
+(** ★ Squared energy at π is zero for t1 = t2 = 1 *)
 Lemma ssh_transition : ssh_gap_at_pi 1 1 == 0.
 Proof. unfold ssh_gap_at_pi, band_energy_sq. ring. Qed.
 
-(** ★ QUANTIZED HALL CONDUCTANCE: σ_xy = e²/h · c₁ *)
+(** ★ The number c₁/(2·22/7), named Hall conductance: c₁ is an input, 22/7 stands for π *)
 Definition hall_conductance (c1 : nat) : Q :=
   inject_Z (Z.of_nat c1) / (2 * (22#7)).
 

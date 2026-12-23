@@ -1,7 +1,7 @@
-(** * SymmetryReduction.v -- Block decomposition via symmetry group
+(** * SymmetryReduction.v -- Flip and reflection on 8 states, block formulas
     Elements: spin_flip, reflect, symmetry_orbits, block_projection
-    Roles:    Z₂ × Z₂ symmetry reduces 8×8 → four 2×2 blocks
-    Rules:    Involutions commute with transfer matrix → block diag
+    Roles:    spin_flip and reflect act on states 0..7; block_* take entries of T
+    Rules:    both are involutions and commute; no lemma about a matrix T is stated
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -93,8 +93,8 @@ Qed.
     Flip-odd sector (4D):
     |o₀⟩ = |0⟩-|7⟩, |o₁⟩ = |1⟩-|6⟩, |o₂⟩ = |2⟩-|5⟩, |o₃⟩ = |3⟩-|4⟩
 
-    With further reflection reduction: 4×4 → 2×2 + 2×2.
-    Full decomposition: 8×8 → four 2×2 blocks. *)
+    Reflection fixes e₀, e₂, o₀, o₂, exchanges e₁ with e₃ and takes o₁ to -o₃.
+    The four sectors then have sizes 3, 1, 3, 1 (counted by hand, not a theorem). *)
 
 (** Even states under flip: (s, 7-s) pair indices *)
 Definition even_pair_0 : nat * nat := (0%nat, 7%nat).
@@ -127,8 +127,8 @@ Proof. reflexivity. Qed.
 Definition block_entry (T : MatN) (si sj : nat) : Q :=
   T si sj + T si (spin_flip sj).
 
-(** Even-even block (largest eigenvalue lives here by PF theorem) *)
-(** Uses pairs (0,7) and (2,5) — the reflect-even pairs *)
+(** Flip-even entries of T on the pairs (0,7) and (2,5) *)
+(** T may link them with the pairs (1,6), (3,4): eigenvalues of T are not claimed *)
 Definition block_ee (T : MatN) : MatN :=
   fun i j =>
   match i, j with
@@ -139,8 +139,8 @@ Definition block_ee (T : MatN) : MatN :=
   | _, _ => 0
   end.
 
-(** Even-odd block (reflect-odd subspace) *)
-(** Uses pairs (1,6) and (3,4) — the reflect-odd pairs *)
+(** Flip-even entries of T on the pairs (1,6) and (3,4) *)
+(** Reflection exchanges these two pairs *)
 Definition block_eo (T : MatN) : MatN :=
   fun i j =>
   match i, j with
@@ -161,13 +161,13 @@ Definition block_disc (B : MatN) : Q :=
 (** Eigenvalues of 2×2 block: λ± = (trace ± √disc)/2 *)
 (** The square root of the discriminant is not computed in this file *)
 
-(** ★ THE KEY THEOREM: 8×8 decomposes into four 2×2 blocks *)
-(** We state this as: the total trace = sum of block traces *)
-(** (trace is invariant under basis change) *)
+(** Not proved here: a decomposition of T into blocks *)
+(** The two tables together hold the four diagonal entries of the flip-even part *)
+(** of T, so their traces add up to the trace of that part: *)
 
-(** For a flip-symmetric matrix: traceN 8 T = trace(block_ee) + trace(block_eo) + ... *)
-(** In our simplified version: trace(block_ee T) + trace(block_eo T) captures
-    all even-sector eigenvalues *)
+(** block_trace (block_ee T) + block_trace (block_eo T), not proved here *)
+(** This sum is one number; it does not determine the eigenvalues
+    of the flip-even part *)
 
 (** SYNTHESIS *)
 Theorem symmetry_reduction_synthesis :

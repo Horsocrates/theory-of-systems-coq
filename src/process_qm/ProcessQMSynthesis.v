@@ -1,13 +1,13 @@
-(** * ProcessQMSynthesis.v — Three branches, one root: thermal + Casimir + QM
+(** * ProcessQMSynthesis.v — Numerical facts of three branches: thermal, Casimir, QM
     STATUS:   4 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    Vibration = L1-L5 tension (113 Qed in acoustics/).
-    THREE consequences:
-      THERMAL:  tension distributed → temperature, entropy, 2nd law.
-      CASIMIR:  tension irreducible → vacuum energy, Casimir force.
-      PROCESS QM: tension quantized → states, measurement, Born rule.
-    Same modes. Same eigenvalues. Same graph. Three domains. One structure.
+    Facts are restated from thermal/, casimir_branch/ and process_qm/.
+    THREE conjunctions and one summary:
+      THERMAL:  equal sums for two lists over omega_4 = [1; 1; 1; 1].
+      CASIMIR:  the number 2 from the list omega_sq_C4 = [0; 2; 4; 2].
+      PROCESS QM: values for ground_state, the length of one list.
+    A common root of the three branches is a horizon.
 *)
 
 From Stdlib Require Import QArith Lia ZArith List.
@@ -23,14 +23,14 @@ From ToS Require Import process_qm.MeasurementProcess.
 From ToS Require Import process_qm.HilbertAsProcess.
 
 (* ================================================================ *)
-(*  THREE BRANCHES, ONE ROOT                                         *)
+(*  THREE BRANCHES SIDE BY SIDE                                      *)
 (* ================================================================ *)
 
 (** Branch A: Thermal *)
 Theorem branch_thermal :
   (* Same energy, different distribution *)
   total_energy_modes omega_4 pure_tone_4 == total_energy_modes omega_4 thermal_4 /\
-  (* Entropy increases with coupling *)
+  (* One active mode in [2; 0], two in [3/2; 1/2], threshold 1/10 *)
   (active_modes ((2:Q) :: (0:Q) :: nil) (1#10) < active_modes (Qmake 3 2 :: Qmake 1 2 :: nil) (1#10))%nat.
 Proof.
   split; [exact same_energy_different_distribution | exact entropy_increases].
@@ -60,11 +60,11 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  GRAND UNIFICATION                                                *)
+(*  SUMMARY OF THE THREE BRANCHES                                    *)
 (* ================================================================ *)
 
 Theorem three_branches_one_root :
-  (* THERMAL: pure tone → thermal via coupling *)
+  (* THERMAL: active modes of two entered lists, 1 and 4 *)
   active_modes pure_tone_4 (1#10) = 1%nat /\
   active_modes thermal_4 (1#10) = 4%nat /\
   (* CASIMIR: vacuum energy from eigenvalues *)
@@ -76,7 +76,7 @@ Theorem three_branches_one_root :
     measurement_probability ground_state 1 +
     measurement_probability ground_state 2 +
     measurement_probability ground_state 3 == 1 /\
-  (* SHARED: all use same eigenvalues *)
+  (* QM: the entered list of eigenvalues has length 4 *)
   length laplacian_eigenvalues = 4%nat /\
   (* QM: one inner product, exact over Q *)
   inner_product [3; 4] [3; 4] == 25 /\

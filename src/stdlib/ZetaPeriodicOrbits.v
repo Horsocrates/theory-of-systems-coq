@@ -1,6 +1,6 @@
-(** * ZetaPeriodicOrbits.v -- Periodic orbit counting via zeta
-    Elements: orbit_count, mobius_coefficient, prime_orbit_count
-    Roles:    tr(M^n) counts n-periodic points; prime orbits via Möbius
+(** * ZetaPeriodicOrbits.v -- Traces of powers of golden_sft and full_sft, and orbit quotients
+    Elements: orbit_count, mobius (a table, not used in the statements)
+    Roles:    tr(M^n) is read as the number of n-periodic points (not proved here)
     Rules:    Exact over Q, no approximation needed
     Status:   Stdlib
     STATUS: 18 Qed, 0 Admitted, 0 new axioms
@@ -25,10 +25,10 @@ From ToS Require Import stdlib.DynamicalZeta.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  PERIODIC ORBIT COUNTING: tr(M^n) = |Fix(σ^n)|                     *)
+(*  TRACES OF POWERS, read as |Fix(σ^n)| (equality not proved here)   *)
 (* ================================================================== *)
 
-(** Total n-periodic points = tr(M^n) *)
+(** The trace tr(M^n), named the count of n-periodic points *)
 Definition orbit_count (M : QMat 2 2) (n : nat) : Q := tr_pow M n.
 
 (** Golden: periodic point counts = Lucas numbers *)
@@ -47,7 +47,7 @@ Proof. unfold orbit_count. rewrite golden_tr_3. reflexivity. Qed.
 Lemma golden_orbit_4 : orbit_count golden_sft 4 == 7.
 Proof. unfold orbit_count. rewrite golden_tr_4. reflexivity. Qed.
 
-(** Full: periodic point counts = 2^n *)
+(** Full: the traces at n = 0, 1, 2, 3 are 2, 2, 4, 8 *)
 Lemma full_orbit_0 : orbit_count full_sft 0 == 2.
 Proof. unfold orbit_count. rewrite full_tr_0. reflexivity. Qed.
 
@@ -146,9 +146,9 @@ Theorem periodic_orbit_synthesis :
   (* Golden orbits = Lucas: 2, 1, 3, 4, 7 *)
   orbit_count golden_sft 0 == 2 /\
   orbit_count golden_sft 4 == 7 /\
-  (* Full orbits = 2^n: 2, 2, 4, 8 *)
+  (* Full: the trace at n = 3 is 8 *)
   orbit_count full_sft 3 == 8 /\
-  (* Prime orbits: golden has 1 per period, full grows *)
+  (* Quotients at period 3: golden 1, full 2 *)
   (orbit_count golden_sft 3 - orbit_count golden_sft 1) / 3 == 1 /\
   (orbit_count full_sft 3 - orbit_count full_sft 1) / 3 == 2.
 Proof.

@@ -1,7 +1,7 @@
-(** * HolographicEntropy.v — Bekenstein-Hawking Entropy as Process
+(** * HolographicEntropy.v — The Bekenstein-Hawking Area Formula S = A / (4G) over Q
     Elements: sphere_area_coefficient, G_newton, planck_area, bekenstein_entropy
-    Roles:    Entropy proportional to area / Planck area; 4 from binary distinctions
-    Rules:    S = A / (4G) in natural units; concrete computations over Q
+    Roles:    entropy is the area divided by 4G; the number 4 is set by definition
+    Rules:    S = A / (4G) with the chosen value G = 1/100; computations over Q
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -16,11 +16,11 @@ Open Scope Q_scope.
 (*  Part I: Physical Constants (rationalized units)                    *)
 (* ================================================================== *)
 
-(** The sphere area coefficient: 4 = 2^2, arising from binary distinctions
-    (2 dimensions of distinction on a 2-sphere). *)
+(** The number 4, set by definition. Reading it as 2 x 2 distinctions
+    is an interpretation; its derivation is a horizon. *)
 Definition sphere_area_coefficient : Q := 4.
 
-(** Newton's gravitational constant in rationalized units: G = κ² = (1/10)² = 1/100. *)
+(** A chosen value: G = (1/10)^2 = 1/100; the physical constant is a horizon. *)
 Definition G_newton : Q := (1#10) * (1#10).
 
 Lemma G_newton_value : G_newton == 1 # 100.
@@ -29,7 +29,7 @@ Proof. unfold G_newton. vm_compute. reflexivity. Qed.
 Lemma G_newton_positive : 0 < G_newton.
 Proof. unfold G_newton. reflexivity. Qed.
 
-(** Planck area: l_P² = 4G in natural units (ℏ = c = 1). *)
+(** 4G, the denominator of S = A / (4G); the usual Planck area is G (hbar = c = 1). *)
 Definition planck_area : Q := sphere_area_coefficient * G_newton.
 
 Lemma planck_area_value : planck_area == 1 # 25.
@@ -42,7 +42,7 @@ Proof. unfold planck_area, sphere_area_coefficient, G_newton. reflexivity. Qed.
 (*  Part II: Bekenstein-Hawking Entropy                                *)
 (* ================================================================== *)
 
-(** Bekenstein-Hawking entropy: S = A / l_P² = A / planck_area. *)
+(** The area formula, set by definition: S = A / (4G) = A / planck_area. *)
 Definition bekenstein_entropy (area : Q) : Q := area / planck_area.
 
 Lemma entropy_unit_sphere : bekenstein_entropy 1 == 25.
@@ -77,7 +77,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** The factor 4 arises from binary distinctions: 4 = 2 × 2. *)
+(** An equality of numbers: 4 = 2 x 2; distinctions are not in the statement. *)
 Lemma four_from_binary : sphere_area_coefficient == inject_Z (Z.of_nat (2 * 2)).
 Proof. unfold sphere_area_coefficient. vm_compute. reflexivity. Qed.
 

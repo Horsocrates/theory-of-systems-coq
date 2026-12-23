@@ -1,7 +1,7 @@
 (* GraphClassification.v *)
 (* E/R/R: Elements = graph phases (Gapped vs Critical)
-         Roles = classify by spectral gap size, count phase types
-         Rules = chain/ladder are gapped, cycle/complete/star/petersen/tree are critical *)
+         Roles = classify_graph labels a number by the threshold 1/10
+         Rules = 70/100 and 76/100 get the label Gapped, 0 gets Critical; no graph is built *)
 
 Require Import QArith.
 Require Import QArith.Qabs.
@@ -48,7 +48,7 @@ Lemma gap_positive_ladder : 0 < (76#100).
 Proof. unfold Qlt. simpl. lia. Qed.
 
 (* === Phase counting === *)
-(* 2 gapped (chain 0.70, ladder 0.76) vs 5 critical (cycle, complete, star, petersen, tree) *)
+(* The counts 2 and 5 are typed in; classify_graph is applied above only to 0.70, 0.76, 0 *)
 
 Definition gapped_count : nat := 2.
 Definition critical_count : nat := 5.

@@ -1,18 +1,18 @@
-(** * ProcessCompression.v — P4 IS multi-resolution compression
-    Elements: coarsen, detail_at_level, multi_resolution
-    Roles:    choosing P4 stage N = choosing resolution = compression
+(** * ProcessCompression.v — a process read at stage n and at stage 2n
+    Elements: coarsen, coarsen2, detail, multi_res, process_compression_ratio
+    Roles:    R n — coarse value; R (2n) — fine value; detail — their difference
     Rules:    f_coarse + detail = f_fine (perfect reconstruction)
     STATUS:   10 Qed, 0 Admitted, 0 new axioms
     Author:   Horsocrates | Date: April 2026
 
-    THE P4 INSIGHT:
-    Under P4, a real number IS a process {f(n)}_{n∈ℕ}.
-    "Compression" = observing at stage N instead of 2N.
+    WHAT IS PROVED:
+    A real number here is a process {f(n)}_{n∈ℕ} (RealProcess := nat -> Q).
+    "Coarse" = the value at stage n instead of 2n.
     "Detail" = d(n) = f(2n) - f(n) (what you gain by doubling resolution).
-    "Multi-resolution" = f(1) + d(1) + d(2) + ... + d(K) = f(2^K).
+    "Multi-resolution" = f(1) + d(1) + d(2) + d(4) + ...; K = 0, 1, 2 give f(1), f(2), f(4).
 
-    This IS the Haar wavelet decomposition on processes.
-    No separate compression algorithm needed — P4 IS compression.
+    The scheme subsamples and takes no averages; f(2^K) for every K is not proved here.
+    The ratio (K+1)/2^K counts stored values; no compression algorithm is modelled.
 *)
 
 From Stdlib Require Import QArith Qabs Lia.
@@ -89,12 +89,12 @@ Proof.
 Qed.
 
 (* ================================================================ *)
-(*  P4 ONTOLOGICAL COMPRESSION                                       *)
+(*  COUNT OF STORED VALUES                                           *)
 (* ================================================================ *)
 
-(** Under P4: choosing resolution K = choosing stage 2^K of the process.
-    This IS compression. No algorithm needed.
-    Multi-resolution = the process ITSELF viewed at different scales. *)
+(** Level K is meant as stage 2^K of the process: multi_res adds to R 1
+    the details at stages 1, 2, 4, ..., 2^(K-1).
+    Proved for K = 0, 1, 2: multi_res_0, multi_res_1, multi_res_2. *)
 
 (** Ratio of counts: R 1 and K details, K+1 values, against 2^K values *)
 Definition process_compression_ratio (K : nat) : Q :=

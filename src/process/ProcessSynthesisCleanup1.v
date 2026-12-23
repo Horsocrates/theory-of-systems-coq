@@ -14,8 +14,8 @@ From ToS Require Import gauge.ProofClosure.
 From ToS Require Import process.ProcessWeinbergAngle.
 From ToS Require Import process.ProcessPhysicalSigma.
 
-(** Step3 Phase 18: E/R/R → gauge *)
-(** Concrete: assembled_err_counts gives (2 <= nroles) *)
+(** Step3 Phase 18; topic of the summary: E/R/R and gauge *)
+(** Stated: at least one site and at least two roles (assembled_err_counts) *)
 Theorem synth3_err : forall hp hi ha,
   let sys := err_from_principles hp hi ha in
   (0 < err_nsites sys)%nat /\ (2 <= err_nroles sys)%nat.
@@ -24,13 +24,13 @@ Proof.
   split; exact H3 || exact H4.
 Qed.
 
-(** Step3 Phase 19: P3 → metric *)
+(** Step3 Phase 19; topic of the summary: P3 and metric *)
 (** Concrete: deficit_angle(6) = 0 (flat space) *)
 Theorem synth3_deficit : deficit_angle 6 == 0.
 Proof. exact bundle_deficit_flat. Qed.
 
-(** Step3 Phase 19.5: L4 → Einstein *)
-(** Concrete: curvature nonneg *)
+(** Step3 Phase 19.5; topic of the summary: L4 and Einstein *)
+(** Stated: the number of edges of a geometry is non-negative *)
 Theorem synth3_curvature : forall G, 0 <= edge_count_Q G.
 Proof. exact bundle_curvature_nonneg. Qed.
 

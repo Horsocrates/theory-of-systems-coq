@@ -1,7 +1,7 @@
-(** * GraphUncertainty.v — Uncertainty depends on graph topology
+(** * GraphUncertainty.v — Three graphs compared by two formulas at K = 10
     Elements: adj_chain_entry, adj_cycle_entry, adj_complete_entry, tr_A2, rms_hbar
-    Roles:    Different graphs give different uncertainty; more edges = more uncertainty
-    Rules:    chain < cycle < complete; edge count orders uncertainty
+    Roles:    formulas named after a trace, an uncertainty and an edge count
+    Rules:    at K = 10: chain < cycle < complete, by rms_hbar and by edge count
     Status:   complete
     STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -56,10 +56,10 @@ Lemma complete_22 : adj_complete_entry 5 2 2 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part III: Trace of A^2 (= 2 * edge_count)                         *)
+(*  Part III: Formulas named trace of A^2                             *)
 (* ================================================================== *)
 
-(** tr(A^2) for chain = 2(K-1), cycle = 2K, complete = K(K-1) *)
+(** Typed-in: chain 2(K-1), cycle 2K, complete K(K-1), twice the edge counts below; not derived from A_{ij} here *)
 Definition tr_A2_chain (K : nat) : Q :=
   2 * (inject_Z (Z.of_nat K) - 1).
 
@@ -79,10 +79,10 @@ Lemma tr_A2_complete_10 : tr_A2_complete 10 == 90.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part IV: RMS hbar for Each Graph                                   *)
+(*  Part IV: The quantity tr_A2 / (4K) for Each Graph                 *)
 (* ================================================================== *)
 
-(** rms_hbar = tr(A^2) / (4K) *)
+(** The name rms_hbar stands for tr_A2 / (4K); no square root is taken *)
 Definition rms_hbar_chain (K : nat) : Q :=
   tr_A2_chain K / (4 * inject_Z (Z.of_nat K)).
 

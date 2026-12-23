@@ -1,4 +1,4 @@
-(** * ProcessThreeCoupling.v — Three-Coupling RG Unification
+(** * ProcessThreeCoupling.v — Three rational RG maps side by side
 
     Theory of Systems — Process Physics (Wave 4, Phase F4)
 
@@ -21,12 +21,12 @@ From ToS Require Import process.ProcessRGFlow.
 From ToS Require Import process.ProcessRGWeinberg.
 
 (* ================================================================== *)
-(*  Part I: Strong Coupling RG (~8 Qed)                               *)
+(*  Part I: Strong Coupling RG (5 Qed)                                *)
 (* ================================================================== *)
 
 (** SU(3) RG: u₃' = 2u₃ − u₃²·(2/7)
     Fixed point: u(1 − 2u/7) = 0 → u = 0 or u = 7/2
-    SU(3) runs faster than SU(2) (larger β₀) *)
+    From u = 1 one step gives 12/7, less than the 7/4 of rg_step *)
 Definition rg_strong_fast (u : Q) : Q :=
   2 * u - u * u * (2 # 7).
 
@@ -85,7 +85,7 @@ Lemma rg_strong_iter_0 : forall u, rg_strong_iterate u 0 == u.
 Proof. intros. simpl. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part II: Triple RG Flow (~8 Qed)                                  *)
+(*  Part II: Triple RG Flow (5 Qed)                                   *)
 (* ================================================================== *)
 
 (** Triple RG: evolve all three simultaneously *)
@@ -123,7 +123,7 @@ Lemma hyper_step_1 : rg_hyper_mild (3#5) == 21 # 25.
 Proof. unfold rg_hyper_mild, Qeq. simpl. lia. Qed.
 
 (* ================================================================== *)
-(*  Part III: Asymptotic Values and Ordering (~9 Qed)                  *)
+(*  Part III: Fixed-Point Values and Ordering (5 Qed)                  *)
 (* ================================================================== *)
 
 (** Fixed points:
@@ -137,12 +137,12 @@ Theorem fp_ordering :
   (1 : Q) < 7 # 2 /\ (7#2 : Q) < 4.
 Proof. split; lra. Qed.
 
-(** This means α₁ < α₃ < α₂ at IR *)
-(** Physical: α₃ > α₂ > α₁ *)
-(** Our model gets ordering of α₃ vs α₂ wrong *)
-(** Honest: simplified RG maps too similar *)
+(** The statement orders the numbers 1, 7/2 and 4 *)
+(** The couplings α₁, α₂, α₃ do not occur in it *)
+(** Reading (horizon): taken as α, these numbers put α₃ below α₂, *)
+(** opposite to the physical order; the RG maps are simplified *)
 
-(** All three FPs are repulsive from below *)
+(** Between 0 and its nonzero fixed point each map raises the value in one step *)
 Theorem all_couplings_increase :
   (* SU(3): increases below 7/2 *)
   (forall u, 0 < u -> u < 7#2 -> u < rg_strong_fast u) /\
@@ -164,7 +164,7 @@ Proof. unfold Qeq. simpl. lia. Qed.
 Lemma coupling_ratio_weak_hyper : 4 / 1 == 4.
 Proof. unfold Qeq. simpl. lia. Qed.
 
-(** GUT convergence: all start near 1 *)
+(** The start triple is (1, 1, 3/5); no convergence is stated *)
 Lemma gut_near_unity :
   let '(s, w, y) := gut_start in
   s == 1 /\ w == 1 /\ y == 3#5.

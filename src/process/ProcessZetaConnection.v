@@ -1,29 +1,29 @@
-(* ProcessZetaConnection.v — Riemann zeta as P4 process *)
+(* ProcessZetaConnection.v — two Casimir coefficients and their ratio *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
 From ToS Require Import experimental.CasimirProcess.
 Open Scope Q_scope.
 
-(** Zeta negative values = Casimir energies *)
+(** casimir_1d and casimir_3d are zeta_neg 1 and zeta_neg 3 by definition *)
 Theorem zeta_casimir :
   casimir_1d == -(1 # 12) /\
   casimir_3d == (1 # 120).
 Proof. split; [exact casimir_1d_verified | exact casimir_3d_verified]. Qed.
 
-(** zeta(-1) = -1/12 = 1D Casimir *)
-(** zeta(-3) = 1/120 = 3D Casimir *)
-(** zeta(-5) = -1/252 = 5D Casimir *)
+(** zeta_neg 1 = -1/12: the coefficient casimir_1d *)
+(** zeta_neg 3 = 1/120: the coefficient casimir_3d *)
+(** zeta_neg 5 = -1/252 is zeta_neg_5 in experimental/ZetaNegative.v *)
 
 (** Zeta as P4 process: zeta_K(s) = Sum_{n=1}^K 1/n^s *)
 (** Convergence of {zeta_K(s)} for Re(s) > 1 is not proved here *)
 (** Reading through P4: zeta is the process, its value a role-limit *)
 
-(** Li criterion: lambda_n > 0 for all n <-> RH *)
-(** From zeta/LiProcess: li_process computes lambda_n *)
+(** Li criterion (lambda_n > 0 for all n <-> RH) is not proved here *)
+(** li_process of zeta/LiProcess.v is a finite sum over a given list of pairs *)
 
-(** Explicit formula: psi(x) = x - Sum_rho x^rho/rho - ln(2pi) *)
-(** Each term: Q-valued at rational x *)
+(** The explicit formula for psi(x) through the zeros rho is not proved here; *)
+(** none of its terms is defined in this file *)
 
 Theorem zeta_connection :
   casimir_1d == -(1 # 12).

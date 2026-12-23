@@ -1,5 +1,5 @@
 (* ProcessYMCapstone.v *)
-(* Phase 1, File 1: Yang-Mills Capstone — 7/7 Clay + 9/9 Gaps *)
+(* Phase 1, File 1: Yang-Mills lattice facts at M = 0, collected in one place *)
 
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
@@ -23,10 +23,10 @@ From ToS Require Import gauge.ContinuumGap.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  Part I: 7/7 Clay Requirements — Direct Import                    *)
+(*  Part I: Seven Named Properties — Direct Import                   *)
 (* ================================================================== *)
 
-(** ★ All 7 Clay requirements from YMLevel5 *)
+(** ★ Seven properties named after the Clay requirements, as defined in gauge/ *)
 Theorem clay_7_of_7 :
   os1_analyticity /\ os2_regularity /\ os3_covariance /\
   (forall (f : nat -> Q),
@@ -37,7 +37,7 @@ Theorem clay_7_of_7 :
   (0 < physical_energy 1 1 /\ 0 < physical_energy 1 2).
 Proof. exact clay_requirements_complete. Qed.
 
-(** Individual Clay requirements *)
+(** Individual members of that list *)
 Theorem clay_os1_imported : os1_analyticity.
 Proof. exact clay_os1. Qed.
 
@@ -52,10 +52,10 @@ Theorem clay_mass_gap_imported :
 Proof. exact clay_mass_gap. Qed.
 
 (* ================================================================== *)
-(*  Part II: 9/9 Gaps Closed — Direct Import                         *)
+(*  Part II: Nine Named Items — Direct Import                        *)
 (* ================================================================== *)
 
-(** ★ 9/9 proof gaps closed — extract the mass gap fact *)
+(** ★ The last member of all_nine_gaps_closed: a positive difference *)
 Theorem nine_gaps_mass_gap : 0 < matrix_mass_gap 1 1 0.
 Proof. exact (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 (proj2 all_nine_gaps_closed)))))))). Qed.
 
@@ -101,22 +101,22 @@ Proof. exact step5_physical_mass_positive. Qed.
 (*  Part IV: Physical Interpretation                                  *)
 (* ================================================================== *)
 
-(** ★ THE YANG-MILLS MASS GAP *)
+(** ★ WHAT IS PROVED: ONE DIFFERENCE OF EIGENVALUES *)
 (**
-   DERIVATION CHAIN:
-   A = exists → L1-L5 → P1-P4 → E/R/R → SU(2) gauge
-   → transfer matrix T → Bessel eigenvalues t_j
-   → gap = t₀ − t₁ = 289/384 > 0 → MASS GAP
-   → OS1-5 satisfied → Wightman QFT → PROVED ON LATTICE
+   STEPS CARRIED BY THE IMPORTED FILES:
+   diagonal matrix with entries t_j, differences of Bessel partial sums
+   → difference t₀ − t₁ at M = 0, beta = 1
+   → its value 289/384 and its sign.
+   A derivation from A = exists to SU(2) is not stated in this file.
 
-   7/7 Clay requirements addressed.
-   9/9 proof gaps closed with full Coq terms.
-   Concrete number: Δ = 289/384 ≈ 0.752.
+   The seven named properties are the members of clay_7_of_7.
+   The nine named items are the members of all_nine_gaps_closed.
+   The value 289/384 is mass_gap_value_beta_1.
 
-   HONEST CAVEAT (from YMLevel5):
-   - OS1-3 structural on lattice (True definitions)
+   LIMITS OF THE RESULT:
+   - os1_analyticity is t_j^0 == 1, os3_covariance is x == x, os2_regularity is t_j^t <= 1 for 0 <= t_j <= 1 (M = 0)
    - Hypercubic ≠ SO(4) (lattice vs continuum)
-   - Under P4: lattice IS the physics → problem dissolved
+   - The continuum theory is a horizon
 *)
 
 Theorem ym_from_existence :
@@ -128,13 +128,13 @@ Proof.
   - exact mass_gap_value_beta_1.
 Qed.
 
-(** 3+1D gap positive *)
+(** gap_M0 is positive at beta = 1, 2; the dimension is not in the statement *)
 Theorem ym_3plus1D :
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact step2_lattice_gap_positive. Qed.
 
 Theorem capstone_summary :
-  (* 7/7 Clay, 9/9 gaps, gap = 289/384 *)
+  (* The values 289/384 and 1/24 and their signs *)
   matrix_mass_gap 1 1 0 == 289 # 384 /\
   matrix_mass_gap 1 2 0 == 1 # 24 /\
   0 < matrix_mass_gap 1 1 0 /\

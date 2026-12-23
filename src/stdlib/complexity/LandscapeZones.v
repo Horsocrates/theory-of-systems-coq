@@ -1,15 +1,15 @@
-(** * LandscapeZones.v — Fitness Landscape Zones as ToS System
+(** * LandscapeZones.v — Three zone labels and their cost formulas
 
     Theory of Systems — P vs NP Complexity Insights
 
     Elements: landscape zones (Gradient, Plateau, Trap)
     Roles:    Gradient → Efficient (log N search), Plateau → Hard (N search),
               Trap → Exponential (2^N search)
-    Rules:    zone type determines search cost; Gradient < Plateau < Trap
+    Rules:    zone type determines search cost; comparisons at concrete sizes
     Status:   gradient_efficient | plateau_hard | trap_exponential
 
-    Connection: The fitness landscape of SAT instances has three zones.
-    P-problems live in Gradient, NP-hard in Trap, phase transition in Plateau.
+    Connection: zones of a search landscape are the intended reading;
+    no landscape, no SAT instance and no complexity class is defined here (horizon).
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -91,7 +91,7 @@ Proof. intros. reflexivity. Qed.
 Lemma trap_cost_10 : zone_search_cost Trap 10 = 1024.
 Proof. vm_compute. reflexivity. Qed.
 
-(** E/R/R: zone type determines computational complexity class *)
+(** E/R/R: two comparisons gathered, at n = 256 and at n = 16 *)
 Theorem zone_determines_complexity :
   zone_search_cost Gradient 256 < zone_search_cost Plateau 256 /\
   zone_search_cost Plateau 16 < zone_search_cost Trap 16.

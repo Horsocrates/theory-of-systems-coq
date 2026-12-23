@@ -1,9 +1,9 @@
 (* ========================================================================= *)
-(*  UNCERTAINTY BOUND — Minimum Defect and hbar Connection                  *)
+(*  UNCERTAINTY BOUND — Defect of a Single Edge, Numbers Named hbar         *)
 (*                                                                          *)
-(*  The minimum adjunction defect = hbar/2 in natural units.                *)
-(*  This section computes the bound for specific geometries                 *)
-(*  and shows it is robust across different lattice sizes.                  *)
+(*  The defect of one edge of length l is |l - 1/2|: it is 0 at l = 1/2,    *)
+(*  1/2 at l = 1 and at least 1/2 for l >= 1. The least value is 0.         *)
+(*  Every example computed in this file is a single edge.                   *)
 (*                                                                          *)
 (*  STATUS: 22 Qed, 0 Admitted                                              *)
 (*  AXIOMS: none                                                            *)
@@ -24,7 +24,7 @@ From ToS Require Import process.ProcessHeisenberg.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  Part I: Defect for Various Geometries  (~10 lemmas)                *)
+(*  Part I: Defect for Single Edges  (9 lemmas)                        *)
 (* ================================================================== *)
 
 (** For single edge of length l: defect = |l - 1/2| *)
@@ -113,12 +113,12 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part II: hbar from Defect  (~6 lemmas)                             *)
+(*  Part II: The Numbers Named hbar  (4 lemmas)                        *)
 (* ================================================================== *)
 
-(** The minimum defect sets hbar *)
-(** hbar = 2 * defect_min (because Dx * Dp >= hbar/2) *)
-(** On our lattice with unit edge: hbar/2 = 1/2, so hbar = 1 *)
+(** h_bar_full is set to 1 by definition, not obtained from a defect *)
+(** The least defect of a single edge is 0 (defect_length_half) *)
+(** At length 1 the defect is 1/2, and 1 = 2 * (1/2) *)
 
 Definition h_bar_full : Q := 1.
 
@@ -128,14 +128,14 @@ Proof.
   unfold h_bar_full, h_bar_lattice. ring.
 Qed.
 
-(** hbar/2 = minimum uncertainty for unit edge *)
+(** 1/2 = 1/2: both sides are definitions, no minimum is stated *)
 Theorem h_bar_half_is_min_uncertainty :
   h_bar_full / 2 == h_bar_lattice.
 Proof.
   unfold h_bar_full, h_bar_lattice. vm_compute. reflexivity.
 Qed.
 
-(** The bound Dx*Dp >= hbar/2 in our language *)
+(** The defect of the edge of length 1 is at least 1/2 (it equals 1/2) *)
 Theorem heisenberg_in_h_bar :
   round_trip_length_defect (single_edge_geom 1 q_one_pos) >= h_bar_full / 2.
 Proof.
@@ -157,7 +157,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Uncertainty as Process  (~6 lemmas)                      *)
+(*  Part III: Uncertainty as Process  (5 lemmas)                       *)
 (* ================================================================== *)
 
 (** The uncertainty at each resolution K *)
@@ -197,9 +197,9 @@ Proof.
   exact (const_is_Cauchy (round_trip_length_defect G)).
 Qed.
 
-(** The uncertainty is BOUNDED BELOW at every K *)
-(** It never reaches 0 (for non-trivial geometry) *)
-(** = Heisenberg holds at every scale, not just in a limit *)
+(** A constant family: the single edge of length 1 at every K *)
+(** Its defect is positive at every K *)
+(** The edge of length 1/2 has defect 0 (defect_length_half) *)
 Lemma heisenberg_at_every_scale : forall K,
   0 < uncertainty_process (fun _ => single_edge_geom 1 q_one_pos) K.
 Proof.
@@ -208,40 +208,40 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Comparison with Standard QM  (~6 lemmas)                  *)
+(*  Part IV: Readings beside Standard QM  (4 lemmas)                   *)
 (* ================================================================== *)
 
 (** Standard QM: Dx*Dp >= hbar/2 from [x,p] = ihbar (commutator) *)
-(** Our version: defect >= epsilon from adjunction structure *)
+(** Here: the defect of every geometry is >= 0 (uncertainty_nonneg) *)
 
-(** The connection: *)
-(** [x,p] = ihbar means: x and p don't commute *)
-(** Non-commutativity = round trip doesn't close = defect > 0 *)
-(** The COMMUTATOR is the LINEARIZATION of the adjunction defect *)
+(** Reading (horizon), not a statement of this file: *)
+(** x and p that do not commute are set beside *)
+(** a round trip that does not close *)
+(** Neither a commutator nor a linearization is defined here *)
 
 Theorem commutator_is_linearized_defect :
-  (* For small perturbations: *)
-  (* defect(l+d) - defect(l) ~ d * [x,p] / hbar *)
-  (* The commutator [x,p] = ihbar is the derivative of the defect *)
-  (* at the minimum *)
-  (* Proof: defect(l) = |l - 1/2|, derivative at l=1 is 1 = hbar *)
+  (* The statement is h_bar_full == 1, true by definition *)
+  (* The slope of |l - 1/2| *)
+  (* and the relation [x,p] = ihbar *)
+  (* are not stated in this file: *)
+  (* neither a derivative nor a commutator is defined here *)
   h_bar_full == 1.
 Proof.
   unfold h_bar_full. reflexivity.
 Qed.
 
-(** Our derivation is DEEPER than the standard one *)
-(** Standard: postulate [x,p] = ihbar -> derive Dx*Dp >= hbar/2 *)
-(** Ours: derive P2 -> complementarity -> adjunction -> defect > 0 *)
-(** We derive the EXISTENCE of the bound from P2 *)
-(** The commutator relation is a CONSEQUENCE, not a starting point *)
+(** The next theorem states three facts: 1/2 is positive, the defect of *)
+(** the edge of length 1 is 1/2, the defect of any geometry is >= 0 *)
+(** Motive (horizon): P2 -> complementarity -> adjunction -> defect *)
+(** This path is not proved here, *)
+(** and no commutator relation is obtained in this file *)
 
 Theorem deeper_than_standard :
   (* Standard QM: [x,p] = ihbar (POSTULATED) -> DxDp >= hbar/2 *)
-  (* ToS:         P2 (AXIOM) -> adjunction -> defect > 0 = DxDp >= epsilon *)
-  (* Our derivation explains WHY [x,p] != 0: *)
-  (* because position and momentum are COMPLEMENTARY (P2) *)
-  (* and complementary descriptions have minimum info loss *)
+  (* Here: three facts about the defect, listed below *)
+  (* The commutator, position and momentum *)
+  (* do not occur in the statement; *)
+  (* the comparison is a reading (horizon) *)
   (0 < h_bar_lattice) /\
   (round_trip_length_defect (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
   (forall G, 0 <= round_trip_length_defect G).
@@ -252,21 +252,21 @@ Proof.
   - apply uncertainty_nonneg.
 Qed.
 
-(** Connection to Phase 45 *)
+(** The inequality 0 < 1/2; no connection of the phases is stated *)
 Theorem phase_44_45_connection :
-  (* Phase 44: Heisenberg from P2 (uncertainty) *)
-  (* Phase 45: Born rule from L3 (probability) *)
-  (* Together: quantum mechanics = P2 + L3 applied to processes *)
-  (* Here: P2 gives us uncertainty (proven) *)
+  (* The statement is 0 < 1/2 and nothing more *)
+  (* Phase 44 (defect) and Phase 45 (Born rule) *)
+  (* are not connected by it *)
+  (* Reading through P2 and L3: horizon *)
   0 < 1#2.
 Proof. vm_compute. reflexivity. Qed.
 
 Theorem phase_44_uncertainty_complete :
-  (* Minimum defect = 1/2 at unit edge *)
-  (* hbar = 2 * defect_min = 1 in lattice units *)
-  (* Defect positive for l != 1/2 *)
-  (* Uncertainty at every scale (process view) *)
-  (* Deeper than standard: P2 -> defect, not postulate [x,p] *)
+  (* The edge of length 1 has defect 1/2 *)
+  (* 1 = 2 * (1/2), both numbers are definitions *)
+  (* 1/2 is positive *)
+  (* The defect of any geometry is >= 0 *)
+  (* Not a member: defect > 0 for l != 1/2 (defect_positive_away_from_half) *)
   (round_trip_length_defect (single_edge_geom 1 q_one_pos) == h_bar_lattice) /\
   (h_bar_full == 2 * h_bar_lattice) /\
   (0 < h_bar_lattice) /\

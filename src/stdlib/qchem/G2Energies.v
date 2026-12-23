@@ -1,9 +1,9 @@
-(** * G2Energies.v — NIST total energies for G2 test set molecules
+(** * G2Energies.v — Typed-in total energies for eight atoms and molecules
 
     Elements: total energies E_H, E_He, E_Li, E_H2, E_LiH, E_HeH_plus, E_H2O, E_CH4
-    Roles:    NIST reference values -> ground truth for quantum chemistry
-    Rules:    ordering by binding: more electrons = more bound (more negative)
-    Status:   verified | reference data
+    Roles:    typed-in values quoted as NIST total energies; the source is not checked in this file
+    Rules:    comparisons of the typed-in values; among H, He, Li more electrons give a lower value
+    Status:   verified | typed-in data
 
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -12,7 +12,7 @@
 From Stdlib Require Import QArith Qabs Lqa.
 Open Scope Q_scope.
 
-(** NIST total energies in Hartree *)
+(** Total energies in Hartree units, typed in, quoted as NIST values; not checked in this file *)
 Definition E_H : Q := -(1 # 2).
 Definition E_He : Q := -(29037 # 10000).
 Definition E_Li : Q := -(74327 # 10000).
@@ -52,7 +52,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem H_least_bound : E_He < E_H /\ E_Li < E_H.
 Proof. split; vm_compute; reflexivity. Qed.
 
-(** Molecules more bound than atoms *)
+(** The value of a molecule is below the value of one of its atoms: H2 and H, LiH and Li *)
 Theorem H2_more_bound_than_H : E_H2 < E_H.
 Proof. vm_compute. reflexivity. Qed.
 

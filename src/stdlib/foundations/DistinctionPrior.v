@@ -1,7 +1,7 @@
 (* DistinctionPrior.v *)
-(* Elements: distinction process starts at 0, natural nail selection *)
-(* Roles: PH_nail as natural choice, Occam comparison *)
-(* Rules: PH needs 0 extra assumptions, process starts from no-distinction *)
+(* Elements: S_0 = 0, the name natural_nail, three assigned numbers *)
+(* Roles: natural_nail is PH_nail by definition; the numbers are compared *)
+(* Rules: 0 < 1 and 0 < 2; the grounds for the numbers are not formalized *)
 
 From Coq Require Import QArith Lia Lqa.
 From ToS Require Import stdlib.foundations.NailedSets.
@@ -13,11 +13,11 @@ Open Scope Q_scope.
 (* The initial state: no distinction = S_0 *)
 Definition S_0 : Q := 0.
 
-(* Process starts at zero entropy (no distinctions) *)
+(* S_0 is 0 by definition; no process and no entropy are defined here *)
 Lemma process_starts_at_zero : S_0 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Natural nail: PH_nail because process starts from S_0 *)
+(* natural_nail is a second name for PH_nail, set by definition *)
 Definition natural_nail : NailedSet := PH_nail.
 
 Lemma natural_nail_is_PH : natural_nail = PH_nail.
@@ -34,7 +34,7 @@ Proof. reflexivity. Qed.
 Lemma BB_extra_one : BB_extra_assumptions = 1%nat.
 Proof. reflexivity. Qed.
 
-(* Occam prefers PH *)
+(* The number assigned to PH is less than each of the other two *)
 Lemma occam_prefers_PH_over_BB :
   (PH_extra_assumptions < BB_extra_assumptions)%nat.
 Proof. unfold PH_extra_assumptions, BB_extra_assumptions. lia. Qed.
@@ -50,14 +50,14 @@ Proof.
   destruct n; simpl; lia.
 Qed.
 
-(* Distinction prior: starting from S_0 implies PH *)
+(* natural_nail = PH_nail holds by definition; the premise S_0 == 0 is not used *)
 Lemma distinction_prior_implies_PH :
   S_0 == 0 -> natural_nail = PH_nail.
 Proof.
   intros _. reflexivity.
 Qed.
 
-(* The distinction grows from zero — no past hypothesis needed *)
+(* Two equalities to zero: the number assigned to PH, and S_0 *)
 Lemma no_past_hypothesis_needed :
   PH_extra_assumptions = 0%nat /\ S_0 == 0.
 Proof.
@@ -66,7 +66,7 @@ Proof.
   - vm_compute. reflexivity.
 Qed.
 
-(* BB requires positing fluctuation from equilibrium *)
+(* The number assigned to BB is 1, and 0 < 1 *)
 Lemma BB_requires_fluctuation :
   BB_extra_assumptions = 1%nat /\
   (PH_extra_assumptions < BB_extra_assumptions)%nat.

@@ -66,7 +66,7 @@ Proof.
   unfold zeta_5_4, zeta_5_3, Qlt; simpl. vm_compute. reflexivity.
 Qed.
 
-(** Error bound for s=3: zeta(3) - zeta_5(3) < 1/5 *)
+(** 13/10 - zeta_5(3) < 1/5; that zeta(3) is below 13/10 is not proved here *)
 Lemma error_s3_bound : (13#10) - zeta_5_3 < (1#5).
 Proof.
   unfold zeta_5_3, Qlt; simpl. vm_compute. reflexivity.

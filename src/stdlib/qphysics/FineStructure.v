@@ -15,7 +15,7 @@ Open Scope Q_scope.
 (*  Part I: Fine structure constant                                    *)
 (* ================================================================== *)
 
-(** alpha = 1/137 (rational approximation, error ~0.03%) *)
+(** alpha = 1/137, a chosen fraction; the physical value is a horizon *)
 Definition alpha_fs : Q := 1#137.
 
 (** alpha^2 = 1/18769 *)
@@ -91,15 +91,15 @@ Qed.
 (*  Part IV: Higher-order corrections (scale estimates)                *)
 (* ================================================================== *)
 
-(** Lamb shift scale: ~α⁵·m_e·c² ~ α³ × fine_structure
-    α³ = 1/(137³) = 1/2571353. Negligible at our precision. *)
+(** The cube of alpha: 1/(137³) = 1/2571353. The Lamb shift and its scale
+    do not enter the statements. *)
 Definition alpha_cubed : Q := alpha_fs * alpha_fs * alpha_fs.
 
 Lemma alpha_cubed_value : alpha_cubed == 1#2571353.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Hyperfine structure scale: ~α⁴ = 1/352275361.
-    Even smaller than fine structure. *)
+(** A bound on alpha^4 = 1/352275361. The hyperfine structure
+    does not enter the statement. *)
 Lemma hyperfine_negligible : alpha_fs_4 < 1#100000000.
 Proof.
   assert (H: alpha_fs_4 == 1#352275361) by (vm_compute; reflexivity).

@@ -1,6 +1,6 @@
-(** * Ising2DWidth3Reduced.v -- Width-3 Ising via 2×2 blocks
-    Elements: ising_w3_transfer, block entries, eigenvalue bounds
-    Roles:    8×8 → 2×2 block via symmetry; exact Q eigenvalues
+(** * Ising2DWidth3Reduced.v -- Width-3 Ising: sums of entries for two pairs of states
+    Elements: row_energy, eight couplings, sums of entries a, b, c
+    Roles:    a 2×2 table from the pairs (0,7), (2,5); the 8×8 matrix is not built
     Rules:    exp(nβ) via Taylor; discriminant via trace²-4det
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
@@ -42,7 +42,7 @@ Definition row_energy (s : nat) : Z :=
 (** Only three sums of exponentials (a, b, c) are computed; the full 8×8 matrix is not built,
     and row_energy does not enter these sums. *)
 
-(** Block even-even: basis {|0⟩+|7⟩, |2⟩+|5⟩}
+(** Entries for |0⟩+|7⟩ and |2⟩+|5⟩; by hand, T links these with |1⟩+|6⟩, |3⟩+|4⟩ too:
     a = T(0,0)+T(0,7): coupling between +++ and {+++, ---}
     b = T(0,2)+T(0,5): coupling between +++ and {+-+, -+-}
     c = T(2,2)+T(2,5): coupling between +-+ and {+-+, -+-} *)
@@ -95,7 +95,7 @@ Definition w3_block_disc (beta : Q) (M : nat) : Q :=
 (*  CONCRETE COMPUTATIONS: β=1/2, M=3 (small enough for vm_compute)   *)
 (* ================================================================== *)
 
-(** exp(3/2) ≈ 79/16 at M=3; exp(-3/2) ≈ 5/16; exp(1/2)≈79/48; exp(-1/2)≈29/48 *)
+(** Taylor sums at M=3, by hand: 67/16, 1/16 at ±3/2; 79/48, 29/48 at ±1/2 (cf. exp_Q_half_3, exp_Q_neg_half_3 for exp_Q) *)
 
 (** Block entries at β=1/2, M=3: by symmetry a = c *)
 Lemma block_symmetry : block_ee_a (1#2) 3 == block_ee_c (1#2) 3.

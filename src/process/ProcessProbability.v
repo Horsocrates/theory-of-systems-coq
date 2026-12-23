@@ -67,10 +67,10 @@ Proof.
   - exact Hle.
 Qed.
 
-(** Under P4: probability IS the frequency process *)
+(** Reading under P4: the frequency process is taken as the probability *)
 (** Not the limit (which may not exist in Q) *)
-(** But: the process {f(N)} itself IS the probability *)
-(** The Born rule gives the target that f(N) approaches *)
+(** The formula below states only the bounds 0 <= f(N) <= 1 *)
+(** That f(N) approaches the Born value is not proved here *)
 
 Lemma frequency_is_probability_process : forall s,
   forall N, 0 <= frequency_process s N /\ frequency_process s N <= 1.
@@ -166,17 +166,17 @@ Qed.
 (*  Part III: Derivation Strength  (~8 lemmas)                         *)
 (* ================================================================== *)
 
-(** The Born rule derivation: *)
+(** Three facts next to the Born rule; the rule itself is not derived here: *)
 Theorem born_rule_derivation :
-  (* L3 -> outcomes exist (A \/ ~A) *)
+  (* L3 (A \/ ~A) is a motivation; the proof uses no axiom *)
   (* P4 -> frequency is a process f(N) = k/N in Q *)
   (* Q[i] -> states have norm^2 in Q *)
-  (* Additivity -> only |psi|^2 works (norm^2 additive for orthogonal) *)
-  (* Therefore: P = |psi|^2 *)
+  (* Additivity -> norm^2 is additive for orthogonal states *)
+  (* P = |psi|^2 is the definition of qi_probability *)
   (*                                                    *)
-  (* IF-condition: L3 + P4 + Q[i] states -> FORCED + NATURAL *)
-  (* (L3 and P4 are axioms; Q[i] from Phase 34) *)
-  (* Strength: DerivedWithInput (Q[i] structure from Phase 34) *)
+  (* That only |psi|^2 is additive (uniqueness) is not proved: horizon *)
+  (* (Q[i] from Phase 34) *)
+  (* The frequency part states only the bounds 0 and 1 *)
   (forall z w, qi_orthogonal z w ->
     qi_norm2 (qi_add z w) == qi_norm2 z + qi_norm2 w) /\
   (qi_norm2 example_state_1 + qi_norm2 example_state_2 == 1) /\
@@ -191,12 +191,12 @@ Qed.
 Theorem born_rule_vs_standard :
   (* Standard QM: POSTULATE P = |psi|^2 (Born's rule, 1926) *)
   (* Gleason's theorem: P = |psi|^2 from non-contextuality + dim >= 3 *)
-  (* Our derivation: P = |psi|^2 from L3 + additivity over Q[i] *)
+  (* Here: norm^2 is non-negative and additive for orthogonal Q[i] states *)
   (*                                                    *)
-  (* Our version is closest to Gleason but: *)
-  (* - Works over Q[i] (not just Hilbert space) *)
-  (* - Does not need dim >= 3 (works for any number of states) *)
-  (* - Derives from L3 (excluded middle) not non-contextuality *)
+  (* What this statement does not contain: *)
+  (* - uniqueness of |psi|^2 among additive rules *)
+  (* - a replacement for the condition dim >= 3 *)
+  (* - a use of the axiom classic: the proof needs no axiom *)
   (forall z, 0 <= qi_norm2 z) /\
   (forall z w, qi_orthogonal z w ->
     qi_norm2 (qi_add z w) == qi_norm2 z + qi_norm2 w).
@@ -207,9 +207,9 @@ Proof.
 Qed.
 
 Theorem phase_45_complete :
-  (* Born rule: P = |psi|^2 from L3 + additivity + Q[i] *)
-  (* Frequency process: f(N) = k/N -> P *)
-  (* Norm^2 uniquely additive for orthogonal Q[i] states *)
+  (* Born values of the example; P = |psi|^2 by definition *)
+  (* The limit of the frequency process is not part of this statement *)
+  (* Norm^2 additive for orthogonal Q[i] states; uniqueness not proved *)
   (* Concrete: P(3/5) = 9/25, P(4i/5) = 16/25, sum = 1 *)
   (qi_probability [example_state_1; example_state_2] 0 == 9 # 25) /\
   (qi_probability [example_state_1; example_state_2] 1 == 16 # 25) /\

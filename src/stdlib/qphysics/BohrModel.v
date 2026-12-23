@@ -1,7 +1,7 @@
 (** * BohrModel.v -- Bohr model quantities as exact Q in atomic units
     Elements: bohr_radius, orbital_speed, alpha_fine, E_n_Bohr,
               bohr_magneton, orbital_radius
-    Roles:    Classical Bohr model reproduced entirely in exact Q
+    Roles:    formulas of the Bohr model set by definition over Q; values at n = 1, 2, 3
     Rules:    a_0 = 1 (a.u.), v_1 = alpha, r_n = n^2, E_n = -1/(2n^2)
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -18,8 +18,8 @@ Open Scope Q_scope.
 (** Bohr radius: a_0 = 1 in atomic units (exact) *)
 Definition bohr_radius : Q := 1.
 
-(** Fine structure constant: alpha ≈ 1/137.036...
-    Rational approximation: 1/137 (exact to 0.03%) *)
+(** Fine structure constant: the chosen fraction 1/137. The reference value
+    1/137.036 is a numerical value, not a theorem; its derivation is a horizon. *)
 Definition alpha_fine : Q := 1#137.
 
 (** Orbital speed of 1s electron: v_1 = alpha · c.

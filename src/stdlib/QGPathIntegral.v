@@ -1,4 +1,4 @@
-(* QGPathIntegral.v — Sum over geometries *)
+(* QGPathIntegral.v — The weight of a single valence; no sum is formed *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import List. Import ListNotations.
@@ -8,8 +8,8 @@ From ToS Require Import stdlib.I1_FormalPathIntegral.
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
 
-(** QG path integral: Z_grav = Σ_{geometries} exp(-S_Regge) *)
-(** At resolution K: finite sum over valence configs *)
+(** Below: an action for one valence and its weight exp(-beta * S), truncated. *)
+(** The sum over geometries, Z_grav, is not defined here; it is a horizon. *)
 
 Definition qg_action (valence : nat) (K : nat) : Q :=
   inject_Z (Z.of_nat (S K)) * gravity_potential valence 1.
@@ -23,7 +23,7 @@ Proof. unfold qg_action. simpl. ring. Qed.
 Definition qg_boltzmann (valence : nat) (K M : nat) (beta_grav : Q) : Q :=
   exp_approx (- beta_grav * qg_action valence K) M.
 
-(** Flat geometry dominates at large β_grav *)
+(** Valence 6 has weight 1 at series order M = 0, where every valence has weight 1 *)
 Lemma flat_boltzmann_0_concrete :
   qg_boltzmann 6 0%nat 0%nat 1 == 1.
 Proof. vm_compute. reflexivity. Qed.
@@ -32,15 +32,15 @@ Lemma flat_boltzmann_0_K1 :
   qg_boltzmann 6 1%nat 0%nat 1 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Z_grav is well-defined Q at each K *)
+(** Each weight is a fraction, by its type Q; Z_grav is not in the statement *)
 Theorem qg_is_finite : forall valence K M beta_grav,
   exists (num : Z) (den : BinNums.positive), qg_boltzmann valence K M beta_grav = num # den.
 Proof. intros. destruct (qg_boltzmann valence K M beta_grav) as [num den]. exists num, den. reflexivity. Qed.
 
-(** ★ Standard QG: Z = ∫ Dg exp(-S_EH) → UNDEFINED *)
-(** Regge QG: Z = Σ exp(-S_Regge) → FINITE Q at each K *)
-(** No UV divergence. No renormalization needed. *)
-(** The lattice IS the UV completion. *)
+(** Not proved here: finiteness of a sum over geometries at each K, *)
+(** absence of UV divergences, and the lattice as a UV completion. *)
+(** The statements of this file speak of one weight at a time. *)
+(** The sum itself and its comparison with the continuum are a horizon. *)
 
 Theorem qg_path_integral_foundation :
   qg_action 6 0%nat == 0 /\

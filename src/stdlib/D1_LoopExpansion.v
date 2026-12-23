@@ -1,9 +1,9 @@
-(** * D1_LoopExpansion.v — Loop Expansion from GG Adjunction
+(** * D1_LoopExpansion.v — The numbers g^n/n!, named after the loop expansion
 
-    Elements: loop order, coupling constant, factorial
-    Roles:    R^0 -> TreeLevel, R^n -> NLoop correction
-    Rules:    loop_correction(n,g) = g^n / n!, decreasing for small g
-    Status:   connected to D1_DerivedFunctor + Adjunction
+    Elements: the number n, the rational number g, factorial
+    Roles:    loop_correction n g = term n of the exponential series in g
+    Rules:    loop_correction(n,g) = g^n / n!; at g = 1/10 it decreases for n = 1, 2, 3
+    Status:   a link to loop diagrams and to the adjunction is a horizon
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -41,21 +41,21 @@ Fixpoint Qpow (q : Q) (n : nat) : Q :=
 Definition loop_correction (n : nat) (coupling : Q) : Q :=
   Qpow coupling n / inject_Z (Z.of_nat (fact n)).
 
-(** R^0 = tree level = 1 (coupling^0 / 0! = 1) *)
+(** Term 0: coupling^0 / 0! = 1 *)
 Lemma loop_tree_level : forall g,
   loop_correction 0 g == 1.
 Proof.
   intros g. unfold loop_correction. simpl. field.
 Qed.
 
-(** R^1 = 1-loop = g *)
+(** Term 1: g *)
 Lemma loop_1_loop : forall g,
   loop_correction 1 g == g.
 Proof.
   intros g. unfold loop_correction. simpl. field.
 Qed.
 
-(** R^2 = 2-loop = g^2/2 *)
+(** Term 2: g^2/2 *)
 Lemma loop_2_loop : forall g,
   loop_correction 2 g == g * g / 2.
 Proof.
@@ -93,9 +93,9 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part III: Connection to derived functors                           *)
 (* ================================================================== *)
 
-(** Loop expansion is a special case of derived functor resolution *)
-(** R^n F ↔ loop_correction n g *)
-(** Both decrease: derived by 1/2^n, loops by g^n/n! *)
+(** At level 0, with c = 1, the two sequences agree: both values are 1 *)
+(** A link between loop_correction and derived functors is not proved here *)
+(** correction_level n c = c/2^n, loop_correction n g = g^n/n! *)
 
 Lemma derived_vs_loop_at_0 :
   correction_level 0 1 == loop_correction 0 (1 # 10).

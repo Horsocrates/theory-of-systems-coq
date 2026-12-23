@@ -1,9 +1,9 @@
-(** * SSHModelT.v — Su-Schrieffer-Heeger model as process
+(** * SSHModelT.v — Su-Schrieffer-Heeger model: labels from two amplitudes
 
     Elements: hopping amplitudes t1, t2; SSH Hamiltonian matrix entries
-    Roles:    competition between t1 and t2 determines topological phase
+    Roles:    comparison of t1 and t2 assigns a label named a phase
     Rules:    t1 < t2 -> Topological; t1 > t2 -> Trivial; t1 = t2 -> Critical
-    Status:   verified | 1D topological insulator
+    Status:   verified | a topological invariant is not computed here (horizon)
 
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -28,7 +28,7 @@ Definition classify_ssh (t1 t2 : Q) : SSHPhase :=
   else if Qlt_bool t2 t1 then Trivial
   else SSHCritical.
 
-(** Energy gap *)
+(** The number |t1 - t2|, named the gap; the spectrum of ssh_entry is not computed here *)
 Definition ssh_gap (t1 t2 : Q) : Q := Qabs (t1 - t2).
 
 (** ---- Concrete classification ---- *)

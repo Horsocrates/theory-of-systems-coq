@@ -84,7 +84,7 @@ Qed.
 (*  Part III: Bounds for two partial sums  (~5 lemmas)                *)
 (* ================================================================== *)
 
-(** zeta(2) = pi^2/6 ~ 1.6449... We show partial sums are below 2 *)
+(** Two partial sums below 2; pi^2/6 ~ 1.6449 is a numerical value, not a theorem *)
 Lemma zeta_5_below_2 : zeta_5_2 < 2.
 Proof. unfold zeta_5_2, Qlt; simpl. vm_compute. reflexivity. Qed.
 

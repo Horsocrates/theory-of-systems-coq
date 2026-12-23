@@ -1,7 +1,7 @@
-(** * DiscreteGradientFlow.v — Heat equation as gradient flow on lattice
+(** * DiscreteGradientFlow.v — Averaging step on three points and approximate entropy
     Elements: heat_step_3, heat_plan, heat_process
-    Roles:    Discrete diffusion = OT = entropy maximization
-    Rules:    Heat increases entropy, reaches equilibrium in one step
+    Roles:    heat_step_3 → averaging, heat_plan → one transport plan of cost 1
+    Rules:    from [1;0;0] the approximate entropy goes from 0 to 1 in one step
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -55,7 +55,7 @@ Proof.
   rewrite entropy_delta_2_0. rewrite heat_step_delta_entropy. lra.
 Qed.
 
-(** Heat equation = OPTIMAL TRANSPORT
+(** A transport plan for the averaging step (its optimality is not stated)
     The plan: site 0 sends 1/3 of its mass to each of {0,1,2}
     (starting from delta at 0, only site 0 has mass) *)
 Definition heat_plan : TransportPlan :=
@@ -103,11 +103,11 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** GRADIENT FLOW INTERPRETATION:
-    The heat equation minimizes:
-      F(ρ) = W₂²(ρ, ρ_old) / (2τ) + Entropy(ρ)
-    On our 3-point lattice: the minimum is ρ = uniform
-    (one step to equilibrium because lattice is tiny) *)
+(** GRADIENT FLOW INTERPRETATION (horizon):
+    a functional that joins a transport distance and entropy
+    is not defined in this file, and no minimum is proved.
+    The lemma below checks that for the start [1;0;0]
+    the sum after the step is 1 *)
 
 Lemma heat_step_preserves_sum :
   list_sum (heat_step_3 [1; 0; 0]) == 1.

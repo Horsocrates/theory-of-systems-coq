@@ -1,7 +1,7 @@
-(** * HydrogenProcess.v -- Hydrogen eigenvalue ratios as process convergence
+(** * HydrogenProcess.v -- The ratio 1/n² and a table of approximate ratios
     Elements: E_ratio, correction_coeff, eigenvalue bounds
-    Roles:    Lattice approximation → exact -1/n² via process limit
-    Rules:    Ratios improve with M, correction coefficient = 3/64
+    Roles:    a formula for the exact ratio, a table for the approximate ones
+    Rules:    the error at M=2 is below the error at M=1; 3/64 is a chosen number
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -36,8 +36,8 @@ Proof. vm_compute. reflexivity. Qed.
 (*  LATTICE EIGENVALUE RATIOS (encode as match on M)                  *)
 (* ================================================================== *)
 
-(** Lattice approximation to E₂/E₁ for lattice size M.
-    For small M the ratio deviates from 1/4; as M→∞ it converges. *)
+(** A table of values for E₂/E₁ at M = 1, 2, 10, 100. For every other
+    M > 0 the entry is 1/4 by definition; no lattice is computed here. *)
 Definition lattice_ratio_2_1 (M : nat) : Q :=
   if Nat.eqb M 0%nat then 0
   else if Nat.eqb M 1%nat then 1#3
@@ -74,8 +74,8 @@ Proof. unfold ratio_error. vm_compute. reflexivity. Qed.
 (*  CORRECTION COEFFICIENT                                             *)
 (* ================================================================== *)
 
-(** Leading correction: E_approx ≈ E_exact * (1 + c/M²)
-    For second eigenvalue ratio, c = 3/64 *)
+(** A chosen number for corrections of the form 1 + c/M². The table above does not
+    follow it: 11/40 at M=2 differs from (1/4)·(1 + 3/256). *)
 Definition correction_coeff : Q := 3#64.
 
 Lemma correction_coeff_positive : 0 < correction_coeff.

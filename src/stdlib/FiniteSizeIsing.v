@@ -1,7 +1,7 @@
 (** * FiniteSizeIsing.v -- Finite-Size Corrections in 1D Ising Model
     Elements: ising_ratio (28/37), ising_correction, free_energy_correction
-    Roles:    Exponential decay of finite-size corrections in transfer matrix
-    Rules:    Correction = (lambda2/lambda1)^N, converges to 0 as N -> infinity
+    Roles:    Powers of a given ratio; no transfer matrix is built here
+    Rules:    Correction = (28/37)^N at N = 1..4; for the limit 0 see Qpow_limit_zero
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -74,7 +74,7 @@ Qed.
 
 (* ================================================================== *)
 (*  FREE ENERGY CORRECTION: -r^N + r^(2N)/2                           *)
-(*  Leading finite-size correction to free energy per site             *)
+(*  Second-order Taylor form of -ln(1 + r^N), without division by N    *)
 (* ================================================================== *)
 
 Definition free_energy_correction (N : nat) : Q :=

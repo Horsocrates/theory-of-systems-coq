@@ -3,7 +3,7 @@
       arithmetic.  A Coq `Qed` certifies that f(inputs) = value (the arithmetic); it never
       certifies that f and the inputs are FORCED by the theory rather than chosen to hit a measured
       datum.  So the fit/derived gap is invisible to `Qed` — it lives in the CHOICE of the leaves.
-      This file makes that gap a finite, decidable object.
+      This file counts the gap on a hand-written list of labels; it does not check the labels.
 
       THE CRITERION.  A prediction is DERIVED iff no leaf of its construction depends on the very
       datum it is being compared against (no "gap" leaf).  Perturb the target experiment by 10%:
@@ -21,7 +21,7 @@
       THE DEEP POINT.  This is the finitization boundary applied REFLEXIVELY to our own predictions.
       Element-side (genuinely derived) = built from counted leaves (rational from combinatorics, no
       measured scale); role-limit/fit = smuggles the target datum (a measured continuous scale tuned
-      to itself).  Three tiers: fully_first_principles (only Structural) ⊃ derived (no Target) ⊃ all.
+      to itself).  Three tiers: fully_first_principles (no Target, no Indep) ⊂ derived ⊂ all.
       The "gap" is now COUNTED: n_gaps.  Demonstrations: a pure fit (not derived, surplus 0); the
       isotope shift (derived from 3 independent masses, surplus 2 — masses come from mass
       spectrometry, NOTHING tuned to spectroscopy); a series ratio (fully first-principles, surplus 1).
@@ -39,7 +39,7 @@
       Elements  : конечные списки меток; счёты n_gaps/n_indep; целый surplus = #данных − #разрывов.
     ДИАГНОСТИКА (P4): граница финитизации РЕФЛЕКСИВНО — Element-сторона (выведено) = счётные листья (рац. из
     комбинаторики, без шкалы); role-limit/подгонка = протаскивает целевое данное (шкала, подогнанная к себе).
-    n_gaps ЕСТЬ тот разрыв, теперь сосчитанный. Три яруса: fully_first_principles ⊃ derived ⊃ всё.
+    n_gaps ЕСТЬ тот разрыв, теперь сосчитанный. Три яруса: fully_first_principles ⊂ derived ⊂ всё.
 
     DEEPENED (2026-06): added a fourth provenance `Posited` (an external model not derived within
     ToS — the deeper gap), with `n_posited`, the honest top tier `first_principles_strict` (no
@@ -191,7 +191,7 @@ Lemma series_surplus_1 : surplus series_ratio_audit = 1%Z.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ===================================================================== *)
-(*  Synthesis: fit vs derived is now a finite, decidable Element-object    *)
+(*  Synthesis: fit vs derived as a count of labels set by hand             *)
 (* ===================================================================== *)
 
 (** The derivation audit:
@@ -202,7 +202,7 @@ Proof. vm_compute. reflexivity. Qed.
         first-principles (`isotope_*`);
       (gold standard) a series ratio is fully first-principles with surplus 1 (`series_*`);
       (structure) fully_first_principles ⟹ derived; a derived prediction's surplus is its data.
-    "Is it derived?" is now a machine-checked property, not a word in a header. *)
+    The count of labels is machine-checked; the labels themselves are set by hand. *)
 Theorem derivation_audit :
   (~ derived pure_fit /\ surplus pure_fit = 0%Z)
   /\ (derived isotope_audit /\ surplus isotope_audit = 2%Z /\ ~ fully_first_principles isotope_audit)

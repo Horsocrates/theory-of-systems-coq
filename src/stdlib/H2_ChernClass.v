@@ -1,8 +1,8 @@
-(** * H2_ChernClass.v — First Chern Class from Angular Deficit
+(** * H2_ChernClass.v — Angular deficit over 2*pi at valences 5, 6, 7 and two sums
 
     Elements: angular deficit, Chern number, valence
     Roles:    c_1 -> TopologicalCharge, deficit -> Curvature
-    Rules:    c_1 = deficit/(2*pi), total c_1 = chi/2
+    Rules:    chern_1 = deficit/(2*pi_approx); for the two typed-in lists the sum equals chi
     Status:   connected to H1_IndexTheorem + SimplicialHomology
 
     STATUS: 11 Qed, 0 Admitted, 0 axioms
@@ -80,8 +80,8 @@ Lemma icosa_total_chern :
   total_chern icosa_cherns == 2.
 Proof. vm_compute. reflexivity. Qed.
 
-(** c_1(S^2) = chi(S^2) / 2 = 1 *)
-(** (total c_1 = chi for real Chern, but c_1_per_vertex * V = chi) *)
+(** The sum of the twelve values 1/6 equals chi(S^2) = 2 *)
+(** (chi is computed from the Betti numbers by euler_from_betti) *)
 Lemma chern_equals_euler_S2 :
   total_chern icosa_cherns == inject_Z (euler_from_betti betti_S2).
 Proof. vm_compute. reflexivity. Qed.

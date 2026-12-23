@@ -17,20 +17,20 @@ Open Scope Q_scope.
 
 (** ★★★ STEP A SYNTHESIS ★★★ *)
 (**
-   NEW OBSERVABLES added in Step A:
-   1. plaquette(beta=0.5, M=2) = 3169/13068 = 0.2425     (0.08%)
-   2. plaquette(beta=1, M=3)   = 10417/23336 = 0.44652    (0.01%)
-   3. plaquette(beta=5, M=3)   = 418205/438632 = 0.9534   (2.9%)
+   VALUES added in Step A (exact fractions with decimal readings):
+   1. plaquette(beta=0.5, M=2) = 3169/13068 = 0.2425
+   2. plaquette(beta=1, M=3)   = 10417/23336 = 0.44639
+   3. plaquette(beta=5, M=3)   = 418205/438632 = 0.9534
    4. C(beta=2)                = 216296/312120 = 0.693     (thermodynamic)
    5. L(beta=1, N_t=2)         = 47089/236196 = 0.199     (Polyakov)
-   6. L(beta=1, N_t=3)         = 10218313/114791256        (confinement)
-   7. m_W^2/m_Z^2 (1-loop)    = 1459460/1880736 = 0.7760  (0.12%)
+   6. L(beta=1, N_t=3)         = 10218313/114791256        (Polyakov)
+   7. m_W^2/m_Z^2 (1-loop)    = 1459460/1880736 = 0.7760
 
-   TOTAL VERIFIED OBSERVABLES: 25+
+   ACCURACY against the full series or experiment is not stated here.
 
-   KEY ACHIEVEMENT:
-   m_W/m_Z from 1.0% (tree) to 0.12% (1-loop)
-   From ONE parameter (r=3/10) → particle mass ratio at 0.06% on m
+   MASS RATIO:
+   m_W^2/m_Z^2 from 10/13 (tree) to 0.7760 (1-loop)
+   Input numbers: r=3/10, 1/137, 14/3, 22/7 (ProcessMWOneLoop.v)
 *)
 
 (** Six plaquette values *)
@@ -51,7 +51,7 @@ Proof.
   - exact plaquette_b5_M3.
 Qed.
 
-(** Polyakov confinement *)
+(** Powers of one plaquette decrease over N_t = 1, 2, 3 *)
 Theorem polyakov_confinement :
   polyakov_loop 1 2 2 < polyakov_loop 1 2 1 /\
   polyakov_loop 1 2 3 < polyakov_loop 1 2 2.
@@ -78,7 +78,7 @@ Theorem thermodynamics_consistent :
   0 < C_beta_2 /\ 0 < dP_at_2.
 Proof. exact specific_heat_positive. Qed.
 
-(** ★ DERIVATION CHAIN *)
+(** PLAN OF THE CHAIN (a reading, not a statement of this file) *)
 (**
    A = exists
    → L1-L5 logic
@@ -88,15 +88,15 @@ Proof. exact specific_heat_positive. Qed.
    → Transfer matrix T
    → Bessel eigenvalues I_n(beta)
    → Plaquette <P> = I_1/I_0
-   → 7-point curve at 0.01-3% accuracy
-   → sigma = -ln(1 - <P>) (string tension)
-   → sin^2(theta) = 3/13 (Weinberg angle)
+   → exact values at beta = 1/2, 1, 2, 3, 5 (plaquette_complete)
+   → sigma = -ln(<P>) (string tension)
+   → sin^2(theta) = 3/13 (Weinberg angle, for the chosen r = 3/10)
    → m_W^2/m_Z^2 = 10/13 → 0.7760 (1-loop)
-   → confinement: L → 0 exponentially
-   → C(beta) > 0 (thermodynamics)
+   → L decreases over N_t = 1, 2, 3
+   → C(beta=2) > 0 (thermodynamics)
 
-   ONE first principle. 25+ verified observables.
-   Machine-checked over Q. Zero Admitted.
+   Input numbers: 3/10, 1/137, 14/3, 22/7.
+   Machine-checked over Q: the fractions above. Zero Admitted.
 *)
 
 Theorem step_a_complete :

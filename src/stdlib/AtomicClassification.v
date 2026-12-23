@@ -1,7 +1,7 @@
-(** * AtomicClassification.v — Atomic spectral gap classification
-    Elements: atomic_gap function, concrete gap values for H and He
-    Roles:    Spectral gap Z^2*(2n+1)/(n^2*(n+1)^2) classifies atoms
-    Rules:    Gap scales as Z^2; vanishes as 1/n^3 for large n
+(** * AtomicClassification.v — Gaps between one-electron levels
+    Elements: atomic_gap function, concrete gap values for Z = 1 and Z = 2
+    Roles:    Z^2*(2n+1)/(n^2*(n+1)^2) = gap between the levels n and n+1, by definition
+    Rules:    Z^2 ratio checked at n = 1, 2; the gap at Z = 1, n = 10 is below 1/100
     Status:   complete
     STATUS: 10 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -44,7 +44,7 @@ Lemma H_gap_34 : atomic_gap 1 3 == 7#144.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part III: Helium gaps — Z^2 scaling                                *)
+(*  Part III: Z = 2, one electron (He+) — Z^2 scaling                  *)
 (* ================================================================== *)
 
 Lemma He_gap_12 : atomic_gap 2 1 == 3#1.

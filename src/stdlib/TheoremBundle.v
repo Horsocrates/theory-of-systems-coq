@@ -1,5 +1,5 @@
-(* TheoremBundle.v — Central re-export of all key results *)
-(* Every major theorem accessible from one import *)
+(* TheoremBundle.v — Fourteen statements repeated from other files *)
+(* One import gives access to all of them under the prefix bundle_ *)
 
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
@@ -25,7 +25,7 @@ From ToS Require Import process.ProcessSpacetime.
 From ToS Require Import process.ProcessP3Gravity.
 
 (* ================================================================== *)
-(*  GAUGE: Mass Gap                                                    *)
+(*  GAUGE: Difference of Two Diagonal Entries of the Transfer Matrix   *)
 (* ================================================================== *)
 
 Theorem bundle_gap_value : matrix_mass_gap 1 1 0 == 289 # 384.
@@ -41,7 +41,7 @@ Theorem bundle_gap_positive_2 : 0 < matrix_mass_gap 1 2 0.
 Proof. exact mass_gap_positive_beta_2. Qed.
 
 (* ================================================================== *)
-(*  GAUGE: Reflection Positivity                                       *)
+(*  GAUGE: Weighted Sum of Squares Is Nonnegative                      *)
 (* ================================================================== *)
 
 Theorem bundle_rp : forall f t n,
@@ -50,7 +50,7 @@ Theorem bundle_rp : forall f t n,
 Proof. exact weighted_sum_sq_nonneg. Qed.
 
 (* ================================================================== *)
-(*  GAUGE: String Tension                                              *)
+(*  GAUGE: Ratio of Two Partial Bessel Sums                            *)
 (* ================================================================== *)
 
 Theorem bundle_sigma : I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
@@ -89,7 +89,7 @@ Theorem bundle_decomposition : forall sys i j,
 Proof. exact rule_decomposition. Qed.
 
 (* ================================================================== *)
-(*  GRAVITY                                                            *)
+(*  ANGLE DEFICIT AND EDGE COUNT                                       *)
 (* ================================================================== *)
 
 Theorem bundle_deficit_flat : deficit_angle 6 == 0.

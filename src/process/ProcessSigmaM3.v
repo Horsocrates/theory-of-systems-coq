@@ -3,8 +3,8 @@
     Theory of Systems — Process Physics (Wave 2, Phase A2)
 
     Elements: I₀(M=3), I₁(M=3), ratio, σ convergence
-    Roles:    push σ accuracy to < 0.1% of exact
-    Rules:    Bessel partial sums converge: M=3 term refines M=2
+    Roles:    fourth value of the sequence σ(M) at order 1
+    Rules:    exact Q values; σ increases over M = 0, 1, 2, 3
     Status:   complete
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
@@ -146,8 +146,8 @@ Qed.
 
 Theorem phase_A2_complete :
   (* σ(β=1, M=3): fourth Bessel term
-     Convergence: 14% → 1% → <0.01% → <0.005%
-     Monotone: σ(M) is strictly increasing *)
+     Convergence to the full value is not stated here.
+     Monotone: σ(M) increases over M = 0, 1, 2, 3 *)
   (sigma_phys 1 0 1 < sigma_phys 1 1 1) /\
   (sigma_phys 1 1 1 < sigma_phys 1 2 1) /\
   (sigma_phys 1 2 1 < sigma_phys 1 3 1).

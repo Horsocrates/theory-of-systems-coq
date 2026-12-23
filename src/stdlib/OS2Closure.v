@@ -14,7 +14,7 @@ From ToS Require Import gauge.CharacterTransfer.
 From ToS Require Import gauge.GapRatio.
 
 (* ================================================================== *)
-(*  OS2 #1-2: exponential decay + Schwartz class                      *)
+(*  OS2 #1-2: three bounds on powers of 3/4 (no Schwartz class here)  *)
 (* ================================================================== *)
 
 (** Exponential decay at concrete values *)
@@ -31,8 +31,8 @@ Lemma os2_exp_beats_poly_concrete :
 Proof. unfold Qpow. unfold Qlt; simpl; lia. Qed.
 
 (* ================================================================== *)
-(*  OS2 #3: partition function is finite rational                      *)
-(*  CLOSED: structural — finite sum of Q terms                        *)
+(*  OS2 #3: the eigenvalue at j = 0 is a fraction, by its type Q       *)
+(*  The partition function itself does not enter the statement        *)
 (* ================================================================== *)
 
 (** The partition eigenvalue is a finite ratio BY TYPE
@@ -46,8 +46,8 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  OS2 #4-5: bounded → tempered + exponential → tempered              *)
-(*  CLOSED: from ProcessDistribution infrastructure                   *)
+(*  OS2 #4-5: the zero functional is tempered; exp_decay (3/4) is at   *)
+(*  most 1 at the points 0 and 1; no implication is proved here       *)
 (* ================================================================== *)
 
 Theorem os2_zero_tempered : is_tempered (fun _ => 0).
@@ -60,8 +60,8 @@ Theorem os2_exp_bounded_1 : exp_decay (3#4) (S O) <= 1.
 Proof. apply exp_decay_le_1_1; lra. Qed.
 
 (* ================================================================== *)
-(*  OS2 #6-7: all correlations tempered + pairing converges            *)
-(*  CLOSED: correlations bounded by 1 → tempered                     *)
+(*  OS2 #6-7: powers of 3/4 stay in [0,1] for every K                  *)
+(*  Correlations and the pairing do not enter the statement          *)
 (* ================================================================== *)
 
 (** The geometric correlator bound stays in [0,1] at EVERY separation K
@@ -75,7 +75,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  OS2 #8-11: Schwartz seminorms + n-point                           *)
+(*  OS2 #8-11: gap_ratio at beta = 1 lies between 0 and 1             *)
 (* ================================================================== *)
 
 Theorem os2_gap_ratio_bound :

@@ -1,4 +1,4 @@
-(** * ProcessTwoLoopWeinberg.v — Two-Loop Weinberg Angle Correction
+(** * ProcessTwoLoopWeinberg.v — One correction term added to sin^2 theta_W = 3/13
 
     Theory of Systems — Step 5: Radiative corrections to sin^2 theta_W
 
@@ -23,16 +23,16 @@ From ToS Require Import process.ProcessWeinbergAngle.
 (*  Part I: Coupling constants over Q  (~5 lemmas)                    *)
 (* ================================================================== *)
 
-(** Fine structure constant alpha ~ 1/137 *)
+(** Fine structure constant alpha ~ 1/137 (numerical value, not a theorem) *)
 Definition alpha_em : Q := 1 # 137.
 
-(** 4pi ~ 88/7 (rational approximation) *)
+(** 4pi ~ 88/7 (numerical value, not a theorem) *)
 Definition four_pi_approx : Q := 88 # 7.
 
-(** beta_12 coefficient for SU(2)xU(1) running: 19/6 *)
+(** beta_12 coefficient: the entered number 19/6 (numerical value, not a theorem) *)
 Definition beta_12 : Q := 19 # 6.
 
-(** Log scale factor ln(M_Z/M_W) ~ 1/6 as rational *)
+(** Log scale factor: the entered number 1/6 (numerical value, not a theorem) *)
 Definition log_scale : Q := 1 # 6.
 
 Lemma alpha_em_pos : 0 < alpha_em.
@@ -91,7 +91,7 @@ Qed.
 (*  Part III: Comparison with experiment  (~5 lemmas)                  *)
 (* ================================================================== *)
 
-(** Experimental value: sin^2 theta_W ~ 0.2312 ~ 289/1250 *)
+(** Reference value: sin^2 theta_W ~ 0.2312 = 289/1250 (numerical value, not a theorem) *)
 Definition sin2_experimental : Q := 289 # 1250.
 
 Lemma tree_level_approx : 3 # 13 > 23 # 100.
@@ -100,7 +100,7 @@ Proof. unfold Qlt; simpl; lia. Qed.
 Lemma tree_level_upper : 3 # 13 < 24 # 100.
 Proof. unfold Qlt; simpl; lia. Qed.
 
-(** The correction moves tree-level toward experimental value *)
+(** The correction raises the value; it is not compared with sin2_experimental *)
 Lemma correction_positive_shift :
   sin2_corrected > sin2_weinberg r_physical.
 Proof.

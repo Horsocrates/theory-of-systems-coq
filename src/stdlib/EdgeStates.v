@@ -1,7 +1,7 @@
-(** * EdgeStates.v — Edge States and Bulk-Boundary Correspondence
-    Elements: Bulk energy bands from d_z, edge state eigenvalue, gap analysis
-    Roles:    Connect bulk topology to boundary modes via gap structure
-    Rules:    Topological bulk → protected edge state at zero energy
+(** * EdgeStates.v — inequalities between given band numbers
+    Elements: bulk_energy_max = 3, bulk_energy_min = -1, edge_eigenvalue = 0
+    Roles:    Given numbers; no operator and no spectrum is built here
+    Rules:    -1 < 0 < 3; width 4; the bulk-boundary correspondence is a horizon
     Status:   Stdlib — Six Directions Phase 2, Section E6
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -25,7 +25,7 @@ Proof. unfold bulk_energy_max. lra. Qed.
 Lemma bulk_energy_min_negative : bulk_energy_min < 0.
 Proof. unfold bulk_energy_min. lra. Qed.
 
-(* The bulk gap spans from bulk_energy_min to bulk_energy_max *)
+(* The width of the interval of d_z values, from bulk_energy_min to bulk_energy_max *)
 Definition bulk_gap_width : Q := bulk_energy_max - bulk_energy_min.
 
 Lemma bulk_gap_width_eq : bulk_gap_width == 4.
@@ -36,7 +36,7 @@ Qed.
 
 (* ================================================================== *)
 (*  PART II: EDGE STATE                                                 *)
-(*  Edge state eigenvalue sits at zero energy, inside the bulk gap     *)
+(*  edge_eigenvalue is set to 0 by definition; 0 lies between -1 and 3 *)
 (* ================================================================== *)
 
 Definition edge_eigenvalue : Q := 0.
@@ -48,9 +48,9 @@ Lemma edge_in_gap_upper : edge_eigenvalue < bulk_energy_max.
 Proof. unfold bulk_energy_max, edge_eigenvalue. lra. Qed.
 
 (* ================================================================== *)
-(*  PART III: EDGE STATE COUNTING                                       *)
-(*  Number of edge states = |Chern number|                             *)
-(*  For m=1: Chern = 1 → 1 edge state per boundary                    *)
+(*  PART III: TWO PAIRS OF ENTERED COUNTS                               *)
+(*  Both sides are entered by hand; the correspondence is a horizon    *)
+(*  For m=1 both counts are set to 1                                  *)
 (* ================================================================== *)
 
 Definition edge_count_m1 : nat := 1%nat.
@@ -59,7 +59,7 @@ Definition chern_abs_m1 : nat := 1%nat.
 Lemma bulk_boundary_m1 : edge_count_m1 = chern_abs_m1.
 Proof. reflexivity. Qed.
 
-(* For m=3: Chern = 0 → no edge states *)
+(* For m=3 both counts are set to 0 *)
 Definition edge_count_m3 : nat := 0%nat.
 Definition chern_abs_m3 : nat := 0%nat.
 
@@ -68,7 +68,7 @@ Proof. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  PART IV: GAP PROTECTION                                             *)
-(*  Edge state is protected as long as bulk gap remains open           *)
+(*  gap_open tests the sign of a number; protection is not stated      *)
 (* ================================================================== *)
 
 Definition gap_open (gap : Q) : bool :=

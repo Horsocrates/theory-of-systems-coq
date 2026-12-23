@@ -1,6 +1,6 @@
-(** * CornellPotential.v -- Cornell V(r) = -Z/r + sigma*r on lattice
+(** * CornellPotential.v -- V(r) = -2Z/r + sigma*r at rational points r = (i+1)/M
     Elements: cornell_potential, cornell_sigma0, cornell_confining
-    Roles:    Lattice discretization of Cornell potential; crossover physics
+    Roles:    Values at i = 0, 1, 4, 9, 99 for Z = 1, M = 10; signs at some of them
     Rules:    All Q arithmetic, no Admitted
     Status:   Stdlib
     STATUS: 16 Qed, 0 Admitted, 0 new axioms
@@ -42,7 +42,7 @@ Lemma cornell_sigma0_i9 :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CONCRETE VALUES: WITH CONFINEMENT (sigma=1/10)                     *)
+(*  CONCRETE VALUES: sigma = 1/10                                      *)
 (* ================================================================== *)
 
 (** Z=1, sigma=1/10, M=10, i=0: r=1/10, V = -20 + 1/100 = -1999/100 *)
@@ -61,7 +61,7 @@ Lemma cornell_sigma_i9 :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CONFINING BEHAVIOR: large r with sigma > 0                         *)
+(*  ONE POINT, r = 10: V > 0 AT sigma = 1/10, V < 0 AT sigma = 0       *)
 (* ================================================================== *)
 
 (** At large r (i=99, M=10 => r=10), sigma=1/10: V = -2/10 + 1 = 4/5 > 0 *)
@@ -113,7 +113,7 @@ Proof.
   - rewrite cornell_confining_val. lra.
 Qed.
 
-(** Summary: confinement = sigma makes V grow at large r *)
+(** Summary: V at i = 0 for sigma = 0 and 1/10, and V > 0 at r = 10 for sigma = 1/10 *)
 Theorem confinement_summary :
   cornell_potential 1 0 10 O == -(20) /\
   cornell_potential 1 (1#10) 10 O == -(1999#100) /\

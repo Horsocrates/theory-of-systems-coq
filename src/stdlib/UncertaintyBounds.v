@@ -1,6 +1,6 @@
 (** * UncertaintyBounds.v -- Tridiagonal Expectation Values as ToS System
     Elements: apply_tridiag, tridiag_expectation (adjacency matrix expectation)
-    Roles:    Uncertainty bounds from lattice adjacency on finite K-site systems
+    Roles:    mean of the adjacency matrix in a given state; no uncertainty relation here
     Rules:    Concrete verified values for K=2..5, localized vs delocalized states
     Status:   Stdlib
     STATUS: 17 Qed, 0 Admitted, 0 axioms
@@ -132,7 +132,7 @@ Qed.
 (* ================================================================== *)
 
 Theorem uncertainty_bounds_synthesis :
-  (* Uniform states give maximal adjacency expectation *)
+  (* Values on the uniform states *)
   tridiag_expectation 2 [1;1] == 1 /\
   tridiag_expectation 3 [1;1;1] == 4#3 /\
   tridiag_expectation 4 [1;1;1;1] == 3#2 /\

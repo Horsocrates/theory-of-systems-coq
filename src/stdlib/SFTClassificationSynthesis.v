@@ -1,7 +1,7 @@
-(** * SFTClassificationSynthesis.v -- Process classification is strictly finer
+(** * SFTClassificationSynthesis.v -- Traces of powers for five concrete matrices
     Elements: three_sft_classification, process_strictly_finer
-    Roles:    Entropy process distinguishes SFTs that h_top alone cannot
-    Rules:    {tr(M^K)}_K = complete spectral invariant for finite matrices
+    Roles:    traces tell apart two diagonal matrices with the same top entry 2
+    Rules:    tr(M^K) for K up to 4; that {tr(M^K)}_K fixes the spectrum is not proved here
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -62,9 +62,9 @@ Proof. unfold tr_pow, mat_pow, diag_21. vm_compute. reflexivity. Qed.
 Lemma diag_2m1_tr_3 : tr_pow diag_2m1 3 == 7.
 Proof. unfold tr_pow, mat_pow, diag_2m1. vm_compute. reflexivity. Qed.
 
-(** STRICTLY FINER: same λ_max, different trace sequence.
-    Standard theory (h_top only) CANNOT distinguish these.
-    Process theory CAN — at step K=1. *)
+(** The same top left entry 2, different traces at K=1.
+    λ_max and h_top do not occur in the statement.
+    diag(2,-1) has a negative entry, so it is not a matrix of an SFT. *)
 Theorem process_strictly_finer :
   (* The same top left entry 2 *)
   mat_entry diag_21 0 0 == 2 /\
@@ -105,15 +105,15 @@ Qed.
 
 (** ★★★ GRAND SYNTHESIS ★★★
 
-    RESULT: For finite SFTs:
-    1. Entropy process {h_K(M)}_K = complete spectral invariant
-    2. tr(M^K) exact over Q at each step
-    3. Newton's identities: {tr(M^K)}_K → characteristic polynomial
-    4. Strictly finer than h_top (same λ_max, different λ₂ → different process)
-    5. Decidable at FINITE step K (no limits needed)
+    The theorem below collects three facts about concrete matrices.
+    Not proved here:
+    1. {tr(M^K)}_K determines the spectrum of a finite matrix
+    2. the link between tr(M^K) and the topological entropy h_top
+    3. Newton's identities beyond the 2×2 determinant
+    4. a procedure that compares two matrices at a finite step K
 
-    In standard theory: h_top gives ONE number.
-    In process theory: entropy process gives the FULL SPECTRUM. *)
+    Every trace computed in this file is an exact rational number,
+    and no limit is used. *)
 
 Theorem grand_classification_synthesis :
   (* 3×3 exact *)

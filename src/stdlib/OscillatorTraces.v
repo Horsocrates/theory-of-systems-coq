@@ -1,7 +1,7 @@
-(** * OscillatorTraces.v -- Oscillator Adjacency Matrix Traces as ToS System
-    Elements: osc_tr_2, osc_tr_4 (tr(X^2), tr(X^4) for adjacency matrix)
-    Roles:    Trace formulas for oscillator Hamiltonian on K-site lattice
-    Rules:    tr(X^2)=K(K-1), tr(X^4) lookup table, concrete verification K=2..10
+(** * OscillatorTraces.v -- A Formula and a Table Named after Matrix Traces
+    Elements: osc_tr_2, osc_tr_4 (named after tr(X^2) and tr(X^4))
+    Roles:    osc_tr_2 K = K(K-1) and the table osc_tr_4 are set by definition
+    Rules:    values at K=2,3,4,5,6,10 and K=2..5; the matrix X is not defined here
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -14,14 +14,14 @@ Open Scope Q_scope.
 
 (* ================================================================== *)
 (*  TRACE OF X^2 (ADJACENCY MATRIX SQUARED)                            *)
-(*  For K-site open chain: tr(X^2) = 2(K-1) = # of edges * 2          *)
+(*  Set to K(K-1); twice the edges of the open chain would be 2(K-1)  *)
 (* ================================================================== *)
 
 Definition osc_tr_2 (K : nat) : Q := inject_Z (Z.of_nat (K * (K - 1))).
 
 (* ================================================================== *)
 (*  TRACE OF X^4: LOOKUP TABLE                                        *)
-(*  Counts closed walks of length 4 on path graph P_K                  *)
+(*  K = 2..10: tr(X^4) for X = a + a^T, numerical value, not a theorem *)
 (* ================================================================== *)
 
 Definition osc_tr_4 (K : nat) : Q :=

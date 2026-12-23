@@ -1,7 +1,7 @@
 (** * FiniteSizeBox.v -- Finite-Size Corrections for Box Path Graphs
     Elements: correction_K2, correction_scaling, relative corrections
-    Roles:    Quantify deviation of lambda1*(K+1)^2 from pi^2
-    Rules:    Corrections are negative, decrease with K, bounded < 10%
+    Roles:    Compare the K=2 value 9 with the K=4 value 1375/144; pi^2 is not used
+    Rules:    correction_K2 is between -1/10 and 0; correction_scaling is a given formula
     Status:   Stdlib
     STATUS: 17 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -48,7 +48,7 @@ Lemma correction_K2_bounded : -(1#10) < correction_K2 /\ correction_K2 < 0.
 Proof. split; [exact correction_K2_small | exact correction_K2_negative]. Qed.
 
 (* ================================================================== *)
-(*  SCALING LAW: correction ~ 1/K^4                                   *)
+(*  A GIVEN FORMULA in 1/(K+1)^4; not compared with correction_K2     *)
 (*  correction_scaling(K) = -81 / (12 * (K+1)^4)                      *)
 (* ================================================================== *)
 
@@ -77,7 +77,7 @@ Lemma correction_scaling_decreases_further :
 Proof. unfold correction_scaling, inject_Z, Qlt. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  RELATIVE CORRECTION: flow values bracket pi^2                      *)
+(*  ORDER OF THE FLOW VALUES: 9 < 28/3 < 1375/144 < 10                 *)
 (* ================================================================== *)
 
 (** K=2 flow < K=4 flow *)
@@ -91,7 +91,7 @@ Proof. unfold ground_K2, ground_K3. lra. Qed.
 Lemma flow_monotone_K3_K4 : ground_K3 * 16 < ground_K4 * 25.
 Proof. unfold ground_K3, ground_K4. lra. Qed.
 
-(** All flow values are between 9 and 10 *)
+(** The K=2 value is between 8 and 10, the K=4 value between 9 and 10 *)
 Lemma flow_K2_in_range : 8 < ground_K2 * 9 /\ ground_K2 * 9 < 10.
 Proof. unfold ground_K2. lra. Qed.
 

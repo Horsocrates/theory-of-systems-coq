@@ -103,9 +103,9 @@ Proof.
   vm_compute. split; reflexivity.
 Qed.
 
-(** THE CONNECTION: p_K/q_K = φ-process = fib(K+1)/fib(K) *)
-(** p_K/q_K = fib(K+1)/fib(K) = phi_process(K-1).
-    5 digits: p=8, q=5. 8/5 = phi_process 3. *)
+(** THE CONNECTION on one list: five ones give phi_process 3 *)
+(** p = 8, q = 5 and 8/5 = phi_process 3.
+    For K ones the index would be K-2: counted by hand, not a theorem. *)
 Theorem cf_gives_phi_process :
   convergent_p [1;1;1;1;1]%Z / convergent_q [1;1;1;1;1]%Z == phi_process 3.
 Proof.
@@ -141,7 +141,7 @@ Proof.
   vm_compute. split; reflexivity.
 Qed.
 
-(** √2 ≈ 1.414..., convergents: 1, 3/2, 7/5, 17/12, 41/29, ... *)
+(** Next convergent 41/29 and √2 ≈ 1.414: numerical values, not theorems; √2 is a role-limit *)
 
 (** SYNTHESIS *)
 Theorem cf_matrix_synthesis :

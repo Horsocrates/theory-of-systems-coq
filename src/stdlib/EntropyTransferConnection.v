@@ -1,7 +1,7 @@
-(** * EntropyTransferConnection.v -- Transfer eigenvalues ARE entropies
+(** * EntropyTransferConnection.v -- the number 1 - t1/t0 at beta = 1 and beta = 2
     Elements: gap_as_entropy, entropy_unifies_gauge_and_dynamics
-    Roles:    Mass gap = topological entropy of correlation decay
-    Rules:    gap ≈ 1 - λ₁/λ₀ > 0, same math as Lyapunov/h_top
+    Roles:    gap_as_entropy is a name; equality with an entropy is not proved
+    Rules:    1 - t1/t0 = 289/336 at beta = 1 and 1/12 at beta = 2
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -21,18 +21,18 @@ Open Scope Q_scope.
 (*  TRANSFER MATRIX ↔ ENTROPY                                         *)
 (* ================================================================== *)
 
-(** THE DEEP CONNECTION:
-    Transfer matrix eigenvalue: λ_j(β)
-    Correlation function:      C(r) ~ (λ₁/λ₀)^r = exp(-r·gap)
-    Mass gap:                  gap = -ln(λ₁/λ₀)
+(** WHAT IS COMPUTED:
+    Transfer matrix eigenvalues at M = 0: t0_M0 β and t1_M0 β
+    gap_as_entropy β = 1 - t1_M0 β / t0_M0 β
+    The usual mass gap is -ln(λ₁/λ₀), a role-limit
 
-    THIS IS AN ENTROPY:
-    gap = h_top of the "correlation decay process"
+    The two differ: at β = 1 the first is 289/336 ≈ 0.8601,
+    the second is 1.9670 (numerical value, not a theorem).
 
-    The process {-ln(λ₁(K)/λ₀(K))}_K is an entropy process
-    just like {h_K(f)}_K for interval maps. *)
+    No topological entropy of a system
+    is attached to the gap in this file. *)
 
-(** Gap as entropy: exact Q via Padé approximation *)
+(** The number 1 - t1/t0, the first-order form of -ln(t1/t0) *)
 Definition gap_as_entropy (beta : Q) : Q :=
   1 - t1_M0 beta / t0_M0 beta.
 
@@ -66,27 +66,27 @@ Proof.
   reflexivity.
 Qed.
 
-(** STRING TENSION = entropy of confinement
-    σ = -ln(Wilson loop / free loop)
-    = entropy of the flux tube *)
+(** STRING TENSION: not defined in this file
+    and not compared with an entropy here;
+    see string_tension in gauge/StrongCoupling.v *)
 
-(** UNIFIED VIEW:
-    Lyapunov (interval maps)  = entropy of orbit divergence
-    Mass gap (gauge theory)   = entropy of correlation decay
-    String tension            = entropy of confinement
-    Topological entropy       = entropy of complexity growth
+(** ENTROPY NUMBERS OF THE SUMMARY:
+    tent_lyapunov, h_top_tent and h_full_process 0
+    are one number, ln2_approx = 2/3,
+    by definition, so their equality
+    is not a theorem about systems.
 
-    ALL are entropy processes over Q.
-    ALL computed the same way: exact rational sequences.
-    The gauge theory and the dynamical systems
-    are the SAME MATHEMATICS seen from different angles. *)
+    The number 289/336 is a different one.
+    No equality between it and the entropies is stated.
+    Gauge theory and interval maps
+    are linked here by names only. *)
 
 Theorem entropy_unifies_gauge_and_dynamics :
-  (* Lyapunov = entropy for tent map *)
+  (* Both sides are ln2_approx by definition *)
   tent_lyapunov == h_top_tent /\
-  (* Mass gap exists and is positive = entropy of gauge system *)
+  (* 1 - t1/t0 at beta = 1 is positive *)
   0 < gap_as_entropy 1 /\
-  (* Full shift entropy = ln(2) ≈ tent Lyapunov *)
+  (* Both sides are ln2_approx by definition *)
   h_full_process 0 == tent_lyapunov.
 Proof.
   split; [|split].
@@ -95,7 +95,7 @@ Proof.
   - unfold h_full_process. reflexivity.
 Qed.
 
-(** Gap entropy decreases with β (more coupling → less entropy) *)
+(** The value at beta = 2; it is below the value at beta = 1 (gap_entropy_decreases) *)
 Lemma gap_entropy_at_2 :
   gap_as_entropy 2 == 1#12.
 Proof.
@@ -109,7 +109,7 @@ Proof.
   rewrite gap_entropy_at_1_value, gap_entropy_at_2. lra.
 Qed.
 
-(** Synthesis: mass gap = entropy, with concrete values *)
+(** Summary: the value at beta = 1, its sign, and the comparison with beta = 2 *)
 Theorem transfer_entropy_synthesis :
   gap_as_entropy 1 == 289#336 /\
   0 < gap_as_entropy 1 /\

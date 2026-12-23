@@ -1,7 +1,7 @@
 (** * BlockMeasurement.v — Block-averaged measurement on chain graph
     Elements: block_position, effective_sites, block_comm_max, block_dxdp
     Roles:    Coarse-graining groups B sites into one block; position becomes block index
-    Rules:    Blocking reduces resolution AND uncertainty; classical limit at B=K
+    Rules:    8/B blocks remain; block_dxdp falls over B=1,2,4; both tables give 0 at every other B
     Status:   complete
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -36,8 +36,8 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part II: Block Commutator Maximum                                  *)
 (* ================================================================== *)
 
-(** Maximum commutator entry for K=8 chain at block size B.
-    These are pre-computed from the full [X_block, P_block] matrix. *)
+(** Table named after the maximum commutator entry, K=8, B = 1, 2, 4; every other B gives 0, K is not used.
+    The commutator matrix is not defined or computed in this file. *)
 Definition block_comm_max (K B : nat) : Q :=
   match B with
   | S O => 94#100
@@ -89,7 +89,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part V: Table Values at B=8 and B=1                               *)
 (* ================================================================== *)
 
-(** At B=K the commutator vanishes: classical limit *)
+(** At B=8 the table gives 0, the value it gives at every B outside 1, 2, 4 *)
 Lemma classical_at_K : block_comm_max 8 8 == 0.
 Proof. vm_compute. reflexivity. Qed.
 

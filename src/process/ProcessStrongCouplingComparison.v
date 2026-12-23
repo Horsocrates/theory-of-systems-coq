@@ -3,8 +3,8 @@
     Theory of Systems -- Process Physics (Wave 1, Phase A3)
 
     Elements: sigma_sc = 3/(4*beta), comparison with sigma_phys
-    Roles:    show our method beats standard strong coupling expansion
-    Rules:    at beta=1: |sigma_phys - exact| < |sigma_sc - exact|
+    Roles:    comparison of two approximations of one tension
+    Rules:    at order 1 sigma_phys < sigma_sc at the three points checked
     Status:   complete
 
     STATUS: 9 Qed, 0 Admitted, 0 axioms
@@ -69,12 +69,12 @@ Proof.
   assert (H2 := sigma_sc_beta1). lra.
 Qed.
 
-(** The key insight: our METHOD converges to exact, SC does not *)
-(** sigma_phys(M) -> exact as M -> inf *)
-(** sigma_sc = 3/(4*beta) is FIXED, never improves *)
+(** Convergence of the full sum to the exact value is not proved here *)
+(** The exact value is the role-limit of the full sums as M grows *)
+(** sigma_sc = 3/(4*beta) does not depend on M *)
 
-(** Convergence rate: M=0: 14% off, M=1: 1% off, M=2: <0.01% off *)
-(** SC is always ~7% off at beta=1 *)
+(** Full sums: M=0: 14% off, M=1: 1% off (numerical values, not theorems) *)
+(** SC is ~7% off at beta=1 (numerical value, not a theorem) *)
 
 (* ================================================================== *)
 (*  Part III: Comparison at beta=2                                    *)
@@ -102,9 +102,9 @@ Qed.
 (*  Part IV: Summary                                                  *)
 (* ================================================================== *)
 
-(** Our method: CONVERGES to exact via increasing M *)
-(** Strong coupling: FIXED value, never improves *)
-(** At large M: our sigma_phys beats sigma_sc at ALL beta *)
+(** sigma_phys at beta=1, order 1 grows over M = 0, 1, 2 *)
+(** sigma_sc does not depend on M *)
+(** That sigma_phys is closer to the exact value is not proved here *)
 
 Theorem sigma_phys_converges :
   (* M=0 -> M=1 -> M=2: sigma increases monotonically *)

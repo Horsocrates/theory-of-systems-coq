@@ -1,6 +1,6 @@
-(** * ConfinementConnection.v -- Confinement classification and YM connection
+(** * ConfinementConnection.v -- a number classified by the thresholds 1/4 and 1/2
     Elements: ConfinementClass, classify_confinement, mass_gap_289_384
-    Roles:    Classifies particles by confinement; connects to YM mass gap
+    Roles:    Names a class for a rational number; particles are not modelled here
     Rules:    All Q arithmetic, no Admitted
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
@@ -37,31 +37,31 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma classify_confined_val : classify_confinement (658#1000) = Confined.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Electron is Free *)
+(** 186/1000 is classified Free: the statement of classify_free_val again *)
 Lemma electron_is_free : classify_confinement (186#1000) = Free.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Quark is Confined *)
+(** 658/1000 is classified Confined: the statement of classify_confined_val again *)
 Lemma quark_is_confined : classify_confinement (658#1000) = Confined.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  YANG-MILLS MASS GAP CONNECTION                                      *)
+(*  SIGNS AND ORDER OF GIVEN NUMBERS                                    *)
 (* ================================================================== *)
 
-(** YM mass gap result: 289/384 > 0 *)
+(** 289/384 > 0; the number is gap_M0 1, see gap_at_beta_1 in gauge/ExactMassGap.v *)
 Lemma mass_gap_289_384 : (289#384) > 0.
 Proof. lra. Qed.
 
-(** Hydrogen gap shrinks with n: gap(2) < gap(1) *)
+(** 5/36 < 3/4; the numbers are H_gap_23 and H_gap_12 of AtomicClassification.v *)
 Lemma hydrogen_gap_shrinks : (5#36) < (3#4).
 Proof. lra. Qed.
 
-(** Hydrogen gap(1) = 3/4 *)
+(** 3/4 > 0 *)
 Lemma hydrogen_gap_1 : (3#4) > 0.
 Proof. lra. Qed.
 
-(** Hydrogen gap(2) = 5/36 > 0 *)
+(** 5/36 > 0 *)
 Lemma hydrogen_gap_2_positive : (5#36) > 0.
 Proof. lra. Qed.
 
@@ -74,10 +74,10 @@ Lemma transition_bounds : (1#4) < (1#2).
 Proof. lra. Qed.
 
 (* ================================================================== *)
-(*  ONE-FRAMEWORK SYNTHESIS                                             *)
+(*  SUMMARY                                                             *)
 (* ================================================================== *)
 
-(** The same lattice framework describes both atomic physics and QCD *)
+(** Two values of the classifier and two inequalities between given numbers *)
 Theorem one_framework :
   classify_confinement (186#1000) = Free /\
   classify_confinement (658#1000) = Confined /\

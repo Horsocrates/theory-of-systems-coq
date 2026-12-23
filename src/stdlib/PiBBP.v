@@ -1,7 +1,7 @@
 (** * PiBBP.v -- π via Bailey-Borwein-Plouffe formula (1997)
     Elements: bbp_term, pi_bbp, geometric convergence
-    Roles:    Fastest π formula: O(1/16^K) convergence
-    Rules:    Can compute n-th hex digit without previous digits
+    Roles:    partial sums of the series over Q; the factor (1/16)^k in each term
+    Rules:    values at k = 0, 1, 2; the limit and hex digits are not treated here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -41,7 +41,7 @@ Lemma pi_bbp_0 : pi_bbp 0 == 47#15.
 Proof. vm_compute. reflexivity. Qed.
 
 (** bbp_term(1) = (1/16)·(4/9 - 2/12 - 1/13 - 1/14) *)
-(** bbp_term(1) = (1/16)·(4/9 - 2/12 - 1/13 - 1/14) = 4327/655200 *)
+(** This product is 53/6552: a numerical value, not a theorem *)
 Lemma bbp_term_1_positive : 0 < bbp_term 1.
 Proof. unfold bbp_term, qpow_bb, Qlt. vm_compute. reflexivity. Qed.
 

@@ -1,7 +1,7 @@
-(** * Ising1D.v -- 1D Ising model: exact solution from transfer matrix
+(** * Ising1D.v -- 1D Ising model: numbers from Taylor sums at β = 1
     Elements: exp_taylor, ising_1d, lambda_plus/minus, Z_ising, energy_ising
-    Roles:    Transfer matrix T → eigenvalues → partition function → all physics
-    Rules:    All over Q, verified against Onsager's exact solution
+    Roles:    λ±, Z, energy and gap are formulas in Taylor sums of exp(β), exp(-β)
+    Rules:    All over Q; values at β = 1, M = 4; no comparison with a closed solution
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -106,7 +106,7 @@ Definition ising_gap (beta : Q) (M : nat) : Q :=
 Lemma ising_gap_b1 : ising_gap 1 4 == 9#37.
 Proof. unfold ising_gap. vm_compute. reflexivity. Qed.
 
-(** No phase transition: λ₊ > λ₋ (gap > 0) at β=1 *)
+(** The gap is positive at β=1, M=4 *)
 Lemma ising_1d_gap_positive : 0 < ising_gap 1 4.
 Proof. rewrite ising_gap_b1. lra. Qed.
 
@@ -120,7 +120,7 @@ Theorem ising_1d_synthesis :
   lambda_plus 1 4 == 37#12 /\
   (* Energy = -28/37 *)
   energy_ising 1 4 == -(28#37) /\
-  (* Gap > 0 (no phase transition) *)
+  (* Gap > 0 at β=1, M=4 *)
   0 < ising_gap 1 4.
 Proof.
   split; [|split; [|split; [|split]]].

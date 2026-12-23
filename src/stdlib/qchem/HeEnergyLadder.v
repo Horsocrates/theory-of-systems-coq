@@ -1,8 +1,8 @@
 (** * HeEnergyLadder.v — Helium energy hierarchy: 1-Slater, HF limit, exact
 
     Elements: E_1slater, E_HF_limit, E_exact energy values
-    Roles:    energy ordering -> variational ladder
-    Rules:    E_exact < E_HF < E_1slater (variational principle)
+    Roles:    three constants compared with each other; -729/256 is E_he_1slater (JIntegralExact.v)
+    Rules:    E_exact < E_HF < E_1slater as numbers; no variational principle here
     Status:   verified | bounded
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -17,7 +17,7 @@ Definition he_E_1slater : Q := -(729 # 256).
 Definition he_E_HF_limit : Q := -(28617 # 10000).
 Definition he_E_exact : Q := -(29037 # 10000).
 
-(** Energy ordering: exact < HF limit < 1-Slater (variational) *)
+(** Ordering of the three constants: exact < HF limit < 1-Slater *)
 Theorem energy_ordering_exact_HF : he_E_exact < he_E_HF_limit.
 Proof. vm_compute. reflexivity. Qed.
 

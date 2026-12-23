@@ -1,7 +1,7 @@
 (* EntanglementFromGreen.v *)
 (* Elements: eigenvalue ratios, entanglement probabilities, entropy approximations *)
 (* Roles: qpow_ent computes powers, p_entangle gives mixture probability *)
-(* Rules: entanglement entropy from Green's function eigenvalue ratios *)
+(* Rules: the ratio 28/37 is given; no Green function occurs in this file *)
 
 From Stdlib Require Import QArith.
 From Stdlib Require Import List.
@@ -43,9 +43,9 @@ Proof. unfold p_entangle, ising_ratio_b1. vm_compute. reflexivity. Qed.
 Lemma p_L2 : p_entangle ising_ratio_b1 (S (S O)) == 2153#2738.
 Proof. unfold p_entangle, ising_ratio_b1. vm_compute. reflexivity. Qed.
 
-(** * Entanglement entropy via Pade ln approximation *)
+(** * Entropy with a second-order Taylor polynomial in place of ln *)
 (* S_ent = -p*ln(p) - (1-p)*ln(1-p) *)
-(* For p near 1: ln(p) ~ (p-1) - (p-1)^2/2 (Pade) *)
+(* ln(p) ~ (p-1) - (p-1)^2/2 for p near 1; used here also for 1-p, far from 1 *)
 (* We compute S for specific p values as existentials *)
 
 Definition pade_ln_approx (p : Q) : Q :=
@@ -67,7 +67,7 @@ Proof.
     vm_compute. reflexivity.
 Qed.
 
-(** * S(L=2) exists and is smaller than S(L=1) — area law *)
+(** * S(L=2) is a rational number: 0.4200, against 0.2671 at L=1 (numerical value, not a theorem) *)
 
 Lemma S_L2 : exists S2 : Q, S2 == entanglement_entropy (2153#2738).
 Proof.

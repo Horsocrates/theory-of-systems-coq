@@ -1,12 +1,12 @@
-(** SharkovskiiForcing.v — Period-n forces period-m via Markov graph cycle counting *)
-(** E/R/R: Elements = cycle lengths; Roles = forcing relation; Rules = Lucas number positivity *)
+(** SharkovskiiForcing.v — Lucas numbers: recurrence, first values, positivity *)
+(** E/R/R (intended): Elements = cycle lengths; Roles = forcing relation; Rules = Lucas number positivity; in the file: Lucas numbers, their recurrence and positivity *)
 From Stdlib Require Import QArith Lia ZArith List.
 From Stdlib Require Import Lqa.
 Import ListNotations.
 From ToS Require Import stdlib.SharkovskiiMarkov.
 Open Scope Z_scope.
 
-(** Lucas numbers = tr(M^n) for period-3 Markov matrix *)
+(** Lucas numbers; their reading as tr(M^n) of the period-3 Markov matrix is not proved here *)
 Fixpoint lucas (n : nat) : Z :=
   match n with
   | O => 2

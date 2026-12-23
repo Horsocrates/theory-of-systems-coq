@@ -1,7 +1,7 @@
 (** * SpectralFlowNewton.v — Newton's Identities for Path Graph Spectra
     Elements: elementary symmetric polynomials e_k from trace powers p_m
     Roles:    Newton's identities connect tr(H^m) to characteristic polynomial
-    Rules:    K=2 → char poly λ²-1, K=3 → λ³-2λ, K=4 → λ⁴-3λ²+1 (contains φ!)
+    Rules:    K=3 → e2=-2, e3=0; K=4 → e2=-3, e4=1; discriminant 5
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -66,7 +66,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  e1=0, e2=-3, e3=0, e4=1                                           *)
 (*  Char poly: λ⁴ - 3λ² + 1                                           *)
 (*  Setting μ=λ²: μ² - 3μ + 1 = 0                                     *)
-(*  Discriminant = 9 - 4 = 5 → √5 → φ !                               *)
+(*  Discriminant = 9 - 4 = 5                                          *)
 (* ================================================================== *)
 
 (** Newton e2 for K=4: 2*e2 = -p2 = -6, e2 = -3 *)
@@ -74,13 +74,13 @@ Lemma K4_newton_e2 :
   0 - traceN 4 (matN_pow 4 (tridiag_box 4) 2) == 2 * (-(3)).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Newton e4: 4*e4 = e2*p2 - p4 (since e1=e3=0)
-    4*e4 = (-3)*6 - 14 = -18 - 14 ... wait, let me redo:
+(** Newton e4 for K=4 (e1 = e3 = 0):
     p4 - e1*p3 + e2*p2 - e3*p1 = -4*e4
     14 - 0 + (-3)*6 - 0 = -4*e4
     14 - 18 = -4*e4
     -4 = -4*e4
-    e4 = 1 *)
+    e4 = 1.
+    The lemma checks p4 + (-3)*p2 = (-4)*1 *)
 Lemma K4_newton_e4 :
   traceN 4 (matN_pow 4 (tridiag_box 4) 4) + (-(3)) * traceN 4 (matN_pow 4 (tridiag_box 4) 2)
   == (-(4)) * 1.

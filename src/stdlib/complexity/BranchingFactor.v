@@ -3,10 +3,10 @@
     Theory of Systems — P vs NP Complexity Insights
 
     Elements: multiplicative cost (b^n), additive cost (c*m), IVT cost (n)
-    Roles:    multiplicative → Exponential branching, additive → Linear,
-              IVT → Bridge (logarithmic reduction of search)
-    Rules:    multiplicative dominates additive for large n;
-              IVT transforms multiplicative into additive via bisection
+    Roles:    b^n and c*m are compared at single points;
+              ivt_cost n := n by definition, no search is modelled
+    Rules:    b^n does not decrease in n for b >= 1, c*m does not decrease in m;
+              that b^n > c*n for all large n is not proved here
     Status:   multiplicative_dominant | additive_efficient | ivt_bridge
 
     STATUS: 13 Qed, 0 Admitted, 0 axioms
@@ -82,7 +82,7 @@ Lemma ivt_transforms :
   ivt_cost (Nat.log2 1024) = 10 /\ multiplicative_cost 2 10 = 1024.
 Proof. vm_compute. split; reflexivity. Qed.
 
-(** E/R/R: branching factor is the core of computational hardness *)
+(** 2^5 > 3*5 and 2^8 > 3*8; computational hardness is not defined in this file *)
 Theorem branching_is_hardness :
   multiplicative_cost 2 5 > additive_cost 3 5 /\
   multiplicative_cost 2 8 > additive_cost 3 8.

@@ -1,4 +1,4 @@
-(** * OscillatorCharPoly.v -- Characteristic Polynomial from Traces as ToS System
+(** * OscillatorCharPoly.v -- Numbers Built from the Traces of OscillatorTraces.v
     Elements: elem_sym_e2, elem_sym_e4, disc_formula (Newton's identities)
     Roles:    Newton's identities connect tr(X^n) to elementary symmetric polynomials
     Rules:    Char poly coefficients for K=2..5, discriminant = 2K(K-1) formula
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 (*  NEWTON'S IDENTITIES: ELEMENTARY SYMMETRIC POLYNOMIALS              *)
 (*  p1 = tr(X^2), e1 = p1                                              *)
 (*  e2 = (e1*p1 - p2)/2 where p2 = tr(X^4)                            *)
-(*  For adjacency: eigenvalues are {-2cos(pi*k/(K+1))}                *)
+(*  The traces used are osc_tr_2 and osc_tr_4, not path adjacency     *)
 (* ================================================================== *)
 
 (** e2 = (tr(X^2)^2 - tr(X^4)) / 2 *)
@@ -47,14 +47,14 @@ Lemma disc_K2_value : disc_K2 == 4.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  K=3: CHARACTERISTIC POLYNOMIAL lambda^3 - e2*lambda                *)
+(*  K=3: THE VALUE OF e2                                               *)
 (* ================================================================== *)
 
 Lemma e2_K3 : elem_sym_e2 3 == 9.
 Proof. vm_compute. reflexivity. Qed.
 
-(** K=3: char poly = lambda^3 - 9*lambda = lambda*(lambda^2 - 9) *)
-(** Eigenvalues: 0, +/- 3. Discriminant of quadratic part = 36 *)
+(** e2 = 9 is built from squares of eigenvalues, so it is not a coefficient of *)
+(** the char poly: roots 0, +/- 3 would give tr(X^2) = 18, not 6. disc_K3 = 4*e2 *)
 Definition disc_K3 : Q := 4 * elem_sym_e2 3.
 
 Lemma disc_K3_value : disc_K3 == 36.
@@ -87,7 +87,7 @@ Lemma e4_K5 : elem_sym_e4 5 == 15.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  DISCRIMINANT FORMULA: disc grows as K^2                            *)
+(*  ONE COMPARISON: disc_K2 = 4 is below disc_K3 = 36                  *)
 (* ================================================================== *)
 
 Lemma disc_growth : disc_K2 < disc_K3.

@@ -1,7 +1,7 @@
-(** * UncertaintyBand.v — Uncertainty band structure from commutator trace
-    Elements: tr_comm_sq, rms_eigenvalue, bandwidth
-    Roles:    tr([X,P]^2) = (K-1)/2 gives band of eigenvalues
-    Rules:    RMS eigenvalue -> 1/2 as K -> infinity; bandwidth = 2
+(** * UncertaintyBand.v — Values of four formulas named after a commutator trace
+    Elements: tr_comm_sq, rms_eigenvalue, bandwidth_chain, eigenvalue_gap
+    Roles:    each is set by definition: (K-1)/2, (K-1)/(2K), 2, 2/K
+    Rules:    values at single K and single comparisons; no matrix, no limit
     Status:   complete
     STATUS: 15 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ Open Scope Q_scope.
 (*  Part I: Trace of Commutator Squared                                *)
 (* ================================================================== *)
 
-(** tr([X,P]^2) on K-site chain = (K-1)/2 *)
+(** Set by definition: (K-1)/2; the link to a matrix trace is not stated here *)
 Definition tr_comm_sq (K : nat) : Q :=
   (inject_Z (Z.of_nat K) - 1) / 2.
 
@@ -35,7 +35,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part II: RMS Eigenvalue                                            *)
 (* ================================================================== *)
 
-(** RMS eigenvalue = tr([X,P]^2) / K = (K-1)/(2K) *)
+(** (K-1)/(2K) = tr_comm_sq K / K: a mean of squares, no square root is taken *)
 Definition rms_eigenvalue (K : nat) : Q :=
   (inject_Z (Z.of_nat K) - 1) / (2 * inject_Z (Z.of_nat K)).
 
@@ -70,13 +70,13 @@ Qed.
 (*  Part IV: Bandwidth and Scaling                                     *)
 (* ================================================================== *)
 
-(** Bandwidth of the eigenvalue distribution is 2 (from -1 to +1) *)
+(** The number 2, set by definition; no eigenvalue distribution is given here *)
 Definition bandwidth_chain : Q := 2.
 
 Lemma bandwidth_is_2 : bandwidth_chain == 2.
 Proof. unfold bandwidth_chain. lra. Qed.
 
-(** The gap between consecutive eigenvalues scales as ~2/K *)
+(** The fraction 2/K, set by definition; no eigenvalues are given here *)
 Definition eigenvalue_gap (K : nat) : Q :=
   2 / inject_Z (Z.of_nat K).
 

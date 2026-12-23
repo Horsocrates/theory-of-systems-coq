@@ -1,8 +1,8 @@
 (** * H1_LatticeDirac.v — Dirac Operator on Lattice
 
-    Elements: lattice sites, Dirac matrix, kernel dimension
-    Roles:    D -> Differential, ker(D) -> ZeroModes
-    Rules:    index = dim(ker D+) - dim(ker D-)
+    Elements: matrices dirac_1d_2 and dirac_1d_3, two numbers named index
+    Roles:    the matrices are antisymmetric differences; kernels are not defined
+    Rules:    entries are computed; the index numbers 0 and 1 are set by definition
     Status:   connected to ChainComplex (QMat)
 
     STATUS: 12 Qed, 0 Admitted, 0 axioms
@@ -20,9 +20,9 @@ Open Scope Q_scope.
 (*  Part I: 1D Lattice Dirac Operator                                  *)
 (* ================================================================== *)
 
-(** Dirac on 1D lattice with K sites: D = forward difference
-    D_{ij} = delta_{j,i+1} - delta_{j,i-1} (with periodic BC)
-    For K=2: D = [[0, 1], [-1, 0]] *)
+(** Central difference without the factor 1/2: D_{ij} = delta_{j,i+1} - delta_{j,i-1}.
+    For K=2 the open chain is taken: D = [[0, 1], [-1, 0]];
+    with periodic BC the two terms cancel at K=2 (counted by hand, not a theorem). *)
 
 Definition dirac_1d_2 : QMat :=
   [[0; 1]; [-(1); 0]].
@@ -84,11 +84,11 @@ Qed.
 (*  Part III: Index Computation                                        *)
 (* ================================================================== *)
 
-(** For the 2-site lattice:
-    D+ = upper-right block, D- = lower-left block
-    dim(ker D+) - dim(ker D-) = index *)
+(** The number below is named an index and is set by definition.
+    The blocks D+ and D- and their kernels are not defined in this file;
+    no relation to dim(ker D+) - dim(ker D-) is proved here *)
 
-(** Analytic index for 1D periodic: always 0 *)
+(** The constant 0 for every K, read as the index of the 1D periodic lattice *)
 Definition dirac_index_1d (K : nat) : Z := 0%Z.
 
 Lemma index_1d_2 : dirac_index_1d 2 = 0%Z.
@@ -97,8 +97,8 @@ Proof. reflexivity. Qed.
 Lemma index_1d_3 : dirac_index_1d 3 = 0%Z.
 Proof. reflexivity. Qed.
 
-(** For non-trivial topology (e.g., interval with boundary):
-    index = 1 (one zero mode) *)
+(** The constant 1, read as the index of an interval with boundary;
+    intervals and zero modes are not defined here *)
 Definition dirac_index_interval : Z := 1%Z.
 
 Lemma index_interval_nonzero : (dirac_index_interval <> 0)%Z.

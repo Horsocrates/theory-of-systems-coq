@@ -1,15 +1,15 @@
-(** * SolutionClustering.v — Solution Clustering in Search Space as ToS System
+(** * SolutionClustering.v — Hamming distance, ball volume and two typed-in success rates
 
     Theory of Systems — P vs NP Complexity Insights
 
     Elements: Hamming distance, ball volume, near/far success rates
-    Roles:    near_cluster → High success (92%), far_scatter → Low success (47%)
-    Rules:    solutions cluster in Hamming space; near-solution search exploits this
+    Roles:    near_success_rate → 92/100, far_success_rate → 47/100 (no source named)
+    Rules:    values and comparisons of the formulas at concrete lengths
     Status:   clustered | scattered
 
-    Connection: SAT solutions cluster in Hamming balls of small radius.
-    This clustering is why WalkSAT and survey propagation work well
-    in the subcritical regime.
+    Connection: clustering of SAT solutions in Hamming balls is the intended reading;
+    solutions, search procedures and their success are not defined here
+    (horizon).
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -83,14 +83,14 @@ Proof. vm_compute. reflexivity. Qed.
 
 Open Scope Q_scope.
 
-(** Expected Hamming distance for random strings of length n *)
+(** The number n/2, named the expected distance of random strings; no average is computed *)
 Definition expected_random_distance (n : nat) : Q :=
   inject_Z (Z.of_nat n) / 2.
 
-(** Near-solution success rate (within Hamming ball) *)
+(** Near-solution success rate (within Hamming ball): a typed-in number, no source named *)
 Definition near_success_rate : Q := 92 # 100.
 
-(** Far-solution success rate (outside Hamming ball) *)
+(** Far-solution success rate (outside Hamming ball): a typed-in number, no source named *)
 Definition far_success_rate : Q := 47 # 100.
 
 Lemma near_beats_far : near_success_rate > far_success_rate.
@@ -110,7 +110,7 @@ Proof. unfold near_success_rate, far_success_rate. lra. Qed.
 Lemma expected_dist_8 : expected_random_distance 8 == 4.
 Proof. unfold expected_random_distance. vm_compute. reflexivity. Qed.
 
-(** E/R/R: solution clustering enables efficient local search *)
+(** E/R/R: the comparison of the two rates and the volume 37 < 2^8, gathered together *)
 Theorem clustering_enables_search :
   near_success_rate > far_success_rate /\
   ball_volume 8 = 37%nat /\

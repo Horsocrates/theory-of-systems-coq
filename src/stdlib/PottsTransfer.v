@@ -1,7 +1,7 @@
 (** * PottsTransfer.v -- Q-state Potts model transfer matrix
     Elements: potts_transfer, potts3_lambda, Z_potts3, potts3_energy
     Roles:    T_{σ,σ'} = exp(β·δ(σ,σ')), eigenvalues known analytically
-    Rules:    Potts Q=3: first-order transition vs Ising second-order
+    Rules:    λ₊ - λ₋ = 3 for every β and M; other values at β=1, M=3
     Status:   Stdlib
     STATUS: 9 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -23,9 +23,9 @@ Definition potts_transfer (Q_states : nat) (beta : Q) (M : nat) : MatN :=
   fun s s' =>
     if Nat.eqb s s' then exp_QN beta M else 1.
 
-(** Eigenvalues of Q×Q Potts (width 1):
-    λ₊ = exp(β) + Q-1 (trivial rep, simple)
-    λ₋ = exp(β) - 1 (standard rep, multiplicity Q-1) *)
+(** Formulas named after the eigenvalues (width 1, multiplicities 1 and Q-1):
+    λ₊ = exp(β) + Q-1, λ₋ = exp(β) - 1, set by definition for Q = 3.
+    Checked against the matrix: the trace at β=1, M=3 (potts3_trace_matches) *)
 
 Definition potts3_lambda_plus (beta : Q) (M : nat) : Q :=
   exp_QN beta M + 2.
@@ -76,10 +76,10 @@ Lemma potts3_trace_matches :
   traceN 3 (potts_transfer 3 1 3) == potts3_lambda_plus 1 3 + 2 * potts3_lambda_minus 1 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Potts Q=2 comparison: same as Ising up to rescaling *)
-(** Potts Q=2: λ₊ = e^β + 1, λ₋ = e^β - 1 *)
-(** Gap = 2 (constant!) vs Ising gap = 2sinh(β) (β-dependent) *)
-(** Different because Potts uses δ, Ising uses σ·σ' *)
+(** Not proved here, Potts Q=2 comparison: same as Ising up to rescaling *)
+(** Potts Q=2: λ₊ = e^β + 1, λ₋ = e^β - 1, difference 2 for every β *)
+(** Ising1D.v: λ₊ - λ₋ = 2·exp(-β), truncated; it depends on β *)
+(** Potts uses δ, Ising uses σ·σ' *)
 
 (** SYNTHESIS *)
 Theorem potts_synthesis :

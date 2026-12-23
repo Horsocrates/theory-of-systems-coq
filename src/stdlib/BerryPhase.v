@@ -1,7 +1,7 @@
-(** * BerryPhase.v -- Berry phase from cyclic ground state evolution
+(** * BerryPhase.v -- Product of overlaps around a loop of four given states
     Elements: ground states gs_0..gs_3, overlaps, Berry product
-    Roles:    Berry phase = arg of product of overlaps around a cycle
-    Rules:    Product = -1 → phase = pi → spinor behavior (sign flip per cycle)
+    Roles:    product of inner products around the loop; no argument or phase is defined
+    Rules:    the product is -1, its square is 1; the spinor reading is not proved here
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -17,7 +17,7 @@ Open Scope Q_scope.
 (*  PART I: GROUND STATES AT FOUR PARAMETER VALUES                     *)
 (* ================================================================== *)
 
-(* Paramagnetic chain with varying field direction *)
+(* Four states given by lists; no Hamiltonian is defined in this file *)
 Definition gs_0 : PState := [0; 1].     (* |down> *)
 Definition gs_1 : PState := [1; -(1)].  (* |+> - |-> *)
 Definition gs_2 : PState := [1; 0].     (* |up> *)
@@ -49,11 +49,11 @@ Definition berry_product : Q :=
 Lemma berry_product_eq : berry_product == -(1).
 Proof. vm_compute. reflexivity. Qed.
 
-(* Berry phase = arg(-1) = pi *)
-(* State acquires factor of -1 after one cycle *)
+(* The argument of -1, the phase pi, is not defined in this file *)
+(* The product of overlaps around the loop is -1 *)
 
 (* ================================================================== *)
-(*  PART IV: TWO CYCLES → +1 (spinor double cover)                    *)
+(*  PART IV: THE SQUARE OF THE PRODUCT IS +1                          *)
 (* ================================================================== *)
 
 Definition double_cycle : Q := berry_product * berry_product.
@@ -61,8 +61,8 @@ Definition double_cycle : Q := berry_product * berry_product.
 Lemma double_cycle_eq : double_cycle == 1.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Two complete parameter cycles restore the original sign *)
-(* This is the hallmark of spinor behavior: 2pi rotation = identity *)
+(* Going around the loop twice restores the original sign *)
+(* The formula squares -1; a reading as a rotation by an angle is a horizon *)
 
 (* ================================================================== *)
 (*  PART V: NORM COMPUTATIONS                                          *)
@@ -104,7 +104,7 @@ Theorem berry_phase_synthesis :
   inner gs_3 gs_0 == 1 /\
   (* Berry product = -1 *)
   berry_product == -(1) /\
-  (* Double cycle = +1 (spinor) *)
+  (* The square of the product is +1 *)
   double_cycle == 1.
 Proof.
   repeat split; vm_compute; reflexivity.

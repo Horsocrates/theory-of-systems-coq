@@ -1,7 +1,7 @@
-(** * TransitionFamily.v -- One-parameter family M(ε) interpolating classical↔quantum
+(** * TransitionFamily.v -- One-parameter family M(ε): all ones at 0, golden at 1/2
     Elements: M_eps, det_eps, trace_eps, discriminant_eps
-    Roles:    ε parametrizes the transition; ε=0 classical, ε=1/2 golden critical, ε=1 maximal
-    Rules:    det = -2ε, trace = 2-2ε, disc = (2-2ε)² + 8ε ≥ 4
+    Roles:    ε parametrizes the family; values are taken at ε = 0, 1/4, 1/2, 1
+    Rules:    det = -2ε, trace = 2-2ε, disc = (2-2ε)² + 8ε = 4 + 4ε²
     Status:   Stdlib
     STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

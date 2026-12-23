@@ -1,10 +1,10 @@
-(** * ProcessThermodynamicConnection.v -- Confinement survives thermodynamic limit
+(** * ProcessThermodynamicConnection.v -- Domain wall cost in a 2D model
 
     Theory of Systems -- Process Physics (Wave 1, Phase E3)
 
-    Elements: domain wall cost, Peierls argument, gap stability
-    Roles:    mass gap survives infinite volume -> confinement is real
-    Rules:    wall_cost > 0 -> gap uniform -> no finite-size artifact
+    Elements: domain_wall_cost at beta = 0, 2, 4, 8; alpha_2d, gamma_2d
+    Roles:    cost of a boundary between two phases
+    Rules:    values, signs and order of the cost; volume does not enter
     Status:   complete
 
     STATUS: 10 Qed, 0 Admitted, 0 axioms
@@ -26,7 +26,7 @@ From ToS Require Import gauge.ThermodynamicLimit.
 (* ================================================================== *)
 
 (** Domain wall cost: energy to create boundary between phases *)
-(** If cost > 0: ordered phase is stable -> gap survives *)
+(** Reading: a positive cost keeps an ordered phase stable; not proved here *)
 
 Theorem wall_cost_curve :
   domain_wall_cost 2 == 15 # 64 /\
@@ -60,7 +60,7 @@ Proof. exact wall_cost_at_0. Qed.
 (*  Part II: Wall Cost Ordering                                       *)
 (* ================================================================== *)
 
-(** Wall cost increases with beta: stronger coupling -> more costly *)
+(** Wall cost increases over beta = 0, 2, 4, 8 *)
 Theorem wall_cost_increases :
   domain_wall_cost 0 < domain_wall_cost 2 /\
   domain_wall_cost 2 < domain_wall_cost 4 /\
@@ -84,8 +84,8 @@ Qed.
 (*  Part III: Peierls Argument                                        *)
 (* ================================================================== *)
 
-(** Peierls: local cost bounds global gap *)
-(** Gap is uniform in volume -> confinement is NOT finite-size *)
+(** Peierls argument (local cost bounds global gap): not proved here *)
+(** The statement below repeats wall_costs_positive; volume does not enter *)
 
 Theorem gap_survives_infinite_volume :
   0 < domain_wall_cost 2 /\
@@ -103,18 +103,18 @@ Proof. exact peierls_gap_uniform. Qed.
 (*  Part IV: Physical Interpretation                                  *)
 (* ================================================================== *)
 
-(** Under P4: the thermodynamic limit IS a process *)
-(** At each volume V: a definite gap(V) in Q *)
-(** Peierls bound: gap(V) >= wall_cost for all V *)
-(** No vanishing. No artifact. Real confinement. *)
+(** Reading under P4: the thermodynamic limit is a process in the volume *)
+(** A gap as a function of the volume V is not defined in this file *)
+(** Peierls bound gap(V) >= wall_cost for all V: not proved here *)
+(** Proved: values and signs of the cost at beta = 0, 2, 4, 8 *)
 
-(** If gap >= wall_cost > 0: then sigma > 0 too *)
-(** String tension positive in infinite volume *)
-(** Quarks are ALWAYS confined in this coupling range *)
+(** String tension does not enter the statements of this file *)
+(** Its positivity in infinite volume is not proved here: horizon *)
+(** Nor is the confinement of quarks stated *)
 
 Theorem confinement_is_real :
   (* Wall cost > 0 at beta=2,4,8 *)
-  (* -> gap stable -> sigma > 0 -> confinement *)
+  (* The gap, sigma and confinement are not part of the statement *)
   0 < domain_wall_cost 2 /\
   0 < domain_wall_cost 4 /\
   0 < domain_wall_cost 8 /\

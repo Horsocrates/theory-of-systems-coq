@@ -106,7 +106,7 @@ Lemma S_22_raw_pos : 0 < S_22_raw.
 Proof. unfold S_22_raw, sto_2s, sto_1s, pade22_local. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  ORDERING: S_22 < S_11 (2s more diffuse than 1s)                    *)
+(*  ORDERING: S_22 < S_11 at ζ = 1, M = 3                              *)
 (* ================================================================== *)
 
 Lemma S_22_lt_S_11 : S_22_raw < S_11_raw.

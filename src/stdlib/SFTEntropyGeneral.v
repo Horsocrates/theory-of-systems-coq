@@ -1,7 +1,7 @@
-(** * SFTEntropyGeneral.v -- General SFT entropy via tr(M^K)
+(** * SFTEntropyGeneral.v -- Traces of matrix powers and the quantity h_K
     Elements: mat_pow, tr_pow, h_sft_process, even_shift matrix
-    Roles:    tr(M^K) = exact integer for integer M; h_K = ln(tr(M^K))/K
-    Rules:    General entropy process for ANY SFT via matrix power trace
+    Roles:    tr_pow M K = trace of M^K; h_K = (2(t-1)/(t+1))/K for t = tr_pow M K
+    Rules:    values for two 2x2 matrices; that h_K gives the entropy is not proved here
     Status:   Stdlib
     STATUS: 16 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -44,15 +44,15 @@ Definition tr_pow {n} (M : QMat n n) (k : nat) : Q :=
 
 Definition golden_sft : QMat 2 2 := qmat2x2 1 1 1 0.
 
-(** tr(M^K) = fib(K+2) for golden mean.
+(** Traces of the powers of the golden mean matrix.
     tr(M^0) = tr(I) = 2
     tr(M^1) = 1 + 0 = 1
     tr(M^2) = tr([[2,1],[1,1]]) = 2 + 1 = 3
-    tr(M^3) = tr([[3,2],[2,1]]) = 3 + 1 = 4? No...
-    Actually: M^2 = [[1,1],[1,0]]·[[1,1],[1,0]] = [[2,1],[1,1]], tr=3
+    tr(M^3) = tr([[3,2],[2,1]]) = 3 + 1 = 4
+    Products: M^2 = [[1,1],[1,0]]·[[1,1],[1,0]] = [[2,1],[1,1]], tr=3
     M^3 = M·M^2 = [[1,1],[1,0]]·[[2,1],[1,1]] = [[3,2],[2,1]], tr=4
     M^4 = M·M^3 = [[1,1],[1,0]]·[[3,2],[2,1]] = [[5,3],[3,2]], tr=7
-    These are tr(M^K) = F(K+2) + F(K) = L(K) (Lucas numbers!) *)
+    These are Lucas numbers; a rule for every K is not proved here *)
 
 Lemma golden_tr_0 : tr_pow golden_sft 0 == 2.
 Proof. unfold tr_pow, mat_pow, golden_sft. vm_compute. reflexivity. Qed.
@@ -80,7 +80,7 @@ Proof. unfold tr_pow, mat_pow, golden_sft. vm_compute. reflexivity. Qed.
 
 Definition full_sft : QMat 2 2 := qmat2x2 1 1 1 1.
 
-(** tr(M^K) = 2^K for full shift (eigenvalues 2 and 0) *)
+(** tr(M^K) = 2, 2, 4, 8 for K = 0, 1, 2, 3 *)
 Lemma full_tr_0 : tr_pow full_sft 0 == 2.
 Proof. unfold tr_pow, mat_pow, full_sft. vm_compute. reflexivity. Qed.
 
@@ -94,10 +94,10 @@ Lemma full_tr_3 : tr_pow full_sft 3 == 8.
 Proof. unfold tr_pow, mat_pow, full_sft. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  SFT ENTROPY PROCESS: h_K = ln(tr(M^K)) / K via Padé               *)
+(*  THE QUANTITY h_K: 2(t-1)/(t+1) DIVIDED BY K, t = tr(M^K)          *)
 (* ================================================================== *)
 
-(** For general SFT: h_K uses Padé for ln *)
+(** For a square M: the expression 2(t-1)/(t+1) stands in the place of ln *)
 Definition h_sft_process {n} (M : QMat n n) (K : nat) : Q :=
   match K with
   | O => 0

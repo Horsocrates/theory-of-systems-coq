@@ -97,7 +97,7 @@ Proof. vm_compute. reflexivity. Qed.
 (* ================================================================== *)
 
 (** Ionization energy = energy to remove electron from ground state
-    IE = 0 - E_1 = 1/2 Hartree = 13.6 eV *)
+    IE = 0 - E_1 = 1/2 Hartree (13.6 eV is a numerical value, not a theorem) *)
 Definition ionization_energy_H : Q := -(H_E1).
 
 Lemma ionization_energy_H_value : ionization_energy_H == 1#2.

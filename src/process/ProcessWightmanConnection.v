@@ -1,11 +1,11 @@
-(** * ProcessWightmanConnection.v -- Wightman axioms from lattice
+(** * ProcessWightmanConnection.v -- Lattice facts under the names W1-W5
 
     Theory of Systems -- Process Physics (Wave 1, Phase E1)
 
-    Elements: W1-W5 Wightman axioms, rigorous QFT, mass gap connection
-    Roles:    our construction satisfies Wightman axioms -> rigorous QFT
-    Rules:    lattice at each K -> W1-W5 -> QFT is well-defined
-    Status:   complete — W1-W5 are now REAL propositions
+    Elements: facts named W1-W5, eigenvalue ratios, energies at M = 0
+    Roles:    each theorem restates lemmas of the gauge layer
+    Rules:    fractions and inequalities; no fields and no space of states
+    Status:   complete — the Wightman axioms themselves are a horizon
 
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -30,15 +30,15 @@ From ToS Require Import gauge.GapRatio.
 From ToS Require Import gauge.LatticeCorrelations.
 
 (* ================================================================== *)
-(*  Part I: Wightman Axioms from Lattice                              *)
+(*  Part I: Facts under the Names W1-W5                               *)
 (* ================================================================== *)
 
-(** W1: Hilbert space — every energy level indexed by nat *)
+(** W1: every physical_energy j 1 is a fraction, as any rational number is *)
 Theorem w1_from_lattice :
   forall j : nat, exists (num : Z) (den : BinNums.positive), physical_energy j 1 = num # den.
 Proof. exact wightman_W1. Qed.
 
-(** W2: Translation invariance — Qpow multiplicative *)
+(** W2: for t_0 > 0 the level-1 correlations at M = 0 multiply when the separations add *)
 Theorem w2_from_lattice :
   forall J beta t1 t2,
     0 < transfer_eigenvalue 0 beta 0 ->
@@ -55,17 +55,17 @@ Theorem w3_from_lattice :
     0 <= physical_energy j beta.
 Proof. exact wightman_W3. Qed.
 
-(** W4: Locality — Q-valued fields commute *)
+(** W4: multiplication of rational numbers is commutative *)
 Theorem w4_from_lattice :
   forall a b : Q, a * b == b * a.
 Proof. exact wightman_W4. Qed.
 
-(** W5: Vacuum uniqueness — gap > 0 *)
+(** W5: gap_M0 = t_0 - t_1 is positive at beta = 1 and 2 *)
 Theorem w5_from_lattice :
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact wightman_W5. Qed.
 
-(** All 5 Wightman axioms -> rigorous QFT *)
+(** One statement of five members: W1 and W5 as above; its W2 and W4 are both a * b == b * a, its W3 is 0 < physical_energy 1 1 *)
 Theorem rigorous_qft : wightman_axioms_satisfied.
 Proof. exact wightman_from_os. Qed.
 
@@ -73,7 +73,7 @@ Proof. exact wightman_from_os. Qed.
 (*  Part II: Mass Gap Connection                                      *)
 (* ================================================================== *)
 
-(** Mass gap = E1 > 0 from Wightman *)
+(** The energy of level 1 at beta = 1 is positive (first_excited_positive) *)
 Theorem wightman_gap_physical :
   0 < physical_energy 1 1.
 Proof. exact first_excited_positive. Qed.
@@ -120,12 +120,12 @@ Qed.
 (*  Part III: P4 Interpretation                                       *)
 (* ================================================================== *)
 
-(** Under P4: Wightman axioms are PROPERTIES of the process *)
-(** Not postulates -- consequences of the lattice construction *)
-(** The lattice at each K satisfies W1-W5 *)
-(** The PROCESS of lattices {K} = sequence of QFTs *)
+(** Reading (horizon): a sequence of lattices {K} as a process *)
+(** The statements concern M = 0 at beta = 1 and 2, *)
+(** or eigenvalues under stated premises *)
+(** No parameter K and no sequence of theories occurs in them *)
 
-(** Vacuum is unique: gap_M0 is positive at beta=1,2 *)
+(** gap_M0 is positive at beta = 1, 2: the same statement as W5 *)
 Theorem vacuum_unique_physical :
   0 < gap_M0 1 /\ 0 < gap_M0 2.
 Proof. exact vacuum_unique. Qed.

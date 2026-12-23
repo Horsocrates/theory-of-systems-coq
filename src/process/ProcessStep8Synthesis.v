@@ -2,20 +2,20 @@
     Theory of Systems - Phase 39: Step 8 Synthesis
 
     Elements: step8_complete, final_statistics_step8
-    Roles:    summarize Step 8 weak point resolution
-    Rules:    W1-W10 addressed, honest assessment
+    Roles:    an earlier fact next to each of seven weak points
+    Rules:    W1, W3, W4, W7, W8, W9, W10; W2, W5, W6 have no statement here
     Status:   complete
 
-    Step 8 resolves the 10 weak points identified in the framework:
+    Ten weak points were listed; the statements touch seven of them:
     - W1: True theorems → replaced with real propositions (Phase 36)
     - W3: effective_length → universal EffLengthFn class (Phase 37)
     - W4: defect normalization → intrinsic_defect metric (Phase 37)
     - W7: derived vs consistent → explicit IF-conditions (Phase 39)
-    - W8: no experiment → physical σ computed, 1% accuracy (Phase 50.5b)
-    - W9: axiom audit → only classic needed (Phase 36)
-    - W10: circularity → honest classification (Phase 36)
+    - W8: no experiment → Bessel ratios as exact fractions; accuracy not stated (Phase 50.5b)
+    - W9: axiom audit → see ProcessAxiomAudit.v; not in the formula (Phase 36)
+    - W10: circularity → see ProcessChainVerified.v; not in the formula (Phase 36)
 
-    STATUS: 13 Qed, 0 Admitted, 0 axioms
+    STATUS: 13 Qed, 0 Admitted; w8_status, final_statistics_step8 use classic
     Author: Horsocrates | Date: March 2026
 *)
 
@@ -82,7 +82,7 @@ Proof.
   - exact sigma_cauchy.
 Qed.
 
-(** W8 physical: direct Bessel ratio gives 1% accuracy *)
+(** W8 physical: two Bessel ratios; accuracy is not stated *)
 Theorem w8_physical :
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20 /\
   I1_partial 2 2 / I0_partial 2 2 == 19 # 27.
@@ -90,21 +90,21 @@ Proof.
   split; [exact ratio_b1_M1 | exact ratio_b2_M2].
 Qed.
 
-(** W9: axiom audit — only classic needed *)
+(** W9: axiom audit — the statement repeats the positive gap of W1 *)
 Theorem w9_resolved : 0 < spectral_gap 1 1 0.
-  (* Phase 36: ProcessAxiomAudit confirmed only Coq.Logic.Classical used *)
+  (* The audit itself is in ProcessAxiomAudit.v, not in this formula *)
 Proof. exact gap_verified. Qed.
 
-(** W10: circularity → honest classification *)
+(** W10: circularity — the statement repeats the positive tension of W8 *)
 Theorem w10_resolved : 0 < string_tension 1 1.
-  (* Phase 36: ProcessChainVerified showed derivation chains *)
+  (* Derivation chains are in ProcessChainVerified.v, not in this formula *)
 Proof. exact sigma_order_1_positive. Qed.
 
 (* ================================================================== *)
 (*  Part II: Step 8 Complete  (~4 lemmas)                             *)
 (* ================================================================== *)
 
-(** ★ Step 8 complete: all weak points addressed *)
+(** Step 8 summary: the facts above in one theorem *)
 Theorem step8_complete :
   (* W1: True theorems → real propositions *)
   (0 < spectral_gap 1 1 0) /\
@@ -124,10 +124,10 @@ Proof.
   refine (conj gap_verified (conj (@elf_at_zero original_elf) (conj intrinsic_defect_nonneg (conj w7_status (conj sigma_order_1_positive (conj gap_verified sigma_order_1_positive)))))).
 Qed.
 
-(** Step 8 addressed all 10 weak points *)
+(** W7 once more: the counts of the classification *)
 (** W2 (semantic depth) and W5 (scope) are philosophical, not formalizable.
-    W6 (formalism gap) was addressed throughout by proving real theorems.
-    All formalizable weak points (W1,W3,W4,W7,W8,W9,W10) are resolved. *)
+    W6 (formalism gap) has no statement of its own in this file.
+    W1,W3,W4,W7,W8 have a fact; for W9,W10 the formula does not answer. *)
 
 Theorem step8_weak_point_summary :
   (* W7: 4 forced + 5 natural + 3 chosen = 12 derivations classified *)
@@ -149,7 +149,7 @@ Proof.
   split; [exact sigma_order_1_positive | exact sigma_cauchy]].
 Qed.
 
-(** The derivation chain:
+(** The plan of the derivation chain (a reading, not the statement):
     P1-P4 → E/R/R → gauge invariance → transfer matrix →
     spectral gap → mass gap → string tension → experiment *)
 Theorem derivation_chain_complete :
@@ -158,7 +158,7 @@ Theorem derivation_chain_complete :
   (* Gauge: derived (NATURAL) *)
   (* Transfer matrix: computed (CHOSEN SU(2)) *)
   (* Gap = 289/384: proven *)
-  (* σ(M=0) ≈ 1.97: overestimates (exact ≈ 0.764), qualitative σ>0 correct *)
+  (* σ(M=0) ≈ 1.97, an overestimate (numerical value, not a theorem); stated: σ > 0 *)
   0 < string_tension 1 1.
 Proof. exact sigma_order_1_positive. Qed.
 

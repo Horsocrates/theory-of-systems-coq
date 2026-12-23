@@ -1,7 +1,7 @@
-(** * ConnectionCircle.v — Z₄ = {I, i, -I, -i} as rational circle group
+(** * ConnectionCircle.v — Z₄ = {I, i, -I, -i} as four rational 2x2 matrices
     Elements: i_pow_0..3, i⁴=I cycle
-    Roles:    Four rational points on SO(2); i generates the cyclic group Z₄
-    Rules:    Period 4; four points are distinct; connection generates circle
+    Roles:    Powers of i: i⁴ = I; the matrices differ in a named entry
+    Rules:    Period 4; four points are distinct; planes_from_sides 2 = 1
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -92,15 +92,15 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  PART IV: CIRCLE GENERATION THEOREM                                 *)
+(*  PART IV: SUMMARY                                                   *)
 (* ================================================================== *)
 
 Theorem connection_generates_circle :
-  (* i generates 4 distinct elements *)
+  (* I and i differ in the entry (0,1) *)
   ~(C_one 0%nat 1%nat == C_i 0%nat 1%nat) /\
-  (* i² = -I *)
+  (* i² has -1 in the entry (0,0) *)
   mat2_mul C_i C_i 0%nat 0%nat == -(1) /\
-  (* Binary → one plane *)
+  (* n(n-1)/2 = 1 at n = 2 *)
   planes_from_sides 2 = 1%nat.
 Proof.
   split; [exact I_neq_i |].

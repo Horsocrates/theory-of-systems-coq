@@ -1,7 +1,7 @@
 (** * CommutatorBits.v — Per-bit commutator bounds for binary Heisenberg
     Elements: bit_comm_max, total_bound_16, per-bit commutator values
-    Roles:    LSB has near-maximal commutator; higher bits are 1/2
-    Rules:    Total bound = Σ 2^k · c_k; LSB dominates but cancellation dilutes
+    Roles:    bit 0 has the tabulated value 983/1000; every higher bit has 1/2
+    Rules:    Total bound = Σ 2^k · c_k; bit 0 gives 983 of 7983 thousandths
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,9 +15,9 @@ Open Scope Q_scope.
 (*  Part I: Per-Bit Commutator Maximum                                 *)
 (* ================================================================== *)
 
-(** bit_comm_max n_bits k: maximum commutator for bit k in n_bits system.
-    LSB (k=0) has near-maximal uncertainty 983/1000.
-    All higher bits have uncertainty exactly 1/2. *)
+(** Table: 983/1000 for k = 0, 1/2 for every other k; n_bits is not used.
+    The commutator matrix is not defined or computed in this file.
+    983/1000 is close to cos(pi/17), about 0.98297: numerical value, not a theorem. *)
 Definition bit_comm_max (n_bits k : nat) : Q :=
   match k with
   | O => 983#1000

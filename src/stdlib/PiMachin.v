@@ -1,7 +1,7 @@
 (** * PiMachin.v -- Partial sums of Machin's formula over Q; the identity for π is not proved here
     Elements: arctan_partial, pi_machin, convergence rate
-    Roles:    Much faster than Leibniz: O(1/25^K)
-    Rules:    Each partial sum exact Q. 3 terms → 5 digits.
+    Roles:    pi_machin K takes K+1 terms of each series; only K = 0 is computed
+    Rules:    Each value is an exact fraction. The error is not estimated here.
     Status:   Stdlib
     STATUS: 13 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026

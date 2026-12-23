@@ -1,7 +1,7 @@
-(** * SpectralFlowGround.v — Ground State Approximations and π² Flow
+(** * SpectralFlowGround.v — Three ground state approximations scaled by (K+1)²
     Elements: Newton √2 and √5 approximations, ground state λ₁(K)
-    Roles:    Connect eigenvalue approximations to π² via spectral flow
-    Rules:    K=2: λ₁=1, K=4: λ₁≈55/144, λ₁·(K+1)² → π²
+    Roles:    rational approximations at K=2, 3, 4; the limit π² is a role-limit (horizon)
+    Rules:    scaled values 9 < 28/3 < 1375/144 < 10
     Status:   Stdlib
     STATUS: 15 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -64,7 +64,7 @@ Definition ground_K3 : Q := 7#12.
 Lemma ground_K3_pi_approx : ground_K3 * (4 * 4) == 28#3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** 28/3 ≈ 9.33, closer to π² ≈ 9.87 than K=2's value of 9 *)
+(** 28/3 is greater than the value 9 at K=2 *)
 Lemma ground_K3_closer : 9 < 28#3.
 Proof. lra. Qed.
 
@@ -95,7 +95,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma ground_K4_bracket : 9 < 1375#144 /\ 1375#144 < 10.
 Proof. split; lra. Qed.
 
-(** Flow: 9 < 28/3 < 1375/144 — monotone convergence toward π² *)
+(** Three values in order: 9 < 28/3 < 1375/144; convergence toward π² is a horizon *)
 Lemma pi_flow_monotone : 9 < 28#3 /\ 28#3 < 1375#144.
 Proof. split; lra. Qed.
 

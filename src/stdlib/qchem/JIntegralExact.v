@@ -1,7 +1,7 @@
-(** * JIntegralExact.v — Exact Coulomb J-integral for same-exponent 1s orbitals
+(** * JIntegralExact.v — Values of the formula 5*alpha/8 for the Coulomb J of two 1s orbitals
 
     Elements: orbital exponents (alpha), nuclear charges (Z)
-    Roles:    J_same -> Coulomb integral, h_one_electron -> Hamiltonian
+    Roles:    J_same, h_one_electron -> values given by formulas; no integration in this file
     Rules:    J = 5α/8, E = 2h + J (constitution)
     Status:   verified | computed
 
@@ -12,7 +12,7 @@
 From Stdlib Require Import QArith Qabs Lqa.
 Open Scope Q_scope.
 
-(** J-integral for two identical 1s orbitals with exponent alpha *)
+(** Formula used for the J-integral of two 1s orbitals with exponent alpha; not derived here *)
 Definition J_same (alpha : Q) : Q := 5 * alpha / 8.
 
 Theorem J_at_1 : J_same 1 == 5 # 8.
@@ -51,7 +51,7 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem h_at_Z2_a1 : h_one_electron 1 2 == -(3 # 2).
 Proof. vm_compute. reflexivity. Qed.
 
-(** He ground state energy with single Slater determinant (α=27/16) *)
+(** Value of 2h + J at α = 27/16, Z = 2; that it is the minimum is not stated here *)
 Theorem E_he_1slater :
   2 * h_one_electron (27 # 16) 2 + J_same (27 # 16) == -(729 # 256).
 Proof. vm_compute. reflexivity. Qed.

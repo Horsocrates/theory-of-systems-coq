@@ -1,7 +1,7 @@
 (** * PiLeibniz.v -- π via Leibniz series: π/4 = 1 - 1/3 + 1/5 - ...
     Elements: leibniz_sum, pi_leibniz, oscillation, convergence
-    Roles:    Simplest π formula. Convergence O(1/K).
-    Rules:    Each partial sum exact Q. Alternating bounds for π.
+    Roles:    partial sums over Q; pi itself is a role-limit outside the statements
+    Rules:    each partial sum is an exact Q; sums K = 0..4 are compared to each other
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -56,7 +56,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  OSCILLATION                                                        *)
 (* ================================================================== *)
 
-(** Terms alternate above and below π *)
+(** Neighbouring partial sums go down, up, down for K = 0..3 *)
 Lemma pi_leib_osc_01 : pi_leibniz 1 < pi_leibniz 0.
 Proof. rewrite pi_leib_0, pi_leib_1. lra. Qed.
 
@@ -78,7 +78,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  BOUNDS: π trapped between consecutive partial sums                 *)
+(*  BOUNDS: the sum at K=4 lies between the sums at K=3 and K=2        *)
 (* ================================================================== *)
 
 Lemma pi_in_interval :

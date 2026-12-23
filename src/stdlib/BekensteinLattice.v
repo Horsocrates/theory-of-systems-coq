@@ -1,7 +1,7 @@
 (* BekensteinLattice.v *)
 (* Elements: lattice paths, grid boundaries, gapped Ising model *)
 (* Roles: boundary counts surface sites, volume counts bulk sites *)
-(* Rules: area law for gapped systems — entropy scales with boundary, not volume *)
+(* Rules: 4*L < L*L at L = 5 and L = 10; an area law for entropy is not proved here *)
 
 From Stdlib Require Import QArith.
 From Stdlib Require Import List.
@@ -68,10 +68,10 @@ Lemma volume_exceeds_boundary_10 :
   (grid_boundary 10 < grid_volume 10)%nat.
 Proof. unfold grid_boundary, grid_volume. lia. Qed.
 
-(** * Area law for gapped Ising: correlation length controls entropy *)
+(** * A rational constant for the 1D Ising chain at beta = 1 *)
 (* For 1D Ising at inverse temperature beta, *)
-(* transfer matrix eigenvalue ratio = tanh(beta). *)
-(* At beta = 1: ratio = tanh(1) ~ 289/384 (Pade approximation) *)
+(* transfer matrix eigenvalue ratio = tanh(beta); this is not proved here. *)
+(* tanh(1) ~ 0.7616 (numerical value, not a theorem); 289/384 ~ 0.7526 is set instead *)
 
 Definition ising_ratio_beta1 : Q := 289#384.
 
@@ -82,7 +82,7 @@ Lemma ising_ratio_lt_1 : ising_ratio_beta1 < 1.
 Proof. unfold ising_ratio_beta1, Qlt. vm_compute. reflexivity. Qed.
 
 (** * Correlation length from ratio: xi = -1/ln(ratio) *)
-(* For ratio = 289/384, ln(ratio) ~ -284/1000, so xi ~ 3.52 *)
+(* ln(289/384) ~ -0.284, so xi ~ 3.52 (numerical values, not theorems) *)
 (* We encode xi_inv = 284/1000 = 71/250 *)
 
 Definition xi_inv_beta1 : Q := 71#250.
@@ -90,7 +90,7 @@ Definition xi_inv_beta1 : Q := 71#250.
 Lemma xi_inv_positive : 0 < xi_inv_beta1.
 Proof. unfold xi_inv_beta1, Qlt. vm_compute. reflexivity. Qed.
 
-(** * Bekenstein-like bound: entropy <= boundary * constant *)
+(** * The product boundary * xi; entropy is not defined in this file *)
 
 Definition bekenstein_entropy_bound (boundary : nat) (xi : Q) : Q :=
   inject_Z (Z.of_nat boundary) * xi.
@@ -104,10 +104,10 @@ Proof. vm_compute. reflexivity. Qed.
 Theorem bekenstein_lattice_summary :
   (* Boundary is less than volume at L = 10 *)
   (grid_boundary 10 < grid_volume 10)%nat /\
-  (* Ising gap ensures area law *)
+  (* The constant ising_ratio_beta1 lies between 0 and 1 *)
   0 < ising_ratio_beta1 /\
   ising_ratio_beta1 < 1 /\
-  (* Correlation length is finite *)
+  (* The constant xi_inv_beta1 is positive *)
   0 < xi_inv_beta1.
 Proof.
   split. { unfold grid_boundary, grid_volume. lia. }

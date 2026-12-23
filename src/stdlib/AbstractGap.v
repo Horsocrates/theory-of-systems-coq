@@ -1,7 +1,7 @@
-(** * AbstractGap.v -- Gap existence without computing eigenvalues
-    Elements: gap_from_trace_ratio, ising_has_gap, no_1d_transition
-    Roles:    Abstract proof: positive + unequal → gap > 0
-    Rules:    Works for ANY size matrix. No Q-explosion.
+(** * AbstractGap.v -- The trace test has_gap on four small matrices
+    Elements: diag_equal, diag_unequal, ising_2x2, gap_exists_positive
+    Roles:    has_gap compares tr(M²)·N with tr(M)²; eigenvalues do not occur
+    Rules:    2x2 and 3x3 examples; positive => gap for every N > 1 is not proved here
     Status:   Stdlib
     STATUS: 10 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -109,20 +109,20 @@ Proof.
   rewrite Hs, Ht. simpl. unfold Qlt. simpl. lia.
 Qed.
 
-(** At β=0: ising_2x2 = identity × exp(0) = all 1s → has gap? *)
-(** No! At β=0, ising_2x2 has all entries = 1, so it's like all_ones_2 *)
-(** But for 2×2 all-ones: eigenvalues are 2 and 0, so there IS a gap. *)
-(** The gap comes from off-diagonal entries, not from β. *)
+(** At β=0 every entry of ising_2x2 is exp(0) = 1, as in the all-ones matrix. *)
+(** There tr(M²) = 4 and tr(M) = 2, *)
+(** so tr(M²)·2 = 8 > 4 = tr(M)²: the test holds at β=0 too. *)
+(** This is a computation in a comment; no lemma of this file states it. *)
 
 (* ================================================================== *)
 (*  GAP PROCESS: {gap(W, β)}_W                                        *)
 (* ================================================================== *)
 
 (** For fixed β, the spectral gap of the width-W transfer matrix
-    is a process in W. This process characterizes phase transitions:
-    - β < β_c: gap(W) → positive constant as W → ∞
-    - β = β_c: gap(W) → 0 as W → ∞
-    - β > β_c: gap(W) → 0 exponentially as W → ∞ *)
+    would be a process in W. How it behaves as W → ∞
+    for β < β_c, β = β_c and β > β_c is not proved here:
+    neither the width-W matrix nor β_c is defined in this file.
+    This remains a horizon. *)
 
 (** A property of one matrix M: if M is positive, then has_gap N M *)
 Definition gap_exists_positive (N : nat) (M : MatN) : Prop :=
@@ -140,7 +140,7 @@ Theorem abstract_gap_synthesis :
   ~ has_gap 2 diag_equal /\
   (* Unequal diagonal → has gap *)
   has_gap 2 diag_unequal /\
-  (* Ising at β=1 has gap *)
+  (* Ising at β=1/2, M=3 has gap *)
   has_gap 2 (ising_2x2 (1#2) 3) /\
   (* The positive matrix all_ones_3 has gap *)
   gap_exists_positive 3 all_ones_3.

@@ -1,4 +1,4 @@
-(* ProcessScaleMatching.v — κ from gauge-gravity connection *)
+(* ProcessScaleMatching.v — κ = 1/10 is chosen; the ratio of 11/20 to κ *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.
@@ -9,7 +9,7 @@ From ToS Require Import process.ProcessWeinbergAngle.
 From ToS Require Import gauge.CharacterTransfer.
 Open Scope Q_scope.
 
-(** ★ SCALE MATCHING: κ from gauge observables *)
+(** The ratio of a lattice tension to κ; κ itself is chosen, not derived *)
 
 (** gauge/gravity coupling ratio *)
 Definition gauge_gravity_ratio (sigma_lat kappa : Q) : Q :=
@@ -19,10 +19,10 @@ Lemma hierarchy_chosen : gauge_gravity_ratio (11#20) (1#10) == 11 # 2.
 Proof. unfold gauge_gravity_ratio. field. Qed.
 
 (** With σ_lat(β=1,M=1) = 11/20: ratio = 11/2 = 5.5 *)
-(** Physical: ratio ≈ 10³⁸ (enormous hierarchy) *)
+(** Physical: ratio ≈ 10³⁸ (numerical value, not a theorem) *)
 (** κ = 1/10 is computational convenience *)
 
-(** ★ Scale-INDEPENDENT predictions (don't depend on κ): *)
+(** Three values whose formulas do not contain κ, and 0 < κ; independence is not a lemma here *)
 Theorem scale_independent :
   sin2_weinberg r_physical == 3 # 13 /\
   I1_partial 1 1 / I0_partial 1 1 == 9 # 20 /\

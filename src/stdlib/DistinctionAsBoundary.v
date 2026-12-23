@@ -1,7 +1,7 @@
-(** * DistinctionAsBoundary.v — Distinction as Boundary (Holographic Principle Foundation)
+(** * DistinctionAsBoundary.v — Boundary dimension n-1, cell count, entropy by definition
     Elements: boundary_dim, info_per_distinction, boundary_area, entropy_from_area
-    Roles:    Boundary reduces dimension by 1; information lives on boundaries
-    Rules:    boundary_dim(n) = n-1; entropy = area in natural units
+    Roles:    boundary_dim → dimension less one; entropy_from_area → the area itself
+    Rules:    equalities by definition; the holographic principle is a horizon
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -15,7 +15,7 @@ Open Scope Q_scope.
 (*  Part I: Boundary Dimension                                         *)
 (* ================================================================== *)
 
-(** A distinction in n-dimensional space creates an (n-1)-dimensional boundary. *)
+(** Dimension of a boundary in n-dimensional space, taken as n-1 by definition. *)
 Definition boundary_dim (space_dim : nat) : nat := Nat.sub space_dim (S O).
 
 Lemma boundary_of_1d : boundary_dim (S O) = O.
@@ -40,7 +40,7 @@ Qed.
 (*  Part II: Information per Distinction                               *)
 (* ================================================================== *)
 
-(** Each distinction carries exactly 1 bit of information (binary: inside/outside). *)
+(** Information per distinction, taken as 1 by definition (binary: inside/outside). *)
 Definition info_per_distinction : Q := 1.
 
 Lemma info_positive : 0 < info_per_distinction.
@@ -75,8 +75,8 @@ Proof. intros a Ha. unfold entropy_from_area. exact Ha. Qed.
 (*  Part IV: Synthesis                                                  *)
 (* ================================================================== *)
 
-(** The holographic chain: space_dim -> boundary_dim -> boundary_area -> entropy.
-    For n boundary cells in (d-1) dimensions, the entropy is n. *)
+(** Three equalities by definition, for independent d ≥ 1 and n:
+    dimension of the boundary, information per distinction, entropy of n cells. *)
 Theorem distinction_boundary_entropy : forall (d n : nat),
   (S O <= d)%nat ->
   (boundary_dim d + S O = d)%nat /\

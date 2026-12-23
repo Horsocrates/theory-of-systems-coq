@@ -1,7 +1,7 @@
-(** * PiBasel.v -- π from ζ(2) = π²/6 (Basel problem, Euler 1735)
+(** * PiBasel.v -- partial sums of 1/n² (Basel problem, Euler 1735) and Newton steps for a square root
     Elements: zeta2_partial, sqrt_newton, pi_basel
-    Roles:    π via ζ(2): double process (zeta terms + Newton √)
-    Rules:    √ as Newton: quadratic convergence
+    Roles:    two nested processes: a sum, then a root of six times the sum
+    Rules:    exact values at small steps; ζ(2) = π²/6 and convergence are not proved here
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -69,7 +69,7 @@ Lemma sqrt4_exact : sqrt_newton 4 2 1 == 2.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  π FROM BASEL                                                       *)
+(*  SIX TIMES THE PARTIAL SUM AND ITS SQUARE ROOT                      *)
 (* ================================================================== *)
 
 Definition pi_sq_process (K : nat) : Q := 6 * zeta2_partial K.

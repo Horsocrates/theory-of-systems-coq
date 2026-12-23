@@ -1,7 +1,7 @@
-(** * ContinuumConvergence.v — Regge → Einstein formal, W9 closure
+(** * ContinuumConvergence.v — the sequence C/(K+1)²: positive, decreasing, small
     Elements: convergence_at_K, error_process, W9_closed
-    Roles:    Error = O(ℓ²) where ℓ = 1/K, decreasing, → 0
-    Rules:    Finer lattice = better approximation, W9 = continuum limit
+    Roles:    C/(K+1)² is taken as the error; no Regge quantity is compared with it
+    Rules:    Bounds for C = 1; the limit Regge → Einstein is a horizon
     Status:   Stdlib (Gap C.2)
     STATUS: 18 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -35,7 +35,7 @@ Definition schwarzschild_factor_cc (M ell : Q) (k : nat) : Q :=
 (*  CONVERGENCE AT RESOLUTION K                                        *)
 (* ================================================================== *)
 
-(** ★ Error = C / (K+1)² where K is refinement level *)
+(** ★ The sequence C / (K+1)², K a refinement level; taken as the error, not derived *)
 Definition convergence_at_K (C : Q) (K : nat) : Q :=
   C / (inject_Z (Z.of_nat (S K)) * inject_Z (Z.of_nat (S K))).
 
@@ -186,10 +186,10 @@ Lemma schwarz_K14 : schwarzschild_factor_cc 5 1 14 == 1 # 3.
 Proof. unfold schwarzschild_factor_cc, shell_radius_cc. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  W9 CLOSURE                                                         *)
+(*  SUMMARY FOR C = 1                                                  *)
 (* ================================================================== *)
 
-(** ★ W9: Continuum limit = Regge → Einstein as K → ∞ *)
+(** ★ Three facts on 1/(K+1)² and two equalities; the limit Regge → Einstein is a horizon *)
 Theorem W9_closed :
   (* Error at each K: positive *)
   (forall K, 0 < convergence_at_K 1 K) /\
@@ -197,9 +197,9 @@ Theorem W9_closed :
   (forall K, convergence_at_K 1 (S K) < convergence_at_K 1 K) /\
   (* Error eventually < 1/100 *)
   (exists K0, forall K, (K0 <= K)%nat -> convergence_at_K 1 K < 1 # 100) /\
-  (* Flat: exact at every K *)
+  (* Angle arithmetic at valence 6 *)
   deficit_angle_cc 6 == 0 /\
-  (* Schwarzschild: exact at each shell *)
+  (* Factor 1 - 2M/r at M = 5, shell 14, r = 15 *)
   schwarzschild_factor_cc 5 1 14 == 1 # 3.
 Proof.
   split; [|split; [|split; [|split]]].

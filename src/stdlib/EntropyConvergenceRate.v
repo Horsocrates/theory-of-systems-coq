@@ -1,7 +1,7 @@
-(** * EntropyConvergenceRate.v -- Convergence rate as new dynamical invariant
+(** * EntropyConvergenceRate.v -- one-step differences of entropy sequences
     Elements: entropy_oscillation, entropy_distance
-    Roles:    Convergence rate refines topological entropy classification
-    Rules:    Full shift: rate 0 (instant), golden mean: rate > 0 (oscillating)
+    Roles:    entropy_oscillation compares h (S K) with h K; invariance is not proved
+    Rules:    Full shift and identity: 0 for every K; golden mean: 4/15, 1/10, 1/26
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -19,9 +19,9 @@ Open Scope Q_scope.
 (*  CONVERGENCE RATE                                                   *)
 (* ================================================================== *)
 
-(** NEW INVARIANT: how fast does h_K approach its limit? *)
+(** The difference between neighbouring terms is measured; no limit is taken here. *)
 
-(** For full shift: rate = 0 (instant: h_K = ln(2) for all K) *)
+(** For the full shift the rate is set to 0: the sequence is constant, 2/3, the Pade value for ln(2) *)
 Definition rate_full : Q := 0.
 
 (** Successive difference: |h_{K+1} - h_K| *)
@@ -122,9 +122,9 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** THIS IS A FINER CLASSIFICATION than h_top alone:
-    h_top: maps entropy → ℝ (collapses information)
-    h_process: maps entropy → Proc (preserves convergence data) *)
+(** Two sequences can be compared term by term, not only by a limit value.
+    No map from systems to sequences is built here,
+    and no comparison with h_top is stated. *)
 
 Theorem convergence_rate_synthesis :
   (* Full shift: zero oscillation *)

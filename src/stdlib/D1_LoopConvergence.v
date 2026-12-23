@@ -1,8 +1,8 @@
-(** * D1_LoopConvergence.v — Loop Series Convergence
+(** * D1_LoopConvergence.v — partial sums of Σ g^n/n! at g = 1/10, N = 0..3
 
-    Elements: partial sums, Cauchy criterion, convergence bound
-    Roles:    partial_sum -> Accumulation, tail_bound -> Control
-    Rules:    |R^n| <= C^n/n! implies convergence (ratio test)
+    Elements: partial sums, one-step differences, one upper bound
+    Roles:    loop_partial_sum -> Accumulation, loop_cauchy_gap -> one-step difference
+    Rules:    Convergence is not proved here; see exp_series_cauchy in PowerSeries.v
     Status:   connected to D1_LoopExpansion
 
     STATUS: 14 Qed, 0 Admitted, 0 axioms
@@ -63,7 +63,7 @@ Lemma lps_monotone_23 :
   loop_partial_sum 2 (1 # 10) <= loop_partial_sum 3 (1 # 10).
 Proof. rewrite lps_2_tenth, lps_3_tenth. lra. Qed.
 
-(** Partial sums bounded above by e^g (here e^(1/10) < 1106/1000) *)
+(** S_3 at g = 1/10 is below 1106/1000; e^(1/10) = 1.1052 (numerical value, not a theorem) *)
 Lemma lps_bounded_3 :
   loop_partial_sum 3 (1 # 10) < 1106 # 1000.
 Proof. vm_compute. reflexivity. Qed.

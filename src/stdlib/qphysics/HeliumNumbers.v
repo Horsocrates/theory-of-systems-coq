@@ -14,7 +14,7 @@ Open Scope Q_scope.
 (*  Part I: Helium HF energy components (replicated for independence)  *)
 (* ================================================================== *)
 
-(** Optimal exponent alpha = 27/16 (Slater's rules, Z_eff) *)
+(** Exponent alpha = 27/16 (Z_eff = Z - 5/16), chosen here; its optimality is not stated in this file *)
 Definition he_alpha : Q := 27#16.
 
 (** Nuclear charge *)
@@ -29,7 +29,7 @@ Definition he_J : Q := 5 * he_alpha / 8.
 (** Nuclear attraction per electron: V = -Z*alpha *)
 Definition he_V : Q := -(he_Z_local) * he_alpha.
 
-(** Total HF energy: E_HF = 2T + 2V + J *)
+(** Energy with one exponent: 2T + 2V + J (he_E_1slater, not he_E_HF_limit, in qchem/HeEnergyLadder.v) *)
 Definition he_E_HF_local : Q := 2 * he_T + 2 * he_V + he_J.
 
 (* ================================================================== *)
@@ -70,8 +70,8 @@ Definition he_hf_error : Q := nist_he_total - (729#256).
 Lemma he_hf_error_value : he_hf_error == 8967#160000.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Error is about 1.9% of NIST total.
-    8967/160000 ≈ 0.056, which is < 1/10. *)
+(** The difference 8967/160000 is below 1/10. Its ratio to the total,
+    about 1.9%, is a numerical value, not a theorem. *)
 Lemma he_hf_error_small : he_hf_error < 1#10.
 Proof.
   assert (H1: he_hf_error == 8967#160000) by (vm_compute; reflexivity).
@@ -108,10 +108,10 @@ Proof.
   rewrite H. unfold nist_he_IE. lra.
 Qed.
 
-(** IE error: ~6.2%.  217/256 ≈ 0.8477.
+(** Difference of the ionization energies:
     Error = 9036/10000 - 217/256 = (9036·256 - 217·10000)/(10000·256)
     = (2313216 - 2170000)/2560000 = 143216/2560000 = 8951/160000
-    Relative: 8951/160000 / (9036/10000) ≈ 6.2% *)
+    The ratio to 9036/10000, about 6.2%, is a numerical value, not a theorem. *)
 Definition he_IE_error : Q := nist_he_IE - he_IE_HF.
 
 Lemma he_IE_error_positive : 0 < he_IE_error.
@@ -130,7 +130,7 @@ Proof.
   rewrite H1. unfold nist_he_IE. lra.
 Qed.
 
-(** He+ energy is exact (single electron, Z=2) *)
+(** The constant he_plus_energy is -2, as set by definition *)
 Lemma he_plus_exact : he_plus_energy == -(2).
 Proof. vm_compute. reflexivity. Qed.
 

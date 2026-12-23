@@ -1,7 +1,7 @@
-(** * QuaternionFromDistinction.v -- Quaternion units from binary distinction
+(** * QuaternionFromDistinction.v -- Quaternion units as 4x4 matrices, single entries checked
     Elements: quat_1, quat_i, quat_j, quat_k as 4x4 real matrices
-    Roles:    i = connection in each plane; three planes from ternary → H
-    Rules:    i^2 = j^2 = k^2 = -I, ij = k, ji = -k
+    Roles:    i, j, k given by tables; planes_from_sides counts pairs of sides, no link proved
+    Rules:    i^2 = -I on the diagonal; one entry each of j^2, k^2, ji; two entries of ij
     Status:   Stdlib
     STATUS: 14 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
