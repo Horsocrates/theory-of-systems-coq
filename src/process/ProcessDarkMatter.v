@@ -90,7 +90,7 @@ Lemma hidden_nsites : err_nsites hidden_err = 1%nat.
 Proof. reflexivity. Qed.
 
 (** The hidden system has one role; absence of SM coupling is a reading, not stated *)
-Theorem hidden_no_sm_coupling :
+Theorem hidden_has_1_role :
   err_nroles hidden_err = 1%nat.
 Proof. reflexivity. Qed.
 
@@ -143,14 +143,14 @@ Proof. unfold Qpow, Qeq. simpl. lia. Qed.
 Lemma mass_ratio_level4 : Qpow (1#3) 4 == 1 # 81.
 Proof. unfold Qpow, Qeq. simpl. lia. Qed.
 
-(** The same equality as hidden_no_sm_coupling: one role *)
+(** The same equality as hidden_has_1_role: one role *)
 (** Decay and stability are not defined in this file *)
-Theorem hidden_is_stable :
+Theorem hidden_role_count_is_1 :
   err_nroles hidden_err = 1%nat.
 Proof. reflexivity. Qed.
 
 (** ★ Dark matter candidate theorem *)
-Theorem dark_matter_candidate :
+Theorem hidden_sector_numbers :
   extended_nroles = 7%nat /\
   hidden_mass_ratio == 1 # 27 /\
   err_nroles hidden_err = 1%nat.

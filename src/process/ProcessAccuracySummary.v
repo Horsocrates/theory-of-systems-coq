@@ -22,7 +22,7 @@ deficit(flat)           0               0               exact   STRUCTURAL
 Precession              6πM/r           6πM/r           exact   FORMULA
 Deflection              4M/r            4M/r            exact   FORMULA
 *)
-Theorem accuracy_derived :
+Theorem plaquette_electroweak_values :
   plaquette 1 2 == 217 # 486 /\ plaquette 2 2 == 19 # 27 /\
   plaquette 4 3 == 86 # 97 /\ sin2_weinberg r_physical == 3 # 13 /\
   mW_sq_over_mZ_sq == 10 # 13 /\ rho_parameter r_physical == 1.

@@ -6,7 +6,7 @@ From ToS Require Import process.ProcessPlaquette. From ToS Require Import proces
 From ToS Require Import process.ProcessRegge.
 Open Scope Q_scope.
 (** Values from other files; 3/13 and 10/13 are taken at r_physical := 3/10 *)
-Theorem derived_observables :
+Theorem six_known_values :
   sin2_weinberg r_physical == 3 # 13 /\
   mW_sq_over_mZ_sq == 10 # 13 /\
   rho_parameter r_physical == 1 /\

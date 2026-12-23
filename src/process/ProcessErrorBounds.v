@@ -42,7 +42,7 @@ Proof. rewrite error_b1_M2_value. unfold Qlt; simpl; lia. Qed.
 (** error(1,2) ~ 1/2304 + 1/18432 ~ 0.0005 *)
 (** Relative error: 0.0005/0.446 ~ 0.1% *)
 
-Theorem error_bounds_complete :
+Theorem plaq_error_pos_and_decreases :
   0 < plaq_error_crude 1 2 /\
   plaq_error_crude 1 2 < plaq_error_crude 1 1.
 Proof.

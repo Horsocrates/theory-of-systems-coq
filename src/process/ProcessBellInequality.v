@@ -176,7 +176,7 @@ Qed.
 (** the whole (AB) has correlations that parts (A, B) don't *)
 (** = exactly what P1 says *)
 
-Theorem p1_explains_bell_violation :
+Theorem bell_entanglement_summary :
   (* P1: whole > sum of parts *)
   (* Stated: bell_rule and bell_state do not factor, the witness is positive *)
   (* No bound is exceeded in this statement *)

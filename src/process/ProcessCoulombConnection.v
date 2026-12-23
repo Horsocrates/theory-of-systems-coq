@@ -17,10 +17,10 @@ Proof.
   - exact energy_3d_3_1_0.
 Qed.
 
-Lemma p3_vs_coulomb_n2 : (1#3) * (1#3) == 1 # 9.
+Lemma one_third_squared : (1#3) * (1#3) == 1 # 9.
 Proof. ring. Qed.
 
-Lemma p3_vs_coulomb_n4 : ~((1#3) * (1#3) * (1#3) == 1 # 16).
+Lemma one_third_cubed_ne_1_16 : ~((1#3) * (1#3) * (1#3) == 1 # 16).
 Proof. unfold Qeq; simpl; lia. Qed.
 
 Theorem centrifugal_values :
