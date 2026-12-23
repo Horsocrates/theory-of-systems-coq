@@ -32,7 +32,7 @@ Proof.
   split. { vm_compute. reflexivity. }
   split. { vm_compute. reflexivity. }
   split. { apply lsb_vs_msb. }
-  split. { apply cancellation. }
+  split. { apply bit_comm_0_lt_total. }
   apply msb_cost.
 Qed.
 
