@@ -10340,7 +10340,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 | name | kind | role |
 |---|---|---|
-| `binary_heisenberg_synthesis` | Theorem | ★ связка: биты 3=11₂, реконструкция =3, LSB>MSB, cancellation, distinction_cost 4 3 = 1/2 |
+| `binary_heisenberg_synthesis` | Theorem | ★ связка: биты 3=11₂, реконструкция =3, LSB>MSB, bit_comm_0_lt_total, distinction_cost 4 3 = 1/2 |
 | `eight_domains` | Theorem | j=5=101₂: биты и реконструкция Σ2^k·b_k=5 (риторический «8-й фасет G_ij», по сути bit-арифметика) |
 | `heisenberg_is_information` | Theorem | значения констант: lsb=983/1000, total_bound_16=7983/1000, 2·cost(LSB)>3·cost(MSB) |
 | `bit_op_diagonal` | Lemma | bit_op 0 2 2 == bit_of 2 0 (диагональный вход оператора) |
@@ -10493,7 +10493,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Constants layer of the binary-heisenberg thread; bit_comm_max and total_bound_16 are consumed by DistinctionCost and BinaryHeisenbergSynthesis. No ToS imports beyond QArith.
 - **Counts.** Qed 12 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith QArith_base Lia Lqa
-- **E/R/R.** _Elements:_ номер разряда k и фиксированные рациональные «границы коммутатора» c_k (983/1000 для LSB, 1/2 иначе). _Roles:_ bit_comm_max = роль-граница неопределённости k-го разряда; total_bound_16 = роль-суммарная (взвешенная 2^k) граница 4-битной позиции. _Rules:_ c_0=983/1000, c_{k>0}=1/2; total = 1·c0+2·c1+4·c2+8·c3 = 7983/1000; LSB>MSB; cancellation: c0 < total; отношение c0/c3 = 983/500. _P4:_ конечный набор разрядов, рациональные литералы — Element (lra/vm_compute завершаются); «коммутатор» нигде не вычисляется из оператора, это постулированные числа — финитная актуальность таблицы, не предел.
+- **E/R/R.** _Elements:_ номер разряда k и фиксированные рациональные «границы коммутатора» c_k (983/1000 для LSB, 1/2 иначе). _Roles:_ bit_comm_max = роль-граница неопределённости k-го разряда; total_bound_16 = роль-суммарная (взвешенная 2^k) граница 4-битной позиции. _Rules:_ c_0=983/1000, c_{k>0}=1/2; total = 1·c0+2·c1+4·c2+8·c3 = 7983/1000; LSB>MSB; bit_comm_0_lt_total: c0 < total; отношение c0/c3 = 983/500. _P4:_ конечный набор разрядов, рациональные литералы — Element (lra/vm_compute завершаются); «коммутатор» нигде не вычисляется из оператора, это постулированные числа — финитная актуальность таблицы, не предел.
 - **Classical counterpart.** Перекликается с каноническим соотношением неопределённостей (нижняя граница ℏ/2 на произведение неопределённостей; здесь старшие биты ровно 1/2) и с весовой структурой двоичного разложения Σ 2^k. ОТЛИЧИЕ: ни одна «граница коммутатора» НЕ выведена — c_k заданы Definition-таблицей (особенно непрозрачна 983/1000); доказательства суть lra над литералами, а не спектральные/операторные оценки.
 - **Tags.** heisenberg, commutator, binary, stipulated-constants, uncertainty-bound, over-branding, exposition, Q-arith, P4
 
@@ -10508,7 +10508,7 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 | `lsb_value` | Lemma | bit_comm_max 4 0 == 983/1000 |
 | `total_bound_16` | Definition | Σ 2^k·c_k для 4 бит = 1·c0+2·c1+4·c2+8·c3 |
 | `total_bound_value` | Lemma | total_bound_16 == 7983/1000 |
-| `cancellation` | Lemma | bit_comm_max 4 0 < total_bound_16 (LSB разбавлен суммой) |
+| `bit_comm_0_lt_total` | Lemma | bit_comm_max 4 0 < total_bound_16 (LSB разбавлен суммой) |
 | `five_bit_comm_0_lt_total` | Lemma | 5·bit_comm_max 4 0 < total_bound_16 |
 | `all_msb_equal` | Lemma | c1==c2 и c2==c3 (все старшие равны 1/2) |
 | `lsb_ratio` | Lemma | bit_comm_max 4 0 / 4 3 == 983/500 |
@@ -10520,10 +10520,10 @@ _Generated from `stdlib.json` by `generate.ps1` - do not edit by hand; edit the 
 
 - **`bit_comm_max`** - Несущее определение нити и главный честностный узел: «максимальный коммутатор k-го разряда» задан 2-веточным match (LSB→983/1000, любой старший→1/2). Эти числа ПОСТУЛИРОВАНЫ (комментарий называет 983/1000 «near-maximal uncertainty», без вывода из оператора [X,P]). Все последующие леммы (порядок, total, отношения) — арифметика над этими литералами через lra. Значение специфической константы 983/1000 в коде не обосновано. _(stipulated-constants, definition, load-bearing, over-brand-risk)_
 - **`total_bound_value`** - total_bound_16 = 1·(983/1000)+2·(1/2)+4·(1/2)+8·(1/2) = 983/1000+7 = 7983/1000, доказано lra. Корректная взвешенная сумма — но это сложение постулированных чисел с весами 2^k. Подаётся как «суммарная граница неопределённости 4-битной позиции», что наследует over-branding исходных констант. _(weighted-sum, total-bound, arithmetic)_
-- **`cancellation`** - bit_comm_max 4 0 < total_bound_16 (и усиление 5·c0 < total): LSB, хоть и «почти максимален», мал на фоне суммы старших весов — риторика «разбавления/каскеляции». Фактически 983/1000 < 7983/1000 — тривиальное неравенство рациональных литералов; «cancellation» — название, а не доказанный физический эффект интерференции. _(dilution, inequality, naming-vs-content)_
+- **`bit_comm_0_lt_total`** - bit_comm_max 4 0 < total_bound_16 (и усиление 5·c0 < total): LSB, хоть и «почти максимален», мал на фоне суммы старших весов — риторика «разбавления/каскеляции». Фактически 983/1000 < 7983/1000 — тривиальное неравенство рациональных литералов; «bit_comm_0_lt_total» — название, а не доказанный физический эффект интерференции. _(dilution, inequality, naming-vs-content)_
 
 **Uniqueness - score 1 (exposition).** Фиксирует per-bit границы коммутатора (LSB=983/1000, старшие=1/2), их взвешенную сумму 7983/1000 и порядковые/положительные свойства над Q.
-> _Caveat:_ Over-branding: «commutator bounds» — это РУЧНЫЕ рациональные константы (983/1000 объявлена «near-maximal» без вывода из оператора), а все леммы — арифметика lra над ними; «cancellation» — лишь название неравенства c0<Σ. Граница ℏ/2 и веса 2^k классичны; никакого операторного коммутатора или нового результата нет.
+> _Caveat:_ Over-branding: «commutator bounds» — это РУЧНЫЕ рациональные константы (983/1000 объявлена «near-maximal» без вывода из оператора), а все леммы — арифметика lra над ними; прежнее имя «cancellation» (ныне bit_comm_0_lt_total) — лишь название неравенства c0<Σ. Граница ℏ/2 и веса 2^k классичны; никакого операторного коммутатора или нового результата нет.
 
 ---
 
