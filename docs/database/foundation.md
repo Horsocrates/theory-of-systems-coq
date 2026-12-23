@@ -2442,7 +2442,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 **ERR category over Q: ERR objects and morphisms form a category**
 
 - **Topic.** ERR objects (primary/ternary/reflexive), morphisms (identity, map, composition, self-compose), block morphisms (bid is id, bcompose, associative, id-left/right), and object sizes/role-counts.
-- **Role.** ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained.
+- **Role.** ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained. Dec 2026: the aborted attempts err_compose, err_self_compose are removed from the file (decision 550-B of 2026-12-23); notes with the reason stand in their place; earlier mentions of Abort in this record describe the state before that.
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: List, PeanoNat, Lia, Bool
 - **E/R/R.** _Elements:_ ERR-объекты (primary/ternary/reflexive); морфизмы. _Roles:_ категория = роль-каркас ERR-объектов. _Rules:_ err_bcompose_assoc; err_bid_left/right; err_category_synthesis. _P4:_ конечные ERR-объекты (Element); образуют категорию (id/композиция/ассоциативность).
@@ -2453,7 +2453,7 @@ _Generated from `foundation.json` by `generate.ps1` - do not edit by hand; edit 
 
 | name | kind | role |
 |---|---|---|
-| `ERRObject/err_primary/_ternary/_reflexive/ERRMorphism/err_id/_id_map/err_compose/err_self_compose` | Record/Definition/Lemma | ERR-объекты и морфизмы |
+| `ERRObject/err_primary/_ternary/_reflexive/ERRMorphism/err_id/_id_map` | Record/Definition/Lemma | ERR-объекты и морфизмы |
 | `ERRBMorphism/err_bid/_is_id/err_bcompose/_map/_assoc/err_bid_left/_right/err_primary_size/_nroles/err_ternary_size/_nroles/err_reflexive_size/_nroles/err_category_synthesis` | Record/Definition/Lemma/Theorem | ★ блок-морфизмы: категориальные законы |
 
 **Key lemmas (deep):**

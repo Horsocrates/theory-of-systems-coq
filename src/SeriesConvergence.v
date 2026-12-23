@@ -315,15 +315,10 @@ Proof.
   - specialize (Hab (S n)). lra.
 Qed.
 
-(** Tail of partial sum: difference of partial sums *)
-Lemma partial_sum_tail : forall (a : nat -> Q) (m n : nat),
-  (m <= n)%nat ->
-  partial_sum a n - partial_sum a m ==
-  partial_sum (fun k => a (S m + k)%nat) (n - S m).
-Proof.
-  intros a m n Hmn.
-  (* This is tricky to state cleanly. Instead, prove the Cauchy property directly. *)
-  Abort.
+(** Tail of partial sum (partial_sum_tail: partial_sum a n - partial_sum a m as a
+    partial sum of the shifted sequence): tried, not proved; the unfinished attempt
+    is removed. The direct statement is awkward; the Cauchy property is proved
+    in another way below. *)
 
 (** Key property for Cauchy criterion: nonneg partial sums are bounded above *)
 Lemma partial_sum_nonneg_bound : forall (a : nat -> Q) (B : Q),

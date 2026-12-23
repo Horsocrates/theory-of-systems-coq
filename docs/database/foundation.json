@@ -2686,7 +2686,7 @@
     "classical_counterpart": "That objects with identity/composition/associativity form a category is standard; NEW only as the ToS instance where ERR objects (primary/ternary/reflexive) with their morphisms form a category.",
     "title": "ERR category over Q: ERR objects and morphisms form a category",
     "topic": "ERR objects (primary/ternary/reflexive), morphisms (identity, map, composition, self-compose), block morphisms (bid is id, bcompose, associative, id-left/right), and object sizes/role-counts.",
-    "role": "ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained.",
+    "role": "ERR-machinery leaf (the ERR category). Parallels category/ cluster. Self-contained. Dec 2026: the aborted attempts err_compose, err_self_compose are removed from the file (decision 550-B of 2026-12-23); notes with the reason stand in their place; earlier mentions of Abort in this record describe the state before that.",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: List, PeanoNat, Lia, Bool"],
     "err": {
@@ -2696,7 +2696,7 @@
       "p4": "конечные ERR-объекты (Element); образуют категорию (id/композиция/ассоциативность)."
     },
     "lemmas": [
-      {"name": "ERRObject/err_primary/_ternary/_reflexive/ERRMorphism/err_id/_id_map/err_compose/err_self_compose", "kind": "Record/Definition/Lemma", "role": "ERR-объекты и морфизмы"},
+      {"name": "ERRObject/err_primary/_ternary/_reflexive/ERRMorphism/err_id/_id_map", "kind": "Record/Definition/Lemma", "role": "ERR-объекты и морфизмы"},
       {"name": "ERRBMorphism/err_bid/_is_id/err_bcompose/_map/_assoc/err_bid_left/_right/err_primary_size/_nroles/err_ternary_size/_nroles/err_reflexive_size/_nroles/err_category_synthesis", "kind": "Record/Definition/Lemma/Theorem", "role": "★ блок-морфизмы: категориальные законы"}
     ],
     "key_lemmas": [

@@ -541,27 +541,11 @@ Proof.
   - exact Hex.
 Qed.
 
-(* For non-empty list, max_list is attained *)
-Lemma max_list_attained : forall d l,
-  l <> [] -> exists x, In x l /\ max_list d l == x.
-Proof.
-  intros d l Hne.
-  induction l as [|a l' IH].
-  - exfalso. apply Hne. reflexivity.
-  - destruct l' as [|b l''].
-    + (* l = [a] *)
-      exists a. split.
-      * left. reflexivity.
-      * simpl. destruct (Q.max_dec a d) as [Ha | Hd].
-        -- exact Ha.
-        -- (* max = d, but we need it to equal a... *)
-           (* Actually max_list d [a] = Qmax a d, which could be d *)
-           (* If d > a, then max = d, not in [a] *)
-           (* This lemma needs: d <= all elements of l, or d in l *)
-           (* Let me reconsider... *)
-           (* For our use case, d = f a and grid_list contains a, so f a is in map f grid_list *)
-           (* Let me use a different approach *)
-           Abort.
+(* max_list_attained (for a non-empty list, max_list d l is one of its elements):
+   tried, not proved; the unfinished attempt is removed. The statement fails as
+   it stands: max_list d [a] = Qmax a d, and for d > a this value is d, which is
+   not in the list. Proved instead: max_list_in_when_default_in (premise In d l)
+   and max_list_attained_classical (the element is d or lies in l). *)
 
 (* max_list is >= d *)
 Lemma max_list_ge_default : forall d l,

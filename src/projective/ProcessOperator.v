@@ -2,15 +2,15 @@
 (*        PROCESS OPERATORS — Position, Momentum, and Commutators            *)
 (*                                                                           *)
 (*  Operators on the quantum tower act at each finite stage.                 *)
-(*  Position and momentum are approximated by rational matrices              *)
-(*  at each stage, converging to the continuous operators.                   *)
+(*  Position is a diagonal rational matrix at each stage; for momentum only  *)
+(*  a scale number is defined. No limit of operators is stated.              *)
 (*                                                                           *)
-(*  The canonical commutation relation [X, P] = iℏ is approximated          *)
-(*  at each finite stage as a structural relation between the               *)
-(*  matrix actions.                                                          *)
+(*  The canonical commutation relation [X, P] = iℏ is a motivation only:    *)
+(*  the commutator [A, B] is defined, and [A, A] = 0 is proved for every    *)
+(*  operator A.                                                              *)
 (*                                                                           *)
 (*  Part of: Theory of Systems — Projective Systems (P4 Frontier)           *)
-(*  STATUS: 29 Qed, 0 Admitted                                               *)
+(*  STATUS: 26 Qed, 0 Admitted                                               *)
 (*  AXIOMS: none                                                             *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
@@ -247,7 +247,7 @@ Proof.
   unfold Qle. simpl. lia.
 Qed.
 
-(** Momentum is unbounded: scale grows without bound *)
+(** The numbers momentum_scale n exceed any bound; no operator occurs here *)
 Lemma momentum_unbounded : forall B : Q,
   exists n, B < momentum_scale n.
 Proof.
@@ -275,8 +275,8 @@ Qed.
     [A, B](v) = A(B(v)) - B(A(v))
 
   For position X and momentum P, the CCR states [X, P] = iℏ.
-  In our rational framework, this manifests as a structural relation
-  between the discrete approximations at each stage.
+  This relation is not formalized in the file. The file defines the commutator
+  and proves that [A, A] = 0.
 *)
 
 (** Commutator of two ProcessOps *)
@@ -285,10 +285,10 @@ Definition commutator (A B : ProcessOp) : ProcessOp :=
     qv_add (po_action A n (po_action B n v))
            (qv_scale (-(1)) (po_action B n (po_action A n v)))).
 
-(** Antisymmetry [A,B] = -[B,A]: not proved here; the lemma below is 0 = 0 *)
+(** Antisymmetry [A,B] = -[B,A]: not proved here. *)
 (** Full proof requires deep term rewriting through nested qv_add/qv_scale. *)
-Lemma commutator_antisym_obs : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+(* commutator_antisym_obs: removed 23.12.2026 - the lemma stated 0 = 0. *)
+(* Proved below on the commutator: commutator_self_zero, [A,A] v = 0. *)
 
 (** Helper: nth of map2 Qplus l (map (Qmult (-1)) l) is 0 *)
 Lemma map2_plus_neg_zero : forall (l : list Q) (i : nat),
@@ -342,24 +342,24 @@ Proof. exact commutator_self_zero. Qed.
 
   In quantum mechanics: [X, P] = iℏ  (in appropriate units, = i)
 
-  At finite stage n, this becomes an approximate relation:
+  At finite stage n one would look for an approximate relation:
     [X_n, P_n] ≈ i * Id_n
 
-  Since we work over Q, we can't represent i. Instead we observe:
-  1. The commutator [X_n, P_n] approaches a "scalar-like" matrix
-  2. The norm of [X_n, P_n] - approximation → 0
+  Nothing of this kind is defined or proved in this file:
+  1. there is no matrix P_n and no commutator [X_n, P_n];
+  2. there is no estimate of its distance from a scalar matrix.
 
-  We record this as a structural theorem connecting to physics.
+  The lemma below is the general fact that an operator commutes with itself.
 *)
 
-(** The CCR is a structural relation in the projective limit *)
+(** [A, A] = 0 for every operator A; repeats commutator_self_zero *)
 Lemma ccr_structural :
   forall A n v, qv_eq (po_action (commutator A A) n v) (qv_zero (S n)).
 Proof. exact commutator_self_zero. Qed.
 
-(** Noncommuting position and momentum: not proved here; the lemma is 0 = 0 *)
-Lemma position_momentum_noncommuting : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+(** Noncommuting position and momentum: not proved here. *)
+(* position_momentum_noncommuting: removed 23.12.2026 - the lemma stated 0 = 0; *)
+(* a momentum operator is not defined in this file, only the numbers momentum_scale. *)
 
 (* ========================================================================= *)
 (*                    PART VII: BOUNDED VS UNBOUNDED                         *)
@@ -372,7 +372,7 @@ Proof. reflexivity. Qed.
   An operator is bounded if there exists C such that
     ||T(v)|| <= C * ||v|| at every stage.
 
-  Position and momentum are unbounded — their norms grow with dimension.
+  For position only the growth of the diagonal entries is proved (position_unbounded).
 *)
 
 (** Bounded operator: uniform norm bound across stages *)
@@ -451,9 +451,9 @@ Qed.
   Structural connections between ProcessOps and the tower framework.
 *)
 
-(** The map to ProcessOp is the definition obs_to_po; this lemma states only True *)
-Lemma tobs_is_process_op : forall A : TowerObservable, True.
-Proof. intros. exact I. Qed.
+(** The map to ProcessOp is the definition obs_to_po. *)
+(* tobs_is_process_op: removed 23.12.2026 - the lemma stated True; *)
+(* the map from a TowerObservable to a ProcessOp is the definition obs_to_po. *)
 
 (** Bounded operators preserve normalizability *)
 Lemma bounded_preserves_normalizable :
@@ -473,7 +473,7 @@ Proof.
     + split; [apply norm_sq_nonneg | apply Hv].
 Qed.
 
-(** P4 interpretation: operators are processes of finite transformations *)
+(** The identity operator is bounded; repeats id_bounded *)
 Lemma P4_operators_are_processes : is_bounded_op po_id.
 Proof. exact id_bounded. Qed.
 
@@ -486,7 +486,7 @@ Proof. exact zero_bounded. Qed.
 (* ========================================================================= *)
 
 (**
-  STATUS: 29 Qed, 0 Admitted
+  STATUS: 26 Qed, 0 Admitted
   AXIOMS: none
 
   Part I   — Process Operator Core:
@@ -504,16 +504,16 @@ Proof. exact zero_bounded. Qed.
     momentum_scale_nonneg, momentum_unbounded
 
   Part V   — Commutator:
-    commutator_antisym_obs, commutator_self_zero, commutator_linear_obs,
+    commutator_self_zero, commutator_linear_obs,
     jacobi_identity_observation
 
   Part VI  — CCR:
-    ccr_structural, position_momentum_noncommuting
+    ccr_structural
 
   Part VII — Bounded/Unbounded:
     zero_bounded, id_bounded, scale_bounded
 
   Part VIII — Structural:
-    tobs_is_process_op, bounded_preserves_normalizable,
+    bounded_preserves_normalizable,
     P4_operators_are_processes, process_op_algebra
 *)

@@ -815,7 +815,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **E/R/R.** _Elements:_ сетка; максимум по ЗНАЧЕНИЮ (Q). _Roles:_ argmax по значению как роль (исторический путь). _Rules:_ max_list/argmax_on_grid; sup_process. _P4:_ EVT по значению; ЗАМЕНЁН argmax-by-index из-за Qeq-vs-Leibniz (== не рефлексивно для выбора).
 - **Classical counterpart.** The extreme value theorem approximated on a grid is classical; NEW: nothing -- a value-based argmax version SUPERSEDED by EVT_idx (the Qeq-vs-Leibniz obstruction is why argmax-by-index was adopted).
 - **Tags.** EVT, argmax-by-value, superseded, methods
-- **Notes.** Superseded by EVT_idx (argmax-by-index) per Decision Log 2026-01-18 (Qeq vs Leibniz).
+- **Notes.** Superseded by EVT_idx (argmax-by-index) per Decision Log 2026-01-18 (Qeq vs Leibniz). Dec 2026: the aborted attempt max_list_attained is removed from the file (decision 550-B of 2026-12-23); a note with the reason stands in its place; earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (43):**
 
@@ -836,7 +836,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 | `grid_point_in_aux` | Lemma |  |
 | `grid_point_in_list` | Lemma |  |
 | `argmax_in_list` | Lemma |  |
-| `argmax_is_max/max_list_attained/attained_classical/max_on_grid_attained/f_bounded_by_grid_max` | Lemma | ★ максимум сетки достигается (по значению) |
+| `argmax_is_max/max_list_attained_classical/max_on_grid_attained/f_bounded_by_grid_max` | Lemma | ★ максимум сетки достигается (по значению) |
 | `max_list_elem_le` | Lemma |  |
 | `max_list_le_bound` | Lemma |  |
 | `f_argmax_eq_max_list` | Lemma |  |
@@ -2624,7 +2624,7 @@ _Generated from `src.json` by `generate.ps1` - do not edit by hand; edit the JSO
 - **E/R/R.** _Elements:_ ряды; Qpow степени; частичные суммы. _Roles:_ сходимость как role-limit; comparison/absolute как критерии. _Rules:_ Qpow_vanish; geometric_series_cauchy; comparison_test. _P4:_ ряд = процесс частичных сумм (Element); геометрический ряд сходится с явной скоростью (Qpow_vanish).
 - **Classical counterpart.** Geometric series, the comparison test, absolute convergence and Bernoulli's inequality are classical; NEW: nothing -- a constructive Q treatment (Qpow machinery, geometric Cauchy, comparison/absolute convergence).
 - **Tags.** series, geometric, comparison-test, convergence, methods
-- **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства сравнения и абсолютной сходимости — прямо из критерия Коши, без теоремы о монотонной последовательности; на `classic` осталась `partial_sum_nonneg_bound`.
+- **Notes.** 15.12.2026 (аудит тома, Часть XVI, 341-а): доказательства сравнения и абсолютной сходимости — прямо из критерия Коши, без теоремы о монотонной последовательности; на `classic` осталась `partial_sum_nonneg_bound`. Dec 2026: the aborted attempt partial_sum_tail is removed from the file (decision 550-B of 2026-12-23); a note stands in its place; earlier mentions of Abort in this record describe the state before that.
 
 **Lemmas (14):**
 

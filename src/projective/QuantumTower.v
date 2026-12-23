@@ -17,7 +17,7 @@
 (*    - TowerQState: quantum state in the projective limit                   *)
 (*                                                                           *)
 (*  Part of: Theory of Systems — Projective Systems (P4 Frontier)           *)
-(*  STATUS: 35 Qed (+2 Defined), 0 Admitted                                               *)
+(*  STATUS: 33 Qed (+2 Defined), 0 Admitted                                               *)
 (*  AXIOMS: none                                                             *)
 (*  Author: Horsocrates | Date: March 2026                                   *)
 (* ========================================================================= *)
@@ -530,14 +530,14 @@ Proof. exact tobs_symmetric. Qed.
 (** Embedding of a finite-dim QState into a TowerQState: not proved here. *)
 (** Idea: for dim d, stage n < d uses the state, stage n >= d pads with zeros *)
 
-(** The QVec tower is a valid projective system *)
+(** Each stage matrix of an observable is symmetric; no projective system occurs *)
 Lemma qvec_tower_is_proj_sys :
   forall (A : TowerObservable) n, is_symmetric (tobs_mat_at A n).
 Proof. exact tobs_symmetric. Qed.
 
-(** Normalizable vectors as a subsystem: not proved here; the lemma is 0 = 0 *)
-Lemma normalizable_sub_system : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+(** Normalizable vectors as a subsystem: not proved here. *)
+(* normalizable_sub_system: removed 23.12.2026 - the lemma stated 0 = 0; *)
+(* that normalizable vectors form a subsystem is not stated in this file. *)
 
 (** The constant sequence with the value of component 0 is Cauchy *)
 Lemma dim1_tower_is_cauchy :
@@ -562,22 +562,22 @@ Proof.
   apply dot_product_zero_left.
 Qed.
 
-(** Zero eigenstate and norm of an eigenvector: not proved here. The lemmas say
-    that the zero state has zero inner products, and that 0 = 0. Full proofs
+(** Zero eigenstate and norm of an eigenvector: not proved here. The lemma says
+    that the zero state has zero inner products. Full proofs
     need mat_vec_mul_zero and dot_product_compat. *)
 Lemma zero_eigenstate_observation :
   forall s n, tqs_ip_at tqs_zero s n == 0.
 Proof. exact tqs_zero_ip. Qed.
 
-Lemma eigen_norm_sq_observation : (0 = 0)%nat.
-Proof. reflexivity. Qed.
+(* eigen_norm_sq_observation: removed 23.12.2026 - the lemma stated 0 = 0; *)
+(* the norm of an eigenvector is not stated in this file. *)
 
 (* ========================================================================= *)
 (*                    SUMMARY                                                 *)
 (* ========================================================================= *)
 
 (**
-  STATUS: 35 Qed (+2 Defined), 0 Admitted
+  STATUS: 33 Qed (+2 Defined), 0 Admitted
   AXIOMS: none
 
   Part I   — Truncation:
@@ -604,9 +604,9 @@ Proof. reflexivity. Qed.
     tqs_ip_bounded, tqs_equiv_refl, tqs_equiv_sym, tqs_equiv_trans
 
   Part VII — Tower Observable:
-    tobs_self_adjoint_observation, zero_eigenstate_observation, eigen_norm_sq_observation
+    tobs_self_adjoint_observation, zero_eigenstate_observation
 
   Part VIII — Structural:
-    qvec_tower_is_proj_sys, normalizable_sub_system,
+    qvec_tower_is_proj_sys,
     dim1_tower_is_cauchy, tqs_zero_ip
 *)
