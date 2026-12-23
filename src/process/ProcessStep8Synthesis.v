@@ -68,7 +68,7 @@ Proof. exact w7_resolved. Qed.
 
 (** W8: no experimental number → string tension σ
     Phase 38: ProcessStringTension computes character σ(β=1, M=0)
-    Phase 50.5b: ProcessPhysicalSigma computes physical σ = −ln(I₁/I₀)
+    Phase 50.5b: ProcessPhysicalSigma, σ = −ln(I₁/I₀); ratios proved, ln and exact values are numerical values, not theorems:
     Physical σ(β=1, M=1): ratio=9/20, σ=ln(20/9)≈0.799, exact 0.807 → 1%
     Physical σ(β=2, M=2): ratio=19/27, σ=ln(27/19)≈0.352, exact 0.360 → 2% *)
 Theorem w8_status :
@@ -114,7 +114,7 @@ Theorem step8_complete :
   (forall G, 0 <= intrinsic_defect G) /\
   (* W7: derived vs consistent → 4 forced, 5 natural, 3 chosen *)
   (count_forced = 4%nat /\ count_natural = 5%nat /\ count_chosen = 3%nat) /\
-  (* W8: string tension → σ(β=1, M=0) positive and convergent *)
+  (* W8: string tension → σ(β=1, M=0) positive *)
   (0 < string_tension 1 1) /\
   (* W9: axiom audit → gap verified *)
   (0 < spectral_gap 1 1 0) /\
@@ -138,7 +138,7 @@ Proof. exact w7_resolved. Qed.
 (*  Part III: Final Project Statistics  (~4 lemmas)                   *)
 (* ================================================================== *)
 
-(** Final project statistics *)
+(** Two positive numbers and one Cauchy sequence *)
 Theorem final_statistics_step8 :
   (* Concrete: gap > 0 AND sigma > 0 AND Cauchy *)
   (0 < spectral_gap 1 1 0) /\
@@ -162,7 +162,7 @@ Theorem derivation_chain_complete :
   0 < string_tension 1 1.
 Proof. exact sigma_order_1_positive. Qed.
 
-(** ★ Phase 39 complete: W7 resolved, Step 8 done *)
+(** Phase 39: the value of σ at β=1, M=0, order 1 *)
 Theorem phase_39_complete :
   (* Phase 39: sigma value is 289/336 *)
   string_tension 1 1 == 289 # 336.

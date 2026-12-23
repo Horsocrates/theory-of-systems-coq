@@ -1,5 +1,5 @@
 (** * CharacteristicPolynomial.v -- Eigenvalue process via Newton's method
-    Elements: newton_step, char_poly_eval, eigenvalue_newton_process
+    Elements: newton_step, char_poly_2x2, eigenvalue_newton_process
     Roles:    Newton's method on char poly = eigenvalue process
     Rules:    x_{n+1} = x_n - p(x_n)/p'(x_n), exact Q at each step
     Status:   Stdlib
@@ -99,7 +99,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Convergence: oscillation decreases *)
+(** Lengths of the first two steps; convergence is not proved here *)
 Lemma golden_newton_osc_01 :
   Qabs (eigenvalue_newton_process golden_mat_pf 2 1 - 2) == 1#3.
 Proof.
@@ -146,7 +146,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Newton converges quadratically: error shrinks rapidly *)
+(** Distances to 2 after steps 1 and 2; the order of convergence is not proved here *)
 Lemma full_osc_1 : Qabs (eigenvalue_newton_process full_mat_pf 3 1 - 2) == 1#4.
 Proof. rewrite full_newton_1. vm_compute. reflexivity. Qed.
 
@@ -164,7 +164,7 @@ Theorem char_poly_synthesis :
   eigenvalue_newton_process golden_mat_pf 2 2 == 34#21 /\
   (* Full: Newton from 3 gives {3, 9/4, 129/64, ...} → 2 *)
   eigenvalue_newton_process full_mat_pf 3 1 == 9#4 /\
-  (* Both converge: oscillations decrease *)
+  (* Golden: the second step is shorter than the first *)
   Qabs (eigenvalue_newton_process golden_mat_pf 2 2 -
         eigenvalue_newton_process golden_mat_pf 2 1) <
   Qabs (eigenvalue_newton_process golden_mat_pf 2 1 - 2).

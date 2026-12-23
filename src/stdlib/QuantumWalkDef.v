@@ -1,6 +1,6 @@
 (** * QuantumWalkDef.v -- Hadamard Quantum Walk on Z: Definitions
     Elements: hadamard_coin, amplitudes at K=1..3, norm_sq, probabilities
-    Roles:    Coin operator defines evolution; amplitudes are exact Q integers
+    Roles:    Coin operator acts on pairs; amplitudes are listed as data, exact Q integers
     Rules:    P = |amp|^2 / norm_sq; asymmetry emerges at K=3 (5:1 ratio)
     Status:   complete
     STATUS: 16 Qed, 0 Admitted, 0 axioms

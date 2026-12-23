@@ -97,7 +97,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part V: All breaking values bounded                                *)
+(*  Part V: The entry at r_s = 1.0 is below 1/100                      *)
 (* ================================================================== *)
 
 Lemma breaking_bounded_max : symmetry_breaking 10 < 1#100.

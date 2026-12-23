@@ -5,10 +5,10 @@
     Elements: features (list Q), weights (list Q), scores (Q)
     Roles:    feature -> Input, weight -> Importance, score -> Output, threshold -> Gate
     Rules:    weighted sum scoring (constitution), threshold classification
-    Status:   approved | denied | review | invalid_input
+    Status:   approved | denied | review
 
     Connection: Statistics.v -- weighted_sum for scoring
-    Connection: ConvexAnalysis.v -- scoring as convex combination
+    Related:    ConvexAnalysis.v; the weights here need not sum to 1
 
     STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -267,7 +267,7 @@ Qed.
 (* THEOREMS: credit_decide determinism and concrete examples                 *)
 (* ========================================================================= *)
 
-(** Theorem 19: credit_decide is deterministic (trivial by function purity) *)
+(** Theorem 19: credit_decide m fs equals itself (reflexivity); it is a function *)
 Lemma credit_decide_deterministic : forall m fs,
   credit_decide m fs = credit_decide m fs.
 Proof.

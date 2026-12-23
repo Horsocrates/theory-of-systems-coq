@@ -82,7 +82,7 @@ Lemma born_superposition_mode1 :
   measurement_probability superposition_01 1 == 1 # 4.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Born rule: probabilities for normalized state sum to 1 *)
+(** For ground_state the four probabilities sum to 1 *)
 Lemma born_probabilities_sum :
   measurement_probability ground_state 0 +
   measurement_probability ground_state 1 +

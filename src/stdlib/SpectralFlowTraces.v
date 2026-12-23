@@ -1,7 +1,7 @@
 (** * SpectralFlowTraces.v — Trace Computations for Box Path Graphs
     Elements: tridiag_box, box matrices H2/H3/H4/H5, trace powers
     Roles:    Spectral invariants from adjacency matrix traces
-    Rules:    tr(H^1)=0, tr(H^2)=2(K-1), tr(H^4)=6K-10, bipartite odd vanishing
+    Rules:    at single K from 2 to 5: tr(H^1)=0, tr(H^2)=2(K-1), tr(H^3)=0, tr(H^4)=6K-10
     Status:   Stdlib
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -70,7 +70,7 @@ Lemma H5_trace_sq : traceN 5 (matN_pow 5 (tridiag_box 5) 2) == 8.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  FORMULA: tr(H^2_K) = 2(K-1) for path graph P_K                    *)
+(*  tr(H^2_K) = 2(K-1) for path graph P_K, checked at K = 2, 3, 5     *)
 (* ================================================================== *)
 
 Lemma trace_sq_formula_K2 : traceN 2 (matN_pow 2 (tridiag_box 2) 2) == 2 * (2 - 1).
@@ -83,7 +83,7 @@ Lemma trace_sq_formula_K5 : traceN 5 (matN_pow 5 (tridiag_box 5) 2) == 2 * (5 - 
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  FORMULA: tr(H^4_K) = 6K-10 for K >= 3                             *)
+(*  tr(H^4_K) = 6K-10, checked at K = 3, 5                            *)
 (* ================================================================== *)
 
 Lemma trace_fourth_formula_K3 :
@@ -95,7 +95,7 @@ Lemma trace_fourth_formula_K5 :
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  BIPARTITE: odd power traces vanish                                 *)
+(*  BIPARTITE: the trace of the cube is 0 at K = 2, 3                  *)
 (* ================================================================== *)
 
 Lemma bipartite_H2 : traceN 2 (matN_pow 2 (tridiag_box 2) 3) == 0.

@@ -1,7 +1,7 @@
 (** * FibonacciGreen.v -- Fibonacci identities from matrix multiplication
     Elements: addition formula, Cassini identity, determinant process
-    Roles:    M^{m+n} = M^m · M^n gives all Fibonacci identities
-    Rules:    G_{00}(K) = F(K+1), derived mechanically from golden matrix
+    Roles:    entries of M^{m+n} = M^m · M^n compared for four pairs (m, n)
+    Rules:    all statements are values of green golden at K <= 6
     Status:   Stdlib
     STATUS: 11 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -18,7 +18,7 @@ Open Scope Q_scope.
 (* ================================================================== *)
 
 (** M^K = [[G00, G01], [G10, G11]]
-    G_{00}(K) = F(K+1), G_{01}(K) = F(K), G_{10}(K) = F(K) *)
+    G_{00}(K) = F(K+1), G_{01}(K) = G_{10}(K) = F(K): for general K not proved here *)
 
 (** Extended Fibonacci values *)
 Lemma green_golden_00_5 : green golden 0%nat 0%nat 5 == 8.
@@ -62,7 +62,7 @@ Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
 (*  CASSINI IDENTITY: det(M^K) = (-1)^K                               *)
-(*  F(K+1)·F(K-1) - F(K)² = (-1)^K                                   *)
+(*  Proved below for K = 1, 2, 3, 4; for general K not proved here    *)
 (* ================================================================== *)
 
 (** det(M^K) = G00·G11 - G01·G10 *)

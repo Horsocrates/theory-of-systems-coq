@@ -23,7 +23,7 @@ Definition coulomb_kernel (M i j : nat) : Q :=
   else inject_Z (Z.of_nat M) / inject_Z (Z.abs (Z.of_nat i - Z.of_nat j)).
 
 (* ================================================================== *)
-(*  SELF-INTERACTION: K(M, i, i) = 0                                   *)
+(*  SELF-INTERACTION: K(10, i, i) = 0 at i = 0 and i = 3               *)
 (* ================================================================== *)
 
 Lemma kernel_self_zero_0 : coulomb_kernel 10 0 0 == 0.
@@ -64,7 +64,7 @@ Lemma kernel_symmetric_25 : coulomb_kernel 10 2 5 == coulomb_kernel 10 5 2.
 Proof. unfold coulomb_kernel. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  MONOTONE: closer sites have stronger interaction                   *)
+(*  ORDER OF TWO VALUES: distance 1 against distance 5                 *)
 (*  K(10, 0, 1) > K(10, 0, 5)                                         *)
 (* ================================================================== *)
 
@@ -72,7 +72,7 @@ Lemma kernel_monotone : coulomb_kernel 10 0 5 < coulomb_kernel 10 0 1.
 Proof. unfold coulomb_kernel. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  POSITIVITY: K > 0 for i ≠ j with M > 0                            *)
+(*  POSITIVITY: K(10, 0, 1) > 0 and K(10, 0, 5) > 0                   *)
 (* ================================================================== *)
 
 Lemma kernel_positive_01 : 0 < coulomb_kernel 10 0 1.

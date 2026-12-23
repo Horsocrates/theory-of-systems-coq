@@ -71,7 +71,7 @@ Proof.
   repeat split; lra.
 Qed.
 
-(** Gap is positive for any beta in (0,8) *)
+(** The wall cost is non-negative for 0 < beta <= 8 *)
 Theorem wall_cost_in_range :
   forall beta, 0 < beta -> beta <= 8 ->
   0 <= domain_wall_cost beta.
@@ -93,7 +93,7 @@ Theorem gap_survives_infinite_volume :
   0 < domain_wall_cost 8.
 Proof. exact wall_costs_positive. Qed.
 
-(** Peierls gap is uniform: at beta=8, gap = 3/4 regardless of volume *)
+(** The number 1 - 1/4 = 3/4; n does not occur in the equality *)
 Theorem peierls_gap_is_uniform :
   forall n, (2 <= n)%nat ->
   1 - quarter_power 1 == 3 # 4.

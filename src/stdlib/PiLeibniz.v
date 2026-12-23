@@ -89,7 +89,7 @@ Proof.
   split; lra.
 Qed.
 
-(** Step size decreasing *)
+(** Distance between neighbouring sums; compared below at K = 1 and 2 *)
 Definition leibniz_step (K : nat) : Q :=
   Qabs (pi_leibniz (S K) - pi_leibniz K).
 

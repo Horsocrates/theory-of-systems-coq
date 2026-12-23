@@ -31,7 +31,7 @@ Definition dirac_1d_2 : QMat :=
 Definition dirac_1d_3 : QMat :=
   [[0; 1; -(1)]; [-(1); 0; 1]; [1; -(1); 0]].
 
-(** D is antisymmetric: D^T = -D *)
+(** Antisymmetry is checked entry by entry, off the diagonal *)
 (** Check: D(0,1) = 1, D(1,0) = -1 *)
 Lemma dirac_2_antisym_01 :
   mat_entry dirac_1d_2 0 1 == -(mat_entry dirac_1d_2 1 0).
@@ -53,8 +53,8 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part II: D^2 and Laplacian                                         *)
 (* ================================================================== *)
 
-(** D^2 = -Laplacian on the lattice *)
-(** For K=2: D^2 = [[-1, 0], [0, -1]] = -I *)
+(** The relation of D^2 to the Laplacian on the lattice is not proved here *)
+(** For K=2 the entries (0,0), (0,1), (1,1) of D^2 are -1, 0, -1 *)
 
 Lemma dirac2_2x2_00 :
   mat_mul_entry dirac_1d_2 dirac_1d_2 0 0 == -(1).
@@ -68,7 +68,7 @@ Lemma dirac2_2x2_11 :
   mat_mul_entry dirac_1d_2 dirac_1d_2 1 1 == -(1).
 Proof. vm_compute. reflexivity. Qed.
 
-(** D^2 = -I for 2-site lattice *)
+(** The same three entries of D^2 together; the entry (1,0) is not checked *)
 Lemma dirac2_is_neg_identity :
   mat_mul_entry dirac_1d_2 dirac_1d_2 0 0 == -(1) /\
   mat_mul_entry dirac_1d_2 dirac_1d_2 0 1 == 0 /\

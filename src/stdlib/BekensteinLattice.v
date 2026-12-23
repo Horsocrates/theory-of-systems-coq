@@ -58,7 +58,7 @@ Proof. reflexivity. Qed.
 Lemma grid_volume_10 : grid_volume 10 = 100%nat.
 Proof. reflexivity. Qed.
 
-(** * Volume exceeds boundary for L >= 5 *)
+(** * Volume exceeds boundary at L = 5 and L = 10 *)
 
 Lemma volume_exceeds_boundary_5 :
   (grid_boundary 5 < grid_volume 5)%nat.
@@ -102,7 +102,7 @@ Proof. vm_compute. reflexivity. Qed.
 (** * Summary *)
 
 Theorem bekenstein_lattice_summary :
-  (* Boundary is sublinear in volume *)
+  (* Boundary is less than volume at L = 10 *)
   (grid_boundary 10 < grid_volume 10)%nat /\
   (* Ising gap ensures area law *)
   0 < ising_ratio_beta1 /\

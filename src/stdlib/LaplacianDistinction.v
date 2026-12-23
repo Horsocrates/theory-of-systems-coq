@@ -35,7 +35,7 @@ Definition f_quadratic (n : nat) : Q :=
   inject_Z (Z.of_nat n) * inject_Z (Z.of_nat n).
 
 (* ================================================================== *)
-(*  FIRST DISTINCTION OF LINEAR: always 1                              *)
+(*  FIRST DISTINCTION OF f(n) = n: the value is 1 at n = 0, 1, 2       *)
 (* ================================================================== *)
 
 Lemma dist1_linear_0 : distinction_1 f_linear O == 1.
@@ -59,7 +59,7 @@ Lemma dist2_linear_2 : distinction_2 f_linear 2%nat == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  FIRST DISTINCTION OF QUADRATIC: 2n+1                               *)
+(*  FIRST DISTINCTION OF f(n) = n²: 1, 3, 5 at n = 0, 1, 2             *)
 (* ================================================================== *)
 
 Lemma dist1_quad_0 : distinction_1 f_quadratic O == 1.

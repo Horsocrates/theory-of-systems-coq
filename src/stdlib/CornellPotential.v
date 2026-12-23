@@ -78,7 +78,7 @@ Lemma cornell_coulomb_large :
   cornell_potential 1 0 10 nat99 == -(1#5).
 Proof. unfold cornell_potential, nat99. vm_compute. reflexivity. Qed.
 
-(** Coulomb is always negative *)
+(** At sigma = 0 the values at i = 0 and i = 9 are negative *)
 Lemma cornell_coulomb_negative_i0 :
   cornell_potential 1 0 10 O < 0.
 Proof. rewrite cornell_sigma0. lra. Qed.
@@ -101,7 +101,7 @@ Lemma crossover_positive :
   cornell_potential 1 (1#10) 10 nat99 > 0.
 Proof. rewrite cornell_confining_val. lra. Qed.
 
-(** Therefore there exists a crossover: V negative at small r, positive at large r *)
+(** Both signs occur: V < 0 at one index, V > 0 at another (9 and 99 in the proof) *)
 Theorem sigma_crossover :
   exists i_neg i_pos : nat,
     cornell_potential 1 (1#10) 10 i_neg < 0 /\

@@ -33,7 +33,7 @@ Open Scope Q_scope.
    From ONE parameter (r=3/10) → particle mass ratio at 0.06% on m
 *)
 
-(** All plaquette values verified *)
+(** Six plaquette values *)
 Theorem plaquette_complete :
   plaquette (1#2) 2 == 3169 # 13068 /\
   plaquette 1 2 == 217 # 486 /\
@@ -73,7 +73,7 @@ Proof.
   - exact corrected_lt_1.
 Qed.
 
-(** Specific heat positive *)
+(** Two positive numbers: C_beta_2 and dP_at_2 *)
 Theorem thermodynamics_consistent :
   0 < C_beta_2 /\ 0 < dP_at_2.
 Proof. exact specific_heat_positive. Qed.

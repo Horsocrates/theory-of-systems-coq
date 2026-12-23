@@ -22,7 +22,7 @@ Proof.
   split; [exact bundle_space_reversible | exact bundle_time_irreversible].
 Qed.
 
-(** Step8Synthesis: mass gap resolved *)
+(** Step8Synthesis: one value of matrix_mass_gap, the difference of two diagonal entries *)
 Theorem synth_step8_gap : matrix_mass_gap 1 1 0 == 289 # 384.
 Proof. exact bundle_gap_value. Qed.
 
@@ -31,7 +31,7 @@ Proof. exact bundle_gap_value. Qed.
 Theorem synth_step11_weinberg : sin2_weinberg r_physical == 3 # 13.
 Proof. exact bundle_weinberg. Qed.
 
-(** String tension ratio *)
+(** Bessel ratio from which the string tension is computed *)
 Theorem synth_step11_sigma : I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
 Proof. exact bundle_sigma. Qed.
 

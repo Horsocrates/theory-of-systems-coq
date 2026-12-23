@@ -2,15 +2,15 @@
 
     Theory of Systems - Phase 31: Higher-Order RG (File 2)
 
-    Elements: rg_derivative_at_4, distance_from_fp, rg_map_at_M
-    Roles:    quadratic convergence at fixed point, M-dependence of flow
-    Rules:    f'(4)=0 implies quadratic convergence, M-process converges
+    Elements: rg_derivative_at_4, distance_from_fp, blocked_gap_ratio
+    Roles:    quadratic law for the distance to the fixed point
+    Rules:    f(4-h) = 4 - h^2/4, so the next distance is the square over 4
     Status:   complete
 
     The RG map f(u) = 2u - u^2/4 has fixed point u=4 with f'(4)=0.
     This means convergence is QUADRATIC: |u_{n+1} - 4| = |u_n - 4|^2/4.
-    The distance chain 3, 9/4, 81/64, 6561/16384, ... squares at each step.
-    Higher M (more Bessel terms) refines the RG map but preserves convergence.
+    The distance chain 3, 9/4, 81/64, 6561/16384: each is the last squared over 4.
+    The number M of Bessel terms does not enter rg_step in this file.
 
     STATUS: 16 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -103,11 +103,11 @@ Proof. unfold distance_from_fp. vm_compute. reflexivity. Qed.
 (*  Part III: M-Dependence and Synthesis  (~6 lemmas)                 *)
 (* ================================================================== *)
 
-(** RG map evaluated at different M levels *)
-(** At M=0: use the algebraic rg_step (exact) *)
-(** At M>0: more precise but qualitatively same *)
+(** The ratio blocked_t1 / t1 at level M *)
+(** rg_step itself does not depend on M *)
+(** Levels M > 0 are not compared here *)
 
-(** The blocked gap as function of M *)
+(** A ratio of two eigenvalues, not a gap *)
 Definition blocked_gap_ratio (beta : Q) (M : nat) : Q :=
   blocked_t1 beta M / (transfer_eigenvalue 1 beta M).
 
@@ -120,14 +120,14 @@ Proof.
   field. lra.
 Qed.
 
-(** The M-process: RG map converges as M increases *)
-(** Because transfer_eigenvalue converges in M (Bessel series) *)
+(** Convergence of an RG map as M increases is not proved here *)
+(** The statement below does not contain M *)
 Theorem rg_map_converges_in_M :
-  (* |rg_map(u, M+1) - rg_map(u, M)| goes to 0 *)
-  (* This is PMG applied to the RG map itself *)
-  (* The RG flow is doubly a process: *)
-  (*   Process in n (blocking steps) -> flow to fixed point *)
-  (*   Process in M (Taylor order) -> more precise flow *)
+  (* Proved: 4 is a fixed point of rg_step and 2 - 4/2 = 0 *)
+  (* No mass-gap record is applied to the RG map *)
+  (* Two parameters of the wider plan: *)
+  (*   n (blocking steps) -> flow to the fixed point *)
+  (*   M (Taylor order) -> not connected with rg_step here *)
   rg_step 4 == 4 /\ rg_derivative_at_4 == 0.
 Proof. split; [apply rg_fixed_point_4 | apply rg_derivative_zero]. Qed.
 
@@ -148,21 +148,21 @@ Qed.
 
 (** Full Step 6 summary *)
 Theorem step6_complete :
-  (* Phase 28: Weinberg angle sin^2(theta) = 3/13, rho = 1 *)
-  (* Phase 29: Schwarzschild, T_H = 7/(176M), S = (88/7)M^2 *)
-  (* Phase 30: Fermion spectrum, Wilson doubling fix *)
-  (* Phase 31: Higher-order RG, quadratic convergence *)
+  (* Phases 28-30 are in other files and are not part of this statement: *)
+  (* sin^2(theta) = 3/13, rho = 1; T_H = 7/(176M), S = (88/7)M^2; Wilson doubling fix *)
+  (* Phase 31, stated here: the first step of the distance chain, *)
+  (* d_1 = d_0^2/4 *)
   distance_from_fp 1 1%nat == distance_from_fp 1 0%nat *
                                distance_from_fp 1 0%nat / 4.
 Proof. apply quadratic_rate_01. Qed.
 
 Theorem phase_31_complete :
-  (* RG flow at higher Bessel order M: *)
-  (* 1. Eigenvalues increase with M (more terms) *)
-  (* 2. Spectral gap increases with M *)
-  (* 3. Blocked eigenvalues stay below 1 *)
+  (* Stated here: the distance after three steps is 6561/16384. *)
+  (* 1. t_1 increases from M=0 to M=1: t1_increases_M0_M1, ProcessRGHigherOrder.v *)
+  (* 2. The gap increases from M=0 to M=1: gap_increases_M0_M1, same file *)
+  (* 3. Blocked t_1 below 1 at M=0 and M=1: blocked_t1_lt_1_M0_M1 *)
   (* 4. f'(4) = 0: quadratic convergence *)
   (* 5. Distance chain: 3 -> 9/4 -> 81/64 -> 6561/16384 *)
-  (* 6. Each step squares the distance: d_{n+1} = d_n^2/4 *)
+  (* 6. Each step: the square of the distance over 4, d_{n+1} = d_n^2/4 *)
   distance_from_fp 1 3%nat == 6561 # 16384.
 Proof. apply distance_3. Qed.

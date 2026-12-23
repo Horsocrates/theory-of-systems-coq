@@ -2,7 +2,7 @@
 (*  PROBABILITY — Rational Probability from Frequency Process               *)
 (*                                                                          *)
 (*  Connect the frequency process to the Born rule:                         *)
-(*  Frequency f(N) -> probability P = |psi|^2 as N -> infty.               *)
+(*  Frequency f(N) stays in [0,1]; f(N) -> |psi|^2 is not proved here.     *)
 (*  Concrete examples with Q[i] states.                                     *)
 (*                                                                          *)
 (*  STATUS: 16 Qed, 0 Admitted                                              *)
@@ -78,7 +78,7 @@ Proof.
   intros s N. unfold frequency_process. apply frequency_bounded.
 Qed.
 
-(** All-true sequence has frequency approaching 1 *)
+(** All-true sequence has frequency 1 for every N *)
 Definition all_true_seq : OutcomeSequence := fun _ => true.
 
 Lemma all_true_count : forall N,

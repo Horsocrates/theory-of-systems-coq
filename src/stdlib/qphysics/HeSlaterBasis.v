@@ -1,7 +1,7 @@
 (** * HeSlaterBasis.v -- Helium 1s STO basis with multiple exponents
     Elements: he_alpha_1, he_alpha_2, overlap/kinetic/nuclear for He basis
     Roles:    Concrete Q matrix elements for 2-STO helium basis
-    Rules:    All integrals computed exactly via qpow; verified by vm_compute
+    Rules:    Closed formulas evaluated exactly via qpow; the integrals are not in the file
     Status:   complete
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

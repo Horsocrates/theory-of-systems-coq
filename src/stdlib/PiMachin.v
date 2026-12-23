@@ -1,4 +1,4 @@
-(** * PiMachin.v -- π via Machin formula: π/4 = 4·arctan(1/5) - arctan(1/239)
+(** * PiMachin.v -- Partial sums of Machin's formula over Q; the identity for π is not proved here
     Elements: arctan_partial, pi_machin, convergence rate
     Roles:    Much faster than Leibniz: O(1/25^K)
     Rules:    Each partial sum exact Q. 3 terms → 5 digits.
@@ -31,7 +31,7 @@ Fixpoint arctan_partial (x : Q) (K : nat) : Q :=
   | S k => arctan_partial x k + arctan_term x (S k)
   end.
 
-(** Machin: π/4 = 4·arctan(1/5) - arctan(1/239) *)
+(** Machin's rule 4·(4·arctan(1/5) - arctan(1/239)) in partial sums; its link to π is not proved here *)
 Definition pi_machin (K : nat) : Q :=
   4 * (4 * arctan_partial (1#5) K - arctan_partial (1#239) K).
 
@@ -66,7 +66,7 @@ Lemma arctan_partial_5_1 : arctan_partial (1#5) 1 == 74#375.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  ARCTAN TERM SIZES — geometric convergence                         *)
+(*  POWERS OF 1/5 WITH EXPONENTS 1, 3, 5                              *)
 (* ================================================================== *)
 
 Lemma arctan_5_term0 : qpow_mac (1#5) 1 == 1#5.
@@ -91,9 +91,9 @@ Proof. rewrite pi_machin_0. split; lra. Qed.
 Definition machin_step (K : nat) : Q :=
   Qabs (pi_machin (S K) - pi_machin K).
 
-(** machin_step 0 = |pi_machin(1) - pi_machin(0)|.
-    pi_machin(1) uses arctan with 239³ denominators — huge.
-    Instead prove step is bounded by dominant arctan(1/5) term. *)
+(** The step |pi_machin(1) - pi_machin(0)| is defined above and not estimated:
+    pi_machin(1) uses arctan with 239³ denominators.
+    The lemma below repeats the upper bound of pi_machin 0. *)
 Lemma machin_convergent : pi_machin 0 < 4.
 Proof. rewrite pi_machin_0. lra. Qed.
 

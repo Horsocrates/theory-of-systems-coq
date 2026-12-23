@@ -1,5 +1,5 @@
 (** * GeneralRoot.v — the general k-th-root theorem (degree-uniform engine as a THEOREM):
-      for every k ≥ 1, the k-th root of n is rational ⟺ n is a perfect k-th power.  This is the
+      for every k ≥ 1, if a/b is reduced and a^k = n·b^k, then b = 1 and n = a^k.  This is the
       capstone of GeneralSqrt.v (k=2) and GeneralCbrt.v (k=3): the observation "the coprimality
       engine is degree-uniform" becomes a theorem, with degree-uniformity realized by INDUCTION
       on k (coprimality propagated under an arbitrary power).  The square and cube engines are
@@ -7,8 +7,8 @@
 
     Elements: a reduced fraction (a,b) with gcd a b = 1; the k-th powers zpow m k; the engine
               instances at k=2 (GeneralSqrt / √2) and k=3 (GeneralCbrt / ∛2) (L1 + P4)
-    Roles:    Element side = n a perfect k-th power ⟹ ᵏ√n ∈ ℚ (terminates); role-limit = n not a
-              perfect k-th power ⟹ ᵏ√n ∉ ℚ (non-terminating) — ONE boundary shape at every degree
+    Roles:    Element side = n a perfect k-th power, its root a whole number; role-limit = n not a
+              perfect k-th power; stated over ℤ, the step to ℚ is made for k = 2, 3 in other files
     Rules:    b | a^k (since b | b^k for k ≥ 1); coprimality under the k-th power
               (rel_prime b (a^k), by INDUCTION on k) ⟹ b | 1 ⟹ b = 1 ⟹ n = a^k
 
@@ -17,7 +17,7 @@
     (a^k = n·b^k, k ≥ 1) has b = 1.  The mechanism is the SAME at every degree: b | a^k, and
     coprimality lifts to the k-th power by `rel_prime_zpow` — one inductive step (a^{S k}=a·a^k,
     rel_prime_mult) carries gcd(a,b)=1 to gcd(b,a^k)=1 for ALL k.  So "is the k-th root of n
-    rational?" is the DECIDABLE Element-question "is n a perfect k-th power?" at every degree,
+    rational?" leads to the Element-question "is n a perfect k-th power?" at every degree,
     by one engine (`perfect_kth_power_criterion`).  GeneralSqrt's `reduced_square_integer` and
     GeneralCbrt's `reduced_cube_integer` are the k=2,3 instances (`square_engine_instance`
     derives the square case from the general one).  The finitization boundary is stratified by
@@ -30,7 +30,7 @@
       Roles (L4): Element = n полная k-я степень ⟹ ᵏ√n∈ℚ; role-limit = n не k-я степень ⟹ ᵏ√n∉ℚ;
                   одна форма границы на КАЖДОЙ степени; reduced_square/cube_integer = инстансы k=2,3.
       Elements  : приведённая (a,b) gcd=1; k-е степени zpow m k; инстансы k=2 (√2), k=3 (∛2).
-    ДИАГНОСТИКА (P4): «рационален ли k-й корень из n?» = «n полная k-я степень?» — РАЗРЕШИМЫЙ Element-вопрос
+    ДИАГНОСТИКА (P4): «рационален ли k-й корень из n?» ⟹ «n полная k-я степень?» — Element-вопрос о целых
     на КАЖДОЙ степени, ОДНИМ движком. Однородность по степени (наблюдалась в CubicRoleLimit/GeneralCbrt) здесь
     ДОКАЗАНА индукцией rel_prime_zpow. √2/∛2 = role-limit-инстансы k=2,3; граница стратифицирована по степени (H8),
     но порождена единым индуктивным принципом взаимной простоты. (ℤ-капстоун; ℚ-мосты k=2,3 — в GeneralSqrt/GeneralCbrt.)

@@ -61,11 +61,11 @@ Definition balmer_alpha : Q := hydrogen_E 3 - hydrogen_E 2.
 Lemma balmer_alpha_value : balmer_alpha == 5#72.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Lyman series limit: n=∞ → n=1, energy = |E_1| = 1/2 *)
-(** (At n → ∞, E_n → 0, so photon energy = |E_1|) *)
+(** Lyman series limit, n=∞ → n=1, is not proved here; -E_1 = 1/2 is ionization_energy_H_value *)
+(** (as n → ∞, E_n → 0, so the photon energy tends to |E_1|) *)
 
 (* ================================================================== *)
-(*  Part IV: Rydberg process — partial sums                            *)
+(*  Part IV: Rydberg terms and their differences                       *)
 (* ================================================================== *)
 
 (** Rydberg formula: 1/λ ∝ (1/n_lower² - 1/n_upper²)

@@ -3,13 +3,13 @@
     Theory of Systems -- Verified Standard Library (Batch 5)
 
     Elements: points in domain, function values
-    Roles:    minimum -> OptimalPoint, gradient -> Direction
+    Roles:    minimum -> OptimalPoint, chord -> UpperBound
     Rules:    convexity inequality (constitution)
-    Status:   minimum | saddle | interior | boundary
+    Status:   local minimum | global minimum
 
-    Connection: Hessian.v (positive_definite -> convex)
-    Connection: GradientDescent.v (convex -> GD converges)
-    Connection: Statistics.v (Jensen for expectation)
+    Related: Hessian.v (monotone derivative, 2x2 positive definite forms)
+    Related: GradientDescent.v; no theorem of this file uses it
+    Jensen inequality: two points only (jensen_two_point)
 
     STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

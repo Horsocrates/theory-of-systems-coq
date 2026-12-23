@@ -3,11 +3,11 @@
     Theory of Systems --- Verified Standard Library (Batch 5)
 
     Elements: states (QVec n), inputs (QVec m), outputs (QVec p)
-    Roles:    A -> Dynamics, B -> Control, C -> Observation, K -> Feedback
+    Roles:    A -> Dynamics, B -> Control, C -> Observation
     Rules:    LTI equation (constitution), Lyapunov stability condition
-    Status:   stable | unstable | controllable | observable
+    Status:   stable (|a| < 1, scalar case); other statuses are not defined here
 
-    Connection: FixedPoint.v --- stability = contraction to origin
+    Connection: FixedPoint.v --- related; here (a*x)^2 < x^2 per step, no limit stated
     Connection: LinearAlgebra.v --- matrix operations
     Connection: ProcessGeneral.v --- evolution as GenProcess (P4)
 

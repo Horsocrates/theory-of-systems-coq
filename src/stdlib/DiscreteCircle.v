@@ -1,9 +1,9 @@
-(* DiscreteCircle.v — Gauss circle counting and L1 perimeter on Z^2 lattice *)
+(* DiscreteCircle.v — Tables: lattice points in a disc, length of a stepped boundary *)
 (* E/R/R: Elements = lattice points, Roles = inside/boundary, Rules = R-ball containment *)
 
 From Coq Require Import ZArith.
 
-(** Gauss circle problem: N_circle(R) = #{(x,y) in Z^2 : x^2+y^2 <= R^2} *)
+(** Table for R = 0..10, 0 beyond; meant as the Gauss circle count #{(x,y) in Z^2 : x^2+y^2 <= R^2}, not proved here *)
 Definition N_circle (R : nat) : Z :=
   match R with
   | O => 1%Z
@@ -20,7 +20,7 @@ Definition N_circle (R : nat) : Z :=
   | _ => 0%Z
   end.
 
-(** L1 perimeter: P_circle(R) = 8R + 4 for the discrete circle boundary *)
+(** Table for R = 0..20, 0 beyond; equals 8R + 4 at the radii checked below *)
 Definition P_circle (R : nat) : Z :=
   match R with
   | O => 4%Z

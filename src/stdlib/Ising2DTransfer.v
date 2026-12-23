@@ -102,14 +102,14 @@ Definition green4 (T : Mat4) (i j K : nat) : Q :=
   mat4_pow T K i j.
 
 (* ================================================================== *)
-(*  EIGENVALUE STRUCTURE (from symmetry decomposition)                 *)
+(*  TWO NUMBERS READ AS EIGENVALUES                                    *)
 (* ================================================================== *)
 
-(** Antisymmetric eigenvalue: T|+-⟩-|-+⟩ = (b-d)(|+-⟩-|-+⟩) *)
+(** b - d: the eigenvalue of |+-⟩-|-+⟩ by hand computation, not proved here *)
 Definition lambda_antisym (beta : Q) (M : nat) : Q :=
   exp_Q beta M - exp_Q (-(3) * beta) M.
 
-(** Flip-odd eigenvalue: T(|++⟩-|--⟩) = (a-c)(|++⟩-|--⟩) *)
+(** a - c: the eigenvalue of |++⟩-|--⟩ by hand computation, not proved here *)
 Definition lambda_odd (beta : Q) (M : nat) : Q :=
   exp_Q (3 * beta) M - exp_Q (- beta) M.
 
@@ -120,19 +120,19 @@ Proof. unfold lambda_antisym. vm_compute. reflexivity. Qed.
 Lemma lambda_odd_value : lambda_odd (1#2) 3 == 43#12.
 Proof. unfold lambda_odd. vm_compute. reflexivity. Qed.
 
-(** Both eigenvalues positive *)
+(** Both numbers are positive at β=1/2, M=3 *)
 Lemma lambda_antisym_pos_half : 0 < lambda_antisym (1#2) 3.
 Proof. rewrite lambda_antisym_value. lra. Qed.
 
 Lemma lambda_odd_pos_half : 0 < lambda_odd (1#2) 3.
 Proof. rewrite lambda_odd_value. lra. Qed.
 
-(** Eigenvalue ordering: λ_odd > λ_antisym *)
+(** λ_odd > λ_antisym at β=1/2, M=3 *)
 Lemma eigenvalue_ordering_half :
   lambda_antisym (1#2) 3 < lambda_odd (1#2) 3.
 Proof. rewrite lambda_antisym_value, lambda_odd_value. lra. Qed.
 
-(** Sum of even-sector eigenvalues *)
+(** The trace minus the two numbers above, read as the sum of the other two eigenvalues *)
 Definition sum_even (beta : Q) (M : nat) : Q :=
   trace4 (ising_2d_transfer beta M) - lambda_antisym beta M - lambda_odd beta M.
 
@@ -147,9 +147,9 @@ Theorem ising_2d_transfer_synthesis :
   (* Trace formula holds *)
   trace4 (ising_2d_transfer (1#2) 3) ==
     2 * exp_Q (3#2) 3 + 2 * exp_Q (1#2) 3 /\
-  (* Eigenvalue ordering *)
+  (* λ_antisym < λ_odd *)
   lambda_antisym (1#2) 3 < lambda_odd (1#2) 3 /\
-  (* Even sector positive *)
+  (* The remainder of the trace is positive *)
   0 < sum_even (1#2) 3 /\
   (* Concrete exp values *)
   exp_Q (1#2) 3 == 79#48.

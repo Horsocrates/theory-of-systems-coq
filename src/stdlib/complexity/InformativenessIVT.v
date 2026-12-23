@@ -36,7 +36,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma brute_force_256 : brute_force 256 = 256%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** IVT (bisection) is exponentially better than brute force *)
+(** At 256 bisection takes fewer steps than brute force *)
 Lemma ivt_exponentially_better :
   (bisection_steps 256 < brute_force 256)%nat.
 Proof. vm_compute. lia. Qed.
@@ -53,12 +53,12 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma bisection_1024 : bisection_steps 1024 = 10%nat.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Bisection is always <= brute force for n >= 2 *)
+(** At 128 bisection takes fewer steps than brute force *)
 Lemma bisection_le_brute :
   (bisection_steps 128 < brute_force 128)%nat.
 Proof. vm_compute. lia. Qed.
 
-(** Efficiency grows with problem size *)
+(** The ratio at 256 is greater than at 64 *)
 Lemma efficiency_grows :
   (ivt_efficiency 64 < ivt_efficiency 256)%nat.
 Proof. vm_compute. lia. Qed.

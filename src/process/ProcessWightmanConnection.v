@@ -157,7 +157,7 @@ Theorem correlation_bounded :
   0 <= full_correlation J t_sep j beta M.
 Proof. exact correlation_nonneg. Qed.
 
-(** Correlation decays: C(t) <= 1 when eigenvalue ratio <= 1 *)
+(** Correlation is at most 1 when the eigenvalue ratio is at most 1 *)
 Theorem correlation_decays :
   forall J beta M j t_sep,
   0 <= dm_entry (transfer_mat J beta M) j ->

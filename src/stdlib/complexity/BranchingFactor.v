@@ -22,7 +22,7 @@ Definition multiplicative_cost (b n : nat) : nat := Nat.pow b n.
 (** Additive cost: c * m — coefficient c, size m *)
 Definition additive_cost (c m : nat) : nat := c * m.
 
-(** IVT cost: bisection gives log-time search *)
+(** ivt_cost n := n, read as the number of bisection steps; no search is modelled *)
 Definition ivt_cost (n : nat) : nat := n.
 
 (* ===== Concrete computations ===== *)
@@ -41,7 +41,7 @@ Proof. vm_compute. lia. Qed.
 Lemma ivt_is_bridge : ivt_cost 10 < multiplicative_cost 2 10.
 Proof. vm_compute. lia. Qed.
 
-(** IVT cost equals Nat.log2 of the search space *)
+(** Nat.log2 1024 = 10; ivt_cost does not occur in this lemma *)
 Lemma ivt_matches_log : Nat.log2 1024 = 10.
 Proof. vm_compute. reflexivity. Qed.
 
@@ -72,12 +72,12 @@ Lemma add_mono_size : forall c m,
   additive_cost c m <= additive_cost c (S m).
 Proof. intros. unfold additive_cost. lia. Qed.
 
-(** The gap between branching 2 and linear grows *)
+(** At n = 10 the difference 1024 - 150 is above 800 *)
 Lemma gap_grows_with_n :
   multiplicative_cost 2 10 - additive_cost 15 10 > 800.
 Proof. vm_compute. lia. Qed.
 
-(** IVT transforms exponential search to linear *)
+(** Two values: ivt_cost (Nat.log2 1024) = 10 and 2^10 = 1024 *)
 Lemma ivt_transforms :
   ivt_cost (Nat.log2 1024) = 10 /\ multiplicative_cost 2 10 = 1024.
 Proof. vm_compute. split; reflexivity. Qed.

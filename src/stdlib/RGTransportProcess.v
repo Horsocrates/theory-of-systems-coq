@@ -48,7 +48,7 @@ Proof. rewrite coupling_local_0. rewrite coupling_local_1. lra. Qed.
 Lemma coupling_increasing_12 : coupling_local 1 1 < coupling_local 1 2.
 Proof. rewrite coupling_local_1. rewrite coupling_local_2. lra. Qed.
 
-(** W₁ between successive RG steps:
+(** Cost of a step, by definition:
     |coupling(n+1) − coupling(n)| as measure of state change *)
 Definition rg_transport_cost (n : nat) : Q :=
   Qabs (coupling_local 1 (S n) - coupling_local 1 n).

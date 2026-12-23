@@ -84,7 +84,7 @@ Qed.
 Lemma backward_mono : forall m, backward_cost m <= backward_cost (S m).
 Proof. intros. unfold backward_cost. lia. Qed.
 
-(** For n >= 2, forward dominates backward *)
+(** For n = 2 and every m > 0, backward is below forward *)
 Lemma forward_dominates_backward :
   forall m, 0 < m -> backward_cost m < forward_cost 2 m.
 Proof.

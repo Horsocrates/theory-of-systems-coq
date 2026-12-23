@@ -52,7 +52,7 @@ Proof. exact fp4_verify. Qed.
 Lemma orbit5_a : f_pl (1#9) == 11#18.
 Proof. vm_compute. reflexivity. Qed.
 
-(** All orbits lie in [0,1] — boundary check *)
+(** Values at the two ends: f(0) = 1/2, f(1) = 0 *)
 Lemma orbit_in_unit :
   f_pl 0 == 1#2 /\ f_pl 1 == 0.
 Proof.
@@ -61,7 +61,7 @@ Proof.
   - exact orbit3_2.
 Qed.
 
-(** Hierarchy: period-3 implies all — concrete witness *)
+(** Returns after 1, 2, 3 and 4 steps; period-3 implies all is not proved here *)
 Theorem sharkovskii_concrete_witness :
   (* Period 1 *)
   f_pl (2#3) == 2#3 /\

@@ -55,7 +55,7 @@ Proof.
   intros. unfold normal_cost. induction n; simpl; lia.
 Qed.
 
-(** Gap grows with n *)
+(** 2^8 - 30 is larger than 2^6 - 30 *)
 Lemma gap_grows :
   (normal_cost 8 - ramanujan_cost 30 > normal_cost 6 - ramanujan_cost 30)%nat.
 Proof. vm_compute. lia. Qed.

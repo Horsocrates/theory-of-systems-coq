@@ -1,4 +1,4 @@
-(* TransferAsOperator.v — Transfer matrix = ProcessOperator *)
+(* TransferAsOperator.v — diagonal ProcessOp with the transfer eigenvalues on the diagonal *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From Stdlib Require Import PeanoNat.

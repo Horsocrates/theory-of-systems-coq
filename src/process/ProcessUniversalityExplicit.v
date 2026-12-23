@@ -1,4 +1,4 @@
-(* ProcessUniversalityExplicit.v — Wilson vs Cosine action *)
+(* ProcessUniversalityExplicit.v — three numbers side by side: strong coupling, plaquette, cosine series *)
 From Stdlib Require Import QArith QArith_base Lia.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.

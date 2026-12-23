@@ -130,7 +130,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  OVERLAP AT ZERO: overlap of constant-1 basis = 1                   *)
+(*  ONE SITE (M = 1): overlap of constant-1 basis = 1                  *)
 (* ================================================================== *)
 
 Lemma overlap_const1_M1 : overlap (fun _ => 1) (fun _ => 1) (S O) == 1.

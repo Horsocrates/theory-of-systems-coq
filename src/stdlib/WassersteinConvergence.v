@@ -1,4 +1,4 @@
-(** * WassersteinConvergence.v — W1 convergence rate on lattice
+(** * WassersteinConvergence.v — Costs of two refinement plans on a lattice
     Elements: refinement_plan_2to4, refinement_plan_4to8
     Roles:    W1 between successive refinements = cost of adding distinctions
     Rules:    Constant refinement cost = 1/2 for uniform distributions
@@ -22,7 +22,7 @@ Open Scope Q_scope.
     Coarse: K+1 sites. Fine: 2(K+1) sites.
     Each coarse site splits into 2 fine sites, each with half mass. *)
 
-(** W1 between uniform(1) and uniform(3):
+(** A plan from uniform(1) to uniform(3):
     Coarse: 2 sites at {0,1}, weights [1/2, 1/2]
     Fine:   4 sites at {0,1,2,3}, weights [1/4, 1/4, 1/4, 1/4]
     Plan: coarse 0 sends to fine {0,1}; coarse 1 sends to fine {2,3} *)
@@ -64,8 +64,8 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Refinement cost scales with lattice size:
-    2to4: cost=1, 4to8: cost=2. Ratio = 2 = lattice doubling factor. *)
+(** The second cost is twice the first:
+    2to4: cost=1, 4to8: cost=2. Other lattice sizes are not treated here. *)
 Theorem refinement_cost_scaling :
   transport_cost refinement_plan_4to8 lattice_cost 7 ==
   2 * transport_cost refinement_plan_2to4 lattice_cost 3.

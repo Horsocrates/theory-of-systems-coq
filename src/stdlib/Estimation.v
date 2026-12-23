@@ -4,7 +4,7 @@
 
     Elements: parameter estimates, likelihoods, prior/posterior
     Roles:    mle -> Maximum Likelihood, map -> Maximum A Posteriori
-    Rules:    grid search finds maximum, priors update via Bayes (constitution)
+    Rules:    grid_search keeps the best point so far; one example for MLE, one for MAP
     Status:   estimated | unestimated | degenerate
 
     STATUS: 18 Qed, 0 Admitted, 0 axioms
@@ -26,8 +26,8 @@ From ToS Require Import TheoryOfSystems_Core_ERR.
 (* PART I: GRID SEARCH — Generic Optimization over Finite Grid (3 Qed)       *)
 (* ========================================================================= *)
 
-(** Generic grid search: find element of grid maximizing f.
-    Returns (best_param, best_value). *)
+(** Generic grid search: one pass over grid keeping the best value (the later one on a tie).
+    Returns (best_param, best_value); maximality is not proved here. *)
 Fixpoint grid_search (f : Q -> Q) (grid : list Q) (best : Q) (best_val : Q) : Q * Q :=
   match grid with
   | [] => (best, best_val)
@@ -166,8 +166,8 @@ Lemma mle_grid_bernoulli_example :
   fst (mle_grid (bernoulli_likelihood [1%nat; 1%nat; 0%nat]) [(1#4); (1#2); (3#4)]) = (3#4).
 Proof. vm_compute. reflexivity. Qed.
 
-(** The MAP with uniform prior selects the same parameter as MLE
-    (since uniform_prior = 1 everywhere, lik * 1 has same argmax as lik). *)
+(** In this example the MAP with uniform prior selects 3/4, as the MLE does
+    (uniform_prior = 1 everywhere, so each likelihood is multiplied by 1). *)
 Lemma map_uniform_bernoulli_example :
   fst (map_grid (bernoulli_likelihood [1%nat; 1%nat; 0%nat])
                 uniform_prior

@@ -14,7 +14,7 @@ From ToS Require Import gauge.CharacterTransfer.
 From ToS Require Import SeriesConvergence.
 
 (* ================================================================== *)
-(*  OS1 #1-2: polynomial is analytic + infinite radius                 *)
+(*  OS1 #1-2: polynomial is analytic; its partial sums N, N+1 agree    *)
 (*  CLOSED: polynomial_is_analytic, polynomial_exact                  *)
 (* ================================================================== *)
 
@@ -36,8 +36,8 @@ Proof. exact polynomial_exact. Qed.
 (** June 2026 honesty rollback: os1_bessel_degree was `exists deg, deg = n+2M`
     (vacuous), and os1_correlation_degree / os1_two_point_poly / os1_partition_poly
     were `exists deg, 0 <= deg` (pure shams) — the latter three are DELETED.
-    The real available content: truncation degrees strictly GROW with the order,
-    so the polynomial approximations form a genuine refinement ladder. *)
+    What is proved below is the inequality n + 2M < n + 2(M+1) between numbers;
+    the polynomials themselves do not enter the statement. *)
 Theorem os1_bessel_degree : forall n M : nat,
   (n + 2 * M < n + 2 * S M)%nat.
 Proof. intros. lia. Qed.
@@ -49,7 +49,7 @@ Proof. intros. lia. Qed.
 (*   positivity + error bounds below.)                                  *)
 (* ================================================================== *)
 
-(** Connected correlation well-defined at concrete values *)
+(** The partial sums bessel_partial 0 (I0) with M = 0 are positive at beta = 1 and beta = 2 *)
 Lemma os1_I0_pos_b1 : 0 < bessel_partial 0 1 O.
 Proof. unfold bessel_partial, bessel_term, fact_Q, fact_prod, fact, Qpow. unfold Qlt; simpl; lia. Qed.
 
@@ -57,8 +57,8 @@ Lemma os1_I0_pos_b2 : 0 < bessel_partial 0 2 O.
 Proof. unfold bessel_partial, bessel_term, fact_Q, fact_prod, fact, Qpow. unfold Qlt; simpl; lia. Qed.
 
 (* ================================================================== *)
-(*  OS1 #9-11: Taylor convergence                                      *)
-(*  CLOSED: concrete error bounds at specific (beta,M)                *)
+(*  OS1 #9-11: sizes of separate Taylor terms                         *)
+(*  Proved: bounds of two terms at beta = 1, not of the remainder     *)
 (* ================================================================== *)
 
 Lemma os1_error_b1_M2 :
@@ -75,7 +75,7 @@ Proof.
   unfold Qlt; simpl; lia.
 Qed.
 
-(** Error decreasing: bessel_term(0, M+1, 1) < bessel_term(0, M, 1) *)
+(** The Taylor term k = 4 is less than the term k = 3 at beta = 1 *)
 Lemma os1_error_decreasing :
   bessel_term 0 4 1 < bessel_term 0 3 1.
 Proof.
@@ -84,7 +84,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  OS1 #12-17: Taylor is polynomial + limits                          *)
+(*  OS1 #12-17: growth of 2M; a constant is analytic                   *)
 (* ================================================================== *)
 
 (** Taylor truncation degree grows strictly with the order (June 2026: was the

@@ -1,7 +1,7 @@
 (** * SharkovskiiComposition.v — Composition of coverings and iterated maps
     Elements: iterated function compositions, periodic orbit points
-    Roles:    n-fold composition, covering chain length
-    Rules:    f^m continuous if f continuous; iterate verifies periodicity
+    Roles:    n-fold composition; covering_chain_length m := m
+    Rules:    six rational points return after 1..6 steps; least periods are not proved here
     Uses SharkovskiiCovering concepts — replicated locally where needed.
     STATUS: 12 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -75,9 +75,9 @@ Proof. unfold iterate_Q, f_pl. vm_compute. reflexivity. Qed.
 (** Part 7: Covering chain length *)
 (** ================================================================ *)
 
-(** For a periodic orbit of period m, the covering lemma must be
-    applied m times to close the loop. The covering chain has
-    length m: I_{i_0} -> I_{i_1} -> ... -> I_{i_m} = I_{i_0} *)
+(** covering_chain_length m is m by definition. The covering lemma and the
+    chain I_{i_0} -> I_{i_1} -> ... -> I_{i_m} = I_{i_0} for an orbit of
+    period m are not proved here. *)
 
 Definition covering_chain_length (m : nat) : nat := m.
 
@@ -88,11 +88,11 @@ Lemma chain_length_period5 : covering_chain_length 5 = 5%nat.
 Proof. reflexivity. Qed.
 
 (** ================================================================ *)
-(** Part 8: Iteration preserves fixed-point property *)
+(** Part 8: Shift of the iteration by one step *)
 (** ================================================================ *)
 
-(** If x is a fixed point of f^m, then f(x) is a fixed point of f^m too
-    (it's just the next point in the orbit). *)
+(** n+1 steps from x give the same as n steps from f(x). The corollary for
+    fixed points of f^m is not stated in this file. *)
 
 Lemma iterate_shift : forall f n x,
   iterate_Q f (S n) x = iterate_Q f n (f x).

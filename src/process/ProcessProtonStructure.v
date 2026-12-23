@@ -46,7 +46,7 @@ Proof. unfold mass_ratio. exact lambda_qcd_positive. Qed.
 Lemma hierarchy_value : mass_ratio 3%nat 6%nat (4#9) == 49 # 148.
 Proof. unfold mass_ratio. exact lambda_qcd_su3. Qed.
 
-(** The ratio squared: (m_p/M_GUT)² = (49/148)² = 2401/21904 ≈ 0.11 *)
+(** The model ratio squared: (49/148)² = 2401/21904 ≈ 0.11 *)
 Lemma hierarchy_squared :
   mass_ratio 3%nat 6%nat (4#9) * mass_ratio 3%nat 6%nat (4#9)
   == 2401 # 21904.

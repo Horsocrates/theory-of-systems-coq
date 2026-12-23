@@ -3,7 +3,7 @@
     Theory of Systems -- Verified Standard Library (Batch 5)
 
     Elements: 2D tensors (matrices), outer products
-    Roles:    tensor_product -> BilinearMap, trace -> ScalarInvariant
+    Roles:    outer_raw -> table of products, trace -> ScalarInvariant
     Rules:    linearity, trace properties
     Status:   valid_tensor | zero_tensor | identity_tensor
 

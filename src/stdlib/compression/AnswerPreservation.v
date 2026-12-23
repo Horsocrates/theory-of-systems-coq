@@ -18,7 +18,7 @@
     Status:   Step K3 of the plan "compression with a machine-checked guarantee"
               (Книги/PLAN-Сжатие-и-квантование-с-гарантией.md, 3.2).
               Forced by the theorem: the margin 2 * B.  Chosen, not forced: interval
-              bounds (the coarsest sound bounds) for the region; the bound B by norms
+              bounds (simple sound bounds) for the region; the bound B by norms
               from step K1.
               What the file does not say: a refusal of the checker means "not
               certified", not "the answer changes"; interval bounds are loose on deep
@@ -550,7 +550,7 @@ Proof.
     exact (Qlt_irrefl 1 H').
 Qed.
 
-(** A classifier 2-2-2 whose weights do not lie on the grid with step 1/16. *)
+(** A classifier 2-2-2; several of its weights do not lie on the grid with step 1/16. *)
 Definition demo_classifier : list Layer :=
   [ [([9 # 10; -11 # 10], 1 # 20); ([-1; 6 # 5], -1 # 10)];
     [([1; -1 # 3], 0); ([-1 # 4; 1], 1 # 10)] ].

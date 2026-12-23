@@ -45,7 +45,7 @@ Proof. unfold potts3_lambda_plus. vm_compute. reflexivity. Qed.
 Lemma potts3_lm_1 : potts3_lambda_minus 1 3 == 5#3.
 Proof. unfold potts3_lambda_minus. vm_compute. reflexivity. Qed.
 
-(** Both positive for β > 0 *)
+(** Both positive at β=1, M=3 *)
 Lemma potts3_lp_pos : 0 < potts3_lambda_plus 1 3.
 Proof. rewrite potts3_lp_1. lra. Qed.
 

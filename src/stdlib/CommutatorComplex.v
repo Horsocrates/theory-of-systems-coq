@@ -77,10 +77,10 @@ Lemma comm_4_33 : comm_4 3%nat 3%nat == 0.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  PART III: i-STRUCTURE OF COMMUTATOR                                *)
+(*  PART III: TWO PAIRS OF OPPOSITE ENTRIES                            *)
 (* ================================================================== *)
 
-(* The commutator has the structure of i: antisymmetric off-diagonal *)
+(* Entries (0,3) and (3,0), (1,2) and (2,1) are opposite in sign *)
 Lemma comm_4_antisymmetric_03 :
   comm_4 0%nat 3%nat == -(comm_4 3%nat 0%nat).
 Proof. vm_compute. reflexivity. Qed.

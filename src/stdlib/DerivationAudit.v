@@ -13,8 +13,8 @@
       a pure fit has surplus 0 (zero content); a derivation has surplus = the data it matches.
 
       THE THREE PROVENANCES of a numeric leaf:
-        Structural — forced by a structural count (carries an obligation: a `_forced` lemma
-                     value = <count> must be provable; this is the Element side, no scale);
+        Structural — forced by a structural count (whoever sets the label owes a `_forced` lemma
+                     value = <count>; the type does not ask for it; Element side, no scale);
         Indep      — measured in an INDEPENDENT experiment (a legitimate external input/scale);
         Target     — a knob fitting the answer to itself, or the predicted datum reused — the GAP.
 
@@ -121,9 +121,9 @@ Definition surplus (a : Audit) : Z := Z.of_nat (data_points a) - Z.of_nat (n_gap
 Lemma fully_implies_derived : forall a, fully_first_principles a -> derived a.
 Proof. intros a [H _]. exact H. Qed.
 
-(** ★ The honest top tier is strictly stronger: strict ⟹ fully (it adds n_posited = 0).  So the
-    layering is first_principles_strict ⊂ fully_first_principles ⊂ derived, and the deeper gap is
-    exactly what separates strict from fully (a Posited leaf). *)
+(** ★ The honest top tier implies the next one: strict ⟹ fully (it adds n_posited = 0).  So the
+    layering is first_principles_strict ⊂ fully_first_principles ⊂ derived; an audit with a
+    Posited leaf, which would separate strict from fully, is not given in this file. *)
 Lemma strict_implies_fully : forall a, first_principles_strict a -> fully_first_principles a.
 Proof. intros a (Hg & Hi & _). split; assumption. Qed.
 
@@ -131,7 +131,7 @@ Proof. intros a (Hg & Hi & _). split; assumption. Qed.
 Lemma derived_surplus_eq_data : forall a, derived a -> surplus a = Z.of_nat (data_points a).
 Proof. intros a H. unfold surplus, derived in *. rewrite H. simpl. lia. Qed.
 
-(** Contrapositive face: a positive gap count is exactly "not derived". *)
+(** Contrapositive face: a positive gap count rules out derived. *)
 Lemma gap_pos_not_derived : forall a, (0 < n_gaps a)%nat -> ~ derived a.
 Proof. intros a H. unfold derived. lia. Qed.
 
@@ -195,8 +195,8 @@ Proof. vm_compute. reflexivity. Qed.
 (* ===================================================================== *)
 
 (** The derivation audit:
-      (criterion) derived ⟺ no leaf depends on the target datum (`derived`, n_gaps = 0); the gap
-        the user asked about is COUNTED — it is n_gaps;
+      (criterion) derived ⟺ no leaf is labelled Target (`derived`, n_gaps = 0); the gap is
+        COUNTED — it is n_gaps;
       (fit) a pure fit is not derived and has surplus 0 (`pure_fit_*`);
       (derived) the isotope shift is derived with surplus 2 from independent inputs, not fully
         first-principles (`isotope_*`);

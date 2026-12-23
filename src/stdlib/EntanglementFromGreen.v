@@ -17,7 +17,7 @@ Fixpoint qpow_ent (q : Q) (n : nat) : Q :=
   | S m => q * qpow_ent q m
   end.
 
-(** * Eigenvalue ratio for 1D Ising at beta=1 *)
+(** * Eigenvalue ratio for 1D Ising at beta=1: 28/37 = (7/3)/(37/12), see ratio_value in IsingAsZeta.v *)
 
 Definition eigen_ratio : Q := 28#37.
 
@@ -83,7 +83,7 @@ Proof. unfold eigen_ratio, Qlt. vm_compute. reflexivity. Qed.
 Lemma eigen_ratio_lt_1 : eigen_ratio < 1.
 Proof. unfold eigen_ratio, Qlt. vm_compute. reflexivity. Qed.
 
-(** * p_entangle is between 1/2 and 1 for positive ratio < 1 *)
+(** * p_entangle at 28/37 and L = 1 is between 1/2 and 1 *)
 
 Lemma p_L1_gt_half : (1#2) < p_entangle ising_ratio_b1 (S O).
 Proof. unfold p_entangle, ising_ratio_b1, Qlt. vm_compute. reflexivity. Qed.
@@ -91,7 +91,7 @@ Proof. unfold p_entangle, ising_ratio_b1, Qlt. vm_compute. reflexivity. Qed.
 Lemma p_L1_le_1 : p_entangle ising_ratio_b1 (S O) < 1.
 Proof. unfold p_entangle, ising_ratio_b1, Qlt. vm_compute. reflexivity. Qed.
 
-(** * Powers decrease for ratio < 1 *)
+(** * The second power of 28/37 is below the first *)
 
 Lemma qpow_ratio_decreases :
   qpow_ent ising_ratio_b1 (S (S O)) < qpow_ent ising_ratio_b1 (S O).

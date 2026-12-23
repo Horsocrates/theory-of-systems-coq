@@ -55,7 +55,7 @@ Proof. vm_compute. reflexivity. Qed.
 (*  Part III: Monotone Approach to 1/2                                 *)
 (* ================================================================== *)
 
-(** rms(10) < rms(100): monotone increasing toward 1/2 *)
+(** rms_eigenvalue at K=10 is below its value at K=100; the next lemma compares K=100 and K=1000 *)
 Lemma band_approaches_half : rms_eigenvalue 10 < rms_eigenvalue 100.
 Proof.
   unfold rms_eigenvalue. vm_compute. reflexivity.
@@ -92,7 +92,7 @@ Proof.
   unfold eigenvalue_gap. vm_compute. reflexivity.
 Qed.
 
-(** tr_comm_sq grows linearly in K *)
+(** tr_comm_sq K is (K-1)/2 by definition; one comparison: K=10 against K=20 *)
 Lemma tr_comm_sq_monotone : tr_comm_sq 10 < tr_comm_sq 20.
 Proof.
   unfold tr_comm_sq. vm_compute. reflexivity.

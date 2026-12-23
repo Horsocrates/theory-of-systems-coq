@@ -47,7 +47,7 @@ Proof.
   vm_compute. reflexivity.
 Qed.
 
-(** Heat equation INCREASES entropy:
+(** For the start [1;0;0] the step raises the approximate entropy:
     delta → uniform: entropy goes from 0 to 1 *)
 Theorem heat_increases_entropy :
   discrete_entropy (delta 2 0) < discrete_entropy (heat_step_3 [1; 0; 0]).
@@ -87,7 +87,7 @@ Lemma heat_process_entropy_1 :
   discrete_entropy (heat_process [1; 0; 0] 1) == 1.
 Proof. simpl. exact heat_step_delta_entropy. Qed.
 
-(** Entropy is non-decreasing along the process *)
+(** The approximate entropy at n = 0 does not exceed that at n = 1 *)
 Theorem heat_entropy_monotone :
   discrete_entropy (heat_process [1; 0; 0] 0) <=
   discrete_entropy (heat_process [1; 0; 0] 1).

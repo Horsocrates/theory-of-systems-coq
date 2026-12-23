@@ -96,7 +96,7 @@ Qed.
     This IS compression. No algorithm needed.
     Multi-resolution = the process ITSELF viewed at different scales. *)
 
-(** Compression ratio: storing K levels instead of 2^K values *)
+(** Ratio of counts: R 1 and K details, K+1 values, against 2^K values *)
 Definition process_compression_ratio (K : nat) : Q :=
   inject_Z (Z.of_nat (Datatypes.S K)) /
   inject_Z (Z.of_nat (Nat.pow 2 K)).
@@ -114,10 +114,10 @@ Proof. unfold process_compression_ratio. vm_compute. reflexivity. Qed.
 Theorem process_compression_synthesis :
   (* Perfect reconstruction *)
   (forall R n, R n + detail R n == R (2 * n)%nat) /\
-  (* Multi-resolution telescopes *)
+  (* Multi-resolution sum at K = 1 and K = 2 *)
   (forall R, multi_res R 1 == R 2%nat) /\
   (forall R, multi_res R 2 == R 4%nat) /\
-  (* Compression ratio decreases *)
+  (* Value of the ratio at K = 3 *)
   process_compression_ratio 3 == 1 # 2.
 Proof.
   split; [exact perfect_reconstruction |

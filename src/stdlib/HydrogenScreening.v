@@ -85,7 +85,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Both limits approach 1/4                                  *)
+(*  Part IV: Rows 0 and 50 against 1/4                                 *)
 (* ================================================================== *)
 
 Lemma limit_zero_screening : screened_ratio 0 == 2500#10000.
@@ -100,7 +100,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part V: Minimum is at r_s = 1.0 (tenth=10)                        *)
+(*  Part V: Row 10 is less than rows 5 and 20                         *)
 (* ================================================================== *)
 
 Lemma minimum_at_10 : screened_ratio 10 < screened_ratio 5.

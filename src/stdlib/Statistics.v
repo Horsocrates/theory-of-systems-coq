@@ -218,7 +218,7 @@ Proof.
 Qed.
 
 (* ========================================================================= *)
-(* THEOREM: sum_Q distributes over scalar multiplication                     *)
+(* THEOREM: sums of a constant over a list of three and over the empty list  *)
 (* ========================================================================= *)
 
 Lemma sum_Q_map_const_example_3 :

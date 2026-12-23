@@ -1,6 +1,6 @@
 (** * ProcessSeries.v — Series as Process Construction
     Elements: partial sums S_n = a_0 + a_1 + ... + a_n
-    Roles:    Cauchy process converging to series value
+    Roles:    Cauchy process of partial sums
     Rules:    geometric_series_cauchy, comparison_test from SeriesConvergence.v
     Status:   complete
     STATUS: 13 Qed, 0 Admitted, 0 axioms
@@ -16,7 +16,7 @@
 (*                                                                            *)
 (*  E/R/R:                                                                    *)
 (*    Elements: partial sums S_n                                             *)
-(*    Roles:    Cauchy process converging to series value                    *)
+(*    Roles:    Cauchy process of partial sums                               *)
 (*    Rules:    geometric convergence, comparison test                       *)
 (*                                                                            *)
 (*  STATUS: 13 Qed, 0 Admitted                                               *)
@@ -60,7 +60,7 @@ Qed.
 Definition geometric_process (r : Q) : RealProcess :=
   series_process (fun k => Qpow r k).
 
-(** Geometric series converges for |r| < 1 *)
+(** The geometric series is Cauchy for 0 <= r < 1 *)
 Theorem geometric_process_cauchy : forall r,
   0 <= r -> r < 1 ->
   is_Cauchy (geometric_process r).
@@ -148,7 +148,7 @@ Qed.
 (*  Part V: E/R/R Pattern                                               *)
 (* ================================================================== *)
 
-(** Convergence rate for geometric series *)
+(** The ratio r of the geometric series, named as its rate (a definition) *)
 Definition series_convergence_rate (r : Q) : Q := r.
 
 Lemma geometric_rate_valid : forall r,
@@ -158,7 +158,7 @@ Proof.
   intros r Hr Hr1. unfold series_convergence_rate. auto.
 Qed.
 
-(** E/R/R: series as process construction *)
+(** A series with Cauchy partial sums has a process equal to those sums *)
 Theorem series_is_process_construction : forall a,
   is_Cauchy (series_process a) ->
   exists proc : RealProcess,
@@ -176,7 +176,7 @@ Qed.
 (** Each stage n gives a rational approximation S_n *)
 (** No completed infinite sum needed *)
 
-(** Tail bound for nonneg geometric series *)
+(** Neighbouring partial sums of the geometric series differ by r^(n+1) *)
 Lemma geometric_tail_bound : forall r n,
   0 <= r -> r < 1 -> ~(r == 0) ->
   geometric_process r (S n) - geometric_process r n == Qpow r (S n).

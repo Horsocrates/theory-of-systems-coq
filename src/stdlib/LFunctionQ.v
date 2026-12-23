@@ -97,7 +97,7 @@ Proof.
   rewrite H2, H3. lra.
 Qed.
 
-(* 14: L product is always positive *)
+(* 14: the product over [2,3] is positive *)
 Lemma L_2primes_pos : 0 < L_product_1 [2%nat; 3%nat].
 Proof.
   assert (H : L_product_1 [2%nat; 3%nat] == 3#4) by (vm_compute; reflexivity).

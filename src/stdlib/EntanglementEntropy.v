@@ -9,7 +9,7 @@ Open Scope Q_scope.
 
 (** Von Neumann entropy: S = −Σ λ_i · ln(λ_i) *)
 (** Over Q: −x·ln(x) as Taylor process *)
-(** −x·ln(x) = x·Σ_{k=1}^N (1−x)^k / k *)
+(** x·Σ_{k=1}^N (1−x)^k / k: the partial sum of order N; ln itself is not defined here *)
 
 Fixpoint neg_x_ln_x_aux (x : Q) (N : nat) : Q :=
   match N with

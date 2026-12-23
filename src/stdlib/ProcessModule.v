@@ -7,7 +7,7 @@ From ToS Require Import process.ProcessCore.
 From ToS Require Import stdlib.ProcessRing.
 Open Scope Q_scope.
 
-(** Process-valued vector: n components, each a RealProcess *)
+(** Process-valued vector: a RealProcess for each index in nat; n is a label *)
 Definition ProcessVec (n : nat) := nat -> RealProcess.
 
 Definition pvec_zero (n : nat) : ProcessVec n :=
@@ -22,7 +22,7 @@ Definition pvec_scale (c : RealProcess) {n} (v : ProcessVec n) : ProcessVec n :=
 Definition pvec_neg {n} (v : ProcessVec n) : ProcessVec n :=
   fun i => process_neg (v i).
 
-(** Module axioms *)
+(** Six module identities; (r+s)v = rv+sv and (rs)v = r(sv) are not among them *)
 Lemma pvec_add_comm : forall n (v w : ProcessVec n) i K,
   pvec_add v w i K == pvec_add w v i K.
 Proof. intros. unfold pvec_add. apply process_add_comm. Qed.

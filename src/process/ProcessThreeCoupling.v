@@ -4,7 +4,7 @@
 
     Elements: rg_strong, triple_rg, coupling_ordering
     Roles:    g₃, g₂, g₁ RG flow from GUT scale
-    Rules:    all three run toward different FPs: u₃→7/2, u₂→4, u₁→1
+    Rules:    below the fixed points 7/2, 4, 1 one step raises a positive value; convergence is not stated
     Status:   complete
 
     STATUS: 16 Qed, 0 Admitted, 0 axioms
@@ -127,10 +127,10 @@ Proof. unfold rg_hyper_mild, Qeq. simpl. lia. Qed.
 (* ================================================================== *)
 
 (** Fixed points:
-    u₃ → 7/2 = 3.5 (SU(3))
-    u₂ → 4 (SU(2))
-    u₁ → 1 (U(1))
-    Ordering: u₁ < u₃ < u₂ *)
+    7/2 = 3.5 for rg_strong_fast (rg_strong_fp)
+    4 for rg_step
+    1 for rg_hyper_mild
+    Ordering: 1 < 7/2 < 4; convergence to them is not stated *)
 
 (** Coupling ordering at fixed points *)
 Theorem fp_ordering :

@@ -72,7 +72,7 @@ Proof. lra. Qed.
 (*  GROUND STATE: K=4 via discriminant 5                               *)
 (*  Char poly λ⁴ - 3λ² + 1, μ = λ²: μ = (3-√5)/2                     *)
 (*  Newton √5: step 0=2, step 1=9/4, step 2=161/72                    *)
-(*  λ₁² ≈ (3 - 161/72)/2 = (216/72 - 161/72)/2 = 55/144              *)
+(*  ground_K4 is (3 - 161/72)/2 = (216/72 - 161/72)/2 = 55/144        *)
 (* ================================================================== *)
 
 Definition newton_sqrt5_2 : Q := 161#72.
@@ -103,7 +103,7 @@ Proof. split; lra. Qed.
 Lemma newton_sqrt2_overshoot : 2 < newton_sqrt2_2 * newton_sqrt2_2.
 Proof. unfold newton_sqrt2_2. lra. Qed.
 
-(** Ground state flow is strictly increasing *)
+(** The scaled value at K=2 is below the scaled value at K=4 *)
 Lemma ground_flow_increasing : ground_K2 * 9 < ground_K4 * 25.
 Proof. unfold ground_K2, ground_K4. lra. Qed.
 

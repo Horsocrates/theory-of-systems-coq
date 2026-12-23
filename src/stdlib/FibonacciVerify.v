@@ -1,7 +1,7 @@
-(** * FibonacciVerify.v -- Verify Fibonacci/Lucas against OEIS
+(** * FibonacciVerify.v -- powers of the golden matrix: Fibonacci and Lucas values
     Elements: OEIS A000045 (Fibonacci), A000032 (Lucas), Cassini
-    Roles:    G_{00}(K) = F(K+1), trace(K) = L(K), all verified
-    Rules:    Every identity = matrix identity for golden mean matrix
+    Roles:    G_{00}(6) = 13; trace(5) = 11, trace(6) = 18; determinants at K = 1..4
+    Rules:    Each check is at one K; the identities for every K are not stated here
     Status:   Stdlib
     STATUS: 8 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -35,7 +35,7 @@ Proof. vm_compute. reflexivity. Qed.
 Lemma trace_golden_6 : trace_process golden 6 == 18.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Lucas recurrence: L(K+2) = L(K+1) + L(K) *)
+(** Lucas recurrence L(K+2) = L(K+1) + L(K) at K = 2 and K = 3 *)
 Lemma lucas_recurrence_4 :
   trace_process golden 4 == trace_process golden 3 + trace_process golden 2.
 Proof. vm_compute. reflexivity. Qed.
@@ -44,14 +44,14 @@ Lemma lucas_recurrence_5 :
   trace_process golden 5 == trace_process golden 4 + trace_process golden 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Fibonacci-Lucas relation: L(K) = F(K+1) + F(K-1) *)
-(** trace(K) = G_{00}(K) + G_{11}(K) *)
+(** Reading of the next lemma: L(K) = F(K+1) + F(K-1) at K = 3 *)
+(** trace(K) = G_{00}(K) + G_{11}(K) is the definition of trace_process *)
 Lemma fib_lucas_relation_3 :
   trace_process golden 3 ==
   green golden 0%nat 0%nat 3 + green golden 1%nat 1%nat 3.
 Proof. vm_compute. reflexivity. Qed.
 
-(** Cassini sign alternation *)
+(** Cassini sign alternation at K = 1, 2, 3, 4 *)
 Lemma cassini_sign_alternates :
   green_det 1 == -(1) /\ green_det 2 == 1 /\
   green_det 3 == -(1) /\ green_det 4 == 1.
@@ -63,7 +63,7 @@ Proof.
   - exact cassini_4.
 Qed.
 
-(** Symmetry of golden matrix: G_{01} = G_{10} *)
+(** Symmetry of the second power: G_{01}(2) = G_{10}(2) *)
 Lemma golden_symmetric_2 :
   green golden 0%nat 1%nat 2 == green golden 1%nat 0%nat 2.
 Proof. vm_compute. reflexivity. Qed.

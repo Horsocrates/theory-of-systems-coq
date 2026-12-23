@@ -101,7 +101,7 @@ Lemma derived_vs_loop_at_0 :
   correction_level 0 1 == loop_correction 0 (1 # 10).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Loop corrections bounded by geometric series when g < 1 *)
+(** Term 1 at g = 1/10 is at most 1/10; a geometric bound for all n is not proved here *)
 Lemma loop_bounded_by_coupling :
   loop_correction 1 (1 # 10) <= 1 # 10.
 Proof. rewrite loop_1_loop. lra. Qed.

@@ -68,7 +68,7 @@ Definition ising_1d (beta : Q) (M : nat) : Mat2 := fun i j =>
   | _, _ => 0
   end.
 
-(** Eigenvalues: λ± = exp(β) ± exp(-β) *)
+(** λ± = exp(β) ± exp(-β) in Taylor sums; that T has these eigenvalues is not proved here *)
 Definition lambda_plus (beta : Q) (M : nat) : Q :=
   exp_taylor beta M + exp_neg_taylor beta M.
 
@@ -85,7 +85,7 @@ Proof. unfold lambda_minus. vm_compute. reflexivity. Qed.
 (*  PARTITION FUNCTION AND THERMODYNAMICS                               *)
 (* ================================================================== *)
 
-(** Z(N) = λ₊^N + λ₋^N *)
+(** Z(N) := λ₊^N + λ₋^N; its equality with the trace of T^N is not proved here *)
 Definition Z_ising (N : nat) (beta : Q) (M : nat) : Q :=
   qpow_nat (lambda_plus beta M) N + qpow_nat (lambda_minus beta M) N.
 

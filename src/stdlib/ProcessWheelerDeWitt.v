@@ -29,7 +29,7 @@ Definition wdw_hamiltonian (valence : nat) : ProcessOp :=
 Definition satisfies_WDW (psi : RealProcess) (valence : nat) : Prop :=
   forall k, wdw_hamiltonian valence psi k == 0.
 
-(** Flat space (valence=6): potential = 0 → -Δ²ψ = 0 → ψ = const *)
+(** Valence 6: the potential is 0, and the constant psi = 1 is one of the solutions *)
 Theorem flat_satisfies_WDW :
   satisfies_WDW (const_process 1) 6.
 Proof.
@@ -52,7 +52,7 @@ Definition wdw_eigenvalue (valence : nat) (n : nat) : Q :=
 Lemma wdw_eigenvalue_flat : forall n, wdw_eigenvalue 6 n == inject_Z (Z.of_nat (n * n)).
 Proof. intros. unfold wdw_eigenvalue. rewrite gravity_potential_flat. ring. Qed.
 
-(** WDW constraint: E = 0 → n_physical where kinetic = potential *)
+(** Joint statement: the constant solution at valence 6 and two values of the potential *)
 
 Theorem wheeler_dewitt_foundation :
   satisfies_WDW (const_process 1) 6 /\

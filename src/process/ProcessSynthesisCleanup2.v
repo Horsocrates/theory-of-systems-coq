@@ -32,7 +32,7 @@ Proof. exact bundle_gap_positive. Qed.
 Theorem synth_gauge_gap_value : matrix_mass_gap 1 1 0 == 289 # 384.
 Proof. exact bundle_gap_value. Qed.
 
-(** ERRGaugeSynthesis: string tension *)
+(** ERRGaugeSynthesis: the Bessel ratio from which the tension is computed *)
 Theorem synth_sigma : I1_partial 1 1 / I0_partial 1 1 == 9 # 20.
 Proof. exact bundle_sigma. Qed.
 

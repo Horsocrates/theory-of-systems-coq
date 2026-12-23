@@ -30,7 +30,7 @@ From ToS Require Import process.ProcessExtremeAccuracy.
 Lemma weinberg_tree_level : sin2_weinberg r_physical == (3#13).
 Proof. apply weinberg_physical. Qed.
 
-(** Step 5: Plaquette accuracy *)
+(** Step 5: the plaquette value at beta = 2, M = 2 *)
 Lemma plaquette_accuracy_recall :
   plaquette 2 2 == (19#27).
 Proof. apply plaquette_b2_M2. Qed.
@@ -39,7 +39,7 @@ Proof. apply plaquette_b2_M2. Qed.
 Lemma regge_flat_valence_recall : deficit_angle 6 == 0.
 Proof. apply deficit_flat. Qed.
 
-(** Step 6: Extreme accuracy *)
+(** Step 6: two omitted terms of the Bessel series at M = 5 sum to < 1/100000 *)
 Lemma extreme_accuracy_recall :
   error_bound_M5 < (1#100000).
 Proof. apply error_M5_small. Qed.
@@ -58,7 +58,7 @@ Proof.
   - apply plaquette_b2_M2.
 Qed.
 
-(** Regge defect + accuracy: curvature from triangulation *)
+(** The deficit angle for five triangles; the sum of two omitted terms *)
 Lemma curvature_and_accuracy :
   deficit_angle 5 == (22#21) /\
   error_bound_M5 < (1#100000).

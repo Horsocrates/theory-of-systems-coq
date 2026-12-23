@@ -27,7 +27,7 @@ From ToS Require Import stdlib.SFTClassification.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  STRICTLY FINER: same λ_max, different processes                    *)
+(*  THE SAME TOP ENTRY, DIFFERENT TRACES                               *)
 (* ================================================================== *)
 
 (** Two 2×2 diagonal matrices with SAME largest eigenvalue but
@@ -39,7 +39,7 @@ Definition diag_21 : QMat 2 2 := qmat2x2 2 0 0 1.
 (** diag(2,-1): eigenvalues 2, -1 *)
 Definition diag_2m1 : QMat 2 2 := qmat2x2 2 0 0 (-(1)).
 
-(** Same λ_max = 2, same h_top = ln(2) *)
+(** The larger diagonal entry is 2 in both; λ_max and h_top are not defined in this file *)
 
 (** tr(M^1): 2+1=3 vs 2+(-1)=1. DIFFERENT at K=1! *)
 Lemma diag_21_tr_1 : tr_pow diag_21 1 == 3.
@@ -66,7 +66,7 @@ Proof. unfold tr_pow, mat_pow, diag_2m1. vm_compute. reflexivity. Qed.
     Standard theory (h_top only) CANNOT distinguish these.
     Process theory CAN — at step K=1. *)
 Theorem process_strictly_finer :
-  (* Same λ_max = 2 (same h_top) *)
+  (* The same top left entry 2 *)
   mat_entry diag_21 0 0 == 2 /\
   mat_entry diag_2m1 0 0 == 2 /\
   (* Different processes at K=1 *)
@@ -92,7 +92,7 @@ Theorem three_sft_classification :
   (* Newton identity verified *)
   det_from_traces (tr_pow golden_sft 1) (tr_pow golden_sft 2) ==
   det_2x2 golden_sft /\
-  (* Process strictly finer than h_top *)
+  (* The traces of diag_21 and diag_2m1 differ at K=1 *)
   ~ (tr_pow diag_21 1 == tr_pow diag_2m1 1).
 Proof.
   split; [|split; [|split; [|split]]].
@@ -118,7 +118,7 @@ Qed.
 Theorem grand_classification_synthesis :
   (* 3×3 exact *)
   tr_pow even_sft 4 == 18 /\
-  (* Strictly finer *)
+  (* The traces of diag_21 and diag_2m1 differ *)
   ~ (tr_pow diag_21 1 == tr_pow diag_2m1 1) /\
   (* Newton's identity works *)
   det_from_traces (tr_pow full_sft 1) (tr_pow full_sft 2) ==

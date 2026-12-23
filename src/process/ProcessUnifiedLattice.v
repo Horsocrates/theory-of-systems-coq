@@ -34,7 +34,7 @@ Lemma unified_trivial_gauge : forall v beta ell,
   unified_action v beta ell 1 == regge_action_uniform v ell.
 Proof. intros. unfold unified_action. ring. Qed.
 
-(** Total action at flat geometry (ℓ=0): pure gauge *)
+(** At edge length ℓ = 0 the Regge term vanishes, the gauge term is left *)
 Lemma unified_flat_geom : forall v beta u,
   unified_action v beta 0 u == beta * (1 - u).
 Proof.
@@ -235,7 +235,7 @@ Theorem phase_B6_complete :
   (* Back-reaction: gauge increases deficit *)
   (forall beta u, 0 < beta -> u < 1 ->
     deficit_4d 4%nat < back_reaction_deficit 4%nat beta u) /\
-  (* Unified gap > pure gauge gap *)
+  (* unified_gap is positive at valence 4, beta = 1 *)
   0 < unified_gap 4%nat 1.
 Proof.
   split; [|split].

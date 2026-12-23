@@ -4,10 +4,10 @@
 
     Elements: natural numbers
     Roles:    gcd -> CommonMeasure, coprime -> Independent
-    Rules:    Euclidean algorithm (constitution: maximal common divisor)
+    Rules:    Euclidean algorithm; stated: gcd divides both arguments
     Status:   coprime | sharing_factor
 
-    Connection: Primes.v (prime = coprime with all smaller)
+    Connection: Primes.v (the relation divides is taken from it)
 
     STATUS: 22 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026

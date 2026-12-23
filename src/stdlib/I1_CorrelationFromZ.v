@@ -78,7 +78,7 @@ Qed.
 Definition observable_process (Z_J Zbase : RealProcess) : RealProcess :=
   fun K => observable_from_Z (Z_J K) (Zbase K).
 
-(** Observable process respects ring structure *)
+(** Two changes of one base add up; products are not treated *)
 Lemma observable_process_add : forall Z_J1 Z_J2 (Zbase : RealProcess) K,
   ~ Zbase K == 0 ->
   observable_from_Z (Z_J1 K + Z_J2 K - Zbase K) (Zbase K) ==
@@ -88,8 +88,8 @@ Proof.
   unfold observable_from_Z. field. exact HZ.
 Qed.
 
-(** Plaquette as observable: <P> = I1/I0 is a ratio of partition functions *)
-(** In our framework: Z_without = I0, Z_with = I0 + I1, so <P> = I1/I0 *)
+(** The ratio I1/I0, read as the plaquette mean; I0 and I1 are any fractions, I0 <> 0 *)
+(** With Z_without = I0 and Z_with = I0 + I1 the observable is I1/I0 *)
 Definition plaquette_as_observable (I0 I1 : Q) : Q := I1 / I0.
 
 Lemma plaquette_from_Z : forall I0 I1,
@@ -100,12 +100,12 @@ Proof.
   field. exact HI0.
 Qed.
 
-(** Concrete: plaquette at beta=1, M=1 gives 9/20 *)
+(** 5/4 and 9/16 give 9/20; they equal I0_partial 1 1, I1_partial 1 1 by I0_b1_M1, I1_b1_M1 (process/ProcessPhysicalSigma.v) *)
 Lemma plaquette_obs_b1 :
   plaquette_as_observable (5#4) (9#16) == 9#20.
 Proof. unfold plaquette_as_observable. field. Qed.
 
-(** Concrete: plaquette at beta=2, M=2 gives 19/27 *)
+(** 9/4 and 19/12 give 19/27; they equal I0_partial 2 2, I1_partial 2 2 by I0_b2_M2, I1_b2_M2 (process/ProcessPhysicalSigma.v) *)
 Lemma plaquette_obs_b2 :
   plaquette_as_observable (9#4) (19#12) == 19#27.
 Proof. unfold plaquette_as_observable. field. Qed.

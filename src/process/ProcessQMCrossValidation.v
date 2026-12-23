@@ -1,4 +1,4 @@
-(* ProcessQMCrossValidation.v — QM cross-checks *)
+(* ProcessQMCrossValidation.v — Values of oscillator levels and Ising eigenvalues *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import process.ProcessCore.

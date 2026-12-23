@@ -77,7 +77,7 @@ Qed.
 
 (** Step 5 complete *)
 Theorem step5_complete :
-  (* All four phases done *)
+  (* Two fixed points, the count 2, one coupling *)
   rg_step 0 == 0 /\
   rg_step 4 == 4 /\
   n_propagating = 2%nat /\
@@ -94,7 +94,7 @@ Qed.
 (* ================================================================== *)
 
 Theorem derived_after_step5 :
-  (* Derived: RG fixed points + gravitational waves + mass hierarchy *)
+  (* Same conjunction as step5_complete *)
   rg_step 0 == 0 /\ rg_step 4 == 4 /\
   n_propagating = 2%nat /\ yukawa_coupling tau_lepton == 1.
 Proof.
@@ -104,7 +104,7 @@ Proof.
 Qed.
 
 Theorem not_derived_after_step5 :
-  (* NOT derived: but mass range is computable *)
+  (* The fifth mass ratio; the statement lists nothing underived *)
   quark_mass_ratio 5%nat == 243.
 Proof. apply mass_ratio_5. Qed.
 
@@ -113,7 +113,7 @@ Proof. apply mass_ratio_5. Qed.
 (* ================================================================== *)
 
 Theorem derive_ceiling :
-  (* Ceiling: Qpow is multiplicative (exponential structure) *)
+  (* Exponents add under Qpow; no ceiling is stated *)
   forall r n m, Qpow r (n + m) == Qpow r n * Qpow r m.
 Proof. exact qpow_additive. Qed.
 

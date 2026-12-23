@@ -77,7 +77,7 @@ Proof. unfold basin_subcritical. lra. Qed.
 Lemma subcritical_stable_4 : basin_subcritical 4 > 88 # 100.
 Proof. unfold basin_subcritical. lra. Qed.
 
-(** Critical basin is always below subcritical *)
+(** The critical value is below the subcritical one for n = 1 and n = 3 *)
 Lemma critical_below_subcritical_1 :
   basin_critical 1 < basin_subcritical 1.
 Proof. unfold basin_critical, basin_subcritical. lra. Qed.

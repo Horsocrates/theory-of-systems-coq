@@ -96,7 +96,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part III: Spec ~ N correspondence                                  *)
+(*  Part III: Different indices give different ideals                  *)
 (* ================================================================== *)
 
 (** Two different K give different ideals *)
@@ -112,7 +112,7 @@ Proof.
   - unfold eval_ideal. destruct (PeanoNat.Nat.eq_dec K2 K1); [lia | lra].
 Qed.
 
-(** Each K gives a maximal ideal (any strictly larger ideal = full ring) *)
+(** If f(K) <> 0, then a·f + b·g = g at stage K for some a, b; maximality is not proved here *)
 Lemma eval_ideal_maximal : forall K f,
   ~ eval_ideal K f ->
   forall g, exists a b, process_add (process_mul a f) (process_mul b g) K == g K.

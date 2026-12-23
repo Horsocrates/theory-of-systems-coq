@@ -79,7 +79,7 @@ Proof.
   intro M. unfold traceN. simpl. lra.
 Qed.
 
-(** Positive matrix → trace > 0 (for N ≥ 1) *)
+(** Positive matrix → trace > 0 (for N = 2 and N = 3) *)
 Lemma positive_trace_2 : forall M : MatN,
   is_positive 2 M -> 0 < traceN 2 M.
 Proof.
@@ -102,11 +102,11 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  HAS_GAP: SPECTRAL GAP DETECTION WITHOUT EIGENVALUES               *)
+(*  HAS_GAP: A COMPARISON OF TWO TRACES                               *)
 (* ================================================================== *)
 
-(** tr(M²)·N > tr(M)² iff eigenvalues are not all equal
-    (Cauchy-Schwarz for eigenvalue sums) *)
+(** tr(M²)·N > tr(M)², taken as a definition. That it holds iff the
+    eigenvalues are not all equal is not proved here. *)
 
 Definition has_gap (N : nat) (M : MatN) : Prop :=
   traceN N (matN_mul N M M) * inject_Z (Z.of_nat N) >

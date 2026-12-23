@@ -1,7 +1,7 @@
 (** * ComplexOverQ.v -- Complex Numbers as 2x2 Matrices over Q as ToS System
     Elements: complex_mat, C_one, C_i, C_zero, complex_mod_sq, complex_conj
-    Roles:    i^2 = -I verified component-wise; (a+bi)(c+di) = (ac-bd)+(ad+bc)i
-    Rules:    Matrix representation makes complex arithmetic decidable over Q
+    Roles:    i^2 = -I verified component-wise; one product, (2+3i)(4+5i) = -7+22i
+    Rules:    a complex number with rational parts is a 2x2 matrix over Q; examples computed
     Status:   Stdlib
     STATUS: 18 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -14,7 +14,7 @@ From ToS Require Import stdlib.GreenFunction.
 Open Scope Q_scope.
 
 (* ================================================================== *)
-(*  COMPLEX NUMBERS AS 2x2 REAL MATRICES                               *)
+(*  COMPLEX NUMBERS AS 2x2 RATIONAL MATRICES                           *)
 (*  a + bi  <-->  [ a  -b ]                                             *)
 (*                [ b   a ]                                             *)
 (* ================================================================== *)
@@ -103,7 +103,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  ZERO AND ADDITION                                                   *)
+(*  ZERO AND A REAL NUMBER                                              *)
 (* ================================================================== *)
 
 Lemma zero_mul_00 :
@@ -120,7 +120,7 @@ Lemma mod_sq_real : complex_mod_sq 5 0 == 25.
 Proof. unfold complex_mod_sq. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  CONJUGATE * ORIGINAL = |z|^2 * I (real part)                       *)
+(*  CONJUGATE * ORIGINAL for 3+4i: first column 25, 0                  *)
 (* ================================================================== *)
 
 Lemma conj_mul_real :

@@ -95,13 +95,13 @@ Lemma circle_entry_consistent :
   ce_has_ivt circle_entry = has_ivt (ce_topology circle_entry).
 Proof. reflexivity. Qed.
 
-(** IVT implies efficient search (concrete) *)
+(** At 128 points the interval cost is below the circle cost; the premise is not used *)
 Lemma ivt_implies_efficient :
   has_ivt Interval = true ->
   (topology_search_cost Interval 128 < topology_search_cost Circle 128)%nat.
 Proof. intros _. vm_compute. lia. Qed.
 
-(** No IVT implies linear search *)
+(** At 64 points the circle cost is 64; the premise is not used *)
 Lemma no_ivt_linear :
   has_ivt Circle = false ->
   topology_search_cost Circle 64 = 64%nat.

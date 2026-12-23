@@ -142,7 +142,7 @@ Proof.
   unfold Qeq. simpl. lia.
 Qed.
 
-(** Even shift: different from golden and full *)
+(** even_sft and golden_sft differ already in the trace of the first power *)
 Theorem even_different_from_golden :
   ~ (tr_pow even_sft 1 == tr_pow golden_sft 1).
 Proof.

@@ -1,8 +1,8 @@
 (** * SlaterKinetic.v — Kinetic Energy Matrix Elements for Slater Basis
     Elements: Discrete gradient, kinetic integral T_ab, kinetic energy
-    Roles:    Compute ⟨φ_a|-½∇²|φ_b⟩ via finite differences on lattice
+    Roles:    A finite-difference sum in place of ⟨φ_a|-½∇²|φ_b⟩ on the lattice
     Rules:    T_ab = (M/2) Σ_i (Δφ_a)(i)·(Δφ_b)(i); Δφ(i) = φ(i+1) - φ(i);
-              T_11 > 0 (kinetic energy non-negative)
+              T_11 > 0 and T_22 > 0 at ζ = 1, M = 3
     Status:   Stdlib
     STATUS: 12 Qed, 0 Admitted, 0 new axioms
     Author: Horsocrates | Date: March 2026
@@ -24,7 +24,7 @@ Definition grad (phi : nat -> Q) (i : nat) : Q := phi (S i) - phi i.
 (* ================================================================== *)
 (*  KINETIC ENERGY: gradient form                                      *)
 (*  T_ab = (M/2) Σ_{i=0}^{M-2} (Δφ_a)(i) · (Δφ_b)(i)               *)
-(*  This is the integration-by-parts form of -½∇²                     *)
+(*  Equality with -½∇² (integration by parts) is not proved here      *)
 (* ================================================================== *)
 
 Fixpoint sum_Q (f : nat -> Q) (n : nat) : Q :=
@@ -135,7 +135,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  |T_12| < T_11 (Cauchy-Schwarz for kinetic)                        *)
+(*  T_12² < T_11·T_22 (Cauchy-Schwarz inequality, one instance)       *)
 (* ================================================================== *)
 
 Lemma T_12_sq_lt_T_11_T_22 : T_12_val * T_12_val < T_11_val * T_22_val.

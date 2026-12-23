@@ -97,7 +97,7 @@ Qed.
 
 (** Clock gap depends on β: 3·exp(-β/2) *)
 (** Potts gap is constant: 3 *)
-(** So Clock gap < Potts gap for β > 0: *)
+(** At β = 1, M = 3 the clock difference is below 3: *)
 Lemma clock_gap_less_potts :
   clock3_lambda0 1 3 - clock3_lambda1 1 3 < 3.
 Proof.

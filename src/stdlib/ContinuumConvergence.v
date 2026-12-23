@@ -88,7 +88,7 @@ Proof.
   apply (proj1 (Qinv_lt_contravar c b Hc Hb)). exact Hcb.
 Qed.
 
-(** ★ Error decreasing: finer lattice = smaller error *)
+(** ★ For C > 0 the sequence decreases: the term at S K is below the term at K *)
 Lemma convergence_decreasing : forall C K,
   0 < C ->
   convergence_at_K C (S K) < convergence_at_K C K.
@@ -103,7 +103,7 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  CONVERGENCE TO ZERO                                                *)
+(*  EVENTUALLY BELOW 1/100 AND BELOW 1/10000 (C = 1)                   *)
 (* ================================================================== *)
 
 (** Helper: if n ≤ m then (S n)² ≤ (S m)² *)

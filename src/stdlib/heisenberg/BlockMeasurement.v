@@ -46,7 +46,7 @@ Definition block_comm_max (K B : nat) : Q :=
   | _ => 0
   end.
 
-(** Block uncertainty product dx*dp at block size B *)
+(** Table of block uncertainty products dx*dp at B = 1, 2, 4; every other B gives 0 *)
 Definition block_dxdp (K B : nat) : Q :=
   match B with
   | S O => 49#100
@@ -86,14 +86,14 @@ Lemma block_position_2_3 : block_position 2 3 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (* ================================================================== *)
-(*  Part V: Classical and Quantum Limits                               *)
+(*  Part V: Table Values at B=8 and B=1                               *)
 (* ================================================================== *)
 
 (** At B=K the commutator vanishes: classical limit *)
 Lemma classical_at_K : block_comm_max 8 8 == 0.
 Proof. vm_compute. reflexivity. Qed.
 
-(** At B=1 (full resolution) the commutator is maximal *)
+(** At B=1 the value is positive; it exceeds the B=2 value by commutator_decreases_2_1 *)
 Lemma quantum_at_1 : 0 < block_comm_max 8 1.
 Proof. vm_compute. reflexivity. Qed.
 

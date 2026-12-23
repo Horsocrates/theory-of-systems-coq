@@ -1,4 +1,4 @@
-(* ProcessPlaquetteFix.v — Error bounds on plaquette *)
+(* ProcessPlaquetteFix.v — Size of the first omitted terms; plaquette values below 1 *)
 From Stdlib Require Import QArith QArith_base Lia ZArith.
 From Stdlib Require Import Lqa.
 From ToS Require Import SeriesConvergence.
@@ -11,7 +11,7 @@ From ToS Require Import process.ProcessPlaquetteExtended.
 
 Open Scope Q_scope.
 
-(** Error bound: |P_{M+1} - P_M| <= bessel_term(0,M+1) + bessel_term(1,M+1) *)
+(** First omitted terms; |P_{M+1} - P_M| <= this sum is not proved here *)
 Definition bessel_error_bound (beta : Q) (M : nat) : Q :=
   bessel_term 0 (S M) beta + bessel_term 1 (S M) beta.
 
@@ -39,7 +39,7 @@ Proof. exact plaquette_b5_M3_lt_1. Qed.
 Lemma error_b1_M2_positive : 0 < bessel_error_bound 1 2.
 Proof. rewrite error_b1_M2. unfold Qlt; simpl; lia. Qed.
 
-(** Convergence: plaquette < 1 at sufficient M *)
+(** The plaquette value at beta = 1, M = 2 is less than 1 *)
 Lemma plaq_b1_valid : plaquette 1 2 < 1.
 Proof. rewrite plaquette_b1_M2. unfold Qlt; simpl; lia. Qed.
 
