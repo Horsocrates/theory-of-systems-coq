@@ -2,7 +2,7 @@
 
 _Generated from `lattice.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**29 files / 281 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=7 / s1=22 / s0=0
+**29 files / 281 Qed.** Score distribution: s5=0 / s4=0 / s3=0 / s2=6 / s1=23 / s0=0
 
 ---
 
@@ -654,7 +654,7 @@ _Generated from `lattice.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #587 - `src/lattice/RGFlowProcess.v` - score 2 (new-framing)
+## #587 - `src/lattice/RGFlowProcess.v` - score 1 (exposition)
 
 **RG flow as a P4 process over Q: toward the Gaussian fixed point**
 
@@ -676,7 +676,7 @@ _Generated from `lattice.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **`rg_is_process`** - RG-течение ЕСТЬ процесс (P4): дискретные шаги, ограничен, монотонно к гауссовой неподвижной точке над Q. Вена C в применении к RG: течение = процесс, не завершённая траектория. _(RG, process, gaussian-FP, vein-C)_
 
-**Uniqueness - score 2 (new-framing).** RG-течение как P4-ПРОЦЕСС над Q (к гауссовой неподвижной точке, ограничен) — вена C в RG.
+**Uniqueness - score 1 (exposition).** RG-течение как P4-ПРОЦЕСС над Q (к гауссовой неподвижной точке, ограничен) — вена C в RG.
 > _Caveat:_ RG-течение к GFP классично; ново — P4/процесс-обрамление.
 
 ---

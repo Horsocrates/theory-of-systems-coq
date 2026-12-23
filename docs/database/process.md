@@ -2,7 +2,7 @@
 
 _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**382 files / 6183 Qed.** Score distribution: s5=0 / s4=19 / s3=175 / s2=137 / s1=38 / s0=13
+**382 files / 6183 Qed.** Score distribution: s5=0 / s4=19 / s3=173 / s2=138 / s1=39 / s0=13
 
 ---
 
@@ -1954,7 +1954,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #733 - `src/process/ProcessConvergenceRates.v` - score 3 (new-framing)
+## #733 - `src/process/ProcessConvergenceRates.v` - score 2 (methods)
 
 **Four convergence RATES as P4 predictions (Bessel super-exp, Polyakov geometric, plaquette, RG)**
 
@@ -1994,7 +1994,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`convergence_rate_bessel`** - Сверх-экспоненциальная скорость, засвидетельствованная тремя конкретными рациональными границами (1/50, 1/1000, 1/100000 на M=2,3,4) плюс заимствованной error_bound_M5. Каждый шаг порядка добавляет ~2 десятичных порядка точности — отпечаток множителя 1/(M!)^2 ряда Бесселя. Доказательства — чистый unfold; Qlt; lia на малых M. Классическая численность (усечение ряда Бесселя для характера группы); ново только прочтение 'темп = предсказание'. _(bessel, super-exponential, rate, rational-bound)_
 - **`polyakov_decays`** - Геометрическое затухание петли Полякова: L(N) = <P>^N с <P> = 9/20, поэтому (9/20)^2 < 9/20 < 1 и half_life_1 даёт 9/20 < 1/2 (полураспад за один шаг). Чистый степенной закон над Q; темп = <P> на шаг. Это конфайнмент-наблюдаемая (петля Полякова -> 0 в конфайн-фазе), переоформленная как точная рациональная геометрическая прогрессия на малой решётке. _(polyakov, geometric, confinement, decay-rate)_
 
-**Uniqueness - score 3 (new-framing).** Четыре скорости сходимости (Бессель сверх-экспонента, Поляков геометрия, плакетта монотонно, RG геометрия) собраны как P4-предсказания с машинно-проверенными рациональными границами; тезис — 'СКОРОСТЬ сходимости процесса и есть физика'.
+**Uniqueness - score 2 (methods).** Четыре скорости сходимости (Бессель сверх-экспонента, Поляков геометрия, плакетта монотонно, RG геометрия) собраны как P4-предсказания с машинно-проверенными рациональными границами; тезис — 'СКОРОСТЬ сходимости процесса и есть физика'.
 > _Caveat:_ Все четыре факта о темпах классичны (усечение ряда Бесселя, степенной закон петли Полякова, монотонный подход <P>->1, геометрия RG). Доказаны лишь конкретные малые-M/beta рациональные неравенства; общий темп не доказан как теорема, RG-пункт цитируется. Рекламная фраза 'no other physics framework predicts convergence rates' — оверклейм. convergence_rates_count:=17 не равен фактическим 15 Qed.
 
 ---
@@ -10274,7 +10274,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #914 - `src/process/ProcessPlanckLength.v` - score 2 (methods)
+## #914 - `src/process/ProcessPlanckLength.v` - score 1 (exposition)
 
 **Planck length as a process: l_P^2 = kappa, defect>distance below scale = no sub-Planck structure (over Q)**
 
@@ -10318,7 +10318,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`no_sub_planck`** - Содержательная теорема файла: на конкретном масштабе 1/10 дефект(1/10)=\|1/10-1/2\|=2/5 > 1/10, т.е. встроенная неопределённость превосходит само расстояние — операциональная формулировка «нет измерения / нет структуры ниже планковского floor». Это P4-floor в миниатюре: ниже масштаба нет Element-разрешения. Честно: всё держится на ОПРЕДЕЛЕНИИ defect(l)=\|l-1/2\| с зашитой 1/2 (a posteriori выбранная решёточная нормировка), а не на выведенном принципе неопределённости; «1/2» это постулат масштаба, а не следствие. _(planck-floor, no-measurement, P4, definitional)_
 - **`below_planck_uncertain`** - Несущая Q-неравенство-лемма под no_sub_planck: defect_at_scale(1/10) > 1/10, доказана прямым vm_compute/lia над фиксированными рациональными. Демонстрирует приём всего файла — физический оператор floor сводится к одной разрешимой рациональной проверке. Значение целиком функция выбора 1/2 в defect. _(rational-inequality, vm_compute, floor)_
 
-**Uniqueness - score 2 (methods).** Планковский масштаб как процесс над Q: l_P^2=kappa, planck_process по разрешению, и операциональный floor «нет структуры под Планком» как разрешимое рациональное неравенство дефект>расстояние.
+**Uniqueness - score 1 (exposition).** Планковский масштаб как процесс над Q: l_P^2=kappa, planck_process по разрешению, и операциональный floor «нет структуры под Планком» как разрешимое рациональное неравенство дефект>расстояние.
 > _Caveat:_ Стандартная эвристика квантовой гравитации (нет смысла у длин ниже l_P). Здесь НИЧЕГО не выводится: l_P^2 ОПРЕДЕЛЁН как решёточная связь kappa, floor держится на ad-hoc defect(l)=|l-1/2| с постулированной 1/2. Это лейблинг/порядок-величины над Q, не теорема. Header drift: заявлено 25 Qed, фактически 16.
 
 ---
@@ -13678,7 +13678,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 ---
 
-## #987 - `src/process/ProcessSymBreaking.v` - score 3 (new-framing)
+## #987 - `src/process/ProcessSymBreaking.v` - score 2 (methods)
 
 **Нарушение симметрии: site-зависимое возмущение ломает Role-симметрию правила (масса из breaking)**
 
@@ -13725,7 +13725,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`broken_not_symmetric`** - ★ ОБРАЗЦОВО-ЧЕСТНЫЙ ПРОВАЛ (admit. Abort. — НЕ входит в среду, 0 Admitted): ~40 строк комментария-рассуждения, в котором автор обнаруживает, что первоначальное определение break_rule (возмущение по role(i)) само Role-симметрично, ибо Nat.eqb(role(i),target) зависит лишь от роли — значит сломать Role-симметрию через роль НЕЛЬЗЯ. Это и есть содержательный P4-урок: различитель обязан цепляться за Element (сайт). Файл сохраняет неудачную попытку как документацию, а не прячет её — редкий пример отрицательного результата в репозитории. _(aborted, honest-failure, role-vs-site, negative-result)_
 - **`breaking_is_phase_transition`** - Связывает процессную картину с переходом: breaking_process строит семейство систем со strength=n/100; на n=0 система несломана (breaking_at_0), а на n=1 уже не Role-симметрична (через site_break_destroys_symmetry). «Фаза» здесь — дискретный шаг конечного процесса, а не термодинамический предел; результат условен на тех же посылках (исходная симметрия + сайт-двойник). _(process, phase-transition, step-1)_
 
-**Uniqueness - score 3 (new-framing).** Нарушение Role-симметрии правила формализовано над ERR-решёткой с ключевым (и доказанным отрицательно) наблюдением: различитель обязан опираться на конкретный Element-сайт, а не на роль; чистая теорема site_break_destroys_symmetry + процессная картина перехода на шаге 1.
+**Uniqueness - score 2 (methods).** Нарушение Role-симметрии правила формализовано над ERR-решёткой с ключевым (и доказанным отрицательно) наблюдением: различитель обязан опираться на конкретный Element-сайт, а не на роль; чистая теорема site_break_destroys_symmetry + процессная картина перехода на шаге 1.
 > _Caveat:_ Калибровочное нарушение/Хиггс — классика; здесь комбинаторный пересказ над Q-решёткой. «Масса» только названа (mass_from_breaking = breaking_at_0, нет спектра). Понижение порядка 4→2 — один пример, не теорема. Две леммы (broken_not_symmetric, site_break_not_symmetric) ABORTED — ценны как честная документация провала, но это НЕ доказанные результаты. Заголовок «20 Qed» завышен.
 
 ---

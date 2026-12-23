@@ -2,7 +2,7 @@
 
 _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit the JSON._
 
-**48 files / 950 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=22 / s1=14 / s0=0
+**48 files / 950 Qed.** Score distribution: s5=0 / s4=1 / s3=11 / s2=21 / s1=15 / s0=0
 
 ---
 
@@ -863,7 +863,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 ---
 
-## #57 - `src/analysis/MeasureSynthesis.v` - score 2 (synthesis+observation)
+## #57 - `src/analysis/MeasureSynthesis.v` - score 1 (exposition)
 
 **Measure theory synthesis over Q**
 
@@ -885,7 +885,7 @@ _Generated from `analysis.json` by `generate.ps1` - do not edit by hand; edit th
 
 - **`measure theory chain synthesis`** - Сборка конструктивной теории меры над Q: ступенчатый интеграл → мера-из-интеграла → Фубини → DCT в одну цепочку. Синтез уже доказанных результатов, демонстрирующий когерентность Q-подхода к мере. _(synthesis, measure-theory)_
 
-**Uniqueness - score 2 (synthesis+observation).** Синтез конструктивной теории меры над Q (интеграл→мера→Фубини→DCT) в одну когерентную цепочку.
+**Uniqueness - score 1 (exposition).** Синтез конструктивной теории меры над Q (интеграл→мера→Фубини→DCT) в одну когерентную цепочку.
 > _Caveat:_ Сборка уже доказанного; ценность — демонстрация когерентности measure-from-integral подхода, не новый результат.
 
 ---
