@@ -243,49 +243,49 @@ Proof.
 Qed.
 
 (** Cumulative variance up to K *)
-Definition cumulative_variance (K : nat) : Q :=
+Definition inv_square_partial_sum (K : nat) : Q :=
   zeta_partial 2 K.
 
 (** Cumulative variance is bounded (ζ(2) converges) *)
-Lemma cumulative_variance_bounded : forall K,
-  cumulative_variance K <= 2.
+Lemma inv_square_partial_sum_bounded : forall K,
+  inv_square_partial_sum K <= 2.
 Proof.
-  intros K. unfold cumulative_variance.
+  intros K. unfold inv_square_partial_sum.
   apply Qlt_le_weak. apply Qlt_le_trans with (y := 2).
   - exact (zeta_partial_2_strict K).
   - lra.
 Qed.
 
 (** Cumulative variance is nonneg *)
-Lemma cumulative_variance_nonneg : forall K,
-  0 <= cumulative_variance K.
+Lemma inv_square_partial_sum_nonneg : forall K,
+  0 <= inv_square_partial_sum K.
 Proof.
-  intros K. unfold cumulative_variance.
+  intros K. unfold inv_square_partial_sum.
   apply Qlt_le_weak. apply zeta_partial_positive.
 Qed.
 
 (** Cumulative variance increases *)
-Lemma cumulative_variance_increasing : forall K,
-  cumulative_variance K <= cumulative_variance (S K).
+Lemma inv_square_partial_sum_increasing : forall K,
+  inv_square_partial_sum K <= inv_square_partial_sum (S K).
 Proof.
-  intros K. unfold cumulative_variance. apply zeta_partial_increasing.
+  intros K. unfold inv_square_partial_sum. apply zeta_partial_increasing.
 Qed.
 
 (** Variance step is nonneg *)
 Lemma variance_step_nonneg : forall K,
-  0 <= cumulative_variance (S K) - cumulative_variance K.
+  0 <= inv_square_partial_sum (S K) - inv_square_partial_sum K.
 Proof.
-  intros K. unfold cumulative_variance.
+  intros K. unfold inv_square_partial_sum.
   assert (H := zeta_partial_increasing 2 K). lra.
 Qed.
 
 (** Variance step ≤ 2 (crude bound from total variance) *)
 Lemma variance_step_bounded : forall K,
-  cumulative_variance (S K) - cumulative_variance K <= 2.
+  inv_square_partial_sum (S K) - inv_square_partial_sum K <= 2.
 Proof.
   intros K.
-  assert (Hb : cumulative_variance (S K) <= 2) by apply cumulative_variance_bounded.
-  assert (Hn : 0 <= cumulative_variance K) by apply cumulative_variance_nonneg.
+  assert (Hb : inv_square_partial_sum (S K) <= 2) by apply inv_square_partial_sum_bounded.
+  assert (Hn : 0 <= inv_square_partial_sum K) by apply inv_square_partial_sum_nonneg.
   lra.
 Qed.
 
@@ -328,14 +328,14 @@ Theorem reflection_and_series_facts :
   (* M2: the average of σ and 1-σ is 1/2 *)
   (forall sigma, (sigma + reflect_sigma sigma) / 2 == critical_line) /\
   (* M3: partial sums of 1/n² are at most 2 *)
-  (forall K, cumulative_variance K <= 2) /\
+  (forall K, inv_square_partial_sum K <= 2) /\
   (* M4: the deviations of σ and 1-σ add up to 0 *)
   paired_deviations_cancel.
 Proof.
   split; [|split; [|split]].
   - exact perturbation_decreasing.
   - exact average_is_half.
-  - exact cumulative_variance_bounded.
+  - exact inv_square_partial_sum_bounded.
   - exact paired_deviations_cancel_holds.
 Qed.
 
@@ -353,8 +353,8 @@ Theorem zero_migration_summary :
   (forall sigma, reflect_sigma (reflect_sigma sigma) == sigma) /\
   (forall sigma, deviation sigma + deviation (reflect_sigma sigma) == 0) /\
   (* Variance *)
-  (forall K, 0 <= cumulative_variance K) /\
-  (forall K, cumulative_variance K <= 2) /\
+  (forall K, 0 <= inv_square_partial_sum K) /\
+  (forall K, inv_square_partial_sum K <= 2) /\
   (* Conditional: unbiased → centered *)
   paired_deviations_cancel /\
   (* Computability *)
@@ -365,8 +365,8 @@ Proof.
   - exact perturbation_decreasing.
   - exact reflect_involution.
   - exact paired_deviation_zero.
-  - exact cumulative_variance_nonneg.
-  - exact cumulative_variance_bounded.
+  - exact inv_square_partial_sum_nonneg.
+  - exact inv_square_partial_sum_bounded.
   - exact paired_deviations_cancel_holds.
   - intros K. destruct (inv_succ_term K) as [num den]. exists num, den. reflexivity.
 Qed.
@@ -400,10 +400,10 @@ Check variance_term.
 Check variance_term_nonneg.
 Check variance_term_eq.
 Check variance_le_perturbation.
-Check cumulative_variance.
-Check cumulative_variance_bounded.
-Check cumulative_variance_nonneg.
-Check cumulative_variance_increasing.
+Check inv_square_partial_sum.
+Check inv_square_partial_sum_bounded.
+Check inv_square_partial_sum_nonneg.
+Check inv_square_partial_sum_increasing.
 Check variance_step_nonneg.
 Check variance_step_bounded.
 Check paired_deviations_cancel.

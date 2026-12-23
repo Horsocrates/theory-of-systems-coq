@@ -61,7 +61,7 @@ Definition extra_assumptions (n : NailedSet) : nat :=
   | TwoNail => 2%nat   (* needs: both endpoints specified *)
   end.
 
-Lemma occam_ph_simplest : extra_assumptions PH_nail = 0%nat.
+Lemma assigned_count_ph_0 : extra_assumptions PH_nail = 0%nat.
 Proof. reflexivity. Qed.
 
 Lemma occam_bb_needs_one : extra_assumptions BB_nail = 1%nat.

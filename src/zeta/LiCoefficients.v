@@ -328,7 +328,7 @@ Definition li_linear_model_nonneg_all : Prop :=
     0 <= li_linear_model n.
 
 (** Holds because n/50 ≥ 0; nothing about the zeros of zeta is used *)
-Theorem li_criterion_holds : li_linear_model_nonneg_all.
+Theorem li_linear_model_nonneg_holds : li_linear_model_nonneg_all.
 Proof.
   intros n Hn. apply li_lower_bound_nonneg.
 Qed.
@@ -370,7 +370,7 @@ Proof.
   split; [|split].
   - exact li_modulus_sq_at_half.
   - intros n. destruct (li_linear_model n) as [num den]. exists num, den. reflexivity.
-  - exact li_criterion_holds.
+  - exact li_linear_model_nonneg_holds.
 Qed.
 
 (** Partial sums of the zeta series are fractions and do not decrease; *)
@@ -414,7 +414,7 @@ Proof.
   - exact li_bound_on_line.
   - exact lambda_1_lower_pos.
   - exact lambda_2_lower_pos.
-  - exact li_criterion_holds.
+  - exact li_linear_model_nonneg_holds.
 Qed.
 
 (* ================================================================== *)
@@ -458,7 +458,7 @@ Check li_linear_model.
 Check li_lower_bound_nonneg.
 Check li_lower_bound_increasing.
 Check li_linear_model_nonneg_all.
-Check li_criterion_holds.
+Check li_linear_model_nonneg_holds.
 Check li_linear_model_is_fraction.
 Check li_on_line_nonneg.
 Check modulus_half_and_linear_model_facts.

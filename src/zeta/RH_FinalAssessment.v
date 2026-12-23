@@ -88,11 +88,11 @@ Qed.
 
 (** Theorem 5: Variance is bounded *)
 Theorem proved_variance_bounded : forall K,
-  0 <= cumulative_variance K /\ cumulative_variance K <= 2.
+  0 <= inv_square_partial_sum K /\ inv_square_partial_sum K <= 2.
 Proof.
   intros K. split.
-  - apply cumulative_variance_nonneg.
-  - apply cumulative_variance_bounded.
+  - apply inv_square_partial_sum_nonneg.
+  - apply inv_square_partial_sum_bounded.
 Qed.
 
 (** Theorem 6: Zeta process converges *)
@@ -296,7 +296,7 @@ Theorem zeta_grand_summary :
   (* Migration *)
   (forall sigma : Q,
     (sigma + reflect_sigma sigma) / 2 == critical_line) /\
-  (forall K, 0 <= cumulative_variance K <= 2).
+  (forall K, 0 <= inv_square_partial_sum K <= 2).
 Proof.
   split; [|split; [|split; [|split; [|split; [|split; [|split]]]]]].
   - exact zeta_process_cauchy.
@@ -307,8 +307,8 @@ Proof.
   - exact weil_equals_li.
   - exact average_is_half.
   - intros K. split.
-    + apply cumulative_variance_nonneg.
-    + apply cumulative_variance_bounded.
+    + apply inv_square_partial_sum_nonneg.
+    + apply inv_square_partial_sum_bounded.
 Qed.
 
 (* ================================================================== *)

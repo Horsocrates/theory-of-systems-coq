@@ -51,4 +51,4 @@ Proof. unfold step_L1, step_memory. lia. Qed.
 
 (* Connection to distinction prior: starts at S_0 *)
 Lemma chain_starts_at_zero : S_0 == 0.
-Proof. exact process_starts_at_zero. Qed.
+Proof. exact S_0_eq_zero. Qed.

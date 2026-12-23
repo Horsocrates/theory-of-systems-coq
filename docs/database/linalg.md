@@ -163,7 +163,7 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 - **Role.** Iterative-eigenvalue leaf of the linalg branch. Self-contained (QArith).
 - **Counts.** Qed 18 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, QArith.Qabs, List, Lia, ZArith, Lqa; ToS: LinearAlgebra; ToS: CauchyReal; ToS: physics.InnerProductSpace; ToS: physics.QState; ToS: physics.QObservable; ToS: physics.Orthogonality; ToS: physics.SpinChain; ToS: physics.BornRule; ToS: SeriesConvergence; ToS: linalg.MatrixOps; ToS: linalg.EigenvalueTheory
-- **E/R/R.** _Elements:_ степенные итерации; отношение Рэлея. _Roles:_ степенной метод = роль-процесс приближения доминирующего собственного значения. _Rules:_ rayleigh_scale_invariant; power_iterate_diag_basis; convergence_rate_diag_bound. _P4:_ каждая итерация конечна над Q (Element); сходимость к собственному значению — role-limit процесса.
+- **E/R/R.** _Elements:_ степенные итерации; отношение Рэлея. _Roles:_ степенной метод = роль-процесс приближения доминирующего собственного значения. _Rules:_ rayleigh_scale_invariant; power_iterate_diag_basis; Qpow_le_1_below_1. _P4:_ каждая итерация конечна над Q (Element); сходимость к собственному значению — role-limit процесса.
 - **Classical counterpart.** The power iteration and the Rayleigh quotient (scale-invariant, extracts the dominant eigenvalue, self-adjoint) are standard numerical linear algebra; here a Q formalization with a diagonal convergence-rate bound.
 - **Tags.** power-method, rayleigh, convergence, methods
 
@@ -174,11 +174,11 @@ _Generated from `linalg.json` by `generate.ps1` - do not edit by hand; edit the 
 | `rayleigh_quotient/_eigenvalue/_scale_invariant/_of_id/_of_diag_basis` | Definition/Theorem | ★ отношение Рэлея, масштаб-инвариантность |
 | `power_iterate/_zero/_step/_id/diag_row_dot_basis/_diag_basis/Qpow_nonzero` | Fixpoint/Lemma/Theorem | степенная итерация |
 | `rayleigh_diag_basis_constant/power_iterate_scale/_add/rayleigh_symmetric_selfadjoint/_nonneg_diag_basis` | Theorem | Рэлей постоянен на базисе, self-adjoint |
-| `convergence_rate_diag_bound/power_ratio_decreasing/power_method_summary` | Theorem | ★ скорость сходимости |
+| `Qpow_le_1_below_1/power_ratio_decreasing/power_method_summary` | Theorem | ★ скорость сходимости |
 
 **Key lemmas (deep):**
 
-- **`convergence_rate_diag_bound`** - Степенной метод сходится к доминирующему собственному значению с оценённой скоростью (power_ratio_decreasing) — собственное значение как role-limit итерационного процесса. Стандартный численный метод, формализованный над Q. _(power-method, convergence, rayleigh)_
+- **`Qpow_le_1_below_1`** - Степенной метод сходится к доминирующему собственному значению с оценённой скоростью (power_ratio_decreasing) — собственное значение как role-limit итерационного процесса. Стандартный численный метод, формализованный над Q. _(power-method, convergence, rayleigh)_
 
 **Uniqueness - score 2 (methods).** Степенной метод над Q: отношение Рэлея (масштаб-инвариантно, self-adjoint) + оценка скорости сходимости к доминирующему собственному значению.
 > _Caveat:_ Степенной метод и отношение Рэлея — стандартная числ. линалгебра; вклад — Q-формализация-процесс, не новый алгоритм.

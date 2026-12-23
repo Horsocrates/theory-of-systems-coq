@@ -7592,9 +7592,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Counts.** Qed 21 / Admitted 0 / axioms 1
 - **Imports.** Stdlib: QArith QArith.Qabs Lia ZArith Lqa; process.ProcessCore; process.ProcessArithmetic; process.ProcessBounds; process.ProcessFiniteDim
 - **E/R/R.** _Elements:_ L2Element = nat→Q (коэффициенты); norm_process n = Σ_{k<n} f_k² ∈ Q; ip_process, L2_dist — процессы (nat→Q); граница B ∈ Q. _Roles:_ norm_process = роль «монотонно растущая частичная норма»; in_L2 = роль «норм-процесс ограничен»; ip_process = роль «частичное скалярное произведение»; L2_dist = роль псевдометрики. _Rules:_ норма монотонна и nonneg; ограничена ⟹ Коши (monotone_bounded_Cauchy); ⟨f,g⟩² ≤ ‖f‖²‖g‖² (Cauchy–Schwarz); Parseval ‖f‖²=Σf_k²; Bessel ‖f‖²_n ≤ B; ℓ² = процесс {Qⁿ}, НЕ завершённое гильбертово пространство (P4). _P4:_ 
-- **Classical counterpart.** The sequence space ℓ² (square-summable sequences) as a Hilbert space, with the Cauchy–Schwarz inequality, Bessel's inequality, Parseval's identity, and ℓ² completeness (Riesz–Fischer). DIFFERS here: ℓ² is re-cast as the POTENTIAL process {Qⁿ} (n→∞), 'membership' = boundedness of the monotone norm process (⟹ Cauchy), and everything is finite/per-slice over Q with NO completed Hilbert space — Parseval/Bessel are stated in finite (partial-sum) form, and 'completeness' is only a uniform bound on bounded Cauchy sequences (L2_complete_bound), NOT a constructed limit element.
+- **Classical counterpart.** The sequence space ℓ² (square-summable sequences) as a Hilbert space, with the Cauchy–Schwarz inequality, Bessel's inequality, Parseval's identity, and ℓ² completeness (Riesz–Fischer). DIFFERS here: ℓ² is re-cast as the POTENTIAL process {Qⁿ} (n→∞), 'membership' = boundedness of the monotone norm process (⟹ Cauchy), and everything is finite/per-slice over Q with NO completed Hilbert space — Parseval/Bessel are stated in finite (partial-sum) form, and 'completeness' is only a uniform bound on bounded Cauchy sequences (L2_family_common_bound), NOT a constructed limit element.
 - **Tags.** l2, hilbert-space, cauchy-schwarz, parseval, bessel, completeness, process-real, P4, process
-- **Notes.** STATUS header says 25 Qed — ACTUAL 21 Qed (header drift: header says 25, actual 21). 0 own axioms; 0 Admitted. 'Completeness' here is only a uniform bound (L2_complete_bound), not a Riesz–Fischer limit construction.
+- **Notes.** STATUS header says 25 Qed — ACTUAL 21 Qed (header drift: header says 25, actual 21). 0 own axioms; 0 Admitted. 'Completeness' here is only a uniform bound (L2_family_common_bound), not a Riesz–Fischer limit construction.
 
 **Lemmas (31):**
 
@@ -7623,7 +7623,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `scale_in_L2` | Lemma | c·f ∈ ℓ² с границей c²B |
 | `L2_cauchy_seq` | Definition | последовательность Коши в ℓ²: разности малы по норме |
 | `L2_pointwise_cauchy` | Theorem | ★ ℓ²-Коши ⟹ покоординатная Коши (каждая координата) |
-| `L2_complete_bound` | Theorem | ограниченная Коши-последовательность имеет ограниченный предел (норм-оценка) |
+| `L2_family_common_bound` | Theorem | ограниченная Коши-последовательность имеет ограниченный предел (норм-оценка) |
 | `L2_dist` | Definition | ℓ²-расстояние = norm_sq_n(f−g) |
 | `L2_dist_nonneg` | Lemma | 0 ≤ L2_dist |
 | `L2_dist_sym` | Lemma | симметрия L2_dist |
@@ -7638,7 +7638,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`ip_bounded_by_norms`** - Конечномерное Cauchy–Schwarz ⟨f,g⟩²_n ≤ ‖f‖²_n‖g‖²_n, поднятое (через cauchy_schwarz_n из ProcessFiniteDim) на каждый срез процесса. Это несущая аналитическая лемма (даёт ip_process_diff_bounded и оправдывает ℓ²-скалярное произведение как процесс). Классика дословно — неравенство Коши–Буняковского–Шварца; новизна только в том, что оно живёт по-срезно над Q без перехода к пределу. _(cauchy-schwarz, inner-product, finite-dim, classical)_
 
 **Uniqueness - score 3 (new-framing).** ℓ² переосмыслено как ПОТЕНЦИАЛЬНЫЙ процесс {Qⁿ} (P4): принадлежность = ограниченность монотонного норм-процесса ⟹ Коши; Cauchy–Schwarz/Parseval/Bessel и оценка полноты — все по-срезно над Q, без завершённого гильбертова пространства.
-> _Caveat:_ Классика: пространство ℓ², Коши–Шварц, Бессель, Парсеваль, полнота (Рисс–Фишер). Здесь всё конечно/по-срезно: Парсеваль/Бессель — в частичной форме; «полнота» = лишь равномерная оценка ограниченной Коши-последовательности (L2_complete_bound), а не построенный предел-элемент. Ново только обрамление {Qⁿ}-процесс, не теоремы.
+> _Caveat:_ Классика: пространство ℓ², Коши–Шварц, Бессель, Парсеваль, полнота (Рисс–Фишер). Здесь всё конечно/по-срезно: Парсеваль/Бессель — в частичной форме; «полнота» = лишь равномерная оценка ограниченной Коши-последовательности (L2_family_common_bound), а не построенный предел-элемент. Ново только обрамление {Qⁿ}-процесс, не теоремы.
 
 ---
 

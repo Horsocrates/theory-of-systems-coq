@@ -176,17 +176,17 @@
     "err": {
       "elements": "степенные итерации; отношение Рэлея.",
       "roles": "степенной метод = роль-процесс приближения доминирующего собственного значения.",
-      "rules": "rayleigh_scale_invariant; power_iterate_diag_basis; convergence_rate_diag_bound.",
+      "rules": "rayleigh_scale_invariant; power_iterate_diag_basis; Qpow_le_1_below_1.",
       "p4": "каждая итерация конечна над Q (Element); сходимость к собственному значению — role-limit процесса."
     },
     "lemmas": [
       {"name": "rayleigh_quotient/_eigenvalue/_scale_invariant/_of_id/_of_diag_basis", "kind": "Definition/Theorem", "role": "★ отношение Рэлея, масштаб-инвариантность"},
       {"name": "power_iterate/_zero/_step/_id/diag_row_dot_basis/_diag_basis/Qpow_nonzero", "kind": "Fixpoint/Lemma/Theorem", "role": "степенная итерация"},
       {"name": "rayleigh_diag_basis_constant/power_iterate_scale/_add/rayleigh_symmetric_selfadjoint/_nonneg_diag_basis", "kind": "Theorem", "role": "Рэлей постоянен на базисе, self-adjoint"},
-      {"name": "convergence_rate_diag_bound/power_ratio_decreasing/power_method_summary", "kind": "Theorem", "role": "★ скорость сходимости"}
+      {"name": "Qpow_le_1_below_1/power_ratio_decreasing/power_method_summary", "kind": "Theorem", "role": "★ скорость сходимости"}
     ],
     "key_lemmas": [
-      {"name": "convergence_rate_diag_bound", "analysis": "Степенной метод сходится к доминирующему собственному значению с оценённой скоростью (power_ratio_decreasing) — собственное значение как role-limit итерационного процесса. Стандартный численный метод, формализованный над Q.", "tags": ["power-method", "convergence", "rayleigh"]}
+      {"name": "Qpow_le_1_below_1", "analysis": "Степенной метод сходится к доминирующему собственному значению с оценённой скоростью (power_ratio_decreasing) — собственное значение как role-limit итерационного процесса. Стандартный численный метод, формализованный над Q.", "tags": ["power-method", "convergence", "rayleigh"]}
     ],
     "uniqueness": {
       "score": 2,
