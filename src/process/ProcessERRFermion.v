@@ -153,7 +153,7 @@ Proof.
 Qed.
 
 (** The symmetric part of any Rule is symmetric *)
-Theorem gauge_preserves_bosonic :
+Theorem rule_symmetric_swap :
   (* Gauge transforms (Phase 18) act on Rules as: *)
   (* R'(i,j) = R(i,j) + g(i) - g(j) *)
   (* This transform does not occur in the statement: *)
@@ -162,7 +162,7 @@ Theorem gauge_preserves_bosonic :
 Proof. intros. apply symmetric_is_symmetric. Qed.
 
 (** The antisymmetric part of any Rule is antisymmetric *)
-Theorem gauge_preserves_fermionic :
+Theorem rule_antisymmetric_swap :
   (* The transform R' = R + g(i) - g(j) does not occur in the statement; *)
   (* invariance of the antisymmetric part under it is not claimed *)
   forall sys i j, rule_antisymmetric sys i j == - rule_antisymmetric sys j i.
@@ -208,7 +208,7 @@ Lemma exchange_sign_squared :
 Proof. split; ring. Qed.
 
 (** The decomposition R = S + A once more; spin does not occur in it *)
-Theorem discrete_spin_statistics :
+Theorem rule_decomposition_restated :
   (* Symmetric Rule <-> bosonic (exchange = +1) *)
   (* Antisymmetric Rule <-> fermionic (exchange = -1) *)
   (* No other option over Q (only +/-1 satisfies sigma^2 = 1): not proved here *)

@@ -151,10 +151,10 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 **Projective system, strengthened: finite-stage elements, commutators, unbounded spectra**
 
 - **Topic.** Strengthening lemmas: the constant Q-system projection is identity, P4 projective elements are finite at each stage and compatible, constant processes are projective elements, the self-commutator is zero, position spectrum is unbounded with growing eigenvalues, and norm-boundedness at stages.
-- **Role.** Auxiliary strengthening leaf for the projective branch. Self-contained (QArith). June 2026 wave-4 tail: position_eigenvalues_grow was the vacuous exists lambda == inject_Z n (never stated growth) -> strict monotone growth inject_Z n < inject_Z (S n).
+- **Role.** Auxiliary strengthening leaf for the projective branch. Self-contained (QArith). June 2026 wave-4 tail: inject_nat_succ_increases was the vacuous exists lambda == inject_Z n (never stated growth) -> strict monotone growth inject_Z n < inject_Z (S n).
 - **Counts.** Qed 13 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa; ToS: projective.ProjectiveSystem; ToS: projective.ProjectiveLimit; ToS: projective.QuantumTower; ToS: projective.ProcessOperator; ToS: LinearAlgebra
-- **E/R/R.** _Elements:_ проективные элементы (конечны на стадии); постоянные процессы. _Roles:_ усиливающие леммы — роль-поддержка системы. _Rules:_ P4_projective_element_finite_at_stage; commutator_self_is_zero; position_spectrum_unbounded. _P4:_ проективный элемент конечен на каждой стадии (Element); неограниченный спектр позиции — role-limit.
+- **E/R/R.** _Elements:_ проективные элементы (конечны на стадии); постоянные процессы. _Roles:_ усиливающие леммы — роль-поддержка системы. _Rules:_ proj_elem_stage_refl; commutator_self_is_zero; nat_exceeds_any_Q_bound. _P4:_ проективный элемент конечен на каждой стадии (Element); неограниченный спектр позиции — role-limit.
 - **Classical counterpart.** Strengthened/auxiliary projective-system lemmas; standard once ProjectiveSystem/ProjectiveLimit are in place.
 - **Tags.** projective, P4, strengthening, methods
 
@@ -163,14 +163,14 @@ _Generated from `projective.json` by `generate.ps1` - do not edit by hand; edit 
 | name | kind | role |
 |---|---|---|
 | `Q_const_sys_projection/const_sys_proj_id` | Theorem | проекция постоянной системы = id |
-| `P4_projective_element_finite_at_stage/_compatibility/const_process_is_proj_elem` | Theorem | ★ проективный элемент конечен на стадии |
+| `proj_elem_stage_refl/P4_projective_compatibility/const_process_is_proj_elem` | Theorem | ★ проективный элемент конечен на стадии |
 | `commutator_self_is_zero/_structural` | Theorem | [a,a]=0, структура |
-| `position_spectrum_unbounded/position_eigenvalues_grow` | Theorem | ★ спектр позиции неограничен |
+| `nat_exceeds_any_Q_bound/inject_nat_succ_increases` | Theorem | ★ спектр позиции неограничен |
 | `is_norm_bounded/norm_sq_nonneg_at/zero_norm_at/eigenstate_at_stage/projective_strengthened_synthesis` | Definition/Lemma/Theorem | ограниченность нормы, итог |
 
 **Key lemmas (deep):**
 
-- **`P4_projective_element_finite_at_stage`** - Усиление: каждый проективный (P4) элемент конечен на любой стадии и совместим между стадиями — формальная гарантия, что вена C никогда не требует завершённого бесконечного объекта. _(P4, finite-stage, projective)_
+- **`proj_elem_stage_refl`** - Усиление: каждый проективный (P4) элемент конечен на любой стадии и совместим между стадиями — формальная гарантия, что вена C никогда не требует завершённого бесконечного объекта. _(P4, finite-stage, projective)_
 
 **Uniqueness - score 2 (methods).** Усиливающие леммы проективной системы: конечность элементов на стадии, [a,a]=0, неограниченный спектр позиции как role-limit.
 > _Caveat:_ Вспомогательные леммы поверх ProjectiveSystem/ProjectiveLimit; стандартны при наличии базовой конструкции.

@@ -182,7 +182,7 @@ Proof.
 Qed.
 
 (** Proved: Tr(AB) = Tr(BA) for 2x2 matrices. The lines below are a reading *)
-Theorem abelian_is_special_case :
+Theorem trace_cyclic_2_restated :
   (* na_dim = 1: Rules are Q scalars, multiplication commutes *)
   (* Phase 18 abelian gauge = Phase 32 with na_dim = 1 *)
   (* Non-abelian (na_dim >= 2) is the general case *)

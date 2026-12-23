@@ -45,7 +45,7 @@ Proof.
 Qed.
 
 (** R(i,i) equals itself; a nonzero value is given by constant_self_nonzero *)
-Lemma boson_self_interaction : forall sys i,
+Lemma boson_diagonal_refl : forall sys i,
   is_bosonic sys ->
   (i < err_nsites sys)%nat ->
   err_rule sys i i == err_rule sys i i.
@@ -133,7 +133,7 @@ Proof.
 Qed.
 
 (** Shell structure: n_roles determines max occupancy *)
-Theorem shell_structure :
+Theorem max_occupation_is_nroles :
   (* For atomic orbitals: Role = (n, l, ml, ms) quantum numbers *)
   (* n Roles at each site -> max n fermions per site *)
   (* The statement unfolds the definition; the periodic table is a reading *)
@@ -141,7 +141,7 @@ Theorem shell_structure :
 Proof. intros. apply n_role_max_n. Qed.
 
 (** Proved: the constant Rule is nonzero on the diagonal. Below: a reading *)
-Theorem bosonic_no_limit :
+Theorem constant_rule_diagonal_nonzero :
   (* For bosonic systems: R(e,e) != 0 in general *)
   (* No exclusion, unlimited occupation *)
   (* Example: photons in a laser cavity *)
@@ -189,7 +189,7 @@ Proof.
 Qed.
 
 (** The weight of a two-site path is the value of the Rule *)
-Theorem fermionic_wilson_sign :
+Theorem path_weight_two_restated :
   (* Not proved here: if a loop has an odd number of edge reversals, *)
   (* its weight is negative, if even, positive; *)
   (* the sign = (-1)^(number of exchanges) *)
@@ -199,7 +199,7 @@ Theorem fermionic_wilson_sign :
 Proof. intros. apply path_weight_two. Qed.
 
 (** Connection to lattice fermion determinant *)
-Theorem fermion_path_sum_finite :
+Theorem path_weight_empty_restated :
   (* Proved: the weight of the empty path is 1 *)
   (* A sum over paths is not defined in this file *)
   (* The discrete fermionic path integral is a reading *)

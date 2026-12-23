@@ -46,8 +46,8 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 | `margin_positive` | Lemma |  |
 | `zeta_k_at_0_in_tree` | Lemma |  |
 | `is_critical_epsilon` | Definition |  |
-| `critical_epsilon_concept` | Lemma |  |
-| `critical_epsilon_bracketed` | Lemma |  |
+| `zeta_partial_stage0_is_one` | Lemma |  |
+| `eps_midpoint_exists` | Lemma |  |
 | `zero_vs_approx` | Lemma |  |
 | `strip_on_line_implies_re_to_half` | Lemma |  |
 | `strip_re_to_half_implies_self_reflect` | Lemma |  |
@@ -130,7 +130,7 @@ _Generated from `zeta.json` by `generate.ps1` - do not edit by hand; edit the JS
 |---|---|---|
 | `arithmetic_heisenberg_synthesis noncommutative_arithmetic commutator_growth mobius_spin_types critical_hierarchy ising_structure mertens_oscillation` | Theorem | синтез Гейзенберг-аналогий |
 | `commutator_trace_nonpositive` | Theorem |  |
-| `zero_theorem_analogy` | Theorem |  |
+| `zero_locus_labels_distinct` | Theorem |  |
 | `pnt_accuracy` | Theorem |  |
 | `hub_structure` | Theorem |  |
 

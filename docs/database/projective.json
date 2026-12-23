@@ -158,24 +158,24 @@
     "classical_counterpart": "Strengthened/auxiliary projective-system lemmas; standard once ProjectiveSystem/ProjectiveLimit are in place.",
     "title": "Projective system, strengthened: finite-stage elements, commutators, unbounded spectra",
     "topic": "Strengthening lemmas: the constant Q-system projection is identity, P4 projective elements are finite at each stage and compatible, constant processes are projective elements, the self-commutator is zero, position spectrum is unbounded with growing eigenvalues, and norm-boundedness at stages.",
-    "role": "Auxiliary strengthening leaf for the projective branch. Self-contained (QArith). June 2026 wave-4 tail: position_eigenvalues_grow was the vacuous exists lambda == inject_Z n (never stated growth) -> strict monotone growth inject_Z n < inject_Z (S n).",
+    "role": "Auxiliary strengthening leaf for the projective branch. Self-contained (QArith). June 2026 wave-4 tail: inject_nat_succ_increases was the vacuous exists lambda == inject_Z n (never stated growth) -> strict monotone growth inject_Z n < inject_Z (S n).",
     "qed": 13, "admitted": 0, "axioms": 0,
     "imports": ["Stdlib: QArith, Qabs, Lia, ZArith, List, Lqa", "ToS: projective.ProjectiveSystem", "ToS: projective.ProjectiveLimit", "ToS: projective.QuantumTower", "ToS: projective.ProcessOperator", "ToS: LinearAlgebra"],
     "err": {
       "elements": "проективные элементы (конечны на стадии); постоянные процессы.",
       "roles": "усиливающие леммы — роль-поддержка системы.",
-      "rules": "P4_projective_element_finite_at_stage; commutator_self_is_zero; position_spectrum_unbounded.",
+      "rules": "proj_elem_stage_refl; commutator_self_is_zero; nat_exceeds_any_Q_bound.",
       "p4": "проективный элемент конечен на каждой стадии (Element); неограниченный спектр позиции — role-limit."
     },
     "lemmas": [
       {"name": "Q_const_sys_projection/const_sys_proj_id", "kind": "Theorem", "role": "проекция постоянной системы = id"},
-      {"name": "P4_projective_element_finite_at_stage/_compatibility/const_process_is_proj_elem", "kind": "Theorem", "role": "★ проективный элемент конечен на стадии"},
+      {"name": "proj_elem_stage_refl/P4_projective_compatibility/const_process_is_proj_elem", "kind": "Theorem", "role": "★ проективный элемент конечен на стадии"},
       {"name": "commutator_self_is_zero/_structural", "kind": "Theorem", "role": "[a,a]=0, структура"},
-      {"name": "position_spectrum_unbounded/position_eigenvalues_grow", "kind": "Theorem", "role": "★ спектр позиции неограничен"},
+      {"name": "nat_exceeds_any_Q_bound/inject_nat_succ_increases", "kind": "Theorem", "role": "★ спектр позиции неограничен"},
       {"name": "is_norm_bounded/norm_sq_nonneg_at/zero_norm_at/eigenstate_at_stage/projective_strengthened_synthesis", "kind": "Definition/Lemma/Theorem", "role": "ограниченность нормы, итог"}
     ],
     "key_lemmas": [
-      {"name": "P4_projective_element_finite_at_stage", "analysis": "Усиление: каждый проективный (P4) элемент конечен на любой стадии и совместим между стадиями — формальная гарантия, что вена C никогда не требует завершённого бесконечного объекта.", "tags": ["P4", "finite-stage", "projective"]}
+      {"name": "proj_elem_stage_refl", "analysis": "Усиление: каждый проективный (P4) элемент конечен на любой стадии и совместим между стадиями — формальная гарантия, что вена C никогда не требует завершённого бесконечного объекта.", "tags": ["P4", "finite-stage", "projective"]}
     ],
     "uniqueness": {
       "score": 2,

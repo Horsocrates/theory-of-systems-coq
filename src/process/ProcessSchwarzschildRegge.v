@@ -225,7 +225,7 @@ Qed.
 (** At each K: a finite lattice with specific edge lengths *)
 (** Proved: three values at M = 5, ell = 1 *)
 (** total_curvature sums the shells 0 .. K-1; the lattice does not end at kH *)
-Theorem black_hole_is_process :
+Theorem schwarzschild_three_values :
   schwarzschild_factor 5 1 9 == 0 /\
   0 < schwarzschild_factor 5 1 19 /\
   schwarz_time_edge 5 1 1 19 == 1 # 2.
@@ -235,7 +235,7 @@ Proof.
   apply concrete_time_edge.
 Qed.
 
-Theorem schwarzschild_no_singularity :
+Theorem ell_positive_restated :
   (* Every edge of the lattice is a number in Q *)
   (* Shell 0 has radius ell; r = 0 is not a shell *)
   (* The formula says only: 0 < ell implies 0 < ell *)

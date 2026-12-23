@@ -104,11 +104,11 @@ Qed.
    2    2    19/27=0.704        0.6978         0.8%
 *)
 
-Theorem plaquette_accuracy_b1_M1 :
+Theorem plaquette_value_b1_M1 :
   plaquette 1 1 == 9 # 20.
 Proof. exact plaquette_b1_M1. Qed.
 
-Theorem plaquette_accuracy_b2_M2 :
+Theorem plaquette_value_b2_M2 :
   plaquette 2 2 == 19 # 27.
 Proof. exact plaquette_b2_M2. Qed.
 

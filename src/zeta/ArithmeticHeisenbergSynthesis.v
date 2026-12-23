@@ -124,7 +124,7 @@ Qed.
 
 (* === Lee-Yang vs RH: structural parallel with key distinction === *)
 
-Theorem zero_theorem_analogy :
+Theorem zero_locus_labels_distinct :
   (* Both constrain zeros to codim-1 *)
   lee_yang_locus <> random_locus /\
   rh_locus <> random_locus /\

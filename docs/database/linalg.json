@@ -12,12 +12,12 @@
     "err": {
       "elements": "собственные значения; диагональные матрицы; спектральный зазор.",
       "roles": "локализация = роль (Гершгорин/Рэлей); ионизация как роль-накопление спектра.",
-      "rules": "power_method_finds_eigenvalue; rayleigh_variational_bound; ionization_from_accumulation.",
+      "rules": "rayleigh_basis_vec_diag_entry; rayleigh_at_eigenvector; ionization_from_accumulation.",
       "p4": "конечные собственные значения над Q (Element); ионизация = точка накопления спектра (role-limit)."
     },
     "lemmas": [
-      {"name": "eigenvalue_localized_diag/power_method_finds_eigenvalue/hydrogen_eigenvalues_bound/spectral_gap_ground", "kind": "Theorem", "role": "локализация, степенной метод, зазор"},
-      {"name": "process_eigenvalue_connection/rayleigh_variational_bound/rayleigh_extracts_diagonal/ionization_from_accumulation/gershgorin_hydrogen_diag", "kind": "Theorem", "role": "★ ионизация из накопления спектра"},
+      {"name": "eigenvalue_localized_diag/rayleigh_basis_vec_diag_entry/hydrogen_eigenvalues_bound/spectral_gap_ground", "kind": "Theorem", "role": "локализация, степенной метод, зазор"},
+      {"name": "diag_entry_is_eigenvalue/rayleigh_at_eigenvector/rayleigh_extracts_diagonal/ionization_from_accumulation/gershgorin_hydrogen_diag", "kind": "Theorem", "role": "★ ионизация из накопления спектра"},
       {"name": "verification_2x2_diag/_2x2_symmetric/verified_results/open_questions/eigenvalue_ionization_main/total_count", "kind": "Theorem", "role": "верификации, итог"}
     ],
     "key_lemmas": [

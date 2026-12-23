@@ -82,8 +82,8 @@ Theorem level3_process_adjunction :
 Proof.
   exists geom_gauge_process_adjunction.
   split.
-  - exact unit_defect_vanishes.
-  - exact counit_defect_vanishes.
+  - exact unit_defect_process_cauchy.
+  - exact counit_defect_process_cauchy.
 Qed.
 
 (** ★ Three-level result: the hierarchy of adjunction approximations *)
@@ -101,8 +101,8 @@ Proof.
   - apply exists_non_half_geometry.
   - exact weak_unit_vertices.
   - exact weak_counit_vertices.
-  - exact unit_defect_vanishes.
-  - exact counit_defect_vanishes.
+  - exact unit_defect_process_cauchy.
+  - exact counit_defect_process_cauchy.
 Qed.
 
 (* ================================================================== *)
@@ -138,8 +138,8 @@ Theorem P1_for_physics :
     ProcessCore.is_Cauchy (counit_defect_process gc).
 Proof.
   intros. split.
-  - apply unit_defect_vanishes.
-  - apply counit_defect_vanishes.
+  - apply unit_defect_process_cauchy.
+  - apply counit_defect_process_cauchy.
 Qed.
 
 (** ★ P4 (Process) for physics. Stated: a record ProcessAdjunction exists.
@@ -224,8 +224,8 @@ Proof.
   split; [| split; [| split; [| split; [| split]]]].
   - apply exists_non_half_geometry.
   - intros G e H. exact (GF_uniform_lengths G e H).
-  - exact unit_defect_vanishes.
-  - exact counit_defect_vanishes.
+  - exact unit_defect_process_cauchy.
+  - exact counit_defect_process_cauchy.
   - apply defect_unit_empty.
   - exact GF_idempotent_vertices.
 Qed.

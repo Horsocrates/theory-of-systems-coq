@@ -573,7 +573,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `cubic_anomaly_empty` | Lemma | A3[]==0 |
 | `linear_anomaly_empty` | Lemma | A1[]==0 |
 | `quadratic_anomaly_empty` | Lemma | A2[]==0 |
-| `anomalies_are_rational` | Theorem | все три аномалии рациональны (формально: обнуляются на пустом наборе) — конъюнкция трёх empty-лемм |
+| `empty_three_anomalies_zero` | Theorem | все три аномалии рациональны (формально: обнуляются на пустом наборе) — конъюнкция трёх empty-лемм |
 | `is_anomaly_free` | Definition | cubic==0 /\ linear==0 — критерий согласованности |
 | `empty_anomaly_free` | Lemma | пустой набор тривиально anomaly-free |
 | `cubic_anomaly_single` | Lemma | A3[mkFermSpec q n] == n*q^3 |
@@ -582,8 +582,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `not_all_anomaly_free` | Lemma | ★ один фермион заряда 1 НЕ anomaly-free (A3=1<>0) |
 | `inject_Z_of_nat_pos` | Lemma | вспомогательное: 0<n -> 0<inject_Z n |
 | `anomaly_requires_balance` | Theorem | ★ для двух видов: anomaly-free + положительный заряд f1 => заряд f2 отрицателен (баланс зарядов) |
-| `anomaly_from_err` | Theorem | комментарий-теорема: E/R/R-обрамление, тело = empty_anomaly_free |
-| `anomaly_is_consistency` | Theorem | комментарий-теорема: физичность требует A=0, тело = not_all_anomaly_free |
+| `empty_matter_anomaly_free` | Theorem | комментарий-теорема: E/R/R-обрамление, тело = empty_anomaly_free |
+| `unit_charge_not_anomaly_free` | Theorem | комментарий-теорема: физичность требует A=0, тело = not_all_anomaly_free |
 
 **Key lemmas (deep):**
 
@@ -591,7 +591,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`not_all_anomaly_free`** - Минимальный контрпример-двигатель: единичный фермион заряда 1 даёт A3=1<>0, значит не каждая E/R/R-конфигурация физична. Тривиально вычислительно (change inject_Z 1 -> 1; lra), но несёт концептуальную нагрузку файла: anomaly-free — нетривиальное ограничение, а не данность. _(counterexample, consistency-constraint)_
 
 **Uniqueness - score 3 (new-framing).** Калибровочная аномалия как ТОЧНОЕ рациональное число на конечном списке фермионных зарядов-ролей, с проверяемым над Q критерием anomaly-free и доказанным балансом знаков заряда при двувидовом сокращении.
-> _Caveat:_ Стандартная физика аномалий (ABJ, условия sum q^3=0, sum q=0). Здесь нет петлевого вывода — коэффициенты введены по определению, эквивалентность 'физично<=>A=0' постулирована комментарий-теоремами (anomaly_from_err/anomaly_is_consistency имеют тривиальные тела). Содержательно доказан лишь двувидовой баланс знаков.
+> _Caveat:_ Стандартная физика аномалий (ABJ, условия sum q^3=0, sum q=0). Здесь нет петлевого вывода — коэффициенты введены по определению, эквивалентность 'физично<=>A=0' постулирована комментарий-теоремами (empty_matter_anomaly_free/anomaly_is_consistency имеют тривиальные тела). Содержательно доказан лишь двувидовой баланс знаков.
 
 ---
 
@@ -625,7 +625,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `sm_cubic_anomaly` | Lemma | A3(SM) == 0 (vm_compute) |
 | `sm_anomaly_cancels` | Theorem | ★ КЛЮЧЕВАЯ: SM-набор anomaly-free над Q |
 | `sm_quadratic_nonzero` | Lemma | A2(SM) <> 0 (нормально: зануляются только cubic+grav) |
-| `sm_is_chiral` | Theorem | комментарий-теорема: SM киральна (5 видов, не (q,-q)-пары); тело = (5>2)%nat |
+| `five_gt_two` | Theorem | комментарий-теорема: SM киральна (5 видов, не (q,-q)-пары); тело = (5>2)%nat |
 
 **Key lemmas (deep):**
 
@@ -633,7 +633,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **`vectorlike_anomaly_free`** - Структурный контраст к SM: пары (q,-q) равной кратности зануляют и A1, и A3 ТОЖДЕСТВЕННО (через ring, для любого q,n) — это 'тривиальные' решения. Вместе с тем, что SM киральна и (5>2), файл проводит наблюдение 'vector-like легки, chiral-решения нетривиальны и редки'. Доказательства тривиальны (ring/lra); ценность — постановка дихотомии тривиальное/нетривиальное решение как Element-перечисления. _(vector-like, chiral, dichotomy)_
 
 **Uniqueness - score 3 (new-framing).** Решения уравнений аномалий как явное Q-перечисление: vector-like (q,-q) тождественно безопасны (ring), а SM — конкретное проверенное vm_compute киральное решение; дихотомия тривиальное/нетривиальное решение в E/R/R-обрамлении.
-> _Caveat:_ Известная физика сокращения аномалий СМ. Заряды (1/6,-2/3,1/3,-1/2,1) ВВЕДЕНЫ по определению, не выведены — это верификация, не деривация. 'Chiral-решения редки' — наблюдение, нет теоремы классификации решений. sm_is_chiral имеет тривиальное тело (5>2). Лёгкое брендирование в заголовке ('the SM is a chiral solution'), но quadratic_nonzero честно ограничивает охват.
+> _Caveat:_ Известная физика сокращения аномалий СМ. Заряды (1/6,-2/3,1/3,-1/2,1) ВВЕДЕНЫ по определению, не выведены — это верификация, не деривация. 'Chiral-решения редки' — наблюдение, нет теоремы классификации решений. five_gt_two имеет тривиальное тело (5>2). Лёгкое брендирование в заголовке ('the SM is a chiral solution'), но quadratic_nonzero честно ограничивает охват.
 
 ---
 
@@ -820,9 +820,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `curvature_from_fields` | Definition | дискретная кривизна = Σ\|effective_length−1/2\| по звеньям |
 | `curvature_nonneg` | Lemma | кривизна ≥ 0 (fold_left суммы неотрицательна) |
 | `curvature_empty` | Lemma | кривизна пустой калибровки = 0 |
-| `discrete_einstein` | Theorem | ★ дискретный Эйнштейн: кривизна ≥ 0, управляется материей |
+| `curvature_from_fields_nonneg` | Theorem | ★ дискретный Эйнштейн: кривизна ≥ 0, управляется материей |
 | `curvature_per_link_bound` | Lemma | \|eff−1/2\| ≤ 1/2 на звено (0<eff≤1) |
-| `curvature_bounded_by_matter` | Theorem | ★ кривизна на звено ограничена 1/2 = аналог G≤T |
+| `length_deviation_le_half` | Theorem | ★ кривизна на звено ограничена 1/2 = аналог G≤T |
 | `feedback_iterate` | Definition | петля обратной связи Nat.iter n (G∘F) |
 | `feedback_one_is_GF` | Lemma | одна итерация = G∘F |
 | `feedback_vertices_stable` | Lemma | вершины стабильны после одной итерации |
@@ -832,9 +832,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 **Key lemmas (deep):**
 
-- **`curvature_bounded_by_matter`** - Декларативный мост к Эйнштейну: \|1/(1+\|lv\|)−1/2\| ≤ 1/2, что подаётся как дискретный аналог G≤8πG·T (кривизна управляется материей). ЧЕСТНО: доказанное утверждение — лишь поточечная оценка \|eff−1/2\|≤1/2, а сильное «curvature ≤ backreaction» обещано только в комментарии (через обратное неравенство треугольника), но НЕ доказано в файле. Это интерпретационная карикатура ОТО, не вывод полевых уравнений. _(einstein-analogue, bound, interpretation, honest-gap)_
+- **`length_deviation_le_half`** - Декларативный мост к Эйнштейну: \|1/(1+\|lv\|)−1/2\| ≤ 1/2, что подаётся как дискретный аналог G≤8πG·T (кривизна управляется материей). ЧЕСТНО: доказанное утверждение — лишь поточечная оценка \|eff−1/2\|≤1/2, а сильное «curvature ≤ backreaction» обещано только в комментарии (через обратное неравенство треугольника), но НЕ доказано в файле. Это интерпретационная карикатура ОТО, не вывод полевых уравнений. _(einstein-analogue, bound, interpretation, honest-gap)_
 - **`feedback_physical`** - Содержательное ядро: монада T=G∘F (геометрия→поля→геометрия) достигает основного состояния (defect_unit=0) за ОДНУ итерацию — обратная связь не итеративно-предельная, а финитно стабильная (P4). Опирается на defect_unit_GF из ProcessGGAdjProcess. Категорный факт (идемпотентность counit/unit сопряжения), переодетый в «самосогласованную геометрию+поля». _(monad, counit, one-step, P4, ground-state)_
-- **`discrete_einstein`** - «Дискретный Эйнштейн» = ровно неотрицательность кривизны (curvature_nonneg). Громкое имя, скромное содержание: это не уравнение, а знаковое ограничение. Хорошая иллюстрация over-branding-риска кластера — имя теоремы шире её утверждения; caveat обязателен. _(over-branding-risk, nonneg, naming)_
+- **`curvature_from_fields_nonneg`** - «Дискретный Эйнштейн» = ровно неотрицательность кривизны (curvature_nonneg). Громкое имя, скромное содержание: это не уравнение, а знаковое ограничение. Хорошая иллюстрация over-branding-риска кластера — имя теоремы шире её утверждения; caveat обязателен. _(over-branding-risk, nonneg, naming)_
 
 **Uniqueness - score 3 (new-framing).** counit ε сопряжения геом↔калибровка переосмыслен как «гравитационная обратная реакция», а идемпотентность монады T=G∘F — как одношаговая сходимость самосогласованной системы поля+геометрия к основному состоянию (P4-финитность).
 > _Caveat:_ Категорная конструкция (монада/counit сопряжения) и неотрицательные Q-суммы — стандартны. «Дискретный Эйнштейн» = лишь неотрицательность кривизны; «curvature ≤ backreaction» ОБЕЩАНО в комментарии, но не доказано (доказана только поточечная оценка ≤1/2). Имена (Эйнштейн, ОТО) шире доказанного — риск over-branding, отмечен честно.
@@ -3512,7 +3512,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ пары сайтов (i,j); значения правила err_rule sys i j : ℚ; симметричная S и антисимметричная A части. _Roles:_ разложение R = S + A; знак обмена (+1 бозон / −1 фермион); классификация системы bosonic/fermionic/mixed. _Rules:_ S(i,j)=(R(i,j)+R(j,i))/2 (симм), A(i,j)=(R(i,j)−R(j,i))/2 (антисимм), R=S+A; обмен i↔j меняет знак только на A. _P4:_ разложение конечно и точно вычислимо над ℚ на каждой паре сайтов (Element-сторона); спин-статистика здесь — НЕ предельная теорема, а конечная алгебраическая тавтология: единственные решения σ²=1 над ℚ суть ±1, оба достигаются (terminating), без role-limit.
 - **Classical counterpart.** Classical: the canonical decomposition of a matrix/bilinear form into symmetric + antisymmetric parts (S=(R+Rᵀ)/2, A=(R−Rᵀ)/2) and the spin-statistics theorem (bosons symmetric/exchange +1, fermions antisymmetric/exchange −1). NEW here is only the re-labelling of that decomposition as an E/R/R 'Rules' split into bosonic/fermionic sectors over ℚ; the deep PCT/spin-statistics content is NOT formalized — 'discrete_spin_statistics' proves merely the decomposition identity, and the σ²=1 ⇒ σ∈{±1} fact is the only ℚ-side observation.
 - **Tags.** err, fermions, spin-statistics, symmetric-antisymmetric, re-framing, P4, Q-only
-- **Notes.** STATUS header says 18 Qed — matches actual (18). 0 Admitted, 0 own axioms. Several 'Theorem's are thin wrappers whose comments claim more than the formal statement (gauge_preserves_*, discrete_spin_statistics, err_fermion_summary).
+- **Notes.** STATUS header says 18 Qed — matches actual (18). 0 Admitted, 0 own axioms. Several 'Theorem's are thin wrappers whose comments claim more than the formal statement (gauge_preserves_*, rule_decomposition_restated, err_fermion_summary).
 
 **Lemmas (23):**
 
@@ -3533,20 +3533,20 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `boson_fermion_decomposition` | Theorem | R=S+A как разбиение на секторы (= rule_decomposition) |
 | `bosonic_antisymmetric_zero` | Lemma | в бозонной системе A зануляется |
 | `fermionic_symmetric_zero` | Lemma | в фермионной системе S зануляется |
-| `gauge_preserves_bosonic` | Theorem | S(i,j)==S(j,i): симметрия сохраняется (= symmetric_is_symmetric; комментарий шире утверждения) |
-| `gauge_preserves_fermionic` | Theorem | A(i,j)==−A(j,i): антисимметрия gauge-инвариантна (= antisymmetric_is_antisymmetric) |
+| `rule_symmetric_swap` | Theorem | S(i,j)==S(j,i): симметрия сохраняется (= symmetric_is_symmetric; комментарий шире утверждения) |
+| `rule_antisymmetric_swap` | Theorem | A(i,j)==−A(j,i): антисимметрия gauge-инвариантна (= antisymmetric_is_antisymmetric) |
 | `bosonic_exchange` | Lemma | обмен в бозонном правиле: знак не меняется |
 | `fermionic_exchange` | Lemma | обмен в фермионном правиле: смена знака R(j,i)==−R(i,j) |
 | `double_exchange_identity` | Lemma | двойной обмен возвращает исходное (−(−R)=R, ring) |
 | `exchange_sign_squared` | Lemma | (+1)²=1 ∧ (−1)²=1 — единственные знаки обмена над ℚ |
-| `discrete_spin_statistics` | Theorem | дискретная спин-статистика: по факту лишь R=S+A (комментарий обещает больше) |
+| `rule_decomposition_restated` | Theorem | дискретная спин-статистика: по факту лишь R=S+A (комментарий обещает больше) |
 | `err_fermion_summary` | Theorem | сводка фазы 21-1: по факту A(i,i)==0 |
 
 **Key lemmas (deep):**
 
-- **`rule_decomposition`** - Несущая лемма файла: каждое E/R/R-правило над ℚ распадается на симметричную и антисимметричную части тождественно (field). Это в точности классическое M=(M+Mᵀ)/2+(M−Mᵀ)/2, переименованное в 'бозонный + фермионный сектор'. Три теоремы (boson_fermion_decomposition, discrete_spin_statistics, err_fermion_summary как алиасы) опираются на неё; новизна — лишь словарь E/R/R, не математика. _(decomposition, symmetric-antisymmetric, re-framing)_
+- **`rule_decomposition`** - Несущая лемма файла: каждое E/R/R-правило над ℚ распадается на симметричную и антисимметричную части тождественно (field). Это в точности классическое M=(M+Mᵀ)/2+(M−Mᵀ)/2, переименованное в 'бозонный + фермионный сектор'. Три теоремы (boson_fermion_decomposition, rule_decomposition_restated, err_fermion_summary как алиасы) опираются на неё; новизна — лишь словарь E/R/R, не математика. _(decomposition, symmetric-antisymmetric, re-framing)_
 - **`decomposition_unique_sym`** - Единственность разложения: если f симметрична, g антисимметрична и f+g=R, то f обязана совпасть с S=(R+Rᵀ)/2. Доказано честно через явные подстановки и ring над ℚ. Это содержательная половина пары (с decomposition_unique_antisym) — стандартный, но корректно формализованный факт линейной алгебры; гарантирует, что бозон/фермион-расщепление определено корректно. _(uniqueness, linear-algebra, honest)_
-- **`discrete_spin_statistics`** - ВНИМАНИЕ на оверклейм: имя и комментарий обещают спин-статистику (симм⟺бозон/+1, антисимм⟺фермион/−1, 'нет иной опции над ℚ'), но фактическое утверждение теоремы — всего лишь R==S+A. Реальное ℚ-наблюдение (только ±1 решают σ²=1) изолировано в exchange_sign_squared. Это re-framing, а не теорема PCT/спин-статистики; каверзу надо назвать. _(spin-statistics, overclaim, comment-vs-statement)_
+- **`rule_decomposition_restated`** - ВНИМАНИЕ на оверклейм: имя и комментарий обещают спин-статистику (симм⟺бозон/+1, антисимм⟺фермион/−1, 'нет иной опции над ℚ'), но фактическое утверждение теоремы — всего лишь R==S+A. Реальное ℚ-наблюдение (только ±1 решают σ²=1) изолировано в exchange_sign_squared. Это re-framing, а не теорема PCT/спин-статистики; каверзу надо назвать. _(spin-statistics, overclaim, comment-vs-statement)_
 
 **Uniqueness - score 3 (new-framing).** Классическое симметрично/антисимметричное разложение матрицы переосмыслено как E/R/R-расщепление 'Rules' на бозонный и фермионный секторы над ℚ, с доказанной единственностью и считыванием знака обмена ±1.
 > _Caveat:_ Вся математика классична (S+A-разложение, единственность, σ²=1⟹σ∈{±1}). Спин-статистика НЕ доказана: 'discrete_spin_statistics' и 'err_fermion_summary' — алиасы тождества R=S+A; комментарии шире утверждений (оверклейм). Над ℚ, конечно-сайтово.
@@ -3574,7 +3574,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `LocalGaugeTransform` | Definition | локальная калибровка = nat→ℚ (сдвиг на каждом сайте) |
 | `apply_gauge` | Definition | калибровка ребра: rule+g(src)−g(tgt) |
 | `gauge_zero_identity` | Lemma | нулевая калибровка = тождество на ребре |
-| `gauge_additive` | Lemma | разность калиброванного и исходного = g(src)−g(tgt) (тривиальная гипотеза-форма) |
+| `gauge_shift_edge_change` | Lemma | разность калиброванного и исходного = g(src)−g(tgt) (тривиальная гипотеза-форма) |
 | `path_rule_sum` | Definition | сумма правил вдоль пути (fold_left от 0) |
 | `path_gauged_sum` | Definition | сумма калиброванных правил вдоль пути |
 | `gauge_edge_difference` | Lemma | на одном ребре калибр.−исх. == g(src)−g(tgt) |
@@ -3586,9 +3586,9 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `plaquette_gauge_invariant_tri` | Theorem | ★ плакетное действие gauge-инвариантно (треугольник) |
 | `plaquette_gauge_invariant_sq` | Theorem | ★ плакетное действие gauge-инвариантно (квадрат) |
 | `total_action_gauge_invariant` | Theorem | 'полное действие инвариантно' = по факту лишь треугольный случай |
-| `global_to_local` | Theorem | 'глобальная→локальная' = по факту лишь нулевая калибровка = тождество |
+| `zero_shift_changes_nothing` | Theorem | 'глобальная→локальная' = по факту лишь нулевая калибровка = тождество |
 | `err_lattice_implies_gauge_invariance` | Theorem | ГЛАВНАЯ: 'решётка ⟹ калибр. инвариантность' = по факту квадратный плакет |
-| `gauge_field_is_instance` | Theorem | связь с gauge/GaugeField.v = по факту формула gauge_edge_difference |
+| `edge_gauge_change_formula` | Theorem | связь с gauge/GaugeField.v = по факту формула gauge_edge_difference |
 
 **Key lemmas (deep):**
 
@@ -3753,20 +3753,20 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `role_perm_assoc` | Lemma | ассоциативность композиции (поточечно, reflexivity) |
 | `role_perm_id_left` | Lemma | левый закон тождества |
 | `role_perm_id_right` | Lemma | правый закон тождества |
-| `role_permutations_form_group` | Theorem | ★ заявлено 'группа', доказано лишь id i = i (слабая формулировка) |
+| `role_perm_id_fixes_site` | Theorem | ★ заявлено 'группа', доказано лишь id i = i (слабая формулировка) |
 | `is_relative_rule` | Definition | правило инвариантно под всякой роль-перестановкой |
 | `relative_rules_are_symmetric` | Theorem | ★ относительные правила симметричны (= раскрытие определения) |
 | `role_only_rule` | Definition | правило зависит лишь от ролей: R(i,j)=f(role i, role j) |
 | `role_only_implies_relative` | Lemma | role-only => relative (содержательный шаг через rp_preserves_role) |
-| `symmetry_group_structure` | Theorem | ★ заявлен прямой продукт S_{n1}x..., доказан лишь левый id-закон |
-| `single_role_symmetric_group` | Theorem | ★ nroles=1 => role_count 0 <= nsites (= role_count_bounded; не 'G=S_n') |
-| `two_roles_product` | Theorem | ★ nroles=2 => role_count 0 <= nsites (= bound; не 'SU(2)-структура') |
+| `role_perm_left_identity` | Theorem | ★ заявлен прямой продукт S_{n1}x..., доказан лишь левый id-закон |
+| `single_role_count_bounded` | Theorem | ★ nroles=1 => role_count 0 <= nsites (= role_count_bounded; не 'G=S_n') |
+| `two_roles_count_bounded` | Theorem | ★ nroles=2 => role_count 0 <= nsites (= bound; не 'SU(2)-структура') |
 
 **Key lemmas (deep):**
 
 - **`role_only_implies_relative`** - Единственная содержательная теорема файла: если правило зависит ТОЛЬКО от ролей сторон (R(i,j)=f(role i,role j)), то оно инвариантно под всякой роль-сохраняющей перестановкой — потому что rp_preserves_role даёт role(sigma i)=role(i). Это честное ядро 'симметрия из равенства ролей': инвариантность вытекает из самой E/R/R-структуры, а не постулируется. Классически = инвариантность функции под действием стабилизатора разбиения. _(gauge-invariance, roles, core, ERR)_
 - **`role_perm_compose`** - Конструктивная (Defined) композиция роль-перестановок: собирает инъективность, диапазон и сохранение роли из компонентов. Вместе с id/assoc/id-законами даёт ПОЛУГРУППОВУЮ/моноидную инфраструктуру роль-перестановок поточечно (всё через reflexivity). Это и есть реальная 'группа', но обратимость (inverse) НЕ построена — потому теоремы о 'группе' формулированы слабо. _(composition, monoid, Defined)_
-- **`role_permutations_form_group`** - ОВЕР-БРЕНДИНГ: имя обещает теорему о групповой структуре, тело доказывает лишь rp_map id i = i. То же у symmetry_group_structure (заявлен S_{n1}x...x S_{nk}, доказан левый id-закон) и single_role_symmetric_group / two_roles_product (заявлены G=S_n и 'SU(2)-структура', доказан только role_count<=nsites). Реальная группа/прямой продукт/связь с SU(2) НЕ доказаны — лишь названы в комментариях. _(over-branding, weak-statement, honesty)_
+- **`role_perm_id_fixes_site`** - ОВЕР-БРЕНДИНГ: имя обещает теорему о групповой структуре, тело доказывает лишь rp_map id i = i. То же у role_perm_left_identity (заявлен S_{n1}x...x S_{nk}, доказан левый id-закон) и single_role_count_bounded / two_roles_count_bounded (заявлены G=S_n и 'SU(2)-структура', доказан только role_count<=nsites). Реальная группа/прямой продукт/связь с SU(2) НЕ доказаны — лишь названы в комментариях. _(over-branding, weak-statement, honesty)_
 
 **Uniqueness - score 3 (new-framing).** Калибровочная инвариантность переформулирована как инвариантность 'относительных правил' под роль-сохраняющими перестановками E/R/R-системы; содержательное ядро — role_only_rule => is_relative_rule.
 > _Caveat:_ Классика (стабилизатор раскраски = произведение S_n блоков). Заголовок врёт по числу (header 20 Qed, фактически 15). Теоремы 'form_group', 'symmetry_group_structure', 'single_role_symmetric_group', 'two_roles_product' ОВЕР-БРЕНДЕД: доказывают лишь id-закон или role_count<=nsites, не группу / прямой продукт / SU(2). Обратные элементы перестановок не построены.
@@ -5498,23 +5498,23 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `unit_defect_process` | Definition | нормированный процесс дефекта unit: defect/(n+1) : RealProcess |
 | `counit_defect_process` | Definition | нормированный процесс дефекта counit: defect/(n+1) |
 | `const_over_n_cauchy` | Lemma | ★ несущая лемма: c/(n+1) — Cauchy для любой c >= 0 (Qceiling-граница) |
-| `unit_defect_vanishes` | Theorem | процесс дефекта unit — Cauchy |
-| `counit_defect_vanishes` | Theorem | процесс дефекта counit — Cauchy |
-| `unit_defect_to_zero` | Lemma | процесс дефекта unit поточечно >= 0 |
-| `counit_defect_to_zero` | Lemma | процесс дефекта counit поточечно >= 0 |
+| `unit_defect_process_cauchy` | Theorem | процесс дефекта unit — Cauchy |
+| `counit_defect_process_cauchy` | Theorem | процесс дефекта counit — Cauchy |
+| `unit_defect_process_nonneg` | Lemma | процесс дефекта unit поточечно >= 0 |
+| `counit_defect_process_nonneg` | Lemma | процесс дефекта counit поточечно >= 0 |
 | `ProcessAdjunction` | Record | ★ процесс-адъюнкция: {F,G, оба дефект-процесса, оба Cauchy} |
 | `geom_gauge_process_adjunction` | Theorem | ★ наши F,G образуют процесс-адъюнкцию (Defined) |
 | `process_adj_preserves_vertices` | Lemma | процесс-адъюнкция сохраняет числа вершин |
 | `round_trip_already_zero_defect` | Lemma | дефекты обоих круговых обходов == 0 (фикс-точка) |
 | `defect_physical_meaning` | Theorem | (физ-ярлык) дефект G(F(G)) == 0 = слабая связь GR/QFT |
-| `process_adjunction_is_P4` | Theorem | (P4-ярлык) дефекты обоих обходов == 0: процесс ЕСТЬ адъюнкция |
+| `both_defects_round_trip_zero` | Theorem | (P4-ярлык) дефекты обоих обходов == 0: процесс ЕСТЬ адъюнкция |
 | `defect_decreasing` | Lemma | оба дефект-процесса убывают при уточнении (S n <= n) |
 
 **Key lemmas (deep):**
 
-- **`const_over_n_cauchy`** - Единственная реально нагруженная лемма файла (~85 строк): для любой c>=0 процесс c/(n+1) — Cauchy. Случай c=0 тривиален; для c>0 берётся порог N = Qceiling(c/eps)+1 и через цепочку Qle_shift_div/Qle_ceiling показывается c/(S bound) < eps, затем \|c/(Sm) - c/(Sn)\| <= max <= c/(S bound). Это классический факт «c/n -> 0», аккуратно проведённый над ℚ без ℝ. Вся «исчезающесть дефекта» (unit_defect_vanishes, counit_defect_vanishes) — его прямые инстансы. _(cauchy, archimedean, rational, engine)_
+- **`const_over_n_cauchy`** - Единственная реально нагруженная лемма файла (~85 строк): для любой c>=0 процесс c/(n+1) — Cauchy. Случай c=0 тривиален; для c>0 берётся порог N = Qceiling(c/eps)+1 и через цепочку Qle_shift_div/Qle_ceiling показывается c/(S bound) < eps, затем \|c/(Sm) - c/(Sn)\| <= max <= c/(S bound). Это классический факт «c/n -> 0», аккуратно проведённый над ℚ без ℝ. Вся «исчезающесть дефекта» (unit_defect_process_cauchy, counit_defect_process_cauchy) — его прямые инстансы. _(cauchy, archimedean, rational, engine)_
 - **`geom_gauge_process_adjunction`** - Флагманский ход (и место для честности): F,G ОБЪЯВЛЯЮТСЯ адъюнкцией через слабую обёртку ProcessAdjunction = {функторы + два дефект-процесса + доказательства их Cauchy}. Это НЕ математическая адъюнкция (её отсутствие ДОКАЗАНО в 810 strict_adjunction_fails): нет ни unit/counit как естественных преобразований, ни треугольных тождеств, ни hom-изоморфизма. Запись лишь требует, чтобы скалярный «дефект» нормировался к нулю. P4-переопределение «процесс ЕСТЬ адъюнкция» — переименование, а не теорема об адъюнкциях. _(process-adjunction, P4, redefinition, not-an-adjunction, honesty)_
-- **`defect_unit_GF`** - Опора «уже в фикс-точке»: дефект unit для G(F(G)) равен 0, потому что GF_all_lengths_half (808) уже сделал все длины = 1/2, так что каждое \|len-1/2\|=0. Содержание целиком унаследовано от тривиальности F; здесь это просто переупаковано как «круговой обход стоит в фикс-точке адъюнкции». Тот же факт повторно подаётся как defect_physical_meaning и половина process_adjunction_is_P4. _(fixed-point, inherited, round-trip)_
+- **`defect_unit_GF`** - Опора «уже в фикс-точке»: дефект unit для G(F(G)) равен 0, потому что GF_all_lengths_half (808) уже сделал все длины = 1/2, так что каждое \|len-1/2\|=0. Содержание целиком унаследовано от тривиальности F; здесь это просто переупаковано как «круговой обход стоит в фикс-точке адъюнкции». Тот же факт повторно подаётся как defect_physical_meaning и половина both_defects_round_trip_zero. _(fixed-point, inherited, round-trip)_
 
 **Uniqueness - score 3 (new-framing).** P4-ослабление адъюнкции: вместо точного F⊣G — скалярный дефект |len-1/2|+|link-1|, нормированный к нулю как Cauchy-процесс c/(n+1); процесс-адъюнкция ОБЪЯВЛЯЕТСЯ адъюнкцией, а дефект на стадии трактуется как квантовая поправка.
 > _Caveat:_ НЕ настоящая адъюнкция — её отсутствие ДОКАЗАНО в ProcessGGAdjStrict (810); нет естественных преобразований, треугольных тождеств, hom-изоморфизма. Содержательная часть (c/n->0) классична (const_over_n_cauchy). Нулевой дефект круговых обходов унаследован от тривиальности F (808). «Дефект = связь GR/QFT / квантовая поправка» — интерпретирующий ярлык без физсодержания.
@@ -5643,12 +5643,12 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `FG_idempotent_vertices` | Lemma | (F∘G)²=(F∘G) на счёте вершин (reflexivity) |
 | `GF_double_still_half` | Lemma | двойной round-trip G∘F∘G∘F: длины всё ещё 1/2 |
 | `FG_double_still_one` | Lemma | двойной round-trip F∘G∘F∘G: линки всё ещё 1 |
-| `triangle_identities_weak` | Theorem | ★ треугольные тождества держатся СЛАБО: топология та же + round-trip идемпотентен |
+| `double_round_trip_vertex_counts` | Theorem | ★ треугольные тождества держатся СЛАБО: топология та же + round-trip идемпотентен |
 
 **Key lemmas (deep):**
 
 - **`weak_adjunction_topology`** - Содержательное ядро файла: формулирует, ЧТО именно выживает при провале строгой сопряжённости — четыре равенства счёта вершин (G∘F, F∘G сохраняют вершины; F, G сохраняют вершины). Это «слабая» сопряжённость = сохранение дискретного инварианта (топологии графа) при потере непрерывного (метрики). Доказательство — конъюнкция четырёх делегаций к функторным леммам; ценность в постановке инварианта, не в проверке. _(topology-preservation, weak-adjunction, invariant)_
-- **`triangle_identities_weak`** - Ослабление классических треугольных тождеств ε_F∘Fη=id_F и Gε∘ηG=id_G: строго они проваливаются, но держатся топологически — round-trip идемпотентен на счёте вершин (доказательство = reflexivity, т.к. F/G не меняют число вершин). Честно: это очень слабая форма (только счёт вершин, через вычислительное равенство), не настоящие натуральные тождества; метрическая часть заведомо теряется (длины коллапсируют к 1/2). _(triangle-identity, idempotent, weak)_
+- **`double_round_trip_vertex_counts`** - Ослабление классических треугольных тождеств ε_F∘Fη=id_F и Gε∘ηG=id_G: строго они проваливаются, но держатся топологически — round-trip идемпотентен на счёте вершин (доказательство = reflexivity, т.к. F/G не меняют число вершин). Честно: это очень слабая форма (только счёт вершин, через вычислительное равенство), не настоящие натуральные тождества; метрическая часть заведомо теряется (длины коллапсируют к 1/2). _(triangle-identity, idempotent, weak)_
 
 **Uniqueness - score 2 (methods).** Формализация того, что выживает при провале строгой сопряжённости геометрия-калибровка: сохранение топологии (счёт вершин/рёбер) и идемпотентность round-trip, при заведомой потере метрики/поля.
 > _Caveat:_ Плумбинг: 13 из 15 лемм — однострочные делегации к функторным леммам (5 из них reflexivity). Естественные преобразования/треугольные тождества классичны; «слабая» версия — лишь счёт вершин, очень слабая. Заголовок 15 Qed совпадает с фактическими 15.
@@ -7915,19 +7915,19 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `action_derivative` | Definition | дискретная производная δS/δℓ = (S(возм.)−S)/eps |
 | `L4_stationarity` | Definition | приближённая стационарность: 0<\|eps\| и ∀idx \|δS/δℓ\|≤\|eps\| |
 | `constant_action_zero_deriv` | Lemma | постоянное действие ⟹ нулевая дискретная производная |
-| `L4_gives_variational_principle` | Theorem | ★ L4 ⟹ вариационный принцип (стационарность постоянного действия = 0) |
-| `minimum_implies_stationarity` | Lemma | минимум ⟹ действие не убывает ни в одном направлении (распаковка определения) |
+| `constant_action_derivative_zero` | Theorem | ★ L4 ⟹ вариационный принцип (стационарность постоянного действия = 0) |
+| `action_minimum_unfold` | Lemma | минимум ⟹ действие не убывает ни в одном направлении (распаковка определения) |
 | `L4_geometry_process` | Definition | процесс геометрии удовлетворяет L4: стационарен на каждом шаге |
 | `empty_satisfies_L4` | Lemma | пустая геометрия тривиально L4-стационарна (нет рёбер) |
 | `constant_empty_L4` | Lemma | постоянный пустой процесс геометрии удовлетворяет L4 |
-| `flat_is_stationary` | Theorem | ★ плоская решётка действие-стационарна: regge_action(flat) = 0 |
-| `L4_flat_regge` | Theorem | L4 на Regge: равномерная плоская решётка ⟹ S=0 (глобальный минимум) |
+| `flat_regge_action_zero` | Theorem | ★ плоская решётка действие-стационарна: regge_action(flat) = 0 |
+| `flat_regge_action_zero_restated` | Theorem | L4 на Regge: равномерная плоская решётка ⟹ S=0 (глобальный минимум) |
 | `L4_variational_summary` | Theorem | сводка Файла 1: regge_functional(empty_geom n) == 0 |
 
 **Key lemmas (deep):**
 
-- **`flat_is_stationary`** - Содержательное ядро: действие Regge плоской решётки (все валентности 6 ⟹ все угловые дефициты 0) равно нулю, и поскольку S≥0 для положительно-искривлённых решёток, ноль — глобальный минимум, то есть стационарная точка. Это дискретно-геометрическое прочтение «вакуум = плоское пространство как минимум действия Эйнштейна–Гильберта». Делегирует flat_lattice_zero_action из слоя Regge; новизна — связывание этого с законом L4 как причиной выбора геометрии, а не сам факт нулевого дефицита. _(regge, stationary, flat-vacuum, action-minimum)_
-- **`L4_gives_variational_principle`** - Декларативный мост L4→вариационный принцип, но реализован ОСЛАБЛЕННО: доказывается лишь, что у ПОСТОЯННОГО действия дискретная производная нулевая (constant_action_zero_deriv). То есть «вариационный принцип» здесь выведен в вырожденном случае; полная стационарность нетривиального действия не доказывается. Честно: это каркас-постановка (L4 = достаточное основание ⟹ минимизация ⟹ δS≈0), а не вывод уравнений поля. δS/δℓ дискретна (конечное eps), стационарность приближённа — непрерывный предел δ-исчисления отсутствует. _(L4, variational, weakened, framing, discrete-derivative)_
+- **`flat_regge_action_zero`** - Содержательное ядро: действие Regge плоской решётки (все валентности 6 ⟹ все угловые дефициты 0) равно нулю, и поскольку S≥0 для положительно-искривлённых решёток, ноль — глобальный минимум, то есть стационарная точка. Это дискретно-геометрическое прочтение «вакуум = плоское пространство как минимум действия Эйнштейна–Гильберта». Делегирует flat_lattice_zero_action из слоя Regge; новизна — связывание этого с законом L4 как причиной выбора геометрии, а не сам факт нулевого дефицита. _(regge, stationary, flat-vacuum, action-minimum)_
+- **`constant_action_derivative_zero`** - Декларативный мост L4→вариационный принцип, но реализован ОСЛАБЛЕННО: доказывается лишь, что у ПОСТОЯННОГО действия дискретная производная нулевая (constant_action_zero_deriv). То есть «вариационный принцип» здесь выведен в вырожденном случае; полная стационарность нетривиального действия не доказывается. Честно: это каркас-постановка (L4 = достаточное основание ⟹ минимизация ⟹ δS≈0), а не вывод уравнений поля. δS/δℓ дискретна (конечное eps), стационарность приближённа — непрерывный предел δ-исчисления отсутствует. _(L4, variational, weakened, framing, discrete-derivative)_
 
 **Uniqueness - score 3 (new-framing).** Закон ToS L4 (достаточное основание) переформулирован как дискретный вариационный принцип на процессе геометрии: причина геометрии каждого шага = минимум действия Редже, с конечно-актуальной δS/δℓ и приближённой стационарностью; плоский вакуум = нулевой дефицит = минимум.
 > _Caveat:_ Действие Редже и принцип наименьшего действия классичны; flat⟹S=0 — стандартный факт Редже, делегирован слою ProcessRegge. Связка L4→вариационность реализована ОСЛАБЛЕННО (доказана лишь стационарность постоянного действия — вырожденный случай), уравнения поля не выводятся. Производная дискретна, стационарность приближённа — непрерывного δ-исчисления нет. Шапка помечена 'complete', но содержательно это каркас-Файл 1, а не вывод дискретного Эйнштейна.
@@ -9156,7 +9156,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `ascending_compose` | Lemma | композиция с возрастающим f сохраняет возрастание |
 | `ascending_shift` | Lemma | сдвиг цепи на k сохраняет возрастание |
 | `finite_dim_noetherian` | Lemma | «конечномерный» случай = ограниченная цепь стабилизируется (переименование) |
-| `truncated_poly_noetherian` | Theorem | «усечённый полином» нётеров = bounded_is_noetherian n (переименование) |
+| `bounded_chain_noetherian_restated` | Theorem | «усечённый полином» нётеров = bounded_is_noetherian n (переименование) |
 | `subchain_bounded` | Lemma | подцепь ограниченной цепи ограничена тем же B |
 | `chain_to_process` | Definition | ★ мост: цепь nat→nat ⟶ RealProcess через inject_Z |
 | `stabilized_chain_cauchy` | Lemma | ★ стабилизированная цепь даёт коши-процесс (хвост = 0) |
@@ -9213,14 +9213,14 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `NonAbelianERR` | Record | E/R/R с матричнозначными Rules: {na_nsites; na_dim; na_edges; na_rule} |
 | `rules_commute_2` | Definition | предикат коммутирования двух 2x2 Rules |
 | `test_system_non_abelian` | Lemma | ★ ~rules_commute_2 test_A test_B (конкретная неабелевость) |
-| `abelian_is_special_case` | Theorem | na_dim=1 (скаляры) = абелева частность; тело = trace_cyclic_2 |
+| `trace_cyclic_2_restated` | Theorem | na_dim=1 (скаляры) = абелева частность; тело = trace_cyclic_2 |
 | `phase_32_file1` | Theorem | капстоун файла 1: Tr(Id)==2 (тело trace_id_2) |
 
 **Key lemmas (deep):**
 
 - **`trace_gauge_invariant_concrete`** - Содержательное ядро файла: след произведения инвариантен под сопряжением конкретной калибровкой G=[[1,1],[0,1]]. Это рациональная 2x2-версия калибровочной инвариантности петли Вильсона Tr(U) -> Tr(GUG^{-1})=Tr(U). Честно: доказано лишь для ОДНОЙ конкретной G кольцевым тождеством (ring), а не для произвольной обратимой G; trace_gauge_invariant_general — только переформулировка того же конкретного факта (комментарий в файле описывает общий вывод через цикличность, но тело его не доказывает). Ценность = framing: матричное Rule => след как инвариант. _(gauge-invariance, trace, wilson-loop, concrete)_
-- **`test_system_non_abelian`** - Конкретный свидетель неабелевости: test_A·test_B != test_B·test_A, поэтому ~rules_commute_2. Это 'hallmark' всего файла — отделяет матричные (na_dim>=2) Rules от скалярного абелева частного случая (abelian_is_special_case, na_dim=1). Тривиально как линейная алгебра; роль = носитель утверждения 'неабелево = некоммутирующие Rules' в онтологии E/R/R. _(non-abelian, non-commutativity, counterexample, hallmark)_
-- **`trace_cyclic_2`** - Tr(AB)==Tr(BA) одним ring над Q — рабочая лошадка: из неё выводятся trace_still_matches, abelian_is_special_case, phase_32_file1 и (концептуально) калибровочная инвариantность общего следа. Классическая цикличность следа; здесь поточечно на 2x2 над Q. _(trace-cyclicity, ring, workhorse)_
+- **`test_system_non_abelian`** - Конкретный свидетель неабелевости: test_A·test_B != test_B·test_A, поэтому ~rules_commute_2. Это 'hallmark' всего файла — отделяет матричные (na_dim>=2) Rules от скалярного абелева частного случая (trace_cyclic_2_restated, na_dim=1). Тривиально как линейная алгебра; роль = носитель утверждения 'неабелево = некоммутирующие Rules' в онтологии E/R/R. _(non-abelian, non-commutativity, counterexample, hallmark)_
+- **`trace_cyclic_2`** - Tr(AB)==Tr(BA) одним ring над Q — рабочая лошадка: из неё выводятся trace_still_matches, trace_cyclic_2_restated, phase_32_file1 и (концептуально) калибровочная инвариantность общего следа. Классическая цикличность следа; здесь поточечно на 2x2 над Q. _(trace-cyclicity, ring, workhorse)_
 
 **Uniqueness - score 3 (new-framing).** Матричнозначные Rules над Q как неабелево обобщение скалярной E/R/R-калибровки: след = калибровочно-инвариантный наблюдатель, некоммутативность = признак неабелевости, na_dim=1 = абелева частность.
 > _Caveat:_ Всё содержание классично (алгебра 2x2, цикличность следа, сопряжение). Ново только обрамление в E/R/R. Честный пробел: калибровочная инвариантность доказана лишь для ОДНОЙ конкретной матрицы G (ring), не для произвольной обратимой; 'general' = переформулировка, не общее доказательство. Заголовок: 16 Qed, фактически 13.
@@ -9695,7 +9695,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ QGeometry на каждом шаге n (вершины, рёбра, длины); конкретные процессы constant_geometry G и empty_geometry_process. _Roles:_ GeometryProcess := nat->QGeometry = роль процесса-геометрии; is_refining = роль монотонного роста; total_length_process/change_process = роль наблюдаемой над процессом. _Rules:_ refining ⟹ рост числа вершин (P3-уточнение); geometry_change = Qabs(L_{n+1}-L_n) ≥ 0; постоянная геометрия ⟹ нулевое изменение. _P4:_ Геометрия пространства-времени = ПОТЕНЦИАЛЬНАЯ развёртка nat->QGeometry, а не завершённое актуальное многообразие; «гравитационная динамика» — это последовательность {QGeometry_n}, каждый член конечен (Element), сам предел/континуум не реифицируется (role-limit). Регге-действие здесь — лишь скалярный сдвиг длины, а не полная кривизна.
 - **Classical counterpart.** Regge calculus / dynamical triangulations: spacetime geometry as a sequence of refined simplicial lattices whose evolution is gravity. Here the same idea is recast as a GeometryProcess (nat -> QGeometry) — a P4 potential unfolding, NOT a completed spacetime — and 'dynamics' is reduced to a non-negative scalar change Qabs(L_{n+1}-L_n) of total edge length, not the Regge action proper.
 - **Tags.** process, gravity, regge, geometry-process, P3, P4, new-framing, over-branding
-- **Notes.** STATUS header says 15 Qed; actual Qed. count = 9 (drift -6). 9 Qed + Definitions; no Defined here. 0 own axioms. Code smell: geometry_change_is_gravity (defined in Part II) invokes constant_zero_change which is defined later in Part III — compiles only if the file is processed with the later definition in scope (relies on full-file elaboration order).
+- **Notes.** STATUS header says 15 Qed; actual Qed. count = 9 (drift -6). 9 Qed + Definitions; no Defined here. 0 own axioms. Code smell: constant_geometry_change_zero (defined in Part II) invokes constant_zero_change which is defined later in Part III — compiles only if the file is processed with the later definition in scope (relies on full-file elaboration order).
 
 **Lemmas (18):**
 
@@ -9713,20 +9713,20 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `P3_geometry_process` | Definition | из (nat->FiniteOrder) строит процесс через order_to_geometry — мост P3->геометрия |
 | `p3_process_refines` | Lemma | рост размеров порядков ⟹ refining геометрия (через order_geom_nvertices) |
 | `p3_process_vertices` | Lemma | число вершин P3-процесса = fo_size порядка |
-| `geometry_change_is_gravity` | Theorem | ★ заявлено «гравитация = меняющаяся геометрия», доказано лишь: постоянная геометрия имеет нулевое изменение (тривиальный инстанс; ссылается на constant_zero_change, объявленную НИЖЕ в файле) |
+| `constant_geometry_change_zero` | Theorem | ★ заявлено «гравитация = меняющаяся геометрия», доказано лишь: постоянная геометрия имеет нулевое изменение (тривиальный инстанс; ссылается на constant_zero_change, объявленную НИЖЕ в файле) |
 | `geometry_change` | Definition | Qabs(L_{n+1}-L_n) — скаляр изменения метрики за шаг |
 | `change_process` | Definition | RealProcess изменений геометрии |
 | `geometry_change_nonneg` | Lemma | изменение ≥ 0 (Qabs_nonneg) |
 | `constant_zero_change` | Lemma | постоянная геометрия ⟹ изменение == 0 (ring + Qabs 0) |
-| `regge_from_geometry_process` | Theorem | ★ заявлена связь с действием Регге, доказано лишь: изменение ≥ 0 (= geometry_change_nonneg) |
+| `geometry_change_nonneg_restated` | Theorem | ★ заявлена связь с действием Регге, доказано лишь: изменение ≥ 0 (= geometry_change_nonneg) |
 
 **Key lemmas (deep):**
 
-- **`geometry_change_is_gravity`** - Флагманская формулировка файла («гравитация = геометрия, меняющаяся со шагом процесса»), но ДОКАЗАННОЕ содержание — лишь тривиальный инстанс constant_zero_change: статичная геометрия не меняется. Богатое утверждение (расширение вселенной, эволюция кривизны) сидит ТОЛЬКО в комментариях, не в типе теоремы. Это переобрамление Регге-динамики, а не новый результат; честная ценность — постановка геометрии как P4-процесса nat->QGeometry. NB: тело ссылается на constant_zero_change, определённую позже по файлу. _(over-branding, regge, process-recast, trivial-instance)_
+- **`constant_geometry_change_zero`** - Флагманская формулировка файла («гравитация = геометрия, меняющаяся со шагом процесса»), но ДОКАЗАННОЕ содержание — лишь тривиальный инстанс constant_zero_change: статичная геометрия не меняется. Богатое утверждение (расширение вселенной, эволюция кривизны) сидит ТОЛЬКО в комментариях, не в типе теоремы. Это переобрамление Регге-динамики, а не новый результат; честная ценность — постановка геометрии как P4-процесса nat->QGeometry. NB: тело ссылается на constant_zero_change, определённую позже по файлу. _(over-branding, regge, process-recast, trivial-instance)_
 - **`P3_geometry_process`** - Несущее звено цепи: из последовательности конечных порядков (nat->FiniteOrder) строит процесс-геометрию через order_to_geometry. Это и есть точка, где P3-иерархия (Element-сторона) порождает геометрическую развёртку. p3_process_refines/p3_process_vertices переносят монотонность размеров на refining-свойство — реально используется ProcessP3Gravity/Einstein/Synthesis. _(bridge, P3, refinement, load-bearing)_
 
 **Uniqueness - score 3 (new-framing).** Гравитационная динамика переосмыслена как P4-процесс геометрий nat->QGeometry (потенциальная развёртка, не актуальное многообразие), с конкретными refining/изменение-наблюдаемыми и мостом P3-порядки -> геометрии.
-> _Caveat:_ Классика — Регге-исчисление / динамические триангуляции. Ново лишь обрамление «геометрия = процесс». Капстоун-теоремы (geometry_change_is_gravity, regge_from_geometry_process) ОВЕРБРЕНДЕД: доказывают только тривиальные инстансы (изменение постоянной геометрии = 0; изменение ≥ 0), реальное содержание — в комментариях. Действие Регге не формализовано; «изменение» = лишь скаляр длины. Header заявляет 15 Qed, фактически 9.
+> _Caveat:_ Классика — Регге-исчисление / динамические триангуляции. Ново лишь обрамление «геометрия = процесс». Капстоун-теоремы (constant_geometry_change_zero, geometry_change_nonneg_restated) ОВЕРБРЕНДЕД: доказывают только тривиальные инстансы (изменение постоянной геометрии = 0; изменение ≥ 0), реальное содержание — в комментариях. Действие Регге не формализовано; «изменение» = лишь скаляр длины. Header заявляет 15 Qed, фактически 9.
 
 ---
 
@@ -9735,7 +9735,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 **Discrete 'field equations': three scalar constraints (C1+C2+C3) framed as weaker-but-derived Einstein**
 
 - **Topic.** Bundles three constraints on a GeometryProcess into satisfies_p1_gravity and argues they are necessary conditions for, but strictly weaker than, Einstein's equation — yet 'derived' from P1+P3. File 4 of the Phase-19 chain. Most 'Einstein-comparison' theorems prove only a concrete vacuum/non-negativity instance.
-- **Role.** Imports ProcessCore, ProcessGeomCategory, ProcessGaugeCategory, ProcessBackReaction, ProcessP3Metric, ProcessP3Dynamics, ProcessP3Gravity. satisfies_p1_gravity is reused by ProcessP3GravitySynthesis (regge_is_p3_instance, gravity_from_first_principles layer 6).
+- **Role.** Imports ProcessCore, ProcessGeomCategory, ProcessGaugeCategory, ProcessBackReaction, ProcessP3Metric, ProcessP3Dynamics, ProcessP3Gravity. satisfies_p1_gravity is reused by ProcessP3GravitySynthesis (constant_p3_geometry_satisfies_p1, finite_geometry_six_facts layer 6).
 - **Counts.** Qed 10 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa List; process.ProcessCore; process.ProcessGeomCategory; process.ProcessGaugeCategory; process.ProcessBackReaction; process.ProcessP3Metric; process.ProcessP3Dynamics; process.ProcessP3Gravity
 - **E/R/R.** _Elements:_ конкретные процессы-геометрии и калибровочные конфигурации (constant_geometry G, empty_gauge); рёбра с положительной длиной. _Roles:_ satisfies_p1_gravity = роль-предикат «удовлетворяет дискретной полевой связи»; C1/C2/C3 = три роли-ограничения (консистентность / положительная кривизна / связанное изменение). _Rules:_ C1: always_consistent gp; C2: все рёбра 0<длина (Gauss-Bonnet-аналог); C3: geometry_change ≤ backreaction_strength; конъюнкция = дискретный аналог уравнения Эйнштейна. _P4:_ Уравнение Эйнштейна = тензорное равенство на актуальном гладком многообразии; здесь — три СКАЛЯРНЫХ неравенства на конечной P4-геометрии. Element-сторона (конечная решётка, разрешимые неравенства) даёт лишь НЕОБХОДИМЫЕ условия; точное равенство кривизна=материя — role-limit (континуумный предел), не достигается. «Слабее, но выведено» — честный размен P4.
@@ -9752,20 +9752,20 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `p3_process_satisfies_c1_c2` | Lemma | P3-процесс всегда консистентен (C1; = p3_process_consistent) |
 | `constant_p3_satisfies` | Lemma | постоянная P3-геометрия удовлетворяет всем связям (через flat_vacuum_satisfies) |
 | `change_bound_monotone` | Lemma | C3 монотонна по содержанию калибровки (рост backreaction сохраняет границу) |
-| `constraints_weaker_than_einstein` | Theorem | ★ заявлено C1-C3 строго слабее Эйнштейна, доказано лишь: плоский вакуум удовлетворяет связям (= flat_vacuum_satisfies) |
-| `constraints_are_derived` | Theorem | ★ заявлено «связи выведены из P1+P3», доказано лишь: P3-процесс консистентен |
-| `einstein_vs_p1` | Theorem | ★ что Эйнштейн даёт, а P1 нет; доказано: постоянная геометрия удовлетворяет границе изменения для любой калибровки |
-| `p1_vs_einstein` | Theorem | ★ что P1 даёт, а Эйнштейн нет; доказано: backreaction вакуума == 0 |
-| `p1_constraints_necessary` | Theorem | ★ заявлено «всякая гравитация обязана C1-C3», доказано: P3-геометрия метрически консистентна |
-| `einstein_satisfies_p1` | Theorem | ★ заявлено «Эйнштейн удовлетворяет нашим связям», доказано: backreaction ≥ 0 для любой калибровки |
+| `constant_geometry_satisfies_p1` | Theorem | ★ заявлено C1-C3 строго слабее Эйнштейна, доказано лишь: плоский вакуум удовлетворяет связям (= flat_vacuum_satisfies) |
+| `p3_process_edges_positive` | Theorem | ★ заявлено «связи выведены из P1+P3», доказано лишь: P3-процесс консистентен |
+| `constant_geometry_change_bound` | Theorem | ★ что Эйнштейн даёт, а P1 нет; доказано: постоянная геометрия удовлетворяет границе изменения для любой калибровки |
+| `empty_gauge_backreaction_zero` | Theorem | ★ что P1 даёт, а Эйнштейн нет; доказано: backreaction вакуума == 0 |
+| `p3_geometry_edges_positive` | Theorem | ★ заявлено «всякая гравитация обязана C1-C3», доказано: P3-геометрия метрически консистентна |
+| `backreaction_strength_nonneg_restated` | Theorem | ★ заявлено «Эйнштейн удовлетворяет нашим связям», доказано: backreaction ≥ 0 для любой калибровки |
 
 **Key lemmas (deep):**
 
-- **`flat_vacuum_satisfies`** - Единственная теорема файла с реальным содержанием: плоский статичный вакуум (constant_geometry G, empty_gauge) удовлетворяет всеми тремя связями C1/C2/C3 — собирает always_consistent, положительность рёбер и constant_satisfies_bound. Она же — подпорка для regge_is_p3_instance и слоя 6 синтеза. Честно: это проверка непротиворечивости тривиального решения, а не вывод полевого уравнения. _(vacuum, constraints, load-bearing)_
-- **`constraints_weaker_than_einstein`** - Ядро ОВЕРБРЕНДА файла: заголовок и комментарии заявляют логическую цепочку «Эйнштейн ⟹ C1∧C2∧C3, но C1∧C2∧C3 ↛ Эйнштейн, и C1-C3 следуют из P1+P3». Ни одна из этих импликаций НЕ доказана: тип теоремы — снова лишь flat_vacuum_satisfies. Сравнение с Эйнштейном живёт целиком в прозе-комментариях. Это переобрамление, выдающее себя за вывод; классический референс (полевое уравнение + Бианки) не формализован. _(over-branding, einstein, comment-only, new-framing)_
+- **`flat_vacuum_satisfies`** - Единственная теорема файла с реальным содержанием: плоский статичный вакуум (constant_geometry G, empty_gauge) удовлетворяет всеми тремя связями C1/C2/C3 — собирает always_consistent, положительность рёбер и constant_satisfies_bound. Она же — подпорка для constant_p3_geometry_satisfies_p1 и слоя 6 синтеза. Честно: это проверка непротиворечивости тривиального решения, а не вывод полевого уравнения. _(vacuum, constraints, load-bearing)_
+- **`constant_geometry_satisfies_p1`** - Ядро ОВЕРБРЕНДА файла: заголовок и комментарии заявляют логическую цепочку «Эйнштейн ⟹ C1∧C2∧C3, но C1∧C2∧C3 ↛ Эйнштейн, и C1-C3 следуют из P1+P3». Ни одна из этих импликаций НЕ доказана: тип теоремы — снова лишь flat_vacuum_satisfies. Сравнение с Эйнштейном живёт целиком в прозе-комментариях. Это переобрамление, выдающее себя за вывод; классический референс (полевое уравнение + Бианки) не формализован. _(over-branding, einstein, comment-only, new-framing)_
 
 **Uniqueness - score 2 (methods).** Дискретная P4-форма «полевых уравнений» как три разрешимых скалярных ограничения (C1 консистентность, C2 положительная кривизна, C3 изменение ≤ backreaction) на процессе-геометрии, с честным тезисом «слабее Эйнштейна, но без сигнатуры и постулата».
-> _Caveat:_ Классика — уравнение Эйнштейна + тождество Бианки. Содержательные теоремы (constraints_weaker_than_einstein, constraints_are_derived, einstein_vs_p1, einstein_satisfies_p1) СИЛЬНО овербренджены: доказывают только частный вакуумный/неотрицательный инстанс, вся логика сравнения — в комментариях. Тензорное уравнение не формализовано; «связь» = скалярное неравенство. Header заявляет 12 Qed, фактически 10.
+> _Caveat:_ Классика — уравнение Эйнштейна + тождество Бианки. Содержательные теоремы (constant_geometry_satisfies_p1, p3_process_edges_positive, constant_geometry_change_bound, backreaction_strength_nonneg_restated) СИЛЬНО овербренджены: доказывают только частный вакуумный/неотрицательный инстанс, вся логика сравнения — в комментариях. Тензорное уравнение не формализовано; «связь» = скалярное неравенство. Header заявляет 12 Qed, фактически 10.
 
 ---
 
@@ -9794,21 +9794,21 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `total_curvature` | Definition | скаляр кривизны = inject_Z (число рёбер) — ПРОКСИ, не дефицит-углы |
 | `empty_zero_curvature` | Lemma | пустая геометрия имеет нулевую кривизну |
 | `curvature_nonneg` | Lemma | total_curvature ≥ 0 (число рёбер ≥ 0) |
-| `p1_curvature_constraint` | Theorem | ★ заявлено сохранение полной кривизны при неизменной топологии; доказано лишь: кривизна ≥ 0 |
-| `discrete_gauss_bonnet` | Theorem | ★ заявлен Σ дефицит = 2πχ; доказано лишь: пустая (плоская, χ=0) геометрия имеет нулевую кривизну |
+| `edge_count_Q_nonneg` | Theorem | ★ заявлено сохранение полной кривизны при неизменной топологии; доказано лишь: кривизна ≥ 0 |
+| `empty_geom_edge_count_zero` | Theorem | ★ заявлен Σ дефицит = 2πχ; доказано лишь: пустая (плоская, χ=0) геометрия имеет нулевую кривизну |
 | `metric_change_bound` | Definition | C3: geometry_change gp n ≤ backreaction_strength gc |
 | `vacuum_no_change` | Lemma | при границе вакуума изменение ≤ 0 (нет источника) |
-| `discrete_einstein_bound` | Theorem | ★ заявлено «изменение метрики управляется материей»; доказано лишь: backreaction ≥ 0 |
+| `backreaction_strength_nonneg` | Theorem | ★ заявлено «изменение метрики управляется материей»; доказано лишь: backreaction ≥ 0 |
 | `backreaction_nonneg_bound` | Lemma | backreaction ≥ 0 (обёртка backreaction_nonneg) |
 | `constant_satisfies_bound` | Lemma | постоянная геометрия удовлетворяет любой границе изменения (изменение=0 ≤ backreaction) |
 
 **Key lemmas (deep):**
 
 - **`p3_geometry_consistent`** - Реально несущая лемма файла: P3-выведенная геометрия order_to_geometry метрически консистентна, потому что order_edges кладёт всем рёбрам единичную длину (>0). Это единственный нетривиальный вывод C1 из устройства P3, и именно он переиспользуется в Einstein/Synthesis (p3_constraints_necessary, layer4_consistency). Element-сторона: конечная решётка с разрешимым свойством положительности. _(consistency, P3, load-bearing, metric)_
-- **`discrete_gauss_bonnet`** - Образцовый случай разрыва заявка/доказанное: имя и комментарий обещают Гаусса–Бонне Σ дефицит = 2πχ, но total_curvature ОПРЕДЕЛЕНА как простой счётчик рёбер, а теорема доказывает лишь, что пустая геометрия (χ=0) имеет кривизну 0. Настоящий Gauss-Bonnet (дефицит-углы, топология) не формализован — это переобрамление имени, а не теорема. То же относится к discrete_einstein_bound и p1_curvature_constraint (оба доказывают только неотрицательность). _(over-branding, gauss-bonnet, placeholder-curvature, name-only)_
+- **`empty_geom_edge_count_zero`** - Образцовый случай разрыва заявка/доказанное: имя и комментарий обещают Гаусса–Бонне Σ дефицит = 2πχ, но total_curvature ОПРЕДЕЛЕНА как простой счётчик рёбер, а теорема доказывает лишь, что пустая геометрия (χ=0) имеет кривизну 0. Настоящий Gauss-Bonnet (дефицит-углы, топология) не формализован — это переобрамление имени, а не теорема. То же относится к backreaction_strength_nonneg и edge_count_Q_nonneg (оба доказывают только неотрицательность). _(over-branding, gauss-bonnet, placeholder-curvature, name-only)_
 
 **Uniqueness - score 2 (methods).** P1-целостность реализована как три разрешимых конечных ограничения на эволюцию геометрии (консистентность метрики, неотрицательная кривизна-прокси, изменение ≤ back-reaction), с честно статичным вакуумом.
-> _Caveat:_ Классика — метрические аксиомы, теорема Гаусса–Бонне, эйнштейновское «кривизна ⟵ материя». total_curvature = ЗАГЛУШКА (число рёбер), а не дефицит-углы, поэтому discrete_gauss_bonnet / discrete_einstein_bound / p1_curvature_constraint доказывают лишь неотрицательность; их громкие имена — оверклейм. Единственный нетривиальный факт — p3_geometry_consistent. Header заявляет 15 Qed, фактически 11.
+> _Caveat:_ Классика — метрические аксиомы, теорема Гаусса–Бонне, эйнштейновское «кривизна ⟵ материя». total_curvature = ЗАГЛУШКА (число рёбер), а не дефицит-углы, поэтому empty_geom_edge_count_zero / backreaction_strength_nonneg / edge_count_Q_nonneg доказывают лишь неотрицательность; их громкие имена — оверклейм. Единственный нетривиальный факт — p3_geometry_consistent. Header заявляет 15 Qed, фактически 11.
 
 ---
 
@@ -9829,21 +9829,21 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 | name | kind | role |
 |---|---|---|
-| `gravity_from_first_principles` | Theorem | ★★ капстоун: конъюнкция 6 слоёв (graph_dist_zero, p3_gives_geometry, constant_is_refining, p3_geometry_consistent, curvature_nonneg, flat_vacuum_satisfies) |
+| `finite_geometry_six_facts` | Theorem | ★★ капстоун: конъюнкция 6 слоёв (graph_dist_zero, p3_gives_geometry, constant_is_refining, p3_geometry_consistent, curvature_nonneg, flat_vacuum_satisfies) |
 | `layer1_metric` | Theorem | слой 1: graph_distance F i i == 0 (= graph_dist_zero) |
 | `layer2_geometry` | Theorem | слой 2: число вершин order_to_geometry = fo_size (= p3_gives_geometry) |
 | `layer4_consistency` | Theorem | слой 4: P3-геометрия консистентна (= p3_geometry_consistent) |
-| `regge_is_p3_instance` | Theorem | ★ Регге = P3-геометрия: постоянная P3-геометрия удовлетворяет связям (= flat_vacuum_satisfies) |
-| `geom_is_p3_derived` | Theorem | ★ Geom-категория = P3-выведена; доказано: пустая геометрия имеет нулевую полную длину |
-| `gravity_derived` | Theorem | что выведено из P3+P1: P3-геометрия консистентна |
-| `gravity_not_derived` | Theorem | что НЕ выведено (но связи слабее Эйнштейна): кривизна ≥ 0 |
-| `both_sides_derived` | Theorem | обе стороны Geom-Gauge присоединения выведены: пустая геометрия консистентна И нулевой кривизны |
+| `constant_p3_geometry_satisfies_p1` | Theorem | ★ Регге = P3-геометрия: постоянная P3-геометрия удовлетворяет связям (= flat_vacuum_satisfies) |
+| `empty_geom_total_length_zero` | Theorem | ★ Geom-категория = P3-выведена; доказано: пустая геометрия имеет нулевую полную длину |
+| `p3_edges_positive_restated` | Theorem | что выведено из P3+P1: P3-геометрия консистентна |
+| `edge_count_nonneg_restated` | Theorem | что НЕ выведено (но связи слабее Эйнштейна): кривизна ≥ 0 |
+| `empty_geom_two_facts` | Theorem | обе стороны Geom-Gauge присоединения выведены: пустая геометрия консистентна И нулевой кривизны |
 | `phase_19_complete` | Theorem | ★ Фаза 19 завершена: конъюнкция (метрика==0, P3-консистентность, кривизна≥0) |
 
 **Key lemmas (deep):**
 
-- **`gravity_from_first_principles`** - Грандиозный капстоун Фазы 19: шестислойная конъюнкция (P3->метрика->геометрия->динамика->консистентность->кривизна->back-reaction-вакуум), доказанная split-цепочкой ровно из шести ранее установленных лемм. Чистая консолидация — ноль нового содержания, ценность = унификация в один объект. Честность: «первые принципы» = P3+P1+P4, а слои-источники сами по большей части тривиальны/овербренджены (curvature_nonneg, flat_vacuum_satisfies), так что капстоун наследует их слабость. _(capstone, synthesis, consolidation, six-layers)_
-- **`regge_is_p3_instance`** - Заявочный мост к классике: Регге-решётка = частная P3-упорядоченная геометрия. Доказанное содержание — снова flat_vacuum_satisfies (постоянная P3-геометрия в вакууме удовлетворяет связям). Идентификация Регге↔P3 живёт в комментарии; формального функтора Регге-комплекс->FiniteOrder нет. Полезное наблюдение об архитектуре, не теорема о Регге-исчислении. _(regge, instance, comment-only, bridge)_
+- **`finite_geometry_six_facts`** - Грандиозный капстоун Фазы 19: шестислойная конъюнкция (P3->метрика->геометрия->динамика->консистентность->кривизна->back-reaction-вакуум), доказанная split-цепочкой ровно из шести ранее установленных лемм. Чистая консолидация — ноль нового содержания, ценность = унификация в один объект. Честность: «первые принципы» = P3+P1+P4, а слои-источники сами по большей части тривиальны/овербренджены (curvature_nonneg, flat_vacuum_satisfies), так что капстоун наследует их слабость. _(capstone, synthesis, consolidation, six-layers)_
+- **`constant_p3_geometry_satisfies_p1`** - Заявочный мост к классике: Регге-решётка = частная P3-упорядоченная геометрия. Доказанное содержание — снова flat_vacuum_satisfies (постоянная P3-геометрия в вакууме удовлетворяет связям). Идентификация Регге↔P3 живёт в комментарии; формального функтора Регге-комплекс->FiniteOrder нет. Полезное наблюдение об архитектуре, не теорема о Регге-исчислении. _(regge, instance, comment-only, bridge)_
 
 **Uniqueness - score 3 (synthesis+observation).** Капстоун-синтез: вся цепь P3->метрика->геометрия->динамика->P1-связи собрана в один 6-слойный объект, демонстрирующий, что «дискретная гравитация» целиком укладывается в P4 (конечные геометрии/процессы), и что Регге — её инстанс.
 > _Caveat:_ Чистая консолидация, 0 нового содержания — ценность в унификации, не в теореме. Наследует слабость источников: несколько слоёв тривиальны/овербренджены (curvature_nonneg, flat_vacuum_satisfies). Идентификации Регге=P3 и Geom=P3-derived заявлены в комментариях, без формального функтора. Классика — полный вывод Регге-гравитации. Header заявляет 12 Qed, фактически 10.
@@ -9879,22 +9879,22 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `graph_dist_sym` | Lemma | d(i,j) == d(j,i) (аксиома 2) |
 | `graph_dist_zero` | Lemma | d(i,i) == 0 (аксиома 3); переиспользуется как layer1 синтеза |
 | `graph_dist_triangle` | Lemma | неравенство треугольника (аксиома 4, через Z.abs_triangle) |
-| `p3_gives_metric` | Theorem | ★ заявлено «P3-порядок даёт Q-метрику» (4 аксиомы); доказано лишь инстанс: 0 ≤ d(0,0) |
+| `index_distance_00_nonneg` | Theorem | ★ заявлено «P3-порядок даёт Q-метрику» (4 аксиомы); доказано лишь инстанс: 0 ≤ d(0,0) |
 | `one_pos` | Lemma | (0:Q) < 1 — положительность единичной длины ребра |
 | `order_edges` | Definition | список рёбер = линейная цепь i->S i единичной длины по seq 0 (pred fo_size) |
 | `order_to_geometry` | Definition | ★ FiniteOrder -> QGeometry (fo_size вершин + order_edges, построен в proof mode, Defined) |
 | `order_geom_nvertices` | Lemma | число вершин order_to_geometry = fo_size (reflexivity) |
 | `trivial_geom_size` | Lemma | тривиальный порядок даёт 1-вершинную геометрию |
 | `p3_gives_geometry` | Theorem | ★ P3-иерархия даёт геометрию: число вершин = fo_size (= order_geom_nvertices) |
-| `geom_distance_consistent` | Theorem | ★ заявлена согласованность кратчайшего пути с graph_distance; доказано лишь: число вершин = fo_size |
+| `order_geometry_size_agrees` | Theorem | ★ заявлена согласованность кратчайшего пути с graph_distance; доказано лишь: число вершин = fo_size |
 
 **Key lemmas (deep):**
 
 - **`order_to_geometry`** - Несущее ядро всей Phase-19-цепи: переводит конечный порядок FiniteOrder в QGeometry (fo_size вершин + линейная цепь единичных рёбер order_edges), построено в proof mode с Defined (для вычислимости). Все четыре старших файла берут отсюда вершины/рёбра/консистентность. Element-сторона в чистом виде: из конечных разрешимых данных строится конечная геометрия. Честно: рёбра — упрощённая линейная цепь, а не настоящий граф покрытий ч.у.м. _(bridge, P3, geometry, load-bearing, defined)_
-- **`graph_distance`** - Метрика определена как \|Z.of_nat i - Z.of_nat j\| — то есть метрика тотального индексного порядка, а НЕ кратчайший путь в графе Хассе частичного порядка (комментарий это признаёт: «for general partial orders, define as hop count»). Поэтому четыре аксиомы метрики доказываются тривиальной Z-арифметикой (Z.abs_triangle), а p3_gives_metric / geom_distance_consistent доказывают лишь частные инстансы (0≤d(0,0); число вершин=fo_size), а не общую метричность кратчайшего пути. Классический результат (метрика кратчайшего пути на графе) подменён упрощением. _(graph-metric, simplification, over-branding, poset)_
+- **`graph_distance`** - Метрика определена как \|Z.of_nat i - Z.of_nat j\| — то есть метрика тотального индексного порядка, а НЕ кратчайший путь в графе Хассе частичного порядка (комментарий это признаёт: «for general partial orders, define as hop count»). Поэтому четыре аксиомы метрики доказываются тривиальной Z-арифметикой (Z.abs_triangle), а index_distance_00_nonneg / order_geometry_size_agrees доказывают лишь частные инстансы (0≤d(0,0); число вершин=fo_size), а не общую метричность кратчайшего пути. Классический результат (метрика кратчайшего пути на графе) подменён упрощением. _(graph-metric, simplification, over-branding, poset)_
 
 **Uniqueness - score 3 (new-framing).** Element-фундамент дискретной гравитации: конечная P3-иерархия (разрешимый ч.у.м.) ВЫЧИСЛИМО порождает Q-метрику и QGeometry — база, на которой строится вся процесс-развёртка геометрий.
-> _Caveat:_ Классика — граф покрытий ч.у.м. и метрика кратчайшего пути + аксиомы метрического пространства. ЗДЕСЬ graph_distance упрощена до |i-j| (метрика тотального индекса, не настоящий кратчайший путь по частичному порядку — что признано в комментарии), а order_edges — линейная цепь, не граф Хассе. Поэтому p3_gives_metric / geom_distance_consistent доказывают лишь тривиальные инстансы. Ценность — чистая Element-постановка P3->геометрия. Header заявляет 18 Qed, фактически 13.
+> _Caveat:_ Классика — граф покрытий ч.у.м. и метрика кратчайшего пути + аксиомы метрического пространства. ЗДЕСЬ graph_distance упрощена до |i-j| (метрика тотального индекса, не настоящий кратчайший путь по частичному порядку — что признано в комментарии), а order_edges — линейная цепь, не граф Хассе. Поэтому index_distance_00_nonneg / order_geometry_size_agrees доказывают лишь тривиальные инстансы. Ценность — чистая Element-постановка P3->геометрия. Header заявляет 18 Qed, фактически 13.
 
 ---
 
@@ -9948,7 +9948,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **Role.** Second file of the Phase-32 'non-abelian gauge from E/R/R' line. Imports process.ProcessNonAbelianERR (matrices, trace, conjugation, test_A/test_B/conc_G); supplies path_product_2 / wilson_loop_2 / plaquette_action_na for downstream non-abelian process-gauge files.
 - **Counts.** Qed 11 / Admitted 0 / axioms 0
 - **Imports.** Stdlib: QArith Qabs Lia ZArith Lqa List; process.ProcessCore; process.ProcessNonAbelianERR
-- **E/R/R.** _Elements:_ 2×2-матрицы ℚ как Rules на рёбрах, пути = списки матриц, конкретные test_A/test_B/conc_G (L1+P4). _Roles:_ path_product_2 = роль-упорядоченное произведение вдоль пути; wilson_loop_2 = роль-след замкнутой петли; plaquette_action_na = роль-действие ячейки. _Rules:_ L5: упорядоченное умножение (порядок ВАЖЕН — матрицы не коммутируют); Tr(W) инвариант при сопряжении (цикличность следа); S_p=β(1−Tr W/n). _P4:_ конечная петля → конечное произведение матриц = рациональное число, без расходимостей (Element-сторона, ‘fermion_path_sum_finite’-дух). Некоммутативность здесь — структурный факт ℚ-матриц, не предел; континуальная калибровочная группа SU(2) — role-limit, не достигается.
+- **E/R/R.** _Elements:_ 2×2-матрицы ℚ как Rules на рёбрах, пути = списки матриц, конкретные test_A/test_B/conc_G (L1+P4). _Roles:_ path_product_2 = роль-упорядоченное произведение вдоль пути; wilson_loop_2 = роль-след замкнутой петли; plaquette_action_na = роль-действие ячейки. _Rules:_ L5: упорядоченное умножение (порядок ВАЖЕН — матрицы не коммутируют); Tr(W) инвариант при сопряжении (цикличность следа); S_p=β(1−Tr W/n). _P4:_ конечная петля → конечное произведение матриц = рациональное число, без расходимостей (Element-сторона, ‘path_weight_empty_restated’-дух). Некоммутативность здесь — структурный факт ℚ-матриц, не предел; континуальная калибровочная группа SU(2) — role-limit, не достигается.
 - **Classical counterpart.** Wilson loop как упорядоченное (path-ordered) произведение групповых элементов, гейдж-инвариантность Tr(W) по цикличности следа, и плакетное действие Вильсона S_p=β(1−Re Tr W/n) — стандарт решёточной калибровочной теории. Здесь всё над ℚ для группы 2×2-матриц (не настоящая SU(2), нет унитарности/детерминанта-1), петли конкретны и конечны; новизна — лишь E/R/R-чтение (Rules=матрицы ⟹ некоммутативность ⟹ порядок).
 - **Tags.** process, non-abelian, wilson-loop, gauge, trace, new-framing, P4
 - **Notes.** Header STATUS claims 14 Qed; actual Qed count = 11 (the 14 named declarations include 3 non-Qed: Fixpoint path_product_2, Definition wilson_loop_2, Definition plaquette_action_na). Drift noted. Gauge-invariance theorems are stated only for the concrete conc_G/conc_Ginv, not universally quantified over G.
@@ -9993,14 +9993,14 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ ERRSystem (узлы, роли, rule-матрица ℚ), конкретная constant_err (R≡1), пути как списки узлов (L1+P4). _Roles:_ is_fermionic = роль-антисимметрия Rule; is_bosonic = роль-симметрия; max_occupation_fermionic = роль-ёмкость = число ролей; fermionic_path_weight = роль-произведение Rules вдоль пути. _Rules:_ L5: антисимметрия R(i,j)=−R(j,i) ⟹ на диагонали R(i,i)=−R(i,i) ⟹ R(i,i)=0; ёмкость узла = err_nroles; вес пути = ∏ rule по последовательным парам. _P4:_ запрет Паули = СЛЕДСТВИЕ конечного алгебраического факта 2x=0⟹x=0 над ℚ, не постулат. Конечная решётка ⟹ сумма по путям конечна, рациональна, без расходимостей (Element-сторона). 'Периодическая таблица' как ёмкость — конечно-актуальна; бесконечная решётка/континуум — role-limit.
 - **Classical counterpart.** Спин-статистическая теорема / принцип запрета Паули и нулевая диагональ антисимметричной формы (R(i,i)=−R(i,i)⟹0) — классика QFT/линейной алгебры. Здесь Паули выведен над ℚ из антисимметрии Rule в конечной ERRSystem; занятость 'max=n_roles' и 'оболочки=квантовые числа' — определения-обрамления, а заявленный фермионный знак петли (−1)^обменов доказан лишь для двухузлового случая.
 - **Tags.** process, fermion, pauli, spin-statistics, antisymmetry, new-framing, P4, occupation
-- **Notes.** Header STATUS claims 16 Qed; actual = 16 — matches. The 20 named declarations comprise 16 Lemma/Theorem (Qed) + 4 non-Qed (Definition constant_err, Definition max_occupation_fermionic, Fixpoint consecutive_pairs, Definition fermionic_path_weight). fermionic_wilson_sign/fermion_path_sum_finite carry sweeping comment-claims but prove only the 2-node / empty-path special cases.
+- **Notes.** Header STATUS claims 16 Qed; actual = 16 — matches. The 20 named declarations comprise 16 Lemma/Theorem (Qed) + 4 non-Qed (Definition constant_err, Definition max_occupation_fermionic, Fixpoint consecutive_pairs, Definition fermionic_path_weight). path_weight_two_restated/fermion_path_sum_finite carry sweeping comment-claims but prove only the 2-node / empty-path special cases.
 
 **Lemmas (20):**
 
 | name | kind | role |
 |---|---|---|
 | `pauli_exclusion` | Theorem | ★ для фермионной системы R(i,i)=0 (через антисимметрию + lra) |
-| `boson_self_interaction` | Lemma | для бозона R(i,i)=R(i,i) тривиально (нет ограничения) |
+| `boson_diagonal_refl` | Lemma | для бозона R(i,i)=R(i,i) тривиально (нет ограничения) |
 | `constant_err` | Definition | конкретная система: R(i,j)≡1, одна роль (бозонный пример) |
 | `constant_is_bosonic` | Lemma | постоянная система симметрична ⟹ бозонна |
 | `constant_self_nonzero` | Lemma | R(0,0)=1≠0 в постоянной системе (бозон может накапливаться) |
@@ -10010,20 +10010,20 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `two_role_max_two` | Lemma | 2 роли (спин ↑↓) ⟹ максимум 2 фермиона на узел |
 | `n_role_max_n` | Lemma | n ролей ⟹ максимум n фермионов на узел |
 | `occupation_bounded` | Lemma | ёмкость ≤ err_nroles (тривиальная граница) |
-| `shell_structure` | Theorem | ★ оболочечная структура: ёмкость = число ролей = квантовые числа (n,l,ml,ms) |
-| `bosonic_no_limit` | Theorem | бозонная заполняемость без предела (R(e,e)≠0) |
+| `max_occupation_is_nroles` | Theorem | ★ оболочечная структура: ёмкость = число ролей = квантовые числа (n,l,ml,ms) |
+| `constant_rule_diagonal_nonzero` | Theorem | бозонная заполняемость без предела (R(e,e)≠0) |
 | `consecutive_pairs` | Fixpoint | последовательные пары из списка узлов (рёбра пути) |
 | `fermionic_path_weight` | Definition | вес пути = ∏ rule по последовательным парам (fold_left, старт 1) |
 | `path_weight_empty` | Lemma | пустой путь имеет вес 1 |
 | `path_weight_single` | Lemma | одиночный узел имеет вес 1 |
 | `path_weight_two` | Lemma | двухузловой путь [x;y] имеет вес R(x,y) |
-| `fermionic_wilson_sign` | Theorem | фермионный знак петли = R(x,y) на двух узлах (заявлен (−1)^обменов, доказано для [x;y]) |
-| `fermion_path_sum_finite` | Theorem | на конечной решётке сумма по путям конечна/рациональна (показано: вес пустого=1) |
+| `path_weight_two_restated` | Theorem | фермионный знак петли = R(x,y) на двух узлах (заявлен (−1)^обменов, доказано для [x;y]) |
+| `path_weight_empty_restated` | Theorem | на конечной решётке сумма по путям конечна/рациональна (показано: вес пустого=1) |
 
 **Key lemmas (deep):**
 
 - **`pauli_exclusion`** - Сердцевина: запрет Паули НЕ постулируется, а выводится из одного алгебраического факта — антисимметрия даёт R(i,i)=−R(i,i), значит 2R(i,i)=0, значит R(i,i)=0 над ℚ (одна строка lra после specialize). Это и есть фирменное 'derived, not postulated' E/R/R-чтение: спин-статистика как следствие симметрии Rule. Содержание классично (антисимметрия ⟹ нулевая диагональ), новизна — постановка как вывод принципа Паули из структуры E/R/R. _(pauli, derived, antisymmetry, fermion)_
-- **`boson_fermion_contrast`** - Наблюдение-контраст в одной теореме: на конкретной бозонной системе R(0,0)=1≠0 (могут накапливаться), а на любой фермионной R(i,i)=0 (исключение). Делает дихотомию бозон/фермион машинно-проверяемой как СВОЙСТВО симметрии Rule, а не как внешнюю аксиому. shell_structure расширяет это до 'ёмкость=число ролей' (оболочки/периодическая таблица) — но это определение ёмкости, не выведенная физика. _(boson-fermion, contrast, occupation)_
+- **`boson_fermion_contrast`** - Наблюдение-контраст в одной теореме: на конкретной бозонной системе R(0,0)=1≠0 (могут накапливаться), а на любой фермионной R(i,i)=0 (исключение). Делает дихотомию бозон/фермион машинно-проверяемой как СВОЙСТВО симметрии Rule, а не как внешнюю аксиому. max_occupation_is_nroles расширяет это до 'ёмкость=число ролей' (оболочки/периодическая таблица) — но это определение ёмкости, не выведенная физика. _(boson-fermion, contrast, occupation)_
 
 **Uniqueness - score 3 (new-framing).** Принцип Паули как ВЫВОД из антисимметрии Rule (R(i,i)=0 над ℚ), с машинно-проверяемым контрастом бозон/фермион и конечным рациональным весом пути — спин-статистика прочитана в E/R/R.
 > _Caveat:_ Алгебра классична (антисимметрия⟹нулевая диагональ). 'Оболочечная структура = число ролей' и 'фермионный знак=(−1)^обменов' — определения/заявления: знак доказан только для [x;y], 'периодическая таблица' не выведена. Новое — обрамление E/R/R, не теорема.
@@ -10379,8 +10379,8 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `plaquette_b2_M2_pos` | Lemma | 0 < <P>(2,2) |
 | `plaquette_b2_M2_lt_1` | Lemma | <P>(2,2) < 1 |
 | `sigma_from_plaquette` | Lemma | sigma_phys = neg_ln_taylor(1 - плакет) — мост к натяжению струны |
-| `plaquette_accuracy_b1_M1` | Theorem | <P>(1,1)=9/20 (~0.8% от точного 0.4466) |
-| `plaquette_accuracy_b2_M2` | Theorem | <P>(2,2)=19/27 (~0.8% от точного 0.6978) |
+| `plaquette_value_b1_M1` | Theorem | <P>(1,1)=9/20 (~0.8% от точного 0.4466) |
+| `plaquette_value_b2_M2` | Theorem | <P>(2,2)=19/27 (~0.8% от точного 0.6978) |
 | `plaquette_bounded` | Theorem | ★ 0 < <P> < 1 при (1,1) и (2,2) (порядок-параметр в [0,1]) |
 
 **Key lemmas (deep):**
@@ -12082,7 +12082,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 - **E/R/R.** _Elements:_ рациональные f(k)=1−2M/r_k, длины рёбер (временное tau0·f, радиальное ℓ/f), радиусы оболочек r_k, конечное число оболочек K (L1+P4). _Roles:_ радиальная решётка из K оболочек = роль-геометрия; f = роль-метрический-фактор; горизонт (f=0) = роль-граница; кривизна = роль-отклонение ребра от плоского. _Rules:_ r_k=(k+1)ℓ; f(k)=1−2M/r_k; горизонт там, где (k_H+1)ℓ=2M (f=0); радиальное ребро ℓ/f вне горизонта, иначе capped ℓ; полная кривизна Σ\|ребро−ℓ\|. _P4:_ ЧЁРНАЯ ДЫРА = процесс schwarzschild_process(K): на каждом разрешении K — конечная решётка с Q-длинами рёбер; нет r=0 (решётка начинается при r_0=ℓ>0), нет бесконечной кривизны (всё над Q конечно) — сингулярность = роль-предел континуума, заменённый внутренней границей решётки.
 - **Classical counterpart.** The Schwarzschild metric f(r)=1−2M/r, its event horizon at r=2M, the central curvature singularity at r=0, and Regge calculus (discretizing GR on a simplicial lattice via edge lengths) are all standard general relativity. NEW here is only the P4 reading: a finite radial Regge lattice over ℚ has finite edge lengths and ENDS at the horizon shell, so the r=0 singularity and infinite curvature are absent — replaced by the inner lattice boundary; the black hole IS the resolution-indexed process.
 - **Tags.** process, general-relativity, schwarzschild, regge, black-hole, no-singularity, over-branding, new-framing, P4
-- **Notes.** Header STATUS says '22 Qed', actual Qed count is 17 (drift). over-branding: schwarzschild_no_singularity proves only forall ell, 0<ell -> 0<ell; the substantive 'no singularity / no infinite curvature' content is in comments, not in any proposition. black_hole_is_process is a bundle of three concrete Q-equalities, not a structural claim.
+- **Notes.** Header STATUS says '22 Qed', actual Qed count is 17 (drift). over-branding: ell_positive_restated proves only forall ell, 0<ell -> 0<ell; the substantive 'no singularity / no infinite curvature' content is in comments, not in any proposition. schwarzschild_three_values is a bundle of three concrete Q-equalities, not a structural claim.
 
 **Lemmas (24):**
 
@@ -12110,17 +12110,17 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `concrete_radial_edge_15` | Lemma | radial_edge(5,1,14)=3 при f=1/3 |
 | `schwarzschild_process` | Definition | ★ геометрия как процесс: K ↦ total_curvature на разрешении S K |
 | `schwarz_process_nonneg` | Lemma | процесс неотрицателен ∀K |
-| `black_hole_is_process` | Theorem | ★ конкретное: горизонт f=0, вне f>0, временное ребро=1/2 в одной теореме |
-| `schwarzschild_no_singularity` | Theorem | ★(слабая) сингулярности нет: лишь ℓ>0⟹ℓ>0; реальное содержание — в комментарии |
+| `schwarzschild_three_values` | Theorem | ★ конкретное: горизонт f=0, вне f>0, временное ребро=1/2 в одной теореме |
+| `ell_positive_restated` | Theorem | ★(слабая) сингулярности нет: лишь ℓ>0⟹ℓ>0; реальное содержание — в комментарии |
 
 **Key lemmas (deep):**
 
 - **`horizon_factor_zero`** - Точная дискретная локализация горизонта: когда оболочка попадает на r_k=2M, метрический фактор f обнуляется (а с ним временное ребро). Над ℚ горизонт — не предел, а конкретная оболочка k_H, где (k_H+1)ℓ=2M; в примере M=5,ℓ=1 это ровно k=9. Element-сторона: горизонт реифицируется как узел решётки, тогда как f<0 «внутри» отсекается (capped радиальное ребро) — решётка честно ОБРЫВАЕТСЯ. _(horizon, discrete-metric, schwarzschild, exact-Q)_
-- **`schwarzschild_no_singularity`** - ЗАЯВЛЕНО как капстоун «нет сингулярности», но ФОРМАЛЬНОЕ содержание теоремы — тривиальное ∀ℓ, 0<ℓ⟹0<ℓ; вся суть («решётка конечна, рёбра Q-значны, нет r=0, нет ∞-кривизны, сингулярность = внутренняя граница») живёт в КОММЕНТАРИИ, не в типе. Это over-branding: имя обещает результат, который не доказан как пропозиция. Честно: дискретность УБИРАЕТ континуумные патологии по построению (нет r=0, всё над Q конечно), но формализован лишь тривиум. _(over-branding, no-singularity, comment-not-theorem, honesty-flag)_
+- **`ell_positive_restated`** - ЗАЯВЛЕНО как капстоун «нет сингулярности», но ФОРМАЛЬНОЕ содержание теоремы — тривиальное ∀ℓ, 0<ℓ⟹0<ℓ; вся суть («решётка конечна, рёбра Q-значны, нет r=0, нет ∞-кривизны, сингулярность = внутренняя граница») живёт в КОММЕНТАРИИ, не в типе. Это over-branding: имя обещает результат, который не доказан как пропозиция. Честно: дискретность УБИРАЕТ континуумные патологии по построению (нет r=0, всё над Q конечно), но формализован лишь тривиум. _(over-branding, no-singularity, comment-not-theorem, honesty-flag)_
 - **`schwarzschild_process`** - P4-ядро файла: чёрная дыра предъявлена как процесс K↦total_curvature(S K) — на каждом разрешении конечная Q-решётка с явными длинами рёбер. Это переоснащение Regge-исчисления в процессную онтологию: геометрия = потенциальное nat→Q разворачивание, а не завершённое многообразие с сингулярностью. Содержательно ново только обрамление; кривизна, горизонт и метрика — классическая ОТО. _(process, regge, resolution-indexed, new-framing)_
 
 **Uniqueness - score 2 (methods).** Шварцшильдовская чёрная дыра на радиальной Regge-решётке над ℚ: горизонт = конкретная оболочка (f=0), кривизна = отклонение рёбер, геометрия = процесс по разрешению; дискретность по построению устраняет r=0-сингулярность и бесконечную кривизну.
-> _Caveat:_ Метрика f=1−2M/r, горизонт r=2M, сингулярность r=0 и Regge-исчисление классичны (ОТО). Ново только процессное/P4-обрамление. ОВЕР-БРАНДИНГ: theorem `schwarzschild_no_singularity` доказывает лишь тривиальное 0<ℓ⟹0<ℓ — заявленное «нет сингулярности» содержится в комментарии, не в пропозиции. Header drift: STATUS заявляет 22 Qed, фактически 17.
+> _Caveat:_ Метрика f=1−2M/r, горизонт r=2M, сингулярность r=0 и Regge-исчисление классичны (ОТО). Ново только процессное/P4-обрамление. ОВЕР-БРАНДИНГ: theorem `ell_positive_restated` доказывает лишь тривиальное 0<ℓ⟹0<ℓ — заявленное «нет сингулярности» содержится в комментарии, не в пропозиции. Header drift: STATUS заявляет 22 Qed, фактически 17.
 
 ---
 
@@ -15153,12 +15153,12 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `cos2_physical` | Lemma | cos²θ_W(3/10)=10/13 |
 | `e_squared_over_g2` | Definition | e²/g² = r/(1+r) (= sin²θ_W) |
 | `alpha_ratio` | Lemma | e²/g² == sin²θ_W (тождество определений) |
-| `gut_prediction` | Lemma | GUT-масштаб g=g' ⟹ sin²θ_W=1/2 (= equal_coupling_angle) |
+| `equal_coupling_sin2_half` | Lemma | GUT-масштаб g=g' ⟹ sin²θ_W=1/2 (= equal_coupling_angle) |
 | `mW2_over_mZ2` | Definition | m_W²/m_Z² := cos²θ_W |
 | `mW_mZ_ratio` | Lemma | ★ m_W²/m_Z²(3/10)=10/13 (≈0.769; набл. ~0.777) |
 | `rho_parameter` | Definition | ρ := (m_W²/m_Z²)/cos²θ_W |
 | `rho_equals_one` | Lemma | ★ ρ=1 для всех r при 1+r≠0 (field) — настоящий инвариант |
-| `rho_from_two_roles` | Theorem | ρ(3/10)=1 (Хиггс = дублет; 'из 2 слабых ролей') |
+| `rho_at_r_physical` | Theorem | ρ(3/10)=1 (Хиггс = дублет; 'из 2 слабых ролей') |
 | `weinberg_determines_masses` | Theorem | ★ сводка: sin²=3/13 ∧ m_W²/m_Z²=10/13 ∧ ρ=1 |
 
 **Key lemmas (deep):**
@@ -15192,7 +15192,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `P1_holds` | Theorem | P1_categorical для каждого L (из P1_obstructs_total_forget) |
 | `P1_witness` | Definition | конкретный свидетель = witness_L_system L |
 | `P1_witness_has_emergence` | Theorem | свидетель незабываем (witness_L_not_forgettable) |
-| `P1_from_asymmetry` | Theorem | P1 из асимметрии unit(iso)/counit(частичный) |
+| `P1_categorical_restated` | Theorem | P1 из асимметрии unit(iso)/counit(частичный) |
 | `P1_obstruction_is_level` | Theorem | ★ обструкция = уровень: crit_level_witness свидетеля = L |
 | `P1_requires_irreflexivity` | Theorem | ~(L<<L) — почему свидетеля нельзя забыть (level_lt_irrefl) |
 | `emergence_means_at_level` | Theorem | эмерджентность ⇒ структура НА уровне, не ниже |
@@ -15205,7 +15205,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 | `emergence_degree_embedded` | Lemma | дважды вложенная система имеет degree=0 |
 | `total_emergence` | Theorem | на каждом уровне есть система с degree=1 |
 | `emergence_degree_bounded` | Lemma | degree <= 1 всегда |
-| `criterion_is_emergence` | Theorem | одинаковые элементы + разные критерии ⇒ разные системы (критерий = «лишнее») |
+| `criteria_differ_systems_differ` | Theorem | одинаковые элементы + разные критерии ⇒ разные системы (критерий = «лишнее») |
 | `criterion_weight` | Definition | вес целостности: n из Finite n границы sys_pos_bound, иначе 0 |
 | `wholeness_zero_unbounded` | Lemma | Unbounded ⇒ вес 0 |
 | `wholeness_finite_weight` | Lemma | Finite n ⇒ вес n |
@@ -15222,7 +15222,7 @@ _Generated from `process.json` by `generate.ps1` - do not edit by hand; edit the
 
 - **`P1_obstruction_is_level`** - Содержательное ядро файла: обструкция забыванию ЛОКАЛИЗОВАНА на уровне-координате — crit_level_witness свидетеля равен ровно L, а не меньшему уровню, и это reflexivity по конструкции witness_L_system. Связка emergence_means_at_level + P1_requires_irreflexivity показывает, что незабываемость ⇔ структура актуальна НА уровне (L<<L запрещено иррефлексивностью). Это и есть «больше суммы частей», переведённое в одно уравнение об уровне. Ценность — точная привязка философского P1 к иррефлексивности level_lt, а не новая категорная теорема. _(P1, adjunction, level-witness, emergence)_
 - **`wholeness_process`** - Процессная подпись P1: семейство систем превращается в RealProcess (nat->Q) бинарной меры эмерджентности, ограниченной [0,1], с двумя крайними константами const_process 0/1 (доказаны через FunctionalExtensionality). Это типичный для кластера приём — рекаст категорного факта в P4-онтологию потока; сам поток тривиален (0/1-значный), нагрузку несёт мера, а не сходимость. _(process, P4, measure, binary)_
-- **`criterion_is_emergence`** - E/R/R-довод, почему System > голого множества: при равных ElemOf две системы с разными sys_criterion — различны. То есть «целостность» сидит в критерии (Rule), а не в элементах; это структурное наблюдение ToS-онтологии, не классический результат. _(err, criterion, wholeness)_
+- **`criteria_differ_systems_differ`** - E/R/R-довод, почему System > голого множества: при равных ElemOf две системы с разными sys_criterion — различны. То есть «целостность» сидит в критерии (Rule), а не в элементах; это структурное наблюдение ToS-онтологии, не классический результат. _(err, criterion, wholeness)_
 
 **Uniqueness - score 3 (new-framing).** Закон P1 ToS («система больше суммы частей») переформулирован как нетривиальность сопряжения Embed⊣Forget: незабываемая система = эмерджентность, локализованная на уровне-свидетеле L, с бинарной мерой и её процессной подписью.
 > _Caveat:_ Неэквивалентность свободно-забывающего сопряжения и понятие эмерджентности классичны; вся нагрузка опирается на готовые witness_L_system/is_forgettable из LevelAdjunction. Ново только обрамление-под-P1 и привязка к иррефлексивности level_lt. Процесс 0/1-значный (тривиальный поток), мера бинарна — не количественная теорема об эмерджентности.

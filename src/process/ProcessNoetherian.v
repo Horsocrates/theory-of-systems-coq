@@ -148,7 +148,7 @@ Proof.
   exact (bounded_ascending_stabilizes ch dim Hasc Hbound).
 Qed.
 
-Theorem truncated_poly_noetherian : forall (n : nat),
+Theorem bounded_chain_noetherian_restated : forall (n : nat),
   is_noetherian (fun ch => forall k : nat, (ch k <= n)%nat).
 Proof. intros n. exact (bounded_is_noetherian n). Qed.
 
@@ -213,6 +213,6 @@ Qed.
 Check ascending_chain. Check is_ascending. Check stabilizes.
 Check ascending_le. Check bounded_ascending_stabilizes.
 Check is_noetherian. Check bounded_is_noetherian.
-Check finite_dim_noetherian. Check truncated_poly_noetherian.
+Check finite_dim_noetherian. Check bounded_chain_noetherian_restated.
 Check chain_to_process. Check stabilized_chain_cauchy.
 Check ascending_chain_monotone. Check noetherian_is_p4.

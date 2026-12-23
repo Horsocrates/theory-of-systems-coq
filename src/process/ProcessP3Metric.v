@@ -126,7 +126,7 @@ Proof.
 Qed.
 
 (** ★ Proved: 0 <= d(0,0). The four properties below are separate lemmas *)
-Theorem p3_gives_metric : forall (F : FiniteOrder),
+Theorem index_distance_00_nonneg : forall (F : FiniteOrder),
   (* graph_distance is a Q-metric satisfying: *)
   (* 1. Non-negativity: graph_dist_nonneg *)
   (* 2. Symmetry: graph_dist_sym *)
@@ -176,7 +176,7 @@ Theorem p3_gives_geometry : forall (F : FiniteOrder),
 Proof. intros. apply order_geom_nvertices. Qed.
 
 (** The number of vertices equals the size of the order; no distances here *)
-Theorem geom_distance_consistent : forall (F : FiniteOrder),
+Theorem order_geometry_size_agrees : forall (F : FiniteOrder),
   (* Not proved here: the shortest path in order_to_geometry(F) *)
   (* corresponds to graph_distance F i j *)
   geom_nvertices (order_to_geometry F) = fo_size F.

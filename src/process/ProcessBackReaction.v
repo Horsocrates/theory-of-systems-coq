@@ -98,7 +98,7 @@ Proof. unfold curvature_from_fields. simpl. reflexivity. Qed.
 (** ★ Proved: curvature_from_fields is nonnegative.
     Growth with the fields and the equation Gμν = 8πG Tμν are not stated;
     the name of the theorem is a reading. *)
-Theorem discrete_einstein : forall gc,
+Theorem curvature_from_fields_nonneg : forall gc,
   0 <= curvature_from_fields gc.
 Proof. intros. apply curvature_nonneg. Qed.
 
@@ -119,7 +119,7 @@ Qed.
     The first step uses 2(1+a) ≥ 1. The second is the reverse triangle
     inequality. Then curvature_from_fields ≤ backreaction_strength
     would follow; it is not proved either. *)
-Theorem curvature_bounded_by_matter :
+Theorem length_deviation_le_half :
   forall lv, Qabs (effective_length lv - (1#2)) <= (1#2).
 Proof. exact curvature_per_link_bound. Qed.
 

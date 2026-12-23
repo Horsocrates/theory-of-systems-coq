@@ -78,7 +78,7 @@ Qed.
     Unit is ALWAYS iso. But counit is only defined for forgettable systems.
     For non-forgettable systems, you can't even form the counit.
     In the statement the second premise is the conclusion itself. *)
-Theorem P1_from_asymmetry : forall L,
+Theorem P1_categorical_restated : forall L,
   (* Unit always iso *)
   (forall S : System L, is_isomorphism L (adjunction_unit_component L S)) ->
   (* But not all systems are forgettable *)
@@ -192,7 +192,7 @@ Qed.
 
 (** Proved: systems with different criteria are different systems *)
 (** The premise of equal elements is not used; has_emergence does not occur *)
-Theorem criterion_is_emergence : forall L (S1 S2 : System L),
+Theorem criteria_differ_systems_differ : forall L (S1 S2 : System L),
   (* Same element type but different criteria *)
   ElemOf L S1 = ElemOf L S2 ->
   sys_criterion L S1 <> sys_criterion L S2 ->
@@ -326,14 +326,14 @@ Qed.
 
 Check has_emergence. Check P1_categorical.
 Check P1_holds. Check P1_witness. Check P1_witness_has_emergence.
-Check P1_from_asymmetry. Check P1_obstruction_is_level.
+Check P1_categorical_restated. Check P1_obstruction_is_level.
 Check P1_requires_irreflexivity. Check emergence_means_at_level.
 Check emergence_decidable. Check forgettable_no_emergence.
 Check emergence_degree. Check emergence_degree_zero_iff.
 Check emergence_degree_one_iff. Check emergence_degree_witness.
 Check emergence_degree_embedded. Check total_emergence.
 Check emergence_degree_bounded.
-Check criterion_is_emergence. Check criterion_weight.
+Check criteria_differ_systems_differ. Check criterion_weight.
 Check wholeness_zero_unbounded. Check wholeness_finite_weight.
 Check wholeness_hierarchy. Check embed_preserves_forgettability.
 Check wholeness_process. Check wholeness_process_bounded.

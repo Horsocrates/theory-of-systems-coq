@@ -36,7 +36,7 @@ From ToS Require Import process.ProcessGaugeCategory.
 (* ================================================================== *)
 
 (** ★★★ Six facts on finite geometries, collected ★★★ *)
-Theorem gravity_from_first_principles :
+Theorem finite_geometry_six_facts :
   (* Layer 1: P3 → order → distance → Q-metric — graph_dist_zero *)
   (forall (F : FiniteOrder) i, graph_distance F i i == 0) /\
 
@@ -79,7 +79,7 @@ Theorem layer4_consistency : forall (F : FiniteOrder),
 Proof. intros. apply p3_geometry_consistent. Qed.
 
 (** ★ A constant P3 geometry satisfies the three conditions *)
-Theorem regge_is_p3_instance :
+Theorem constant_p3_geometry_satisfies_p1 :
   (* A Regge lattice does not occur in the statement *)
   (* Constant P3 geometry satisfies all gravity constraints *)
   forall (F : FiniteOrder),
@@ -87,7 +87,7 @@ Theorem regge_is_p3_instance :
 Proof. intros. apply flat_vacuum_satisfies. Qed.
 
 (** ★ The empty geometry has zero total length *)
-Theorem geom_is_p3_derived :
+Theorem empty_geom_total_length_zero :
   (* The Geom category does not occur in the statement *)
   (* Empty geometry has zero total length *)
   forall n, geom_total_length (empty_geom n) == 0.
@@ -97,20 +97,20 @@ Proof. intros. apply empty_geom_length. Qed.
 (*  Part II: What Is Derived vs What Is Input  (~4 lemmas)            *)
 (* ================================================================== *)
 
-Theorem gravity_derived :
+Theorem p3_edges_positive_restated :
   (* Proved: every edge length of a P3 geometry is positive *)
   (* Concrete: P3 geometry is metrically consistent *)
   forall (F : FiniteOrder), metrically_consistent (order_to_geometry F).
 Proof. exact p3_geometry_consistent. Qed.
 
-Theorem gravity_not_derived :
+Theorem edge_count_nonneg_restated :
   (* Einstein's equation is not a formula here; nothing is compared with it *)
   (* Concrete: curvature is always non-negative *)
   forall G, 0 <= total_curvature G.
 Proof. exact curvature_nonneg. Qed.
 
 (** Two facts on the empty geometry *)
-Theorem both_sides_derived :
+Theorem empty_geom_two_facts :
   (* An adjunction and the gauge side do not occur in the statement *)
   (* Concrete: empty geometry is consistent AND has zero curvature *)
   (forall n, metrically_consistent (empty_geom n)) /\

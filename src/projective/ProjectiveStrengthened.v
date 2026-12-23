@@ -61,7 +61,7 @@ Qed.
 (** Reading by P4: a ProjElem is a process of compatible stages.
     The formula says only that the value at stage n equals itself;
     finiteness of a stage is not stated. *)
-Theorem P4_projective_element_finite_at_stage :
+Theorem proj_elem_stage_refl :
   forall (P : ProjSys) (x : ProjElem P) (n : nat),
     ps_eq P n (pe_at x n) (pe_at x n).
 Proof.
@@ -118,7 +118,7 @@ Proof. exact commutator_self_zero. Qed.
 
 (** For any bound B > 0 there is a natural number n with n > B;
     no operator occurs in the statement *)
-Theorem position_spectrum_unbounded :
+Theorem nat_exceeds_any_Q_bound :
   forall (B : Q), 0 < B ->
     exists n : nat, inject_Z (Z.of_nat n) > B.
 Proof.
@@ -135,7 +135,7 @@ Qed.
 (** Position eigenvalues GROW: each stage strictly exceeds the previous
     (June 2026: was the vacuous `exists lambda, lambda == inject_Z n`,
     which never stated growth). *)
-Theorem position_eigenvalues_grow :
+Theorem inject_nat_succ_increases :
   forall n : nat,
     inject_Z (Z.of_nat n) < inject_Z (Z.of_nat (Datatypes.S n)).
 Proof.
@@ -197,9 +197,9 @@ Theorem projective_strengthened_synthesis :
   (forall B, 0 < B -> exists n, inject_Z (Z.of_nat n) > B).
 Proof.
   split; [exact Q_const_sys_projection |
-  split; [exact P4_projective_element_finite_at_stage |
+  split; [exact proj_elem_stage_refl |
   split; [exact P4_projective_compatibility |
   split; [exact const_process_is_proj_elem |
   split; [exact commutator_self_zero |
-  exact position_spectrum_unbounded]]]]].
+  exact nat_exceeds_any_Q_bound]]]]].
 Qed.
