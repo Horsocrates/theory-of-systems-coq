@@ -4,12 +4,12 @@
 
     Elements: D-dimensional crossing process, crossing point K*(D)
     Roles:    crossing_D, is_crossing_point_D, combined_gap_D
-    Rules:    crossing exists in all D > 0, K* depends on D
+    Rules:    crossing exists in D if the difference changes sign (two premises)
     Status:   complete
 
-    Crossing: gravity_gap_D(K) = gauge_gap → K* depends on D.
-    κL^D / K*^D = 289/384
-    K* = L · (384κ/289)^{1/D}
+    Crossing: gravity_gap_D(K) passes gauge_gap between K* and K*+1.
+    At beta = 1: K*+1 = integer part of L · (384κ/289)^{1/D} (not a theorem);
+    for kappa = 1/10, L = 10: K* = 0, 2, 4 in D = 1, 2, 3 (ProcessQuotedNumbers.v)
 
     STATUS: 13 Qed, 0 Admitted
     Author: Horsocrates | Date: March 2026
@@ -118,21 +118,21 @@ Qed.
 (** Concrete: D=1, κ=1/10, L=10 → crossing at small K *)
 Theorem concrete_D1 :
   (* D=1: κL = 1/10 · 10 = 1 > 289/384 ≈ 0.752 *)
-  (* Crossing at K* ≈ 1 *)
+  (* K* = 0 at beta = 1 (ProcessQuotedNumbers.v: crossing_point_D1); not stated here *)
   Qpow (1#10) 1 * Qpow 10 1 == 1.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Concrete: D=2, κ=1/10, L=10 → crossing at moderate K *)
 Theorem concrete_D2 :
   (* D=2: κL² = 1/10 · 100 = 10 > 289/384 *)
-  (* Crossing at K* ≈ 3 *)
+  (* K* = 2 at beta = 1 (ProcessQuotedNumbers.v: crossing_point_D2); not stated here *)
   Qpow (1#10) 1 * Qpow 10 2 == 10.
 Proof. vm_compute. reflexivity. Qed.
 
 (** Concrete: D=3, κ=1/10, L=10 → crossing at larger K *)
 Theorem concrete_D3 :
   (* D=3: κL³ = 1/10 · 1000 = 100 > 289/384 *)
-  (* Crossing at K* ≈ 7 *)
+  (* K* = 4 at beta = 1 (ProcessQuotedNumbers.v: crossing_point_D3); not stated here *)
   Qpow (1#10) 1 * Qpow 10 3 == 100.
 Proof. vm_compute. reflexivity. Qed.
 

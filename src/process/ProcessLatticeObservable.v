@@ -11,9 +11,9 @@
 
     HONEST ASSESSMENT (M=0 truncation):
       σ(β=1, M=0) ≈ 1.97 (full Taylor sum of −ln(1 − 289/336))
-      σ(β=1, exact) = −ln(I₁(β)/I₀(β)) ≈ 0.764
-      M=0 overestimates by ~2.5×. Higher M → converges to exact.
-      The M=0 value is a crude upper bound, not a prediction.
+      −ln(I₁(1)/I₀(1)) ≈ 0.807 is a different quantity (see sigma_phys)
+      As M grows, the value above rises to about 2.14; it does not approach 0.807.
+      These decimals are numerical values, not theorems; the M=0 value is not a prediction.
 
     STATUS: 17 Qed, 0 Admitted, 0 axioms except classic in creutz_process_cauchy and observable_is_process
     Author: Horsocrates | Date: March 2026
@@ -115,9 +115,9 @@ Qed.
 
 (** Computational bounds for σ(β=1, M=0).
     NOTE: these are bounds on our M=0 APPROXIMATION, not on the
-    true physical string tension. The M=0 truncation overestimates
-    by a factor of ~2.5 compared to the exact −ln(I₁/I₀) ≈ 0.764.
-    Higher angular momentum modes (M>0) would bring the value down. *)
+    true physical string tension. The other quantity, −ln(I₁/I₀) ≈ 0.807,
+    is about 2.4 times smaller. M is the cut-off index of the series; as M grows,
+    the value bounded here rises to about 2.14 (numerical values, not theorems). *)
 
 Definition sigma_beta1_lower_bound : Q := 1.
 (** Upper bound from geometric series: (289/336)/(1 - 289/336) = 289/47. *)

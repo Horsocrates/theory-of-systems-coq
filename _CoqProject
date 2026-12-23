@@ -2328,3 +2328,4 @@ src/foundation/ERRChessMeasure.v
 src/foundation/ERRDynamicsTransfer.v
 src/foundation/MandelbrotOrbitBounds.v
 src/foundation/StageProcessTiming.v
+src/process/ProcessQuotedNumbers.v

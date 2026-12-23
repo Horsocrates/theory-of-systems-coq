@@ -74,7 +74,7 @@ Qed.
 (** r(0) = 3/5 = 0.600 (GUT) *)
 (** r(1) = 12/25 = 0.480 *)
 (** r(2) = 38976/109375 ≈ 0.356 *)
-(** ... → 3/10 = 0.300 (observed) *)
+(** r(3) ≈ 0.278 is already below 3/10; the ratio of the two fixed points is 1/4 (ProcessQuotedNumbers.v: ratio_step3_below_target, fixed_point_ratio) *)
 
 Lemma running_chain_0 :
   ratio_process gut_u_w gut_u_y 0%nat == 3 # 5.
@@ -124,7 +124,7 @@ Qed.
 (** Each RG step ≈ factor of 2 in energy scale
     GUT → Z mass: ~14 orders of magnitude ≈ 2^46 steps
     On our lattice: N ≈ 46 blocking steps
-    But: the ratio converges FAST (few steps show the trend) *)
+    With the step rule used here r passes 3/10 at step 3 (ProcessQuotedNumbers.v: ratio_step3_below_target) *)
 
 (** ★ Two RG steps from the SU(5) value 3/5 *)
 Theorem gut_start_and_two_steps :

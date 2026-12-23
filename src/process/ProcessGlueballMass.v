@@ -7,12 +7,12 @@
     Status:   complete
 
     The glueball mass comes from t₂ = transfer_eigenvalue 2 β 0.
-    In exact 1+1D: spectrum is geometric (t_j/t₀ = (t₁/t₀)^j),
-    giving E_j = j·σ and glueball-to-string ratio = 2.
+    Linear model: E_j := j·σ by definition, so its glueball-to-string ratio is 2;
+    in the model the spectrum is geometric, t_j/t₀ = (t₁/t₀)^j.
 
-    At M=0: spectrum is NOT geometric (higher j more suppressed).
-    The geometric check t₂/t₀ vs (t₁/t₀)² reveals the M=0 deviation.
-    This is expected: M=0 truncates the Bessel series.
+    At M=0 the computed spectrum is NOT geometric: t₂/t₀ < (t₁/t₀)².
+    With the full Bessel series it is not geometric either: at β=1
+    t₂/t₀ ≈ 0.0024, (t₁/t₀)² ≈ 0.0138 (numerical values, not theorems).
 
     STATUS: ~35 Qed, 0 Admitted, 0 axioms
     Author: Horsocrates | Date: March 2026
@@ -158,11 +158,11 @@ Proof.
   lra.
 Qed.
 
-(** ★ HONEST RESULT: At M=0, the 1+1D spectrum is NOT geometric.
-    This is expected: M=0 keeps only the first Bessel term for each j.
-    The exact result (all M) IS geometric: t_j ∝ I_{2j}(β).
-    But I_{2j}(β) at M=0 = (β/2)^{2j}/(2j)!, which falls FASTER
-    than geometric for large j. Need higher M for geometric property. *)
+(** ★ HONEST RESULT: At M=0 the spectrum is NOT geometric (β=1; β=2 below).
+    Here t_j = I_{2j}(β) − I_{2j+2}(β), with both series cut at order M.
+    Raising M does not make it geometric. With the full series:
+    β=1: t₂/t₀ ≈ 0.0024, (t₁/t₀)² ≈ 0.0138;
+    β=2: t₂/t₀ ≈ 0.0309, (t₁/t₀)² ≈ 0.1610 (numerical values, not theorems). *)
 
 (** Same check at β=2 *)
 Lemma t2_over_t0_beta_2 : t2_M0 2 / t0_M0 2 == 29 # 360.
@@ -322,17 +322,17 @@ Qed.
     β=1: E₂_actual/E₂_linear ≈ 0.58 (M=0 compresses spectrum)
     β=2: E₂_actual/E₂_linear ≈ 5.5 (M=0 wildly off for E₂)
 
-    The M=0 truncation is ONLY reliable for the first gap (E₁ = σ).
-    For higher excitations, need higher M (more Bessel terms).
-    The linear spectrum E_j = j·σ is an EXACT 1+1D result
-    that requires the full Bessel functions, not M=0 truncations. *)
+    The linear spectrum E_j = j·σ is a model, not a result about these t_j.
+    With the full Bessel series at β=1:
+    −ln(t₂/t₀) ≈ 6.03 against −2·ln(t₁/t₀) ≈ 4.28
+    (numerical values, not theorems). *)
 
-(** ★ What DOES work: the spectrum is fully determined by σ in 1+1D *)
+(** ★ In the linear model the spectrum is determined by σ *)
 Theorem two_times_one_eq_two :
-  (* In exact 1+1D: E_j = j·σ for all j *)
-  (* ONE parameter (σ) determines the complete spectrum *)
-  (* Our M=0 verification: σ computed, linear model defined *)
-  (* Geometric check: M=0 deviates (expected: need higher M) *)
+  (* Linear model: E_j = j·σ for all j, by definition *)
+  (* ONE parameter (σ) determines the spectrum of the model *)
+  (* The statement below is the arithmetic 2 · 1 = 2 *)
+  (* Geometric check: the computed t_j at M=0 deviate *)
   (* In higher D: multiple independent mass ratios *)
   (2 * 1 = 2)%nat.
 Proof. reflexivity. Qed.

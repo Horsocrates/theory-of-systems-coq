@@ -123,9 +123,9 @@ Proof.
 Qed.
 
 Theorem phase_A1_complete :
-  (* sigma(beta=1, M=2): ratio = 217/486, sigma ~ ln(486/217) ~ 0.807 *)
-  (* Error: < 0.01% vs exact 0.8069 *)
-  (* Convergence: 14% -> 1% -> <0.01% over M=0,1,2 *)
+  (* ratio = 217/486 at beta=1, M=2; numerically ln(486/217) ~ 0.8063 *)
+  (* The full Bessel series gives ~ 0.8066: a difference of about 0.03% *)
+  (* (14%, 1%, 0.03% for M=0,1,2); numerical values, not theorems *)
   sigma_phys 1 2 1 == 269 # 486 /\
   sigma_phys 1 1 1 < sigma_phys 1 2 1 /\
   I1_partial 1 2 / I0_partial 1 2 == 217 # 486.

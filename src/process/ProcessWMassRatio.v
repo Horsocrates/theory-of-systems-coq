@@ -19,7 +19,7 @@ Proof.
   unfold mW_sq_over_mZ_sq, cos2_weinberg, r_physical. field.
 Qed.
 
-(** Physical: (80.369/91.188)² = 0.77697 *)
+(** Physical: (80.369/91.188)² = 0.77679 (ProcessQuotedNumbers.v: quoted_sq_decimal) *)
 (** Our: 10/13 = 0.76923 *)
 (** Error: 1.0% on m², 0.5% on m *)
 
@@ -62,7 +62,7 @@ Qed.
 
 (** 10/13 = 6080/7904 ≈ 6084/7921 = (78/89)² *)
 (** Difference: |6084/7921 - 10/13| = |79092 - 79210|/102973 = 118/102973 *)
-(** Relative error: 0.11% — excellent Q approximation *)
+(** Relative error: 0.15% — a close Q approximation (ProcessQuotedNumbers.v: approx_squares_error_decimal) *)
 
 (** Combined electroweak constraint *)
 Lemma electroweak_constraint :

@@ -7,10 +7,10 @@
     Status:   complete
 
     Compute σ = −ln(t₁/t₀) at β = 1, 2 using corrected formula.
-    At β=2 (weak coupling): M=0 gives σ ≈ 0.087 vs exact 0.108 (20% off).
-    At β=1 (strong coupling): M=0 overestimates (≈1.97 vs 0.764).
+    M=0, summed over orders: σ ≈ 0.087 at β=2 and σ ≈ 1.97 at β=1.
+    Full series: −ln(t₁/t₀) ≈ 0.913 and 2.140; −ln(I₁/I₀) ≈ 0.360 and 0.807.
 
-    The β=2 result is the BEST experimental comparison from our framework.
+    These decimals are numerical values, not theorems; no comparison is a theorem here.
 
     M=0 validity: t₀ > 0 only for β < 2√2 ≈ 2.83.
     At β=3: t₀ = −1/8 < 0 → M=0 INVALID. Need higher M.
@@ -182,21 +182,21 @@ Proof.
   rewrite sigma_ratio_1_to_2. lra.
 Qed.
 
-(** ★ Comparison with exact SU(2) 1+1D:
-    β    σ(M=0, order 1)    σ(exact)     ratio M=0/exact
-    1    289/336 ≈ 0.860    ≈ 0.764      1.13
-    2    1/12 ≈ 0.083       ≈ 0.108      0.77
+(** ★ Comparison with −ln(I₁(β)/I₀(β)) (numerical values, not theorems):
+    β    σ(M=0, order 1)    −ln(I₁/I₀)   ratio M=0/exact
+    1    289/336 ≈ 0.860    ≈ 0.807      1.07
+    2    1/12 ≈ 0.083       ≈ 0.360      0.23
 
-    At β=1: M=0 overestimates by 13% (at order 1)
-    At β=2: M=0 underestimates by 23% (at order 1)
+    At β=1: M=0 is above by 7% (at order 1)
+    At β=2: M=0 is below by 77% (at order 1)
 
-    Full sum σ(β=1, M=0) ≈ 1.97 — overestimates by 2.5× (strong coupling!)
-    Full sum σ(β=2, M=0) ≈ 0.087 — underestimates by 20% (weak coupling, better)
+    Full sum σ(β=1, M=0) ≈ 1.97 — above by a factor ≈ 2.4
+    Full sum σ(β=2, M=0) ≈ 0.087 — below by a factor ≈ 4.1
 
-    Qualitative behavior CORRECT:
-    - σ decreases with β ✓
-    - σ > 0 (confinement at all β) ✓
-    - σ(β=2) << σ(β=1) ✓ (factor ~10) *)
+    Proved at the two points β=1 and β=2, order 1:
+    - σ(β=2) < σ(β=1) (sigma_decreases_with_beta)
+    - σ > 0 (sigma_curve_positive)
+    - σ(β=1)/σ(β=2) > 10 (sigma_ratio_above_10) *)
 
 (** σ(β=2) > 0: confinement at weak coupling *)
 Lemma sigma_beta_2_positive : 0 < string_tension 2 1.
@@ -204,11 +204,11 @@ Proof.
   rewrite sigma_beta_2_order_1. lra.
 Qed.
 
-(** ★ β=2 is our BEST experimental comparison: ~20% accuracy *)
+(** ★ β=2, order 2: σ is positive *)
 Theorem sigma_beta_2_order_2_pos :
-  (* Our M=0 order-2: σ ≈ 25/288 ≈ 0.087 *)
-  (* Exact: −ln(I₁(2)/I₀(2)) ≈ 0.108 *)
-  (* Accuracy: ~20% at weak coupling — reasonable for M=0 *)
+  (* M=0, order 2: σ = 25/288 ≈ 0.087 *)
+  (* −ln(I₁(2)/I₀(2)) ≈ 0.360, about 4 times larger (numerical value, not a theorem) *)
+  (* The comparison is not part of the statement *)
   0 < string_tension 2 2.
 Proof.
   assert (H := sigma_beta_2_order_2_value).
@@ -281,7 +281,7 @@ Theorem phase_49_complete :
   (* M=0 validity: β ≤ 2 (t₀ > 0); β ≥ 3: t₀ < 0 → invalid *)
   (* σ(β=1) = 289/336, σ(β=2) = 1/12 *)
   (* σ decreases with β (less confinement at weak coupling) *)
-  (* β=2 accuracy: ~20% vs exact (best experimental comparison) *)
-  (* β=1 accuracy: M=0 too crude for strong coupling *)
+  (* β=2: M=0 gives ≈ 0.087 against −ln(I₁/I₀) ≈ 0.360 (numerical values, not theorems) *)
+  (* β=1: M=0 gives ≈ 1.97 against ≈ 0.807 (numerical values, not theorems) *)
   (289#336) > (1#12).
 Proof. vm_compute. reflexivity. Qed.

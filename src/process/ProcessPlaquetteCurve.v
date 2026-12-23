@@ -44,7 +44,7 @@ Proof.
 Qed.
 
 (** β=3, M=2: ⟨P⟩ = 489/578 ≈ 0.8460 *)
-(** Exact: ⟨P⟩(β=3) = 0.8238 → error ≈ 2.7% *)
+(** Full series: ⟨P⟩(β=3) = I₁(3)/I₀(3) ≈ 0.8100 → error ≈ 4.4% (numerical values, not theorems) *)
 
 Lemma plaquette_b3_M2_pos : 0 < plaquette 3 2.
 Proof. rewrite plaquette_b3_M2. unfold Qlt; simpl; lia. Qed.
@@ -70,20 +70,20 @@ Proof.
   unfold plaquette. rewrite I1_b1_M2, I0_b1_M2. field.
 Qed.
 
-(** β=1, M=2: ⟨P⟩ = 217/486 ≈ 0.4465 → EXCELLENT match to exact 0.4466! *)
-(** Error: 0.02% — our best β=1 result! *)
+(** β=1, M=2: ⟨P⟩ = 217/486 ≈ 0.4465; full series I₁(1)/I₀(1) ≈ 0.4464 *)
+(** Error: 0.03% — our best β=1 result here (numerical values, not theorems) *)
 
 (* ================================================================== *)
 (*  Part II: Full plaquette curve                                     *)
 (* ================================================================== *)
 
-(** ★ PLAQUETTE CURVE (our best values):
-    β    M    ⟨P⟩(our)          ⟨P⟩(exact)    Error
-    1    1    9/20=0.450         0.4466         0.8%
-    1    2    217/486=0.4465     0.4466         0.02% ★★★
+(** ★ PLAQUETTE CURVE (our best values; the I₁/I₀ column and the errors are numerical values, not theorems):
+    β    M    ⟨P⟩(our)          I₁(β)/I₀(β)   Error
+    1    1    9/20=0.450         0.4464         0.8%
+    1    2    217/486=0.4465     0.4464         0.03% ★ best
     2    2    19/27=0.704        0.6978         0.8%
-    3    2    489/578=0.846      0.8238         2.7%
-    4    3    86/97=0.887        0.8896         0.3%  ★ best
+    3    2    489/578=0.846      0.8100         4.4%
+    4    3    86/97=0.887        0.8635         2.7%
 *)
 
 (** Two comparisons of single values; the order M differs: 1, 2 and 3 *)

@@ -95,12 +95,12 @@ Proof.
   intros beta M order. unfold sigma_phys, plaquette. reflexivity.
 Qed.
 
-(** ★ ACCURACY TABLE *)
+(** ★ COMPARISON TABLE (decimals and errors are numerical values, not theorems) *)
 (**
-   β    M    ⟨P⟩(our)          ⟨P⟩(exact)    Error
-   1    0    1/2=0.500          0.4466         11%
-   1    1    9/20=0.450         0.4466         0.8%
-   2    1    3/4=0.750          0.6978         7%
+   β    M    plaquette β M      I₁(β)/I₀(β)   Error
+   1    0    1/2=0.500          0.4464         12%
+   1    1    9/20=0.450         0.4464         0.8%
+   2    1    3/4=0.750          0.6978         7.5%
    2    2    19/27=0.704        0.6978         0.8%
 *)
 

@@ -10,9 +10,9 @@ From ToS Require Import process.ProcessWMassRatio.
 Open Scope Q_scope.
 
 (** Tree-level: m_W^2/m_Z^2 = cos^2(theta_W) = 10/13 *)
-(** Physical: (80.369/91.188)^2 = 0.77697 *)
+(** Physical: (80.369/91.188)^2 = 0.77679 *)
 (** Tree: 10/13 = 0.76923 *)
-(** Gap: 0.00774 → need ~1% correction *)
+(** Gap: 0.00756 → need ~1% correction (ProcessQuotedNumbers.v: quoted_sq_decimal, tree_gap_decimal) *)
 
 (** ★ 1-loop Veltman rho parameter: *)
 (** delta_rho = 3 * G_F * m_t^2 / (8 * pi^2 * sqrt(2)) *)
@@ -70,14 +70,14 @@ Proof.
     sin2_weinberg, r_physical. field.
 Qed.
 
-(** 1459460/1880736 = 0.77603 *)
-(** Experimental: 0.77697 *)
+(** 1459460/1880736 = 0.77600 *)
+(** Experimental: 0.77679 *)
 (** Tree: 0.76923 *)
 
-(** ERROR ANALYSIS: *)
-(** Tree error: |0.76923 - 0.77697| / 0.77697 = 1.00% *)
-(** 1-loop error: |0.77603 - 0.77697| / 0.77697 = 0.12% *)
-(** Improvement: 8x! *)
+(** ERROR ANALYSIS (ProcessQuotedNumbers.v: tree_error_decimal, one_loop_error_decimal): *)
+(** Tree error: |0.76923 - 0.77679| / 0.77679 = 0.97% *)
+(** 1-loop error: |0.77600 - 0.77679| / 0.77679 = 0.10% *)
+(** Improvement: about 10x *)
 
 (** Corrected > tree (correction goes in right direction) *)
 Lemma correction_improves :
@@ -103,9 +103,9 @@ Qed.
 
 (** ★ Summary: *)
 (** Tree:     m_W^2/m_Z^2 = 10/13     = 0.7692    (1.0% off) *)
-(** 1-loop:   x (1+delta_rho) = 0.7760              (0.12% off) *)
-(** Physical: 0.7770 *)
-(** From ONE parameter (r=3/10) → m_W/m_Z to < 0.1% *)
+(** 1-loop:   x (1+delta_rho) = 0.7760              (0.10% off) *)
+(** Physical: 0.7768 (decimals: ProcessQuotedNumbers.v) *)
+(** Inputs: r = 3/10, alpha = 1/137, (m_t/m_W)^2 = 14/3, pi = 22/7 *)
 
 (** sin^2(theta) + cos^2(theta) = 1 still holds *)
 Lemma consistency_check :

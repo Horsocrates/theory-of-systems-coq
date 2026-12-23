@@ -43,8 +43,8 @@ Proof.
   unfold plaquette. rewrite I1_b05_M2, I0_b05_M2. field.
 Qed.
 
-(** 3169/13068 = 0.2425 vs exact I1(0.5)/I0(0.5) = 0.2427 *)
-(** Error: 0.08% *)
+(** 3169/13068 = 0.24250 vs I1(0.5)/I0(0.5) = 0.24250 (numerical value, not a theorem) *)
+(** Deviation: below 0.001% *)
 
 Lemma plaquette_b05_M2_pos : 0 < plaquette (1#2) 2.
 Proof. rewrite plaquette_b05_M2. unfold Qlt; simpl; lia. Qed.
@@ -116,9 +116,9 @@ Proof.
   unfold plaquette. rewrite I1_b5_M3, I0_b5_M3. field.
 Qed.
 
-(** 418205/438632 = 0.9534 vs exact 0.9261 *)
-(** Still > exact (M=3 overshoots at beta=5). *)
-(** This is expected: partial sums of Bessel overshoot for large beta. *)
+(** 418205/438632 = 0.9534 vs I1(5)/I0(5) = 0.8934 (numerical value, not a theorem) *)
+(** Still above the ratio of the full series, by 6.7% (M=3 at beta=5). *)
+(** The partial sums lie below the series; it is their ratio that overshoots here. *)
 
 Lemma plaquette_b5_M3_pos : 0 < plaquette 5 3.
 Proof. rewrite plaquette_b5_M3. unfold Qlt; simpl; lia. Qed.
@@ -156,7 +156,7 @@ Proof.
   unfold plaquette. rewrite I1_b1_M3, I0_b1_M3. field.
 Qed.
 
-(** 10417/23336 = 0.44652 vs exact 0.44658 → error 0.01% ★★ *)
+(** 10417/23336 = 0.44639 vs I1(1)/I0(1) = 0.44639 (numerical value, not a theorem) → deviation below 0.001% ★★ *)
 
 (** sigma(1, 3, 1) = 1 - plaquette(1, 3) = 12919/23336 *)
 Lemma sigma_b1_M3_order1 : sigma_phys 1 3 1 == 12919 # 23336.
@@ -167,17 +167,17 @@ Proof.
 Qed.
 
 (* ================================================================== *)
-(*  Part IV: Full 7-point curve                                       *)
+(*  Part IV: Full 6-point curve                                       *)
 (* ================================================================== *)
 
-(** ★ PLAQUETTE CURVE (7 points):
-    beta  M   our             exact     error
-    0.5   2   3169/13068      0.2427    0.08%
-    1     2   217/486         0.4466    0.02% ★★★
-    2     2   19/27           0.6978    0.8%
-    3     2   489/578         0.8238    2.7%
-    4     3   86/97           0.8896    0.3%
-    5     3   418205/438632   0.9261    2.9%
+(** ★ PLAQUETTE CURVE (6 points; I1/I0 and deviation are numerical values, not theorems):
+    beta  M   our             I1/I0     deviation
+    0.5   2   3169/13068      0.24250   < 0.001%
+    1     2   217/486         0.44639   0.03% ★★★
+    2     2   19/27           0.69777   0.85%
+    3     2   489/578         0.80999   4.4%
+    4     3   86/97           0.86352   2.7%
+    5     3   418205/438632   0.89338   6.7%
 *)
 
 (** Monotonicity: beta=0.5 < beta=1 *)

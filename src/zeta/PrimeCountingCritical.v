@@ -72,8 +72,8 @@ Lemma pi_growth :
 Proof. vm_compute. lia. Qed.
 
 (* === Li approximation and error === *)
-(* Li(x) ≈ x/ln(x). Concrete approximations: *)
-(* Li(10) ≈ 6, Li(100) ≈ 29, Li(1000) ≈ 177 *)
+(* Rounded values of the logarithmic integral, numerical values, not theorems (x/ln(x) gives 4, 22, 145): *)
+(* li(10) ≈ 6, Li(100) ≈ 29, Li(1000) ≈ 177, where Li(x) = li(x) - li(2) *)
 
 Definition li_approx (n : nat) : nat :=
   if Nat.eqb n 10%nat then 6%nat
