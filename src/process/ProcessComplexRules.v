@@ -180,7 +180,7 @@ Theorem cp_violation_possible :
   is_cp_violating weak_chiral_err.
 Proof. apply weak_is_cp_violating. Qed.
 
-Theorem complex_rules_complete :
+Theorem q_minus_self_zero :
   (* The statement itself is only q - q = 0; elsewhere in the file: *)
   (* weak_is_parity_violating: L != R for the tables weak_chiral_err *)
   (* cp_transform_involutive: the exchange L <-> R done twice changes nothing *)

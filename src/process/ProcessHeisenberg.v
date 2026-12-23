@@ -223,7 +223,7 @@ Qed.
 (** Defect = uncertainty (interpretation) *)
 (** Chosen: effective_length v = 1/(1 + |v|); the value 1/2 comes from this formula. *)
 
-Theorem heisenberg_derivation_strength :
+Theorem defect_sign_and_zero_facts :
   (* Proved: defect >= 0, = 0 on empty geometries, > 0 for one edge of length 1 *)
   (* P2 is not in the statement; the link to it is a reading *)
   (forall G, 0 <= intrinsic_defect G) /\
@@ -249,7 +249,7 @@ Qed.
 (** Different complementary PAIRS; the same adjunction structure is expected *)
 (** Proved below: only the value for one edge of length 1 *)
 
-Theorem all_uncertainty_from_p2 :
+Theorem unit_edge_defect_half :
   (* In view (horizon): Dx*Dp >= hbar/2 -- position/momentum complementarity *)
   (* DE*Dt >= hbar/2 -- energy/time complementarity *)
   (* DJ_x*DJ_y >= 1/2|<J_z>| -- angular momentum complementarity *)

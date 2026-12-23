@@ -123,7 +123,7 @@ Qed.
 (** but there's only 1 site per Role in our simplified model. *)
 (** So role_symmetric vacuously holds (no two sites share a Role). *)
 (** In the physical theory, breaking distinguishes WITHIN the weak doublet. *)
-Theorem ew_breaking_physical :
+Theorem electroweak_err_role_symmetric :
   (* Proved: the unbroken electroweak_err is role-symmetric *)
   (* Reading for full EW (n_up = n_down = N), not formalized: breaking picks *)
   (* one site, the remaining N-1 are Goldstone directions *)
@@ -202,7 +202,7 @@ Qed.
 (* ================================================================== *)
 
 (** Outline of electroweak breaking from E/R/R + L4: a reading, not a derivation *)
-Theorem electroweak_from_err :
+Theorem mass_formula_zero_strength :
   (* E/R/R with 3 Roles (up, down, hypercharge) *)
   (* Reading: L4 selects broken vacuum (lower energy) *)
   (* Reading: breaking distinguishes up from down → SU(2) broken *)

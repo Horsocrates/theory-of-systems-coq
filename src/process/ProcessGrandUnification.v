@@ -267,7 +267,7 @@ Proof.
 Qed.
 
 (** Final statistics marker *)
-Theorem phase_16a_stats :
+Theorem phase_16a_one_gt_zero :
   (* 10500+ Qed, 0 Admitted, 513+ files *)
   (1 > 0)%nat.
 Proof. lia. Qed.

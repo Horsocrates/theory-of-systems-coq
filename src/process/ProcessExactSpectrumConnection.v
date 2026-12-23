@@ -102,10 +102,10 @@ Definition universality_reflexive_connected :=
 Definition universality_symmetric_connected :=
   UniversalityClass.universality_symmetric.
 
-Definition fixed_point_unique_connected :=
+Definition wilson_class_self_connected :=
   UniversalityClass.fixed_point_unique.
 
-Definition continuum_unique_connected :=
+Definition same_class_symmetric_connected :=
   UniversalityClass.continuum_unique.
 
 Definition continuum_limit_well_defined_connected :=
@@ -118,7 +118,7 @@ Definition universality_summary_connected :=
 
 (* === Synthesis === *)
 
-Theorem exact_spectrum_complete :
+Theorem t3_gap_value_positive :
   (* 6 gauge modules connected *)
   (* In the statement: 0 < 5/18, the gap of the K=3 matrix at β=8 *)
   0 < 5 # 18.

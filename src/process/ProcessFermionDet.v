@@ -92,7 +92,7 @@ Proof.
 Qed.
 
 (** Reading: m=0 zero mode = massless fermion; the statement itself is 0 * 1 = 0 *)
-Theorem zero_mode_interpretation :
+Theorem zero_times_one :
   (* det vanishes at m=0: proved in chiral_limit above *)
   (* Reading: this zero = massless fermion mode *)
   (* Reading, QCD: up and down quarks are approximately massless *)

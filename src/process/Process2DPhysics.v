@@ -196,7 +196,7 @@ Proof.
 Qed.
 
 (** At beta=1 the 2D gap and sigma_2D are positive (the 1D gap is not in the statement) *)
-Theorem both_confined_at_1 :
+Theorem gap_and_sigma_2d_positive_at_1 :
   0 < gap_antisymmetric 1 /\ 0 < sigma_2d 1 1.
 Proof.
   split; [exact gap_anti_positive_at_1 | exact sigma_2d_positive_1].
@@ -260,7 +260,7 @@ Proof.
 Qed.
 
 (** Phase 51 summary *)
-Theorem phase_51_complete :
+Theorem three_quarters_positive :
   (* The statement itself is only 0 < 3/4; elsewhere in the file: *)
   (* sigma_2D = -ln(gamma^2) where gamma = 1-beta/16, taken to first order *)
   (* sigma_2d_curve: 31/256, 15/64, 7/16, 3/4 at beta = 1, 2, 4, 8 *)

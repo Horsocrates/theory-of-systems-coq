@@ -67,7 +67,7 @@ Qed.
 (** ★ Reading under P4: the stages of a process are numbered by nat, not by R.
     The process is defined at discrete stages 0, 1, 2, ...
     Proved here: 0 <= n for every n; continuous time is not in the statement. *)
-Theorem time_is_discrete :
+Theorem stage_index_nonneg :
   forall n, (O <= n)%nat.
 Proof. exact no_before_O. Qed.
 
@@ -91,7 +91,7 @@ Definition complexity_process (G_family : nat -> QGeometry) : RealProcess :=
   fun n => inject_Z (Z.of_nat (geometry_complexity (G_family n))).
 
 (** ★ The "Big Bang" = O: simplest possible geometry *)
-Theorem big_bang_is_O :
+Theorem empty_geom_complexity_zero :
   geometry_complexity (empty_geom 0) = 0%nat.
 Proof. unfold geometry_complexity. simpl. reflexivity. Qed.
 
@@ -119,7 +119,7 @@ Qed.
 (** ★ Reading: geometry_complexity in the role of entropy (second law).
     Proved here: complexity is nonnegative. refining_increases_complexity: it does not
     decrease if the numbers of vertices and edges do not decrease. *)
-Theorem entropy_arrow :
+Theorem geometry_complexity_ge_zero :
   forall G, (0 <= geometry_complexity G)%nat.
 Proof. exact complexity_nonneg. Qed.
 
@@ -154,7 +154,7 @@ Qed.
 (** ★ Reading: time evolution has the form of an iteration, as in the Picard method.
     Proved here: at step 0 the evolution equals the initial value.
     Contraction, convergence and the equation y' = T(y) - y are not stated. *)
-Theorem evolution_is_picard :
+Theorem evolution_starts_at_init :
   forall T init, time_evolution T init 0%nat = init.
 Proof. exact evolution_zero. Qed.
 
@@ -162,6 +162,6 @@ Proof. exact evolution_zero. Qed.
     a transfer matrix in the role of T, its eigenvalue gap as the rate
     of approach to equilibrium.
     Proved here: iterating the identity map keeps the value. *)
-Theorem gauge_time_evolution :
+Theorem identity_evolution_constant :
   forall q n, time_evolution (fun x => x) q n = q.
 Proof. exact identity_evolution. Qed.

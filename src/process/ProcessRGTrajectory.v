@@ -195,7 +195,7 @@ Lemma asymptotic_ratio : (1 # 4) / (1 + (1 # 4)) == 1 # 5.
 Proof. unfold Qdiv, Qeq. simpl. lia. Qed.
 
 (** sin2(GUT) > observed > sin2(asymptotic) *)
-Theorem observed_on_trajectory :
+Theorem observed_between_fifth_and_gut :
   1 # 5 < 3 # 13 /\ 3 # 13 < 3 # 8.
 Proof. split; unfold Qlt; simpl; lia. Qed.
 
@@ -227,7 +227,7 @@ Qed.
     5  9023.../... ...         ~ 0.200  (near fixed point)
     fp  1/4       1/5         = 0.200  (fixed-point ratio, convergence not stated) *)
 
-Theorem phase_52_complete :
+Theorem observed_below_gut_value :
   (* RG trajectory computed for 6 steps (0-5) *)
   (* r decreasing: 0.600 -> 0.480 -> 0.356 -> 0.278 -> 0.253 -> 0.250 *)
   (* sin2: 0.375 -> 0.324 -> 0.263 -> 0.217 -> 0.202 -> 0.200 *)

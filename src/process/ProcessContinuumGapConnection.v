@@ -66,10 +66,10 @@ Definition continuum_character_summary_connected :=
 (* === ContinuumCovariance connections === *)
 (* Bound on so4_violation at large beta (reading: Euclidean covariance) *)
 
-Definition so4_restored_at_fixed_point_connected :=
+Definition so4_violation_bound_connected :=
   ContinuumCovariance.so4_restored_at_fixed_point.
 
-Definition all_os_in_continuum_connected :=
+Definition os_named_facts_connected :=
   ContinuumCovariance.all_os_in_continuum.
 
 Definition continuum_mass_gap_positive_connected :=
@@ -87,7 +87,7 @@ Definition continuum_covariance_summary_connected :=
 Definition cont_matrix_trace_connected :=
   ContinuumOperator.cont_matrix_trace.
 
-Definition operator_rank_le_3_connected :=
+Definition cont_trace_one_connected :=
   ContinuumOperator.operator_rank_le_3.
 
 Definition continuum_operator_main_connected :=
@@ -161,7 +161,7 @@ Definition continuum_3d_main_connected :=
 
 (* === Synthesis === *)
 
-Theorem continuum_gap_complete :
+Theorem four_gap_numbers_positive :
   (* 8 continuum gauge modules connected *)
   (* Four positive numbers: 1/8 and the 2D, 3D and tensor gap values *)
   0 < 1 # 8 /\

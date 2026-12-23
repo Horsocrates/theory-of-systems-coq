@@ -112,11 +112,11 @@ Theorem physics_step7_time :
 Proof.
   split.
   - exact no_before_O.
-  - exact big_bang_is_O.
+  - exact empty_geom_complexity_zero.
 Qed.
 
 (** The full derivation chain *)
-Theorem physics_from_first_principles :
+Theorem principles_functor_vacuum_facts :
   (* Step 1 *) (P1_formalized /\ P2_formalized /\ P3_formalized /\ P4_formalized) /\
   (* Step 2 *) (forall G, gc_nvertices (F_obj G) = geom_nvertices G) /\
   (* Step 3 *) (forall G, ProcessCore.is_Cauchy (unit_defect_process G)) /\
@@ -178,17 +178,17 @@ Proof.
 Qed.
 
 (** Arrow of time: S constructor on nat *)
-Theorem tos_explains_arrow :
+Theorem nat_nonneg_and_empty_complexity :
   (forall n, (O <= n)%nat) /\
   geometry_complexity (empty_geom 0) = 0%nat.
 Proof.
   split.
   - exact no_before_O.
-  - exact big_bang_is_O.
+  - exact empty_geom_complexity_zero.
 Qed.
 
 (** Quantization strength is nonnegative for every QGeometry (divergences are not stated) *)
-Theorem tos_explains_no_uv :
+Theorem quantization_strength_ge_zero :
   forall (G : QGeometry), 0 <= quantization_strength G.
 Proof. exact quantization_nonneg. Qed.
 
@@ -199,17 +199,17 @@ Proof. exact quantization_nonneg. Qed.
 (** Open questions: gauge group and dimensionality. The theorems below are closed facts
     placed under these headings; they do not answer the questions. *)
 
-Theorem tos_open_questions :
+Theorem empty_geom_unit_defect_zero :
   forall n, adj_defect_unit (empty_geom n) == 0.
 Proof. exact defect_unit_empty. Qed.
 
 (** Gauge group selection is open *)
-Theorem open_gauge_group :
+Theorem su2_gap_process_beta1_has_gap :
   has_process_mass_gap (su2_gap_process 1).
 Proof. exact su2_has_process_mass_gap. Qed.
 
 (** Dimensionality is open -- BUT see Phase 20 ProcessDimensionSelect *)
-Theorem open_dimensions :
+Theorem emergence_of_empty_pair_zero :
   forall n, physical_emergence (empty_geom n) empty_gauge == 0.
 Proof. exact emergence_ground_state. Qed.
 
@@ -242,7 +242,7 @@ Proof.
 Qed.
 
 (** Final statistics marker *)
-Theorem phase_15a_stats :
+Theorem phase_15a_one_gt_zero :
   (* 10500+ Qed, 0 Admitted, 513+ files *)
   (1 > 0)%nat.
 Proof. lia. Qed.
